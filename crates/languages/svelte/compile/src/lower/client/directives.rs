@@ -2,24 +2,42 @@ use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::{ArrowFunctionBody, Expression, FunctionBody, Statement};
 use oxc_span::SPAN;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
-    Attribute, AttributeValue, EachKey, Modifiers, NodeKind,
+    Attribute, AttributeValue, CompilerNodeIdentifier, EachKey, Modifiers, NodeKind,
 };
 use rsvelte_typescript_tree::ExpressionIdentifier;
 
 use super::{ClientCompilationContext, Lists, NodeVar};
 use crate::lower::bindings::{BindStrategy, attribute_value, property_of};
 use crate::lower::builder::Runtime;
+use crate::lower::script::{Bound, Exempt};
 
 const TRANSITION_IN: u32 = 1;
 const TRANSITION_OUT: u32 = 1 << 1;
 const TRANSITION_GLOBAL: u32 = 1 << 2;
 
 impl<'o> ClientCompilationContext<'_, 'o> {
+    /// Whether `node` sits in an `{#if}`, `{#each}`, `{#await}` or `{#key}`.
+    fn in_block(&self, node: CompilerNodeIdentifier) -> bool {
+        let tree = self.compiler_syntax_tree;
+        std::iter::successors(tree.node(node).parent, |&parent| tree.node(parent).parent).any(
+            |ancestor| {
+                matches!(
+                    tree.node(ancestor).kind,
+                    NodeKind::If { .. }
+                        | NodeKind::Each(_)
+                        | NodeKind::Await(_)
+                        | NodeKind::Key { .. }
+                )
+            },
+        )
+    }
+
     /// The directives of upstream `RegularElement`'s `other_directives`, in attribute order.
     /// An event handler's derived goes to `handlers` when the element's parent declares it at
     /// once, as upstream visits an `on:` with the parent's state.
     pub(super) fn element_directives(
         &mut self,
+        element: CompilerNodeIdentifier,
         attributes: &[Attribute],
         tag: &str,
         node: &NodeVar,
@@ -50,10 +68,21 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                     }
                 }
                 AttributeValue::Bind(expression) if a.name.text(self.source_text) == "this" => {
-                    let call = self.bind_this(expression, node.id(b), tag != "svelte:element");
+                    // Upstream validates `bind:this` only where a block may tear the element down.
+                    if self.in_block(element) {
+                        directives.initializer.extend(self.validate_binding(a));
+                    }
+                    let call = self.bind_this(
+                        expression,
+                        node.id(b),
+                        tag != "svelte:element",
+                        Exempt::BINDING,
+                        Bound::Built,
+                    );
                     directives.initializer.push(b.statement(call));
                 }
                 AttributeValue::Bind(_) => {
+                    directives.initializer.extend(self.validate_binding(a));
                     let call = self.binding(a, attributes, tag, node);
                     // Upstream defers a binding beside an action, as it does an event.
                     if has_use {

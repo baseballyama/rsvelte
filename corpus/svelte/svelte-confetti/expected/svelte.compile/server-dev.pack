@@ -1,0 +1,3574 @@
+# rsvelte pack 1
+=== 2709 src/lib/Confetti.svelte	css
+
+  .confetti-holder.svelte-1l3pvrr {
+    position: relative;
+  }
+
+  @keyframes svelte-1l3pvrr-rotate {
+    0% {
+      transform: skew(var(--skew)) rotate3d(var(--full-rotation));
+    }
+
+    100% {
+      transform: skew(var(--skew)) rotate3d(var(--rotation-xyz), calc(var(--rotation-deg) + 360deg));
+    }
+  }
+
+  @keyframes svelte-1l3pvrr-translate {
+    0% {
+      opacity: 1;
+    }
+
+    8% {
+      transform: translateY(calc(var(--translate-y) * 0.95)) translateX(calc(var(--translate-x) * (var(--x-spread) * 0.9)));
+      opacity: 1;
+    }
+
+    12% {
+      transform: translateY(var(--translate-y)) translateX(calc(var(--translate-x) * (var(--x-spread) * 0.95)));
+      opacity: 1;
+    }
+
+    16% {
+      transform: translateY(var(--translate-y)) translateX(calc(var(--translate-x) * var(--x-spread)));
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(calc(var(--translate-y) + var(--fall-distance))) translateX(var(--translate-x));
+      opacity: 0;
+    }
+  }
+
+  @keyframes svelte-1l3pvrr-no-gravity-translate {
+    0% {
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(var(--translate-y)) translateX(var(--translate-x));
+      opacity: 0;
+    }
+  }
+
+  .confetti.svelte-1l3pvrr {
+    --translate-y: calc(-200px * var(--translate-y-multiplier));
+    --translate-x: calc(200px * var(--translate-x-multiplier));
+    position: absolute;
+    height: calc(var(--size) * var(--scale));
+    width: calc(var(--size) * var(--scale));
+    animation: svelte-1l3pvrr-translate var(--transition-duration) var(--transition-delay) var(--transition-iteration-count) linear;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .confetti.svelte-1l3pvrr::before {
+    --full-rotation: var(--rotation-xyz), var(--rotation-deg);
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--color);
+    background-size: contain;
+    transform: skew(var(--skew)) rotate3d(var(--full-rotation));
+    animation: svelte-1l3pvrr-rotate var(--transition-duration) var(--transition-delay) var(--transition-iteration-count) linear;
+  }
+
+  .rounded.svelte-1l3pvrr .confetti:where(.svelte-1l3pvrr)::before {
+    border-radius: 50%;
+  }
+
+  .cone.svelte-1l3pvrr .confetti:where(.svelte-1l3pvrr) {
+    --translate-x: calc(200px * var(--translate-y-multiplier) * var(--translate-x-multiplier));
+  }
+
+  .no-gravity.svelte-1l3pvrr .confetti:where(.svelte-1l3pvrr) {
+    animation-name: svelte-1l3pvrr-no-gravity-translate;
+    animation-timing-function: ease-out;
+  }
+
+  @media (prefers-reduced-motion) {
+    .reduced-motion.svelte-1l3pvrr .confetti:where(.svelte-1l3pvrr),
+    .reduced-motion.svelte-1l3pvrr .confetti:where(.svelte-1l3pvrr)::before {
+      animation: none;
+    }
+  }
+
+=== 5343 src/lib/Confetti.svelte	js
+Confetti[$.FILENAME] = 'src/lib/Confetti.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { onMount } from "svelte";
+
+function Confetti($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			/**
+			 * @typedef {Object} Props
+			 * @property {number} [size] The maximum size of each confetti piece, each piece will randomly be given a size up to this number
+			 * @property {[number, number]} [x] The X multiplier of the distance between which the pieces will fly horizontally
+			 * @property {[number, number]} [y] The Y multiplier of the distance between which the pieces will fly vertically
+			 * @property {number} [duration] The total duration of the animation in milliseconds
+			 * @property {boolean} [infinite] Whether the effect should loop infinitely
+			 * @property {[number, number]} [delay] Range of random delay between two values, in milliseconds, which will be randomly given to each piece
+			 * @property {[number, number]} [colorRange] Hue color range between which the confetti will be colored
+			 * @property {string[]} [colorArray] An array of colors in any valid CSS value, colors will be asigned to each piece randomly from this array
+			 * @property {number} [amount] The amount of confetti pieces in total, high numbers might lead to performance issues
+			 * @property {number | "infinite" | "initial" | "inherit"} [iterationCount] The number of times the animation will fire, allows any value valid for the css prop `animation-iteration-count`
+			 * @property {string} [fallDistance] The distance elements fall, represented as a css value such as "10px" or "5rem"
+			 * @property {boolean} [rounded] Whether the confetti pieces should have rounded edges
+			 * @property {boolean} [cone] Whether the effect should be shaped like a cone, rather than more box-shaped
+			 * @property {boolean} [noGravity] Whether gravity should be disabled for the effect
+			 * @property {number} [xSpread] The horizontal spread of the effect as it falls down, from 0 to 1
+			 * @property {boolean} [destroyOnComplete] Whether to destroy the elements after the animation is complete
+			 * @property {boolean} [disableForReducedMotion] Disable the effect if reduced motion is enabled
+			 */
+			/** @type {Props} */
+			const {
+				size = 10,
+				x = [-0.5, 0.5],
+				y = [0.25, 1],
+				duration = 2000,
+				infinite = false,
+				delay = [0, 50],
+				colorRange = [0, 360],
+				colorArray = [],
+				amount = 50,
+				iterationCount = 1,
+				fallDistance = "100px",
+				rounded = false,
+				cone = false,
+				noGravity = false,
+				xSpread = 0.15,
+				destroyOnComplete = true,
+				disableForReducedMotion = false
+			} = $$props;
+
+			let complete = false;
+
+			onMount(() => {
+				if (!destroyOnComplete || infinite || typeof iterationCount === "string") return;
+
+				setTimeout(() => complete = true, (duration + delay[1]) * iterationCount);
+			});
+
+			/**
+				 * @param {number} min
+				 * @param {number} max
+			 * @returns {number}
+				 */
+			function randomBetween(min, max) {
+				return Math.random() * (max - min) + min;
+			}
+
+			/** @returns {string} */
+			function getColor() {
+				if (colorArray.length) return colorArray[Math.round(Math.random() * (colorArray.length - 1))]; else return `hsl(${Math.round(randomBetween(colorRange[0], colorRange[1]))}, 75%, 50%)`;
+			}
+
+			if (!complete) {
+				$$renderer.push(`<!--[0--><div${$.attr_class('confetti-holder svelte-1l3pvrr', void 0, {
+					'rounded': rounded,
+					'cone': cone,
+					'no-gravity': noGravity,
+					'reduced-motion': disableForReducedMotion
+				})}${$.attr_style(` --fall-distance: ${$.stringify(fallDistance)}; --size: ${$.stringify(size)}px; --x-spread: ${$.stringify(1 - xSpread)}; --transition-iteration-count: ${$.stringify(infinite ? "infinite" : iterationCount)};`)}>`);
+
+				$.push_element($$renderer, 'div', 71, 2);
+				$$renderer.push(`<!--[-->`);
+
+				const each_array = $.ensure_array_like({ length: amount });
+
+				for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+					let _ = each_array[$$index];
+
+					$$renderer.push(`<div class="confetti svelte-1l3pvrr"${$.attr_style(` --color: ${$.stringify(getColor())}; --skew: ${$.stringify(randomBetween(-45, 45))}deg,${$.stringify(randomBetween(-45, 45))}deg; --rotation-xyz: ${$.stringify(randomBetween(-10, 10))}, ${$.stringify(randomBetween(-10, 10))}, ${$.stringify(randomBetween(-10, 10))}; --rotation-deg: ${$.stringify(randomBetween(0, 360))}deg; --translate-y-multiplier: ${$.stringify(randomBetween(y[0], y[1]))}; --translate-x-multiplier: ${$.stringify(randomBetween(x[0], x[1]))}; --scale: ${$.stringify(0.1 * randomBetween(2, 10))}; --transition-delay: ${$.stringify(randomBetween(delay[0], delay[1]))}ms; --transition-duration: ${infinite
+						? `calc(${duration}ms * var(--scale))`
+						: `${duration}ms`};`)}>`);
+
+					$.push_element($$renderer, 'div', 83, 6);
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Confetti
+	);
+}
+
+Confetti.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Confetti;
+=== 3175 src/routes/+page.svelte	css
+
+	:root {
+		--primary: #ff3e00;
+		--primary-light: #ff602b;
+		--text-color: #444;
+		--text-color-light: #666;
+		--text-color-lightest: black;
+		--border-color: #edf3f0;
+		--bg-well: #f6fafd;
+		--bg-body: #fff;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--text-color: #b7c0d1;
+			--text-color-light: #8e99af;
+			--text-color-lightest: white;
+			--border-color: #363d49;
+			--bg-well: #1d2027;
+			--bg-body: #16181d;
+		}
+	}
+
+	body {
+		padding: 0;
+		margin: 0;
+		background: var(--bg-body);
+		color: var(--text-color);
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+		overflow-x: hidden;
+	}
+
+	h1.svelte-1uha8ag {
+		display: flex;
+		align-items: center;
+		margin: 0;
+		color: var(--text-color-lightest);
+	}
+
+	h2.svelte-1uha8ag {
+		margin: 3rem 0 1.5rem;
+		color: var(--text-color-lightest);
+	}
+
+	h3.svelte-1uha8ag {
+		margin-top: 0;
+	}
+
+	code.svelte-1uha8ag {
+		display: block;
+		margin-top: 1rem;
+		color: var(--text-color-light);
+		font-size: .75rem;
+		line-height: 1.5em;
+	}
+
+	code.inline.svelte-1uha8ag {
+		display: inline;
+	}
+
+	mark.svelte-1uha8ag {
+		background: none;
+		color: var(--primary);
+	}
+
+	a.svelte-1uha8ag {
+		color: var(--primary);
+	}
+
+	p.svelte-1uha8ag:first-child {
+		margin-top: 0;
+	}
+
+	button.svelte-1uha8ag {
+		appearance: none;
+		-webkit-appearance: none;
+		background: var(--primary);
+		padding: 0.5rem 0.75rem;
+		margin: 0.25rem 0;
+		border: 0;
+		border-radius: 0.25rem;
+		font-size: 1rem;
+		color: white;
+		cursor: pointer;
+		transition: outline 100ms, transform 100ms;
+	}
+
+	button.svelte-1uha8ag:hover {
+		background: var(--primary-light);
+	}
+
+	button.svelte-1uha8ag:focus-visible:not(:active) {
+		outline: 3px solid var(--text-color-lightest);
+	}
+
+	button.svelte-1uha8ag:active {
+		transform: scale(0.95);
+	}
+
+	.buttons.svelte-1uha8ag {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.5rem;
+	}
+
+	.button-code-group.svelte-1uha8ag {
+		display: grid;
+		grid-template-columns: 7rem auto;
+		align-items: center;
+		gap: 1rem;
+		margin: 0.5rem 0;
+	}
+
+	.button-code-group.svelte-1uha8ag button:where(.svelte-1uha8ag) {
+		width: 100%;
+	}
+
+	.button-code-group.svelte-1uha8ag code:where(.svelte-1uha8ag) {
+		margin: 0;
+	}
+
+	.well.svelte-1uha8ag {
+		padding: .35rem .5rem;
+		border-radius: .5rem;
+		border: 1px solid var(--border-color);
+		background: var(--bg-well);
+	}
+
+	.header.svelte-1uha8ag {
+		margin: 6rem 0 0;
+	}
+
+	.header svg {
+		width: 100%;
+		height: 5px;
+	}
+
+	.wrapper.svelte-1uha8ag {
+		max-width: 540px;
+		margin: 0 auto;
+		padding: 0 1rem 6rem;
+	}
+
+	.block.svelte-1uha8ag {
+		padding: 3rem 0;
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.description.svelte-1uha8ag {
+		margin-bottom: 1rem;
+	}
+
+	@media (min-width: 600px) {
+		.description.svelte-1uha8ag {
+			margin-bottom: 0;
+		}
+	}
+
+	.table.svelte-1uha8ag {
+		display: grid;
+		grid-template-columns: 1fr 1fr 3fr;
+		grid-gap: 1rem .5rem;
+	}
+
+	.table.svelte-1uha8ag strong:where(.svelte-1uha8ag) {
+		color: var(--text-color);
+	}
+
+	.table.svelte-1uha8ag code:where(.svelte-1uha8ag) {
+		margin-top: 0;
+		line-height: 1.3rem;
+	}
+
+=== 102481 src/routes/+page.svelte	js
+_page[$.FILENAME] = 'src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Confetti from "$lib/Confetti.svelte";
+import ToggleConfetti from "./ToggleConfetti.svelte";
+import ConfettiOnClick from "./ConfettiOnClick.svelte";
+import CodeBlock from "./CodeBlock.svelte";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<div class="wrapper svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 8, 0);
+			$$renderer.push(`<div class="header svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 9, 1);
+			$$renderer.push(`<h1 class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'h1', 10, 2);
+
+			Confetti($$renderer, {
+				infinite: true,
+				amount: 10,
+				x: [-0.5, -0.25],
+				y: [0.25, 0.5],
+				delay: [500, 2000],
+				colorArray: ["var(--primary)"]
+			});
+
+			$$renderer.push(`<!----> <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 19, 3);
+			$$renderer.push(`Svelte</mark>`);
+			$.pop_element();
+			$$renderer.push(` Confetti `);
+
+			Confetti($$renderer, {
+				infinite: true,
+				amount: 10,
+				x: [0.25, 0.5],
+				y: [0.25, 0.5],
+				delay: [500, 2000],
+				colorArray: ["white"]
+			});
+
+			$$renderer.push(`<!----></h1>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="block svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 31, 1);
+			$$renderer.push(`<p class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'p', 32, 2);
+			$$renderer.push(`Add a little bit of flair to your app with some confetti 🎊! There are no dependencies and it's tiny in size. Even better; it works without JavaScript with the help of SSR in SvelteKit <em>`);
+			$.push_element($$renderer, 'em', 32, 190);
+			$$renderer.push(`(this page doesn't use SSR though)</em>`);
+			$.pop_element();
+			$$renderer.push(`!</p>`);
+			$.pop_element();
+			$$renderer.push(` <p class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'p', 34, 2);
+			$$renderer.push(`<a target="_blank" href="https://github.com/Mitcheljager/svelte-confetti" class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'a', 34, 5);
+			$$renderer.push(`GitHub</a>`);
+			$.pop_element();
+			$$renderer.push(` | <a target="_blank" href="https://svelte.dev/repl/21a63990161c481d97483c1f1d4de597" class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'a', 34, 92);
+			$$renderer.push(`REPL</a>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+			$$renderer.push(` <h2 class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'h2', 36, 2);
+			$$renderer.push(`Demo</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'p', 38, 2);
+			$$renderer.push(`Click these buttons to see their effect. Most of these are not just a single toggle, they are a combination of multiple props. Don't worry we'll go over each one in the documentation further down the page!</p>`);
+			$.pop_element();
+			$$renderer.push(` <div class="buttons svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 40, 2);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, {});
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 42, 4);
+						$$renderer.push(`Default</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { amount: 200 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 48, 4);
+						$$renderer.push(`Lots</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { amount: 10 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 54, 4);
+						$$renderer.push(`Few</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { size: 20 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 60, 4);
+						$$renderer.push(`Large</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { rounded: true, size: 15 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 66, 4);
+						$$renderer.push(`Rounded</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { colorArray: ["var(--primary)"] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 72, 4);
+						$$renderer.push(`Colored</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { colorArray: ["var(--primary)", "white", "green"] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 78, 4);
+						$$renderer.push(`Multi Colored</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, {
+						size: 20,
+						colorArray: [
+							"url(https://svelte.dev/favicon.png)",
+							"url(https://github.githubassets.com/favicons/favicon-dark.png)"
+						]
+					});
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 84, 4);
+						$$renderer.push(`Images</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, {
+						size: 20,
+						colorArray: ["linear-gradient(#c8102e, white, #003da5)"]
+					});
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 90, 4);
+						$$renderer.push(`Gradient</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { y: [1.25, 1.5], x: [-1, 1], colorArray: ["#c8102e"] });
+					$$renderer.push(`<!----> `);
+					Confetti($$renderer, { y: [1, 1.25], x: [-1, 1], colorArray: ["white"] });
+					$$renderer.push(`<!----> `);
+					Confetti($$renderer, { y: [0.75, 1], x: [-1, 1], colorArray: ["#003da5"] });
+					$$renderer.push(`<!---->`);
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 96, 4);
+						$$renderer.push(`Flag</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { y: [1, 2], x: [-0.25, 0.25] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 104, 4);
+						$$renderer.push(`Vertical</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { y: [0.25, 0.5], x: [-4, 4] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 110, 4);
+						$$renderer.push(`Horizontal</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { cone: true });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 116, 4);
+						$$renderer.push(`Cone</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { y: [-0.5, 0.5], x: [-0.5, 0.5] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 122, 4);
+						$$renderer.push(`All around</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { y: [-1, 1], x: [-1, 1], noGravity: true, duration: 750 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 128, 4);
+						$$renderer.push(`Explosion</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, {
+						y: [-0.5, 0.5],
+						x: [-0.5, 0.5],
+						colorRange: [30, 50],
+						amount: 20,
+						fallDistance: '0px',
+						duration: 3000,
+						size: 4
+					});
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 134, 4);
+						$$renderer.push(`Sparkles</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { delay: [0, 750] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 140, 4);
+						$$renderer.push(`Spray</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { cone: true, x: [-0.5, 0.5] });
+					$$renderer.push(`<!----> `);
+					Confetti($$renderer, { cone: true, amount: 10, x: [-1, -0.4], y: [0.25, 0.75] });
+					$$renderer.push(`<!----> `);
+					Confetti($$renderer, { cone: true, amount: 10, x: [0.4, 1], y: [0.25, 0.75] });
+					$$renderer.push(`<!---->`);
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 146, 4);
+						$$renderer.push(`Feathered</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				toggleOnce: true,
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { infinite: true, amount: 20, delay: [0, 500] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 154, 4);
+						$$renderer.push(`Constant</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			ToggleConfetti($$renderer, {
+				toggleOnce: true,
+				relative: false,
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<div style="position: fixed; top: -50px; left: 0; height: 100vh; width: 100vw; display: flex; justify-content: center; overflow: hidden; pointer-events: none;">`);
+					$.push_element($$renderer, 'div', 162, 4);
+
+					Confetti($$renderer, {
+						x: [-5, 5],
+						y: [0, 0.1],
+						delay: [500, 2000],
+						infinite: true,
+						duration: 5000,
+						amount: 200,
+						fallDistance: '100vh'
+					});
+
+					$$renderer.push(`<!----></div>`);
+					$.pop_element();
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 160, 4);
+						$$renderer.push(`Fullscreen</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` <br/>`);
+			$.push_element($$renderer, 'br', 168, 2);
+			$.pop_element();
+			$$renderer.push(` `);
+			ConfettiOnClick($$renderer, {});
+			$$renderer.push(`<!----> <h2 class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'h2', 172, 2);
+			$$renderer.push(`Installation</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'p', 174, 2);
+			$$renderer.push(`Install using Yarn or NPM.</p>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			{
+				$.prevent_snippet_stringification(svelte4);
+
+				function svelte4($$renderer) {
+					$.validate_snippet_args($$renderer);
+					$$renderer.push(`<!---->yarn add <mark class="svelte-1uha8ag">`);
+					$.push_element($$renderer, 'mark', 178, 13);
+					$$renderer.push(`svelte-confetti@^1.0.0</mark>`);
+					$.pop_element();
+					$$renderer.push(` --dev`);
+				}
+
+				$.prevent_snippet_stringification(svelte5);
+
+				function svelte5($$renderer) {
+					$.validate_snippet_args($$renderer);
+					$$renderer.push(`<!---->yarn add <mark class="svelte-1uha8ag">`);
+					$.push_element($$renderer, 'mark', 182, 13);
+					$$renderer.push(`svelte-confetti@^2.0.0</mark>`);
+					$.pop_element();
+					$$renderer.push(` --dev`);
+				}
+
+				CodeBlock($$renderer, { svelte4, svelte5, $$slots: { svelte4: true, svelte5: true } });
+			}
+
+			$$renderer.push(`<!----> `);
+
+			{
+				$.prevent_snippet_stringification(svelte4);
+
+				function svelte4($$renderer) {
+					$.validate_snippet_args($$renderer);
+					$$renderer.push(`<!---->npm install <mark class="svelte-1uha8ag">`);
+					$.push_element($$renderer, 'mark', 188, 16);
+					$$renderer.push(`svelte-confetti@^1.0.0</mark>`);
+					$.pop_element();
+					$$renderer.push(` --save-dev`);
+				}
+
+				$.prevent_snippet_stringification(svelte5);
+
+				function svelte5($$renderer) {
+					$.validate_snippet_args($$renderer);
+					$$renderer.push(`<!---->npm install <mark class="svelte-1uha8ag">`);
+					$.push_element($$renderer, 'mark', 192, 16);
+					$$renderer.push(`svelte-confetti@^2.0.0</mark>`);
+					$.pop_element();
+					$$renderer.push(` --save-dev`);
+				}
+
+				CodeBlock($$renderer, { svelte4, svelte5, $$slots: { svelte4: true, svelte5: true } });
+			}
+
+			$$renderer.push(`<!----> <p class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'p', 196, 2);
+			$$renderer.push(`Include the component in your app.</p>`);
+			$.pop_element();
+			$$renderer.push(` <code class="well svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 198, 2);
+			$$renderer.push(`import { <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 199, 17);
+			$$renderer.push(`Confetti</mark>`);
+			$.pop_element();
+			$$renderer.push(` } from "<mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 199, 52);
+			$$renderer.push(`svelte-confetti</mark>`);
+			$.pop_element();
+			$$renderer.push(`"</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="well svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 202, 2);
+			$$renderer.push(`&lt;<mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 203, 7);
+			$$renderer.push(`Confetti</mark>`);
+			$.pop_element();
+			$$renderer.push(` /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <h2 class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'h2', 207, 1);
+			$$renderer.push(`Usage</h2>`);
+			$.pop_element();
+			$$renderer.push(` <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 209, 1);
+			$$renderer.push(`The Confetti comes without the buttons you will see in these examples. The buttons are simply used to demonstrate the effect in these docs.</mark>`);
+			$.pop_element();
+			$$renderer.push(` <div class="block svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 211, 1);
+			$$renderer.push(`<div class="description svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 212, 2);
+			$$renderer.push(`The component in it's most basic form. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 215, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, {});
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 217, 5);
+						$$renderer.push(`Default</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 222, 4);
+			$$renderer.push(`&lt;Confetti /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="block svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 229, 1);
+			$$renderer.push(`<h3 class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'h3', 230, 2);
+			$$renderer.push(`Spread</h3>`);
+			$.pop_element();
+			$$renderer.push(` <div class="description svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 232, 2);
+			$$renderer.push(`The spread of confetti can be adjusted. The props <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 233, 53);
+			$$renderer.push(`x</mark>`);
+			$.pop_element();
+			$$renderer.push(` and <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 233, 72);
+			$$renderer.push(`y</mark>`);
+			$.pop_element();
+			$$renderer.push(` are used to determine how far the confetti spreads. For both values multipliers are used and these are to be supplied in an array of two with the lowest number first. For each confetti piece a random number between these two is picked. The higher the number the futher the spread. Negative numbers affect the direction. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 235, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { x: [-0.5, 0.5], y: [0.25, 1] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 237, 5);
+						$$renderer.push(`Default</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 242, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 243, 18);
+			$$renderer.push(`x</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[-0.5, 0.5]} <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 243, 57);
+			$$renderer.push(`y</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[0.25, 1]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 247, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { x: [-1, -0.25], y: [0, 0.5] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 249, 5);
+						$$renderer.push(`Left</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 254, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 255, 18);
+			$$renderer.push(`x</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[-1, -0.25]} <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 255, 57);
+			$$renderer.push(`y</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[0, 0.5]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 259, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { x: [0.25, 1], y: [0, 0.5] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 261, 5);
+						$$renderer.push(`Right</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 266, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 267, 18);
+			$$renderer.push(`x</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[0.25, 1]} <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 267, 55);
+			$$renderer.push(`y</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[0, 0.5]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 271, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { x: [-0.25, 0.25], y: [0.75, 1.5] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 273, 5);
+						$$renderer.push(`Up</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 278, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 279, 18);
+			$$renderer.push(`x</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[-0.25, 0.25]} <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 279, 59);
+			$$renderer.push(`y</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[0.75, 1.5]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 283, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { x: [-0.25, 0.25], y: [-0.75, -0.25] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 285, 5);
+						$$renderer.push(`Down</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 290, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 291, 18);
+			$$renderer.push(`x</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[-0.25, 0.25]} <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 291, 59);
+			$$renderer.push(`y</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[-0.75, -0.25]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 295, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { x: [-0.5, 0.5], y: [-0.5, 0.5] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 297, 5);
+						$$renderer.push(`Everywhere</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 302, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 303, 18);
+			$$renderer.push(`x</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[-0.5, 0.5]} <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 303, 57);
+			$$renderer.push(`y</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[-0.5, 0.5]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="block svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 309, 1);
+			$$renderer.push(`<h3 class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'h3', 310, 2);
+			$$renderer.push(`Amount</h3>`);
+			$.pop_element();
+			$$renderer.push(` <div class="description svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 312, 2);
+			$$renderer.push(`The amount of particles that are launched can be adjusted with the <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 313, 70);
+			$$renderer.push(`amount</mark>`);
+			$.pop_element();
+			$$renderer.push(` property. This should always be a whole number. Be careful with going too high as it may impact performance. It will depends on the device and other performance heavy elements on the page, but try and keep it below 500. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 315, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { amount: 10 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 317, 5);
+						$$renderer.push(`Few</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 322, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 323, 18);
+			$$renderer.push(`amount</mark>`);
+			$.pop_element();
+			$$renderer.push(`=10 /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 327, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { amount: 50 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 329, 5);
+						$$renderer.push(`Default</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 334, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 335, 18);
+			$$renderer.push(`amount</mark>`);
+			$.pop_element();
+			$$renderer.push(`=50 /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 339, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { amount: 200 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 341, 5);
+						$$renderer.push(`Lots</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 346, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 347, 18);
+			$$renderer.push(`amount</mark>`);
+			$.pop_element();
+			$$renderer.push(`=200 /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 351, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { amount: 500 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 353, 5);
+						$$renderer.push(`Too many</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 358, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 359, 18);
+			$$renderer.push(`amount</mark>`);
+			$.pop_element();
+			$$renderer.push(`=500 /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="block svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 365, 1);
+			$$renderer.push(`<h3 class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'h3', 366, 2);
+			$$renderer.push(`Shape</h3>`);
+			$.pop_element();
+			$$renderer.push(` <div class="description svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 368, 2);
+			$$renderer.push(`As you may have noticed from the previous buttons, the confetti tends to take on a fairly square shape. This can be mitigated a little bit by using the propery <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 369, 163);
+			$$renderer.push(`cone</mark>`);
+			$.pop_element();
+			$$renderer.push(`. This will cause the confetti to launch in a more cone like shape which is especially nice when using lots of particles. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 371, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { amount: 200 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 373, 5);
+						$$renderer.push(`Default</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 378, 4);
+			$$renderer.push(`&lt;Confetti amount=200 /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 383, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { cone: true, amount: 200 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 385, 5);
+						$$renderer.push(`Cone</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 390, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 391, 18);
+			$$renderer.push(`cone</mark>`);
+			$.pop_element();
+			$$renderer.push(` amount=200 /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` This is especially effective when firing to the side, but we need to compensate with a larger x multiplier. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 397, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { x: [0.25, 1], y: [0, 0.5] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 399, 5);
+						$$renderer.push(`Right</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 404, 4);
+			$$renderer.push(`&lt;Confetti x={[0.25, 1]} y={[0, 0.5]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 409, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { cone: true, x: [1, 2.5], y: [0.25, 0.75] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 411, 5);
+						$$renderer.push(`Right Cone</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 416, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 417, 18);
+			$$renderer.push(`cone</mark>`);
+			$.pop_element();
+			$$renderer.push(` x={[1, 2.5]} y={[0.25, 0.75]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` The cones still have a fairly distinct cone shape to them, later on in these docs we will go over how to mitigate this.</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="block svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 425, 1);
+			$$renderer.push(`<h3 class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'h3', 426, 2);
+			$$renderer.push(`Size</h3>`);
+			$.pop_element();
+			$$renderer.push(` <div class="description svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 428, 2);
+			$$renderer.push(`The size of the confetti pieces can be adjusted using the <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 429, 61);
+			$$renderer.push(`size</mark>`);
+			$.pop_element();
+			$$renderer.push(` property. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 431, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { size: 2 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 433, 5);
+						$$renderer.push(`Tiny</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 438, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 439, 18);
+			$$renderer.push(`size</mark>`);
+			$.pop_element();
+			$$renderer.push(`=2 /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 443, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { size: 30 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 445, 5);
+						$$renderer.push(`Huge</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 450, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 451, 18);
+			$$renderer.push(`size</mark>`);
+			$.pop_element();
+			$$renderer.push(`=30 /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` We can also adjust the shape of the confetti pieces using the <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 455, 65);
+			$$renderer.push(`rounded</mark>`);
+			$.pop_element();
+			$$renderer.push(` property <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 457, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { rounded: true, size: 30 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 459, 5);
+						$$renderer.push(`Round</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 464, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 465, 18);
+			$$renderer.push(`rounded</mark>`);
+			$.pop_element();
+			$$renderer.push(` size=30 /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="block svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 471, 1);
+			$$renderer.push(`<h3 class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'h3', 472, 2);
+			$$renderer.push(`Timing</h3>`);
+			$.pop_element();
+			$$renderer.push(` <div class="description svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 474, 2);
+			$$renderer.push(`By default all confetti comes out at just about the same time. There is a little bit of variance but it appears instant. That's what a confetti cannon does. We can change when each piece is fired by adjusted the range of the <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 475, 228);
+			$$renderer.push(`delay</mark>`);
+			$.pop_element();
+			$$renderer.push(` property. The delay is given in milliseconds. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 477, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { delay: [0, 250] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 479, 5);
+						$$renderer.push(`Short delay</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 484, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 485, 18);
+			$$renderer.push(`delay</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[0, 250]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 489, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { delay: [0, 1500] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 491, 5);
+						$$renderer.push(`Long delay</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 496, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 497, 18);
+			$$renderer.push(`delay</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[0, 1500]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` We can also opt to have the animation play infinitely by setting the <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 501, 72);
+			$$renderer.push(`infinite</mark>`);
+			$.pop_element();
+			$$renderer.push(` property, at this point the delay mostly has a effect only when spawning in for the first time. (Click the button again to toggle it off) <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 503, 3);
+
+			ToggleConfetti($$renderer, {
+				toggleOnce: true,
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { infinite: true });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 505, 5);
+						$$renderer.push(`Default</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 510, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 511, 18);
+			$$renderer.push(`infinite</mark>`);
+			$.pop_element();
+			$$renderer.push(` /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 515, 3);
+
+			ToggleConfetti($$renderer, {
+				toggleOnce: true,
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { infinite: true, delay: [0, 1500] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 517, 5);
+						$$renderer.push(`Long delay</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 522, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 523, 18);
+			$$renderer.push(`infinite</mark>`);
+			$.pop_element();
+			$$renderer.push(` <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 523, 40);
+			$$renderer.push(`delay</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[0, 1500]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` Alternatively we can let the animation play out fully before repeating. For this we can use the <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 527, 99);
+			$$renderer.push(`iterationCount</mark>`);
+			$.pop_element();
+			$$renderer.push(` property. This is especially useful during development to tweak the confetti without having to reload the page or set up a button. This can be set to a number or to "infinite", basically anything that would be accepted by the animation-iteration-count property in CSS. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 529, 3);
+
+			ToggleConfetti($$renderer, {
+				toggleOnce: true,
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { iterationCount: 'infinite' });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 531, 5);
+						$$renderer.push(`Infinite</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 536, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 537, 18);
+			$$renderer.push(`iterationCount</mark>`);
+			$.pop_element();
+			$$renderer.push(`=infinite /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="block svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 543, 1);
+			$$renderer.push(`<h3 class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'h3', 544, 2);
+			$$renderer.push(`Color</h3>`);
+			$.pop_element();
+			$$renderer.push(` <div class="description svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 546, 2);
+			$$renderer.push(`You can adjust the colors of the confetti pieces in different ways. You can specify a hue using the <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 547, 103);
+			$$renderer.push(`colorRange</mark>`);
+			$.pop_element();
+			$$renderer.push(` property, which will use HSL colors with 75% saturation and 50% lightness. 0-360 is all colors, 75-175 would be only greens. Alternatively you can specifiy colors in an array using <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 547, 308);
+			$$renderer.push(`colorArray</mark>`);
+			$.pop_element();
+			$$renderer.push(`. This can take any CSS value that would be accepted as the background property. RGB, HEX, HSL, but even gradients and images. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 549, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { colorRange: [75, 175] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 551, 5);
+						$$renderer.push(`Green range</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 556, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 557, 18);
+			$$renderer.push(`colorRange</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[75, 175]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 561, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, {
+						colorArray: ["#ffbe0b", "#fb5607", "#ff006e", "#8338ec", "#3a86ff"]
+					});
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 563, 5);
+						$$renderer.push(`Array</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 568, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 569, 18);
+			$$renderer.push(`colorArray</mark>`);
+			$.pop_element();
+			$$renderer.push(`={["#ffbe0b", "#fb5607", "#ff006e", "#8338ec", "#3a86ff"]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 573, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, {
+						colorArray: ["var(--primary)", "rgba(0, 255, 0, 0.5)", "white"]
+					});
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 575, 5);
+						$$renderer.push(`Different values</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 580, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 581, 18);
+			$$renderer.push(`colorArray</mark>`);
+			$.pop_element();
+			$$renderer.push(`={["var(--primary)", "rgba(0, 255, 0, 0.5)", "white"]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` It's not just colors though, we can input any value valid to the background css property. This includes gradients and images. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 587, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, {
+						size: 20,
+						colorArray: ["linear-gradient(var(--primary), blue)"]
+					});
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 589, 5);
+						$$renderer.push(`Gradient</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 594, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 595, 18);
+			$$renderer.push(`colorArray</mark>`);
+			$.pop_element();
+			$$renderer.push(`={["linear-gradient(var(--primary), blue)"]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 599, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, {
+						size: 20,
+						colorArray: [
+							"url(https://svelte.dev/favicon.png)",
+							"url(https://github.githubassets.com/favicons/favicon-dark.png)"
+						]
+					});
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 601, 5);
+						$$renderer.push(`Images</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 606, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 607, 18);
+			$$renderer.push(`colorArray</mark>`);
+			$.pop_element();
+			$$renderer.push(`={["url(https://svelte.dev/favicon.png)", "url(https://github.githubassets.com/favicons/favicon-dark.png)"]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` Or we could set up a random color each time the component is mounted. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 613, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, {
+						colorArray: [`hsl(${Math.floor(Math.random() * 360)}, 75%, 50%)`]
+					});
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 615, 5);
+						$$renderer.push(`Random</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 620, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 621, 18);
+			$$renderer.push(`colorArray</mark>`);
+			$.pop_element();
+			$$renderer.push(`={[\`hsl(\${Math.floor(Math.random() * 360)}, 75%, 50%)\`]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="block svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 627, 1);
+			$$renderer.push(`<h3 class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'h3', 628, 2);
+			$$renderer.push(`Gravity</h3>`);
+			$.pop_element();
+			$$renderer.push(` <div class="description svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 630, 2);
+			$$renderer.push(`We can change how the confetti falls using the <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 631, 50);
+			$$renderer.push(`fallDistance</mark>`);
+			$.pop_element();
+			$$renderer.push(` property. We can make it fall faster, slow, or stop it from falling altogether. This property will accept any valid css property, except for 0. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 633, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { fallDistance: '50px' });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 635, 5);
+						$$renderer.push(`Slow fall</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 640, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 641, 18);
+			$$renderer.push(`fallDistance</mark>`);
+			$.pop_element();
+			$$renderer.push(`=50px /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 645, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { fallDistance: '200px' });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 647, 5);
+						$$renderer.push(`Fast fall</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 652, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 653, 18);
+			$$renderer.push(`fallDistance</mark>`);
+			$.pop_element();
+			$$renderer.push(`=200px /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 657, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { fallDistance: '0px' });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<div slot="label">`);
+						$.push_element($$renderer, 'div', 659, 5);
+						$$renderer.push(`<button class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 660, 6);
+						$$renderer.push(`No fall</button>`);
+						$.pop_element();
+						$$renderer.push(` <small>`);
+						$.push_element($$renderer, 'small', 664, 6);
+						$$renderer.push(`Notice how it's set to <code class="inline svelte-1uha8ag">`);
+						$.push_element($$renderer, 'code', 664, 36);
+						$$renderer.push(`0px</code>`);
+						$.pop_element();
+						$$renderer.push(` and not just <code class="inline svelte-1uha8ag">`);
+						$.push_element($$renderer, 'code', 664, 81);
+						$$renderer.push(`0</code>`);
+						$.pop_element();
+						$$renderer.push(`</small>`);
+						$.pop_element();
+						$$renderer.push(`</div>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 670, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 671, 18);
+			$$renderer.push(`fallDistance</mark>`);
+			$.pop_element();
+			$$renderer.push(`=0px /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` We can also disable gravity and air resistance altogether and make it travel at a constant speed by setting the <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 675, 115);
+			$$renderer.push(`noGravity</mark>`);
+			$.pop_element();
+			$$renderer.push(` property. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 677, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { noGravity: true, duration: 500 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 679, 5);
+						$$renderer.push(`No gravity</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 684, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 685, 18);
+			$$renderer.push(`noGravity</mark>`);
+			$.pop_element();
+			$$renderer.push(` duration=500 /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 689, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, {
+						noGravity: true,
+						duration: 500,
+						x: [-0.5, 0.5],
+						y: [-0.5, 0.5]
+					});
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 691, 5);
+						$$renderer.push(`No gravity explosion</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 696, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 697, 18);
+			$$renderer.push(`noGravity</mark>`);
+			$.pop_element();
+			$$renderer.push(` duration=500 x={[-0.5, 0.5]} y={[-0.5, 0.5]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` We can set how far the particles spread horizontally before and after the peak using the <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 701, 92);
+			$$renderer.push(`xSpread</mark>`);
+			$.pop_element();
+			$$renderer.push(` property. This expects a number between 0 and 1 but you can set it higher or lower for some odd results. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 703, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { xSpread: 0.1 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 705, 5);
+						$$renderer.push(`Small spread</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 710, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 711, 18);
+			$$renderer.push(`xSpread</mark>`);
+			$.pop_element();
+			$$renderer.push(`=0.1 /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 715, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { xSpread: 0.4 });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 717, 5);
+						$$renderer.push(`Large spread</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 722, 4);
+			$$renderer.push(`&lt;Confetti <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 723, 18);
+			$$renderer.push(`xSpread</mark>`);
+			$.pop_element();
+			$$renderer.push(`=0.4 /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="block svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 729, 1);
+			$$renderer.push(`<h3 class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'h3', 730, 2);
+			$$renderer.push(`Multiple components</h3>`);
+			$.pop_element();
+			$$renderer.push(` <div class="description svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 732, 2);
+			$$renderer.push(`We can combine multiple Confetti components to create neat effects.<br/>`);
+			$.push_element($$renderer, 'br', 733, 70);
+			$.pop_element();
+			$$renderer.push(` For example we could combine multiple components each with different colors and different areas to create flags! <small>`);
+			$.push_element($$renderer, 'small', 734, 116);
+			$$renderer.push(`(Blues aren't the actual flag colors to make it a little easier to see on dark backgrounds)</small>`);
+			$.pop_element();
+			$$renderer.push(` <br/>`);
+			$.push_element($$renderer, 'br', 736, 3);
+			$.pop_element();
+			$$renderer.push(`<br/>`);
+			$.push_element($$renderer, 'br', 736, 7);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 738, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { y: [1.25, 1.5], x: [-1, 1], colorArray: ["#c8102e"] });
+					$$renderer.push(`<!----> `);
+					Confetti($$renderer, { y: [1, 1.25], x: [-1, 1], colorArray: ["white"] });
+					$$renderer.push(`<!----> `);
+					Confetti($$renderer, { y: [0.75, 1], x: [-1, 1], colorArray: ["#3350ec"] });
+					$$renderer.push(`<!---->`);
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 740, 5);
+						$$renderer.push(`Dutch</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="well svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 747, 4);
+			$$renderer.push(`&lt;Confetti y={[1.25, 1.5]} x={[-1, 1]} colorArray={["#c8102e"]} /> <br/>`);
+			$.push_element($$renderer, 'br', 748, 107);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti  y={[1, 1.25]} x={[-1, 1]} colorArray={["white"]} /> <br/>`);
+			$.push_element($$renderer, 'br', 749, 104);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti  y={[0.75, 1]} x={[-1, 1]} colorArray={["#3350ec"]} /> <br/>`);
+			$.push_element($$renderer, 'br', 750, 106);
+			$.pop_element();
+			$$renderer.push(`</code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <br/>`);
+			$.push_element($$renderer, 'br', 754, 3);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 756, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, {
+						y: [0.75, 1.5],
+						x: [-1, 1],
+						colorArray: ["#3350ec"],
+						amount: 100
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [1.05, 1.20],
+						x: [-1, 1],
+						colorArray: ["#ffcd00"],
+						amount: 50
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [0.75, 1.5],
+						x: [-0.5, -0.25],
+						colorArray: ["#ffcd00"],
+						amount: 20
+					});
+
+					$$renderer.push(`<!---->`);
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 758, 5);
+						$$renderer.push(`Swedish</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="well svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 765, 4);
+			$$renderer.push(`&lt;Confetti y={[0.75, 1.5]} x={[-1, 1]} colorArray={["#004b87"]} amount=100 /> <br/>`);
+			$.push_element($$renderer, 'br', 766, 120);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[1.05, 1.20]} x={[-1, 1]} colorArray={["#ffcd00"]} amount=50 /> <br/>`);
+			$.push_element($$renderer, 'br', 767, 120);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[0.75, 1.5]} x={[-0.5, -0.25]} colorArray={["#ffcd00"]} amount=20 /> <br/>`);
+			$.push_element($$renderer, 'br', 768, 125);
+			$.pop_element();
+			$$renderer.push(`</code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <br/>`);
+			$.push_element($$renderer, 'br', 772, 3);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 774, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, {
+						y: [1.15, 1.5],
+						x: [-1, -0.25],
+						colorArray: ["#3350ec"],
+						amount: 100
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [1.20, 1.45],
+						x: [-0.95, -0.3],
+						colorArray: ["white"],
+						size: 5
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [1.45, 1.5],
+						x: [-0.25, 1],
+						colorArray: ["#bf0d3e"],
+						amount: 70
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [1.4, 1.45],
+						x: [-0.25, 1],
+						colorArray: ["white"],
+						amount: 70
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [1.35, 1.4],
+						x: [-0.25, 1],
+						colorArray: ["#bf0d3e"],
+						amount: 70
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [1.3, 1.35],
+						x: [-0.25, 1],
+						colorArray: ["white"],
+						amount: 70
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [1.25, 1.3],
+						x: [-0.25, 1],
+						colorArray: ["#bf0d3e"],
+						amount: 70
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [1.2, 1.25],
+						x: [-0.25, 1],
+						colorArray: ["white"],
+						amount: 70
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [1.15, 1.2],
+						x: [-0.25, 1],
+						colorArray: ["#bf0d3e"],
+						amount: 70
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [1.1, 1.15],
+						x: [-1, 1],
+						colorArray: ["white"],
+						amount: 70
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [1.05, 1.1],
+						x: [-1, 1],
+						colorArray: ["#bf0d3e"],
+						amount: 70
+					});
+
+					$$renderer.push(`<!----> `);
+					Confetti($$renderer, { y: [1, 1.05], x: [-1, 1], colorArray: ["white"], amount: 70 });
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [0.95, 1],
+						x: [-1, 1],
+						colorArray: ["#bf0d3e"],
+						amount: 70
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [0.9, 0.95],
+						x: [-1, 1],
+						colorArray: ["white"],
+						amount: 70
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						y: [0.85, 0.9],
+						x: [-1, 1],
+						colorArray: ["#bf0d3e"],
+						amount: 70
+					});
+
+					$$renderer.push(`<!---->`);
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<div slot="label">`);
+						$.push_element($$renderer, 'div', 776, 5);
+						$$renderer.push(`<button class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 777, 6);
+						$$renderer.push(`USA</button>`);
+						$.pop_element();
+						$$renderer.push(`</div>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <small>`);
+			$.push_element($$renderer, 'small', 800, 4);
+			$$renderer.push(`This one is heavy! This uses 1015 effects, more than recommended, but it looks neat!</small>`);
+			$.pop_element();
+			$$renderer.push(` <code class="well svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 802, 4);
+			$$renderer.push(`&lt;Confetti y={[1.20, 1.45]} x={[-0.95, -0.3]} colorArray={["white"]} size=5 /> <br/>`);
+			$.push_element($$renderer, 'br', 803, 121);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[1.45, 1.5]} x={[-0.25, 1]} colorArray={["#bf0d3e"]} amount=70 /> <br/>`);
+			$.push_element($$renderer, 'br', 804, 122);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[1.4, 1.45]} x={[-0.25, 1]} colorArray={["white"]} amount=70 /> <br/>`);
+			$.push_element($$renderer, 'br', 805, 120);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[1.35, 1.4]} x={[-0.25, 1]} colorArray={["#bf0d3e"]} amount=70 /> <br/>`);
+			$.push_element($$renderer, 'br', 806, 122);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[1.3, 1.35]} x={[-0.25, 1]} colorArray={["white"]} amount=70 /> <br/>`);
+			$.push_element($$renderer, 'br', 807, 120);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[1.25, 1.3]} x={[-0.25, 1]} colorArray={["#bf0d3e"]} amount=70 /> <br/>`);
+			$.push_element($$renderer, 'br', 808, 122);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[1.2, 1.25]} x={[-0.25, 1]} colorArray={["white"]} amount=70 /> <br/>`);
+			$.push_element($$renderer, 'br', 809, 120);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[1.15, 1.2]} x={[-0.25, 1]} colorArray={["#bf0d3e"]} amount=70 /> <br/>`);
+			$.push_element($$renderer, 'br', 810, 122);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[1.1, 1.15]} x={[-1, 1]} colorArray={["white"]} amount=70 /> <br/>`);
+			$.push_element($$renderer, 'br', 811, 117);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[1.05, 1.1]} x={[-1, 1]} colorArray={["#bf0d3e"]} amount=70 /> <br/>`);
+			$.push_element($$renderer, 'br', 812, 119);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[1, 1.05]} x={[-1, 1]} colorArray={["white"]} amount=70 /> <br/>`);
+			$.push_element($$renderer, 'br', 813, 115);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[0.95, 1]} x={[-1, 1]} colorArray={["#bf0d3e"]} amount=70 /> <br/>`);
+			$.push_element($$renderer, 'br', 814, 117);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[0.9, 0.95]} x={[-1, 1]} colorArray={["white"]} amount=70 /> <br/>`);
+			$.push_element($$renderer, 'br', 815, 117);
+			$.pop_element();
+			$$renderer.push(` &lt;Confetti y={[0.85, 0.9]} x={[-1, 1]} colorArray={["#bf0d3e"]} amount=70 /> <br/>`);
+			$.push_element($$renderer, 'br', 816, 119);
+			$.pop_element();
+			$$renderer.push(`</code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <br/>`);
+			$.push_element($$renderer, 'br', 820, 3);
+			$.pop_element();
+			$$renderer.push(` Flags are cool, but we can do plenty of other things. In this example we will "feather" the initial effect to give it a less defined shape. By default the effects have a fairly distinct shape to them which ruins the effect a little bit, especially when using lots of particles. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 824, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { amount: 70, x: [-0.5, 0.5] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 826, 5);
+						$$renderer.push(`Not feathered</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <div>`);
+			$.push_element($$renderer, 'div', 831, 4);
+			$$renderer.push(`<code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 832, 5);
+			$$renderer.push(`&lt;Confetti y={[1.25, 1.5]} x={[-1, 1]} colorArray={["#c8102e"]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 838, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { x: [-0.5, 0.5] });
+					$$renderer.push(`<!----> `);
+					Confetti($$renderer, { amount: 10, x: [-0.75, -0.3], y: [0.15, 0.75] });
+					$$renderer.push(`<!----> `);
+					Confetti($$renderer, { amount: 10, x: [0.3, 0.75], y: [0.15, 0.75] });
+					$$renderer.push(`<!---->`);
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 840, 5);
+						$$renderer.push(`Feathered</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <div>`);
+			$.push_element($$renderer, 'div', 847, 4);
+			$$renderer.push(`<code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 848, 5);
+			$$renderer.push(`&lt;Confetti x={[-0.5, 0.5]} /></code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 851, 5);
+			$$renderer.push(`&lt;Confetti amount=10 x={[-0.75, -0.3]} y={[0.15, 0.75]} /></code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 854, 5);
+			$$renderer.push(`&lt;Confetti amount=10 x={[0.3, 0.75]} y={[0.15, 0.75]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` And with the cone property <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 862, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { cone: true, amount: 70, x: [-0.5, 0.5] });
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 864, 5);
+						$$renderer.push(`Cone</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <div>`);
+			$.push_element($$renderer, 'div', 869, 4);
+			$$renderer.push(`<code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 870, 5);
+			$$renderer.push(`&lt;Confetti cone amount=70 x={[-0.5, 0.5]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 876, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { cone: true, x: [-0.5, 0.5] });
+					$$renderer.push(`<!----> `);
+					Confetti($$renderer, { cone: true, amount: 10, x: [-0.75, -0.4], y: [0.15, 0.75] });
+					$$renderer.push(`<!----> `);
+					Confetti($$renderer, { cone: true, amount: 10, x: [0.4, 0.75], y: [0.15, 0.75] });
+					$$renderer.push(`<!---->`);
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 878, 5);
+						$$renderer.push(`Feathered cone</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <div>`);
+			$.push_element($$renderer, 'div', 885, 4);
+			$$renderer.push(`<code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 886, 5);
+			$$renderer.push(`&lt;Confetti cone x={[-0.5, 0.5]} /></code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 889, 5);
+			$$renderer.push(`&lt;Confetti cone amount=10 x={[-0.75, -0.4]} y={[0.15, 0.75]} /></code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 892, 5);
+			$$renderer.push(`&lt;Confetti cone amount=10 x={[0.4, 0.75]} y={[0.15, 0.75]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` We can also combine this with a large delay to mitigate the effect further, but it makes it less cannon-y. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 900, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { x: [-0.5, 0.5], delay: [0, 250] });
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						amount: 10,
+						x: [-0.75, -0.3],
+						y: [0.15, 0.75],
+						delay: [0, 1000]
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						amount: 10,
+						x: [0.3, 0.75],
+						y: [0.15, 0.75],
+						delay: [0, 1000]
+					});
+
+					$$renderer.push(`<!---->`);
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 902, 5);
+						$$renderer.push(`Feathered and delayed</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <div>`);
+			$.push_element($$renderer, 'div', 909, 4);
+			$$renderer.push(`<code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 910, 5);
+			$$renderer.push(`&lt;Confetti x={[-0.5, 0.5]} delay={[0, 250]} /></code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 913, 5);
+			$$renderer.push(`&lt;Confetti amount=10 x={[-0.75, -0.3]} y={[0.15, 0.75]} delay={[0, 1000]} /></code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 916, 5);
+			$$renderer.push(`&lt;Confetti amount=10 x={[0.3, 0.75]} y={[0.15, 0.75]} delay={[0, 1000]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` We could also combine multiple components to create animations. <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 924, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, { cone: true, x: [-1, -0.25], colorRange: [100, 200] });
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						cone: true,
+						x: [-0.35, 0.35],
+						delay: [500, 550],
+						colorRange: [200, 300]
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						cone: true,
+						x: [0.25, 1],
+						delay: [250, 300],
+						colorRange: [100, 200]
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						cone: true,
+						amount: 20,
+						x: [-1, 1],
+						y: [0, 1],
+						delay: [0, 550],
+						colorRange: [200, 300]
+					});
+
+					$$renderer.push(`<!---->`);
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 926, 5);
+						$$renderer.push(`Animate</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <div>`);
+			$.push_element($$renderer, 'div', 934, 4);
+			$$renderer.push(`<code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 935, 5);
+			$$renderer.push(`&lt;Confetti cone x={[-1, -0.25]} colorRange={[100, 200]} /></code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 938, 5);
+			$$renderer.push(`&lt;Confetti cone x={[-0.35, 0.35]} delay={[500, 550]} colorRange={[200, 300]} /></code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 941, 5);
+			$$renderer.push(`&lt;Confetti cone x={[0.25, 1]} delay={[250, 300]} colorRange={[100, 200]} /></code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 944, 5);
+			$$renderer.push(`&lt;Confetti cone amount=20 x={[-1, 1]} y={[0, 1]} delay={[0, 550]} colorRange={[200, 300]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="button-code-group svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 950, 3);
+
+			ToggleConfetti($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Confetti($$renderer, {
+						noGravity: true,
+						x: [-1, 1],
+						y: [-1, 1],
+						delay: [0, 50],
+						duration: 1000,
+						colorRange: [0, 120]
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						noGravity: true,
+						x: [-1, 1],
+						y: [-1, 1],
+						delay: [550, 550],
+						duration: 1000,
+						colorRange: [120, 240]
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Confetti($$renderer, {
+						noGravity: true,
+						x: [-1, 1],
+						y: [-1, 1],
+						delay: [1000, 1050],
+						duration: 1000,
+						colorRange: [240, 360]
+					});
+
+					$$renderer.push(`<!---->`);
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 952, 5);
+						$$renderer.push(`Animate explosion</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <div>`);
+			$.push_element($$renderer, 'div', 959, 4);
+			$$renderer.push(`<code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 960, 5);
+			$$renderer.push(`&lt;Confetti noGravity x={[-1, 1]} y={[-1, 1]} delay={[0, 50]} duration=1000 colorRange={[0, 120]} /></code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 963, 5);
+			$$renderer.push(`&lt;Confetti noGravity x={[-1, 1]} y={[-1, 1]} delay={[550, 550]} duration=1000 colorRange={[120, 240]} /></code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 966, 5);
+			$$renderer.push(`&lt;Confetti noGravity x={[-1, 1]} y={[-1, 1]} delay={[1000, 1050]} duration=1000 colorRange={[240, 360]} /></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="block svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 974, 1);
+			$$renderer.push(`<h3 class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'h3', 975, 2);
+			$$renderer.push(`Styling it further</h3>`);
+			$.pop_element();
+			$$renderer.push(` <div class="description svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 977, 2);
+			$$renderer.push(`We've now looked at all the different properties, but since this is just HTML and CSS you can style it further however you like. Let's look at some fullscreen examples. Having the effect fullscreen is not a simple toggle, but it is a simple bit of CSS. <br/>`);
+			$.push_element($$renderer, 'br', 980, 3);
+			$.pop_element();
+			$$renderer.push(`<br/>`);
+			$.push_element($$renderer, 'br', 980, 7);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 982, 3);
+
+			ToggleConfetti($$renderer, {
+				toggleOnce: true,
+				relative: false,
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<div style="position: fixed; top: -50px; left: 0; height: 100vh; width: 100vw; display: flex; justify-content: center; overflow: hidden; pointer-events: none;">`);
+					$.push_element($$renderer, 'div', 986, 5);
+
+					Confetti($$renderer, {
+						x: [-5, 5],
+						y: [0, 0.1],
+						delay: [500, 2000],
+						infinite: true,
+						duration: 5000,
+						amount: 200,
+						fallDistance: '100vh'
+					});
+
+					$$renderer.push(`<!----></div>`);
+					$.pop_element();
+				}),
+
+				$$slots: {
+					default: true,
+					label: ($$renderer) => {
+						$$renderer.push(`<button slot="label" class="svelte-1uha8ag">`);
+						$.push_element($$renderer, 'button', 984, 5);
+						$$renderer.push(`Fullscreen</button>`);
+						$.pop_element();
+					}
+				}
+			});
+
+			$$renderer.push(`<!----> <code class="well svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 991, 4);
+			$$renderer.push(`&lt;div style="<br/>`);
+			$.push_element($$renderer, 'br', 992, 20);
+			$.pop_element();
+			$$renderer.push(`  position: fixed;<br/>`);
+			$.push_element($$renderer, 'br', 993, 27);
+			$.pop_element();
+			$$renderer.push(`  top: -50px;<br/>`);
+			$.push_element($$renderer, 'br', 994, 22);
+			$.pop_element();
+			$$renderer.push(`  left: 0;<br/>`);
+			$.push_element($$renderer, 'br', 995, 19);
+			$.pop_element();
+			$$renderer.push(`  height: 100vh;<br/>`);
+			$.push_element($$renderer, 'br', 996, 25);
+			$.pop_element();
+			$$renderer.push(`  width: 100vw;<br/>`);
+			$.push_element($$renderer, 'br', 997, 24);
+			$.pop_element();
+			$$renderer.push(`  display: flex;<br/>`);
+			$.push_element($$renderer, 'br', 998, 25);
+			$.pop_element();
+			$$renderer.push(`  justify-content: center;<br/>`);
+			$.push_element($$renderer, 'br', 999, 35);
+			$.pop_element();
+			$$renderer.push(`  overflow: hidden;<br/>`);
+			$.push_element($$renderer, 'br', 1000, 28);
+			$.pop_element();
+			$$renderer.push(`  pointer-events: none;"><br/>`);
+			$.push_element($$renderer, 'br', 1001, 37);
+			$.pop_element();
+			$$renderer.push(`  &lt;Confetti x={[-5, 5]} y={[0, 0.1]} delay={[500, 2000]} infinite duration=5000 amount=200 fallDistance="100vh" /> <br/>`);
+			$.push_element($$renderer, 'br', 1003, 6);
+			$.pop_element();
+			$$renderer.push(` &lt;/div></code>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <br/>`);
+			$.push_element($$renderer, 'br', 1008, 3);
+			$.pop_element();
+			$$renderer.push(` The element is fixed and placed just off screen so we can't see the confetti spawn in. The <mark class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'mark', 1010, 94);
+			$$renderer.push(`fallDistance</mark>`);
+			$.pop_element();
+			$$renderer.push(` property is set to <code class="inline svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1010, 139);
+			$$renderer.push(`100vh</code>`);
+			$.pop_element();
+			$$renderer.push(` so they cover the entire screen. <br/>`);
+			$.push_element($$renderer, 'br', 1012, 3);
+			$.pop_element();
+			$$renderer.push(` <br/>`);
+			$.push_element($$renderer, 'br', 1013, 3);
+			$.pop_element();
+			$$renderer.push(` One thing you may have noticed is that if you click a button the previous confetti disappears immediately and new ones spawn in. We could change this by creating a new component for each click. Check out the code for this example in the <a target="_blank" href="https://svelte.dev/repl/21a63990161c481d97483c1f1d4de597" class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'a', 1015, 240);
+			$$renderer.push(`REPL</a>`);
+			$.pop_element();
+			$$renderer.push(`. <br/>`);
+			$.push_element($$renderer, 'br', 1017, 3);
+			$.pop_element();
+			$$renderer.push(` <br/>`);
+			$.push_element($$renderer, 'br', 1018, 3);
+			$.pop_element();
+			$$renderer.push(` `);
+			ConfettiOnClick($$renderer, {});
+			$$renderer.push(`<!----> <br/>`);
+			$.push_element($$renderer, 'br', 1022, 3);
+			$.pop_element();
+			$$renderer.push(` <br/>`);
+			$.push_element($$renderer, 'br', 1023, 3);
+			$.pop_element();
+			$$renderer.push(` <br/>`);
+			$.push_element($$renderer, 'br', 1024, 3);
+			$.pop_element();
+			$$renderer.push(` <br/>`);
+			$.push_element($$renderer, 'br', 1025, 3);
+			$.pop_element();
+			$$renderer.push(` You could also further style the confetti itself. Don't like the animation? Do it yourself! Target the confetti with <code class="inline svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1027, 120);
+			$$renderer.push(`:global(.confetti)</code>`);
+			$.pop_element();
+			$$renderer.push(` and change the animation using <code class="inline svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1027, 198);
+			$$renderer.push(`animation-name</code>`);
+			$.pop_element();
+			$$renderer.push(`, all values are set as css variables so you can easily use them yourself.</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <h2 class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'h2', 1031, 1);
+			$$renderer.push(`Properties</h2>`);
+			$.pop_element();
+			$$renderer.push(` <div class="block svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 1033, 1);
+			$$renderer.push(`<p class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'p', 1034, 2);
+			$$renderer.push(`This is a list of all configurable properties.</p>`);
+			$.pop_element();
+			$$renderer.push(` <div class="table svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 1036, 2);
+			$$renderer.push(`<strong class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'strong', 1037, 3);
+			$$renderer.push(`Property</strong>`);
+			$.pop_element();
+			$$renderer.push(` <strong class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'strong', 1037, 29);
+			$$renderer.push(`Default</strong>`);
+			$.pop_element();
+			$$renderer.push(` <strong class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'strong', 1037, 54);
+			$$renderer.push(`Description</strong>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1039, 3);
+			$$renderer.push(`size</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1039, 21);
+			$$renderer.push(`10</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1039, 37);
+			$$renderer.push(`The max size in pixels of the individual confetti pieces.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1040, 3);
+			$$renderer.push(`x</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1040, 18);
+			$$renderer.push(`[-0.5, 0.5]</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1040, 43);
+			$$renderer.push(`The max horizontal range of the confetti pieces. Negative is left, positive is right. [-1, 1] would mean maximum of 200px left and 200px right.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1041, 3);
+			$$renderer.push(`y</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1041, 18);
+			$$renderer.push(`[0.25, 1]</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1041, 41);
+			$$renderer.push(`The max vertical range of the confetti pieces. Negative is down, positive is up. [-1, 1] would mean maximum of 200px down and 200px up.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1042, 3);
+			$$renderer.push(`duration</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1042, 25);
+			$$renderer.push(`2000</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1042, 43);
+			$$renderer.push(`Duration of the animation for each individual piece.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1043, 3);
+			$$renderer.push(`infinite</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1043, 25);
+			$$renderer.push(`false</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1043, 44);
+			$$renderer.push(`If set to true the animation will play indefinitely.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1044, 3);
+			$$renderer.push(`delay</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1044, 22);
+			$$renderer.push(`[0, 50]</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1044, 43);
+			$$renderer.push(`Used to set a random delay for each piece. A large difference between each number will mean a longer spray time.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1045, 3);
+			$$renderer.push(`colorRange</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1045, 27);
+			$$renderer.push(`[0, 360]</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1045, 49);
+			$$renderer.push(`Color range on the HSL color wheel. 0 to 360 is full RGB. 75 To 150 would be only green colors.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1046, 3);
+			$$renderer.push(`colorArray</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1046, 27);
+			$$renderer.push(`[]</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1046, 43);
+			$$renderer.push(`Can be used to pick a random color from this array. Set just one array elements to have a single color. Accepts any viable css background property, including gradients and images.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1047, 3);
+			$$renderer.push(`amount</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1047, 23);
+			$$renderer.push(`50</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1047, 39);
+			$$renderer.push(`Amount of particles spawned. The larger your spray the more pieces you might want. Be careful with too many as it might impact performance.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1048, 3);
+			$$renderer.push(`iterationCount</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1048, 31);
+			$$renderer.push(`1</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1048, 46);
+			$$renderer.push(`How many times the animation will play before stopping. Is overwritten by the "infinite" property.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1049, 3);
+			$$renderer.push(`fallDistance</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1049, 29);
+			$$renderer.push(`"100px"</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1049, 50);
+			$$renderer.push(`How far each piece falls. Accepts any css property, px, rem, vh, etc, but not 0.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1050, 3);
+			$$renderer.push(`rounded</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1050, 24);
+			$$renderer.push(`false</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1050, 43);
+			$$renderer.push(`Set to true to make each confetti piece rounded.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1051, 3);
+			$$renderer.push(`cone</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1051, 21);
+			$$renderer.push(`false</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1051, 40);
+			$$renderer.push(`Set to true to make the explosion appear in a cone like shape which might feel more realistic when dealing with a larger amount.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1052, 3);
+			$$renderer.push(`noGravity</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1052, 26);
+			$$renderer.push(`false</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1052, 45);
+			$$renderer.push(`Set to true to make the particles accelerate at a constant speed without "falling" down. Give it a more explosion like effect.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1053, 3);
+			$$renderer.push(`xSpread</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1053, 24);
+			$$renderer.push(`0.15</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1053, 42);
+			$$renderer.push(`A number from 0 to 1 that determines how far the particles spread horizontally. A low number will mean the x near the peak and the x near the end are similar.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1054, 3);
+			$$renderer.push(`destroyOnComplete</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1054, 34);
+			$$renderer.push(`true</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1054, 52);
+			$$renderer.push(`By default the elements are removed when the animation is complete. Set to false to prevent this behaviour.</div>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1055, 3);
+			$$renderer.push(`disableForReducedMotion</code>`);
+			$.pop_element();
+			$$renderer.push(` <code class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'code', 1055, 40);
+			$$renderer.push(`false</code>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 1055, 59);
+			$$renderer.push(`Disable animations for those with reduced motion preferences.</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="block svelte-1uha8ag">`);
+			$.push_element($$renderer, 'div', 1059, 1);
+			$$renderer.push(`Made by <a href="https://github.com/Mitcheljager" class="svelte-1uha8ag">`);
+			$.push_element($$renderer, 'a', 1060, 10);
+			$$renderer.push(`Mitchel Jager</a>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1221 src/routes/CodeBlock.svelte	css
+
+  .tabs.svelte-1yb6ciw {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0 0 -1.25rem 0.5rem;
+  }
+
+  .tab.svelte-1yb6ciw {
+		appearance: none;
+		-webkit-appearance: none;
+		background: var(--bg-body);
+		padding: 0.5rem 0.75rem;
+		margin: 0.25rem 0;
+    border-radius: 0.25rem 0.25rem 0 0;
+		border: 1px solid var(--border-color);
+    border-bottom: 0;
+		font-size: 1rem;
+    color: var(--text-color-light);
+		text-decoration: none;
+		text-align: center;
+		cursor: pointer;
+		transition: outline 100ms, transform 100ms;
+	}
+
+  .tab.svelte-1yb6ciw:hover {
+    color: var(--text-color-lightest);
+  }
+
+  .tab.active.svelte-1yb6ciw {
+    border-color: var(--border-color);
+    background: var(--bg-well);
+    box-shadow: 0 5px 0 0 var(--bg-well);
+	}
+
+	.tab.svelte-1yb6ciw:focus-visible:not(:active) {
+		outline: 3px solid var(--text-color-lightest);
+	}
+
+	.tab.svelte-1yb6ciw:active {
+		transform: scale(0.95);
+	}
+
+  code.svelte-1yb6ciw {
+		display: block;
+		margin-top: 1rem;
+		color: var(--text-color-light);
+		font-size: .75rem;
+		line-height: 1.5em;
+	}
+
+  .well.svelte-1yb6ciw {
+    display: block;
+		padding: .35rem .5rem;
+		border-radius: .5rem;
+		border: 1px solid var(--border-color);
+		background: var(--bg-well);
+	}
+
+=== 1951 src/routes/CodeBlock.svelte	js
+CodeBlock[$.FILENAME] = 'src/routes/CodeBlock.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function CodeBlock($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { svelte4, svelte5 } = $$props;
+			const tabs = ["Svelte 4", "Svelte 5"];
+			let currentTab = "Svelte 5";
+
+			if (svelte4 && svelte5) {
+				$$renderer.push(`<!--[0--><strong class="tabs svelte-1yb6ciw">`);
+				$.push_element($$renderer, 'strong', 16, 2);
+				$$renderer.push(`<!--[-->`);
+
+				const each_array = $.ensure_array_like(tabs);
+
+				for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+					let tab = each_array[$$index];
+
+					$$renderer.push(`<button${$.attr_class('tab svelte-1yb6ciw', void 0, { 'active': currentTab === tab })}>`);
+					$.push_element($$renderer, 'button', 18, 6);
+					$$renderer.push(`${$.escape(tab)}</button>`);
+					$.pop_element();
+				}
+
+				$$renderer.push(`<!--]--></strong>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> <p>`);
+			$.push_element($$renderer, 'p', 23, 0);
+			$$renderer.push(`<code${$.attr_class('well svelte-1yb6ciw', void 0, { 'has-tabs': svelte4 && svelte5 })}>`);
+			$.push_element($$renderer, 'code', 24, 2);
+
+			if (currentTab === "Svelte 4") {
+				$$renderer.push('<!--[0-->');
+				svelte4?.($$renderer);
+				$$renderer.push(`<!---->`);
+			} else if (currentTab === "Svelte 5") {
+				$$renderer.push('<!--[1-->');
+				svelte5?.($$renderer);
+				$$renderer.push(`<!---->`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></code>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+		},
+		CodeBlock
+	);
+}
+
+CodeBlock.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default CodeBlock;
+=== 388 src/routes/ConfettiOnClick.svelte	css
+
+  .box.svelte-1soaze9 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 10rem;
+    width: 100%;
+    background: black;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    user-select: none;
+  }
+
+  .mover.svelte-1soaze9 {
+    position: absolute;
+  }
+
+  span.svelte-1soaze9 {
+    pointer-events: none;
+  }
+
+=== 1872 src/routes/ConfettiOnClick.svelte	js
+ConfettiOnClick[$.FILENAME] = 'src/routes/ConfettiOnClick.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Confetti from "$lib/Confetti.svelte";
+
+function ConfettiOnClick($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const duration = 2000;
+			let things = [];
+			let timeout;
+
+			async function moveConfetti(event) {
+				const { target, clientX, clientY } = event;
+				const elementY = target.getBoundingClientRect().top;
+				const elementX = target.getBoundingClientRect().left;
+				const x = clientX - elementX;
+				const y = clientY - elementY;
+
+				things = [...things, { x, y }];
+				clearTimeout(timeout);
+				timeout = setTimeout(() => things = [], duration);
+			}
+
+			$$renderer.push(`<div class="box svelte-1soaze9">`);
+			$.push_element($$renderer, 'div', 28, 0);
+			$$renderer.push(`<span class="svelte-1soaze9">`);
+			$.push_element($$renderer, 'span', 29, 2);
+			$$renderer.push(`Click in me</span>`);
+			$.pop_element();
+			$$renderer.push(` <!--[-->`);
+
+			const each_array = $.ensure_array_like(things);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let thing = each_array[$$index];
+
+				$$renderer.push(`<div class="mover svelte-1soaze9"${$.attr_style(`left: ${$.stringify(thing.x)}px; top: ${$.stringify(thing.y)}px`)}>`);
+				$.push_element($$renderer, 'div', 32, 4);
+				Confetti($$renderer, { y: [-0.5, 0.5], fallDistance: '20px', amount: '10', duration });
+				$$renderer.push(`<!----></div>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+		},
+		ConfettiOnClick
+	);
+}
+
+ConfettiOnClick.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default ConfettiOnClick;
+=== 2167 src/routes/ConfettiOnClick.svelte	warnings.json
+[
+	{
+		"code": "legacy_code",
+		"message": "`a11y-no-static-element-interactions` is no longer valid — please use `a11y_no_static_element_interactions` instead\nhttps://svelte.dev/e/legacy_code",
+		"start": {
+			"line": 27,
+			"column": 19,
+			"character": 602
+		},
+		"end": {
+			"line": 27,
+			"column": 54,
+			"character": 637
+		}
+	},
+	{
+		"code": "legacy_code",
+		"message": "`a11y-click-events-have-key-events` is no longer valid — please use `a11y_click_events_have_key_events` instead\nhttps://svelte.dev/e/legacy_code",
+		"start": {
+			"line": 26,
+			"column": 19,
+			"character": 545
+		},
+		"end": {
+			"line": 26,
+			"column": 52,
+			"character": 578
+		}
+	},
+	{
+		"code": "a11y_click_events_have_key_events",
+		"message": "Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type=\"button\">` or `<a>` might be more appropriate\nhttps://svelte.dev/e/a11y_click_events_have_key_events",
+		"start": {
+			"line": 28,
+			"column": 0,
+			"character": 642
+		},
+		"end": {
+			"line": 36,
+			"column": 6,
+			"character": 907
+		}
+	},
+	{
+		"code": "a11y_no_static_element_interactions",
+		"message": "`<div>` with a click handler must have an ARIA role\nhttps://svelte.dev/e/a11y_no_static_element_interactions",
+		"start": {
+			"line": 28,
+			"column": 0,
+			"character": 642
+		},
+		"end": {
+			"line": 36,
+			"column": 6,
+			"character": 907
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 17,
+			"character": 659
+		},
+		"end": {
+			"line": 28,
+			"column": 40,
+			"character": 682
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`things` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 6,
+			"column": 6,
+			"character": 89
+		},
+		"end": {
+			"line": 6,
+			"column": 12,
+			"character": 95
+		}
+	}
+]
+

@@ -128,10 +128,12 @@ struct RuneWalk<'a> {
     res: &'a Resolution,
     unit: Unit,
     target: Target,
+    /// Whether the build is a development one, which lowers an `$inspect` anywhere.
+    dev: bool,
     custom_element: bool,
     awaits: Awaits,
-    props: bool,
-    props_id: bool,
+    /// The `$props()` and `$props.id()` calls met so far, which upstream allows once each.
+    props_met: Vec<&'static str>,
     /// Where the root being walked sits.
     root: Place,
     frames: Vec<Frame<'a>>,
@@ -169,10 +171,17 @@ pub(in crate::lower) fn check_runes(
     input: &CompileInput<'_>,
     res: &Resolution,
     unit: Unit,
-    target: Target,
+    (target, dev): (Target, bool),
     custom_element: bool,
 ) -> Result<(), Diagnostic> {
-    check_runes_with(input, res, unit, target, custom_element, Awaits::Here)
+    check_runes_with(
+        input,
+        res,
+        unit,
+        (target, dev),
+        custom_element,
+        Awaits::Here,
+    )
 }
 
 /// [`check_runes`], with what raises `experimental_async`.
@@ -180,13 +189,13 @@ pub(in crate::lower) fn check_runes_with(
     input: &CompileInput<'_>,
     res: &Resolution,
     unit: Unit,
-    target: Target,
+    lowering: (Target, bool),
     custom_element: bool,
     awaits: Awaits,
 ) -> Result<(), Diagnostic> {
     walk_template(
         input,
-        walk_scripts(input, res, unit, target, custom_element, awaits),
+        walk_scripts(input, res, unit, lowering, custom_element, awaits),
     )
 }
 
@@ -292,7 +301,7 @@ fn walk_scripts<'a>(
     input: &CompileInput<'a>,
     res: &'a Resolution,
     unit: Unit,
-    target: Target,
+    (target, dev): (Target, bool),
     custom_element: bool,
     awaits: Awaits,
 ) -> RuneWalk<'a> {
@@ -306,10 +315,10 @@ fn walk_scripts<'a>(
         res,
         unit,
         target,
+        dev,
         custom_element,
         awaits,
-        props: false,
-        props_id: false,
+        props_met: Vec::new(),
         root: place(false, false),
         frames: Vec::new(),
         error: None,

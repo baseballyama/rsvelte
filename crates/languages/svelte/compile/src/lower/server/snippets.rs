@@ -7,6 +7,7 @@ use rsvelte_typescript_tree::node_span;
 
 use super::template::Template;
 use super::{EMPTY_COMMENT, R, ServerCompilationContext};
+use crate::lower::builder::Runtime;
 use crate::lower::snippets::{
     Place, place, render_arguments, render_call, snippet_name, snippet_name_span,
 };
@@ -27,7 +28,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                 node_span(self.javascript.get_expression(snippet.name)),
             );
         }
-        let declaration = self.snippet_declaration(snippet)?;
+        let declarations = self.snippet_declaration(snippet)?;
         let place = place(
             self.compiler_syntax_tree,
             self.res,
@@ -35,9 +36,9 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             identifier,
         );
         if place == Place::Module {
-            self.hoisted_snippets.push(declaration);
+            self.hoisted_snippets.extend(declarations);
         } else {
-            self.snippets.push(declaration);
+            self.snippets.extend(declarations);
         }
         Ok(())
     }
@@ -74,10 +75,19 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         snippet_name(self.javascript, snippet)
     }
 
-    /// `function name($$renderer, …) {…}`.
-    pub(super) fn snippet_declaration(&mut self, snippet: &Snippet) -> R<Statement<'o>> {
+    /// `function name($$renderer, …) {…}`, after a development build's
+    /// `$.prevent_snippet_stringification(name)`.
+    pub(super) fn snippet_declaration(&mut self, snippet: &Snippet) -> R<Vec<Statement<'o>>> {
         let b = self.b;
-        let body = self.fragment(snippet.body)?;
+        let mut body = self.fragment(snippet.body)?;
+        let mut declarations = Vec::new();
+        if self.dev {
+            let validate = b.runtime("validate_snippet_args", [b.id("$$renderer")]);
+            body.insert(0, b.statement(validate));
+            let name = b.id(self.snippet_name(snippet));
+            let prevent = b.runtime("prevent_snippet_stringification", [name]);
+            declarations.push(b.statement(prevent));
+        }
         let mut parameters = vec![b.parameter(b.binding("$$renderer"))];
         parameters.extend(self.parameters(snippet.parameters));
         let mut declaration = b.function_declaration(
@@ -91,7 +101,8 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         {
             id.span = snippet_name_span(self.javascript, snippet);
         }
-        Ok(declaration)
+        declarations.push(declaration);
+        Ok(declarations)
     }
 
     /// Upstream `RenderTag`; a `standalone` tag is its fragment's only node, so it needs no

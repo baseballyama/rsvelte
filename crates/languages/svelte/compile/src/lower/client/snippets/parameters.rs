@@ -71,6 +71,17 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                     path.binding.span,
                     Some(value),
                 ));
+                // A development build reads each name at once, so that a missing argument fails
+                // where the snippet starts.
+                if self.development.dev {
+                    let name = b.id(&path.binding.name);
+                    let read = if path.default {
+                        b.runtime("get", [name])
+                    } else {
+                        b.call(name, [])
+                    };
+                    result.declarations.push(b.statement(read));
+                }
             }
         }
         result

@@ -9,7 +9,7 @@ import { sourceMap } from './source-map.js';
  * @typedef {{ code: string, message: string, start: Position, end: Position }} Report
  * @typedef {{ code: string, map?: string }} Output
  * @typedef {{ compiled?: { js: Output, css?: Output | null, warnings: Report[] }, error?: Report }} Outcome
- * @typedef {{ filename?: unknown, generate?: unknown, preserveWhitespace?: unknown }} Options
+ * @typedef {{ filename?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown }} Options
  * @typedef {{ ast?: string | null, error?: Report | null }} Parsed
  * @typedef {{
  *   VERSION: string,
@@ -27,9 +27,7 @@ import { sourceMap } from './source-map.js';
 const DEFAULTS = {
 	css: 'external',
 	customElement: false,
-	dev: false,
 	discloseVersion: true,
-	hmr: false,
 	modernAst: false,
 	namespace: 'html',
 	preserveComments: false,
@@ -37,14 +35,16 @@ const DEFAULTS = {
 };
 
 const COMPONENT = new Set([
+	'dev',
 	'filename',
 	'generate',
+	'hmr',
 	'preserveWhitespace',
 	'rootDir',
 	'sourcemap',
 	'warningFilter',
 ]);
-const MODULE = new Set(['filename', 'generate', 'rootDir', 'warningFilter']);
+const MODULE = new Set(['dev', 'filename', 'generate', 'rootDir', 'warningFilter']);
 
 /**
  * `compile`, `compileModule` and `parse` over `binding`.
@@ -57,14 +57,17 @@ export function compiler(binding) {
 		 * @param {Record<string, unknown>} [options]
 		 */
 		compile(source, options = {}) {
-			return result(source, options, binding.compile(source, taken(options, COMPONENT)));
+			const { dev, hmr } = options;
+			const taking = { ...taken(options, COMPONENT), dev, hmr };
+			return result(source, options, binding.compile(source, taking));
 		},
 		/**
 		 * @param {string} source
 		 * @param {Record<string, unknown>} [options]
 		 */
 		compileModule(source, options = {}) {
-			return result(source, options, binding.compileModule(source, taken(options, MODULE)));
+			const taking = { ...taken(options, MODULE), dev: options.dev };
+			return result(source, options, binding.compileModule(source, taking));
 		},
 		/**
 		 * The modern AST, strict or loose: the legacy one is not supported.

@@ -1,0 +1,1950 @@
+# rsvelte pack 1
+=== 1174 sites/hn.svelte.dev/src/lib/Nav.svelte	css
+
+	nav.svelte-1escm0m {
+		/* background-color: rgba(255, 102, 0, 0.05); */
+		border-bottom: 1px solid #ff6600;
+		color: var(--fg-light);
+		font-weight: 300;
+		padding: 0 1em;
+	}
+
+	.icon.svelte-1escm0m {
+		display: block;
+		width: 1em;
+		height: 1em;
+		float: left;
+		font-size: 2em;
+		position: relative;
+		top: 0.4em;
+		box-sizing: border-box;
+		margin: 0 0.5em 0 0;
+	}
+
+	ul.svelte-1escm0m {
+		margin: 0;
+		padding: 0;
+	}
+
+	ul.svelte-1escm0m::after {
+		content: '';
+		display: block;
+		clear: both;
+	}
+
+	li.svelte-1escm0m {
+		display: block;
+		float: left;
+	}
+
+	.about.svelte-1escm0m {
+		float: right;
+	}
+
+	.selected.svelte-1escm0m {
+		position: relative;
+		display: inline-block;
+		color: var(--fg);
+	}
+
+	.selected.svelte-1escm0m::after {
+		position: absolute;
+		content: '';
+		width: calc(100% - 1em);
+		height: 2px;
+		background-color: #ff6600;
+		display: block;
+		bottom: 0;
+	}
+
+	li.svelte-1escm0m a:where(.svelte-1escm0m) {
+		color: inherit;
+		text-decoration: none;
+		padding: 1em 0.5em;
+		display: block;
+		font-weight: 500;
+	}
+
+	@media (min-width: 400px) {
+		.icon.svelte-1escm0m {
+			margin: 0 0.5em 0 0;
+		}
+
+		li.svelte-1escm0m {
+			display: inline-block;
+		}
+	}
+
+=== 2325 sites/hn.svelte.dev/src/lib/Nav.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Nav[$.FILENAME] = 'sites/hn.svelte.dev/src/lib/Nav.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { resolve } from '$app/paths';
+
+var root = $.add_locations($.from_html(`<li class="svelte-1escm0m"><a> </a></li>`), Nav[$.FILENAME], [[16, 3, [[17, 4]]]]);
+var root_1 = $.add_locations($.from_html(`<nav class="svelte-1escm0m"><a><img alt="Svelte Hacker News logo" class="icon svelte-1escm0m" src="/favicon.png"/></a> <ul class="svelte-1escm0m"><!> <li class="about svelte-1escm0m"><a>about</a></li></ul></nav>`), Nav[$.FILENAME], [[9, 0, [[10, 1, [[11, 2]]], [14, 1, [[24, 2, [[25, 3]]]]]]]]);
+
+function Nav($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Nav);
+
+	const lists = ['top', 'new', 'best', 'show', 'ask', 'jobs'];
+	var $$exports = { ...$.legacy_api() };
+	var nav = root_1();
+	var a = $.child(nav);
+	var ul = $.sibling(a, 2);
+	var node = $.child(ul);
+
+	$.add_svelte_meta(
+		() => $.each(node, 16, () => lists, (list) => list, ($$anchor, list) => {
+			var li = root();
+			var a_1 = $.child(li);
+			let classes;
+			var text = $.only_child(a_1, true);
+
+			$.reset(li);
+
+			$.template_effect(
+				($0) => {
+					$.set_attribute(a_1, 'href', $0);
+					classes = $.set_class(a_1, 1, 'svelte-1escm0m', null, classes, { selected: $.strict_equals($$props.section, list) });
+					$.set_text(text, list);
+				},
+				[
+					() => resolve('/[list=category]/[page=numeric]', { list, page: '1' })
+				]
+			);
+
+			root.hydrate_assign_locations(li);
+			$.append($$anchor, li);
+		}),
+		'each',
+		Nav,
+		15,
+		2
+	);
+
+	var li_1 = $.sibling(node, 2);
+	var a_2 = $.child(li_1);
+	let classes_1;
+
+	$.reset(li_1);
+	$.reset(ul);
+	$.reset(nav);
+
+	$.template_effect(
+		($0, $1) => {
+			$.set_attribute(a, 'href', $0);
+			$.set_attribute(a_2, 'href', $1);
+			classes_1 = $.set_class(a_2, 1, 'svelte-1escm0m', null, classes_1, { selected: $.strict_equals($$props.section, 'about') });
+		},
+		[() => resolve('/'), () => resolve('/about')]
+	);
+
+	root_1.hydrate_assign_locations(nav);
+	$.append($$anchor, nav);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Nav = $.hmr(Nav);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1escm0m');
+		Nav[$.HMR].update(module.default);
+	});
+}
+
+export default Nav;
+=== 650 sites/hn.svelte.dev/src/lib/PreloadingIndicator.svelte	css
+
+	.progress-container.svelte-1mgdynx {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 4px;
+		z-index: 999;
+	}
+
+	.progress.svelte-1mgdynx {
+		position: absolute;
+		left: 0;
+		top: 0;
+		height: 100%;
+		background-color: #ff6600;
+		transition: width 0.4s;
+	}
+
+	.fade.svelte-1mgdynx {
+		position: fixed;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(255, 255, 255, 0.3);
+		pointer-events: none;
+		z-index: 998;
+		animation: svelte-1mgdynx-fade 0.4s;
+	}
+
+	html.dark .fade.svelte-1mgdynx {
+		background-color: rgba(0, 0, 0, 0.3);
+	}
+
+	@keyframes svelte-1mgdynx-fade {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+=== 2227 sites/hn.svelte.dev/src/lib/PreloadingIndicator.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+PreloadingIndicator[$.FILENAME] = 'sites/hn.svelte.dev/src/lib/PreloadingIndicator.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+
+var root = $.add_locations($.from_html(`<div class="progress-container svelte-1mgdynx"><div class="progress svelte-1mgdynx"></div></div>`), PreloadingIndicator[$.FILENAME], [[19, 1, [[20, 2]]]]);
+var root_1 = $.add_locations($.from_html(`<div class="fade svelte-1mgdynx"></div>`), PreloadingIndicator[$.FILENAME], [[25, 1]]);
+var root_2 = $.from_html(`<!> <!>`, 1);
+
+function PreloadingIndicator($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, PreloadingIndicator);
+
+	let p = $.tag($.state(0), 'p');
+	let visible = $.tag($.state(false), 'visible');
+
+	onMount(() => {
+		$.set(visible, true);
+
+		function next() {
+			$.set(p, $.get(p) + 0.1);
+
+			const remaining = 1 - $.get(p);
+
+			if (remaining > 0.15) setTimeout(next, 500 / remaining);
+		}
+
+		setTimeout(next, 250);
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_2();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var div = root();
+			var div_1 = $.only_child(div);
+
+			$.template_effect(() => $.set_style(div_1, `width: ${$.get(p) * 100}%`));
+			root.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(visible)) $$render(consequent);
+			}),
+			'if',
+			PreloadingIndicator,
+			18,
+			0
+		);
+	}
+
+	var node_1 = $.sibling(node, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var div_2 = root_1();
+
+			root_1.hydrate_assign_locations(div_2);
+			$.append($$anchor, div_2);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if ($.get(p) >= 0.4) $$render(consequent_1);
+			}),
+			'if',
+			PreloadingIndicator,
+			24,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	PreloadingIndicator = $.hmr(PreloadingIndicator);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1mgdynx');
+		PreloadingIndicator[$.HMR].update(module.default);
+	});
+}
+
+export default PreloadingIndicator;
+=== 6000 sites/hn.svelte.dev/src/lib/SubsetHTML.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+SubsetHTML[$.FILENAME] = 'sites/hn.svelte.dev/src/lib/SubsetHTML.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { parse } from './htmlSubsetParse';
+import { resolve } from '$app/paths';
+
+var root = $.add_locations($.from_html(`<a> </a>`), SubsetHTML[$.FILENAME], [[42, 3]]);
+var root_1 = $.add_locations($.from_html(`<del> </del>`), SubsetHTML[$.FILENAME], [[45, 3]]);
+var root_2 = $.add_locations($.from_html(`<p></p>`), SubsetHTML[$.FILENAME], [[56, 2]]);
+var root_3 = $.add_locations($.from_html(`<pre><code> </code></pre>`), SubsetHTML[$.FILENAME], [[62, 2, [[62, 7]]]]);
+
+function SubsetHTML($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, SubsetHTML);
+
+	const // for the purposes of typescript control flow,
+	// .has() does not impact .get()
+	// only support rewriting /item?id= links
+	// which actually covers most legitimate uses
+	// otherwise spit back original
+	inline = $.wrap_snippet(SubsetHTML, function ($$anchor, child = $.noop) {
+		$.validate_snippet_args(...arguments);
+
+		var fragment = $.comment();
+		var node = $.first_child(fragment);
+
+		{
+			var consequent = ($$anchor) => {
+				var text = $.text();
+
+				$.template_effect(() => $.set_text(text, child().text));
+				$.append($$anchor, text);
+			};
+
+			var consequent_2 = ($$anchor) => {
+				const originalUrl = $.tag($.derived(() => new URL(child().href)), 'originalUrl');
+
+				$.get(originalUrl);
+
+				var fragment_2 = $.comment();
+				var node_1 = $.first_child(fragment_2);
+
+				{
+					var consequent_1 = ($$anchor) => {
+						const computed_const = $.tag(
+							$.derived(() => {
+								return tryRewriteLink($.get(originalUrl));
+							}),
+							'[@const]'
+						);
+
+						$.get(computed_const);
+
+						var a = root();
+						var text_1 = $.only_child(a, true);
+
+						$.template_effect(() => {
+							$.set_attribute(a, 'href', $.get(computed_const).href);
+							$.set_attribute(a, 'rel', $.get(computed_const).rel);
+							$.set_text(text_1, child().text);
+						});
+
+						root.hydrate_assign_locations(a);
+						$.append($$anchor, a);
+					};
+
+					var d = $.derived(() => ['http:', 'https:'].includes($.get(originalUrl).protocol));
+
+					var alternate = ($$anchor) => {
+						var del = root_1();
+						var text_2 = $.only_child(del, true);
+
+						$.template_effect(() => $.set_text(text_2, child().text));
+						root_1.hydrate_assign_locations(del);
+						$.append($$anchor, del);
+					};
+
+					$.add_svelte_meta(
+						() => $.if(node_1, ($$render) => {
+							if ($.get(d)) $$render(consequent_1); else $$render(alternate, -1);
+						}),
+						'if',
+						SubsetHTML,
+						40,
+						2
+					);
+				}
+
+				$.append($$anchor, fragment_2);
+			};
+
+			var consequent_3 = ($$anchor) => {
+				var fragment_3 = $.comment();
+				var node_2 = $.first_child(fragment_3);
+
+				$.add_svelte_meta(
+					() => $.each(node_2, 17, () => child().children, $.index, ($$anchor, subchild) => {
+						$.add_svelte_meta(() => inline($$anchor, () => $.get(subchild)), 'render', SubsetHTML, 49, 3, { snippetName: 'inline' });
+					}),
+					'each',
+					SubsetHTML,
+					48,
+					2
+				);
+
+				$.append($$anchor, fragment_3);
+			};
+
+			$.add_svelte_meta(
+				() => $.if(node, ($$render) => {
+					if ($.strict_equals(child().type, 'text')) $$render(consequent); else if ($.strict_equals(child().type, 'link')) $$render(consequent_2, 1); else if ($.strict_equals(child().type, 'italic')) $$render(consequent_3, 2);
+				}),
+				'if',
+				SubsetHTML,
+				36,
+				1
+			);
+		}
+
+		$.append($$anchor, fragment);
+	});
+
+	const parsedContent = $.tag($.derived(() => parse($$props.content)), 'parsedContent');
+	const HN_HOSTNAME = 'news.ycombinator.com';
+
+	function tryRewriteLink(originalUrl) {
+		const { hostname, pathname, searchParams, hash, href } = originalUrl;
+
+		if ($.strict_equals(hostname, HN_HOSTNAME) && $.strict_equals(pathname, '/item')) {
+			// for the purposes of typescript control flow,
+			// .has() does not impact .get()
+			const itemId = searchParams.get('id');
+
+			if (itemId) {
+				// only support rewriting /item?id= links
+				// which actually covers most legitimate uses
+				return {
+					href: `${resolve('/item/[id=numeric]', { id: itemId })}${hash}`,
+					rel: undefined
+				};
+			}
+		}
+
+		// otherwise spit back original
+		return { href, rel: 'external' };
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment_5 = $.comment();
+	var node_3 = $.first_child(fragment_5);
+
+	$.add_svelte_meta(
+		() => $.each(node_3, 17, () => $.get(parsedContent), $.index, ($$anchor, block) => {
+			var fragment_6 = $.comment();
+			var node_4 = $.first_child(fragment_6);
+
+			{
+				var consequent_4 = ($$anchor) => {
+					var p = root_2();
+
+					$.add_svelte_meta(
+						() => $.each(p, 21, () => $.get(block).children, $.index, ($$anchor, child) => {
+							$.add_svelte_meta(() => inline($$anchor, () => $.get(child)), 'render', SubsetHTML, 58, 4, { snippetName: 'inline' });
+						}),
+						'each',
+						SubsetHTML,
+						57,
+						3
+					);
+
+					$.reset(p);
+					root_2.hydrate_assign_locations(p);
+					$.append($$anchor, p);
+				};
+
+				var alternate_1 = ($$anchor) => {
+					var pre = root_3();
+					var code = $.child(pre);
+					var text_3 = $.only_child(code, true);
+
+					$.reset(pre);
+					$.template_effect(() => $.set_text(text_3, $.get(block).text));
+					root_3.hydrate_assign_locations(pre);
+					$.append($$anchor, pre);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_4, ($$render) => {
+						if ($.strict_equals($.get(block).type, 'paragraph')) $$render(consequent_4); else $$render(alternate_1, -1);
+					}),
+					'if',
+					SubsetHTML,
+					55,
+					1
+				);
+			}
+
+			$.append($$anchor, fragment_6);
+		}),
+		'each',
+		SubsetHTML,
+		54,
+		0
+	);
+
+	$.append($$anchor, fragment_5);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	SubsetHTML = $.hmr(SubsetHTML);
+
+	import.meta.hot.accept((module) => {
+		SubsetHTML[$.HMR].update(module.default);
+	});
+}
+
+export default SubsetHTML;
+=== 512 sites/hn.svelte.dev/src/lib/ThemeToggler.svelte	css
+
+	button.svelte-1hcnzc8 {
+		position: fixed;
+		right: 1em;
+		bottom: 1em;
+		width: 2em;
+		height: 2em;
+		text-indent: -9999px;
+		background-color: transparent;
+		border: none;
+		opacity: 0.4;
+	}
+
+	.nice.svelte-1hcnzc8 {
+		outline: none;
+	}
+
+	svg.svelte-1hcnzc8 {
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		right: 0;
+		bottom: 0;
+	}
+
+	path.svelte-1hcnzc8 {
+		fill: var(--fg);
+		transition: opacity 0.6s;
+	}
+
+	.dark.svelte-1hcnzc8 {
+		opacity: 0;
+	}
+
+	html.dark .dark.svelte-1hcnzc8 {
+		opacity: 1;
+	}
+
+=== 2493 sites/hn.svelte.dev/src/lib/ThemeToggler.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ThemeToggler[$.FILENAME] = 'sites/hn.svelte.dev/src/lib/ThemeToggler.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<button aria-label="Toggle theme" title="Toggle theme">toggle theme <svg viewBox="0 0 24 24" class="svelte-1hcnzc8"><path class="light svelte-1hcnzc8" d="M12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,15.31L23.31,12L20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31Z"></path><path class="dark svelte-1hcnzc8" d="M12,18C11.11,18 10.26,17.8 9.5,17.45C11.56,16.5 13,14.42 13,12C13,9.58 11.56,7.5 9.5,6.55C10.26,6.2 11.11,6 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31L23.31,12L20,8.69Z"></path></svg></button>`), ThemeToggler[$.FILENAME], [[32, 0, [[42, 1, [[43, 2], [47, 2]]]]]]);
+
+function ThemeToggler($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ThemeToggler);
+
+	// preserve the focus ring for keyboard users because a11y,
+	// but hide for mouse users because fugly
+	let nice = $.tag($.state(false), 'nice');
+
+	let theme = 'light';
+
+	try {
+		theme = localStorage.theme;
+	} catch(e) {
+		// ignore — could be SSR, or e.g. Firefox with restrictive permissions
+	}
+
+	const toggle = () => {
+		const { classList } = document.documentElement;
+
+		if ($.strict_equals(classList.length, 0)) {
+			theme = 'dark';
+		} else {
+			classList.remove(theme);
+			theme = $.strict_equals(theme, 'light') ? 'dark' : 'light';
+		}
+
+		classList.add(theme);
+
+		try {
+			localStorage.theme = theme;
+		} catch(e) {
+			// ignore
+		}
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var button = root();
+	let classes;
+
+	$.template_effect(() => classes = $.set_class(button, 1, 'svelte-1hcnzc8', null, classes, { nice: $.get(nice) }));
+
+	$.delegated('mousedown', button, function mousedown() {
+		return $.set(nice, true);
+	});
+
+	$.event('blur', button, function blur() {
+		return $.set(nice, false);
+	});
+
+	$.delegated('click', button, toggle);
+	root.hydrate_assign_locations(button);
+	$.append($$anchor, button);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	ThemeToggler = $.hmr(ThemeToggler);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1hcnzc8');
+		ThemeToggler[$.HMR].update(module.default);
+	});
+}
+
+export default ThemeToggler;
+
+$.delegate(['mousedown', 'click']);
+=== 209 sites/hn.svelte.dev/src/routes/+error.svelte	css
+
+	h1.svelte-1oilzc3 {
+		margin: 0 auto;
+	}
+
+	h1.svelte-1oilzc3 {
+		font-size: 2.8em;
+		font-weight: 700;
+		margin: 0 0 0.5em 0;
+	}
+
+	@media (min-width: 480px) {
+		h1.svelte-1oilzc3 {
+			font-size: 4em;
+		}
+	}
+
+=== 1440 sites/hn.svelte.dev/src/routes/+error.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_error[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/+error.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { page } from '$app/state';
+
+var root = $.add_locations($.from_html(`<h1 class="svelte-1oilzc3"> </h1> <pre> </pre>`, 1), _error[$.FILENAME], [[14, 0], [16, 0]]);
+
+function _error($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _error);
+
+	const offline = $.strict_equals(typeof navigator, 'undefined', false) && $.strict_equals(navigator.onLine, false);
+	const title = offline ? 'Offline' : page.status;
+
+	const message = offline
+		? 'Find the internet and try again'
+		: page.error?.message;
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+
+	$.head('1oilzc3', ($$anchor) => {
+		$.deferred_template_effect(() => {
+			$.document.title = title ?? '';
+		});
+	});
+
+	var h1 = $.first_child(fragment);
+	var text = $.only_child(h1, true);
+	var pre = $.sibling(h1, 2);
+	var text_1 = $.only_child(pre, true);
+
+	$.template_effect(() => {
+		$.set_text(text, title);
+		$.set_text(text_1, message);
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_error = $.hmr(_error);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1oilzc3');
+		_error[$.HMR].update(module.default);
+	});
+}
+
+export default _error;
+=== 127 sites/hn.svelte.dev/src/routes/+layout.svelte	css
+
+	main.svelte-ugx4i7 {
+		position: relative;
+		max-width: 56em;
+		padding: 2em;
+		margin: 0 auto;
+		box-sizing: border-box;
+	}
+
+=== 2144 sites/hn.svelte.dev/src/routes/+layout.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_layout[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/+layout.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { page, navigating } from '$app/state';
+import Nav from '$lib/Nav.svelte';
+import PreloadingIndicator from '$lib/PreloadingIndicator.svelte';
+import ThemeToggler from '$lib/ThemeToggler.svelte';
+import '../app.css';
+
+var root = $.add_locations($.from_html(`<!> <!> <main class="svelte-ugx4i7"><!></main> <!>`, 1), _layout[$.FILENAME], [[19, 0]]);
+
+function _layout($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _layout);
+
+	const section = $.tag($.derived(() => page.url.pathname.split('/')[1]), 'section');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Nav(node, {
+			get section() {
+				return $.get(section);
+			}
+		}),
+		'component',
+		_layout,
+		13,
+		0,
+		{ componentTag: 'Nav' }
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var fragment_1 = $.comment();
+			var node_2 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(() => PreloadingIndicator(node_2, {}), 'component', _layout, 16, 1, { componentTag: 'PreloadingIndicator' });
+			$.append($$anchor, fragment_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if (navigating.from) $$render(consequent);
+			}),
+			'if',
+			_layout,
+			15,
+			0
+		);
+	}
+
+	var main = $.sibling(node_1, 2);
+	var node_3 = $.child(main);
+
+	$.add_svelte_meta(() => $.snippet(node_3, () => $$props.children), 'render', _layout, 20, 1, { snippetName: 'children' });
+	$.reset(main);
+
+	var node_4 = $.sibling(main, 2);
+
+	$.add_svelte_meta(() => ThemeToggler(node_4, {}), 'component', _layout, 23, 0, { componentTag: 'ThemeToggler' });
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_layout = $.hmr(_layout);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-ugx4i7');
+		_layout[$.HMR].update(module.default);
+	});
+}
+
+export default _layout;
+=== 4106 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { resolve } from '$app/paths';
+import ItemSummary from './ItemSummary.svelte';
+import NullItem from './NullItem.svelte';
+
+var root = $.add_locations($.from_html(`<meta name="description"/>`), _page[$.FILENAME], [[15, 1]]);
+var root_1 = $.add_locations($.from_html(`<a class="more">More...</a>`), _page[$.FILENAME], [[28, 1]]);
+var root_2 = $.add_locations($.from_html(`<p>That's all we can find...</p>`), _page[$.FILENAME], [[36, 1]]);
+var root_3 = $.from_html(`<!> <!>`, 1);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const PAGE_SIZE = 30;
+
+	const list = $.tag($.derived(() => $$props.data.list), 'list'),
+		items = $.tag($.derived(() => $$props.data.items), 'items'),
+		page = $.tag($.derived(() => $$props.data.page), 'page'),
+		now = $.tag($.derived(() => $$props.data.now), 'now');
+
+	const start = $.tag($.derived(() => 1 + ($.get(page) - 1) * PAGE_SIZE), 'start');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_3();
+
+	$.head('1n9hwi2', ($$anchor) => {
+		var meta = root();
+
+		$.template_effect(() => $.set_attribute(meta, 'content', `Latest Hacker News stories in the ${$.get(list) ?? ''} category`));
+
+		$.effect(() => {
+			$.document.title = 'Svelte Hacker News';
+		});
+
+		root.hydrate_assign_locations(meta);
+		$.append($$anchor, meta);
+	});
+
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.each(node, 19, () => $.get(items), (item) => item.id, ($$anchor, item, i) => {
+			var fragment_1 = $.comment();
+			var node_1 = $.first_child(fragment_1);
+
+			{
+				var consequent = ($$anchor) => {
+					var fragment_2 = $.comment();
+					var node_2 = $.first_child(fragment_2);
+
+					{
+						let $0 = $.derived(() => $.get(start) + $.get(i));
+
+						$.add_svelte_meta(
+							() => ItemSummary(node_2, {
+								get item() {
+									return $.get(item);
+								},
+
+								get index() {
+									return $.get($0);
+								},
+
+								get now() {
+									return $.get(now);
+								}
+							}),
+							'component',
+							_page,
+							20,
+							2,
+							{ componentTag: 'ItemSummary' }
+						);
+					}
+
+					$.append($$anchor, fragment_2);
+				};
+
+				var alternate = ($$anchor) => {
+					var fragment_3 = $.comment();
+					var node_3 = $.first_child(fragment_3);
+
+					{
+						let $0 = $.derived(() => $.get(start) + $.get(i));
+
+						$.add_svelte_meta(
+							() => NullItem(node_3, {
+								get id() {
+									return $.get(item).id;
+								},
+
+								get index() {
+									return $.get($0);
+								}
+							}),
+							'component',
+							_page,
+							23,
+							2,
+							{ componentTag: 'NullItem' }
+						);
+					}
+
+					$.append($$anchor, fragment_3);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_1, ($$render) => {
+						if ($.strict_equals($.get(item).type, 'null', false)) $$render(consequent); else $$render(alternate, -1);
+					}),
+					'if',
+					_page,
+					19,
+					1
+				);
+			}
+
+			$.append($$anchor, fragment_1);
+		}),
+		'each',
+		_page,
+		18,
+		0
+	);
+
+	var node_4 = $.sibling(node, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var a = root_1();
+
+			$.template_effect(($0) => $.set_attribute(a, 'href', $0), [
+				() => resolve('/[list=category]/[page=numeric]', { list: $.get(list), page: `${$.get(page) + 1}` })
+			]);
+
+			root_1.hydrate_assign_locations(a);
+			$.append($$anchor, a);
+		};
+
+		var alternate_1 = ($$anchor) => {
+			var p = root_2();
+
+			root_2.hydrate_assign_locations(p);
+			$.append($$anchor, p);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_4, ($$render) => {
+				if ($.get(items).length >= PAGE_SIZE) $$render(consequent_1); else $$render(alternate_1, -1);
+			}),
+			'if',
+			_page,
+			27,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 646 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte	css
+
+	article.svelte-qvpc2r {
+		position: relative;
+		padding: 0 0 0 4em;
+		margin: 0 0 1.5em 0;
+	}
+
+	h2.svelte-qvpc2r {
+		font-size: 1em;
+		font-weight: 500;
+		margin: 0 0 0.5em 0;
+		color: var(--fg);
+	}
+
+	h2.svelte-qvpc2r a:where(.svelte-qvpc2r) {
+		text-decoration: none;
+	}
+
+	p.svelte-qvpc2r {
+		font-size: 0.8em;
+		color: var(--fg-light);
+		margin: 0;
+		font-weight: 300;
+	}
+
+	small.svelte-qvpc2r {
+		color: var(--fg-light);
+		font-weight: 300;
+	}
+
+	.index.svelte-qvpc2r {
+		position: absolute;
+		font-size: 1.6em;
+		font-weight: 200;
+		color: var(--fg-light);
+		left: 0.2em;
+		top: 0;
+		text-align: right;
+		width: 0.75em;
+		line-height: 1;
+	}
+
+=== 4102 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ItemSummary[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { resolve } from '$app/paths';
+import { timeAgo } from '$lib/utils';
+
+var root = $.add_locations($.from_html(`<a rel="external" class="svelte-qvpc2r"> <small class="svelte-qvpc2r"> </small></a>`), ItemSummary[$.FILENAME], [[12, 3, [[14, 4]]]]);
+var root_1 = $.add_locations($.from_html(`<a class="svelte-qvpc2r"> </a>`), ItemSummary[$.FILENAME], [[17, 3]]);
+var root_2 = $.add_locations($.from_html(`| <a> </a>`, 1), ItemSummary[$.FILENAME], [[32, 3]]);
+var root_3 = $.add_locations($.from_html(`<article class="svelte-qvpc2r"><h2 class="svelte-qvpc2r"><!></h2> <p class="svelte-qvpc2r"> <a> </a> <!></p> <span class="index svelte-qvpc2r"> </span></article>`), ItemSummary[$.FILENAME], [[9, 0, [[10, 1], [25, 1, [[28, 2]]], [43, 1]]]]);
+
+function ItemSummary($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ItemSummary);
+
+	var $$exports = { ...$.legacy_api() };
+	var article = root_3();
+	var h2 = $.child(article);
+	var node = $.child(h2);
+
+	{
+		var consequent = ($$anchor) => {
+			var a = root();
+			var text = $.child(a);
+			var small = $.sibling(text);
+			var text_1 = $.only_child(small, true);
+
+			$.reset(a);
+
+			$.template_effect(() => {
+				$.set_attribute(a, 'href', $$props.item.url);
+				$.set_text(text, `${$$props.item.title ?? ''} `);
+				$.set_text(text_1, new URL($$props.item.url).hostname);
+			});
+
+			root.hydrate_assign_locations(a);
+			$.append($$anchor, a);
+		};
+
+		var alternate = ($$anchor) => {
+			var a_1 = root_1();
+			var text_2 = $.only_child(a_1, true);
+
+			$.template_effect(
+				($0) => {
+					$.set_attribute(a_1, 'href', $0);
+					$.set_text(text_2, $$props.item.title);
+				},
+				[
+					() => resolve('/item/[id=numeric]', { id: `${$$props.item.id}` })
+				]
+			);
+
+			root_1.hydrate_assign_locations(a_1);
+			$.append($$anchor, a_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.strict_equals($$props.item.type, 'poll', false) && $$props.item.url) $$render(consequent); else $$render(alternate, -1);
+			}),
+			'if',
+			ItemSummary,
+			11,
+			2
+		);
+	}
+
+	$.reset(h2);
+
+	var p = $.sibling(h2, 2);
+	var text_3 = $.child(p);
+	var a_2 = $.sibling(text_3);
+	var text_4 = $.only_child(a_2, true);
+	var text_5 = $.sibling(a_2);
+	var node_1 = $.sibling(text_5);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var fragment = root_2();
+			var a_3 = $.sibling($.first_child(fragment));
+			var text_6 = $.only_child(a_3);
+
+			$.template_effect(
+				($0) => {
+					$.set_attribute(a_3, 'href', $0);
+
+					$.set_text(text_6, `${$$props.item.descendants ?? ''}
+				${$.strict_equals($$props.item.descendants, 1) ? 'comment' : 'comments'}`);
+				},
+				[
+					() => resolve('/item/[id=numeric]', { id: `${$$props.item.id}` })
+				]
+			);
+
+			root_2.hydrate_assign_locations(fragment);
+			$.append($$anchor, fragment);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if ($.strict_equals($$props.item.type, 'job', false)) $$render(consequent_1);
+			}),
+			'if',
+			ItemSummary,
+			30,
+			2
+		);
+	}
+
+	$.reset(p);
+
+	var span = $.sibling(p, 2);
+	var text_7 = $.only_child(span, true);
+
+	$.reset(article);
+
+	$.template_effect(
+		($0, $1) => {
+			$.set_text(text_3, `${$$props.item.score ?? ''}
+		${$.strict_equals($$props.item.score, 1) ? 'point' : 'points'} by `);
+
+			$.set_attribute(a_2, 'href', $0);
+			$.set_text(text_4, $$props.item.by);
+			$.set_text(text_5, ` ${$1 ?? ''} `);
+			$.set_text(text_7, $$props.index);
+		},
+		[
+			() => resolve('/user/[name]', { name: $$props.item.by }),
+			() => timeAgo($$props.now - $$props.item.time)
+		]
+	);
+
+	root_3.hydrate_assign_locations(article);
+	$.append($$anchor, article);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	ItemSummary = $.hmr(ItemSummary);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-qvpc2r');
+		ItemSummary[$.HMR].update(module.default);
+	});
+}
+
+export default ItemSummary;
+=== 521 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/NullItem.svelte	css
+
+	article.svelte-16n4ane {
+		position: relative;
+		padding: 0 0 0 4em;
+		margin: 0 0 1.5em 0;
+
+		opacity: 0.5;
+	}
+
+	h2.svelte-16n4ane {
+		font-size: 1em;
+		font-weight: 500;
+		margin: 0 0 0.5em 0;
+		color: var(--fg);
+	}
+
+	p.svelte-16n4ane {
+		font-size: 0.8em;
+		color: var(--fg-light);
+		margin: 0;
+		font-weight: 300;
+	}
+
+	.index.svelte-16n4ane {
+		position: absolute;
+		font-size: 1.6em;
+		font-weight: 200;
+		color: var(--fg-light);
+		left: 0.2em;
+		top: 0;
+		text-align: right;
+		width: 0.75em;
+		line-height: 1;
+	}
+
+=== 1290 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/NullItem.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+NullItem[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/NullItem.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<article class="svelte-16n4ane"><h2 class="svelte-16n4ane"> </h2> <p class="svelte-16n4ane">API failed to return this item - maybe deleted?</p> <span class="index svelte-16n4ane"> </span></article>`), NullItem[$.FILENAME], [[5, 0, [[6, 1], [10, 1], [12, 1]]]]);
+
+function NullItem($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, NullItem);
+
+	var $$exports = { ...$.legacy_api() };
+	var article = root();
+	var h2 = $.child(article);
+	var text = $.only_child(h2);
+	var span = $.sibling(h2, 4);
+	var text_1 = $.only_child(span, true);
+
+	$.reset(article);
+
+	$.template_effect(() => {
+		$.set_text(text, `Item #${$$props.id ?? ''} Unavailable`);
+		$.set_text(text_1, $$props.index);
+	});
+
+	root.hydrate_assign_locations(article);
+	$.append($$anchor, article);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	NullItem = $.hmr(NullItem);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-16n4ane');
+		NullItem[$.HMR].update(module.default);
+	});
+}
+
+export default NullItem;
+=== 1754 sites/hn.svelte.dev/src/routes/about/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/about/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations(
+	$.from_html(
+		`<h1>About this site</h1> <p>This is a simple Hacker News clone, built with <a rel="external" href="https://kit.svelte.dev">SvelteKit</a>, an application framework for <a rel="external" href="https://svelte.dev">Svelte</a>.</p> <p>Svelte is a new kind of framework, one that compiles your component templates into fast, compact
+	JavaScript — either client-side or server-side. You can read more about the design and philosophy
+	in the <a rel="external" href="https://svelte.dev/tutorial">introductory tutorial</a>.</p> <p>We're using a combination of the <a rel="external" href="https://github.com/hackernews/api">Firebase HN API</a> and the <a rel="external" href="https://hn.algolia.com/api">Algolia HN API</a> as a backend. The app is hosted on <a rel="external" href="https://vercel.com">Vercel</a>.</p>`,
+		1
+	),
+	_page[$.FILENAME],
+	[
+		[5, 0],
+		[7, 0, [[8, 48], [10, 33]]],
+		[13, 0, [[16, 8]]],
+		[19, 0, [[20, 34], [23, 9], [24, 36]]]
+	]
+);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+
+	$.head('1d5i9po', ($$anchor) => {
+		$.effect(() => {
+			$.document.title = 'About • Svelte Hacker News';
+		});
+	});
+
+	$.next(6);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 574 sites/hn.svelte.dev/src/routes/item/[id=numeric]/+page.svelte	css
+
+	h1.svelte-1d2597w {
+		font-weight: 500;
+	}
+
+	.item.svelte-1d2597w {
+		border-bottom: 1em solid rgba(0, 0, 0, 0.1);
+		margin: 0 -2em 2em -2em;
+		padding: 0 2em 2em 2em;
+	}
+
+	html.dark .item.svelte-1d2597w {
+		border-bottom: 1em solid rgba(255, 255, 255, 0.1);
+	}
+
+	.main-link.svelte-1d2597w {
+		display: block;
+		text-decoration: none;
+	}
+
+	small.svelte-1d2597w {
+		display: block;
+		font-size: 14px;
+	}
+
+	.meta.svelte-1d2597w {
+		font-size: 0.8em;
+		font-weight: 300;
+		color: var(--fg-light);
+	}
+
+	.comments.svelte-1d2597w > .comment:first-child {
+		border-top: none;
+	}
+
+=== 6001 sites/hn.svelte.dev/src/routes/item/[id=numeric]/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/item/[id=numeric]/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { resolve } from '$app/paths';
+import SubsetHTML from '$lib/SubsetHTML.svelte';
+import { timeAgo } from '$lib/utils';
+import CommentElement from './Comment.svelte';
+
+var root = $.add_locations($.from_html(`<small class="svelte-1d2597w"> </small>`), _page[$.FILENAME], [[20, 24]]);
+var root_1 = $.add_locations($.from_html(`<!> <small class="svelte-1d2597w"> </small>`, 1), _page[$.FILENAME], [[37, 4]]);
+var root_2 = $.add_locations($.from_html(`<div class="comments svelte-1d2597w"></div>`), _page[$.FILENAME], [[43, 2]]);
+var root_3 = $.add_locations($.from_html(`<div><article class="item svelte-1d2597w"><a class="main-link svelte-1d2597w" rel="external"><h1 class="svelte-1d2597w"> </h1> <!></a> <p class="meta svelte-1d2597w"> <a> </a> </p> <!> <!></article> <!></div>`), _page[$.FILENAME], [[16, 0, [[17, 1, [[18, 2, [[19, 3]]], [23, 2, [[26, 3]]]]]]]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const algoliaItem = $.tag($.derived(() => $$props.data.algoliaItem), 'algoliaItem'),
+		pollOptions = $.tag($.derived(() => $$props.data.pollOptions), 'pollOptions'),
+		now = $.tag($.derived(() => $$props.data.now), 'now');
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_3();
+
+	$.head('1d2597w', ($$anchor) => {
+		$.deferred_template_effect(() => {
+			$.document.title = `${$.get(algoliaItem).title ?? ''} | Svelte Hacker News`;
+		});
+	});
+
+	var article = $.child(div);
+	var a = $.child(article);
+	var h1 = $.child(a);
+	var text = $.only_child(h1, true);
+	var node = $.sibling(h1, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var small = root();
+			var text_1 = $.only_child(small, true);
+
+			$.template_effect(() => $.set_text(text_1, new URL($.get(algoliaItem).url).hostname));
+			root.hydrate_assign_locations(small);
+			$.append($$anchor, small);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(algoliaItem).url) $$render(consequent);
+			}),
+			'if',
+			_page,
+			20,
+			3
+		);
+	}
+
+	$.reset(a);
+
+	var p = $.sibling(a, 2);
+	var text_2 = $.child(p);
+	var a_1 = $.sibling(text_2);
+	var text_3 = $.only_child(a_1, true);
+	var text_4 = $.sibling(a_1);
+
+	$.reset(p);
+
+	var node_1 = $.sibling(p, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var fragment = $.comment();
+			var node_2 = $.first_child(fragment);
+
+			$.add_svelte_meta(
+				() => SubsetHTML(node_2, {
+					get content() {
+						return $.get(algoliaItem).text;
+					}
+				}),
+				'component',
+				_page,
+				31,
+				3,
+				{ componentTag: 'SubsetHTML' }
+			);
+
+			$.append($$anchor, fragment);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if ($.get(algoliaItem).text) $$render(consequent_1);
+			}),
+			'if',
+			_page,
+			30,
+			2
+		);
+	}
+
+	var node_3 = $.sibling(node_1, 2);
+
+	{
+		var consequent_2 = ($$anchor) => {
+			var fragment_1 = $.comment();
+			var node_4 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(
+				() => $.each(node_4, 17, () => $.get(pollOptions), (pollOption) => pollOption.id, ($$anchor, pollOption) => {
+					var fragment_2 = root_1();
+					var node_5 = $.first_child(fragment_2);
+
+					$.add_svelte_meta(
+						() => SubsetHTML(node_5, {
+							get content() {
+								return $.get(pollOption).text;
+							}
+						}),
+						'component',
+						_page,
+						36,
+						4,
+						{ componentTag: 'SubsetHTML' }
+					);
+
+					var small_1 = $.sibling(node_5, 2);
+					var text_5 = $.only_child(small_1);
+
+					$.template_effect(() => $.set_text(text_5, `${$.get(pollOption).score ?? ''} points`));
+					root_1.hydrate_assign_locations(fragment_2);
+					$.append($$anchor, fragment_2);
+				}),
+				'each',
+				_page,
+				35,
+				3
+			);
+
+			$.append($$anchor, fragment_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_3, ($$render) => {
+				if ($.get(algoliaItem).options && $.get(algoliaItem).options.length > 0) $$render(consequent_2);
+			}),
+			'if',
+			_page,
+			33,
+			2
+		);
+	}
+
+	$.reset(article);
+
+	var node_6 = $.sibling(article, 2);
+
+	{
+		var consequent_3 = ($$anchor) => {
+			var div_1 = root_2();
+
+			$.add_svelte_meta(
+				() => $.each(div_1, 21, () => $.get(algoliaItem).children, (comment) => comment.id, ($$anchor, comment) => {
+					var fragment_3 = $.comment();
+					var node_7 = $.first_child(fragment_3);
+
+					$.add_svelte_meta(
+						() => CommentElement(node_7, {
+							get comment() {
+								return $.get(comment);
+							},
+
+							get now() {
+								return $.get(now);
+							}
+						}),
+						'component',
+						_page,
+						45,
+						4,
+						{ componentTag: 'CommentElement' }
+					);
+
+					$.append($$anchor, fragment_3);
+				}),
+				'each',
+				_page,
+				44,
+				3
+			);
+
+			$.reset(div_1);
+			root_2.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_6, ($$render) => {
+				if ($.get(algoliaItem).children && $.get(algoliaItem).children.length > 0) $$render(consequent_3);
+			}),
+			'if',
+			_page,
+			42,
+			1
+		);
+	}
+
+	$.reset(div);
+
+	$.template_effect(
+		($0, $1) => {
+			$.set_attribute(a, 'href', $.get(algoliaItem).url);
+			$.set_text(text, $.get(algoliaItem).title);
+
+			$.set_text(text_2, `${$.get(algoliaItem).points ?? ''}
+			${$.strict_equals($.get(algoliaItem).points, 1) ? 'point' : 'points'} by `);
+
+			$.set_attribute(a_1, 'href', $0);
+			$.set_text(text_3, $.get(algoliaItem).author);
+			$.set_text(text_4, ` ${$1 ?? ''}`);
+		},
+		[
+			() => resolve('/user/[name]', { name: $.get(algoliaItem).author }),
+			() => timeAgo($.get(now) - $.get(algoliaItem).created_at_i)
+		]
+	);
+
+	root_3.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1d2597w');
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 1388 sites/hn.svelte.dev/src/routes/item/[id=numeric]/Comment.svelte	css
+
+	.comment.svelte-bp2yyv {
+		border-top: 1px solid rgba(0, 0, 0, 0.1);
+	}
+
+	html.dark .comment.svelte-bp2yyv {
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.meta-bar.svelte-bp2yyv {
+		padding: 1em 0;
+		cursor: pointer;
+		background: 100% 50% no-repeat url(./unfold.svg);
+		background-size: 1em 1em;
+	}
+
+	.comment.svelte-bp2yyv details[open]:where(.svelte-bp2yyv) > summary:where(.svelte-bp2yyv) > .meta-bar:where(.svelte-bp2yyv) {
+		background-image: url(./fold.svg);
+	}
+
+	.comment.svelte-bp2yyv details:where(.svelte-bp2yyv) > summary:where(.svelte-bp2yyv) {
+		list-style-type: none;
+	}
+
+	.comment.svelte-bp2yyv details:where(.svelte-bp2yyv) > summary:where(.svelte-bp2yyv)::marker,
+	.comment.svelte-bp2yyv details:where(.svelte-bp2yyv) > summary:where(.svelte-bp2yyv)::-webkit-details-marker {
+		display: none;
+	}
+
+	.comment.svelte-bp2yyv .children:where(.svelte-bp2yyv) {
+		padding: 0 0 0 1em;
+		margin: 0;
+	}
+
+	@media (min-width: 720px) {
+		.comment.svelte-bp2yyv .children:where(.svelte-bp2yyv) {
+			padding: 0 0 0 2em;
+		}
+	}
+
+	li.svelte-bp2yyv {
+		list-style: none;
+	}
+
+	.meta.svelte-bp2yyv {
+		display: block;
+		font-size: 14px;
+		color: var(--fg-light);
+	}
+
+	a.svelte-bp2yyv {
+		color: var(--fg-light);
+	}
+
+	/* prevent crazy overflow layout bug on mobile */
+	.body.svelte-bp2yyv * {
+		overflow-wrap: break-word;
+	}
+
+	.comment.svelte-bp2yyv pre {
+		overflow-x: auto;
+	}
+
+=== 4018 sites/hn.svelte.dev/src/routes/item/[id=numeric]/Comment.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Comment[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/item/[id=numeric]/Comment.svelte';
+
+import * as $ from 'svelte/internal/client';
+import SubsetHTML from '$lib/SubsetHTML.svelte';
+import CommentElement from './Comment.svelte';
+import { resolve } from '$app/paths';
+import { timeAgo } from '$lib/utils';
+
+var root = $.add_locations($.from_html(`<li class="svelte-bp2yyv"><!></li>`), Comment[$.FILENAME], [[30, 6]]);
+var root_1 = $.add_locations($.from_html(`<ul class="children svelte-bp2yyv"></ul>`), Comment[$.FILENAME], [[28, 4]]);
+
+var root_2 = $.add_locations($.from_html(`<article class="comment svelte-bp2yyv"><details open="" class="svelte-bp2yyv"><summary class="svelte-bp2yyv"><div class="meta-bar svelte-bp2yyv" role="button" tabindex="0"><span class="meta svelte-bp2yyv"><a class="svelte-bp2yyv"> </a> </span></div></summary> <div class="body svelte-bp2yyv"><!></div> <!></details></article>`), Comment[$.FILENAME], [
+	[
+		12,
+		1,
+		[[13, 2, [[14, 3, [[15, 4, [[16, 5, [[17, 6]]]]]]], [23, 3]]]]
+	]
+]);
+
+function Comment($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Comment);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var article = root_2();
+			var details = $.child(article);
+			var summary = $.child(details);
+			var div = $.child(summary);
+			var span = $.child(div);
+			var a = $.child(span);
+			var text = $.only_child(a, true);
+			var text_1 = $.sibling(a);
+
+			$.reset(span);
+			$.reset(div);
+			$.reset(summary);
+
+			var div_1 = $.sibling(summary, 2);
+			var node_1 = $.child(div_1);
+
+			$.add_svelte_meta(
+				() => SubsetHTML(node_1, {
+					get content() {
+						return $$props.comment.text;
+					}
+				}),
+				'component',
+				Comment,
+				24,
+				4,
+				{ componentTag: 'SubsetHTML' }
+			);
+
+			$.reset(div_1);
+
+			var node_2 = $.sibling(div_1, 2);
+
+			{
+				var consequent = ($$anchor) => {
+					var ul = root_1();
+
+					$.add_svelte_meta(
+						() => $.each(ul, 21, () => $$props.comment.children, (child) => child.id, ($$anchor, child) => {
+							var li = root();
+							var node_3 = $.child(li);
+
+							$.add_svelte_meta(
+								() => CommentElement(node_3, {
+									get comment() {
+										return $.get(child);
+									},
+
+									get now() {
+										return $$props.now;
+									}
+								}),
+								'component',
+								Comment,
+								31,
+								7,
+								{ componentTag: 'CommentElement' }
+							);
+
+							$.reset(li);
+							root.hydrate_assign_locations(li);
+							$.append($$anchor, li);
+						}),
+						'each',
+						Comment,
+						29,
+						5
+					);
+
+					$.reset(ul);
+					root_1.hydrate_assign_locations(ul);
+					$.append($$anchor, ul);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_2, ($$render) => {
+						if ($$props.comment.children && $$props.comment.children.length > 0) $$render(consequent);
+					}),
+					'if',
+					Comment,
+					27,
+					3
+				);
+			}
+
+			$.reset(details);
+			$.reset(article);
+
+			$.template_effect(
+				($0, $1) => {
+					$.set_attribute(article, 'id', `${$$props.comment.id}`);
+					$.set_attribute(a, 'href', $0);
+					$.set_text(text, $$props.comment.author);
+					$.set_text(text_1, ` ${$1 ?? ''}`);
+				},
+				[
+					() => resolve('/user/[name]', { name: $$props.comment.author }),
+					() => timeAgo($$props.now - $$props.comment.created_at_i)
+				]
+			);
+
+			root_2.hydrate_assign_locations(article);
+			$.append($$anchor, article);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.strict_equals(typeof $$props.comment, null, false)) $$render(consequent_1);
+			}),
+			'if',
+			Comment,
+			11,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Comment = $.hmr(Comment);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-bp2yyv');
+		Comment[$.HMR].update(module.default);
+	});
+}
+
+export default Comment;
+=== 3026 sites/hn.svelte.dev/src/routes/user/[name]/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/user/[name]/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import SubsetHTML from '$lib/SubsetHTML.svelte';
+import { timeAgo } from '$lib/utils';
+
+var root = $.add_locations($.from_html(`<div class="about"><!></div>`), _page[$.FILENAME], [[29, 2]]);
+
+var root_1 = $.add_locations($.from_html(`<h1> </h1> <div><p>...joined <strong> </strong>, and has <strong> </strong> karma</p> <p><a rel="external">submissions</a> / <a rel="external">comments</a> / <a rel="external">favourites</a></p> <!></div>`, 1), _page[$.FILENAME], [
+	[14, 0],
+	[
+		16,
+		0,
+		[
+			[17, 1, [[18, 12], [19, 2]]],
+			[22, 1, [[23, 2], [24, 2], [25, 2]]]
+		]
+	]
+]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const user = $.tag($.derived(() => $$props.data.user), 'user'),
+		now = $.tag($.derived(() => $$props.data.now), 'now');
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+
+	$.head('1qch8zw', ($$anchor) => {
+		$.deferred_template_effect(() => {
+			$.document.title = `${$.get(user).id ?? ''} • Svelte Hacker News`;
+		});
+	});
+
+	var h1 = $.first_child(fragment);
+	var text = $.only_child(h1, true);
+	var div = $.sibling(h1, 2);
+	var p = $.child(div);
+	var strong = $.sibling($.child(p));
+	var text_1 = $.only_child(strong, true);
+	var strong_1 = $.sibling(strong, 2);
+	var text_2 = $.only_child(strong_1, true);
+
+	$.next();
+	$.reset(p);
+
+	var p_1 = $.sibling(p, 2);
+	var a = $.child(p_1);
+	var a_1 = $.sibling(a, 2);
+	var a_2 = $.sibling(a_1, 2);
+
+	$.reset(p_1);
+
+	var node = $.sibling(p_1, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var div_1 = root();
+			var node_1 = $.child(div_1);
+
+			$.add_svelte_meta(
+				() => SubsetHTML(node_1, {
+					get content() {
+						return $.get(user).about;
+					}
+				}),
+				'component',
+				_page,
+				30,
+				3,
+				{ componentTag: 'SubsetHTML' }
+			);
+
+			$.reset(div_1);
+			root.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(user).about) $$render(consequent);
+			}),
+			'if',
+			_page,
+			28,
+			1
+		);
+	}
+
+	$.reset(div);
+
+	$.template_effect(
+		($0) => {
+			$.set_text(text, $.get(user).id);
+			$.set_text(text_1, $0);
+			$.set_text(text_2, $.get(user).karma);
+			$.set_attribute(a, 'href', `https://news.ycombinator.com/submitted?id=${$.get(user).id ?? ''}`);
+			$.set_attribute(a_1, 'href', `https://news.ycombinator.com/threads?id=${$.get(user).id ?? ''}`);
+			$.set_attribute(a_2, 'href', `https://news.ycombinator.com/favorites?id=${$.get(user).id ?? ''}`);
+		},
+		[() => timeAgo($.get(now) - $.get(user).created)]
+	);
+
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;

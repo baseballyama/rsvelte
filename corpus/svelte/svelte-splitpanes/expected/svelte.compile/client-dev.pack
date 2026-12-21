@@ -1,0 +1,3647 @@
+# rsvelte pack 1
+=== 2180 example/src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'example/src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+var root = $.from_html(`<!> <!>`, 1);
+var root_1 = $.add_locations($.from_html(`<h1>Welcome to Svelte-Splitpanes Minimal Demo!</h1> <p>Visit <a></a> to read the documentation and for more examples.</p> <!>`, 1), _page[$.FILENAME], [[7, 0], [8, 0, [[9, 8]]]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const url = 'https://orefalo.github.io/svelte-splitpanes/';
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var p = $.sibling($.first_child(fragment), 2);
+	var a = $.sibling($.child(p));
+
+	$.set_attribute(a, 'href', url);
+	a.textContent = 'https://orefalo.github.io/svelte-splitpanes/';
+	$.next();
+	$.reset(p);
+
+	var node = $.sibling(p, 2);
+
+	$.add_svelte_meta(
+		() => Splitpanes(node, {
+			style: 'height: 400px;',
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_1 = root();
+				var node_1 = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => Pane(node_1, {
+						children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+							$.next();
+
+							var text = $.text('First Pane');
+
+							$.append($$anchor, text);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					_page,
+					14,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_2 = $.sibling(node_1, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_2, {
+						children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+							$.next();
+
+							var text_1 = $.text('Second Pane');
+
+							$.append($$anchor, text_1);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					_page,
+					15,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		_page,
+		13,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 266 src/lib/Splitpanes.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 1203,
+		"column": 4,
+		"character": 40365
+	},
+	"end": {
+		"line": 1203,
+		"column": 4,
+		"character": 40365
+	}
+}
+
+=== 685 src/lib/internal/GatheringRound.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+GatheringRound[$.FILENAME] = 'src/lib/internal/GatheringRound.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { setContext } from 'svelte';
+
+export const gatheringKey = {};
+
+export default function GatheringRound($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, GatheringRound);
+	setContext(gatheringKey, true);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.slot(node, $$props, 'default', {}, null, [GatheringRound[$.FILENAME], 11, 0]);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 646 src/lib/internal/GatheringRound.svelte	warnings.json
+[
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
+		}
+	},
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 11,
+			"column": 0,
+			"character": 185
+		},
+		"end": {
+			"line": 11,
+			"column": 8,
+			"character": 193
+		}
+	}
+]
+
+=== 2155 src/routes/+layout.svelte	css
+
+  body {
+    font-family: Helvetica, Arial, sans-serif;
+    color: rgba(116, 103, 103);
+    margin: 0;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+  }
+
+  h1 h2 {
+    color: #000;
+  }
+
+  p {
+    color: #999;
+    font-size: medium;
+    padding-top: 1em;
+    padding-bottom: 1em;
+    font-style: italic;
+  }
+
+  .splitpanes__pane {
+    justify-content: center;
+    align-items: center;
+    color: rgba(106, 106, 106, 0.6);
+    display: flex;
+    position: relative;
+    font-size: 3em;
+  }
+
+  em.specs {
+    font-size: 0.2em;
+    line-height: 1;
+    position: absolute;
+    color: #bbb;
+    bottom: 0.5em;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.5em;
+  }
+
+  /* additional styling to the code area */
+  code.hljs {
+    tab-size: 4;
+  }
+
+  .page-container.svelte-12qhfyh {
+    display: table;
+    font-size: 14px;
+    width: 100%;
+  }
+
+  main.svelte-12qhfyh {
+    max-width: 1150px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px;
+    overflow-x: auto;
+  }
+
+  .rtl-containers.svelte-12qhfyh .splitpanes {
+    direction: rtl;
+  }
+
+  .toc-container-space.svelte-12qhfyh {
+    display: none;
+  }
+
+  .toc-container.svelte-12qhfyh {
+    display: flex;
+    flex-flow: column-reverse nowrap;
+    background: rgb(247, 250, 253);
+    color: rgb(65, 65, 72);
+  }
+
+  .toc-head.svelte-12qhfyh {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 8px;
+    padding-left: 10px;
+  }
+
+  @media (min-width: 832px) {
+    .page-container.svelte-12qhfyh {
+      display: flex;
+      flex-flow: row nowrap;
+    }
+
+    .toc-container-space.svelte-12qhfyh {
+      display: block;
+      min-width: 300px;
+      width: 300px;
+      height: 100vh;
+      margin: auto 0;
+    }
+
+    main.svelte-12qhfyh {
+      flex-grow: 1;
+    }
+
+    .toc-container.svelte-12qhfyh {
+      flex-direction: column;
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 300px;
+      height: 100vh;
+    }
+
+    .toc-contents-wrap.svelte-12qhfyh {
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+      padding: 10px;
+    }
+  }
+
+=== 4561 src/routes/+layout.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_layout[$.FILENAME] = 'src/routes/+layout.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { page } from '$app/state';
+import theme from 'svelte-highlight/styles/night-owl';
+import Contents from '$comp/Contents.svelte';
+import RTLToggle from '$comp/RTLToggle.svelte';
+import { pathIsCurrent } from './pathUtils';
+import { asset } from '$app/paths';
+
+var root = $.add_locations($.from_html(`<meta name="description" content="A Fantastic pane splitter for Svelte"/> <!>`, 1), _layout[$.FILENAME], [[58, 2]]);
+
+var root_1 = $.add_locations($.from_html(`<div class="page-container svelte-12qhfyh"><div role="presentation" class="toc-container-space svelte-12qhfyh"></div> <main><!></main> <div class="toc-container svelte-12qhfyh"><div role="presentation" class="toc-contents-wrap svelte-12qhfyh"><h1 class="toc-head svelte-12qhfyh"><img alt="Icon" width="30" height="30"/> Svelte-Splitpane</h1> <!></div> <!></div></div>`), _layout[$.FILENAME], [
+	[
+		62,
+		0,
+		[[63, 2], [65, 2], [69, 2, [[70, 4, [[71, 6, [[72, 8]]]]]]]]
+	]
+]);
+
+export default function _layout($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _layout);
+
+	let isRTL = false;
+
+	const sections = [
+		{
+			title: 'Getting started',
+			pages: [{ title: 'Introduction', path: '' }]
+		},
+
+		{
+			title: 'General Examples',
+			pages: [
+				{ title: 'Min-Max', path: 'examples/min-max' },
+				{ title: 'Default Size', path: 'examples/default-size' },
+				{
+					title: 'Disable Double Click',
+					path: 'examples/disable-dbl-click'
+				},
+				{ title: 'Lock Layout', path: 'examples/lock-layout' },
+				{ title: 'Push Other Panes', path: 'examples/push-other-panes' },
+				{ title: 'Add Remove Panes', path: 'examples/add-remove-panes' },
+				{ title: 'Reordering Panes', path: 'examples/reordering-panes' },
+				{
+					title: 'ChangeOrientation',
+					path: 'examples/change-orientation'
+				},
+				{ title: 'Prog Resize', path: 'examples/prog-resize' },
+				{ title: 'Toggle Panes', path: 'examples/toggle-panes' },
+				{ title: 'Listen To Events', path: 'examples/listen-to-events' }
+			]
+		},
+
+		{
+			title: 'Snap',
+			pages: [
+				{ title: 'Simple Snap', path: 'examples/snap/simple' },
+				{ title: 'Middle Snap', path: 'examples/snap/middle' },
+				{ title: 'Min-Max Snap', path: 'examples/snap/min-max' }
+			]
+		},
+
+		{
+			title: 'Styling',
+			pages: [
+				{ title: 'Style Splitters', path: 'examples/styling/splitters' },
+				{ title: 'App Layout', path: 'examples/styling/app-layout' }
+			]
+		}
+	];
+
+	const pages = sections.map((section) => section.pages).flat();
+	const pageIdx = pages.findIndex(({ path }) => pathIsCurrent(path, page));
+	const curPage = pageIdx >= 0 ? pages[pageIdx] : undefined;
+	var $$exports = { ...$.legacy_api() };
+
+	var // const prevPage = pageIdx >= 1 ? pages[pageIdx - 1] : undefined;
+	// const nextPage = pageIdx >= 0 && pageIdx < pages.length - 1 ? pages[pageIdx + 1] : undefined;
+	div = root_1();
+
+	$.head('12qhfyh', ($$anchor) => {
+		var fragment = root();
+		var node = $.sibling($.first_child(fragment), 2);
+
+		$.html(node, () => theme, void 0, void 0, void 0, void 0, [_layout[$.FILENAME], 59, 2]);
+
+		$.deferred_template_effect(() => {
+			$.document.title = `Svelte-Splitpanes${curPage ? ` - ${curPage.title}` : ''}`;
+		});
+
+		root.hydrate_assign_locations(fragment);
+		$.append($$anchor, fragment);
+	});
+
+	var main = $.sibling($.child(div), 2);
+	let classes;
+	var node_1 = $.child(main);
+
+	$.slot(node_1, $$props, 'default', {}, null, [_layout[$.FILENAME], 66, 4]);
+	$.reset(main);
+
+	var div_1 = $.sibling(main, 2);
+	var div_2 = $.child(div_1);
+	var h1 = $.child(div_2);
+	var img = $.child(h1);
+
+	$.next();
+	$.reset(h1);
+
+	var node_2 = $.sibling(h1, 2);
+
+	$.add_svelte_meta(
+		() => Contents(node_2, {
+			get contents() {
+				return sections;
+			}
+		}),
+		'component',
+		_layout,
+		75,
+		6,
+		{ componentTag: 'Contents' }
+	);
+
+	$.reset(div_2);
+
+	var node_3 = $.sibling(div_2, 2);
+
+	$.add_svelte_meta(
+		() => RTLToggle(node_3, {
+			get isRTL() {
+				return isRTL;
+			},
+
+			set isRTL($$value) {
+				isRTL = $$value;
+			}
+		}),
+		'component',
+		_layout,
+		78,
+		4,
+		{ componentTag: 'RTLToggle' }
+	);
+
+	$.reset(div_1);
+	$.reset(div);
+
+	$.template_effect(
+		($0) => {
+			classes = $.set_class(main, 1, 'svelte-12qhfyh', null, classes, { 'rtl-containers': isRTL });
+			$.set_attribute(img, 'src', $0);
+		},
+		[() => asset('/favicon.svg')]
+	);
+
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 681 src/routes/+layout.svelte	warnings.json
+[
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 66,
+			"column": 4,
+			"character": 2468
+		},
+		"end": {
+			"line": 66,
+			"column": 12,
+			"character": 2476
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`isRTL` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 9,
+			"column": 6,
+			"character": 321
+		},
+		"end": {
+			"line": 9,
+			"column": 11,
+			"character": 326
+		}
+	}
+]
+
+=== 2148 src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { asset, resolve } from '$app/paths';
+import { page } from '$app/state';
+
+var root = $.add_locations($.from_html(`<h1>Welcome to Svelte-Splitpane demo!</h1> <a href="https://github.com/orefalo/svelte-splitpanes">https://github.com/orefalo/svelte-splitpanes</a> <h2>Features</h2> <a><img alt="Minified Size"/></a> <ul><li>Support both dynamic horizontal and vertical splits</li> <li>Support defaults, min and max sizes</li> <li>Support multiple splits</li> <li>Support lifecyle events</li> <li>Support custom divider size or overlay</li> <li>Support splitter pane pushing</li> <li>Support RTL rendering with auto-detection</li> <li>Support first splitter on/off</li> <li>Support pane toggle</li> <li>Support edge snapping</li> <li>Support programmatic resizing and two-way size binding</li> <li>Support programmatic panes add/remove</li> <li>Support programmatic panes reordering by Svelte keyed each blocks</li> <li>Support for legacy browser such as IE 11</li> <li>Support for touch devices</li> <li>Sveltekit & Typescript friendly</li></ul>`, 1), _page[$.FILENAME], [
+	[7, 0],
+	[9, 0],
+	[13, 0],
+	[15, 0, [[16, 2]]],
+	[
+		19,
+		0,
+		[
+			[20, 2],
+			[21, 2],
+			[22, 2],
+			[23, 2],
+			[24, 2],
+			[25, 2],
+			[26, 2],
+			[27, 2],
+			[28, 2],
+			[29, 2],
+			[30, 2],
+			[31, 2],
+			[32, 2],
+			[33, 2],
+			[34, 2],
+			[35, 2]
+		]
+	]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const origin = page.url.origin;
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var a = $.sibling($.first_child(fragment), 6);
+	var img = $.only_child(a);
+
+	$.next(2);
+
+	$.template_effect(
+		($0, $1) => {
+			$.set_attribute(a, 'href', $0);
+			$.set_attribute(img, 'src', $1);
+		},
+		[
+			() => origin + resolve('/minified-size'),
+			() => origin + asset('/minified-size-badge.svg')
+		]
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 936 src/routes/examples/add-remove-panes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/add-remove-panes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations($.from_html(`<h2>Adding and removing panes programmatically</h2> <!>`, 1), _page[$.FILENAME], [[7, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 2);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		9,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1270 src/routes/examples/change-orientation/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/change-orientation/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations(
+	$.from_html(
+		`<h2>Change orientation & first splitter</h2> <p>When changing direction, all the panes current width or height will flip to adapt to the new
+  layout.</p> <p>Showing the first splitter is an option which allows user to double click the splitter to maximize
+  the next pane. <br/> The first splitter does not allow to resize the next pane.</p> <!>`,
+		1
+	),
+	_page[$.FILENAME],
+	[[7, 0], [8, 0], [12, 0, [[15, 2]]]]
+);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 6);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		19,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2875 src/routes/examples/change-orientation/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/change-orientation/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+import Button from '$comp/Button.svelte';
+
+var root = $.add_locations($.from_html(`<span></span>`), Code[$.FILENAME], [[25, 6]]);
+var root_1 = $.from_html(`<!> <!> <!>`, 1);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	let horizontal = false;
+	let firstSplitter = false;
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Button(node, {
+			$$events: {
+				click: () => {
+					horizontal = !horizontal;
+				}
+			},
+
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text = $.text();
+
+				$.template_effect(() => $.set_text(text, horizontal ? 'Turn to Vertical' : 'Turn to Horizontal'));
+				$.append($$anchor, text);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		10,
+		0,
+		{ componentTag: 'Button' }
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Button(node_1, {
+			$$events: {
+				click: () => {
+					firstSplitter = !firstSplitter;
+				}
+			},
+
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_1 = $.text();
+
+				$.template_effect(() => $.set_text(text_1, firstSplitter ? 'Hide first splitter' : 'Show first Splitter'));
+				$.append($$anchor, text_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		16,
+		0,
+		{ componentTag: 'Button' }
+	);
+
+	var node_2 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(
+		() => Splitpanes(node_2, {
+			style: 'height: 400px',
+			get firstSplitter() {
+				return firstSplitter;
+			},
+
+			get horizontal() {
+				return horizontal;
+			},
+
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_3 = $.comment();
+				var node_3 = $.first_child(fragment_3);
+
+				$.add_svelte_meta(
+					() => $.each(node_3, 16, () => ({ length: 3 }), $.index, ($$anchor, _, i) => {
+						$.add_svelte_meta(
+							() => Pane($$anchor, {
+								minSize: 5,
+								children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+									var span = root();
+
+									span.textContent = i + 1;
+									root.hydrate_assign_locations(span);
+									$.append($$anchor, span);
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							Code,
+							24,
+							4,
+							{ componentTag: 'Pane' }
+						);
+					}),
+					'each',
+					Code,
+					23,
+					2
+				);
+
+				$.append($$anchor, fragment_3);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		22,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 708 src/routes/examples/change-orientation/code.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`horizontal` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 6,
+			"column": 6,
+			"character": 117
+		},
+		"end": {
+			"line": 6,
+			"column": 16,
+			"character": 127
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`firstSplitter` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 7,
+			"column": 6,
+			"character": 143
+		},
+		"end": {
+			"line": 7,
+			"column": 19,
+			"character": 156
+		}
+	}
+]
+
+=== 1396 src/routes/examples/default-size/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/default-size/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations(
+	$.from_html(
+		`<h2>Default pane size</h2> <p>Provide dimension of your panes when they first load (will be used for the width or height
+  respectively for the vertical or horizontal layout). <br/> <b>If you provide a default size, make sure you provide it for all the panes for a total equals to
+    100%. If a pane is missing a default size, then all the panes will have the same size.</b> <br/> Note that setting a default value is different than setting a min or max value.</p> <!>`,
+		1
+	),
+	_page[$.FILENAME],
+	[[7, 0], [8, 0, [[11, 2], [12, 2], [16, 2]]]]
+);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 4);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		20,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2550 src/routes/examples/default-size/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/default-size/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+var root = $.add_locations($.from_html(`<span>1</span> <p>Default size of 65%</p>`, 1), Code[$.FILENAME], [[7, 4], [8, 4]]);
+var root_1 = $.add_locations($.from_html(`<span>2</span> <p>Default size of 10%</p>`, 1), Code[$.FILENAME], [[11, 4], [12, 4]]);
+var root_2 = $.add_locations($.from_html(`<span>3</span> <p>Default size of 25%</p>`, 1), Code[$.FILENAME], [[15, 4], [16, 4]]);
+var root_3 = $.from_html(`<!> <!> <!>`, 1);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Splitpanes($$anchor, {
+			horizontal: true,
+			style: 'height: 400px',
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_1 = root_3();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => Pane(node, {
+						size: 65,
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var fragment_2 = root();
+
+							$.next(2);
+							root.hydrate_assign_locations(fragment_2);
+							$.append($$anchor, fragment_2);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					6,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_1 = $.sibling(node, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_1, {
+						size: 10,
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var fragment_3 = root_1();
+
+							$.next(2);
+							root_1.hydrate_assign_locations(fragment_3);
+							$.append($$anchor, fragment_3);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					10,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_2 = $.sibling(node_1, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_2, {
+						size: 25,
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var fragment_4 = root_2();
+
+							$.next(2);
+							root_2.hydrate_assign_locations(fragment_4);
+							$.append($$anchor, fragment_4);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					14,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		5,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	return $.pop($$exports);
+}
+=== 1077 src/routes/examples/disable-dbl-click/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/disable-dbl-click/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations(
+	$.from_html(
+		`<h2>Disable double click</h2> <p>By default, double clicking the splitter will expand its nearest pane. In this example, we
+  demonstrate how to turn this feature OFF</p> <!>`,
+		1
+	),
+	_page[$.FILENAME],
+	[[6, 0], [7, 0]]
+);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 4);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		12,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2398 src/routes/examples/disable-dbl-click/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/disable-dbl-click/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+var root = $.add_locations($.from_html(`<span>1</span>`), Code[$.FILENAME], [[7, 4]]);
+var root_1 = $.add_locations($.from_html(`<p>Note how double clicking has no resizing effects..</p>`), Code[$.FILENAME], [[10, 4]]);
+var root_2 = $.add_locations($.from_html(`<span>3</span>`), Code[$.FILENAME], [[13, 4]]);
+var root_3 = $.from_html(`<!> <!> <!>`, 1);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Splitpanes($$anchor, {
+			horizontal: true,
+			style: 'height: 400px',
+			dblClickSplitter: false,
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_1 = root_3();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => Pane(node, {
+						size: 33,
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var span = root();
+
+							root.hydrate_assign_locations(span);
+							$.append($$anchor, span);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					6,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_1 = $.sibling(node, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_1, {
+						size: 33,
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var p = root_1();
+
+							root_1.hydrate_assign_locations(p);
+							$.append($$anchor, p);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					9,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_2 = $.sibling(node_1, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_2, {
+						size: 34,
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var span_1 = root_2();
+
+							root_2.hydrate_assign_locations(span_1);
+							$.append($$anchor, span_1);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					12,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		5,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	return $.pop($$exports);
+}
+=== 2209 src/routes/examples/listen-to-events/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/listen-to-events/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations(
+	$.from_html(
+		`<h2>Listening to emitted events</h2> <p>Here is the list of events that are emitted from splitpanes:</p> <ul><li>ready has no parameter and fires when splitpanes is ready</li> <li>resize fires while resizing (on mousemove/touchmove) and returns an array of all the panes
+    objects with their dimensions</li> <li>resized fires once when the resizing stops after user drag (on mouseup/touchend). it returns an
+    array of all the panes objects with their dimensions. The event also fires after adding or
+    removing a pane.</li> <li>pane-click returns the clicked pane object with its dimensions.</li> <li>pane-maximize returns the maximized pane object with its dimensions.</li> <li>pane-add returns an object containing the index of the added pane and the new array of panes
+    after resize.</li> <li>pane-remove returns an object containing the removed pane and an array of all the remaining
+    panes objects with their dimensions after resize.</li> <li>splitter-click returns the next pane object (with its dimensions) directly after the clicked
+    splitter. This event is only emitted if dragging did not occur between mousedown and mouseup.</li></ul> <!>`,
+		1
+	),
+	_page[$.FILENAME],
+	[
+		[7, 0],
+		[9, 0],
+		[
+			11,
+			0,
+			[
+				[12, 2],
+				[13, 2],
+				[17, 2],
+				[22, 2],
+				[23, 2],
+				[24, 2],
+				[28, 2],
+				[32, 2]
+			]
+		]
+	]
+);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 6);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		38,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2609 src/routes/examples/listen-to-events/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/listen-to-events/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+import TextArea from '$comp/TextAreaAutosize.svelte';
+
+var root = $.add_locations($.from_html(`<span></span>`), Code[$.FILENAME], [[26, 6]]);
+var root_1 = $.add_locations($.from_html(`<!> <p>Try resizing panes and check the logs bellow.</p> <!>`, 1), Code[$.FILENAME], [[31, 0]]);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	let val = '// Event name: Event params   (Last event at the top)';
+
+	function handleMessage(event) {
+		if (event.detail) val = event.type + ' ' + JSON.stringify(event.detail) + '\n' + val; else val = event.type + '\n' + val;
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Splitpanes(node, {
+			style: 'height: 400px',
+			$$events: {
+				ready: handleMessage,
+				resize: handleMessage,
+				resized: handleMessage,
+				'pane-click': handleMessage,
+				'pane-maximize': handleMessage,
+				'pane-add': handleMessage,
+				'pane-remove': handleMessage,
+				'splitter-click': handleMessage
+			},
+
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_1 = $.comment();
+				var node_1 = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => $.each(node_1, 16, () => ({ length: 3 }), $.index, ($$anchor, _, i) => {
+						$.add_svelte_meta(
+							() => Pane($$anchor, {
+								minSize: 10,
+								children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+									var span = root();
+
+									span.textContent = i + 1;
+									root.hydrate_assign_locations(span);
+									$.append($$anchor, span);
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							Code,
+							25,
+							4,
+							{ componentTag: 'Pane' }
+						);
+					}),
+					'each',
+					Code,
+					24,
+					2
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		14,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	var node_2 = $.sibling(node, 4);
+
+	$.add_svelte_meta(
+		() => TextArea(node_2, {
+			minRows: 4,
+			maxRows: 40,
+			get value() {
+				return val;
+			},
+
+			set value($$value) {
+				val = $$value;
+			}
+		}),
+		'component',
+		Code,
+		33,
+		0,
+		{ componentTag: 'TextArea' }
+	);
+
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 346 src/routes/examples/listen-to-events/code.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`val` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 6,
+			"column": 6,
+			"character": 139
+		},
+		"end": {
+			"line": 6,
+			"column": 9,
+			"character": 142
+		}
+	}
+]
+
+=== 934 src/routes/examples/lock-layout/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/lock-layout/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations($.from_html(`<h2>Locking layout by prevent pushing other panes</h2> <!>`, 1), _page[$.FILENAME], [[7, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 2);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		9,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 4582 src/routes/examples/lock-layout/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/lock-layout/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+var root = $.add_locations($.from_html(`<span>1</span> <p>Try grabbing to very bottom splitter, note how it stops on the bounderies of this panel</p>`, 1), Code[$.FILENAME], [[7, 4], [8, 4]]);
+var root_1 = $.add_locations($.from_html(`<span>2</span>`), Code[$.FILENAME], [[13, 8]]);
+var root_2 = $.add_locations($.from_html(`<span>3</span>`), Code[$.FILENAME], [[16, 8]]);
+var root_3 = $.add_locations($.from_html(`<span>4</span>`), Code[$.FILENAME], [[19, 8]]);
+var root_4 = $.from_html(`<!> <!> <!>`, 1);
+var root_5 = $.add_locations($.from_html(`<span>5</span> <p>Try grabbing to very top splitter, note how it stops on the bounderies of this panel</p>`, 1), Code[$.FILENAME], [[24, 4], [25, 4]]);
+var root_6 = $.from_html(`<!> <!> <!>`, 1);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Splitpanes($$anchor, {
+			horizontal: true,
+			style: 'height: 400px',
+			pushOtherPanes: false,
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_1 = root_6();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => Pane(node, {
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var fragment_2 = root();
+
+							$.next(2);
+							root.hydrate_assign_locations(fragment_2);
+							$.append($$anchor, fragment_2);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					6,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_1 = $.sibling(node, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_1, {
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							$.add_svelte_meta(
+								() => Splitpanes($$anchor, {
+									children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+										var fragment_4 = root_4();
+										var node_2 = $.first_child(fragment_4);
+
+										$.add_svelte_meta(
+											() => Pane(node_2, {
+												children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+													var span = root_1();
+
+													root_1.hydrate_assign_locations(span);
+													$.append($$anchor, span);
+												}),
+												$$slots: { default: true }
+											}),
+											'component',
+											Code,
+											12,
+											6,
+											{ componentTag: 'Pane' }
+										);
+
+										var node_3 = $.sibling(node_2, 2);
+
+										$.add_svelte_meta(
+											() => Pane(node_3, {
+												children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+													var span_1 = root_2();
+
+													root_2.hydrate_assign_locations(span_1);
+													$.append($$anchor, span_1);
+												}),
+												$$slots: { default: true }
+											}),
+											'component',
+											Code,
+											15,
+											6,
+											{ componentTag: 'Pane' }
+										);
+
+										var node_4 = $.sibling(node_3, 2);
+
+										$.add_svelte_meta(
+											() => Pane(node_4, {
+												children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+													var span_2 = root_3();
+
+													root_3.hydrate_assign_locations(span_2);
+													$.append($$anchor, span_2);
+												}),
+												$$slots: { default: true }
+											}),
+											'component',
+											Code,
+											18,
+											6,
+											{ componentTag: 'Pane' }
+										);
+
+										$.append($$anchor, fragment_4);
+									}),
+									$$slots: { default: true }
+								}),
+								'component',
+								Code,
+								11,
+								4,
+								{ componentTag: 'Splitpanes' }
+							);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					10,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_5 = $.sibling(node_1, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_5, {
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var fragment_5 = root_5();
+
+							$.next(2);
+							root_5.hydrate_assign_locations(fragment_5);
+							$.append($$anchor, fragment_5);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					23,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		5,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	return $.pop($$exports);
+}
+=== 1272 src/routes/examples/min-max/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/min-max/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations($.from_html(`<h2>Horizontal layout, push other panes, min & max use, doubleclick</h2> <p>You can double click a splitter to maximize the next pane! <br/> </p> <!>`, 1), _page[$.FILENAME], [[7, 0], [8, 0, [[10, 2]]]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var p = $.sibling($.first_child(fragment), 2);
+	var text = $.sibling($.child(p), 2);
+
+	text.nodeValue = ' If you want to disable the \'double click splitter to maximize\' behavior, you can add this attribute:\n  dblClickSplitter=false.';
+	$.reset(p);
+
+	var node = $.sibling(p, 2);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		15,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2517 src/routes/examples/min-max/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/min-max/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+var root = $.add_locations($.from_html(`<span>1 <br/> <em class="specs">I have a min height of 20% &amp; max height of 70%</em></span>`), Code[$.FILENAME], [[7, 4, [[9, 6], [10, 6]]]]);
+var root_1 = $.add_locations($.from_html(`<span>2</span>`), Code[$.FILENAME], [[14, 4]]);
+var root_2 = $.add_locations($.from_html(`<span>3 <br/> <em class="specs">I have a max height of 70%</em></span>`), Code[$.FILENAME], [[17, 4, [[19, 6], [20, 6]]]]);
+var root_3 = $.from_html(`<!> <!> <!>`, 1);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Splitpanes($$anchor, {
+			horizontal: true,
+			style: 'height: 400px',
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_1 = root_3();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => Pane(node, {
+						minSize: 20,
+						maxSize: 70,
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var span = root();
+
+							root.hydrate_assign_locations(span);
+							$.append($$anchor, span);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					6,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_1 = $.sibling(node, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_1, {
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var span_1 = root_1();
+
+							root_1.hydrate_assign_locations(span_1);
+							$.append($$anchor, span_1);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					13,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_2 = $.sibling(node_1, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_2, {
+						maxSize: 70,
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var span_2 = root_2();
+
+							root_2.hydrate_assign_locations(span_2);
+							$.append($$anchor, span_2);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					16,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		5,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	return $.pop($$exports);
+}
+=== 1211 src/routes/examples/prog-resize/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/prog-resize/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations(
+	$.from_html(
+		`<h2>Programmatic resizing</h2> <p>This example shows the programmatic way of resizing panes with two-way data biding. And how it
+  works both ways. <br/> Changing programmatically the size one pane, will shrink/expand the other panes that have no specified
+  size, as you can see in the example.</p> <!>`,
+		1
+	),
+	_page[$.FILENAME],
+	[[7, 0], [9, 0, [[12, 2]]]]
+);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 4);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		17,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2640 src/routes/examples/prog-resize/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/prog-resize/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+import RangeSlider from 'svelte-range-slider-pips';
+
+var root = $.add_locations($.from_html(`<span> </span>`), Code[$.FILENAME], [[12, 4]]);
+var root_1 = $.add_locations($.from_html(`<span>Auto-Calculated</span>`), Code[$.FILENAME], [[15, 4]]);
+var root_2 = $.from_html(`<!> <!>`, 1);
+var root_3 = $.from_html(`<!> <!>`, 1);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	let value = [50];
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_3();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => RangeSlider(node, {
+			float: true,
+			min: 0,
+			step: 0.01,
+			max: 100,
+			get values() {
+				return value;
+			},
+
+			set values($$value) {
+				value = $$value;
+			}
+		}),
+		'component',
+		Code,
+		9,
+		0,
+		{ componentTag: 'RangeSlider' }
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Splitpanes(node_1, {
+			style: 'height: 400px',
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_1 = root_2();
+				var node_2 = $.first_child(fragment_1);
+
+				$.validate_binding('bind:size={value[0]}', [], () => value, () => 0, 11, 8);
+
+				$.add_svelte_meta(
+					() => Pane(node_2, {
+						get size() {
+							return value[0];
+						},
+
+						set size($$value) {
+							value[0] = $$value;
+						},
+
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var span = root();
+							var text = $.only_child(span);
+
+							$.template_effect(($0) => $.set_text(text, `${$0 ?? ''}%`), [() => Math.round(value[0])]);
+							root.hydrate_assign_locations(span);
+							$.append($$anchor, span);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					11,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_3 = $.sibling(node_2, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_3, {
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var span_1 = root_1();
+
+							root_1.hydrate_assign_locations(span_1);
+							$.append($$anchor, span_1);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					14,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		10,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 349 src/routes/examples/prog-resize/code.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 6,
+			"column": 6,
+			"character": 127
+		},
+		"end": {
+			"line": 6,
+			"column": 11,
+			"character": 132
+		}
+	}
+]
+
+=== 965 src/routes/examples/push-other-panes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/push-other-panes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations($.from_html(`<h2>Lots of splitters & push other panes - all panes have a min width of 5%</h2> <!>`, 1), _page[$.FILENAME], [[7, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 2);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		9,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1620 src/routes/examples/push-other-panes/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/push-other-panes/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+var root = $.add_locations($.from_html(`<span></span> <p>Double click splitter -></p>`, 1), Code[$.FILENAME], [[8, 6], [9, 6]]);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Splitpanes($$anchor, {
+			style: 'height: 400px',
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_1 = $.comment();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => $.each(node, 16, () => ({ length: 8 }), $.index, ($$anchor, _, i) => {
+						$.add_svelte_meta(
+							() => Pane($$anchor, {
+								minSize: 5,
+								children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+									var fragment_3 = root();
+									var span = $.first_child(fragment_3);
+
+									span.textContent = i + 1;
+									$.next(2);
+									root.hydrate_assign_locations(fragment_3);
+									$.append($$anchor, fragment_3);
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							Code,
+							7,
+							4,
+							{ componentTag: 'Pane' }
+						);
+					}),
+					'each',
+					Code,
+					6,
+					2
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		5,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	return $.pop($$exports);
+}
+=== 910 src/routes/examples/reordering-panes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/reordering-panes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations($.from_html(`<h2>Reordering Panes</h2> <!>`, 1), _page[$.FILENAME], [[7, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 2);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		9,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2396 src/routes/examples/reordering-panes/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/reordering-panes/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+import Button from '$comp/Button.svelte';
+
+var root = $.add_locations($.from_html(`<span> </span>`), Code[$.FILENAME], [[20, 6]]);
+var root_1 = $.from_html(`<!> <!>`, 1);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	const ordered = [{ color: 'red' }, { color: 'blue' }];
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Button(node, {
+			$$events: {
+				click: () => {
+					const temp = ordered[0];
+
+					ordered[0] = ordered[1];
+					ordered[1] = temp;
+				}
+			},
+
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text = $.text('Switch');
+
+				$.append($$anchor, text);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		9,
+		0,
+		{ componentTag: 'Button' }
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Splitpanes(node_1, {
+			style: 'height: 400px',
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_1 = $.comment();
+				var node_2 = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => $.each(node_2, 17, () => ordered, $.index, ($$anchor, val) => {
+						$.add_svelte_meta(
+							() => Pane($$anchor, {
+								minSize: 10,
+								children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+									var span = root();
+									let styles;
+									var text_1 = $.only_child(span, true);
+
+									$.template_effect(() => {
+										styles = $.set_style(span, '', styles, { color: $.get(val).color });
+										$.set_text(text_1, $.get(val).color);
+									});
+
+									root.hydrate_assign_locations(span);
+									$.append($$anchor, span);
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							Code,
+							19,
+							4,
+							{ componentTag: 'Pane' }
+						);
+					}),
+					'each',
+					Code,
+					18,
+					2
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		17,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 900 src/routes/examples/snap/middle/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/snap/middle/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations($.from_html(`<h2>Middle snap</h2> <!>`, 1), _page[$.FILENAME], [[7, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 2);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		9,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1613 src/routes/examples/snap/middle/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/snap/middle/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+var root = $.add_locations($.from_html(`<p>Try shrinking my size, note how I snap below 10% size</p>`), Code[$.FILENAME], [[9, 4]]);
+var root_1 = $.from_html(`<!> <!> <!>`, 1);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Splitpanes($$anchor, {
+			style: 'height: 400px',
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_1 = root_1();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(() => Pane(node, {}), 'component', Code, 6, 2, { componentTag: 'Pane' });
+
+				var node_1 = $.sibling(node, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_1, {
+						snapSize: 10,
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var p = root();
+
+							root.hydrate_assign_locations(p);
+							$.append($$anchor, p);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					8,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_2 = $.sibling(node_1, 2);
+
+				$.add_svelte_meta(() => Pane(node_2, {}), 'component', Code, 12, 2, { componentTag: 'Pane' });
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		5,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	return $.pop($$exports);
+}
+=== 982 src/routes/examples/snap/min-max/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/snap/min-max/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations($.from_html(`<h2>Min & max with snap</h2> <p>You can also snap to the panel maximum and minimum size.</p> <!>`, 1), _page[$.FILENAME], [[7, 0], [8, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 4);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		10,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1746 src/routes/examples/snap/min-max/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/snap/min-max/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+var root = $.add_locations($.from_html(`<span style="font-size: 20px;">I have a snap size of 10% <br/> I have a min size of 10% <br/> I have a max size of 70%</span>`), Code[$.FILENAME], [[9, 4, [[11, 6], [13, 6]]]]);
+var root_1 = $.from_html(`<!> <!> <!>`, 1);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Splitpanes($$anchor, {
+			style: 'height: 400px',
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_1 = root_1();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(() => Pane(node, {}), 'component', Code, 6, 2, { componentTag: 'Pane' });
+
+				var node_1 = $.sibling(node, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_1, {
+						snapSize: 10,
+						minSize: 10,
+						maxSize: 70,
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var span = root();
+
+							root.hydrate_assign_locations(span);
+							$.append($$anchor, span);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					8,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_2 = $.sibling(node_1, 2);
+
+				$.add_svelte_meta(() => Pane(node_2, {}), 'component', Code, 18, 2, { componentTag: 'Pane' });
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		5,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	return $.pop($$exports);
+}
+=== 994 src/routes/examples/snap/simple/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/snap/simple/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations($.from_html(`<h2>Simple snap</h2> <p>Using snapSize on a pane makes it snap to his adjacent splitters and borders.</p> <!>`, 1), _page[$.FILENAME], [[7, 0], [8, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 4);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		10,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1470 src/routes/examples/snap/simple/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/snap/simple/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+var root = $.add_locations($.from_html(`<p>Try shrinking my size, note how I snap below 10% size</p>`), Code[$.FILENAME], [[7, 4]]);
+var root_1 = $.from_html(`<!> <!>`, 1);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Splitpanes($$anchor, {
+			style: 'height: 400px',
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_1 = root_1();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => Pane(node, {
+						snapSize: 10,
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var p = root();
+
+							root.hydrate_assign_locations(p);
+							$.append($$anchor, p);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					6,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_1 = $.sibling(node, 2);
+
+				$.add_svelte_meta(() => Pane(node_1, {}), 'component', Code, 10, 2, { componentTag: 'Pane' });
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		5,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	return $.pop($$exports);
+}
+=== 1083 src/routes/examples/styling/app-layout/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/styling/app-layout/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations(
+	$.from_html(
+		`<h2>Styling Splitters - Modern</h2> <p>This examples uses CSS styles to pixel size panes and lock them in place. applied to panes in
+  order to achieve the desired layout.</p> <!>`,
+		1
+	),
+	_page[$.FILENAME],
+	[[7, 0], [9, 0]]
+);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 4);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		14,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1452 src/routes/examples/styling/app-layout/code.svelte	css
+
+  /* (unused) .splitpanes.modern-theme {
+    .splitpanes__pane {
+      background-color: #f8f8f8;
+    }
+    .splitpanes__splitter {
+      background-color: #ccc;
+      position: relative;
+
+      &:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        transition: opacity 0.4s;
+        background-color: #2db9d2;
+        opacity: 0;
+        z-index: 1;
+      }
+      &:hover:before {
+        opacity: 1;
+      }
+      &.splitpanes__splitter__active {
+        z-index: 2; /* Fix an issue of overlap fighting with a near hovered splitter *\/
+      }
+    }
+  }*/
+  /* (unused) .modern-theme {
+    &.splitpanes--vertical > .splitpanes__splitter:before {
+      left: -3px;
+      right: -3px;
+      height: 100%;
+      cursor: col-resize;
+    }
+    &.splitpanes--horizontal > .splitpanes__splitter:before {
+      top: -3px;
+      bottom: -3px;
+      width: 100%;
+      cursor: row-resize;
+    }
+  }*/
+
+  /* (unused) .splitpanes.no-splitter {
+    .splitpanes__pane {
+      background-color: #f8f8f8;
+    }
+    .splitpanes__splitter {
+      background-color: #ccc;
+      position: relative;
+    }
+  }*/
+  /* (unused) .no-splitter {
+    &.splitpanes--horizontal > .splitpanes__splitter:before {
+      width: 0.125rem;
+      pointer-events: none;
+      cursor: none;
+    }
+    &.splitpanes--vertical > .splitpanes__splitter:before {
+      height: 0.125rem;
+      pointer-events: none;
+      cursor: none;
+    }
+  }*/
+
+=== 5231 src/routes/examples/styling/app-layout/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/styling/app-layout/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+var root = $.add_locations($.from_html(`<p>MenuBar - This is a splitpane, note how the splitters made static using CSS</p>`), Code[$.FILENAME], [[7, 4]]);
+var root_1 = $.add_locations($.from_html(`<p>ToolBar - This is another fixed size, locked splitpane</p>`), Code[$.FILENAME], [[10, 4]]);
+var root_2 = $.add_locations($.from_html(`<p>Folder <br/> You can move those --&gt;</p>`), Code[$.FILENAME], [[15, 8, [[17, 10]]]]);
+var root_3 = $.add_locations($.from_html(`<p>Sample content</p>`), Code[$.FILENAME], [[22, 8]]);
+var root_4 = $.add_locations($.from_html(`<p>Details <br/> &lt;-- You can move those</p>`), Code[$.FILENAME], [[25, 8, [[27, 10]]]]);
+var root_5 = $.from_html(`<!> <!> <!>`, 1);
+var root_6 = $.add_locations($.from_html(`<p>statusbar - and yet, another splitpane, same technique</p>`), Code[$.FILENAME], [[34, 4]]);
+var root_7 = $.from_html(`<!> <!> <!> <!>`, 1);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Splitpanes($$anchor, {
+			theme: 'no-splitter',
+			horizontal: true,
+			style: 'height: 400px',
+			dblClickSplitter: false,
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_1 = root_7();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => Pane(node, {
+						size: 6,
+						minSize: 6,
+						maxSize: 6,
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var p = root();
+
+							root.hydrate_assign_locations(p);
+							$.append($$anchor, p);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					6,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_1 = $.sibling(node, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_1, {
+						size: 6,
+						minSize: 6,
+						maxSize: 6,
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var p_1 = root_1();
+
+							root_1.hydrate_assign_locations(p_1);
+							$.append($$anchor, p_1);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					9,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_2 = $.sibling(node_1, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_2, {
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							$.add_svelte_meta(
+								() => Splitpanes($$anchor, {
+									theme: 'modern-theme',
+									children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+										var fragment_3 = root_5();
+										var node_3 = $.first_child(fragment_3);
+
+										$.add_svelte_meta(
+											() => Pane(node_3, {
+												children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+													var p_2 = root_2();
+
+													root_2.hydrate_assign_locations(p_2);
+													$.append($$anchor, p_2);
+												}),
+												$$slots: { default: true }
+											}),
+											'component',
+											Code,
+											14,
+											6,
+											{ componentTag: 'Pane' }
+										);
+
+										var node_4 = $.sibling(node_3, 2);
+
+										$.add_svelte_meta(
+											() => Pane(node_4, {
+												children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+													var p_3 = root_3();
+
+													root_3.hydrate_assign_locations(p_3);
+													$.append($$anchor, p_3);
+												}),
+												$$slots: { default: true }
+											}),
+											'component',
+											Code,
+											21,
+											6,
+											{ componentTag: 'Pane' }
+										);
+
+										var node_5 = $.sibling(node_4, 2);
+
+										$.add_svelte_meta(
+											() => Pane(node_5, {
+												children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+													var p_4 = root_4();
+
+													root_4.hydrate_assign_locations(p_4);
+													$.append($$anchor, p_4);
+												}),
+												$$slots: { default: true }
+											}),
+											'component',
+											Code,
+											24,
+											6,
+											{ componentTag: 'Pane' }
+										);
+
+										$.append($$anchor, fragment_3);
+									}),
+									$$slots: { default: true }
+								}),
+								'component',
+								Code,
+								13,
+								4,
+								{ componentTag: 'Splitpanes' }
+							);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					12,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_6 = $.sibling(node_2, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_6, {
+						size: 6,
+						minSize: 6,
+						maxSize: 6,
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var p_5 = root_6();
+
+							root_6.hydrate_assign_locations(p_5);
+							$.append($$anchor, p_5);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					33,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		5,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	return $.pop($$exports);
+}
+=== 4331 src/routes/examples/styling/app-layout/code.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".splitpanes.modern-theme\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 39,
+			"column": 2,
+			"character": 963
+		},
+		"end": {
+			"line": 39,
+			"column": 26,
+			"character": 987
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".splitpanes__pane\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 40,
+			"column": 4,
+			"character": 994
+		},
+		"end": {
+			"line": 40,
+			"column": 21,
+			"character": 1011
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".splitpanes__splitter\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 43,
+			"column": 4,
+			"character": 1057
+		},
+		"end": {
+			"line": 43,
+			"column": 25,
+			"character": 1078
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"&:before\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 47,
+			"column": 6,
+			"character": 1144
+		},
+		"end": {
+			"line": 47,
+			"column": 14,
+			"character": 1152
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"&:hover:before\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 57,
+			"column": 6,
+			"character": 1360
+		},
+		"end": {
+			"line": 57,
+			"column": 20,
+			"character": 1374
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"&.splitpanes__splitter__active\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 60,
+			"column": 6,
+			"character": 1411
+		},
+		"end": {
+			"line": 60,
+			"column": 36,
+			"character": 1441
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".modern-theme\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 65,
+			"column": 2,
+			"character": 1552
+		},
+		"end": {
+			"line": 65,
+			"column": 15,
+			"character": 1565
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"&.splitpanes--vertical > .splitpanes__splitter:before\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 66,
+			"column": 4,
+			"character": 1572
+		},
+		"end": {
+			"line": 66,
+			"column": 57,
+			"character": 1625
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"&.splitpanes--horizontal > .splitpanes__splitter:before\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 72,
+			"column": 4,
+			"character": 1721
+		},
+		"end": {
+			"line": 72,
+			"column": 59,
+			"character": 1776
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".splitpanes.no-splitter\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 80,
+			"column": 2,
+			"character": 1874
+		},
+		"end": {
+			"line": 80,
+			"column": 25,
+			"character": 1897
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".splitpanes__pane\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 81,
+			"column": 4,
+			"character": 1904
+		},
+		"end": {
+			"line": 81,
+			"column": 21,
+			"character": 1921
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".splitpanes__splitter\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 84,
+			"column": 4,
+			"character": 1967
+		},
+		"end": {
+			"line": 84,
+			"column": 25,
+			"character": 1988
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".no-splitter\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 89,
+			"column": 2,
+			"character": 2059
+		},
+		"end": {
+			"line": 89,
+			"column": 14,
+			"character": 2071
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"&.splitpanes--horizontal > .splitpanes__splitter:before\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 90,
+			"column": 4,
+			"character": 2078
+		},
+		"end": {
+			"line": 90,
+			"column": 59,
+			"character": 2133
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"&.splitpanes--vertical > .splitpanes__splitter:before\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 95,
+			"column": 4,
+			"character": 2217
+		},
+		"end": {
+			"line": 95,
+			"column": 57,
+			"character": 2270
+		}
+	}
+]
+
+=== 2329 src/routes/examples/styling/splitters/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/styling/splitters/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Highlighted from '$comp/Highlighted.svelte';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+import defaultTheme from 'svelte-splitpanes/internal/default-theme.scss?example';
+
+var root = $.add_locations(
+	$.from_html(
+		`<h2>Styling Splitters</h2> <p>Styling splitters is fully customizable using CSS (or SCSS), the \`theme\` property is used to
+  select the proper styling class and apply it to the Splitpanes component. <br/> The default style is called \`default-theme\`, its SCSS definition can be found below ( <b>warning</b> : This is for reference only! If you decide to copy this CSS code, you must rename the ".default-theme"
+  specifier to something else, so it wouldn't conflict the library theme CSS definition):</p> <!> <p>Alternatively, here is the default theme compiled to CSS:</p> <!> <p>By altering the above styles, it is possible to achieve neat visual adjustments. Please note how
+  each Splitpanes references our new \`theme="my-theme"\`</p> <!>`,
+		1
+	),
+	_page[$.FILENAME],
+	[[8, 0], [10, 0, [[13, 2], [15, 2]]], [22, 0], [26, 0]]
+);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 4);
+
+	$.add_svelte_meta(
+		() => Highlighted(node, {
+			lang: 'scss',
+			get highlighted() {
+				return defaultTheme.highlightedHTML;
+			}
+		}),
+		'component',
+		_page,
+		20,
+		0,
+		{ componentTag: 'Highlighted' }
+	);
+
+	var node_1 = $.sibling(node, 4);
+
+	$.add_svelte_meta(
+		() => Highlighted(node_1, {
+			lang: 'scss',
+			get highlighted() {
+				return defaultTheme.cssHighlightedHTML;
+			}
+		}),
+		'component',
+		_page,
+		24,
+		0,
+		{ componentTag: 'Highlighted' }
+	);
+
+	var node_2 = $.sibling(node_1, 4);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node_2, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		31,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 948 src/routes/examples/styling/splitters/code.svelte	css
+
+  /* (unused) .splitpanes.my-theme {
+    .splitpanes__pane {
+      background-color: #f8f8f8;
+    }
+    .splitpanes__splitter {
+      background-color: #ccc;
+      position: relative;
+      &:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        transition: opacity 0.4s;
+        background-color: rgba(255, 0, 0, 0.3);
+        opacity: 0;
+        z-index: 1;
+      }
+      &:hover:before {
+        opacity: 1;
+      }
+      &.splitpanes__splitter__active {
+        z-index: 2; /* Fix an issue of overlap fighting with a near hovered splitter *\/
+      }
+    }
+  }*/
+  /* (unused) .my-theme {
+    &.splitpanes--vertical > .splitpanes__splitter:before {
+      left: -30px;
+      right: -30px;
+      height: 100%;
+      cursor: col-resize;
+    }
+    &.splitpanes--horizontal > .splitpanes__splitter:before {
+      top: -30px;
+      bottom: -30px;
+      width: 100%;
+      cursor: row-resize;
+    }
+  }*/
+
+=== 3978 src/routes/examples/styling/splitters/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/styling/splitters/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+var root = $.add_locations($.from_html(`<span>1</span>`), Code[$.FILENAME], [[9, 8]]);
+var root_1 = $.add_locations($.from_html(`<span>2</span>`), Code[$.FILENAME], [[12, 8]]);
+var root_2 = $.add_locations($.from_html(`<span>3</span>`), Code[$.FILENAME], [[15, 8]]);
+var root_3 = $.from_html(`<!> <!> <!>`, 1);
+
+var root_4 = $.add_locations(
+	$.from_html(`<em class="specs"><p>In this example the splitters are thin lines but the reactive touch zone is spread to 30
+        pixels all around!</p></em>`),
+	Code[$.FILENAME],
+	[[20, 4, [[21, 6]]]]
+);
+
+var root_5 = $.from_html(`<!> <!>`, 1);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Splitpanes($$anchor, {
+			theme: 'my-theme',
+			horizontal: true,
+			style: 'height: 400px',
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_1 = root_5();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => Pane(node, {
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							$.add_svelte_meta(
+								() => Splitpanes($$anchor, {
+									theme: 'my-theme',
+									children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+										var fragment_3 = root_3();
+										var node_1 = $.first_child(fragment_3);
+
+										$.add_svelte_meta(
+											() => Pane(node_1, {
+												children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+													var span = root();
+
+													root.hydrate_assign_locations(span);
+													$.append($$anchor, span);
+												}),
+												$$slots: { default: true }
+											}),
+											'component',
+											Code,
+											8,
+											6,
+											{ componentTag: 'Pane' }
+										);
+
+										var node_2 = $.sibling(node_1, 2);
+
+										$.add_svelte_meta(
+											() => Pane(node_2, {
+												children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+													var span_1 = root_1();
+
+													root_1.hydrate_assign_locations(span_1);
+													$.append($$anchor, span_1);
+												}),
+												$$slots: { default: true }
+											}),
+											'component',
+											Code,
+											11,
+											6,
+											{ componentTag: 'Pane' }
+										);
+
+										var node_3 = $.sibling(node_2, 2);
+
+										$.add_svelte_meta(
+											() => Pane(node_3, {
+												children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+													var span_2 = root_2();
+
+													root_2.hydrate_assign_locations(span_2);
+													$.append($$anchor, span_2);
+												}),
+												$$slots: { default: true }
+											}),
+											'component',
+											Code,
+											14,
+											6,
+											{ componentTag: 'Pane' }
+										);
+
+										$.append($$anchor, fragment_3);
+									}),
+									$$slots: { default: true }
+								}),
+								'component',
+								Code,
+								7,
+								4,
+								{ componentTag: 'Splitpanes' }
+							);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					6,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_4 = $.sibling(node, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_4, {
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var em = root_4();
+
+							root_4.hydrate_assign_locations(em);
+							$.append($$anchor, em);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					19,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		5,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	return $.pop($$exports);
+}
+=== 2571 src/routes/examples/styling/splitters/code.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".splitpanes.my-theme\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 30,
+			"column": 2,
+			"character": 601
+		},
+		"end": {
+			"line": 30,
+			"column": 22,
+			"character": 621
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".splitpanes__pane\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 31,
+			"column": 4,
+			"character": 628
+		},
+		"end": {
+			"line": 31,
+			"column": 21,
+			"character": 645
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".splitpanes__splitter\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 34,
+			"column": 4,
+			"character": 691
+		},
+		"end": {
+			"line": 34,
+			"column": 25,
+			"character": 712
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"&:before\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 37,
+			"column": 6,
+			"character": 777
+		},
+		"end": {
+			"line": 37,
+			"column": 14,
+			"character": 785
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"&:hover:before\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 47,
+			"column": 6,
+			"character": 1006
+		},
+		"end": {
+			"line": 47,
+			"column": 20,
+			"character": 1020
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"&.splitpanes__splitter__active\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 50,
+			"column": 6,
+			"character": 1057
+		},
+		"end": {
+			"line": 50,
+			"column": 36,
+			"character": 1087
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".my-theme\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 55,
+			"column": 2,
+			"character": 1198
+		},
+		"end": {
+			"line": 55,
+			"column": 11,
+			"character": 1207
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"&.splitpanes--vertical > .splitpanes__splitter:before\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 56,
+			"column": 4,
+			"character": 1214
+		},
+		"end": {
+			"line": 56,
+			"column": 57,
+			"character": 1267
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"&.splitpanes--horizontal > .splitpanes__splitter:before\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 62,
+			"column": 4,
+			"character": 1365
+		},
+		"end": {
+			"line": 62,
+			"column": 59,
+			"character": 1420
+		}
+	}
+]
+
+=== 910 src/routes/examples/toggle-panes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/examples/toggle-panes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+
+var root = $.add_locations($.from_html(`<h2>Toggle a pane on/off</h2> <!>`, 1), _page[$.FILENAME], [[7, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 2);
+
+	$.add_svelte_meta(
+		() => ExampleArea(node, {
+			get example() {
+				return example;
+			}
+		}),
+		'component',
+		_page,
+		9,
+		0,
+		{ componentTag: 'ExampleArea' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 3210 src/routes/examples/toggle-panes/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/examples/toggle-panes/code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+import Button from '$comp/Button.svelte';
+
+var root = $.add_locations($.from_html(`<span>1</span>`), Code[$.FILENAME], [[17, 4]]);
+var root_1 = $.add_locations($.from_html(`<span>2</span>`), Code[$.FILENAME], [[21, 6]]);
+var root_2 = $.add_locations($.from_html(`<span>3</span>`), Code[$.FILENAME], [[25, 4]]);
+var root_3 = $.from_html(`<!> <!> <!>`, 1);
+var root_4 = $.from_html(`<!> <!>`, 1);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	function onClick() {
+		visible = !visible;
+	}
+
+	let visible = true;
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_4();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Button(node, {
+			$$events: { click: onClick },
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text = $.text();
+
+				$.template_effect(() => $.set_text(text, visible ? 'Hide' : 'Show'));
+				$.append($$anchor, text);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		13,
+		0,
+		{ componentTag: 'Button' }
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Splitpanes(node_1, {
+			style: 'height: 400px',
+			children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+				var fragment_2 = root_3();
+				var node_2 = $.first_child(fragment_2);
+
+				$.add_svelte_meta(
+					() => Pane(node_2, {
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var span = root();
+
+							root.hydrate_assign_locations(span);
+							$.append($$anchor, span);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					16,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_3 = $.sibling(node_2, 2);
+
+				{
+					var consequent = ($$anchor) => {
+						$.add_svelte_meta(
+							() => Pane($$anchor, {
+								children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+									var span_1 = root_1();
+
+									root_1.hydrate_assign_locations(span_1);
+									$.append($$anchor, span_1);
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							Code,
+							20,
+							4,
+							{ componentTag: 'Pane' }
+						);
+					};
+
+					$.add_svelte_meta(
+						() => $.if(node_3, ($$render) => {
+							if (visible) $$render(consequent);
+						}),
+						'if',
+						Code,
+						19,
+						2
+					);
+				}
+
+				var node_4 = $.sibling(node_3, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_4, {
+						children: $.wrap_snippet(Code, ($$anchor, $$slotProps) => {
+							var span_2 = root_2();
+
+							root_2.hydrate_assign_locations(span_2);
+							$.append($$anchor, span_2);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Code,
+					24,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				$.append($$anchor, fragment_2);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Code,
+		15,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 353 src/routes/examples/toggle-panes/code.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`visible` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 10,
+			"column": 6,
+			"character": 169
+		},
+		"end": {
+			"line": 10,
+			"column": 13,
+			"character": 176
+		}
+	}
+]
+
+=== 951 src/routes/minified-size/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/minified-size/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { asset } from '$app/paths';
+
+var root = $.add_locations($.from_html(`<img alt="Minified Size"/> <p>The badge above shows the minimized size of the library when all features are used. <br/> Please note, the size includes type definitions, styles and components.</p>`, 1), _page[$.FILENAME], [[5, 0], [7, 0, [[9, 2]]]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var img = $.first_child(fragment);
+
+	$.next(2);
+	$.template_effect(($0) => $.set_attribute(img, 'src', $0), [() => asset('/minified-size-badge.svg')]);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2843 src/routes/test/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/test/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+var root = $.add_locations($.from_html(`<span>1</span>`), _page[$.FILENAME], [[7, 4]]);
+var root_1 = $.add_locations($.from_html(`<span>2</span>`), _page[$.FILENAME], [[10, 4]]);
+var root_2 = $.add_locations($.from_html(`<span>3</span>`), _page[$.FILENAME], [[13, 4]]);
+var root_3 = $.add_locations($.from_html(`<span>4</span>`), _page[$.FILENAME], [[16, 4]]);
+var root_4 = $.from_html(`<!> <!> <!> <!>`, 1);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Splitpanes($$anchor, {
+			id: 'mysplitpane',
+			horizontal: true,
+			style: 'height: 400px',
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_1 = root_4();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => Pane(node, {
+						size: 65,
+						children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+							var span = root();
+
+							root.hydrate_assign_locations(span);
+							$.append($$anchor, span);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					_page,
+					6,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_1 = $.sibling(node, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_1, {
+						size: 10,
+						children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+							var span_1 = root_1();
+
+							root_1.hydrate_assign_locations(span_1);
+							$.append($$anchor, span_1);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					_page,
+					9,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_2 = $.sibling(node_1, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_2, {
+						children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+							var span_2 = root_2();
+
+							root_2.hydrate_assign_locations(span_2);
+							$.append($$anchor, span_2);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					_page,
+					12,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				var node_3 = $.sibling(node_2, 2);
+
+				$.add_svelte_meta(
+					() => Pane(node_3, {
+						children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+							var span_3 = root_3();
+
+							root_3.hydrate_assign_locations(span_3);
+							$.append($$anchor, span_3);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					_page,
+					15,
+					2,
+					{ componentTag: 'Pane' }
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		_page,
+		5,
+		0,
+		{ componentTag: 'Splitpanes' }
+	);
+
+	return $.pop($$exports);
+}

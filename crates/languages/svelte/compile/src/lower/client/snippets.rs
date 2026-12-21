@@ -61,14 +61,24 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 self.reads.remove(&symbol);
             }
         }
+        let dev = self.development.dev;
+        if dev {
+            // A development build checks that the snippet is called as one.
+            let arguments = crate::lower::dev::spread(b, b.id("arguments"));
+            let validate = b.member(b.id("$"), "validate_snippet_args");
+            leading.push(b.statement(crate::lower::dev::call(b, validate, [arguments])));
+        }
         leading.extend(parameters.declarations);
         leading.extend(body?);
         let declarations = leading;
-        let callback = b.arrow_block(
-            b.formal_parameters(parameters.arguments),
-            declarations,
-            false,
-        );
+        let parameters = b.formal_parameters(parameters.arguments);
+        // `arguments` needs a function, not an arrow.
+        let callback = if dev {
+            let function = b.function_expression(None, parameters, declarations, false);
+            b.runtime("wrap_snippet", [b.id(&self.component_name), function])
+        } else {
+            b.arrow_block(parameters, declarations, false)
+        };
         let name = b.binding_at(
             self.snippet_name(snippet),
             snippet_name_span(self.javascript, snippet),
@@ -133,11 +143,17 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 b.call(callee, list)
             }
         };
-        statements.push(b.statement(call));
-        lists.initializer.push(if statements.len() == 1 {
-            statements.pop().expect("one statement")
-        } else {
-            b.block(statements)
-        });
+        let callee_span = oxc_span::GetSpan::span(
+            render_call(self.javascript.get_expression(expression))
+                .0
+                .callee
+                .get_inner_expression(),
+        );
+        let name = &self.source_text[callee_span.start as usize..callee_span.end as usize];
+        let start = self.compiler_syntax_tree.node(identifier).span.start_offset;
+        statements.push(self.svelte_meta(call, start, "render", Some(("snippetName", name))));
+        lists
+            .initializer
+            .push(super::single_or_block(b, statements));
     }
 }

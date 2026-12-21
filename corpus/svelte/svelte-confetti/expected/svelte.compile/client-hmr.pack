@@ -1,0 +1,4300 @@
+# rsvelte pack 1
+=== 2709 src/lib/Confetti.svelte	css
+
+  .confetti-holder.svelte-1l3pvrr {
+    position: relative;
+  }
+
+  @keyframes svelte-1l3pvrr-rotate {
+    0% {
+      transform: skew(var(--skew)) rotate3d(var(--full-rotation));
+    }
+
+    100% {
+      transform: skew(var(--skew)) rotate3d(var(--rotation-xyz), calc(var(--rotation-deg) + 360deg));
+    }
+  }
+
+  @keyframes svelte-1l3pvrr-translate {
+    0% {
+      opacity: 1;
+    }
+
+    8% {
+      transform: translateY(calc(var(--translate-y) * 0.95)) translateX(calc(var(--translate-x) * (var(--x-spread) * 0.9)));
+      opacity: 1;
+    }
+
+    12% {
+      transform: translateY(var(--translate-y)) translateX(calc(var(--translate-x) * (var(--x-spread) * 0.95)));
+      opacity: 1;
+    }
+
+    16% {
+      transform: translateY(var(--translate-y)) translateX(calc(var(--translate-x) * var(--x-spread)));
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(calc(var(--translate-y) + var(--fall-distance))) translateX(var(--translate-x));
+      opacity: 0;
+    }
+  }
+
+  @keyframes svelte-1l3pvrr-no-gravity-translate {
+    0% {
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(var(--translate-y)) translateX(var(--translate-x));
+      opacity: 0;
+    }
+  }
+
+  .confetti.svelte-1l3pvrr {
+    --translate-y: calc(-200px * var(--translate-y-multiplier));
+    --translate-x: calc(200px * var(--translate-x-multiplier));
+    position: absolute;
+    height: calc(var(--size) * var(--scale));
+    width: calc(var(--size) * var(--scale));
+    animation: svelte-1l3pvrr-translate var(--transition-duration) var(--transition-delay) var(--transition-iteration-count) linear;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .confetti.svelte-1l3pvrr::before {
+    --full-rotation: var(--rotation-xyz), var(--rotation-deg);
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--color);
+    background-size: contain;
+    transform: skew(var(--skew)) rotate3d(var(--full-rotation));
+    animation: svelte-1l3pvrr-rotate var(--transition-duration) var(--transition-delay) var(--transition-iteration-count) linear;
+  }
+
+  .rounded.svelte-1l3pvrr .confetti:where(.svelte-1l3pvrr)::before {
+    border-radius: 50%;
+  }
+
+  .cone.svelte-1l3pvrr .confetti:where(.svelte-1l3pvrr) {
+    --translate-x: calc(200px * var(--translate-y-multiplier) * var(--translate-x-multiplier));
+  }
+
+  .no-gravity.svelte-1l3pvrr .confetti:where(.svelte-1l3pvrr) {
+    animation-name: svelte-1l3pvrr-no-gravity-translate;
+    animation-timing-function: ease-out;
+  }
+
+  @media (prefers-reduced-motion) {
+    .reduced-motion.svelte-1l3pvrr .confetti:where(.svelte-1l3pvrr),
+    .reduced-motion.svelte-1l3pvrr .confetti:where(.svelte-1l3pvrr)::before {
+      animation: none;
+    }
+  }
+
+=== 6617 src/lib/Confetti.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Confetti[$.FILENAME] = 'src/lib/Confetti.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from "svelte";
+
+var root = $.add_locations($.from_html(`<div class="confetti svelte-1l3pvrr"></div>`), Confetti[$.FILENAME], [[83, 6]]);
+var root_1 = $.add_locations($.from_html(`<div></div>`), Confetti[$.FILENAME], [[71, 2]]);
+
+function Confetti($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Confetti);
+
+	/**
+	 * @typedef {Object} Props
+	 * @property {number} [size] The maximum size of each confetti piece, each piece will randomly be given a size up to this number
+	 * @property {[number, number]} [x] The X multiplier of the distance between which the pieces will fly horizontally
+	 * @property {[number, number]} [y] The Y multiplier of the distance between which the pieces will fly vertically
+	 * @property {number} [duration] The total duration of the animation in milliseconds
+	 * @property {boolean} [infinite] Whether the effect should loop infinitely
+	 * @property {[number, number]} [delay] Range of random delay between two values, in milliseconds, which will be randomly given to each piece
+	 * @property {[number, number]} [colorRange] Hue color range between which the confetti will be colored
+	 * @property {string[]} [colorArray] An array of colors in any valid CSS value, colors will be asigned to each piece randomly from this array
+	 * @property {number} [amount] The amount of confetti pieces in total, high numbers might lead to performance issues
+	 * @property {number | "infinite" | "initial" | "inherit"} [iterationCount] The number of times the animation will fire, allows any value valid for the css prop `animation-iteration-count`
+	 * @property {string} [fallDistance] The distance elements fall, represented as a css value such as "10px" or "5rem"
+	 * @property {boolean} [rounded] Whether the confetti pieces should have rounded edges
+	 * @property {boolean} [cone] Whether the effect should be shaped like a cone, rather than more box-shaped
+	 * @property {boolean} [noGravity] Whether gravity should be disabled for the effect
+	 * @property {number} [xSpread] The horizontal spread of the effect as it falls down, from 0 to 1
+	 * @property {boolean} [destroyOnComplete] Whether to destroy the elements after the animation is complete
+	 * @property {boolean} [disableForReducedMotion] Disable the effect if reduced motion is enabled
+	 */
+	/** @type {Props} */
+	const size = $.prop($$props, 'size', 3, 10),
+		x = $.prop($$props, 'x', 19, () => [-0.5, 0.5]),
+		y = $.prop($$props, 'y', 19, () => [0.25, 1]),
+		duration = $.prop($$props, 'duration', 3, 2000),
+		infinite = $.prop($$props, 'infinite', 3, false),
+		delay = $.prop($$props, 'delay', 19, () => [0, 50]),
+		colorRange = $.prop($$props, 'colorRange', 19, () => [0, 360]),
+		colorArray = $.prop($$props, 'colorArray', 19, () => []),
+		amount = $.prop($$props, 'amount', 3, 50),
+		iterationCount = $.prop($$props, 'iterationCount', 3, 1),
+		fallDistance = $.prop($$props, 'fallDistance', 3, "100px"),
+		rounded = $.prop($$props, 'rounded', 3, false),
+		cone = $.prop($$props, 'cone', 3, false),
+		noGravity = $.prop($$props, 'noGravity', 3, false),
+		xSpread = $.prop($$props, 'xSpread', 3, 0.15),
+		destroyOnComplete = $.prop($$props, 'destroyOnComplete', 3, true),
+		disableForReducedMotion = $.prop($$props, 'disableForReducedMotion', 3, false);
+
+	let complete = $.tag($.state(false), 'complete');
+
+	onMount(() => {
+		if (!destroyOnComplete() || infinite() || $.strict_equals(typeof iterationCount(), "string")) return;
+
+		setTimeout(() => $.set(complete, true), (duration() + delay()[1]) * iterationCount());
+	});
+
+	/**
+		 * @param {number} min
+		 * @param {number} max
+	 * @returns {number}
+		 */
+	function randomBetween(min, max) {
+		return Math.random() * (max - min) + min;
+	}
+
+	/** @returns {string} */
+	function getColor() {
+		if (colorArray().length) return colorArray()[Math.round(Math.random() * (colorArray().length - 1))]; else return `hsl(${Math.round(randomBetween(colorRange()[0], colorRange()[1]))}, 75%, 50%)`;
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var div = root_1();
+			let classes;
+
+			$.add_svelte_meta(
+				() => $.each(div, 21, () => ({ length: amount() }), $.index, ($$anchor, _) => {
+					var div_1 = root();
+
+					$.template_effect(
+						($0, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10) => $.set_style(div_1, `
+        --color: ${$0 ?? ''};
+        --skew: ${$1 ?? ''}deg,${$2 ?? ''}deg;
+        --rotation-xyz: ${$3 ?? ''}, ${$4 ?? ''}, ${$5 ?? ''};
+        --rotation-deg: ${$6 ?? ''}deg;
+        --translate-y-multiplier: ${$7 ?? ''};
+        --translate-x-multiplier: ${$8 ?? ''};
+        --scale: ${$9 ?? ''};
+        --transition-delay: ${$10 ?? ''}ms;
+        --transition-duration: ${infinite()
+							? `calc(${duration()}ms * var(--scale))`
+							: `${duration()}ms`};`),
+						[
+							() => getColor(),
+							() => randomBetween(-45, 45),
+							() => randomBetween(-45, 45),
+							() => randomBetween(-10, 10),
+							() => randomBetween(-10, 10),
+							() => randomBetween(-10, 10),
+							() => randomBetween(0, 360),
+							() => randomBetween(y()[0], y()[1]),
+							() => randomBetween(x()[0], x()[1]),
+							() => 0.1 * randomBetween(2, 10),
+							() => randomBetween(delay()[0], delay()[1])
+						]
+					);
+
+					root.hydrate_assign_locations(div_1);
+					$.append($$anchor, div_1);
+				}),
+				'each',
+				Confetti,
+				82,
+				4
+			);
+
+			$.reset(div);
+
+			$.template_effect(() => {
+				classes = $.set_class(div, 1, 'confetti-holder svelte-1l3pvrr', null, classes, {
+					rounded: rounded(),
+					cone: cone(),
+					'no-gravity': noGravity(),
+					'reduced-motion': disableForReducedMotion()
+				});
+
+				$.set_style(div, `
+    --fall-distance: ${fallDistance() ?? ''};
+    --size: ${size() ?? ''}px;
+    --x-spread: ${1 - xSpread()};
+    --transition-iteration-count: ${(infinite() ? "infinite" : iterationCount()) ?? ''};`);
+			});
+
+			root_1.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (!$.get(complete)) $$render(consequent);
+			}),
+			'if',
+			Confetti,
+			70,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Confetti = $.hmr(Confetti);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1l3pvrr');
+		Confetti[$.HMR].update(module.default);
+	});
+}
+
+export default Confetti;
+=== 3175 src/routes/+page.svelte	css
+
+	:root {
+		--primary: #ff3e00;
+		--primary-light: #ff602b;
+		--text-color: #444;
+		--text-color-light: #666;
+		--text-color-lightest: black;
+		--border-color: #edf3f0;
+		--bg-well: #f6fafd;
+		--bg-body: #fff;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--text-color: #b7c0d1;
+			--text-color-light: #8e99af;
+			--text-color-lightest: white;
+			--border-color: #363d49;
+			--bg-well: #1d2027;
+			--bg-body: #16181d;
+		}
+	}
+
+	body {
+		padding: 0;
+		margin: 0;
+		background: var(--bg-body);
+		color: var(--text-color);
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+		overflow-x: hidden;
+	}
+
+	h1.svelte-1uha8ag {
+		display: flex;
+		align-items: center;
+		margin: 0;
+		color: var(--text-color-lightest);
+	}
+
+	h2.svelte-1uha8ag {
+		margin: 3rem 0 1.5rem;
+		color: var(--text-color-lightest);
+	}
+
+	h3.svelte-1uha8ag {
+		margin-top: 0;
+	}
+
+	code.svelte-1uha8ag {
+		display: block;
+		margin-top: 1rem;
+		color: var(--text-color-light);
+		font-size: .75rem;
+		line-height: 1.5em;
+	}
+
+	code.inline.svelte-1uha8ag {
+		display: inline;
+	}
+
+	mark.svelte-1uha8ag {
+		background: none;
+		color: var(--primary);
+	}
+
+	a.svelte-1uha8ag {
+		color: var(--primary);
+	}
+
+	p.svelte-1uha8ag:first-child {
+		margin-top: 0;
+	}
+
+	button.svelte-1uha8ag {
+		appearance: none;
+		-webkit-appearance: none;
+		background: var(--primary);
+		padding: 0.5rem 0.75rem;
+		margin: 0.25rem 0;
+		border: 0;
+		border-radius: 0.25rem;
+		font-size: 1rem;
+		color: white;
+		cursor: pointer;
+		transition: outline 100ms, transform 100ms;
+	}
+
+	button.svelte-1uha8ag:hover {
+		background: var(--primary-light);
+	}
+
+	button.svelte-1uha8ag:focus-visible:not(:active) {
+		outline: 3px solid var(--text-color-lightest);
+	}
+
+	button.svelte-1uha8ag:active {
+		transform: scale(0.95);
+	}
+
+	.buttons.svelte-1uha8ag {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.5rem;
+	}
+
+	.button-code-group.svelte-1uha8ag {
+		display: grid;
+		grid-template-columns: 7rem auto;
+		align-items: center;
+		gap: 1rem;
+		margin: 0.5rem 0;
+	}
+
+	.button-code-group.svelte-1uha8ag button:where(.svelte-1uha8ag) {
+		width: 100%;
+	}
+
+	.button-code-group.svelte-1uha8ag code:where(.svelte-1uha8ag) {
+		margin: 0;
+	}
+
+	.well.svelte-1uha8ag {
+		padding: .35rem .5rem;
+		border-radius: .5rem;
+		border: 1px solid var(--border-color);
+		background: var(--bg-well);
+	}
+
+	.header.svelte-1uha8ag {
+		margin: 6rem 0 0;
+	}
+
+	.header svg {
+		width: 100%;
+		height: 5px;
+	}
+
+	.wrapper.svelte-1uha8ag {
+		max-width: 540px;
+		margin: 0 auto;
+		padding: 0 1rem 6rem;
+	}
+
+	.block.svelte-1uha8ag {
+		padding: 3rem 0;
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.description.svelte-1uha8ag {
+		margin-bottom: 1rem;
+	}
+
+	@media (min-width: 600px) {
+		.description.svelte-1uha8ag {
+			margin-bottom: 0;
+		}
+	}
+
+	.table.svelte-1uha8ag {
+		display: grid;
+		grid-template-columns: 1fr 1fr 3fr;
+		grid-gap: 1rem .5rem;
+	}
+
+	.table.svelte-1uha8ag strong:where(.svelte-1uha8ag) {
+		color: var(--text-color);
+	}
+
+	.table.svelte-1uha8ag code:where(.svelte-1uha8ag) {
+		margin-top: 0;
+		line-height: 1.3rem;
+	}
+
+=== 110357 src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Confetti from "$lib/Confetti.svelte";
+import ToggleConfetti from "./ToggleConfetti.svelte";
+import ConfettiOnClick from "./ConfettiOnClick.svelte";
+import CodeBlock from "./CodeBlock.svelte";
+
+var root = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Default</button>`), _page[$.FILENAME], [[42, 4]]);
+var root_1 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Lots</button>`), _page[$.FILENAME], [[48, 4]]);
+var root_2 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Few</button>`), _page[$.FILENAME], [[54, 4]]);
+var root_3 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Large</button>`), _page[$.FILENAME], [[60, 4]]);
+var root_4 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Rounded</button>`), _page[$.FILENAME], [[66, 4]]);
+var root_5 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Colored</button>`), _page[$.FILENAME], [[72, 4]]);
+var root_6 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Multi Colored</button>`), _page[$.FILENAME], [[78, 4]]);
+var root_7 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Images</button>`), _page[$.FILENAME], [[84, 4]]);
+var root_8 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Gradient</button>`), _page[$.FILENAME], [[90, 4]]);
+var root_9 = $.from_html(`<!> <!> <!>`, 1);
+var root_10 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Flag</button>`), _page[$.FILENAME], [[96, 4]]);
+var root_11 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Vertical</button>`), _page[$.FILENAME], [[104, 4]]);
+var root_12 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Horizontal</button>`), _page[$.FILENAME], [[110, 4]]);
+var root_13 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Cone</button>`), _page[$.FILENAME], [[116, 4]]);
+var root_14 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">All around</button>`), _page[$.FILENAME], [[122, 4]]);
+var root_15 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Explosion</button>`), _page[$.FILENAME], [[128, 4]]);
+var root_16 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Sparkles</button>`), _page[$.FILENAME], [[134, 4]]);
+var root_17 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Spray</button>`), _page[$.FILENAME], [[140, 4]]);
+var root_18 = $.from_html(`<!> <!> <!>`, 1);
+var root_19 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Feathered</button>`), _page[$.FILENAME], [[146, 4]]);
+var root_20 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Constant</button>`), _page[$.FILENAME], [[154, 4]]);
+var root_21 = $.add_locations($.from_html(`<div style="position: fixed; top: -50px; left: 0; height: 100vh; width: 100vw; display: flex; justify-content: center; overflow: hidden; pointer-events: none;"><!></div>`), _page[$.FILENAME], [[162, 4]]);
+var root_22 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Fullscreen</button>`), _page[$.FILENAME], [[160, 4]]);
+var root_23 = $.add_locations($.from_html(`yarn add <mark class="svelte-1uha8ag">svelte-confetti@^1.0.0</mark> --dev`, 1), _page[$.FILENAME], [[178, 13]]);
+var root_24 = $.add_locations($.from_html(`yarn add <mark class="svelte-1uha8ag">svelte-confetti@^2.0.0</mark> --dev`, 1), _page[$.FILENAME], [[182, 13]]);
+var root_25 = $.add_locations($.from_html(`npm install <mark class="svelte-1uha8ag">svelte-confetti@^1.0.0</mark> --save-dev`, 1), _page[$.FILENAME], [[188, 16]]);
+var root_26 = $.add_locations($.from_html(`npm install <mark class="svelte-1uha8ag">svelte-confetti@^2.0.0</mark> --save-dev`, 1), _page[$.FILENAME], [[192, 16]]);
+var root_27 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Default</button>`), _page[$.FILENAME], [[217, 5]]);
+var root_28 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Default</button>`), _page[$.FILENAME], [[237, 5]]);
+var root_29 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Left</button>`), _page[$.FILENAME], [[249, 5]]);
+var root_30 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Right</button>`), _page[$.FILENAME], [[261, 5]]);
+var root_31 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Up</button>`), _page[$.FILENAME], [[273, 5]]);
+var root_32 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Down</button>`), _page[$.FILENAME], [[285, 5]]);
+var root_33 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Everywhere</button>`), _page[$.FILENAME], [[297, 5]]);
+var root_34 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Few</button>`), _page[$.FILENAME], [[317, 5]]);
+var root_35 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Default</button>`), _page[$.FILENAME], [[329, 5]]);
+var root_36 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Lots</button>`), _page[$.FILENAME], [[341, 5]]);
+var root_37 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Too many</button>`), _page[$.FILENAME], [[353, 5]]);
+var root_38 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Default</button>`), _page[$.FILENAME], [[373, 5]]);
+var root_39 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Cone</button>`), _page[$.FILENAME], [[385, 5]]);
+var root_40 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Right</button>`), _page[$.FILENAME], [[399, 5]]);
+var root_41 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Right Cone</button>`), _page[$.FILENAME], [[411, 5]]);
+var root_42 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Tiny</button>`), _page[$.FILENAME], [[433, 5]]);
+var root_43 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Huge</button>`), _page[$.FILENAME], [[445, 5]]);
+var root_44 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Round</button>`), _page[$.FILENAME], [[459, 5]]);
+var root_45 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Short delay</button>`), _page[$.FILENAME], [[479, 5]]);
+var root_46 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Long delay</button>`), _page[$.FILENAME], [[491, 5]]);
+var root_47 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Default</button>`), _page[$.FILENAME], [[505, 5]]);
+var root_48 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Long delay</button>`), _page[$.FILENAME], [[517, 5]]);
+var root_49 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Infinite</button>`), _page[$.FILENAME], [[531, 5]]);
+var root_50 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Green range</button>`), _page[$.FILENAME], [[551, 5]]);
+var root_51 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Array</button>`), _page[$.FILENAME], [[563, 5]]);
+var root_52 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Different values</button>`), _page[$.FILENAME], [[575, 5]]);
+var root_53 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Gradient</button>`), _page[$.FILENAME], [[589, 5]]);
+var root_54 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Images</button>`), _page[$.FILENAME], [[601, 5]]);
+var root_55 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Random</button>`), _page[$.FILENAME], [[615, 5]]);
+var root_56 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Slow fall</button>`), _page[$.FILENAME], [[635, 5]]);
+var root_57 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Fast fall</button>`), _page[$.FILENAME], [[647, 5]]);
+var root_58 = $.add_locations($.from_html(`<div slot="label"><button class="svelte-1uha8ag">No fall</button> <small>Notice how it's set to <code class="inline svelte-1uha8ag">0px</code> and not just <code class="inline svelte-1uha8ag">0</code></small></div>`), _page[$.FILENAME], [[659, 5, [[660, 6], [664, 6, [[664, 36], [664, 81]]]]]]);
+var root_59 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">No gravity</button>`), _page[$.FILENAME], [[679, 5]]);
+var root_60 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">No gravity explosion</button>`), _page[$.FILENAME], [[691, 5]]);
+var root_61 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Small spread</button>`), _page[$.FILENAME], [[705, 5]]);
+var root_62 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Large spread</button>`), _page[$.FILENAME], [[717, 5]]);
+var root_63 = $.from_html(`<!> <!> <!>`, 1);
+var root_64 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Dutch</button>`), _page[$.FILENAME], [[740, 5]]);
+var root_65 = $.from_html(`<!> <!> <!>`, 1);
+var root_66 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Swedish</button>`), _page[$.FILENAME], [[758, 5]]);
+var root_67 = $.from_html(`<!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!>`, 1);
+var root_68 = $.add_locations($.from_html(`<div slot="label"><button class="svelte-1uha8ag">USA</button></div>`), _page[$.FILENAME], [[776, 5, [[777, 6]]]]);
+var root_69 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Not feathered</button>`), _page[$.FILENAME], [[826, 5]]);
+var root_70 = $.from_html(`<!> <!> <!>`, 1);
+var root_71 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Feathered</button>`), _page[$.FILENAME], [[840, 5]]);
+var root_72 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Cone</button>`), _page[$.FILENAME], [[864, 5]]);
+var root_73 = $.from_html(`<!> <!> <!>`, 1);
+var root_74 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Feathered cone</button>`), _page[$.FILENAME], [[878, 5]]);
+var root_75 = $.from_html(`<!> <!> <!>`, 1);
+var root_76 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Feathered and delayed</button>`), _page[$.FILENAME], [[902, 5]]);
+var root_77 = $.from_html(`<!> <!> <!> <!>`, 1);
+var root_78 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Animate</button>`), _page[$.FILENAME], [[926, 5]]);
+var root_79 = $.from_html(`<!> <!> <!>`, 1);
+var root_80 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Animate explosion</button>`), _page[$.FILENAME], [[952, 5]]);
+var root_81 = $.add_locations($.from_html(`<div style="position: fixed; top: -50px; left: 0; height: 100vh; width: 100vw; display: flex; justify-content: center; overflow: hidden; pointer-events: none;"><!></div>`), _page[$.FILENAME], [[986, 5]]);
+var root_82 = $.add_locations($.from_html(`<button slot="label" class="svelte-1uha8ag">Fullscreen</button>`), _page[$.FILENAME], [[984, 5]]);
+
+var root_83 = $.add_locations($.from_html(`<div class="wrapper svelte-1uha8ag"><div class="header svelte-1uha8ag"><h1 class="svelte-1uha8ag"><!> <mark class="svelte-1uha8ag">Svelte</mark>&nbsp;Confetti <!></h1></div> <div class="block svelte-1uha8ag"><p class="svelte-1uha8ag">Add a little bit of flair to your app with some confetti 🎊! There are no dependencies and it's tiny in size. Even better; it works without JavaScript with the help of SSR in SvelteKit <em>(this page doesn't use SSR though)</em>!</p> <p class="svelte-1uha8ag"><a target="_blank" href="https://github.com/Mitcheljager/svelte-confetti" class="svelte-1uha8ag">GitHub</a> | <a target="_blank" href="https://svelte.dev/repl/21a63990161c481d97483c1f1d4de597" class="svelte-1uha8ag">REPL</a></p> <h2 class="svelte-1uha8ag">Demo</h2> <p class="svelte-1uha8ag">Click these buttons to see their effect. Most of these are not just a single toggle, they are a combination of multiple props. Don't worry we'll go over each one in the documentation further down the page!</p> <div class="buttons svelte-1uha8ag"><!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!></div> <br/> <!> <h2 class="svelte-1uha8ag">Installation</h2> <p class="svelte-1uha8ag">Install using Yarn or NPM.</p> <!> <!> <p class="svelte-1uha8ag">Include the component in your app.</p> <code class="well svelte-1uha8ag">import &#123; <mark class="svelte-1uha8ag">Confetti</mark> &#125; from "<mark class="svelte-1uha8ag">svelte-confetti</mark>"</code> <code class="well svelte-1uha8ag">&lt;<mark class="svelte-1uha8ag">Confetti</mark> /&gt;</code></div> <h2 class="svelte-1uha8ag">Usage</h2> <mark class="svelte-1uha8ag">The Confetti comes without the buttons you will see in these examples. The buttons are simply used to demonstrate the effect in these docs.</mark> <div class="block svelte-1uha8ag"><div class="description svelte-1uha8ag">The component in it's most basic form. <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti /&gt;</code></div></div></div> <div class="block svelte-1uha8ag"><h3 class="svelte-1uha8ag">Spread</h3> <div class="description svelte-1uha8ag">The spread of confetti can be adjusted. The props <mark class="svelte-1uha8ag">x</mark> and <mark class="svelte-1uha8ag">y</mark> are used to determine how far the confetti spreads. For both values multipliers are used and these are to be supplied in an array of two with the lowest number first. For each confetti piece a random number between these two is picked. The higher the number the futher the spread. Negative numbers affect the direction. <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">x</mark>=&#123;[-0.5, 0.5]&#125; <mark class="svelte-1uha8ag">y</mark>=&#123;[0.25, 1]&#125; /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">x</mark>=&#123;[-1, -0.25]&#125; <mark class="svelte-1uha8ag">y</mark>=&#123;[0, 0.5]&#125; /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">x</mark>=&#123;[0.25, 1]&#125; <mark class="svelte-1uha8ag">y</mark>=&#123;[0, 0.5]&#125; /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">x</mark>=&#123;[-0.25, 0.25]&#125; <mark class="svelte-1uha8ag">y</mark>=&#123;[0.75, 1.5]&#125; /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">x</mark>=&#123;[-0.25, 0.25]&#125; <mark class="svelte-1uha8ag">y</mark>=&#123;[-0.75, -0.25]&#125; /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">x</mark>=&#123;[-0.5, 0.5]&#125; <mark class="svelte-1uha8ag">y</mark>=&#123;[-0.5, 0.5]&#125; /&gt;</code></div></div></div> <div class="block svelte-1uha8ag"><h3 class="svelte-1uha8ag">Amount</h3> <div class="description svelte-1uha8ag">The amount of particles that are launched can be adjusted with the <mark class="svelte-1uha8ag">amount</mark> property. This should always be a whole number. Be careful with going too high as it may impact performance. It will depends on the device and other performance heavy elements on the page, but try and keep it below 500. <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">amount</mark>=10 /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">amount</mark>=50 /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">amount</mark>=200 /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">amount</mark>=500 /&gt;</code></div></div></div> <div class="block svelte-1uha8ag"><h3 class="svelte-1uha8ag">Shape</h3> <div class="description svelte-1uha8ag">As you may have noticed from the previous buttons, the confetti tends to take on a fairly square shape. This can be mitigated a little bit by using the propery <mark class="svelte-1uha8ag">cone</mark>. This will cause the confetti to launch in a more cone like shape which is especially nice when using lots of particles. <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag"></code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">cone</mark> </code></div> This is especially effective when firing to the side, but we need to compensate with a larger x multiplier. <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti x=&#123;[0.25, 1]&#125; y=&#123;[0, 0.5]&#125; /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">cone</mark> x=&#123;[1, 2.5]&#125; y=&#123;[0.25, 0.75]&#125; /&gt;</code></div> The cones still have a fairly distinct cone shape to them, later on in these docs we will go over how to mitigate this.</div></div> <div class="block svelte-1uha8ag"><h3 class="svelte-1uha8ag">Size</h3> <div class="description svelte-1uha8ag">The size of the confetti pieces can be adjusted using the <mark class="svelte-1uha8ag">size</mark> property. <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">size</mark>=2 /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">size</mark>=30 /&gt;</code></div> We can also adjust the shape of the confetti pieces using the <mark class="svelte-1uha8ag">rounded</mark> property <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">rounded</mark> </code></div></div></div> <div class="block svelte-1uha8ag"><h3 class="svelte-1uha8ag">Timing</h3> <div class="description svelte-1uha8ag">By default all confetti comes out at just about the same time. There is a little bit of variance but it appears instant. That's what a confetti cannon does. We can change when each piece is fired by adjusted the range of the <mark class="svelte-1uha8ag">delay</mark> property. The delay is given in milliseconds. <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">delay</mark>=&#123;[0, 250]&#125; /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">delay</mark>=&#123;[0, 1500]&#125; /&gt;</code></div> We can also opt to have the animation play infinitely by setting the <mark class="svelte-1uha8ag">infinite</mark> property, at this point the delay mostly has a effect only when spawning in for the first time. (Click the button again to toggle it off) <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">infinite</mark> /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">infinite</mark> <mark class="svelte-1uha8ag">delay</mark>=&#123;[0, 1500]&#125; /&gt;</code></div> Alternatively we can let the animation play out fully before repeating. For this we can use the <mark class="svelte-1uha8ag">iterationCount</mark> property. This is especially useful during development to tweak the confetti without having to reload the page or set up a button. This can be set to a number or to "infinite", basically anything that would be accepted by the animation-iteration-count property in CSS. <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">iterationCount</mark>=infinite /&gt;</code></div></div></div> <div class="block svelte-1uha8ag"><h3 class="svelte-1uha8ag">Color</h3> <div class="description svelte-1uha8ag">You can adjust the colors of the confetti pieces in different ways. You can specify a hue using the <mark class="svelte-1uha8ag">colorRange</mark> property, which will use HSL colors with 75% saturation and 50% lightness. 0-360 is all colors, 75-175 would be only greens. Alternatively you can specifiy colors in an array using <mark class="svelte-1uha8ag">colorArray</mark>. This can take any CSS value that would be accepted as the background property. RGB, HEX, HSL, but even gradients and images. <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">colorRange</mark>=&#123;[75, 175]&#125; /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">colorArray</mark>=&#123;["#ffbe0b", "#fb5607", "#ff006e", "#8338ec", "#3a86ff"]&#125; /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">colorArray</mark>=&#123;["var(--primary)", "rgba(0, 255, 0, 0.5)", "white"]&#125; /&gt;</code></div> It's not just colors though, we can input any value valid to the background css property. This includes gradients and images. <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">colorArray</mark>=&#123;["linear-gradient(var(--primary), blue)"]&#125; /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">colorArray</mark>=&#123;["url(https://svelte.dev/favicon.png)", "url(https://github.githubassets.com/favicons/favicon-dark.png)"]&#125; /&gt;</code></div> Or we could set up a random color each time the component is mounted. <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">colorArray</mark>=&#123;[\`hsl($&#123;Math.floor(Math.random() * 360)&#125;, 75%, 50%)\`]&#125; /&gt;</code></div></div></div> <div class="block svelte-1uha8ag"><h3 class="svelte-1uha8ag">Gravity</h3> <div class="description svelte-1uha8ag">We can change how the confetti falls using the <mark class="svelte-1uha8ag">fallDistance</mark> property. We can make it fall faster, slow, or stop it from falling altogether. This property will accept any valid css property, except for 0. <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">fallDistance</mark>=50px /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">fallDistance</mark>=200px /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">fallDistance</mark>=0px /&gt;</code></div> We can also disable gravity and air resistance altogether and make it travel at a constant speed by setting the <mark class="svelte-1uha8ag">noGravity</mark> property. <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">noGravity</mark> </code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">noGravity</mark> </code></div> We can set how far the particles spread horizontally before and after the peak using the <mark class="svelte-1uha8ag">xSpread</mark> property. This expects a number between 0 and 1 but you can set it higher or lower for some odd results. <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">xSpread</mark>=0.1 /&gt;</code></div> <div class="button-code-group svelte-1uha8ag"><!> <code class="svelte-1uha8ag">&lt;Confetti <mark class="svelte-1uha8ag">xSpread</mark>=0.4 /&gt;</code></div></div></div> <div class="block svelte-1uha8ag"><h3 class="svelte-1uha8ag">Multiple components</h3> <div class="description svelte-1uha8ag">We can combine multiple Confetti components to create neat effects.<br/> For example we could combine multiple components each with different colors and different areas to create flags! <small>(Blues aren't the actual flag colors to make it a little easier to see on dark backgrounds)</small> <br/><br/> <div><!> <code class="well svelte-1uha8ag">&lt;Confetti y=&#123;[1.25, 1.5]&#125; x=&#123;[-1, 1]&#125; colorArray=&#123;["#c8102e"]&#125; /&gt; <br/> &lt;Confetti  y=&#123;[1, 1.25]&#125; x=&#123;[-1, 1]&#125; colorArray=&#123;["white"]&#125; /&gt; <br/> &lt;Confetti  y=&#123;[0.75, 1]&#125; x=&#123;[-1, 1]&#125; colorArray=&#123;["#3350ec"]&#125; /&gt; <br/></code></div> <br/> <div><!> <code class="well svelte-1uha8ag"> <br/> <br/> <br/></code></div> <br/> <div><!> <small>This one is heavy! This uses 1015 effects, more than recommended, but it looks neat!</small> <code class="well svelte-1uha8ag"> <br/> <br/> <br/> <br/> <br/> <br/> <br/> <br/> <br/> <br/> <br/> <br/> <br/> <br/></code></div> <br/> Flags are cool, but we can do plenty of other things. In this example we will "feather" the initial effect to give it a less defined shape. By default the effects have a fairly distinct shape to them which ruins the effect a little bit, especially when using lots of particles. <div class="button-code-group svelte-1uha8ag"><!> <div><code class="svelte-1uha8ag">&lt;Confetti y=&#123;[1.25, 1.5]&#125; x=&#123;[-1, 1]&#125; colorArray=&#123;["#c8102e"]&#125; /&gt;</code></div></div> <div class="button-code-group svelte-1uha8ag"><!> <div><code class="svelte-1uha8ag">&lt;Confetti x=&#123;[-0.5, 0.5]&#125; /&gt;</code> <code class="svelte-1uha8ag"></code> <code class="svelte-1uha8ag"></code></div></div> And with the cone property <div class="button-code-group svelte-1uha8ag"><!> <div><code class="svelte-1uha8ag"></code></div></div> <div class="button-code-group svelte-1uha8ag"><!> <div><code class="svelte-1uha8ag">&lt;Confetti cone x=&#123;[-0.5, 0.5]&#125; /&gt;</code> <code class="svelte-1uha8ag"></code> <code class="svelte-1uha8ag"></code></div></div> We can also combine this with a large delay to mitigate the effect further, but it makes it less cannon-y. <div class="button-code-group svelte-1uha8ag"><!> <div><code class="svelte-1uha8ag">&lt;Confetti x=&#123;[-0.5, 0.5]&#125; delay=&#123;[0, 250]&#125; /&gt;</code> <code class="svelte-1uha8ag"></code> <code class="svelte-1uha8ag"></code></div></div> We could also combine multiple components to create animations. <div class="button-code-group svelte-1uha8ag"><!> <div><code class="svelte-1uha8ag">&lt;Confetti cone x=&#123;[-1, -0.25]&#125; colorRange=&#123;[100, 200]&#125; /&gt;</code> <code class="svelte-1uha8ag">&lt;Confetti cone x=&#123;[-0.35, 0.35]&#125; delay=&#123;[500, 550]&#125; colorRange=&#123;[200, 300]&#125; /&gt;</code> <code class="svelte-1uha8ag">&lt;Confetti cone x=&#123;[0.25, 1]&#125; delay=&#123;[250, 300]&#125; colorRange=&#123;[100, 200]&#125; /&gt;</code> <code class="svelte-1uha8ag"></code></div></div> <div class="button-code-group svelte-1uha8ag"><!> <div><code class="svelte-1uha8ag"></code> <code class="svelte-1uha8ag"></code> <code class="svelte-1uha8ag"></code></div></div></div></div> <div class="block svelte-1uha8ag"><h3 class="svelte-1uha8ag">Styling it further</h3> <div class="description svelte-1uha8ag">We've now looked at all the different properties, but since this is just HTML and CSS you can style it further however you like. Let's look at some fullscreen examples. Having the effect fullscreen is not a simple toggle, but it is a simple bit of CSS. <br/><br/> <div><!> <code class="well svelte-1uha8ag">&lt;div style="<br/> &nbsp;position: fixed;<br/> &nbsp;top: -50px;<br/> &nbsp;left: 0;<br/> &nbsp;height: 100vh;<br/> &nbsp;width: 100vw;<br/> &nbsp;display: flex;<br/> &nbsp;justify-content: center;<br/> &nbsp;overflow: hidden;<br/> &nbsp;pointer-events: none;"&gt;<br/> <br/> &lt;/div&gt;</code></div> <br/> The element is fixed and placed just off screen so we can't see the confetti spawn in. The <mark class="svelte-1uha8ag">fallDistance</mark> property is set to <code class="inline svelte-1uha8ag">100vh</code> so they cover the entire screen. <br/> <br/> One thing you may have noticed is that if you click a button the previous confetti disappears immediately and new ones spawn in. We could change this by creating a new component for each click. Check out the code for this example in the <a target="_blank" href="https://svelte.dev/repl/21a63990161c481d97483c1f1d4de597" class="svelte-1uha8ag">REPL</a>. <br/> <br/> <!> <br/> <br/> <br/> <br/> You could also further style the confetti itself. Don't like the animation? Do it yourself! Target the confetti with <code class="inline svelte-1uha8ag">:global(.confetti)</code> and change the animation using <code class="inline svelte-1uha8ag">animation-name</code>, all values are set as css variables so you can easily use them yourself.</div></div> <h2 class="svelte-1uha8ag">Properties</h2> <div class="block svelte-1uha8ag"><p class="svelte-1uha8ag">This is a list of all configurable properties.</p> <div class="table svelte-1uha8ag"><strong class="svelte-1uha8ag">Property</strong> <strong class="svelte-1uha8ag">Default</strong> <strong class="svelte-1uha8ag">Description</strong> <code class="svelte-1uha8ag">size</code> <code class="svelte-1uha8ag">10</code> <div>The max size in pixels of the individual confetti pieces.</div> <code class="svelte-1uha8ag">x</code> <code class="svelte-1uha8ag">[-0.5, 0.5]</code> <div>The max horizontal range of the confetti pieces. Negative is left, positive is right. [-1, 1] would mean maximum of 200px left and 200px right.</div> <code class="svelte-1uha8ag">y</code> <code class="svelte-1uha8ag">[0.25, 1]</code> <div>The max vertical range of the confetti pieces. Negative is down, positive is up. [-1, 1] would mean maximum of 200px down and 200px up.</div> <code class="svelte-1uha8ag">duration</code> <code class="svelte-1uha8ag">2000</code> <div>Duration of the animation for each individual piece.</div> <code class="svelte-1uha8ag">infinite</code> <code class="svelte-1uha8ag">false</code> <div>If set to true the animation will play indefinitely.</div> <code class="svelte-1uha8ag">delay</code> <code class="svelte-1uha8ag">[0, 50]</code> <div>Used to set a random delay for each piece. A large difference between each number will mean a longer spray time.</div> <code class="svelte-1uha8ag">colorRange</code> <code class="svelte-1uha8ag">[0, 360]</code> <div>Color range on the HSL color wheel. 0 to 360 is full RGB. 75 To 150 would be only green colors.</div> <code class="svelte-1uha8ag">colorArray</code> <code class="svelte-1uha8ag">[]</code> <div>Can be used to pick a random color from this array. Set just one array elements to have a single color. Accepts any viable css background property, including gradients and images.</div> <code class="svelte-1uha8ag">amount</code> <code class="svelte-1uha8ag">50</code> <div>Amount of particles spawned. The larger your spray the more pieces you might want. Be careful with too many as it might impact performance.</div> <code class="svelte-1uha8ag">iterationCount</code> <code class="svelte-1uha8ag">1</code> <div>How many times the animation will play before stopping. Is overwritten by the "infinite" property.</div> <code class="svelte-1uha8ag">fallDistance</code> <code class="svelte-1uha8ag">"100px"</code> <div>How far each piece falls. Accepts any css property, px, rem, vh, etc, but not 0.</div> <code class="svelte-1uha8ag">rounded</code> <code class="svelte-1uha8ag">false</code> <div>Set to true to make each confetti piece rounded.</div> <code class="svelte-1uha8ag">cone</code> <code class="svelte-1uha8ag">false</code> <div>Set to true to make the explosion appear in a cone like shape which might feel more realistic when dealing with a larger amount.</div> <code class="svelte-1uha8ag">noGravity</code> <code class="svelte-1uha8ag">false</code> <div>Set to true to make the particles accelerate at a constant speed without "falling" down. Give it a more explosion like effect.</div> <code class="svelte-1uha8ag">xSpread</code> <code class="svelte-1uha8ag">0.15</code> <div>A number from 0 to 1 that determines how far the particles spread horizontally. A low number will mean the x near the peak and the x near the end are similar.</div> <code class="svelte-1uha8ag">destroyOnComplete</code> <code class="svelte-1uha8ag">true</code> <div>By default the elements are removed when the animation is complete. Set to false to prevent this behaviour.</div> <code class="svelte-1uha8ag">disableForReducedMotion</code> <code class="svelte-1uha8ag">false</code> <div>Disable animations for those with reduced motion preferences.</div></div></div> <div class="block svelte-1uha8ag">Made by <a href="https://github.com/Mitcheljager" class="svelte-1uha8ag">Mitchel Jager</a></div></div>`), _page[$.FILENAME], [
+	[
+		8,
+		0,
+		[
+			[9, 1, [[10, 2, [[19, 3]]]]],
+			[
+				31,
+				1,
+				[
+					[32, 2, [[32, 190]]],
+					[34, 2, [[34, 5], [34, 92]]],
+					[36, 2],
+					[38, 2],
+					[40, 2],
+					[168, 2],
+					[172, 2],
+					[174, 2],
+					[196, 2],
+					[198, 2, [[199, 17], [199, 52]]],
+					[202, 2, [[203, 7]]]
+				]
+			],
+			[207, 1],
+			[209, 1],
+			[211, 1, [[212, 2, [[215, 3, [[222, 4]]]]]]],
+			[
+				229,
+				1,
+				[
+					[230, 2],
+					[
+						232,
+						2,
+						[
+							[233, 53],
+							[233, 72],
+							[235, 3, [[242, 4, [[243, 18], [243, 57]]]]],
+							[247, 3, [[254, 4, [[255, 18], [255, 57]]]]],
+							[259, 3, [[266, 4, [[267, 18], [267, 55]]]]],
+							[271, 3, [[278, 4, [[279, 18], [279, 59]]]]],
+							[283, 3, [[290, 4, [[291, 18], [291, 59]]]]],
+							[295, 3, [[302, 4, [[303, 18], [303, 57]]]]]
+						]
+					]
+				]
+			],
+
+			[
+				309,
+				1,
+				[
+					[310, 2],
+					[
+						312,
+						2,
+						[
+							[313, 70],
+							[315, 3, [[322, 4, [[323, 18]]]]],
+							[327, 3, [[334, 4, [[335, 18]]]]],
+							[339, 3, [[346, 4, [[347, 18]]]]],
+							[351, 3, [[358, 4, [[359, 18]]]]]
+						]
+					]
+				]
+			],
+
+			[
+				365,
+				1,
+				[
+					[366, 2],
+					[
+						368,
+						2,
+						[
+							[369, 163],
+							[371, 3, [[378, 4]]],
+							[383, 3, [[390, 4, [[391, 18]]]]],
+							[397, 3, [[404, 4]]],
+							[409, 3, [[416, 4, [[417, 18]]]]]
+						]
+					]
+				]
+			],
+
+			[
+				425,
+				1,
+				[
+					[426, 2],
+					[
+						428,
+						2,
+						[
+							[429, 61],
+							[431, 3, [[438, 4, [[439, 18]]]]],
+							[443, 3, [[450, 4, [[451, 18]]]]],
+							[455, 65],
+							[457, 3, [[464, 4, [[465, 18]]]]]
+						]
+					]
+				]
+			],
+
+			[
+				471,
+				1,
+				[
+					[472, 2],
+					[
+						474,
+						2,
+						[
+							[475, 228],
+							[477, 3, [[484, 4, [[485, 18]]]]],
+							[489, 3, [[496, 4, [[497, 18]]]]],
+							[501, 72],
+							[503, 3, [[510, 4, [[511, 18]]]]],
+							[515, 3, [[522, 4, [[523, 18], [523, 40]]]]],
+							[527, 99],
+							[529, 3, [[536, 4, [[537, 18]]]]]
+						]
+					]
+				]
+			],
+
+			[
+				543,
+				1,
+				[
+					[544, 2],
+					[
+						546,
+						2,
+						[
+							[547, 103],
+							[547, 308],
+							[549, 3, [[556, 4, [[557, 18]]]]],
+							[561, 3, [[568, 4, [[569, 18]]]]],
+							[573, 3, [[580, 4, [[581, 18]]]]],
+							[587, 3, [[594, 4, [[595, 18]]]]],
+							[599, 3, [[606, 4, [[607, 18]]]]],
+							[613, 3, [[620, 4, [[621, 18]]]]]
+						]
+					]
+				]
+			],
+
+			[
+				627,
+				1,
+				[
+					[628, 2],
+					[
+						630,
+						2,
+						[
+							[631, 50],
+							[633, 3, [[640, 4, [[641, 18]]]]],
+							[645, 3, [[652, 4, [[653, 18]]]]],
+							[657, 3, [[670, 4, [[671, 18]]]]],
+							[675, 115],
+							[677, 3, [[684, 4, [[685, 18]]]]],
+							[689, 3, [[696, 4, [[697, 18]]]]],
+							[701, 92],
+							[703, 3, [[710, 4, [[711, 18]]]]],
+							[715, 3, [[722, 4, [[723, 18]]]]]
+						]
+					]
+				]
+			],
+
+			[
+				729,
+				1,
+				[
+					[730, 2],
+					[
+						732,
+						2,
+						[
+							[733, 70],
+							[734, 116],
+							[736, 3],
+							[736, 7],
+							[738, 3, [[747, 4, [[748, 107], [749, 104], [750, 106]]]]],
+							[754, 3],
+							[756, 3, [[765, 4, [[766, 120], [767, 120], [768, 125]]]]],
+							[772, 3],
+							[
+								774,
+								3,
+								[
+									[800, 4],
+									[
+										802,
+										4,
+										[
+											[803, 121],
+											[804, 122],
+											[805, 120],
+											[806, 122],
+											[807, 120],
+											[808, 122],
+											[809, 120],
+											[810, 122],
+											[811, 117],
+											[812, 119],
+											[813, 115],
+											[814, 117],
+											[815, 117],
+											[816, 119]
+										]
+									]
+								]
+							],
+							[820, 3],
+							[824, 3, [[831, 4, [[832, 5]]]]],
+							[838, 3, [[847, 4, [[848, 5], [851, 5], [854, 5]]]]],
+							[862, 3, [[869, 4, [[870, 5]]]]],
+							[876, 3, [[885, 4, [[886, 5], [889, 5], [892, 5]]]]],
+							[900, 3, [[909, 4, [[910, 5], [913, 5], [916, 5]]]]],
+							[924, 3, [[934, 4, [[935, 5], [938, 5], [941, 5], [944, 5]]]]],
+							[950, 3, [[959, 4, [[960, 5], [963, 5], [966, 5]]]]]
+						]
+					]
+				]
+			],
+
+			[
+				974,
+				1,
+				[
+					[975, 2],
+					[
+						977,
+						2,
+						[
+							[980, 3],
+							[980, 7],
+							[
+								982,
+								3,
+								[
+									[
+										991,
+										4,
+										[
+											[992, 20],
+											[993, 27],
+											[994, 22],
+											[995, 19],
+											[996, 25],
+											[997, 24],
+											[998, 25],
+											[999, 35],
+											[1000, 28],
+											[1001, 37],
+											[1003, 6]
+										]
+									]
+								]
+							],
+							[1008, 3],
+							[1010, 94],
+							[1010, 139],
+							[1012, 3],
+							[1013, 3],
+							[1015, 240],
+							[1017, 3],
+							[1018, 3],
+							[1022, 3],
+							[1023, 3],
+							[1024, 3],
+							[1025, 3],
+							[1027, 120],
+							[1027, 198]
+						]
+					]
+				]
+			],
+			[1031, 1],
+			[
+				1033,
+				1,
+				[
+					[1034, 2],
+					[
+						1036,
+						2,
+						[
+							[1037, 3],
+							[1037, 29],
+							[1037, 54],
+							[1039, 3],
+							[1039, 21],
+							[1039, 37],
+							[1040, 3],
+							[1040, 18],
+							[1040, 43],
+							[1041, 3],
+							[1041, 18],
+							[1041, 41],
+							[1042, 3],
+							[1042, 25],
+							[1042, 43],
+							[1043, 3],
+							[1043, 25],
+							[1043, 44],
+							[1044, 3],
+							[1044, 22],
+							[1044, 43],
+							[1045, 3],
+							[1045, 27],
+							[1045, 49],
+							[1046, 3],
+							[1046, 27],
+							[1046, 43],
+							[1047, 3],
+							[1047, 23],
+							[1047, 39],
+							[1048, 3],
+							[1048, 31],
+							[1048, 46],
+							[1049, 3],
+							[1049, 29],
+							[1049, 50],
+							[1050, 3],
+							[1050, 24],
+							[1050, 43],
+							[1051, 3],
+							[1051, 21],
+							[1051, 40],
+							[1052, 3],
+							[1052, 26],
+							[1052, 45],
+							[1053, 3],
+							[1053, 24],
+							[1053, 42],
+							[1054, 3],
+							[1054, 34],
+							[1054, 52],
+							[1055, 3],
+							[1055, 40],
+							[1055, 59]
+						]
+					]
+				]
+			],
+			[1059, 1, [[1060, 10]]]
+		]
+	]
+]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_83();
+	var div_1 = $.child(div);
+	var h1 = $.child(div_1);
+	var node = $.child(h1);
+
+	$.add_svelte_meta(
+		() => Confetti(node, {
+			infinite: true,
+			amount: 10,
+			x: [-0.5, -0.25],
+			y: [0.25, 0.5],
+			delay: [500, 2000],
+			colorArray: ["var(--primary)"]
+		}),
+		'component',
+		_page,
+		11,
+		3,
+		{ componentTag: 'Confetti' }
+	);
+
+	var node_1 = $.sibling(node, 4);
+
+	$.add_svelte_meta(
+		() => Confetti(node_1, {
+			infinite: true,
+			amount: 10,
+			x: [0.25, 0.5],
+			y: [0.25, 0.5],
+			delay: [500, 2000],
+			colorArray: ["white"]
+		}),
+		'component',
+		_page,
+		21,
+		3,
+		{ componentTag: 'Confetti' }
+	);
+
+	$.reset(h1);
+	$.reset(div_1);
+
+	var div_2 = $.sibling(div_1, 2);
+	var div_3 = $.sibling($.child(div_2), 8);
+	var node_2 = $.child(div_3);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_2, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment = $.comment();
+				var node_3 = $.first_child(fragment);
+
+				$.add_svelte_meta(() => Confetti(node_3, {}), 'component', _page, 44, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button = root();
+
+					root.hydrate_assign_locations(button);
+					$.append($$anchor, button);
+				}
+			}
+		}),
+		'component',
+		_page,
+		41,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_4 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_4, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_1 = $.comment();
+				var node_5 = $.first_child(fragment_1);
+
+				$.add_svelte_meta(() => Confetti(node_5, { amount: 200 }), 'component', _page, 50, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_1);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_1 = root_1();
+
+					root_1.hydrate_assign_locations(button_1);
+					$.append($$anchor, button_1);
+				}
+			}
+		}),
+		'component',
+		_page,
+		47,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_6 = $.sibling(node_4, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_6, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_2 = $.comment();
+				var node_7 = $.first_child(fragment_2);
+
+				$.add_svelte_meta(() => Confetti(node_7, { amount: 10 }), 'component', _page, 56, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_2);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_2 = root_2();
+
+					root_2.hydrate_assign_locations(button_2);
+					$.append($$anchor, button_2);
+				}
+			}
+		}),
+		'component',
+		_page,
+		53,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_8 = $.sibling(node_6, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_8, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_3 = $.comment();
+				var node_9 = $.first_child(fragment_3);
+
+				$.add_svelte_meta(() => Confetti(node_9, { size: 20 }), 'component', _page, 62, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_3);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_3 = root_3();
+
+					root_3.hydrate_assign_locations(button_3);
+					$.append($$anchor, button_3);
+				}
+			}
+		}),
+		'component',
+		_page,
+		59,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_10 = $.sibling(node_8, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_10, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_4 = $.comment();
+				var node_11 = $.first_child(fragment_4);
+
+				$.add_svelte_meta(() => Confetti(node_11, { rounded: true, size: 15 }), 'component', _page, 68, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_4);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_4 = root_4();
+
+					root_4.hydrate_assign_locations(button_4);
+					$.append($$anchor, button_4);
+				}
+			}
+		}),
+		'component',
+		_page,
+		65,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_12 = $.sibling(node_10, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_12, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_5 = $.comment();
+				var node_13 = $.first_child(fragment_5);
+
+				$.add_svelte_meta(() => Confetti(node_13, { colorArray: ["var(--primary)"] }), 'component', _page, 74, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_5);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_5 = root_5();
+
+					root_5.hydrate_assign_locations(button_5);
+					$.append($$anchor, button_5);
+				}
+			}
+		}),
+		'component',
+		_page,
+		71,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_14 = $.sibling(node_12, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_14, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_6 = $.comment();
+				var node_15 = $.first_child(fragment_6);
+
+				$.add_svelte_meta(() => Confetti(node_15, { colorArray: ["var(--primary)", "white", "green"] }), 'component', _page, 80, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_6);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_6 = root_6();
+
+					root_6.hydrate_assign_locations(button_6);
+					$.append($$anchor, button_6);
+				}
+			}
+		}),
+		'component',
+		_page,
+		77,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_16 = $.sibling(node_14, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_16, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_7 = $.comment();
+				var node_17 = $.first_child(fragment_7);
+
+				$.add_svelte_meta(
+					() => Confetti(node_17, {
+						size: 20,
+						colorArray: [
+							"url(https://svelte.dev/favicon.png)",
+							"url(https://github.githubassets.com/favicons/favicon-dark.png)"
+						]
+					}),
+					'component',
+					_page,
+					86,
+					4,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.append($$anchor, fragment_7);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_7 = root_7();
+
+					root_7.hydrate_assign_locations(button_7);
+					$.append($$anchor, button_7);
+				}
+			}
+		}),
+		'component',
+		_page,
+		83,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_18 = $.sibling(node_16, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_18, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_8 = $.comment();
+				var node_19 = $.first_child(fragment_8);
+
+				$.add_svelte_meta(
+					() => Confetti(node_19, {
+						size: 20,
+						colorArray: ["linear-gradient(#c8102e, white, #003da5)"]
+					}),
+					'component',
+					_page,
+					92,
+					4,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.append($$anchor, fragment_8);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_8 = root_8();
+
+					root_8.hydrate_assign_locations(button_8);
+					$.append($$anchor, button_8);
+				}
+			}
+		}),
+		'component',
+		_page,
+		89,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_20 = $.sibling(node_18, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_20, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_9 = root_9();
+				var node_21 = $.first_child(fragment_9);
+
+				$.add_svelte_meta(() => Confetti(node_21, { y: [1.25, 1.5], x: [-1, 1], colorArray: ["#c8102e"] }), 'component', _page, 98, 4, { componentTag: 'Confetti' });
+
+				var node_22 = $.sibling(node_21, 2);
+
+				$.add_svelte_meta(() => Confetti(node_22, { y: [1, 1.25], x: [-1, 1], colorArray: ["white"] }), 'component', _page, 99, 4, { componentTag: 'Confetti' });
+
+				var node_23 = $.sibling(node_22, 2);
+
+				$.add_svelte_meta(() => Confetti(node_23, { y: [0.75, 1], x: [-1, 1], colorArray: ["#003da5"] }), 'component', _page, 100, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_9);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_9 = root_10();
+
+					root_10.hydrate_assign_locations(button_9);
+					$.append($$anchor, button_9);
+				}
+			}
+		}),
+		'component',
+		_page,
+		95,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_24 = $.sibling(node_20, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_24, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_10 = $.comment();
+				var node_25 = $.first_child(fragment_10);
+
+				$.add_svelte_meta(() => Confetti(node_25, { y: [1, 2], x: [-0.25, 0.25] }), 'component', _page, 106, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_10);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_10 = root_11();
+
+					root_11.hydrate_assign_locations(button_10);
+					$.append($$anchor, button_10);
+				}
+			}
+		}),
+		'component',
+		_page,
+		103,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_26 = $.sibling(node_24, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_26, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_11 = $.comment();
+				var node_27 = $.first_child(fragment_11);
+
+				$.add_svelte_meta(() => Confetti(node_27, { y: [0.25, 0.5], x: [-4, 4] }), 'component', _page, 112, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_11);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_11 = root_12();
+
+					root_12.hydrate_assign_locations(button_11);
+					$.append($$anchor, button_11);
+				}
+			}
+		}),
+		'component',
+		_page,
+		109,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_28 = $.sibling(node_26, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_28, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_12 = $.comment();
+				var node_29 = $.first_child(fragment_12);
+
+				$.add_svelte_meta(() => Confetti(node_29, { cone: true }), 'component', _page, 118, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_12);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_12 = root_13();
+
+					root_13.hydrate_assign_locations(button_12);
+					$.append($$anchor, button_12);
+				}
+			}
+		}),
+		'component',
+		_page,
+		115,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_30 = $.sibling(node_28, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_30, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_13 = $.comment();
+				var node_31 = $.first_child(fragment_13);
+
+				$.add_svelte_meta(() => Confetti(node_31, { y: [-0.5, 0.5], x: [-0.5, 0.5] }), 'component', _page, 124, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_13);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_13 = root_14();
+
+					root_14.hydrate_assign_locations(button_13);
+					$.append($$anchor, button_13);
+				}
+			}
+		}),
+		'component',
+		_page,
+		121,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_32 = $.sibling(node_30, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_32, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_14 = $.comment();
+				var node_33 = $.first_child(fragment_14);
+
+				$.add_svelte_meta(() => Confetti(node_33, { y: [-1, 1], x: [-1, 1], noGravity: true, duration: 750 }), 'component', _page, 130, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_14);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_14 = root_15();
+
+					root_15.hydrate_assign_locations(button_14);
+					$.append($$anchor, button_14);
+				}
+			}
+		}),
+		'component',
+		_page,
+		127,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_34 = $.sibling(node_32, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_34, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_15 = $.comment();
+				var node_35 = $.first_child(fragment_15);
+
+				$.add_svelte_meta(
+					() => Confetti(node_35, {
+						y: [-0.5, 0.5],
+						x: [-0.5, 0.5],
+						colorRange: [30, 50],
+						amount: 20,
+						fallDistance: '0px',
+						duration: 3000,
+						size: 4
+					}),
+					'component',
+					_page,
+					136,
+					4,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.append($$anchor, fragment_15);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_15 = root_16();
+
+					root_16.hydrate_assign_locations(button_15);
+					$.append($$anchor, button_15);
+				}
+			}
+		}),
+		'component',
+		_page,
+		133,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_36 = $.sibling(node_34, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_36, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_16 = $.comment();
+				var node_37 = $.first_child(fragment_16);
+
+				$.add_svelte_meta(() => Confetti(node_37, { delay: [0, 750] }), 'component', _page, 142, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_16);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_16 = root_17();
+
+					root_17.hydrate_assign_locations(button_16);
+					$.append($$anchor, button_16);
+				}
+			}
+		}),
+		'component',
+		_page,
+		139,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_38 = $.sibling(node_36, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_38, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_17 = root_18();
+				var node_39 = $.first_child(fragment_17);
+
+				$.add_svelte_meta(() => Confetti(node_39, { cone: true, x: [-0.5, 0.5] }), 'component', _page, 148, 4, { componentTag: 'Confetti' });
+
+				var node_40 = $.sibling(node_39, 2);
+
+				$.add_svelte_meta(() => Confetti(node_40, { cone: true, amount: 10, x: [-1, -0.4], y: [0.25, 0.75] }), 'component', _page, 149, 4, { componentTag: 'Confetti' });
+
+				var node_41 = $.sibling(node_40, 2);
+
+				$.add_svelte_meta(() => Confetti(node_41, { cone: true, amount: 10, x: [0.4, 1], y: [0.25, 0.75] }), 'component', _page, 150, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_17);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_17 = root_19();
+
+					root_19.hydrate_assign_locations(button_17);
+					$.append($$anchor, button_17);
+				}
+			}
+		}),
+		'component',
+		_page,
+		145,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_42 = $.sibling(node_38, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_42, {
+			toggleOnce: true,
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_18 = $.comment();
+				var node_43 = $.first_child(fragment_18);
+
+				$.add_svelte_meta(() => Confetti(node_43, { infinite: true, amount: 20, delay: [0, 500] }), 'component', _page, 156, 4, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_18);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_18 = root_20();
+
+					root_20.hydrate_assign_locations(button_18);
+					$.append($$anchor, button_18);
+				}
+			}
+		}),
+		'component',
+		_page,
+		153,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var node_44 = $.sibling(node_42, 2);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_44, {
+			toggleOnce: true,
+			relative: false,
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var div_4 = root_21();
+				var node_45 = $.child(div_4);
+
+				$.add_svelte_meta(
+					() => Confetti(node_45, {
+						x: [-5, 5],
+						y: [0, 0.1],
+						delay: [500, 2000],
+						infinite: true,
+						duration: 5000,
+						amount: 200,
+						fallDistance: '100vh'
+					}),
+					'component',
+					_page,
+					163,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.reset(div_4);
+				root_21.hydrate_assign_locations(div_4);
+				$.append($$anchor, div_4);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_19 = root_22();
+
+					root_22.hydrate_assign_locations(button_19);
+					$.append($$anchor, button_19);
+				}
+			}
+		}),
+		'component',
+		_page,
+		159,
+		3,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.reset(div_3);
+
+	var node_46 = $.sibling(div_3, 4);
+
+	$.add_svelte_meta(() => ConfettiOnClick(node_46, {}), 'component', _page, 170, 2, { componentTag: 'ConfettiOnClick' });
+
+	var node_47 = $.sibling(node_46, 6);
+
+	{
+		const svelte4 = $.wrap_snippet(_page, function ($$anchor) {
+			$.validate_snippet_args(...arguments);
+			$.next();
+
+			var fragment_19 = root_23();
+
+			$.next(2);
+			root_23.hydrate_assign_locations(fragment_19);
+			$.append($$anchor, fragment_19);
+		});
+
+		const svelte5 = $.wrap_snippet(_page, function ($$anchor) {
+			$.validate_snippet_args(...arguments);
+			$.next();
+
+			var fragment_20 = root_24();
+
+			$.next(2);
+			root_24.hydrate_assign_locations(fragment_20);
+			$.append($$anchor, fragment_20);
+		});
+
+		$.add_svelte_meta(() => CodeBlock(node_47, { svelte4, svelte5, $$slots: { svelte4: true, svelte5: true } }), 'component', _page, 176, 2, { componentTag: 'CodeBlock' });
+	}
+
+	var node_48 = $.sibling(node_47, 2);
+
+	{
+		const svelte4 = $.wrap_snippet(_page, function ($$anchor) {
+			$.validate_snippet_args(...arguments);
+			$.next();
+
+			var fragment_21 = root_25();
+
+			$.next(2);
+			root_25.hydrate_assign_locations(fragment_21);
+			$.append($$anchor, fragment_21);
+		});
+
+		const svelte5 = $.wrap_snippet(_page, function ($$anchor) {
+			$.validate_snippet_args(...arguments);
+			$.next();
+
+			var fragment_22 = root_26();
+
+			$.next(2);
+			root_26.hydrate_assign_locations(fragment_22);
+			$.append($$anchor, fragment_22);
+		});
+
+		$.add_svelte_meta(() => CodeBlock(node_48, { svelte4, svelte5, $$slots: { svelte4: true, svelte5: true } }), 'component', _page, 186, 2, { componentTag: 'CodeBlock' });
+	}
+
+	$.next(6);
+	$.reset(div_2);
+
+	var div_5 = $.sibling(div_2, 6);
+	var div_6 = $.child(div_5);
+	var div_7 = $.sibling($.child(div_6));
+	var node_49 = $.child(div_7);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_49, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_23 = $.comment();
+				var node_50 = $.first_child(fragment_23);
+
+				$.add_svelte_meta(() => Confetti(node_50, {}), 'component', _page, 219, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_23);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_20 = root_27();
+
+					root_27.hydrate_assign_locations(button_20);
+					$.append($$anchor, button_20);
+				}
+			}
+		}),
+		'component',
+		_page,
+		216,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_7);
+	$.reset(div_6);
+	$.reset(div_5);
+
+	var div_8 = $.sibling(div_5, 2);
+	var div_9 = $.sibling($.child(div_8), 2);
+	var div_10 = $.sibling($.child(div_9), 5);
+	var node_51 = $.child(div_10);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_51, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_24 = $.comment();
+				var node_52 = $.first_child(fragment_24);
+
+				$.add_svelte_meta(() => Confetti(node_52, { x: [-0.5, 0.5], y: [0.25, 1] }), 'component', _page, 239, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_24);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_21 = root_28();
+
+					root_28.hydrate_assign_locations(button_21);
+					$.append($$anchor, button_21);
+				}
+			}
+		}),
+		'component',
+		_page,
+		236,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_10);
+
+	var div_11 = $.sibling(div_10, 2);
+	var node_53 = $.child(div_11);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_53, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_25 = $.comment();
+				var node_54 = $.first_child(fragment_25);
+
+				$.add_svelte_meta(() => Confetti(node_54, { x: [-1, -0.25], y: [0, 0.5] }), 'component', _page, 251, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_25);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_22 = root_29();
+
+					root_29.hydrate_assign_locations(button_22);
+					$.append($$anchor, button_22);
+				}
+			}
+		}),
+		'component',
+		_page,
+		248,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_11);
+
+	var div_12 = $.sibling(div_11, 2);
+	var node_55 = $.child(div_12);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_55, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_26 = $.comment();
+				var node_56 = $.first_child(fragment_26);
+
+				$.add_svelte_meta(() => Confetti(node_56, { x: [0.25, 1], y: [0, 0.5] }), 'component', _page, 263, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_26);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_23 = root_30();
+
+					root_30.hydrate_assign_locations(button_23);
+					$.append($$anchor, button_23);
+				}
+			}
+		}),
+		'component',
+		_page,
+		260,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_12);
+
+	var div_13 = $.sibling(div_12, 2);
+	var node_57 = $.child(div_13);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_57, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_27 = $.comment();
+				var node_58 = $.first_child(fragment_27);
+
+				$.add_svelte_meta(() => Confetti(node_58, { x: [-0.25, 0.25], y: [0.75, 1.5] }), 'component', _page, 275, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_27);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_24 = root_31();
+
+					root_31.hydrate_assign_locations(button_24);
+					$.append($$anchor, button_24);
+				}
+			}
+		}),
+		'component',
+		_page,
+		272,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_13);
+
+	var div_14 = $.sibling(div_13, 2);
+	var node_59 = $.child(div_14);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_59, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_28 = $.comment();
+				var node_60 = $.first_child(fragment_28);
+
+				$.add_svelte_meta(() => Confetti(node_60, { x: [-0.25, 0.25], y: [-0.75, -0.25] }), 'component', _page, 287, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_28);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_25 = root_32();
+
+					root_32.hydrate_assign_locations(button_25);
+					$.append($$anchor, button_25);
+				}
+			}
+		}),
+		'component',
+		_page,
+		284,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_14);
+
+	var div_15 = $.sibling(div_14, 2);
+	var node_61 = $.child(div_15);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_61, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_29 = $.comment();
+				var node_62 = $.first_child(fragment_29);
+
+				$.add_svelte_meta(() => Confetti(node_62, { x: [-0.5, 0.5], y: [-0.5, 0.5] }), 'component', _page, 299, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_29);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_26 = root_33();
+
+					root_33.hydrate_assign_locations(button_26);
+					$.append($$anchor, button_26);
+				}
+			}
+		}),
+		'component',
+		_page,
+		296,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_15);
+	$.reset(div_9);
+	$.reset(div_8);
+
+	var div_16 = $.sibling(div_8, 2);
+	var div_17 = $.sibling($.child(div_16), 2);
+	var div_18 = $.sibling($.child(div_17), 3);
+	var node_63 = $.child(div_18);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_63, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_30 = $.comment();
+				var node_64 = $.first_child(fragment_30);
+
+				$.add_svelte_meta(() => Confetti(node_64, { amount: 10 }), 'component', _page, 319, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_30);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_27 = root_34();
+
+					root_34.hydrate_assign_locations(button_27);
+					$.append($$anchor, button_27);
+				}
+			}
+		}),
+		'component',
+		_page,
+		316,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_18);
+
+	var div_19 = $.sibling(div_18, 2);
+	var node_65 = $.child(div_19);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_65, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_31 = $.comment();
+				var node_66 = $.first_child(fragment_31);
+
+				$.add_svelte_meta(() => Confetti(node_66, { amount: 50 }), 'component', _page, 331, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_31);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_28 = root_35();
+
+					root_35.hydrate_assign_locations(button_28);
+					$.append($$anchor, button_28);
+				}
+			}
+		}),
+		'component',
+		_page,
+		328,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_19);
+
+	var div_20 = $.sibling(div_19, 2);
+	var node_67 = $.child(div_20);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_67, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_32 = $.comment();
+				var node_68 = $.first_child(fragment_32);
+
+				$.add_svelte_meta(() => Confetti(node_68, { amount: 200 }), 'component', _page, 343, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_32);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_29 = root_36();
+
+					root_36.hydrate_assign_locations(button_29);
+					$.append($$anchor, button_29);
+				}
+			}
+		}),
+		'component',
+		_page,
+		340,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_20);
+
+	var div_21 = $.sibling(div_20, 2);
+	var node_69 = $.child(div_21);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_69, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_33 = $.comment();
+				var node_70 = $.first_child(fragment_33);
+
+				$.add_svelte_meta(() => Confetti(node_70, { amount: 500 }), 'component', _page, 355, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_33);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_30 = root_37();
+
+					root_37.hydrate_assign_locations(button_30);
+					$.append($$anchor, button_30);
+				}
+			}
+		}),
+		'component',
+		_page,
+		352,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_21);
+	$.reset(div_17);
+	$.reset(div_16);
+
+	var div_22 = $.sibling(div_16, 2);
+	var div_23 = $.sibling($.child(div_22), 2);
+	var div_24 = $.sibling($.child(div_23), 3);
+	var node_71 = $.child(div_24);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_71, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_34 = $.comment();
+				var node_72 = $.first_child(fragment_34);
+
+				$.add_svelte_meta(() => Confetti(node_72, { amount: 200 }), 'component', _page, 375, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_34);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_31 = root_38();
+
+					root_38.hydrate_assign_locations(button_31);
+					$.append($$anchor, button_31);
+				}
+			}
+		}),
+		'component',
+		_page,
+		372,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var code = $.sibling(node_71, 2);
+
+	code.textContent = '<Confetti amount=200 />';
+	$.reset(div_24);
+
+	var div_25 = $.sibling(div_24, 2);
+	var node_73 = $.child(div_25);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_73, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_35 = $.comment();
+				var node_74 = $.first_child(fragment_35);
+
+				$.add_svelte_meta(() => Confetti(node_74, { cone: true, amount: 200 }), 'component', _page, 387, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_35);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_32 = root_39();
+
+					root_39.hydrate_assign_locations(button_32);
+					$.append($$anchor, button_32);
+				}
+			}
+		}),
+		'component',
+		_page,
+		384,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var code_1 = $.sibling(node_73, 2);
+	var text = $.sibling($.child(code_1), 2);
+
+	text.nodeValue = ' amount=200 />';
+	$.reset(code_1);
+	$.reset(div_25);
+
+	var div_26 = $.sibling(div_25, 2);
+	var node_75 = $.child(div_26);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_75, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_36 = $.comment();
+				var node_76 = $.first_child(fragment_36);
+
+				$.add_svelte_meta(() => Confetti(node_76, { x: [0.25, 1], y: [0, 0.5] }), 'component', _page, 401, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_36);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_33 = root_40();
+
+					root_40.hydrate_assign_locations(button_33);
+					$.append($$anchor, button_33);
+				}
+			}
+		}),
+		'component',
+		_page,
+		398,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_26);
+
+	var div_27 = $.sibling(div_26, 2);
+	var node_77 = $.child(div_27);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_77, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_37 = $.comment();
+				var node_78 = $.first_child(fragment_37);
+
+				$.add_svelte_meta(() => Confetti(node_78, { cone: true, x: [1, 2.5], y: [0.25, 0.75] }), 'component', _page, 413, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_37);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_34 = root_41();
+
+					root_41.hydrate_assign_locations(button_34);
+					$.append($$anchor, button_34);
+				}
+			}
+		}),
+		'component',
+		_page,
+		410,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_27);
+	$.next();
+	$.reset(div_23);
+	$.reset(div_22);
+
+	var div_28 = $.sibling(div_22, 2);
+	var div_29 = $.sibling($.child(div_28), 2);
+	var div_30 = $.sibling($.child(div_29), 3);
+	var node_79 = $.child(div_30);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_79, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_38 = $.comment();
+				var node_80 = $.first_child(fragment_38);
+
+				$.add_svelte_meta(() => Confetti(node_80, { size: 2 }), 'component', _page, 435, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_38);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_35 = root_42();
+
+					root_42.hydrate_assign_locations(button_35);
+					$.append($$anchor, button_35);
+				}
+			}
+		}),
+		'component',
+		_page,
+		432,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_30);
+
+	var div_31 = $.sibling(div_30, 2);
+	var node_81 = $.child(div_31);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_81, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_39 = $.comment();
+				var node_82 = $.first_child(fragment_39);
+
+				$.add_svelte_meta(() => Confetti(node_82, { size: 30 }), 'component', _page, 447, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_39);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_36 = root_43();
+
+					root_43.hydrate_assign_locations(button_36);
+					$.append($$anchor, button_36);
+				}
+			}
+		}),
+		'component',
+		_page,
+		444,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_31);
+
+	var div_32 = $.sibling(div_31, 4);
+	var node_83 = $.child(div_32);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_83, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_40 = $.comment();
+				var node_84 = $.first_child(fragment_40);
+
+				$.add_svelte_meta(() => Confetti(node_84, { rounded: true, size: 30 }), 'component', _page, 461, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_40);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_37 = root_44();
+
+					root_44.hydrate_assign_locations(button_37);
+					$.append($$anchor, button_37);
+				}
+			}
+		}),
+		'component',
+		_page,
+		458,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var code_2 = $.sibling(node_83, 2);
+	var text_1 = $.sibling($.child(code_2), 2);
+
+	text_1.nodeValue = ' size=30 />';
+	$.reset(code_2);
+	$.reset(div_32);
+	$.reset(div_29);
+	$.reset(div_28);
+
+	var div_33 = $.sibling(div_28, 2);
+	var div_34 = $.sibling($.child(div_33), 2);
+	var div_35 = $.sibling($.child(div_34), 3);
+	var node_85 = $.child(div_35);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_85, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_41 = $.comment();
+				var node_86 = $.first_child(fragment_41);
+
+				$.add_svelte_meta(() => Confetti(node_86, { delay: [0, 250] }), 'component', _page, 481, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_41);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_38 = root_45();
+
+					root_45.hydrate_assign_locations(button_38);
+					$.append($$anchor, button_38);
+				}
+			}
+		}),
+		'component',
+		_page,
+		478,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_35);
+
+	var div_36 = $.sibling(div_35, 2);
+	var node_87 = $.child(div_36);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_87, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_42 = $.comment();
+				var node_88 = $.first_child(fragment_42);
+
+				$.add_svelte_meta(() => Confetti(node_88, { delay: [0, 1500] }), 'component', _page, 493, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_42);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_39 = root_46();
+
+					root_46.hydrate_assign_locations(button_39);
+					$.append($$anchor, button_39);
+				}
+			}
+		}),
+		'component',
+		_page,
+		490,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_36);
+
+	var div_37 = $.sibling(div_36, 4);
+	var node_89 = $.child(div_37);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_89, {
+			toggleOnce: true,
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_43 = $.comment();
+				var node_90 = $.first_child(fragment_43);
+
+				$.add_svelte_meta(() => Confetti(node_90, { infinite: true }), 'component', _page, 507, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_43);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_40 = root_47();
+
+					root_47.hydrate_assign_locations(button_40);
+					$.append($$anchor, button_40);
+				}
+			}
+		}),
+		'component',
+		_page,
+		504,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_37);
+
+	var div_38 = $.sibling(div_37, 2);
+	var node_91 = $.child(div_38);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_91, {
+			toggleOnce: true,
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_44 = $.comment();
+				var node_92 = $.first_child(fragment_44);
+
+				$.add_svelte_meta(() => Confetti(node_92, { infinite: true, delay: [0, 1500] }), 'component', _page, 519, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_44);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_41 = root_48();
+
+					root_48.hydrate_assign_locations(button_41);
+					$.append($$anchor, button_41);
+				}
+			}
+		}),
+		'component',
+		_page,
+		516,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_38);
+
+	var div_39 = $.sibling(div_38, 4);
+	var node_93 = $.child(div_39);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_93, {
+			toggleOnce: true,
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_45 = $.comment();
+				var node_94 = $.first_child(fragment_45);
+
+				$.add_svelte_meta(() => Confetti(node_94, { iterationCount: 'infinite' }), 'component', _page, 533, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_45);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_42 = root_49();
+
+					root_49.hydrate_assign_locations(button_42);
+					$.append($$anchor, button_42);
+				}
+			}
+		}),
+		'component',
+		_page,
+		530,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_39);
+	$.reset(div_34);
+	$.reset(div_33);
+
+	var div_40 = $.sibling(div_33, 2);
+	var div_41 = $.sibling($.child(div_40), 2);
+	var div_42 = $.sibling($.child(div_41), 5);
+	var node_95 = $.child(div_42);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_95, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_46 = $.comment();
+				var node_96 = $.first_child(fragment_46);
+
+				$.add_svelte_meta(() => Confetti(node_96, { colorRange: [75, 175] }), 'component', _page, 553, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_46);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_43 = root_50();
+
+					root_50.hydrate_assign_locations(button_43);
+					$.append($$anchor, button_43);
+				}
+			}
+		}),
+		'component',
+		_page,
+		550,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_42);
+
+	var div_43 = $.sibling(div_42, 2);
+	var node_97 = $.child(div_43);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_97, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_47 = $.comment();
+				var node_98 = $.first_child(fragment_47);
+
+				$.add_svelte_meta(
+					() => Confetti(node_98, {
+						colorArray: ["#ffbe0b", "#fb5607", "#ff006e", "#8338ec", "#3a86ff"]
+					}),
+					'component',
+					_page,
+					565,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.append($$anchor, fragment_47);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_44 = root_51();
+
+					root_51.hydrate_assign_locations(button_44);
+					$.append($$anchor, button_44);
+				}
+			}
+		}),
+		'component',
+		_page,
+		562,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_43);
+
+	var div_44 = $.sibling(div_43, 2);
+	var node_99 = $.child(div_44);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_99, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_48 = $.comment();
+				var node_100 = $.first_child(fragment_48);
+
+				$.add_svelte_meta(
+					() => Confetti(node_100, {
+						colorArray: ["var(--primary)", "rgba(0, 255, 0, 0.5)", "white"]
+					}),
+					'component',
+					_page,
+					577,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.append($$anchor, fragment_48);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_45 = root_52();
+
+					root_52.hydrate_assign_locations(button_45);
+					$.append($$anchor, button_45);
+				}
+			}
+		}),
+		'component',
+		_page,
+		574,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_44);
+
+	var div_45 = $.sibling(div_44, 2);
+	var node_101 = $.child(div_45);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_101, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_49 = $.comment();
+				var node_102 = $.first_child(fragment_49);
+
+				$.add_svelte_meta(
+					() => Confetti(node_102, {
+						size: 20,
+						colorArray: ["linear-gradient(var(--primary), blue)"]
+					}),
+					'component',
+					_page,
+					591,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.append($$anchor, fragment_49);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_46 = root_53();
+
+					root_53.hydrate_assign_locations(button_46);
+					$.append($$anchor, button_46);
+				}
+			}
+		}),
+		'component',
+		_page,
+		588,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_45);
+
+	var div_46 = $.sibling(div_45, 2);
+	var node_103 = $.child(div_46);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_103, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_50 = $.comment();
+				var node_104 = $.first_child(fragment_50);
+
+				$.add_svelte_meta(
+					() => Confetti(node_104, {
+						size: 20,
+						colorArray: [
+							"url(https://svelte.dev/favicon.png)",
+							"url(https://github.githubassets.com/favicons/favicon-dark.png)"
+						]
+					}),
+					'component',
+					_page,
+					603,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.append($$anchor, fragment_50);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_47 = root_54();
+
+					root_54.hydrate_assign_locations(button_47);
+					$.append($$anchor, button_47);
+				}
+			}
+		}),
+		'component',
+		_page,
+		600,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_46);
+
+	var div_47 = $.sibling(div_46, 2);
+	var node_105 = $.child(div_47);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_105, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_51 = $.comment();
+				var node_106 = $.first_child(fragment_51);
+
+				$.add_svelte_meta(
+					() => Confetti(node_106, {
+						colorArray: [`hsl(${Math.floor(Math.random() * 360)}, 75%, 50%)`]
+					}),
+					'component',
+					_page,
+					617,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.append($$anchor, fragment_51);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_48 = root_55();
+
+					root_55.hydrate_assign_locations(button_48);
+					$.append($$anchor, button_48);
+				}
+			}
+		}),
+		'component',
+		_page,
+		614,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_47);
+	$.reset(div_41);
+	$.reset(div_40);
+
+	var div_48 = $.sibling(div_40, 2);
+	var div_49 = $.sibling($.child(div_48), 2);
+	var div_50 = $.sibling($.child(div_49), 3);
+	var node_107 = $.child(div_50);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_107, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_52 = $.comment();
+				var node_108 = $.first_child(fragment_52);
+
+				$.add_svelte_meta(() => Confetti(node_108, { fallDistance: '50px' }), 'component', _page, 637, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_52);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_49 = root_56();
+
+					root_56.hydrate_assign_locations(button_49);
+					$.append($$anchor, button_49);
+				}
+			}
+		}),
+		'component',
+		_page,
+		634,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_50);
+
+	var div_51 = $.sibling(div_50, 2);
+	var node_109 = $.child(div_51);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_109, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_53 = $.comment();
+				var node_110 = $.first_child(fragment_53);
+
+				$.add_svelte_meta(() => Confetti(node_110, { fallDistance: '200px' }), 'component', _page, 649, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_53);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_50 = root_57();
+
+					root_57.hydrate_assign_locations(button_50);
+					$.append($$anchor, button_50);
+				}
+			}
+		}),
+		'component',
+		_page,
+		646,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_51);
+
+	var div_52 = $.sibling(div_51, 2);
+	var node_111 = $.child(div_52);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_111, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_54 = $.comment();
+				var node_112 = $.first_child(fragment_54);
+
+				$.add_svelte_meta(() => Confetti(node_112, { fallDistance: '0px' }), 'component', _page, 667, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_54);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var div_53 = root_58();
+
+					root_58.hydrate_assign_locations(div_53);
+					$.append($$anchor, div_53);
+				}
+			}
+		}),
+		'component',
+		_page,
+		658,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_52);
+
+	var div_54 = $.sibling(div_52, 4);
+	var node_113 = $.child(div_54);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_113, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_55 = $.comment();
+				var node_114 = $.first_child(fragment_55);
+
+				$.add_svelte_meta(() => Confetti(node_114, { noGravity: true, duration: 500 }), 'component', _page, 681, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_55);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_51 = root_59();
+
+					root_59.hydrate_assign_locations(button_51);
+					$.append($$anchor, button_51);
+				}
+			}
+		}),
+		'component',
+		_page,
+		678,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var code_3 = $.sibling(node_113, 2);
+	var text_2 = $.sibling($.child(code_3), 2);
+
+	text_2.nodeValue = ' duration=500 />';
+	$.reset(code_3);
+	$.reset(div_54);
+
+	var div_55 = $.sibling(div_54, 2);
+	var node_115 = $.child(div_55);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_115, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_56 = $.comment();
+				var node_116 = $.first_child(fragment_56);
+
+				$.add_svelte_meta(
+					() => Confetti(node_116, {
+						noGravity: true,
+						duration: 500,
+						x: [-0.5, 0.5],
+						y: [-0.5, 0.5]
+					}),
+					'component',
+					_page,
+					693,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.append($$anchor, fragment_56);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_52 = root_60();
+
+					root_60.hydrate_assign_locations(button_52);
+					$.append($$anchor, button_52);
+				}
+			}
+		}),
+		'component',
+		_page,
+		690,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var code_4 = $.sibling(node_115, 2);
+	var text_3 = $.sibling($.child(code_4), 2);
+
+	text_3.nodeValue = ' duration=500 x={[-0.5, 0.5]} y={[-0.5, 0.5]} />';
+	$.reset(code_4);
+	$.reset(div_55);
+
+	var div_56 = $.sibling(div_55, 4);
+	var node_117 = $.child(div_56);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_117, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_57 = $.comment();
+				var node_118 = $.first_child(fragment_57);
+
+				$.add_svelte_meta(() => Confetti(node_118, { xSpread: 0.1 }), 'component', _page, 707, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_57);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_53 = root_61();
+
+					root_61.hydrate_assign_locations(button_53);
+					$.append($$anchor, button_53);
+				}
+			}
+		}),
+		'component',
+		_page,
+		704,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_56);
+
+	var div_57 = $.sibling(div_56, 2);
+	var node_119 = $.child(div_57);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_119, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_58 = $.comment();
+				var node_120 = $.first_child(fragment_58);
+
+				$.add_svelte_meta(() => Confetti(node_120, { xSpread: 0.4 }), 'component', _page, 719, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_58);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_54 = root_62();
+
+					root_62.hydrate_assign_locations(button_54);
+					$.append($$anchor, button_54);
+				}
+			}
+		}),
+		'component',
+		_page,
+		716,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_57);
+	$.reset(div_49);
+	$.reset(div_48);
+
+	var div_58 = $.sibling(div_48, 2);
+	var div_59 = $.sibling($.child(div_58), 2);
+	var div_60 = $.sibling($.child(div_59), 8);
+	var node_121 = $.child(div_60);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_121, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_59 = root_63();
+				var node_122 = $.first_child(fragment_59);
+
+				$.add_svelte_meta(() => Confetti(node_122, { y: [1.25, 1.5], x: [-1, 1], colorArray: ["#c8102e"] }), 'component', _page, 742, 5, { componentTag: 'Confetti' });
+
+				var node_123 = $.sibling(node_122, 2);
+
+				$.add_svelte_meta(() => Confetti(node_123, { y: [1, 1.25], x: [-1, 1], colorArray: ["white"] }), 'component', _page, 743, 5, { componentTag: 'Confetti' });
+
+				var node_124 = $.sibling(node_123, 2);
+
+				$.add_svelte_meta(() => Confetti(node_124, { y: [0.75, 1], x: [-1, 1], colorArray: ["#3350ec"] }), 'component', _page, 744, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_59);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_55 = root_64();
+
+					root_64.hydrate_assign_locations(button_55);
+					$.append($$anchor, button_55);
+				}
+			}
+		}),
+		'component',
+		_page,
+		739,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_60);
+
+	var div_61 = $.sibling(div_60, 4);
+	var node_125 = $.child(div_61);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_125, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_60 = root_65();
+				var node_126 = $.first_child(fragment_60);
+
+				$.add_svelte_meta(
+					() => Confetti(node_126, {
+						y: [0.75, 1.5],
+						x: [-1, 1],
+						colorArray: ["#3350ec"],
+						amount: 100
+					}),
+					'component',
+					_page,
+					760,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_127 = $.sibling(node_126, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_127, {
+						y: [1.05, 1.20],
+						x: [-1, 1],
+						colorArray: ["#ffcd00"],
+						amount: 50
+					}),
+					'component',
+					_page,
+					761,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_128 = $.sibling(node_127, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_128, {
+						y: [0.75, 1.5],
+						x: [-0.5, -0.25],
+						colorArray: ["#ffcd00"],
+						amount: 20
+					}),
+					'component',
+					_page,
+					762,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.append($$anchor, fragment_60);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_56 = root_66();
+
+					root_66.hydrate_assign_locations(button_56);
+					$.append($$anchor, button_56);
+				}
+			}
+		}),
+		'component',
+		_page,
+		757,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var code_5 = $.sibling(node_125, 2);
+	var text_4 = $.child(code_5);
+
+	text_4.nodeValue = '<Confetti y={[0.75, 1.5]} x={[-1, 1]} colorArray={["#004b87"]} amount=100 /> ';
+
+	var text_5 = $.sibling(text_4, 2);
+
+	text_5.nodeValue = ' <Confetti y={[1.05, 1.20]} x={[-1, 1]} colorArray={["#ffcd00"]} amount=50 /> ';
+
+	var text_6 = $.sibling(text_5, 2);
+
+	text_6.nodeValue = ' <Confetti y={[0.75, 1.5]} x={[-0.5, -0.25]} colorArray={["#ffcd00"]} amount=20 /> ';
+	$.next();
+	$.reset(code_5);
+	$.reset(div_61);
+
+	var div_62 = $.sibling(div_61, 4);
+	var node_129 = $.child(div_62);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_129, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_61 = root_67();
+				var node_130 = $.first_child(fragment_61);
+
+				$.add_svelte_meta(
+					() => Confetti(node_130, {
+						y: [1.15, 1.5],
+						x: [-1, -0.25],
+						colorArray: ["#3350ec"],
+						amount: 100
+					}),
+					'component',
+					_page,
+					783,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_131 = $.sibling(node_130, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_131, {
+						y: [1.20, 1.45],
+						x: [-0.95, -0.3],
+						colorArray: ["white"],
+						size: 5
+					}),
+					'component',
+					_page,
+					784,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_132 = $.sibling(node_131, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_132, {
+						y: [1.45, 1.5],
+						x: [-0.25, 1],
+						colorArray: ["#bf0d3e"],
+						amount: 70
+					}),
+					'component',
+					_page,
+					785,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_133 = $.sibling(node_132, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_133, {
+						y: [1.4, 1.45],
+						x: [-0.25, 1],
+						colorArray: ["white"],
+						amount: 70
+					}),
+					'component',
+					_page,
+					786,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_134 = $.sibling(node_133, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_134, {
+						y: [1.35, 1.4],
+						x: [-0.25, 1],
+						colorArray: ["#bf0d3e"],
+						amount: 70
+					}),
+					'component',
+					_page,
+					787,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_135 = $.sibling(node_134, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_135, {
+						y: [1.3, 1.35],
+						x: [-0.25, 1],
+						colorArray: ["white"],
+						amount: 70
+					}),
+					'component',
+					_page,
+					788,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_136 = $.sibling(node_135, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_136, {
+						y: [1.25, 1.3],
+						x: [-0.25, 1],
+						colorArray: ["#bf0d3e"],
+						amount: 70
+					}),
+					'component',
+					_page,
+					789,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_137 = $.sibling(node_136, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_137, {
+						y: [1.2, 1.25],
+						x: [-0.25, 1],
+						colorArray: ["white"],
+						amount: 70
+					}),
+					'component',
+					_page,
+					790,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_138 = $.sibling(node_137, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_138, {
+						y: [1.15, 1.2],
+						x: [-0.25, 1],
+						colorArray: ["#bf0d3e"],
+						amount: 70
+					}),
+					'component',
+					_page,
+					791,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_139 = $.sibling(node_138, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_139, {
+						y: [1.1, 1.15],
+						x: [-1, 1],
+						colorArray: ["white"],
+						amount: 70
+					}),
+					'component',
+					_page,
+					792,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_140 = $.sibling(node_139, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_140, {
+						y: [1.05, 1.1],
+						x: [-1, 1],
+						colorArray: ["#bf0d3e"],
+						amount: 70
+					}),
+					'component',
+					_page,
+					793,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_141 = $.sibling(node_140, 2);
+
+				$.add_svelte_meta(() => Confetti(node_141, { y: [1, 1.05], x: [-1, 1], colorArray: ["white"], amount: 70 }), 'component', _page, 794, 5, { componentTag: 'Confetti' });
+
+				var node_142 = $.sibling(node_141, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_142, {
+						y: [0.95, 1],
+						x: [-1, 1],
+						colorArray: ["#bf0d3e"],
+						amount: 70
+					}),
+					'component',
+					_page,
+					795,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_143 = $.sibling(node_142, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_143, {
+						y: [0.9, 0.95],
+						x: [-1, 1],
+						colorArray: ["white"],
+						amount: 70
+					}),
+					'component',
+					_page,
+					796,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_144 = $.sibling(node_143, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_144, {
+						y: [0.85, 0.9],
+						x: [-1, 1],
+						colorArray: ["#bf0d3e"],
+						amount: 70
+					}),
+					'component',
+					_page,
+					797,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.append($$anchor, fragment_61);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var div_63 = root_68();
+
+					root_68.hydrate_assign_locations(div_63);
+					$.append($$anchor, div_63);
+				}
+			}
+		}),
+		'component',
+		_page,
+		775,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var code_6 = $.sibling(node_129, 4);
+	var text_7 = $.child(code_6);
+
+	text_7.nodeValue = '<Confetti y={[1.20, 1.45]} x={[-0.95, -0.3]} colorArray={["white"]} size=5 /> ';
+
+	var text_8 = $.sibling(text_7, 2);
+
+	text_8.nodeValue = ' <Confetti y={[1.45, 1.5]} x={[-0.25, 1]} colorArray={["#bf0d3e"]} amount=70 /> ';
+
+	var text_9 = $.sibling(text_8, 2);
+
+	text_9.nodeValue = ' <Confetti y={[1.4, 1.45]} x={[-0.25, 1]} colorArray={["white"]} amount=70 /> ';
+
+	var text_10 = $.sibling(text_9, 2);
+
+	text_10.nodeValue = ' <Confetti y={[1.35, 1.4]} x={[-0.25, 1]} colorArray={["#bf0d3e"]} amount=70 /> ';
+
+	var text_11 = $.sibling(text_10, 2);
+
+	text_11.nodeValue = ' <Confetti y={[1.3, 1.35]} x={[-0.25, 1]} colorArray={["white"]} amount=70 /> ';
+
+	var text_12 = $.sibling(text_11, 2);
+
+	text_12.nodeValue = ' <Confetti y={[1.25, 1.3]} x={[-0.25, 1]} colorArray={["#bf0d3e"]} amount=70 /> ';
+
+	var text_13 = $.sibling(text_12, 2);
+
+	text_13.nodeValue = ' <Confetti y={[1.2, 1.25]} x={[-0.25, 1]} colorArray={["white"]} amount=70 /> ';
+
+	var text_14 = $.sibling(text_13, 2);
+
+	text_14.nodeValue = ' <Confetti y={[1.15, 1.2]} x={[-0.25, 1]} colorArray={["#bf0d3e"]} amount=70 /> ';
+
+	var text_15 = $.sibling(text_14, 2);
+
+	text_15.nodeValue = ' <Confetti y={[1.1, 1.15]} x={[-1, 1]} colorArray={["white"]} amount=70 /> ';
+
+	var text_16 = $.sibling(text_15, 2);
+
+	text_16.nodeValue = ' <Confetti y={[1.05, 1.1]} x={[-1, 1]} colorArray={["#bf0d3e"]} amount=70 /> ';
+
+	var text_17 = $.sibling(text_16, 2);
+
+	text_17.nodeValue = ' <Confetti y={[1, 1.05]} x={[-1, 1]} colorArray={["white"]} amount=70 /> ';
+
+	var text_18 = $.sibling(text_17, 2);
+
+	text_18.nodeValue = ' <Confetti y={[0.95, 1]} x={[-1, 1]} colorArray={["#bf0d3e"]} amount=70 /> ';
+
+	var text_19 = $.sibling(text_18, 2);
+
+	text_19.nodeValue = ' <Confetti y={[0.9, 0.95]} x={[-1, 1]} colorArray={["white"]} amount=70 /> ';
+
+	var text_20 = $.sibling(text_19, 2);
+
+	text_20.nodeValue = ' <Confetti y={[0.85, 0.9]} x={[-1, 1]} colorArray={["#bf0d3e"]} amount=70 /> ';
+	$.next();
+	$.reset(code_6);
+	$.reset(div_62);
+
+	var div_64 = $.sibling(div_62, 4);
+	var node_145 = $.child(div_64);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_145, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_62 = $.comment();
+				var node_146 = $.first_child(fragment_62);
+
+				$.add_svelte_meta(() => Confetti(node_146, { amount: 70, x: [-0.5, 0.5] }), 'component', _page, 828, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_62);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_57 = root_69();
+
+					root_69.hydrate_assign_locations(button_57);
+					$.append($$anchor, button_57);
+				}
+			}
+		}),
+		'component',
+		_page,
+		825,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	$.next(2);
+	$.reset(div_64);
+
+	var div_65 = $.sibling(div_64, 2);
+	var node_147 = $.child(div_65);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_147, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_63 = root_70();
+				var node_148 = $.first_child(fragment_63);
+
+				$.add_svelte_meta(() => Confetti(node_148, { x: [-0.5, 0.5] }), 'component', _page, 842, 5, { componentTag: 'Confetti' });
+
+				var node_149 = $.sibling(node_148, 2);
+
+				$.add_svelte_meta(() => Confetti(node_149, { amount: 10, x: [-0.75, -0.3], y: [0.15, 0.75] }), 'component', _page, 843, 5, { componentTag: 'Confetti' });
+
+				var node_150 = $.sibling(node_149, 2);
+
+				$.add_svelte_meta(() => Confetti(node_150, { amount: 10, x: [0.3, 0.75], y: [0.15, 0.75] }), 'component', _page, 844, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_63);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_58 = root_71();
+
+					root_71.hydrate_assign_locations(button_58);
+					$.append($$anchor, button_58);
+				}
+			}
+		}),
+		'component',
+		_page,
+		839,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var div_66 = $.sibling(node_147, 2);
+	var code_7 = $.sibling($.child(div_66), 2);
+
+	code_7.textContent = '<Confetti amount=10 x={[-0.75, -0.3]} y={[0.15, 0.75]} />';
+
+	var code_8 = $.sibling(code_7, 2);
+
+	code_8.textContent = '<Confetti amount=10 x={[0.3, 0.75]} y={[0.15, 0.75]} />';
+	$.reset(div_66);
+	$.reset(div_65);
+
+	var div_67 = $.sibling(div_65, 2);
+	var node_151 = $.child(div_67);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_151, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_64 = $.comment();
+				var node_152 = $.first_child(fragment_64);
+
+				$.add_svelte_meta(() => Confetti(node_152, { cone: true, amount: 70, x: [-0.5, 0.5] }), 'component', _page, 866, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_64);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_59 = root_72();
+
+					root_72.hydrate_assign_locations(button_59);
+					$.append($$anchor, button_59);
+				}
+			}
+		}),
+		'component',
+		_page,
+		863,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var div_68 = $.sibling(node_151, 2);
+	var code_9 = $.child(div_68);
+
+	code_9.textContent = '<Confetti cone amount=70 x={[-0.5, 0.5]} />';
+	$.reset(div_68);
+	$.reset(div_67);
+
+	var div_69 = $.sibling(div_67, 2);
+	var node_153 = $.child(div_69);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_153, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_65 = root_73();
+				var node_154 = $.first_child(fragment_65);
+
+				$.add_svelte_meta(() => Confetti(node_154, { cone: true, x: [-0.5, 0.5] }), 'component', _page, 880, 5, { componentTag: 'Confetti' });
+
+				var node_155 = $.sibling(node_154, 2);
+
+				$.add_svelte_meta(() => Confetti(node_155, { cone: true, amount: 10, x: [-0.75, -0.4], y: [0.15, 0.75] }), 'component', _page, 881, 5, { componentTag: 'Confetti' });
+
+				var node_156 = $.sibling(node_155, 2);
+
+				$.add_svelte_meta(() => Confetti(node_156, { cone: true, amount: 10, x: [0.4, 0.75], y: [0.15, 0.75] }), 'component', _page, 882, 5, { componentTag: 'Confetti' });
+				$.append($$anchor, fragment_65);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_60 = root_74();
+
+					root_74.hydrate_assign_locations(button_60);
+					$.append($$anchor, button_60);
+				}
+			}
+		}),
+		'component',
+		_page,
+		877,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var div_70 = $.sibling(node_153, 2);
+	var code_10 = $.sibling($.child(div_70), 2);
+
+	code_10.textContent = '<Confetti cone amount=10 x={[-0.75, -0.4]} y={[0.15, 0.75]} />';
+
+	var code_11 = $.sibling(code_10, 2);
+
+	code_11.textContent = '<Confetti cone amount=10 x={[0.4, 0.75]} y={[0.15, 0.75]} />';
+	$.reset(div_70);
+	$.reset(div_69);
+
+	var div_71 = $.sibling(div_69, 2);
+	var node_157 = $.child(div_71);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_157, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_66 = root_75();
+				var node_158 = $.first_child(fragment_66);
+
+				$.add_svelte_meta(() => Confetti(node_158, { x: [-0.5, 0.5], delay: [0, 250] }), 'component', _page, 904, 5, { componentTag: 'Confetti' });
+
+				var node_159 = $.sibling(node_158, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_159, {
+						amount: 10,
+						x: [-0.75, -0.3],
+						y: [0.15, 0.75],
+						delay: [0, 1000]
+					}),
+					'component',
+					_page,
+					905,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_160 = $.sibling(node_159, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_160, {
+						amount: 10,
+						x: [0.3, 0.75],
+						y: [0.15, 0.75],
+						delay: [0, 1000]
+					}),
+					'component',
+					_page,
+					906,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.append($$anchor, fragment_66);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_61 = root_76();
+
+					root_76.hydrate_assign_locations(button_61);
+					$.append($$anchor, button_61);
+				}
+			}
+		}),
+		'component',
+		_page,
+		901,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var div_72 = $.sibling(node_157, 2);
+	var code_12 = $.sibling($.child(div_72), 2);
+
+	code_12.textContent = '<Confetti amount=10 x={[-0.75, -0.3]} y={[0.15, 0.75]} delay={[0, 1000]} />';
+
+	var code_13 = $.sibling(code_12, 2);
+
+	code_13.textContent = '<Confetti amount=10 x={[0.3, 0.75]} y={[0.15, 0.75]} delay={[0, 1000]} />';
+	$.reset(div_72);
+	$.reset(div_71);
+
+	var div_73 = $.sibling(div_71, 2);
+	var node_161 = $.child(div_73);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_161, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_67 = root_77();
+				var node_162 = $.first_child(fragment_67);
+
+				$.add_svelte_meta(() => Confetti(node_162, { cone: true, x: [-1, -0.25], colorRange: [100, 200] }), 'component', _page, 928, 5, { componentTag: 'Confetti' });
+
+				var node_163 = $.sibling(node_162, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_163, {
+						cone: true,
+						x: [-0.35, 0.35],
+						delay: [500, 550],
+						colorRange: [200, 300]
+					}),
+					'component',
+					_page,
+					929,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_164 = $.sibling(node_163, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_164, {
+						cone: true,
+						x: [0.25, 1],
+						delay: [250, 300],
+						colorRange: [100, 200]
+					}),
+					'component',
+					_page,
+					930,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_165 = $.sibling(node_164, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_165, {
+						cone: true,
+						amount: 20,
+						x: [-1, 1],
+						y: [0, 1],
+						delay: [0, 550],
+						colorRange: [200, 300]
+					}),
+					'component',
+					_page,
+					931,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.append($$anchor, fragment_67);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_62 = root_78();
+
+					root_78.hydrate_assign_locations(button_62);
+					$.append($$anchor, button_62);
+				}
+			}
+		}),
+		'component',
+		_page,
+		925,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var div_74 = $.sibling(node_161, 2);
+	var code_14 = $.sibling($.child(div_74), 6);
+
+	code_14.textContent = '<Confetti cone amount=20 x={[-1, 1]} y={[0, 1]} delay={[0, 550]} colorRange={[200, 300]} />';
+	$.reset(div_74);
+	$.reset(div_73);
+
+	var div_75 = $.sibling(div_73, 2);
+	var node_166 = $.child(div_75);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_166, {
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_68 = root_79();
+				var node_167 = $.first_child(fragment_68);
+
+				$.add_svelte_meta(
+					() => Confetti(node_167, {
+						noGravity: true,
+						x: [-1, 1],
+						y: [-1, 1],
+						delay: [0, 50],
+						duration: 1000,
+						colorRange: [0, 120]
+					}),
+					'component',
+					_page,
+					954,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_168 = $.sibling(node_167, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_168, {
+						noGravity: true,
+						x: [-1, 1],
+						y: [-1, 1],
+						delay: [550, 550],
+						duration: 1000,
+						colorRange: [120, 240]
+					}),
+					'component',
+					_page,
+					955,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				var node_169 = $.sibling(node_168, 2);
+
+				$.add_svelte_meta(
+					() => Confetti(node_169, {
+						noGravity: true,
+						x: [-1, 1],
+						y: [-1, 1],
+						delay: [1000, 1050],
+						duration: 1000,
+						colorRange: [240, 360]
+					}),
+					'component',
+					_page,
+					956,
+					5,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.append($$anchor, fragment_68);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_63 = root_80();
+
+					root_80.hydrate_assign_locations(button_63);
+					$.append($$anchor, button_63);
+				}
+			}
+		}),
+		'component',
+		_page,
+		951,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var div_76 = $.sibling(node_166, 2);
+	var code_15 = $.child(div_76);
+
+	code_15.textContent = '<Confetti noGravity x={[-1, 1]} y={[-1, 1]} delay={[0, 50]} duration=1000 colorRange={[0, 120]} />';
+
+	var code_16 = $.sibling(code_15, 2);
+
+	code_16.textContent = '<Confetti noGravity x={[-1, 1]} y={[-1, 1]} delay={[550, 550]} duration=1000 colorRange={[120, 240]} />';
+
+	var code_17 = $.sibling(code_16, 2);
+
+	code_17.textContent = '<Confetti noGravity x={[-1, 1]} y={[-1, 1]} delay={[1000, 1050]} duration=1000 colorRange={[240, 360]} />';
+	$.reset(div_76);
+	$.reset(div_75);
+	$.reset(div_59);
+	$.reset(div_58);
+
+	var div_77 = $.sibling(div_58, 2);
+	var div_78 = $.sibling($.child(div_77), 2);
+	var div_79 = $.sibling($.child(div_78), 4);
+	var node_170 = $.child(div_79);
+
+	$.add_svelte_meta(
+		() => ToggleConfetti(node_170, {
+			toggleOnce: true,
+			relative: false,
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var div_80 = root_81();
+				var node_171 = $.child(div_80);
+
+				$.add_svelte_meta(
+					() => Confetti(node_171, {
+						x: [-5, 5],
+						y: [0, 0.1],
+						delay: [500, 2000],
+						infinite: true,
+						duration: 5000,
+						amount: 200,
+						fallDistance: '100vh'
+					}),
+					'component',
+					_page,
+					987,
+					6,
+					{ componentTag: 'Confetti' }
+				);
+
+				$.reset(div_80);
+				root_81.hydrate_assign_locations(div_80);
+				$.append($$anchor, div_80);
+			}),
+
+			$$slots: {
+				default: true,
+				label: ($$anchor, $$slotProps) => {
+					var button_64 = root_82();
+
+					root_82.hydrate_assign_locations(button_64);
+					$.append($$anchor, button_64);
+				}
+			}
+		}),
+		'component',
+		_page,
+		983,
+		4,
+		{ componentTag: 'ToggleConfetti' }
+	);
+
+	var code_18 = $.sibling(node_170, 2);
+	var text_21 = $.sibling($.child(code_18), 20);
+
+	text_21.nodeValue = '  <Confetti x={[-5, 5]} y={[0, 0.1]} delay={[500, 2000]} infinite duration=5000 amount=200 fallDistance="100vh" /> ';
+	$.next(2);
+	$.reset(code_18);
+	$.reset(div_79);
+
+	var node_172 = $.sibling(div_79, 18);
+
+	$.add_svelte_meta(() => ConfettiOnClick(node_172, {}), 'component', _page, 1020, 3, { componentTag: 'ConfettiOnClick' });
+	$.next(13);
+	$.reset(div_78);
+	$.reset(div_77);
+	$.next(6);
+	$.reset(div);
+	root_83.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1uha8ag');
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 1221 src/routes/CodeBlock.svelte	css
+
+  .tabs.svelte-1yb6ciw {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0 0 -1.25rem 0.5rem;
+  }
+
+  .tab.svelte-1yb6ciw {
+		appearance: none;
+		-webkit-appearance: none;
+		background: var(--bg-body);
+		padding: 0.5rem 0.75rem;
+		margin: 0.25rem 0;
+    border-radius: 0.25rem 0.25rem 0 0;
+		border: 1px solid var(--border-color);
+    border-bottom: 0;
+		font-size: 1rem;
+    color: var(--text-color-light);
+		text-decoration: none;
+		text-align: center;
+		cursor: pointer;
+		transition: outline 100ms, transform 100ms;
+	}
+
+  .tab.svelte-1yb6ciw:hover {
+    color: var(--text-color-lightest);
+  }
+
+  .tab.active.svelte-1yb6ciw {
+    border-color: var(--border-color);
+    background: var(--bg-well);
+    box-shadow: 0 5px 0 0 var(--bg-well);
+	}
+
+	.tab.svelte-1yb6ciw:focus-visible:not(:active) {
+		outline: 3px solid var(--text-color-lightest);
+	}
+
+	.tab.svelte-1yb6ciw:active {
+		transform: scale(0.95);
+	}
+
+  code.svelte-1yb6ciw {
+		display: block;
+		margin-top: 1rem;
+		color: var(--text-color-light);
+		font-size: .75rem;
+		line-height: 1.5em;
+	}
+
+  .well.svelte-1yb6ciw {
+    display: block;
+		padding: .35rem .5rem;
+		border-radius: .5rem;
+		border: 1px solid var(--border-color);
+		background: var(--bg-well);
+	}
+
+=== 3300 src/routes/CodeBlock.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+CodeBlock[$.FILENAME] = 'src/routes/CodeBlock.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<button> </button>`), CodeBlock[$.FILENAME], [[18, 6]]);
+var root_1 = $.add_locations($.from_html(`<strong class="tabs svelte-1yb6ciw"></strong>`), CodeBlock[$.FILENAME], [[16, 2]]);
+var root_2 = $.add_locations($.from_html(`<!> <p><code><!></code></p>`, 1), CodeBlock[$.FILENAME], [[23, 0, [[24, 2]]]]);
+
+function CodeBlock($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, CodeBlock);
+
+	const tabs = ["Svelte 4", "Svelte 5"];
+	let currentTab = $.tag($.state("Svelte 5"), 'currentTab');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_2();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var strong = root_1();
+
+			$.add_svelte_meta(
+				() => $.each(strong, 21, () => tabs, $.index, ($$anchor, tab) => {
+					var button = root();
+					let classes;
+					var text = $.only_child(button, true);
+
+					$.template_effect(() => {
+						classes = $.set_class(button, 1, 'tab svelte-1yb6ciw', null, classes, { active: $.strict_equals($.get(currentTab), $.get(tab)) });
+						$.set_text(text, $.get(tab));
+					});
+
+					$.delegated('click', button, function click() {
+						return $.set(currentTab, $.get(tab), true);
+					});
+
+					root.hydrate_assign_locations(button);
+					$.append($$anchor, button);
+				}),
+				'each',
+				CodeBlock,
+				17,
+				4
+			);
+
+			$.reset(strong);
+			root_1.hydrate_assign_locations(strong);
+			$.append($$anchor, strong);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($$props.svelte4 && $$props.svelte5) $$render(consequent);
+			}),
+			'if',
+			CodeBlock,
+			15,
+			0
+		);
+	}
+
+	var p = $.sibling(node, 2);
+	var code = $.child(p);
+	let classes_1;
+	var node_1 = $.child(code);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var fragment_1 = $.comment();
+			var node_2 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(() => $.snippet(node_2, () => $$props.svelte4 ?? $.noop), 'render', CodeBlock, 26, 6, { snippetName: 'svelte4' });
+			$.append($$anchor, fragment_1);
+		};
+
+		var consequent_2 = ($$anchor) => {
+			var fragment_2 = $.comment();
+			var node_3 = $.first_child(fragment_2);
+
+			$.add_svelte_meta(() => $.snippet(node_3, () => $$props.svelte5 ?? $.noop), 'render', CodeBlock, 28, 6, { snippetName: 'svelte5' });
+			$.append($$anchor, fragment_2);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if ($.strict_equals($.get(currentTab), "Svelte 4")) $$render(consequent_1); else if ($.strict_equals($.get(currentTab), "Svelte 5")) $$render(consequent_2, 1);
+			}),
+			'if',
+			CodeBlock,
+			25,
+			4
+		);
+	}
+
+	$.reset(code);
+	$.reset(p);
+	$.template_effect(() => classes_1 = $.set_class(code, 1, 'well svelte-1yb6ciw', null, classes_1, { 'has-tabs': $$props.svelte4 && $$props.svelte5 }));
+	root_2.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	CodeBlock = $.hmr(CodeBlock);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1yb6ciw');
+		CodeBlock[$.HMR].update(module.default);
+	});
+}
+
+export default CodeBlock;
+
+$.delegate(['click']);
+=== 388 src/routes/ConfettiOnClick.svelte	css
+
+  .box.svelte-1soaze9 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 10rem;
+    width: 100%;
+    background: black;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    user-select: none;
+  }
+
+  .mover.svelte-1soaze9 {
+    position: absolute;
+  }
+
+  span.svelte-1soaze9 {
+    pointer-events: none;
+  }
+
+=== 2173 src/routes/ConfettiOnClick.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ConfettiOnClick[$.FILENAME] = 'src/routes/ConfettiOnClick.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Confetti from "$lib/Confetti.svelte";
+
+var root = $.add_locations($.from_html(`<div class="mover svelte-1soaze9"><!></div>`), ConfettiOnClick[$.FILENAME], [[32, 4]]);
+var root_1 = $.add_locations($.from_html(`<div class="box svelte-1soaze9"><span class="svelte-1soaze9">Click in me</span> <!></div>`), ConfettiOnClick[$.FILENAME], [[28, 0, [[29, 2]]]]);
+
+function ConfettiOnClick($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ConfettiOnClick);
+
+	const duration = 2000;
+	let things = [];
+	let timeout;
+
+	async function moveConfetti(event) {
+		const { target, clientX, clientY } = event;
+		const elementY = target.getBoundingClientRect().top;
+		const elementX = target.getBoundingClientRect().left;
+		const x = clientX - elementX;
+		const y = clientY - elementY;
+
+		things = [...things, { x, y }];
+		clearTimeout(timeout);
+		timeout = setTimeout(() => things = [], duration);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_1();
+	var node = $.sibling($.child(div), 2);
+
+	$.add_svelte_meta(
+		() => $.each(node, 17, () => things, $.index, ($$anchor, thing) => {
+			var div_1 = root();
+			var node_1 = $.child(div_1);
+
+			$.add_svelte_meta(() => Confetti(node_1, { y: [-0.5, 0.5], fallDistance: '20px', amount: '10', duration }), 'component', ConfettiOnClick, 33, 6, { componentTag: 'Confetti' });
+			$.reset(div_1);
+			$.template_effect(() => $.set_style(div_1, `left: ${$.get(thing).x ?? ''}px; top: ${$.get(thing).y ?? ''}px`));
+			root.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		}),
+		'each',
+		ConfettiOnClick,
+		31,
+		2
+	);
+
+	$.reset(div);
+	$.event('click', div, moveConfetti);
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	ConfettiOnClick = $.hmr(ConfettiOnClick);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1soaze9');
+		ConfettiOnClick[$.HMR].update(module.default);
+	});
+}
+
+export default ConfettiOnClick;
+=== 2167 src/routes/ConfettiOnClick.svelte	warnings.json
+[
+	{
+		"code": "legacy_code",
+		"message": "`a11y-no-static-element-interactions` is no longer valid — please use `a11y_no_static_element_interactions` instead\nhttps://svelte.dev/e/legacy_code",
+		"start": {
+			"line": 27,
+			"column": 19,
+			"character": 602
+		},
+		"end": {
+			"line": 27,
+			"column": 54,
+			"character": 637
+		}
+	},
+	{
+		"code": "legacy_code",
+		"message": "`a11y-click-events-have-key-events` is no longer valid — please use `a11y_click_events_have_key_events` instead\nhttps://svelte.dev/e/legacy_code",
+		"start": {
+			"line": 26,
+			"column": 19,
+			"character": 545
+		},
+		"end": {
+			"line": 26,
+			"column": 52,
+			"character": 578
+		}
+	},
+	{
+		"code": "a11y_click_events_have_key_events",
+		"message": "Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type=\"button\">` or `<a>` might be more appropriate\nhttps://svelte.dev/e/a11y_click_events_have_key_events",
+		"start": {
+			"line": 28,
+			"column": 0,
+			"character": 642
+		},
+		"end": {
+			"line": 36,
+			"column": 6,
+			"character": 907
+		}
+	},
+	{
+		"code": "a11y_no_static_element_interactions",
+		"message": "`<div>` with a click handler must have an ARIA role\nhttps://svelte.dev/e/a11y_no_static_element_interactions",
+		"start": {
+			"line": 28,
+			"column": 0,
+			"character": 642
+		},
+		"end": {
+			"line": 36,
+			"column": 6,
+			"character": 907
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 17,
+			"character": 659
+		},
+		"end": {
+			"line": 28,
+			"column": 40,
+			"character": 682
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`things` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 6,
+			"column": 6,
+			"character": 89
+		},
+		"end": {
+			"line": 6,
+			"column": 12,
+			"character": 95
+		}
+	}
+]
+

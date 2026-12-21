@@ -3,9 +3,11 @@ use oxc_ast::ast::{
 };
 use oxc_span::{GetSpanMut, SPAN, Span};
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
-    Attribute, AttributeValue, CompilerNodeIdentifier, Element, Modifiers, NodeKind, Part,
+    Attribute, AttributeValue, CompilerNodeIdentifier, Element, ElementKind, Modifiers, NodeKind,
+    Part,
 };
 use rsvelte_svelte_semantic::evaluate::Evaluator;
+use rsvelte_svelte_semantic::resolve::BindingKind;
 
 use super::{ClientCompilationContext, Frag, Lists, Memo, NodeVar, R};
 use crate::input::Target;
@@ -15,6 +17,7 @@ use crate::lower::component::{
     props_expression, push_accessors, push_binding, push_children,
 };
 use crate::lower::derived::{Created, callback};
+use crate::lower::script::{Bound, Exempt};
 use crate::render_plan::slot_name;
 
 impl<'o> ClientCompilationContext<'_, 'o> {
@@ -33,19 +36,16 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let NodeKind::Element(element) = &tree.node(identifier).kind else {
             unreachable!("a component element")
         };
-        let callee = callee(tree, self.javascript, self.res, identifier);
-        // Upstream renders `<svelte:component>` through `$$component`, a name it never generates.
-        let intermediate = match callee {
-            Callee::Dynamic(_) => Some(self.names.generate(element.name.text(self.source_text))),
-            Callee::This(_) => Some("$$component".to_owned()),
-            Callee::Static(_) | Callee::OwnFunction => None,
-        };
+        let invocation = self.invocation(identifier, element);
         let mut lets = self.let_directives(identifier, element)?;
         let fills_slot = slot_name(tree, self.source_text, element.attributes).is_some();
         let mut memo = Memo::derived();
         let mut parts = Vec::new();
         let mut accessors = Vec::new();
         let mut custom_properties = Vec::new();
+        let intermediate = invocation.intermediate.as_deref();
+        let ownership = self.binding_checks(element, intermediate, &mut accessors);
+        let (exempt, bound) = self.writes(identifier, invocation.callee);
         for prop in props(
             tree.attributes(element.attributes),
             self.source_text,
@@ -53,6 +53,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         ) {
             self.push_prop(
                 prop,
+                (exempt, bound),
                 &mut memo,
                 &mut parts,
                 &mut accessors,
@@ -61,12 +62,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         }
         self.push_events(
             tree.attributes(element.attributes),
+            exempt,
             &mut parts,
             &mut accessors,
         );
         let (mut statements, snippets) =
             child_snippets(tree, self.javascript, element.children, |snippet| {
-                self.snippet_declaration(snippet)
+                self.snippet_declaration(snippet).map(std::iter::once)
             })?;
         let default = DefaultSlot::of(
             tree,
@@ -75,6 +77,12 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             element,
             Target::Client,
         );
+        // A development build names the component the default slot's snippet belongs to.
+        let owner = self.development.dev.then(|| self.component_name.clone());
+        let children = move |callback| match &owner {
+            Some(owner) => b.runtime("wrap_snippet", [b.id(owner), callback]),
+            None => callback,
+        };
         let plan = self.plan;
         let callbacks = plan
             .slots(identifier, element.children)
@@ -85,7 +93,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 }
                 Ok((name, b.parameters(["$$anchor", "$$slotProps"]), body))
             });
-        push_children(b, &mut parts, &snippets, callbacks, default)?;
+        push_children(b, &mut parts, &snippets, callbacks, default, children)?;
         let props = props_expression(b, parts, Target::Client);
         statements.extend(self.memo_deriveds(memo));
         // Upstream mounts a component with CSS custom properties in an element that holds them.
@@ -94,10 +102,28 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         } else {
             b.member(node.id(b), "lastChild")
         };
-        let call = b.statement(self.instantiate(element, callee, intermediate, anchor, props));
+        // Upstream checks a dynamic component's bindings each time it changes.
+        let ownership = if intermediate.is_some() {
+            ownership
+        } else {
+            statements.extend(ownership);
+            b.vec([])
+        };
+        let call = self.instantiate(
+            element,
+            invocation,
+            anchor,
+            props,
+            ownership,
+            (exempt, bound),
+        );
         match self.mount(identifier, node, custom_properties, standalone, frag) {
-            None => statements.push(call),
-            Some((set, reset)) => statements.extend([set, call, reset]),
+            None => {
+                let start = tree.node(identifier).span.start_offset;
+                let tag = Some(("componentTag", element.name.text(self.source_text)));
+                statements.push(self.svelte_meta(call, start, "component", tag));
+            }
+            Some((set, reset)) => statements.extend([set, b.statement(call), reset]),
         }
         lists.initializer.append(&mut accessors);
         // Upstream declares a slot filler's own directives before it, where its attributes see
@@ -105,12 +131,53 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         if fills_slot {
             lists.initializer.append(&mut lets);
         }
-        lists.initializer.push(if statements.len() == 1 {
-            statements.pop().expect("one statement")
-        } else {
-            b.block(statements)
-        });
+        lists
+            .initializer
+            .push(super::single_or_block(b, statements));
         Ok(())
+    }
+
+    /// What renders the component, and the name a component that may change is bound to.
+    fn invocation(&self, identifier: CompilerNodeIdentifier, element: &Element) -> Invocation {
+        let callee = callee(
+            self.compiler_syntax_tree,
+            self.javascript,
+            self.res,
+            identifier,
+        );
+        // Upstream renders `<svelte:component>` through `$$component`, a name it never generates.
+        let intermediate = match callee {
+            Callee::Dynamic(_) => Some(self.names.generate(element.name.text(self.source_text))),
+            Callee::This(_) => Some("$$component".to_owned()),
+            Callee::Static(_) | Callee::OwnFunction => None,
+        };
+        Invocation {
+            callee,
+            intermediate,
+        }
+    }
+
+    /// Which member writes of the component's attributes upstream's development `$.assign`
+    /// leaves as they are, and whose binding the setters write.
+    fn writes(&self, identifier: CompilerNodeIdentifier, callee: Callee) -> (Exempt, Bound) {
+        let tree = self.compiler_syntax_tree;
+        // Upstream visits an element's children with the element on the path, a block's through
+        // its fragment.
+        let in_fragment = tree.node(identifier).parent.is_none_or(|parent| {
+            !matches!(&tree.node(parent).kind,
+                NodeKind::Element(e) if e.kind == ElementKind::Regular)
+        });
+        let self_reference = matches!(callee, Callee::OwnFunction);
+        let exempt = Exempt::component(
+            self_reference,
+            in_fragment && matches!(callee, Callee::Static(_) | Callee::Dynamic(_)),
+        );
+        let bound = if self_reference {
+            Bound::SelfReference
+        } else {
+            Bound::Built
+        };
+        (exempt, bound)
     }
 
     /// Mounts the component at `node`, or in an element around it that holds its CSS custom
@@ -131,8 +198,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             None
         } else {
             let svg = self.plan.namespace(identifier) == crate::render_plan::Namespace::Svg;
+            let start = self.compiler_syntax_tree.node(identifier).span.start_offset;
             frag.tpl
-                .push_element(if svg { "g" } else { "svelte-css-wrapper" }, false);
+                .push_element(if svg { "g" } else { "svelte-css-wrapper" }, start, false);
             if !svg {
                 frag.tpl
                     .set_prop("style", Some("display: contents".to_owned()));
@@ -147,14 +215,87 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         }
     }
 
+    /// A development build's checks of the component's bindings: `$.validate_binding` of each
+    /// member it binds, into `declarations`, and the `$$ownership_validator.binding` of each prop
+    /// it passes on, returned for the component's block.
+    fn binding_checks(
+        &self,
+        element: &Element,
+        intermediate: Option<&str>,
+        declarations: &mut Vec<Statement<'o>>,
+    ) -> oxc_allocator::Vec<'o, Statement<'o>> {
+        let b = self.b;
+        let mut ownership = b.vec([]);
+        if !self.development.dev {
+            return ownership;
+        }
+        for attribute in self.compiler_syntax_tree.attributes(element.attributes) {
+            let AttributeValue::Bind(target) = attribute.value else {
+                continue;
+            };
+            let source = self
+                .javascript
+                .get_expression(target)
+                .get_inner_expression();
+            if matches!(source, Expression::SequenceExpression(_)) {
+                continue;
+            }
+            declarations.extend(self.validate_binding(attribute));
+            if attribute.name.text(self.source_text) == "this"
+                || self
+                    .tracker
+                    .ignored(attribute.span, "ownership_invalid_binding")
+            {
+                continue;
+            }
+            let mut root = source;
+            while let Some(member) = root.get_inner_expression().as_member_expression() {
+                root = member.object();
+            }
+            let Expression::Identifier(identifier) = root.get_inner_expression() else {
+                continue;
+            };
+            let Some(symbol) = self.res.symbol(identifier) else {
+                continue;
+            };
+            if !matches!(
+                self.res.binding(symbol).kind,
+                BindingKind::Property | BindingKind::BindableProperty
+            ) {
+                continue;
+            }
+            self.tracker.mutation_validation.set(true);
+            let component = match (intermediate, element.name.text(self.source_text)) {
+                (Some(intermediate), _) => intermediate,
+                (None, "svelte:self") => &self.component_name,
+                (None, name) => name,
+            };
+            let name = self.res.scoping().symbol_name(symbol);
+            let call = b.call(
+                b.member(b.id("$$ownership_validator"), "binding"),
+                [
+                    b.string(name),
+                    b.id(component),
+                    b.thunk(self.expression(target)),
+                ],
+            );
+            ownership.push(b.statement(call));
+        }
+        ownership
+    }
+
     /// The call that renders the component at `anchor`, through `$.component` when it may change.
     fn instantiate(
         &self,
         element: &Element,
-        callee: Callee,
-        intermediate: Option<String>,
+        Invocation {
+            callee,
+            intermediate,
+        }: Invocation,
         anchor: Expression<'o>,
         props: Expression<'o>,
+        ownership: oxc_allocator::Vec<'o, Statement<'o>>,
+        (exempt, bound): (Exempt, Bound),
     ) -> Expression<'o> {
         let b = self.b;
         let this = bind_this(
@@ -162,7 +303,17 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             self.source_text,
         );
         let instance = |call| match this {
-            Some(target) => self.bind_this(target, call, false),
+            // The getter and the setter are the component's own children on upstream's path.
+            Some(target) => self.bind_this(
+                target,
+                call,
+                false,
+                Exempt {
+                    arrow: exempt.arrow,
+                    ..Exempt::NONE
+                },
+                bound,
+            ),
             None => call,
         };
         // Upstream lines the call up with the tag's name, which `<svelte:component>` lacks.
@@ -174,8 +325,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             (Some(intermediate), Some(read)) => {
                 let inner = b.call(b.id_at(&intermediate, location), [b.id("$$anchor"), props]);
                 let inner = b.statement(instance(inner));
-                let render =
-                    b.arrow_block(b.parameters(["$$anchor", &intermediate]), [inner], false);
+                let body = ownership.into_iter().chain([inner]);
+                let render = b.arrow_block(b.parameters(["$$anchor", &intermediate]), body, false);
                 b.runtime("component", [anchor, b.thunk(read), render])
             }
             (_, read) => {
@@ -191,6 +342,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     fn push_events(
         &mut self,
         attributes: &[Attribute],
+        exempt: Exempt,
         parts: &mut Vec<Entry<'o>>,
         declarations: &mut Vec<Statement<'o>>,
     ) {
@@ -201,7 +353,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 continue;
             };
             let mut lists = Lists::default();
-            let mut handler = self.directive_handler(handler, &mut lists);
+            let mut handler = self.directive_handler(handler, exempt, &mut lists);
             declarations.append(&mut lists.initializer);
             if modifiers.contains(Modifiers::ONCE) {
                 handler = b.runtime("once", [handler]);
@@ -241,6 +393,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     fn push_prop(
         &self,
         prop: Prop<'_>,
+        (exempt, bound): (Exempt, Bound),
         memo: &mut Memo<'o>,
         parts: &mut Vec<Entry<'o>>,
         accessors: &mut Vec<Statement<'o>>,
@@ -253,13 +406,18 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 custom_properties.push(b.init(a.name.text(self.source_text), value));
             }
             Prop::Accessors(a, get, set) => {
-                let functions = (self.rewrite(get), self.rewrite(set));
+                // Upstream's path to an accessor's write runs through the sequence.
+                let exempt = Exempt {
+                    arrow: exempt.sequence,
+                    ..Exempt::NONE
+                };
+                let functions = (self.callback(get, exempt), self.callback(set, exempt));
                 let name = a.name.text(self.source_text);
                 push_accessors(b, parts, accessors, name, functions, &self.names);
             }
             Prop::Value(a) => {
                 let if_state = self.wraps_in_derived(&a.value);
-                let (value, has_state) = self.attribute_value(a, memo, if_state);
+                let (value, has_state) = self.value_of(a, memo, if_state, exempt);
                 let name = a.name.text(self.source_text);
                 parts.push(Entry::Property(if has_state {
                     b.getter(name, value)
@@ -295,7 +453,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             }
             Prop::Bind(a, target) => {
                 let value = self.expression(target);
-                let setter = vec![b.statement(self.binding_assignment(target, false))];
+                let setter = vec![b.statement(self.binding_assignment(target, false, bound))];
                 let name = a.name.text(self.source_text);
                 // A store read through a binding tells the store it is bound.
                 let store = matches!(
@@ -344,4 +502,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
 /// The hoisted children a component declares itself.
 const fn is_snippet(kind: &NodeKind) -> bool {
     matches!(kind, NodeKind::Snippet(_))
+}
+
+/// How a component is called: its [`Callee`], and for one that may change, the name each of its
+/// instances is called through.
+struct Invocation {
+    callee: Callee,
+    intermediate: Option<String>,
 }

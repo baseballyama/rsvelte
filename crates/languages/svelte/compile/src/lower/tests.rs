@@ -130,6 +130,7 @@ fn a_module_script_and_a_module_keep_their_comments() {
         let options = ModuleCompileOptions {
             filename: "a.svelte.js".to_owned(),
             generate,
+            dev: false,
         };
         let compiled = compile_module(module, &options).unwrap_or_else(|e| panic!("{e:?}"));
         let output: String = (compiled.js.code.chars())

@@ -29,13 +29,16 @@ fn matches(document: &Document) -> bool {
 #[derive(Debug)]
 pub struct CompileModule {
     pub target: Target,
+    pub dev: bool,
 }
 
 impl Task for CompileModule {
     fn identifier(&self) -> &'static str {
-        match self.target {
-            Target::Client => "svelte.compileModule/client",
-            Target::Server => "svelte.compileModule/server",
+        match (self.target, self.dev) {
+            (Target::Client, false) => "svelte.compileModule/client",
+            (Target::Server, false) => "svelte.compileModule/server",
+            (Target::Client, true) => "svelte.compileModule/client-dev",
+            (Target::Server, true) => "svelte.compileModule/server-dev",
         }
     }
 
@@ -50,7 +53,7 @@ impl Task for CompileModule {
         } else {
             SourceType::mjs()
         };
-        match compiled(context.document, source_type, self.target, None) {
+        match compiled(context.document, source_type, self.target, self.dev, None) {
             Ok(module) => {
                 out.file("js", module.javascript.out);
                 out.diagnostics.extend(module.warnings);
@@ -75,6 +78,7 @@ pub(crate) fn compiled(
     document: &Document,
     source_type: SourceType,
     target: Target,
+    dev: bool,
     lines: Option<&LineIndex>,
 ) -> Result<Module, Diagnostic> {
     let (javascript, program) = rsvelte_svelte_syntax::parse::parse_module(
@@ -112,7 +116,7 @@ pub(crate) fn compiled(
     let emitted = rsvelte_typescript_tree::with_scratch_arena(|allocator| {
         let module = {
             let _p = measurement::phase(target.lower_phase());
-            lower::lower_module(&input, &res, target, allocator)?
+            lower::lower_module(&input, &res, target, dev, allocator)?
         };
         let _p = measurement::phase("js.print");
         Ok::<_, Diagnostic>(print::emit_after(

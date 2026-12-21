@@ -12,6 +12,7 @@ fn compile(generate: Target, preserve_whitespace: bool) -> String {
         generate,
         preserve_whitespace,
         css_hash: None,
+        ..CompileOptions::default()
     };
     rsvelte_svelte_compile::compile(SOURCE, &options)
         .expect("compiles")
@@ -40,6 +41,7 @@ fn the_template_end_is_trimmed_as_javascript_trims() {
         generate,
         preserve_whitespace: true,
         css_hash: None,
+        ..CompileOptions::default()
     };
     for generate in [Target::Client, Target::Server] {
         for (source, kept) in [("<p>a</p>\u{85}", true), ("<p>a</p>\u{3000}", false)] {

@@ -1,4 +1,5 @@
-use oxc_ast::ast::Expression;
+use oxc_allocator::{CloneIn, GetAllocator};
+use oxc_ast::ast::{Expression, Statement};
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
     Attribute, AttributeValue, CompilerNodeIdentifier, NodeKind,
 };
@@ -29,7 +30,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let get_tag = b.thunk(tag);
         let name = NodeVar::bare(self.names.generate("$$element"));
         let mut inner = Lists::default();
-        let directives = self.element_directives(attributes, "svelte:element", &name, None);
+        let directives =
+            self.element_directives(identifier, attributes, "svelte:element", &name, None);
         inner.initializer.extend(directives.initializer);
         let classes: Vec<_> = attributes
             .iter()
@@ -89,6 +91,12 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             .then(|| b.arrow_block(b.parameters([name.name(), "$$anchor"]), body, false));
         let namespace = self.dynamic_namespace(attributes);
         let foreign = self.plan.named(identifier) != crate::render_plan::Namespace::Html;
+        let location = self.location(tree.node(identifier).span.start_offset, false);
+        let mut statements = if location.is_some() {
+            self.tag_checks(&get_tag, !tree.children(element.children).is_empty())
+        } else {
+            Vec::new()
+        };
         let call = b.runtime_some(
             "element",
             vec![
@@ -97,11 +105,27 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 Some(b.boolean(foreign)),
                 callback,
                 namespace,
+                location,
             ],
         );
         frag.tpl.push_comment();
-        lists.initializer.push(b.statement(call));
+        statements.push(b.statement(call));
+        lists
+            .initializer
+            .push(super::single_or_block(b, statements));
         Ok(())
+    }
+
+    /// A development build's checks of the tag `get_tag` reads: that it is a valid one, and for
+    /// one with children, not a void element's.
+    fn tag_checks(&self, get_tag: &Expression<'o>, has_children: bool) -> Vec<Statement<'o>> {
+        let b = self.b;
+        let validate = |method| b.statement(b.runtime(method, [get_tag.clone_in(b.allocator())]));
+        let mut checks = vec![validate("validate_dynamic_element_tag")];
+        if has_children {
+            checks.push(validate("validate_void_dynamic_element"));
+        }
+        checks
     }
 
     fn dynamic_namespace(&self, attributes: &[Attribute]) -> Option<Expression<'o>> {

@@ -1,0 +1,41 @@
+# rsvelte pack 1
+=== 1059 src/routes/+page.svelte	js
+_page[$.FILENAME] = 'src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { box } from "$lib/box/box.svelte";
+import { attachRef } from "$lib/utils/attach-ref.js";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const ref = box(null);
+			const props = { ...attachRef(ref) };
+			let show = false;
+
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 15, 0);
+			$$renderer.push(`Toggle</button>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (show) {
+				$$renderer.push(`<!--[0--><div${$.attributes({ ...props })}>`);
+				$.push_element($$renderer, 'div', 18, 1);
+				$$renderer.push(`Hello world</div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;

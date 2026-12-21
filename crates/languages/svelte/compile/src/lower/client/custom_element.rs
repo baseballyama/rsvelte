@@ -1,7 +1,7 @@
 use std::borrow::Cow;
 
 use oxc_allocator::{CloneIn, GetAllocator};
-use oxc_ast::ast::{Expression, ObjectPropertyKind, PropertyKind, Statement};
+use oxc_ast::ast::{BinaryOperator, Expression, ObjectPropertyKind, PropertyKind, Statement};
 use oxc_semantic::SymbolId;
 use rsvelte_svelte_semantic::resolve::BindingKind;
 use rsvelte_typescript_tree::Tree;
@@ -93,7 +93,17 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                     Tag::Static(value) => b.string(value),
                     Tag::Expression => verbatim(validated_option(ce, javascript, "tag")),
                 };
-                b.call(b.member(b.id("customElements"), "define"), [tag, create])
+                let define = b.call(
+                    b.member(b.id("customElements"), "define"),
+                    [tag.clone_in(b.allocator()), create],
+                );
+                if self.development.hmr {
+                    // A module that runs again must not define the element twice.
+                    let defined = b.call(b.member(b.id("customElements"), "get"), [tag]);
+                    let absent = b.binary(defined, BinaryOperator::Equality, b.null());
+                    return Some(b.if_(absent, b.statement(define), None));
+                }
+                define
             }
             None => create,
         };

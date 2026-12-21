@@ -61,12 +61,9 @@ impl RuneWalk<'_> {
                 "`$host()` can only be used inside custom element component instances".to_owned(),
             ),
             "$props" | "$props.id" => {
-                let seen = if rune == "$props" {
-                    &mut self.props
-                } else {
-                    &mut self.props_id
-                };
-                if std::mem::replace(seen, true) {
+                let met = self.props_met.contains(&rune);
+                self.props_met.push(rune);
+                if met {
                     (
                         "props_duplicate",
                         format!("Cannot use `{rune}()` more than once"),
@@ -167,6 +164,7 @@ impl RuneWalk<'_> {
                     matches!(place.parent, Parent::Statement(_) | Parent::LoneExpression)
                         || self.target == Target::Client
                 }
+                "$inspect" | "$inspect().with" if self.dev => true,
                 // Upstream prints these statements as `;;` outside development, which only a
                 // statement list holds as written, and breaks the code it prints for any other
                 // use. A top-level name it initializes with `.with` takes the inspector on the

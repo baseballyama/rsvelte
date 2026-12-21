@@ -10,6 +10,9 @@ const task: Task = {
 	variants: [
 		{ id: 'client', options: { generate: 'client' } },
 		{ id: 'server', options: { generate: 'server' } },
+		{ id: 'client-dev', options: { generate: 'client', dev: true } },
+		{ id: 'server-dev', options: { generate: 'server', dev: true } },
+		{ id: 'client-hmr', options: { generate: 'client', dev: true, hmr: true } },
 	],
 	appliesTo: (unit) => unit.lang === 'svelte',
 	run: (unit, src, variant) =>

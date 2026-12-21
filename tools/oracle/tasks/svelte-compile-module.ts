@@ -48,6 +48,8 @@ const task: Task = {
 	variants: [
 		{ id: 'client', options: { generate: 'client' } },
 		{ id: 'server', options: { generate: 'server' } },
+		{ id: 'client-dev', options: { generate: 'client', dev: true } },
+		{ id: 'server-dev', options: { generate: 'server', dev: true } },
 	],
 	// A declaration file (`x.d.svelte.ts`) only describes a module; nothing compiles it at runtime.
 	appliesTo: (unit) =>

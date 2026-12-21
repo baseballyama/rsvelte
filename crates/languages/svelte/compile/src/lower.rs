@@ -14,6 +14,7 @@ mod component;
 mod custom_element;
 mod debug_tag;
 mod derived;
+mod dev;
 mod global_binding_table;
 mod javascript;
 mod lets;
@@ -90,6 +91,8 @@ pub fn lower_with_plan<'o>(
             identity: &identity,
             validated: &validated,
             stylesheet: stylesheet.as_deref(),
+            development: crate::Development::default(),
+            ignores: &rsvelte_svelte_semantic::warnings::Ignores::default(),
         },
         target,
         allocator,
@@ -103,10 +106,12 @@ pub(crate) fn lower_with_facts<'o>(
     allocator: &'o Allocator,
 ) -> Result<Program<'o>, Diagnostic> {
     let b = Builder::new(allocator);
-    let (prepared, removed) = prepare::prepare(facts, target, &b)?;
+    let component = &facts.input.component;
+    let tracker = dev::Tracker::new(component.source_text, component.filename, facts.ignores);
+    let (prepared, removed) = prepare::prepare(facts, target, &b, &tracker)?;
     let body = match target {
-        Target::Client => client::lower_prepared(facts, prepared, &b),
-        Target::Server => server::lower_prepared(facts, prepared, &b),
+        Target::Client => client::lower_prepared(facts, prepared, &b, &tracker),
+        Target::Server => server::lower_prepared(facts, prepared, &b, &tracker),
     }?;
     let component = &facts.input.component;
     // Every comment of the component, the scripts' and the template's; the printer places them
@@ -160,6 +165,8 @@ pub(crate) struct LoweringFacts<'context, 'source> {
     pub identity: &'context crate::OutputIdentity,
     pub validated: &'context Validation,
     pub stylesheet: Option<&'context str>,
+    pub development: crate::Development,
+    pub ignores: &'context rsvelte_svelte_semantic::warnings::Ignores,
 }
 
 /// Upstream's `const $$css = { hash, code }`, when `target`'s module adds the stylesheet itself.

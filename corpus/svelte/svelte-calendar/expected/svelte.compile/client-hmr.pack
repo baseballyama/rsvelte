@@ -1,0 +1,2878 @@
+# rsvelte pack 1
+=== 881 src/lib/components/calendar/Calendar.svelte	css
+
+	.grid.svelte-1402ryx {
+		display: grid;
+		width: var(--sc-theme-calendar-width);
+		max-width: var(--sc-theme-calendar-maxWidth);
+		grid-template-rows: auto calc(
+				min(var(--sc-theme-calendar-maxWidth), var(--sc-theme-calendar-width)) * 6 / 7 +
+					var(--sc-theme-calendar-legend-height)
+			);
+		font-family: Rajdhani, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial,
+			sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+		box-shadow: var(--sc-theme-calendar-shadow);
+		background: var(--sc-theme-calendar-colors-background-primary);
+		text-align: center;
+		color: var(--sc-theme-calendar-colors-text-primary);
+	}
+	.contents.svelte-1402ryx {
+		display: grid;
+		overflow: hidden;
+	}
+	.grid.svelte-1402ryx .contents:where(.svelte-1402ryx) > * {
+		display: grid;
+		grid-row: 1;
+		grid-column: 1;
+		height: 100%;
+		grid-template: 1fr / 1fr;
+	}
+
+=== 5251 src/lib/components/calendar/Calendar.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Calendar[$.FILENAME] = 'src/lib/components/calendar/Calendar.svelte';
+
+import * as $ from 'svelte/internal/client';
+import DayPicker from '$lib/components/calendar/DayPicker.svelte';
+import ViewTransitionEffect from '$lib/components/generic/ViewTransitionEffect.svelte';
+import DatepickerControls from '$lib/components/calendar/CalendarControls.svelte';
+import { getContext } from 'svelte';
+import { storeContextKey } from '$lib/context';
+import CrossfadeProvider from '$lib/components/generic/crossfade/CrossfadeProvider.svelte';
+import MonthPicker from '$lib/components/calendar/MonthPicker.svelte';
+import YearPicker from '$lib/components/calendar/YearPicker.svelte';
+
+var root = $.add_locations($.from_html(`<div class="grid svelte-1402ryx"><!> <div class="contents svelte-1402ryx"><!></div></div>`), Calendar[$.FILENAME], [[15, 1, [[17, 2]]]]);
+
+function Calendar($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Calendar);
+
+	const $store = () => (
+		$.validate_store(store, 'store'),
+		$.store_get(store, '$store', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	const store = getContext(storeContextKey);
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => CrossfadeProvider(node, {
+			children: $.invalid_default_snippet,
+			$$slots: {
+				default: ($$anchor, $$slotProps) => {
+					const key = $.derived(() => $$slotProps.key);
+					const send = $.derived(() => $$slotProps.send);
+					const receive = $.derived(() => $$slotProps.receive);
+					var div = root();
+					var node_1 = $.child(div);
+
+					$.add_svelte_meta(() => DatepickerControls(node_1, {}), 'component', Calendar, 16, 2, { componentTag: 'DatepickerControls' });
+
+					var div_1 = $.sibling(node_1, 2);
+					var node_2 = $.child(div_1);
+
+					{
+						var consequent = ($$anchor) => {
+							var fragment_1 = $.comment();
+							var node_3 = $.first_child(fragment_1);
+
+							$.add_svelte_meta(
+								() => ViewTransitionEffect(node_3, {
+									children: $.wrap_snippet(Calendar, ($$anchor, $$slotProps) => {
+										var fragment_2 = $.comment();
+										var node_4 = $.first_child(fragment_2);
+
+										$.add_svelte_meta(() => DayPicker(node_4, {}), 'component', Calendar, 20, 5, { componentTag: 'DayPicker' });
+										$.append($$anchor, fragment_2);
+									}),
+									$$slots: { default: true }
+								}),
+								'component',
+								Calendar,
+								19,
+								4,
+								{ componentTag: 'ViewTransitionEffect' }
+							);
+
+							$.append($$anchor, fragment_1);
+						};
+
+						var consequent_1 = ($$anchor) => {
+							var fragment_3 = $.comment();
+							var node_5 = $.first_child(fragment_3);
+
+							$.add_svelte_meta(
+								() => ViewTransitionEffect(node_5, {
+									children: $.wrap_snippet(Calendar, ($$anchor, $$slotProps) => {
+										var fragment_4 = $.comment();
+										var node_6 = $.first_child(fragment_4);
+
+										$.add_svelte_meta(() => MonthPicker(node_6, {}), 'component', Calendar, 24, 5, { componentTag: 'MonthPicker' });
+										$.append($$anchor, fragment_4);
+									}),
+									$$slots: { default: true }
+								}),
+								'component',
+								Calendar,
+								23,
+								4,
+								{ componentTag: 'ViewTransitionEffect' }
+							);
+
+							$.append($$anchor, fragment_3);
+						};
+
+						var consequent_2 = ($$anchor) => {
+							var fragment_5 = $.comment();
+							var node_7 = $.first_child(fragment_5);
+
+							$.add_svelte_meta(
+								() => ViewTransitionEffect(node_7, {
+									children: $.wrap_snippet(Calendar, ($$anchor, $$slotProps) => {
+										var fragment_6 = $.comment();
+										var node_8 = $.first_child(fragment_6);
+
+										$.add_svelte_meta(() => YearPicker(node_8, {}), 'component', Calendar, 28, 5, { componentTag: 'YearPicker' });
+										$.append($$anchor, fragment_6);
+									}),
+									$$slots: { default: true }
+								}),
+								'component',
+								Calendar,
+								27,
+								4,
+								{ componentTag: 'ViewTransitionEffect' }
+							);
+
+							$.append($$anchor, fragment_5);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_2, ($$render) => {
+								if ($.strict_equals($store().activeView, 'days')) $$render(consequent); else if ($.strict_equals($store().activeView, 'months')) $$render(consequent_1, 1); else if ($.strict_equals($store().activeView, 'years')) $$render(consequent_2, 2);
+							}),
+							'if',
+							Calendar,
+							18,
+							3
+						);
+					}
+
+					$.reset(div_1);
+					$.reset(div);
+					$.transition(1, div, () => $.get(receive), () => ({ key: $.get(key) }));
+					$.transition(2, div, () => $.get(send), () => ({ key: $.get(key) }));
+					root.hydrate_assign_locations(div);
+					$.append($$anchor, div);
+				}
+			}
+		}),
+		'component',
+		Calendar,
+		14,
+		0,
+		{ componentTag: 'CrossfadeProvider' }
+	);
+
+	$.append($$anchor, fragment);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+
+if (import.meta.hot) {
+	Calendar = $.hmr(Calendar);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1402ryx');
+		Calendar[$.HMR].update(module.default);
+	});
+}
+
+export default Calendar;
+=== 1518 src/lib/components/generic/ViewTransitionEffect.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ViewTransitionEffect[$.FILENAME] = 'src/lib/components/generic/ViewTransitionEffect.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { scale } from 'svelte/transition';
+import { storeContextKey } from '$lib/context';
+import { getContext } from 'svelte';
+
+var root = $.add_locations($.from_html(`<div><!></div>`), ViewTransitionEffect[$.FILENAME], [[9, 0]]);
+
+function ViewTransitionEffect($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ViewTransitionEffect);
+
+	const $store = () => (
+		$.validate_store(store, 'store'),
+		$.store_get(store, '$store', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	const store = getContext(storeContextKey);
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	var node = $.child(div);
+
+	$.slot(node, $$props, 'default', {}, null, [ViewTransitionEffect[$.FILENAME], 13, 1]);
+	$.reset(div);
+	$.transition(1, div, () => scale, () => ({ start: $store().activeViewDirection * 0.5 + 1, delay: 110 }));
+	$.transition(2, div, () => scale, () => ({ start: $store().activeViewDirection * -0.5 + 1 }));
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+
+if (import.meta.hot) {
+	ViewTransitionEffect = $.hmr(ViewTransitionEffect);
+
+	import.meta.hot.accept((module) => {
+		ViewTransitionEffect[$.HMR].update(module.default);
+	});
+}
+
+export default ViewTransitionEffect;
+=== 332 src/lib/components/generic/ViewTransitionEffect.svelte	warnings.json
+[
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 13,
+			"column": 1,
+			"character": 350
+		},
+		"end": {
+			"line": 13,
+			"column": 9,
+			"character": 358
+		}
+	}
+]
+
+=== 873 src/lib/components/generic/crossfade/CrossfadeBoundary.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+CrossfadeBoundary[$.FILENAME] = 'src/lib/components/generic/crossfade/CrossfadeBoundary.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { setContext } from 'svelte';
+
+function CrossfadeBoundary($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, CrossfadeBoundary);
+	setContext('crossfade', null);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.slot(node, $$props, 'default', {}, null, [CrossfadeBoundary[$.FILENAME], 6, 0]);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	CrossfadeBoundary = $.hmr(CrossfadeBoundary);
+
+	import.meta.hot.accept((module) => {
+		CrossfadeBoundary[$.HMR].update(module.default);
+	});
+}
+
+export default CrossfadeBoundary;
+=== 328 src/lib/components/generic/crossfade/CrossfadeBoundary.svelte	warnings.json
+[
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 6,
+			"column": 0,
+			"character": 90
+		},
+		"end": {
+			"line": 6,
+			"column": 8,
+			"character": 98
+		}
+	}
+]
+
+=== 1352 src/lib/components/generic/crossfade/CrossfadeProvider.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+CrossfadeProvider[$.FILENAME] = 'src/lib/components/generic/crossfade/CrossfadeProvider.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { getContext } from 'svelte';
+import { writable } from 'svelte/store';
+
+function CrossfadeProvider($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, CrossfadeProvider);
+
+	const $store = () => (
+		$.validate_store(store, 'store'),
+		$.store_get(store, '$store', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	const noop = () => false;
+	const store = getContext('crossfade') || writable({ send: noop, receive: noop });
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.slot(
+		node,
+		$$props,
+		'default',
+		{
+			get key() {
+				return $store().key;
+			},
+
+			get send() {
+				return $store().send;
+			},
+
+			get receive() {
+				return $store().receive;
+			}
+		},
+		null,
+		[CrossfadeProvider[$.FILENAME], 10, 0]
+	);
+
+	$.append($$anchor, fragment);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+
+if (import.meta.hot) {
+	CrossfadeProvider = $.hmr(CrossfadeProvider);
+
+	import.meta.hot.accept((module) => {
+		CrossfadeProvider[$.HMR].update(module.default);
+	});
+}
+
+export default CrossfadeProvider;
+=== 333 src/lib/components/generic/crossfade/CrossfadeProvider.svelte	warnings.json
+[
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 10,
+			"column": 0,
+			"character": 212
+		},
+		"end": {
+			"line": 10,
+			"column": 69,
+			"character": 281
+		}
+	}
+]
+
+=== 1742 src/lib/docs/JSONEditorModal.svelte	css
+
+	.default-editor.svelte-xa8skv {
+		width: 850px;
+		max-width: 100%;
+		height: 225px;
+		box-shadow: var(--sc-theme-calendar-shadow);
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		z-index: 3;
+		opacity: 1;
+		background: var(--sc-theme-calendar-colors-background-primary);
+		display: grid;
+		grid-template-rows: auto 1fr;
+		text-align: left;
+		align-items: center;
+	}
+
+	.default-editor.svelte-xa8skv .heading:where(.svelte-xa8skv) {
+		background: var(--sc-theme-calendar-colors-background-highlight);
+		color: #fff;
+		display: grid;
+		padding: 15px;
+		font-size: 1.2em;
+	}
+
+	.default-editor.svelte-xa8skv .heading:where(.svelte-xa8skv) .value:where(.svelte-xa8skv) {
+		font-size: 2.4em;
+	}
+
+	.default-editor.svelte-xa8skv .form:where(.svelte-xa8skv) {
+		width: 80%;
+		margin: 0 auto;
+		display: grid;
+		grid-template-columns: auto auto auto;
+		border: 1px solid #333;
+		box-shadow: var(--sc-theme-calendar-shadow);
+	}
+
+	.default-editor.svelte-xa8skv .form:where(.svelte-xa8skv) > :where(.svelte-xa8skv) {
+		border: none;
+		padding: 15px;
+	}
+
+	@media (max-width: 480px) {
+		.default-editor.svelte-xa8skv .form:where(.svelte-xa8skv) > :where(.svelte-xa8skv) {
+			padding: 5px;
+		}
+	}
+
+	.default-editor.svelte-xa8skv .form:where(.svelte-xa8skv) input:where(.svelte-xa8skv) {
+		outline: none;
+		border-right: 1px solid #333;
+	}
+
+	button.svelte-xa8skv {
+		background: var(--sc-theme-calendar-colors-background-highlight);
+		color: var(--sc-theme-calendar-colors-text-highlight);
+		font-size: 1.3em;
+		border: 0;
+		cursor: pointer;
+		border-radius: 0;
+	}
+
+	button.secondary.svelte-xa8skv {
+		background: var(--sc-theme-calendar-colors-background-primary);
+		color: var(--sc-theme-calendar-colors-text-primary);
+	}
+
+=== 3936 src/lib/docs/JSONEditorModal.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+JSONEditorModal[$.FILENAME] = 'src/lib/docs/JSONEditorModal.svelte';
+
+import * as $ from 'svelte/internal/client';
+import CrossfadeProvider from '$lib/components/generic/crossfade/CrossfadeProvider.svelte';
+import { storeContextKey } from '$lib/context';
+import autofocus from '$lib/directives/autofocus';
+import blurr from '$lib/directives/blurr';
+import { getContext } from 'svelte';
+
+var root = $.add_locations($.from_html(`<form><div class="default-editor svelte-xa8skv"><div class="heading svelte-xa8skv"><span class="label"> </span> <span class="value svelte-xa8skv"> </span></div> <div class="form svelte-xa8skv"><input type="text" class="svelte-xa8skv"/> <button type="submit" class="svelte-xa8skv">save</button> <button class="secondary svelte-xa8skv">revert</button></div></div></form>`), JSONEditorModal[$.FILENAME], [
+	[
+		15,
+		1,
+		[
+			[
+				16,
+				2,
+				[
+					[24, 3, [[25, 4], [26, 4]]],
+					[28, 3, [[29, 4], [30, 4], [31, 4]]]
+				]
+			]
+		]
+	]
+]);
+
+function JSONEditorModal($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, JSONEditorModal);
+
+	const $store = () => (
+		$.validate_store(store, 'store'),
+		$.store_get(store, '$store', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	const store = getContext(storeContextKey);
+	const originalValue = $store().editing.value;
+	const path = $store().editing.mapping.path;
+	let newValue = $store().editing.newValue;
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => CrossfadeProvider(node, {
+			children: $.invalid_default_snippet,
+			$$slots: {
+				default: ($$anchor, $$slotProps) => {
+					const key = $.derived(() => $$slotProps.key);
+					const send = $.derived(() => $$slotProps.send);
+					const receive = $.derived(() => $$slotProps.receive);
+					var form = root();
+					var div = $.child(form);
+					var div_1 = $.child(div);
+					var span = $.child(div_1);
+					var text = $.only_child(span, true);
+					var span_1 = $.sibling(span, 2);
+					var text_1 = $.only_child(span_1, true);
+
+					$.reset(div_1);
+
+					var div_2 = $.sibling(div_1, 2);
+					var input = $.child(div_2);
+
+					$.remove_input_defaults(input);
+
+					$.effect(() => $.bind_value(
+						input,
+						function get() {
+							return newValue;
+						},
+						function set($$value) {
+							newValue = $$value;
+						}
+					));
+
+					$.action(input, ($$node, $$action_arg) => autofocus?.($$node, $$action_arg), () => ({ delay: 150 }));
+
+					var button = $.sibling(input, 4);
+
+					$.reset(div_2);
+					$.reset(div);
+					$.action(div, ($$node) => blurr?.($$node));
+
+					$.effect(() => $.event('blurr', div, function blurr_1() {
+						return store.cancelEdit();
+					}));
+
+					$.effect(() => $.event('keydown', div, $.stopPropagation(function ($$arg) {
+						$.bubble_event.call(this, $$props, $$arg);
+					})));
+
+					$.reset(form);
+
+					$.template_effect(() => {
+						$.set_text(text, path);
+						$.set_text(text_1, originalValue);
+					});
+
+					$.event('click', button, $.preventDefault(() => store.cancelEdit()));
+					$.transition(1, div, () => $.get(receive), () => ({ key: $.get(key) }));
+					$.transition(2, div, () => $.get(send), () => ({ key: $.get(key) }));
+					$.event('submit', form, $.preventDefault($.stopPropagation(() => store.commit(newValue))));
+					root.hydrate_assign_locations(form);
+					$.append($$anchor, form);
+				}
+			}
+		}),
+		'component',
+		JSONEditorModal,
+		14,
+		0,
+		{ componentTag: 'CrossfadeProvider' }
+	);
+
+	$.append($$anchor, fragment);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+
+if (import.meta.hot) {
+	JSONEditorModal = $.hmr(JSONEditorModal);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-xa8skv');
+		JSONEditorModal[$.HMR].update(module.default);
+	});
+}
+
+export default JSONEditorModal;
+=== 2090 src/lib/docs/JSONEditorModal.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:submit` to listen to the submit event is deprecated. Use the event attribute `onsubmit` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 15,
+			"column": 7,
+			"character": 526
+		},
+		"end": {
+			"line": 15,
+			"column": 78,
+			"character": 597
+		}
+	},
+	{
+		"code": "a11y_no_static_element_interactions",
+		"message": "`<div>` with a keydown handler must have an ARIA role\nhttps://svelte.dev/e/a11y_no_static_element_interactions",
+		"start": {
+			"line": 16,
+			"column": 2,
+			"character": 601
+		},
+		"end": {
+			"line": 33,
+			"column": 8,
+			"character": 1152
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:blurr` to listen to the blurr event is deprecated. Use the event attribute `onblurr` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 18,
+			"column": 3,
+			"character": 622
+		},
+		"end": {
+			"line": 18,
+			"column": 38,
+			"character": 657
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:keydown` to listen to the keydown event is deprecated. Use the event attribute `onkeydown` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 3,
+			"character": 661
+		},
+		"end": {
+			"line": 19,
+			"column": 29,
+			"character": 687
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 30,
+			"character": 1067
+		},
+		"end": {
+			"line": 31,
+			"column": 80,
+			"character": 1117
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`newValue` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 11,
+			"column": 5,
+			"character": 423
+		},
+		"end": {
+			"line": 11,
+			"column": 13,
+			"character": 431
+		}
+	}
+]
+
+=== 820 src/lib/docs/NavBar.svelte	css
+
+	nav.svelte-i0n8wt {
+		background: #0f0b0c;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		overflow-x: auto;
+	}
+	.flex.svelte-i0n8wt {
+		display: flex;
+	}
+
+	@media (max-width: 720px) {
+		nav.svelte-i0n8wt section:where(.svelte-i0n8wt):last-child {
+			display: none;
+		}
+		nav.svelte-i0n8wt::-webkit-scrollbar-track {
+			box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+			background-color: #333;
+		}
+
+		nav.svelte-i0n8wt::-webkit-scrollbar {
+			height: 3px;
+			background-color: #000;
+		}
+
+		nav.svelte-i0n8wt::-webkit-scrollbar-thumb {
+			background-color: #000;
+			background-image: -webkit-linear-gradient(
+				45deg,
+				rgba(255, 255, 255, 0.2) 25%,
+				transparent 25%,
+				transparent 50%,
+				rgba(255, 255, 255, 0.2) 50%,
+				rgba(255, 255, 255, 0.2) 75%,
+				transparent 75%,
+				transparent
+			);
+		}
+	}
+
+=== 1712 src/lib/docs/NavBar.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+NavBar[$.FILENAME] = 'src/lib/docs/NavBar.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { getStores } from '$app/stores';
+import Crossfade from '$lib/components/generic/crossfade/Crossfade.svelte';
+import { setContext } from 'svelte';
+import { elasticOut } from 'svelte/easing';
+
+var root = $.add_locations($.from_html(`<nav class="svelte-i0n8wt"><section class="flex svelte-i0n8wt"><!></section> <section class="svelte-i0n8wt"></section></nav>`), NavBar[$.FILENAME], [[12, 1, [[13, 2], [16, 2]]]]);
+
+function NavBar($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, NavBar);
+
+	const { page } = getStores();
+
+	setContext('navbar', page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Crossfade(node, {
+			get easing() {
+				return elasticOut;
+			},
+			duration: 1250,
+			children: $.wrap_snippet(NavBar, ($$anchor, $$slotProps) => {
+				var nav = root();
+				var section = $.child(nav);
+				var node_1 = $.child(section);
+
+				$.slot(node_1, $$props, 'default', {}, null, [NavBar[$.FILENAME], 14, 3]);
+				$.reset(section);
+				$.next(2);
+				$.reset(nav);
+				root.hydrate_assign_locations(nav);
+				$.append($$anchor, nav);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		NavBar,
+		11,
+		0,
+		{ componentTag: 'Crossfade' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	NavBar = $.hmr(NavBar);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-i0n8wt');
+		NavBar[$.HMR].update(module.default);
+	});
+}
+
+export default NavBar;
+=== 716 src/lib/docs/NavBar.svelte	warnings.json
+[
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 14,
+			"column": 3,
+			"character": 366
+		},
+		"end": {
+			"line": 14,
+			"column": 11,
+			"character": 374
+		}
+	},
+	{
+		"code": "element_invalid_self_closing_tag",
+		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<section ...></section>` rather than `<section ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
+		"start": {
+			"line": 16,
+			"column": 2,
+			"character": 390
+		},
+		"end": {
+			"line": 16,
+			"column": 13,
+			"character": 401
+		}
+	}
+]
+
+=== 191 src/lib/docs/SvgThing.svelte	css
+
+	div.svelte-yc8gmx {
+		display: grid;
+		pointer-events: none;
+	}
+	svg.svelte-yc8gmx {
+		height: 100%;
+		width: 100%;
+	}
+	svg.svelte-yc8gmx circle:where(.svelte-yc8gmx) {
+		fill: #0f0b0c;
+	}
+
+=== 2568 src/lib/docs/SvgThing.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+SvgThing[$.FILENAME] = 'src/lib/docs/SvgThing.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount, tick } from 'svelte';
+
+var root = $.add_locations($.from_svg(`<circle class="svelte-yc8gmx"></circle>`), SvgThing[$.FILENAME], [[46, 3]]);
+var root_1 = $.add_locations($.from_html(`<div class="svelte-yc8gmx"><svg class="svelte-yc8gmx"></svg></div>`), SvgThing[$.FILENAME], [[43, 0, [[44, 1]]]]);
+
+function SvgThing($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, SvgThing);
+
+	const rand = (start, end) => Math.random() * (end - start) + start;
+
+	const wrap = (val, limit) => {
+		if (val < 0) return limit;
+		if (val > limit) return 0;
+
+		return val;
+	};
+
+	let w;
+	let h;
+	let circles = [];
+
+	onMount(() => {
+		let rafId;
+
+		circles = Array(50).fill(0).map((_, i) => {
+			const r = rand(0.01, 8);
+
+			return {
+				cx: rand(0, w),
+				cy: rand(h, h * 1.1),
+				vx: rand(-0.25, 0.25),
+				vy: rand(-0.5, -5.8) / (r * 3),
+				r
+			};
+		});
+
+		const animate = async (t = Date.now()) => {
+			circles = circles.map((circle) => ({
+				...circle,
+				cx: wrap(circle.cx + circle.vx, w + circle.r * 2),
+				cy: wrap(circle.cy + circle.vy, h + circle.r * 2)
+			}));
+
+			(await $.track_reactivity_loss(tick()))();
+			rafId = requestAnimationFrame(animate);
+		};
+
+		animate();
+
+		return cancelAnimationFrame(rafId);
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_1();
+	var svg = $.child(div);
+
+	$.add_svelte_meta(
+		() => $.each(svg, 21, () => circles, $.index, ($$anchor, $$item) => {
+			let cx = () => $.get($$item).cx;
+
+			cx();
+
+			let cy = () => $.get($$item).cy;
+
+			cy();
+
+			let r = () => $.get($$item).r;
+
+			r();
+
+			var circle_1 = root();
+
+			$.template_effect(() => {
+				$.set_attribute(circle_1, 'cx', cx());
+				$.set_attribute(circle_1, 'cy', cy());
+				$.set_attribute(circle_1, 'r', r());
+			});
+
+			root.hydrate_assign_locations(circle_1);
+			$.append($$anchor, circle_1);
+		}),
+		'each',
+		SvgThing,
+		45,
+		2
+	);
+
+	$.reset(svg);
+	$.reset(div);
+
+	$.bind_element_size(div, 'offsetWidth', function set($$value) {
+		w = $$value;
+	});
+
+	$.bind_element_size(div, 'offsetHeight', function set($$value) {
+		h = $$value;
+	});
+
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	SvgThing = $.hmr(SvgThing);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-yc8gmx');
+		SvgThing[$.HMR].update(module.default);
+	});
+}
+
+export default SvgThing;
+=== 1039 src/lib/docs/SvgThing.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`w` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 11,
+			"column": 5,
+			"character": 234
+		},
+		"end": {
+			"line": 11,
+			"column": 6,
+			"character": 235
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`h` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 11,
+			"column": 8,
+			"character": 237
+		},
+		"end": {
+			"line": 11,
+			"column": 9,
+			"character": 238
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`circles` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 12,
+			"column": 5,
+			"character": 245
+		},
+		"end": {
+			"line": 12,
+			"column": 12,
+			"character": 252
+		}
+	}
+]
+
+=== 1383 src/lib/docs/examples/CustomTheme.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+CustomTheme[$.FILENAME] = 'src/lib/docs/examples/CustomTheme.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { InlineCalendar } from '../../index';
+import { base } from '$app/paths';
+
+var root = $.add_locations($.from_html(`<!> <p>See <a>theme-editor page</a> to design your own theme.</p>`, 1), CustomTheme[$.FILENAME], [[19, 0, [[20, 5]]]]);
+
+function CustomTheme($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, CustomTheme);
+
+	const theme = {
+		calendar: { colors: { background: { highlight: 'purple' } } }
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => InlineCalendar(node, {
+			get theme() {
+				return theme;
+			}
+		}),
+		'component',
+		CustomTheme,
+		16,
+		0,
+		{ componentTag: 'InlineCalendar' }
+	);
+
+	var p = $.sibling(node, 2);
+	var a = $.sibling($.child(p));
+
+	$.next();
+	$.reset(p);
+	$.template_effect(() => $.set_attribute(a, 'href', `${base ?? ''}/docs/theme-editor/light`));
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	CustomTheme = $.hmr(CustomTheme);
+
+	import.meta.hot.accept((module) => {
+		CustomTheme[$.HMR].update(module.default);
+	});
+}
+
+export default CustomTheme;
+=== 161 src/lib/docs/examples/CustomTrigger.svelte	css
+
+	button.svelte-wm2vmo {
+		background: purple;
+		color: #fff;
+		border: 0;
+		padding: 18px 30px;
+		font-size: 1.2em;
+		border-radius: 6px;
+		cursor: pointer;
+	}
+
+=== 2519 src/lib/docs/examples/CustomTrigger.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+CustomTrigger[$.FILENAME] = 'src/lib/docs/examples/CustomTrigger.svelte';
+
+import * as $ from 'svelte/internal/client';
+import dayjs from 'dayjs';
+import { Datepicker } from '../../index';
+
+var root = $.add_locations($.from_html(`<button class="svelte-wm2vmo"><!></button>`), CustomTrigger[$.FILENAME], [[9, 1]]);
+
+function CustomTrigger($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, CustomTrigger);
+
+	const $store = () => (
+		$.validate_store(store, 'store'),
+		$.store_get(store, '$store', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	let store;
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Datepicker(node, {
+			get store() {
+				return store;
+			},
+
+			set store($$value) {
+				store = $$value;
+			},
+			children: $.invalid_default_snippet,
+			$$slots: {
+				default: ($$anchor, $$slotProps) => {
+					const key = $.derived(() => $$slotProps.key);
+					const send = $.derived(() => $$slotProps.send);
+					const receive = $.derived(() => $$slotProps.receive);
+					var button = root();
+					var node_1 = $.child(button);
+
+					{
+						var consequent = ($$anchor) => {
+							var text = $.text();
+
+							$.template_effect(($0) => $.set_text(text, $0), [() => dayjs($store().selected).format('ddd MMM D, YYYY')]);
+							$.append($$anchor, text);
+						};
+
+						var alternate = ($$anchor) => {
+							var text_1 = $.text('Pick a Date');
+
+							$.append($$anchor, text_1);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_1, ($$render) => {
+								if ($store()?.hasChosen) $$render(consequent); else $$render(alternate, -1);
+							}),
+							'if',
+							CustomTrigger,
+							10,
+							2
+						);
+					}
+
+					$.reset(button);
+					$.transition(1, button, () => $.get(receive), () => ({ key: $.get(key) }));
+					$.transition(2, button, () => $.get(send), () => ({ key: $.get(key) }));
+					root.hydrate_assign_locations(button);
+					$.append($$anchor, button);
+				}
+			}
+		}),
+		'component',
+		CustomTrigger,
+		8,
+		0,
+		{ componentTag: 'Datepicker' }
+	);
+
+	$.append($$anchor, fragment);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+
+if (import.meta.hot) {
+	CustomTrigger = $.hmr(CustomTrigger);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-wm2vmo');
+		CustomTrigger[$.HMR].update(module.default);
+	});
+}
+
+export default CustomTrigger;
+=== 347 src/lib/docs/examples/CustomTrigger.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`store` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 86
+		},
+		"end": {
+			"line": 5,
+			"column": 10,
+			"character": 91
+		}
+	}
+]
+
+=== 1303 src/lib/docs/examples/DarkTheme.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+DarkTheme[$.FILENAME] = 'src/lib/docs/examples/DarkTheme.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { base } from '$app/paths';
+import { InlineCalendar, themes } from '../../index';
+
+var root = $.add_locations($.from_html(`<!> <p>Not your cup of tea? <a>Design your own theme.</a></p>`, 1), DarkTheme[$.FILENAME], [[10, 0, [[10, 24]]]]);
+
+function DarkTheme($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, DarkTheme);
+
+	const { dark: theme } = themes;
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => InlineCalendar(node, {
+			get theme() {
+				return theme;
+			}
+		}),
+		'component',
+		DarkTheme,
+		7,
+		0,
+		{ componentTag: 'InlineCalendar' }
+	);
+
+	var p = $.sibling(node, 2);
+	var a = $.sibling($.child(p));
+
+	$.reset(p);
+	$.template_effect(() => $.set_attribute(a, 'href', `${base ?? ''}/docs/theme-editor/light`));
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	DarkTheme = $.hmr(DarkTheme);
+
+	import.meta.hot.accept((module) => {
+		DarkTheme[$.HMR].update(module.default);
+	});
+}
+
+export default DarkTheme;
+=== 106 src/lib/docs/examples/Formatting.svelte	css
+
+	input.svelte-vh5avo {
+		height: 30px;
+		border: 1px solid #333;
+		padding: 18px;
+		background: #eee;
+	}
+
+=== 1431 src/lib/docs/examples/Formatting.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Formatting[$.FILENAME] = 'src/lib/docs/examples/Formatting.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Datepicker } from '../../index';
+
+var root = $.add_locations($.from_html(`<!> <input type="text" class="svelte-vh5avo"/> <p>See <a href="https://day.js.org/docs/en/display/format">dayjs</a> documentation for formatting docs</p>`, 1), Formatting[$.FILENAME], [[8, 0], [11, 0, [[12, 5]]]]);
+
+function Formatting($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Formatting);
+
+	let format = 'dddd, MMMM D, YYYY';
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Datepicker(node, {
+			get format() {
+				return format;
+			}
+		}),
+		'component',
+		Formatting,
+		7,
+		0,
+		{ componentTag: 'Datepicker' }
+	);
+
+	var input = $.sibling(node, 2);
+
+	$.remove_input_defaults(input);
+	$.next(2);
+
+	$.bind_value(
+		input,
+		function get() {
+			return format;
+		},
+		function set($$value) {
+			format = $$value;
+		}
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Formatting = $.hmr(Formatting);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-vh5avo');
+		Formatting[$.HMR].update(module.default);
+	});
+}
+
+export default Formatting;
+=== 348 src/lib/docs/examples/Formatting.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`format` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 4,
+			"column": 5,
+			"character": 58
+		},
+		"end": {
+			"line": 4,
+			"column": 11,
+			"character": 64
+		}
+	}
+]
+
+=== 1022 src/lib/docs/examples/InlineCalendar.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+InlineCalendar_1[$.FILENAME] = 'src/lib/docs/examples/InlineCalendar.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { InlineCalendar } from '../../index';
+
+function InlineCalendar_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, InlineCalendar_1);
+
+	const theme = {
+		calendar: { width: '600px', shadow: '0px 0px 5px rgba(0, 0, 0, 0.25)' }
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => InlineCalendar(node, {
+			get theme() {
+				return theme;
+			}
+		}),
+		'component',
+		InlineCalendar_1,
+		11,
+		0,
+		{ componentTag: 'InlineCalendar' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	InlineCalendar_1 = $.hmr(InlineCalendar_1);
+
+	import.meta.hot.accept((module) => {
+		InlineCalendar_1[$.HMR].update(module.default);
+	});
+}
+
+export default InlineCalendar_1;
+=== 802 src/lib/docs/examples/QuickStart.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+QuickStart[$.FILENAME] = 'src/lib/docs/examples/QuickStart.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Datepicker } from '../../index';
+
+function QuickStart($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, QuickStart);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => Datepicker(node, {}), 'component', QuickStart, 5, 0, { componentTag: 'Datepicker' });
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	QuickStart = $.hmr(QuickStart);
+
+	import.meta.hot.accept((module) => {
+		QuickStart[$.HMR].update(module.default);
+	});
+}
+
+export default QuickStart;
+=== 1017 src/lib/docs/examples/StartAndEnd.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+StartAndEnd[$.FILENAME] = 'src/lib/docs/examples/StartAndEnd.svelte';
+
+import * as $ from 'svelte/internal/client';
+import dayjs from 'dayjs';
+import { Datepicker } from '../../index';
+
+function StartAndEnd($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, StartAndEnd);
+
+	const today = new Date();
+	const tomorrow = dayjs().add(1, 'day').toDate();
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Datepicker(node, {
+			get start() {
+				return today;
+			},
+
+			get end() {
+				return tomorrow;
+			}
+		}),
+		'component',
+		StartAndEnd,
+		9,
+		0,
+		{ componentTag: 'Datepicker' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	StartAndEnd = $.hmr(StartAndEnd);
+
+	import.meta.hot.accept((module) => {
+		StartAndEnd[$.HMR].update(module.default);
+	});
+}
+
+export default StartAndEnd;
+=== 685 src/lib/docs/examples/Store.svelte	css
+
+	.grid.svelte-1l69wo8 {
+		background: #333;
+		color: #fff;
+		display: grid;
+		grid-template-columns: auto auto auto 1fr auto auto auto;
+		text-align: center;
+		align-items: center;
+		width: 600px;
+		max-width: var(--sc-theme-calendar-maxWidth);
+	}
+	button.svelte-1l69wo8 {
+		display: grid;
+		height: 100%;
+		align-items: center;
+		background: var(--sc-theme-calendar-colors-background-highlight);
+		border: 0;
+		padding: 18px;
+		color: var(--sc-theme-calendar-colors-text-highlight);
+		font-size: 1.1em;
+		cursor: pointer;
+	}
+	@media (max-width: 480px) {
+		.grid.svelte-1l69wo8 {
+			grid-template-columns: auto auto 1fr auto auto;
+		}
+		.day.svelte-1l69wo8 {
+			display: none;
+		}
+	}
+
+=== 2865 src/lib/docs/examples/Store.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Store[$.FILENAME] = 'src/lib/docs/examples/Store.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { InlineCalendar } from '../../index';
+import dayjs from 'dayjs';
+
+var root = $.add_locations($.from_html(`<!> <div class="grid svelte-1l69wo8"><button class="svelte-1l69wo8">-1y</button> <button class="svelte-1l69wo8">-1m</button> <button class="day svelte-1l69wo8">-1d</button> <p> </p> <button class="day svelte-1l69wo8">+1d</button> <button class="svelte-1l69wo8">+1m</button> <button class="svelte-1l69wo8">+1y</button></div> <p>You can access both the store's state and methods.</p>`, 1), Store[$.FILENAME], [
+	[
+		17,
+		0,
+		[
+			[18, 1],
+			[19, 1],
+			[20, 1],
+			[21, 1],
+			[24, 1],
+			[25, 1],
+			[26, 1]
+		]
+	],
+	[30, 0]
+]);
+
+function Store($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Store);
+
+	const $store = () => (
+		$.validate_store(store, 'store'),
+		$.store_get(store, '$store', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+
+	const theme = {
+		calendar: { width: '600px', shadow: '0px 0px 5px rgba(0, 0, 0, 0.25)' }
+	};
+
+	let store;
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => InlineCalendar(node, {
+			get theme() {
+				return theme;
+			},
+
+			get store() {
+				return store;
+			},
+
+			set store($$value) {
+				store = $$value;
+			}
+		}),
+		'component',
+		Store,
+		15,
+		0,
+		{ componentTag: 'InlineCalendar' }
+	);
+
+	var div = $.sibling(node, 2);
+	var button = $.child(div);
+	var button_1 = $.sibling(button, 2);
+	var button_2 = $.sibling(button_1, 2);
+	var p = $.sibling(button_2, 2);
+	var text = $.only_child(p, true);
+	var button_3 = $.sibling(p, 2);
+	var button_4 = $.sibling(button_3, 2);
+	var button_5 = $.sibling(button_4, 2);
+
+	$.reset(div);
+	$.next(2);
+	$.template_effect(($0) => $.set_text(text, $0), [() => dayjs($store()?.selected).format('MM/DD/YYYY')]);
+
+	$.event('click', button, function click() {
+		return store.add(-1, 'year');
+	});
+
+	$.event('click', button_1, function click_1() {
+		return store.add(-1, 'month');
+	});
+
+	$.event('click', button_2, function click_2() {
+		return store.add(-1, 'day');
+	});
+
+	$.event('click', button_3, function click_3() {
+		return store.add(1, 'day');
+	});
+
+	$.event('click', button_4, function click_4() {
+		return store.add(1, 'month');
+	});
+
+	$.event('click', button_5, function click_5() {
+		return store.add(1, 'year');
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+
+if (import.meta.hot) {
+	Store = $.hmr(Store);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1l69wo8');
+		Store[$.HMR].update(module.default);
+	});
+}
+
+export default Store;
+=== 2459 src/lib/docs/examples/Store.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 18,
+			"column": 9,
+			"character": 279
+		},
+		"end": {
+			"line": 18,
+			"column": 47,
+			"character": 317
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 9,
+			"character": 340
+		},
+		"end": {
+			"line": 19,
+			"column": 48,
+			"character": 379
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 20,
+			"column": 21,
+			"character": 414
+		},
+		"end": {
+			"line": 20,
+			"column": 58,
+			"character": 451
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 24,
+			"column": 21,
+			"character": 546
+		},
+		"end": {
+			"line": 24,
+			"column": 57,
+			"character": 582
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 25,
+			"column": 9,
+			"character": 605
+		},
+		"end": {
+			"line": 25,
+			"column": 47,
+			"character": 643
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 26,
+			"column": 9,
+			"character": 666
+		},
+		"end": {
+			"line": 26,
+			"column": 46,
+			"character": 703
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`store` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 12,
+			"column": 5,
+			"character": 194
+		},
+		"end": {
+			"line": 12,
+			"column": 10,
+			"character": 199
+		}
+	}
+]
+
+=== 2945 src/routes/docs/examples.svelte	css
+
+	.grid.svelte-1a5y3dx {
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		column-gap: 10px;
+		row-gap: 10px;
+	}
+	@media (max-width: 720px) {
+		.grid.svelte-1a5y3dx {
+			grid-template-columns: 1fr;
+		}
+	}
+	.grid.svelte-1a5y3dx > div:where(.svelte-1a5y3dx) {
+		background: var(--sc-theme-calendar-colors-background-primary);
+	}
+	a.svelte-1a5y3dx {
+		height: 80px;
+		text-align: center;
+		display: grid;
+		align-items: center;
+		background: var(--sc-theme-calendar-colors-background-primary);
+		color: var(--sc-theme-calendar-colors-text-primary);
+		box-shadow: var(--sc-theme-calendar-shadow);
+		font-size: 1.4em;
+		text-decoration: none;
+		transition: all 180ms linear;
+	}
+	a.svelte-1a5y3dx:hover {
+		background: var(--sc-theme-calendar-colors-background-hover);
+	}
+	.modal.svelte-1a5y3dx {
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		width: 95vw;
+		min-height: 700px;
+		background: #fff;
+		box-shadow: var(--sc-theme-calendar-shadow);
+		display: grid;
+		grid-template-columns: 1fr auto;
+		z-index: 3;
+	}
+
+	.modal.svelte-1a5y3dx .code:where(.svelte-1a5y3dx) {
+		display: grid;
+		height: 100%;
+		overflow-y: auto;
+	}
+
+	.modal.svelte-1a5y3dx .code:where(.svelte-1a5y3dx) > * {
+		padding: 35px;
+	}
+
+	.modal.svelte-1a5y3dx .result-column:where(.svelte-1a5y3dx) {
+		display: grid;
+		grid-template-rows: auto 1fr;
+		min-width: 57vw;
+	}
+
+	.modal.svelte-1a5y3dx .result-column:where(.svelte-1a5y3dx) h1:where(.svelte-1a5y3dx) {
+		margin: 0;
+		padding: 20px;
+		background: var(--sc-theme-calendar-colors-background-primary);
+		color: var(--sc-theme-calendar-colors-text-primary);
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+	}
+
+	.modal.svelte-1a5y3dx .result-column:where(.svelte-1a5y3dx) h1:where(.svelte-1a5y3dx) button:where(.svelte-1a5y3dx) {
+		background: var(--sc-theme-calendar-colors-background-primary);
+		color: var(--sc-theme-calendar-colors-text-primary);
+		box-shadow: 3px 3px 5px 5px rgba(0, 0, 0, 0.18);
+		border: 0;
+		padding: 14px;
+		border-radius: 8px;
+		font-size: 18px;
+		cursor: pointer;
+	}
+
+	.modal.svelte-1a5y3dx .example:where(.svelte-1a5y3dx) {
+		display: grid;
+		padding: 20px;
+		grid-template-rows: auto auto 1fr;
+		grid-template-rows: 1fr auto auto;
+		align-items: center;
+		height: 100%;
+		text-align: center;
+		align-items: center;
+	}
+
+	@media (min-width: 720px) {
+		.modal.svelte-1a5y3dx .example:where(.svelte-1a5y3dx) {
+		}
+	}
+
+	@media (max-width: 720px) {
+		.modal.svelte-1a5y3dx {
+			width: 100vw;
+			height: 100vh;
+			grid-template-columns: 1fr;
+			grid-template-rows: 1fr auto;
+		}
+		.modal.svelte-1a5y3dx .example:where(.svelte-1a5y3dx) {
+			padding: 20px 0;
+		}
+	}
+
+	.modal.svelte-1a5y3dx .example:where(.svelte-1a5y3dx) > * {
+		margin: 0 auto;
+	}
+
+	.modal.svelte-1a5y3dx .example:where(.svelte-1a5y3dx) > p {
+		margin-top: 30px;
+		color: #666;
+	}
+
+	.modal.svelte-1a5y3dx .example:where(.svelte-1a5y3dx) > p a {
+		font-weight: bold;
+	}
+
+=== 9245 src/routes/docs/examples.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Examples[$.FILENAME] = 'src/routes/docs/examples.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Crossfade from '$lib/components/generic/crossfade/Crossfade.svelte';
+import Theme from '$lib/components/generic/Theme.svelte';
+import { dark } from '$lib/config/theme';
+import blurr from '$lib/directives/blurr';
+import Code from '$lib/docs/Code.svelte';
+import CodeExample from '$lib/docs/CodeExample.svelte';
+import DocPage from '$lib/docs/DocPage.svelte';
+
+var root = $.add_locations($.from_html(`<a href="#example" class="svelte-1a5y3dx"> </a>`), Examples[$.FILENAME], [[87, 6]]);
+var root_1 = $.add_locations($.from_html(`<div class="svelte-1a5y3dx"><!></div>`), Examples[$.FILENAME], [[85, 4]]);
+var root_2 = $.add_locations($.from_html(`<div class="grid svelte-1a5y3dx"></div>`), Examples[$.FILENAME], [[83, 2]]);
+var root_3 = $.add_locations($.from_html(`<div class="result-column svelte-1a5y3dx"><h1 class="svelte-1a5y3dx"> <button class="svelte-1a5y3dx">X</button></h1> <div class="example svelte-1a5y3dx"><!></div></div>`), Examples[$.FILENAME], [[110, 5, [[111, 6, [[113, 7]]], [115, 6]]]]);
+var root_4 = $.add_locations($.from_html(`<div class="code svelte-1a5y3dx" slot="code"><!></div>`), Examples[$.FILENAME], [[109, 5]]);
+var root_5 = $.add_locations($.from_html(`<div class="modal svelte-1a5y3dx"><!></div>`), Examples[$.FILENAME], [[100, 3]]);
+var root_6 = $.from_html(`<!> <!>`, 1);
+
+function Examples($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Examples);
+
+	// @example(quickStart, QuickStart.svelte)
+	// @example(startAndEnd, StartAndEnd.svelte)
+	// @example(inlineCalendar, InlineCalendar.svelte)
+	// @example(darkTheme, DarkTheme.svelte)
+	// @example(customTheme, CustomTheme.svelte)
+	// @example(formatting, Formatting.svelte)
+	// @example(storeExample, Store.svelte)
+	// @example(localeExample, Locale.svelte)
+	// @example(customTrigger, CustomTrigger.svelte)
+	let example = null;
+
+	const examples = [
+		{
+			title: 'Quick Start',
+			component: quickStart.component,
+			code: quickStart.code
+		},
+
+		{
+			title: 'Start & End',
+			component: startAndEnd.component,
+			code: startAndEnd.code
+		},
+
+		{
+			title: 'Inline Calendar',
+			component: inlineCalendar.component,
+			code: inlineCalendar.code
+		},
+
+		{
+			title: 'Dark Theme',
+			component: darkTheme.component,
+			code: darkTheme.code
+		},
+
+		{
+			title: 'Custom Theme',
+			component: customTheme.component,
+			code: customTheme.code
+		},
+
+		{
+			title: 'Formatting',
+			component: formatting.component,
+			code: formatting.code
+		},
+
+		{
+			title: 'Accessing Store',
+			component: storeExample.component,
+			code: storeExample.code
+		},
+
+		{
+			title: 'Locale',
+			component: localeExample.component,
+			code: localeExample.code
+		},
+
+		{
+			title: 'Custom Trigger',
+			component: customTrigger.component,
+			code: customTrigger.code
+		}
+	];
+
+	// todo: work out fix for switching between examples
+	const openExample = (ex) => () => {
+		example = ex;
+	};
+
+	const closeExample = () => {
+		example = null;
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Crossfade(node, {
+			children: $.invalid_default_snippet,
+			$$slots: {
+				default: ($$anchor, $$slotProps) => {
+					const key = $.derived(() => $$slotProps.key);
+					const send = $.derived(() => $$slotProps.send);
+					const receive = $.derived(() => $$slotProps.receive);
+					var fragment_1 = root_6();
+					var node_1 = $.first_child(fragment_1);
+
+					$.add_svelte_meta(
+						() => DocPage(node_1, {
+							children: $.wrap_snippet(Examples, ($$anchor, $$slotProps) => {
+								var div = root_2();
+
+								$.add_svelte_meta(
+									() => $.each(div, 21, () => examples, $.index, ($$anchor, ex) => {
+										var div_1 = root_1();
+										var node_2 = $.child(div_1);
+
+										{
+											var consequent = ($$anchor) => {
+												var a = root();
+												var event_handler = $.derived(() => openExample($.get(ex)));
+												var text = $.only_child(a, true);
+
+												$.template_effect(() => $.set_text(text, $.get(ex).title));
+												$.transition(1, a, () => $.get(receive), () => ({ key: $.get(key) }));
+												$.transition(2, a, () => $.get(send), () => ({ key: $.get(key) }));
+
+												$.event('click', a, $.preventDefault(function (...$$args) {
+													$.apply(() => $.get(event_handler), this, $$args, Examples, [91, 32], true);
+												}));
+
+												root.hydrate_assign_locations(a);
+												$.append($$anchor, a);
+											};
+
+											$.add_svelte_meta(
+												() => $.if(node_2, ($$render) => {
+													if ($.strict_equals(example, $.get(ex), false)) $$render(consequent);
+												}),
+												'if',
+												Examples,
+												86,
+												5
+											);
+										}
+
+										$.reset(div_1);
+										root_1.hydrate_assign_locations(div_1);
+										$.append($$anchor, div_1);
+									}),
+									'each',
+									Examples,
+									84,
+									3
+								);
+
+								$.reset(div);
+								root_2.hydrate_assign_locations(div);
+								$.append($$anchor, div);
+							}),
+
+							$$slots: {
+								default: true,
+								title: ($$anchor, $$slotProps) => {
+									var text_1 = $.text('Examples');
+
+									$.append($$anchor, text_1);
+								}
+							}
+						}),
+						'component',
+						Examples,
+						81,
+						1,
+						{ componentTag: 'DocPage' }
+					);
+
+					var node_3 = $.sibling(node_1, 2);
+
+					{
+						var consequent_1 = ($$anchor) => {
+							var fragment_2 = $.comment();
+							var node_4 = $.first_child(fragment_2);
+
+							$.add_svelte_meta(
+								() => Theme(node_4, {
+									get theme() {
+										return dark;
+									},
+									children: $.invalid_default_snippet,
+									$$slots: {
+										default: ($$anchor, $$slotProps) => {
+											const style = $.derived(() => $$slotProps.style);
+											var div_2 = root_5();
+											var node_5 = $.child(div_2);
+
+											$.add_svelte_meta(
+												() => CodeExample(node_5, {
+													children: $.wrap_snippet(Examples, ($$anchor, $$slotProps) => {
+														var div_3 = root_3();
+														var h1 = $.child(div_3);
+														var text_2 = $.child(h1);
+														var button = $.sibling(text_2);
+
+														$.reset(h1);
+
+														var div_4 = $.sibling(h1, 2);
+														var node_6 = $.child(div_4);
+
+														$.add_svelte_meta(
+															() => $.component(node_6, () => example.component, ($$anchor, $$component) => {
+																$$component($$anchor, {});
+															}),
+															'component',
+															Examples,
+															116,
+															7,
+															{ componentTag: 'svelte:component' }
+														);
+
+														$.reset(div_4);
+														$.reset(div_3);
+														$.template_effect(() => $.set_text(text_2, `${example.title ?? ''} `));
+														$.event('click', button, closeExample);
+														root_3.hydrate_assign_locations(div_3);
+														$.append($$anchor, div_3);
+													}),
+
+													$$slots: {
+														default: true,
+														code: ($$anchor, $$slotProps) => {
+															var div_5 = root_4();
+															var node_7 = $.child(div_5);
+
+															$.add_svelte_meta(
+																() => Code(node_7, {
+																	get pretranslated() {
+																		return example.code;
+																	}
+																}),
+																'component',
+																Examples,
+																109,
+																35,
+																{ componentTag: 'Code' }
+															);
+
+															$.reset(div_5);
+															root_4.hydrate_assign_locations(div_5);
+															$.append($$anchor, div_5);
+														}
+													}
+												}),
+												'component',
+												Examples,
+												108,
+												4,
+												{ componentTag: 'CodeExample' }
+											);
+
+											$.reset(div_2);
+											$.action(div_2, ($$node) => blurr?.($$node));
+											$.effect(() => $.event('blurr', div_2, closeExample));
+											$.template_effect(() => $.set_style(div_2, $.get(style)));
+											$.transition(1, div_2, () => $.get(receive), () => ({ key: $.get(key) }));
+											$.transition(2, div_2, () => $.get(send), () => ({ key: $.get(key) }));
+											root_5.hydrate_assign_locations(div_2);
+											$.append($$anchor, div_2);
+										}
+									}
+								}),
+								'component',
+								Examples,
+								99,
+								2,
+								{ componentTag: 'Theme' }
+							);
+
+							$.append($$anchor, fragment_2);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_3, ($$render) => {
+								if (example) $$render(consequent_1);
+							}),
+							'if',
+							Examples,
+							98,
+							1
+						);
+					}
+
+					$.append($$anchor, fragment_1);
+				}
+			}
+		}),
+		'component',
+		Examples,
+		80,
+		0,
+		{ componentTag: 'Crossfade' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Examples = $.hmr(Examples);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1a5y3dx');
+		Examples[$.HMR].update(module.default);
+	});
+}
+
+export default Examples;
+=== 1758 src/routes/docs/examples.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 91,
+			"column": 7,
+			"character": 2197
+		},
+		"end": {
+			"line": 91,
+			"column": 48,
+			"character": 2238
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:blurr` to listen to the blurr event is deprecated. Use the event attribute `onblurr` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 104,
+			"column": 4,
+			"character": 2419
+		},
+		"end": {
+			"line": 104,
+			"column": 27,
+			"character": 2442
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 113,
+			"column": 15,
+			"character": 2687
+		},
+		"end": {
+			"line": 113,
+			"column": 38,
+			"character": 2710
+		}
+	},
+	{
+		"code": "svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"start": {
+			"line": 116,
+			"column": 7,
+			"character": 2769
+		},
+		"end": {
+			"line": 116,
+			"column": 52,
+			"character": 2814
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`example` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 20,
+			"column": 5,
+			"character": 796
+		},
+		"end": {
+			"line": 20,
+			"column": 12,
+			"character": 803
+		}
+	}
+]
+
+=== 813 src/routes/docs/props.svelte	css
+
+	.table.svelte-all8a8 {
+		display: grid;
+		grid-template: auto / auto auto 1fr;
+		align-items: center;
+		row-gap: 2px;
+		column-gap: 2px;
+		font-size: 1.1em;
+		box-shadow: var(--sc-theme-calendar-shadow);
+	}
+
+	.table.svelte-all8a8 > :where(.svelte-all8a8) {
+		background: var(--sc-theme-calendar-colors-background-primary);
+		color: var(--sc-theme-calendar-colors-text-primary);
+	}
+
+	.table.svelte-all8a8 a {
+		color: var(--sc-theme-calendar-colors-text-primary);
+		text-decoration: none;
+		font-weight: bold;
+	}
+
+	.table.svelte-all8a8 > * {
+		padding: 18px;
+		height: 100%;
+		display: grid;
+		align-items: center;
+	}
+
+	.table-title.svelte-all8a8 {
+		background: var(--sc-theme-calendar-colors-background-hover);
+		color: var(--sc-theme-calendar-colors-text-primary);
+		font-weight: bold;
+		font-size: 1.3em;
+	}
+
+=== 4427 src/routes/docs/props.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Props[$.FILENAME] = 'src/routes/docs/props.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Code from '$lib/docs/Code.svelte';
+import DocPage from '$lib/docs/DocPage.svelte';
+import { base } from '$app/paths';
+
+export const ssr = false;
+
+var root = $.add_locations($.from_html(`<div class="svelte-all8a8"> </div> <!> <div class="svelte-all8a8"><span></span></div>`, 1), Props[$.FILENAME], [[70, 3], [72, 3, [[73, 4]]]]);
+var root_1 = $.add_locations($.from_html(`<div class="table svelte-all8a8"><div class="table-title svelte-all8a8">Name</div> <div class="table-title svelte-all8a8">Default</div> <div class="table-title svelte-all8a8">Description</div> <!></div>`), Props[$.FILENAME], [[65, 1, [[66, 2], [67, 2], [68, 2]]]]);
+
+function Props($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Props);
+
+	const props = [
+		{
+			name: 'selected',
+			defaultVal: 'new Date()',
+			description: 'The currently-selected date.'
+		},
+
+		{
+			name: 'start',
+			defaultVal: "dayjs().add(-100, 'year').toDate()",
+			description: 'The minimum date a user can select.'
+		},
+
+		{
+			name: 'end',
+			defaultVal: "dayjs(start).add(100, 'year').toDate()",
+			description: 'The maximum date a user can select.'
+		},
+
+		{
+			name: 'format',
+			defaultVal: "'MM/DD/YYYY'",
+			description: 'A `dayjs` format expression.  Used when updating the read-only `formatted` prop.'
+		},
+
+		{
+			name: 'startOfWeekIndex',
+			defaultVal: '0',
+			description: 'Which date.getDay() should be considered the start of the week (eg: 1 would indicate week should start on Monday)'
+		},
+
+		{
+			name: 'formatted',
+			defaultVal: 'undefined',
+			description: 'Readonly prop which provides a formatted version of the currently-selected date.'
+		},
+
+		{
+			name: 'store',
+			defaultVal: 'datepickerStore.get({ selected, start, end, startOfWeekIndex })',
+			description: 'Readonly prop which provides access to the internal store.'
+		},
+
+		{
+			name: 'theme',
+			defaultVal: '{}',
+			description: `An object containing theme/style overrides for the component.  See <a href="${base}/docs/theme-editor/light">theme-editor documentation</a>`
+		},
+
+		{
+			name: 'defaultTheme',
+			defaultVal: 'undefined',
+			description: 'The default theme to extend with the `theme` prop.  When this prop is not set the `light` theme will be used by default.'
+		}
+	];
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => DocPage(node, {
+			children: $.wrap_snippet(Props, ($$anchor, $$slotProps) => {
+				var div = root_1();
+				var node_1 = $.sibling($.child(div), 6);
+
+				$.add_svelte_meta(
+					() => $.each(node_1, 17, () => props, $.index, ($$anchor, $$item) => {
+						let name = () => $.get($$item).name;
+
+						name();
+
+						let defaultVal = () => $.get($$item).defaultVal;
+
+						defaultVal();
+
+						let description = () => $.get($$item).description;
+
+						description();
+
+						var fragment_1 = root();
+						var div_1 = $.first_child(fragment_1);
+						var text = $.only_child(div_1, true);
+						var node_2 = $.sibling(div_1, 2);
+
+						$.add_svelte_meta(
+							() => Code(node_2, {
+								get source() {
+									return defaultVal();
+								},
+								language: 'js'
+							}),
+							'component',
+							Props,
+							71,
+							3,
+							{ componentTag: 'Code' }
+						);
+
+						var div_2 = $.sibling(node_2, 2);
+						var span = $.child(div_2);
+
+						$.html(span, description, true, void 0, void 0, void 0, [Props[$.FILENAME], 73, 10]);
+						$.reset(span);
+						$.reset(div_2);
+						$.template_effect(() => $.set_text(text, name()));
+						root.hydrate_assign_locations(fragment_1);
+						$.append($$anchor, fragment_1);
+					}),
+					'each',
+					Props,
+					69,
+					2
+				);
+
+				$.reset(div);
+				root_1.hydrate_assign_locations(div);
+				$.append($$anchor, div);
+			}),
+
+			$$slots: {
+				default: true,
+				title: ($$anchor, $$slotProps) => {
+					var text_1 = $.text('Props');
+
+					$.append($$anchor, text_1);
+				}
+			}
+		}),
+		'component',
+		Props,
+		63,
+		0,
+		{ componentTag: 'DocPage' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Props = $.hmr(Props);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-all8a8');
+		Props[$.HMR].update(module.default);
+	});
+}
+
+export default Props;
+=== 315 src/routes/docs/props.svelte	warnings.json
+[
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"column": 24,
+			"character": 24
+		}
+	}
+]
+
+=== 283 src/routes/docs/quick-start.svelte	css
+
+	h3.svelte-1tle3nc {
+		font-weight: normal;
+	}
+
+	a.svelte-1tle3nc {
+		color: var(--sc-theme-calendar-colors-text-primary);
+		text-decoration: none;
+		font-weight: bold;
+	}
+
+	@media (max-width: 720px) {
+		ol.svelte-1tle3nc {
+			margin: 0;
+			margin-left: 10px;
+			padding: 0;
+		}
+	}
+
+=== 2720 src/routes/docs/quick-start.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Quick_start[$.FILENAME] = 'src/routes/docs/quick-start.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Code from '$lib/docs/Code.svelte';
+import DocPage from '$lib/docs/DocPage.svelte';
+import { base } from '$app/paths';
+
+export const ssr = false;
+
+var root = $.add_locations(
+	$.from_html(`<ol class="svelte-1tle3nc"><li><h3 class="svelte-1tle3nc">Install with NPM or Yarn</h3> <!></li> <li><h3 class="svelte-1tle3nc">Import and implement the datepicker</h3> <!></li> <li><h3 class="svelte-1tle3nc">See <a class="svelte-1tle3nc">props</a> &amp; <a class="svelte-1tle3nc">examples</a> for
+				more information</h3></li></ol>`),
+	Quick_start[$.FILENAME],
+	[
+		[
+			17,
+			1,
+			[
+				[18, 2, [[19, 3]]],
+				[22, 2, [[23, 3]]],
+				[26, 2, [[27, 3, [[28, 8], [28, 52]]]]]
+			]
+		]
+	]
+);
+
+function Quick_start($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Quick_start);
+
+	// @example(quickStart, QuickStart.svelte)
+	const x = 10;
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => DocPage(node, {
+			children: $.wrap_snippet(Quick_start, ($$anchor, $$slotProps) => {
+				var ol = root();
+				var li = $.child(ol);
+				var node_1 = $.sibling($.child(li), 2);
+
+				$.add_svelte_meta(() => Code(node_1, { source: 'npm i -D svelte-calendar' }), 'component', Quick_start, 20, 3, { componentTag: 'Code' });
+				$.reset(li);
+
+				var li_1 = $.sibling(li, 2);
+				var node_2 = $.sibling($.child(li_1), 2);
+
+				$.add_svelte_meta(() => Code(node_2, { pretranslated: quickStart.code }), 'component', Quick_start, 24, 3, { componentTag: 'Code' });
+				$.reset(li_1);
+
+				var li_2 = $.sibling(li_1, 2);
+				var h3 = $.child(li_2);
+				var a = $.sibling($.child(h3));
+				var a_1 = $.sibling(a, 2);
+
+				$.next();
+				$.reset(h3);
+				$.reset(li_2);
+				$.reset(ol);
+
+				$.template_effect(() => {
+					$.set_attribute(a, 'href', `${base ?? ''}/docs/props`);
+					$.set_attribute(a_1, 'href', `${base ?? ''}/docs/examples`);
+				});
+
+				root.hydrate_assign_locations(ol);
+				$.append($$anchor, ol);
+			}),
+
+			$$slots: {
+				default: true,
+				title: ($$anchor, $$slotProps) => {
+					var text = $.text('Quick-Start');
+
+					$.append($$anchor, text);
+				}
+			}
+		}),
+		'component',
+		Quick_start,
+		15,
+		0,
+		{ componentTag: 'DocPage' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Quick_start = $.hmr(Quick_start);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1tle3nc');
+		Quick_start[$.HMR].update(module.default);
+	});
+}
+
+export default Quick_start;
+=== 315 src/routes/docs/quick-start.svelte	warnings.json
+[
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"column": 24,
+			"character": 24
+		}
+	}
+]
+
+=== 1895 src/routes/index.svelte	css
+
+	.grid.svelte-u5cdty {
+		display: grid;
+		grid-template-columns: 1fr 2fr;
+		align-items: center;
+		text-align: center;
+		height: 100%;
+		background: var(--sc-theme-calendar-colors-background-primary);
+	}
+	.column-primary.svelte-u5cdty {
+		display: grid;
+		grid-template: 1fr / 1fr;
+		text-align: left;
+		background: var(--sc-theme-calendar-colors-background-highlight);
+		margin: 0;
+		grid-column: 1;
+		display: grid;
+		height: 100%;
+		align-items: center;
+	}
+	.column-primary.svelte-u5cdty > * {
+		grid-column: 1;
+		grid-row: 1;
+		width: 100%;
+		height: 100%;
+	}
+	.column-secondary.svelte-u5cdty {
+		display: grid;
+		height: 100%;
+		align-items: center;
+	}
+	h1.svelte-u5cdty {
+		font-size: 8em;
+		line-height: 90px;
+		color: #fff;
+		display: inline-block;
+		margin: 0;
+		z-index: 2;
+		text-shadow: -5px -2px 3px rgb(0 0 0 / 18%);
+	}
+	.title-section.svelte-u5cdty {
+		align-items: center;
+		display: grid;
+		padding: 40px;
+		animation: 280ms svelte-u5cdty-slide-left 150ms forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+		opacity: 0;
+	}
+	pre.svelte-u5cdty {
+		background: #0f0b0c;
+		color: #fff;
+		font-size: 2.4em;
+		padding: 40px;
+		animation: 280ms svelte-u5cdty-slide-right 200ms forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+		opacity: 0;
+	}
+	@keyframes svelte-u5cdty-slide-left {
+		from {
+			opacity: 0;
+			transform: translateX(100px);
+		}
+		to {
+			opacity: 1;
+			transform: translateX(0);
+		}
+	}
+	@keyframes svelte-u5cdty-slide-right {
+		from {
+			opacity: 0;
+			transform: translateX(-100px);
+		}
+		to {
+			opacity: 0.8;
+			transform: translateX(0);
+		}
+	}
+
+	@media (max-width: 720px) {
+		.grid.svelte-u5cdty {
+			grid-template-columns: 1fr;
+			grid-template-rows: auto 1fr;
+		}
+		.title-section.svelte-u5cdty {
+			padding: 30px 18px;
+		}
+		h1.svelte-u5cdty {
+			font-size: 4.5em;
+			line-height: 52px;
+			margin: 15px 0;
+		}
+		pre.svelte-u5cdty {
+			font-size: 1.45em;
+		}
+	}
+
+=== 2204 src/routes/index.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Routes[$.FILENAME] = 'src/routes/index.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Datepicker from '$lib/components/Datepicker.svelte';
+import { dark } from '$lib/config/theme';
+import SvgThing from '$lib/docs/SvgThing.svelte';
+import dayjs from 'dayjs';
+
+var root = $.add_locations(
+	$.from_html(`<div class="grid svelte-u5cdty"><div class="column-primary svelte-u5cdty"><!> <div class="title-section svelte-u5cdty"><div><h1 class="svelte-u5cdty">SVELTE-CALENDAR</h1> <pre class="svelte-u5cdty">
+          npm i -D svelte-calendar
+        </pre></div></div></div> <div class="column-secondary svelte-u5cdty"><!></div></div>`),
+	Routes[$.FILENAME],
+	[
+		[
+			14,
+			0,
+			[[15, 1, [[17, 2, [[18, 3, [[19, 4], [20, 4]]]]]]], [26, 1]]
+		]
+	]
+);
+
+function Routes($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Routes);
+
+	const start = dayjs().add(-100, 'year').toDate();
+	const end = dayjs().add(100, 'year').toDate();
+	let selected;
+	let store;
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	var div_1 = $.child(div);
+	var node = $.child(div_1);
+
+	$.add_svelte_meta(() => SvgThing(node, {}), 'component', Routes, 16, 2, { componentTag: 'SvgThing' });
+	$.next(2);
+	$.reset(div_1);
+
+	var div_2 = $.sibling(div_1, 2);
+	var node_1 = $.child(div_2);
+
+	$.add_svelte_meta(
+		() => Datepicker(node_1, {
+			get defaultTheme() {
+				return dark;
+			},
+			theme: { calendar: { width: '620px' } },
+			get start() {
+				return start;
+			},
+
+			get end() {
+				return end;
+			},
+
+			get store() {
+				return store;
+			},
+
+			set store($$value) {
+				store = $$value;
+			},
+
+			get selected() {
+				return selected;
+			},
+
+			set selected($$value) {
+				selected = $$value;
+			}
+		}),
+		'component',
+		Routes,
+		27,
+		2,
+		{ componentTag: 'Datepicker' }
+	);
+
+	$.reset(div_2);
+	$.reset(div);
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Routes = $.hmr(Routes);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-u5cdty');
+		Routes[$.HMR].update(module.default);
+	});
+}
+
+export default Routes;
+=== 702 src/routes/index.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`selected` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 10,
+			"column": 5,
+			"character": 298
+		},
+		"end": {
+			"line": 10,
+			"column": 13,
+			"character": 306
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`store` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 11,
+			"column": 5,
+			"character": 313
+		},
+		"end": {
+			"line": 11,
+			"column": 10,
+			"character": 318
+		}
+	}
+]
+

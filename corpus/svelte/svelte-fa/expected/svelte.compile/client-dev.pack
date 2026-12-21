@@ -1,0 +1,2426 @@
+# rsvelte pack 1
+=== 565 src/routes/+layout.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_layout[$.FILENAME] = 'src/routes/+layout.svelte';
+
+import * as $ from 'svelte/internal/client';
+import "../styles.scss";
+
+export default function _layout($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _layout);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.slot(node, $$props, 'default', {}, null, [_layout[$.FILENAME], 5, 0]);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 328 src/routes/+layout.svelte	warnings.json
+[
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 57
+		},
+		"end": {
+			"line": 5,
+			"column": 8,
+			"character": 65
+		}
+	}
+]
+
+=== 1055 src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Showcase from "./showcase.svelte";
+import Docs from "./docs.svelte";
+
+var root = $.add_locations($.from_html(`<div class="container my-4"><!> <!></div>`), _page[$.FILENAME], [[10, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+
+	$.head('1uha8ag', ($$anchor) => {
+		$.effect(() => {
+			$.document.title = 'svelte-fa - Tiny FontAwesome component for Svelte';
+		});
+	});
+
+	var node = $.child(div);
+
+	$.add_svelte_meta(() => Showcase(node, {}), 'component', _page, 11, 2, { componentTag: 'Showcase' });
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(() => Docs(node_1, {}), 'component', _page, 12, 2, { componentTag: 'Docs' });
+	$.reset(div);
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 7024 src/routes/components/sections/additional-styling.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Additional_styling[$.FILENAME] = 'src/routes/components/sections/additional-styling.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Fa from "$lib/fa.svelte";
+
+import {
+	faBook,
+	faCog,
+	faFlag,
+	faHome,
+	faInfo,
+	faPencilAlt,
+	faQuoteLeft,
+	faQuoteRight
+} from "@fortawesome/free-solid-svg-icons";
+
+import DocsCode from "../ui/docs-code.svelte";
+import DocsTitle from "../ui/docs-title.svelte";
+import codes from "./codes.js";
+
+var root = $.add_locations(
+	$.from_html(
+		`<!> <!> <div class="shadow-sm p-3 mb-3 rounded"><!> <!> <!> <!> <!> <!> <!> <!></div> <!> <!> <div class="shadow-sm p-3 mb-3 rounded"><div><!> Home</div> <div><!> Info</div> <div><!> Library</div> <div><!> Applications</div> <div><!> Settings</div></div> <!> <!> <div class="shadow-sm p-3 mb-3 rounded"><!> <!> Gatsby believed in the green light, the orgastic future that year by year recedes before us. It eluded
+  us then, but that’s no matter — tomorrow we will run faster, stretch our arms further... And one fine
+  morning — So we beat on, boats against the current, borne back ceaselessly into the past.</div> <!>`,
+		1
+	),
+	Additional_styling[$.FILENAME],
+	[
+		[22, 0],
+		[35, 0, [[36, 2], [39, 2], [42, 2], [45, 2], [48, 2]]],
+		[55, 0]
+	]
+);
+
+export default function Additional_styling($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Additional_styling);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => DocsTitle(node, { title: 'Additional Styling' }), 'component', Additional_styling, 20, 0, { componentTag: 'DocsTitle' });
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(() => DocsTitle(node_1, { title: 'Icon Sizes', level: 3 }), 'component', Additional_styling, 21, 0, { componentTag: 'DocsTitle' });
+
+	var div = $.sibling(node_1, 2);
+	var node_2 = $.child(div);
+
+	$.add_svelte_meta(
+		() => Fa(node_2, {
+			get icon() {
+				return faFlag;
+			},
+			size: 'xs'
+		}),
+		'component',
+		Additional_styling,
+		23,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_3 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_3, {
+			get icon() {
+				return faFlag;
+			},
+			size: 'sm'
+		}),
+		'component',
+		Additional_styling,
+		24,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_4 = $.sibling(node_3, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_4, {
+			get icon() {
+				return faFlag;
+			},
+			size: 'lg'
+		}),
+		'component',
+		Additional_styling,
+		25,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_5 = $.sibling(node_4, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_5, {
+			get icon() {
+				return faFlag;
+			},
+			size: '2x'
+		}),
+		'component',
+		Additional_styling,
+		26,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_6 = $.sibling(node_5, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_6, {
+			get icon() {
+				return faFlag;
+			},
+			size: '2.5x'
+		}),
+		'component',
+		Additional_styling,
+		27,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_7 = $.sibling(node_6, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_7, {
+			get icon() {
+				return faFlag;
+			},
+			size: '5x'
+		}),
+		'component',
+		Additional_styling,
+		28,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_8 = $.sibling(node_7, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_8, {
+			get icon() {
+				return faFlag;
+			},
+			size: '7x'
+		}),
+		'component',
+		Additional_styling,
+		29,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_9 = $.sibling(node_8, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_9, {
+			get icon() {
+				return faFlag;
+			},
+			size: '10x'
+		}),
+		'component',
+		Additional_styling,
+		30,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	$.reset(div);
+
+	var node_10 = $.sibling(div, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_10, {
+			get code() {
+				return codes.additionalStyling[0];
+			}
+		}),
+		'component',
+		Additional_styling,
+		32,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_11 = $.sibling(node_10, 2);
+
+	$.add_svelte_meta(() => DocsTitle(node_11, { title: 'Fixed Width Icons', level: 3 }), 'component', Additional_styling, 34, 0, { componentTag: 'DocsTitle' });
+
+	var div_1 = $.sibling(node_11, 2);
+	var div_2 = $.child(div_1);
+	var node_12 = $.child(div_2);
+
+	$.add_svelte_meta(
+		() => Fa(node_12, {
+			get icon() {
+				return faHome;
+			},
+			fw: true,
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Additional_styling,
+		37,
+		4,
+		{ componentTag: 'Fa' }
+	);
+
+	$.next();
+	$.reset(div_2);
+
+	var div_3 = $.sibling(div_2, 2);
+	var node_13 = $.child(div_3);
+
+	$.add_svelte_meta(
+		() => Fa(node_13, {
+			get icon() {
+				return faInfo;
+			},
+			fw: true,
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Additional_styling,
+		40,
+		4,
+		{ componentTag: 'Fa' }
+	);
+
+	$.next();
+	$.reset(div_3);
+
+	var div_4 = $.sibling(div_3, 2);
+	var node_14 = $.child(div_4);
+
+	$.add_svelte_meta(
+		() => Fa(node_14, {
+			get icon() {
+				return faBook;
+			},
+			fw: true,
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Additional_styling,
+		43,
+		4,
+		{ componentTag: 'Fa' }
+	);
+
+	$.next();
+	$.reset(div_4);
+
+	var div_5 = $.sibling(div_4, 2);
+	var node_15 = $.child(div_5);
+
+	$.add_svelte_meta(
+		() => Fa(node_15, {
+			get icon() {
+				return faPencilAlt;
+			},
+			fw: true,
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Additional_styling,
+		46,
+		4,
+		{ componentTag: 'Fa' }
+	);
+
+	$.next();
+	$.reset(div_5);
+
+	var div_6 = $.sibling(div_5, 2);
+	var node_16 = $.child(div_6);
+
+	$.add_svelte_meta(
+		() => Fa(node_16, {
+			get icon() {
+				return faCog;
+			},
+			fw: true,
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Additional_styling,
+		49,
+		4,
+		{ componentTag: 'Fa' }
+	);
+
+	$.next();
+	$.reset(div_6);
+	$.reset(div_1);
+
+	var node_17 = $.sibling(div_1, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_17, {
+			get code() {
+				return codes.additionalStyling[1];
+			}
+		}),
+		'component',
+		Additional_styling,
+		52,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_18 = $.sibling(node_17, 2);
+
+	$.add_svelte_meta(() => DocsTitle(node_18, { title: 'Pulled Icons', level: 3 }), 'component', Additional_styling, 54, 0, { componentTag: 'DocsTitle' });
+
+	var div_7 = $.sibling(node_18, 2);
+	var node_19 = $.child(div_7);
+
+	$.add_svelte_meta(
+		() => Fa(node_19, {
+			get icon() {
+				return faQuoteLeft;
+			},
+			pull: 'left',
+			size: '2x'
+		}),
+		'component',
+		Additional_styling,
+		56,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_20 = $.sibling(node_19, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_20, {
+			get icon() {
+				return faQuoteRight;
+			},
+			pull: 'right',
+			size: '2x'
+		}),
+		'component',
+		Additional_styling,
+		57,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	$.next();
+	$.reset(div_7);
+
+	var node_21 = $.sibling(div_7, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_21, {
+			get code() {
+				return codes.additionalStyling[2];
+			}
+		}),
+		'component',
+		Additional_styling,
+		62,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2790 src/routes/components/sections/animating-icons.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Animating_icons[$.FILENAME] = 'src/routes/components/sections/animating-icons.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Fa from "$lib/fa.svelte";
+import { faCircleNotch, faCog, faSpinner, faStroopwafel, faSync } from "@fortawesome/free-solid-svg-icons";
+import DocsCode from "../ui/docs-code.svelte";
+import DocsTitle from "../ui/docs-title.svelte";
+import codes from "./codes.js";
+
+var root = $.add_locations($.from_html(`<!> <div class="shadow-sm p-3 mb-3 rounded"><!> <!> <!> <!> <!> <!></div> <!>`, 1), Animating_icons[$.FILENAME], [[18, 0]]);
+
+export default function Animating_icons($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Animating_icons);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => DocsTitle(node, { title: 'Animating Icons' }), 'component', Animating_icons, 17, 0, { componentTag: 'DocsTitle' });
+
+	var div = $.sibling(node, 2);
+	var node_1 = $.child(div);
+
+	$.add_svelte_meta(
+		() => Fa(node_1, {
+			get icon() {
+				return faSpinner;
+			},
+			size: '3x',
+			spin: true
+		}),
+		'component',
+		Animating_icons,
+		19,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_2 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_2, {
+			get icon() {
+				return faCircleNotch;
+			},
+			size: '3x',
+			spin: true
+		}),
+		'component',
+		Animating_icons,
+		20,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_3 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_3, {
+			get icon() {
+				return faSync;
+			},
+			size: '3x',
+			spin: true
+		}),
+		'component',
+		Animating_icons,
+		21,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_4 = $.sibling(node_3, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_4, {
+			get icon() {
+				return faCog;
+			},
+			size: '3x',
+			spin: true
+		}),
+		'component',
+		Animating_icons,
+		22,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_5 = $.sibling(node_4, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_5, {
+			get icon() {
+				return faSpinner;
+			},
+			size: '3x',
+			pulse: true
+		}),
+		'component',
+		Animating_icons,
+		23,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_6 = $.sibling(node_5, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_6, {
+			get icon() {
+				return faStroopwafel;
+			},
+			size: '3x',
+			spin: true
+		}),
+		'component',
+		Animating_icons,
+		24,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	$.reset(div);
+
+	var node_7 = $.sibling(div, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_7, {
+			get code() {
+				return codes.animatingIcons[0];
+			}
+		}),
+		'component',
+		Animating_icons,
+		26,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2474 src/routes/components/sections/basic-use.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Basic_use[$.FILENAME] = 'src/routes/components/sections/basic-use.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Fa from "$lib/fa.svelte";
+import { faFlag } from "@fortawesome/free-solid-svg-icons";
+import DocsCode from "../ui/docs-code.svelte";
+import DocsTitle from "../ui/docs-title.svelte";
+import codes from "./codes.js";
+
+var root = $.add_locations($.from_html(`<!> <div class="shadow-sm p-3 mb-3 rounded"><!> Flag</div> <!> <div class="shadow-sm p-3 mb-3 rounded">Icons import from <a href="https://www.npmjs.com/search?q=%40fortawesome%20svg%20icons" target="_blank">FontAwesome packages</a>, for example: @fortawesome/free-solid-svg-icons. <br/> Icons gallery: <a href="https://fontawesome.com/icons" target="_blank">FontAwesome icons</a></div> <div class="shadow-sm p-3 mb-3 rounded"><div style="font-size: 3em; color: tomato"><!></div></div> <!>`, 1), Basic_use[$.FILENAME], [
+	[12, 0],
+	[16, 0, [[17, 20], [21, 2], [23, 2]]],
+	[25, 0, [[27, 2]]]
+]);
+
+export default function Basic_use($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Basic_use);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => DocsTitle(node, { title: 'Basic Use' }), 'component', Basic_use, 11, 0, { componentTag: 'DocsTitle' });
+
+	var div = $.sibling(node, 2);
+	var node_1 = $.child(div);
+
+	$.add_svelte_meta(
+		() => Fa(node_1, {
+			get icon() {
+				return faFlag;
+			}
+		}),
+		'component',
+		Basic_use,
+		13,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	$.next();
+	$.reset(div);
+
+	var node_2 = $.sibling(div, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_2, {
+			get code() {
+				return codes.basicUse[0];
+			}
+		}),
+		'component',
+		Basic_use,
+		15,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var div_1 = $.sibling(node_2, 4);
+	var div_2 = $.child(div_1);
+	var node_3 = $.child(div_2);
+
+	$.add_svelte_meta(
+		() => Fa(node_3, {
+			get icon() {
+				return faFlag;
+			}
+		}),
+		'component',
+		Basic_use,
+		28,
+		4,
+		{ componentTag: 'Fa' }
+	);
+
+	$.reset(div_2);
+	$.reset(div_1);
+
+	var node_4 = $.sibling(div_1, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_4, {
+			get code() {
+				return codes.basicUse[1];
+			}
+		}),
+		'component',
+		Basic_use,
+		31,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 6055 src/routes/components/sections/duotone-icons.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Duotone_icons[$.FILENAME] = 'src/routes/components/sections/duotone-icons.svelte';
+
+import * as $ from 'svelte/internal/client';
+import DocsCode from "../ui/docs-code.svelte";
+import DocsImg from "../ui/docs-img.svelte";
+import DocsTitle from "../ui/docs-title.svelte";
+import codes from "./codes.js";
+
+var root = $.from_html(`<!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!>`, 1);
+
+export default function Duotone_icons($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Duotone_icons);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => DocsTitle(node, { title: 'Duotone Icons' }), 'component', Duotone_icons, 9, 0, { componentTag: 'DocsTitle' });
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(() => DocsTitle(node_1, { title: 'Basic Use', level: 3 }), 'component', Duotone_icons, 10, 0, { componentTag: 'DocsTitle' });
+
+	var node_2 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(() => DocsImg(node_2, { src: 'assets/duotone-0.png', alt: 'duotone icons basic use' }), 'component', Duotone_icons, 11, 0, { componentTag: 'DocsImg' });
+
+	var node_3 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_3, {
+			get code() {
+				return codes.duotoneIcons[0];
+			},
+			lang: 'js'
+		}),
+		'component',
+		Duotone_icons,
+		12,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_4 = $.sibling(node_3, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_4, {
+			get code() {
+				return codes.duotoneIcons[1];
+			}
+		}),
+		'component',
+		Duotone_icons,
+		13,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_5 = $.sibling(node_4, 2);
+
+	$.add_svelte_meta(() => DocsTitle(node_5, { title: 'Swapping Layer Opacity', level: 3 }), 'component', Duotone_icons, 15, 0, { componentTag: 'DocsTitle' });
+
+	var node_6 = $.sibling(node_5, 2);
+
+	$.add_svelte_meta(
+		() => DocsImg(node_6, {
+			src: 'assets/duotone-1.png',
+			alt: 'swapping duotone icons layer opacity'
+		}),
+		'component',
+		Duotone_icons,
+		16,
+		0,
+		{ componentTag: 'DocsImg' }
+	);
+
+	var node_7 = $.sibling(node_6, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_7, {
+			get code() {
+				return codes.duotoneIcons[2];
+			}
+		}),
+		'component',
+		Duotone_icons,
+		17,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_8 = $.sibling(node_7, 2);
+
+	$.add_svelte_meta(() => DocsTitle(node_8, { title: 'Changing Opacity', level: 3 }), 'component', Duotone_icons, 19, 0, { componentTag: 'DocsTitle' });
+
+	var node_9 = $.sibling(node_8, 2);
+
+	$.add_svelte_meta(
+		() => DocsImg(node_9, {
+			src: 'assets/duotone-2.png',
+			alt: 'changing duotone icons opacity'
+		}),
+		'component',
+		Duotone_icons,
+		20,
+		0,
+		{ componentTag: 'DocsImg' }
+	);
+
+	var node_10 = $.sibling(node_9, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_10, {
+			get code() {
+				return codes.duotoneIcons[3];
+			}
+		}),
+		'component',
+		Duotone_icons,
+		21,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_11 = $.sibling(node_10, 2);
+
+	$.add_svelte_meta(
+		() => DocsImg(node_11, {
+			src: 'assets/duotone-3.png',
+			alt: 'changing duotone icons opacity'
+		}),
+		'component',
+		Duotone_icons,
+		22,
+		0,
+		{ componentTag: 'DocsImg' }
+	);
+
+	var node_12 = $.sibling(node_11, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_12, {
+			get code() {
+				return codes.duotoneIcons[4];
+			}
+		}),
+		'component',
+		Duotone_icons,
+		23,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_13 = $.sibling(node_12, 2);
+
+	$.add_svelte_meta(() => DocsTitle(node_13, { title: 'Coloring Duotone Icons', level: 3 }), 'component', Duotone_icons, 25, 0, { componentTag: 'DocsTitle' });
+
+	var node_14 = $.sibling(node_13, 2);
+
+	$.add_svelte_meta(() => DocsImg(node_14, { src: 'assets/duotone-4.png', alt: 'coloring duotone icons' }), 'component', Duotone_icons, 26, 0, { componentTag: 'DocsImg' });
+
+	var node_15 = $.sibling(node_14, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_15, {
+			get code() {
+				return codes.duotoneIcons[5];
+			}
+		}),
+		'component',
+		Duotone_icons,
+		27,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_16 = $.sibling(node_15, 2);
+
+	$.add_svelte_meta(() => DocsTitle(node_16, { title: 'Advanced Use', level: 3 }), 'component', Duotone_icons, 28, 0, { componentTag: 'DocsTitle' });
+
+	var node_17 = $.sibling(node_16, 2);
+
+	$.add_svelte_meta(
+		() => DocsImg(node_17, {
+			src: 'assets/duotone-5.png',
+			alt: 'duotone icons advanced use'
+		}),
+		'component',
+		Duotone_icons,
+		29,
+		0,
+		{ componentTag: 'DocsImg' }
+	);
+
+	var node_18 = $.sibling(node_17, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_18, {
+			get code() {
+				return codes.duotoneIcons[6];
+			}
+		}),
+		'component',
+		Duotone_icons,
+		30,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_19 = $.sibling(node_18, 2);
+
+	$.add_svelte_meta(
+		() => DocsImg(node_19, {
+			src: 'assets/duotone-6.png',
+			alt: 'duotone icons advanced use'
+		}),
+		'component',
+		Duotone_icons,
+		31,
+		0,
+		{ componentTag: 'DocsImg' }
+	);
+
+	var node_20 = $.sibling(node_19, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_20, {
+			get code() {
+				return codes.duotoneIcons[7];
+			}
+		}),
+		'component',
+		Duotone_icons,
+		32,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_21 = $.sibling(node_20, 2);
+
+	$.add_svelte_meta(
+		() => DocsImg(node_21, {
+			src: 'assets/duotone-7.png',
+			alt: 'duotone icons advanced use'
+		}),
+		'component',
+		Duotone_icons,
+		33,
+		0,
+		{ componentTag: 'DocsImg' }
+	);
+
+	var node_22 = $.sibling(node_21, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_22, {
+			get code() {
+				return codes.duotoneIcons[8];
+			},
+			lang: 'js'
+		}),
+		'component',
+		Duotone_icons,
+		34,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_23 = $.sibling(node_22, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_23, {
+			get code() {
+				return codes.duotoneIcons[9];
+			}
+		}),
+		'component',
+		Duotone_icons,
+		35,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 3026 src/routes/components/sections/installation.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Installation[$.FILENAME] = 'src/routes/components/sections/installation.svelte';
+
+import * as $ from 'svelte/internal/client';
+import DocsCode from "../ui/docs-code.svelte";
+import DocsTitle from "../ui/docs-title.svelte";
+import codes from "./codes.js";
+
+var root = $.add_locations(
+	$.from_html(
+		`<!> <!> <div class="shadow-sm p-3 mb-3 rounded">Install FontAwesome icons via <a href="https://www.npmjs.com/search?q=%40fortawesome%20svg%20icons" target="_blank">official packages</a>, for example:</div> <!> <div class="shadow-sm p-3 mb-3 rounded"><strong>Notice for <a href="https://sapper.svelte.dev/" target="_blank">Sapper</a> user:</strong> You
+  may need to install the component as a devDependency:</div> <!> <div class="shadow-sm p-3 mb-3 rounded"><strong>Notice for <a href="https://kit.svelte.dev/" target="_blank">SvelteKit</a>/<a href="https://www.npmjs.com/package/vite" target="_blank">Vite</a> user:</strong> You may need to import the component explicitly as below:</div> <!> <div class="shadow-sm p-3 mb-3 rounded">When using typescript with SvelteKit/Vite, you may also needed to add type definitions that
+  redirect to the non-index.es export:</div> <!>`,
+		1
+	),
+	Installation[$.FILENAME],
+	[
+		[10, 0, [[11, 32]]],
+		[17, 0, [[18, 2, [[18, 21]]]]],
+		[22, 0, [[23, 2, [[24, 16], [24, 80]]]]],
+		[31, 0]
+	]
+);
+
+export default function Installation($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Installation);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => DocsTitle(node, { title: 'Installation' }), 'component', Installation, 8, 0, { componentTag: 'DocsTitle' });
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_1, {
+			get code() {
+				return codes.installation[0];
+			}
+		}),
+		'component',
+		Installation,
+		9,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_2 = $.sibling(node_1, 4);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_2, {
+			get code() {
+				return codes.installation[1];
+			}
+		}),
+		'component',
+		Installation,
+		16,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_3 = $.sibling(node_2, 4);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_3, {
+			get code() {
+				return codes.installation[2];
+			}
+		}),
+		'component',
+		Installation,
+		21,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_4 = $.sibling(node_3, 4);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_4, {
+			get code() {
+				return codes.installation[3];
+			},
+			lang: 'js'
+		}),
+		'component',
+		Installation,
+		30,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_5 = $.sibling(node_4, 4);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_5, {
+			get code() {
+				return codes.installation[4];
+			},
+			lang: 'js'
+		}),
+		'component',
+		Installation,
+		35,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 9227 src/routes/components/sections/layering-and-text.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Layering_and_text[$.FILENAME] = 'src/routes/components/sections/layering-and-text.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Fa from "$lib/fa.svelte";
+import FaLayers from "$lib/fa-layers.svelte";
+import FaLayersText from "$lib/fa-layers-text.svelte";
+
+import {
+	faBookmark,
+	faCalendar,
+	faCertificate,
+	faCircle,
+	faEnvelope,
+	faHeart,
+	faMoon,
+	faPlay,
+	faStar,
+	faSun,
+	faTimes
+} from "@fortawesome/free-solid-svg-icons";
+
+import DocsCode from "../ui/docs-code.svelte";
+import DocsTitle from "../ui/docs-title.svelte";
+import codes from "./codes.js";
+
+var root = $.from_html(`<!> <!>`, 1);
+var root_1 = $.from_html(`<!> <!>`, 1);
+var root_2 = $.from_html(`<!> <!> <!> <!>`, 1);
+var root_3 = $.from_html(`<!> <!>`, 1);
+var root_4 = $.from_html(`<!> <!>`, 1);
+var root_5 = $.from_html(`<!> <!>`, 1);
+var root_6 = $.add_locations($.from_html(`<!> <div class="shadow-sm p-3 mb-3 rounded"><!> <!> <!> <!> <!> <!></div> <!> <!>`, 1), Layering_and_text[$.FILENAME], [[26, 0]]);
+
+export default function Layering_and_text($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Layering_and_text);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_6();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => DocsTitle(node, { title: 'Layering & Text' }), 'component', Layering_and_text, 25, 0, { componentTag: 'DocsTitle' });
+
+	var div = $.sibling(node, 2);
+	var node_1 = $.child(div);
+
+	$.add_svelte_meta(
+		() => FaLayers(node_1, {
+			size: '4x',
+			style: 'background: mistyrose',
+			children: $.wrap_snippet(Layering_and_text, ($$anchor, $$slotProps) => {
+				var fragment_1 = root();
+				var node_2 = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => Fa(node_2, {
+						get icon() {
+							return faCircle;
+						},
+						color: 'tomato'
+					}),
+					'component',
+					Layering_and_text,
+					28,
+					4,
+					{ componentTag: 'Fa' }
+				);
+
+				var node_3 = $.sibling(node_2, 2);
+
+				$.add_svelte_meta(
+					() => Fa(node_3, {
+						get icon() {
+							return faTimes;
+						},
+						scale: 0.5,
+						color: 'white'
+					}),
+					'component',
+					Layering_and_text,
+					29,
+					4,
+					{ componentTag: 'Fa' }
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Layering_and_text,
+		27,
+		2,
+		{ componentTag: 'FaLayers' }
+	);
+
+	var node_4 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(
+		() => FaLayers(node_4, {
+			size: '4x',
+			style: 'background: mistyrose',
+			children: $.wrap_snippet(Layering_and_text, ($$anchor, $$slotProps) => {
+				var fragment_2 = root_1();
+				var node_5 = $.first_child(fragment_2);
+
+				$.add_svelte_meta(
+					() => Fa(node_5, {
+						get icon() {
+							return faBookmark;
+						}
+					}),
+					'component',
+					Layering_and_text,
+					32,
+					4,
+					{ componentTag: 'Fa' }
+				);
+
+				var node_6 = $.sibling(node_5, 2);
+
+				$.add_svelte_meta(
+					() => Fa(node_6, {
+						get icon() {
+							return faHeart;
+						},
+						scale: 0.4,
+						translateY: -0.1,
+						color: 'tomato'
+					}),
+					'component',
+					Layering_and_text,
+					33,
+					4,
+					{ componentTag: 'Fa' }
+				);
+
+				$.append($$anchor, fragment_2);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Layering_and_text,
+		31,
+		2,
+		{ componentTag: 'FaLayers' }
+	);
+
+	var node_7 = $.sibling(node_4, 2);
+
+	$.add_svelte_meta(
+		() => FaLayers(node_7, {
+			size: '4x',
+			style: 'background: mistyrose',
+			children: $.wrap_snippet(Layering_and_text, ($$anchor, $$slotProps) => {
+				var fragment_3 = root_2();
+				var node_8 = $.first_child(fragment_3);
+
+				$.add_svelte_meta(
+					() => Fa(node_8, {
+						get icon() {
+							return faPlay;
+						},
+						scale: 1.2,
+						rotate: -90
+					}),
+					'component',
+					Layering_and_text,
+					36,
+					4,
+					{ componentTag: 'Fa' }
+				);
+
+				var node_9 = $.sibling(node_8, 2);
+
+				$.add_svelte_meta(
+					() => Fa(node_9, {
+						get icon() {
+							return faSun;
+						},
+						scale: 0.35,
+						translateY: -0.2,
+						color: 'white'
+					}),
+					'component',
+					Layering_and_text,
+					37,
+					4,
+					{ componentTag: 'Fa' }
+				);
+
+				var node_10 = $.sibling(node_9, 2);
+
+				$.add_svelte_meta(
+					() => Fa(node_10, {
+						get icon() {
+							return faMoon;
+						},
+						scale: 0.3,
+						translateX: -0.25,
+						translateY: 0.25,
+						color: 'white'
+					}),
+					'component',
+					Layering_and_text,
+					38,
+					4,
+					{ componentTag: 'Fa' }
+				);
+
+				var node_11 = $.sibling(node_10, 2);
+
+				$.add_svelte_meta(
+					() => Fa(node_11, {
+						get icon() {
+							return faStar;
+						},
+						scale: 0.3,
+						translateX: 0.25,
+						translateY: 0.25,
+						color: 'white'
+					}),
+					'component',
+					Layering_and_text,
+					39,
+					4,
+					{ componentTag: 'Fa' }
+				);
+
+				$.append($$anchor, fragment_3);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Layering_and_text,
+		35,
+		2,
+		{ componentTag: 'FaLayers' }
+	);
+
+	var node_12 = $.sibling(node_7, 2);
+
+	$.add_svelte_meta(
+		() => FaLayers(node_12, {
+			size: '4x',
+			style: 'background: mistyrose',
+			children: $.wrap_snippet(Layering_and_text, ($$anchor, $$slotProps) => {
+				var fragment_4 = root_3();
+				var node_13 = $.first_child(fragment_4);
+
+				$.add_svelte_meta(
+					() => Fa(node_13, {
+						get icon() {
+							return faCalendar;
+						}
+					}),
+					'component',
+					Layering_and_text,
+					42,
+					4,
+					{ componentTag: 'Fa' }
+				);
+
+				var node_14 = $.sibling(node_13, 2);
+
+				$.add_svelte_meta(
+					() => FaLayersText(node_14, {
+						scale: 0.45,
+						translateY: 0.1,
+						color: 'white',
+						style: 'font-weight: 900',
+						children: $.wrap_snippet(Layering_and_text, ($$anchor, $$slotProps) => {
+							$.next();
+
+							var text = $.text('27');
+
+							$.append($$anchor, text);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Layering_and_text,
+					43,
+					4,
+					{ componentTag: 'FaLayersText' }
+				);
+
+				$.append($$anchor, fragment_4);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Layering_and_text,
+		41,
+		2,
+		{ componentTag: 'FaLayers' }
+	);
+
+	var node_15 = $.sibling(node_12, 2);
+
+	$.add_svelte_meta(
+		() => FaLayers(node_15, {
+			size: '4x',
+			style: 'background: mistyrose',
+			children: $.wrap_snippet(Layering_and_text, ($$anchor, $$slotProps) => {
+				var fragment_5 = root_4();
+				var node_16 = $.first_child(fragment_5);
+
+				$.add_svelte_meta(
+					() => Fa(node_16, {
+						get icon() {
+							return faCertificate;
+						}
+					}),
+					'component',
+					Layering_and_text,
+					48,
+					4,
+					{ componentTag: 'Fa' }
+				);
+
+				var node_17 = $.sibling(node_16, 2);
+
+				$.add_svelte_meta(
+					() => FaLayersText(node_17, {
+						scale: 0.25,
+						rotate: -30,
+						color: 'white',
+						style: 'font-weight: 900',
+						children: $.wrap_snippet(Layering_and_text, ($$anchor, $$slotProps) => {
+							$.next();
+
+							var text_1 = $.text('NEW');
+
+							$.append($$anchor, text_1);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Layering_and_text,
+					49,
+					4,
+					{ componentTag: 'FaLayersText' }
+				);
+
+				$.append($$anchor, fragment_5);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Layering_and_text,
+		47,
+		2,
+		{ componentTag: 'FaLayers' }
+	);
+
+	var node_18 = $.sibling(node_15, 2);
+
+	$.add_svelte_meta(
+		() => FaLayers(node_18, {
+			size: '4x',
+			style: 'background: mistyrose',
+			children: $.wrap_snippet(Layering_and_text, ($$anchor, $$slotProps) => {
+				var fragment_6 = root_5();
+				var node_19 = $.first_child(fragment_6);
+
+				$.add_svelte_meta(
+					() => Fa(node_19, {
+						get icon() {
+							return faEnvelope;
+						}
+					}),
+					'component',
+					Layering_and_text,
+					54,
+					4,
+					{ componentTag: 'Fa' }
+				);
+
+				var node_20 = $.sibling(node_19, 2);
+
+				$.add_svelte_meta(
+					() => FaLayersText(node_20, {
+						scale: 0.2,
+						translateX: 0.4,
+						translateY: -0.4,
+						color: 'white',
+						style: 'padding: 0 .2em; background: tomato; border-radius: 1em',
+						children: $.wrap_snippet(Layering_and_text, ($$anchor, $$slotProps) => {
+							$.next();
+
+							var text_2 = $.text('1,419');
+
+							$.append($$anchor, text_2);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Layering_and_text,
+					55,
+					4,
+					{ componentTag: 'FaLayersText' }
+				);
+
+				$.append($$anchor, fragment_6);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Layering_and_text,
+		53,
+		2,
+		{ componentTag: 'FaLayers' }
+	);
+
+	$.reset(div);
+
+	var node_21 = $.sibling(div, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_21, {
+			get code() {
+				return codes.layering[0];
+			},
+			lang: 'js'
+		}),
+		'component',
+		Layering_and_text,
+		66,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_22 = $.sibling(node_21, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_22, {
+			get code() {
+				return codes.layering[1];
+			}
+		}),
+		'component',
+		Layering_and_text,
+		67,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	root_6.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 7378 src/routes/components/sections/power-transforms.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Power_transforms[$.FILENAME] = 'src/routes/components/sections/power-transforms.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Fa from "$lib/fa.svelte";
+import { faSeedling } from "@fortawesome/free-solid-svg-icons";
+import DocsCode from "../ui/docs-code.svelte";
+import DocsTitle from "../ui/docs-title.svelte";
+import codes from "./codes.js";
+
+var root = $.add_locations($.from_html(`<!> <!> <div class="shadow-sm p-3 mb-3 rounded"><!> <!> <!></div> <!> <!> <div class="shadow-sm p-3 mb-3 rounded"><!> <!> <!> <!> <!></div> <!> <!> <div class="shadow-sm p-3 mb-3 rounded"><!> <!> <!> <!> <!> <!> <!> <!> <!></div> <!>`, 1), Power_transforms[$.FILENAME], [[13, 0], [21, 0], [31, 0]]);
+
+export default function Power_transforms($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Power_transforms);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => DocsTitle(node, { title: 'Power Transforms' }), 'component', Power_transforms, 11, 0, { componentTag: 'DocsTitle' });
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(() => DocsTitle(node_1, { title: 'Scaling', level: 3 }), 'component', Power_transforms, 12, 0, { componentTag: 'DocsTitle' });
+
+	var div = $.sibling(node_1, 2);
+	var node_2 = $.child(div);
+
+	$.add_svelte_meta(
+		() => Fa(node_2, {
+			get icon() {
+				return faSeedling;
+			},
+			size: '4x',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		14,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_3 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_3, {
+			get icon() {
+				return faSeedling;
+			},
+			scale: 0.5,
+			size: '4x',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		15,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_4 = $.sibling(node_3, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_4, {
+			get icon() {
+				return faSeedling;
+			},
+			scale: 1.2,
+			size: '4x',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		16,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	$.reset(div);
+
+	var node_5 = $.sibling(div, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_5, {
+			get code() {
+				return codes.powerTransforms[0];
+			}
+		}),
+		'component',
+		Power_transforms,
+		18,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_6 = $.sibling(node_5, 2);
+
+	$.add_svelte_meta(() => DocsTitle(node_6, { title: 'Positioning', level: 3 }), 'component', Power_transforms, 20, 0, { componentTag: 'DocsTitle' });
+
+	var div_1 = $.sibling(node_6, 2);
+	var node_7 = $.child(div_1);
+
+	$.add_svelte_meta(
+		() => Fa(node_7, {
+			get icon() {
+				return faSeedling;
+			},
+			scale: 0.5,
+			size: '4x',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		22,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_8 = $.sibling(node_7, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_8, {
+			get icon() {
+				return faSeedling;
+			},
+			scale: 0.5,
+			translateX: 0.2,
+			size: '4x',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		23,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_9 = $.sibling(node_8, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_9, {
+			get icon() {
+				return faSeedling;
+			},
+			scale: 0.5,
+			translateX: -0.2,
+			size: '4x',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		24,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_10 = $.sibling(node_9, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_10, {
+			get icon() {
+				return faSeedling;
+			},
+			scale: 0.5,
+			translateY: 0.2,
+			size: '4x',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		25,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_11 = $.sibling(node_10, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_11, {
+			get icon() {
+				return faSeedling;
+			},
+			scale: 0.5,
+			translateY: -0.2,
+			size: '4x',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		26,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	$.reset(div_1);
+
+	var node_12 = $.sibling(div_1, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_12, {
+			get code() {
+				return codes.powerTransforms[1];
+			}
+		}),
+		'component',
+		Power_transforms,
+		28,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	var node_13 = $.sibling(node_12, 2);
+
+	$.add_svelte_meta(() => DocsTitle(node_13, { title: 'Rotating & Flipping', level: 3 }), 'component', Power_transforms, 30, 0, { componentTag: 'DocsTitle' });
+
+	var div_2 = $.sibling(node_13, 2);
+	var node_14 = $.child(div_2);
+
+	$.add_svelte_meta(
+		() => Fa(node_14, {
+			get icon() {
+				return faSeedling;
+			},
+			rotate: 90,
+			size: '4x',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		32,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_15 = $.sibling(node_14, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_15, {
+			get icon() {
+				return faSeedling;
+			},
+			rotate: 180,
+			size: '4x',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		33,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_16 = $.sibling(node_15, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_16, {
+			get icon() {
+				return faSeedling;
+			},
+			size: '4x',
+			rotate: '270',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		34,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_17 = $.sibling(node_16, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_17, {
+			get icon() {
+				return faSeedling;
+			},
+			size: '4x',
+			rotate: '30',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		35,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_18 = $.sibling(node_17, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_18, {
+			get icon() {
+				return faSeedling;
+			},
+			size: '4x',
+			rotate: '-30',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		36,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_19 = $.sibling(node_18, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_19, {
+			get icon() {
+				return faSeedling;
+			},
+			size: '4x',
+			flip: 'vertical',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		37,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_20 = $.sibling(node_19, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_20, {
+			get icon() {
+				return faSeedling;
+			},
+			size: '4x',
+			flip: 'horizontal',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		38,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_21 = $.sibling(node_20, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_21, {
+			get icon() {
+				return faSeedling;
+			},
+			size: '4x',
+			flip: 'both',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		39,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	var node_22 = $.sibling(node_21, 2);
+
+	$.add_svelte_meta(
+		() => Fa(node_22, {
+			get icon() {
+				return faSeedling;
+			},
+			size: '4x',
+			flip: 'both',
+			rotate: '30',
+			style: 'background: mistyrose'
+		}),
+		'component',
+		Power_transforms,
+		40,
+		2,
+		{ componentTag: 'Fa' }
+	);
+
+	$.reset(div_2);
+
+	var node_23 = $.sibling(div_2, 2);
+
+	$.add_svelte_meta(
+		() => DocsCode(node_23, {
+			get code() {
+				return codes.powerTransforms[2];
+			}
+		}),
+		'component',
+		Power_transforms,
+		42,
+		0,
+		{ componentTag: 'DocsCode' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2134 src/routes/docs.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Docs[$.FILENAME] = 'src/routes/docs.svelte';
+
+import * as $ from 'svelte/internal/client';
+import AdditionalStyling from "./components/sections/additional-styling.svelte";
+import AnimatingIcons from "./components/sections/animating-icons.svelte";
+import BasicUse from "./components/sections/basic-use.svelte";
+import DuotoneIcons from "./components/sections/duotone-icons.svelte";
+import Installation from "./components/sections/installation.svelte";
+import LayeringAndText from "./components/sections/layering-and-text.svelte";
+import PowerTransforms from "./components/sections/power-transforms.svelte";
+
+var root = $.add_locations($.from_html(`<div><!> <!> <!> <!> <!> <!> <!></div>`), Docs[$.FILENAME], [[11, 0]]);
+
+export default function Docs($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Docs);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	var node = $.child(div);
+
+	$.add_svelte_meta(() => Installation(node, {}), 'component', Docs, 12, 2, { componentTag: 'Installation' });
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(() => BasicUse(node_1, {}), 'component', Docs, 14, 2, { componentTag: 'BasicUse' });
+
+	var node_2 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(() => AdditionalStyling(node_2, {}), 'component', Docs, 16, 2, { componentTag: 'AdditionalStyling' });
+
+	var node_3 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(() => AnimatingIcons(node_3, {}), 'component', Docs, 18, 2, { componentTag: 'AnimatingIcons' });
+
+	var node_4 = $.sibling(node_3, 2);
+
+	$.add_svelte_meta(() => PowerTransforms(node_4, {}), 'component', Docs, 20, 2, { componentTag: 'PowerTransforms' });
+
+	var node_5 = $.sibling(node_4, 2);
+
+	$.add_svelte_meta(() => LayeringAndText(node_5, {}), 'component', Docs, 22, 2, { componentTag: 'LayeringAndText' });
+
+	var node_6 = $.sibling(node_5, 2);
+
+	$.add_svelte_meta(() => DuotoneIcons(node_6, {}), 'component', Docs, 24, 2, { componentTag: 'DuotoneIcons' });
+	$.reset(div);
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 240 src/routes/showcase.svelte	css
+
+  .hue.svelte-8eaich {
+    color: #238ae6;
+    animation: svelte-8eaich-hue 30s infinite linear;
+  }
+
+  @keyframes svelte-8eaich-hue {
+    from {
+      filter: hue-rotate(0deg);
+    }
+
+    to {
+      filter: hue-rotate(-360deg);
+    }
+  }
+
+=== 9003 src/routes/showcase.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Showcase[$.FILENAME] = 'src/routes/showcase.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Fa } from "$lib/index.js";
+import { faFlag, faHome, faCog, faSeedling } from "@fortawesome/free-solid-svg-icons";
+
+var root = $.add_locations($.from_html(`<button type="button"> </button>`), Showcase[$.FILENAME], [[105, 16]]);
+var root_1 = $.add_locations($.from_html(`<button type="button"> </button>`), Showcase[$.FILENAME], [[125, 16]]);
+var root_2 = $.add_locations($.from_html(`<div class="col text-center hue svelte-8eaich"><!></div>`), Showcase[$.FILENAME], [[165, 8]]);
+
+var root_3 = $.add_locations($.from_html(`<div class="p-5 bg-body-tertiary rounded"><div class="row"><div class="col-md"><h1 class="hue svelte-8eaich"><strong><a href="https://github.com/Cweili/svelte-fa" target="_blank">svelte-fa</a></strong></h1> <p><a href="https://www.npmjs.com/package/svelte-fa" target="_blank"><img src="https://img.shields.io/npm/v/svelte-fa.svg" alt="npm version"/></a> <a href="https://bundlephobia.com/result?p=svelte-fa" target="_blank"><img src="https://img.shields.io/bundlephobia/minzip/svelte-fa.svg" alt="bundle size"/></a> <a href="https://github.com/Cweili/svelte-fa/blob/master/LICENSE" target="_blank"><img src="https://img.shields.io/npm/l/svelte-fa.svg" alt="MIT licence"/></a> <a href="https://www.npmjs.com/package/svelte-fa" target="_blank"><img src="https://img.shields.io/npm/dt/svelte-fa.svg" alt="npm downloads"/></a> <a href="https://github.com/Cweili/svelte-fa" target="_blank"><img src="https://img.shields.io/github/issues/Cweili/svelte-fa.svg" alt="github issues"/></a></p> <p class="lead mb-5">Tiny <a class="hue svelte-8eaich" href="https://fontawesome.com/" target="_blank">FontAwesome</a> component for <a class="hue svelte-8eaich" href="https://svelte.dev/" target="_blank">Svelte</a>.</p> <form><div class="row mb-3"><label for="iconSizeInput" class="col-sm-3 col-form-label">Icon Sizes</label> <div class="col-sm-9 row"><div class="col-md-8 py-2"><input type="range" class="form-control-range" id="iconSizeInput" min="1" max="10" step="0.1"/></div> <div class="col-md-4"><div class="form-control text-center"> </div></div></div></div> <div class="row mb-3"><span class="col-sm-3 col-form-label">Pulled Icons</span> <div class="col-sm-9"><div class="btn-group" role="group" aria-label="Basic example"></div></div></div> <div class="row mb-3"><span class="col-sm-3 col-form-label">Flip</span> <div class="col-sm-9"><div class="btn-group" role="group" aria-label="Basic example"></div></div></div> <div class="row mb-3"><label for="rotateInput" class="col-sm-3 col-form-label">Rotate</label> <div class="col-sm-9 row"><div class="col-md-8 py-2"><input type="range" class="form-control-range" id="rotateInput" min="-360" max="360" step="1"/></div> <div class="col-md-4"><div class="form-control text-center"> </div></div></div></div></form></div> <div class="col-md row"></div></div></div>`), Showcase[$.FILENAME], [
+	[
+		48,
+		0,
+		[
+			[
+				49,
+				2,
+				[
+					[
+						50,
+						4,
+						[
+							[51, 6, [[52, 8, [[52, 16]]]]],
+							[
+								54,
+								6,
+								[
+									[55, 8, [[56, 10]]],
+									[58, 8, [[59, 10]]],
+									[61, 8, [[62, 10]]],
+									[64, 8, [[65, 10]]],
+									[67, 8, [[68, 10]]]
+								]
+							],
+							[74, 6, [[75, 13], [76, 22]]],
+							[
+								78,
+								6,
+								[
+									[
+										79,
+										8,
+										[
+											[80, 10],
+											[81, 10, [[82, 12, [[83, 14]]], [93, 12, [[94, 14]]]]]
+										]
+									],
+									[100, 8, [[101, 10], [102, 10, [[103, 12]]]]],
+									[120, 8, [[121, 10], [122, 10, [[123, 12]]]]],
+									[
+										140,
+										8,
+										[
+											[141, 10],
+											[142, 10, [[143, 12, [[144, 14]]], [154, 12, [[155, 14]]]]]
+										]
+									]
+								]
+							]
+						]
+					],
+					[163, 4]
+				]
+			]
+		]
+	]
+]);
+
+export default function Showcase($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Showcase);
+
+	let model = { size: 5, pull: undefined, flip: undefined, rotate: 0 };
+	let pull = ["None", "Left", "Right"];
+	let flip = ["None", "Horizontal", "Vertical", "Both"];
+	let icons = [faFlag, faHome, faCog, faSeedling];
+	let iconsTitles = ["flag", "home", "cog", "seedling"];
+
+	function setPull(value) {
+		let pull = undefined;
+
+		if ($.strict_equals(value, "Left")) {
+			pull = "left";
+		} else if ($.strict_equals(value, "Right")) {
+			pull = "right";
+		}
+
+		model.pull = pull;
+	}
+
+	function setFlip(value) {
+		let flip = undefined;
+
+		if ($.strict_equals(value, "Horizontal")) {
+			flip = "horizontal";
+		} else if ($.strict_equals(value, "Vertical")) {
+			flip = "vertical";
+		} else if ($.strict_equals(value, "Both")) {
+			flip = "both";
+		}
+
+		model.flip = flip;
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_3();
+	var div_1 = $.child(div);
+	var div_2 = $.child(div_1);
+	var form = $.sibling($.child(div_2), 6);
+	var div_3 = $.child(form);
+	var div_4 = $.sibling($.child(div_3), 2);
+	var div_5 = $.child(div_4);
+	var input = $.child(div_5);
+
+	$.remove_input_defaults(input);
+	$.validate_binding('bind:value={model.size}', [], () => model, () => 'size', 84, 16);
+	$.reset(div_5);
+
+	var div_6 = $.sibling(div_5, 2);
+	var div_7 = $.child(div_6);
+	var text = $.only_child(div_7);
+
+	$.reset(div_6);
+	$.reset(div_4);
+	$.reset(div_3);
+
+	var div_8 = $.sibling(div_3, 2);
+	var div_9 = $.sibling($.child(div_8), 2);
+	var div_10 = $.child(div_9);
+
+	$.add_svelte_meta(
+		() => $.each(div_10, 20, () => pull, (p) => p, ($$anchor, p) => {
+			var button = root();
+			var text_1 = $.only_child(button, true);
+
+			$.template_effect(
+				($0) => {
+					$.set_class(button, 1, $0, 'svelte-8eaich');
+					$.set_text(text_1, p);
+				},
+				[
+					() => `btn btn-${$.equals(model.pull, $.equals(p, "None") ? undefined : p.toLowerCase()) ? "primary" : "secondary"}`
+				]
+			);
+
+			$.event('click', button, function click() {
+				return setPull(p);
+			});
+
+			root.hydrate_assign_locations(button);
+			$.append($$anchor, button);
+		}),
+		'each',
+		Showcase,
+		104,
+		14
+	);
+
+	$.reset(div_10);
+	$.reset(div_9);
+	$.reset(div_8);
+
+	var div_11 = $.sibling(div_8, 2);
+	var div_12 = $.sibling($.child(div_11), 2);
+	var div_13 = $.child(div_12);
+
+	$.add_svelte_meta(
+		() => $.each(div_13, 20, () => flip, (f) => f, ($$anchor, f) => {
+			var button_1 = root_1();
+			var text_2 = $.only_child(button_1, true);
+
+			$.template_effect(
+				($0) => {
+					$.set_class(button_1, 1, $0, 'svelte-8eaich');
+					$.set_text(text_2, f);
+				},
+				[
+					() => `btn btn-${$.equals(model.flip, $.equals(f, "None") ? undefined : f.toLowerCase()) ? "primary" : "secondary"}`
+				]
+			);
+
+			$.event('click', button_1, function click_1() {
+				return setFlip(f);
+			});
+
+			root_1.hydrate_assign_locations(button_1);
+			$.append($$anchor, button_1);
+		}),
+		'each',
+		Showcase,
+		124,
+		14
+	);
+
+	$.reset(div_13);
+	$.reset(div_12);
+	$.reset(div_11);
+
+	var div_14 = $.sibling(div_11, 2);
+	var div_15 = $.sibling($.child(div_14), 2);
+	var div_16 = $.child(div_15);
+	var input_1 = $.child(div_16);
+
+	$.remove_input_defaults(input_1);
+	$.validate_binding('bind:value={model.rotate}', [], () => model, () => 'rotate', 145, 16);
+	$.reset(div_16);
+
+	var div_17 = $.sibling(div_16, 2);
+	var div_18 = $.child(div_17);
+	var text_3 = $.only_child(div_18);
+
+	$.reset(div_17);
+	$.reset(div_15);
+	$.reset(div_14);
+	$.reset(form);
+	$.reset(div_2);
+
+	var div_19 = $.sibling(div_2, 2);
+
+	$.add_svelte_meta(
+		() => $.each(div_19, 21, () => icons, $.index, ($$anchor, icon, i) => {
+			var div_20 = root_2();
+			var node = $.child(div_20);
+
+			{
+				let $0 = $.derived(() => `${model.size}x`);
+
+				$.add_svelte_meta(
+					() => Fa(node, {
+						get icon() {
+							return $.get(icon);
+						},
+
+						get flip() {
+							return model.flip;
+						},
+
+						get pull() {
+							return model.pull;
+						},
+
+						get rotate() {
+							return model.rotate;
+						},
+
+						get size() {
+							return $.get($0);
+						},
+
+						get title() {
+							return iconsTitles[i];
+						}
+					}),
+					'component',
+					Showcase,
+					166,
+					10,
+					{ componentTag: 'Fa' }
+				);
+			}
+
+			$.reset(div_20);
+			root_2.hydrate_assign_locations(div_20);
+			$.append($$anchor, div_20);
+		}),
+		'each',
+		Showcase,
+		164,
+		6
+	);
+
+	$.reset(div_19);
+	$.reset(div_1);
+	$.reset(div);
+
+	$.template_effect(() => {
+		$.set_text(text, `${model.size ?? ''}x`);
+		$.set_text(text_3, `${model.rotate ?? ''}deg`);
+	});
+
+	$.bind_value(
+		input,
+		function get() {
+			return model.size;
+		},
+		function set($$value) {
+			model.size = $$value;
+		}
+	);
+
+	$.bind_value(
+		input_1,
+		function get() {
+			return model.rotate;
+		},
+		function set($$value) {
+			model.rotate = $$value;
+		}
+	);
+
+	$.event('submit', form, $.preventDefault(function ($$arg) {
+		$.bubble_event.call(this, $$props, $$arg);
+	}));
+
+	root_3.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 1072 src/routes/showcase.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:submit` to listen to the submit event is deprecated. Use the event attribute `onsubmit` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 78,
+			"column": 12,
+			"character": 2629
+		},
+		"end": {
+			"line": 78,
+			"column": 36,
+			"character": 2653
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 111,
+			"column": 18,
+			"character": 3814
+		},
+		"end": {
+			"line": 111,
+			"column": 45,
+			"character": 3841
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 131,
+			"column": 18,
+			"character": 4498
+		},
+		"end": {
+			"line": 131,
+			"column": 45,
+			"character": 4525
+		}
+	}
+]
+

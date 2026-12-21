@@ -31,6 +31,9 @@ pub(in crate::lower) struct Classes {
     constructor_next: bool,
     /// What erases the script's types before upstream analyzes its classes.
     unit: Unit,
+    /// The name of each class the rewrite is inside, which a development build names its state
+    /// fields' signals after.
+    names: Vec<Option<String>>,
 }
 
 impl Classes {
@@ -40,11 +43,27 @@ impl Classes {
             in_constructor: false,
             constructor_next: false,
             unit,
+            names: Vec::new(),
         }
     }
 }
 
 impl<'o> ScriptRewrite<'_, 'o> {
+    pub(super) fn class(&mut self, it: &mut oxc_ast::ast::Class<'o>) {
+        let name = it.id.as_ref().map(|id| id.name.to_string());
+        self.classes.names.push(name);
+        walk_mut::walk_class(self, it);
+        self.classes.names.pop();
+    }
+
+    /// What a development build names the signal of `field`: `Class.field`.
+    fn field_label(&self, field: &StateField) -> Option<String> {
+        (self.dev && self.target == Target::Client).then(|| {
+            let class = self.classes.names.last().and_then(Option::as_deref);
+            format!("{}.{}", class.unwrap_or("[class]"), field.name)
+        })
+    }
+
     /// Upstream's `visit_function`: only a constructor's own body is in the constructor.
     pub(super) fn class_function(&mut self, it: &mut Function<'o>, flags: ScopeFlags) {
         let constructor = std::mem::take(&mut self.classes.constructor_next);
@@ -108,13 +127,17 @@ impl<'o> ScriptRewrite<'_, 'o> {
             if field.is_private() || (declares && self.target == Target::Server && field.is_state())
             {
                 if declares {
-                    p.value = p.value.take().and_then(|v| self.field_value(v, true));
+                    let label = self.field_label(&field);
+                    p.value =
+                        (p.value.take()).and_then(|v| self.field_value(v, true, label.as_deref()));
                 } else if let Some(value) = &mut p.value {
                     self.visit_expression(value);
                 }
                 out.push(element);
             } else if declares {
-                let value = p.value.take().and_then(|v| self.field_value(v, true));
+                let label = self.field_label(&field);
+                let value =
+                    (p.value.take()).and_then(|v| self.field_value(v, true, label.as_deref()));
                 out.push(private_field(b, &field.key, value));
                 let key = p.key.clone_in_with_semantic_ids(b.allocator());
                 let setter = match self.target {
@@ -135,7 +158,12 @@ impl<'o> ScriptRewrite<'_, 'o> {
 
     /// The value of the rune call `value` that declares a state field; on the server, `None`
     /// for a field `$state()` leaves without one.
-    fn field_value(&mut self, value: Expression<'o>, definition: bool) -> Option<Expression<'o>> {
+    fn field_value(
+        &mut self,
+        value: Expression<'o>,
+        definition: bool,
+        label: Option<&str>,
+    ) -> Option<Expression<'o>> {
         let b = self.b;
         let Some((rune, argument)) = self.res.rune(value.get_inner_expression()) else {
             let mut value = value;
@@ -167,6 +195,7 @@ impl<'o> ScriptRewrite<'_, 'o> {
             call.callee.span(),
             argument,
             storage,
+            label,
         ))
     }
 
@@ -243,7 +272,8 @@ impl<'o> ScriptRewrite<'_, 'o> {
         if field.constructor && field.at == assign.span {
             let previous = self.classes.in_constructor;
             self.classes.in_constructor = self.target == Target::Client && field.is_state();
-            let value = self.field_value(assign.right.take_in(b), false);
+            let label = self.field_label(&field);
+            let value = self.field_value(assign.right.take_in(b), false, label.as_deref());
             self.classes.in_constructor = previous;
             // The server keeps a state field, and a computed key, as written.
             let keeps = self.target == Target::Server

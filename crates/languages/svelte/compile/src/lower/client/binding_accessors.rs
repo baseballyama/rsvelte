@@ -1,21 +1,86 @@
 use std::borrow::Cow;
 
 use oxc_ast::ast::{
-    BindingIdentifier, ChainElement, Expression, IdentifierName, IdentifierReference,
+    BindingIdentifier, ChainElement, Expression, IdentifierName, IdentifierReference, Statement,
 };
 use oxc_ast_visit::Visit;
 use oxc_semantic::{ScopeId, SymbolId};
 use oxc_span::{SPAN, Span};
-use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerSyntaxTree, NodeKind};
+use rsvelte_svelte_semantic::compiler_syntax_tree::{
+    Attribute, AttributeValue, CompilerSyntaxTree, NodeKind,
+};
 use rsvelte_svelte_semantic::resolve::{BindingKind, Resolution, TemplateScope};
 use rsvelte_typescript_tree::ExpressionIdentifier;
 use rustc_hash::FxHashSet;
 
 use super::ClientCompilationContext;
 use crate::lower::builder::Runtime;
-use crate::lower::script::{Read, ScriptRewrite};
+use crate::lower::script::{Bound, Exempt, Read, ScriptRewrite};
 
 impl<'o> ClientCompilationContext<'_, 'o> {
+    /// Upstream `validate_binding`: a development build checks that a binding to a member writes
+    /// to something reactive.
+    pub(super) fn validate_binding(&self, attribute: &Attribute) -> Option<Statement<'o>> {
+        let AttributeValue::Bind(expression) = attribute.value else {
+            return None;
+        };
+        if !self.development.dev
+            || self
+                .tracker
+                .ignored(attribute.span, "binding_property_non_reactive")
+        {
+            return None;
+        }
+        let source = self
+            .javascript
+            .get_expression(expression)
+            .get_inner_expression();
+        let member = source.as_member_expression()?;
+        // Upstream reads `$store.key` without validating it.
+        let mut root = member.object();
+        while let Some(inner) = root.get_inner_expression().as_member_expression() {
+            root = inner.object();
+        }
+        if let Expression::Identifier(name) = root.get_inner_expression()
+            && name.name.starts_with('$')
+            && self
+                .stores
+                .iter()
+                .any(|store| store.as_str() == name.name.as_str())
+        {
+            return None;
+        }
+        let b = self.b;
+        let mut object = self.rewrite(member.object());
+        if self.in_store_each {
+            object = b.sequence([b.runtime("mark_store_binding", []), object]);
+        }
+        let property = match member {
+            oxc_ast::ast::MemberExpression::ComputedMemberExpression(computed) => {
+                self.rewrite(&computed.expression)
+            }
+            oxc_ast::ast::MemberExpression::StaticMemberExpression(member) => {
+                b.string(&member.property.name)
+            }
+            oxc_ast::ast::MemberExpression::PrivateFieldExpression(private) => {
+                b.string(&private.field.name)
+            }
+        };
+        let (line, column) = self.locate(attribute.span.start_offset);
+        let call = b.runtime(
+            "validate_binding",
+            [
+                b.string(attribute.span.text(self.source_text)),
+                b.array([]),
+                b.thunk(object),
+                b.thunk(property),
+                b.number(f64::from(line)),
+                b.number(f64::from(column)),
+            ],
+        );
+        Some(b.statement(call))
+    }
+
     pub(super) fn binding_accessors(
         &self,
         expression: ExpressionIdentifier,
@@ -27,9 +92,24 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             .get_inner_expression()
             && let [get, set] = s.expressions.as_slice()
         {
-            return (self.rewrite(get), self.rewrite(set));
+            return (
+                self.callback(get, Exempt::BINDING),
+                self.callback(set, Exempt::BINDING),
+            );
         }
-        let get = self.b.thunk(self.expression(expression));
+        let b = self.b;
+        let value = self.expression(expression);
+        // A development build names the accessors, so that `$inspect` traces read well.
+        let get = if self.development.dev {
+            b.function_expression(
+                Some("get"),
+                b.parameters([]),
+                [b.return_(Some(value))],
+                false,
+            )
+        } else {
+            b.thunk(value)
+        };
         let set = self.binding_setter(expression, primitive);
         (get, set)
     }
@@ -42,6 +122,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         expression: ExpressionIdentifier,
         node: Expression<'o>,
         element: bool,
+        exempt: Exempt,
+        bound: Bound,
     ) -> Expression<'o> {
         let b = self.b;
         let source = self
@@ -84,10 +166,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             template: Some(&*reads),
             ..self.rewriter()
         };
-        let get = rewrite.expression(getter);
+        // Upstream visits the getter and the setter as the directive's own children.
+        let get = rewrite.callbacks(getter, exempt);
         let set = match setter {
-            Some(set) => rewrite.expression(set),
-            None => rewrite.binding_assignment(source, element),
+            Some(set) => rewrite.callbacks(set, exempt),
+            None => rewrite.binding_assignment(source, element, bound),
         };
         let parameter = |name| b.parameter(b.binding(name));
         let get = match get {
@@ -135,7 +218,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             return self.rewrite(set);
         }
         let b = self.b;
-        let assignment = self.binding_assignment(expression, primitive);
+        let assignment = self.binding_assignment(expression, primitive, Bound::Directive);
+        if self.development.dev {
+            let body = [b.statement(assignment)];
+            return b.function_expression(Some("set"), b.parameters(["$$value"]), body, false);
+        }
         crate::lower::builder::unthunk(b.arrow(b.parameters(["$$value"]), assignment))
     }
 
@@ -144,12 +231,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         &self,
         expression: ExpressionIdentifier,
         primitive: bool,
+        bound: Bound,
     ) -> Expression<'o> {
         let source = self
             .javascript
             .get_expression(expression)
             .get_inner_expression();
-        self.rewriter().binding_assignment(source, primitive)
+        self.rewriter().binding_assignment(source, primitive, bound)
     }
 }
 

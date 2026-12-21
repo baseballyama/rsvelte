@@ -1,0 +1,1453 @@
+# rsvelte pack 1
+=== 1243 src/lib/CodeMirror.svelte	css
+
+    .codemirror-wrapper.svelte-11pi7t .cm-focused {
+        outline: none;
+    }
+
+    .scm-waiting.svelte-11pi7t {
+        position: relative;
+    }
+    .scm-waiting__loading.svelte-11pi7t {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .scm-loading.svelte-11pi7t {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .scm-loading__spinner.svelte-11pi7t {
+        width: 1rem;
+        height: 1rem;
+        border-radius: 100%;
+        border: solid 2px #000;
+        border-top-color: transparent;
+        margin-right: 0.75rem;
+        animation: svelte-11pi7t-spin 1s linear infinite;
+    }
+    .scm-loading__text.svelte-11pi7t {
+        font-family: sans-serif;
+    }
+    .scm-pre.svelte-11pi7t {
+        font-size: 0.85rem;
+        font-family: monospace;
+        tab-size: 2;
+        -moz-tab-size: 2;
+        resize: none;
+        pointer-events: none;
+        user-select: none;
+        overflow: auto;
+    }
+
+    @keyframes svelte-11pi7t-spin {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+=== 10055 src/lib/CodeMirror.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+CodeMirror[$.FILENAME] = 'src/lib/CodeMirror.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onDestroy, onMount, untrack } from "svelte";
+import { debounce } from "./util";
+
+import {
+	autocompletion as autocompletionExt,
+	closeBrackets as closeBracketsExt,
+	closeBracketsKeymap,
+	completionKeymap
+} from "@codemirror/autocomplete";
+
+import {
+	defaultKeymap,
+	history as historyExt,
+	historyKeymap,
+	indentWithTab
+} from "@codemirror/commands";
+
+import {
+	bracketMatching as bracketMatchingExt,
+	defaultHighlightStyle,
+	foldGutter as foldGutterExt,
+	foldKeymap,
+	indentOnInput as indentOnInputExt,
+	indentUnit,
+	syntaxHighlighting as syntaxHighlightingExt
+} from "@codemirror/language";
+
+import { lintKeymap } from "@codemirror/lint";
+import { highlightSelectionMatches, searchKeymap } from "@codemirror/search";
+import { EditorState, StateEffect } from "@codemirror/state";
+
+import {
+	crosshairCursor as crosshairCursorExt,
+	drawSelection as drawSelectionExt,
+	dropCursor as dropCursorExt,
+	EditorView,
+	highlightActiveLine,
+	highlightActiveLineGutter,
+	highlightSpecialChars,
+	keymap,
+	lineNumbers as lineNumbersExt,
+	placeholder as placeholderExt,
+	rectangularSelection as rectangularSelectionExt
+} from "@codemirror/view";
+
+var root = $.add_locations($.from_html(`<div></div>`), CodeMirror[$.FILENAME], [[354, 4]]);
+var root_1 = $.add_locations($.from_html(`<div><div class="scm-waiting__loading scm-loading svelte-11pi7t"><div class="scm-loading__spinner svelte-11pi7t"></div> <p class="scm-loading__text svelte-11pi7t">Loading editor...</p></div> <pre class="scm-pre cm-editor svelte-11pi7t"> </pre></div>`), CodeMirror[$.FILENAME], [[356, 4, [[357, 8, [[358, 12], [359, 12]]], [362, 8]]]]);
+
+export default function CodeMirror($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, CodeMirror);
+
+	let value = $.prop($$props, 'value', 15, ""),
+		extensions = $.prop($$props, 'extensions', 19, () => []),
+		keybindings = $.prop($$props, 'keybindings', 19, () => []),
+		allowMultiSelect = $.prop($$props, 'allowMultiSelect', 3, true),
+		useTab = $.prop($$props, 'useTab', 3, true),
+		tabSize = $.prop($$props, 'tabSize', 3, 2),
+		lineWrapping = $.prop($$props, 'lineWrapping', 3, false),
+		lineNumbers = $.prop($$props, 'lineNumbers', 3, true),
+		highlight = $.prop($$props, 'highlight', 19, () => ({
+			activeLine: true,
+			activeLineGutter: true,
+			specialChars: true,
+			selectionMatches: true
+		})),
+		history = $.prop($$props, 'history', 3, true),
+		foldGutter = $.prop($$props, 'foldGutter', 3, true),
+		drawSelection = $.prop($$props, 'drawSelection', 3, true),
+		dropCursor = $.prop($$props, 'dropCursor', 3, true),
+		indentOnInput = $.prop($$props, 'indentOnInput', 3, true),
+		syntaxHighlighting = $.prop($$props, 'syntaxHighlighting', 3, true),
+		bracketMatching = $.prop($$props, 'bracketMatching', 3, true),
+		closeBrackets = $.prop($$props, 'closeBrackets', 3, true),
+		autocompletion = $.prop($$props, 'autocompletion', 3, true),
+		rectangularSelection = $.prop($$props, 'rectangularSelection', 3, true),
+		crosshairCursor = $.prop($$props, 'crosshairCursor', 3, true),
+		editable = $.prop($$props, 'editable', 3, true),
+		readonly = $.prop($$props, 'readonly', 3, false),
+		nodebounce = $.prop($$props, 'nodebounce', 3, false),
+		classes = $.prop($$props, 'class', 3, "");
+
+	const is_browser = $.strict_equals(typeof window, "undefined", false);
+	let element = $.tag($.state(void 0), 'element');
+	let view = $.tag($.state(void 0), 'view');
+	let update_from_prop = $.tag($.state(false), 'update_from_prop');
+	let update_from_state = $.tag($.state(false), 'update_from_state');
+	let first_config = $.tag($.state(true), 'first_config');
+	let first_update = $.tag($.state(true), 'first_update');
+	let state_extensions = $.tag($.derived(() => [...get_base_extensions(), ...get_theme(), ...extensions()]), 'state_extensions');
+
+	$.user_effect(() => {
+		//eslint-disable-next-line @typescript-eslint/no-unused-expressions
+		value();
+
+		if ($.get(view)) untrack(() => update(value()));
+	});
+
+	$.user_effect(() => {
+		if ($.get(view) && $.get(state_extensions)) untrack(reconfigure);
+	});
+
+	let on_change = $.tag($.derived(() => nodebounce() ? handle_change : debounce(handle_change, 300)), 'on_change');
+
+	onMount(() => {
+		$.set(view, create_editor_view(), true);
+		$$props.onready?.($.get(view));
+	});
+
+	onDestroy(() => $.get(view)?.destroy());
+
+	function create_editor_view() {
+		return new EditorView({
+			parent: $.get(element),
+			state: create_editor_state(value()),
+			dispatch(transaction) {
+				if (!$.get(view)) return;
+
+				$.get(view).update([transaction]);
+
+				if (!$.get(update_from_prop) && transaction.docChanged) {
+					$.get(on_change)();
+				}
+			}
+		});
+	}
+
+	function reconfigure() {
+		if ($.get(first_config)) {
+			$.set(first_config, false);
+
+			return;
+		}
+
+		if ($.get(view)) {
+			$.get(view).dispatch({ effects: StateEffect.reconfigure.of($.get(state_extensions)) });
+			$$props.onreconfigure?.($.get(view));
+		}
+	}
+
+	function update(value) {
+		if ($.get(first_update)) {
+			$.set(first_update, false);
+
+			return;
+		}
+
+		if ($.get(update_from_state)) {
+			$.set(update_from_state, false);
+
+			return;
+		}
+
+		$.set(update_from_prop, true);
+		$.get(view).setState(create_editor_state(value));
+		$.set(update_from_prop, false);
+	}
+
+	function handle_change() {
+		if ($.get(view)) {
+			const new_value = $.get(view).state.doc.toString();
+
+			if ($.strict_equals(new_value, value())) return;
+
+			$.set(update_from_state, true);
+			value(new_value);
+			$$props.onchange?.(value());
+		}
+	}
+
+	function create_editor_state(value) {
+		return EditorState.create({ doc: value ?? undefined, extensions: $.get(state_extensions) });
+	}
+
+	function get_base_extensions() {
+		const extensions = [
+			indentUnit.of((" ").repeat(tabSize())),
+			EditorView.editable.of(editable()),
+			EditorState.readOnly.of(readonly()),
+			EditorState.allowMultipleSelections.of(allowMultiSelect())
+		];
+
+		const key_bindings = [
+			...keybindings(),
+			...defaultKeymap,
+			...searchKeymap,
+			...lintKeymap
+		];
+
+		if (useTab()) key_bindings.push(indentWithTab);
+		if (lineNumbers()) extensions.push(lineNumbersExt($.strict_equals(lineNumbers(), true) ? undefined : lineNumbers()));
+		if (highlight().activeLine) extensions.push(highlightActiveLine());
+		if (highlight().activeLineGutter) extensions.push(highlightActiveLineGutter());
+		if (dropCursor()) extensions.push(dropCursorExt());
+		if (indentOnInput()) extensions.push(indentOnInputExt());
+		if ($$props.placeholder) extensions.push(placeholderExt($$props.placeholder));
+		if ($$props.lang) extensions.push($$props.lang);
+		if (lineWrapping()) extensions.push(EditorView.lineWrapping);
+
+		if (highlight().specialChars) {
+			extensions.push(highlightSpecialChars($.strict_equals(highlight().specialChars, true) ? undefined : highlight().specialChars));
+		}
+
+		if (highlight().selectionMatches) {
+			extensions.push(highlightSelectionMatches($.strict_equals(highlight().selectionMatches, true) ? undefined : highlight().selectionMatches));
+		}
+
+		if (history()) {
+			extensions.push($.strict_equals(history(), true) ? historyExt() : historyExt(history()));
+			key_bindings.push(...historyKeymap);
+		}
+
+		if (foldGutter()) {
+			extensions.push($.strict_equals(foldGutter(), true) ? foldGutterExt() : foldGutterExt(foldGutter()));
+			key_bindings.push(...foldKeymap);
+		}
+
+		if (drawSelection()) {
+			extensions.push($.strict_equals(drawSelection(), true)
+				? drawSelectionExt()
+				: drawSelectionExt(drawSelection()));
+		}
+
+		if (syntaxHighlighting()) {
+			if ($.strict_equals(syntaxHighlighting(), true)) {
+				extensions.push(syntaxHighlightingExt(defaultHighlightStyle, { fallback: true }));
+			} else {
+				const { highlighter = defaultHighlightStyle, fallback = true } = syntaxHighlighting();
+
+				extensions.push(syntaxHighlightingExt(highlighter, { fallback }));
+			}
+		}
+
+		if (bracketMatching()) {
+			extensions.push(bracketMatchingExt($.strict_equals(bracketMatching(), true) ? undefined : bracketMatching()));
+		}
+
+		if (closeBrackets()) {
+			extensions.push(closeBracketsExt());
+			key_bindings.push(...closeBracketsKeymap);
+		}
+
+		if (autocompletion()) {
+			extensions.push(autocompletionExt($.strict_equals(autocompletion(), true) ? undefined : autocompletion()));
+			key_bindings.push(...completionKeymap);
+		}
+
+		if (rectangularSelection()) {
+			extensions.push(rectangularSelectionExt($.strict_equals(rectangularSelection(), true) ? undefined : rectangularSelection()));
+		}
+
+		if (crosshairCursor()) {
+			extensions.push(crosshairCursorExt($.strict_equals(crosshairCursor(), true) ? undefined : crosshairCursor()));
+		}
+
+		extensions.push(keymap.of(key_bindings));
+
+		return extensions;
+	}
+
+	function get_theme() {
+		const extensions = [];
+
+		if ($$props.styles) extensions.push(EditorView.theme($$props.styles));
+		if ($$props.theme) extensions.push($$props.theme);
+
+		return extensions;
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var div = root();
+
+			$.bind_this(div, ($$value) => $.set(element, $$value), () => $.get(element));
+			$.template_effect(() => $.set_class(div, 1, $.clsx(["codemirror-wrapper", classes()]), 'svelte-11pi7t'));
+			root.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		};
+
+		var alternate = ($$anchor) => {
+			var div_1 = root_1();
+			var pre = $.sibling($.child(div_1), 2);
+			var text = $.only_child(pre, true);
+
+			$.reset(div_1);
+
+			$.template_effect(() => {
+				$.set_class(div_1, 1, $.clsx(["scm-waiting", classes()]), 'svelte-11pi7t');
+				$.set_text(text, value());
+			});
+
+			root_1.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (is_browser) $$render(consequent); else $$render(alternate, -1);
+			}),
+			'if',
+			CodeMirror,
+			353,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2618 src/routes/+layout.svelte	css
+
+    .layout.svelte-12qhfyh {
+        height: 100vh;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: 3rem auto 1fr;
+        grid-template-areas:
+            "header header"
+            "menu menu"
+            "main main";
+    }
+
+    .header.svelte-12qhfyh {
+        grid-area: header;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #1f1f23;
+    }
+    .header.svelte-12qhfyh > h1:where(.svelte-12qhfyh) {
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+    .header.svelte-12qhfyh > h1:where(.svelte-12qhfyh) > a:where(.svelte-12qhfyh) {
+        color: white;
+        text-decoration: none;
+    }
+
+    main.svelte-12qhfyh {
+        grid-area: main;
+        overflow: hidden;
+    }
+
+    .menu.svelte-12qhfyh {
+        grid-area: menu;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        background: #edf2ff;
+        overflow: hidden;
+        padding: 0.5rem 0;
+    }
+
+    .menu__item.svelte-12qhfyh {
+        padding: 0.5rem;
+        text-align: center;
+        font-size: 0.9rem;
+        transition: color 0.2s linear, background-color 0.2s linear;
+    }
+    .menu__item.svelte-12qhfyh:link,
+    .menu__item.svelte-12qhfyh:visited {
+        color: #333;
+        text-decoration: none;
+    }
+    .menu__item.svelte-12qhfyh:hover {
+        color: #99b4ff;
+    }
+    .menu__item.menu__item_active.svelte-12qhfyh {
+        color: #5236dd;
+    }
+
+    @media screen and (min-width: 640px) {
+        .layout.svelte-12qhfyh {
+            grid-template-areas:
+                "header header"
+                "menu main"
+                "menu main";
+        }
+
+        .header.svelte-12qhfyh {
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+
+        .menu.svelte-12qhfyh {
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: start;
+            width: 10rem;
+            padding: 0;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .menu__item.svelte-12qhfyh {
+            padding: 0.5rem;
+        }
+        .menu__item.svelte-12qhfyh:link,
+        .menu__item.svelte-12qhfyh:visited {
+            color: #333;
+            text-decoration: none;
+        }
+        .menu__item.svelte-12qhfyh:hover {
+            color: #fff;
+            background: #333;
+        }
+        .menu__item.menu__item_active.svelte-12qhfyh {
+            color: white;
+            background: #5236dd;
+        }
+    }
+
+=== 2417 src/routes/+layout.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_layout[$.FILENAME] = 'src/routes/+layout.svelte';
+
+import * as $ from 'svelte/internal/client';
+import "../styles.css";
+import { page } from "$app/state";
+import { resolve } from "$app/paths";
+
+var root = $.add_locations($.from_html(`<a> </a>`), _layout[$.FILENAME], [[27, 12]]);
+var root_1 = $.add_locations($.from_html(`<section class="layout svelte-12qhfyh"><header class="header svelte-12qhfyh"><h1 class="svelte-12qhfyh"><a class="svelte-12qhfyh">svelte-codemirror-editor</a></h1></header> <nav class="menu svelte-12qhfyh"></nav> <main class="svelte-12qhfyh"><!></main></section>`), _layout[$.FILENAME], [[20, 0, [[21, 4, [[22, 8, [[22, 12]]]]], [25, 4], [33, 4]]]]);
+
+export default function _layout($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _layout);
+
+	const nav = [
+		{ path: "/", text: "Configurator" },
+		{ path: "/javascript", text: "Javascript" },
+		{ path: "/typescript", text: "Typescript" },
+		{ path: "/html", text: "HTML" },
+		{ path: "/css", text: "CSS" }
+	];
+
+	var $$exports = { ...$.legacy_api() };
+	var section = root_1();
+
+	$.head('12qhfyh', ($$anchor) => {
+		$.effect(() => {
+			$.document.title = 'svelte-codemirror-editor';
+		});
+	});
+
+	var header = $.child(section);
+	var h1 = $.child(header);
+	var a = $.only_child(h1);
+
+	$.reset(header);
+
+	var nav_1 = $.sibling(header, 2);
+
+	$.add_svelte_meta(
+		() => $.each(nav_1, 21, () => nav, (item) => item.path, ($$anchor, item) => {
+			var a_1 = root();
+			var text = $.only_child(a_1, true);
+
+			$.template_effect(
+				($0, $1) => {
+					$.set_attribute(a_1, 'href', $0);
+					$.set_class(a_1, 1, `menu__item ${$1 ?? ''}`, 'svelte-12qhfyh');
+					$.set_text(text, $.get(item).text);
+				},
+				[
+					() => resolve($.get(item).path),
+					() => $.strict_equals(page.url.pathname, resolve($.get(item).path)) ? 'menu__item_active' : ''
+				]
+			);
+
+			root.hydrate_assign_locations(a_1);
+			$.append($$anchor, a_1);
+		}),
+		'each',
+		_layout,
+		26,
+		8
+	);
+
+	$.reset(nav_1);
+
+	var main = $.sibling(nav_1, 2);
+	var node = $.child(main);
+
+	$.slot(node, $$props, 'default', {}, null, [_layout[$.FILENAME], 34, 8]);
+	$.reset(main);
+	$.reset(section);
+	$.template_effect(($0) => $.set_attribute(a, 'href', $0), [() => resolve("/")]);
+	root_1.hydrate_assign_locations(section);
+	$.append($$anchor, section);
+
+	return $.pop($$exports);
+}
+=== 333 src/routes/+layout.svelte	warnings.json
+[
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 34,
+			"column": 8,
+			"character": 903
+		},
+		"end": {
+			"line": 34,
+			"column": 16,
+			"character": 911
+		}
+	}
+]
+
+=== 1198 src/routes/+page.svelte	css
+
+    .demo.svelte-1uha8ag {
+        position: relative;
+        height: 100%;
+        display: grid;
+        grid-template-rows: 1fr auto;
+        overflow: hidden;
+    }
+
+    .editor {
+        overflow: hidden;
+    }
+
+    .props.svelte-1uha8ag {
+        padding: 1rem;
+        background: #edf2ff;
+        border-top: solid 1px #ddd;
+    }
+
+    .props.svelte-1uha8ag > h5:where(.svelte-1uha8ag):not(:first-child) {
+        margin-top: 1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .props-section.svelte-1uha8ag {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .toggle.svelte-1uha8ag {
+        display: flex;
+        align-items: center;
+        font-size: 0.85rem;
+        margin-right: 1rem;
+    }
+    .toggle.svelte-1uha8ag > label:where(.svelte-1uha8ag) {
+        margin-left: 0.5rem;
+        user-select: none;
+    }
+
+    .input.svelte-1uha8ag {
+        display: flex;
+        align-items: center;
+        font-size: 0.85rem;
+        margin-right: 1rem;
+    }
+    .input.svelte-1uha8ag > label:where(.svelte-1uha8ag) {
+        margin-right: 0.5rem;
+        user-select: none;
+    }
+
+    input[type="number"].svelte-1uha8ag {
+        width: 50px;
+        text-align: right;
+    }
+
+=== 17566 src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import CodeMirror from "$lib";
+import { css } from "@codemirror/lang-css";
+import { html } from "@codemirror/lang-html";
+import { javascript } from "@codemirror/lang-javascript";
+import { oneDark } from "@codemirror/theme-one-dark";
+import { cssValue, htmlValue, javascriptValue, typescriptValue } from "./_util/code";
+
+var root = $.add_locations($.from_html(`<option> </option>`), _page[$.FILENAME], [[181, 24]]);
+var root_1 = $.add_locations($.from_html(`<option> </option>`), _page[$.FILENAME], [[193, 24]]);
+
+var root_2 = $.add_locations($.from_html(`<div class="demo svelte-1uha8ag"><!> <div class="props svelte-1uha8ag"><h5 class="svelte-1uha8ag">Basic setup</h5> <div class="props-section svelte-1uha8ag"><div class="toggle svelte-1uha8ag"><input id="basic" type="checkbox"/> <label for="basic" class="svelte-1uha8ag">Allow multi-select</label></div> <div class="toggle svelte-1uha8ag"><input id="editable" type="checkbox"/> <label for="editable" class="svelte-1uha8ag">Editable</label></div> <div class="toggle svelte-1uha8ag"><input id="readonly" type="checkbox"/> <label for="readonly" class="svelte-1uha8ag">Read-only</label></div> <div class="toggle svelte-1uha8ag"><input id="lineWrapping" type="checkbox"/> <label for="lineWrapping" class="svelte-1uha8ag">Line Wrapping</label></div> <div class="toggle svelte-1uha8ag"><input id="nodebounce" type="checkbox"/> <label for="nodebounce" class="svelte-1uha8ag">No debounce</label></div></div> <div class="props-section svelte-1uha8ag"><div class="toggle svelte-1uha8ag"><input id="basic" type="checkbox"/> <label for="basic" class="svelte-1uha8ag">Show line numbers</label></div> <div class="toggle svelte-1uha8ag"><input id="editable" type="checkbox"/> <label for="editable" class="svelte-1uha8ag">History</label></div> <div class="toggle svelte-1uha8ag"><input id="readonly" type="checkbox"/> <label for="readonly" class="svelte-1uha8ag">Fold Gutter</label></div> <div class="toggle svelte-1uha8ag"><input id="lineWrapping" type="checkbox"/> <label for="lineWrapping" class="svelte-1uha8ag">Draw Selection</label></div> <div class="toggle svelte-1uha8ag"><input id="nodebounce" type="checkbox"/> <label for="nodebounce" class="svelte-1uha8ag">Drop Cursor</label></div></div> <div class="props-section svelte-1uha8ag"><div class="toggle svelte-1uha8ag"><input id="basic" type="checkbox"/> <label for="basic" class="svelte-1uha8ag">Indent on Input</label></div> <div class="toggle svelte-1uha8ag"><input id="editable" type="checkbox"/> <label for="editable" class="svelte-1uha8ag">Syntax Highlighting</label></div> <div class="toggle svelte-1uha8ag"><input id="readonly" type="checkbox"/> <label for="readonly" class="svelte-1uha8ag">Bracket Matching</label></div> <div class="toggle svelte-1uha8ag"><input id="lineWrapping" type="checkbox"/> <label for="lineWrapping" class="svelte-1uha8ag">Close Brackets</label></div> <div class="toggle svelte-1uha8ag"><input id="nodebounce" type="checkbox"/> <label for="nodebounce" class="svelte-1uha8ag">Autocompletion</label></div></div> <div class="props-section svelte-1uha8ag"><div class="toggle svelte-1uha8ag"><input id="basic" type="checkbox"/> <label for="basic" class="svelte-1uha8ag">Rectangular Selection</label></div> <div class="toggle svelte-1uha8ag"><input id="editable" type="checkbox"/> <label for="editable" class="svelte-1uha8ag">Crosshair Cursor</label></div></div> <h5 class="svelte-1uha8ag">Tab</h5> <div class="props-section svelte-1uha8ag"><div class="toggle svelte-1uha8ag"><input id="useTab" type="checkbox"/> <label for="useTab" class="svelte-1uha8ag">Enable Tab</label></div> <div class="input svelte-1uha8ag"><label for="tabSize" class="svelte-1uha8ag">Tab size</label> <input id="tabSize" type="number" step="1" class="svelte-1uha8ag"/></div></div> <h5 class="svelte-1uha8ag">Language</h5> <div class="props-section svelte-1uha8ag"><div class="input svelte-1uha8ag"><label for="language" class="svelte-1uha8ag">Language</label> <select id="language"></select></div></div> <h5 class="svelte-1uha8ag">Theme</h5> <div class="props-section svelte-1uha8ag"><div class="input svelte-1uha8ag"><label for="theme" class="svelte-1uha8ag">Theme</label> <select id="theme"></select></div></div></div></div>`), _page[$.FILENAME], [
+	[
+		81,
+		0,
+		[
+			[
+				84,
+				4,
+				[
+					[85, 8],
+					[
+						86,
+						8,
+						[
+							[87, 12, [[88, 16], [89, 16]]],
+							[91, 12, [[92, 16], [93, 16]]],
+							[95, 12, [[96, 16], [97, 16]]],
+							[99, 12, [[100, 16], [101, 16]]],
+							[103, 12, [[104, 16], [105, 16]]]
+						]
+					],
+
+					[
+						108,
+						8,
+						[
+							[109, 12, [[110, 16], [111, 16]]],
+							[113, 12, [[114, 16], [115, 16]]],
+							[117, 12, [[118, 16], [119, 16]]],
+							[121, 12, [[122, 16], [123, 16]]],
+							[125, 12, [[126, 16], [127, 16]]]
+						]
+					],
+
+					[
+						130,
+						8,
+						[
+							[131, 12, [[132, 16], [133, 16]]],
+							[135, 12, [[136, 16], [137, 16]]],
+							[139, 12, [[140, 16], [141, 16]]],
+							[143, 12, [[144, 16], [145, 16]]],
+							[147, 12, [[148, 16], [149, 16]]]
+						]
+					],
+
+					[
+						152,
+						8,
+						[
+							[153, 12, [[154, 16], [155, 16]]],
+							[157, 12, [[158, 16], [159, 16]]]
+						]
+					],
+					[163, 8],
+					[
+						164,
+						8,
+						[
+							[165, 12, [[166, 16], [167, 16]]],
+							[169, 12, [[170, 16], [171, 16]]]
+						]
+					],
+					[175, 8],
+					[176, 8, [[177, 12, [[178, 16], [179, 16]]]]],
+					[187, 8],
+					[188, 8, [[189, 12, [[190, 16], [191, 16]]]]]
+				]
+			]
+		]
+	]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let value = $.tag($.state(""), 'value');
+
+	let props = $.tag_proxy(
+		$.proxy({
+			allowMultiSelect: true,
+			useTab: true,
+			editable: true,
+			lineWrapping: false,
+			lineNumbers: true,
+			highlight: {
+				activeLine: true,
+				activeLineGutter: true,
+				specialChars: true,
+				selectionMatches: true
+			},
+			history: true,
+			foldGutter: true,
+			drawSelection: true,
+			dropCursor: true,
+			indentOnInput: true,
+			syntaxHighlighting: true,
+			bracketMatching: true,
+			closeBrackets: true,
+			autocompletion: true,
+			rectangularSelection: true,
+			crosshairCursor: true,
+			readonly: false,
+			tabSize: 2,
+			placeholder: null,
+			lang: null,
+			theme: null,
+			nodebounce: false
+		}),
+		'props'
+	);
+
+	const languages = ["custom", "javascript", "typescript", "css", "html"];
+	let language = $.tag($.state("custom"), 'language');
+	const themes = ["default", "onedark"];
+	let theme = $.tag($.state("default"), 'theme');
+
+	function on_language_change() {
+		switch ($.get(language)) {
+			case "custom":
+				props.lang = null;
+				break;
+
+			case "javascript":
+				props.lang = javascript();
+				$.set(value, javascriptValue(), true);
+				break;
+
+			case "typescript":
+				props.lang = javascript({ typescript: true });
+				$.set(value, typescriptValue(), true);
+				break;
+
+			case "html":
+				props.lang = html({ matchClosingTags: true });
+				$.set(value, htmlValue(), true);
+				break;
+
+			case "css":
+				props.lang = css();
+				$.set(value, cssValue(), true);
+				break;
+		}
+	}
+
+	function on_theme_change() {
+		switch ($.get(theme)) {
+			case "default":
+				props.theme = null;
+				break;
+
+			case "onedark":
+				props.theme = oneDark;
+				break;
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_2();
+	var node = $.child(div);
+
+	$.add_svelte_meta(
+		() => CodeMirror(node, $.spread_props({ class: 'editor' }, () => props, {
+			get value() {
+				return $.get(value);
+			},
+
+			set value($$value) {
+				$.set(value, $$value, true);
+			}
+		})),
+		'component',
+		_page,
+		82,
+		4,
+		{ componentTag: 'CodeMirror' }
+	);
+
+	var div_1 = $.sibling(node, 2);
+	var div_2 = $.sibling($.child(div_1), 2);
+	var div_3 = $.child(div_2);
+	var input = $.child(div_3);
+
+	$.remove_input_defaults(input);
+	$.validate_binding('bind:checked={props.allowMultiSelect as boolean}', [], () => props, () => 'allowMultiSelect', 88, 50);
+	$.next(2);
+	$.reset(div_3);
+
+	var div_4 = $.sibling(div_3, 2);
+	var input_1 = $.child(div_4);
+
+	$.remove_input_defaults(input_1);
+	$.validate_binding('bind:checked={props.editable}', [], () => props, () => 'editable', 92, 53);
+	$.next(2);
+	$.reset(div_4);
+
+	var div_5 = $.sibling(div_4, 2);
+	var input_2 = $.child(div_5);
+
+	$.remove_input_defaults(input_2);
+	$.validate_binding('bind:checked={props.readonly}', [], () => props, () => 'readonly', 96, 53);
+	$.next(2);
+	$.reset(div_5);
+
+	var div_6 = $.sibling(div_5, 2);
+	var input_3 = $.child(div_6);
+
+	$.remove_input_defaults(input_3);
+	$.validate_binding('bind:checked={props.lineWrapping}', [], () => props, () => 'lineWrapping', 100, 57);
+	$.next(2);
+	$.reset(div_6);
+
+	var div_7 = $.sibling(div_6, 2);
+	var input_4 = $.child(div_7);
+
+	$.remove_input_defaults(input_4);
+	$.validate_binding('bind:checked={props.nodebounce}', [], () => props, () => 'nodebounce', 104, 55);
+	$.next(2);
+	$.reset(div_7);
+	$.reset(div_2);
+
+	var div_8 = $.sibling(div_2, 2);
+	var div_9 = $.child(div_8);
+	var input_5 = $.child(div_9);
+
+	$.remove_input_defaults(input_5);
+	$.validate_binding('bind:checked={props.lineNumbers as boolean}', [], () => props, () => 'lineNumbers', 110, 50);
+	$.next(2);
+	$.reset(div_9);
+
+	var div_10 = $.sibling(div_9, 2);
+	var input_6 = $.child(div_10);
+
+	$.remove_input_defaults(input_6);
+	$.validate_binding('bind:checked={props.history as boolean}', [], () => props, () => 'history', 114, 53);
+	$.next(2);
+	$.reset(div_10);
+
+	var div_11 = $.sibling(div_10, 2);
+	var input_7 = $.child(div_11);
+
+	$.remove_input_defaults(input_7);
+	$.validate_binding('bind:checked={props.foldGutter as boolean}', [], () => props, () => 'foldGutter', 118, 53);
+	$.next(2);
+	$.reset(div_11);
+
+	var div_12 = $.sibling(div_11, 2);
+	var input_8 = $.child(div_12);
+
+	$.remove_input_defaults(input_8);
+	$.validate_binding('bind:checked={props.drawSelection as boolean}', [], () => props, () => 'drawSelection', 122, 57);
+	$.next(2);
+	$.reset(div_12);
+
+	var div_13 = $.sibling(div_12, 2);
+	var input_9 = $.child(div_13);
+
+	$.remove_input_defaults(input_9);
+	$.validate_binding('bind:checked={props.dropCursor}', [], () => props, () => 'dropCursor', 126, 55);
+	$.next(2);
+	$.reset(div_13);
+	$.reset(div_8);
+
+	var div_14 = $.sibling(div_8, 2);
+	var div_15 = $.child(div_14);
+	var input_10 = $.child(div_15);
+
+	$.remove_input_defaults(input_10);
+	$.validate_binding('bind:checked={props.indentOnInput as boolean}', [], () => props, () => 'indentOnInput', 132, 50);
+	$.next(2);
+	$.reset(div_15);
+
+	var div_16 = $.sibling(div_15, 2);
+	var input_11 = $.child(div_16);
+
+	$.remove_input_defaults(input_11);
+	$.validate_binding('bind:checked={props.syntaxHighlighting as boolean}', [], () => props, () => 'syntaxHighlighting', 136, 53);
+	$.next(2);
+	$.reset(div_16);
+
+	var div_17 = $.sibling(div_16, 2);
+	var input_12 = $.child(div_17);
+
+	$.remove_input_defaults(input_12);
+	$.validate_binding('bind:checked={props.bracketMatching as boolean}', [], () => props, () => 'bracketMatching', 140, 53);
+	$.next(2);
+	$.reset(div_17);
+
+	var div_18 = $.sibling(div_17, 2);
+	var input_13 = $.child(div_18);
+
+	$.remove_input_defaults(input_13);
+	$.validate_binding('bind:checked={props.closeBrackets as boolean}', [], () => props, () => 'closeBrackets', 144, 57);
+	$.next(2);
+	$.reset(div_18);
+
+	var div_19 = $.sibling(div_18, 2);
+	var input_14 = $.child(div_19);
+
+	$.remove_input_defaults(input_14);
+	$.validate_binding('bind:checked={props.autocompletion as boolean}', [], () => props, () => 'autocompletion', 148, 55);
+	$.next(2);
+	$.reset(div_19);
+	$.reset(div_14);
+
+	var div_20 = $.sibling(div_14, 2);
+	var div_21 = $.child(div_20);
+	var input_15 = $.child(div_21);
+
+	$.remove_input_defaults(input_15);
+	$.validate_binding('bind:checked={props.rectangularSelection as boolean}', [], () => props, () => 'rectangularSelection', 154, 50);
+	$.next(2);
+	$.reset(div_21);
+
+	var div_22 = $.sibling(div_21, 2);
+	var input_16 = $.child(div_22);
+
+	$.remove_input_defaults(input_16);
+	$.validate_binding('bind:checked={props.crosshairCursor as boolean}', [], () => props, () => 'crosshairCursor', 158, 53);
+	$.next(2);
+	$.reset(div_22);
+	$.reset(div_20);
+
+	var div_23 = $.sibling(div_20, 4);
+	var div_24 = $.child(div_23);
+	var input_17 = $.child(div_24);
+
+	$.remove_input_defaults(input_17);
+	$.validate_binding('bind:checked={props.useTab}', [], () => props, () => 'useTab', 166, 51);
+	$.next(2);
+	$.reset(div_24);
+
+	var div_25 = $.sibling(div_24, 2);
+	var input_18 = $.sibling($.child(div_25), 2);
+
+	$.remove_input_defaults(input_18);
+	$.validate_binding('bind:value={props.tabSize}', [], () => props, () => 'tabSize', 171, 50);
+	$.reset(div_25);
+	$.reset(div_23);
+
+	var div_26 = $.sibling(div_23, 4);
+	var div_27 = $.child(div_26);
+	var select = $.sibling($.child(div_27), 2);
+
+	$.add_svelte_meta(
+		() => $.each(select, 20, () => languages, (lang) => lang, ($$anchor, lang) => {
+			var option = root();
+			var text = $.only_child(option, true);
+			var option_value = {};
+
+			$.template_effect(() => {
+				$.set_text(text, lang);
+
+				if (option_value !== (option_value = lang)) {
+					option.__value = option_value;
+				}
+			});
+
+			root.hydrate_assign_locations(option);
+			$.append($$anchor, option);
+		}),
+		'each',
+		_page,
+		180,
+		20
+	);
+
+	$.reset(select);
+	$.init_select(select);
+	$.reset(div_27);
+	$.reset(div_26);
+
+	var div_28 = $.sibling(div_26, 4);
+	var div_29 = $.child(div_28);
+	var select_1 = $.sibling($.child(div_29), 2);
+
+	$.add_svelte_meta(
+		() => $.each(select_1, 20, () => themes, (thm) => thm, ($$anchor, thm) => {
+			var option_1 = root_1();
+			var text_1 = $.only_child(option_1, true);
+			var option_1_value = {};
+
+			$.template_effect(() => {
+				$.set_text(text_1, thm);
+
+				if (option_1_value !== (option_1_value = thm)) {
+					option_1.__value = option_1_value;
+				}
+			});
+
+			root_1.hydrate_assign_locations(option_1);
+			$.append($$anchor, option_1);
+		}),
+		'each',
+		_page,
+		192,
+		20
+	);
+
+	$.reset(select_1);
+	$.init_select(select_1);
+	$.reset(div_29);
+	$.reset(div_28);
+	$.reset(div_1);
+	$.reset(div);
+
+	$.bind_checked(
+		input,
+		function get() {
+			return props.allowMultiSelect;
+		},
+		function set($$value) {
+			props.allowMultiSelect = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_1,
+		function get() {
+			return props.editable;
+		},
+		function set($$value) {
+			props.editable = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_2,
+		function get() {
+			return props.readonly;
+		},
+		function set($$value) {
+			props.readonly = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_3,
+		function get() {
+			return props.lineWrapping;
+		},
+		function set($$value) {
+			props.lineWrapping = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_4,
+		function get() {
+			return props.nodebounce;
+		},
+		function set($$value) {
+			props.nodebounce = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_5,
+		function get() {
+			return props.lineNumbers;
+		},
+		function set($$value) {
+			props.lineNumbers = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_6,
+		function get() {
+			return props.history;
+		},
+		function set($$value) {
+			props.history = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_7,
+		function get() {
+			return props.foldGutter;
+		},
+		function set($$value) {
+			props.foldGutter = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_8,
+		function get() {
+			return props.drawSelection;
+		},
+		function set($$value) {
+			props.drawSelection = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_9,
+		function get() {
+			return props.dropCursor;
+		},
+		function set($$value) {
+			props.dropCursor = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_10,
+		function get() {
+			return props.indentOnInput;
+		},
+		function set($$value) {
+			props.indentOnInput = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_11,
+		function get() {
+			return props.syntaxHighlighting;
+		},
+		function set($$value) {
+			props.syntaxHighlighting = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_12,
+		function get() {
+			return props.bracketMatching;
+		},
+		function set($$value) {
+			props.bracketMatching = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_13,
+		function get() {
+			return props.closeBrackets;
+		},
+		function set($$value) {
+			props.closeBrackets = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_14,
+		function get() {
+			return props.autocompletion;
+		},
+		function set($$value) {
+			props.autocompletion = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_15,
+		function get() {
+			return props.rectangularSelection;
+		},
+		function set($$value) {
+			props.rectangularSelection = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_16,
+		function get() {
+			return props.crosshairCursor;
+		},
+		function set($$value) {
+			props.crosshairCursor = $$value;
+		}
+	);
+
+	$.bind_checked(
+		input_17,
+		function get() {
+			return props.useTab;
+		},
+		function set($$value) {
+			props.useTab = $$value;
+		}
+	);
+
+	$.bind_value(
+		input_18,
+		function get() {
+			return props.tabSize;
+		},
+		function set($$value) {
+			props.tabSize = $$value;
+		}
+	);
+
+	$.delegated('change', select, on_language_change);
+
+	$.bind_select_value(
+		select,
+		function get() {
+			return $.get(language);
+		},
+		function set($$value) {
+			$.set(language, $$value);
+		}
+	);
+
+	$.delegated('change', select_1, on_theme_change);
+
+	$.bind_select_value(
+		select_1,
+		function get() {
+			return $.get(theme);
+		},
+		function set($$value) {
+			$.set(theme, $$value);
+		}
+	);
+
+	root_2.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['change']);
+=== 790 src/routes/css/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/css/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import CodeMirror from "$lib";
+import { css } from "@codemirror/lang-css";
+import { cssValue } from "../_util/code";
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const code = cssValue();
+	var $$exports = { ...$.legacy_api() };
+
+	{
+		let $0 = $.derived(css);
+
+		$.add_svelte_meta(
+			() => CodeMirror($$anchor, {
+				get value() {
+					return code;
+				},
+
+				get lang() {
+					return $.get($0);
+				},
+				class: 'editor'
+			}),
+			'component',
+			_page,
+			9,
+			0,
+			{ componentTag: 'CodeMirror' }
+		);
+	}
+
+	return $.pop($$exports);
+}
+=== 830 src/routes/html/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/html/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import CodeMirror from "$lib";
+import { html } from "@codemirror/lang-html";
+import { htmlValue } from "../_util/code";
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const code = htmlValue();
+	var $$exports = { ...$.legacy_api() };
+
+	{
+		let $0 = $.derived(() => html({ matchClosingTags: true }));
+
+		$.add_svelte_meta(
+			() => CodeMirror($$anchor, {
+				get value() {
+					return code;
+				},
+
+				get lang() {
+					return $.get($0);
+				},
+				class: 'editor'
+			}),
+			'component',
+			_page,
+			9,
+			0,
+			{ componentTag: 'CodeMirror' }
+		);
+	}
+
+	return $.pop($$exports);
+}
+=== 832 src/routes/javascript/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/javascript/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import CodeMirror from "$lib";
+import { javascript } from "@codemirror/lang-javascript";
+import { javascriptValue } from "../_util/code";
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const code = javascriptValue();
+	var $$exports = { ...$.legacy_api() };
+
+	{
+		let $0 = $.derived(javascript);
+
+		$.add_svelte_meta(
+			() => CodeMirror($$anchor, {
+				get value() {
+					return code;
+				},
+
+				get lang() {
+					return $.get($0);
+				},
+				class: 'editor'
+			}),
+			'component',
+			_page,
+			9,
+			0,
+			{ componentTag: 'CodeMirror' }
+		);
+	}
+
+	return $.pop($$exports);
+}
+=== 860 src/routes/typescript/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/typescript/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import CodeMirror from "$lib";
+import { javascript } from "@codemirror/lang-javascript";
+import { typescriptValue } from "../_util/code";
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const code = typescriptValue();
+	var $$exports = { ...$.legacy_api() };
+
+	{
+		let $0 = $.derived(() => javascript({ typescript: true }));
+
+		$.add_svelte_meta(
+			() => CodeMirror($$anchor, {
+				get value() {
+					return code;
+				},
+
+				get lang() {
+					return $.get($0);
+				},
+				class: 'editor'
+			}),
+			'component',
+			_page,
+			9,
+			0,
+			{ componentTag: 'CodeMirror' }
+		);
+	}
+
+	return $.pop($$exports);
+}

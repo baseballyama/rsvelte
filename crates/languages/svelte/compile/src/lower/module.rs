@@ -26,19 +26,33 @@ pub(crate) fn lower_module<'o>(
     input: &CompileInput<'_>,
     res: &Resolution,
     target: Target,
+    dev: bool,
     allocator: &'o Allocator,
 ) -> Result<Program<'o>, Diagnostic> {
     let validated = validate_unit(input, res, Unit::Module)?;
-    check_runes(input, res, Unit::Module, target, false)?;
+    check_runes(input, res, Unit::Module, (target, dev), false)?;
     let component = &input.component;
     let program = component
         .javascript
         .get_program(component.module.expect("a module is one program"));
     let b = Builder::new(allocator);
     let names = prepare::names(res);
+    // Upstream's `is_ignored` holds in a development build only.
+    let ignores = if dev {
+        rsvelte_svelte_semantic::warnings::Ignores::of_module(
+            component.javascript,
+            component.module.expect("a module is one program"),
+            component.source_text,
+        )
+    } else {
+        rsvelte_svelte_semantic::warnings::Ignores::default()
+    };
+    let tracker = super::dev::Tracker::new(component.source_text, component.filename, &ignores);
     let mut rewrite = script::ScriptRewrite {
         stores: &validated.stores,
         names: Some(&names),
+        dev,
+        tracker: Some(&tracker),
         ..script::ScriptRewrite::new(&b, target, res, Unit::Module)
     };
     let mut hoisted = Vec::new();
@@ -70,6 +84,12 @@ pub(crate) fn lower_module<'o>(
         typescript_emit(&b, allocator, program, component.filename, &mut out)?;
     }
     out.body.insert(0, builder::import(&b, Some("$"), runtime));
+    if tracker.tracing.get() && target == Target::Client {
+        out.body.insert(
+            1,
+            builder::import(&b, None, "svelte/internal/flags/tracing"),
+        );
+    }
     Ok(out)
 }
 

@@ -1,0 +1,1310 @@
+# rsvelte pack 1
+=== 1174 sites/hn.svelte.dev/src/lib/Nav.svelte	css
+
+	nav.svelte-1escm0m {
+		/* background-color: rgba(255, 102, 0, 0.05); */
+		border-bottom: 1px solid #ff6600;
+		color: var(--fg-light);
+		font-weight: 300;
+		padding: 0 1em;
+	}
+
+	.icon.svelte-1escm0m {
+		display: block;
+		width: 1em;
+		height: 1em;
+		float: left;
+		font-size: 2em;
+		position: relative;
+		top: 0.4em;
+		box-sizing: border-box;
+		margin: 0 0.5em 0 0;
+	}
+
+	ul.svelte-1escm0m {
+		margin: 0;
+		padding: 0;
+	}
+
+	ul.svelte-1escm0m::after {
+		content: '';
+		display: block;
+		clear: both;
+	}
+
+	li.svelte-1escm0m {
+		display: block;
+		float: left;
+	}
+
+	.about.svelte-1escm0m {
+		float: right;
+	}
+
+	.selected.svelte-1escm0m {
+		position: relative;
+		display: inline-block;
+		color: var(--fg);
+	}
+
+	.selected.svelte-1escm0m::after {
+		position: absolute;
+		content: '';
+		width: calc(100% - 1em);
+		height: 2px;
+		background-color: #ff6600;
+		display: block;
+		bottom: 0;
+	}
+
+	li.svelte-1escm0m a:where(.svelte-1escm0m) {
+		color: inherit;
+		text-decoration: none;
+		padding: 1em 0.5em;
+		display: block;
+		font-weight: 500;
+	}
+
+	@media (min-width: 400px) {
+		.icon.svelte-1escm0m {
+			margin: 0 0.5em 0 0;
+		}
+
+		li.svelte-1escm0m {
+			display: inline-block;
+		}
+	}
+
+=== 2239 sites/hn.svelte.dev/src/lib/Nav.svelte	js
+Nav[$.FILENAME] = 'sites/hn.svelte.dev/src/lib/Nav.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { resolve } from '$app/paths';
+
+function Nav($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const { section } = $$props;
+			const lists = ['top', 'new', 'best', 'show', 'ask', 'jobs'];
+
+			$$renderer.push(`<nav class="svelte-1escm0m">`);
+			$.push_element($$renderer, 'nav', 9, 0);
+			$$renderer.push(`<a${$.attr('href', resolve('/'))}>`);
+			$.push_element($$renderer, 'a', 10, 1);
+			$$renderer.push(`<img alt="Svelte Hacker News logo" class="icon svelte-1escm0m" src="/favicon.png"/>`);
+			$.push_element($$renderer, 'img', 11, 2);
+			$.pop_element();
+			$$renderer.push(`</a>`);
+			$.pop_element();
+			$$renderer.push(` <ul class="svelte-1escm0m">`);
+			$.push_element($$renderer, 'ul', 14, 1);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(lists);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let list = each_array[$$index];
+
+				$$renderer.push(`<li class="svelte-1escm0m">`);
+				$.push_element($$renderer, 'li', 16, 3);
+				$$renderer.push(`<a${$.attr('href', resolve('/[list=category]/[page=numeric]', { list, page: '1' }))}${$.attr_class('svelte-1escm0m', void 0, { 'selected': section === list })}>`);
+				$.push_element($$renderer, 'a', 17, 4);
+				$$renderer.push(`${$.escape(list)}</a>`);
+				$.pop_element();
+				$$renderer.push(`</li>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--> <li class="about svelte-1escm0m">`);
+			$.push_element($$renderer, 'li', 24, 2);
+			$$renderer.push(`<a${$.attr('href', resolve('/about'))}${$.attr_class('svelte-1escm0m', void 0, { 'selected': section === 'about' })}>`);
+			$.push_element($$renderer, 'a', 25, 3);
+			$$renderer.push(`about</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(`</ul>`);
+			$.pop_element();
+			$$renderer.push(`</nav>`);
+			$.pop_element();
+		},
+		Nav
+	);
+}
+
+Nav.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Nav;
+=== 650 sites/hn.svelte.dev/src/lib/PreloadingIndicator.svelte	css
+
+	.progress-container.svelte-1mgdynx {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 4px;
+		z-index: 999;
+	}
+
+	.progress.svelte-1mgdynx {
+		position: absolute;
+		left: 0;
+		top: 0;
+		height: 100%;
+		background-color: #ff6600;
+		transition: width 0.4s;
+	}
+
+	.fade.svelte-1mgdynx {
+		position: fixed;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(255, 255, 255, 0.3);
+		pointer-events: none;
+		z-index: 998;
+		animation: svelte-1mgdynx-fade 0.4s;
+	}
+
+	html.dark .fade.svelte-1mgdynx {
+		background-color: rgba(0, 0, 0, 0.3);
+	}
+
+	@keyframes svelte-1mgdynx-fade {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+=== 1582 sites/hn.svelte.dev/src/lib/PreloadingIndicator.svelte	js
+PreloadingIndicator[$.FILENAME] = 'sites/hn.svelte.dev/src/lib/PreloadingIndicator.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { onMount } from 'svelte';
+
+function PreloadingIndicator($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let p = 0;
+			let visible = false;
+
+			onMount(() => {
+				visible = true;
+
+				function next() {
+					p += 0.1;
+
+					const remaining = 1 - p;
+
+					if (remaining > 0.15) setTimeout(next, 500 / remaining);
+				}
+
+				setTimeout(next, 250);
+			});
+
+			if (visible) {
+				$$renderer.push(`<!--[0--><div class="progress-container svelte-1mgdynx">`);
+				$.push_element($$renderer, 'div', 19, 1);
+				$$renderer.push(`<div class="progress svelte-1mgdynx"${$.attr_style(`width: ${$.stringify(p * 100)}%`)}>`);
+				$.push_element($$renderer, 'div', 20, 2);
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (p >= 0.4) {
+				$$renderer.push(`<!--[0--><div class="fade svelte-1mgdynx">`);
+				$.push_element($$renderer, 'div', 25, 1);
+				$$renderer.push(`</div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		PreloadingIndicator
+	);
+}
+
+PreloadingIndicator.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default PreloadingIndicator;
+=== 3807 sites/hn.svelte.dev/src/lib/SubsetHTML.svelte	js
+SubsetHTML[$.FILENAME] = 'sites/hn.svelte.dev/src/lib/SubsetHTML.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { parse } from './htmlSubsetParse';
+import { resolve } from '$app/paths';
+
+function SubsetHTML($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const { content } = $$props;
+			const parsedContent = $.derived(() => parse(content));
+			const HN_HOSTNAME = 'news.ycombinator.com';
+
+			function tryRewriteLink(originalUrl) {
+				const { hostname, pathname, searchParams, hash, href } = originalUrl;
+
+				if (hostname === HN_HOSTNAME && pathname === '/item') {
+					// for the purposes of typescript control flow,
+					// .has() does not impact .get()
+					const itemId = searchParams.get('id');
+
+					if (itemId) {
+						// only support rewriting /item?id= links
+						// which actually covers most legitimate uses
+						return {
+							href: `${resolve('/item/[id=numeric]', { id: itemId })}${hash}`,
+							rel: undefined
+						};
+					}
+				}
+
+				// otherwise spit back original
+				return { href, rel: 'external' };
+			}
+
+			$.prevent_snippet_stringification(inline);
+
+			function inline($$renderer, child) {
+				$.validate_snippet_args($$renderer);
+
+				if (child.type === 'text') {
+					$$renderer.push(`<!--[0-->${$.escape(child.text)}`);
+				} else if (child.type === 'link') {
+					$$renderer.push('<!--[1-->');
+
+					const originalUrl = new URL(child.href);
+
+					if (['http:', 'https:'].includes(originalUrl.protocol)) {
+						$$renderer.push('<!--[0-->');
+
+						const { href, rel } = tryRewriteLink(originalUrl);
+
+						$$renderer.push(`<a${$.attr('href', href)}${$.attr('rel', rel)}>`);
+						$.push_element($$renderer, 'a', 42, 3);
+						$$renderer.push(`${$.escape(child.text)}</a>`);
+						$.pop_element();
+					} else {
+						$$renderer.push(`<!--[-1--><del>`);
+						$.push_element($$renderer, 'del', 45, 3);
+						$$renderer.push(`${$.escape(child.text)}</del>`);
+						$.pop_element();
+					}
+
+					$$renderer.push(`<!--]-->`);
+				} else if (child.type === 'italic') {
+					$$renderer.push(`<!--[2--><!--[-->`);
+
+					const each_array = $.ensure_array_like(child.children);
+
+					for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+						let subchild = each_array[$$index];
+
+						inline($$renderer, subchild);
+					}
+
+					$$renderer.push(`<!--]-->`);
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]-->`);
+			}
+
+			$$renderer.push(`<!--[-->`);
+
+			const each_array_1 = $.ensure_array_like(parsedContent());
+
+			for (let $$index_2 = 0, $$length = each_array_1.length; $$index_2 < $$length; $$index_2++) {
+				let block = each_array_1[$$index_2];
+
+				if (block.type === 'paragraph') {
+					$$renderer.push(`<!--[0--><p>`);
+					$.push_element($$renderer, 'p', 56, 2);
+					$$renderer.push(`<!--[-->`);
+
+					const each_array_2 = $.ensure_array_like(block.children);
+
+					for (let $$index_1 = 0, $$length = each_array_2.length; $$index_1 < $$length; $$index_1++) {
+						let child = each_array_2[$$index_1];
+
+						inline($$renderer, child);
+					}
+
+					$$renderer.push(`<!--]--></p>`);
+					$.pop_element();
+				} else {
+					$$renderer.push(`<!--[-1--><pre>`);
+					$.push_element($$renderer, 'pre', 62, 2);
+					$$renderer.push(`<code>`);
+					$.push_element($$renderer, 'code', 62, 7);
+					$$renderer.push(`${$.escape(block.text)}</code>`);
+					$.pop_element();
+					$$renderer.push(`</pre>`);
+					$.pop_element();
+				}
+
+				$$renderer.push(`<!--]-->`);
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		SubsetHTML
+	);
+}
+
+SubsetHTML.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default SubsetHTML;
+=== 512 sites/hn.svelte.dev/src/lib/ThemeToggler.svelte	css
+
+	button.svelte-1hcnzc8 {
+		position: fixed;
+		right: 1em;
+		bottom: 1em;
+		width: 2em;
+		height: 2em;
+		text-indent: -9999px;
+		background-color: transparent;
+		border: none;
+		opacity: 0.4;
+	}
+
+	.nice.svelte-1hcnzc8 {
+		outline: none;
+	}
+
+	svg.svelte-1hcnzc8 {
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		right: 0;
+		bottom: 0;
+	}
+
+	path.svelte-1hcnzc8 {
+		fill: var(--fg);
+		transition: opacity 0.6s;
+	}
+
+	.dark.svelte-1hcnzc8 {
+		opacity: 0;
+	}
+
+	html.dark .dark.svelte-1hcnzc8 {
+		opacity: 1;
+	}
+
+=== 2303 sites/hn.svelte.dev/src/lib/ThemeToggler.svelte	js
+ThemeToggler[$.FILENAME] = 'sites/hn.svelte.dev/src/lib/ThemeToggler.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function ThemeToggler($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			// preserve the focus ring for keyboard users because a11y,
+			// but hide for mouse users because fugly
+			let nice = false;
+
+			let theme = 'light';
+
+			try {
+				theme = localStorage.theme;
+			} catch(e) {
+				// ignore — could be SSR, or e.g. Firefox with restrictive permissions
+			}
+
+			const toggle = () => {
+				const { classList } = document.documentElement;
+
+				if (classList.length === 0) {
+					theme = 'dark';
+				} else {
+					classList.remove(theme);
+					theme = theme === 'light' ? 'dark' : 'light';
+				}
+
+				classList.add(theme);
+
+				try {
+					localStorage.theme = theme;
+				} catch(e) {
+					// ignore
+				}
+			};
+
+			$$renderer.push(`<button aria-label="Toggle theme" title="Toggle theme"${$.attr_class('svelte-1hcnzc8', void 0, { 'nice': nice })}>`);
+			$.push_element($$renderer, 'button', 32, 0);
+			$$renderer.push(`toggle theme <svg viewBox="0 0 24 24" class="svelte-1hcnzc8">`);
+			$.push_element($$renderer, 'svg', 42, 1);
+			$$renderer.push(`<path class="light svelte-1hcnzc8" d="M12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,15.31L23.31,12L20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31Z">`);
+			$.push_element($$renderer, 'path', 43, 2);
+			$$renderer.push(`</path>`);
+			$.pop_element();
+			$$renderer.push(`<path class="dark svelte-1hcnzc8" d="M12,18C11.11,18 10.26,17.8 9.5,17.45C11.56,16.5 13,14.42 13,12C13,9.58 11.56,7.5 9.5,6.55C10.26,6.2 11.11,6 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31L23.31,12L20,8.69Z">`);
+			$.push_element($$renderer, 'path', 47, 2);
+			$$renderer.push(`</path>`);
+			$.pop_element();
+			$$renderer.push(`</svg>`);
+			$.pop_element();
+			$$renderer.push(`</button>`);
+			$.pop_element();
+		},
+		ThemeToggler
+	);
+}
+
+ThemeToggler.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default ThemeToggler;
+=== 209 sites/hn.svelte.dev/src/routes/+error.svelte	css
+
+	h1.svelte-1oilzc3 {
+		margin: 0 auto;
+	}
+
+	h1.svelte-1oilzc3 {
+		font-size: 2.8em;
+		font-weight: 700;
+		margin: 0 0 0.5em 0;
+	}
+
+	@media (min-width: 480px) {
+		h1.svelte-1oilzc3 {
+			font-size: 4em;
+		}
+	}
+
+=== 1196 sites/hn.svelte.dev/src/routes/+error.svelte	js
+_error[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/+error.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { page } from '$app/state';
+
+function _error($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+			const title = offline ? 'Offline' : page.status;
+
+			const message = offline
+				? 'Find the internet and try again'
+				: page.error?.message;
+
+			$.head('1oilzc3', $$renderer, ($$renderer) => {
+				$$renderer.title(($$renderer) => {
+					$$renderer.push(`<title>${$.escape(title)}</title>`);
+				});
+			});
+
+			$$renderer.push(`<h1 class="svelte-1oilzc3">`);
+			$.push_element($$renderer, 'h1', 14, 0);
+			$$renderer.push(`${$.escape(title)}</h1>`);
+			$.pop_element();
+			$$renderer.push(` <pre>`);
+			$.push_element($$renderer, 'pre', 16, 0);
+			$$renderer.push(`${$.escape(message)}</pre>`);
+			$.pop_element();
+		},
+		_error
+	);
+}
+
+_error.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _error;
+=== 127 sites/hn.svelte.dev/src/routes/+layout.svelte	css
+
+	main.svelte-ugx4i7 {
+		position: relative;
+		max-width: 56em;
+		padding: 2em;
+		margin: 0 auto;
+		box-sizing: border-box;
+	}
+
+=== 1300 sites/hn.svelte.dev/src/routes/+layout.svelte	js
+_layout[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/+layout.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { page, navigating } from '$app/state';
+import Nav from '$lib/Nav.svelte';
+import PreloadingIndicator from '$lib/PreloadingIndicator.svelte';
+import ThemeToggler from '$lib/ThemeToggler.svelte';
+import '../app.css';
+
+function _layout($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const { children } = $$props;
+			const section = $.derived(() => page.url.pathname.split('/')[1]);
+
+			Nav($$renderer, { section: section() });
+			$$renderer.push(`<!----> `);
+
+			if (navigating.from) {
+				$$renderer.push('<!--[0-->');
+				PreloadingIndicator($$renderer, {});
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> <main class="svelte-ugx4i7">`);
+			$.push_element($$renderer, 'main', 19, 0);
+			children($$renderer);
+			$$renderer.push(`<!----></main>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			ThemeToggler($$renderer, {});
+			$$renderer.push(`<!---->`);
+		},
+		_layout
+	);
+}
+
+_layout.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _layout;
+=== 2284 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/+page.svelte	js
+_page[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { resolve } from '$app/paths';
+import ItemSummary from './ItemSummary.svelte';
+import NullItem from './NullItem.svelte';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const { data } = $$props;
+			const PAGE_SIZE = 30;
+
+			const list = $.derived(() => data.list),
+				items = $.derived(() => data.items),
+				page = $.derived(() => data.page),
+				now = $.derived(() => data.now);
+
+			const start = $.derived(() => 1 + (page() - 1) * PAGE_SIZE);
+
+			$.head('1n9hwi2', $$renderer, ($$renderer) => {
+				$$renderer.push(`<meta name="description"${$.attr('content', `Latest Hacker News stories in the ${$.stringify(list())} category`)}/>`);
+				$.push_element($$renderer, 'meta', 15, 1);
+				$.pop_element();
+
+				$$renderer.title(($$renderer) => {
+					$$renderer.push(`<title>Svelte Hacker News</title>`);
+				});
+			});
+
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(items());
+
+			for (let i = 0, $$length = each_array.length; i < $$length; i++) {
+				let item = each_array[i];
+
+				if (item.type !== 'null') {
+					$$renderer.push('<!--[0-->');
+					ItemSummary($$renderer, { item, index: start() + i, now: now() });
+				} else {
+					$$renderer.push('<!--[-1-->');
+					NullItem($$renderer, { id: item.id, index: start() + i });
+				}
+
+				$$renderer.push(`<!--]-->`);
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (items().length >= PAGE_SIZE) {
+				$$renderer.push(`<!--[0--><a class="more"${$.attr('href', resolve('/[list=category]/[page=numeric]', { list: list(), page: `${page() + 1}` }))}>`);
+				$.push_element($$renderer, 'a', 28, 1);
+				$$renderer.push(`More...</a>`);
+				$.pop_element();
+			} else {
+				$$renderer.push(`<!--[-1--><p>`);
+				$.push_element($$renderer, 'p', 36, 1);
+				$$renderer.push(`That's all we can find...</p>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 646 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte	css
+
+	article.svelte-qvpc2r {
+		position: relative;
+		padding: 0 0 0 4em;
+		margin: 0 0 1.5em 0;
+	}
+
+	h2.svelte-qvpc2r {
+		font-size: 1em;
+		font-weight: 500;
+		margin: 0 0 0.5em 0;
+		color: var(--fg);
+	}
+
+	h2.svelte-qvpc2r a:where(.svelte-qvpc2r) {
+		text-decoration: none;
+	}
+
+	p.svelte-qvpc2r {
+		font-size: 0.8em;
+		color: var(--fg-light);
+		margin: 0;
+		font-weight: 300;
+	}
+
+	small.svelte-qvpc2r {
+		color: var(--fg-light);
+		font-weight: 300;
+	}
+
+	.index.svelte-qvpc2r {
+		position: absolute;
+		font-size: 1.6em;
+		font-weight: 200;
+		color: var(--fg-light);
+		left: 0.2em;
+		top: 0;
+		text-align: right;
+		width: 0.75em;
+		line-height: 1;
+	}
+
+=== 2718 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte	js
+ItemSummary[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { resolve } from '$app/paths';
+import { timeAgo } from '$lib/utils';
+
+function ItemSummary($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const { item, index, now } = $$props;
+
+			$$renderer.push(`<article class="svelte-qvpc2r">`);
+			$.push_element($$renderer, 'article', 9, 0);
+			$$renderer.push(`<h2 class="svelte-qvpc2r">`);
+			$.push_element($$renderer, 'h2', 10, 1);
+
+			if (item.type !== 'poll' && item.url) {
+				$$renderer.push(`<!--[0--><a rel="external"${$.attr('href', item.url)} class="svelte-qvpc2r">`);
+				$.push_element($$renderer, 'a', 12, 3);
+				$$renderer.push(`${$.escape(item.title)} <small class="svelte-qvpc2r">`);
+				$.push_element($$renderer, 'small', 14, 4);
+				$$renderer.push(`${$.escape(new URL(item.url).hostname)}</small>`);
+				$.pop_element();
+				$$renderer.push(`</a>`);
+				$.pop_element();
+			} else {
+				$$renderer.push(`<!--[-1--><a${$.attr('href', resolve('/item/[id=numeric]', { id: `${item.id}` }))} class="svelte-qvpc2r">`);
+				$.push_element($$renderer, 'a', 17, 3);
+				$$renderer.push(`${$.escape(item.title)}</a>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></h2>`);
+			$.pop_element();
+			$$renderer.push(` <p class="svelte-qvpc2r">`);
+			$.push_element($$renderer, 'p', 25, 1);
+
+			$$renderer.push(`${$.escape(item.score)}
+		${$.escape(item.score === 1 ? 'point' : 'points')} by <a${$.attr('href', resolve('/user/[name]', { name: item.by }))}>`);
+
+			$.push_element($$renderer, 'a', 28, 2);
+			$$renderer.push(`${$.escape(item.by)}</a>`);
+			$.pop_element();
+			$$renderer.push(` ${$.escape(timeAgo(now - item.time))} `);
+
+			if (item.type !== 'job') {
+				$$renderer.push(`<!--[0-->| <a${$.attr('href', resolve('/item/[id=numeric]', { id: `${item.id}` }))}>`);
+				$.push_element($$renderer, 'a', 32, 3);
+
+				$$renderer.push(`${$.escape(item.descendants)}
+				${$.escape(item.descendants === 1 ? 'comment' : 'comments')}</a>`);
+
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></p>`);
+			$.pop_element();
+			$$renderer.push(` <span class="index svelte-qvpc2r">`);
+			$.push_element($$renderer, 'span', 43, 1);
+			$$renderer.push(`${$.escape(index)}</span>`);
+			$.pop_element();
+			$$renderer.push(`</article>`);
+			$.pop_element();
+		},
+		ItemSummary
+	);
+}
+
+ItemSummary.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default ItemSummary;
+=== 521 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/NullItem.svelte	css
+
+	article.svelte-16n4ane {
+		position: relative;
+		padding: 0 0 0 4em;
+		margin: 0 0 1.5em 0;
+
+		opacity: 0.5;
+	}
+
+	h2.svelte-16n4ane {
+		font-size: 1em;
+		font-weight: 500;
+		margin: 0 0 0.5em 0;
+		color: var(--fg);
+	}
+
+	p.svelte-16n4ane {
+		font-size: 0.8em;
+		color: var(--fg-light);
+		margin: 0;
+		font-weight: 300;
+	}
+
+	.index.svelte-16n4ane {
+		position: absolute;
+		font-size: 1.6em;
+		font-weight: 200;
+		color: var(--fg-light);
+		left: 0.2em;
+		top: 0;
+		text-align: right;
+		width: 0.75em;
+		line-height: 1;
+	}
+
+=== 1234 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/NullItem.svelte	js
+NullItem[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/NullItem.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function NullItem($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const { id, index } = $$props;
+
+			$$renderer.push(`<article class="svelte-16n4ane">`);
+			$.push_element($$renderer, 'article', 5, 0);
+			$$renderer.push(`<h2 class="svelte-16n4ane">`);
+			$.push_element($$renderer, 'h2', 6, 1);
+			$$renderer.push(`Item #${$.escape(id)} Unavailable</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p class="svelte-16n4ane">`);
+			$.push_element($$renderer, 'p', 10, 1);
+			$$renderer.push(`API failed to return this item - maybe deleted?</p>`);
+			$.pop_element();
+			$$renderer.push(` <span class="index svelte-16n4ane">`);
+			$.push_element($$renderer, 'span', 12, 1);
+			$$renderer.push(`${$.escape(index)}</span>`);
+			$.pop_element();
+			$$renderer.push(`</article>`);
+			$.pop_element();
+		},
+		NullItem
+	);
+}
+
+NullItem.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default NullItem;
+=== 2555 sites/hn.svelte.dev/src/routes/about/+page.svelte	js
+_page[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/about/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.head('1d5i9po', $$renderer, ($$renderer) => {
+				$$renderer.title(($$renderer) => {
+					$$renderer.push(`<title>About • Svelte Hacker News</title>`);
+				});
+			});
+
+			$$renderer.push(`<h1>`);
+			$.push_element($$renderer, 'h1', 5, 0);
+			$$renderer.push(`About this site</h1>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 7, 0);
+			$$renderer.push(`This is a simple Hacker News clone, built with <a rel="external" href="https://kit.svelte.dev">`);
+			$.push_element($$renderer, 'a', 8, 48);
+			$$renderer.push(`SvelteKit</a>`);
+			$.pop_element();
+			$$renderer.push(`, an application framework for <a rel="external" href="https://svelte.dev">`);
+			$.push_element($$renderer, 'a', 10, 33);
+			$$renderer.push(`Svelte</a>`);
+			$.pop_element();
+			$$renderer.push(`.</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 13, 0);
+
+			$$renderer.push(`Svelte is a new kind of framework, one that compiles your component templates into fast, compact
+	JavaScript — either client-side or server-side. You can read more about the design and philosophy
+	in the <a rel="external" href="https://svelte.dev/tutorial">`);
+
+			$.push_element($$renderer, 'a', 16, 8);
+			$$renderer.push(`introductory tutorial</a>`);
+			$.pop_element();
+			$$renderer.push(`.</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 19, 0);
+			$$renderer.push(`We're using a combination of the <a rel="external" href="https://github.com/hackernews/api">`);
+			$.push_element($$renderer, 'a', 20, 34);
+			$$renderer.push(`Firebase HN API</a>`);
+			$.pop_element();
+			$$renderer.push(` and the <a rel="external" href="https://hn.algolia.com/api">`);
+			$.push_element($$renderer, 'a', 23, 9);
+			$$renderer.push(`Algolia HN API</a>`);
+			$.pop_element();
+			$$renderer.push(` as a backend. The app is hosted on <a rel="external" href="https://vercel.com">`);
+			$.push_element($$renderer, 'a', 24, 36);
+			$$renderer.push(`Vercel</a>`);
+			$.pop_element();
+			$$renderer.push(`.</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 574 sites/hn.svelte.dev/src/routes/item/[id=numeric]/+page.svelte	css
+
+	h1.svelte-1d2597w {
+		font-weight: 500;
+	}
+
+	.item.svelte-1d2597w {
+		border-bottom: 1em solid rgba(0, 0, 0, 0.1);
+		margin: 0 -2em 2em -2em;
+		padding: 0 2em 2em 2em;
+	}
+
+	html.dark .item.svelte-1d2597w {
+		border-bottom: 1em solid rgba(255, 255, 255, 0.1);
+	}
+
+	.main-link.svelte-1d2597w {
+		display: block;
+		text-decoration: none;
+	}
+
+	small.svelte-1d2597w {
+		display: block;
+		font-size: 14px;
+	}
+
+	.meta.svelte-1d2597w {
+		font-size: 0.8em;
+		font-weight: 300;
+		color: var(--fg-light);
+	}
+
+	.comments.svelte-1d2597w > .comment:first-child {
+		border-top: none;
+	}
+
+=== 4101 sites/hn.svelte.dev/src/routes/item/[id=numeric]/+page.svelte	js
+_page[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/item/[id=numeric]/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { resolve } from '$app/paths';
+import SubsetHTML from '$lib/SubsetHTML.svelte';
+import { timeAgo } from '$lib/utils';
+import CommentElement from './Comment.svelte';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const { data } = $$props;
+
+			const algoliaItem = $.derived(() => data.algoliaItem),
+				pollOptions = $.derived(() => data.pollOptions),
+				now = $.derived(() => data.now);
+
+			$.head('1d2597w', $$renderer, ($$renderer) => {
+				$$renderer.title(($$renderer) => {
+					$$renderer.push(`<title>${$.escape(algoliaItem().title)} | Svelte Hacker News</title>`);
+				});
+			});
+
+			$$renderer.push(`<div>`);
+			$.push_element($$renderer, 'div', 16, 0);
+			$$renderer.push(`<article class="item svelte-1d2597w">`);
+			$.push_element($$renderer, 'article', 17, 1);
+			$$renderer.push(`<a class="main-link svelte-1d2597w" rel="external"${$.attr('href', algoliaItem().url)}>`);
+			$.push_element($$renderer, 'a', 18, 2);
+			$$renderer.push(`<h1 class="svelte-1d2597w">`);
+			$.push_element($$renderer, 'h1', 19, 3);
+			$$renderer.push(`${$.escape(algoliaItem().title)}</h1>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (algoliaItem().url) {
+				$$renderer.push(`<!--[0--><small class="svelte-1d2597w">`);
+				$.push_element($$renderer, 'small', 20, 24);
+				$$renderer.push(`${$.escape(new URL(algoliaItem().url).hostname)}</small>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></a>`);
+			$.pop_element();
+			$$renderer.push(` <p class="meta svelte-1d2597w">`);
+			$.push_element($$renderer, 'p', 23, 2);
+
+			$$renderer.push(`${$.escape(algoliaItem().points)}
+			${$.escape(algoliaItem().points === 1 ? 'point' : 'points')} by <a${$.attr('href', resolve('/user/[name]', { name: algoliaItem().author }))}>`);
+
+			$.push_element($$renderer, 'a', 26, 3);
+			$$renderer.push(`${$.escape(algoliaItem().author)}</a>`);
+			$.pop_element();
+			$$renderer.push(` ${$.escape(timeAgo(now() - algoliaItem().created_at_i))}</p>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (algoliaItem().text) {
+				$$renderer.push('<!--[0-->');
+				SubsetHTML($$renderer, { content: algoliaItem().text });
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (algoliaItem().options && algoliaItem().options.length > 0) {
+				$$renderer.push(`<!--[0--><!--[-->`);
+
+				const each_array = $.ensure_array_like(pollOptions());
+
+				for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+					let pollOption = each_array[$$index];
+
+					SubsetHTML($$renderer, { content: pollOption.text });
+					$$renderer.push(`<!----> <small class="svelte-1d2597w">`);
+					$.push_element($$renderer, 'small', 37, 4);
+					$$renderer.push(`${$.escape(pollOption.score)} points</small>`);
+					$.pop_element();
+				}
+
+				$$renderer.push(`<!--]-->`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></article>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (algoliaItem().children && algoliaItem().children.length > 0) {
+				$$renderer.push(`<!--[0--><div class="comments svelte-1d2597w">`);
+				$.push_element($$renderer, 'div', 43, 2);
+				$$renderer.push(`<!--[-->`);
+
+				const each_array_1 = $.ensure_array_like(algoliaItem().children);
+
+				for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+					let comment = each_array_1[$$index_1];
+
+					CommentElement($$renderer, { comment, now: now() });
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1388 sites/hn.svelte.dev/src/routes/item/[id=numeric]/Comment.svelte	css
+
+	.comment.svelte-bp2yyv {
+		border-top: 1px solid rgba(0, 0, 0, 0.1);
+	}
+
+	html.dark .comment.svelte-bp2yyv {
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.meta-bar.svelte-bp2yyv {
+		padding: 1em 0;
+		cursor: pointer;
+		background: 100% 50% no-repeat url(./unfold.svg);
+		background-size: 1em 1em;
+	}
+
+	.comment.svelte-bp2yyv details[open]:where(.svelte-bp2yyv) > summary:where(.svelte-bp2yyv) > .meta-bar:where(.svelte-bp2yyv) {
+		background-image: url(./fold.svg);
+	}
+
+	.comment.svelte-bp2yyv details:where(.svelte-bp2yyv) > summary:where(.svelte-bp2yyv) {
+		list-style-type: none;
+	}
+
+	.comment.svelte-bp2yyv details:where(.svelte-bp2yyv) > summary:where(.svelte-bp2yyv)::marker,
+	.comment.svelte-bp2yyv details:where(.svelte-bp2yyv) > summary:where(.svelte-bp2yyv)::-webkit-details-marker {
+		display: none;
+	}
+
+	.comment.svelte-bp2yyv .children:where(.svelte-bp2yyv) {
+		padding: 0 0 0 1em;
+		margin: 0;
+	}
+
+	@media (min-width: 720px) {
+		.comment.svelte-bp2yyv .children:where(.svelte-bp2yyv) {
+			padding: 0 0 0 2em;
+		}
+	}
+
+	li.svelte-bp2yyv {
+		list-style: none;
+	}
+
+	.meta.svelte-bp2yyv {
+		display: block;
+		font-size: 14px;
+		color: var(--fg-light);
+	}
+
+	a.svelte-bp2yyv {
+		color: var(--fg-light);
+	}
+
+	/* prevent crazy overflow layout bug on mobile */
+	.body.svelte-bp2yyv * {
+		overflow-wrap: break-word;
+	}
+
+	.comment.svelte-bp2yyv pre {
+		overflow-x: auto;
+	}
+
+=== 2989 sites/hn.svelte.dev/src/routes/item/[id=numeric]/Comment.svelte	js
+Comment[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/item/[id=numeric]/Comment.svelte';
+
+import * as $ from 'svelte/internal/server';
+import SubsetHTML from '$lib/SubsetHTML.svelte';
+import CommentElement from './Comment.svelte';
+import { resolve } from '$app/paths';
+import { timeAgo } from '$lib/utils';
+
+function Comment($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const { comment, now } = $$props;
+
+			if (typeof comment !== null) {
+				$$renderer.push(`<!--[0--><article${$.attr('id', `${comment.id}`)} class="comment svelte-bp2yyv">`);
+				$.push_element($$renderer, 'article', 12, 1);
+				$$renderer.push(`<details open="" class="svelte-bp2yyv">`);
+				$.push_element($$renderer, 'details', 13, 2);
+				$$renderer.push(`<summary class="svelte-bp2yyv">`);
+				$.push_element($$renderer, 'summary', 14, 3);
+				$$renderer.push(`<div class="meta-bar svelte-bp2yyv" role="button" tabindex="0">`);
+				$.push_element($$renderer, 'div', 15, 4);
+				$$renderer.push(`<span class="meta svelte-bp2yyv">`);
+				$.push_element($$renderer, 'span', 16, 5);
+				$$renderer.push(`<a${$.attr('href', resolve('/user/[name]', { name: comment.author }))} class="svelte-bp2yyv">`);
+				$.push_element($$renderer, 'a', 17, 6);
+				$$renderer.push(`${$.escape(comment.author)}</a>`);
+				$.pop_element();
+				$$renderer.push(` ${$.escape(timeAgo(now - comment.created_at_i))}</span>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</summary>`);
+				$.pop_element();
+				$$renderer.push(` <div class="body svelte-bp2yyv">`);
+				$.push_element($$renderer, 'div', 23, 3);
+				SubsetHTML($$renderer, { content: comment.text });
+				$$renderer.push(`<!----></div>`);
+				$.pop_element();
+				$$renderer.push(` `);
+
+				if (comment.children && comment.children.length > 0) {
+					$$renderer.push(`<!--[0--><ul class="children svelte-bp2yyv">`);
+					$.push_element($$renderer, 'ul', 28, 4);
+					$$renderer.push(`<!--[-->`);
+
+					const each_array = $.ensure_array_like(comment.children);
+
+					for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+						let child = each_array[$$index];
+
+						$$renderer.push(`<li class="svelte-bp2yyv">`);
+						$.push_element($$renderer, 'li', 30, 6);
+						CommentElement($$renderer, { comment: child, now });
+						$$renderer.push(`<!----></li>`);
+						$.pop_element();
+					}
+
+					$$renderer.push(`<!--]--></ul>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--></details>`);
+				$.pop_element();
+				$$renderer.push(`</article>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Comment
+	);
+}
+
+Comment.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Comment;
+=== 2741 sites/hn.svelte.dev/src/routes/user/[name]/+page.svelte	js
+_page[$.FILENAME] = 'sites/hn.svelte.dev/src/routes/user/[name]/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import SubsetHTML from '$lib/SubsetHTML.svelte';
+import { timeAgo } from '$lib/utils';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const { data } = $$props;
+
+			const user = $.derived(() => data.user),
+				now = $.derived(() => data.now);
+
+			$.head('1qch8zw', $$renderer, ($$renderer) => {
+				$$renderer.title(($$renderer) => {
+					$$renderer.push(`<title>${$.escape(user().id)} • Svelte Hacker News</title>`);
+				});
+			});
+
+			$$renderer.push(`<h1>`);
+			$.push_element($$renderer, 'h1', 14, 0);
+			$$renderer.push(`${$.escape(user().id)}</h1>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 16, 0);
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 17, 1);
+			$$renderer.push(`...joined <strong>`);
+			$.push_element($$renderer, 'strong', 18, 12);
+			$$renderer.push(`${$.escape(timeAgo(now() - user().created))}</strong>`);
+			$.pop_element();
+			$$renderer.push(`, and has <strong>`);
+			$.push_element($$renderer, 'strong', 19, 2);
+			$$renderer.push(`${$.escape(user().karma)}</strong>`);
+			$.pop_element();
+			$$renderer.push(` karma</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 22, 1);
+			$$renderer.push(`<a rel="external"${$.attr('href', `https://news.ycombinator.com/submitted?id=${$.stringify(user().id)}`)}>`);
+			$.push_element($$renderer, 'a', 23, 2);
+			$$renderer.push(`submissions</a>`);
+			$.pop_element();
+			$$renderer.push(` / <a rel="external"${$.attr('href', `https://news.ycombinator.com/threads?id=${$.stringify(user().id)}`)}>`);
+			$.push_element($$renderer, 'a', 24, 2);
+			$$renderer.push(`comments</a>`);
+			$.pop_element();
+			$$renderer.push(` / <a rel="external"${$.attr('href', `https://news.ycombinator.com/favorites?id=${$.stringify(user().id)}`)}>`);
+			$.push_element($$renderer, 'a', 25, 2);
+			$$renderer.push(`favourites</a>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (user().about) {
+				$$renderer.push(`<!--[0--><div class="about">`);
+				$.push_element($$renderer, 'div', 29, 2);
+				SubsetHTML($$renderer, { content: user().about });
+				$$renderer.push(`<!----></div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;

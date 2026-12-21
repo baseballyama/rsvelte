@@ -9,11 +9,13 @@ use rsvelte_kernel::output::emitter::Emitter;
 use rsvelte_kernel::performance::measurement;
 use rsvelte_kernel::source::document::Document;
 use rsvelte_kernel::source::positions::LineBreaks;
-use rsvelte_svelte_semantic::{Analyzed, Resolved};
+use rsvelte_svelte_semantic::warnings::Ignores;
+use rsvelte_svelte_semantic::{Analyzed, Lowered, Resolved};
+use rsvelte_svelte_syntax::Parsed;
 use rsvelte_typescript_compile::print;
 
-use crate::computation::Validated;
-use crate::{Identified, Planned, ScopedStylesheet, Target, lower};
+use crate::computation::{DevelopmentStylesheet, MappedStylesheet, Validated};
+use crate::{Development, Identified, Planned, ScopedStylesheet, Target, lower};
 
 pub static PLUGIN: Plugin = Plugin {
     identifier: "svelte.compile",
@@ -31,29 +33,38 @@ pub fn register(registry: &mut Registry) {
         .artifact::<Identified>()
         .artifact::<Planned>()
         .artifact::<ScopedStylesheet>()
+        .artifact::<DevelopmentStylesheet>()
+        .artifact::<MappedStylesheet>()
         .artifact::<Validated>()
         .artifact::<crate::warnings::Warned>()
+        .task(Compile::new(Target::Client, Development::default()))
+        .task(Compile::new(Target::Server, Development::default()))
+        .task(Compile::new(Target::Client, Development::DEV))
+        .task(Compile::new(Target::Server, Development::DEV))
+        .task(Compile::new(Target::Client, Development::HMR))
         .task(Compile {
-            target: Target::Client,
-            mapped: false,
-        })
-        .task(Compile {
-            target: Target::Server,
-            mapped: false,
-        })
-        .task(Compile {
-            target: Target::Client,
             mapped: true,
+            ..Compile::new(Target::Client, Development::default())
         })
         .task(Compile {
-            target: Target::Server,
             mapped: true,
+            ..Compile::new(Target::Server, Development::default())
         })
         .task(crate::CompileModule {
             target: Target::Client,
+            dev: false,
         })
         .task(crate::CompileModule {
             target: Target::Server,
+            dev: false,
+        })
+        .task(crate::CompileModule {
+            target: Target::Client,
+            dev: true,
+        })
+        .task(crate::CompileModule {
+            target: Target::Server,
+            dev: true,
         })
         .task(crate::Warn)
         .task(Parse { loose: false })
@@ -109,15 +120,31 @@ pub struct Compile {
     pub target: Target,
     /// Also writes the module's source map, `js.map`.
     pub mapped: bool,
+    pub development: Development,
+}
+
+impl Compile {
+    #[must_use]
+    pub const fn new(target: Target, development: Development) -> Self {
+        Self {
+            target,
+            mapped: false,
+            development,
+        }
+    }
 }
 
 impl Task for Compile {
     fn identifier(&self) -> &'static str {
-        match (self.target, self.mapped) {
-            (Target::Client, false) => "svelte.compile/client",
-            (Target::Server, false) => "svelte.compile/server",
-            (Target::Client, true) => "svelte.compile.sourcemap/client",
-            (Target::Server, true) => "svelte.compile.sourcemap/server",
+        let Development { dev, hmr } = self.development;
+        match (self.target, self.mapped, dev, hmr) {
+            (Target::Client, false, false, _) => "svelte.compile/client",
+            (Target::Server, false, false, _) => "svelte.compile/server",
+            (Target::Client, false, true, false) => "svelte.compile/client-dev",
+            (Target::Server, false, true, _) => "svelte.compile/server-dev",
+            (Target::Client, false, true, true) => "svelte.compile/client-hmr",
+            (Target::Client, true, ..) => "svelte.compile.sourcemap/client",
+            (Target::Server, true, ..) => "svelte.compile.sourcemap/server",
         }
     }
 
@@ -126,7 +153,7 @@ impl Task for Compile {
     }
 
     fn run(&self, context: &DocumentContext<'_>, out: &mut TaskOutput) {
-        match compiled(context, self.target, self.mapped) {
+        match compiled(context, self.target, self.development, self.mapped) {
             Ok(compiled) => {
                 if self.mapped {
                     let map = compiled.javascript.source_map(
@@ -162,10 +189,11 @@ pub(crate) struct Compiled<'a> {
 pub(crate) fn compiled<'a>(
     context: &'a DocumentContext<'_>,
     target: Target,
+    development: Development,
     mapped: bool,
 ) -> Result<Compiled<'a>, Diagnostic> {
     let javascript = rsvelte_typescript_tree::with_scratch_arena(|allocator| {
-        let module = lower_document(context, target, allocator)?;
+        let module = lower_document(context, target, development, allocator)?;
         let _p = measurement::phase("js.print");
         Ok::<_, Diagnostic>(print::emit_with(
             &module,
@@ -177,7 +205,7 @@ pub(crate) fn compiled<'a>(
     let stylesheet = if validated.injects_stylesheet() {
         None
     } else {
-        context.get::<ScopedStylesheet>().as_deref()
+        stylesheet(context, development.dev)
     };
     let warnings = context
         .get::<crate::warnings::Warned>()
@@ -206,6 +234,7 @@ pub(crate) fn compiled<'a>(
 pub fn lower_document<'o>(
     context: &'o DocumentContext<'_>,
     target: Target,
+    development: Development,
     allocator: &'o Allocator,
 ) -> Result<Program<'o>, Diagnostic> {
     rsvelte_svelte_semantic::javascript_error::fully_parsed(context)?;
@@ -225,7 +254,19 @@ pub fn lower_document<'o>(
         .expect("a parsed component has a render plan");
     let identity = context.get::<Identified>().as_ref().map_err(Clone::clone)?;
     let validated = context.get::<Validated>().as_ref().map_err(Clone::clone)?;
-    let stylesheet = context.get::<ScopedStylesheet>();
+    // Only a development stylesheet the module injects carries its source map.
+    let stylesheet = if development.dev && validated.injects_stylesheet() {
+        context.get::<MappedStylesheet>().as_deref()
+    } else {
+        stylesheet(context, development.dev)
+    };
+    // Upstream's `is_ignored` holds in a development build only.
+    let ignores = match (context.get::<Parsed>(), context.get::<Lowered>()) {
+        (Ok(component), Some(compiler_syntax_tree)) if development.dev => {
+            Ignores::of_component(component, compiler_syntax_tree, context.source_text(), true)
+        }
+        _ => Ignores::default(),
+    };
     let _p = measurement::phase(target.lower_phase());
     lower::lower_with_facts(
         lower::LoweringFacts {
@@ -235,11 +276,22 @@ pub fn lower_document<'o>(
             plan,
             identity,
             validated,
-            stylesheet: stylesheet.as_deref(),
+            stylesheet,
+            development,
+            ignores: &ignores,
         },
         target,
         allocator,
     )
+}
+
+/// The scoped stylesheet a build shows: a development one keeps the rules it would empty.
+fn stylesheet<'a>(context: &'a DocumentContext<'_>, dev: bool) -> Option<&'a str> {
+    if dev {
+        context.get::<DevelopmentStylesheet>().as_deref()
+    } else {
+        context.get::<ScopedStylesheet>().as_deref()
+    }
 }
 
 /// The JavaScript module of one target, from any frontend's [`crate::CompileInput`], with the

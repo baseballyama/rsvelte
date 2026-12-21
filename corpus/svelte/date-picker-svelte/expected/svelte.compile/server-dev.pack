@@ -1,0 +1,1227 @@
+# rsvelte pack 1
+=== 264 src/lib/DateInput.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 262,
+		"column": 11,
+		"character": 7510
+	},
+	"end": {
+		"line": 262,
+		"column": 11,
+		"character": 7510
+	}
+}
+
+=== 266 src/lib/DatePicker.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 363,
+		"column": 10,
+		"character": 10923
+	},
+	"end": {
+		"line": 363,
+		"column": 10,
+		"character": 10923
+	}
+}
+
+=== 264 src/lib/TimePicker.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 207,
+		"column": 12,
+		"character": 5612
+	},
+	"end": {
+		"line": 207,
+		"column": 12,
+		"character": 5612
+	}
+}
+
+=== 264 src/routes/+layout.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 100,
+		"column": 12,
+		"character": 3091
+	},
+	"end": {
+		"line": 100,
+		"column": 12,
+		"character": 3091
+	}
+}
+
+=== 150 src/routes/+page.svelte	css
+
+	.theming.svelte-1uha8ag {
+		display: grid;
+		gap: 10px;
+		column-gap: 20px;
+		@media (min-width: 800px) {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+=== 6790 src/routes/+page.svelte	js
+_page[$.FILENAME] = 'src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import DemoDatePicker from './DemoDatePicker.svelte';
+import DemoDateInput from './DemoDateInput.svelte';
+import { Color } from 'color-picker-svelte';
+import Prop from './prop.svelte';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			function readCssVar(name) {
+				const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+				return new Color(value);
+			}
+
+			function getCssVars() {
+				if (typeof document === 'undefined') {
+					return {};
+				}
+
+				return {
+					'--date-picker-foreground': readCssVar('--date-picker-foreground'),
+					'--date-picker-background': readCssVar('--date-picker-background'),
+					'--date-picker-highlight-border': readCssVar('--date-picker-highlight-border'),
+					'--date-picker-highlight-shadow': readCssVar('--date-picker-highlight-shadow'),
+					'--date-picker-today-border': readCssVar('--date-picker-today-border'),
+					'--date-picker-selected-color': readCssVar('--date-picker-selected-color'),
+					'--date-picker-selected-background': readCssVar('--date-picker-selected-background')
+				};
+			}
+
+			let cssVars = getCssVars();
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				$.head('1uha8ag', $$renderer, ($$renderer) => {
+					$$renderer.title(($$renderer) => {
+						$$renderer.push(`<title>Date Picker Svelte</title>`);
+					});
+				});
+
+				$$renderer.push(`<p>`);
+				$.push_element($$renderer, 'p', 45, 0);
+				$$renderer.push(`Date and time picker for Svelte</p>`);
+				$.pop_element();
+				$$renderer.push(` <p>`);
+				$.push_element($$renderer, 'p', 47, 0);
+				$$renderer.push(`Features:</p>`);
+				$.pop_element();
+				$$renderer.push(` <ul>`);
+				$.push_element($$renderer, 'ul', 48, 0);
+				$$renderer.push(`<li>`);
+				$.push_element($$renderer, 'li', 49, 1);
+				$$renderer.push(`Theming</li>`);
+				$.pop_element();
+				$$renderer.push(` <li>`);
+				$.push_element($$renderer, 'li', 50, 1);
+				$$renderer.push(`Custom formats</li>`);
+				$.pop_element();
+				$$renderer.push(` <li>`);
+				$.push_element($$renderer, 'li', 51, 1);
+				$$renderer.push(`Internationalization (i18n)</li>`);
+				$.pop_element();
+				$$renderer.push(` <li>`);
+				$.push_element($$renderer, 'li', 52, 1);
+
+				$$renderer.push(`Autopunctuation (e.g typing "20201111111111" gives you "2020-11-11 11:11:11" with the default
+		format)</li>`);
+
+				$.pop_element();
+				$$renderer.push(` <li>`);
+				$.push_element($$renderer, 'li', 56, 1);
+				$$renderer.push(`Keyboard shortcuts</li>`);
+				$.pop_element();
+				$$renderer.push(`</ul>`);
+				$.pop_element();
+				$$renderer.push(` <h2 id="install">`);
+				$.push_element($$renderer, 'h2', 59, 0);
+				$$renderer.push(`Install</h2>`);
+				$.pop_element();
+				$$renderer.push(` <pre class="language-">`);
+				$.push_element($$renderer, 'pre', 60, 0);
+				$$renderer.push(`npm install -D date-picker-svelte</pre>`);
+				$.pop_element();
+
+				$$renderer.push(` <div${$.attr_style(Object.entries(cssVars).map(([key, value]) => {
+					if (value === null) {
+						return null;
+					}
+
+					return `${key}: ${value.toHex8String()};`;
+				}).join(''))}>`);
+
+				$.push_element($$renderer, 'div', 62, 0);
+				$$renderer.push(`<h2 id="dateinput">`);
+				$.push_element($$renderer, 'h2', 72, 1);
+				$$renderer.push(`DateInput</h2>`);
+				$.pop_element();
+				$$renderer.push(` `);
+				DemoDateInput($$renderer, {});
+				$$renderer.push(`<!----> <h2 id="datepicker">`);
+				$.push_element($$renderer, 'h2', 75, 1);
+				$$renderer.push(`DatePicker</h2>`);
+				$.pop_element();
+				$$renderer.push(` `);
+				DemoDatePicker($$renderer, {});
+				$$renderer.push(`<!----></div>`);
+				$.pop_element();
+				$$renderer.push(` <h2>`);
+				$.push_element($$renderer, 'h2', 79, 0);
+				$$renderer.push(`Theming</h2>`);
+				$.pop_element();
+				$$renderer.push(` <div class="theming svelte-1uha8ag">`);
+				$.push_element($$renderer, 'div', 81, 0);
+
+				Prop($$renderer, {
+					label: '--date-picker-foreground',
+					labelWide: true,
+					get value() {
+						return cssVars['--date-picker-foreground'];
+					},
+
+					set value($$value) {
+						cssVars['--date-picker-foreground'] = $$value;
+						$$settled = false;
+					}
+				});
+
+				$$renderer.push(`<!----> `);
+
+				Prop($$renderer, {
+					label: '--date-picker-background',
+					labelWide: true,
+					get value() {
+						return cssVars['--date-picker-background'];
+					},
+
+					set value($$value) {
+						cssVars['--date-picker-background'] = $$value;
+						$$settled = false;
+					}
+				});
+
+				$$renderer.push(`<!----> `);
+
+				Prop($$renderer, {
+					label: '--date-picker-highlight-border',
+					labelWide: true,
+					get value() {
+						return cssVars['--date-picker-highlight-border'];
+					},
+
+					set value($$value) {
+						cssVars['--date-picker-highlight-border'] = $$value;
+						$$settled = false;
+					}
+				});
+
+				$$renderer.push(`<!----> `);
+
+				Prop($$renderer, {
+					label: '--date-picker-highlight-shadow',
+					labelWide: true,
+					get value() {
+						return cssVars['--date-picker-highlight-shadow'];
+					},
+
+					set value($$value) {
+						cssVars['--date-picker-highlight-shadow'] = $$value;
+						$$settled = false;
+					}
+				});
+
+				$$renderer.push(`<!----> `);
+
+				Prop($$renderer, {
+					label: '--date-picker-today-border',
+					labelWide: true,
+					get value() {
+						return cssVars['--date-picker-today-border'];
+					},
+
+					set value($$value) {
+						cssVars['--date-picker-today-border'] = $$value;
+						$$settled = false;
+					}
+				});
+
+				$$renderer.push(`<!----> `);
+
+				Prop($$renderer, {
+					label: '--date-picker-selected-color',
+					labelWide: true,
+					get value() {
+						return cssVars['--date-picker-selected-color'];
+					},
+
+					set value($$value) {
+						cssVars['--date-picker-selected-color'] = $$value;
+						$$settled = false;
+					}
+				});
+
+				$$renderer.push(`<!----> `);
+
+				Prop($$renderer, {
+					label: '--date-picker-selected-background',
+					labelWide: true,
+					get value() {
+						return cssVars['--date-picker-selected-background'];
+					},
+
+					set value($$value) {
+						cssVars['--date-picker-selected-background'] = $$value;
+						$$settled = false;
+					}
+				});
+
+				$$renderer.push(`<!----></div>`);
+				$.pop_element();
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 598 src/routes/404/+page.svelte	js
+_page[$.FILENAME] = 'src/routes/404/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { onMount } from 'svelte';
+import { goto } from '$app/navigation';
+import { resolve } from '$app/paths';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			onMount(() => {
+				goto(resolve('/'));
+			});
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 9670 src/routes/DemoDateInput.svelte	js
+DemoDateInput[$.FILENAME] = 'src/routes/DemoDateInput.svelte';
+
+import * as $ from 'svelte/internal/server';
+import DateInput from '$lib/DateInput.svelte';
+import Prop from './prop.svelte';
+import Split from './split.svelte';
+import { localeFromDateFnsLocale } from '$lib';
+import { hy, de, nb } from 'date-fns/locale';
+import { toText, toValidDate } from '$lib/date-utils';
+import { createFormat } from '$lib/parse';
+
+function DemoDateInput($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let locales = [
+				{ key: 'default', value: localeFromDateFnsLocale({}) },
+				{ key: 'nb (date-fns)', value: localeFromDateFnsLocale(nb) },
+				{ key: 'de (date-fns)', value: localeFromDateFnsLocale(de) },
+				{ key: 'hy (date-fns)', value: localeFromDateFnsLocale(hy) }
+			];
+
+			let localeEntry = locales[0];
+			let value = null;
+			const now = new Date();
+			let initialBrowseDate = now;
+			let min = new Date(now.getFullYear() - 20, 0, 1);
+			let max = new Date(now.getFullYear(), 11, 31, 23, 59, 59, 999);
+			let id = null;
+			let placeholder = '2020-12-31 23:00:00';
+			let valid = true;
+			let disabled = false;
+			let required = false;
+			let format = 'yyyy-MM-dd HH:mm:ss';
+			let isDisabledDate = null;
+
+			// svelte-ignore state_referenced_locally
+			let text = toText(
+				value
+					? toValidDate(initialBrowseDate, value, min, max, isDisabledDate)
+					: value,
+				createFormat(format, localeEntry.value)
+			);
+
+			let visible = false;
+			let closeOnSelection = false;
+			let browseWithoutSelecting = false;
+			let timePrecision = null;
+			let dynamicPositioning = true;
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				Split($$renderer, {
+					$$slots: {
+						left: ($$renderer) => {
+							DateInput($$renderer, {
+								slot: 'left',
+								id,
+								initialBrowseDate,
+								min,
+								max,
+								placeholder,
+								format,
+								disabled,
+								required,
+								closeOnSelection,
+								browseWithoutSelecting,
+								dynamicPositioning,
+								timePrecision,
+								locale: localeEntry.value,
+								get value() {
+									return value;
+								},
+
+								set value($$value) {
+									value = $$value;
+									$$settled = false;
+								},
+
+								get valid() {
+									return valid;
+								},
+
+								set valid($$value) {
+									valid = $$value;
+									$$settled = false;
+								},
+
+								get visible() {
+									return visible;
+								},
+
+								set visible($$value) {
+									visible = $$value;
+									$$settled = false;
+								},
+
+								get text() {
+									return text;
+								},
+
+								set text($$value) {
+									text = $$value;
+									$$settled = false;
+								}
+							});
+						},
+
+						right: ($$renderer) => {
+							{
+								$$renderer.push(`<h3 class="no-top">`);
+								$.push_element($$renderer, 'h3', 67, 2);
+								$$renderer.push(`Props</h3>`);
+								$.pop_element();
+								$$renderer.push(` `);
+
+								Prop($$renderer, {
+									label: 'value',
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										$$renderer.push(`<!---->${$.escape(value)}`);
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'initialBrowseDate',
+									get value() {
+										return initialBrowseDate;
+									},
+
+									set value($$value) {
+										initialBrowseDate = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'min',
+									get value() {
+										return min;
+									},
+
+									set value($$value) {
+										min = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'max',
+									get value() {
+										return max;
+									},
+
+									set value($$value) {
+										max = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'id',
+									get value() {
+										return id;
+									},
+
+									set value($$value) {
+										id = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'placeholder',
+									get value() {
+										return placeholder;
+									},
+
+									set value($$value) {
+										placeholder = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'valid',
+									get value() {
+										return valid;
+									},
+
+									set value($$value) {
+										valid = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'format',
+									get value() {
+										return format;
+									},
+
+									set value($$value) {
+										format = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'visible',
+									get value() {
+										return visible;
+									},
+
+									set value($$value) {
+										visible = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'disabled',
+									get value() {
+										return disabled;
+									},
+
+									set value($$value) {
+										disabled = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'required',
+									get value() {
+										return required;
+									},
+
+									set value($$value) {
+										required = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'closeOnSelection',
+									get value() {
+										return closeOnSelection;
+									},
+
+									set value($$value) {
+										closeOnSelection = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'browseWithoutSelecting',
+									get value() {
+										return browseWithoutSelecting;
+									},
+
+									set value($$value) {
+										browseWithoutSelecting = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'dynamicPositioning',
+									get value() {
+										return dynamicPositioning;
+									},
+
+									set value($$value) {
+										dynamicPositioning = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'locale',
+									values: locales,
+									get value() {
+										return localeEntry;
+									},
+
+									set value($$value) {
+										localeEntry = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'text',
+									get value() {
+										return text;
+									},
+
+									set value($$value) {
+										text = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'timePrecision',
+									values: [null, 'minute', 'second', 'millisecond'],
+									get value() {
+										return timePrecision;
+									},
+
+									set value($$value) {
+										timePrecision = $$value;
+										$$settled = false;
+									},
+
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										$$renderer.push(`<!---->${$.escape(timePrecision)}`);
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'class',
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										$$renderer.push(`<span style="font-family:monospace">`);
+										$.push_element($$renderer, 'span', 90, 3);
+										$$renderer.push(`ClassValue</span>`);
+										$.pop_element();
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'isDisabledDate',
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										$$renderer.push(`<span style="font-family:monospace">`);
+										$.push_element($$renderer, 'span', 93, 3);
+										$$renderer.push(`(date: Date) => boolean</span>`);
+										$.pop_element();
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Prop($$renderer, {
+									label: 'onselect',
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										$$renderer.push(`<span style="font-family:monospace">`);
+										$.push_element($$renderer, 'span', 96, 3);
+										$$renderer.push(`(date: Date) => void</span>`);
+										$.pop_element();
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push(`<!---->`);
+							}
+						}
+					}
+				});
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+		},
+		DemoDateInput
+	);
+}
+
+DemoDateInput.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default DemoDateInput;
+=== 5504 src/routes/DemoDatePicker.svelte	js
+DemoDatePicker[$.FILENAME] = 'src/routes/DemoDatePicker.svelte';
+
+import * as $ from 'svelte/internal/server';
+import DatePicker from '$lib/DatePicker.svelte';
+import { localeFromDateFnsLocale } from '$lib/locale.js';
+import Prop from './prop.svelte';
+import Split from './split.svelte';
+import { hy, de, nb } from 'date-fns/locale';
+
+function DemoDatePicker($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let value = null;
+			const now = new Date();
+			let initialBrowseDate = now;
+			let min = new Date(now.getFullYear() - 20, 0, 1);
+			let max = new Date(now.getFullYear(), 11, 31, 23, 59, 59, 999);
+
+			let locales = [
+				{ key: 'default', value: localeFromDateFnsLocale({}) },
+				{ key: 'nb (date-fns)', value: localeFromDateFnsLocale(nb) },
+				{ key: 'de (date-fns)', value: localeFromDateFnsLocale(de) },
+				{ key: 'hy (date-fns)', value: localeFromDateFnsLocale(hy) }
+			];
+
+			let locale = locales[3];
+			let browseWithoutSelecting = false;
+			let timePrecision = 'millisecond';
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				Split($$renderer, {
+					$$slots: {
+						left: ($$renderer) => {
+							$$renderer.push(`<div class="left" slot="left">`);
+							$.push_element($$renderer, 'div', 25, 1);
+
+							DatePicker($$renderer, {
+								initialBrowseDate,
+								min,
+								max,
+								locale: locale.value,
+								browseWithoutSelecting,
+								timePrecision,
+								get value() {
+									return value;
+								},
+
+								set value($$value) {
+									value = $$value;
+									$$settled = false;
+								}
+							});
+
+							$$renderer.push(`<!----></div>`);
+							$.pop_element();
+						},
+
+						right: ($$renderer) => {
+							$$renderer.push(`<div slot="right">`);
+							$.push_element($$renderer, 'div', 36, 1);
+							$$renderer.push(`<h3 class="no-top">`);
+							$.push_element($$renderer, 'h3', 37, 2);
+							$$renderer.push(`Props</h3>`);
+							$.pop_element();
+							$$renderer.push(` `);
+
+							Prop($$renderer, {
+								label: 'value',
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									$$renderer.push(`<!---->${$.escape(value)}`);
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push(`<!----> `);
+
+							Prop($$renderer, {
+								label: 'initialBrowseDate',
+								get value() {
+									return initialBrowseDate;
+								},
+
+								set value($$value) {
+									initialBrowseDate = $$value;
+									$$settled = false;
+								}
+							});
+
+							$$renderer.push(`<!----> `);
+
+							Prop($$renderer, {
+								label: 'min',
+								get value() {
+									return min;
+								},
+
+								set value($$value) {
+									min = $$value;
+									$$settled = false;
+								}
+							});
+
+							$$renderer.push(`<!----> `);
+
+							Prop($$renderer, {
+								label: 'max',
+								get value() {
+									return max;
+								},
+
+								set value($$value) {
+									max = $$value;
+									$$settled = false;
+								}
+							});
+
+							$$renderer.push(`<!----> `);
+
+							Prop($$renderer, {
+								label: 'locale',
+								values: locales,
+								get value() {
+									return locale;
+								},
+
+								set value($$value) {
+									locale = $$value;
+									$$settled = false;
+								}
+							});
+
+							$$renderer.push(`<!----> `);
+
+							Prop($$renderer, {
+								label: 'browseWithoutSelecting',
+								get value() {
+									return browseWithoutSelecting;
+								},
+
+								set value($$value) {
+									browseWithoutSelecting = $$value;
+									$$settled = false;
+								}
+							});
+
+							$$renderer.push(`<!----> `);
+
+							Prop($$renderer, {
+								label: 'timePrecision',
+								values: [null, 'minute', 'second', 'millisecond'],
+								get value() {
+									return timePrecision;
+								},
+
+								set value($$value) {
+									timePrecision = $$value;
+									$$settled = false;
+								},
+
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									$$renderer.push(`<!---->${$.escape(timePrecision)}`);
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push(`<!----> `);
+
+							Prop($$renderer, {
+								label: 'isDisabledDate',
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									$$renderer.push(`<span style="font-family:monospace">`);
+									$.push_element($$renderer, 'span', 50, 3);
+									$$renderer.push(`(date: Date) => boolean</span>`);
+									$.pop_element();
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push(`<!----> `);
+
+							Prop($$renderer, {
+								label: 'onselect',
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									$$renderer.push(`<span style="font-family:monospace">`);
+									$.push_element($$renderer, 'span', 53, 3);
+									$$renderer.push(`(date: Date) => void</span>`);
+									$.pop_element();
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push(`<!----></div>`);
+							$.pop_element();
+						}
+					}
+				});
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+		},
+		DemoDatePicker
+	);
+}
+
+DemoDatePicker.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default DemoDatePicker;
+=== 1239 src/routes/bug/+page.svelte	js
+_page[$.FILENAME] = 'src/routes/bug/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import DatePicker from '$lib/DatePicker.svelte';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let value = void 0;
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				$$renderer.push(`<button>`);
+				$.push_element($$renderer, 'button', 7, 0);
+				$$renderer.push(`Set to precise value</button>`);
+				$.pop_element();
+				$$renderer.push(` `);
+
+				DatePicker($$renderer, {
+					timePrecision: 'minute',
+					get value() {
+						return value;
+					},
+
+					set value($$value) {
+						value = $$value;
+						$$settled = false;
+					}
+				});
+
+				$$renderer.push(`<!----> ${$.escape(value?.toISOString() ?? 'null')}`);
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1355 src/routes/bug/isdisableddate/+page.svelte	js
+_page[$.FILENAME] = 'src/routes/bug/isdisableddate/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import DateInput from '$lib/DateInput.svelte';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let min = new Date(2024, 1, 26, 17, 30);
+			let value = void 0;
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				DateInput($$renderer, {
+					timePrecision: 'minute',
+					min,
+					isDisabledDate: (date) => {
+						return date.getDate() === 15 || date.getDate() === 16;
+					},
+
+					get value() {
+						return value;
+					},
+
+					set value($$value) {
+						value = $$value;
+						$$settled = false;
+					}
+				});
+
+				$$renderer.push(`<!----> <button>`);
+				$.push_element($$renderer, 'button', 16, 0);
+				$$renderer.push(`Set to 2024-10-15</button>`);
+				$.pop_element();
+				$$renderer.push(` ${$.escape(value)}`);
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1227 src/routes/bug/timeprecision/+page.svelte	js
+_page[$.FILENAME] = 'src/routes/bug/timeprecision/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import DatePicker from '$lib/DatePicker.svelte';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let value = void 0;
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				$$renderer.push(`<button>`);
+				$.push_element($$renderer, 'button', 7, 0);
+				$$renderer.push(`chhh</button>`);
+				$.pop_element();
+				$$renderer.push(` `);
+
+				DatePicker($$renderer, {
+					timePrecision: 'minute',
+					get value() {
+						return value;
+					},
+
+					set value($$value) {
+						value = $$value;
+						$$settled = false;
+					}
+				});
+
+				$$renderer.push(`<!----> ${$.escape(value?.toISOString())}`);
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1662 src/routes/demo/+page.svelte	js
+_page[$.FILENAME] = 'src/routes/demo/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import DemoDatePicker from '../DemoDatePicker.svelte';
+import DemoDateInput from '../DemoDateInput.svelte';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.head('1du1zi4', $$renderer, ($$renderer) => {
+				$$renderer.title(($$renderer) => {
+					$$renderer.push(`<title>Demo • Date Picker Svelte</title>`);
+				});
+			});
+
+			$$renderer.push(`<a id="Demo">`);
+			$.push_element($$renderer, 'a', 11, 0);
+			$$renderer.push(`</a>`);
+			$.pop_element();
+			$$renderer.push(` <h1>`);
+			$.push_element($$renderer, 'h1', 12, 0);
+			$$renderer.push(`Demo</h1>`);
+			$.pop_element();
+			$$renderer.push(` <a id="DateInput">`);
+			$.push_element($$renderer, 'a', 15, 0);
+			$$renderer.push(`</a>`);
+			$.pop_element();
+			$$renderer.push(` <h2>`);
+			$.push_element($$renderer, 'h2', 16, 0);
+			$$renderer.push(`DateInput</h2>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			DemoDateInput($$renderer, {});
+			$$renderer.push(`<!----> <a id="DatePicker">`);
+			$.push_element($$renderer, 'a', 20, 0);
+			$$renderer.push(`</a>`);
+			$.pop_element();
+			$$renderer.push(` <h2>`);
+			$.push_element($$renderer, 'h2', 21, 0);
+			$$renderer.push(`DatePicker</h2>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			DemoDatePicker($$renderer, {});
+			$$renderer.push(`<!---->`);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 262 src/routes/prop.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 76,
+		"column": 10,
+		"character": 1901
+	},
+	"end": {
+		"line": 76,
+		"column": 10,
+		"character": 1901
+	}
+}
+
+=== 260 src/routes/split.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 16,
+		"column": 10,
+		"character": 298
+	},
+	"end": {
+		"line": 16,
+		"column": 10,
+		"character": 298
+	}
+}
+

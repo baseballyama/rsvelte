@@ -7,6 +7,8 @@ fn a_component_compiles_to_the_outcome_of_the_addon() {
         Some("App.svelte".to_owned()),
         Some("server".to_owned()),
         None,
+        None,
+        None,
     )
     .unwrap();
     assert!(json.starts_with(r#"{"compiled":{"js":{"code":"#), "{json}");
@@ -16,7 +18,7 @@ fn a_component_compiles_to_the_outcome_of_the_addon() {
 
 #[test]
 fn an_error_has_the_lines_columns_and_characters_of_its_ends() {
-    let json = compile("é\n<p>{</p>", None, None, None).unwrap();
+    let json = compile("é\n<p>{</p>", None, None, None, None, None).unwrap();
     assert!(
         json.starts_with(r#"{"error":{"code":"js_parse_error","#),
         "{json}"
@@ -29,7 +31,7 @@ fn an_error_has_the_lines_columns_and_characters_of_its_ends() {
 
 #[test]
 fn a_module_compiles_without_a_stylesheet() {
-    let json = compile_module("export const a = $state(1);", None, None).unwrap();
+    let json = compile_module("export const a = $state(1);", None, None, None).unwrap();
     assert!(json.contains(r#""css":null"#), "{json}");
     assert!(json.contains("export const a = 1;"), "{json}");
 }

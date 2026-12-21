@@ -1,0 +1,1218 @@
+# rsvelte pack 1
+=== 586 src/routes/+layout.svelte	js
+_layout[$.FILENAME] = 'src/routes/+layout.svelte';
+
+import * as $ from 'svelte/internal/server';
+import "../styles.scss";
+
+function _layout($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<!--[-->`);
+			$.slot($$renderer, $$props, 'default', {}, null);
+			$$renderer.push(`<!--]-->`);
+		},
+		_layout
+	);
+}
+
+_layout.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _layout;
+=== 328 src/routes/+layout.svelte	warnings.json
+[
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 57
+		},
+		"end": {
+			"line": 5,
+			"column": 8,
+			"character": 65
+		}
+	}
+]
+
+=== 944 src/routes/+page.svelte	js
+_page[$.FILENAME] = 'src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Showcase from "./showcase.svelte";
+import Docs from "./docs.svelte";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.head('1uha8ag', $$renderer, ($$renderer) => {
+				$$renderer.title(($$renderer) => {
+					$$renderer.push(`<title>svelte-fa - Tiny FontAwesome component for Svelte</title>`);
+				});
+			});
+
+			$$renderer.push(`<div class="container my-4">`);
+			$.push_element($$renderer, 'div', 10, 0);
+			Showcase($$renderer, {});
+			$$renderer.push(`<!----> `);
+			Docs($$renderer, {});
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 4183 src/routes/components/sections/additional-styling.svelte	js
+Additional_styling[$.FILENAME] = 'src/routes/components/sections/additional-styling.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Fa from "$lib/fa.svelte";
+
+import {
+	faBook,
+	faCog,
+	faFlag,
+	faHome,
+	faInfo,
+	faPencilAlt,
+	faQuoteLeft,
+	faQuoteRight
+} from "@fortawesome/free-solid-svg-icons";
+
+import DocsCode from "../ui/docs-code.svelte";
+import DocsTitle from "../ui/docs-title.svelte";
+import codes from "./codes.js";
+
+function Additional_styling($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			DocsTitle($$renderer, { title: 'Additional Styling' });
+			$$renderer.push(`<!----> `);
+			DocsTitle($$renderer, { title: 'Icon Sizes', level: 3 });
+			$$renderer.push(`<!----> <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 22, 0);
+			Fa($$renderer, { icon: faFlag, size: 'xs' });
+			$$renderer.push(`<!----> `);
+			Fa($$renderer, { icon: faFlag, size: 'sm' });
+			$$renderer.push(`<!----> `);
+			Fa($$renderer, { icon: faFlag, size: 'lg' });
+			$$renderer.push(`<!----> `);
+			Fa($$renderer, { icon: faFlag, size: '2x' });
+			$$renderer.push(`<!----> `);
+			Fa($$renderer, { icon: faFlag, size: '2.5x' });
+			$$renderer.push(`<!----> `);
+			Fa($$renderer, { icon: faFlag, size: '5x' });
+			$$renderer.push(`<!----> `);
+			Fa($$renderer, { icon: faFlag, size: '7x' });
+			$$renderer.push(`<!----> `);
+			Fa($$renderer, { icon: faFlag, size: '10x' });
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			DocsCode($$renderer, { code: codes.additionalStyling[0] });
+			$$renderer.push(`<!----> `);
+			DocsTitle($$renderer, { title: 'Fixed Width Icons', level: 3 });
+			$$renderer.push(`<!----> <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 35, 0);
+			$$renderer.push(`<div>`);
+			$.push_element($$renderer, 'div', 36, 2);
+			Fa($$renderer, { icon: faHome, fw: true, style: 'background: mistyrose' });
+			$$renderer.push(`<!----> Home</div>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 39, 2);
+			Fa($$renderer, { icon: faInfo, fw: true, style: 'background: mistyrose' });
+			$$renderer.push(`<!----> Info</div>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 42, 2);
+			Fa($$renderer, { icon: faBook, fw: true, style: 'background: mistyrose' });
+			$$renderer.push(`<!----> Library</div>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 45, 2);
+			Fa($$renderer, { icon: faPencilAlt, fw: true, style: 'background: mistyrose' });
+			$$renderer.push(`<!----> Applications</div>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 48, 2);
+			Fa($$renderer, { icon: faCog, fw: true, style: 'background: mistyrose' });
+			$$renderer.push(`<!----> Settings</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			DocsCode($$renderer, { code: codes.additionalStyling[1] });
+			$$renderer.push(`<!----> `);
+			DocsTitle($$renderer, { title: 'Pulled Icons', level: 3 });
+			$$renderer.push(`<!----> <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 55, 0);
+			Fa($$renderer, { icon: faQuoteLeft, pull: 'left', size: '2x' });
+			$$renderer.push(`<!----> `);
+			Fa($$renderer, { icon: faQuoteRight, pull: 'right', size: '2x' });
+
+			$$renderer.push(`<!----> Gatsby believed in the green light, the orgastic future that year by year recedes before us. It eluded
+  us then, but that’s no matter — tomorrow we will run faster, stretch our arms further... And one fine
+  morning — So we beat on, boats against the current, borne back ceaselessly into the past.</div>`);
+
+			$.pop_element();
+			$$renderer.push(` `);
+			DocsCode($$renderer, { code: codes.additionalStyling[2] });
+			$$renderer.push(`<!---->`);
+		},
+		Additional_styling
+	);
+}
+
+Additional_styling.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Additional_styling;
+=== 1673 src/routes/components/sections/animating-icons.svelte	js
+Animating_icons[$.FILENAME] = 'src/routes/components/sections/animating-icons.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Fa from "$lib/fa.svelte";
+import { faCircleNotch, faCog, faSpinner, faStroopwafel, faSync } from "@fortawesome/free-solid-svg-icons";
+import DocsCode from "../ui/docs-code.svelte";
+import DocsTitle from "../ui/docs-title.svelte";
+import codes from "./codes.js";
+
+function Animating_icons($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			DocsTitle($$renderer, { title: 'Animating Icons' });
+			$$renderer.push(`<!----> <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 18, 0);
+			Fa($$renderer, { icon: faSpinner, size: '3x', spin: true });
+			$$renderer.push(`<!----> `);
+			Fa($$renderer, { icon: faCircleNotch, size: '3x', spin: true });
+			$$renderer.push(`<!----> `);
+			Fa($$renderer, { icon: faSync, size: '3x', spin: true });
+			$$renderer.push(`<!----> `);
+			Fa($$renderer, { icon: faCog, size: '3x', spin: true });
+			$$renderer.push(`<!----> `);
+			Fa($$renderer, { icon: faSpinner, size: '3x', pulse: true });
+			$$renderer.push(`<!----> `);
+			Fa($$renderer, { icon: faStroopwafel, size: '3x', spin: true });
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			DocsCode($$renderer, { code: codes.animatingIcons[0] });
+			$$renderer.push(`<!---->`);
+		},
+		Animating_icons
+	);
+}
+
+Animating_icons.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Animating_icons;
+=== 2272 src/routes/components/sections/basic-use.svelte	js
+Basic_use[$.FILENAME] = 'src/routes/components/sections/basic-use.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Fa from "$lib/fa.svelte";
+import { faFlag } from "@fortawesome/free-solid-svg-icons";
+import DocsCode from "../ui/docs-code.svelte";
+import DocsTitle from "../ui/docs-title.svelte";
+import codes from "./codes.js";
+
+function Basic_use($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			DocsTitle($$renderer, { title: 'Basic Use' });
+			$$renderer.push(`<!----> <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 12, 0);
+			Fa($$renderer, { icon: faFlag });
+			$$renderer.push(`<!----> Flag</div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			DocsCode($$renderer, { code: codes.basicUse[0] });
+			$$renderer.push(`<!----> <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 16, 0);
+			$$renderer.push(`Icons import from <a href="https://www.npmjs.com/search?q=%40fortawesome%20svg%20icons" target="_blank">`);
+			$.push_element($$renderer, 'a', 17, 20);
+			$$renderer.push(`FontAwesome packages</a>`);
+			$.pop_element();
+			$$renderer.push(`, for example: @fortawesome/free-solid-svg-icons. <br/>`);
+			$.push_element($$renderer, 'br', 21, 2);
+			$.pop_element();
+			$$renderer.push(` Icons gallery: <a href="https://fontawesome.com/icons" target="_blank">`);
+			$.push_element($$renderer, 'a', 23, 2);
+			$$renderer.push(`FontAwesome icons</a>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 25, 0);
+			$$renderer.push(`<div style="font-size: 3em; color: tomato">`);
+			$.push_element($$renderer, 'div', 27, 2);
+			Fa($$renderer, { icon: faFlag });
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			DocsCode($$renderer, { code: codes.basicUse[1] });
+			$$renderer.push(`<!---->`);
+		},
+		Basic_use
+	);
+}
+
+Basic_use.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Basic_use;
+=== 3259 src/routes/components/sections/duotone-icons.svelte	js
+Duotone_icons[$.FILENAME] = 'src/routes/components/sections/duotone-icons.svelte';
+
+import * as $ from 'svelte/internal/server';
+import DocsCode from "../ui/docs-code.svelte";
+import DocsImg from "../ui/docs-img.svelte";
+import DocsTitle from "../ui/docs-title.svelte";
+import codes from "./codes.js";
+
+function Duotone_icons($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			DocsTitle($$renderer, { title: 'Duotone Icons' });
+			$$renderer.push(`<!----> `);
+			DocsTitle($$renderer, { title: 'Basic Use', level: 3 });
+			$$renderer.push(`<!----> `);
+			DocsImg($$renderer, { src: 'assets/duotone-0.png', alt: 'duotone icons basic use' });
+			$$renderer.push(`<!----> `);
+			DocsCode($$renderer, { code: codes.duotoneIcons[0], lang: 'js' });
+			$$renderer.push(`<!----> `);
+			DocsCode($$renderer, { code: codes.duotoneIcons[1] });
+			$$renderer.push(`<!----> `);
+			DocsTitle($$renderer, { title: 'Swapping Layer Opacity', level: 3 });
+			$$renderer.push(`<!----> `);
+
+			DocsImg($$renderer, {
+				src: 'assets/duotone-1.png',
+				alt: 'swapping duotone icons layer opacity'
+			});
+
+			$$renderer.push(`<!----> `);
+			DocsCode($$renderer, { code: codes.duotoneIcons[2] });
+			$$renderer.push(`<!----> `);
+			DocsTitle($$renderer, { title: 'Changing Opacity', level: 3 });
+			$$renderer.push(`<!----> `);
+
+			DocsImg($$renderer, {
+				src: 'assets/duotone-2.png',
+				alt: 'changing duotone icons opacity'
+			});
+
+			$$renderer.push(`<!----> `);
+			DocsCode($$renderer, { code: codes.duotoneIcons[3] });
+			$$renderer.push(`<!----> `);
+
+			DocsImg($$renderer, {
+				src: 'assets/duotone-3.png',
+				alt: 'changing duotone icons opacity'
+			});
+
+			$$renderer.push(`<!----> `);
+			DocsCode($$renderer, { code: codes.duotoneIcons[4] });
+			$$renderer.push(`<!----> `);
+			DocsTitle($$renderer, { title: 'Coloring Duotone Icons', level: 3 });
+			$$renderer.push(`<!----> `);
+			DocsImg($$renderer, { src: 'assets/duotone-4.png', alt: 'coloring duotone icons' });
+			$$renderer.push(`<!----> `);
+			DocsCode($$renderer, { code: codes.duotoneIcons[5] });
+			$$renderer.push(`<!----> `);
+			DocsTitle($$renderer, { title: 'Advanced Use', level: 3 });
+			$$renderer.push(`<!----> `);
+
+			DocsImg($$renderer, {
+				src: 'assets/duotone-5.png',
+				alt: 'duotone icons advanced use'
+			});
+
+			$$renderer.push(`<!----> `);
+			DocsCode($$renderer, { code: codes.duotoneIcons[6] });
+			$$renderer.push(`<!----> `);
+
+			DocsImg($$renderer, {
+				src: 'assets/duotone-6.png',
+				alt: 'duotone icons advanced use'
+			});
+
+			$$renderer.push(`<!----> `);
+			DocsCode($$renderer, { code: codes.duotoneIcons[7] });
+			$$renderer.push(`<!----> `);
+
+			DocsImg($$renderer, {
+				src: 'assets/duotone-7.png',
+				alt: 'duotone icons advanced use'
+			});
+
+			$$renderer.push(`<!----> `);
+			DocsCode($$renderer, { code: codes.duotoneIcons[8], lang: 'js' });
+			$$renderer.push(`<!----> `);
+			DocsCode($$renderer, { code: codes.duotoneIcons[9] });
+			$$renderer.push(`<!---->`);
+		},
+		Duotone_icons
+	);
+}
+
+Duotone_icons.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Duotone_icons;
+=== 3167 src/routes/components/sections/installation.svelte	js
+Installation[$.FILENAME] = 'src/routes/components/sections/installation.svelte';
+
+import * as $ from 'svelte/internal/server';
+import DocsCode from "../ui/docs-code.svelte";
+import DocsTitle from "../ui/docs-title.svelte";
+import codes from "./codes.js";
+
+function Installation($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			DocsTitle($$renderer, { title: 'Installation' });
+			$$renderer.push(`<!----> `);
+			DocsCode($$renderer, { code: codes.installation[0] });
+			$$renderer.push(`<!----> <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 10, 0);
+			$$renderer.push(`Install FontAwesome icons via <a href="https://www.npmjs.com/search?q=%40fortawesome%20svg%20icons" target="_blank">`);
+			$.push_element($$renderer, 'a', 11, 32);
+			$$renderer.push(`official packages</a>`);
+			$.pop_element();
+			$$renderer.push(`, for example:</div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			DocsCode($$renderer, { code: codes.installation[1] });
+			$$renderer.push(`<!----> <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 17, 0);
+			$$renderer.push(`<strong>`);
+			$.push_element($$renderer, 'strong', 18, 2);
+			$$renderer.push(`Notice for <a href="https://sapper.svelte.dev/" target="_blank">`);
+			$.push_element($$renderer, 'a', 18, 21);
+			$$renderer.push(`Sapper</a>`);
+			$.pop_element();
+			$$renderer.push(` user:</strong>`);
+			$.pop_element();
+
+			$$renderer.push(` You
+  may need to install the component as a devDependency:</div>`);
+
+			$.pop_element();
+			$$renderer.push(` `);
+			DocsCode($$renderer, { code: codes.installation[2] });
+			$$renderer.push(`<!----> <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 22, 0);
+			$$renderer.push(`<strong>`);
+			$.push_element($$renderer, 'strong', 23, 2);
+			$$renderer.push(`Notice for <a href="https://kit.svelte.dev/" target="_blank">`);
+			$.push_element($$renderer, 'a', 24, 16);
+			$$renderer.push(`SvelteKit</a>`);
+			$.pop_element();
+			$$renderer.push(`/<a href="https://www.npmjs.com/package/vite" target="_blank">`);
+			$.push_element($$renderer, 'a', 24, 80);
+			$$renderer.push(`Vite</a>`);
+			$.pop_element();
+			$$renderer.push(` user:</strong>`);
+			$.pop_element();
+			$$renderer.push(` You may need to import the component explicitly as below:</div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			DocsCode($$renderer, { code: codes.installation[3], lang: 'js' });
+			$$renderer.push(`<!----> <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 31, 0);
+
+			$$renderer.push(`When using typescript with SvelteKit/Vite, you may also needed to add type definitions that
+  redirect to the non-index.es export:</div>`);
+
+			$.pop_element();
+			$$renderer.push(` `);
+			DocsCode($$renderer, { code: codes.installation[4], lang: 'js' });
+			$$renderer.push(`<!---->`);
+		},
+		Installation
+	);
+}
+
+Installation.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Installation;
+=== 4925 src/routes/components/sections/layering-and-text.svelte	js
+Layering_and_text[$.FILENAME] = 'src/routes/components/sections/layering-and-text.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Fa from "$lib/fa.svelte";
+import FaLayers from "$lib/fa-layers.svelte";
+import FaLayersText from "$lib/fa-layers-text.svelte";
+
+import {
+	faBookmark,
+	faCalendar,
+	faCertificate,
+	faCircle,
+	faEnvelope,
+	faHeart,
+	faMoon,
+	faPlay,
+	faStar,
+	faSun,
+	faTimes
+} from "@fortawesome/free-solid-svg-icons";
+
+import DocsCode from "../ui/docs-code.svelte";
+import DocsTitle from "../ui/docs-title.svelte";
+import codes from "./codes.js";
+
+function Layering_and_text($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			DocsTitle($$renderer, { title: 'Layering & Text' });
+			$$renderer.push(`<!----> <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 26, 0);
+
+			FaLayers($$renderer, {
+				size: '4x',
+				style: 'background: mistyrose',
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Fa($$renderer, { icon: faCircle, color: 'tomato' });
+					$$renderer.push(`<!----> `);
+					Fa($$renderer, { icon: faTimes, scale: 0.5, color: 'white' });
+					$$renderer.push(`<!---->`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			FaLayers($$renderer, {
+				size: '4x',
+				style: 'background: mistyrose',
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Fa($$renderer, { icon: faBookmark });
+					$$renderer.push(`<!----> `);
+					Fa($$renderer, { icon: faHeart, scale: 0.4, translateY: -0.1, color: 'tomato' });
+					$$renderer.push(`<!---->`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			FaLayers($$renderer, {
+				size: '4x',
+				style: 'background: mistyrose',
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Fa($$renderer, { icon: faPlay, scale: 1.2, rotate: -90 });
+					$$renderer.push(`<!----> `);
+					Fa($$renderer, { icon: faSun, scale: 0.35, translateY: -0.2, color: 'white' });
+					$$renderer.push(`<!----> `);
+
+					Fa($$renderer, {
+						icon: faMoon,
+						scale: 0.3,
+						translateX: -0.25,
+						translateY: 0.25,
+						color: 'white'
+					});
+
+					$$renderer.push(`<!----> `);
+
+					Fa($$renderer, {
+						icon: faStar,
+						scale: 0.3,
+						translateX: 0.25,
+						translateY: 0.25,
+						color: 'white'
+					});
+
+					$$renderer.push(`<!---->`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			FaLayers($$renderer, {
+				size: '4x',
+				style: 'background: mistyrose',
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Fa($$renderer, { icon: faCalendar });
+					$$renderer.push(`<!----> `);
+
+					FaLayersText($$renderer, {
+						scale: 0.45,
+						translateY: 0.1,
+						color: 'white',
+						style: 'font-weight: 900',
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							$$renderer.push(`<!---->27`);
+						}),
+						$$slots: { default: true }
+					});
+
+					$$renderer.push(`<!---->`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			FaLayers($$renderer, {
+				size: '4x',
+				style: 'background: mistyrose',
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Fa($$renderer, { icon: faCertificate });
+					$$renderer.push(`<!----> `);
+
+					FaLayersText($$renderer, {
+						scale: 0.25,
+						rotate: -30,
+						color: 'white',
+						style: 'font-weight: 900',
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							$$renderer.push(`<!---->NEW`);
+						}),
+						$$slots: { default: true }
+					});
+
+					$$renderer.push(`<!---->`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			FaLayers($$renderer, {
+				size: '4x',
+				style: 'background: mistyrose',
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Fa($$renderer, { icon: faEnvelope });
+					$$renderer.push(`<!----> `);
+
+					FaLayersText($$renderer, {
+						scale: 0.2,
+						translateX: 0.4,
+						translateY: -0.4,
+						color: 'white',
+						style: 'padding: 0 .2em; background: tomato; border-radius: 1em',
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							$$renderer.push(`<!---->1,419`);
+						}),
+						$$slots: { default: true }
+					});
+
+					$$renderer.push(`<!---->`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			DocsCode($$renderer, { code: codes.layering[0], lang: 'js' });
+			$$renderer.push(`<!----> `);
+			DocsCode($$renderer, { code: codes.layering[1] });
+			$$renderer.push(`<!---->`);
+		},
+		Layering_and_text
+	);
+}
+
+Layering_and_text.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Layering_and_text;
+=== 4449 src/routes/components/sections/power-transforms.svelte	js
+Power_transforms[$.FILENAME] = 'src/routes/components/sections/power-transforms.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Fa from "$lib/fa.svelte";
+import { faSeedling } from "@fortawesome/free-solid-svg-icons";
+import DocsCode from "../ui/docs-code.svelte";
+import DocsTitle from "../ui/docs-title.svelte";
+import codes from "./codes.js";
+
+function Power_transforms($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			DocsTitle($$renderer, { title: 'Power Transforms' });
+			$$renderer.push(`<!----> `);
+			DocsTitle($$renderer, { title: 'Scaling', level: 3 });
+			$$renderer.push(`<!----> <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 13, 0);
+			Fa($$renderer, { icon: faSeedling, size: '4x', style: 'background: mistyrose' });
+			$$renderer.push(`<!----> `);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				scale: 0.5,
+				size: '4x',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				scale: 1.2,
+				size: '4x',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			DocsCode($$renderer, { code: codes.powerTransforms[0] });
+			$$renderer.push(`<!----> `);
+			DocsTitle($$renderer, { title: 'Positioning', level: 3 });
+			$$renderer.push(`<!----> <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 21, 0);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				scale: 0.5,
+				size: '4x',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				scale: 0.5,
+				translateX: 0.2,
+				size: '4x',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				scale: 0.5,
+				translateX: -0.2,
+				size: '4x',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				scale: 0.5,
+				translateY: 0.2,
+				size: '4x',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				scale: 0.5,
+				translateY: -0.2,
+				size: '4x',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			DocsCode($$renderer, { code: codes.powerTransforms[1] });
+			$$renderer.push(`<!----> `);
+			DocsTitle($$renderer, { title: 'Rotating & Flipping', level: 3 });
+			$$renderer.push(`<!----> <div class="shadow-sm p-3 mb-3 rounded">`);
+			$.push_element($$renderer, 'div', 31, 0);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				rotate: 90,
+				size: '4x',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				rotate: 180,
+				size: '4x',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				size: '4x',
+				rotate: '270',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				size: '4x',
+				rotate: '30',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				size: '4x',
+				rotate: '-30',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				size: '4x',
+				flip: 'vertical',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				size: '4x',
+				flip: 'horizontal',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				size: '4x',
+				flip: 'both',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Fa($$renderer, {
+				icon: faSeedling,
+				size: '4x',
+				flip: 'both',
+				rotate: '30',
+				style: 'background: mistyrose'
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			DocsCode($$renderer, { code: codes.powerTransforms[2] });
+			$$renderer.push(`<!---->`);
+		},
+		Power_transforms
+	);
+}
+
+Power_transforms.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Power_transforms;
+=== 1504 src/routes/docs.svelte	js
+Docs[$.FILENAME] = 'src/routes/docs.svelte';
+
+import * as $ from 'svelte/internal/server';
+import AdditionalStyling from "./components/sections/additional-styling.svelte";
+import AnimatingIcons from "./components/sections/animating-icons.svelte";
+import BasicUse from "./components/sections/basic-use.svelte";
+import DuotoneIcons from "./components/sections/duotone-icons.svelte";
+import Installation from "./components/sections/installation.svelte";
+import LayeringAndText from "./components/sections/layering-and-text.svelte";
+import PowerTransforms from "./components/sections/power-transforms.svelte";
+
+function Docs($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<div>`);
+			$.push_element($$renderer, 'div', 11, 0);
+			Installation($$renderer, {});
+			$$renderer.push(`<!----> `);
+			BasicUse($$renderer, {});
+			$$renderer.push(`<!----> `);
+			AdditionalStyling($$renderer, {});
+			$$renderer.push(`<!----> `);
+			AnimatingIcons($$renderer, {});
+			$$renderer.push(`<!----> `);
+			PowerTransforms($$renderer, {});
+			$$renderer.push(`<!----> `);
+			LayeringAndText($$renderer, {});
+			$$renderer.push(`<!----> `);
+			DuotoneIcons($$renderer, {});
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+		},
+		Docs
+	);
+}
+
+Docs.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Docs;
+=== 240 src/routes/showcase.svelte	css
+
+  .hue.svelte-8eaich {
+    color: #238ae6;
+    animation: svelte-8eaich-hue 30s infinite linear;
+  }
+
+  @keyframes svelte-8eaich-hue {
+    from {
+      filter: hue-rotate(0deg);
+    }
+
+    to {
+      filter: hue-rotate(-360deg);
+    }
+  }
+
+=== 10176 src/routes/showcase.svelte	js
+Showcase[$.FILENAME] = 'src/routes/showcase.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { Fa } from "$lib/index.js";
+import { faFlag, faHome, faCog, faSeedling } from "@fortawesome/free-solid-svg-icons";
+
+function Showcase($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let model = { size: 5, pull: undefined, flip: undefined, rotate: 0 };
+			let pull = ["None", "Left", "Right"];
+			let flip = ["None", "Horizontal", "Vertical", "Both"];
+			let icons = [faFlag, faHome, faCog, faSeedling];
+			let iconsTitles = ["flag", "home", "cog", "seedling"];
+
+			function setPull(value) {
+				let pull = undefined;
+
+				if (value === "Left") {
+					pull = "left";
+				} else if (value === "Right") {
+					pull = "right";
+				}
+
+				model.pull = pull;
+			}
+
+			function setFlip(value) {
+				let flip = undefined;
+
+				if (value === "Horizontal") {
+					flip = "horizontal";
+				} else if (value === "Vertical") {
+					flip = "vertical";
+				} else if (value === "Both") {
+					flip = "both";
+				}
+
+				model.flip = flip;
+			}
+
+			$$renderer.push(`<div class="p-5 bg-body-tertiary rounded">`);
+			$.push_element($$renderer, 'div', 48, 0);
+			$$renderer.push(`<div class="row">`);
+			$.push_element($$renderer, 'div', 49, 2);
+			$$renderer.push(`<div class="col-md">`);
+			$.push_element($$renderer, 'div', 50, 4);
+			$$renderer.push(`<h1 class="hue svelte-8eaich">`);
+			$.push_element($$renderer, 'h1', 51, 6);
+			$$renderer.push(`<strong>`);
+			$.push_element($$renderer, 'strong', 52, 8);
+			$$renderer.push(`<a href="https://github.com/Cweili/svelte-fa" target="_blank">`);
+			$.push_element($$renderer, 'a', 52, 16);
+			$$renderer.push(`svelte-fa</a>`);
+			$.pop_element();
+			$$renderer.push(`</strong>`);
+			$.pop_element();
+			$$renderer.push(`</h1>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 54, 6);
+			$$renderer.push(`<a href="https://www.npmjs.com/package/svelte-fa" target="_blank">`);
+			$.push_element($$renderer, 'a', 55, 8);
+			$$renderer.push(`<img src="https://img.shields.io/npm/v/svelte-fa.svg" alt="npm version"/>`);
+			$.push_element($$renderer, 'img', 56, 10);
+			$.pop_element();
+			$$renderer.push(`</a>`);
+			$.pop_element();
+			$$renderer.push(` <a href="https://bundlephobia.com/result?p=svelte-fa" target="_blank">`);
+			$.push_element($$renderer, 'a', 58, 8);
+			$$renderer.push(`<img src="https://img.shields.io/bundlephobia/minzip/svelte-fa.svg" alt="bundle size"/>`);
+			$.push_element($$renderer, 'img', 59, 10);
+			$.pop_element();
+			$$renderer.push(`</a>`);
+			$.pop_element();
+			$$renderer.push(` <a href="https://github.com/Cweili/svelte-fa/blob/master/LICENSE" target="_blank">`);
+			$.push_element($$renderer, 'a', 61, 8);
+			$$renderer.push(`<img src="https://img.shields.io/npm/l/svelte-fa.svg" alt="MIT licence"/>`);
+			$.push_element($$renderer, 'img', 62, 10);
+			$.pop_element();
+			$$renderer.push(`</a>`);
+			$.pop_element();
+			$$renderer.push(` <a href="https://www.npmjs.com/package/svelte-fa" target="_blank">`);
+			$.push_element($$renderer, 'a', 64, 8);
+			$$renderer.push(`<img src="https://img.shields.io/npm/dt/svelte-fa.svg" alt="npm downloads"/>`);
+			$.push_element($$renderer, 'img', 65, 10);
+			$.pop_element();
+			$$renderer.push(`</a>`);
+			$.pop_element();
+			$$renderer.push(` <a href="https://github.com/Cweili/svelte-fa" target="_blank">`);
+			$.push_element($$renderer, 'a', 67, 8);
+			$$renderer.push(`<img src="https://img.shields.io/github/issues/Cweili/svelte-fa.svg" alt="github issues"/>`);
+			$.push_element($$renderer, 'img', 68, 10);
+			$.pop_element();
+			$$renderer.push(`</a>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+			$$renderer.push(` <p class="lead mb-5">`);
+			$.push_element($$renderer, 'p', 74, 6);
+			$$renderer.push(`Tiny <a class="hue svelte-8eaich" href="https://fontawesome.com/" target="_blank">`);
+			$.push_element($$renderer, 'a', 75, 13);
+			$$renderer.push(`FontAwesome</a>`);
+			$.pop_element();
+			$$renderer.push(` component for <a class="hue svelte-8eaich" href="https://svelte.dev/" target="_blank">`);
+			$.push_element($$renderer, 'a', 76, 22);
+			$$renderer.push(`Svelte</a>`);
+			$.pop_element();
+			$$renderer.push(`.</p>`);
+			$.pop_element();
+			$$renderer.push(` <form>`);
+			$.push_element($$renderer, 'form', 78, 6);
+			$$renderer.push(`<div class="row mb-3">`);
+			$.push_element($$renderer, 'div', 79, 8);
+			$$renderer.push(`<label for="iconSizeInput" class="col-sm-3 col-form-label">`);
+			$.push_element($$renderer, 'label', 80, 10);
+			$$renderer.push(`Icon Sizes</label>`);
+			$.pop_element();
+			$$renderer.push(` <div class="col-sm-9 row">`);
+			$.push_element($$renderer, 'div', 81, 10);
+			$$renderer.push(`<div class="col-md-8 py-2">`);
+			$.push_element($$renderer, 'div', 82, 12);
+			$$renderer.push(`<input${$.attr('value', model.size)} type="range" class="form-control-range" id="iconSizeInput" min="1" max="10" step="0.1"/>`);
+			$.push_element($$renderer, 'input', 83, 14);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="col-md-4">`);
+			$.push_element($$renderer, 'div', 93, 12);
+			$$renderer.push(`<div class="form-control text-center">`);
+			$.push_element($$renderer, 'div', 94, 14);
+			$$renderer.push(`${$.escape(model.size)}x</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="row mb-3">`);
+			$.push_element($$renderer, 'div', 100, 8);
+			$$renderer.push(`<span class="col-sm-3 col-form-label">`);
+			$.push_element($$renderer, 'span', 101, 10);
+			$$renderer.push(`Pulled Icons</span>`);
+			$.pop_element();
+			$$renderer.push(` <div class="col-sm-9">`);
+			$.push_element($$renderer, 'div', 102, 10);
+			$$renderer.push(`<div class="btn-group" role="group" aria-label="Basic example">`);
+			$.push_element($$renderer, 'div', 103, 12);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(pull);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let p = each_array[$$index];
+
+				$$renderer.push(`<button${$.attr_class(`btn btn-${model.pull == (p == "None" ? undefined : p.toLowerCase()) ? "primary" : "secondary"}`, 'svelte-8eaich')} type="button">`);
+				$.push_element($$renderer, 'button', 105, 16);
+				$$renderer.push(`${$.escape(p)}</button>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="row mb-3">`);
+			$.push_element($$renderer, 'div', 120, 8);
+			$$renderer.push(`<span class="col-sm-3 col-form-label">`);
+			$.push_element($$renderer, 'span', 121, 10);
+			$$renderer.push(`Flip</span>`);
+			$.pop_element();
+			$$renderer.push(` <div class="col-sm-9">`);
+			$.push_element($$renderer, 'div', 122, 10);
+			$$renderer.push(`<div class="btn-group" role="group" aria-label="Basic example">`);
+			$.push_element($$renderer, 'div', 123, 12);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array_1 = $.ensure_array_like(flip);
+
+			for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+				let f = each_array_1[$$index_1];
+
+				$$renderer.push(`<button${$.attr_class(`btn btn-${model.flip == (f == "None" ? undefined : f.toLowerCase()) ? "primary" : "secondary"}`, 'svelte-8eaich')} type="button">`);
+				$.push_element($$renderer, 'button', 125, 16);
+				$$renderer.push(`${$.escape(f)}</button>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="row mb-3">`);
+			$.push_element($$renderer, 'div', 140, 8);
+			$$renderer.push(`<label for="rotateInput" class="col-sm-3 col-form-label">`);
+			$.push_element($$renderer, 'label', 141, 10);
+			$$renderer.push(`Rotate</label>`);
+			$.pop_element();
+			$$renderer.push(` <div class="col-sm-9 row">`);
+			$.push_element($$renderer, 'div', 142, 10);
+			$$renderer.push(`<div class="col-md-8 py-2">`);
+			$.push_element($$renderer, 'div', 143, 12);
+			$$renderer.push(`<input${$.attr('value', model.rotate)} type="range" class="form-control-range" id="rotateInput" min="-360" max="360" step="1"/>`);
+			$.push_element($$renderer, 'input', 144, 14);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="col-md-4">`);
+			$.push_element($$renderer, 'div', 154, 12);
+			$$renderer.push(`<div class="form-control text-center">`);
+			$.push_element($$renderer, 'div', 155, 14);
+			$$renderer.push(`${$.escape(model.rotate)}deg</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="col-md row">`);
+			$.push_element($$renderer, 'div', 163, 4);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array_2 = $.ensure_array_like(icons);
+
+			for (let i = 0, $$length = each_array_2.length; i < $$length; i++) {
+				let icon = each_array_2[i];
+
+				$$renderer.push(`<div class="col text-center hue svelte-8eaich">`);
+				$.push_element($$renderer, 'div', 165, 8);
+
+				Fa($$renderer, {
+					icon,
+					flip: model.flip,
+					pull: model.pull,
+					rotate: model.rotate,
+					size: `${model.size}x`,
+					title: iconsTitles[i]
+				});
+
+				$$renderer.push(`<!----></div>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		Showcase
+	);
+}
+
+Showcase.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Showcase;
+=== 1072 src/routes/showcase.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:submit` to listen to the submit event is deprecated. Use the event attribute `onsubmit` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 78,
+			"column": 12,
+			"character": 2629
+		},
+		"end": {
+			"line": 78,
+			"column": 36,
+			"character": 2653
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 111,
+			"column": 18,
+			"character": 3814
+		},
+		"end": {
+			"line": 111,
+			"column": 45,
+			"character": 3841
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 131,
+			"column": 18,
+			"character": 4498
+		},
+		"end": {
+			"line": 131,
+			"column": 45,
+			"character": 4525
+		}
+	}
+]
+

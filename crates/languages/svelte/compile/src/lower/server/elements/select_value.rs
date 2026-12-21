@@ -23,7 +23,13 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             let plan = self.plan;
             let mut inner = Template::new(b);
             self.process_children(&plan.fragment(el.children).items, &mut inner)?;
-            let statements = inner.finish();
+            let mut statements = inner.finish();
+            // Upstream records an option the renderer writes, not a select.
+            if tag == "option" {
+                let start = compiler_syntax_tree.node(identifier).span.start_offset;
+                statements.splice(0..0, self.push_element(b.string(tag), start));
+                statements.extend(self.pop_element());
+            }
             b.arrow_block(b.parameters(["$$renderer"]), statements, false)
         };
         let (mut arguments, _) = self.spread_args(

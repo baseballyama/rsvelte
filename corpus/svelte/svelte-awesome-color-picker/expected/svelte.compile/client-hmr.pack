@@ -1,0 +1,2613 @@
+# rsvelte pack 1
+=== 2071 src/lib/components/ColorPicker.svelte	css
+
+	span.svelte-13rslnh {
+		position: relative;
+		color: var(--cp-text-color, var(--cp-border-color));
+
+		--alpha-grid-bg:
+			linear-gradient(45deg, #eee 25%, #0000 25%, #0000 75%, #eee 75%) 0 0 / 10px 10px,
+			linear-gradient(45deg, #eee 25%, #0000 25%, #0000 75%, #eee 75%) 5px 5px / 10px 10px;
+	}
+
+	.h.svelte-13rslnh,
+	.a.svelte-13rslnh {
+		display: inline-flex;
+		justify-content: center;
+		--track-height: var(--slider-width, 10px);
+		--track-width: var(--picker-height, 200px);
+		--track-border: none;
+		--thumb-size: calc(var(--slider-width, 10px) - 3px);
+		--thumb-background: white;
+		--thumb-border: 1px solid black;
+		--margin-block: 0;
+
+		--gradient-direction: 0.5turn;
+	}
+	.horizontal.svelte-13rslnh .h:where(.svelte-13rslnh),
+	.horizontal.svelte-13rslnh .a:where(.svelte-13rslnh) {
+		--track-width: calc(var(--picker-width, 200px) - 12px);
+
+		--gradient-direction: 0.25turn;
+		margin: 4px 6px;
+	}
+	.horizontal.svelte-13rslnh .h:where(.svelte-13rslnh) {
+		margin-top: 8px;
+	}
+	.vertical.svelte-13rslnh .h:where(.svelte-13rslnh),
+	.vertical.svelte-13rslnh .a:where(.svelte-13rslnh) {
+		margin-left: 3px;
+	}
+
+	.h.svelte-13rslnh {
+		grid-area: hue;
+
+		--gradient-hue:
+			#ff1500fb, #ffff00 17.2%, #ffff00 18.2%, #00ff00 33.3%, #00ffff 49.5%, #00ffff 51.5%, #0000ff 67.7%,
+			#ff00ff 83.3%, #ff0000;
+		--track-background: linear-gradient(var(--gradient-direction), var(--gradient-hue));
+	}
+
+	.a.svelte-13rslnh {
+		grid-area: alpha;
+		margin-top: 2px;
+
+		/* redefine css variable as it may not be available in case of a portal */
+		--alpha-grid-bg:
+			linear-gradient(45deg, #eee 25%, #0000 25%, #0000 75%, #eee 75%) 0 0 / 10px 10px,
+			linear-gradient(45deg, #eee 25%, #0000 25%, #0000 75%, #eee 75%) 5px 5px / 10px 10px;
+
+		--track-background:
+			linear-gradient(var(--gradient-direction), rgba(0, 0, 0, 0), var(--alphaless-color)), var(--alpha-grid-bg);
+	}
+
+	span.svelte-13rslnh .sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border-width: 0;
+	}
+
+=== 24159 src/lib/components/ColorPicker.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ColorPicker[$.FILENAME] = 'src/lib/components/ColorPicker.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { defaultTexts } from '$lib/utils/texts.js';
+import { trapFocus } from '$lib/utils/trapFocus.js';
+import { colord } from 'colord';
+import { tick } from 'svelte';
+import { Slider } from 'svelte-awesome-slider';
+import Picker from './Picker.svelte';
+import Input from './variant/default/Input.svelte';
+import NullabilityCheckbox from './variant/default/NullabilityCheckbox.svelte';
+import PickerIndicator from './variant/default/PickerIndicator.svelte';
+import Swatches from './variant/default/Swatches.svelte';
+import TextInput from './variant/default/TextInput.svelte';
+import Wrapper from './variant/default/Wrapper.svelte';
+
+var root = $.add_locations($.from_html(`<input type="hidden"/>`), ColorPicker[$.FILENAME], [[366, 2]]);
+var root_1 = $.add_locations($.from_html(`<div class="a svelte-13rslnh"><!></div>`), ColorPicker[$.FILENAME], [[394, 3]]);
+var root_2 = $.add_locations($.from_html(`<!> <!> <div class="h svelte-13rslnh"><!></div> <!> <!> <!> <!>`, 1), ColorPicker[$.FILENAME], [[381, 2]]);
+var root_3 = $.add_locations($.from_html(`<span><!> <!></span>`), ColorPicker[$.FILENAME], [[362, 0]]);
+
+function ColorPicker($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ColorPicker);
+
+	/** customize the ColorPicker component parts. Can be used to display a Chrome variant or an Accessibility Notice */
+	/** input label, hidden when the ColorPicker is always shown (prop `isDialog={false}`) */
+	/** input name, useful in a native form */
+	/** if set to true, the color picker becomes nullable (rgb, hsv and hex set to undefined) */
+	/** rgb color */
+	/** hsv color */
+	/** hex color */
+	/** Colord color */
+	/** indicator whether the selected color is light or dark */
+	/** if set to false, disables the alpha channel */
+	/** if set to false, the input and the label will not be displayed and the ColorPicker will always be visible */
+	/** indicator of the popup state */
+	/** if set to "responsive", the popup will adjust its x and y position depending on the available window space, "responsive-x" and "responsive-y" limit the behavior to either the x or y axis */
+	/** directionality left to right, or right to left*/
+	/** if set to false, hide the hex, rgb and hsv text inputs */
+	/** configure which hex, rgb and hsv inputs will be visible and in which order. If overridden, it is necessary to provide at least one value */
+	/** If set to "horizontal", the hue and alpha sliders will be displayed horizontally. It is necessary to set this props to "horizontal" for the ChromeVariant */
+	/** If set to true, it will not be possible to close the color picker by clicking outside */
+	/** used with the A11yVariant. Define the accessibility examples in the color picker */
+	/** required WCAG contrast level */
+	/** all translation tokens used in the library; can be partially overridden; see [full object type](https://github.com/Ennoriel/svelte-awesome-color-picker/blob/master/src/lib/utils/texts.ts) */
+	/** all a11y translation tokens used in the library; override with translations if necessary; see [full object type](https://github.com/Ennoriel/svelte-awesome-color-picker/blob/master/src/lib/utils/texts.ts) */
+	/** listener, dispatch an event when the color changes */
+	/** Optional array of color swatches to display below the picker */
+	let components = $.prop($$props, 'components', 19, () => ({})),
+		label = $.prop($$props, 'label', 3, 'Choose a color'),
+		name = $.prop($$props, 'name', 3, undefined),
+		nullable = $.prop($$props, 'nullable', 3, false),
+		rgb = $.prop($$props, 'rgb', 31, () => $.tag_proxy($.proxy(nullable() ? null : { r: 255, g: 0, b: 0, a: 1 }), 'rgb')),
+		hsv = $.prop($$props, 'hsv', 31, () => $.tag_proxy($.proxy(nullable() ? null : { h: 0, s: 100, v: 100, a: 1 }), 'hsv')),
+		hex = $.prop($$props, 'hex', 31, () => $.tag_proxy($.proxy(nullable() ? null : '#ff0000'), 'hex')),
+		color = $.prop($$props, 'color', 15, null),
+		isDark = $.prop($$props, 'isDark', 15, false),
+		isAlpha = $.prop($$props, 'isAlpha', 3, true),
+		isDialog = $.prop($$props, 'isDialog', 3, true),
+		isOpen = $.prop($$props, 'isOpen', 31, () => !isDialog()),
+		position = $.prop($$props, 'position', 3, 'responsive'),
+		dir = $.prop($$props, 'dir', 3, 'ltr'),
+		isTextInput = $.prop($$props, 'isTextInput', 3, true),
+		textInputModes = $.prop($$props, 'textInputModes', 19, () => ['hex', 'rgb', 'hsv']),
+		sliderDirection = $.prop($$props, 'sliderDirection', 3, 'vertical'),
+		disableCloseClickOutside = $.prop($$props, 'disableCloseClickOutside', 3, false),
+		a11yColors = $.prop($$props, 'a11yColors', 19, () => [{ bgHex: '#ffffff' }]),
+		a11yLevel = $.prop($$props, 'a11yLevel', 3, 'AA'),
+		texts = $.prop($$props, 'texts', 3, undefined),
+		a11yTexts = $.prop($$props, 'a11yTexts', 3, undefined);
+
+	/**
+	 * Internal old values to trigger color conversion
+	 */
+	let _rgb = $.tag($.state($.proxy({ r: 255, g: 0, b: 0, a: 1 })), '_rgb');
+
+	let _hsv = $.tag($.state($.proxy({ h: 0, s: 100, v: 100, a: 1 })), '_hsv');
+	let _hex = $.tag($.state('#ff0000'), '_hex');
+	let isUndefined = $.tag($.state(false), 'isUndefined');
+
+	// svelte-ignore state_referenced_locally
+	let _isUndefined = $.tag($.state($.proxy($.get(isUndefined))), '_isUndefined');
+
+	let spanElement = $.tag($.state(void 0), 'spanElement');
+	let labelElement = $.tag($.state(void 0), 'labelElement');
+	let wrapper = $.tag($.state(void 0), 'wrapper');
+	let trap = undefined;
+	let innerWidth = $.tag($.state(1080), 'innerWidth');
+	let innerHeight = $.tag($.state(720), 'innerHeight');
+	const wrapperPadding = 12;
+
+	const default_components = {
+		pickerIndicator: PickerIndicator,
+		textInput: TextInput,
+		input: Input,
+		nullabilityCheckbox: NullabilityCheckbox,
+		wrapper: Wrapper
+	};
+
+	function getComponents() {
+		return { ...default_components, ...components() };
+	}
+
+	function getTexts() {
+		return {
+			label: { ...defaultTexts.label, ...texts()?.label },
+			color: { ...defaultTexts.color, ...texts()?.color },
+			changeTo: texts()?.changeTo ?? defaultTexts.changeTo,
+			swatch: { ...texts()?.swatch, ...defaultTexts.swatch }
+		};
+	}
+
+	function mousedown({ target }) {
+		if (isDialog()) {
+			if ($.get(labelElement)?.contains(target) || $.get(labelElement)?.isSameNode(target)) {
+				isOpen(!isOpen());
+			} else if (isOpen() && !$.get(wrapper)?.contains(target) && !disableCloseClickOutside()) {
+				isOpen(false);
+			}
+		}
+	}
+
+	function keyup({ key, target }) {
+		if (!isDialog() || !$.get(labelElement) || !$.get(spanElement)) {
+			return;
+		} else if ($.strict_equals(key, 'Enter') && $.get(labelElement).contains(target)) {
+			isOpen(!isOpen());
+
+			setTimeout(() => {
+				if ($.get(wrapper)) trap = trapFocus($.get(wrapper));
+			});
+		} else if ($.strict_equals(key, 'Escape') && isOpen()) {
+			isOpen(false);
+
+			if ($.get(spanElement).contains(target)) {
+				$.get(labelElement)?.focus();
+				trap?.destroy();
+			}
+		}
+	}
+
+	function selectSwatch(color) {
+		hex(color);
+		hsv(colord(color).toHsv());
+		rgb(colord(color).toRgb());
+		$.set(_isUndefined, false);
+		$.set(isUndefined, false);
+		updateColor();
+	}
+
+	function hasColorChanged() {
+		return !(hsv() && rgb() && $.strict_equals(hsv().h, $.get(_hsv).h) && $.strict_equals(hsv().s, $.get(_hsv).s) && $.strict_equals(hsv().v, $.get(_hsv).v) && $.strict_equals(hsv().a, $.get(_hsv).a) && $.strict_equals(rgb().r, $.get(_rgb).r) && $.strict_equals(rgb().g, $.get(_rgb).g) && $.strict_equals(rgb().b, $.get(_rgb).b) && $.strict_equals(rgb().a, $.get(_rgb).a) && $.strict_equals(hex(), $.get(_hex)));
+	}
+
+	/**
+	 * using a function seems to trigger the exported value change only once when all of them has been updated
+	 * and not just after the hsv change
+	 */
+	function updateColor() {
+		if ($.get(isUndefined) && !$.get(_isUndefined)) {
+			$.set(_isUndefined, true);
+			hsv(null);
+			rgb(null);
+			hex(null);
+			$$props.onInput?.({ color: color(), hsv: hsv(), rgb: rgb(), hex: hex() });
+
+			return;
+		} else if ($.get(_isUndefined) && !$.get(isUndefined)) {
+			$.set(_isUndefined, false);
+			hsv($.snapshot($.get(_hsv)));
+			rgb($.snapshot($.get(_rgb)));
+			hex($.snapshot($.get(_hex)));
+			$$props.onInput?.({ color: color(), hsv: hsv(), rgb: rgb(), hex: hex() });
+
+			return;
+		} else if (!hsv() && !rgb() && !hex()) {
+			$.set(isUndefined, $.set(_isUndefined, true), true);
+			$$props.onInput?.({ color: null, hsv: hsv(), rgb: rgb(), hex: hex() });
+
+			return;
+		} else if (!hasColorChanged()) {
+			return;
+		}
+
+		$.set(isUndefined, false);
+
+		// reinitialize empty alpha values
+		if (hsv() && $.strict_equals(hsv().a, undefined)) hsv({ ...hsv(), a: 1 });
+
+		if ($.strict_equals($.get(_hsv).a, undefined)) $.set(_hsv, { ...$.get(_hsv), a: 1 }, true);
+		if (rgb() && $.strict_equals(rgb().a, undefined)) rgb({ ...rgb(), a: 1 });
+		if ($.strict_equals($.get(_rgb).a, undefined)) $.set(_rgb, { ...$.get(_rgb), a: 1 }, true);
+		if ($.strict_equals(hex()?.substring(7), 'ff')) hex(hex().substring(0, 7));
+		if ($.strict_equals($.get(_hex)?.substring(7), 'ff')) $.set(_hex, $.get(_hex).substring(0, 7), true);
+
+		// triggers color computation from the color that changed or if it is the only color defined
+		if (hsv() && ($.strict_equals(hsv().h, $.get(_hsv).h, false) || $.strict_equals(hsv().s, $.get(_hsv).s, false) || $.strict_equals(hsv().v, $.get(_hsv).v, false) || $.strict_equals(hsv().a, $.get(_hsv).a, false) || !rgb() && !hex())) {
+			color(colord(hsv()));
+			rgb(color().toRgb());
+			hex(color().toHex());
+		} else if (rgb() && ($.strict_equals(rgb().r, $.get(_rgb).r, false) || $.strict_equals(rgb().g, $.get(_rgb).g, false) || $.strict_equals(rgb().b, $.get(_rgb).b, false) || $.strict_equals(rgb().a, $.get(_rgb).a, false) || !hsv() && !hex())) {
+			color(colord(rgb()));
+			hex(color().toHex());
+			hsv(color().toHsv());
+		} else if (hex() && ($.strict_equals(hex(), $.get(_hex), false) || !hsv() && !rgb())) {
+			color(colord(hex()));
+			rgb(color().toRgb());
+			hsv(color().toHsv());
+		}
+
+		if (color()) {
+			isDark(color().isDark());
+		}
+
+		if (!hex() || !hsv() || !rgb()) return;
+
+		// update old colors
+		$.set(_hsv, $.snapshot(hsv()), true);
+
+		$.set(_rgb, $.snapshot(rgb()), true);
+		$.set(_hex, hex(), true);
+		$.set(_isUndefined, $.get(isUndefined), true);
+		$$props.onInput?.({ color: color(), hsv: hsv(), rgb: rgb(), hex: hex() });
+	}
+
+	$.user_effect(() => {
+		if (hsv() || rgb() || hex()) updateColor();
+	});
+
+	$.user_effect(() => {
+		$.get(isUndefined);
+		updateColor();
+	});
+
+	function updateLetter(letter) {
+		return (letterValue) => {
+			if (!hsv()) {
+				$.set(isUndefined, false);
+				$.set(_isUndefined, false);
+				hsv($.snapshot($.get(_hsv)));
+			}
+
+			hsv({ ...hsv(), [letter]: letterValue });
+		};
+	}
+
+	function updateLetters(letters) {
+		return (color) => {
+			if (!hsv()) {
+				$.set(isUndefined, false);
+				$.set(_isUndefined, false);
+				hsv($.snapshot($.get(_hsv)));
+			}
+
+			hsv({
+				...hsv(),
+				...Object.fromEntries(letters.map((letter) => [letter, color[letter]]))
+			});
+		};
+	}
+
+	async function wrapperBoundaryCheck() {
+		(await $.track_reactivity_loss(tick()))();
+
+		if ($.strict_equals(position(), 'fixed') || !isOpen() || !isDialog() || !$.get(labelElement) || !$.get(wrapper)) return;
+
+		const wrapperRect = $.get(wrapper).getBoundingClientRect();
+		const labelRect = $.get(labelElement).getBoundingClientRect();
+
+		if ($.strict_equals(position(), 'responsive') || $.strict_equals(position(), 'responsive-y')) {
+			const isWrapperToLow = labelRect.top + wrapperRect.height + wrapperPadding > $.get(innerHeight);
+
+			if (isWrapperToLow) {
+				$.get(wrapper).style.top = `-${wrapperRect.height + wrapperPadding}px`;
+			} else {
+				$.get(wrapper).style.top = `${labelRect.height + wrapperPadding}px`;
+			}
+		}
+
+		if ($.strict_equals(position(), 'responsive') || $.strict_equals(position(), 'responsive-x')) {
+			if ($.strict_equals(dir(), 'rtl')) {
+				const isWrapperToLeft = labelRect.left + labelRect.width - wrapperRect.width < 0;
+
+				console.log(...$.log_if_contains_state('log', isWrapperToLeft, labelRect.left - wrapperRect.width, labelRect.left, wrapperRect.width));
+
+				if (isWrapperToLeft) {
+					$.get(wrapper).style.left = `0px`;
+				} else {
+					$.get(wrapper).style.left = `${labelRect.width - wrapperRect.width}px`;
+				}
+			} else {
+				const isWrapperToRight = labelRect.left + wrapperRect.width > $.get(innerWidth);
+
+				if (isWrapperToRight) {
+					$.get(wrapper).style.left = `${labelRect.width - wrapperRect.width}px`;
+				} else {
+					$.get(wrapper).style.left = `0px`;
+				}
+			}
+		}
+	}
+
+	$.user_effect(() => {
+		if ($.get(innerWidth) && $.get(innerHeight) && isOpen()) wrapperBoundaryCheck();
+	});
+
+	const CPComponents = $.tag($.derived(getComponents), 'CPComponents');
+	var $$exports = { ...$.legacy_api() };
+	var span = root_3();
+
+	$.event('mousedown', $.window, mousedown);
+	$.event('keyup', $.window, keyup);
+	$.event('scroll', $.window, wrapperBoundaryCheck);
+
+	var node = $.child(span);
+
+	{
+		var consequent = ($$anchor) => {
+			var fragment = $.comment();
+			var node_1 = $.first_child(fragment);
+
+			$.add_svelte_meta(
+				() => $.component(node_1, () => $.get(CPComponents).input, ($$anchor, CPComponents_input) => {
+					CPComponents_input($$anchor, {
+						get hex() {
+							return hex();
+						},
+
+						get label() {
+							return label();
+						},
+
+						get name() {
+							return name();
+						},
+
+						get dir() {
+							return dir();
+						},
+
+						get labelElement() {
+							return $.get(labelElement);
+						},
+
+						set labelElement($$value) {
+							$.set(labelElement, $$value, true);
+						}
+					});
+				}),
+				'component',
+				ColorPicker,
+				364,
+				2,
+				{ componentTag: 'CPComponents.input' }
+			);
+
+			$.append($$anchor, fragment);
+		};
+
+		var consequent_1 = ($$anchor) => {
+			var input = root();
+
+			$.remove_input_defaults(input);
+
+			$.template_effect(() => {
+				$.set_value(input, hex());
+				$.set_attribute(input, 'name', name());
+			});
+
+			root.hydrate_assign_locations(input);
+			$.append($$anchor, input);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (isDialog()) $$render(consequent); else if (name()) $$render(consequent_1, 1);
+			}),
+			'if',
+			ColorPicker,
+			363,
+			1
+		);
+	}
+
+	var node_2 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => $.component(node_2, () => $.get(CPComponents).wrapper, ($$anchor, CPComponents_wrapper) => {
+			CPComponents_wrapper($$anchor, {
+				get isOpen() {
+					return isOpen();
+				},
+
+				get isDialog() {
+					return isDialog();
+				},
+
+				get wrapper() {
+					return $.get(wrapper);
+				},
+
+				set wrapper($$value) {
+					$.set(wrapper, $$value, true);
+				},
+
+				children: $.wrap_snippet(ColorPicker, ($$anchor, $$slotProps) => {
+					var fragment_1 = root_2();
+					var node_3 = $.first_child(fragment_1);
+
+					{
+						var consequent_2 = ($$anchor) => {
+							var fragment_2 = $.comment();
+							var node_4 = $.first_child(fragment_2);
+
+							{
+								let $0 = $.derived(getTexts);
+
+								$.add_svelte_meta(
+									() => $.component(node_4, () => $.get(CPComponents).nullabilityCheckbox, ($$anchor, CPComponents_nullabilityCheckbox) => {
+										CPComponents_nullabilityCheckbox($$anchor, {
+											get texts() {
+												return $.get($0);
+											},
+
+											get isUndefined() {
+												return $.get(isUndefined);
+											},
+
+											set isUndefined($$value) {
+												$.set(isUndefined, $$value, true);
+											}
+										});
+									}),
+									'component',
+									ColorPicker,
+									370,
+									3,
+									{ componentTag: 'CPComponents.nullabilityCheckbox' }
+								);
+							}
+
+							$.append($$anchor, fragment_2);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_3, ($$render) => {
+								if (nullable()) $$render(consequent_2);
+							}),
+							'if',
+							ColorPicker,
+							369,
+							2
+						);
+					}
+
+					var node_5 = $.sibling(node_3, 2);
+
+					{
+						let $0 = $.derived(getComponents);
+						let $1 = $.derived(() => hsv()?.h ?? $.get(_hsv).h);
+						let $2 = $.derived(() => hsv()?.s ?? $.get(_hsv).s);
+						let $3 = $.derived(() => hsv()?.v ?? $.get(_hsv).v);
+						let $4 = $.derived(() => updateLetters(['s', 'v']));
+						let $5 = $.derived(getTexts);
+
+						$.add_svelte_meta(
+							() => Picker(node_5, {
+								get components() {
+									return $.get($0);
+								},
+
+								get h() {
+									return $.get($1);
+								},
+
+								get s() {
+									return $.get($2);
+								},
+
+								get v() {
+									return $.get($3);
+								},
+
+								get onInput() {
+									return $.get($4);
+								},
+
+								get isDark() {
+									return isDark();
+								},
+
+								get texts() {
+									return $.get($5);
+								}
+							}),
+							'component',
+							ColorPicker,
+							372,
+							2,
+							{ componentTag: 'Picker' }
+						);
+					}
+
+					var div = $.sibling(node_5, 2);
+					var node_6 = $.child(div);
+
+					{
+						let $0 = $.derived(() => hsv()?.h ?? $.get(_hsv).h);
+						let $1 = $.derived(() => updateLetter('h'));
+						let $2 = $.derived(() => $.strict_equals(sliderDirection(), 'vertical'));
+						let $3 = $.derived(() => getTexts().label.h);
+
+						$.add_svelte_meta(
+							() => Slider(node_6, {
+								min: 0,
+								max: 360,
+								step: 1,
+								get value() {
+									return $.get($0);
+								},
+
+								get onInput() {
+									return $.get($1);
+								},
+
+								get direction() {
+									return sliderDirection();
+								},
+
+								get reverse() {
+									return $.get($2);
+								},
+
+								get ariaLabel() {
+									return $.get($3);
+								}
+							}),
+							'component',
+							ColorPicker,
+							382,
+							3,
+							{ componentTag: 'Slider' }
+						);
+					}
+
+					$.reset(div);
+
+					var node_7 = $.sibling(div, 2);
+
+					{
+						var consequent_3 = ($$anchor) => {
+							var div_1 = root_1();
+							let styles;
+							var node_8 = $.child(div_1);
+
+							{
+								let $0 = $.derived(() => hsv()?.a ?? $.get(_hsv).a);
+								let $1 = $.derived(() => updateLetter('a'));
+								let $2 = $.derived(() => $.strict_equals(sliderDirection(), 'vertical'));
+								let $3 = $.derived(() => getTexts().label.a);
+
+								$.add_svelte_meta(
+									() => Slider(node_8, {
+										min: 0,
+										max: 1,
+										step: 0.01,
+										get value() {
+											return $.get($0);
+										},
+
+										get onInput() {
+											return $.get($1);
+										},
+
+										get direction() {
+											return sliderDirection();
+										},
+
+										get reverse() {
+											return $.get($2);
+										},
+
+										get ariaLabel() {
+											return $.get($3);
+										}
+									}),
+									'component',
+									ColorPicker,
+									395,
+									4,
+									{ componentTag: 'Slider' }
+								);
+							}
+
+							$.reset(div_1);
+							$.template_effect(($0) => styles = $.set_style(div_1, '', styles, { '--alphaless-color': $0 }), [() => (hex() ? hex() : $.get(_hex)).substring(0, 7)]);
+							root_1.hydrate_assign_locations(div_1);
+							$.append($$anchor, div_1);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_7, ($$render) => {
+								if (isAlpha()) $$render(consequent_3);
+							}),
+							'if',
+							ColorPicker,
+							393,
+							2
+						);
+					}
+
+					var node_9 = $.sibling(node_7, 2);
+
+					{
+						var consequent_4 = ($$anchor) => {
+							var fragment_3 = $.comment();
+							var node_10 = $.first_child(fragment_3);
+
+							{
+								let $0 = $.derived(getTexts);
+
+								$.add_svelte_meta(
+									() => Swatches(node_10, {
+										get swatches() {
+											return $$props.swatches;
+										},
+										selectSwatch,
+										get texts() {
+											return $.get($0);
+										}
+									}),
+									'component',
+									ColorPicker,
+									409,
+									3,
+									{ componentTag: 'Swatches' }
+								);
+							}
+
+							$.append($$anchor, fragment_3);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_9, ($$render) => {
+								if ($$props.swatches && $$props.swatches.length > 0) $$render(consequent_4);
+							}),
+							'if',
+							ColorPicker,
+							408,
+							2
+						);
+					}
+
+					var node_11 = $.sibling(node_9, 2);
+
+					{
+						var consequent_5 = ($$anchor) => {
+							var fragment_4 = $.comment();
+							var node_12 = $.first_child(fragment_4);
+
+							{
+								let $0 = $.derived(() => hex() ?? $.get(_hex));
+								let $1 = $.derived(() => rgb() ?? $.get(_rgb));
+								let $2 = $.derived(() => hsv() ?? $.get(_hsv));
+								let $3 = $.derived(getTexts);
+
+								$.add_svelte_meta(
+									() => $.component(node_12, () => $.get(CPComponents).textInput, ($$anchor, CPComponents_textInput) => {
+										CPComponents_textInput($$anchor, {
+											get hex() {
+												return $.get($0);
+											},
+
+											get rgb() {
+												return $.get($1);
+											},
+
+											get hsv() {
+												return $.get($2);
+											},
+
+											onInput: (color) => {
+												if (color.hsv) {
+													hsv(color.hsv);
+												} else if (color.rgb) {
+													rgb(color.rgb);
+												} else if (color.hex) {
+													hex(color.hex);
+												}
+											},
+
+											get isAlpha() {
+												return isAlpha();
+											},
+
+											get textInputModes() {
+												return textInputModes();
+											},
+
+											get texts() {
+												return $.get($3);
+											}
+										});
+									}),
+									'component',
+									ColorPicker,
+									413,
+									3,
+									{ componentTag: 'CPComponents.textInput' }
+								);
+							}
+
+							$.append($$anchor, fragment_4);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_11, ($$render) => {
+								if (isTextInput()) $$render(consequent_5);
+							}),
+							'if',
+							ColorPicker,
+							412,
+							2
+						);
+					}
+
+					var node_13 = $.sibling(node_11, 2);
+
+					{
+						var consequent_6 = ($$anchor) => {
+							var fragment_5 = $.comment();
+							var node_14 = $.first_child(fragment_5);
+
+							{
+								let $0 = $.derived(getComponents);
+								let $1 = $.derived(() => hex() || '#00000000');
+
+								$.add_svelte_meta(
+									() => $.component(node_14, () => $.get(CPComponents).a11yNotice, ($$anchor, CPComponents_a11yNotice) => {
+										CPComponents_a11yNotice($$anchor, {
+											get components() {
+												return $.get($0);
+											},
+
+											get a11yColors() {
+												return a11yColors();
+											},
+
+											get hex() {
+												return $.get($1);
+											},
+
+											get a11yTexts() {
+												return a11yTexts();
+											},
+
+											get a11yLevel() {
+												return a11yLevel();
+											}
+										});
+									}),
+									'component',
+									ColorPicker,
+									432,
+									3,
+									{ componentTag: 'CPComponents.a11yNotice' }
+								);
+							}
+
+							$.append($$anchor, fragment_5);
+						};
+
+						var d = $.derived(() => getComponents().a11yNotice);
+
+						$.add_svelte_meta(
+							() => $.if(node_13, ($$render) => {
+								if ($.get(d)) $$render(consequent_6);
+							}),
+							'if',
+							ColorPicker,
+							431,
+							2
+						);
+					}
+
+					root_2.hydrate_assign_locations(fragment_1);
+					$.append($$anchor, fragment_1);
+				}),
+				$$slots: { default: true }
+			});
+		}),
+		'component',
+		ColorPicker,
+		368,
+		1,
+		{ componentTag: 'CPComponents.wrapper' }
+	);
+
+	$.reset(span);
+	$.bind_this(span, ($$value) => $.set(spanElement, $$value), () => $.get(spanElement));
+	$.template_effect(() => $.set_class(span, 1, `color-picker ${sliderDirection() ?? ''}`, 'svelte-13rslnh'));
+
+	$.bind_window_size('innerWidth', function set($$value) {
+		$.set(innerWidth, $$value, true);
+	});
+
+	$.bind_window_size('innerHeight', function set($$value) {
+		$.set(innerHeight, $$value, true);
+	});
+
+	root_3.hydrate_assign_locations(span);
+	$.append($$anchor, span);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	ColorPicker = $.hmr(ColorPicker);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-13rslnh');
+		ColorPicker[$.HMR].update(module.default);
+	});
+}
+
+export default ColorPicker;
+=== 1118 src/lib/components/Picker.svelte	css
+
+	.picker.svelte-1f35vwa {
+		position: relative;
+		display: inline-block;
+		width: var(--picker-width, 200px);
+		height: var(--picker-height, 200px);
+		background:
+			linear-gradient(#ffffff00, #000000ff), linear-gradient(0.25turn, #ffffffff, #00000000), var(--picker-color-bg);
+		border-radius: var(--picker-radius, 8px);
+		outline: none;
+		user-select: none;
+		cursor: pointer;
+	}
+
+	.s.svelte-1f35vwa,
+	.v.svelte-1f35vwa {
+		position: absolute;
+		--track-background: none;
+		--track-border: none;
+		--thumb-background: none;
+		--thumb-border: none;
+		--thumb-size: 2px;
+		--margin-block: 0;
+		--track-height: var(--picker-indicator-size, 10px);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+
+	.s.svelte-1f35vwa {
+		top: calc(var(--pos-y) * (var(--picker-height, 200px) - var(--picker-indicator-size, 10px) - 4px) / 100 + 2px);
+		left: 2px;
+		--track-width: calc(var(--picker-width, 200px) - 4px);
+	}
+
+	.v.svelte-1f35vwa {
+		top: 2px;
+		left: calc(var(--pos-x) * (var(--picker-width, 200px) - var(--picker-indicator-size, 10px) - 4px) / 100 + 2px);
+		--track-width: calc(var(--picker-height, 200px) - 4px);
+	}
+
+=== 4819 src/lib/components/Picker.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Picker[$.FILENAME] = 'src/lib/components/Picker.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { colord } from 'colord';
+import { Slider } from 'svelte-awesome-slider';
+
+var root = $.add_locations($.from_html(`<div class="picker svelte-1f35vwa"><!> <div class="s svelte-1f35vwa"><!></div> <div class="v svelte-1f35vwa"><!></div></div>`), Picker[$.FILENAME], [[89, 0, [[99, 1], [108, 1]]]]);
+
+function Picker($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Picker);
+
+	/** customize the ColorPicker component parts. Can be used to display a Chrome variant or an Accessibility Notice */
+	/** hue value */
+	/** saturation value */
+	/** vibrance value */
+	/** indicator whether the selected color is light or dark */
+	/** all translation tokens used in the library; can be partially overridden; see [full object type](https://github.com/Ennoriel/svelte-awesome-color-picker/blob/master/src/lib/utils/texts.ts) */
+	/** listener, dispatch an event when the user drags, clicks or tabs at the picker */
+	let s = $.prop($$props, 's', 15),
+		v = $.prop($$props, 'v', 15);
+
+	let picker = $.tag($.state(void 0), 'picker');
+	let isMouseDown = false;
+	let pos = $.tag($.state($.proxy({ x: 100, y: 0 })), 'pos');
+	let pickerColorBg = $.tag($.derived(() => colord({ h: $$props.h, s: 100, v: 100, a: 1 }).toHex()), 'pickerColorBg');
+
+	function clamp(value, min, max) {
+		return Math.min(Math.max(min, value), max);
+	}
+
+	function onClick(e) {
+		if (!$.get(picker)) return;
+
+		const { width, left, height, top } = $.get(picker).getBoundingClientRect();
+
+		const mouse = {
+			x: clamp(e.clientX - left, 0, width),
+			y: clamp(e.clientY - top, 0, height)
+		};
+
+		s(clamp(mouse.x / width, 0, 1) * 100);
+		v(clamp((height - mouse.y) / height, 0, 1) * 100);
+		updateColor();
+	}
+
+	function pickerMousedown(e) {
+		e.preventDefault();
+
+		if ($.strict_equals(e.button, 0)) {
+			isMouseDown = true;
+			onClick(e);
+		}
+	}
+
+	function mouseUp() {
+		isMouseDown = false;
+	}
+
+	function mouseMove(e) {
+		if (isMouseDown) onClick(e);
+	}
+
+	function touch(e) {
+		e.preventDefault();
+		onClick(e.changedTouches[0]);
+	}
+
+	$.user_effect(() => {
+		if ($.strict_equals(typeof s(), 'number') && $.strict_equals(typeof v(), 'number') && $.get(picker)) $.set(pos, { x: s(), y: 100 - v() }, true);
+	});
+
+	function updateColor(color = {}) {
+		$$props.onInput({ s: s(), v: v(), ...color });
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+
+	$.event('mouseup', $.window, mouseUp);
+	$.event('mousemove', $.window, mouseMove);
+
+	let styles;
+	var node = $.child(div);
+
+	$.add_svelte_meta(
+		() => $.component(node, () => $$props.components.pickerIndicator, ($$anchor, components_pickerIndicator) => {
+			components_pickerIndicator($$anchor, {
+				get pos() {
+					return $.get(pos);
+				},
+
+				get isDark() {
+					return $$props.isDark;
+				}
+			});
+		}),
+		'component',
+		Picker,
+		98,
+		1,
+		{ componentTag: 'components.pickerIndicator' }
+	);
+
+	var div_1 = $.sibling(node, 2);
+	let styles_1;
+	var node_1 = $.child(div_1);
+
+	$.add_svelte_meta(
+		() => Slider(node_1, {
+			get value() {
+				return s();
+			},
+			onInput: (s) => updateColor({ s }),
+			keyboardOnly: true,
+			ariaValueText: (value) => `${value}%`,
+			get ariaLabel() {
+				return $$props.texts.label.s;
+			}
+		}),
+		'component',
+		Picker,
+		100,
+		2,
+		{ componentTag: 'Slider' }
+	);
+
+	$.reset(div_1);
+
+	var div_2 = $.sibling(div_1, 2);
+	let styles_2;
+	var node_2 = $.child(div_2);
+
+	$.add_svelte_meta(
+		() => Slider(node_2, {
+			get value() {
+				return v();
+			},
+			onInput: (v) => updateColor({ v }),
+			keyboardOnly: true,
+			ariaValueText: (value) => `${value}%`,
+			direction: 'vertical',
+			get ariaLabel() {
+				return $$props.texts.label.v;
+			}
+		}),
+		'component',
+		Picker,
+		109,
+		2,
+		{ componentTag: 'Slider' }
+	);
+
+	$.reset(div_2);
+	$.reset(div);
+	$.bind_this(div, ($$value) => $.set(picker, $$value), () => $.get(picker));
+
+	$.template_effect(() => {
+		styles = $.set_style(div, '', styles, { '--picker-color-bg': $.get(pickerColorBg) });
+		styles_1 = $.set_style(div_1, '', styles_1, { '--pos-y': $.get(pos).y });
+		styles_2 = $.set_style(div_2, '', styles_2, { '--pos-x': $.get(pos).x });
+	});
+
+	$.delegated('mousedown', div, pickerMousedown);
+	$.delegated('touchstart', div, touch, void 0, true);
+	$.delegated('touchmove', div, touch, void 0, true);
+	$.delegated('touchend', div, touch);
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Picker = $.hmr(Picker);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1f35vwa');
+		Picker[$.HMR].update(module.default);
+	});
+}
+
+export default Picker;
+
+$.delegate(['mousedown', 'touchstart', 'touchmove', 'touchend']);
+=== 867 src/lib/components/variant/accessibility/A11yHorizontalWrapper.svelte	css
+
+	div.svelte-h6u3ly {
+		padding: 6px;
+		background-color: var(--cp-bg-color, white);
+		margin: 0 10px 10px;
+		border: 1px solid var(--cp-border-color, black);
+		border-radius: 12px;
+		display: none;
+		width: max-content;
+	}
+	.is-open.svelte-h6u3ly {
+		display: block;
+	}
+	@media (min-width: 768px) {
+		.is-open.svelte-h6u3ly {
+			display: grid;
+			gap: 5px;
+			grid-template:
+				'nullable . . .'
+				'picker hue alpha a11y'
+				'input input input a11y';
+			grid-template-rows: auto var(--picker-height, 200px) auto;
+		}
+	}
+
+	div.svelte-h6u3ly .picker {
+		grid-area: picker;
+	}
+
+	div.svelte-h6u3ly .text-input {
+		grid-area: input;
+	}
+
+	div.svelte-h6u3ly .a11y-notice {
+		grid-area: a11y;
+		margin: 0 4px 0 6px;
+	}
+
+	[role='dialog'].svelte-h6u3ly {
+		position: absolute;
+		top: calc(var(--input-size, 25px) + 12px);
+		left: 0;
+		z-index: var(--picker-z-index, 2);
+	}
+
+=== 1646 src/lib/components/variant/accessibility/A11yHorizontalWrapper.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+A11yHorizontalWrapper[$.FILENAME] = 'src/lib/components/variant/accessibility/A11yHorizontalWrapper.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div aria-label="color picker"><!></div>`), A11yHorizontalWrapper[$.FILENAME], [[16, 0]]);
+
+function A11yHorizontalWrapper($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, A11yHorizontalWrapper);
+
+	/** DOM element of the Color Picker popup wrapper */
+	/** indicator of the popup state */
+	/** if set to true, the wrapper should have a dialog role and be absolute. It should be relative otherwise */
+	/** children */
+	let wrapper = $.prop($$props, 'wrapper', 15);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	let classes;
+	var node = $.child(div);
+
+	$.add_svelte_meta(() => $.snippet(node, () => $$props.children), 'render', A11yHorizontalWrapper, 23, 1, { snippetName: 'children' });
+	$.reset(div);
+	$.bind_this(div, ($$value) => wrapper($$value), () => wrapper());
+
+	$.template_effect(() => {
+		classes = $.set_class(div, 1, 'wrapper svelte-h6u3ly', null, classes, { 'is-open': $$props.isOpen });
+		$.set_attribute(div, 'role', $$props.isDialog ? 'dialog' : undefined);
+	});
+
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	A11yHorizontalWrapper = $.hmr(A11yHorizontalWrapper);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-h6u3ly');
+		A11yHorizontalWrapper[$.HMR].update(module.default);
+	});
+}
+
+export default A11yHorizontalWrapper;
+=== 726 src/lib/components/variant/accessibility/A11yNotice.svelte	css
+
+	.a11y-notice.svelte-1j34xld {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		grid-template-rows: auto repeat(var(--item-count), 1fr) auto;
+		justify-items: stretch;
+		align-items: center;
+		gap: 0 12px;
+		width: max-content;
+	}
+	.title.svelte-1j34xld {
+		margin: 12px 0 0;
+		grid-column: 1 / 3;
+		background: none;
+		border: none;
+		padding: 0 8px;
+		line-height: 24px;
+	}
+
+	@media (min-width: 768px) {
+		.title.svelte-1j34xld {
+			margin: 0;
+		}
+	}
+
+	.guidelines.svelte-1j34xld {
+		grid-column: 1 / 3;
+		margin-top: 10px;
+		font-size: 12px;
+	}
+
+	.svelte-1j34xld:focus-visible,
+	.guidelines.svelte-1j34xld :focus-visible {
+		border-radius: 2px;
+		outline: 2px solid var(--focus-color, red);
+		outline-offset: 2px;
+	}
+
+=== 4274 src/lib/components/variant/accessibility/A11yNotice.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+A11yNotice[$.FILENAME] = 'src/lib/components/variant/accessibility/A11yNotice.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { defaultA11yTexts } from '$lib/utils/texts.js';
+import { extend } from 'colord';
+import a11yPlugin from 'colord/plugins/a11y';
+import { getNumberOfGradeFailed } from './grades.js';
+import { getContrast } from '$lib/utils/colors.js';
+
+var root = $.add_locations($.from_html(`<span class="guidelines svelte-1j34xld"></span>`), A11yNotice[$.FILENAME], [[60, 2]]);
+var root_1 = $.add_locations($.from_html(`<div class="a11y-notice svelte-1j34xld"><span class="title svelte-1j34xld"> </span> <!> <!></div>`), A11yNotice[$.FILENAME], [[45, 0, [[46, 1]]]]);
+
+function A11yNotice($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, A11yNotice);
+
+	/** customize the ColorPicker component parts. Can be used to display a Chrome variant or an Accessibility Notice */
+	/** hex color */
+	/** define the accessibility examples in the color picker */
+	/** required WCAG contrast level */
+	/** all a11y translation tokens used in the library; override with translations if necessary; see [full object type](https://github.com/Ennoriel/svelte-awesome-color-picker/blob/master/src/lib/utils/texts.ts) */
+	let a11yTexts = $.prop($$props, 'a11yTexts', 3, undefined);
+
+	extend([a11yPlugin]);
+
+	function getTexts() {
+		return { ...defaultA11yTexts, ...a11yTexts() };
+	}
+
+	let _a11yColors = $.tag($.derived(() => $$props.a11yColors.map((a11yColor) => getContrast(a11yColor, $$props.hex)).filter(Boolean).map((x) => x)), '_a11yColors');
+	let count = $.tag($.derived(() => $.get(_a11yColors).map((color) => getNumberOfGradeFailed(color, $$props.a11yLevel)).reduce((acc, c) => acc + c)), 'count');
+	var $$exports = { ...$.legacy_api() };
+	var div = root_1();
+	let styles;
+	var span = $.child(div);
+	var text = $.only_child(span, true);
+	var node = $.sibling(span, 2);
+
+	$.add_svelte_meta(
+		() => $.each(node, 17, () => $.get(_a11yColors), $.index, ($$anchor, $$item) => {
+			let trueColors = () => $.get($$item).trueColors;
+
+			trueColors();
+
+			let contrast = () => $.get($$item).contrast;
+
+			contrast();
+
+			let placeholder = () => $.get($$item).placeholder;
+
+			placeholder();
+
+			let size = () => $.get($$item).size;
+
+			size();
+
+			var fragment = $.comment();
+			var node_1 = $.first_child(fragment);
+
+			{
+				let $0 = $.derived(() => getTexts().contrast);
+
+				$.add_svelte_meta(
+					() => $.component(node_1, () => $$props.components.a11ySingleNotice, ($$anchor, components_a11ySingleNotice) => {
+						components_a11ySingleNotice($$anchor, $.spread_props(trueColors, {
+							get contrast() {
+								return contrast();
+							},
+
+							get placeholder() {
+								return placeholder();
+							},
+
+							get size() {
+								return size();
+							},
+
+							get a11yLevel() {
+								return $$props.a11yLevel;
+							},
+
+							get contrastText() {
+								return $.get($0);
+							}
+						}));
+					}),
+					'component',
+					A11yNotice,
+					50,
+					2,
+					{ componentTag: 'components.a11ySingleNotice' }
+				);
+			}
+
+			$.append($$anchor, fragment);
+		}),
+		'each',
+		A11yNotice,
+		49,
+		1
+	);
+
+	var node_2 = $.sibling(node, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var span_1 = root();
+
+			$.html(span_1, () => getTexts().guidelines, true, void 0, void 0, void 0, [A11yNotice[$.FILENAME], 61, 3]);
+			$.reset(span_1);
+			root.hydrate_assign_locations(span_1);
+			$.append($$anchor, span_1);
+		};
+
+		var d = $.derived(() => getTexts().guidelines);
+
+		$.add_svelte_meta(
+			() => $.if(node_2, ($$render) => {
+				if ($.get(d)) $$render(consequent);
+			}),
+			'if',
+			A11yNotice,
+			59,
+			1
+		);
+	}
+
+	$.reset(div);
+
+	$.template_effect(
+		($0) => {
+			styles = $.set_style(div, '', styles, { '--item-count': $.get(_a11yColors).length });
+			$.set_text(text, $0);
+		},
+		[() => getTexts().nbGradeSummary($.get(count))]
+	);
+
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	A11yNotice = $.hmr(A11yNotice);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1j34xld');
+		A11yNotice[$.HMR].update(module.default);
+	});
+}
+
+export default A11yNotice;
+=== 520 src/lib/components/variant/accessibility/A11ySingleNotice.svelte	css
+
+	.lorem.svelte-ybn3ap {
+		flex: 1;
+		text-align: center;
+		padding: 4px 8px;
+		margin-top: 10px;
+		border-radius: 4px;
+		border: 1px solid black;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		overflow: hidden;
+	}
+
+	.large.svelte-ybn3ap {
+		font-size: 22px;
+		padding: 2px 8px;
+	}
+
+	.grade.svelte-ybn3ap {
+		border-radius: 50px;
+		padding: 0 8px 2px;
+		background-color: #ff6100;
+		font-weight: bold;
+	}
+
+	.grade-ok.svelte-ybn3ap {
+		background-color: green;
+		color: white;
+	}
+
+	p.svelte-ybn3ap {
+		margin: 0;
+	}
+
+=== 2988 src/lib/components/variant/accessibility/A11ySingleNotice.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+A11ySingleNotice[$.FILENAME] = 'src/lib/components/variant/accessibility/A11ySingleNotice.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { isGradeAchieved } from './grades.js';
+
+var root = $.add_locations($.from_html(`<span>AAA</span>`), A11ySingleNotice[$.FILENAME], [[39, 2]]);
+var root_1 = $.add_locations($.from_html(`<p> </p> <div><p class="svelte-ybn3ap"> </p> <span>AA</span> <!></div>`, 1), A11ySingleNotice[$.FILENAME], [[32, 0], [35, 0, [[36, 1], [37, 1]]]]);
+
+function A11ySingleNotice($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, A11ySingleNotice);
+
+	/** placeholder, falls back to `Lorem Ipsum` */
+	/** size of the text */
+	/** required WCAG contrast level */
+	/** placeholder text color */
+	/** placeholder background color */
+	/** RGAA contrast between the text and its background. Between 1 and 21 */
+	/** define the accessibility "contrast" text */
+	let placeholder = $.prop($$props, 'placeholder', 3, undefined),
+		size = $.prop($$props, 'size', 3, undefined),
+		contrast = $.prop($$props, 'contrast', 3, 1);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var p = $.first_child(fragment);
+	let classes;
+	let styles;
+	var text = $.only_child(p, true);
+	var div = $.sibling(p, 2);
+	var p_1 = $.child(div);
+	var text_1 = $.only_child(p_1);
+	var span = $.sibling(p_1, 2);
+	let classes_1;
+	var node = $.sibling(span, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var span_1 = root();
+			let classes_2;
+
+			$.template_effect(($0) => classes_2 = $.set_class(span_1, 1, 'grade svelte-ybn3ap', null, classes_2, { 'grade-ok': $0 }), [() => isGradeAchieved(contrast(), size(), 'AAA')]);
+			root.hydrate_assign_locations(span_1);
+			$.append($$anchor, span_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.strict_equals($$props.a11yLevel, 'AAA')) $$render(consequent);
+			}),
+			'if',
+			A11ySingleNotice,
+			38,
+			1
+		);
+	}
+
+	$.reset(div);
+
+	$.template_effect(
+		($0, $1) => {
+			classes = $.set_class(p, 1, 'lorem svelte-ybn3ap', null, classes, { large: $.strict_equals(size(), 'large') });
+
+			styles = $.set_style(p, '', styles, {
+				color: $$props.textColor,
+				'background-color': $$props.bgColor
+			});
+
+			$.set_text(text, placeholder() || 'Lorem Ipsum');
+			$.set_text(text_1, `${$$props.contrastText ?? ''} ${$0 ?? ''}`);
+			classes_1 = $.set_class(span, 1, 'grade svelte-ybn3ap', null, classes_1, { 'grade-ok': $1 });
+		},
+		[
+			() => contrast() >= 10 ? contrast().toFixed(1) : contrast(),
+			() => isGradeAchieved(contrast(), size(), 'AA')
+		]
+	);
+
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	A11ySingleNotice = $.hmr(A11ySingleNotice);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-ybn3ap');
+		A11ySingleNotice[$.HMR].update(module.default);
+	});
+}
+
+export default A11ySingleNotice;
+=== 601 src/lib/components/variant/chrome-picker/Wrapper.svelte	css
+
+	div.svelte-1q15mvd {
+		background-color: var(--cp-bg-color, white);
+		margin: 0 10px 15px;
+		border: 1px solid var(--cp-border-color, black);
+		border-radius: 8px;
+		display: none;
+
+		--text-input-margin: 5px 5px 6px;
+		--picker-radius: 8px 8px 0 0;
+		--picker-width: 260px;
+	}
+	.is-open.svelte-1q15mvd {
+		display: flex;
+		flex-direction: column;
+	}
+	[role='dialog'].svelte-1q15mvd {
+		position: absolute;
+		top: calc(var(--input-size, 25px) + 12px);
+		left: 0;
+		z-index: var(--picker-z-index, 2);
+	}
+	div.svelte-1q15mvd:not([role='dialog']) {
+		display: inline-flex;
+		flex-direction: column;
+	}
+
+=== 1497 src/lib/components/variant/chrome-picker/Wrapper.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Wrapper[$.FILENAME] = 'src/lib/components/variant/chrome-picker/Wrapper.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div aria-label="color picker"><!></div>`), Wrapper[$.FILENAME], [[16, 0]]);
+
+function Wrapper($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Wrapper);
+
+	/** DOM element of the wrapper element */
+	/** indicator of the popup state */
+	/** if set to true, the wrapper should have a dialog role and be absolute. It should be relative otherwise */
+	/** children */
+	let wrapper = $.prop($$props, 'wrapper', 15);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	let classes;
+	var node = $.child(div);
+
+	$.add_svelte_meta(() => $.snippet(node, () => $$props.children), 'render', Wrapper, 23, 1, { snippetName: 'children' });
+	$.reset(div);
+	$.bind_this(div, ($$value) => wrapper($$value), () => wrapper());
+
+	$.template_effect(() => {
+		classes = $.set_class(div, 1, 'wrapper svelte-1q15mvd', null, classes, { 'is-open': $$props.isOpen });
+		$.set_attribute(div, 'role', $$props.isDialog ? 'dialog' : undefined);
+	});
+
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Wrapper = $.hmr(Wrapper);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1q15mvd');
+		Wrapper[$.HMR].update(module.default);
+	});
+}
+
+export default Wrapper;
+=== 1048 src/lib/components/variant/default/Input.svelte	css
+
+	label.svelte-159r51c {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		cursor: pointer;
+		border-radius: 3px;
+		margin: 4px;
+		height: var(--input-size, 25px);
+		user-select: none;
+	}
+
+	.container.svelte-159r51c {
+		position: relative;
+		display: block;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--input-size, 25px);
+	}
+
+	input.svelte-159r51c {
+		margin: 0;
+		padding: 0;
+		border: none;
+		width: 1px;
+		height: 1px;
+		flex-shrink: 0;
+		opacity: 0;
+	}
+
+	.alpha.svelte-159r51c {
+		clip-path: circle(50%);
+		background: var(--alpha-grid-bg);
+	}
+
+	.alpha.svelte-159r51c,
+	.color.svelte-159r51c {
+		position: absolute;
+		width: var(--input-size, 25px);
+		height: var(--input-size, 25px);
+		border-radius: 50%;
+		user-select: none;
+	}
+
+	.alpha.svelte-159r51c {
+		width: calc(var(--input-size, 25px) - 2px);
+		height: calc(var(--input-size, 25px) - 2px);
+	}
+
+	input.svelte-159r51c:focus-visible ~ .color:where(.svelte-159r51c) {
+		outline: 2px solid var(--focus-color, red);
+		outline-offset: 2px;
+	}
+
+=== 2246 src/lib/components/variant/default/Input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Input[$.FILENAME] = 'src/lib/components/variant/default/Input.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<label class="svelte-159r51c"><div class="container svelte-159r51c"><input type="color" aria-haspopup="dialog" class="svelte-159r51c"/> <div class="alpha svelte-159r51c"></div> <div class="color svelte-159r51c"></div></div> </label>`), Input[$.FILENAME], [[24, 0, [[25, 1, [[26, 2], [34, 2], [35, 2]]]]]]);
+
+function Input($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Input);
+
+	/** DOM element of the label wrapper */
+	/** hex color */
+	/** input label */
+	/** input name, useful in a native form */
+	/** directionality left to right, or right to left*/
+	let labelElement = $.prop($$props, 'labelElement', 15),
+		name = $.prop($$props, 'name', 3, undefined);
+
+	function preventDefault(e) {
+		e.preventDefault();
+
+		/* prevent browser color picker from opening unless javascript is broken */
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var label_1 = root();
+	var div = $.child(label_1);
+	var input = $.child(div);
+
+	$.remove_input_defaults(input);
+
+	var div_1 = $.sibling(input, 4);
+	let styles;
+
+	$.reset(div);
+
+	var text = $.sibling(div);
+
+	$.reset(label_1);
+	$.bind_this(label_1, ($$value) => labelElement($$value), () => labelElement());
+
+	$.template_effect(() => {
+		$.set_attribute(label_1, 'dir', $$props.dir);
+		$.set_attribute(input, 'name', name());
+		$.set_value(input, $$props.hex);
+		styles = $.set_style(div_1, '', styles, { background: $$props.hex });
+		$.set_text(text, ` ${$$props.label ?? ''}`);
+		label_1.dir = label_1.dir;
+	});
+
+	$.delegated('click', label_1, preventDefault);
+	$.delegated('mousedown', label_1, preventDefault);
+	$.delegated('click', input, preventDefault);
+	$.delegated('mousedown', input, preventDefault);
+	root.hydrate_assign_locations(label_1);
+	$.append($$anchor, label_1);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Input = $.hmr(Input);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-159r51c');
+		Input[$.HMR].update(module.default);
+	});
+}
+
+export default Input;
+
+$.delegate(['click', 'mousedown']);
+=== 643 src/lib/components/variant/default/NullabilityCheckbox.svelte	css
+
+	label.svelte-16zqh08 {
+		display: flex;
+		justify-content: center;
+		margin-bottom: 4px;
+		grid-area: nullable;
+		user-select: none;
+	}
+	input.svelte-16zqh08 {
+		margin: 0;
+	}
+	input.svelte-16zqh08:focus-visible {
+		outline: none;
+	}
+	input.svelte-16zqh08:focus-visible + span:where(.svelte-16zqh08) {
+		width: 14px;
+		height: 14px;
+		border-radius: 2px;
+		outline: 2px solid var(--focus-color, red);
+		outline-offset: 2px;
+	}
+
+	div.svelte-16zqh08 {
+		width: 32px;
+		aspect-ratio: 2;
+		position: relative;
+	}
+	div.svelte-16zqh08 :where(.svelte-16zqh08) {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+=== 1747 src/lib/components/variant/default/NullabilityCheckbox.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+NullabilityCheckbox[$.FILENAME] = 'src/lib/components/variant/default/NullabilityCheckbox.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<label class="nullability-checkbox svelte-16zqh08"><div class="svelte-16zqh08"><input type="checkbox" class="svelte-16zqh08"/> <span class="svelte-16zqh08"></span></div> </label>`), NullabilityCheckbox[$.FILENAME], [[14, 0, [[15, 1, [[16, 2], [17, 2]]]]]]);
+
+function NullabilityCheckbox($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, NullabilityCheckbox);
+
+	/** whether the color picker is undefined */
+	/** all translation tokens used in the library; can be partially overridden; see [full object type](https://github.com/Ennoriel/svelte-awesome-color-picker/blob/master/src/lib/utils/texts.ts) */
+	let isUndefined = $.prop($$props, 'isUndefined', 15);
+
+	var $$exports = { ...$.legacy_api() };
+	var label = root();
+	var div = $.child(label);
+	var input = $.child(div);
+
+	$.remove_input_defaults(input);
+	$.next(2);
+	$.reset(div);
+
+	var text = $.sibling(div);
+
+	$.reset(label);
+	$.template_effect(() => $.set_text(text, ` ${$$props.texts.label.withoutColor ?? ''}`));
+
+	$.bind_checked(
+		input,
+		function get() {
+			return isUndefined();
+		},
+		function set($$value) {
+			isUndefined($$value);
+		}
+	);
+
+	root.hydrate_assign_locations(label);
+	$.append($$anchor, label);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	NullabilityCheckbox = $.hmr(NullabilityCheckbox);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-16zqh08');
+		NullabilityCheckbox[$.HMR].update(module.default);
+	});
+}
+
+export default NullabilityCheckbox;
+=== 524 src/lib/components/variant/default/PickerIndicator.svelte	css
+
+	div.svelte-1k6x07n {
+		position: absolute;
+		left: calc(var(--pos-x) * (var(--picker-width, 200px) - 2px) / 100 - var(--picker-indicator-size, 10px) / 2 + 1px);
+		top: calc(var(--pos-y) * (var(--picker-height, 200px) - 2px) / 100 - var(--picker-indicator-size, 10px) / 2 + 1px);
+
+		width: var(--picker-indicator-size, 10px);
+		height: var(--picker-indicator-size, 10px);
+		background-color: white;
+		box-shadow: 0 0 4px black;
+		border-radius: 50%;
+
+		pointer-events: none;
+		z-index: 1;
+		transition: box-shadow 0.2s;
+	}
+
+=== 1030 src/lib/components/variant/default/PickerIndicator.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+PickerIndicator[$.FILENAME] = 'src/lib/components/variant/default/PickerIndicator.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div class="picker-indicator svelte-1k6x07n"></div>`), PickerIndicator[$.FILENAME], [[10, 0]]);
+
+function PickerIndicator($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, PickerIndicator);
+
+	var $$exports = { ...$.legacy_api() };
+
+	var /** indicator position in % */
+	div = root();
+
+	let styles;
+
+	$.template_effect(() => styles = $.set_style(div, '', styles, { '--pos-x': $$props.pos.x, '--pos-y': $$props.pos.y }));
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	PickerIndicator = $.hmr(PickerIndicator);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-1k6x07n');
+		PickerIndicator[$.HMR].update(module.default);
+	});
+}
+
+export default PickerIndicator;
+=== 499 src/lib/components/variant/default/Swatches.svelte	css
+
+	.swatches.svelte-33r1sg {
+		display: grid;
+		grid-template-columns: var(--cp-swatch-grid-template-columns, repeat(auto-fit, minmax(24px, 1fr)));
+		gap: 8px;
+		width: 100%;
+		height: 100%;
+		margin-top: 8px;
+		margin-bottom: 8px;
+	}
+	.swatch.svelte-33r1sg {
+		cursor: pointer;
+		margin: 0;
+		padding: 0;
+		border: none;
+		width: 100%;
+		aspect-ratio: 1 / 1;
+		height: auto;
+		display: block;
+	}
+	.swatch.svelte-33r1sg:focus {
+		outline: 2px solid var(--focus-color, red);
+		outline-offset: 2px;
+	}
+
+=== 1968 src/lib/components/variant/default/Swatches.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Swatches[$.FILENAME] = 'src/lib/components/variant/default/Swatches.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<button type="button" class="swatch svelte-33r1sg"></button>`), Swatches[$.FILENAME], [[19, 3]]);
+var root_1 = $.add_locations($.from_html(`<div class="swatches svelte-33r1sg"></div>`), Swatches[$.FILENAME], [[17, 1]]);
+
+function Swatches($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Swatches);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var div = root_1();
+
+			$.add_svelte_meta(
+				() => $.each(div, 20, () => $$props.swatches, (color) => color, ($$anchor, color) => {
+					var button = root();
+
+					$.template_effect(
+						($0) => {
+							$.set_style(button, `background: ${color ?? ''}`);
+							$.set_attribute(button, 'aria-label', $0);
+						},
+						[() => $$props.texts.swatch.ariaLabel(color)]
+					);
+
+					$.delegated('click', button, function click() {
+						return $$props.selectSwatch(color);
+					});
+
+					root.hydrate_assign_locations(button);
+					$.append($$anchor, button);
+				}),
+				'each',
+				Swatches,
+				18,
+				2
+			);
+
+			$.reset(div);
+			$.template_effect(() => $.set_attribute(div, 'aria-label', $$props.texts.swatch.ariaTitle));
+			root_1.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($$props.swatches) $$render(consequent);
+			}),
+			'if',
+			Swatches,
+			16,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Swatches = $.hmr(Swatches);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-33r1sg');
+		Swatches[$.HMR].update(module.default);
+	});
+}
+
+export default Swatches;
+
+$.delegate(['click']);
+=== 1522 src/lib/components/variant/default/TextInput.svelte	css
+
+	.text-input.svelte-12x11tl {
+		margin: var(--text-input-margin, 5px 0 0);
+	}
+	.input-container.svelte-12x11tl {
+		display: flex;
+		flex: 1;
+		gap: 10px;
+	}
+	input.svelte-12x11tl,
+	button.svelte-12x11tl,
+	.button-like.svelte-12x11tl {
+		flex: 1;
+		border: none;
+		background-color: var(--cp-input-color, #eee);
+		color: var(--cp-text-color, var(--cp-border-color));
+		padding: 0;
+		border-radius: 5px;
+		height: 30px;
+		line-height: 30px;
+		text-align: center;
+	}
+	input.svelte-12x11tl {
+		width: 5px;
+		font-family: inherit;
+	}
+
+	button.svelte-12x11tl,
+	.button-like.svelte-12x11tl {
+		position: relative;
+		flex: 1;
+		margin: 8px 0 0;
+		height: 30px;
+		width: 100%;
+		transition: background-color 0.2s;
+		cursor: pointer;
+		font-family: inherit;
+	}
+
+	.button-like.svelte-12x11tl {
+		cursor: default;
+	}
+
+	.appear.svelte-12x11tl,
+	.disappear.svelte-12x11tl {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		width: 100%;
+		transition: all 0.5s;
+	}
+	button.svelte-12x11tl:hover .disappear:where(.svelte-12x11tl),
+	.appear.svelte-12x11tl {
+		opacity: 0;
+	}
+
+	.disappear.svelte-12x11tl,
+	button.svelte-12x11tl:hover .appear:where(.svelte-12x11tl) {
+		opacity: 1;
+	}
+
+	button.svelte-12x11tl:hover {
+		background-color: var(--cp-button-hover-color, #ccc);
+	}
+
+	input.svelte-12x11tl:focus,
+	button.svelte-12x11tl:focus {
+		outline: none;
+	}
+
+	input.svelte-12x11tl:focus-visible,
+	button.svelte-12x11tl:focus-visible {
+		outline: 2px solid var(--focus-color, red);
+		outline-offset: 2px;
+	}
+
+=== 9316 src/lib/components/variant/default/TextInput.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+TextInput[$.FILENAME] = 'src/lib/components/variant/default/TextInput.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<input class="svelte-12x11tl"/>`), TextInput[$.FILENAME], [[73, 3]]);
+var root_1 = $.add_locations($.from_html(`<input type="number" min="0" max="255" class="svelte-12x11tl"/> <input type="number" min="0" max="255" class="svelte-12x11tl"/> <input type="number" min="0" max="255" class="svelte-12x11tl"/>`, 1), TextInput[$.FILENAME], [[75, 3], [76, 3], [77, 3]]);
+var root_2 = $.add_locations($.from_html(`<input type="number" min="0" max="360" class="svelte-12x11tl"/> <input type="number" min="0" max="100" class="svelte-12x11tl"/> <input type="number" min="0" max="100" class="svelte-12x11tl"/>`, 1), TextInput[$.FILENAME], [[79, 3], [80, 3], [81, 3]]);
+var root_3 = $.add_locations($.from_html(`<input type="number" min="0" max="1" step="0.01" class="svelte-12x11tl"/>`), TextInput[$.FILENAME], [[84, 3]]);
+var root_4 = $.add_locations($.from_html(`<button type="button" class="svelte-12x11tl"><span class="disappear svelte-12x11tl" aria-hidden="true"> </span> <span class="appear svelte-12x11tl"> </span></button>`), TextInput[$.FILENAME], [[97, 2, [[98, 3], [99, 3]]]]);
+var root_5 = $.add_locations($.from_html(`<div class="button-like svelte-12x11tl"> </div>`), TextInput[$.FILENAME], [[102, 2]]);
+var root_6 = $.add_locations($.from_html(`<div class="text-input svelte-12x11tl"><div class="input-container svelte-12x11tl"><!> <!></div> <!></div>`), TextInput[$.FILENAME], [[70, 0, [[71, 1]]]]);
+
+function TextInput($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, TextInput);
+
+	/** if set to false, disables the alpha channel */
+	/** rgb color */
+	/** hsv color */
+	/** hex color */
+	/** configure which hex, rgb and hsv inputs will be visible and in which order. If overridden, it is necessary to provide at least one value */
+	/** all translation tokens used in the library; can be partially overridden; see [full object type](https://github.com/Ennoriel/svelte-awesome-color-picker/blob/master/src/lib/utils/texts.ts) */
+	/** listener, dispatch an event when one of the color changes */
+	let rgb = $.prop($$props, 'rgb', 15),
+		hsv = $.prop($$props, 'hsv', 15),
+		hex = $.prop($$props, 'hex', 15);
+
+	const HEX_COLOR_REGEX = /^#?([A-F0-9]{6}|[A-F0-9]{8})$/i;
+	let mode = $.tag($.derived(() => $$props.textInputModes[0] || 'hex'), 'mode');
+	let nextMode = $.tag($.derived(() => $$props.textInputModes[($$props.textInputModes.indexOf($.get(mode)) + 1) % $$props.textInputModes.length]), 'nextMode');
+	let h = $.tag($.derived(() => Math.round(hsv().h)), 'h');
+	let s = $.tag($.derived(() => Math.round(hsv().s)), 's');
+	let v = $.tag($.derived(() => Math.round(hsv().v)), 'v');
+	let a = $.tag($.derived(() => $.strict_equals(hsv().a, undefined) ? 1 : Math.round(hsv().a * 100) / 100), 'a');
+
+	function updateHex(e) {
+		const target = e.target;
+
+		if (HEX_COLOR_REGEX.test(target.value)) {
+			hex(target.value);
+			$$props.onInput({ hex: hex() });
+		}
+	}
+
+	function updateRgb(property) {
+		return function (e) {
+			let value = parseFloat(e.target.value);
+
+			rgb({ ...rgb(), [property]: isNaN(value) ? 0 : value });
+			$$props.onInput({ rgb: rgb() });
+		};
+	}
+
+	function updateHsv(property) {
+		return function (e) {
+			let value = parseFloat(e.target.value);
+
+			hsv({ ...hsv(), [property]: isNaN(value) ? 0 : value });
+			$$props.onInput({ hsv: hsv() });
+		};
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_6();
+	var div_1 = $.child(div);
+	var node = $.child(div_1);
+
+	{
+		var consequent = ($$anchor) => {
+			var input = root();
+
+			$.remove_input_defaults(input);
+			$.set_style(input, '', {}, { flex: 3 });
+
+			$.template_effect(() => {
+				$.set_attribute(input, 'aria-label', $$props.texts.label.hex);
+				$.set_value(input, hex());
+			});
+
+			$.delegated('input', input, updateHex);
+			root.hydrate_assign_locations(input);
+			$.append($$anchor, input);
+		};
+
+		var consequent_1 = ($$anchor) => {
+			var fragment = root_1();
+			var input_1 = $.first_child(fragment);
+
+			$.remove_input_defaults(input_1);
+
+			var event_handler = $.derived(() => updateRgb('r'));
+			var input_2 = $.sibling(input_1, 2);
+
+			$.remove_input_defaults(input_2);
+
+			var event_handler_1 = $.derived(() => updateRgb('g'));
+			var input_3 = $.sibling(input_2, 2);
+
+			$.remove_input_defaults(input_3);
+
+			var event_handler_2 = $.derived(() => updateRgb('b'));
+
+			$.template_effect(() => {
+				$.set_attribute(input_1, 'aria-label', $$props.texts.label.r);
+				$.set_value(input_1, rgb().r);
+				$.set_attribute(input_2, 'aria-label', $$props.texts.label.g);
+				$.set_value(input_2, rgb().g);
+				$.set_attribute(input_3, 'aria-label', $$props.texts.label.b);
+				$.set_value(input_3, rgb().b);
+			});
+
+			$.delegated('input', input_1, function (...$$args) {
+				$.apply(() => $.get(event_handler), this, $$args, TextInput, [75, 92], true);
+			});
+
+			$.delegated('input', input_2, function (...$$args) {
+				$.apply(() => $.get(event_handler_1), this, $$args, TextInput, [76, 92], true);
+			});
+
+			$.delegated('input', input_3, function (...$$args) {
+				$.apply(() => $.get(event_handler_2), this, $$args, TextInput, [77, 92], true);
+			});
+
+			root_1.hydrate_assign_locations(fragment);
+			$.append($$anchor, fragment);
+		};
+
+		var alternate = ($$anchor) => {
+			var fragment_1 = root_2();
+			var input_4 = $.first_child(fragment_1);
+
+			$.remove_input_defaults(input_4);
+
+			var event_handler_3 = $.derived(() => updateHsv('h'));
+			var input_5 = $.sibling(input_4, 2);
+
+			$.remove_input_defaults(input_5);
+
+			var event_handler_4 = $.derived(() => updateHsv('s'));
+			var input_6 = $.sibling(input_5, 2);
+
+			$.remove_input_defaults(input_6);
+
+			var event_handler_5 = $.derived(() => updateHsv('v'));
+
+			$.template_effect(() => {
+				$.set_attribute(input_4, 'aria-label', $$props.texts.label.h);
+				$.set_value(input_4, $.get(h));
+				$.set_attribute(input_5, 'aria-label', $$props.texts.label.s);
+				$.set_value(input_5, $.get(s));
+				$.set_attribute(input_6, 'aria-label', $$props.texts.label.v);
+				$.set_value(input_6, $.get(v));
+			});
+
+			$.delegated('input', input_4, function (...$$args) {
+				$.apply(() => $.get(event_handler_3), this, $$args, TextInput, [79, 88], true);
+			});
+
+			$.delegated('input', input_5, function (...$$args) {
+				$.apply(() => $.get(event_handler_4), this, $$args, TextInput, [80, 88], true);
+			});
+
+			$.delegated('input', input_6, function (...$$args) {
+				$.apply(() => $.get(event_handler_5), this, $$args, TextInput, [81, 88], true);
+			});
+
+			root_2.hydrate_assign_locations(fragment_1);
+			$.append($$anchor, fragment_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.strict_equals($.get(mode), 'hex')) $$render(consequent); else if ($.strict_equals($.get(mode), 'rgb')) $$render(consequent_1, 1); else $$render(alternate, -1);
+			}),
+			'if',
+			TextInput,
+			72,
+			2
+		);
+	}
+
+	var node_1 = $.sibling(node, 2);
+
+	{
+		var consequent_2 = ($$anchor) => {
+			var input_7 = root_3();
+
+			$.remove_input_defaults(input_7);
+
+			var event_handler_6 = $.derived(() => $.strict_equals($.get(mode), 'hsv') ? updateHsv('a') : updateRgb('a'));
+
+			$.template_effect(() => {
+				$.set_attribute(input_7, 'aria-label', $$props.texts.label.a);
+				$.set_value(input_7, $.get(a));
+			});
+
+			$.delegated('input', input_7, function (...$$args) {
+				$.apply(() => $.get(event_handler_6), this, $$args, TextInput, [91, 13]);
+			});
+
+			root_3.hydrate_assign_locations(input_7);
+			$.append($$anchor, input_7);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if ($$props.isAlpha) $$render(consequent_2);
+			}),
+			'if',
+			TextInput,
+			83,
+			2
+		);
+	}
+
+	$.reset(div_1);
+
+	var node_2 = $.sibling(div_1, 2);
+
+	{
+		var consequent_3 = ($$anchor) => {
+			var button = root_4();
+			var span = $.child(button);
+			var text = $.only_child(span, true);
+			var span_1 = $.sibling(span, 2);
+			var text_1 = $.only_child(span_1);
+
+			$.reset(button);
+
+			$.template_effect(() => {
+				$.set_text(text, $$props.texts.color[$.get(mode)]);
+				$.set_text(text_1, `${$$props.texts.changeTo ?? ''} ${$$props.texts.color[$.get(nextMode)] ?? ''}`);
+			});
+
+			$.delegated('click', button, function click() {
+				return $.set(mode, $.get(nextMode));
+			});
+
+			root_4.hydrate_assign_locations(button);
+			$.append($$anchor, button);
+		};
+
+		var alternate_1 = ($$anchor) => {
+			var div_2 = root_5();
+			var text_2 = $.only_child(div_2, true);
+
+			$.template_effect(() => $.set_text(text_2, $$props.texts.color[$.get(mode)]));
+			root_5.hydrate_assign_locations(div_2);
+			$.append($$anchor, div_2);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_2, ($$render) => {
+				if ($$props.textInputModes.length > 1) $$render(consequent_3); else $$render(alternate_1, -1);
+			}),
+			'if',
+			TextInput,
+			96,
+			1
+		);
+	}
+
+	$.reset(div);
+	root_6.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	TextInput = $.hmr(TextInput);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-12x11tl');
+		TextInput[$.HMR].update(module.default);
+	});
+}
+
+export default TextInput;
+
+$.delegate(['input', 'click']);
+=== 429 src/lib/components/variant/default/Wrapper.svelte	css
+
+	div.svelte-rvh4bn {
+		padding: 8px;
+		background-color: var(--cp-bg-color, white);
+		margin: 0 10px 10px;
+		border: 1px solid var(--cp-border-color, black);
+		border-radius: 12px;
+		display: none;
+		width: max-content;
+	}
+	.is-open.svelte-rvh4bn {
+		display: inline-block;
+	}
+	[role='dialog'].svelte-rvh4bn {
+		position: absolute;
+		top: calc(var(--input-size, 25px) + 12px);
+		left: 0;
+		z-index: var(--picker-z-index, 2);
+	}
+
+=== 1489 src/lib/components/variant/default/Wrapper.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Wrapper[$.FILENAME] = 'src/lib/components/variant/default/Wrapper.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div aria-label="color picker"><!></div>`), Wrapper[$.FILENAME], [[16, 0]]);
+
+function Wrapper($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Wrapper);
+
+	/** DOM element of the wrapper element */
+	/** indicator of the popup state */
+	/** if set to true, the wrapper should have a dialog role and be absolute. It should be relative otherwise */
+	/** children */
+	let wrapper = $.prop($$props, 'wrapper', 15);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	let classes;
+	var node = $.child(div);
+
+	$.add_svelte_meta(() => $.snippet(node, () => $$props.children), 'render', Wrapper, 23, 1, { snippetName: 'children' });
+	$.reset(div);
+	$.bind_this(div, ($$value) => wrapper($$value), () => wrapper());
+
+	$.template_effect(() => {
+		classes = $.set_class(div, 1, 'wrapper svelte-rvh4bn', null, classes, { 'is-open': $$props.isOpen });
+		$.set_attribute(div, 'role', $$props.isDialog ? 'dialog' : undefined);
+	});
+
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Wrapper = $.hmr(Wrapper);
+
+	import.meta.hot.accept((module) => {
+		$.cleanup_styles('svelte-rvh4bn');
+		Wrapper[$.HMR].update(module.default);
+	});
+}
+
+export default Wrapper;
+=== 1297 src/routes/+layout.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_layout[$.FILENAME] = 'src/routes/+layout.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { bgColor } from './store.js';
+import './style/style.css';
+import './style/code.css';
+
+var root = $.add_locations($.from_html(`<div><!></div>`), _layout[$.FILENAME], [[15, 0]]);
+
+function _layout($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _layout);
+
+	const $bgColor = () => (
+		$.validate_store(bgColor, 'bgColor'),
+		$.store_get(bgColor, '$bgColor', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	var $$exports = { ...$.legacy_api() };
+
+	var /** children */
+	div = root();
+
+	let styles;
+	var node = $.child(div);
+
+	$.add_svelte_meta(() => $.snippet(node, () => $$props.children), 'render', _layout, 16, 1, { snippetName: 'children' });
+	$.reset(div);
+	$.template_effect(() => styles = $.set_style(div, '', styles, { padding: '8px', 'background-color': $bgColor() }));
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+
+if (import.meta.hot) {
+	_layout = $.hmr(_layout);
+
+	import.meta.hot.accept((module) => {
+		_layout[$.HMR].update(module.default);
+	});
+}
+
+export default _layout;
+=== 2040 src/routes/standalone/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/standalone/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ColorPicker, { A11yVariant } from '$lib';
+
+var root = $.add_locations($.from_html(`<h1>color picker debug screen</h1> <div><!></div>`, 1), _page[$.FILENAME], [[9, 0], [11, 0]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let hex = $.tag($.state('#f6f0dc'), 'hex');
+	let rgb = $.tag($.state(null), 'rgb');
+	let hsv = $.tag($.state(null), 'hsv');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var h1 = $.first_child(fragment);
+
+	$.set_style(h1, '', {}, { 'margin-bottom': '24px' });
+
+	var div = $.sibling(h1, 2);
+
+	$.set_style(div, '', {}, { margin: 'auto', width: 'fit-content' });
+
+	var node = $.child(div);
+
+	$.add_svelte_meta(
+		() => ColorPicker(node, {
+			get components() {
+				return A11yVariant;
+			},
+			nullable: true,
+			isAlpha: true,
+			isDialog: false,
+			a11yLevel: 'AAA',
+			a11yColors: [
+				{ textHex: '#FFF', reverse: true, placeholder: 'background' },
+				{
+					textHex: '#FFF',
+					bgHex: '#FF0000',
+					reverse: true,
+					placeholder: 'background /w alpha'
+				},
+				{ bgHex: '#FFF', placeholder: 'title', size: 'large' },
+				{ bgHex: '#7F7F7F', placeholder: 'button' }
+			],
+
+			get hex() {
+				return $.get(hex);
+			},
+
+			set hex($$value) {
+				$.set(hex, $$value, true);
+			},
+
+			get rgb() {
+				return $.get(rgb);
+			},
+
+			set rgb($$value) {
+				$.set(rgb, $$value, true);
+			},
+
+			get hsv() {
+				return $.get(hsv);
+			},
+
+			set hsv($$value) {
+				$.set(hsv, $$value, true);
+			}
+		}),
+		'component',
+		_page,
+		12,
+		1,
+		{ componentTag: 'ColorPicker' }
+	);
+
+	$.reset(div);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;

@@ -49,6 +49,7 @@ pub fn code_for_v5(code: &str) -> String {
 }
 
 /// A node and the codes the `svelte-ignore` comments before it name.
+#[derive(Debug)]
 pub(super) struct Region {
     pub(super) span: Span,
     pub(super) codes: Vec<String>,

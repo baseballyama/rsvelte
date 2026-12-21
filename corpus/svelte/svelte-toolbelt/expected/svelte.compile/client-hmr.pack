@@ -1,0 +1,72 @@
+# rsvelte pack 1
+=== 1620 src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { box } from "$lib/box/box.svelte";
+import { attachRef } from "$lib/utils/attach-ref.js";
+
+var root = $.add_locations($.from_html(`<div>Hello world</div>`), _page[$.FILENAME], [[18, 1]]);
+var root_1 = $.add_locations($.from_html(`<button>Toggle</button> <!>`, 1), _page[$.FILENAME], [[15, 0]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const ref = box(null);
+	const props = { ...attachRef(ref) };
+
+	$.user_effect(() => {
+		console.log(...$.log_if_contains_state('log', ref.current));
+	});
+
+	let show = $.tag($.state(false), 'show');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var button = $.first_child(fragment);
+	var node = $.sibling(button, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var div = root();
+
+			$.attribute_effect(div, () => ({ ...props }));
+			root.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(show)) $$render(consequent);
+			}),
+			'if',
+			_page,
+			17,
+			0
+		);
+	}
+
+	$.delegated('click', button, function click() {
+		return $.set(show, !$.get(show));
+	});
+
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+
+$.delegate(['click']);

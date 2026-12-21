@@ -31,7 +31,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         let body = self.boundary_children(element)?;
         let mut declarations = Vec::new();
         let failed = if let Some(snippet) = failed_snippet {
-            declarations.push(self.snippet_declaration(snippet)?);
+            declarations.extend(self.snippet_declaration(snippet)?);
             let span = snippet_name_span(self.javascript, snippet);
             Some(b.id_at(self.snippet_name(snippet), span))
         } else if let Some(attribute) = failed_attribute {

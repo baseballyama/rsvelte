@@ -1,9 +1,10 @@
-use oxc_ast::ast::Expression;
+use oxc_ast::ast::{ArrowFunctionBody, Expression};
 use rsvelte_svelte_semantic::compiler_syntax_tree::{Attribute, AttributeValue, Modifiers};
 use rsvelte_typescript_tree::ExpressionIdentifier;
 
 use super::{ClientCompilationContext, Lists, NodeVar, PASSIVE_EVENTS};
 use crate::lower::builder::Runtime;
+use crate::lower::script::Exempt;
 
 const DELEGATED_EVENTS: &[&str] = &[
     "beforeinput",
@@ -30,6 +31,20 @@ const DELEGATED_EVENTS: &[&str] = &[
     "touchmove",
     "touchstart",
 ];
+
+/// Upstream `has_side_effects` of an event handler as written.
+fn has_side_effects(e: &Expression<'_>) -> bool {
+    match e.get_inner_expression() {
+        Expression::CallExpression(_)
+        | Expression::NewExpression(_)
+        | Expression::AssignmentExpression(_)
+        | Expression::UpdateExpression(_) => true,
+        Expression::SequenceExpression(sequence) => {
+            sequence.expressions.iter().any(has_side_effects)
+        }
+        _ => false,
+    }
+}
 
 impl<'o> ClientCompilationContext<'_, 'o> {
     /// Upstream `visit_event_attribute` + `build_event` + `build_event_handler` (non-dev).
@@ -64,7 +79,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         } else {
             false
         };
-        let handler_expression = self.event_handler(handler, l);
+        // Upstream leaves the write of an element's handler unchecked, not a window's.
+        let exempt = if allow_delegation {
+            Exempt::HANDLER
+        } else {
+            Exempt::NONE
+        };
+        let handler_expression = self.event_handler(handler, exempt, l);
         if delegated && !self.events.iter().any(|e| e == event_name) {
             self.events.push(event_name.to_owned());
         }
@@ -89,24 +110,37 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         }
     }
 
-    fn event_handler(&self, handler: ExpressionIdentifier, l: &mut Lists<'o>) -> Expression<'o> {
+    fn event_handler(
+        &self,
+        handler: ExpressionIdentifier,
+        exempt: Exempt,
+        l: &mut Lists<'o>,
+    ) -> Expression<'o> {
         let b = self.b;
+        let dev = self.development.dev;
         let meta = self.an.meta(handler);
-        let built = self.expression(handler);
-        let not_import = match self
+        let built = self.callback(
+            self.javascript
+                .get_expression(handler)
+                .get_inner_expression(),
+            exempt,
+        );
+        let source = self
             .javascript
             .get_expression(handler)
-            .get_inner_expression()
-        {
-            Expression::Identifier(i) => self
-                .res
-                .symbol(i)
-                .is_none_or(|s| !self.res.scoping().symbol_flags(s).is_import()),
-            _ => true,
+            .get_inner_expression();
+        let symbol = match source {
+            Expression::Identifier(i) => self.res.symbol(i),
+            _ => None,
         };
+        let not_import = symbol.is_none_or(|s| !self.res.scoping().symbol_flags(s).is_import());
+        // Upstream `binding.is_function()`: a function nothing reassigns or mutates.
+        let function = symbol.is_some_and(|s| {
+            self.res.binding(s).is_function && !self.res.reassigned(s) && self.res.mutations(s) == 0
+        });
         match &built {
             Expression::ArrowFunctionExpression(_) | Expression::FunctionExpression(_) => built,
-            Expression::Identifier(_) if not_import => built,
+            Expression::Identifier(_) if function || (!dev && not_import) => built,
             _ => {
                 let mut h = built;
                 if meta.has_call {
@@ -115,10 +149,35 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                     l.initializer.push(b.var(&identifier, derived));
                     h = b.runtime("get", [b.id(&identifier)]);
                 }
-                let apply = b.optional_method_call(h, "apply", [b.this(), b.id("$$args")]);
+                let apply = if dev {
+                    self.applied(source, h)
+                } else {
+                    b.optional_method_call(h, "apply", [b.this(), b.id("$$args")])
+                };
                 b.rest_function("$$args", [b.statement(apply)])
             }
         }
+    }
+
+    /// Upstream's development handler call, `$.apply(…)`, which warns when the handler is not a
+    /// function and says where it was written.
+    fn applied(&self, source: &Expression<'_>, handler: Expression<'o>) -> Expression<'o> {
+        let b = self.b;
+        let (line, column) = self.locate(oxc_span::GetSpan::span(source).start);
+        let remove_parentheses = matches!(source, Expression::CallExpression(call)
+            if call.arguments.is_empty() && matches!(call.callee, Expression::Identifier(_)));
+        b.runtime_some(
+            "apply",
+            vec![
+                Some(b.thunk(handler)),
+                Some(b.this()),
+                Some(b.id("$$args")),
+                Some(b.id(&self.component_name)),
+                Some(b.array([b.number(f64::from(line)), b.number(f64::from(column))])),
+                has_side_effects(source).then(|| b.boolean(true)),
+                remove_parentheses.then(|| b.boolean(true)),
+            ],
+        )
     }
 
     /// Upstream `OnDirective`: the `$.event` call, which the caller places.
@@ -133,7 +192,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let AttributeValue::On { handler, modifiers } = attribute.value else {
             unreachable!("an event directive")
         };
-        let mut handler = self.directive_handler(handler, lists);
+        let mut handler = self.directive_handler(handler, Exempt::NONE, lists);
         for (modifier, method) in [
             (Modifiers::STOP_PROPAGATION, "stopPropagation"),
             (
@@ -178,6 +237,24 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         delegated: bool,
     ) -> Expression<'o> {
         let b = self.b;
+        // A development build names an arrow handler after its event, for the stack traces.
+        let handler = match handler {
+            Expression::ArrowFunctionExpression(arrow) if self.development.dev => {
+                let arrow = arrow.unbox();
+                let name = self.names.generate(name);
+                let function = b.function_expression(Some(&name), arrow.params, [], arrow.r#async);
+                let Expression::FunctionExpression(mut function) = function else {
+                    unreachable!("a function expression")
+                };
+                // The body moves whole, its directives with it.
+                function.body = Some(match arrow.body {
+                    ArrowFunctionBody::FunctionBody(body) => body,
+                    body => b.function_body([b.return_(Some(body.into_expression()))]),
+                });
+                Expression::FunctionExpression(function)
+            }
+            handler => handler,
+        };
         b.runtime_some(
             if delegated { "delegated" } else { "event" },
             vec![
@@ -195,10 +272,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     pub(super) fn directive_handler(
         &mut self,
         handler: Option<ExpressionIdentifier>,
+        exempt: Exempt,
         lists: &mut Lists<'o>,
     ) -> Expression<'o> {
         if let Some(handler) = handler {
-            return self.event_handler(handler, lists);
+            return self.event_handler(handler, exempt, lists);
         }
         let b = self.b;
         self.host_or_bubbled_event = true;
