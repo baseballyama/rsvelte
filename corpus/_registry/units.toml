@@ -11668,3 +11668,9 @@
 
 ["svelte/rsvelte/pattern/issues/3149-scoped-class-escape.svelte".skip]
 "svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/rsvelte-tests-formatter/markup_wrap/leading_regex_expression_tag_still_wraps_at_width/3ce6e102c001fabb.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 drops the parentheses around a regular expression that starts a markup tag (`{(/a/).b}` prints as `{/a/.b}`), which Svelte reads as a block's closing tag, so the output does not compile"
+
+["svelte/rsvelte/pattern/adversarial/expressions/regex-zoo.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 drops the parentheses around a regular expression that starts a markup tag (`{(/a/).b}` prints as `{/a/.b}`), which Svelte reads as a block's closing tag, so the output does not compile"
