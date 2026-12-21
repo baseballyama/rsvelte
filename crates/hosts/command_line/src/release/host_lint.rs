@@ -46,10 +46,10 @@ pub(crate) fn lint(arguments: &[String]) -> ExitCode {
             return ExitCode::from(u8::try_from(failure.exit_code()).unwrap_or(2));
         }
     };
-    // oxfmt's, which set up tracing and the thread pool as oxlint's do: each tool guards only its
-    // own, and `rsvelte format lint` runs both in one process.
+    // oxfmt's, which sets up tracing as oxlint's does: each tool guards only its own, and
+    // `rsvelte format lint` runs both in one process.
     oxfmt::cli::init_tracing();
-    oxfmt::cli::init_rayon(command.misc_options.threads);
+    super::init_global_pool(command.misc_options.threads);
     let mut stdout = BufWriter::new(std::io::stdout());
     let mut stderr = BufWriter::new(std::io::stderr());
     oxlint::cli::CliRunner::new(command, None)
@@ -184,8 +184,8 @@ impl HostLinter for Svelte {
         if file.rules.is_empty() {
             return Vec::new();
         }
-        // oxlint runs a host on its own rayon workers, which neither catch a panic nor have the
-        // stack the passes need for deeply nested text.
+        // oxlint's workers do not catch a panic, and a thread outside them, such as a document API
+        // caller's, may lack the stack the passes need for deeply nested text.
         std::panic::catch_unwind(AssertUnwindSafe(|| {
             stack::for_text(file.source_text.len(), || self.lint_file(file))
         }))

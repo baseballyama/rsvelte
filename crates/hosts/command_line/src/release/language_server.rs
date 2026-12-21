@@ -57,6 +57,7 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
     };
     // `OXC_LOG` names what to log on standard error, as oxlint's and oxfmt's do.
     oxfmt::cli::init_tracing();
+    super::init_global_pool(None);
     let lint = ServerLinterBuilder::default()
         .with_hosts(vec![super::host_lint::svelte()])
         .with_host_config_loader(super::node_configuration::Node);

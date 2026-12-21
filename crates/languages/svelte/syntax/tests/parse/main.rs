@@ -14,6 +14,7 @@ mod scripts_read_as_typescript;
 mod static_block_await;
 mod style_sheet_errors;
 mod text_delimiters;
+mod text_tokens;
 mod token_after_part;
 mod trailing_whitespace;
 mod typescript_grammar;
