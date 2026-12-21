@@ -90,6 +90,9 @@ jobs:
         with:
           targets: ${{ matrix.target }}
           save: false
+      # The oxc checkout that cargo makes has paths past Windows' 260 characters.
+      - if: runner.os == 'Windows'
+        run: git config --global core.longpaths true
       - shell: bash
         env:
           TARGET: ${{ matrix.target }}
