@@ -56,7 +56,7 @@
 10:1 10:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 10:8 10:14 no-useless-assignment "The value assigned to 'params' is not used in subsequent statements."
 
-=== 29823 src/Router.svelte	lint.txt
+=== 29521 src/Router.svelte	lint.txt
 1:1 299:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:16 1:25 svelte/max-attributes-per-line "'lang' should be on a new line."
 1:16 1:25 svelte/sort-attributes "Attribute 'lang' should go before 'module'."
@@ -65,11 +65,6 @@
 4:1 4:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 6:1 6:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 8:1 8:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
-14:5 14:13 no-import-assign "'Location' is read-only."
-15:5 15:20 no-import-assign "'RouteDefinition' is read-only."
-16:5 16:16 no-import-assign "'RouteDetail' is read-only."
-17:5 17:22 no-import-assign "'RouteDetailLoaded' is read-only."
-20:5 20:21 no-import-assign "'WrappedComponent' is read-only."
 21:1 21:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 23:1 23:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 24:1 24:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."

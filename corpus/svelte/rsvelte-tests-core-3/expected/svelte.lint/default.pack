@@ -5842,17 +5842,23 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:16 2:25 svelte/valid-compile "Cannot use `let:` directives on a component that has a `children` snippet. Use snippet parameters instead (e.g. `{#snippet children({ value })}`)\nhttps://svelte.dev/e/let_directive_snippet_conflict(let_directive_snippet_conflict)"
 2:26 2:64 svelte/no-useless-children-snippet "Found an unnecessary children snippet."
 
-=== 352 snippet_template_errors/let_directive_on_a_component_with_a_children_snippet/286cd4ee2b4823d0.svelte	lint.txt
+=== 451 snippet_template_errors/let_directive_on_a_component_with_a_children_snippet/286cd4ee2b4823d0.svelte	lint.txt
 2:8 2:21 svelte/valid-compile "Cannot use `let:` directives on a component that has a `children` snippet. Use snippet parameters instead (e.g. `{#snippet children({ value: v })}`)\nhttps://svelte.dev/e/let_directive_snippet_conflict(let_directive_snippet_conflict)"
+2:19 2:20 no-unused-vars "'v' is defined but never used."
 2:22 2:56 svelte/no-useless-children-snippet "Found an unnecessary children snippet."
+2:44 2:45 no-undef "'v' is not defined."
 
-=== 349 snippet_template_errors/let_directive_on_a_component_with_a_children_snippet/f601b84b3fb695c0.svelte	lint.txt
+=== 456 snippet_template_errors/let_directive_on_a_component_with_a_children_snippet/f601b84b3fb695c0.svelte	lint.txt
 2:8 2:17 svelte/valid-compile "Cannot use `let:` directives on a component that has a `children` snippet. Use snippet parameters instead (e.g. `{#snippet children({ value })}`)\nhttps://svelte.dev/e/let_directive_snippet_conflict(let_directive_snippet_conflict)"
+2:12 2:17 no-unused-vars "'value' is defined but never used."
 2:18 2:56 svelte/no-useless-children-snippet "Found an unnecessary children snippet."
+2:40 2:45 no-undef "'value' is not defined."
 
-=== 356 snippet_template_errors/let_directive_on_a_component_with_a_children_snippet/fa9f939c4b5ce5ff.svelte	lint.txt
+=== 455 snippet_template_errors/let_directive_on_a_component_with_a_children_snippet/fa9f939c4b5ce5ff.svelte	lint.txt
 2:8 2:25 svelte/valid-compile "Cannot use `let:` directives on a component that has a `children` snippet. Use snippet parameters instead (e.g. `{#snippet children({ value: { a } })}`)\nhttps://svelte.dev/e/let_directive_snippet_conflict(let_directive_snippet_conflict)"
+2:21 2:22 no-unused-vars "'a' is defined but never used."
 2:26 2:60 svelte/no-useless-children-snippet "Found an unnecessary children snippet."
+2:48 2:49 no-undef "'a' is not defined."
 
 === 170 snippet_template_errors/only_a_direct_children_snippet_conflicts/0faea31956fd0e67.svelte	lint.txt
 2:8 2:17 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
@@ -5861,10 +5867,12 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:8 2:17 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 2:38 2:46 no-unused-vars "'children' is defined but never used."
 
-=== 430 snippet_template_errors/svelte_component_is_checked_too/fb85c1939a22f116.svelte	lint.txt
+=== 537 snippet_template_errors/svelte_component_is_checked_too/fb85c1939a22f116.svelte	lint.txt
 2:32 2:41 svelte/max-attributes-per-line "'let:value' should be on a new line."
 2:32 2:41 svelte/valid-compile "Cannot use `let:` directives on a component that has a `children` snippet. Use snippet parameters instead (e.g. `{#snippet children({ value })}`)\nhttps://svelte.dev/e/let_directive_snippet_conflict(let_directive_snippet_conflict)"
+2:36 2:41 no-unused-vars "'value' is defined but never used."
 2:42 2:80 svelte/no-useless-children-snippet "Found an unnecessary children snippet."
+2:64 2:69 no-undef "'value' is not defined."
 
 === 238 source_empty_statement_3410/a_lone_source_semicolon_pair_is_dropped_dev/7fa4cfa537a69793.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -26399,11 +26407,8 @@ Rule: "@typescript-eslint/no-unused-vars"
 1:71 1:109 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
 1:71 1:109 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
-=== 312 wrapper_only_parse_error_4083/every_host_accepts_what_upstream_accepts/cac5edaa93e04d7d.svelte	lint.txt
-1:1 1:64 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-1:23 1:36 no-unassigned-vars "'accessor' is always 'undefined' because it's never assigned."
-1:42 1:49 no-unused-vars "'declare' is defined but never used."
-1:64 1:104 svelte/require-each-key "Each block should have a key"
+=== 40 wrapper_only_parse_error_4083/every_host_accepts_what_upstream_accepts/cac5edaa93e04d7d.svelte	lint.txt
+2:89 - - "Parsing error: ',' expected."
 
 === 80 wrapper_only_parse_error_4083/the_retry_widens_nothing_upstream_rejects/292df2889e10e9f9.svelte	lint.txt
 1:28 - - "Parsing error: Expected token }\nhttps://svelte.dev/e/expected_token"
@@ -26426,10 +26431,8 @@ Rule: "@typescript-eslint/no-unused-vars"
 === 80 wrapper_only_parse_error_4083/the_retry_widens_nothing_upstream_rejects/db135fba37917270.svelte	lint.txt
 1:30 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
 
-=== 247 wrapper_only_parse_error_4083/the_source_s_own_parenthesis_is_still_rejected/ba198887ad071d57.svelte	lint.txt
-1:1 1:46 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-1:23 1:36 no-unassigned-vars "'accessor' is always 'undefined' because it's never assigned."
-1:46 1:86 svelte/require-each-key "Each block should have a key"
+=== 40 wrapper_only_parse_error_4083/the_source_s_own_parenthesis_is_still_rejected/ba198887ad071d57.svelte	lint.txt
+2:89 - - "Parsing error: ',' expected."
 
 === 177 wrapper_only_parse_error_4083/the_source_s_own_parenthesis_is_still_rejected/c4d11c011f319b87.svelte	lint.txt
 1:1 1:75 svelte/block-lang "The lang attribute of the <script> block should be omitted."

@@ -16958,11 +16958,15 @@
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:13 5:16 no-unassigned-vars "'bar' is always 'undefined' because it's never assigned."
 
-=== 324 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/test002-2/+page.svelte	lint.txt
+=== 680 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/test002-2/+page.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+2:13 2:17 no-unassigned-vars "'data' is always 'undefined' because it's never assigned."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:13 3:19 no-unassigned-vars "'errors' is always 'undefined' because it's never assigned."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+4:13 4:16 no-unassigned-vars "'foo' is always 'undefined' because it's never assigned."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+5:13 5:16 no-unassigned-vars "'bar' is always 'undefined' because it's never assigned."
 
 === 259 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/test003-1/+page.svelte	lint.txt
 1:9 1:25 svelte/valid-compile "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated(script_context_deprecated)"

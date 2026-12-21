@@ -23132,10 +23132,7 @@
 126:1 126:33 svelte/no-unused-class-name "Unused class \"md:mx-auto\"."
 126:1 126:33 svelte/no-unused-class-name "Unused class \"lg:flex\"."
 
-=== 2133 src/routes/layouts/component/+page.svelte	lint.txt
-5:12 5:16 no-import-assign "'code' is read-only."
-5:18 5:20 no-import-assign "'h2' is read-only."
-5:22 5:24 no-import-assign "'h3' is read-only."
+=== 1987 src/routes/layouts/component/+page.svelte	lint.txt
 8:1 29:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 20:5 - - "Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-unused-expressions')."
 31:29 31:36 svelte/max-attributes-per-line "'title' should be on a new line."

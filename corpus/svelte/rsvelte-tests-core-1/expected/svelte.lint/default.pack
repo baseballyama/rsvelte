@@ -15126,15 +15126,10 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:1 4:9 svelte/valid-style-parse "Error parsing style element. Error message: \"css_identifier_required/a_namespace_local_part_and_an_at_rule_still_need_one/eabed44769bb7fe9.svelte:2:1: At-rule without name\""
 3:2 3:2 svelte/valid-compile "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier(css_expected_identifier)"
 
-=== 583 css_identifier_required/a_pseudo_class_and_an_attribute_still_need_one/82707306ed0bcdd9.svelte	lint.txt
-1:1 1:44 svelte/no-unused-class-name "Unused class \"a\"."
-1:1 1:44 svelte/no-unused-class-name "Unused class \"a1\"."
-1:1 1:44 svelte/no-unused-class-name "Unused class \"a-1\"."
-1:1 1:44 svelte/no-unused-class-name "Unused class \"-a\"."
-1:1 1:44 svelte/no-unused-class-name "Unused class \"1a\"."
-1:27 1:33 svelte/max-attributes-per-line "'id' should be on a new line."
-1:27 1:33 svelte/sort-attributes "Attribute 'id' should go before 'class'."
-3:2 3:2 svelte/valid-compile "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier(css_expected_identifier)"
+=== 184 css_identifier_required/a_pseudo_class_and_an_attribute_still_need_one/82707306ed0bcdd9.svelte	error.txt
+Expected an attribute.
+Occurred while linting css_identifier_required/a_pseudo_class_and_an_attribute_still_need_one/82707306ed0bcdd9.svelte:1
+Rule: "svelte/consistent-selector-style"
 
 === 99 css_injected_minify_3226/a_comment_survives_minification/9ecf38df5f55a28b.svelte	lint.txt
 3:2 3:4 svelte/consistent-selector-style "Selector should select by element type instead of class"

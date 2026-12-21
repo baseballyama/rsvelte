@@ -182,7 +182,7 @@
 30:1 30:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 31:1 31:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 2414 packages/svelte/tests/compiler-errors/samples/const-tag-snippet-invalid-reference-2/main.svelte	lint.txt
+=== 2528 packages/svelte/tests/compiler-errors/samples/const-tag-snippet-invalid-reference-2/main.svelte	lint.txt
 4:2 4:11 no-undef "'Component' is not defined."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:2 5:22 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
@@ -204,8 +204,10 @@
 22:1 22:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 22:2 22:22 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
 22:2 22:22 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
+22:10 22:13 no-unused-vars "'foo' is assigned a value but never used."
 24:1 24:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 25:1 25:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+25:4 25:7 no-undef "'foo' is not defined."
 26:1 26:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
 === 87 packages/svelte/tests/compiler-errors/samples/const-tag-whitespace/main.svelte	lint.txt
@@ -472,8 +474,9 @@
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:2 3:42 svelte/valid-compile "Cannot export derived state from a module. To expose the current derived value, export a function returning its value\nhttps://svelte.dev/e/derived_invalid_export(derived_invalid_export)"
 
-=== 538 packages/svelte/tests/compiler-errors/samples/runes-export-let/main.svelte	lint.txt
+=== 618 packages/svelte/tests/compiler-errors/samples/runes-export-let/main.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+2:16 2:19 svelte/prefer-const "'bar' is never reassigned. Use 'const' instead."
 6:1 6:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 6:5 6:20 svelte/valid-compile "Cannot use `export let` in runes mode — use `$props()` instead\nhttps://svelte.dev/e/legacy_export_invalid(legacy_export_invalid)"
 7:1 7:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
@@ -29186,8 +29189,9 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:2 2:25 svelte/valid-compile "A component cannot have a default export\nhttps://svelte.dev/e/module_illegal_default_export(module_illegal_default_export)"
 
-=== 310 packages/svelte/tests/validator/samples/default-export-indirect/input.svelte	lint.txt
+=== 392 packages/svelte/tests/validator/samples/default-export-indirect/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+2:9 2:15 svelte/prefer-const "'answer' is never reassigned. Use 'const' instead."
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 3:5 3:33 svelte/valid-compile "A component cannot have a default export\nhttps://svelte.dev/e/module_illegal_default_export(module_illegal_default_export)"
 

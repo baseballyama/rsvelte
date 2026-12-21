@@ -928,8 +928,8 @@ https://svelte.dev/e/svelte_boundary_invalid_attribute_value
 4:24 4:3-4:24 4:0-4:28
 4:28 4:0-4:28
 
-=== 77 lint/block-lang/05-case-insensitive.svelte	error.txt
-Missing initializer in const declaration
+=== 114 lint/block-lang/05-case-insensitive.svelte	error.txt
+Missing initializer in const declaration (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 83 lint/block-lang/06-unquoted-lang.svelte	selection.txt
@@ -12137,29 +12137,13 @@ https://svelte.dev/e/animation_invalid_placement
 The $ prefix is reserved, and cannot be used for variables and imports
 https://svelte.dev/e/dollar_prefix_invalid
 
-=== 315 lint/no-inspect/03-template.svelte	selection.txt
-3:9 3:9-4:0
-4:0 3:9-4:0
-4:8 4:8-4:35 4:0-4:50
-4:16 4:16-4:35 4:8-4:35 4:0-4:50
-4:17 4:17-4:34 4:16-4:35 4:8-4:35 4:0-4:50
-4:35 4:16-4:35 4:8-4:35 4:0-4:50
-4:36 4:36-4:41 4:0-4:50
-4:41 4:36-4:41 4:0-4:50
-4:50 4:0-4:50
-5:0 4:50-5:0
-5:3 5:3-5:6 5:0-5:10
-5:4 5:4-5:5 5:3-5:6 5:0-5:10
-5:6 5:3-5:6 5:0-5:10
-5:10 5:0-5:10
+=== 129 lint/no-inspect/03-template.svelte	error.txt
+`$inspect(...)` can only be used as a standalone statement or template expression
+https://svelte.dev/e/inspect_invalid_placement
 
-=== 109 lint/no-inspect/04-template-literal-interp.svelte	selection.txt
-4:9 4:9-5:0
-5:0 4:9-5:0
-5:3 5:3-5:6 5:0-5:10
-5:4 5:4-5:5 5:3-5:6 5:0-5:10
-5:6 5:3-5:6 5:0-5:10
-5:10 5:0-5:10
+=== 129 lint/no-inspect/04-template-literal-interp.svelte	error.txt
+`$inspect(...)` can only be used as a standalone statement or template expression
+https://svelte.dev/e/inspect_invalid_placement
 
 === 82 lint/no-inspect/05-member.svelte	error.txt
 Cannot use rune without parentheses
@@ -60193,22 +60177,9 @@ https://svelte.dev/e/bind_invalid_name
 Declaration cannot be empty
 https://svelte.dev/e/css_empty_declaration
 
-=== 423 pattern/css/html-comment-in-a-sheet.svelte	selection.txt
-0:0 0:0-0:35
-0:3 0:3-0:12 0:0-0:35
-0:10 0:10-0:11 0:3-0:12 0:0-0:35
-0:11 0:10-0:11 0:3-0:12 0:0-0:35
-0:12 0:3-0:12 0:0-0:35
-0:13 0:13-0:31 0:0-0:35
-0:16 0:16-0:25 0:13-0:31 0:0-0:35
-0:23 0:23-0:24 0:16-0:25 0:13-0:31 0:0-0:35
-0:24 0:23-0:24 0:16-0:25 0:13-0:31 0:0-0:35
-0:25 0:16-0:25 0:13-0:31 0:0-0:35
-0:26 0:26-0:27 0:13-0:31 0:0-0:35
-0:27 0:26-0:27 0:13-0:31 0:0-0:35
-0:31 0:13-0:31 0:0-0:35
-0:35 0:0-0:35
-2:0 0:35-2:0
+=== 108 pattern/css/html-comment-in-a-sheet.svelte	error.txt
+`</style>` attempted to close an element that was not open
+https://svelte.dev/e/element_invalid_closing_tag
 
 === 199 pattern/css/value-ends-outside-strings-and-urls.svelte	selection.txt
 0:0 0:0-0:18
@@ -74334,8 +74305,8 @@ https://svelte.dev/e/js_parse_error
 20:0 19:6-20:0 17:0-20:6
 20:6 17:0-20:6
 
-=== 53 pattern/javascript-accessor-optional-field.svelte	error.txt
-Unexpected token
+=== 90 pattern/javascript-accessor-optional-field.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 59 pattern/javascript-name-escape-of-a-space.svelte	error.txt

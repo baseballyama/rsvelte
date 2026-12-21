@@ -1936,9 +1936,9 @@
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 4:1 4:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
-=== 180 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	lint.txt
+=== 204 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-2:20 2:20 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:20 2:20 svelte/valid-compile "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 
 === 89 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport.svelte	lint.txt
 1:1 4:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -2563,11 +2563,11 @@
 9:11 9:21 no-unused-vars "'hoistable2' is defined but never used."
 10:1 10:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
-=== 567 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	lint.txt
+=== 591 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 6:1 6:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-6:25 6:25 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+6:25 6:25 svelte/valid-compile "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 8:1 8:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 9:1 9:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 12:17 12:19 svelte/html-self-closing "Disallow self-closing on HTML elements."
@@ -2586,11 +2586,11 @@
 2:5 2:13 svelte/valid-compile "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated(slot_element_deprecated)"
 2:11 2:13 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
-=== 577 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	lint.txt
+=== 601 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-3:33 3:33 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+3:33 3:33 svelte/valid-compile "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 5:1 5:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 6:1 6:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 9:17 9:19 svelte/html-self-closing "Disallow self-closing on HTML elements."
@@ -3232,7 +3232,7 @@
 3:32 3:45 no-undef "'someThirdFile' is not defined."
 3:45 3:50 svelte/mustache-spacing "Expected no space before '}', but found."
 
-=== 1422 packages/svelte2tsx/test/htmlx2jsx/samples/directive-quoted/input.svelte	lint.txt
+=== 1376 packages/svelte2tsx/test/htmlx2jsx/samples/directive-quoted/input.svelte	lint.txt
 1:14 1:42 svelte/html-quotes "Unexpected to be enclosed by any quotes."
 1:20 1:27 no-undef "'console' is not defined."
 2:2 2:11 no-undef "'Component' is not defined."
@@ -3242,7 +3242,6 @@
 3:10 3:16 no-undef "'action' is not defined."
 3:17 3:26 svelte/html-quotes "Unexpected to be enclosed by any quotes."
 3:19 3:24 no-undef "'thing' is not defined."
-4:17 4:23 no-undef "'action' is not defined."
 4:17 4:21 no-undef "'fade' is not defined."
 4:22 4:32 svelte/html-quotes "Unexpected to be enclosed by any quotes."
 4:24 4:30 no-undef "'params' is not defined."
@@ -4412,7 +4411,7 @@
 13:7 13:8 svelte/html-self-closing "Require self-closing on HTML void elements."
 14:5 14:6 svelte/html-self-closing "Require self-closing on HTML void elements."
 
-=== 3288 packages/svelte2tsx/test/sourcemaps/samples/action-directive/input.svelte	lint.txt
+=== 3099 packages/svelte2tsx/test/sourcemaps/samples/action-directive/input.svelte	lint.txt
 1:1 1:22 svelte/no-raw-special-elements "Special element element is deprecated in v5, use svelte:element instead."
 1:14 1:20 no-undef "'action' is not defined."
 1:20 1:22 svelte/html-self-closing "Disallow self-closing on HTML elements."
@@ -4433,7 +4432,6 @@
 10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 10:2 10:19 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
 10:6 10:12 no-undef "'action' is not defined."
-10:9 10:15 no-undef "'action' is not defined."
 10:14 10:18 no-undef "'$foo' is not defined."
 10:14 10:18 svelte/valid-compile "`$foo` is an illegal variable name. To reference a global variable called `$foo`, use `globalThis.$foo`\nhttps://svelte.dev/e/global_reference_invalid(global_reference_invalid)"
 11:1 11:3 svelte/html-self-closing "Disallow self-closing on HTML elements."
@@ -4441,13 +4439,11 @@
 14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 14:2 14:22 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
 14:6 14:12 no-undef "'action' is not defined."
-14:9 14:15 no-undef "'action' is not defined."
 14:16 14:19 no-undef "'foo' is not defined."
 15:1 15:3 svelte/html-self-closing "Disallow self-closing on HTML elements."
 17:1 22:3 svelte/no-raw-special-elements "Special element element is deprecated in v5, use svelte:element instead."
 18:1 18:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 18:6 18:12 no-undef "'action' is not defined."
-18:9 18:15 no-undef "'action' is not defined."
 18:15 18:16 svelte/no-trailing-spaces "Trailing spaces not allowed."
 19:1 19:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 19:6 19:10 no-undef "'leet' is not defined."
@@ -4455,7 +4451,6 @@
 20:8 20:12 no-undef "'$bar' is not defined."
 21:1 21:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 22:1 22:3 svelte/html-self-closing "Disallow self-closing on HTML elements."
-22:22 22:28 no-undef "'action' is not defined."
 
 === 1548 packages/svelte2tsx/test/sourcemaps/samples/await-block/input.svelte	lint.txt
 1:9 1:16 no-undef "'promise' is not defined."
@@ -4900,7 +4895,7 @@
 === 77 packages/svelte2tsx/test/svelte2tsx/samples/commented-out-script/input.svelte	lint.txt
 2:1 2:3 svelte/indent "Expected indentation of 0 spaces but found 2 spaces."
 
-=== 4397 packages/svelte2tsx/test/svelte2tsx/samples/comments-in-attributes.v5/input.svelte	lint.txt
+=== 4350 packages/svelte2tsx/test/svelte2tsx/samples/comments-in-attributes.v5/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 2:9 2:10 no-unused-vars "'x' is assigned a value but never used."
 2:9 2:10 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
@@ -4918,7 +4913,6 @@
 14:9 14:15 no-undef "'action' is not defined."
 14:17 14:23 no-undef "'params' is not defined."
 15:1 15:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-15:22 16:2 no-undef "'action' is not defined."
 16:1 16:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 16:16 16:20 no-undef "'fade' is not defined."
 17:1 17:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
@@ -6016,9 +6010,9 @@ Rule: "@typescript-eslint/no-unused-vars"
 5:1 5:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 6:1 6:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
-=== 296 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	lint.txt
+=== 320 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-2:22 2:22 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:22 2:22 svelte/valid-compile "Missing initializer in const declaration (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
 === 687 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	lint.txt
@@ -6384,9 +6378,9 @@ Rule: "@typescript-eslint/no-unused-vars"
 4:1 4:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 4:9 4:10 no-unused-vars "'y' is assigned a value but never used."
 
-=== 436 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	lint.txt
+=== 460 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-2:26 2:26 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:26 2:26 svelte/valid-compile "Missing initializer in const declaration (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 3:11 3:15 no-unused-vars "'form' is assigned a value but never used."
 3:17 3:21 no-unused-vars "'data' is assigned a value but never used."

@@ -166,11 +166,11 @@ export default function Svelte_ignore_code_action($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 1545 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-code-action.svelte	warnings.json
+=== 1553 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-code-action.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `value`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 14,
 			"column": 9,
@@ -255,8 +255,22 @@ export default function Svelte_ignore_correct_script_placement($$anchor) {
 	$.next(2);
 	$.append($$anchor, fragment);
 }
-=== 666 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-correct-script-placement.svelte	warnings.json
+=== 674 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-correct-script-placement.svelte	warnings.json
 [
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `a`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 8,
+			"column": 16,
+			"character": 91
+		},
+		"end": {
+			"line": 8,
+			"column": 17,
+			"character": 92
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -269,20 +283,6 @@ export default function Svelte_ignore_correct_script_placement($$anchor) {
 			"line": 1,
 			"column": 24,
 			"character": 24
-		}
-	},
-	{
-		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `a`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
-		"start": {
-			"line": 8,
-			"column": 16,
-			"character": 91
-		},
-		"end": {
-			"line": 8,
-			"column": 17,
-			"character": 92
 		}
 	}
 ]
@@ -308,6 +308,66 @@ export default function Input($$anchor) {
 	Events(node_1, { $$events: { bar: (e) => e, foo: (e) => e.detail === true } });
 	$.append($$anchor, fragment);
 }
+=== 1343 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events-usage/input.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 8,
+			"character": 104
+		},
+		"end": {
+			"line": 6,
+			"column": 25,
+			"character": 121
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:foo` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 26,
+			"character": 122
+		},
+		"end": {
+			"line": 6,
+			"column": 58,
+			"character": 154
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:bar` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 8,
+			"character": 183
+		},
+		"end": {
+			"line": 8,
+			"column": 23,
+			"character": 198
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:foo` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 24,
+			"character": 199
+		},
+		"end": {
+			"line": 8,
+			"column": 55,
+			"character": 230
+		}
+	}
+]
+
 === 607 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -338,11 +398,11 @@ export default function Input($$anchor, $$props) {
 	$.append($$anchor, button);
 	$.pop();
 }
-=== 354 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events/input.svelte	warnings.json
+=== 362 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events/input.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 17,
 			"column": 8,
@@ -451,6 +511,38 @@ export default function Input($$anchor) {
 		}
 	});
 }
+=== 616 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$slots-usage/input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 7,
+			"character": 86
+		},
+		"end": {
+			"line": 5,
+			"column": 17,
+			"character": 96
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 20,
+			"character": 235
+		},
+		"end": {
+			"line": 9,
+			"column": 30,
+			"character": 245
+		}
+	}
+]
+
 === 864 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$slots/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -860,20 +952,6 @@ export default function Input($$anchor, $$props) {
 === 664 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-control-flow/input.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
-	{
 		"code": "non_reactive_update",
 		"message": "`test` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
 		"start": {
@@ -885,6 +963,20 @@ export default function Input($$anchor, $$props) {
 			"line": 12,
 			"column": 17,
 			"character": 368
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -979,20 +1071,6 @@ export default function Input($$anchor) {
 === 547 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-wrong-usage/input.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
-	{
 		"code": "block_empty",
 		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
 		"start": {
@@ -1004,6 +1082,20 @@ export default function Input($$anchor) {
 			"line": 14,
 			"column": 0,
 			"character": 205
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -1072,7 +1164,7 @@ export default function Input($$anchor) {
 	$.effect(() => $.event('bar', div_2, onWrongBar));
 	$.append($$anchor, fragment);
 }
-=== 2154 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-enhance-types/input.svelte	warnings.json
+=== 3069 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-enhance-types/input.svelte	warnings.json
 [
 	{
 		"code": "element_invalid_self_closing_tag",
@@ -1086,6 +1178,20 @@ export default function Input($$anchor) {
 			"line": 23,
 			"column": 45,
 			"character": 551
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 23,
+			"column": 5,
+			"character": 511
+		},
+		"end": {
+			"line": 23,
+			"column": 15,
+			"character": 521
 		}
 	},
 	{
@@ -1117,6 +1223,20 @@ export default function Input($$anchor) {
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 26,
+			"column": 5,
+			"character": 575
+		},
+		"end": {
+			"line": 26,
+			"column": 15,
+			"character": 585
+		}
+	},
+	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:bar` to listen to the bar event is deprecated. Use the event attribute `onbar` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
@@ -1142,6 +1262,20 @@ export default function Input($$anchor) {
 			"line": 27,
 			"column": 50,
 			"character": 662
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 27,
+			"column": 5,
+			"character": 617
+		},
+		"end": {
+			"line": 27,
+			"column": 15,
+			"character": 627
 		}
 	},
 	{
@@ -1894,11 +2028,39 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 2025 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/input.svelte	warnings.json
+=== 4617 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/input.svelte	warnings.json
 [
 	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 16,
+			"character": 207
+		},
+		"end": {
+			"line": 9,
+			"column": 56,
+			"character": 247
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 57,
+			"character": 248
+		},
+		"end": {
+			"line": 9,
+			"column": 64,
+			"character": 255
+		}
+	},
+	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 13,
 			"column": 0,
@@ -1912,7 +2074,7 @@ export default function Input($$anchor) {
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 14,
 			"column": 0,
@@ -1925,8 +2087,36 @@ export default function Input($$anchor) {
 		}
 	},
 	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 41,
+			"character": 383
+		},
+		"end": {
+			"line": 14,
+			"column": 81,
+			"character": 423
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 82,
+			"character": 424
+		},
+		"end": {
+			"line": 14,
+			"column": 89,
+			"character": 431
+		}
+	},
+	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 17,
 			"column": 0,
@@ -1940,7 +2130,7 @@ export default function Input($$anchor) {
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 22,
 			"column": 0,
@@ -1953,8 +2143,36 @@ export default function Input($$anchor) {
 		}
 	},
 	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 25,
+			"column": 22,
+			"character": 736
+		},
+		"end": {
+			"line": 25,
+			"column": 41,
+			"character": 755
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 25,
+			"column": 42,
+			"character": 756
+		},
+		"end": {
+			"line": 25,
+			"column": 49,
+			"character": 763
+		}
+	},
+	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 28,
 			"column": 0,
@@ -1967,8 +2185,36 @@ export default function Input($$anchor) {
 		}
 	},
 	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 46,
+			"character": 835
+		},
+		"end": {
+			"line": 28,
+			"column": 65,
+			"character": 854
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 66,
+			"character": 855
+		},
+		"end": {
+			"line": 28,
+			"column": 73,
+			"character": 862
+		}
+	},
+	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 34,
 			"column": 0,
@@ -2088,8 +2334,36 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 1060 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag-if/input.svelte	warnings.json
+=== 2560 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag-if/input.svelte	warnings.json
 [
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 11,
+			"column": 4,
+			"character": 184
+		},
+		"end": {
+			"line": 11,
+			"column": 29,
+			"character": 209
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 12,
+			"column": 4,
+			"character": 214
+		},
+		"end": {
+			"line": 12,
+			"column": 33,
+			"character": 243
+		}
+	},
 	{
 		"code": "a11y_consider_explicit_label",
 		"message": "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label",
@@ -2116,6 +2390,34 @@ export default function Input($$anchor) {
 			"line": 16,
 			"column": 69,
 			"character": 378
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 23,
+			"column": 4,
+			"character": 508
+		},
+		"end": {
+			"line": 23,
+			"column": 29,
+			"character": 533
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 24,
+			"column": 4,
+			"character": 538
+		},
+		"end": {
+			"line": 24,
+			"column": 33,
+			"character": 567
 		}
 	},
 	{
@@ -2232,12 +2534,198 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
+=== 4876 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag/input.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 9,
+			"column": 4,
+			"character": 169
+		},
+		"end": {
+			"line": 9,
+			"column": 25,
+			"character": 190
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 10,
+			"column": 4,
+			"character": 195
+		},
+		"end": {
+			"line": 10,
+			"column": 26,
+			"character": 217
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 11,
+			"column": 4,
+			"character": 222
+		},
+		"end": {
+			"line": 11,
+			"column": 34,
+			"character": 252
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 16,
+			"column": 4,
+			"character": 341
+		},
+		"end": {
+			"line": 16,
+			"column": 20,
+			"character": 357
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 17,
+			"column": 4,
+			"character": 362
+		},
+		"end": {
+			"line": 17,
+			"column": 26,
+			"character": 384
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 23,
+			"column": 4,
+			"character": 454
+		},
+		"end": {
+			"line": 23,
+			"column": 25,
+			"character": 475
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 24,
+			"column": 4,
+			"character": 480
+		},
+		"end": {
+			"line": 24,
+			"column": 32,
+			"character": 508
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 30,
+			"column": 4,
+			"character": 589
+		},
+		"end": {
+			"line": 30,
+			"column": 33,
+			"character": 618
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 31,
+			"column": 4,
+			"character": 623
+		},
+		"end": {
+			"line": 31,
+			"column": 26,
+			"character": 645
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 34,
+			"column": 4,
+			"character": 680
+		},
+		"end": {
+			"line": 34,
+			"column": 33,
+			"character": 709
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 35,
+			"column": 4,
+			"character": 714
+		},
+		"end": {
+			"line": 35,
+			"column": 26,
+			"character": 736
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 40,
+			"column": 4,
+			"character": 793
+		},
+		"end": {
+			"line": 40,
+			"column": 33,
+			"character": 822
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 41,
+			"column": 4,
+			"character": 827
+		},
+		"end": {
+			"line": 41,
+			"column": 25,
+			"character": 848
+		}
+	}
+]
+
 === 1891 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/custom-types/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
-var root = $.from_html(`<div owntypefromold="foo"></div> <div></div> <own-element></own-element> <own-element-from-old></own-element-from-old> <div owntype="foo"></div> <div></div> <own-element></own-element> <own-element></own-element> <div></div> <div></div> <div></div> <div></div> <own-element-from-old></own-element-from-old> <own-element-from-old></own-element-from-old>`, 3);
+var root = $.from_html(`<div owntypefromold="foo"></div> <div></div> <own-element></own-element> <own-element-from-old></own-element-from-old> <div owntype="foo"></div> <div></div> <own-element></own-element> <own-element></own-element> <div></div> <div></div> <div></div> <div></div> <own-element-from-old></own-element-from-old> <own-element-from-old></own-element-from-old>`, 1);
 
 export default function Input($$anchor) {
 	var fragment = root();
@@ -2571,6 +3059,38 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
+=== 733 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/declaration-tag.v5/input.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `box`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 11,
+			"column": 18,
+			"character": 217
+		},
+		"end": {
+			"line": 11,
+			"column": 21,
+			"character": 220
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `box`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 11,
+			"column": 30,
+			"character": 229
+		},
+		"end": {
+			"line": 11,
+			"column": 33,
+			"character": 232
+		}
+	}
+]
+
 === 214 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/deprecated-unused-hints/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -2770,7 +3290,7 @@ export default function Input($$anchor) {
 	$.event('click', div_3, (e) => e.asd);
 	$.append($$anchor, fragment);
 }
-=== 5602 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/element-events/input.svelte	warnings.json
+=== 7002 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/element-events/input.svelte	warnings.json
 [
 	{
 		"code": "a11y_click_events_have_key_events",
@@ -2896,6 +3416,62 @@ export default function Input($$anchor) {
 			"line": 6,
 			"column": 44,
 			"character": 117
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 15,
+			"character": 136
+		},
+		"end": {
+			"line": 7,
+			"column": 34,
+			"character": 155
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 35,
+			"character": 156
+		},
+		"end": {
+			"line": 7,
+			"column": 54,
+			"character": 175
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 13,
+			"character": 192
+		},
+		"end": {
+			"line": 8,
+			"column": 32,
+			"character": 211
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 33,
+			"character": 212
+		},
+		"end": {
+			"line": 8,
+			"column": 52,
+			"character": 231
 		}
 	},
 	{
@@ -3123,6 +3699,80 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
+=== 1599 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics/input.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:b` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 48,
+			"character": 137
+		},
+		"end": {
+			"line": 6,
+			"column": 80,
+			"character": 169
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 81,
+			"character": 170
+		},
+		"end": {
+			"line": 6,
+			"column": 86,
+			"character": 175
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:b` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 44,
+			"character": 289
+		},
+		"end": {
+			"line": 11,
+			"column": 75,
+			"character": 320
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 76,
+			"character": 321
+		},
+		"end": {
+			"line": 11,
+			"column": 81,
+			"character": 326
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 15,
+			"column": 48,
+			"character": 404
+		},
+		"end": {
+			"line": 15,
+			"column": 53,
+			"character": 409
+		}
+	}
+]
+
 === 438 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/getters/component-with-getters.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -3379,8 +4029,22 @@ export default function Input($$anchor, $$props) {
 	$.pop();
 	$$cleanup();
 }
-=== 351 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/input.svelte	warnings.json
+=== 661 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/input.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 29,
+			"column": 14,
+			"character": 725
+		},
+		"end": {
+			"line": 29,
+			"column": 19,
+			"character": 730
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`assignA` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -3632,8 +4296,22 @@ ${(assignA = a) ?? ''} `));
 	$.pop();
 	$$cleanup();
 }
-=== 351 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow/input.svelte	warnings.json
+=== 661 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow/input.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 34,
+			"column": 14,
+			"character": 868
+		},
+		"end": {
+			"line": 34,
+			"column": 21,
+			"character": 875
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`assignA` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -3714,6 +4392,24 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
+=== 341 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/ignore-generated-code/input.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 20,
+			"column": 2,
+			"character": 294
+		},
+		"end": {
+			"line": 20,
+			"column": 21,
+			"character": 313
+		}
+	}
+]
+
 === 190 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/implicit-snippet.v5/SnippetParent.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -3810,6 +4506,24 @@ export default function Input($$anchor) {
 		}
 	});
 }
+=== 311 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/js-untyped/input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 24,
+			"character": 101
+		},
+		"end": {
+			"line": 5,
+			"column": 35,
+			"character": 112
+		}
+	}
+]
+
 === 198 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/modulescript-boolean-not-assignable-to-string/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -4015,10 +4729,10 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, template);
 }
-=== 221 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	error.json
+=== 260 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 4,
 		"column": 8,
@@ -4116,6 +4830,66 @@ export default function Input($$anchor) {
 		}
 	});
 }
+=== 1266 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/slot-typechecks/input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 7,
+			"character": 98
+		},
+		"end": {
+			"line": 5,
+			"column": 26,
+			"character": 117
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 36,
+			"character": 234
+		},
+		"end": {
+			"line": 8,
+			"column": 55,
+			"character": 253
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 18,
+			"character": 216
+		},
+		"end": {
+			"line": 8,
+			"column": 35,
+			"character": 233
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 19,
+			"character": 377
+		},
+		"end": {
+			"line": 14,
+			"column": 24,
+			"character": 382
+		}
+	}
+]
+
 === 881 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/snippet-js.v5/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -4204,6 +4978,52 @@ export default function Input($$anchor) {
 	StrictEvents(node_1, { $$events: { bar: (e) => e } });
 	$.append($$anchor, fragment);
 }
+=== 1010 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/input.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:foo` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 14,
+			"character": 113
+		},
+		"end": {
+			"line": 6,
+			"column": 29,
+			"character": 128
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 30,
+			"character": 129
+		},
+		"end": {
+			"line": 6,
+			"column": 47,
+			"character": 146
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:bar` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 14,
+			"character": 181
+		},
+		"end": {
+			"line": 8,
+			"column": 29,
+			"character": 196
+		}
+	}
+]
+
 === 542 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/strictEvents.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -4228,7 +5048,7 @@ export default function StrictEvents($$anchor, $$props) {
 	$.append($$anchor, button);
 	$.pop();
 }
-=== 742 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/strictEvents.svelte	warnings.json
+=== 750 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/strictEvents.svelte	warnings.json
 [
 	{
 		"code": "script_unknown_attribute",
@@ -4246,7 +5066,7 @@ export default function StrictEvents($$anchor, $$props) {
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 8,
 			"column": 8,
@@ -5336,7 +6156,7 @@ export default function Input($$anchor, $$props) {
 
 	$.append($$anchor, fragment);
 }
-=== 329 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$$slots/input.svelte	warnings.json
+=== 644 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$$slots/input.svelte	warnings.json
 [
 	{
 		"code": "slot_element_deprecated",
@@ -5350,6 +6170,20 @@ export default function Input($$anchor, $$props) {
 			"line": 4,
 			"column": 22,
 			"character": 63
+		}
+	},
+	{
+		"code": "slots_deprecated",
+		"message": "`$$slots` is deprecated. Check whether the corresponding snippet prop was provided instead\nhttps://svelte.dev/e/slots_deprecated",
+		"start": {
+			"line": 3,
+			"column": 5,
+			"character": 24
+		},
+		"end": {
+			"line": 3,
+			"column": 12,
+			"character": 31
 		}
 	}
 ]
@@ -5387,7 +6221,7 @@ export default function Input($$anchor) {
 	$.action(button_1, ($$node, $$action_arg) => action?.($$node, $$action_arg), () => ({ p: 1 }));
 	$.append($$anchor, fragment);
 }
-=== 718 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/action/input.svelte	warnings.json
+=== 1321 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/action/input.svelte	warnings.json
 [
 	{
 		"code": "a11y_consider_explicit_label",
@@ -5404,6 +6238,20 @@ export default function Input($$anchor) {
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 8,
+			"character": 60
+		},
+		"end": {
+			"line": 5,
+			"column": 18,
+			"character": 70
+		}
+	},
+	{
 		"code": "a11y_consider_explicit_label",
 		"message": "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label",
 		"start": {
@@ -5415,6 +6263,20 @@ export default function Input($$anchor) {
 			"line": 6,
 			"column": 39,
 			"character": 120
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 8,
+			"character": 89
+		},
+		"end": {
+			"line": 6,
+			"column": 29,
+			"character": 110
 		}
 	}
 ]
@@ -5470,6 +6332,38 @@ export default function Input($$anchor, $$props) {
 	Component(node_1, { $$events: { click: (e) => log(e) } });
 	$.append($$anchor, fragment);
 }
+=== 700 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/component-handler/input.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 11,
+			"character": 207
+		},
+		"end": {
+			"line": 9,
+			"column": 19,
+			"character": 215
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 10,
+			"column": 11,
+			"character": 240
+		},
+		"end": {
+			"line": 10,
+			"column": 33,
+			"character": 262
+		}
+	}
+]
+
 === 247 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/disable-argument-name-match/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -5532,7 +6426,7 @@ export default function Input($$anchor, $$props) {
 	$.event('click', button_1, (e) => log(e));
 	$.append($$anchor, fragment);
 }
-=== 1414 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/element-handler/input.svelte	warnings.json
+=== 1422 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/element-handler/input.svelte	warnings.json
 [
 	{
 		"code": "a11y_consider_explicit_label",
@@ -5550,7 +6444,7 @@ export default function Input($$anchor, $$props) {
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 5,
 			"column": 8,
@@ -5733,10 +6627,10 @@ export default function Codeaction_custom_fix_all_component3($$anchor) {
 	FixAllImported2(node_1, {});
 	$.append($$anchor, fragment);
 }
-=== 223 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	error.json
+=== 262 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
 		"column": 19,
@@ -5749,10 +6643,10 @@ export default function Codeaction_custom_fix_all_component3($$anchor) {
 	}
 }
 
-=== 223 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	error.json
+=== 262 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 16,
@@ -6442,6 +7336,24 @@ export default function Component_events_completion($$anchor, $$props) {
 	CED(node_1, { on: true });
 	$.append($$anchor, fragment);
 }
+=== 352 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:a` to forward events is deprecated. Accept and forward a callback prop such as `ona` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 7,
+			"character": 162
+		},
+		"end": {
+			"line": 6,
+			"column": 11,
+			"character": 166
+		}
+	}
+]
+
 === 348 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-event-dispatcher.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -6540,7 +7452,7 @@ export default function Element_events_completion($$anchor, $$props) {
 
 	$.append($$anchor, button);
 }
-=== 699 packages/language-server/test/plugins/typescript/testfiles/completions/element-events-completion.svelte	warnings.json
+=== 709 packages/language-server/test/plugins/typescript/testfiles/completions/element-events-completion.svelte	warnings.json
 [
 	{
 		"code": "a11y_consider_explicit_label",
@@ -6558,7 +7470,7 @@ export default function Element_events_completion($$anchor, $$props) {
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:tou` to listen to the tou event is deprecated. Use the event attribute `ontou` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:tou` to forward events is deprecated. Accept and forward a callback prop such as `ontou` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 8,
@@ -7318,6 +8230,24 @@ export default function Input($$anchor) {
 	$.template_effect(($0) => $.set_text(text, `${$0 ?? ''} `), [() => items.map((item) => item)]);
 	$.append($$anchor, fragment);
 }
+=== 376 packages/language-server/test/plugins/typescript/testfiles/documentsymbols-snippets.v5/input.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 9,
+			"column": 4,
+			"character": 138
+		},
+		"end": {
+			"line": 9,
+			"column": 32,
+			"character": 166
+		}
+	}
+]
+
 === 251 packages/language-server/test/plugins/typescript/testfiles/find-component-references-child.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -7611,7 +8541,7 @@ import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 import HoverEventsInterface from './hover-events-interface.svelte';
 
-var root = $.from_html(`<!> <custom-element></custom-element>`, 3);
+var root = $.from_html(`<!> <custom-element></custom-element>`, 1);
 
 export default function Hoverinfo($$anchor) {
 	/** Documentation string */
@@ -7632,6 +8562,24 @@ export default function Hoverinfo($$anchor) {
 	$.set_custom_element_data(custom_element, 'foo', 'bar');
 	$.append($$anchor, fragment);
 }
+=== 340 packages/language-server/test/plugins/typescript/testfiles/hover/hoverinfo.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:abc` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 13,
+			"column": 22,
+			"character": 257
+		},
+		"end": {
+			"line": 13,
+			"column": 39,
+			"character": 274
+		}
+	}
+]
+
 === 1113 packages/language-server/test/plugins/typescript/testfiles/performance.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -7687,7 +8635,7 @@ export default function Performance($$anchor, $$props) {
 	$.event('click', div, handleClick);
 	$.append($$anchor, fragment);
 }
-=== 1481 packages/language-server/test/plugins/typescript/testfiles/performance.svelte	warnings.json
+=== 1818 packages/language-server/test/plugins/typescript/testfiles/performance.svelte	warnings.json
 [
 	{
 		"code": "a11y_click_events_have_key_events",
@@ -7743,6 +8691,20 @@ export default function Performance($$anchor, $$props) {
 			"line": 19,
 			"column": 12,
 			"character": 401
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:event` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 24,
+			"column": 4,
+			"character": 450
+		},
+		"end": {
+			"line": 27,
+			"column": 6,
+			"character": 568
 		}
 	}
 ]
@@ -7890,6 +8852,38 @@ export default function Rename_slot_events_importer($$anchor) {
 		}
 	});
 }
+=== 647 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-events-importer.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 12,
+			"character": 89
+		},
+		"end": {
+			"line": 5,
+			"column": 29,
+			"character": 106
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 30,
+			"character": 107
+		},
+		"end": {
+			"line": 5,
+			"column": 39,
+			"character": 116
+		}
+	}
+]
+
 === 596 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-let.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -7914,6 +8908,24 @@ export default function Rename_slot_let($$anchor) {
 		}
 	});
 }
+=== 308 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-let.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 3,
+			"character": 84
+		},
+		"end": {
+			"line": 5,
+			"column": 12,
+			"character": 93
+		}
+	}
+]
+
 === 539 packages/language-server/test/plugins/typescript/testfiles/rename/rename2.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -8047,7 +9059,7 @@ export default function Rename6($$anchor) {
 	$.action(div, ($$node, $$action_arg) => action?.($$node, $$action_arg), () => ({ foo }));
 	$.append($$anchor, div);
 }
-=== 372 packages/language-server/test/plugins/typescript/testfiles/rename/rename6.svelte	warnings.json
+=== 675 packages/language-server/test/plugins/typescript/testfiles/rename/rename6.svelte	warnings.json
 [
 	{
 		"code": "element_invalid_self_closing_tag",
@@ -8061,6 +9073,20 @@ export default function Rename6($$anchor) {
 			"line": 8,
 			"column": 26,
 			"character": 148
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 8,
+			"column": 5,
+			"character": 127
+		},
+		"end": {
+			"line": 8,
+			"column": 23,
+			"character": 145
 		}
 	}
 ]
@@ -8243,6 +9269,24 @@ export default function Input($$anchor) {
 	$.action(input, ($$node) => action?.($$node));
 	$.append($$anchor, input);
 }
+=== 303 packages/svelte-vscode/test/grammar/samples/action/input.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 1,
+			"column": 7,
+			"character": 7
+		},
+		"end": {
+			"line": 1,
+			"column": 17,
+			"character": 17
+		}
+	}
+]
+
 === 905 packages/svelte-vscode/test/grammar/samples/animation/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -8420,6 +9464,38 @@ export default function Input($$anchor) {
 	$.set_class(div_1, 1, '', null, {}, { active: !Active });
 	$.append($$anchor, fragment);
 }
+=== 674 packages/svelte-vscode/test/grammar/samples/class-directive/input.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 5,
+			"character": 5
+		},
+		"end": {
+			"line": 1,
+			"column": 17,
+			"character": 17
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 3,
+			"column": 5,
+			"character": 31
+		},
+		"end": {
+			"line": 3,
+			"column": 27,
+			"character": 53
+		}
+	}
+]
+
 === 173 packages/svelte-vscode/test/grammar/samples/component-docs/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -8458,6 +9534,52 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
+=== 1117 packages/svelte-vscode/test/grammar/samples/const/input.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 2,
+			"column": 4,
+			"character": 26
+		},
+		"end": {
+			"line": 2,
+			"column": 25,
+			"character": 47
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 4,
+			"column": 4,
+			"character": 63
+		},
+		"end": {
+			"line": 4,
+			"column": 24,
+			"character": 83
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 5,
+			"column": 4,
+			"character": 88
+		},
+		"end": {
+			"line": 5,
+			"column": 24,
+			"character": 108
+		}
+	}
+]
+
 === 260 packages/svelte-vscode/test/grammar/samples/debug/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -8470,6 +9592,24 @@ export default function Input($$anchor) {
 		debugger;
 	});
 }
+=== 308 packages/svelte-vscode/test/grammar/samples/debug/input.svelte	warnings.json
+[
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 12,
+			"character": 12
+		}
+	}
+]
+
 === 1779 packages/svelte-vscode/test/grammar/samples/each-block/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -8669,7 +9809,7 @@ export default function Input($$anchor) {
 	$.event('click', div, (e) => console.log(e));
 	$.append($$anchor, fragment);
 }
-=== 1138 packages/svelte-vscode/test/grammar/samples/handler/input.svelte	warnings.json
+=== 1473 packages/svelte-vscode/test/grammar/samples/handler/input.svelte	warnings.json
 [
 	{
 		"code": "a11y_click_events_have_key_events",
@@ -8711,6 +9851,20 @@ export default function Input($$anchor) {
 			"line": 1,
 			"column": 39,
 			"character": 39
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 3,
+			"column": 11,
+			"character": 59
+		},
+		"end": {
+			"line": 3,
+			"column": 43,
+			"character": 91
 		}
 	}
 ]
@@ -9475,7 +10629,7 @@ export default function TestNoScript($$anchor, $$props) {
 
 	$.append($$anchor, div);
 }
-=== 1462 packages/svelte2tsx/test/emitDts/samples/javascript/src/TestNoScript.svelte	warnings.json
+=== 1470 packages/svelte2tsx/test/emitDts/samples/javascript/src/TestNoScript.svelte	warnings.json
 [
 	{
 		"code": "a11y_click_events_have_key_events",
@@ -9507,7 +10661,7 @@ export default function TestNoScript($$anchor, $$props) {
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 5,
@@ -9612,6 +10766,24 @@ export default function Input($$anchor) {
 	$.action(h1, ($$node) => blink?.($$node));
 	$.append($$anchor, h1);
 }
+=== 303 packages/svelte2tsx/test/htmlx2jsx/samples/action-bare/input.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 1,
+			"column": 4,
+			"character": 4
+		},
+		"end": {
+			"line": 1,
+			"column": 13,
+			"character": 13
+		}
+	}
+]
+
 === 757 packages/svelte2tsx/test/htmlx2jsx/samples/action-nested/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -9641,6 +10813,80 @@ export default function Input($$anchor) {
 	$.action(div, ($$node) => divAction?.($$node));
 	$.append($$anchor, fragment);
 }
+=== 1510 packages/svelte2tsx/test/htmlx2jsx/samples/action-nested/input.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 1,
+			"column": 5,
+			"character": 5
+		},
+		"end": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 2,
+			"column": 5,
+			"character": 31
+		},
+		"end": {
+			"line": 2,
+			"column": 18,
+			"character": 44
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 3,
+			"column": 9,
+			"character": 55
+		},
+		"end": {
+			"line": 3,
+			"column": 19,
+			"character": 65
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 4,
+			"column": 5,
+			"character": 74
+		},
+		"end": {
+			"line": 4,
+			"column": 16,
+			"character": 85
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 14,
+			"character": 105
+		},
+		"end": {
+			"line": 5,
+			"column": 31,
+			"character": 122
+		}
+	}
+]
+
 === 675 packages/svelte2tsx/test/htmlx2jsx/samples/action-params/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -9663,6 +10909,52 @@ export default function Input($$anchor) {
 	$.action(h1_2, ($$node, $$action_arg) => blink?.($$node, $$action_arg), () => (500, 2));
 	$.append($$anchor, fragment);
 }
+=== 905 packages/svelte2tsx/test/htmlx2jsx/samples/action-params/input.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 1,
+			"column": 4,
+			"character": 4
+		},
+		"end": {
+			"line": 1,
+			"column": 21,
+			"character": 21
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 2,
+			"column": 4,
+			"character": 37
+		},
+		"end": {
+			"line": 2,
+			"column": 23,
+			"character": 56
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 3,
+			"column": 4,
+			"character": 72
+		},
+		"end": {
+			"line": 3,
+			"column": 23,
+			"character": 91
+		}
+	}
+]
+
 === 231 packages/svelte2tsx/test/htmlx2jsx/samples/action-svelte-body/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -9671,6 +10963,24 @@ import * as $ from 'svelte/internal/client';
 export default function Input($$anchor) {
 	$.action($.document.body, ($$node) => blink?.($$node));
 }
+=== 305 packages/svelte2tsx/test/htmlx2jsx/samples/action-svelte-body/input.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 1,
+			"column": 13,
+			"character": 13
+		},
+		"end": {
+			"line": 1,
+			"column": 22,
+			"character": 22
+		}
+	}
+]
+
 === 330 packages/svelte2tsx/test/htmlx2jsx/samples/animation-bare/input.svelte	error.json
 {
 	"code": "animation_invalid_placement",
@@ -10922,7 +12232,7 @@ export default function Input($$anchor) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 1,
 			"column": 0,
@@ -11078,6 +12388,24 @@ export default function Input($$anchor) {
 	$.set_class(h1, 1, '', null, {}, { active });
 	$.append($$anchor, h1);
 }
+=== 338 packages/svelte2tsx/test/htmlx2jsx/samples/class-bare/input.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 4,
+			"character": 4
+		},
+		"end": {
+			"line": 1,
+			"column": 16,
+			"character": 16
+		}
+	}
+]
+
 === 326 packages/svelte2tsx/test/htmlx2jsx/samples/class-parentheses/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -11091,6 +12419,24 @@ export default function Input($$anchor) {
 	$.set_class(h1, 1, '', null, {}, { active: "test" == "test" });
 	$.append($$anchor, h1);
 }
+=== 338 packages/svelte2tsx/test/htmlx2jsx/samples/class-parentheses/input.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 4,
+			"character": 4
+		},
+		"end": {
+			"line": 1,
+			"column": 35,
+			"character": 35
+		}
+	}
+]
+
 === 490 packages/svelte2tsx/test/htmlx2jsx/samples/class/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -11109,6 +12455,38 @@ export default function Input($$anchor) {
 	$.set_class(h1_1, 1, '', null, {}, { active: "test" == "test" });
 	$.append($$anchor, fragment);
 }
+=== 674 packages/svelte2tsx/test/htmlx2jsx/samples/class/input.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 4,
+			"character": 4
+		},
+		"end": {
+			"line": 1,
+			"column": 33,
+			"character": 33
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 2,
+			"column": 4,
+			"character": 49
+		},
+		"end": {
+			"line": 2,
+			"column": 35,
+			"character": 80
+		}
+	}
+]
+
 === 261 packages/svelte2tsx/test/htmlx2jsx/samples/comment/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -11163,6 +12541,24 @@ import * as $ from 'svelte/internal/client';
 export default function Input($$anchor) {
 	Component($$anchor, {});
 }
+=== 309 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-empty/input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 11,
+			"character": 11
+		},
+		"end": {
+			"line": 1,
+			"column": 28,
+			"character": 28
+		}
+	}
+]
+
 === 607 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let-destructure/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -11190,6 +12586,24 @@ export default function Input($$anchor) {
 		}
 	});
 }
+=== 309 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let-destructure/input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 11,
+			"character": 11
+		},
+		"end": {
+			"line": 1,
+			"column": 28,
+			"character": 28
+		}
+	}
+]
+
 === 625 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -11213,6 +12627,24 @@ export default function Input($$anchor) {
 		}
 	});
 }
+=== 309 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let/input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 11,
+			"character": 11
+		},
+		"end": {
+			"line": 1,
+			"column": 23,
+			"character": 23
+		}
+	}
+]
+
 === 368 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -11297,6 +12729,108 @@ export default function Input($$anchor) {
 		}
 	});
 }
+=== 2264 packages/svelte2tsx/test/htmlx2jsx/samples/component-multi-slot/input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 11,
+			"character": 11
+		},
+		"end": {
+			"line": 1,
+			"column": 28,
+			"character": 28
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 3,
+			"column": 46,
+			"character": 105
+		},
+		"end": {
+			"line": 3,
+			"column": 58,
+			"character": 117
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 3,
+			"column": 25,
+			"character": 84
+		},
+		"end": {
+			"line": 3,
+			"column": 45,
+			"character": 104
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 48,
+			"character": 212
+		},
+		"end": {
+			"line": 6,
+			"column": 61,
+			"character": 225
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 36,
+			"character": 200
+		},
+		"end": {
+			"line": 6,
+			"column": 47,
+			"character": 211
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 37,
+			"character": 270
+		},
+		"end": {
+			"line": 7,
+			"column": 44,
+			"character": 277
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 8,
+			"column": 7,
+			"character": 319
+		},
+		"end": {
+			"line": 8,
+			"column": 16,
+			"character": 328
+		}
+	}
+]
+
 === 410 packages/svelte2tsx/test/htmlx2jsx/samples/component-name-dot/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -11366,6 +12900,52 @@ export default function Input($$anchor) {
 		}
 	});
 }
+=== 921 packages/svelte2tsx/test/htmlx2jsx/samples/component-named-slot/input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"column": 15,
+			"character": 15
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 15,
+			"character": 126
+		},
+		"end": {
+			"line": 5,
+			"column": 24,
+			"character": 135
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 2,
+			"column": 28,
+			"character": 59
+		},
+		"end": {
+			"line": 2,
+			"column": 35,
+			"character": 66
+		}
+	}
+]
+
 === 420 packages/svelte2tsx/test/htmlx2jsx/samples/component-no-slots/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -11417,6 +12997,24 @@ export default function Input($$anchor) {
 		Parent($$anchor, { badge, $$slots: { badge: true } });
 	}
 }
+=== 311 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-attribute-as-prop.v5/input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 34,
+			"character": 123
+		},
+		"end": {
+			"line": 5,
+			"column": 43,
+			"character": 132
+		}
+	}
+]
+
 === 1508 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-infer-props/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -11480,6 +13078,38 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
+=== 621 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-infer-props/input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 173,
+			"character": 173
+		},
+		"end": {
+			"line": 1,
+			"column": 180,
+			"character": 180
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 2,
+			"column": 28,
+			"character": 210
+		},
+		"end": {
+			"line": 2,
+			"column": 35,
+			"character": 217
+		}
+	}
+]
+
 === 2108 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-shadowed-prop/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -11559,7 +13189,7 @@ export default function Input($$anchor) {
 		}
 	});
 }
-=== 379 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-shadowed-prop/input.svelte	warnings.json
+=== 1616 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-shadowed-prop/input.svelte	warnings.json
 [
 	{
 		"code": "attribute_quoted",
@@ -11574,15 +13204,71 @@ export default function Input($$anchor) {
 			"column": 25,
 			"character": 167
 		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 4,
+			"character": 172
+		},
+		"end": {
+			"line": 9,
+			"column": 16,
+			"character": 184
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 18,
+			"column": 20,
+			"character": 533
+		},
+		"end": {
+			"line": 18,
+			"column": 32,
+			"character": 545
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 19,
+			"character": 259
+		},
+		"end": {
+			"line": 14,
+			"column": 31,
+			"character": 271
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 16,
+			"column": 32,
+			"character": 389
+		},
+		"end": {
+			"line": 16,
+			"column": 44,
+			"character": 401
+		}
 	}
 ]
 
-=== 570 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-attribute/input.svelte	js
+=== 567 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-attribute/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
-var root = $.from_html(`<custom-element></custom-element>`, 2);
+var root = $.from_html(`<custom-element></custom-element>`);
 
 export default function Input($$anchor) {
 	var custom_element = root();
@@ -11611,12 +13297,12 @@ export default function Input($$anchor) {
 	}
 ]
 
-=== 502 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-builtin-attribute/input.svelte	js
+=== 499 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-builtin-attribute/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
-var root = $.from_html(`<div is="custom-element"></div>`, 2);
+var root = $.from_html(`<div is="custom-element"></div>`);
 
 export default function Input($$anchor) {
 	var div = root();
@@ -11690,6 +13376,52 @@ export default function Input($$anchor) {
 		debugger;
 	});
 }
+=== 921 packages/svelte2tsx/test/htmlx2jsx/samples/debug-block/input.svelte	warnings.json
+[
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 15,
+			"character": 15
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 2,
+			"column": 0,
+			"character": 16
+		},
+		"end": {
+			"line": 2,
+			"column": 34,
+			"character": 50
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 3,
+			"column": 0,
+			"character": 51
+		},
+		"end": {
+			"line": 3,
+			"column": 49,
+			"character": 100
+		}
+	}
+]
+
 === 333 packages/svelte2tsx/test/htmlx2jsx/samples/directive-quoted/input.svelte	error.json
 {
 	"code": "animation_invalid_placement",
@@ -12274,7 +14006,7 @@ export default function Input($$anchor, $$props) {
 
 	$.append($$anchor, h1);
 }
-=== 1189 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-bare/input.svelte	warnings.json
+=== 1197 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-bare/input.svelte	warnings.json
 [
 	{
 		"code": "a11y_click_events_have_key_events",
@@ -12306,7 +14038,7 @@ export default function Input($$anchor, $$props) {
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 4,
@@ -12334,6 +14066,24 @@ export default function Input($$anchor, $$props) {
 		}
 	});
 }
+=== 359 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-bare/input.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 11,
+			"character": 11
+		},
+		"end": {
+			"line": 1,
+			"column": 19,
+			"character": 19
+		}
+	}
+]
+
 === 732 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-infer-props/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -12367,6 +14117,24 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
+=== 342 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-infer-props/input.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 176,
+			"character": 176
+		},
+		"end": {
+			"line": 1,
+			"column": 193,
+			"character": 193
+		}
+	}
+]
+
 === 272 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -12377,6 +14145,38 @@ export default function Input($$anchor) {
 		$$events: { event: () => click(), UpperCaseEvent: () => log('hi') }
 	});
 }
+=== 682 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component/input.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:event` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 11,
+			"character": 11
+		},
+		"end": {
+			"line": 1,
+			"column": 35,
+			"character": 35
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:UpperCaseEvent` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 36,
+			"character": 36
+		},
+		"end": {
+			"line": 1,
+			"column": 71,
+			"character": 71
+		}
+	}
+]
+
 === 414 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-customname/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -12398,7 +14198,7 @@ export default function Input($$anchor, $$props) {
 [
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click-outside` to listen to the click-outside event is deprecated. Use the event attribute `onclick-outside` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click-outside` to forward events is deprecated. Accept and forward a callback prop such as `onclick-outside` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 4,
@@ -12576,11 +14376,11 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 335 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-svelte-component/input.svelte	warnings.json
+=== 671 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-svelte-component/input.svelte	warnings.json
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 1,
 			"column": 0,
@@ -12590,6 +14390,20 @@ export default function Input($$anchor) {
 			"line": 1,
 			"column": 61,
 			"character": 61
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:submit` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 34,
+			"character": 34
+		},
+		"end": {
+			"line": 1,
+			"column": 58,
+			"character": 58
 		}
 	}
 ]
@@ -12787,8 +14601,106 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 232 packages/svelte2tsx/test/htmlx2jsx/samples/if-block-const/input.svelte	warnings.json
+=== 3223 packages/svelte2tsx/test/htmlx2jsx/samples/if-block-const/input.svelte	warnings.json
 [
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 2,
+			"column": 4,
+			"character": 26
+		},
+		"end": {
+			"line": 2,
+			"column": 25,
+			"character": 47
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 5,
+			"column": 4,
+			"character": 95
+		},
+		"end": {
+			"line": 5,
+			"column": 25,
+			"character": 116
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 4,
+			"character": 156
+		},
+		"end": {
+			"line": 8,
+			"column": 25,
+			"character": 177
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 13,
+			"column": 4,
+			"character": 244
+		},
+		"end": {
+			"line": 13,
+			"column": 21,
+			"character": 261
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 14,
+			"column": 4,
+			"character": 266
+		},
+		"end": {
+			"line": 14,
+			"column": 25,
+			"character": 287
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 18,
+			"column": 4,
+			"character": 334
+		},
+		"end": {
+			"line": 18,
+			"column": 21,
+			"character": 351
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 22,
+			"column": 4,
+			"character": 391
+		},
+		"end": {
+			"line": 22,
+			"column": 21,
+			"character": 408
+		}
+	},
 	{
 		"code": "block_empty",
 		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
@@ -12801,6 +14713,20 @@ export default function Input($$anchor) {
 			"line": 28,
 			"column": 0,
 			"character": 474
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 26,
+			"column": 4,
+			"character": 448
+		},
+		"end": {
+			"line": 26,
+			"column": 21,
+			"character": 465
 		}
 	}
 ]
@@ -13761,6 +15687,38 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
+=== 752 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block-shadowed/input.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 8,
+			"character": 142
+		},
+		"end": {
+			"line": 8,
+			"column": 28,
+			"character": 162
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 35,
+			"column": 16,
+			"character": 763
+		},
+		"end": {
+			"line": 35,
+			"column": 36,
+			"character": 783
+		}
+	}
+]
+
 === 2767 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -14158,6 +16116,24 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
+=== 379 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-each-block-shadowed/input.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 11,
+			"column": 16,
+			"character": 284
+		},
+		"end": {
+			"line": 11,
+			"column": 36,
+			"character": 304
+		}
+	}
+]
+
 === 2437 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-each-block/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -14714,6 +16690,248 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
+=== 5429 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let-shadowed/input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 2,
+			"column": 10,
+			"character": 32
+		},
+		"end": {
+			"line": 2,
+			"column": 19,
+			"character": 41
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 4,
+			"column": 14,
+			"character": 73
+		},
+		"end": {
+			"line": 4,
+			"column": 23,
+			"character": 82
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 22,
+			"character": 188
+		},
+		"end": {
+			"line": 9,
+			"column": 31,
+			"character": 197
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 30,
+			"column": 18,
+			"character": 698
+		},
+		"end": {
+			"line": 30,
+			"column": 27,
+			"character": 707
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 35,
+			"column": 18,
+			"character": 825
+		},
+		"end": {
+			"line": 35,
+			"column": 25,
+			"character": 832
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 36,
+			"column": 16,
+			"character": 850
+		},
+		"end": {
+			"line": 36,
+			"column": 36,
+			"character": 870
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 14,
+			"column": 8,
+			"character": 289
+		},
+		"end": {
+			"line": 18,
+			"column": 26,
+			"character": 423
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 25,
+			"character": 449
+		},
+		"end": {
+			"line": 19,
+			"column": 34,
+			"character": 458
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 24,
+			"column": 28,
+			"character": 567
+		},
+		"end": {
+			"line": 24,
+			"column": 37,
+			"character": 576
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 44,
+			"column": 14,
+			"character": 1029
+		},
+		"end": {
+			"line": 44,
+			"column": 27,
+			"character": 1042
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 49,
+			"column": 30,
+			"character": 1143
+		},
+		"end": {
+			"line": 49,
+			"column": 38,
+			"character": 1151
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 55,
+			"column": 30,
+			"character": 1279
+		},
+		"end": {
+			"line": 55,
+			"column": 45,
+			"character": 1294
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 62,
+			"column": 6,
+			"character": 1397
+		},
+		"end": {
+			"line": 62,
+			"column": 15,
+			"character": 1406
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 70,
+			"column": 4,
+			"character": 1551
+		},
+		"end": {
+			"line": 78,
+			"column": 22,
+			"character": 1782
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 79,
+			"column": 21,
+			"character": 1804
+		},
+		"end": {
+			"line": 79,
+			"column": 30,
+			"character": 1813
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 88,
+			"column": 21,
+			"character": 2012
+		},
+		"end": {
+			"line": 88,
+			"column": 28,
+			"character": 2019
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 89,
+			"column": 8,
+			"character": 2029
+		},
+		"end": {
+			"line": 89,
+			"column": 28,
+			"character": 2049
+		}
+	}
+]
+
 === 2356 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -14814,6 +17032,66 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
+=== 1236 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let/input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 2,
+			"column": 10,
+			"character": 22
+		},
+		"end": {
+			"line": 2,
+			"column": 17,
+			"character": 29
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 14,
+			"character": 91
+		},
+		"end": {
+			"line": 6,
+			"column": 27,
+			"character": 104
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 30,
+			"character": 205
+		},
+		"end": {
+			"line": 11,
+			"column": 37,
+			"character": 212
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 30,
+			"character": 337
+		},
+		"end": {
+			"line": 17,
+			"column": 43,
+			"character": 350
+		}
+	}
+]
+
 === 335 packages/svelte2tsx/test/htmlx2jsx/samples/key-block/input.svelte	error.json
 {
 	"code": "global_reference_invalid",
@@ -15004,6 +17282,38 @@ export default function Input($$anchor) {
 	Component(node_1, { placeholder: '"', $$events: { keydown: () => {} } });
 	$.append($$anchor, fragment);
 }
+=== 678 packages/svelte2tsx/test/htmlx2jsx/samples/quotes-inside-quotes/input.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:keydown` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 27,
+			"character": 27
+		},
+		"end": {
+			"line": 1,
+			"column": 48,
+			"character": 48
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:keydown` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 2,
+			"column": 27,
+			"character": 79
+		},
+		"end": {
+			"line": 2,
+			"column": 48,
+			"character": 100
+		}
+	}
+]
+
 === 271 packages/svelte2tsx/test/htmlx2jsx/samples/sapper-noscroll/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -15475,6 +17785,66 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
+=== 1276 packages/svelte2tsx/test/htmlx2jsx/samples/svelte-fragment/input.svelte	warnings.json
+[
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 2,
+			"column": 4,
+			"character": 16
+		},
+		"end": {
+			"line": 4,
+			"column": 22,
+			"character": 74
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 6,
+			"column": 4,
+			"character": 80
+		},
+		"end": {
+			"line": 8,
+			"column": 22,
+			"character": 151
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 12,
+			"column": 4,
+			"character": 182
+		},
+		"end": {
+			"line": 14,
+			"column": 22,
+			"character": 271
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 16,
+			"column": 4,
+			"character": 277
+		},
+		"end": {
+			"line": 18,
+			"column": 22,
+			"character": 379
+		}
+	}
+]
+
 === 269 packages/svelte2tsx/test/htmlx2jsx/samples/sveltehead-title/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -16113,6 +18483,24 @@ export default function Input($$anchor) {
 		}
 	});
 }
+=== 309 packages/svelte2tsx/test/sourcemaps/samples/slot-let/input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 11,
+			"character": 11
+		},
+		"end": {
+			"line": 1,
+			"column": 17,
+			"character": 17
+		}
+	}
+]
+
 === 890 packages/svelte2tsx/test/sourcemaps/samples/slots/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -16260,10 +18648,10 @@ export default function Input($$anchor) {
 
 	$$cleanup();
 }
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 16,
@@ -17010,7 +19398,7 @@ export default function Input($$anchor, $$props) {
 	$.append($$anchor, button);
 	$.pop();
 }
-=== 742 packages/svelte2tsx/test/svelte2tsx/samples/component-events-strictEvents/input.svelte	warnings.json
+=== 750 packages/svelte2tsx/test/svelte2tsx/samples/component-events-strictEvents/input.svelte	warnings.json
 [
 	{
 		"code": "script_unknown_attribute",
@@ -17028,7 +19416,7 @@ export default function Input($$anchor, $$props) {
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 8,
 			"column": 8,
@@ -17368,8 +19756,22 @@ export default function Input($$anchor, $$props) {
 		}
 	});
 }
-=== 329 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-forward-with-props/input.svelte	warnings.json
+=== 635 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-forward-with-props/input.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 63,
+			"character": 63
+		},
+		"end": {
+			"line": 1,
+			"column": 70,
+			"character": 70
+		}
+	},
 	{
 		"code": "slot_element_deprecated",
 		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
@@ -17654,8 +20056,22 @@ export default function Input($$anchor, $$props) {
 		}
 	});
 }
-=== 329 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward-named-slot/input.svelte	warnings.json
+=== 635 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward-named-slot/input.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 2,
+			"column": 18,
+			"character": 30
+		},
+		"end": {
+			"line": 2,
+			"column": 23,
+			"character": 35
+		}
+	},
 	{
 		"code": "slot_element_deprecated",
 		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
@@ -17719,8 +20135,22 @@ export default function Input($$anchor, $$props) {
 		}
 	});
 }
-=== 329 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward/input.svelte	warnings.json
+=== 635 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward/input.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 11,
+			"character": 11
+		},
+		"end": {
+			"line": 1,
+			"column": 23,
+			"character": 23
+		}
+	},
 	{
 		"code": "slot_element_deprecated",
 		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
@@ -17815,7 +20245,7 @@ export default function Input($$anchor, $$props) {
 	$.slot(node_6, $$props, 'third', { d, c }, null);
 	$.append($$anchor, fragment);
 }
-=== 986 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-nest-scope/input.svelte	warnings.json
+=== 1294 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-nest-scope/input.svelte	warnings.json
 [
 	{
 		"code": "slot_element_deprecated",
@@ -17843,6 +20273,20 @@ export default function Input($$anchor, $$props) {
 			"line": 5,
 			"column": 37,
 			"character": 128
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 11,
+			"character": 148
+		},
+		"end": {
+			"line": 7,
+			"column": 16,
+			"character": 153
 		}
 	},
 	{
@@ -17891,6 +20335,24 @@ export default function Input($$anchor) {
 	$.reset(div);
 	$.append($$anchor, div);
 }
+=== 309 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-no-space/input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 11,
+			"character": 69
+		},
+		"end": {
+			"line": 5,
+			"column": 16,
+			"character": 74
+		}
+	}
+]
+
 === 329 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-object-key/input.svelte	error.json
 {
 	"code": "store_invalid_scoped_subscription",
@@ -18025,11 +20487,11 @@ export default function Input($$anchor, $$props) {
 
 	$.append($$anchor, fragment);
 }
-=== 676 packages/svelte2tsx/test/svelte2tsx/samples/creates-no-script-dts/input.svelte	warnings.json
+=== 684 packages/svelte2tsx/test/svelte2tsx/samples/creates-no-script-dts/input.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 8,
@@ -18137,11 +20599,11 @@ export default function Input($$anchor, $$props) {
 	$.append($$anchor, input_1);
 	$.pop();
 }
-=== 352 packages/svelte2tsx/test/svelte2tsx/samples/event-and-forwarded-event/input.svelte	warnings.json
+=== 360 packages/svelte2tsx/test/svelte2tsx/samples/event-and-forwarded-event/input.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:focus` to listen to the focus event is deprecated. Use the event attribute `onfocus` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:focus` to forward events is deprecated. Accept and forward a callback prop such as `onfocus` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 8,
 			"column": 7,
@@ -18186,6 +20648,38 @@ export default function Input($$anchor, $$props) {
 
 	$.append($$anchor, fragment);
 }
+=== 712 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-multi/input.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"column": 16,
+			"character": 16
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 2,
+			"column": 7,
+			"character": 34
+		},
+		"end": {
+			"line": 2,
+			"column": 15,
+			"character": 42
+		}
+	}
+]
+
 === 403 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-with-props/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -18205,6 +20699,24 @@ export default function Input($$anchor, $$props) {
 		}
 	});
 }
+=== 359 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-with-props/input.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 66,
+			"character": 66
+		},
+		"end": {
+			"line": 1,
+			"column": 74,
+			"character": 74
+		}
+	}
+]
+
 === 307 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -18219,6 +20731,24 @@ export default function Input($$anchor, $$props) {
 		}
 	});
 }
+=== 357 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component/input.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"column": 16,
+			"character": 16
+		}
+	}
+]
+
 === 377 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-element/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -18235,7 +20765,7 @@ export default function Input($$anchor, $$props) {
 
 	$.append($$anchor, button);
 }
-=== 705 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-element/input.svelte	warnings.json
+=== 713 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-element/input.svelte	warnings.json
 [
 	{
 		"code": "a11y_consider_explicit_label",
@@ -18253,7 +20783,7 @@ export default function Input($$anchor, $$props) {
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 8,
@@ -18281,6 +20811,38 @@ export default function Input($$anchor, $$props) {
 		$.bubble_event.call(this, $$props, $$arg);
 	});
 }
+=== 717 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-svelte-element/input.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 13,
+			"character": 13
+		},
+		"end": {
+			"line": 1,
+			"column": 21,
+			"character": 21
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:resize` to forward events is deprecated. Accept and forward a callback prop such as `onresize` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 2,
+			"column": 15,
+			"character": 52
+		},
+		"end": {
+			"line": 2,
+			"column": 24,
+			"character": 61
+		}
+	}
+]
+
 === 576 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatcher-events-alias/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -18428,7 +20990,7 @@ export default function Input($$anchor, $$props) {
 	$.append($$anchor, button);
 	$.pop();
 }
-=== 715 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatchers/input.svelte	warnings.json
+=== 723 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatchers/input.svelte	warnings.json
 [
 	{
 		"code": "a11y_consider_explicit_label",
@@ -18446,7 +21008,7 @@ export default function Input($$anchor, $$props) {
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 12,
 			"column": 8,
@@ -19488,6 +22050,24 @@ export default function Input($$anchor) {
 }
 
 $.delegate(['click']);
+=== 378 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-1.v5/input.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 47,
+			"column": 2,
+			"character": 775
+		},
+		"end": {
+			"line": 47,
+			"column": 20,
+			"character": 793
+		}
+	}
+]
+
 === 521 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-2.v5/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -20132,7 +22712,7 @@ export default function Input($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
-=== 346 packages/svelte2tsx/test/svelte2tsx/samples/svelte-self-forward-event/input.svelte	warnings.json
+=== 702 packages/svelte2tsx/test/svelte2tsx/samples/svelte-self-forward-event/input.svelte	warnings.json
 [
 	{
 		"code": "svelte_self_deprecated",
@@ -20146,6 +22726,20 @@ export default function Input($$anchor, $$props) {
 			"line": 11,
 			"column": 38,
 			"character": 232
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:foo` to forward events is deprecated. Accept and forward a callback prop such as `onfoo` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 17,
+			"character": 211
+		},
+		"end": {
+			"line": 11,
+			"column": 23,
+			"character": 217
 		}
 	}
 ]
@@ -20234,6 +22828,38 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
+=== 733 packages/svelte2tsx/test/svelte2tsx/samples/ts-declaration-tag.v5/input.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `box`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 11,
+			"column": 18,
+			"character": 217
+		},
+		"end": {
+			"line": 11,
+			"column": 21,
+			"character": 220
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `box`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 11,
+			"column": 30,
+			"character": 229
+		},
+		"end": {
+			"line": 11,
+			"column": 33,
+			"character": 232
+		}
+	}
+]
+
 === 554 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed-non-literal/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -20293,10 +22919,10 @@ export default function Input($$anchor, $$props) {
 	}
 ]
 
-=== 227 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	error.json
+=== 266 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 10,
 		"column": 15,
@@ -20309,10 +22935,10 @@ export default function Input($$anchor, $$props) {
 	}
 }
 
-=== 225 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	error.json
+=== 264 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 9,
 		"column": 15,
@@ -20325,10 +22951,10 @@ export default function Input($$anchor, $$props) {
 	}
 }
 
-=== 225 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	error.json
+=== 264 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 9,
 		"column": 15,
@@ -20341,10 +22967,10 @@ export default function Input($$anchor, $$props) {
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 21,
@@ -20357,10 +22983,10 @@ export default function Input($$anchor, $$props) {
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 4,
 		"column": 19,
@@ -20373,10 +22999,10 @@ export default function Input($$anchor, $$props) {
 	}
 }
 
-=== 247 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.json
+=== 286 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 21,
@@ -20389,10 +23015,10 @@ export default function Input($$anchor, $$props) {
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 5,
 		"column": 16,
@@ -20405,10 +23031,10 @@ export default function Input($$anchor, $$props) {
 	}
 }
 
-=== 240 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	error.json
+=== 279 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "The keyword 'interface' is reserved\nhttps://svelte.dev/e/js_parse_error",
+	"message": "The keyword 'interface' is reserved (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 4,
@@ -20421,10 +23047,10 @@ export default function Input($$anchor, $$props) {
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 11,
@@ -20437,10 +23063,10 @@ export default function Input($$anchor, $$props) {
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 3,
 		"column": 13,
@@ -20453,10 +23079,10 @@ export default function Input($$anchor, $$props) {
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 3,
 		"column": 13,
@@ -20469,10 +23095,10 @@ export default function Input($$anchor, $$props) {
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 13,
@@ -20485,10 +23111,10 @@ export default function Input($$anchor, $$props) {
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 22,
@@ -20501,10 +23127,10 @@ export default function Input($$anchor, $$props) {
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 74,
@@ -20763,10 +23389,10 @@ export default function Input($$anchor, $$props) {
 	let x = 0;
 	let y = $.derived(() => x * 2);
 }
-=== 247 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.json
+=== 286 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 25,
@@ -20820,10 +23446,10 @@ export default function Input($$anchor) {
 	}
 ]
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 19,
@@ -20893,7 +23519,7 @@ export default function Input($$anchor, $$props) {
 	$.template_effect(() => $.set_text(text, name));
 	$.append($$anchor, fragment);
 }
-=== 986 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots-script/input.svelte	warnings.json
+=== 1618 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots-script/input.svelte	warnings.json
 [
 	{
 		"code": "slot_element_deprecated",
@@ -20936,6 +23562,34 @@ export default function Input($$anchor, $$props) {
 			"column": 8,
 			"character": 165
 		}
+	},
+	{
+		"code": "slots_deprecated",
+		"message": "`$$slots` is deprecated. Check whether the corresponding snippet prop was provided instead\nhttps://svelte.dev/e/slots_deprecated",
+		"start": {
+			"line": 2,
+			"column": 15,
+			"character": 24
+		},
+		"end": {
+			"line": 2,
+			"column": 22,
+			"character": 31
+		}
+	},
+	{
+		"code": "slots_deprecated",
+		"message": "`$$slots` is deprecated. Check whether the corresponding snippet prop was provided instead\nhttps://svelte.dev/e/slots_deprecated",
+		"start": {
+			"line": 3,
+			"column": 21,
+			"character": 58
+		},
+		"end": {
+			"line": 3,
+			"column": 28,
+			"character": 65
+		}
 	}
 ]
 
@@ -20970,7 +23624,7 @@ export default function Input($$anchor, $$props) {
 	$.slot(node_2, $$props, 'default', {}, null);
 	$.append($$anchor, fragment);
 }
-=== 983 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots/input.svelte	warnings.json
+=== 1612 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots/input.svelte	warnings.json
 [
 	{
 		"code": "slot_element_deprecated",
@@ -21012,6 +23666,34 @@ export default function Input($$anchor, $$props) {
 			"line": 6,
 			"column": 8,
 			"character": 114
+		}
+	},
+	{
+		"code": "slots_deprecated",
+		"message": "`$$slots` is deprecated. Check whether the corresponding snippet prop was provided instead\nhttps://svelte.dev/e/slots_deprecated",
+		"start": {
+			"line": 1,
+			"column": 5,
+			"character": 5
+		},
+		"end": {
+			"line": 1,
+			"column": 12,
+			"character": 12
+		}
+	},
+	{
+		"code": "slots_deprecated",
+		"message": "`$$slots` is deprecated. Check whether the corresponding snippet prop was provided instead\nhttps://svelte.dev/e/slots_deprecated",
+		"start": {
+			"line": 2,
+			"column": 5,
+			"character": 28
+		},
+		"end": {
+			"line": 2,
+			"column": 12,
+			"character": 35
 		}
 	}
 ]
@@ -21517,7 +24199,7 @@ export default function Input($$anchor, $$props) {
 
 	$.append($$anchor, fragment);
 }
-=== 1330 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components-let-forward/input.svelte	warnings.json
+=== 1944 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components-let-forward/input.svelte	warnings.json
 [
 	{
 		"code": "svelte_self_deprecated",
@@ -21531,6 +24213,20 @@ export default function Input($$anchor, $$props) {
 			"line": 4,
 			"column": 14,
 			"character": 68
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 2,
+			"column": 13,
+			"character": 24
+		},
+		"end": {
+			"line": 2,
+			"column": 21,
+			"character": 32
 		}
 	},
 	{
@@ -21549,7 +24245,7 @@ export default function Input($$anchor, $$props) {
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 6,
 			"column": 0,
@@ -21559,6 +24255,20 @@ export default function Input($$anchor, $$props) {
 			"line": 8,
 			"column": 19,
 			"character": 163
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 39,
+			"character": 114
+		},
+		"end": {
+			"line": 6,
+			"column": 47,
+			"character": 122
 		}
 	},
 	{

@@ -5706,8 +5706,8 @@
 === 75 tests/fixtures/parser/error/dot-in-bind02-input.svelte	lint.txt
 3:12 - - "Parsing error: Expected Identifier, but MemberExpression found."
 
-=== 75 tests/fixtures/parser/error/shorthand01-input.svelte	lint.txt
-8:16 - - "Parsing error: Expected Identifier, but BinaryExpression found."
+=== 41 tests/fixtures/parser/error/shorthand01-input.svelte	lint.txt
+8:226 - - "Parsing error: ';' expected."
 
 === 944 tests/fixtures/parser/selector-parsing/simple-css-input.svelte	lint.txt
 2:7 2:8 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."

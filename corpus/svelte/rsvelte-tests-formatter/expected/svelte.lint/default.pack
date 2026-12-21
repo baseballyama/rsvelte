@@ -12263,19 +12263,8 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 
-=== 898 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/28b0870e9f3ca7af.svelte	lint.txt
-1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-2:6 2:14 no-unused-vars "'accessor' is defined but never used."
-3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-3:6 3:13 no-unused-vars "'declare' is defined but never used."
-4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-4:6 4:19 no-unassigned-vars "'readonly' is always 'undefined' because it's never assigned."
-5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:6 5:10 no-unused-vars "'type' is defined but never used."
-6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:6 6:11 no-unused-vars "'value' is defined but never used."
-9:1 9:39 svelte/require-each-key "Each block should have a key"
+=== 41 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/28b0870e9f3ca7af.svelte	lint.txt
+10:31 - - "Parsing error: ',' expected."
 
 === 834 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/326b6e7594ad0b0a.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -12404,19 +12393,8 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 
-=== 898 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/e7a499ef98703348.svelte	lint.txt
-1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-2:6 2:19 no-unassigned-vars "'accessor' is always 'undefined' because it's never assigned."
-3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-3:6 3:13 no-unused-vars "'declare' is defined but never used."
-4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-4:6 4:14 no-unused-vars "'readonly' is defined but never used."
-5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:6 5:10 no-unused-vars "'type' is defined but never used."
-6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:6 6:11 no-unused-vars "'value' is defined but never used."
-9:1 9:39 svelte/require-each-key "Each block should have a key"
+=== 41 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/e7a499ef98703348.svelte	lint.txt
+10:31 - - "Parsing error: ',' expected."
 
 === 1173 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/ef5d86d112d63f01.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -12446,19 +12424,8 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 
-=== 898 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/f9f986055bb8c660.svelte	lint.txt
-1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-2:6 2:14 no-unused-vars "'accessor' is defined but never used."
-3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-3:6 3:18 no-unassigned-vars "'declare' is always 'undefined' because it's never assigned."
-4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-4:6 4:14 no-unused-vars "'readonly' is defined but never used."
-5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:6 5:10 no-unused-vars "'type' is defined but never used."
-6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:6 6:11 no-unused-vars "'value' is defined but never used."
-9:1 9:38 svelte/require-each-key "Each block should have a key"
+=== 41 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/f9f986055bb8c660.svelte	lint.txt
+10:30 - - "Parsing error: ',' expected."
 
 === 874 wrapper_only_parse_error_fmt_4083/the_shapes_the_paren_wrapper_already_parsed_are_unmoved/00b9f98ed10382e1.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."

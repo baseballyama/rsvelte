@@ -676,10 +676,10 @@
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 383 lint/block-lang/05-case-insensitive.svelte	lint.txt
+=== 407 lint/block-lang/05-case-insensitive.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-3:9 3:9 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+3:9 3:9 svelte/valid-compile "Missing initializer in const declaration (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
 === 316 lint/block-lang/06-unquoted-lang.svelte	lint.txt
@@ -13119,10 +13119,9 @@ Rule: "svelte/valid-compile"
 28:15 28:25 svelte/require-stores-init "Always set a default value for svelte stores."
 31:41 31:45 svelte/require-store-reactive-access "Use the $ prefix or the get function to access reactive values instead of accessing the raw store."
 
-=== 906 lint/require-stores-init/15-reexport-and-const-key.svelte	lint.txt
+=== 859 lint/require-stores-init/15-reexport-and-const-key.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-4:11 4:12 no-import-assign "'w' is read-only."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:29 7:32 svelte/require-stores-init "Always set a default value for svelte stores."
@@ -23776,8 +23775,8 @@ Rule: "svelte/valid-compile"
 2:2 2:21 svelte/valid-compile "Cannot use `<slot>` syntax and `{@render ...}` tags in the same component. Migrate towards `{@render ...}` tags completely\nhttps://svelte.dev/e/slot_snippet_conflict(slot_snippet_conflict)"
 2:19 2:21 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
-=== 41 pattern/issues/3125-let-directive-paren-default.svelte	lint.txt
-12:70 - - "Parsing error: ')' expected."
+=== 42 pattern/issues/3125-let-directive-paren-default.svelte	lint.txt
+12:217 - - "Parsing error: ')' expected."
 
 === 308 pattern/issues/3126-escaped-selector-prune.svelte	lint.txt
 5:2 5:7 svelte/consistent-selector-style "Selector should select by ID instead of class"
@@ -28569,7 +28568,7 @@ Rule: "svelte/valid-compile"
 27:2 27:9 no-undef "'console' is not defined."
 28:3 28:3 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 
-=== 1153 pattern/issues/named-slot-let-scope.svelte	lint.txt
+=== 1201 pattern/issues/named-slot-let-scope.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:2 4:33 svelte/valid-compile "Cannot use `export let` in runes mode — use `$props()` instead\nhttps://svelte.dev/e/legacy_export_invalid(legacy_export_invalid)"
@@ -28579,6 +28578,7 @@ Rule: "svelte/valid-compile"
 11:51 11:61 svelte/max-attributes-per-line "'let:option' should be on a new line."
 12:1 12:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 13:1 13:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+13:28 13:34 no-undef "'option' is not defined."
 14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 16:1 16:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."

@@ -467,8 +467,8 @@
 === 92 declaration_tag_missing_initializer_3705/neighbouring_declaration_shapes_keep_their_existing_outcomes/5795cbd2a480629c.svelte	lint.txt
 1:1 - - "Parsing error: The keyword 'let' is reserved\nhttps://svelte.dev/e/js_parse_error"
 
-=== 79 declaration_tag_missing_initializer_3705/neighbouring_declaration_shapes_keep_their_existing_outcomes/79df455b3881d80f.svelte	lint.txt
-1:8 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
+=== 103 declaration_tag_missing_initializer_3705/neighbouring_declaration_shapes_keep_their_existing_outcomes/79df455b3881d80f.svelte	lint.txt
+1:8 - - "Parsing error: Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error"
 
 === 141 declaration_tag_missing_initializer_3705/neighbouring_declaration_shapes_keep_their_existing_outcomes/92ee999663308adc.svelte	lint.txt
 1:6 1:7 no-unused-vars "'x' is assigned a value but never used."
@@ -19436,8 +19436,8 @@ Rule: "@typescript-eslint/no-unused-vars"
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:2 6:37 svelte/valid-compile "Avoid 'new class' — instead, declare the class at the top level scope\nhttps://svelte.dev/e/perf_avoid_inline_class(perf_avoid_inline_class)"
 
-=== 40 parse_ast_comment_attachment_4133/a_comment_before_a_parenthesized_template_expression_is_dropped_with_the_parens/29a76cd13f320fec.svelte	lint.txt
-2:24 - - "Parsing error: ')' expected."
+=== 41 parse_ast_comment_attachment_4133/a_comment_before_a_parenthesized_template_expression_is_dropped_with_the_parens/29a76cd13f320fec.svelte	lint.txt
+1:11 1:12 no-undef "'a' is not defined."
 
 === 629 parse_ast_comment_attachment_4133/a_comment_before_a_parenthesized_template_expression_is_dropped_with_the_parens/c0fa0bf9bc74b579.svelte	lint.txt
 1:1 1:64 svelte/valid-compile "Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type=\"button\">` or `<a>` might be more appropriate\nhttps://svelte.dev/e/a11y_click_events_have_key_events(a11y_click_events_have_key_events)"

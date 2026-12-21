@@ -64105,33 +64105,29 @@
 149:1 149:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."
 161:3 161:15 svelte/sort-attributes "Attribute 'x2' should go before 'y1'."
 
-=== 397 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.canvas.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.canvas.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:24 no-import-assign "'AnnotationLineProps' is read-only."
 8:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 17:28 17:34 svelte/max-attributes-per-line "'Text' should be on a new line."
 
-=== 397 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.html.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.html.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:24 no-import-assign "'AnnotationLineProps' is read-only."
 8:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 17:28 17:34 svelte/max-attributes-per-line "'Text' should be on a new line."
 
 === 49 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.shared.svelte.ts	lint.txt
 34:25 34:32 no-undef "'Element' is not defined."
 
-=== 320 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:24 no-import-assign "'AnnotationLineProps' is read-only."
 8:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 397 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.svg.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.svg.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:24 no-import-assign "'AnnotationLineProps' is read-only."
 8:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 17:28 17:34 svelte/max-attributes-per-line "'Text' should be on a new line."
 
@@ -64154,33 +64150,29 @@
 155:5 155:32 svelte/sort-attributes "Attribute 'x2' should go before 'y1'."
 157:5 157:20 svelte/sort-attributes "Attribute 'type' should go before 'x1'."
 
-=== 398 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.canvas.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.canvas.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:25 no-import-assign "'AnnotationPointProps' is read-only."
 8:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:31 18:37 svelte/max-attributes-per-line "'Link' should be on a new line."
 
-=== 398 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.html.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.html.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:25 no-import-assign "'AnnotationPointProps' is read-only."
 8:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:31 18:37 svelte/max-attributes-per-line "'Text' should be on a new line."
 
 === 49 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.shared.svelte.ts	lint.txt
 74:25 74:32 no-undef "'Element' is not defined."
 
-=== 321 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:25 no-import-assign "'AnnotationPointProps' is read-only."
 8:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 398 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.svg.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.svg.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:25 no-import-assign "'AnnotationPointProps' is read-only."
 8:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:31 18:37 svelte/max-attributes-per-line "'Link' should be on a new line."
 
@@ -64202,33 +64194,29 @@
 108:23 108:39 svelte/max-attributes-per-line "'{...props?.rect}' should be on a new line."
 116:23 116:39 svelte/max-attributes-per-line "'{...props?.rect}' should be on a new line."
 
-=== 401 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.canvas.svelte	lint.txt
+=== 336 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.canvas.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:25 no-import-assign "'AnnotationRangeProps' is read-only."
 8:1 17:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 19:39 19:48 svelte/max-attributes-per-line "'Pattern' should be on a new line."
 
-=== 401 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.html.svelte	lint.txt
+=== 336 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.html.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:25 no-import-assign "'AnnotationRangeProps' is read-only."
 8:1 17:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 19:39 19:48 svelte/max-attributes-per-line "'Pattern' should be on a new line."
 
 === 49 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.shared.svelte.ts	lint.txt
 37:25 37:32 no-undef "'Element' is not defined."
 
-=== 321 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:25 no-import-assign "'AnnotationRangeProps' is read-only."
 8:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 401 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.svg.svelte	lint.txt
+=== 336 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.svg.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:25 no-import-assign "'AnnotationRangeProps' is read-only."
 8:1 17:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 19:39 19:48 svelte/max-attributes-per-line "'Pattern' should be on a new line."
 
@@ -64247,10 +64235,9 @@
 128:3 128:34 svelte/sort-attributes "Attribute 'onpointerleave' should go before 'onpointermove'."
 134:34 134:48 no-undef "'SVGPathElement' is not defined."
 
-=== 393 packages/layerchart/src/lib/components/Arc/Arc.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Arc/Arc.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:25 no-import-assign "'ArcProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:17 14:27 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -64262,16 +64249,14 @@
 117:21 117:35 no-undef "'SVGPathElement' is not defined."
 221:75 221:82 no-undef "'DOMRect' is not defined."
 
-=== 310 packages/layerchart/src/lib/components/Arc/Arc.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Arc/Arc.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:25 no-import-assign "'ArcProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 393 packages/layerchart/src/lib/components/Arc/Arc.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Arc/Arc.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:25 no-import-assign "'ArcProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:17 14:27 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -64282,25 +64267,22 @@
 58:47 58:56 svelte/max-attributes-per-line "'{...line}' should be on a new line."
 61:27 61:41 svelte/max-attributes-per-line "'{...restProps}' should be on a new line."
 
-=== 391 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.canvas.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.canvas.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:18 no-import-assign "'ArcLabelProps' is read-only."
 9:1 17:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 19:22 19:28 svelte/max-attributes-per-line "'Text' should be on a new line."
 
 === 0 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.shared.svelte.ts	lint.txt
 
-=== 314 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:18 no-import-assign "'ArcLabelProps' is read-only."
 9:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 391 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.svg.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.svg.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:18 no-import-assign "'ArcLabelProps' is read-only."
 9:1 17:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 19:22 19:28 svelte/max-attributes-per-line "'Text' should be on a new line."
 
@@ -64321,10 +64303,9 @@
 101:5 101:26 svelte/sort-attributes "Attribute 'fill' should go before 'pathData'."
 103:5 103:49 svelte/sort-attributes "Attribute 'opacity' should go before 'pathData'."
 
-=== 390 packages/layerchart/src/lib/components/Area/Area.canvas.svelte	lint.txt
+=== 335 packages/layerchart/src/lib/components/Area/Area.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'AreaProps' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:18 15:26 svelte/max-attributes-per-line "'Spline' should be on a new line."
 
@@ -64334,16 +64315,14 @@
 131:20 137:4 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
 282:7 284:5 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
 
-=== 311 packages/layerchart/src/lib/components/Area/Area.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Area/Area.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'AreaProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 390 packages/layerchart/src/lib/components/Area/Area.svg.svelte	lint.txt
+=== 335 packages/layerchart/src/lib/components/Area/Area.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'AreaProps' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:18 15:26 svelte/max-attributes-per-line "'Spline' should be on a new line."
 
@@ -64379,20 +64358,18 @@
 158:15 158:23 svelte/sort-attributes "Attribute 'motion' should go before 'x1'."
 159:15 159:34 svelte/sort-attributes "Attribute 'class' should go before 'x1'."
 
-=== 665 packages/layerchart/src/lib/components/Axis/Axis.canvas.svelte	lint.txt
+=== 610 packages/layerchart/src/lib/components/Axis/Axis.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'AxisProps' is read-only."
 5:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:63 svelte/max-attributes-per-line "'generics=\"T extends Transition = Transition\"' should be on a new line."
 5:19 5:63 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 18:19 18:25 svelte/max-attributes-per-line "'Line' should be on a new line."
 18:33 18:39 svelte/sort-attributes "Attribute 'Rule' should go before 'Text'."
 
-=== 665 packages/layerchart/src/lib/components/Axis/Axis.html.svelte	lint.txt
+=== 610 packages/layerchart/src/lib/components/Axis/Axis.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'AxisProps' is read-only."
 5:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:63 svelte/max-attributes-per-line "'generics=\"T extends Transition = Transition\"' should be on a new line."
 5:19 5:63 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -64404,18 +64381,16 @@
 64:27 64:37 no-undef "'SVGElement' is not defined."
 338:16 347:4 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
 
-=== 509 packages/layerchart/src/lib/components/Axis/Axis.svelte	lint.txt
+=== 454 packages/layerchart/src/lib/components/Axis/Axis.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'AxisProps' is read-only."
 5:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:63 svelte/max-attributes-per-line "'generics=\"T extends Transition = Transition\"' should be on a new line."
 5:19 5:63 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 
-=== 665 packages/layerchart/src/lib/components/Axis/Axis.svg.svelte	lint.txt
+=== 610 packages/layerchart/src/lib/components/Axis/Axis.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'AxisProps' is read-only."
 5:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:63 svelte/max-attributes-per-line "'generics=\"T extends Transition = Transition\"' should be on a new line."
 5:19 5:63 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -64446,18 +64421,16 @@
 138:5 138:42 svelte/sort-attributes "Attribute 'initialWidth' should go before 'stroke'."
 142:5 142:36 svelte/sort-attributes "Attribute 'onpointerleave' should go before 'onpointermove'."
 
-=== 464 packages/layerchart/src/lib/components/Bar/Bar.canvas.svelte	lint.txt
+=== 410 packages/layerchart/src/lib/components/Bar/Bar.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:25 no-import-assign "'BarProps' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:17 15:22 svelte/max-attributes-per-line "'Arc' should be on a new line."
 15:17 15:22 svelte/sort-attributes "Attribute 'Arc' should go before 'Rect'."
 
-=== 393 packages/layerchart/src/lib/components/Bar/Bar.html.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Bar/Bar.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:25 no-import-assign "'BarProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:17 15:27 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -64465,16 +64438,14 @@
 68:24 68:34 no-undef "'SVGElement' is not defined."
 104:20 109:4 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
 
-=== 310 packages/layerchart/src/lib/components/Bar/Bar.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Bar/Bar.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:25 no-import-assign "'BarProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 464 packages/layerchart/src/lib/components/Bar/Bar.svg.svelte	lint.txt
+=== 410 packages/layerchart/src/lib/components/Bar/Bar.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:25 no-import-assign "'BarProps' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:17 15:22 svelte/max-attributes-per-line "'Arc' should be on a new line."
 15:17 15:22 svelte/sort-attributes "Attribute 'Arc' should go before 'Rect'."
@@ -64490,60 +64461,52 @@
 62:9 62:64 svelte/sort-attributes "Attribute 'onclick' should go before 'radius'."
 62:22 62:32 no-undef "'MouseEvent' is not defined."
 
-=== 389 packages/layerchart/src/lib/components/Bars/Bars.canvas.svelte	lint.txt
+=== 334 packages/layerchart/src/lib/components/Bars/Bars.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'BarsProps' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:17 15:24 svelte/max-attributes-per-line "'Group' should be on a new line."
 
-=== 389 packages/layerchart/src/lib/components/Bars/Bars.html.svelte	lint.txt
+=== 334 packages/layerchart/src/lib/components/Bars/Bars.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'BarsProps' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:17 15:24 svelte/max-attributes-per-line "'Group' should be on a new line."
 
 === 52 packages/layerchart/src/lib/components/Bars/Bars.shared.svelte.ts	lint.txt
 14:20 14:30 no-undef "'MouseEvent' is not defined."
 
-=== 311 packages/layerchart/src/lib/components/Bars/Bars.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Bars/Bars.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'BarsProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 389 packages/layerchart/src/lib/components/Bars/Bars.svg.svelte	lint.txt
+=== 334 packages/layerchart/src/lib/components/Bars/Bars.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'BarsProps' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:17 15:24 svelte/max-attributes-per-line "'Group' should be on a new line."
 
-=== 311 packages/layerchart/src/lib/components/Blur/Blur.canvas.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Blur/Blur.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'BlurProps' is read-only."
 5:1 23:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 310 packages/layerchart/src/lib/components/Blur/Blur.html.svelte	lint.txt
+=== 255 packages/layerchart/src/lib/components/Blur/Blur.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'BlurProps' is read-only."
 5:1 9:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
 === 0 packages/layerchart/src/lib/components/Blur/Blur.shared.svelte.ts	lint.txt
 
-=== 311 packages/layerchart/src/lib/components/Blur/Blur.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Blur/Blur.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'BlurProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 777 packages/layerchart/src/lib/components/Blur/Blur.svg.svelte	lint.txt
+=== 722 packages/layerchart/src/lib/components/Blur/Blur.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'BlurProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:3 15:39 svelte/no-unused-class-name "Unused class \"lc-blur-filter\"."
 15:16 15:38 svelte/max-attributes-per-line "'class' should be on a new line."
@@ -64633,10 +64596,9 @@
 275:9 275:52 svelte/sort-attributes "Attribute 'class' should go before 'x1'."
 284:11 284:55 svelte/sort-attributes "Attribute 'class' should go before 'cx'."
 
-=== 552 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.canvas.svelte	lint.txt
+=== 494 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'BoxPlotProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 16:22 16:28 svelte/max-attributes-per-line "'Rect' should be on a new line."
 16:29 16:35 svelte/sort-attributes "Attribute 'Line' should go before 'Rect'."
@@ -64645,16 +64607,14 @@
 === 52 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.shared.svelte.ts	lint.txt
 27:25 27:35 no-undef "'SVGElement' is not defined."
 
-=== 314 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'BoxPlotProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 552 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.svg.svelte	lint.txt
+=== 494 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'BoxPlotProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 16:22 16:28 svelte/max-attributes-per-line "'Rect' should be on a new line."
 16:29 16:35 svelte/sort-attributes "Attribute 'Line' should go before 'Rect'."
@@ -64670,33 +64630,29 @@
 170:3 170:79 svelte/sort-attributes "Attribute 'class' should go before 'bind:ref'."
 178:5 178:69 svelte/sort-attributes "Attribute 'class' should go before 'ondblclick'."
 
-=== 395 packages/layerchart/src/lib/components/Brush/Brush.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Brush/Brush.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'BrushProps' is read-only."
 5:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 12:19 12:41 svelte/max-attributes-per-line "'bind:state' should be on a new line."
 
-=== 395 packages/layerchart/src/lib/components/Brush/Brush.html.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Brush/Brush.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'BrushProps' is read-only."
 5:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 12:19 12:41 svelte/max-attributes-per-line "'bind:state' should be on a new line."
 
-=== 558 packages/layerchart/src/lib/components/Brush/Brush.svelte	lint.txt
+=== 502 packages/layerchart/src/lib/components/Brush/Brush.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'BrushProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:39 18:48 svelte/max-attributes-per-line "'{...rest}' should be on a new line."
 20:37 20:46 svelte/max-attributes-per-line "'{...rest}' should be on a new line."
 22:36 22:45 svelte/max-attributes-per-line "'{...rest}' should be on a new line."
 
-=== 395 packages/layerchart/src/lib/components/Brush/Brush.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Brush/Brush.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'BrushProps' is read-only."
 5:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 12:19 12:41 svelte/max-attributes-per-line "'bind:state' should be on a new line."
 
@@ -64780,33 +64736,29 @@
 106:7 106:58 svelte/sort-attributes "Attribute 'value' should go before 'x'."
 107:7 107:22 svelte/sort-attributes "Attribute 'capHeight' should go before 'x'."
 
-=== 402 packages/layerchart/src/lib/components/Calendar/Calendar.canvas.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/Calendar/Calendar.canvas.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-4:5 4:29 no-import-assign "'CalendarPropsWithoutHTML' is read-only."
 9:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:22 18:28 svelte/max-attributes-per-line "'Text' should be on a new line."
 
-=== 402 packages/layerchart/src/lib/components/Calendar/Calendar.html.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/Calendar/Calendar.html.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-4:5 4:29 no-import-assign "'CalendarPropsWithoutHTML' is read-only."
 9:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:22 18:28 svelte/max-attributes-per-line "'Text' should be on a new line."
 
 === 56 packages/layerchart/src/lib/components/Calendar/Calendar.shared.svelte.ts	lint.txt
 30:25 30:39 no-undef "'SVGRectElement' is not defined."
 
-=== 325 packages/layerchart/src/lib/components/Calendar/Calendar.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Calendar/Calendar.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-4:5 4:29 no-import-assign "'CalendarPropsWithoutHTML' is read-only."
 9:1 19:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 402 packages/layerchart/src/lib/components/Calendar/Calendar.svg.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/Calendar/Calendar.svg.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-4:5 4:29 no-import-assign "'CalendarPropsWithoutHTML' is read-only."
 9:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:22 18:28 svelte/max-attributes-per-line "'Text' should be on a new line."
 
@@ -64819,19 +64771,17 @@
 31:27 31:46 svelte/max-attributes-per-line "'height' should be on a new line."
 31:27 31:46 svelte/sort-attributes "Attribute 'height' should go before 'width'."
 
-=== 551 packages/layerchart/src/lib/components/Cell/Cell.canvas.svelte	lint.txt
+=== 496 packages/layerchart/src/lib/components/Cell/Cell.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'CellProps' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:18 15:26 svelte/max-attributes-per-line "'Circle' should be on a new line."
 15:18 15:26 svelte/sort-attributes "Attribute 'Circle' should go before 'Rect'."
 15:27 15:34 svelte/sort-attributes "Attribute 'Group' should go before 'Rect'."
 
-=== 551 packages/layerchart/src/lib/components/Cell/Cell.html.svelte	lint.txt
+=== 496 packages/layerchart/src/lib/components/Cell/Cell.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'CellProps' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:18 15:26 svelte/max-attributes-per-line "'Circle' should be on a new line."
 15:18 15:26 svelte/sort-attributes "Attribute 'Circle' should go before 'Rect'."
@@ -64839,16 +64789,14 @@
 
 === 0 packages/layerchart/src/lib/components/Cell/Cell.shared.svelte.ts	lint.txt
 
-=== 311 packages/layerchart/src/lib/components/Cell/Cell.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Cell/Cell.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'CellProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 551 packages/layerchart/src/lib/components/Cell/Cell.svg.svelte	lint.txt
+=== 496 packages/layerchart/src/lib/components/Cell/Cell.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'CellProps' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:18 15:26 svelte/max-attributes-per-line "'Circle' should be on a new line."
 15:18 15:26 svelte/sort-attributes "Attribute 'Circle' should go before 'Rect'."
@@ -64900,18 +64848,16 @@
 561:31 561:47 svelte/max-attributes-per-line "'tooltipContext' should be on a new line."
 570:43 570:77 svelte/max-attributes-per-line "'bind:state' should be on a new line."
 
-=== 475 packages/layerchart/src/lib/components/Chart/Chart.canvas.svelte	lint.txt
+=== 420 packages/layerchart/src/lib/components/Chart/Chart.canvas.svelte	lint.txt
 1:1 9:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:15 no-import-assign "'ChartProps' is read-only."
 11:1 26:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:3 13:97 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 28:28 28:36 svelte/max-attributes-per-line "'bind:ref' should be on a new line."
 
-=== 475 packages/layerchart/src/lib/components/Chart/Chart.html.svelte	lint.txt
+=== 420 packages/layerchart/src/lib/components/Chart/Chart.html.svelte	lint.txt
 1:1 9:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:15 no-import-assign "'ChartProps' is read-only."
 11:1 26:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:3 13:97 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 28:28 28:36 svelte/max-attributes-per-line "'bind:ref' should be on a new line."
@@ -64920,26 +64866,23 @@
 122:9 122:20 no-undef "'HTMLElement' is not defined."
 319:26 319:40 no-undef "'HTMLDivElement' is not defined."
 
-=== 475 packages/layerchart/src/lib/components/Chart/Chart.svelte	lint.txt
+=== 420 packages/layerchart/src/lib/components/Chart/Chart.svelte	lint.txt
 1:1 9:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:15 no-import-assign "'ChartProps' is read-only."
 11:1 26:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:3 13:97 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 28:28 28:36 svelte/max-attributes-per-line "'bind:ref' should be on a new line."
 
-=== 475 packages/layerchart/src/lib/components/Chart/Chart.svg.svelte	lint.txt
+=== 420 packages/layerchart/src/lib/components/Chart/Chart.svg.svelte	lint.txt
 1:1 9:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:15 no-import-assign "'ChartProps' is read-only."
 11:1 26:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:3 13:97 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 28:28 28:36 svelte/max-attributes-per-line "'bind:ref' should be on a new line."
 
-=== 479 packages/layerchart/src/lib/components/Chart/ChartCore.svelte	lint.txt
+=== 424 packages/layerchart/src/lib/components/Chart/ChartCore.svelte	lint.txt
 1:1 9:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:15 no-import-assign "'ChartProps' is read-only."
 20:1 34:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 22:3 22:97 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 36:21 36:33 svelte/max-attributes-per-line "'bind:context' should be on a new line."
@@ -64964,10 +64907,9 @@
 220:52 220:64 svelte/max-attributes-per-line "'canHaveTotal' should be on a new line."
 220:52 220:64 svelte/sort-attributes "Attribute 'canHaveTotal' should go before 'tooltipProps'."
 
-=== 811 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.canvas.svelte	lint.txt
+=== 747 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:35 no-import-assign "'ChartChildrenProps' is read-only."
 5:1 21:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 7:3 7:97 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 23:28 23:34 svelte/max-attributes-per-line "'Axis' should be on a new line."
@@ -64976,10 +64918,9 @@
 23:49 23:60 svelte/sort-attributes "Attribute 'Highlight' should go before 'Layer'."
 23:61 23:76 svelte/sort-attributes "Attribute 'ChartClipPath' should go before 'Layer'."
 
-=== 811 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.html.svelte	lint.txt
+=== 747 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:35 no-import-assign "'ChartChildrenProps' is read-only."
 5:1 21:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 7:3 7:97 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 23:28 23:34 svelte/max-attributes-per-line "'Axis' should be on a new line."
@@ -64991,10 +64932,9 @@
 === 54 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.shared.svelte.ts	lint.txt
 104:24 104:34 no-undef "'MouseEvent' is not defined."
 
-=== 811 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.svelte	lint.txt
+=== 747 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:35 no-import-assign "'ChartChildrenProps' is read-only."
 5:1 21:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 7:3 7:97 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 23:28 23:34 svelte/max-attributes-per-line "'Axis' should be on a new line."
@@ -65003,10 +64943,9 @@
 23:49 23:60 svelte/sort-attributes "Attribute 'Highlight' should go before 'Layer'."
 23:61 23:76 svelte/sort-attributes "Attribute 'ChartClipPath' should go before 'Layer'."
 
-=== 811 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.svg.svelte	lint.txt
+=== 747 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:35 no-import-assign "'ChartChildrenProps' is read-only."
 5:1 21:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 7:3 7:97 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 23:28 23:34 svelte/max-attributes-per-line "'Axis' should be on a new line."
@@ -65023,32 +64962,28 @@
 30:3 30:90 svelte/sort-attributes "Attribute 'height' should go before 'x'."
 31:3 31:88 svelte/sort-attributes "Attribute 'width' should go before 'x'."
 
-=== 402 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.canvas.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:23 no-import-assign "'ChartClipPathProps' is read-only."
 8:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 17:35 17:45 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
-=== 402 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.html.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.html.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:23 no-import-assign "'ChartClipPathProps' is read-only."
 8:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 17:35 17:45 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
 === 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.shared.svelte.ts	lint.txt
 
-=== 319 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:23 no-import-assign "'ChartClipPathProps' is read-only."
 8:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 402 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.svg.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:23 no-import-assign "'ChartClipPathProps' is read-only."
 8:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 17:35 17:45 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -65057,10 +64992,9 @@
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
 54:1 86:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 3275 packages/layerchart/src/lib/components/Circle/Circle.canvas.svelte	lint.txt
+=== 3218 packages/layerchart/src/lib/components/Circle/Circle.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'CircleProps' is read-only."
 5:1 117:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 28:1 28:11 svelte/indent "Expected indentation of 8 spaces but found 10 spaces."
 29:1 29:13 svelte/indent "Expected indentation of 10 spaces but found 12 spaces."
@@ -65091,10 +65025,9 @@
 97:23 97:27 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 98:24 98:28 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
-=== 4537 packages/layerchart/src/lib/components/Circle/Circle.html.svelte	lint.txt
+=== 4480 packages/layerchart/src/lib/components/Circle/Circle.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'CircleProps' is read-only."
 5:1 29:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 20:1 20:9 svelte/indent "Expected indentation of 6 spaces but found 8 spaces."
 21:1 21:9 svelte/indent "Expected indentation of 6 spaces but found 8 spaces."
@@ -65145,16 +65078,14 @@
 266:28 266:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 266:28 266:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 
-=== 313 packages/layerchart/src/lib/components/Circle/Circle.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Circle/Circle.svelte	lint.txt
 1:1 5:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-4:17 4:28 no-import-assign "'CircleProps' is read-only."
 7:1 17:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 3251 packages/layerchart/src/lib/components/Circle/Circle.svg.svelte	lint.txt
+=== 3194 packages/layerchart/src/lib/components/Circle/Circle.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'CircleProps' is read-only."
 5:1 25:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:20 14:36 no-undef "'SVGCircleElement' is not defined."
 29:5 29:83 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
@@ -65187,33 +65118,29 @@
 34:16 34:26 svelte/max-attributes-per-line "'disabled' should be on a new line."
 34:36 34:46 svelte/sort-attributes "Attribute 'children' should go before 'disabled'."
 
-=== 415 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:47 no-import-assign "'CircleClipPathPropsWithoutHTML' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:32 13:42 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
-=== 415 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.html.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:47 no-import-assign "'CircleClipPathPropsWithoutHTML' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:32 13:42 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
 === 57 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.shared.svelte.ts	lint.txt
 18:9 18:25 no-undef "'SVGCircleElement' is not defined."
 
-=== 332 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:47 no-import-assign "'CircleClipPathPropsWithoutHTML' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 415 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:47 no-import-assign "'CircleClipPathPropsWithoutHTML' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:32 13:42 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -65249,17 +65176,15 @@
 300:13 300:43 svelte/sort-attributes "Attribute 'style:font-size' should go before 'x'."
 301:13 301:65 svelte/sort-attributes "Attribute 'class' should go before 'x'."
 
-=== 363 packages/layerchart/src/lib/components/ClipPath/ClipPath.canvas.svelte	lint.txt
+=== 304 packages/layerchart/src/lib/components/ClipPath/ClipPath.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'ClipPathProps' is read-only."
 5:1 41:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 27:53 27:59 no-undef "'Path2D' is not defined."
 
-=== 868 packages/layerchart/src/lib/components/ClipPath/ClipPath.html.svelte	lint.txt
+=== 809 packages/layerchart/src/lib/components/ClipPath/ClipPath.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'ClipPathProps' is read-only."
 5:1 25:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 31:5 38:6 svelte/no-unused-class-name "Unused class \"lc-clip-path-div\"."
 33:7 33:32 svelte/no-inline-styles "Found disallowed style directive."
@@ -65272,16 +65197,14 @@
 === 60 packages/layerchart/src/lib/components/ClipPath/ClipPath.shared.svelte.ts	lint.txt
 36:25 36:43 no-undef "'SVGClipPathElement' is not defined."
 
-=== 315 packages/layerchart/src/lib/components/ClipPath/ClipPath.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/ClipPath/ClipPath.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'ClipPathProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 783 packages/layerchart/src/lib/components/ClipPath/ClipPath.svg.svelte	lint.txt
+=== 724 packages/layerchart/src/lib/components/ClipPath/ClipPath.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'ClipPathProps' is read-only."
 5:1 25:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 28:18 28:27 svelte/max-attributes-per-line "'{...rest}' should be on a new line."
 32:33 32:80 svelte/max-attributes-per-line "'clip-rule' should be on a new line."
@@ -65320,26 +65243,23 @@
 233:9 233:22 svelte/sort-attributes "Attribute 'fillOpacity' should go before 'pathData'."
 236:9 236:50 svelte/sort-attributes "Attribute 'class' should go before 'pathData'."
 
-=== 391 packages/layerchart/src/lib/components/Contour/Contour.canvas.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/Contour/Contour.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'ContourProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:22 14:28 svelte/max-attributes-per-line "'Path' should be on a new line."
 
 === 53 packages/layerchart/src/lib/components/Contour/Contour.shared.svelte.ts	lint.txt
 29:25 29:36 no-undef "'SVGGElement' is not defined."
 
-=== 314 packages/layerchart/src/lib/components/Contour/Contour.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Contour/Contour.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'ContourProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 391 packages/layerchart/src/lib/components/Contour/Contour.svg.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/Contour/Contour.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'ContourProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:22 14:28 svelte/max-attributes-per-line "'Path' should be on a new line."
 
@@ -65353,45 +65273,39 @@
 116:9 116:22 svelte/sort-attributes "Attribute 'fillOpacity' should go before 'pathData'."
 119:9 119:53 svelte/sort-attributes "Attribute 'class' should go before 'pathData'."
 
-=== 391 packages/layerchart/src/lib/components/Density/Density.canvas.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/Density/Density.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'DensityProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:22 14:28 svelte/max-attributes-per-line "'Path' should be on a new line."
 
 === 53 packages/layerchart/src/lib/components/Density/Density.shared.svelte.ts	lint.txt
 17:25 17:36 no-undef "'SVGGElement' is not defined."
 
-=== 314 packages/layerchart/src/lib/components/Density/Density.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Density/Density.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'DensityProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 391 packages/layerchart/src/lib/components/Density/Density.svg.svelte	lint.txt
+=== 333 packages/layerchart/src/lib/components/Density/Density.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'DensityProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:22 14:28 svelte/max-attributes-per-line "'Path' should be on a new line."
 
 === 123 packages/layerchart/src/lib/components/Dodge/Dodge.shared.svelte.ts	lint.txt
 380:18 380:35 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 
-=== 539 packages/layerchart/src/lib/components/Dodge/Dodge.svelte	lint.txt
+=== 433 packages/layerchart/src/lib/components/Dodge/Dodge.svelte	lint.txt
 1:1 9:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-5:5 5:15 no-import-assign "'DodgeProps' is read-only."
-8:12 8:17 no-import-assign "'dodge' is read-only."
 11:1 86:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 11:19 11:37 svelte/max-attributes-per-line "'generics=\"T = any\"' should be on a new line."
 11:19 11:37 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 
-=== 2299 packages/layerchart/src/lib/components/Ellipse/Ellipse.canvas.svelte	lint.txt
+=== 2241 packages/layerchart/src/lib/components/Ellipse/Ellipse.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'EllipseProps' is read-only."
 5:1 107:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 29:1 29:11 svelte/indent "Expected indentation of 8 spaces but found 10 spaces."
 31:1 31:11 svelte/indent "Expected indentation of 8 spaces but found 10 spaces."
@@ -65410,10 +65324,9 @@
 88:23 88:27 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 89:24 89:28 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
-=== 4380 packages/layerchart/src/lib/components/Ellipse/Ellipse.html.svelte	lint.txt
+=== 4322 packages/layerchart/src/lib/components/Ellipse/Ellipse.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'EllipseProps' is read-only."
 5:1 19:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 23:5 23:83 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
 23:5 23:83 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
@@ -65462,17 +65375,15 @@
 221:28 221:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 221:28 221:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 
-=== 396 packages/layerchart/src/lib/components/Ellipse/Ellipse.svelte	lint.txt
+=== 338 packages/layerchart/src/lib/components/Ellipse/Ellipse.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'EllipseProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:24 18:33 svelte/max-attributes-per-line "'{...rest}' should be on a new line."
 
-=== 3063 packages/layerchart/src/lib/components/Ellipse/Ellipse.svg.svelte	lint.txt
+=== 3005 packages/layerchart/src/lib/components/Ellipse/Ellipse.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'EllipseProps' is read-only."
 5:1 34:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 22:20 22:37 no-undef "'SVGEllipseElement' is not defined."
 38:5 38:83 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
@@ -65528,32 +65439,28 @@
 29:3 29:88 svelte/sort-attributes "Attribute 'width' should go before 'x'."
 30:3 30:90 svelte/sort-attributes "Attribute 'height' should go before 'x'."
 
-=== 395 packages/layerchart/src/lib/components/Frame/Frame.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Frame/Frame.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'FrameProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:19 13:29 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
-=== 395 packages/layerchart/src/lib/components/Frame/Frame.html.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Frame/Frame.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'FrameProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:19 13:29 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
 === 0 packages/layerchart/src/lib/components/Frame/Frame.shared.svelte.ts	lint.txt
 
-=== 312 packages/layerchart/src/lib/components/Frame/Frame.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Frame/Frame.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'FrameProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 395 packages/layerchart/src/lib/components/Frame/Frame.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Frame/Frame.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'FrameProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:19 13:29 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -65601,20 +65508,18 @@
 186:13 186:21 svelte/sort-attributes "Attribute 'stroke' should go before 'x1'."
 187:13 187:21 svelte/sort-attributes "Attribute 'motion' should go before 'x1'."
 
-=== 668 packages/layerchart/src/lib/components/Grid/Grid.canvas.svelte	lint.txt
+=== 613 packages/layerchart/src/lib/components/Grid/Grid.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'GridProps' is read-only."
 5:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:63 svelte/max-attributes-per-line "'generics=\"T extends Transition = Transition\"' should be on a new line."
 5:19 5:63 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 18:19 18:25 svelte/max-attributes-per-line "'Line' should be on a new line."
 18:26 18:34 svelte/sort-attributes "Attribute 'Circle' should go before 'Group'."
 
-=== 668 packages/layerchart/src/lib/components/Grid/Grid.html.svelte	lint.txt
+=== 613 packages/layerchart/src/lib/components/Grid/Grid.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'GridProps' is read-only."
 5:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:63 svelte/max-attributes-per-line "'generics=\"T extends Transition = Transition\"' should be on a new line."
 5:19 5:63 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -65625,28 +65530,25 @@
 14:48 14:58 no-undef "'SVGElement' is not defined."
 98:9 98:20 no-undef "'SVGGElement' is not defined."
 
-=== 509 packages/layerchart/src/lib/components/Grid/Grid.svelte	lint.txt
+=== 454 packages/layerchart/src/lib/components/Grid/Grid.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'GridProps' is read-only."
 5:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:63 svelte/max-attributes-per-line "'generics=\"T extends Transition = Transition\"' should be on a new line."
 5:19 5:63 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 
-=== 668 packages/layerchart/src/lib/components/Grid/Grid.svg.svelte	lint.txt
+=== 613 packages/layerchart/src/lib/components/Grid/Grid.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'GridProps' is read-only."
 5:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:63 svelte/max-attributes-per-line "'generics=\"T extends Transition = Transition\"' should be on a new line."
 5:19 5:63 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 18:19 18:25 svelte/max-attributes-per-line "'Line' should be on a new line."
 18:26 18:34 svelte/sort-attributes "Attribute 'Circle' should go before 'Group'."
 
-=== 1638 packages/layerchart/src/lib/components/Group/Group.canvas.svelte	lint.txt
+=== 1582 packages/layerchart/src/lib/components/Group/Group.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'GroupProps' is read-only."
 5:1 33:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 23:17 23:21 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 24:20 24:24 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
@@ -65655,10 +65557,9 @@
 27:24 27:28 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 28:23 28:27 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
-=== 775 packages/layerchart/src/lib/components/Group/Group.html.svelte	lint.txt
+=== 719 packages/layerchart/src/lib/components/Group/Group.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'GroupProps' is read-only."
 5:1 66:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 7:3 7:107 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 51:20 51:27 no-undef "'Element' is not defined."
@@ -65674,19 +65575,17 @@
 208:28 208:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 208:28 208:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 
-=== 557 packages/layerchart/src/lib/components/Group/Group.svelte	lint.txt
+=== 501 packages/layerchart/src/lib/components/Group/Group.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'GroupProps' is read-only."
 5:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 7:3 7:107 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 21:22 21:31 svelte/max-attributes-per-line "'{...rest}' should be on a new line."
 25:23 25:32 svelte/max-attributes-per-line "'{...rest}' should be on a new line."
 
-=== 815 packages/layerchart/src/lib/components/Group/Group.svg.svelte	lint.txt
+=== 759 packages/layerchart/src/lib/components/Group/Group.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'GroupProps' is read-only."
 5:1 67:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 7:3 7:107 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 52:20 52:27 no-undef "'Element' is not defined."
@@ -65732,18 +65631,16 @@
 147:31 147:43 no-undef "'PointerEvent' is not defined."
 156:31 156:43 no-undef "'PointerEvent' is not defined."
 
-=== 473 packages/layerchart/src/lib/components/Highlight/Highlight.canvas.svelte	lint.txt
+=== 414 packages/layerchart/src/lib/components/Highlight/Highlight.canvas.svelte	lint.txt
 1:1 8:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:19 no-import-assign "'HighlightProps' is read-only."
 10:1 20:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 22:25 22:31 svelte/max-attributes-per-line "'Line' should be on a new line."
 22:39 22:44 svelte/sort-attributes "Attribute 'Arc' should go before 'Circle'."
 
-=== 473 packages/layerchart/src/lib/components/Highlight/Highlight.html.svelte	lint.txt
+=== 414 packages/layerchart/src/lib/components/Highlight/Highlight.html.svelte	lint.txt
 1:1 8:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:19 no-import-assign "'HighlightProps' is read-only."
 10:1 23:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 25:25 25:31 svelte/max-attributes-per-line "'Line' should be on a new line."
 25:39 25:44 svelte/sort-attributes "Attribute 'Arc' should go before 'Circle'."
@@ -65755,16 +65652,14 @@
 112:22 112:32 no-undef "'MouseEvent' is not defined."
 113:22 113:32 no-undef "'MouseEvent' is not defined."
 
-=== 316 packages/layerchart/src/lib/components/Highlight/Highlight.svelte	lint.txt
+=== 257 packages/layerchart/src/lib/components/Highlight/Highlight.svelte	lint.txt
 1:1 8:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:19 no-import-assign "'HighlightProps' is read-only."
 10:1 20:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 473 packages/layerchart/src/lib/components/Highlight/Highlight.svg.svelte	lint.txt
+=== 414 packages/layerchart/src/lib/components/Highlight/Highlight.svg.svelte	lint.txt
 1:1 8:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:19 no-import-assign "'HighlightProps' is read-only."
 10:1 20:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 22:25 22:31 svelte/max-attributes-per-line "'Line' should be on a new line."
 22:39 22:44 svelte/sort-attributes "Attribute 'Arc' should go before 'Circle'."
@@ -65805,10 +65700,9 @@
 109:26 109:38 no-undef "'PointerEvent' is not defined."
 110:7 110:23 svelte/sort-attributes "Attribute 'onpointerleave' should go before 'x'."
 
-=== 390 packages/layerchart/src/lib/components/Hull/Hull.canvas.svelte	lint.txt
+=== 335 packages/layerchart/src/lib/components/Hull/Hull.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'HullProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:19 14:27 svelte/max-attributes-per-line "'Spline' should be on a new line."
 
@@ -65819,23 +65713,20 @@
 24:24 24:36 no-undef "'PointerEvent' is not defined."
 26:9 26:20 no-undef "'SVGGElement' is not defined."
 
-=== 311 packages/layerchart/src/lib/components/Hull/Hull.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Hull/Hull.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'HullProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 390 packages/layerchart/src/lib/components/Hull/Hull.svg.svelte	lint.txt
+=== 335 packages/layerchart/src/lib/components/Hull/Hull.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'HullProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:19 14:27 svelte/max-attributes-per-line "'Spline' should be on a new line."
 
-=== 1779 packages/layerchart/src/lib/components/Image/Image.canvas.svelte	lint.txt
+=== 1723 packages/layerchart/src/lib/components/Image/Image.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'ImageProps' is read-only."
 5:1 129:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:22 13:57 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Map class. Use SvelteMap instead."
 13:38 13:54 no-undef "'HTMLImageElement' is not defined."
@@ -65848,10 +65739,9 @@
 111:23 111:27 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 112:24 112:28 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
-=== 3955 packages/layerchart/src/lib/components/Image/Image.html.svelte	lint.txt
+=== 3899 packages/layerchart/src/lib/components/Image/Image.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'ImageProps' is read-only."
 5:1 64:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 68:5 68:55 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
 68:5 68:55 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
@@ -65904,17 +65794,15 @@
 238:28 238:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 238:28 238:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 
-=== 394 packages/layerchart/src/lib/components/Image/Image.svelte	lint.txt
+=== 338 packages/layerchart/src/lib/components/Image/Image.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'ImageProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:22 18:31 svelte/max-attributes-per-line "'{...rest}' should be on a new line."
 
-=== 3044 packages/layerchart/src/lib/components/Image/Image.svg.svelte	lint.txt
+=== 2988 packages/layerchart/src/lib/components/Image/Image.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'ImageProps' is read-only."
 5:1 73:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 62:20 62:35 no-undef "'SVGImageElement' is not defined."
 77:5 77:55 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
@@ -65968,10 +65856,9 @@
 115:11 115:78 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
 115:11 115:78 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
-=== 807 packages/layerchart/src/lib/components/Labels/Labels.canvas.svelte	lint.txt
+=== 750 packages/layerchart/src/lib/components/Labels/Labels.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'LabelsProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:41 svelte/max-attributes-per-line "'generics=\"TData = any\"' should be on a new line."
 5:19 5:41 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -65980,10 +65867,9 @@
 17:28 17:36 svelte/sort-attributes "Attribute 'Points' should go before 'Text'."
 17:37 17:43 svelte/sort-attributes "Attribute 'Link' should go before 'Text'."
 
-=== 728 packages/layerchart/src/lib/components/Labels/Labels.html.svelte	lint.txt
+=== 671 packages/layerchart/src/lib/components/Labels/Labels.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'LabelsProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:41 svelte/max-attributes-per-line "'generics=\"TData = any\"' should be on a new line."
 5:19 5:41 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -65994,18 +65880,16 @@
 === 122 packages/layerchart/src/lib/components/Labels/Labels.shared.svelte.ts	lint.txt
 381:9 383:10 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 
-=== 489 packages/layerchart/src/lib/components/Labels/Labels.svelte	lint.txt
+=== 432 packages/layerchart/src/lib/components/Labels/Labels.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'LabelsProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:41 svelte/max-attributes-per-line "'generics=\"TData = any\"' should be on a new line."
 5:19 5:41 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 
-=== 807 packages/layerchart/src/lib/components/Labels/Labels.svg.svelte	lint.txt
+=== 750 packages/layerchart/src/lib/components/Labels/Labels.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'LabelsProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:41 svelte/max-attributes-per-line "'generics=\"TData = any\"' should be on a new line."
 5:19 5:41 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -66075,10 +65959,9 @@
 524:13 524:48 svelte/no-inline-styles "Found disallowed style directive."
 524:13 524:48 svelte/sort-attributes "Attribute 'style:background-color' should go before 'class'."
 
-=== 3052 packages/layerchart/src/lib/components/Line/Line.canvas.svelte	lint.txt
+=== 2997 packages/layerchart/src/lib/components/Line/Line.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'LineProps' is read-only."
 5:1 117:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 28:1 28:11 svelte/indent "Expected indentation of 8 spaces but found 10 spaces."
 29:1 29:13 svelte/indent "Expected indentation of 10 spaces but found 12 spaces."
@@ -66108,10 +65991,9 @@
 97:23 97:27 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 98:24 98:28 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
-=== 4285 packages/layerchart/src/lib/components/Line/Line.html.svelte	lint.txt
+=== 4230 packages/layerchart/src/lib/components/Line/Line.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'LineProps' is read-only."
 5:1 21:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 25:5 25:87 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
 25:5 25:87 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
@@ -66157,16 +66039,14 @@
 273:28 273:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 273:28 273:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 
-=== 311 packages/layerchart/src/lib/components/Line/Line.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Line/Line.svelte	lint.txt
 1:1 4:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:17 3:26 no-import-assign "'LineProps' is read-only."
 6:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 4627 packages/layerchart/src/lib/components/Line/Line.svg.svelte	lint.txt
+=== 4572 packages/layerchart/src/lib/components/Line/Line.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'LineProps' is read-only."
 5:1 52:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 56:37 56:67 svelte/max-attributes-per-line "'marker' should be on a new line."
 57:35 57:63 svelte/max-attributes-per-line "'marker' should be on a new line."
@@ -66209,36 +66089,32 @@
 103:35 103:63 svelte/max-attributes-per-line "'marker' should be on a new line."
 104:35 104:63 svelte/max-attributes-per-line "'marker' should be on a new line."
 
-=== 513 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.canvas.svelte	lint.txt
+=== 449 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.canvas.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:24 no-import-assign "'LinearGradientProps' is read-only."
 8:1 73:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 28:8 28:12 no-unused-vars "'rest' is assigned a value but never used."
 33:31 33:45 no-undef "'CanvasGradient' is not defined."
 35:25 35:49 no-undef "'CanvasRenderingContext2D' is not defined."
 
-=== 320 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.html.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.html.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:24 no-import-assign "'LinearGradientProps' is read-only."
 8:1 49:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
 === 131 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.shared.svelte.ts	lint.txt
 47:9 47:33 no-undef "'SVGLinearGradientElement' is not defined."
 56:25 56:49 no-undef "'SVGLinearGradientElement' is not defined."
 
-=== 402 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.svelte	lint.txt
+=== 338 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:24 no-import-assign "'LinearGradientProps' is read-only."
 8:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 21:31 21:40 svelte/max-attributes-per-line "'{...rest}' should be on a new line."
 
-=== 863 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.svg.svelte	lint.txt
+=== 799 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.svg.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:24 no-import-assign "'LinearGradientProps' is read-only."
 8:1 37:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 33:20 33:44 no-undef "'SVGLinearGradientElement' is not defined."
 45:5 45:9 svelte/sort-attributes "Attribute 'x2' should go before 'y1'."
@@ -66280,26 +66156,23 @@
 263:5 263:16 svelte/sort-attributes "Attribute 'markerMid' should go before 'pathData'."
 264:5 264:16 svelte/sort-attributes "Attribute 'markerEnd' should go before 'pathData'."
 
-=== 394 packages/layerchart/src/lib/components/Link/Link.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Link/Link.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'LinkProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:18 13:28 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
 === 0 packages/layerchart/src/lib/components/Link/Link.shared.svelte.ts	lint.txt
 
-=== 393 packages/layerchart/src/lib/components/Link/Link.svelte	lint.txt
+=== 338 packages/layerchart/src/lib/components/Link/Link.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'LinkProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 17:25 17:34 svelte/max-attributes-per-line "'{...rest}' should be on a new line."
 
-=== 396 packages/layerchart/src/lib/components/Link/Link.svg.svelte	lint.txt
+=== 341 packages/layerchart/src/lib/components/Link/Link.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'LinkProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:18 13:30 svelte/max-attributes-per-line "'bind:pathRef' should be on a new line."
 
@@ -66360,18 +66233,16 @@
 160:9 160:31 svelte/sort-attributes "Attribute 'verticalAnchor' should go before 'x'."
 161:9 161:37 svelte/sort-attributes "Attribute 'class' should go before 'x'."
 
-=== 481 packages/layerchart/src/lib/components/Month/Month.canvas.svelte	lint.txt
+=== 414 packages/layerchart/src/lib/components/Month/Month.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:29 2:50 no-import-assign "'MonthPropsWithoutHTML' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:19 15:26 svelte/max-attributes-per-line "'Group' should be on a new line."
 15:19 15:26 svelte/sort-attributes "Attribute 'Group' should go before 'Rect'."
 
-=== 481 packages/layerchart/src/lib/components/Month/Month.html.svelte	lint.txt
+=== 414 packages/layerchart/src/lib/components/Month/Month.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:29 2:50 no-import-assign "'MonthPropsWithoutHTML' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:19 15:26 svelte/max-attributes-per-line "'Group' should be on a new line."
 15:19 15:26 svelte/sort-attributes "Attribute 'Group' should go before 'Rect'."
@@ -66379,16 +66250,14 @@
 === 56 packages/layerchart/src/lib/components/Month/Month.shared.svelte.ts	lint.txt
 37:25 37:39 no-undef "'SVGRectElement' is not defined."
 
-=== 323 packages/layerchart/src/lib/components/Month/Month.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Month/Month.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:29 2:50 no-import-assign "'MonthPropsWithoutHTML' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 481 packages/layerchart/src/lib/components/Month/Month.svg.svelte	lint.txt
+=== 414 packages/layerchart/src/lib/components/Month/Month.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:29 2:50 no-import-assign "'MonthPropsWithoutHTML' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:19 15:26 svelte/max-attributes-per-line "'Group' should be on a new line."
 15:19 15:26 svelte/sort-attributes "Attribute 'Group' should go before 'Rect'."
@@ -66416,10 +66285,9 @@
 100:5 100:11 svelte/sort-attributes "Attribute 'fill' should go before 'href'."
 102:5 102:20 svelte/sort-attributes "Attribute 'bind:this' should go before 'href'."
 
-=== 1278 packages/layerchart/src/lib/components/Path/Path.canvas.svelte	lint.txt
+=== 1223 packages/layerchart/src/lib/components/Path/Path.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'PathProps' is read-only."
 5:1 91:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 20:10 20:34 no-undef "'CanvasRenderingContext2D' is not defined."
 29:1 29:13 svelte/indent "Expected indentation of 10 spaces but found 12 spaces."
@@ -66440,17 +66308,15 @@
 69:13 69:27 no-undef "'SVGPathElement' is not defined."
 75:25 75:39 no-undef "'SVGPathElement' is not defined."
 
-=== 393 packages/layerchart/src/lib/components/Path/Path.svelte	lint.txt
+=== 338 packages/layerchart/src/lib/components/Path/Path.svelte	lint.txt
 1:1 4:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:17 3:26 no-import-assign "'PathProps' is read-only."
 6:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:25 18:34 svelte/max-attributes-per-line "'{...rest}' should be on a new line."
 
-=== 3733 packages/layerchart/src/lib/components/Path/Path.svg.svelte	lint.txt
+=== 3678 packages/layerchart/src/lib/components/Path/Path.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'PathProps' is read-only."
 5:1 120:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 65:27 65:35 no-undef "'DOMPoint' is not defined."
 87:20 87:24 svelte/valid-compile "This reference only captures the initial value of `draw`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
@@ -66485,18 +66351,16 @@
 162:35 162:57 svelte/max-attributes-per-line "'y' should be on a new line."
 162:58 162:79 svelte/sort-attributes "Attribute 'class' should go before 'x'."
 
-=== 435 packages/layerchart/src/lib/components/Pattern/Pattern.canvas.svelte	lint.txt
+=== 377 packages/layerchart/src/lib/components/Pattern/Pattern.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'PatternProps' is read-only."
 5:1 46:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 31:30 31:43 no-undef "'CanvasPattern' is not defined."
 33:25 33:49 no-undef "'CanvasRenderingContext2D' is not defined."
 
-=== 639 packages/layerchart/src/lib/components/Pattern/Pattern.html.svelte	lint.txt
+=== 581 packages/layerchart/src/lib/components/Pattern/Pattern.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'PatternProps' is read-only."
 5:1 102:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 33:1 33:11 svelte/indent "Expected indentation of 8 spaces but found 10 spaces."
 34:1 34:11 svelte/indent "Expected indentation of 8 spaces but found 10 spaces."
@@ -66507,16 +66371,14 @@
 76:25 76:42 no-undef "'SVGPatternElement' is not defined."
 133:11 133:15 no-useless-assignment "The value assigned to 'path' is not used in subsequent statements."
 
-=== 314 packages/layerchart/src/lib/components/Pattern/Pattern.svelte	lint.txt
+=== 257 packages/layerchart/src/lib/components/Pattern/Pattern.svelte	lint.txt
 1:1 9:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:17 no-import-assign "'PatternProps' is read-only."
 11:1 21:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 1699 packages/layerchart/src/lib/components/Pattern/Pattern.svg.svelte	lint.txt
+=== 1641 packages/layerchart/src/lib/components/Pattern/Pattern.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'PatternProps' is read-only."
 5:1 29:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 35:5 35:13 svelte/sort-attributes "Attribute 'height' should go before 'width'."
 36:5 36:34 svelte/sort-attributes "Attribute 'patternUnits' should go before 'width'."
@@ -66551,25 +66413,22 @@
 64:7 64:71 svelte/sort-attributes "Attribute 'fill' should go before 'startAngle'."
 65:7 65:22 svelte/sort-attributes "Attribute 'data' should go before 'startAngle'."
 
-=== 393 packages/layerchart/src/lib/components/Pie/Pie.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Pie/Pie.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:25 no-import-assign "'PieProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:16 14:26 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
 === 0 packages/layerchart/src/lib/components/Pie/Pie.shared.svelte.ts	lint.txt
 
-=== 310 packages/layerchart/src/lib/components/Pie/Pie.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Pie/Pie.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:25 no-import-assign "'PieProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 393 packages/layerchart/src/lib/components/Pie/Pie.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Pie/Pie.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:25 no-import-assign "'PieProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:16 14:26 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -66587,17 +66446,15 @@
 79:7 79:20 svelte/sort-attributes "Attribute 'fillOpacity' should go before 'r'."
 82:7 82:56 svelte/sort-attributes "Attribute 'opacity' should go before 'r'."
 
-=== 396 packages/layerchart/src/lib/components/Points/Points.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Points/Points.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'PointsProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:22 14:32 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
-=== 396 packages/layerchart/src/lib/components/Points/Points.html.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Points/Points.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'PointsProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:22 14:32 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -66605,23 +66462,20 @@
 90:20 95:4 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
 169:12 187:5 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
 
-=== 313 packages/layerchart/src/lib/components/Points/Points.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Points/Points.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'PointsProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 396 packages/layerchart/src/lib/components/Points/Points.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Points/Points.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'PointsProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:22 14:32 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
-=== 3043 packages/layerchart/src/lib/components/Polygon/Polygon.canvas.svelte	lint.txt
+=== 2985 packages/layerchart/src/lib/components/Polygon/Polygon.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'PolygonProps' is read-only."
 5:1 106:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 29:1 29:11 svelte/indent "Expected indentation of 8 spaces but found 10 spaces."
 31:1 31:11 svelte/indent "Expected indentation of 8 spaces but found 10 spaces."
@@ -66650,17 +66504,15 @@
 267:28 267:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 267:28 267:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 
-=== 396 packages/layerchart/src/lib/components/Polygon/Polygon.svelte	lint.txt
+=== 338 packages/layerchart/src/lib/components/Polygon/Polygon.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'PolygonProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 17:24 17:33 svelte/max-attributes-per-line "'{...rest}' should be on a new line."
 
-=== 3169 packages/layerchart/src/lib/components/Polygon/Polygon.svg.svelte	lint.txt
+=== 3111 packages/layerchart/src/lib/components/Polygon/Polygon.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'PolygonProps' is read-only."
 5:1 25:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:20 14:34 no-undef "'SVGPathElement' is not defined."
 29:5 29:48 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
@@ -66683,10 +66535,9 @@
 56:5 56:49 svelte/sort-attributes "Attribute 'class' should go before 'd'."
 57:5 57:20 svelte/sort-attributes "Attribute 'bind:this' should go before 'd'."
 
-=== 513 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.canvas.svelte	lint.txt
+=== 449 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.canvas.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:24 no-import-assign "'RadialGradientProps' is read-only."
 8:1 67:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 26:8 26:12 no-unused-vars "'rest' is assigned a value but never used."
 31:31 31:45 no-undef "'CanvasGradient' is not defined."
@@ -66695,16 +66546,14 @@
 === 66 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.shared.svelte.ts	lint.txt
 57:25 57:49 no-undef "'SVGRadialGradientElement' is not defined."
 
-=== 320 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:24 no-import-assign "'RadialGradientProps' is read-only."
 8:1 17:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 1231 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.svg.svelte	lint.txt
+=== 1167 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.svg.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:24 no-import-assign "'RadialGradientProps' is read-only."
 8:1 32:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 43:5 43:34 svelte/sort-attributes "Attribute 'gradientTransform' should go before 'r'."
 44:5 44:26 svelte/sort-attributes "Attribute 'gradientUnits' should go before 'r'."
@@ -66730,40 +66579,35 @@
 276:5 276:31 svelte/sort-attributes "Attribute 'preserveAspectRatio' should go before 'x'."
 277:5 277:40 svelte/sort-attributes "Attribute 'class' should go before 'href'."
 
-=== 396 packages/layerchart/src/lib/components/Raster/Raster.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Raster/Raster.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'RasterProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:21 13:31 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
-=== 396 packages/layerchart/src/lib/components/Raster/Raster.html.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Raster/Raster.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'RasterProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:21 13:31 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
 === 57 packages/layerchart/src/lib/components/Raster/Raster.shared.svelte.ts	lint.txt
 29:25 29:40 no-undef "'SVGImageElement' is not defined."
 
-=== 313 packages/layerchart/src/lib/components/Raster/Raster.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Raster/Raster.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'RasterProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 396 packages/layerchart/src/lib/components/Raster/Raster.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Raster/Raster.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'RasterProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:21 13:31 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
-=== 4034 packages/layerchart/src/lib/components/Rect/Rect.canvas.svelte	lint.txt
+=== 3979 packages/layerchart/src/lib/components/Rect/Rect.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'RectProps' is read-only."
 5:1 157:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 31:1 31:11 svelte/indent "Expected indentation of 8 spaces but found 10 spaces."
 32:1 32:13 svelte/indent "Expected indentation of 10 spaces but found 12 spaces."
@@ -66798,10 +66642,9 @@
 132:23 132:27 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 133:22 133:26 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
-=== 4804 packages/layerchart/src/lib/components/Rect/Rect.html.svelte	lint.txt
+=== 4749 packages/layerchart/src/lib/components/Rect/Rect.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'RectProps' is read-only."
 5:1 27:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:20 13:34 no-undef "'HTMLDivElement' is not defined."
 20:63 20:77 no-undef "'HTMLDivElement' is not defined."
@@ -66857,17 +66700,15 @@
 437:28 437:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 437:28 437:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 
-=== 393 packages/layerchart/src/lib/components/Rect/Rect.svelte	lint.txt
+=== 338 packages/layerchart/src/lib/components/Rect/Rect.svelte	lint.txt
 1:1 4:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:17 3:26 no-import-assign "'RectProps' is read-only."
 6:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 19:21 19:30 svelte/max-attributes-per-line "'{...rest}' should be on a new line."
 
-=== 6184 packages/layerchart/src/lib/components/Rect/Rect.svg.svelte	lint.txt
+=== 6129 packages/layerchart/src/lib/components/Rect/Rect.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'RectProps' is read-only."
 5:1 53:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 21:5 21:13 no-unused-vars "'children' is assigned a value but never used."
 38:20 38:34 no-undef "'SVGRectElement' is not defined."
@@ -66947,33 +66788,29 @@
 48:31 48:37 svelte/valid-compile "This reference only captures the initial value of `motion`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 56:16 56:26 svelte/max-attributes-per-line "'disabled' should be on a new line."
 
-=== 401 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.canvas.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:22 no-import-assign "'RectClipPathProps' is read-only."
 8:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 17:30 17:40 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
-=== 401 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.html.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.html.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:22 no-import-assign "'RectClipPathProps' is read-only."
 8:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 17:30 17:40 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
 === 52 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.shared.svelte.ts	lint.txt
 39:25 39:35 no-undef "'SVGElement' is not defined."
 
-=== 318 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:22 no-import-assign "'RectClipPathProps' is read-only."
 8:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 401 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.svg.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:22 no-import-assign "'RectClipPathProps' is read-only."
 8:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 17:30 17:40 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -66998,18 +66835,16 @@
 78:9 78:17 svelte/sort-attributes "Attribute 'stroke' should go before 'x1'."
 79:9 79:88 svelte/sort-attributes "Attribute 'class' should go before 'x1'."
 
-=== 470 packages/layerchart/src/lib/components/Rule/Rule.canvas.svelte	lint.txt
+=== 415 packages/layerchart/src/lib/components/Rule/Rule.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'RuleProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 16:19 16:25 svelte/max-attributes-per-line "'Line' should be on a new line."
 16:26 16:34 svelte/sort-attributes "Attribute 'Circle' should go before 'Group'."
 
-=== 470 packages/layerchart/src/lib/components/Rule/Rule.html.svelte	lint.txt
+=== 415 packages/layerchart/src/lib/components/Rule/Rule.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'RuleProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 16:19 16:25 svelte/max-attributes-per-line "'Line' should be on a new line."
 16:26 16:34 svelte/sort-attributes "Attribute 'Circle' should go before 'Group'."
@@ -67017,16 +66852,14 @@
 === 52 packages/layerchart/src/lib/components/Rule/Rule.shared.svelte.ts	lint.txt
 59:25 59:35 no-undef "'SVGElement' is not defined."
 
-=== 311 packages/layerchart/src/lib/components/Rule/Rule.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Rule/Rule.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'RuleProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 470 packages/layerchart/src/lib/components/Rule/Rule.svg.svelte	lint.txt
+=== 415 packages/layerchart/src/lib/components/Rule/Rule.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'RuleProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 16:19 16:25 svelte/max-attributes-per-line "'Line' should be on a new line."
 16:26 16:34 svelte/sort-attributes "Attribute 'Circle' should go before 'Group'."
@@ -67042,10 +66875,9 @@
 69:5 70:61 svelte/sort-attributes "Attribute 'opacity' should go before 'pathData'."
 71:5 71:28 svelte/sort-attributes "Attribute 'class' should go before 'pathData'."
 
-=== 396 packages/layerchart/src/lib/components/Spline/Spline.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Spline/Spline.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'SplineProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:20 14:30 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -67054,23 +66886,20 @@
 90:11 90:18 no-unused-vars "'initial' is assigned a value but never used."
 146:20 151:4 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
 
-=== 313 packages/layerchart/src/lib/components/Spline/Spline.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Spline/Spline.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'SplineProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 396 packages/layerchart/src/lib/components/Spline/Spline.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Spline/Spline.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'SplineProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:20 14:30 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
-=== 2414 packages/layerchart/src/lib/components/Text/Text.canvas.svelte	lint.txt
+=== 2359 packages/layerchart/src/lib/components/Text/Text.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'TextProps' is read-only."
 5:1 198:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 29:1 29:11 svelte/indent "Expected indentation of 8 spaces but found 10 spaces."
 30:1 30:13 svelte/indent "Expected indentation of 10 spaces but found 12 spaces."
@@ -67099,10 +66928,9 @@
 58:10 58:34 no-undef "'CanvasRenderingContext2D' is not defined."
 62:11 62:25 no-unused-vars "'verticalAnchor' is assigned a value but never used."
 
-=== 6734 packages/layerchart/src/lib/components/Text/Text.html.svelte	lint.txt
+=== 6679 packages/layerchart/src/lib/components/Text/Text.html.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'TextProps' is read-only."
 5:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 22:5 22:47 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
 22:5 22:47 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
@@ -67170,16 +66998,14 @@
 630:28 630:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 630:28 630:42 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 
-=== 311 packages/layerchart/src/lib/components/Text/Text.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Text/Text.svelte	lint.txt
 1:1 5:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:17 3:26 no-import-assign "'TextProps' is read-only."
 7:1 17:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 6375 packages/layerchart/src/lib/components/Text/Text.svg.svelte	lint.txt
+=== 6320 packages/layerchart/src/lib/components/Text/Text.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:26 no-import-assign "'TextProps' is read-only."
 5:1 48:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 32:20 32:34 no-undef "'SVGTextElement' is not defined."
 33:23 33:33 no-undef "'SVGElement' is not defined."
@@ -67253,25 +67079,22 @@
 35:76 35:83 svelte/sort-attributes "Attribute 'curve' should go before 'y0'."
 35:84 35:93 svelte/sort-attributes "Attribute 'defined' should go before 'y0'."
 
-=== 397 packages/layerchart/src/lib/components/Threshold/Threshold.canvas.svelte	lint.txt
+=== 337 packages/layerchart/src/lib/components/Threshold/Threshold.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'ThresholdProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:23 14:33 svelte/max-attributes-per-line "'ClipPath' should be on a new line."
 
 === 0 packages/layerchart/src/lib/components/Threshold/Threshold.shared.svelte.ts	lint.txt
 
-=== 316 packages/layerchart/src/lib/components/Threshold/Threshold.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Threshold/Threshold.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'ThresholdProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 397 packages/layerchart/src/lib/components/Threshold/Threshold.svg.svelte	lint.txt
+=== 337 packages/layerchart/src/lib/components/Threshold/Threshold.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'ThresholdProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:23 14:33 svelte/max-attributes-per-line "'ClipPath' should be on a new line."
 
@@ -67298,25 +67121,22 @@
 148:3 148:12 svelte/sort-attributes "Attribute 'opacity' should go before 'pathData'."
 150:3 150:37 svelte/sort-attributes "Attribute 'class' should go before 'pathData'."
 
-=== 395 packages/layerchart/src/lib/components/Trail/Trail.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Trail/Trail.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'TrailProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:19 13:29 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
 === 0 packages/layerchart/src/lib/components/Trail/Trail.shared.svelte.ts	lint.txt
 
-=== 312 packages/layerchart/src/lib/components/Trail/Trail.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Trail/Trail.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'TrailProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 395 packages/layerchart/src/lib/components/Trail/Trail.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Trail/Trail.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:27 no-import-assign "'TrailProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:19 13:29 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -67425,26 +67245,23 @@
 234:5 237:13 svelte/sort-attributes "Attribute 'class' should go before 'pathData'."
 235:1 235:5 svelte/indent "Expected indentation of 6 spaces but found 4 spaces."
 
-=== 396 packages/layerchart/src/lib/components/Vector/Vector.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Vector/Vector.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'VectorProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:20 13:30 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
 === 56 packages/layerchart/src/lib/components/Vector/Vector.shared.svelte.ts	lint.txt
 38:25 38:39 no-undef "'SVGPathElement' is not defined."
 
-=== 313 packages/layerchart/src/lib/components/Vector/Vector.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Vector/Vector.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'VectorProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 396 packages/layerchart/src/lib/components/Vector/Vector.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/Vector/Vector.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'VectorProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:20 13:30 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -67484,10 +67301,9 @@
 229:11 229:26 svelte/sort-attributes "Attribute 'strokeWidth' should go before 'x1'."
 230:11 230:53 svelte/sort-attributes "Attribute 'class' should go before 'x1'."
 
-=== 469 packages/layerchart/src/lib/components/Violin/Violin.canvas.svelte	lint.txt
+=== 412 packages/layerchart/src/lib/components/Violin/Violin.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'ViolinProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 16:21 16:27 svelte/max-attributes-per-line "'Path' should be on a new line."
 16:35 16:41 svelte/sort-attributes "Attribute 'Line' should go before 'Path'."
@@ -67495,16 +67311,14 @@
 === 56 packages/layerchart/src/lib/components/Violin/Violin.shared.svelte.ts	lint.txt
 24:25 24:39 no-undef "'SVGPathElement' is not defined."
 
-=== 313 packages/layerchart/src/lib/components/Violin/Violin.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Violin/Violin.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'ViolinProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 469 packages/layerchart/src/lib/components/Violin/Violin.svg.svelte	lint.txt
+=== 412 packages/layerchart/src/lib/components/Violin/Violin.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'ViolinProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 16:21 16:27 svelte/max-attributes-per-line "'Path' should be on a new line."
 16:35 16:41 svelte/sort-attributes "Attribute 'Line' should go before 'Path'."
@@ -67546,10 +67360,9 @@
 194:13 196:15 svelte/sort-attributes "Attribute 'ontouchmove' should go before 'pathData'."
 194:30 194:40 no-undef "'TouchEvent' is not defined."
 
-=== 481 packages/layerchart/src/lib/components/Voronoi/Voronoi.canvas.svelte	lint.txt
+=== 423 packages/layerchart/src/lib/components/Voronoi/Voronoi.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'VoronoiProps' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:22 15:28 svelte/max-attributes-per-line "'Path' should be on a new line."
 15:29 15:45 svelte/sort-attributes "Attribute 'CircleClipPath' should go before 'Group'."
@@ -67560,16 +67373,14 @@
 60:8 60:20 no-undef "'PointerEvent' is not defined."
 64:8 64:20 no-undef "'PointerEvent' is not defined."
 
-=== 314 packages/layerchart/src/lib/components/Voronoi/Voronoi.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/Voronoi/Voronoi.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'VoronoiProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 481 packages/layerchart/src/lib/components/Voronoi/Voronoi.svg.svelte	lint.txt
+=== 423 packages/layerchart/src/lib/components/Voronoi/Voronoi.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'VoronoiProps' is read-only."
 5:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 15:22 15:28 svelte/max-attributes-per-line "'Path' should be on a new line."
 15:29 15:45 svelte/sort-attributes "Attribute 'CircleClipPath' should go before 'Group'."
@@ -67580,10 +67391,9 @@
 200:20 206:4 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
 267:11 267:14 no-unused-vars "'gap' is assigned a value but never used."
 
-=== 4490 packages/layerchart/src/lib/components/Waffle/Waffle.svelte	lint.txt
+=== 4433 packages/layerchart/src/lib/components/Waffle/Waffle.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'WaffleProps' is read-only."
 5:1 70:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 73:3 76:5 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
 73:3 76:5 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
@@ -67683,10 +67493,9 @@
 304:15 307:17 svelte/sort-attributes "Attribute 'onpointerenter' should go before 'value'."
 308:15 310:17 svelte/sort-attributes "Attribute 'onpointerleave' should go before 'value'."
 
-=== 724 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.canvas.svelte	lint.txt
+=== 665 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'ArcChartProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -67697,10 +67506,9 @@
 === 54 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.shared.svelte.ts	lint.txt
 110:10 110:20 no-undef "'MouseEvent' is not defined."
 
-=== 724 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.svelte	lint.txt
+=== 665 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'ArcChartProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -67708,10 +67516,9 @@
 16:23 16:28 svelte/sort-attributes "Attribute 'Arc' should go before 'Chart'."
 16:29 16:39 svelte/sort-attributes "Attribute 'ArcLabel' should go before 'Chart'."
 
-=== 724 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.svg.svelte	lint.txt
+=== 665 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'ArcChartProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -67764,10 +67571,9 @@
 111:11 111:28 svelte/sort-attributes "Attribute 'fillOpacity' should go before 'seriesKey'."
 112:11 116:13 svelte/sort-attributes "Attribute 'line' should go before 'seriesKey'."
 
-=== 643 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.canvas.svelte	lint.txt
+=== 583 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'AreaChartProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -67777,20 +67583,18 @@
 === 52 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.shared.svelte.ts	lint.txt
 36:24 36:34 no-undef "'MouseEvent' is not defined."
 
-=== 643 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.svelte	lint.txt
+=== 583 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'AreaChartProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 14:24 14:30 svelte/max-attributes-per-line "'Area' should be on a new line."
 14:24 14:30 svelte/sort-attributes "Attribute 'Area' should go before 'Chart'."
 
-=== 643 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.svg.svelte	lint.txt
+=== 583 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'AreaChartProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -67863,10 +67667,9 @@
 142:11 142:95 svelte/sort-attributes "Attribute 'onBarClick' should go before 'seriesKey'."
 142:27 142:37 no-undef "'MouseEvent' is not defined."
 
-=== 642 packages/layerchart/src/lib/components/charts/BarChart/BarChart.canvas.svelte	lint.txt
+=== 583 packages/layerchart/src/lib/components/charts/BarChart/BarChart.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'BarChartProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -67876,20 +67679,18 @@
 === 52 packages/layerchart/src/lib/components/charts/BarChart/BarChart.shared.svelte.ts	lint.txt
 62:14 62:24 no-undef "'MouseEvent' is not defined."
 
-=== 642 packages/layerchart/src/lib/components/charts/BarChart/BarChart.svelte	lint.txt
+=== 583 packages/layerchart/src/lib/components/charts/BarChart/BarChart.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'BarChartProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 14:23 14:29 svelte/max-attributes-per-line "'Bars' should be on a new line."
 14:23 14:29 svelte/sort-attributes "Attribute 'Bars' should go before 'Chart'."
 
-=== 642 packages/layerchart/src/lib/components/charts/BarChart/BarChart.svg.svelte	lint.txt
+=== 583 packages/layerchart/src/lib/components/charts/BarChart/BarChart.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'BarChartProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -68021,10 +67822,9 @@
 121:49 121:50 no-unused-vars "'i' is defined but never used."
 122:35 122:52 svelte/max-attributes-per-line "'{...props.spline}' should be on a new line."
 
-=== 565 packages/layerchart/src/lib/components/charts/LineChart/LineChart.canvas.svelte	lint.txt
+=== 505 packages/layerchart/src/lib/components/charts/LineChart/LineChart.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'LineChartProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -68033,19 +67833,17 @@
 === 52 packages/layerchart/src/lib/components/charts/LineChart/LineChart.shared.svelte.ts	lint.txt
 32:10 32:20 no-undef "'MouseEvent' is not defined."
 
-=== 565 packages/layerchart/src/lib/components/charts/LineChart/LineChart.svelte	lint.txt
+=== 505 packages/layerchart/src/lib/components/charts/LineChart/LineChart.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'LineChartProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 14:24 14:32 svelte/max-attributes-per-line "'Spline' should be on a new line."
 
-=== 565 packages/layerchart/src/lib/components/charts/LineChart/LineChart.svg.svelte	lint.txt
+=== 505 packages/layerchart/src/lib/components/charts/LineChart/LineChart.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'LineChartProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -68112,10 +67910,9 @@
 308:15 311:17 svelte/sort-attributes "Attribute 'onpointerenter' should go before 'value'."
 312:15 314:17 svelte/sort-attributes "Attribute 'onpointerleave' should go before 'value'."
 
-=== 724 packages/layerchart/src/lib/components/charts/PieChart/PieChart.canvas.svelte	lint.txt
+=== 665 packages/layerchart/src/lib/components/charts/PieChart/PieChart.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'PieChartProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -68126,10 +67923,9 @@
 === 54 packages/layerchart/src/lib/components/charts/PieChart/PieChart.shared.svelte.ts	lint.txt
 174:10 174:20 no-undef "'MouseEvent' is not defined."
 
-=== 724 packages/layerchart/src/lib/components/charts/PieChart/PieChart.svelte	lint.txt
+=== 665 packages/layerchart/src/lib/components/charts/PieChart/PieChart.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'PieChartProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -68137,10 +67933,9 @@
 17:23 17:28 svelte/sort-attributes "Attribute 'Arc' should go before 'Chart'."
 17:29 17:39 svelte/sort-attributes "Attribute 'ArcLabel' should go before 'Chart'."
 
-=== 724 packages/layerchart/src/lib/components/charts/PieChart/PieChart.svg.svelte	lint.txt
+=== 665 packages/layerchart/src/lib/components/charts/PieChart/PieChart.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'PieChartProps' is read-only."
 5:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -68186,10 +67981,9 @@
 92:49 92:50 no-unused-vars "'i' is defined but never used."
 93:35 93:52 svelte/max-attributes-per-line "'{...props.points}' should be on a new line."
 
-=== 568 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.canvas.svelte	lint.txt
+=== 505 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:34 no-import-assign "'ScatterChartProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -68197,19 +67991,17 @@
 
 === 0 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.shared.svelte.ts	lint.txt
 
-=== 568 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.svelte	lint.txt
+=== 505 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:34 no-import-assign "'ScatterChartProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
 14:27 14:35 svelte/max-attributes-per-line "'Points' should be on a new line."
 
-=== 568 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.svg.svelte	lint.txt
+=== 505 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:34 no-import-assign "'ScatterChartProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:19 5:35 svelte/max-attributes-per-line "'generics=\"TData\"' should be on a new line."
 5:19 5:35 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -68244,25 +68036,22 @@
 12:1 25:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 27:20 27:70 svelte/max-attributes-per-line "'{...extractLayerProps(restProps, 'lc-geo-circle')}' should be on a new line."
 
-=== 399 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'GeoCircleProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:26 13:36 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
 === 0 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.shared.svelte.ts	lint.txt
 
-=== 316 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'GeoCircleProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 399 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'GeoCircleProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:26 13:36 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -68273,25 +68062,22 @@
 36:16 36:26 svelte/max-attributes-per-line "'disabled' should be on a new line."
 36:36 36:46 svelte/sort-attributes "Attribute 'children' should go before 'disabled'."
 
-=== 400 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.canvas.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:21 no-import-assign "'GeoClipPathProps' is read-only."
 8:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 16:29 16:39 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
 === 0 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.shared.svelte.ts	lint.txt
 
-=== 317 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:21 no-import-assign "'GeoClipPathProps' is read-only."
 8:1 17:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 400 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.svg.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:21 no-import-assign "'GeoClipPathProps' is read-only."
 8:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 16:29 16:39 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -68302,26 +68088,23 @@
 28:20 28:31 no-undef "'SVGGElement' is not defined."
 50:18 50:26 svelte/max-attributes-per-line "'bind:ref' should be on a new line."
 
-=== 400 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.canvas.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:21 no-import-assign "'GeoEdgeFadeProps' is read-only."
 8:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 16:26 16:36 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
 === 50 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.shared.svelte.ts	lint.txt
 8:9 8:20 no-undef "'SVGGElement' is not defined."
 
-=== 317 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:21 no-import-assign "'GeoEdgeFadeProps' is read-only."
 8:1 17:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 400 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.svg.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-3:5 3:21 no-import-assign "'GeoEdgeFadeProps' is read-only."
 8:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 16:26 16:36 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -68383,10 +68166,9 @@
 73:63 73:74 no-undef "'EventTarget' is not defined."
 73:77 73:91 no-undef "'SVGPathElement' is not defined."
 
-=== 397 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'GeoPathProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:21 13:31 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -68395,16 +68177,14 @@
 24:9 24:23 no-undef "'SVGPathElement' is not defined."
 40:25 40:39 no-undef "'SVGPathElement' is not defined."
 
-=== 314 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'GeoPathProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 397 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:29 no-import-assign "'GeoPathProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:21 13:31 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -68421,26 +68201,23 @@
 78:7 78:20 svelte/sort-attributes "Attribute 'fillOpacity' should go before 'opacity'."
 80:7 80:24 svelte/sort-attributes "Attribute 'class' should go before 'cx'."
 
-=== 393 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.canvas.svelte	lint.txt
+=== 334 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'GeoPointProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:24 14:31 svelte/max-attributes-per-line "'Group' should be on a new line."
 
 === 46 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.shared.svelte.ts	lint.txt
 8:9 8:16 no-undef "'Element' is not defined."
 
-=== 315 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'GeoPointProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 393 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.svg.svelte	lint.txt
+=== 334 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:30 no-import-assign "'GeoPointProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:24 14:31 svelte/max-attributes-per-line "'Group' should be on a new line."
 
@@ -68475,25 +68252,22 @@
 28:1 28:11 svelte/indent "Expected indentation of 8 spaces but found 10 spaces."
 52:20 52:70 svelte/max-attributes-per-line "'{...extractLayerProps(restProps, 'lc-geo-spline')}' should be on a new line."
 
-=== 399 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'GeoSplineProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:23 13:33 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
 === 0 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.shared.svelte.ts	lint.txt
 
-=== 316 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'GeoSplineProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 399 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'GeoSplineProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:23 13:33 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -68509,25 +68283,22 @@
 92:11 92:25 svelte/sort-attributes "Attribute 'disableCache' should go before 'url'."
 93:11 93:18 svelte/sort-attributes "Attribute 'debug' should go before 'url'."
 
-=== 407 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.canvas.svelte	lint.txt
+=== 338 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:40 no-import-assign "'GeoTilePropsWithoutHTML' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:22 14:33 svelte/max-attributes-per-line "'TileImage' should be on a new line."
 
 === 0 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.shared.svelte.ts	lint.txt
 
-=== 325 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:40 no-import-assign "'GeoTilePropsWithoutHTML' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 407 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.svg.svelte	lint.txt
+=== 338 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:40 no-import-assign "'GeoTilePropsWithoutHTML' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:22 14:33 svelte/max-attributes-per-line "'TileImage' should be on a new line."
 
@@ -68544,26 +68315,23 @@
 36:5 36:38 svelte/require-each-key "Each block should have a key"
 37:31 37:85 svelte/max-attributes-per-line "'{...extractLayerProps(lines, 'lc-graticule-geo-line')}' should be on a new line."
 
-=== 479 packages/layerchart/src/lib/components/geo/Graticule/Graticule.canvas.svelte	lint.txt
+=== 419 packages/layerchart/src/lib/components/geo/Graticule/Graticule.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'GraticuleProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:24 14:33 svelte/max-attributes-per-line "'GeoPath' should be on a new line."
 14:24 14:33 svelte/sort-attributes "Attribute 'GeoPath' should go before 'Group'."
 
 === 0 packages/layerchart/src/lib/components/geo/Graticule/Graticule.shared.svelte.ts	lint.txt
 
-=== 316 packages/layerchart/src/lib/components/geo/Graticule/Graticule.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/geo/Graticule/Graticule.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'GraticuleProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 479 packages/layerchart/src/lib/components/geo/Graticule/Graticule.svg.svelte	lint.txt
+=== 419 packages/layerchart/src/lib/components/geo/Graticule/Graticule.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'GraticuleProps' is read-only."
 5:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:24 14:33 svelte/max-attributes-per-line "'GeoPath' should be on a new line."
 14:24 14:33 svelte/sort-attributes "Attribute 'GeoPath' should go before 'Group'."
@@ -68592,10 +68360,9 @@
 107:5 107:24 svelte/sort-attributes "Attribute 'value' should go before 'x'."
 108:5 108:37 svelte/sort-attributes "Attribute 'class' should go before 'x'."
 
-=== 399 packages/layerchart/src/lib/components/geo/TileImage/TileImage.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/geo/TileImage/TileImage.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'TileImageProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:23 13:33 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -68603,16 +68370,14 @@
 4:26 4:60 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Map class. Use SvelteMap instead."
 21:30 21:45 no-undef "'SVGImageElement' is not defined."
 
-=== 316 packages/layerchart/src/lib/components/geo/TileImage/TileImage.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/geo/TileImage/TileImage.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'TileImageProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 399 packages/layerchart/src/lib/components/geo/TileImage/TileImage.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/geo/TileImage/TileImage.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:31 no-import-assign "'TileImageProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:23 13:33 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -68643,10 +68408,9 @@
 88:20 88:30 no-undef "'TouchEvent' is not defined."
 88:50 88:64 no-undef "'SVGPathElement' is not defined."
 
-=== 396 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.canvas.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.canvas.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'RibbonProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:20 13:30 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
@@ -68658,16 +68422,14 @@
 19:51 19:65 no-undef "'SVGPathElement' is not defined."
 23:25 23:39 no-undef "'SVGPathElement' is not defined."
 
-=== 313 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.svelte	lint.txt
+=== 256 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'RibbonProps' is read-only."
 5:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 396 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.svg.svelte	lint.txt
+=== 339 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.svg.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
-2:17 2:28 no-import-assign "'RibbonProps' is read-only."
 5:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:20 13:30 svelte/max-attributes-per-line "'{...props}' should be on a new line."
 
