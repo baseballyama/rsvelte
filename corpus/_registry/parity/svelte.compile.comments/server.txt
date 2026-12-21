@@ -1,4 +1,4 @@
-# svelte.compile.comments/server: 31751 match
+# svelte.compile.comments/server: 31755 match
 svelte/appwrite-console/src/lib/components/filters/content.svelte	mismatch
 svelte/appwrite-console/src/lib/components/git/repositories.svelte	mismatch
 svelte/appwrite-console/src/lib/components/multiSelectTable.svelte	mismatch
@@ -306,7 +306,6 @@ svelte/networking-toolbox/src/routes/diagnostics/http/headers/+page.svelte	offic
 svelte/networking-toolbox/src/routes/diagnostics/http/perf/+page.svelte	official-rejected
 svelte/networking-toolbox/src/routes/diagnostics/http/redirect-trace/+page.svelte	official-rejected
 svelte/networking-toolbox/src/routes/diagnostics/http/security/+page.svelte	official-rejected
-svelte/originui-svelte/src/lib/components/tables/table-13.svelte	mismatch
 svelte/originui-svelte/src/lib/components/tables/table-16.svelte	skipped
 svelte/primo/src/lib/builder/views/modal/SitePages/Item.svelte	skipped
 svelte/primo/src/lib/builder/views/modal/SitePages/SitePages.svelte	skipped
@@ -1825,9 +1824,6 @@ svelte/rsvelte-tests-core-3/server_hoisted_import_comment/every_such_comment_sta
 svelte/rsvelte-tests-core-3/server_removed_statement_comments_2567/dev_inspect_keeps_a_trailing_line_comment_on_the_argument/6f8583dbf259ac75.svelte	mismatch
 svelte/rsvelte-tests-core-3/server_removed_statement_comments_2567/final_inspect_keeps_its_leading_and_trailing_comments_before_markup/6f4456a63e81bd70.svelte	mismatch
 svelte/rsvelte-tests-core-3/snippet_conflict_error_span/snippet_conflict_points_at_the_explicit_children_snippet/f808e6e7003f3e64.svelte	official-rejected
-svelte/rsvelte-tests-core-3/snippet_const_comment_anchor_4489/a_block_comment_is_recovered_too/f817c2eb42bfc2dd.svelte	missing
-svelte/rsvelte-tests-core-3/snippet_const_comment_anchor_4489/a_nested_snippet_leaves_the_comment_to_the_element/1f41419f02daf178.svelte	missing
-svelte/rsvelte-tests-core-3/snippet_const_comment_anchor_4489/the_comment_precedes_the_hoisted_snippet_name/1d7a7e8f908679f2.svelte	missing
 svelte/rsvelte-tests-core-3/snippet_header_typescript_guard/a_header_with_no_parameter_list_is_rejected/079b5f5137d5cd52.svelte	official-rejected
 svelte/rsvelte-tests-core-3/snippet_header_typescript_guard/a_header_with_no_parameter_list_is_rejected/1a1bbe5183bb177e.svelte	official-rejected
 svelte/rsvelte-tests-core-3/snippet_header_typescript_guard/a_header_with_no_parameter_list_is_rejected/309eb7d113d617d6.svelte	official-rejected

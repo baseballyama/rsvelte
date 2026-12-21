@@ -5,7 +5,7 @@ use oxc_ast::ast::{
 };
 use oxc_ast_visit::Visit;
 use oxc_semantic::{ScopeId, SymbolId};
-use oxc_span::SPAN;
+use oxc_span::{SPAN, Span};
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerSyntaxTree, NodeKind};
 use rsvelte_svelte_semantic::resolve::{BindingKind, Resolution, TemplateScope};
 use rsvelte_typescript_tree::ExpressionIdentifier;
@@ -64,19 +64,22 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             Cow::Borrowed(&self.reads)
         } else {
             let mut reads = self.reads.clone();
-            for &(symbol, _) in &names {
+            for &(symbol, ..) in &names {
                 reads.insert(symbol, Read::Plain);
             }
             Cow::Owned(reads)
         };
         let read = self.rewriter();
+        // Upstream passes each name as the target first reads it.
         let values: Vec<_> = (names.iter())
-            .map(|&(symbol, name)| {
-                read.read_symbol(symbol, name, SPAN)
-                    .unwrap_or_else(|| b.id(name))
+            .map(|&(symbol, name, span)| {
+                read.read_symbol(symbol, name, span)
+                    .unwrap_or_else(|| b.id_at(name, span))
             })
             .collect();
-        let ids = names.iter().map(|&(_, name)| name);
+        let ids = names
+            .iter()
+            .map(|&(_, name, span)| b.parameter(b.binding_at(name, span)));
         let mut rewrite = ScriptRewrite {
             template: Some(&*reads),
             ..self.rewriter()
@@ -88,12 +91,14 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         };
         let parameter = |name| b.parameter(b.binding(name));
         let get = match get {
+            // Upstream builds a new arrow around the body, which maps nowhere.
             Expression::ArrowFunctionExpression(mut f) => {
-                f.params = b.parameters(ids.clone());
+                f.span = SPAN;
+                f.params = b.formal_parameters(ids.clone());
                 Expression::ArrowFunctionExpression(f)
             }
             get if setter.is_some() => get,
-            get => b.arrow(b.parameters(ids.clone()), optional_chain(b, get)),
+            get => b.arrow(b.formal_parameters(ids.clone()), optional_chain(b, get)),
         };
         let set = match set {
             Expression::ArrowFunctionExpression(mut f) => {
@@ -102,11 +107,15 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 } else {
                     f.params.items.remove(0)
                 };
-                f.params = b.formal_parameters(std::iter::once(first).chain(ids.map(parameter)));
+                f.span = SPAN;
+                f.params = b.formal_parameters(std::iter::once(first).chain(ids));
                 Expression::ArrowFunctionExpression(f)
             }
             set if setter.is_some() => set,
-            set => b.arrow(b.parameters(std::iter::once("$$value").chain(ids)), set),
+            set => b.arrow(
+                b.formal_parameters(std::iter::once(parameter("$$value")).chain(ids)),
+                set,
+            ),
         };
         let values = (!values.is_empty()).then(|| b.thunk(b.array(values)));
         b.runtime_some("bind_this", vec![Some(node), Some(set), Some(get), values])
@@ -172,13 +181,13 @@ fn each_names<'e>(
     accessors: bool,
     each_scopes: &FxHashSet<ScopeId>,
     e: &Expression<'e>,
-) -> Vec<(SymbolId, &'e str)> {
+) -> Vec<(SymbolId, &'e str, Span)> {
     struct Names<'r, 'e> {
         res: &'r Resolution,
         accessors: bool,
         each_scopes: &'r FxHashSet<ScopeId>,
         seen: FxHashSet<&'e str>,
-        found: Vec<(SymbolId, &'e str)>,
+        found: Vec<(SymbolId, &'e str, Span)>,
     }
     impl<'e> Names<'_, 'e> {
         fn first(&mut self, name: &'e str) -> bool {
@@ -199,7 +208,7 @@ fn each_names<'e>(
                     BindingKind::Derived | BindingKind::DerivedBy
                 )
             {
-                self.found.push((symbol, name));
+                self.found.push((symbol, name, it.span));
             }
         }
 

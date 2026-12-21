@@ -71,11 +71,12 @@ impl Builder<'_> {
             name: target_key,
             value: target,
         });
-        // svelte-check reports that a prop is missing at the component's name.
+        // svelte2tsx maps its props to the point before the tag name's last character, where
+        // svelte-check moves a finding that a prop is missing to the name.
         let key = self.tree.push(Node::Identifier("props"));
         let key = self.tree.push(Node::Located {
             value: key,
-            open: name,
+            open: Span::new(constructs_at, constructs_at),
             close: None,
         });
         let property = self.tree.push(Node::NamedProperty {
