@@ -57,6 +57,7 @@ fn the_package_does_what_svelte_compiler_and_the_executable_do() {
         .args([
             "--test",
             "check.test.ts",
+            "compiler-api.test.ts",
             "compiler.test.ts",
             "command.test.ts",
             "format.test.ts",
