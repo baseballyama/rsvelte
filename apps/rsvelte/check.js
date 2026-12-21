@@ -4,7 +4,7 @@ import binding, { directory } from './binding.js';
 
 /**
  * Type checks the project in the current directory with `sourceText` in place of the file
- * `fileName`, and resolves to that file's findings.
+ * `fileName`, and resolves to what `rsvelte typecheck` reports in that file.
  *
  * @param {string} fileName
  * @param {string} sourceText

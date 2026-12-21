@@ -2,14 +2,17 @@
 
 use std::path::Path;
 
+use rsvelte_kernel::diagnostics::Diagnostic;
+use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_kernel::source::paths::canonicalize;
 
 use crate::commands::typecheck::{self, Checked};
 use crate::configuration;
 
-/// Checks the project in `directory` with `text` in place of the file `file_name`, and returns
-/// that file's findings as a JSON array of svelte-check's. `file_name` is relative to `directory`
-/// or absolute.
+/// What `rsvelte typecheck` reports in the file `file_name` when it has `text`, as a JSON array.
+///
+/// It checks the project in `directory`; `file_name` is relative to it or absolute. Each finding
+/// has its severity, code, message, and start and end as zero-based lines and characters.
 ///
 /// # Errors
 ///
@@ -45,9 +48,39 @@ pub fn check_document(directory: &Path, file_name: &str, text: &str) -> Result<S
     if let Some(failure) = outputs().flat_map(|output| &output.diagnostics).next() {
         return Err(format!("{file_name}: {}", failure.message));
     }
-    outputs()
-        .flat_map(|output| &output.files)
-        .next()
-        .map(|findings| findings.text.clone())
-        .ok_or_else(|| format!("{file_name}: the check does not report on it"))
+    let findings = outputs().flat_map(|output| &output.findings);
+    Ok(render(
+        &path,
+        text,
+        findings.map(|finding| &finding.diagnostic),
+    ))
+}
+
+/// The findings of a document with `text` at `path`, placed as `rsvelte typecheck` places them.
+fn render<'d>(path: &Path, text: &str, found: impl Iterator<Item = &'d Diagnostic>) -> String {
+    let place = typecheck::placement(path, text);
+    let mut w = StructuredDataWriter::new(true);
+    w.begin_array();
+    for d in found {
+        w.begin_object()
+            .key("severity")
+            .write_string(d.severity.as_str())
+            .key("code")
+            .write_string(&d.code)
+            .key("message")
+            .write_string(&d.message);
+        for (key, at) in [("start", d.span.start_offset), ("end", d.span.end_offset)] {
+            let at = place(at);
+            w.key(key)
+                .begin_object()
+                .key("line")
+                .write_number(at.line - 1)
+                .key("character")
+                .write_number(at.column)
+                .end_object();
+        }
+        w.end_object();
+    }
+    w.end_array();
+    w.finish()
 }
