@@ -39,7 +39,7 @@ pub(super) fn svelte(config: &FormatConfig) -> Result<Options, String> {
         experimental_ternaries,
         embedded_language_formatting,
         prose_wrap,
-        html_whitespace_sensitivity,
+        html_whitespace_sensitivity: markup_whitespace_sensitivity,
         svelte,
         // Another language's, or applied by oxfmt or through the JavaScript options.
         vue_indent_script_and_style: _,
@@ -63,7 +63,7 @@ pub(super) fn svelte(config: &FormatConfig) -> Result<Options, String> {
         object_wrap: object_wrap.map_or(d.object_wrap, self::object_wrap),
         bracket_same_line: bracket_same_line.unwrap_or(d.bracket_same_line),
         arrow_parens: arrow_parens.map_or(d.arrow_parens, self::arrow_parens),
-        markup_whitespace_sensitivity: html_whitespace_sensitivity
+        markup_whitespace_sensitivity: markup_whitespace_sensitivity
             .map_or(d.markup_whitespace_sensitivity, whitespace_sensitivity),
         end_of_line: end_of_line.map_or(d.end_of_line, self::end_of_line),
         embedded_language_formatting: embedded_language_formatting
