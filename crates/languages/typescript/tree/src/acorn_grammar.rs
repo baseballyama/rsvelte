@@ -383,7 +383,14 @@ pub fn holds_non_ecmascript_whitespace(text: &str, source_type: oxc_span::Source
         return false;
     }
     let allocator = oxc_allocator::Allocator::default();
-    let parsed = oxc_parser::Parser::new(&allocator, text, source_type.with_module(true)).parse();
+    // Without it oxc reports both characters as invalid instead of listing them.
+    let options = oxc_parser::ParseOptions {
+        whitespace_beyond_ecmascript: true,
+        ..oxc_parser::ParseOptions::default()
+    };
+    let parsed = oxc_parser::Parser::new(&allocator, text, source_type.with_module(true))
+        .with_options(options)
+        .parse();
     (parsed.irregular_whitespaces.iter())
         .any(|&span| non_ecmascript_whitespace(text, span).is_some())
 }

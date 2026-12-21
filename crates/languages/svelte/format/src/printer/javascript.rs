@@ -415,8 +415,15 @@ fn last_content(ir: &[FormatElement<'_>]) -> Option<usize> {
 /// both of the plugin's script parsers try.
 pub(super) fn reads_as_jsx(text: &str) -> bool {
     let allocator = oxc_allocator::Allocator::default();
-    let parsed =
-        oxc_parser::Parser::new(&allocator, text, SourceType::tsx().with_module(true)).parse();
+    // U+0085 and U+200B are whitespace here; whether the plugin's parser throws on them is decided
+    // apart.
+    let options = oxc_parser::ParseOptions {
+        whitespace_beyond_ecmascript: true,
+        ..oxc_parser::ParseOptions::default()
+    };
+    let parsed = oxc_parser::Parser::new(&allocator, text, SourceType::tsx().with_module(true))
+        .with_options(options)
+        .parse();
     parsed.diagnostics.is_empty() && !parsed.fatal_error
 }
 
