@@ -6,7 +6,7 @@ var rest_excludes = new Set([
 	"$$events",
 	"$$legacy"
 ]);
-var root = $.from_html(`<button is="x-button">a</button> <button is="x-button">b</button>`, 3);
+var root = $.from_html(`<button is="x-button">a</button> <button is="x-button">b</button>`, 1);
 export default function Custom_element_is_spread($$anchor, $$props) {
 	let props = $.rest_props($$props, rest_excludes);
 	var fragment = root();

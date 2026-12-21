@@ -1,7 +1,7 @@
 import "svelte/internal/init-operations";
 import "svelte/internal/disclose-version";
 import * as $ from "svelte/internal/client";
-var root = $.from_html(`<input/> <a>x</a> <!> <x-café></x-café>`, 3);
+var root = $.from_html(`<input/> <a>x</a> <!> <x-café></x-café>`, 1);
 export default function Element_attributes_finding($$anchor) {
 	const list = [1, 2];
 	var fragment = root();
