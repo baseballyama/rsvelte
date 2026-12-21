@@ -418,8 +418,8 @@ impl Printer<'_, '_, '_> {
                 Some(v) => {
                     let source_text = self.source_text;
                     let mut parts = vec![self.d().text(name.text(source_text)), self.lit("=\"")];
-                    self.d()
-                        .replace_end_of_line(v.text(source_text), &mut parts);
+                    let value = super::attributes::in_double_quotes(v.text(source_text));
+                    self.d().replace_end_of_line(&value, &mut parts);
                     parts.push(self.lit("\""));
                     self.cat(&parts)
                 }

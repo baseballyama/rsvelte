@@ -22,7 +22,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             .collect();
         let pattern = BindingPattern::new_array_pattern(
             SPAN,
-            b.vec([Some(b.binding("$$stores")), Some(b.binding("$$cleanup"))]),
+            b.vec([b.binding("$$stores").into(), b.binding("$$cleanup").into()]),
             None::<oxc_allocator::Box<'o, oxc_ast::ast::BindingRestElement<'o>>>,
             b,
         );

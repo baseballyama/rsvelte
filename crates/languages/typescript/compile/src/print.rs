@@ -149,8 +149,10 @@ fn print_mapped_with(
     } else {
         lines
     };
+    // The corpus compares the map with esrap's, which maps only where printed nodes start or end.
     let options = CodegenOptions {
         source_map_path: Some("source".into()),
+        source_map_nodes_only: true,
         ..options()
     };
     let printed = printed(codegen(program, options, comments), program, head);

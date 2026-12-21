@@ -617,8 +617,8 @@ https://svelte.dev/e/script_reserved_attribute
 4:1 131 0 c182bc2179b1632c
 4:26 127 0 fcd913e9ea8ac2cb
 
-=== 53 lint/block-lang/05-case-insensitive.svelte	error.txt
-Unexpected token
+=== 77 lint/block-lang/05-case-insensitive.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
 === 136 lint/block-lang/06-unquoted-lang.svelte	completion.txt

@@ -906,10 +906,10 @@ cf00e7bbe30998a14ee535640d3a7491856aa529884852dcfa902a23dcb4c6c5
 === 65 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service/different-ts-service.svelte	ast.sha256
 f9d18f50dfb142d6460ccde289cf349119ee7018eee8af5a1e088c952e22b392
 
-=== 223 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	error.json
+=== 247 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 19,
@@ -1183,10 +1183,10 @@ e30524fa256bd598dab787ba03647284cc093b53fc4db518d0e8487e29cc6d84
 === 65 packages/svelte2tsx/repl/index.svelte	ast.sha256
 dd9fbb24ad25127e88fa7126dace22a9bacc49f0b29e177b18f354b2506e5cda
 
-=== 225 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	error.json
+=== 249 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 6,
 		"column": 24,
@@ -1205,10 +1205,10 @@ dd9fbb24ad25127e88fa7126dace22a9bacc49f0b29e177b18f354b2506e5cda
 === 65 packages/svelte2tsx/test/emitDts/samples/javascript/src/TestNoScript.svelte	ast.sha256
 b176e4ffe332085675522d76aedda63e9557a0b153c5f2cce3a4bbf47db491fd
 
-=== 225 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	error.json
+=== 249 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 3,
 		"column": 32,
@@ -2507,10 +2507,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.json
+=== 247 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 21,
@@ -2729,10 +2729,10 @@ b9d7cf14d104cabb34da412623cd224ba82ab1c548f709df19f9497970e430a9
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes.v5/input.svelte	ast.sha256
 2d77c26c087b5e697598b05a3f8970a5836238e4604c8c8a84e87096f17d7d6e
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.json
+=== 247 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 25,

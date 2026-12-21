@@ -428,10 +428,10 @@ d1e932c7e04372a2f4af325482266cb10aceefc37fdcf5c54240215da096999f
 === 65 lint/block-lang/04-option-array.svelte	ast.sha256
 47a249814643c926784254fcbf4df4f7e22fb3e634bcaf281d1a82555fe8d52a
 
-=== 221 lint/block-lang/05-case-insensitive.svelte	error.json
+=== 245 lint/block-lang/05-case-insensitive.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 3,
 		"column": 8,

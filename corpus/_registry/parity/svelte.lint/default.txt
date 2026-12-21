@@ -1,4 +1,4 @@
-# svelte.lint/default: 41207 match
+# svelte.lint/default: 41206 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	js-equivalent
@@ -674,7 +674,7 @@ svelte/typescript/classes/classDeclarations/classWithPredefinedTypesAsNames.svel
 svelte/typescript/classes/classStaticBlock/classStaticBlock20.svelte.ts	refused
 svelte/typescript/classes/classStaticBlock/classStaticBlock7.svelte.ts	refused
 svelte/typescript/classes/members/privateNames/privateNameEnum.svelte.ts	refused
-svelte/typescript/decorators/class/constructor/decoratorOnClassConstructor1.svelte.ts	mismatch
+svelte/typescript/decorators/class/constructor/decoratorOnClassConstructor1.svelte.ts	refused
 svelte/typescript/decorators/decoratorMetadata-jsdoc.svelte.ts	mismatch
 svelte/typescript/decorators/invalid/decoratorOnEnum.svelte.ts	refused
 svelte/typescript/decorators/invalid/decoratorOnFunctionDeclaration.svelte.ts	refused
@@ -684,6 +684,7 @@ svelte/typescript/decorators/invalid/decoratorOnInternalModule.svelte.ts	refused
 svelte/typescript/decorators/invalid/decoratorOnTypeAlias.svelte.ts	refused
 svelte/typescript/decorators/invalid/decoratorOnVar.svelte.ts	refused
 svelte/typescript/dynamicImport/importCallExpressionGrammarError.svelte.ts	refused
+svelte/typescript/enums/awaitAndYield.svelte.ts	refused
 svelte/typescript/es6/arrowFunction/disallowLineTerminatorBeforeArrow.svelte.ts	refused
 svelte/typescript/es6/destructuring/emptyVariableDeclarationBindingPatterns02_ES6.svelte.ts	refused
 svelte/typescript/es6/for-ofStatements/for-of-excess-declarations.svelte.ts	refused

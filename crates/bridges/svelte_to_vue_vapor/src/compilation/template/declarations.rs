@@ -76,7 +76,7 @@ impl<'t> Template<'_, '_, 't> {
                             b.return_(Some(b.array(cells))),
                         ];
                         value = b.call(b.arrow_block(b.parameters([]), body, false), []);
-                        let elements = names.iter().map(|name| Some(b.binding(&name.name)));
+                        let elements = names.iter().map(|name| b.binding(&name.name).into());
                         pattern = BindingPattern::new_array_pattern(SPAN, b.vec(elements), None, b);
                     }
                 }

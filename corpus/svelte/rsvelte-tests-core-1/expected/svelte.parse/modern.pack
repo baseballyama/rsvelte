@@ -7487,12 +7487,6 @@ a7967ac53fdf5cca16ffcdc9feb8add4e66fb72af709e0db2dfa290e8e3d1485
 === 65 compiler/tests/diagnostic_locates_default_slot_content_conflict/4b834b21886cb0b9.svelte	ast.sha256
 6e3b3dbc8887f90081dc6f72fa7a994275338f136b150152f3ef230395f07534
 
-=== 65 compiler/tests/diagnostic_locates_dollar_binding_declarations/006355ef73142e17.svelte	ast.sha256
-128266f5e553bf5211d1d7feb61fce1607b4bf26711aea49fc86138a055898af
-
-=== 65 compiler/tests/diagnostic_locates_dollar_binding_imports/d9fbfc9cb461187b.svelte	ast.sha256
-dd2f9aa30b31791804a5eaaad97d329fcb8f2817e49ae817153d90750ee3e369
-
 === 65 compiler/tests/diagnostic_locates_duplicate_component_slot_attributes/e5280b1a65fd62b7.svelte	ast.sha256
 946e92e0b56f03804c96b378eaa3151227f432ec07dfbb5c4cd98482208197ea
 
@@ -7536,21 +7530,6 @@ dd2f9aa30b31791804a5eaaad97d329fcb8f2817e49ae817153d90750ee3e369
 		"character": 30
 	}
 }
-
-=== 65 compiler/tests/diagnostics_locate_global_css_validation_nodes/78ba1da507b27d53.svelte	ast.sha256
-98aed146efb5dc2e07db8b8cf706950eb8325c423722e53b3ccf703d9f4d62f0
-
-=== 65 compiler/tests/diagnostics_locate_global_css_validation_nodes/a6ad980048d214df.svelte	ast.sha256
-3f592b275fecd3caa02a91edb5571b70b36c5e21116274c848054e17513a2462
-
-=== 65 compiler/tests/diagnostics_locate_global_css_validation_nodes/aa386de067c642e6.svelte	ast.sha256
-b8afcf48ee55e91e5949d49b11c7b45b59663868202cfbff99ea35de95fb2694
-
-=== 65 compiler/tests/diagnostics_locate_global_css_validation_nodes/c091945fafbacfc1.svelte	ast.sha256
-bf1d4ad804d83868b94ecf676a72cb5534271fe5de7455db7684ed4d3c0cc264
-
-=== 65 compiler/tests/diagnostics_locate_global_css_validation_nodes/f0bea7f51d3ad2b0.svelte	ast.sha256
-ac19f844a534d64f7e301b61ee39c072678cd482cde0ef16382fc7a8697ade9f
 
 === 65 compiler/tests/dollar_import_diagnostic_uses_the_imported_identifier/22cf7bd0b1ec7220.svelte	ast.sha256
 b81aa37e97b3a704853b6183214527e2d4653ed44f36e9fc5f790bb1fc35c0e0
@@ -10167,22 +10146,6 @@ d119b5eeb2a62600a43609a50033a424454fa8865cd2d7f4028740db74cfad59
 		"line": 3,
 		"column": 8,
 		"character": 26
-	}
-}
-
-=== 254 css_sass_error_position/content_that_forms_no_rule_at_all_still_reports_at_the_block_end/27754a3a62db163d.svelte	error.json
-{
-	"code": "css_expected_identifier",
-	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
-	"start": {
-		"line": 3,
-		"column": 0,
-		"character": 25
-	},
-	"end": {
-		"line": 3,
-		"column": 0,
-		"character": 25
 	}
 }
 

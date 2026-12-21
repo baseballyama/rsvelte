@@ -114,17 +114,22 @@ impl<'a> Values<'a> {
             }
             Expression::ObjectExpression(object) if class => {
                 for property in &object.properties {
-                    match property {
-                        ObjectPropertyKind::ObjectProperty(p) => match &p.key {
-                            PropertyKey::StaticIdentifier(key) => self.add(key.name.as_str()),
-                            PropertyKey::StaticStringLiteral(s) => match s.value.as_str() {
-                                Some(value) => self.add(value),
-                                None => self.unknown = true,
-                            },
-                            PropertyKey::StaticNumericLiteral(n) => self.add(number(n.value)),
-                            _ => self.unknown = true,
+                    let key = match property {
+                        ObjectPropertyKind::ObjectProperty(p) => &p.key,
+                        ObjectPropertyKind::MethodProperty(p) => &p.key,
+                        ObjectPropertyKind::SpreadProperty(_) => {
+                            self.unknown = true;
+                            continue;
+                        }
+                    };
+                    match key {
+                        PropertyKey::StaticIdentifier(key) => self.add(key.name.as_str()),
+                        PropertyKey::StaticStringLiteral(s) => match s.value.as_str() {
+                            Some(value) => self.add(value),
+                            None => self.unknown = true,
                         },
-                        ObjectPropertyKind::SpreadProperty(_) => self.unknown = true,
+                        PropertyKey::StaticNumericLiteral(n) => self.add(number(n.value)),
+                        _ => self.unknown = true,
                     }
                 }
             }

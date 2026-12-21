@@ -14330,14 +14330,6 @@ let n = $state(x);
 
 <p>{n}</p>
 
-=== 96 import_trailing_comment_4668/an_import_attributes_clause_on_the_next_line_still_joins/170dceea1f791cca.svelte	svelte
-<script>
-import x from 'm' with { type: 'json' }; // c
-let n = $state(x);
-</script>
-
-<p>{n}</p>
-
 === 93 import_trailing_comment_4668/the_import_on_the_next_line_is_hoisted_on_its_own/da9256b2fdb236a5.svelte	svelte
 <script>
 import x from 'm'; // c
@@ -24169,18 +24161,6 @@ p {
 
 === 25 parse_ast_official_shapes/legacy_empty_await_branches_end_at_the_brace_before_them/9d3dc504eadd7849.svelte	svelte
 {#await p catch}{/await}
-
-=== 107 parse_ast_official_shapes/print_reinserts_value_and_prelude_comments/6b51af6dc8919444.svelte	svelte
-<style>
-p {
-	color: r /* v */ ed;
-}
-@media screen/* m */and (width > 0) {
-	p {
-		color: red;
-	}
-}
-</style>
 
 === 58 parse_ast_official_shapes/pseudo_element_args_start_after_a_leading_comment/bdfec5309f389bc4.svelte	svelte
 <style>

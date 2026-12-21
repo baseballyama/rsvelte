@@ -50,6 +50,16 @@ fn normalize_class(raw: &str, is_last_part: bool) -> String {
     out
 }
 
+/// A value's text as written, made safe for the double quotes the printer puts around every quoted
+/// value: Svelte reads `&quot;` in a value as `"`.
+pub(super) fn in_double_quotes(raw: &str) -> Cow<'_, str> {
+    if raw.contains('"') {
+        Cow::Owned(raw.replace('"', "&quot;"))
+    } else {
+        Cow::Borrowed(raw)
+    }
+}
+
 impl Printer<'_, '_, '_> {
     /// The plugin's `print` for an attribute, a spread, an attachment or a directive.
     pub(super) fn attribute(
@@ -213,8 +223,8 @@ impl Printer<'_, '_, '_> {
     }
 
     /// `name=value`: a lone expression unquoted, anything else in double quotes. The text of an
-    /// attribute prints as written (the plugin counts it as pre-formatted); a style directive's
-    /// text is not, so its words are filled like the template's.
+    /// attribute prints as written but for its `"` (the plugin counts it as pre-formatted); a style
+    /// directive's text is not, so its words are filled like the template's.
     fn named_value(
         &mut self,
         name: &str,
@@ -229,7 +239,7 @@ impl Printer<'_, '_, '_> {
         for (i, p) in parts.iter().enumerate() {
             match *p {
                 Part::Text(span) => {
-                    let raw = span.text(source_text);
+                    let raw = in_double_quotes(span.text(source_text));
                     // Inside `<pre>` the plugin prints a style directive's text as written.
                     if fill_text && self.in_pre {
                         if raw.contains('\n') {
@@ -238,18 +248,18 @@ impl Printer<'_, '_, '_> {
                                 span,
                             ));
                         }
-                        value.push(self.d().text(raw));
+                        value.push(self.d().text(&raw));
                         continue;
                     }
                     if fill_text {
-                        let d = self.whitespace_or_words(raw);
+                        let d = self.whitespace_or_words(&raw);
                         value.push(d);
                         continue;
                     }
                     let raw = if name == "class" && element == ElementKind::Regular {
-                        Cow::Owned(normalize_class(raw, i + 1 == count))
+                        Cow::Owned(normalize_class(&raw, i + 1 == count))
                     } else {
-                        Cow::Borrowed(raw)
+                        raw
                     };
                     self.d().replace_end_of_line(&raw, &mut value);
                 }

@@ -38,8 +38,8 @@ Each platform builds `rsvelte`, `rsvelte-svelte-content-mapper` and the Node add
 (`crates/hosts/node`), and one job builds the WebAssembly module. Then
 `node tools/release/release.ts stage` writes the packages:
 
-- `@rsvelte/eslint-plugin`, from [`apps/eslint-plugin`](../../apps/eslint-plugin), which turns
-  off the ESLint rules `rsvelte lint` runs.
+- `@rsvelte/eslint-plugin`, from [`apps/rsvelte/eslint-plugin`](../../apps/rsvelte/eslint-plugin),
+  which turns off the ESLint rules `rsvelte lint` runs.
 - `@rsvelte/cli-<platform>` for each platform in `stage.ts`, with its two programs.
 - `@rsvelte/cli`, which depends on every platform package. npm installs only the one for the
   machine. The package's `rsvelte` command is [`apps/cli/launcher.js`](../../apps/cli/launcher.js),

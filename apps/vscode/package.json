@@ -28,7 +28,7 @@
 		"typecheck": "node ../../node_modules/typescript-7/bin/tsc -p ."
 	},
 	"devDependencies": {
-		"@types/vscode": "1.91.0",
+		"@types/vscode": "1.150.0",
 		"@vscode/test-electron": "4.0.0",
 		"@vscode/vsce": "4.1.1",
 		"esbuild": "0.28.2",

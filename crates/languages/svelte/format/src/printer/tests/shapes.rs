@@ -429,3 +429,138 @@ fn a_blank_line_in_an_array_breaks_it_as_oxc_does() {
         "<script>\n  let a = [\n    x,\n\n    y,\n  ];\n</script>\n"
     );
 }
+
+/// The printer puts every quoted value in double quotes, so a `"` written inside single quotes
+/// prints as `&quot;`, which Svelte reads back as `"`. The plugin prints it bare, which Svelte
+/// rejects.
+#[test]
+fn a_double_quote_in_a_single_quoted_value_prints_as_an_entity() {
+    let single = options(r#"{"singleQuote": true}"#);
+    for (source_text, options, want) in [
+        (
+            "<div title='say \"hi\" {b}'></div>\n",
+            &Options::default(),
+            "<div title=\"say &quot;hi&quot; {b}\"></div>\n",
+        ),
+        (
+            "<div title='say \"hi\" {b}'></div>\n",
+            &single,
+            "<div title=\"say &quot;hi&quot; {b}\"></div>\n",
+        ),
+        (
+            "<div title='a \"b\"'></div>\n",
+            &Options::default(),
+            "<div title=\"a &quot;b&quot;\"></div>\n",
+        ),
+        (
+            "<div title='{b}\"{b}'></div>\n",
+            &Options::default(),
+            "<div title=\"{b}&quot;{b}\"></div>\n",
+        ),
+        (
+            "<div title='x {\"a\\\"b\" + `c'd`} \"y\"'></div>\n",
+            &Options::default(),
+            "<div title=\"x {'a\"b' + `c'd`} &quot;y&quot;\"></div>\n",
+        ),
+        (
+            "<div class='a \"q\" {b}'></div>\n",
+            &Options::default(),
+            "<div class=\"a &quot;q&quot; {b}\"></div>\n",
+        ),
+        (
+            "<div style:color='\"red\" {b}'></div>\n",
+            &Options::default(),
+            "<div style:color=\"&quot;red&quot; {b}\"></div>\n",
+        ),
+        (
+            "<Card label='\"x\"' />\n",
+            &Options::default(),
+            "<Card label=\"&quot;x&quot;\" />\n",
+        ),
+        (
+            "<script lang='t\"s'>\n</script>\n",
+            &Options::default(),
+            "<script lang=\"t&quot;s\">\n</script>\n",
+        ),
+        // A single quote needs no escape inside double quotes.
+        (
+            "<div title=\"it's {x}\"></div>\n",
+            &Options::default(),
+            "<div title=\"it's {x}\"></div>\n",
+        ),
+        (
+            "<div title=\"&quot;{x}&apos;\"></div>\n",
+            &Options::default(),
+            "<div title=\"&quot;{x}&apos;\"></div>\n",
+        ),
+    ] {
+        assert_eq!(
+            formatted_with(source_text, options),
+            want,
+            "{source_text:?}"
+        );
+    }
+}
+
+/// Svelte reads `{/` in the markup as a block's closing tag (`{/if}`) unless `/*` or `//` follows,
+/// whitespace between too, so a tag whose code would print starting with a regular expression
+/// keeps it in parentheses. Elsewhere a `/` after the `{` is code, and the parentheses go.
+#[test]
+fn a_regular_expression_starting_a_markup_tag_stays_in_parentheses() {
+    let wrong: Vec<String> = [
+        ("<p>{(/a/).source}</p>\n", "<p>{(/a/.source)}</p>\n"),
+        (
+            "<p>{(/a/.test(s)) && \"y\"}</p>\n",
+            "<p>{(/a/.test(s) && \"y\")}</p>\n",
+        ),
+        (
+            "<b>{(/a/).test(s) ? \"yes\" : \"no\"}</b>\n",
+            "<b>{(/a/.test(s) ? \"yes\" : \"no\")}</b>\n",
+        ),
+        ("<p>x {(/b/).source} y</p>\n", "<p>x {(/b/.source)} y</p>\n"),
+        ("{(/a/).source}\n", "{(/a/.source)}\n"),
+        ("<p>{ (/a/).source }</p>\n", "<p>{(/a/.source)}</p>\n"),
+        ("<p>{\n  (/a/).source}</p>\n", "<p>{(/a/.source)}</p>\n"),
+        ("<p>{(/a/g)}</p>\n", "<p>{(/a/g)}</p>\n"),
+        ("<p>{(/a/)`x`}</p>\n", "<p>{(/a/`x`)}</p>\n"),
+        // Not at the start of the code, or not in a markup tag: no parentheses.
+        ("<p>{x / 2}</p>\n", "<p>{x / 2}</p>\n"),
+        ("<p>{f(/a/)}</p>\n", "<p>{f(/a/)}</p>\n"),
+        ("<p>{x && (/a/).source}</p>\n", "<p>{x && /a/.source}</p>\n"),
+        (
+            "<p>{(/* c */ /a/).source}</p>\n",
+            "<p>{/* c */ /a/.source}</p>\n",
+        ),
+        (
+            "<p title={(/a/).source}>t</p>\n",
+            "<p title={/a/.source}>t</p>\n",
+        ),
+        (
+            "<p title=\"q {(/a/).source}\">t</p>\n",
+            "<p title=\"q {/a/.source}\">t</p>\n",
+        ),
+        ("<p {...(/a/).x}>t</p>\n", "<p {.../a/.x}>t</p>\n"),
+        ("{#if (/a/).test(s)}r{/if}\n", "{#if /a/.test(s)}r{/if}\n"),
+        (
+            "{#if x}r{:else if (/a/).test(s)}q{/if}\n",
+            "{#if x}r{:else if /a/.test(s)}q{/if}\n",
+        ),
+        (
+            "{#each (/a/).exec(s) as m}{m}{/each}\n",
+            "{#each /a/.exec(s) as m}{m}{/each}\n",
+        ),
+        ("{#key (/a/).source}k{/key}\n", "{#key /a/.source}k{/key}\n"),
+        ("{@html (/a/).source}\n", "{@html /a/.source}\n"),
+        (
+            "{#if x}{@const y = (/a/).source}{y}{/if}\n",
+            "{#if x}{@const y = /a/.source}{y}{/if}\n",
+        ),
+    ]
+    .into_iter()
+    .filter_map(|(source_text, want)| {
+        let got = formatted(source_text);
+        (got != want).then(|| format!("{source_text:?}\n  want {want:?}\n  got  {got:?}"))
+    })
+    .collect();
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}

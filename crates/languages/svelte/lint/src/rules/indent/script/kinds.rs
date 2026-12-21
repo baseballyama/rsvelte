@@ -27,7 +27,7 @@ impl<'a> Script<'_, 'a> {
                 let elements = n
                     .elements
                     .iter()
-                    .map(|e| e.as_ref().map(GetSpan::span))
+                    .map(|e| e.as_binding_pattern().map(GetSpan::span))
                     .chain(n.rest.as_ref().map(|r| Some(r.span)));
                 self.elements(first, elements, Kind::RBrack);
             }
@@ -35,7 +35,7 @@ impl<'a> Script<'_, 'a> {
                 let elements = n
                     .elements
                     .iter()
-                    .map(|e| e.as_ref().map(GetSpan::span))
+                    .map(|e| e.as_assignment_target_maybe_default().map(GetSpan::span))
                     .chain(n.rest.as_ref().map(|r| Some(r.span)));
                 self.elements(first, elements, Kind::RBrack);
             }
@@ -218,6 +218,9 @@ impl<'a> Script<'_, 'a> {
                     Some(n.value.span()),
                     n.key.is_computed(),
                 );
+            }
+            AstKind::ObjectMethodProperty(n) => {
+                self.member(node, n.key.span(), Some(n.value.span), n.key.is_computed());
             }
             AstKind::BindingProperty(n) => {
                 self.member(

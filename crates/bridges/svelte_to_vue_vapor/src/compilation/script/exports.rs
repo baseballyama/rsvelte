@@ -53,7 +53,7 @@ pub(super) fn expose<'t>(
             value = b.member(value, "value");
         }
         fields.push(b.accessor(
-            oxc_ast::ast::PropertyKind::Get,
+            oxc_ast::ast::ObjectMethodKind::Get,
             name,
             b.parameters([]),
             [b.return_(Some(value))],
@@ -66,7 +66,7 @@ pub(super) fn expose<'t>(
         if assignable {
             let assignment = b.assign_name(name, b.id("$$export_value"));
             fields.push(b.accessor(
-                oxc_ast::ast::PropertyKind::Set,
+                oxc_ast::ast::ObjectMethodKind::Set,
                 name,
                 b.parameters(["$$export_value"]),
                 [b.statement(assignment)],

@@ -1,46 +1,52 @@
-use oxc_formatter::{JsdocOptions, SortImportsOptions};
-use serde_json::json;
+use std::path::Path;
+
+use oxc_formatter::{JsFormatOptions, JsdocOptions, SortImportsOptions};
+use oxfmt::oxfmtrc::FormatConfig;
 
 use super::*;
 
-fn format(source_text: &str, options: &Value) -> Result<String, String> {
-    Svelte(tailwind::Tailwind::default()).format(source_text, options, &JsFormatOptions::default())
+fn format_with(
+    source_text: &str,
+    config: &FormatConfig,
+    javascript: &JsFormatOptions,
+) -> Result<String, String> {
+    let file = HostedFile {
+        path: Path::new("App.svelte"),
+        config,
+        javascript,
+    };
+    Svelte(tailwind::Tailwind::default()).format(source_text, &file)
+}
+
+fn format(source_text: &str) -> Result<String, String> {
+    format_with(
+        source_text,
+        &FormatConfig::default(),
+        &JsFormatOptions::default(),
+    )
 }
 
 #[test]
-fn the_svelte_options_are_prettiers_without_its_plumbing() {
-    let options = svelte_options(&json!({
-        "printWidth": 100,
-        "useTabs": true,
-        "parser": "svelte",
-        "filepath": "/a/App.svelte",
-        "_useSveltePlugin": 1,
-        "svelteIndentScriptAndStyle": false,
-    }))
-    .unwrap();
-    assert_eq!(options.print_width, 100);
-    assert!(options.use_tabs);
-    assert!(!options.svelte_indent_script_and_style);
+fn the_print_width_is_oxfmts() {
+    // 97 columns: within oxfmt's default width, beyond Prettier's.
+    let source = &format!("<p>{{{}}}</p>\n", ["aaaaaaaaaa"; 7].join(" + "));
+    assert_eq!(format(source).unwrap(), *source);
+    let narrow = JsFormatOptions {
+        line_width: 80.try_into().unwrap(),
+        ..JsFormatOptions::default()
+    };
+    let wrapped = format_with(source, &FormatConfig::default(), &narrow).unwrap();
+    assert_ne!(wrapped, *source);
 }
 
 #[test]
 fn a_value_the_svelte_formatter_does_not_print_is_an_error() {
-    let error = format(
-        "<p>a</p>\n",
-        &json!({ "printWidth": 80, "experimentalTernaries": true }),
-    )
-    .unwrap_err();
+    let config = FormatConfig {
+        experimental_ternaries: Some(true),
+        ..FormatConfig::default()
+    };
+    let error = format_with("<p>a</p>\n", &config, &JsFormatOptions::default()).unwrap_err();
     assert!(error.contains("`experimentalTernaries`"), "{error}");
-}
-
-#[test]
-fn an_option_oxfmt_would_apply_to_a_svelte_file_and_the_formatter_does_not_is_an_error() {
-    let error = format(
-        "<p>a</p>\n",
-        &json!({ "printWidth": 80, "astroAllowShorthand": true }),
-    )
-    .unwrap_err();
-    assert!(error.contains("`astroAllowShorthand`"), "{error}");
 }
 
 #[test]
@@ -62,9 +68,7 @@ function f(x) {}
         jsdoc: Some(JsdocOptions::default()),
         ..JsFormatOptions::default()
     };
-    let formatted = Svelte(tailwind::Tailwind::default())
-        .format(source, &json!({ "printWidth": 80 }), &javascript)
-        .unwrap();
+    let formatted = format_with(source, &FormatConfig::default(), &javascript).unwrap();
     assert_eq!(
         formatted,
         "\
@@ -78,7 +82,7 @@ function f(x) {}
 <p>{f(\"a\")}</p>
 "
     );
-    let unsorted = format(source, &json!({ "printWidth": 80 })).unwrap();
+    let unsorted = format(source).unwrap();
     assert!(
         unsorted.contains("import z from \"z\";\n  import a"),
         "{unsorted}"
@@ -87,7 +91,7 @@ function f(x) {}
 
 #[test]
 fn an_error_is_at_the_line_and_the_column_an_editor_shows() {
-    let error = format("<p>\n日本語 {#if}</p>\n", &json!({ "printWidth": 80 })).unwrap_err();
+    let error = format("<p>\n日本語 {#if}</p>\n").unwrap_err();
     assert!(error.ends_with("(2:9)"), "{error}");
 }
 
@@ -101,7 +105,7 @@ fn deeply_nested_text_formats_on_a_small_stack() {
     );
     let worker = std::thread::Builder::new().stack_size(2 << 20);
     let formatted = worker
-        .spawn(move || format(&source, &json!({ "printWidth": 80 })).map(|_| ()))
+        .spawn(move || format(&source).map(|_| ()))
         .unwrap()
         .join();
     assert!(formatted.is_ok(), "the formatter overflowed the stack");
