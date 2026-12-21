@@ -212,27 +212,6 @@ importers:
 
   apps/cli: {}
 
-  apps/eslint-plugin:
-    devDependencies:
-      '@typescript-eslint/eslint-plugin':
-        specifier: 8.76.0
-        version: 8.76.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(tsrs@7.1.0-rc.5)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(tsrs@7.1.0-rc.5)(typescript@6.0.3)
-      eslint:
-        specifier: 10.17.0
-        version: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
-      eslint-plugin-oxlint:
-        specifier: 1.98.0
-        version: 1.98.0(oxlint@1.98.0)
-      eslint-plugin-svelte:
-        specifier: 3.24.1
-        version: 3.24.1(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(svelte@5.62.0(@typescript-eslint/types@8.73.0))
-      eslint-plugin-vue:
-        specifier: 10.13.0
-        version: 10.13.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(tsrs@7.1.0-rc.5)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(vue-eslint-parser@10.4.2(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0))
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-
   apps/rsvelte:
     dependencies:
       '@jridgewell/remapping':
@@ -245,15 +224,33 @@ importers:
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
+      '@typescript-eslint/eslint-plugin':
+        specifier: 8.76.0
+        version: 8.76.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(tsrs@7.1.0-rc.5)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(tsrs@7.1.0-rc.5)(typescript@6.0.3)
       acorn:
         specifier: 8.19.2
         version: 8.19.2
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
+      eslint:
+        specifier: 10.17.0
+        version: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
+      eslint-plugin-oxlint:
+        specifier: 1.98.0
+        version: 1.98.0(oxlint@1.98.0)
+      eslint-plugin-svelte:
+        specifier: 3.24.1
+        version: 3.24.1(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(svelte@5.62.0(@typescript-eslint/types@8.73.0))
+      eslint-plugin-vue:
+        specifier: 10.13.0
+        version: 10.13.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(tsrs@7.1.0-rc.5)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(vue-eslint-parser@10.4.2(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0))
       svelte:
         specifier: 5.62.0
-        version: 5.62.0(@typescript-eslint/types@8.77.0)
+        version: 5.62.0(@typescript-eslint/types@8.73.0)
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
       vite:
         specifier: 8.4.4
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -8558,12 +8555,6 @@ snapshots:
     optionalDependencies:
       '@typescript-eslint/types': 8.73.0
 
-  esrap@2.4.2(@typescript-eslint/types@8.77.0):
-    dependencies:
-      '@jridgewell/sourcemap-codec': 1.6.0
-    optionalDependencies:
-      '@typescript-eslint/types': 8.77.0
-
   esrecurse@4.3.0:
     dependencies:
       estraverse: 5.3.0
@@ -11170,25 +11161,6 @@ snapshots:
       devalue: 6.0.4
       esm-env: 1.2.2
       esrap: 2.4.2(@typescript-eslint/types@8.73.0)
-      is-reference: 3.0.3
-      locate-character: 3.0.0
-      magic-string: 0.30.21
-      zimmerframe: 1.1.5
-    transitivePeerDependencies:
-      - '@typescript-eslint/types'
-
-  svelte@5.62.0(@typescript-eslint/types@8.77.0):
-    dependencies:
-      '@jridgewell/remapping': 2.3.5
-      '@jridgewell/sourcemap-codec': 1.6.0
-      '@sveltejs/acorn-typescript': 1.0.13(acorn@8.19.2)
-      '@types/estree': 1.0.11
-      acorn: 8.19.2
-      aria-query: 5.3.1
-      axobject-query: 4.1.0
-      devalue: 6.0.4
-      esm-env: 1.2.2
-      esrap: 2.4.2(@typescript-eslint/types@8.77.0)
       is-reference: 3.0.3
       locate-character: 3.0.0
       magic-string: 0.30.21

@@ -234,7 +234,7 @@ svelte/typescript/decorators/invalid/decoratorOnTypeAlias.svelte.ts	refused
 svelte/typescript/decorators/invalid/decoratorOnVar.svelte.ts	refused
 svelte/typescript/decorators/legacyDecorators-contextualTypes.svelte.ts	unexpected
 svelte/typescript/dynamicImport/importCallExpressionGrammarError.svelte.ts	js-equivalent
-svelte/typescript/enums/awaitAndYield.svelte.ts	unexpected
+svelte/typescript/enums/awaitAndYield.svelte.ts	js-equivalent
 svelte/typescript/es6/arrowFunction/disallowLineTerminatorBeforeArrow.svelte.ts	refused
 svelte/typescript/es6/arrowFunction/emitArrowFunctionWhenUsingArguments05.svelte.ts	unexpected
 svelte/typescript/es6/arrowFunction/emitArrowFunctionWhenUsingArguments07_ES6.svelte.ts	unexpected
@@ -391,8 +391,8 @@ svelte/typescript/parser/ecmascript5/ErrorRecovery/ExtendsOrImplementsClauses/pa
 svelte/typescript/parser/ecmascript5/ErrorRecovery/ExtendsOrImplementsClauses/parserErrorRecovery_ExtendsOrImplementsClause5.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ErrorRecovery/VariableLists/parserErrorRecovery_VariableList1.svelte.ts	js-equivalent
 svelte/typescript/parser/ecmascript5/ErrorRecovery/parserErrantSemicolonInClass1.svelte.ts	js-equivalent
-svelte/typescript/parser/ecmascript5/ErrorRecovery/parserModifierOnStatementInBlock1.svelte.ts	unexpected
-svelte/typescript/parser/ecmascript5/ErrorRecovery/parserModifierOnStatementInBlock3.svelte.ts	unexpected
+svelte/typescript/parser/ecmascript5/ErrorRecovery/parserModifierOnStatementInBlock1.svelte.ts	js-equivalent
+svelte/typescript/parser/ecmascript5/ErrorRecovery/parserModifierOnStatementInBlock3.svelte.ts	js-equivalent
 svelte/typescript/parser/ecmascript5/ExportAssignments/parserExportAssignment5.svelte.ts	js-equivalent
 svelte/typescript/parser/ecmascript5/ExportAssignments/parserExportAssignment9.svelte.ts	js-equivalent
 svelte/typescript/parser/ecmascript5/Expressions/parserAssignmentExpression1.svelte.ts	js-equivalent

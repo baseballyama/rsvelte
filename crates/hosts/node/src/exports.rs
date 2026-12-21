@@ -5,9 +5,10 @@
     reason = "a JavaScript string arrives owned"
 )]
 
+use napi::bindgen_prelude::AsyncTask;
 use napi_derive::napi;
 
-use crate::{command, compiler, format};
+use crate::{check, command, compiler, format};
 
 /// The version of the official compiler whose output this compiler reproduces.
 #[napi]
@@ -58,6 +59,26 @@ pub fn format(file_name: String, source: String, options: String) -> format::For
 pub fn lint(file_name: String, source: String, configuration: String) -> napi::Result<String> {
     rsvelte_command_line::lint_document(file_name.as_ref(), &source, &configuration)
         .map_err(|e| napi::Error::from_reason(e.to_string()))
+}
+
+/// Checks the project in `directory` with `source` in place of the file `file_name`.
+///
+/// It runs off the JavaScript thread and resolves to that file's findings as JSON text. The
+/// content mapper is in the directory `programs`.
+#[napi(ts_return_type = "Promise<string>")]
+#[must_use]
+pub fn check(
+    directory: String,
+    file_name: String,
+    source: String,
+    programs: String,
+) -> AsyncTask<check::Check> {
+    rsvelte_command_line::install_programs(programs.into());
+    AsyncTask::new(check::Check {
+        directory: directory.into(),
+        file_name,
+        source,
+    })
 }
 
 /// Runs the `rsvelte` command with `arguments`, its other programs in the directory `programs`,

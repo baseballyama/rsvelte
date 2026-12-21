@@ -11115,9 +11115,6 @@ b
 	x
 </button>
 
-=== 83 markup_wrap/leading_regex_expression_tag_still_wraps_at_width/3ce6e102c001fabb.svelte	svelte
-<p>{/^x/y.test(input) ? 'sticky' : input.replace(/(\d)(?=(\d{3})+$)/g, '$1,')}</p>
-
 === 60 markup_wrap/nested_element_uses_deeper_indent_when_wrapped/552177c66bef89b0.svelte	svelte
 <div>
 	<span class="foo" id="bar" data-x="y"></span>

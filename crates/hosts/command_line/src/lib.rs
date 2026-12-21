@@ -39,7 +39,9 @@ use std::process::ExitCode;
 use commands::corpus::corpus;
 use commands::run::{run_file, run_files, run_project};
 use commands::{benchmark, format, lint, performance};
-pub use release::{format_document, lint_document, release, release_with};
+pub use release::{
+    check_document, format_document, install_programs, lint_document, release, release_with,
+};
 use rsvelte_configuration_loading::LoadedConfiguration;
 use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_plugin_interface::{Extension, Selection};

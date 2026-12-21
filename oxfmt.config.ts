@@ -15,7 +15,7 @@ export default defineConfig({
 		'tools/oracle/behaviour/tests/**',
 		'apps/vscode/test/editor/*.svelte',
 		// Written by the eslint_plugin test of rsvelte_command_line.
-		'apps/eslint-plugin/rules.json',
+		'apps/rsvelte/eslint-plugin/rules.json',
 		// Text that a compiler embeds in its output byte for byte (include_str!).
 		'crates/bridges/svelte_to_vue_vapor/src/compilation/**/*.js',
 		'crates/languages/svelte/typescript_projection/projection.d.ts',

@@ -2,8 +2,8 @@
 //! that nothing else declares (upstream's `legacy_reactive` bindings).
 
 use oxc_ast::ast::{
-    AssignmentTarget, AssignmentTargetMaybeDefault, AssignmentTargetProperty, Declaration,
-    Expression, Statement, VariableDeclarationKind,
+    ArrayAssignmentTargetElement, AssignmentTarget, AssignmentTargetMaybeDefault,
+    AssignmentTargetProperty, Declaration, Expression, Statement, VariableDeclarationKind,
 };
 use rsvelte_svelte_syntax::syntax_tree::Component;
 
@@ -45,7 +45,9 @@ fn for_each_assigned_identifier<'a>(
     match target {
         AssignmentTarget::AssignmentTargetIdentifier(identifier) => f(identifier),
         AssignmentTarget::ArrayAssignmentTarget(array) => {
-            for element in array.elements.iter().flatten() {
+            for element in (array.elements.iter())
+                .filter_map(ArrayAssignmentTargetElement::as_assignment_target_maybe_default)
+            {
                 maybe_default(element, f);
             }
             if let Some(rest) = &array.rest {

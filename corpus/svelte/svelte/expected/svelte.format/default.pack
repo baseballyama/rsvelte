@@ -11215,64 +11215,6 @@ https://svelte.dev/e/expected_token
   Foo
 {/snippet}
 
-=== 353 packages/svelte/tests/print/samples/style-comments/input.svelte	svelte
-<style>
-  /* first */
-  /* second */
-  .foo, /* between */
-	.bar /* trailing */ {
-    /* block */
-    color: r /* value */ ed;
-  }
-
-  @media screen/* media */and (width > 0) {
-    /* nested */
-    .baz {
-      display: block;
-    }
-  }
-
-  .empty {
-    /* only */
-  }
-
-  .part::part(/* argument */ label) {
-    display: block;
-  }
-
-  /* last */
-</style>
-
-=== 355 packages/svelte/tests/print/samples/style-comments/output.svelte	svelte
-<style>
-  /* first */
-
-  /* second */
-
-  .foo, /* between */
-	.bar /* trailing */ {
-    /* block */
-    color: r /* value */ ed;
-  }
-
-  @media screen/* media */and (width > 0) {
-    /* nested */
-    .baz {
-      display: block;
-    }
-  }
-
-  .empty {
-    /* only */
-  }
-
-  .part::part(/* argument */ label) {
-    display: block;
-  }
-
-  /* last */
-</style>
-
 === 145 packages/svelte/tests/print/samples/style-directive/input.svelte	svelte
 <div style:color="red">...</div>
 <div

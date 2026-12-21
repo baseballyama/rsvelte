@@ -100,7 +100,9 @@ impl<'t, V: VisitMut<'t>> Lower<'_, 't, V> {
                 let parent = self.intermediate(at, value);
                 let len = array.elements.len();
                 for (index, element) in array.elements.into_iter().enumerate() {
-                    let Some(element) = element else { continue };
+                    let Ok(element) = BindingPattern::try_from(element) else {
+                        continue;
+                    };
                     let read = b.computed(parent_read(b, &parent), b.number(count(index)));
                     self.pattern(element, read);
                 }

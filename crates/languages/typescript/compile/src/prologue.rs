@@ -6,7 +6,7 @@ use oxc_allocator::Allocator;
 use oxc_ast::ast::{
     Directive, ImportMeta, ImportOrExportKind, Program, Statement, StringLiteral, TSModuleReference,
 };
-use oxc_ast::builder::AstBuilder;
+use oxc_ast::builder::DummyAstBuilder;
 use oxc_ast_visit::Visit;
 use oxc_span::{FileExtension, SPAN};
 
@@ -21,7 +21,7 @@ pub fn ensure_use_strict<'a>(allocator: &'a Allocator, program: &mut Program<'a>
     if is_external_module(program) || has_use_strict(program) {
         return;
     }
-    let b = AstBuilder::new(allocator);
+    let b = DummyAstBuilder::new(allocator);
     let text = "use strict";
     let expression = StringLiteral::new(SPAN, text, None, &b);
     program
@@ -37,7 +37,7 @@ pub fn ensure_use_strict<'a>(allocator: &'a Allocator, program: &mut Program<'a>
 /// `src/compiler/utilitiesPublic.ts:2148-2151`).
 pub fn keep_module<'a>(allocator: &'a Allocator, program: &mut Program<'a>, module: bool) {
     if module && !program.body.iter().any(Statement::is_module_declaration) {
-        let b = AstBuilder::new(allocator);
+        let b = DummyAstBuilder::new(allocator);
         let nothing = Statement::new_export_named_declaration(
             SPAN,
             oxc_allocator::Vec::new_in(&allocator),

@@ -4,7 +4,8 @@
 
 use oxc_ast::AstKind;
 use oxc_ast::ast::{
-    BindingIdentifier, BindingPattern, FormalParameters, TSNamespaceDeclarationBody,
+    ArrayPatternElement, BindingIdentifier, BindingPattern, FormalParameters,
+    TSNamespaceDeclarationBody,
 };
 
 use super::{Rejection, Stop};
@@ -115,6 +116,20 @@ pub(super) fn reserved(kind: AstKind<'_>, in_type: bool) -> Option<Stop> {
     ReservedWord::of(name).map(|word| Stop::at(span.start, Rejection::Reserved(word)))
 }
 
+/// An `await` that `kind` binds, which acorn reads in a module as the keyword: oxc reads an
+/// interface in a context of its own, where it is a name.
+pub(super) fn awaited(kind: AstKind<'_>) -> Option<Stop> {
+    let span = match kind {
+        AstKind::BindingIdentifier(it) if it.name == "await" => it.span,
+        AstKind::TSIndexSignatureName(it) if it.name == "await" => it.span,
+        _ => return None,
+    };
+    Some(Stop::at(
+        span.start,
+        Rejection::Reserved(ReservedWord::Await),
+    ))
+}
+
 /// The namespace the next part of `kind`'s dotted name declares.
 pub(super) fn dotted(kind: AstKind<'_>) -> Option<oxc_span::Span> {
     match kind {
@@ -179,7 +194,8 @@ fn bound<'p, 'a>(pattern: &'p BindingPattern<'a>) -> Option<&'p BindingIdentifie
         BindingPattern::ObjectPattern(it) => (it.properties.iter().map(|property| &property.value))
             .chain(it.rest.iter().map(|rest| &rest.argument))
             .find_map(bound),
-        BindingPattern::ArrayPattern(it) => (it.elements.iter().flatten())
+        BindingPattern::ArrayPattern(it) => (it.elements.iter())
+            .filter_map(ArrayPatternElement::as_binding_pattern)
             .chain(it.rest.iter().map(|rest| &rest.argument))
             .find_map(bound),
         BindingPattern::AssignmentPattern(it) => bound(&it.left),

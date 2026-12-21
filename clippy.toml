@@ -7,8 +7,16 @@ allow-print-in-tests = true
 # oxc_transformer's browser data reads postcard, which takes two embedded-io versions.
 # oxc_linter's resolver (dashmap, simd-json), tower-lsp-server's dashmap and the control flow
 # graph (petgraph) each take their own hashbrown, and petgraph's takes foldhash 0.1.
-# tokio takes windows-link 0.101 while windows-sys still takes 0.2.
-allowed-duplicate-crates = ["syn", "embedded-io", "hashbrown", "foldhash", "windows-link"]
+# oxc_allocator takes windows-sys 0.101 and tokio takes windows-link 0.101, while other crates
+# still take windows-sys 0.61 and windows-link 0.2.
+allowed-duplicate-crates = [
+  "syn",
+  "embedded-io",
+  "hashbrown",
+  "foldhash",
+  "windows-sys",
+  "windows-link",
+]
 # A real path reaches TypeScript, the content mapper and the output, and on Windows the
 # standard library gives it as `\\?\C:\…`, which TypeScript 7 refuses.
 disallowed-methods = [

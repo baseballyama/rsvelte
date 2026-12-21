@@ -1,6 +1,6 @@
 //! The template's warnings and errors, in one walk in the compiler's order.
 
-use oxc_ast::ast::BindingPattern;
+use oxc_ast::ast::{ArrayPatternElement, BindingPattern};
 use oxc_semantic::SymbolId;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
@@ -425,7 +425,9 @@ impl<'a> Template<'a> {
                 }
             }
             BindingPattern::ArrayPattern(array) => {
-                for element in array.elements.iter().flatten() {
+                for element in
+                    (array.elements.iter()).filter_map(ArrayPatternElement::as_binding_pattern)
+                {
                     self.each_rest_names(element, inside_rest);
                 }
                 if let Some(rest) = &array.rest {

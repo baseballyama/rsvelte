@@ -211,7 +211,7 @@ impl<'o> Extract<'_, '_, 'o> {
                     .push((name.clone(), b.runtime("to_array", arguments)));
                 let count = array.elements.len();
                 for (index, element) in array.elements.into_iter().enumerate() {
-                    if let Some(element) = element {
+                    if let Ok(element) = AssignmentTargetMaybeDefault::try_from(element) {
                         self.element(element, b.computed(b.id(&name), length(index)));
                     }
                 }
