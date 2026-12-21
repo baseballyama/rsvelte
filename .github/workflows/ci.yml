@@ -124,7 +124,7 @@ jobs:
           node-version: 26.15.1
           package-manager-cache: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - run: pnpm install --frozen-lockfile --filter @rsvelte-experimental/oracle... --filter @rsvelte-experimental/eslint-plugin...
+      - run: pnpm install --frozen-lockfile --filter @rsvelte-experimental/oracle... --filter @rsvelte/rsvelte...
       - uses: ./.github/actions/rust
       - run: node --run test
         working-directory: tools/structure
@@ -132,8 +132,8 @@ jobs:
         working-directory: tools/structure
       - run: node --run test
         working-directory: tools/release
-      - run: node --run test
-        working-directory: apps/eslint-plugin
+      - run: node --run test:eslint-plugin
+        working-directory: apps/rsvelte
       # The semantic tests build other crates with --offline, so fetch the whole lockfile first.
       - run: cargo fetch --locked
       - run: pnpm test

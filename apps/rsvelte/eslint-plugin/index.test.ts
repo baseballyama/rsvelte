@@ -43,6 +43,19 @@ test('every rule it turns off is a rule of ESLint or of the plugin its prefix na
 	for (const name of everyRule) assert.ok(isUpstreamRule(name), `${name} is not an upstream rule`);
 });
 
+test('@rsvelte/rsvelte/eslint-plugin and its two exports resolve to these modules', async () => {
+	// Resolved by name, through the package's exports, as a project's configuration does.
+	assert.equal((await import('@rsvelte/rsvelte/eslint-plugin')).default, plugin);
+	assert.equal(
+		(await import('@rsvelte/rsvelte/eslint-plugin/rules-by-category')).correctnessRules,
+		categories.correctnessRules,
+	);
+	assert.equal(
+		(await import('@rsvelte/rsvelte/eslint-plugin/rules-by-scope')).svelteRules,
+		scopes.svelteRules,
+	);
+});
+
 test('it has each configuration and export of eslint-plugin-oxlint for what both cover', () => {
 	const ours = Object.keys(plugin.configs);
 	for (const key of Object.keys(oxlint.configs)) {

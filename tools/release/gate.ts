@@ -10,8 +10,7 @@ const ROOT = path.resolve(import.meta.dirname, '../..');
 export function ships(file: string): boolean {
 	if (['apps/cli/launcher.js', 'apps/cli/program.js', 'apps/cli/README.md'].includes(file))
 		return true;
-	if (/^apps\/eslint-plugin\/[^/]+$/.test(file))
-		return !/\.test\.ts$|\/(package|tsconfig)\.json$/.test(file);
+	if (/^apps\/rsvelte\/eslint-plugin\/[^/]+$/.test(file)) return !file.endsWith('.test.ts');
 	if (!file.startsWith('crates/') || file.endsWith('.md')) return false;
 	const segments = file.split('/');
 	if (segments.at(-1) === 'tests.rs') return false;
