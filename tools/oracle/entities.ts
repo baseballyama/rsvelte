@@ -31,8 +31,16 @@ export async function main(): Promise<void> {
 		const terminated = name.endsWith(';');
 		const key = terminated ? name.slice(0, -1) : name;
 		const row = rows.get(key) ?? { codes, legacy: false };
-		assert.deepEqual(row.codes, codes, `${name}: the legacy reference and the terminated one differ`);
-		assert.deepEqual(decodedByVue(`&${key};`), codes, `${name}: Svelte and Vue decode it differently`);
+		assert.deepEqual(
+			row.codes,
+			codes,
+			`${name}: the legacy reference and the terminated one differ`,
+		);
+		assert.deepEqual(
+			decodedByVue(`&${key};`),
+			codes,
+			`${name}: Svelte and Vue decode it differently`,
+		);
 		if (!terminated) {
 			assert.deepEqual(decodedByVue(`&${key}`), codes, `${name}: Vue decodes it differently`);
 			row.legacy = true;
