@@ -12525,12 +12525,6 @@ import Component from './Component.svelte';
 === 45 packages/svelte/tests/runtime-legacy/samples/attribute-static-at-symbol/main.svelte	svelte
 <a href="mailto:hello@example.com">email</a>
 
-=== 66 packages/svelte/tests/runtime-legacy/samples/attribute-static-quotemarks/main.svelte	svelte
-<span title=""foo"">
-	foo
-	<span title=""bar"">bar</span>
-</span>
-
 === 30 packages/svelte/tests/runtime-legacy/samples/attribute-undefined/main.svelte	svelte
 <div class={undefined}></div>
 
@@ -22913,13 +22907,6 @@ const { prop } = $props();
 </script>
 
 {prop}
-
-=== 75 packages/svelte/tests/runtime-runes/samples/component-prop-unescaped/main.svelte	svelte
-<script>
-import Child from './Child.svelte';
-</script>
-
-<Child prop=""" />
 
 === 137 packages/svelte/tests/runtime-runes/samples/component-transition-hmr/Red.svelte	svelte
 <script>

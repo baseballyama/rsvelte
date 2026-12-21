@@ -2696,11 +2696,6 @@ b"
 <div data-x={x}>dynamic unquoted ok</div>
 <div data-x={x}>dynamic quoted flag</div>
 
-=== 134 lint/html-quotes/02-escape-avoidance.svelte	svelte
-<div title="say "hi"">needs escape, skipped</div>
-<div title="it's fine">ok</div>
-<div title="both "and" it&apos;s">skipped too</div>
-
 === 219 lint/html-quotes/03-prefer-single.svelte	svelte
 <script>
   /* eslint svelte/html-quotes: ["warn", { "prefer": "single" }] */
@@ -17037,22 +17032,6 @@ newline padding allowed
 <div id="before-spread" {...spread}></div>
 <div {value}></div>
 <div {...spread} {value} id={value}></div>
-
-=== 566 pattern/adversarial/attributes/attribute-quoting-hostile.svelte	svelte
-<script>
-  let v = $state("x");
-  const spread = { title: "from-spread", "data-x": 1 };
-</script>
-
-<div title="single "double" inside" data-a="double 'single' inside"></div>
-<div title={`back\`tick ${v}`} data-b={'quote"inside'}></div>
-<div {...spread} title="after-spread">a</div>
-<div title="before-spread" {...spread}>b</div>
-<div data-empty="" data-bare aria-hidden="true" hidden={false}></div>
-<div class="a b c" style="color: red;;  background: blue"></div>
-<div data-tpl="pre{v}post" data-multi="{v}-{v}"></div>
-<input value={v} placeholder={v} />
-<p>{v}</p>
 
 === 612 pattern/adversarial/attributes/attribute-value-shapes.svelte	svelte
 <script>
@@ -36507,27 +36486,6 @@ https://svelte.dev/e/svelte_meta_invalid_placement
   }
   p {
     color: blue;
-  }
-</style>
-
-=== 333 pattern/issues/3149-scoped-class-escape.svelte	svelte
-<script>
-  let n = $state(1);
-</script>
-
-<b class="&lt;{n}">entity then expression</b>
-<svelte:element this={"div"} class="a&amp;b">ampersand</svelte:element>
-<svelte:element this={"div"} class="he said "x"">quote</svelte:element>
-
-<style>
-  .k {
-    color: red;
-  }
-  b {
-    color: blue;
-  }
-  div {
-    color: green;
   }
 </style>
 

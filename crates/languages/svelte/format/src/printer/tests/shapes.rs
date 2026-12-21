@@ -430,6 +430,78 @@ fn a_blank_line_in_an_array_breaks_it_as_oxc_does() {
     );
 }
 
+/// The printer puts every quoted value in double quotes, so a `"` written inside single quotes
+/// prints as `&quot;`, which Svelte reads back as `"`. The plugin prints it bare, which Svelte
+/// rejects.
+#[test]
+fn a_double_quote_in_a_single_quoted_value_prints_as_an_entity() {
+    let single = options(r#"{"singleQuote": true}"#);
+    for (source_text, options, want) in [
+        (
+            "<div title='say \"hi\" {b}'></div>\n",
+            &Options::default(),
+            "<div title=\"say &quot;hi&quot; {b}\"></div>\n",
+        ),
+        (
+            "<div title='say \"hi\" {b}'></div>\n",
+            &single,
+            "<div title=\"say &quot;hi&quot; {b}\"></div>\n",
+        ),
+        (
+            "<div title='a \"b\"'></div>\n",
+            &Options::default(),
+            "<div title=\"a &quot;b&quot;\"></div>\n",
+        ),
+        (
+            "<div title='{b}\"{b}'></div>\n",
+            &Options::default(),
+            "<div title=\"{b}&quot;{b}\"></div>\n",
+        ),
+        (
+            "<div title='x {\"a\\\"b\" + `c'd`} \"y\"'></div>\n",
+            &Options::default(),
+            "<div title=\"x {'a\"b' + `c'd`} &quot;y&quot;\"></div>\n",
+        ),
+        (
+            "<div class='a \"q\" {b}'></div>\n",
+            &Options::default(),
+            "<div class=\"a &quot;q&quot; {b}\"></div>\n",
+        ),
+        (
+            "<div style:color='\"red\" {b}'></div>\n",
+            &Options::default(),
+            "<div style:color=\"&quot;red&quot; {b}\"></div>\n",
+        ),
+        (
+            "<Card label='\"x\"' />\n",
+            &Options::default(),
+            "<Card label=\"&quot;x&quot;\" />\n",
+        ),
+        (
+            "<script lang='t\"s'>\n</script>\n",
+            &Options::default(),
+            "<script lang=\"t&quot;s\">\n</script>\n",
+        ),
+        // A single quote needs no escape inside double quotes.
+        (
+            "<div title=\"it's {x}\"></div>\n",
+            &Options::default(),
+            "<div title=\"it's {x}\"></div>\n",
+        ),
+        (
+            "<div title=\"&quot;{x}&apos;\"></div>\n",
+            &Options::default(),
+            "<div title=\"&quot;{x}&apos;\"></div>\n",
+        ),
+    ] {
+        assert_eq!(
+            formatted_with(source_text, options),
+            want,
+            "{source_text:?}"
+        );
+    }
+}
+
 /// Svelte reads `{/` in the markup as a block's closing tag (`{/if}`) unless `/*` or `//` follows,
 /// whitespace between too, so a tag whose code would print starting with a regular expression
 /// keeps it in parentheses. Elsewhere a `/` after the `{` is code, and the parentheses go.
