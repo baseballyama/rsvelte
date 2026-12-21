@@ -74,9 +74,9 @@ impl Printer<'_, '_, '_> {
             line_width: core.line_width,
             line_ending: core.line_ending,
             bracket_spacing: self.options.bracket_spacing.into(),
-            expand: match self.options.object_wrap {
-                ObjectWrap::Preserve => oxc_formatter_json::Expand::Auto,
-                ObjectWrap::Collapse => oxc_formatter_json::Expand::Never,
+            object_wrap: match self.options.object_wrap {
+                ObjectWrap::Preserve => oxc_formatter_json::ObjectWrap::Preserve,
+                ObjectWrap::Collapse => oxc_formatter_json::ObjectWrap::Collapse,
             },
             ..oxc_formatter_json::JsonFormatOptions::default()
         };
@@ -149,7 +149,11 @@ impl Printer<'_, '_, '_> {
             indent_width: core.indent_width,
             line_width: core.line_width,
             line_ending: core.line_ending,
-            single_quote: self.options.single_quote.into(),
+            quote_style: if self.options.single_quote {
+                oxc_formatter_css::QuoteStyle::Single
+            } else {
+                oxc_formatter_css::QuoteStyle::Double
+            },
             variant,
             sort_tailwindcss: self.options.tailwind.is_some(),
             ..oxc_formatter_css::CssFormatOptions::default()

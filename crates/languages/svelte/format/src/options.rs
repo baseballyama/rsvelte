@@ -14,36 +14,6 @@ pub use rsvelte_typescript_format::options::{
 use rsvelte_typescript_format::options::{indent_width, line_width};
 use serde::{Deserialize, Deserializer};
 
-/// The names [`Options`] takes, so that a host can tell an option the formatter prints from one it
-/// does not know.
-pub const NAMES: &[&str] = &[
-    "printWidth",
-    "tabWidth",
-    "useTabs",
-    "semi",
-    "singleQuote",
-    "jsxSingleQuote",
-    "quoteProps",
-    "trailingComma",
-    "bracketSpacing",
-    "objectWrap",
-    "bracketSameLine",
-    "arrowParens",
-    "htmlWhitespaceSensitivity",
-    "endOfLine",
-    "embeddedLanguageFormatting",
-    "singleAttributePerLine",
-    "proseWrap",
-    "requirePragma",
-    "insertPragma",
-    "checkIgnorePragma",
-    "experimentalTernaries",
-    "experimentalOperatorPosition",
-    "svelteSortOrder",
-    "svelteAllowShorthand",
-    "svelteIndentScriptAndStyle",
-];
-
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields, default)]
 #[expect(
@@ -220,6 +190,14 @@ impl TryFrom<String> for SortOrder {
     type Error = String;
 
     fn try_from(value: String) -> Result<Self, String> {
+        value.parse()
+    }
+}
+
+impl std::str::FromStr for SortOrder {
+    type Err = String;
+
+    fn from_str(value: &str) -> Result<Self, String> {
         if value == "none" {
             return Ok(Self(None));
         }

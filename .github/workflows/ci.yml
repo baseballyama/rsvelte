@@ -98,9 +98,9 @@ jobs:
         with:
           key: ${{ matrix.part }}
       - run: cargo fetch --locked
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.13.1
+          node-version: 26.15.1
           package-manager-cache: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       # rsvelte_node's test runs apps/rsvelte's test against svelte/compiler.
@@ -119,12 +119,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.13.1
+          node-version: 26.15.1
           package-manager-cache: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - run: pnpm install --frozen-lockfile --filter @rsvelte-experimental/oracle... --filter @rsvelte-experimental/eslint-plugin...
+      - run: pnpm install --frozen-lockfile --filter @rsvelte-experimental/oracle... --filter @rsvelte/rsvelte...
       - uses: ./.github/actions/rust
       - run: node --run test
         working-directory: tools/structure
@@ -132,8 +132,8 @@ jobs:
         working-directory: tools/structure
       - run: node --run test
         working-directory: tools/release
-      - run: node --run test
-        working-directory: apps/eslint-plugin
+      - run: node --run test:eslint-plugin
+        working-directory: apps/rsvelte
       # The semantic tests build other crates with --offline, so fetch the whole lockfile first.
       - run: cargo fetch --locked
       - run: pnpm test
@@ -148,9 +148,9 @@ jobs:
           persist-credentials: false
           sparse-checkout: *no-corpus
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.13.1
+          node-version: 26.15.1
           package-manager-cache: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - run: pnpm install --frozen-lockfile
@@ -166,9 +166,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.13.1
+          node-version: 26.15.1
           package-manager-cache: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: ./.github/actions/rust
@@ -224,9 +224,9 @@ jobs:
           persist-credentials: false
           sparse-checkout: *no-corpus
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.13.1
+          node-version: 26.15.1
           package-manager-cache: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: ./.github/actions/rust
@@ -277,9 +277,9 @@ jobs:
             !/corpus/svelte/*/expected/
             !/corpus/_own/
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.13.1
+          node-version: 26.15.1
           package-manager-cache: false
       - uses: ./.github/actions/rust
         with:

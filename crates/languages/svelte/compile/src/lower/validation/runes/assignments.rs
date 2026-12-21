@@ -115,9 +115,13 @@ pub(super) fn fixed_target(
             .and_then(|t| fixed_target(res, t, false))
     };
     match target {
-        AssignmentTarget::ArrayAssignmentTarget(array) => {
-            array.elements.iter().flatten().find_map(element)
-        }
+        AssignmentTarget::ArrayAssignmentTarget(array) => array
+            .elements
+            .iter()
+            .filter_map(
+                oxc_ast::ast::ArrayAssignmentTargetElement::as_assignment_target_maybe_default,
+            )
+            .find_map(element),
         AssignmentTarget::ObjectAssignmentTarget(object) => {
             object
                 .properties
@@ -157,7 +161,9 @@ fn for_each_written<'a>(target: &'a AssignmentTarget<'a>, f: &mut impl FnMut(Wri
     };
     match target {
         AssignmentTarget::ArrayAssignmentTarget(array) => {
-            for e in array.elements.iter().flatten() {
+            for e in array.elements.iter().filter_map(
+                oxc_ast::ast::ArrayAssignmentTargetElement::as_assignment_target_maybe_default,
+            ) {
                 element(e, f);
             }
             if let Some(rest) = &array.rest {

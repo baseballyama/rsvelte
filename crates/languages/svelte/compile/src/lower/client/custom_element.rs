@@ -1,7 +1,7 @@
 use std::borrow::Cow;
 
 use oxc_allocator::{CloneIn, GetAllocator};
-use oxc_ast::ast::{Expression, ObjectPropertyKind, PropertyKind, Statement};
+use oxc_ast::ast::{Expression, ObjectMethodKind, ObjectPropertyKind, Statement};
 use oxc_semantic::SymbolId;
 use rsvelte_svelte_semantic::resolve::BindingKind;
 use rsvelte_typescript_tree::Tree;
@@ -41,7 +41,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 continue;
             };
             let read = b.return_(Some(b.call(b.id(name), [])));
-            properties.push(b.accessor(PropertyKind::Get, &key, b.parameters([]), [read]));
+            properties.push(b.accessor(ObjectMethodKind::Get, &key, b.parameters([]), [read]));
             let parameter = binding.initial.map_or_else(
                 || b.parameter(b.binding("$$value")),
                 |initial| b.default_parameter("$$value", initial.clone_in(b.allocator())),
@@ -49,7 +49,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             let call = b.statement(b.call(b.id(name), [b.id("$$value")]));
             let flush = b.statement(b.runtime("flush", []));
             properties.push(b.accessor(
-                PropertyKind::Set,
+                ObjectMethodKind::Set,
                 &key,
                 b.formal_parameters([parameter]),
                 [call, flush],

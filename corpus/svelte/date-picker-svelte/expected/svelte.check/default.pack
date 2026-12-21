@@ -1,83 +1,9 @@
 # rsvelte pack 1
-=== 639 src/lib/DateInput.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './date-utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 48
-		},
-		"end": {
-			"line": 3,
-			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './locale.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 29
-		},
-		"end": {
-			"line": 4,
-			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './parse.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 55
-		},
-		"end": {
-			"line": 5,
-			"character": 67
-		}
-	}
-]
+=== 3 src/lib/DateInput.svelte	json
+[]
 
-=== 647 src/lib/DatePicker.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './date-utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 8
-		},
-		"end": {
-			"line": 9,
-			"character": 25
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './locale.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 45
-		},
-		"end": {
-			"line": 10,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './date-utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 40
-		},
-		"end": {
-			"line": 11,
-			"character": 57
-		}
-	}
-]
+=== 3 src/lib/DatePicker.svelte	json
+[]
 
 === 3 src/lib/TimePicker.svelte	json
 []
@@ -98,7 +24,7 @@
 	}
 ]
 
-=== 435 src/routes/+page.svelte	json
+=== 222 src/routes/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -110,18 +36,6 @@
 		"end": {
 			"line": 3,
 			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './prop.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 18
-		},
-		"end": {
-			"line": 4,
-			"character": 33
 		}
 	}
 ]
@@ -154,7 +68,7 @@
 	}
 ]
 
-=== 1495 src/routes/DemoDateInput.svelte	json
+=== 1325 src/routes/DemoDateInput.svelte	json
 [
 	{
 		"code": 2307,
@@ -169,20 +83,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './prop.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 18
-		},
-		"end": {
-			"line": 2,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './split.svelte' or its corresponding type declarations.",
+		"code": 7016,
+		"message": "Could not find a declaration file for module './split.svelte'. 'src/routes/split.svelte' implicitly has an 'any' type.",
 		"start": {
 			"line": 3,
 			"character": 19
@@ -242,7 +144,7 @@
 	}
 ]
 
-=== 1081 src/routes/DemoDatePicker.svelte	json
+=== 911 src/routes/DemoDatePicker.svelte	json
 [
 	{
 		"code": 2307,
@@ -269,20 +171,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './prop.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 18
-		},
-		"end": {
-			"line": 3,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './split.svelte' or its corresponding type declarations.",
+		"code": 7016,
+		"message": "Could not find a declaration file for module './split.svelte'. 'src/routes/split.svelte' implicitly has an 'any' type.",
 		"start": {
 			"line": 4,
 			"character": 19

@@ -15,11 +15,10 @@ pub mod rule;
 mod rules;
 pub use rules::{RUNE_GLOBALS, reporting as reporting_rules};
 mod settings;
-pub mod svelte_config;
-pub use settings::{
-    CompileOptions, ExperimentalAsync, Kit, KitFiles, LintSettings, Postcss, SvelteConfig, Warning,
-    WarningHandler,
+pub use rsvelte_svelte_compile::svelte_config::{
+    self, ExperimentalAsync, Kit, KitFiles, SvelteConfig, Warning, WarningHandler,
 };
+pub use settings::{CompileOptions, LintSettings, Postcss};
 mod task;
 mod words;
 pub use task::{

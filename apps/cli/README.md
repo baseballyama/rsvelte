@@ -38,7 +38,9 @@ takes oxlint's options (`rsvelte lint --help`) and reads oxlint's configuration,
 `.oxlintrc.json`, or `oxlint.config.ts`, which Node evaluates. oxlint lints each file it lints, and the scripts of a `.svelte` file, with
 its own rules. The Svelte linter lints the whole `.svelte` file with the `svelte/*` rules of
 [eslint-plugin-svelte](https://sveltejs.github.io/eslint-plugin-svelte/rules/), and runs
-`no-unused-vars` and `no-undef` there instead of oxlint, because they read the template. A
+`no-unused-vars` and `no-undef` there instead of oxlint, because they read the template. They
+take ESLint's options, and `no-unused-vars` follows typescript-eslint's: without options it
+ignores no name, where oxlint's ignores names that start with `_`. A
 Svelte rule that applies to modules, such as `svelte/no-inspect`, also runs on JavaScript and
 TypeScript files.
 
@@ -91,6 +93,12 @@ type errors that svelte-check reports. It runs a TypeScript 7 type checker from 
 
 - [tsrs](https://www.npmjs.com/package/tsrs) (recommended): `npm install --save-dev tsrs`
 - TypeScript 7.1 or newer (`typescript`, or `@typescript/native-preview`)
+
+For the Svelte compiler's own errors and warnings, `typecheck` reads `compilerOptions.runes`,
+`compilerOptions.experimental.async` and `compilerOptions.warningFilter` from the nearest
+`svelte.config.js`, `.cjs` or `.mjs` above each component. It reads the file without running it,
+and a value that code computes counts as unset. It reads a `warningFilter` that compares the
+warning's `code` or `message` with strings, such as `(w) => !w.code.startsWith('a11y')`.
 
 `lint` exits with the codes of oxlint. It exits with 1 when it finds an error, or a warning
 with `--deny-warnings`, or when the configuration is invalid.

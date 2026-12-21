@@ -25,7 +25,7 @@ pub enum Reader {
 
 /// tsc's codes of errors oxc or the analysis reports, and whether `babel-ts` throws on each, as
 /// Prettier 3.10.1 does. Where that depends on a pair of modifiers, the pair is in source order.
-const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 73] = [
+const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 75] = [
     (1002, None, true),
     (1010, None, true),
     (1015, None, false),
@@ -62,6 +62,8 @@ const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 73] = [
     (1212, None, false),
     (1221, None, false),
     (1222, None, false),
+    (1232, None, false),
+    (1233, None, false),
     (1243, Some([Kind::Abstract, Kind::Async]), false),
     (1243, Some([Kind::Abstract, Kind::Private]), false),
     (1243, Some([Kind::Abstract, Kind::Static]), true),
@@ -78,7 +80,6 @@ const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 73] = [
     (1257, None, true),
     (1263, None, true),
     (1264, None, true),
-    (1267, None, true),
     (1275, None, true),
     (1276, None, true),
     (1347, None, true),
@@ -89,6 +90,7 @@ const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 73] = [
     (2357, None, true),
     (2364, None, true),
     (2368, None, false),
+    (2371, None, true),
     (2392, None, false),
     (2406, None, true),
     (2487, None, true),
@@ -125,6 +127,9 @@ fn babel_typescript_throws_on(error: &SyntaxError, tokens: &[Recorded]) -> Optio
     // `await` outside an async function; Babel reads `await (…)` there as a call, but not
     // `for await (…)`.
     const AWAIT_OUTSIDE_ASYNC: u32 = 1308;
+    // An abstract member's initializer, at the member's name; Babel checks a field's, not an
+    // accessor's.
+    const ABSTRACT_INITIALIZER: u32 = 1267;
     let code = error.typescript_code?;
     let at = error.diagnostic.span.start_offset;
     let index = || {
@@ -150,6 +155,10 @@ fn babel_typescript_throws_on(error: &SyntaxError, tokens: &[Recorded]) -> Optio
             .rev()
             .take_while(|t| modifier(t))
             .count();
+    if code == ABSTRACT_INITIALIZER {
+        let accessor = (tokens[start..index].iter()).any(|t| t.kind == Some(Kind::Accessor));
+        return Some(!accessor);
+    }
     let end = index + tokens[index..].iter().take_while(|t| modifier(t)).count();
     let run: Vec<Kind> = tokens[start..end]
         .iter()

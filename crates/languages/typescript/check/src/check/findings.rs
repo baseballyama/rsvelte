@@ -12,12 +12,14 @@ use rsvelte_kernel::source::positions::{LineBreaks, LineIndex, Span};
 
 use super::run::{TypeScriptDiagnostic, VIRTUAL_CODE};
 use super::{Prepared, Report};
-use crate::CheckedDocument;
+use crate::{CheckedDocument, Hidden};
 
 const NO_OVERLOAD_MATCHES_CALL: u32 = 2769;
 const ARGUMENT_NOT_ASSIGNABLE: u32 = 2345;
 const EXPECTED_ARGUMENTS: u32 = 2554;
 const NOT_ASSIGNABLE: u32 = 2322;
+const MISSING_PROPERTY: u32 = 2741;
+const MISSING_PROPERTIES: u32 = 2739;
 const MULTIPLE_DEFAULT_EXPORTS: u32 = 2528;
 const CANNOT_FIND_MODULE: u32 = 2307;
 const NAMESPACE_HAS_NO_MEMBER: u32 = 2694;
@@ -38,6 +40,7 @@ struct Finding {
 pub(super) fn write_findings(docs: &[Prepared], outs: Vec<&mut TaskOutput>, report: Report) {
     let Report {
         diagnostics: found,
+        unloaded,
         root,
     } = report;
     let mut per_doc: Vec<Vec<Finding>> = (0..docs.len()).map(|_| Vec::new()).collect();
@@ -101,6 +104,7 @@ pub(super) fn write_findings(docs: &[Prepared], outs: Vec<&mut TaskOutput>, repo
         {
             continue;
         }
+        let mapped = mapped.map(|span| missing_prop_at_name(d, f.code, &f.message, span));
         // svelte-check's `expectedTransitionThirdArgument`: Svelte passes a transition the third
         // argument that svelte2tsx's call leaves out.
         if f.code == EXPECTED_ARGUMENTS
@@ -130,7 +134,37 @@ pub(super) fn write_findings(docs: &[Prepared], outs: Vec<&mut TaskOutput>, repo
             });
         }
     }
-    write_outputs(docs, outs, per_doc, unmapped, &root);
+    write_outputs(docs, outs, per_doc, unmapped, (&unloaded, &root));
+}
+
+impl Hidden {
+    fn hides(&self, code: u32, span: Span) -> bool {
+        let inside = |at: u32| (self.at.start_offset..=self.at.end_offset).contains(&at);
+        (self.codes.is_empty() || self.codes.contains(&code))
+            && inside(span.start_offset)
+            && (!self.whole || inside(span.end_offset))
+    }
+}
+
+/// svelte-check's `rangeMapper`: a finding that a prop is missing, with no width in a start tag,
+/// moves to the tag's name. Only a component's: elsewhere TypeScript 6 reports TS2345, which the
+/// rule leaves, where TypeScript 7 reports TS2741.
+fn missing_prop_at_name(d: &CheckedDocument, code: u32, message: &str, span: Span) -> Span {
+    let missing = matches!(code, MISSING_PROPERTY | MISSING_PROPERTIES)
+        || (code == NOT_ASSIGNABLE && message.contains("'Properties<"));
+    if !missing || !span.is_empty() {
+        return span;
+    }
+    // Start tags do not overlap, so the last one to start before the finding is the only one
+    // that can hold it; its `<` is not in it.
+    let at = span.start_offset;
+    let before = d
+        .component_tags
+        .partition_point(|(tag, _)| tag.start_offset < at);
+    match before.checked_sub(1).map(|tag| d.component_tags[tag]) {
+        Some((tag, name)) if at < tag.end_offset => name,
+        _ => span,
+    }
 }
 
 /// svelte-check's filter of a finding in the types `upsertKitFile` inserts: it keeps three codes,
@@ -158,13 +192,18 @@ fn write_outputs(
     outs: Vec<&mut TaskOutput>,
     per_doc: Vec<Vec<Finding>>,
     unmapped: Vec<Vec<String>>,
-    root: &Path,
+    (unloaded, root): (&[bool], &Path),
 ) {
     // svelte-check prints TypeScript's absolute paths; its recorded output, which the corpus and
     // the fixtures compare with this report, names a path in the project from its root.
     let root = format!("{}{}", root.display(), std::path::MAIN_SEPARATOR);
     // svelte-check and vue-tsc count positions in the text TypeScript reads: without the mark.
-    for (((d, out), mut keyed), unmapped) in docs.iter().zip(outs).zip(per_doc).zip(unmapped) {
+    let docs = docs.iter().zip(unloaded);
+    for ((((d, &unloaded), out), mut keyed), unmapped) in docs.zip(outs).zip(per_doc).zip(unmapped)
+    {
+        if !unloaded {
+            out.findings.extend(d.language.iter().cloned());
+        }
         keyed.sort_by_key(|f| (f.semantic, f.generated, f.span.start_offset));
         let found: Vec<_> = keyed
             .into_iter()

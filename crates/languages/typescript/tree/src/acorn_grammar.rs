@@ -258,6 +258,8 @@ pub(crate) struct Unsupported<'t> {
     /// The namespace the next part of a dotted namespace name declares, whose name acorn does
     /// not check.
     dotted: Option<oxc_span::Span>,
+    /// The interface the walk is in, where oxc reads `await` as a name and acorn does not.
+    interface: Option<oxc_span::Span>,
     unreserved: UnreservedWords,
 }
 
@@ -270,6 +272,7 @@ impl<'t> Unsupported<'t> {
             ambient: 0,
             types: 0,
             dotted: None,
+            interface: None,
             unreserved: UnreservedWords::new(),
         }
     }
@@ -302,6 +305,20 @@ impl<'a> Visit<'a> for Unsupported<'_> {
         // in one only acorn-typescript checks them.
         if self.typescript == Some(TypeScriptReader::AcornTypescript) && self.ambient > 0 {
             found = self.ambient_stop(kind, found);
+        }
+        if self.typescript == Some(TypeScriptReader::AcornTypescript) {
+            if let AstKind::TSInterfaceDeclaration(it) = kind {
+                self.interface = Some(it.span);
+            }
+            if self
+                .interface
+                .is_some_and(|it| it.contains_inclusive(kind.span()))
+            {
+                found = [found, names::awaited(kind)]
+                    .into_iter()
+                    .flatten()
+                    .min_by_key(|f| f.at);
+            }
         }
         if let Some(found) = found
             && self.first.is_none_or(|first| found.at < first.at)

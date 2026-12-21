@@ -22,6 +22,8 @@ pub(super) fn options(parenthesized: bool) -> ParseOptions {
     ParseOptions {
         preserve_parens: parenthesized,
         parse_regular_expression: true,
+        // The host's parser decides about U+0085 and U+200B, from the irregular whitespace.
+        whitespace_beyond_ecmascript: true,
         ..ParseOptions::default()
     }
 }

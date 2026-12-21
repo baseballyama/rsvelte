@@ -3,7 +3,8 @@
 
 use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::{
-    BindingIdentifier, BindingPattern, BindingProperty, BindingRestElement, Expression, PropertyKey,
+    ArrayPatternElement, BindingIdentifier, BindingPattern, BindingProperty, BindingRestElement,
+    Expression, PropertyKey,
 };
 
 use super::Builder;
@@ -158,10 +159,11 @@ impl<'a, 'o, D: Destructure<'a, 'o>> Paths<'_, 'o, D> {
             };
             let member = match &property.key {
                 PropertyKey::StaticIdentifier(key) => {
+                    // Upstream reads the key as written.
                     if self.hooks.reads_props(&value, &key.name) {
-                        b.member(b.id("$$props"), &key.name)
+                        b.member_at(b.id("$$props"), &key.name, key.span)
                     } else {
-                        b.member(object, &key.name)
+                        b.member_at(object, &key.name, key.span)
                     }
                 }
                 key => {
@@ -192,7 +194,7 @@ impl<'a, 'o, D: Destructure<'a, 'o>> Paths<'_, 'o, D> {
 
     fn array(
         &mut self,
-        elements: &'a [Option<BindingPattern<'a>>],
+        elements: &'a [ArrayPatternElement<'a>],
         rest: Option<&'a BindingRestElement<'a>>,
         value: Expression<'o>,
         default: bool,
@@ -211,7 +213,7 @@ impl<'a, 'o, D: Destructure<'a, 'o>> Paths<'_, 'o, D> {
             .expect("each array of the pattern has a reserved name");
         let array = self.hooks.array(&name, b.runtime("to_array", arguments));
         for (index, element) in elements.iter().enumerate() {
-            if let Some(element) = element {
+            if let Some(element) = element.as_binding_pattern() {
                 let item = b.computed(array.clone_in(b.allocator()), length(index));
                 self.extract_paths(element, item, default, paths);
             }
@@ -237,7 +239,11 @@ fn count_arrays(pattern: &BindingPattern<'_>, count: &mut usize) {
         }
         BindingPattern::ArrayPattern(array) => {
             *count += 1;
-            for element in array.elements.iter().flatten() {
+            for element in array
+                .elements
+                .iter()
+                .filter_map(ArrayPatternElement::as_binding_pattern)
+            {
                 count_arrays(element, count);
             }
             if let Some(rest) = &array.rest {
@@ -265,7 +271,11 @@ pub(in crate::lower) fn bound_names<'a>(
             }
         }
         BindingPattern::ArrayPattern(array) => {
-            for element in array.elements.iter().flatten() {
+            for element in array
+                .elements
+                .iter()
+                .filter_map(ArrayPatternElement::as_binding_pattern)
+            {
                 bound_names(element, default, f);
             }
             if let Some(rest) = &array.rest {

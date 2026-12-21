@@ -1,8 +1,8 @@
 use oxc_ast::AstKind;
 use oxc_ast::ast::{
-    AssignmentTarget, AssignmentTargetMaybeDefault, AssignmentTargetProperty, BindingPattern,
-    Expression, ForStatementInit, ForStatementLeft, SimpleAssignmentTarget, VariableDeclaration,
-    VariableDeclarationKind,
+    ArrayAssignmentTargetElement, AssignmentTarget, AssignmentTargetMaybeDefault,
+    AssignmentTargetProperty, BindingPattern, Expression, ForStatementInit, ForStatementLeft,
+    SimpleAssignmentTarget, VariableDeclaration, VariableDeclarationKind,
 };
 use oxc_ast_visit::{Visit, walk};
 use oxc_semantic::{NodeId, ScopeId, SymbolId};
@@ -383,7 +383,7 @@ fn destructures_outer_or_member(
         AssignmentTarget::ArrayAssignmentTarget(array) => array
             .elements
             .iter()
-            .flatten()
+            .filter_map(ArrayAssignmentTargetElement::as_assignment_target_maybe_default)
             .filter_map(|e| assigned_symbol(f, e))
             .collect(),
         _ => return false,
@@ -416,7 +416,7 @@ fn has_member_assignment(target: &AssignmentTarget<'_>) -> bool {
             array
                 .elements
                 .iter()
-                .flatten()
+                .filter_map(ArrayAssignmentTargetElement::as_assignment_target_maybe_default)
                 .any(has_member_assignment_maybe_default)
                 || array
                     .rest

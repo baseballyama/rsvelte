@@ -1,5 +1,5 @@
 use oxc_ast::ast::{
-    Expression, LogicalOperator, ObjectPropertyKind, PropertyKey, PropertyKind, Statement,
+    Expression, LogicalOperator, ObjectMethodKind, ObjectPropertyKind, PropertyKey, Statement,
 };
 use oxc_span::{GetSpanMut, SPAN, Span};
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
@@ -11,8 +11,8 @@ use super::{ClientCompilationContext, Frag, Lists, Memo, NodeVar, R};
 use crate::input::Target;
 use crate::lower::builder::Runtime;
 use crate::lower::component::{
-    Callee, DefaultSlot, Entry, Prop, bind_this, callee, child_snippets, props, props_expression,
-    push_accessors, push_binding, push_children,
+    Callee, DefaultSlot, Entry, Prop, bind_this, callee, child_snippets, keyed_at, props,
+    props_expression, push_accessors, push_binding, push_children,
 };
 use crate::lower::derived::{Created, callback};
 use crate::render_plan::slot_name;
@@ -302,23 +302,22 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                     self.javascript.get_expression(target).get_inner_expression(),
                     Expression::Identifier(identifier) if self.rewriter().is_store(identifier)
                 );
+                // Upstream maps the accessors' keys to the whole `bind:name`.
+                let key = Span::new(a.span.start_offset, a.name.span().end_offset);
                 if store {
                     let mark = b.statement(b.runtime("mark_store_binding", []));
                     let get = vec![mark, b.return_(Some(value))];
-                    parts.push(Entry::Property(b.accessor(
-                        PropertyKind::Get,
-                        name,
-                        b.parameters([]),
-                        get,
-                    )));
-                    parts.push(Entry::Property(b.accessor(
-                        PropertyKind::Set,
+                    let getter = b.accessor(ObjectMethodKind::Get, name, b.parameters([]), get);
+                    let setter = b.accessor(
+                        ObjectMethodKind::Set,
                         name,
                         b.parameters(["$$value"]),
                         setter,
-                    )));
+                    );
+                    parts.push(Entry::Property(keyed_at(getter, key)));
+                    parts.push(Entry::Property(keyed_at(setter, key)));
                 } else {
-                    push_binding(b, parts, name, value, setter);
+                    push_binding(b, parts, (name, key), value, setter);
                 }
             }
         }

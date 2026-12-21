@@ -5,22 +5,21 @@ use oxc_allocator::{Allocator, ArenaBox, ArenaVec, GetAllocator};
 use oxc_ast::ast;
 use oxc_ast::ast::{
     Argument, ArrayExpressionElement, AssignmentOperator, AssignmentTarget, BinaryOperator,
-    BindingIdentifier, BindingPattern, Expression, FormalParameters, IdentifierName,
-    ImportDeclarationSpecifier, ImportOrExportKind, LogicalOperator, ModuleExportName,
-    ObjectPropertyKind, PropertyKey, PropertyKind, SimpleAssignmentTarget, Statement,
-    StringLiteral, TemplateElement, TemplateElementValue, UnaryOperator, VariableDeclarationKind,
-    VariableDeclarator,
+    Expression, FormalParameters, Function, IdentifierName, LogicalOperator, ObjectMethodKind,
+    ObjectPropertyKind, PropertyKey, SimpleAssignmentTarget, Statement, TemplateElement,
+    TemplateElementValue, UnaryOperator,
 };
-use oxc_ast::builder::{AstBuilder, GetAstBuilder};
+use oxc_ast::builder::{DummyAstBuilder, GetAstBuilder};
 use oxc_span::{SPAN, Span};
 use rsvelte_typescript_tree::is_valid_identifier;
 use rsvelte_typescript_tree::javascript_string::{JavaScriptString, Run};
 
 mod functions;
+mod statements;
 
-/// A thin layer over [`AstBuilder`] for the nodes compilers write most.
+/// A thin layer over [`DummyAstBuilder`] for the nodes compilers write most.
 pub struct Builder<'o> {
-    nodes: AstBuilder<'o>,
+    nodes: DummyAstBuilder<'o>,
 }
 
 impl std::fmt::Debug for Builder<'_> {
@@ -30,9 +29,9 @@ impl std::fmt::Debug for Builder<'_> {
 }
 
 impl<'o> GetAstBuilder<'o> for Builder<'o> {
-    type Builder = AstBuilder<'o>;
+    type Builder = DummyAstBuilder<'o>;
 
-    fn builder(&self) -> &AstBuilder<'o> {
+    fn builder(&self) -> &DummyAstBuilder<'o> {
         &self.nodes
     }
 }
@@ -47,7 +46,7 @@ impl<'o> Builder<'o> {
     #[must_use]
     pub fn new(allocator: &'o Allocator) -> Self {
         Self {
-            nodes: AstBuilder::new(allocator),
+            nodes: DummyAstBuilder::new(allocator),
         }
     }
 
@@ -115,6 +114,13 @@ impl<'o> Builder<'o> {
     #[must_use]
     pub fn member(&self, object: Expression<'o>, property: &str) -> Expression<'o> {
         let property = IdentifierName::new(SPAN, self.str(property), self);
+        Expression::new_static_member_expression(SPAN, object, property, false, self)
+    }
+
+    /// `object.property`, the property named at `span`, which the source map points back to.
+    #[must_use]
+    pub fn member_at(&self, object: Expression<'o>, property: &str, span: Span) -> Expression<'o> {
+        let property = IdentifierName::new(span, self.str(property), self);
         Expression::new_static_member_expression(SPAN, object, property, false, self)
     }
 
@@ -212,15 +218,7 @@ impl<'o> Builder<'o> {
 
     #[must_use]
     pub fn property(&self, key: PropertyKey<'o>, value: Expression<'o>) -> ObjectPropertyKind<'o> {
-        ObjectPropertyKind::new_object_property(
-            SPAN,
-            PropertyKind::Init,
-            key,
-            value,
-            false,
-            false,
-            self,
-        )
+        ObjectPropertyKind::new_object_property(SPAN, key, value, false, self)
     }
 
     /// `b.init(name, value)`: `{ name }` when the value is that identifier.
@@ -228,15 +226,7 @@ impl<'o> Builder<'o> {
     pub fn init(&self, name: &str, value: Expression<'o>) -> ObjectPropertyKind<'o> {
         let shorthand = matches!(&value, Expression::Identifier(v) if v.name == name)
             && is_valid_identifier(name);
-        ObjectPropertyKind::new_object_property(
-            SPAN,
-            PropertyKind::Init,
-            self.key(name),
-            value,
-            false,
-            shorthand,
-            self,
-        )
+        ObjectPropertyKind::new_object_property(SPAN, self.key(name), value, shorthand, self)
     }
 
     #[must_use]
@@ -247,44 +237,38 @@ impl<'o> Builder<'o> {
     /// `get name() { … }` or `set name(…) { … }`, as `kind` says.
     pub fn accessor(
         &self,
-        kind: PropertyKind,
+        kind: ObjectMethodKind,
         name: &str,
         parameters: ArenaBox<'o, FormalParameters<'o>>,
         body: impl IntoIterator<Item = Statement<'o>>,
     ) -> ObjectPropertyKind<'o> {
-        let function = self.function_expression(None, parameters, body, false);
-        ObjectPropertyKind::new_object_property(
-            SPAN,
-            kind,
-            self.key(name),
-            function,
-            false,
-            false,
-            self,
-        )
+        let function = self.function(None, parameters, body, false);
+        ObjectPropertyKind::new_method_property(SPAN, kind, self.key(name), function, self)
     }
 
     /// `get name() { return value; }`
     #[must_use]
     pub fn getter(&self, name: &str, value: Expression<'o>) -> ObjectPropertyKind<'o> {
         self.accessor(
-            PropertyKind::Get,
+            ObjectMethodKind::Get,
             name,
             self.parameters([]),
             [self.return_(Some(value))],
         )
     }
 
-    /// `name(…) { … }`, from a function expression.
+    /// `name(…) { … }`, from a function.
     #[must_use]
-    pub fn method(&self, name: &str, function: Expression<'o>) -> ObjectPropertyKind<'o> {
-        ObjectPropertyKind::new_object_property(
+    pub fn method(
+        &self,
+        name: &str,
+        function: ArenaBox<'o, Function<'o>>,
+    ) -> ObjectPropertyKind<'o> {
+        ObjectPropertyKind::new_method_property(
             SPAN,
-            PropertyKind::Init,
+            ObjectMethodKind::Method,
             self.key(name),
             function,
-            true,
-            false,
             self,
         )
     }
@@ -409,120 +393,6 @@ impl<'o> Builder<'o> {
             last.tail = true;
         }
         Expression::new_template_literal(SPAN, self.vec(quasis), self.vec(expressions), self)
-    }
-
-    /// `expression;`. A string is put in parentheses, as esrap prints a statement that is not a
-    /// directive, so that it does not read as one.
-    #[must_use]
-    pub fn statement(&self, expression: Expression<'o>) -> Statement<'o> {
-        let expression = match expression {
-            Expression::StringLiteral(_) => {
-                Expression::new_parenthesized_expression(SPAN, expression, self)
-            }
-            expression => expression,
-        };
-        Statement::new_expression_statement(SPAN, expression, self)
-    }
-
-    /// The directive `'raw';`, `raw` being its text between the quotes.
-    #[must_use]
-    pub fn directive(&self, span: Span, raw: &str) -> ast::Directive<'o> {
-        let raw = self.str(raw);
-        ast::Directive::new(span, StringLiteral::new(span, raw, None, self), raw, self)
-    }
-
-    pub fn block(&self, body: impl IntoIterator<Item = Statement<'o>>) -> Statement<'o> {
-        Statement::new_block_statement(SPAN, self.vec(body), self)
-    }
-
-    #[must_use]
-    pub fn return_(&self, argument: Option<Expression<'o>>) -> Statement<'o> {
-        Statement::new_return_statement(SPAN, argument, self)
-    }
-
-    /// `export default value`.
-    #[must_use]
-    pub fn export_default(&self, value: Expression<'o>) -> Statement<'o> {
-        Statement::new_export_default_declaration(SPAN, value.into(), self)
-    }
-
-    /// `import { imported as local, … } from "source"`.
-    pub fn import<'n>(
-        &self,
-        specifiers: impl IntoIterator<Item = (&'n str, &'n str)>,
-        source: &str,
-    ) -> Statement<'o> {
-        let specifiers = specifiers.into_iter().map(|(imported, local)| {
-            ImportDeclarationSpecifier::new_import_specifier(
-                SPAN,
-                ModuleExportName::new_identifier_name(SPAN, self.str(imported), self),
-                BindingIdentifier::new(SPAN, self.str(local), self),
-                ImportOrExportKind::Value,
-                self,
-            )
-        });
-        Statement::new_import_declaration(
-            SPAN,
-            Some(self.vec(specifiers)),
-            StringLiteral::new(SPAN, self.str(source), None, self),
-            None,
-            None,
-            ImportOrExportKind::Value,
-            self,
-        )
-    }
-
-    #[must_use]
-    pub fn if_(
-        &self,
-        test: Expression<'o>,
-        consequent: Statement<'o>,
-        alternate: Option<Statement<'o>>,
-    ) -> Statement<'o> {
-        Statement::new_if_statement(SPAN, test, consequent, alternate, self)
-    }
-
-    #[must_use]
-    pub fn declarator(
-        &self,
-        pattern: BindingPattern<'o>,
-        init: Option<Expression<'o>>,
-    ) -> VariableDeclarator<'o> {
-        VariableDeclarator::new(SPAN, pattern, None, init, false, self)
-    }
-
-    pub fn declaration(
-        &self,
-        kind: VariableDeclarationKind,
-        declarators: impl IntoIterator<Item = VariableDeclarator<'o>>,
-    ) -> Statement<'o> {
-        Statement::new_variable_declaration(SPAN, kind, self.vec(declarators), false, self)
-    }
-
-    /// `kind name = init;`
-    #[must_use]
-    pub fn declare(
-        &self,
-        kind: VariableDeclarationKind,
-        name: &str,
-        init: Option<Expression<'o>>,
-    ) -> Statement<'o> {
-        self.declaration(kind, [self.declarator(self.binding(name), init)])
-    }
-
-    #[must_use]
-    pub fn var(&self, name: &str, init: Expression<'o>) -> Statement<'o> {
-        self.declare(VariableDeclarationKind::Var, name, Some(init))
-    }
-
-    #[must_use]
-    pub fn let_(&self, name: &str, init: Option<Expression<'o>>) -> Statement<'o> {
-        self.declare(VariableDeclarationKind::Let, name, init)
-    }
-
-    #[must_use]
-    pub fn const_(&self, name: &str, init: Expression<'o>) -> Statement<'o> {
-        self.declare(VariableDeclarationKind::Const, name, Some(init))
     }
 
     /// `callee?.(arguments)`.

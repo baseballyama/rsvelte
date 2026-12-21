@@ -10,7 +10,9 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_syntax::syntax_tree::{
     AttributeKind, AttributeValue, Component, ElementEnd, Part, TemplateNode,
 };
-use rsvelte_svelte_typescript_projection::{EmittedProjection, THROWN, store_reads};
+use rsvelte_svelte_typescript_projection::{
+    EmittedProjection, THROWN, component_tags, store_reads,
+};
 use rsvelte_typescript_check::{
     CheckedDocument, Hidden, Import, TypeScriptDocument, TypeScriptEnv,
 };
@@ -76,8 +78,9 @@ pub(super) fn typescript_view(
         imports: imports(component),
         store_reads: read.resolution(context).map_or_default(store_reads),
         hidden: hidden(component, &context.document.text),
-        drops_unmapped: read.has_script_errors(),
+        drops_unmapped: read.has_script_errors(&context.document.text),
         inserted: Vec::new(),
+        component_tags: component_tags(component, &context.document.text),
     })))
 }
 

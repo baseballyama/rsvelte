@@ -733,25 +733,15 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 6:1 6:53 svelte/button-has-type "Missing an explicit type attribute for button."
 6:18 6:52 svelte/html-quotes "Unexpected to be enclosed by any quotes."
 
-=== 722 packages/svelte/tests/compiler-errors/samples/store-shadow-scope-2/main.svelte	lint.txt
-2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:5 5:13 no-unused-vars "'selected' is defined but never used."
-5:46 5:51 svelte/valid-compile "Cannot subscribe to stores that are not declared at the top level of the component\nhttps://svelte.dev/e/store_invalid_scoped_subscription(store_invalid_scoped_subscription)"
-7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-7:5 7:12 no-undef "'console' is not defined."
+=== 199 packages/svelte/tests/compiler-errors/samples/store-shadow-scope-2/main.svelte	error.txt
+Cannot read properties of undefined (reading 'type')
+Occurred while linting packages/svelte/tests/compiler-errors/samples/store-shadow-scope-2/main.svelte:1
+Rule: "@typescript-eslint/no-unused-vars"
 
-=== 722 packages/svelte/tests/compiler-errors/samples/store-shadow-scope-3/main.svelte	lint.txt
-2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:5 6:12 no-undef "'console' is not defined."
-7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-7:5 7:13 no-unused-vars "'selected' is defined but never used."
-7:46 7:51 svelte/valid-compile "Cannot subscribe to stores that are not declared at the top level of the component\nhttps://svelte.dev/e/store_invalid_scoped_subscription(store_invalid_scoped_subscription)"
+=== 199 packages/svelte/tests/compiler-errors/samples/store-shadow-scope-3/main.svelte	error.txt
+Cannot read properties of undefined (reading 'type')
+Occurred while linting packages/svelte/tests/compiler-errors/samples/store-shadow-scope-3/main.svelte:1
+Rule: "@typescript-eslint/no-unused-vars"
 
 === 989 packages/svelte/tests/compiler-errors/samples/store-shadow-scope/main.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -3936,8 +3926,8 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:19 4:35 no-undef "'HTMLUListElement' is not defined."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:6 5:18 no-unused-vars "'left' is assigned a value but never used."
-6:7 6:18 no-unused-vars "'top' is assigned a value but never used."
+5:6 5:10 no-unused-vars "'left' is assigned a value but never used."
+6:7 6:10 no-unused-vars "'top' is assigned a value but never used."
 13:14 13:20 no-undef "'window' is not defined."
 14:13 14:19 no-undef "'window' is not defined."
 
@@ -4688,7 +4678,7 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:8 4:20 no-unused-vars "'openDropdown' is assigned a value but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-9:30 9:48 no-unused-vars "'boundary' is defined but never used."
+9:30 9:38 no-unused-vars "'boundary' is defined but never used."
 9:41 9:48 no-undef "'DOMRect' is not defined."
 10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 13:6 13:30 svelte/no-inline-styles "Found disallowed style directive."
@@ -4949,19 +4939,6 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 
 === 228 packages/svelte/tests/migrate/samples/svelte-element/output.svelte	lint.txt
 6:17 6:28 svelte/valid-compile "`this` should be an `{expression}`. Using a string attribute value will cause an error in future versions of Svelte\nhttps://svelte.dev/e/svelte_element_invalid_this(svelte_element_invalid_this)"
-
-=== 844 packages/svelte/tests/migrate/samples/svelte-ignore/input.svelte	lint.txt
-2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-2:11 2:14 no-unused-vars "'foo' is defined but never used."
-3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-3:20 3:54 svelte/no-unused-svelte-ignore "svelte-ignore comment is used, but not warned"
-4:1 4:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-4:3 4:4 no-unused-labels "'$:' is defined but never used."
-4:6 4:7 no-undef "'x' is not defined."
-5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-8:20 8:44 svelte/no-unused-svelte-ignore "svelte-ignore comment is used, but not warned"
-11:20 11:44 svelte/no-unused-svelte-ignore "svelte-ignore comment is used, but not warned"
-11:45 11:70 svelte/no-unused-svelte-ignore "svelte-ignore comment is used, but not warned"
 
 === 844 packages/svelte/tests/migrate/samples/svelte-ignore/output.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5474,7 +5451,7 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 1:1 1:28 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 2:1 4:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-3:6 3:19 no-unused-vars "'count' is defined but never used."
+3:6 3:11 no-unused-vars "'count' is defined but never used."
 
 === 495 packages/svelte/tests/parser-modern/samples/comment-in-tag/input.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5586,7 +5563,7 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 5:1 10:2 svelte/button-has-type "Missing an explicit type attribute for button."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:2 9:4 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
-6:13 6:26 no-unused-vars "'e' is defined but never used."
+6:13 6:14 no-unused-vars "'e' is defined but never used."
 6:16 6:26 no-undef "'MouseEvent' is not defined."
 7:1 7:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 8:1 8:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -6173,7 +6150,7 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 svelte/valid-compile "`count` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-4:23 4:40 no-unused-vars "'event' is defined but never used."
+4:23 4:28 no-unused-vars "'event' is defined but never used."
 4:30 4:40 no-undef "'MouseEvent' is not defined."
 5:1 5:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -6186,7 +6163,7 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 svelte/valid-compile "`count` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-4:23 4:40 no-unused-vars "'event' is defined but never used."
+4:23 4:28 no-unused-vars "'event' is defined but never used."
 4:30 4:40 no-undef "'MouseEvent' is not defined."
 5:1 5:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -24577,7 +24554,7 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 6888 packages/svelte/tests/runtime-runes/samples/typescript/main.svelte	lint.txt
+=== 6707 packages/svelte/tests/runtime-runes/samples/typescript/main.svelte	lint.txt
 1:1 56:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:16 1:25 svelte/max-attributes-per-line "'lang' should be on a new line."
 1:16 1:25 svelte/sort-attributes "Attribute 'lang' should go before 'module'."
@@ -24587,7 +24564,6 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:11 7:18 no-unused-vars "'this_fn' is defined but never used."
-7:19 7:28 no-unused-vars "'this' is defined but never used."
 8:1 8:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 8:3 8:10 no-undef "'console' is not defined."
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -24618,7 +24594,7 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 33:1 33:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 34:1 34:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 36:1 36:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-36:16 36:38 no-unused-vars "'declared_const' is defined but never used."
+36:16 36:30 no-unused-vars "'declared_const' is defined but never used."
 37:1 37:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 37:19 37:30 no-unused-vars "'declared_fn' is defined but never used."
 38:1 38:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -24631,11 +24607,9 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 44:1 44:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 45:1 45:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 47:1 47:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-47:27 47:37 no-unused-vars "'a' is defined but never used."
 48:1 48:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-48:27 48:36 no-unused-vars "'b' is defined but never used."
 49:1 49:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-49:27 49:33 no-unused-vars "'c' is defined but never used."
+49:27 49:28 no-unused-vars "'c' is defined but never used."
 51:1 51:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 53:1 53:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 53:8 53:16 no-unused-vars "'TypedFoo' is assigned a value but never used."
@@ -24655,7 +24629,7 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 68:1 72:3 svelte/button-has-type "Missing an explicit type attribute for button."
 68:9 71:4 svelte/first-attribute-linebreak "Expected a linebreak before this attribute."
 68:9 71:4 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
-68:20 68:33 no-unused-vars "'e' is defined but never used."
+68:20 68:21 no-unused-vars "'e' is defined but never used."
 68:23 68:33 no-undef "'MouseEvent' is not defined."
 69:1 69:2 svelte/indent "Expected \" \" character, but found \"\\t\" character."
 69:2 69:3 svelte/indent "Expected \" \" character, but found \"\\t\" character."
@@ -29729,7 +29703,7 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 26:2 26:14 no-useless-assignment "The value assigned to 'prop_derived' is not used in subsequent statements."
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-29:6 29:37 no-unused-vars "'typed' is assigned a value but never used."
+29:6 29:11 no-unused-vars "'typed' is assigned a value but never used."
 29:6 29:37 svelte/prefer-const "'typed' is never reassigned. Use 'const' instead."
 31:1 31:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 32:1 32:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -29889,31 +29863,28 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:11 no-unused-vars "'Foo' is defined but never used."
 
-=== 1001 packages/svelte/tests/validator/samples/ts-unsupported-enum/input.svelte	lint.txt
+=== 943 packages/svelte/tests/validator/samples/ts-unsupported-enum/input.svelte	lint.txt
 1:1 5:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:2 4:3 svelte/valid-compile "TypeScript language features like enums are not natively supported, and their use is generally discouraged. Outside of `<script>` tags, these features are not supported. For use within `<script>` tags, you will need to use a preprocessor to convert it to JavaScript before it gets passed to the Svelte compiler. If you are using `vitePreprocess`, make sure to specifically enable preprocessing script tags (`vitePreprocess({ script: true })`)\nhttps://svelte.dev/e/typescript_invalid_feature(typescript_invalid_feature)"
 2:7 2:10 no-unused-vars "'Foo' is defined but never used."
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-3:3 3:6 no-unused-vars "'bar' is defined but never used."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 1047 packages/svelte/tests/validator/samples/ts-unsupported-modifier-readonly/input.svelte	lint.txt
+=== 989 packages/svelte/tests/validator/samples/ts-unsupported-modifier-readonly/input.svelte	lint.txt
 1:1 5:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:8 2:11 no-unused-vars "'Foo' is defined but never used."
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 3:15 3:33 svelte/valid-compile "TypeScript language features like accessibility modifiers on constructor parameters are not natively supported, and their use is generally discouraged. Outside of `<script>` tags, these features are not supported. For use within `<script>` tags, you will need to use a preprocessor to convert it to JavaScript before it gets passed to the Svelte compiler. If you are using `vitePreprocess`, make sure to specifically enable preprocessing script tags (`vitePreprocess({ script: true })`)\nhttps://svelte.dev/e/typescript_invalid_feature(typescript_invalid_feature)"
-3:24 3:33 no-unused-vars "'x' is defined but never used."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 1047 packages/svelte/tests/validator/samples/ts-unsupported-modifier/input.svelte	lint.txt
+=== 989 packages/svelte/tests/validator/samples/ts-unsupported-modifier/input.svelte	lint.txt
 1:1 5:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:8 2:11 no-unused-vars "'Foo' is defined but never used."
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 3:15 3:32 svelte/valid-compile "TypeScript language features like accessibility modifiers on constructor parameters are not natively supported, and their use is generally discouraged. Outside of `<script>` tags, these features are not supported. For use within `<script>` tags, you will need to use a preprocessor to convert it to JavaScript before it gets passed to the Svelte compiler. If you are using `vitePreprocess`, make sure to specifically enable preprocessing script tags (`vitePreprocess({ script: true })`)\nhttps://svelte.dev/e/typescript_invalid_feature(typescript_invalid_feature)"
-3:23 3:32 no-unused-vars "'x' is defined but never used."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
 === 1133 packages/svelte/tests/validator/samples/ts-unsupported-namespace/input.svelte	lint.txt
@@ -29925,21 +29896,6 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 2:12 2:25 no-unused-vars "'SomeNamespace' is defined but never used."
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-
-=== 1202 packages/svelte/tests/validator/samples/unknown-code/input.svelte	lint.txt
-5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:29 5:30 svelte/html-self-closing "Require self-closing on HTML void elements."
-8:20 8:42 svelte/no-unused-svelte-ignore "svelte-ignore comment is used, but not warned"
-10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-10:2 10:30 svelte/valid-compile "`<img>` element should have an alt attribute\nhttps://svelte.dev/e/a11y_missing_attribute(a11y_missing_attribute)"
-10:29 10:30 svelte/html-self-closing "Require self-closing on HTML void elements."
-16:41 16:45 svelte/no-unused-svelte-ignore "svelte-ignore comment is used, but not warned"
-16:46 16:48 svelte/no-unused-svelte-ignore "svelte-ignore comment is used, but not warned"
-16:49 16:53 svelte/no-unused-svelte-ignore "svelte-ignore comment is used, but not warned"
-16:54 16:59 svelte/no-unused-svelte-ignore "svelte-ignore comment is used, but not warned"
-19:41 19:48 svelte/no-unused-svelte-ignore "svelte-ignore comment is used, but not warned"
-19:49 19:63 svelte/no-unused-svelte-ignore "svelte-ignore comment is used, but not warned"
-19:64 19:69 svelte/no-unused-svelte-ignore "svelte-ignore comment is used, but not warned"
 
 === 364 packages/svelte/tests/validator/samples/use-the-platform/input.svelte	lint.txt
 1:6 1:21 svelte/valid-compile "'className' is not a valid HTML attribute. Did you mean 'class'?\nhttps://svelte.dev/e/attribute_invalid_property_name(attribute_invalid_property_name)"

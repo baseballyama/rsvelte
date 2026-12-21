@@ -73,7 +73,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                     let assignment = self.rewrite().binding_assignment(source, false);
                     let setter = vec![b.statement(assignment), set_settled(b, false)];
                     let name = a.name.text(self.source_text);
-                    push_binding(b, &mut parts, name, value, setter);
+                    push_binding(b, &mut parts, (name, SPAN), value, setter);
                 }
             }
         }
@@ -173,9 +173,10 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         for directive in &lets {
             let (value, shorthand) = match directive.value {
                 None => (b.binding(directive.prop), true),
-                Some(Expression::Identifier(name)) => {
-                    (b.binding(&name.name), name.name == directive.prop)
-                }
+                Some(Expression::Identifier(name)) => (
+                    b.binding_at(&name.name, name.span),
+                    name.name == directive.prop,
+                ),
                 Some(value) => (pattern(b, directive, value, true)?, false),
             };
             let key = b.key(directive.prop);

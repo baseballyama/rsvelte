@@ -8771,28 +8771,28 @@
 === 46 identifier-resolution/unscopables.svelte.js	lint.txt
 22:1 22:7 no-undef "'assert' is not defined."
 
-=== 1114 identifiers/other_id_continue-escaped.svelte.js	lint.txt
-12:5 12:12 no-unused-vars "'a℘' is defined but never used."
-13:5 13:12 no-unused-vars "'a℮' is defined but never used."
-14:5 14:12 no-unused-vars "'a゛' is defined but never used."
-15:5 15:12 no-unused-vars "'a゜' is defined but never used."
-18:5 18:12 no-unused-vars "'aᢅ' is defined but never used."
-19:5 19:12 no-unused-vars "'aᢆ' is defined but never used."
-22:5 22:12 no-unused-vars "'a፩' is defined but never used."
-23:5 23:12 no-unused-vars "'a፪' is defined but never used."
-24:5 24:12 no-unused-vars "'a፫' is defined but never used."
-25:5 25:12 no-unused-vars "'a፬' is defined but never used."
-26:5 26:12 no-unused-vars "'a፭' is defined but never used."
-27:5 27:12 no-unused-vars "'a፮' is defined but never used."
-28:5 28:12 no-unused-vars "'a፯' is defined but never used."
-29:5 29:12 no-unused-vars "'a፰' is defined but never used."
-30:5 30:12 no-unused-vars "'a፱' is defined but never used."
-33:5 33:12 no-unused-vars "'a·' is defined but never used."
-34:5 34:12 no-unused-vars "'a·' is defined but never used."
-37:5 37:12 no-unused-vars "'a᧚' is defined but never used."
+=== 1096 identifiers/other_id_continue-escaped.svelte.js	lint.txt
+12:5 12:7 no-unused-vars "'a℘' is defined but never used."
+13:5 13:7 no-unused-vars "'a℮' is defined but never used."
+14:5 14:7 no-unused-vars "'a゛' is defined but never used."
+15:5 15:7 no-unused-vars "'a゜' is defined but never used."
+18:5 18:7 no-unused-vars "'aᢅ' is defined but never used."
+19:5 19:7 no-unused-vars "'aᢆ' is defined but never used."
+22:5 22:7 no-unused-vars "'a፩' is defined but never used."
+23:5 23:7 no-unused-vars "'a፪' is defined but never used."
+24:5 24:7 no-unused-vars "'a፫' is defined but never used."
+25:5 25:7 no-unused-vars "'a፬' is defined but never used."
+26:5 26:7 no-unused-vars "'a፭' is defined but never used."
+27:5 27:7 no-unused-vars "'a፮' is defined but never used."
+28:5 28:7 no-unused-vars "'a፯' is defined but never used."
+29:5 29:7 no-unused-vars "'a፰' is defined but never used."
+30:5 30:7 no-unused-vars "'a፱' is defined but never used."
+33:5 33:7 no-unused-vars "'a·' is defined but never used."
+34:5 34:7 no-unused-vars "'a·' is defined but never used."
+37:5 37:7 no-unused-vars "'a᧚' is defined but never used."
 
 === 358 identifiers/part-unicode-11.0.0-escaped.svelte.js	lint.txt
-16:5 16:675 no-unused-vars "'_߽࣓৾ఄꣿ𐴤𐴥𐴦𐴧𐴰𐴱𐴲𐴳𐴴𐴵𐴶𐴷𐴸𐴹𐽆𐽇𐽋𐽍𐽎𐽏𐽐𐽈𐽉𐽊𐽌𑅅𑅆𑇉𑌻𑑞𑠬𑠭𑠮𑠯𑠰𑠱𑠲𑠳𑠴𑠵𑠶𑠷𑠸𑠺𑠹𑶊𑶋𑶌𑶍𑶎𑶐𑶑𑶓𑶔𑶕𑶖𑶗𑶠𑶡𑶢𑶣𑶤𑶥𑶦𑶧𑶨𑶩𑻳𑻴𑻵𑻶' is defined but never used."
+16:5 16:153 no-unused-vars "'_߽࣓৾ఄꣿ𐴤𐴥𐴦𐴧𐴰𐴱𐴲𐴳𐴴𐴵𐴶𐴷𐴸𐴹𐽆𐽇𐽋𐽍𐽎𐽏𐽐𐽈𐽉𐽊𐽌𑅅𑅆𑇉𑌻𑑞𑠬𑠭𑠮𑠯𑠰𑠱𑠲𑠳𑠴𑠵𑠶𑠷𑠸𑠺𑠹𑶊𑶋𑶌𑶍𑶎𑶐𑶑𑶓𑶔𑶕𑶖𑶗𑶠𑶡𑶢𑶣𑶤𑶥𑶦𑶧𑶨𑶩𑻳𑻴𑻵𑻶' is defined but never used."
 
 === 517 identifiers/part-unicode-14.0.0.svelte.js	lint.txt
 14:5 14:217 no-unused-vars "'_఼᜕࢙࢚࢛࣏࣐࣑࣒࢘࢜࢝࢞࢟࣊࣋࣌࣍࣎᠏𑁰᷺᫃᫄᫊𐾃𐾅᫁᫂᫅᫆᫇᫈᫉᫋ᫌᫍᫎ𐾂𐾄𑁳𑁴𑃂𖫀𖫁𖫂𖫃𖫄𖫅𖫆𖫇𖫈𖫉𜼀𜼁𜼂𜼃𜼄𜼅𜼆𜼇𜼈𜼉𜼊𜼋𜼌𜼍𜼎𜼏𜼐𜼑𜼒𜼓𜼔𜼕𜼖𜼗𜼘𜼙𜼚𜼛𜼜𜼝𜼞𜼟𜼠𜼡𜼢𜼣𜼤𜼥𜼦𜼧𜼨𜼩𜼪𜼫𜼬𜼭𜼰𜼱𜼲𜼳𜼴𜼵𜼶𜼷𜼸𜼹𜼺𜼻𜼼𜼽𜼾𜼿𜽀𜽁𜽂𜽃𜽄𜽅𜽆𞊮' is defined but never used."
@@ -8804,8 +8804,8 @@
 15:7 15:8 no-unused-vars "'_' is defined but never used."
 16:3 16:329 no-unused-private-class-members "'#_ࣰࣱࣲࣦࣩ࣭࣮࣯ࣶࣹࣺࣤࣥࣧࣨ࣪࣫࣬ࣳࣴࣵࣷࣸࣻࣼࣽࣾ឴឵᮫ᮬᮭᳳ᳴ꙴꙵꙶꙷꙸꙹꙺꙻꚟꫫꫬꫭꫮꫯꫵ꫶𑃰𑃱𑃲𑃳𑃴𑃵𑃶𑃷𑃸𑃹𑄀𑄁𑄂𑄧𑄨𑄩𑄪𑄫𑄬𑄭𑄮𑄯𑄰𑄱𑄲𑄳𑄴𑄶𑄷𑄸𑄹𑄺𑄻𑄼𑄽𑄾𑄿𑆀𑆁𑆂𑆳𑆴𑆵𑆶𑆷𑆸𑆹𑆺𑆻𑆼𑆽𑆾𑆿𑇀𑇐𑇑𑇒𑇓𑇔𑇕𑇖𑇗𑇘𑇙𑚫𑚬𑚭𑚮𑚯𑚰𑚱𑚲𑚳𑚴𑚵𑚷𑚶𑛀𑛁𑛂𑛃𑛄𑛅𑛆𑛇𑛈𑛉𖽑𖽒𖽓𖽔𖽕𖽖𖽗𖽘𖽙𖽚𖽛𖽜𖽝𖽞𖽟𖽠𖽡𖽢𖽣𖽤𖽥𖽦𖽧𖽨𖽩𖽪𖽫𖽬𖽭𖽮𖽯𖽰𖽱𖽲𖽳𖽴𖽵𖽶𖽷𖽸𖽹𖽺𖽻𖽼𖽽𖽾𖾏𖾐𖾑𖾒' is defined but never used."
 
-=== 693 identifiers/part-unicode-9.0.0-escaped.svelte.js	lint.txt
-16:5 16:1416 no-unused-vars "'_ࣔࣕࣖࣗࣘࣙࣚࣛࣜࣝࣞࣟ࣠࣡᷻ꣅ𑈾𑐵𑐶𑐷𑐸𑐹𑐺𑐻𑐼𑐽𑐾𑐿𑑀𑑁𑑂𑑃𑑄𑑅𑑆𑑐𑑑𑑒𑑓𑑔𑑕𑑖𑑗𑑘𑑙𑰯𑰰𑰱𑰲𑰳𑰴𑰵𑰶𑰸𑰹𑰺𑰻𑰼𑰽𑰾𑰿𑱐𑱑𑱒𑱓𑱔𑱕𑱖𑱗𑱘𑱙𑲒𑲓𑲔𑲕𑲖𑲗𑲘𑲙𑲚𑲛𑲜𑲝𑲞𑲟𑲠𑲡𑲢𑲣𑲤𑲥𑲦𑲧𑲩𑲪𑲫𑲬𑲭𑲮𑲯𑲰𑲱𑲲𑲳𑲴𑲵𑲶𞥊𞀀𞀁𞀂𞀃𞀄𞀅𞀆𞀈𞀉𞀊𞀋𞀌𞀍𞀎𞀏𞀐𞀑𞀒𞀓𞀔𞀕𞀖𞀗𞀘𞀛𞀜𞀝𞀞𞀟𞀠𞀡𞀣𞀤𞀦𞀧𞀨𞀩𞀪𞥄𞥅𞥆𞥇𞥈𞥉𞥐𞥑𞥒𞥓𞥔𞥕𞥖𞥗𞥘𞥙' is defined but never used."
+=== 692 identifiers/part-unicode-9.0.0-escaped.svelte.js	lint.txt
+16:5 16:314 no-unused-vars "'_ࣔࣕࣖࣗࣘࣙࣚࣛࣜࣝࣞࣟ࣠࣡᷻ꣅ𑈾𑐵𑐶𑐷𑐸𑐹𑐺𑐻𑐼𑐽𑐾𑐿𑑀𑑁𑑂𑑃𑑄𑑅𑑆𑑐𑑑𑑒𑑓𑑔𑑕𑑖𑑗𑑘𑑙𑰯𑰰𑰱𑰲𑰳𑰴𑰵𑰶𑰸𑰹𑰺𑰻𑰼𑰽𑰾𑰿𑱐𑱑𑱒𑱓𑱔𑱕𑱖𑱗𑱘𑱙𑲒𑲓𑲔𑲕𑲖𑲗𑲘𑲙𑲚𑲛𑲜𑲝𑲞𑲟𑲠𑲡𑲢𑲣𑲤𑲥𑲦𑲧𑲩𑲪𑲫𑲬𑲭𑲮𑲯𑲰𑲱𑲲𑲳𑲴𑲵𑲶𞥊𞀀𞀁𞀂𞀃𞀄𞀅𞀆𞀈𞀉𞀊𞀋𞀌𞀍𞀎𞀏𞀐𞀑𞀒𞀓𞀔𞀕𞀖𞀗𞀘𞀛𞀜𞀝𞀞𞀟𞀠𞀡𞀣𞀤𞀦𞀧𞀨𞀩𞀪𞥄𞥅𞥆𞥇𞥈𞥉𞥐𞥑𞥒𞥓𞥔𞥕𞥖𞥗𞥘𞥙' is defined but never used."
 
 === 13910 identifiers/start-unicode-12.0.0.svelte.js	lint.txt
 14:5 14:6 no-unused-vars "'ຆ' is defined but never used."
@@ -13404,10 +13404,9 @@
 43:9 43:14 no-undef "'$DONE' is not defined."
 43:16 43:21 no-undef "'$DONE' is not defined."
 
-=== 571 statements/for-await-of/async-gen-dstr-const-ary-ptrn-elem-id-iter-step-err.svelte.js	lint.txt
+=== 502 statements/for-await-of/async-gen-dstr-const-ary-ptrn-elem-id-iter-step-err.svelte.js	lint.txt
 53:17 53:29 no-undef "'Test262Error' is not defined."
 58:1 58:21 require-yield "This generator function does not have 'yield'."
-59:21 59:22 no-unused-vars "'x' is assigned a value but never used."
 65:9 65:10 no-unused-vars "'_' is defined but never used."
 66:15 66:27 no-undef "'Test262Error' is not defined."
 68:5 68:11 no-undef "'assert' is not defined."

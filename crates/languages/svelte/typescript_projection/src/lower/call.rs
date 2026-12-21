@@ -10,7 +10,7 @@ use super::directive::Directives;
 use super::{Builder, Node, NodeIdentifier, Result, refuse};
 
 impl Builder<'_> {
-    /// `new (__rsvelte_component(C))(internals, { props: properties })`, as svelte2tsx constructs
+    /// `new (__rsvelte_component(C))({ target, props: properties })`, as svelte2tsx constructs
     /// the component, with the name it gives the component when
     /// the snippets' names are declared from its props or its instance is checked. A call that
     /// `constructs` makes the instance, of the generics its props infer.
@@ -61,25 +61,31 @@ impl Builder<'_> {
                 arguments,
             });
         }
-        let internals = self.tree.push(Node::Identifier("__rsvelte_internals"));
-        let internals = self.tree.push(Node::Call {
-            callee: internals,
+        let target = self.tree.push(Node::Identifier("__rsvelte_target"));
+        let target = self.tree.push(Node::Call {
+            callee: target,
             arguments: Range::default(),
         });
-        // svelte-check reports that a prop is missing at the component's name.
+        let target_key = self.tree.push(Node::Identifier("target"));
+        let target = self.tree.push(Node::NamedProperty {
+            name: target_key,
+            value: target,
+        });
+        // svelte2tsx maps its props to the point before the tag name's last character, where
+        // svelte-check moves a finding that a prop is missing to the name.
         let key = self.tree.push(Node::Identifier("props"));
         let key = self.tree.push(Node::Located {
             value: key,
-            open: name,
+            open: Span::new(constructs_at, constructs_at),
             close: None,
         });
         let property = self.tree.push(Node::NamedProperty {
             name: key,
             value: properties,
         });
-        let properties = self.tree.list(&[property]);
+        let properties = self.tree.list(&[target, property]);
         let options = self.tree.push(Node::Object { properties });
-        let arguments = self.tree.list(&[internals, options]);
+        let arguments = self.tree.list(&[options]);
         let call = self.tree.push(Node::New {
             callee,
             arguments,

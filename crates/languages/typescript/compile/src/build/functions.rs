@@ -4,7 +4,7 @@ use oxc_allocator::ArenaBox;
 use oxc_ast::ast;
 use oxc_ast::ast::{
     ArrowFunctionBody, BindingPattern, Expression, FormalParameter, FormalParameterKind,
-    FormalParameters, FunctionBody, FunctionType, Statement,
+    FormalParameters, Function, FunctionBody, FunctionType, Statement,
 };
 use oxc_span::{SPAN, Span};
 
@@ -125,7 +125,18 @@ impl<'o> Builder<'o> {
         body: impl IntoIterator<Item = Statement<'o>>,
         is_async: bool,
     ) -> Expression<'o> {
-        Expression::new_function_expression(
+        Expression::FunctionExpression(self.function(name, parameters, body, is_async))
+    }
+
+    /// A function expression's function, which a method holds without the expression.
+    pub fn function(
+        &self,
+        name: Option<&str>,
+        parameters: ArenaBox<'o, FormalParameters<'o>>,
+        body: impl IntoIterator<Item = Statement<'o>>,
+        is_async: bool,
+    ) -> ArenaBox<'o, Function<'o>> {
+        Function::boxed(
             SPAN,
             FunctionType::FunctionExpression,
             name.map(|n| ast::BindingIdentifier::new(SPAN, self.str(n), self)),
@@ -179,7 +190,18 @@ impl<'o> Builder<'o> {
     /// The parameter `name = value`.
     #[must_use]
     pub fn default_parameter(&self, name: &str, value: Expression<'o>) -> FormalParameter<'o> {
-        let mut parameter = self.parameter(self.binding(name));
+        self.default_parameter_at(name, SPAN, value)
+    }
+
+    /// [`Builder::default_parameter`], the name declared at `span`.
+    #[must_use]
+    pub fn default_parameter_at(
+        &self,
+        name: &str,
+        span: Span,
+        value: Expression<'o>,
+    ) -> FormalParameter<'o> {
+        let mut parameter = self.parameter(self.binding_at(name, span));
         parameter.initializer = Some(self.alloc(value));
         parameter
     }

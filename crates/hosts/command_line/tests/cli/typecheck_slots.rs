@@ -1,10 +1,10 @@
 //! `rsvelte typecheck` of a component's slots, as svelte2tsx types them for `let:`.
 
 use crate::typecheck::Native;
-use crate::typecheck_events::check;
+use crate::typecheck_events::{check, slot_deprecated};
 
 /// A generic component's slot props are of the generics its props infer, as a component's
-/// without generics are. svelte-check 4.7.8 reports these four lines.
+/// without generics are. svelte-check 4.7.8 reports these lines, warnings first.
 #[test]
 fn typecheck_types_the_slot_props_of_a_generic_component() {
     let slot = |generics: &str, value: &str| {
@@ -28,14 +28,19 @@ fn typecheck_types_the_slot_props_of_a_generic_component() {
     ]);
     assert_eq!(
         report,
-        "src/App.svelte(5,39): error TS2339: Property 'foo' does not exist on type 'number'.\n\
+        [
+            slot_deprecated("src/GenericSlot.svelte(4,1)"),
+            slot_deprecated("src/PlainSlot.svelte(4,1)"),
+            "src/App.svelte(5,39): error TS2339: Property 'foo' does not exist on type 'number'.\n\
          src/App.svelte(6,39): error TS2551: Property 'toFixed' does not exist on type 'string'. \
          Did you mean 'fixed'?\n\
          src/App.svelte(7,28): error TS2339: Property 'other' does not exist on type '{ item: \
          number; }'.\n\
          src/App.svelte(8,37): error TS2339: Property 'foo' does not exist on type 'number'.\n\
          \nFound 4 errors in 1 file.\n"
-            .native()
+                .native(),
+        ]
+        .concat()
     );
 }
 
@@ -122,8 +127,14 @@ fn typecheck_reports_an_unknown_slot_name_of_every_filler() {
     let (empty, unknown) = (unknown(""), unknown("nope"));
     assert_eq!(
         report,
-        format!(
-            "src/App.svelte(5,19): {unknown}\n\
+        [
+            slot_deprecated("src/Parent.svelte(4,1)"),
+            slot_deprecated("src/Parent.svelte(5,1)"),
+            format!(
+                "src/App.svelte(10,58): error slot_attribute_invalid_placement: Element with a \
+                 slot='...' attribute must be a child of a component or a descendant of a custom \
+                 element\nhttps://svelte.dev/e/slot_attribute_invalid_placement\n\
+                 src/App.svelte(5,19): {unknown}\n\
              src/App.svelte(6,19): {unknown}\n\
              src/App.svelte(7,19): {unknown}\n\
              src/App.svelte(9,17): error TS18046: '$$_faeL0.$$slot_def' is of type 'unknown'.\n\
@@ -132,9 +143,11 @@ fn typecheck_reports_an_unknown_slot_name_of_every_filler() {
              src/App.svelte(11,47): {children}\n\
              src/App.svelte(12,19): {empty}\n\
              src/App.svelte(12,35): {children}\n\
-             \nFound 9 errors in 1 file.\n"
-        )
-        .native()
+             \nFound 10 errors in 1 file.\n"
+            )
+            .native(),
+        ]
+        .concat()
     );
 }
 
@@ -222,7 +235,7 @@ fn typecheck_reports_a_let_before_a_comment_that_ends_the_tag() {
 
 /// svelte2tsx's render function returns each slot's props again, a copy that maps nowhere, so
 /// svelte-check reports a finding in a slot prop once, at the `<slot>`. svelte-check 4.7.8 reports
-/// these four lines.
+/// these lines, a file's warnings first.
 #[test]
 fn typecheck_reports_a_slot_prop_once() {
     let report = check(&[
@@ -245,14 +258,23 @@ fn typecheck_reports_a_slot_prop_once() {
     ]);
     assert_eq!(
         report,
-        "src/Arithmetic.svelte(5,14): error TS2363: The right-hand side of an arithmetic \
-         operation must be of type 'any', 'number', 'bigint' or an enum type.\n\
-         src/Keyed.svelte(6,19): error TS2339: Property 'nope' does not exist on type '{ id: \
-         number; }'.\n\
-         src/Keyed.svelte(6,45): error TS2339: Property 'nope' does not exist on type 'string'.\n\
-         src/Named.svelte(5,22): error TS2304: Cannot find name 'missing'.\n\
-         \nFound 4 errors in 3 files.\n"
-            .native()
+        [
+            slot_deprecated("src/Arithmetic.svelte(5,1)"),
+            "src/Arithmetic.svelte(5,14): error TS2363: The right-hand side of an arithmetic \
+                operation must be of type 'any', 'number', 'bigint' or an enum type.\n"
+                .native(),
+            slot_deprecated("src/Keyed.svelte(6,2)"),
+            "src/Keyed.svelte(6,19): error TS2339: Property 'nope' does not exist on type '{ \
+                id: number; }'.\n\
+                src/Keyed.svelte(6,45): error TS2339: Property 'nope' does not exist on type \
+                'string'.\n"
+                .native(),
+            slot_deprecated("src/Named.svelte(5,1)"),
+            "src/Named.svelte(5,22): error TS2304: Cannot find name 'missing'.\n\
+                \nFound 4 errors in 3 files.\n"
+                .native(),
+        ]
+        .concat()
     );
 }
 
@@ -507,5 +529,71 @@ fn typecheck_reports_a_missing_slot_prop_at_the_slot_tag() {
              \nFound 10 errors in 10 files.\n"
         )
         .native(),
+    );
+}
+
+/// A missing prop of a component with slots is TS2322, which svelte-check reports at the tag
+/// name's last character, where svelte2tsx maps the props. TS2741, of a component without slots,
+/// it moves to the name's first character. svelte-check 4.7.8 reports these lines.
+#[test]
+fn typecheck_reports_a_missing_prop_where_svelte_check_moves_it() {
+    let parent = "<script lang=\"ts\">\n\tlet { value }: { value: number } = $props();\n\
+                  </script>\n<slot name=\"item\" item={value} />\n<slot />\n";
+    let plain = "<script lang=\"ts\">\n\tlet { value }: { value: number } = $props();\n\
+                 </script>\n{value}\n";
+    let app = "<script lang=\"ts\">\n\timport Parent from \"./Parent.svelte\";\n\
+               \timport Plain from \"./Plain.svelte\";\n</script>\n\
+               <Parent />\n<Parent><div slot=\"item\"></div></Parent>\n<Plain />\n";
+    let report = check(&[
+        ("src/Parent.svelte", parent),
+        ("src/Plain.svelte", plain),
+        ("src/App.svelte", app),
+    ]);
+    let with_slots = "error TS2322: Type '{}' is not assignable to type \
+                      '__sveltets_2_PropsWithChildren<$$ComponentProps, { item: { item: number; \
+                      }; default: {}; }>'.\n  Property 'value' is missing in type '{}' but \
+                      required in type '$$ComponentProps'.";
+    assert_eq!(
+        report,
+        [
+            slot_deprecated("src/Parent.svelte(4,1)"),
+            slot_deprecated("src/Parent.svelte(5,1)"),
+            format!(
+                "src/App.svelte(5,7): {with_slots}\n\
+                 src/App.svelte(6,7): {with_slots}\n\
+                 src/App.svelte(7,2): error TS2741: Property 'value' is missing in type '{{}}' \
+                 but required in type '$$ComponentProps'.\n\
+                 \nFound 3 errors in 1 file.\n"
+            )
+            .native(),
+        ]
+        .concat()
+    );
+}
+
+/// An unknown slot name with a `let:` after it: svelte-check 4.7.8 reports TS7053 at 5:16, the
+/// closing quote, and rsvelte at the last `let:`, as `DIVERGENCES.md` explains.
+#[test]
+fn typecheck_reports_an_unknown_slot_name_before_a_let_at_the_let() {
+    let parent = "<script lang=\"ts\">\n\tlet { value }: { value: number } = $props();\n\
+                  </script>\n<slot name=\"item\" item={value} />\n<slot />\n";
+    let app = "<script lang=\"ts\">\n\timport Parent from \"./Parent.svelte\";\n</script>\n\
+               <Parent value={1}>\n<div slot=\"nope\" let:item>{item}</div>\n</Parent>\n";
+    let report = check(&[("src/Parent.svelte", parent), ("src/App.svelte", app)]);
+    let slots = "{ item: { item: number; }; default: {}; }";
+    assert_eq!(
+        report,
+        [
+            slot_deprecated("src/Parent.svelte(4,1)"),
+            slot_deprecated("src/Parent.svelte(5,1)"),
+            format!(
+                "src/App.svelte(5,25): error TS7053: Element implicitly has an 'any' type because \
+                 expression of type '\"nope\"' can't be used to index type '{slots}'.\n  Property \
+                 'nope' does not exist on type '{slots}'.\n\
+                 \nFound 1 error in 1 file.\n"
+            )
+            .native(),
+        ]
+        .concat()
     );
 }

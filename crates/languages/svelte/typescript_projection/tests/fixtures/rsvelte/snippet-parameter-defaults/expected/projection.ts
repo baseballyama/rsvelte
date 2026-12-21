@@ -1,5 +1,14 @@
 ;
 
+const t = (p, v = p(), w = g(), z = g(1)) => {
+  async () => {
+    v;
+    w;
+    z;
+  };
+  return __rsvelte_snippet_return;
+};
+
 	function g() {
 		return 1;
 	}
@@ -8,14 +17,6 @@
 
 function $$render() {
   async () => {
-    const t = (p, v = p(), w = g(), z = g(1)) => {
-      async () => {
-        v;
-        w;
-        z;
-      };
-      return __rsvelte_snippet_return;
-    };
     __rsvelte_ensure_snippet(t(() => 1));
   };
   return (/** @type {typeof __rsvelte_export_isomorphic<{ [x: string]: never }, {}, string>} */ (__rsvelte_export_isomorphic))()(__rsvelte_any_event({}), {});

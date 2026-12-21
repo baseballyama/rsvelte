@@ -30,6 +30,7 @@ pub fn emit(program: &Program<'_>) -> String {
     let options = ParseOptions {
         preserve_parens: true,
         parse_regular_expression: true,
+        whitespace_beyond_ecmascript: true,
         ..ParseOptions::default()
     };
     let parsed = Parser::new(&allocator, program.source_text, program.source_type)
@@ -41,10 +42,10 @@ pub fn emit(program: &Program<'_>) -> String {
     let module = prologue::is_external_module(&program);
     prologue::ensure_use_strict(&allocator, &mut program);
     parentheses::AroundAssertions::new(&allocator).visit_program(&mut program);
+    OriginalText::new(&allocator).visit_program(&mut program);
     Strip::verbatim(&allocator).visit_program(&mut program);
     prologue::keep_module(&allocator, &mut program, module);
     parentheses::Factory::new(&allocator).visit_program(&mut program);
-    OriginalText::new(&allocator).visit_program(&mut program);
     print::print_with_parentheses(&program)
 }
 

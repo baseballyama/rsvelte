@@ -115,11 +115,12 @@ impl Task for CountCoverage {
                 let own = script_errors(component, source);
                 let rejected = rejected_default_exports(component, source);
                 // The projection keeps the script's own grammar, which may break these rules, and
-                // moves its statements into a function, where an `await` is outside an async one.
+                // moves its statements into a function, where an `await` is outside an async one
+                // and an import or an export is below the top level.
                 let added = result.diagnostics.iter().any(|d| {
                     let unchecked = d.code.scope.as_deref() == Some("TS")
                         && d.code.number.as_deref().is_some_and(|n| {
-                            n == "1308"
+                            matches!(n, "1232" | "1233" | "1308")
                                 || rsvelte_svelte_syntax::parse::ACORN_UNCHECKED_TYPESCRIPT_RULES
                                     .contains(&n)
                         });
@@ -384,6 +385,11 @@ fn main() -> ExitCode {
     rsvelte_svelte_compile::register(&mut registry);
     rsvelte_typescript_compile::register(&mut registry);
     rsvelte_svelte_format::register(&mut registry);
+    rsvelte_svelte_format::register_variant(
+        &mut registry,
+        "svelte.format/project",
+        project_format_options(),
+    );
     rsvelte_svelte_editor::register(&mut registry);
     rsvelte_svelte_lint::register_with_configuration(&mut registry, oracle_lint_configuration());
     // The oracle lints each unit outside any SvelteKit project, with a `svelte.config.js` of
@@ -481,6 +487,18 @@ fn oracle_lint_configuration() -> rsvelte_svelte_lint::Configuration {
     configuration
 }
 
+/// The options of the `project` variant of `tools/oracle/tasks/svelte-format.ts`.
+fn project_format_options() -> rsvelte_svelte_format::Options {
+    rsvelte_svelte_format::Options {
+        use_tabs: true,
+        single_quote: true,
+        trailing_comma: rsvelte_svelte_format::options::TrailingComma::None,
+        print_width: 100,
+        svelte_indent_script_and_style: false,
+        ..rsvelte_svelte_format::Options::default()
+    }
+}
+
 /// Every task the corpus compares, and what else it runs on each unit.
 fn compared(conformance: rsvelte_corpus::Conformance) -> rsvelte_corpus::Conformance {
     conformance
@@ -490,6 +508,7 @@ fn compared(conformance: rsvelte_corpus::Conformance) -> rsvelte_corpus::Conform
         .compare("svelte.compileModule/client")
         .compare("svelte.compileModule/server")
         .compare("svelte.format/default")
+        .compare("svelte.format/project")
         .compare("svelte.folding/default")
         .compare("svelte.completion/default")
         .compare("svelte.css-colors/default")
@@ -527,12 +546,23 @@ fn compared(conformance: rsvelte_corpus::Conformance) -> rsvelte_corpus::Conform
         // Where rsvelte's tasks run wider than the official ones (`tools/oracle/tasks/`); a
         // check's languages are those its project holds.
         .applies_to("svelte.lint/default", svelte_project)
-        .applies_to("svelte.check/default", svelte_project)
+        .applies_to("svelte.check/default", |u| {
+            // svelte-check would load and run a Svelte configuration, so the oracle leaves it out.
+            svelte_project(u) || (u.language == "ts" && !is_svelte_config(u.path))
+        })
         .applies_to("ts.compile/default", |u| {
             // TypeScript emits nothing for a declaration file.
             u.language == "ts"
                 || (u.language == "svelte-module-ts" && !u.path.ends_with(".d.svelte.ts"))
         })
+}
+
+/// Whether `path` is a `svelte.config.*`, as `isSvelteConfig` in
+/// `tools/oracle/tasks/svelte-check.ts`.
+fn is_svelte_config(path: &str) -> bool {
+    (path.rsplit('/').next())
+        .and_then(|name| name.strip_prefix("svelte.config."))
+        .is_some_and(|extension| matches!(extension, "js" | "ts" | "mjs" | "mts" | "cjs" | "cts"))
 }
 
 /// A component or a `.svelte.(js|ts)` module, a Svelte project's own units.

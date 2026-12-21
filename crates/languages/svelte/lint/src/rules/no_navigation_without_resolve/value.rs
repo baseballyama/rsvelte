@@ -248,6 +248,12 @@ impl<'a> Check<'_, 'a> {
                         return Some(Lookup::Found(vec![&property.value]));
                     }
                 }
+                // A method's value is a function, which is no literal.
+                ObjectPropertyKind::MethodProperty(method) => {
+                    if property_name(&self.statics, &method.key)? == key {
+                        return None;
+                    }
+                }
                 ObjectPropertyKind::SpreadProperty(spread) => {
                     let mut found = Vec::new();
                     let mut absent = false;

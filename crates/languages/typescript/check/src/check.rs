@@ -10,7 +10,7 @@ use std::sync::Arc;
 use rsvelte_kernel::computation::database::{ArtifactRegistry, DocumentContext, Facet};
 use rsvelte_kernel::computation::registry::Contribution;
 use rsvelte_kernel::computation::task::{FinishTask, Part, TaskOutput};
-use rsvelte_kernel::diagnostics::Diagnostic;
+use rsvelte_kernel::diagnostics::{Diagnostic, Finding};
 use rsvelte_kernel::output::emitter::{Atom, Emitter, Mapping};
 use rsvelte_kernel::source::document::Document;
 use rsvelte_kernel::source::positions::Span;
@@ -27,6 +27,8 @@ pub struct Tsc {
     pub processes: Option<std::num::NonZeroUsize>,
     /// What listing the project's files leaves for its check, which every clone shares.
     listed: Arc<std::sync::Mutex<Option<run::Listed>>>,
+    /// The envs of the languages the listing names, which the check adds without their documents.
+    languages: Arc<std::sync::Mutex<Vec<Arc<TypeScriptEnv>>>>,
 }
 
 impl Tsc {
@@ -41,6 +43,7 @@ impl Tsc {
             tsconfig,
             processes,
             listed: Arc::default(),
+            languages: Arc::default(),
         }
     }
 }
@@ -101,6 +104,8 @@ pub struct CheckedDocument {
     /// The types svelte2tsx's `upsertKitFile` inserts into a `SvelteKit` file: each one's range in
     /// the projection, then the source range svelte-check reports a finding in it at.
     pub inserted: Vec<(Span, Span)>,
+    /// Each component's start tag, in order, with the name svelte-check moves a missing prop to.
+    pub component_tags: Vec<(Span, Span)>,
 }
 
 /// A module specifier a document imports, by its string literal's range, with the names the
@@ -110,6 +115,8 @@ pub struct Import {
     pub at: Span,
     pub specifier: String,
     pub names: Vec<String>,
+    /// The exports the import names, such as `a` of `{ a as b }`.
+    pub imported: Vec<String>,
 }
 
 /// Findings svelte-check hides: of `codes`, or of any code when it is empty, that start in `at`
@@ -119,15 +126,6 @@ pub struct Hidden {
     pub codes: &'static [u32],
     pub at: Span,
     pub whole: bool,
-}
-
-impl Hidden {
-    fn hides(&self, code: u32, span: Span) -> bool {
-        let inside = |at: u32| (self.at.start_offset..=self.at.end_offset).contains(&at);
-        (self.codes.is_empty() || self.codes.contains(&code))
-            && inside(span.start_offset)
-            && (!self.whole || inside(span.end_offset))
-    }
 }
 
 /// What a language adds to the checked project besides its documents.
@@ -150,7 +148,14 @@ pub struct TypeScriptEnv {
     /// What the language's own checker appends to TypeScript's message of a code that contains a
     /// text (`""` for any message), by the code and the text.
     pub notes: Vec<((u32, &'static str), &'static str)>,
+    /// Whether the language's own checker reads a file of a mapped extension with a text as
+    /// JavaScript, by the extension: the run asks of a file that is no document, such as a
+    /// package's.
+    pub javascript: Vec<(&'static str, ReadsAsJavaScript)>,
 }
+
+/// Whether a language reads a file with this text as JavaScript.
+pub type ReadsAsJavaScript = fn(&str) -> bool;
 
 impl TypeScriptEnv {
     /// Adds `other`'s entries.
@@ -183,6 +188,11 @@ impl TypeScriptEnv {
         })?;
         merge_set(&mut self.include, &other.include);
         merge_set(&mut self.script_modules, &other.script_modules);
+        for &(extension, reads) in &other.javascript {
+            if !self.javascript.iter().any(|&(held, _)| held == extension) {
+                self.javascript.push((extension, reads));
+            }
+        }
         Ok(())
     }
 }
@@ -235,6 +245,9 @@ pub struct Check {
     /// Documents the run passes to the checker as they are, unchecked, so imports of them
     /// resolve as on the disk.
     pub imported: Option<fn(&Document) -> bool>,
+    /// Whether the check reports each document's [`LanguageDiagnostics`], as svelte-check
+    /// reports its compiler's. A check of one language's TypeScript findings does not.
+    pub languages: bool,
 }
 
 /// The languages whose documents the checker reads through a content mapper, so a project check
@@ -252,6 +265,8 @@ pub struct MappedLanguage {
     pub extension: &'static str,
     /// The executable that serves the language's projections.
     pub content_mapper: PathBuf,
+    /// What the language adds to the project, with or without a document of it.
+    pub env: Option<Arc<TypeScriptEnv>>,
 }
 
 /// The checker each configured check runs, so a host can serve its projects in an editor with
@@ -310,6 +325,8 @@ struct Prepared {
     /// Whether `source_text` is what the disk holds in the document's file.
     on_disk: bool,
     document: Arc<CheckedDocument>,
+    /// The document's [`LanguageDiagnostics`] the check reports.
+    language: Vec<Finding>,
 }
 
 impl FinishTask for Check {
@@ -342,12 +359,15 @@ impl FinishTask for Check {
                 env: None,
             }));
         }
+        let language = || self.language_diagnostics(context);
         match context.facet::<TypeScriptView>()? {
             Err(d) => {
+                out.findings.extend(language());
                 out.diagnostics.push(d.clone());
                 self.stand_in(context, false, None)
             }
             Ok(TypeScriptDocument::Unchecked { env }) => {
+                out.findings.extend(language());
                 out.file(
                     "json",
                     render_findings::<&str>(
@@ -363,6 +383,7 @@ impl FinishTask for Check {
                 javascript,
                 env,
             }) => {
+                out.findings.extend(language());
                 out.file(
                     "json",
                     render_findings(
@@ -387,6 +408,7 @@ impl FinishTask for Check {
                 source_text: context.source_text().to_owned(),
                 on_disk: context.document.on_disk,
                 document: Arc::clone(document),
+                language: language(),
             })),
         }
     }
@@ -421,7 +443,12 @@ impl FinishTask for Check {
         }
         let mut env = TypeScriptEnv::default();
         let mut merged: Vec<&Arc<TypeScriptEnv>> = Vec::new();
-        for own in docs.iter().map(|d| &d.document.env).chain(&envs) {
+        // svelte-check adds its shims to a project without components too.
+        let languages = tsc.languages();
+        for own in (docs.iter().map(|d| &d.document.env))
+            .chain(&envs)
+            .chain(&languages)
+        {
             if merged.iter().any(|e| Arc::ptr_eq(e, own)) {
                 continue;
             }
@@ -554,6 +581,9 @@ mod findings;
 pub(crate) use findings::render_findings;
 pub use findings::reported_lines;
 use findings::{byte_order_mark, write_findings};
+
+mod language;
+pub use language::LanguageDiagnostics;
 
 mod run;
 pub(crate) use run::{CheckRequest, ContentMappedInput, Report};

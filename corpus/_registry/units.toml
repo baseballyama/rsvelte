@@ -3279,7 +3279,6 @@
 "svelte.check" = "checker: TS 7 prints a union's literal members in its own order where TS 6 keeps the written order, so the message lists them differently"
 
 ["svelte/svelte-inspect-value/packages/svelte/src/lib/components/HTMLViewSimple.svelte".skip]
-"svelte.lint" = "upstream bug: svelte/no-unused-svelte-ignore drops the last of several codes when no separator follows it."
 "svelte.check" = "checker: TS 7 reports only the last overload of a call that no overload matches where TS 6 reports each overload"
 
 ["svelte/svelte/packages/svelte/tests/manual/each-stress-test/main.svelte".skip]
@@ -5033,7 +5032,6 @@
 "svelte.lint" = "upstream bug: svelte/no-unused-svelte-ignore drops the last of several codes when no separator follows it."
 
 ["svelte/svelte-inspect-value/packages/svelte/src/lib/components/Preview.svelte".skip]
-"svelte.lint" = "upstream bug: svelte/no-unused-svelte-ignore drops the last of several codes when no separator follows it."
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `<` in a `{...}`, or a `>` in one inside a tag such as `=>`, as markup, so it offers other completions or none after it"
 
 ["svelte/rsvelte-tests-core-3/svelte_ignore_comment_attachment_2256/comma_separated_codes_suppress/c91de8241b3a0217.svelte".skip]
@@ -5248,6 +5246,7 @@
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_style_directive_blanking/the_quote_comes_from_the_source/d4bb55ff2d386e22.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server passes a `style:` value's raw text, so an entity in it is escaped twice (`a&amp;amp;b`), unlike the client"
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
 
 ["svelte/rsvelte/pattern/css/attribute-selector-value-escapes.svelte".skip]
 "svelte.compile" = "upstream bug: svelte 5.57.3 matches an attribute selector's value with its CSS escapes undecoded (`a\\20 b` is not `a b`), so it prunes or misplaces the rule for the element CSS matches"
@@ -5329,6 +5328,7 @@
 "svelte.check" = "upstream bug: svelte2tsx blanks a style sheet with a regular expression that needs `</style>`, so at another closer it leaves the CSS in its TSX and TypeScript reports it as JSX"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/56133462a29e565e.svelte".skip]
+"svelte.lint" = "upstream bug: @typescript-eslint/no-unused-vars throws on the name a `$:` assignment declares, which svelte-eslint-parser defines with a kind of definition the rule does not know"
 "svelte.check" = "legacy: `$:` is Svelte 4 syntax, and svelte rejects this component in runes mode (legacy_reactive_statement_invalid)"
 
 ["svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-wrong-usage/input.svelte".skip]
@@ -7232,6 +7232,15 @@
 
 ["svelte/svelte-spa-router/examples/dynamic-imports/src/routes/Wild.svelte".skip]
 "svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/rsvelte/lint/no-unused-svelte-ignore/23-plugin-rule-id.svelte".skip]
+"svelte.lint" = "upstream bug: svelte/no-unused-svelte-ignore reports the words after the last code that no comma follows as unused codes, where Svelte's runes mode reads them as prose"
+
+["svelte/svelte/packages/svelte/tests/migrate/samples/svelte-ignore/input.svelte".skip]
+"svelte.lint" = "upstream bug: svelte/no-unused-svelte-ignore reports the words after the last code that no comma follows as unused codes, where Svelte's runes mode reads them as prose"
+
+["svelte/svelte/packages/svelte/tests/validator/samples/unknown-code/input.svelte".skip]
+"svelte.lint" = "upstream bug: svelte/no-unused-svelte-ignore reports the words after the last code that no comma follows as unused codes, where Svelte's runes mode reads them as prose"
 
 ["svelte/flowbite-svelte/src/routes/layouts/ComponentsLayout.svelte".skip]
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a regular expression or a comment in an expression as markup, so it folds the markup after it differently"
@@ -11713,3 +11722,42 @@
 
 ["svelte/rsvelte-format-boundary/shapes/generic-arrow/ts.svelte".skip]
 "svelte.format" = "oxc formatter: apps/oxfmt/DIVERGENCES.md#ts-in-vue-generic-trailing-comma"
+
+["svelte/svelte/packages/svelte/tests/runtime-legacy/samples/attribute-static-quotemarks/main.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/svelte/packages/svelte/tests/runtime-runes/samples/component-prop-unescaped/main.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/language-tools/packages/svelte2tsx/test/htmlx2jsx/samples/quotes-inside-quotes/input.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/rsvelte/lint/html-quotes/02-escape-avoidance.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/rsvelte/pattern/adversarial/attributes/attribute-quoting-hostile.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/rsvelte/pattern/issues/3149-scoped-class-escape.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/appwrite-console/src/routes/(public)/hackathon/+page.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#slash-spacing"
+
+["svelte/svelte/packages/svelte/tests/print/samples/style-comments/input.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#commented-as-uncommented"
+
+["svelte/svelte/packages/svelte/tests/print/samples/style-comments/output.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#commented-as-uncommented"
+
+["svelte/rsvelte-tests-core-2/parse_ast_official_shapes/print_reinserts_value_and_prelude_comments/6b51af6dc8919444.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#commented-as-uncommented"
+
+["svelte/rsvelte-tests-core-2/import_trailing_comment_4668/an_import_attributes_clause_on_the_next_line_still_joins/170dceea1f791cca.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#head-body-comment-relocation"
+
+["svelte/rsvelte-tests-formatter/markup_wrap/leading_regex_expression_tag_still_wraps_at_width/3ce6e102c001fabb.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 drops the parentheses around a regular expression that starts a markup tag (`{(/a/).b}` prints as `{/a/.b}`), which Svelte reads as a block's closing tag, so the output does not compile"
+
+["svelte/rsvelte/pattern/adversarial/expressions/regex-zoo.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 drops the parentheses around a regular expression that starts a markup tag (`{(/a/).b}` prints as `{/a/.b}`), which Svelte reads as a block's closing tag, so the output does not compile"

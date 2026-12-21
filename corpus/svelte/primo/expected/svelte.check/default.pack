@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 4565 src/lib/builder/Primo.svelte	json
+=== 4130 src/lib/builder/Primo.svelte	json
 [
 	{
 		"code": 2307,
@@ -59,18 +59,6 @@
 		"end": {
 			"line": 7,
 			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './stores/app/misc' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 48
-		},
-		"end": {
-			"line": 8,
-			"character": 67
 		}
 	},
 	{
@@ -143,18 +131,6 @@
 		"end": {
 			"line": 16,
 			"character": 73
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './stores/context' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 30
-		},
-		"end": {
-			"line": 17,
-			"character": 48
 		}
 	},
 	{
@@ -258,7 +234,7 @@
 === 3 src/lib/builder/components/CodeEditor/CodeMirror.svelte	json
 []
 
-=== 1487 src/lib/builder/components/CodeEditor/MarkdownCodeMirror.svelte	json
+=== 1280 src/lib/builder/components/CodeEditor/MarkdownCodeMirror.svelte	json
 [
 	{
 		"code": 2307,
@@ -318,18 +294,6 @@
 		"end": {
 			"line": 6,
 			"character": 53
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './theme' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 28
-		},
-		"end": {
-			"line": 7,
-			"character": 37
 		}
 	},
 	{
@@ -401,7 +365,7 @@
 === 3 src/lib/builder/components/Fields/Condition.svelte	json
 []
 
-=== 3034 src/lib/builder/components/Fields/EntryContent.svelte	json
+=== 2811 src/lib/builder/components/Fields/EntryContent.svelte	json
 [
 	{
 		"code": 2307,
@@ -501,18 +465,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../../stores/app/misc' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 24
-		},
-		"end": {
-			"line": 11,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/builder/stores/context' or its corresponding type declarations.",
 		"start": {
 			"line": 12,
@@ -561,7 +513,7 @@
 	}
 ]
 
-=== 6011 src/lib/builder/components/Fields/FieldItem.svelte	json
+=== 5790 src/lib/builder/components/Fields/FieldItem.svelte	json
 [
 	{
 		"code": 2307,
@@ -585,18 +537,6 @@
 		"end": {
 			"line": 4,
 			"character": 32
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../stores/app/misc' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 30
-		},
-		"end": {
-			"line": 5,
-			"character": 53
 		}
 	},
 	{
@@ -913,7 +853,7 @@
 	}
 ]
 
-=== 2928 src/lib/builder/components/Fields/FieldsContent.svelte	json
+=== 2702 src/lib/builder/components/Fields/FieldsContent.svelte	json
 [
 	{
 		"code": 2307,
@@ -961,18 +901,6 @@
 		"end": {
 			"line": 47,
 			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../stores/app/misc.js' or its corresponding type declarations.",
-		"start": {
-			"line": 48,
-			"character": 52
-		},
-		"end": {
-			"line": 48,
-			"character": 78
 		}
 	},
 	{
@@ -2932,7 +2860,7 @@
 	}
 ]
 
-=== 3292 src/lib/builder/field-types/ImageField.svelte	json
+=== 3073 src/lib/builder/field-types/ImageField.svelte	json
 [
 	{
 		"code": 2307,
@@ -3028,18 +2956,6 @@
 		"end": {
 			"line": 9,
 			"character": 74
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../stores/context' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 30
-		},
-		"end": {
-			"line": 10,
-			"character": 49
 		}
 	},
 	{
@@ -3718,7 +3634,7 @@
 === 3 src/lib/builder/field-types/PageList.svelte	json
 []
 
-=== 3412 src/lib/builder/field-types/RepeaterFieldItem.svelte	json
+=== 2973 src/lib/builder/field-types/RepeaterFieldItem.svelte	json
 [
 	{
 		"code": 2307,
@@ -3825,30 +3741,6 @@
 		},
 		"end": {
 			"line": 13,
-			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../stores/app/misc' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 30
-		},
-		"end": {
-			"line": 14,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../stores/context' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 30
-		},
-		"end": {
-			"line": 15,
 			"character": 49
 		}
 	},
@@ -6976,7 +6868,7 @@
 	}
 ]
 
-=== 22190 src/lib/builder/views/editor/PageType.svelte	json
+=== 21964 src/lib/builder/views/editor/PageType.svelte	json
 [
 	{
 		"code": 2307,
@@ -7072,18 +6964,6 @@
 		"end": {
 			"line": 12,
 			"character": 78
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../stores/app/misc.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 41
-		},
-		"end": {
-			"line": 13,
-			"character": 67
 		}
 	},
 	{
@@ -9730,7 +9610,7 @@
 	}
 ]
 
-=== 2393 src/lib/builder/views/modal/PageTypeModal/PageTypeForm.svelte	json
+=== 2165 src/lib/builder/views/modal/PageTypeModal/PageTypeForm.svelte	json
 [
 	{
 		"code": 2307,
@@ -9814,18 +9694,6 @@
 		"end": {
 			"line": 9,
 			"character": 69
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../stores/context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 30
-		},
-		"end": {
-			"line": 10,
-			"character": 58
 		}
 	},
 	{
@@ -9957,7 +9825,7 @@
 === 3 src/lib/builder/views/modal/SectionEditor/FullCodeEditor.svelte	json
 []
 
-=== 7238 src/lib/builder/views/modal/SectionEditor/SectionEditor.svelte	json
+=== 7009 src/lib/builder/views/modal/SectionEditor/SectionEditor.svelte	json
 [
 	{
 		"code": 2307,
@@ -10017,18 +9885,6 @@
 		"end": {
 			"line": 11,
 			"character": 111
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../stores/app/misc.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 24
-		},
-		"end": {
-			"line": 13,
-			"character": 53
 		}
 	},
 	{
@@ -12673,7 +12529,7 @@
 	}
 ]
 
-=== 846 src/lib/components/ui/dialog/dialog-content.svelte	json
+=== 636 src/lib/components/ui/dialog/dialog-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -12697,18 +12553,6 @@
 		"end": {
 			"line": 2,
 			"character": 34
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 25
-		},
-		"end": {
-			"line": 4,
-			"character": 37
 		}
 	},
 	{
@@ -13413,7 +13257,7 @@
 	}
 ]
 
-=== 633 src/lib/components/ui/select/select-content.svelte	json
+=== 423 src/lib/components/ui/select/select-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -13425,18 +13269,6 @@
 		"end": {
 			"line": 1,
 			"character": 71
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 25
-		},
-		"end": {
-			"line": 2,
-			"character": 37
 		}
 	},
 	{
@@ -14453,7 +14285,7 @@
 	}
 ]
 
-=== 873 src/lib/components/ui/sidebar/sidebar-provider.svelte	json
+=== 658 src/lib/components/ui/sidebar/sidebar-provider.svelte	json
 [
 	{
 		"code": 2307,
@@ -14489,18 +14321,6 @@
 		"end": {
 			"line": 3,
 			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './constants.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 96
-		},
-		"end": {
-			"line": 5,
-			"character": 112
 		}
 	}
 ]
@@ -14613,7 +14433,7 @@
 	}
 ]
 
-=== 870 src/lib/components/ui/sidebar/sidebar.svelte	json
+=== 656 src/lib/components/ui/sidebar/sidebar.svelte	json
 [
 	{
 		"code": 2307,
@@ -14649,18 +14469,6 @@
 		"end": {
 			"line": 3,
 			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './constants.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 38
-		},
-		"end": {
-			"line": 5,
-			"character": 54
 		}
 	}
 ]

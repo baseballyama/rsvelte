@@ -288,7 +288,8 @@ fn typescript_in_blocks_matches_the_plugin() {
 #[test]
 fn a_typed_const_on_more_than_one_line_is_measured_up_to_its_first_line_break() {
     // crates/oxc_formatter_core/DIVERGENCES.md#multiline-text-measure: Prettier counts the whole
-    // string toward the line, so prettier-plugin-svelte 4.1.1 breaks the paragraph here.
+    // string toward the line, so prettier-plugin-svelte 4.2.0 breaks the paragraph here. Both
+    // measure `iiii` from the end of the tag's last line, where it no longer fits.
     assert_eq!(
         formatted(
             "<script lang=\"ts\"></script>\n<p>aaaa bbbb {@const a: number =\n  \
@@ -296,7 +297,7 @@ fn a_typed_const_on_more_than_one_line_is_measured_up_to_its_first_line_break() 
                 iiii</p>\n"
         ),
         "<script lang=\"ts\"></script>\n\n<p>aaaa bbbb {@const a: number =\n  \
-            1111111111111111111111111111111111111111111111111111111111111111111111111} \
+            1111111111111111111111111111111111111111111111111111111111111111111111111}\n  \
             iiii</p>\n"
     );
 }

@@ -139,7 +139,6 @@ svelte/language-tools/packages/language-server/src/plugins/typescript/service.ts
 svelte/language-tools/packages/language-server/src/server.ts	refused
 svelte/language-tools/packages/language-server/src/svelte-check.ts	refused
 svelte/language-tools/packages/language-server/test/plugins/typescript/features/CodeActionsProvider.test.ts	mismatch
-svelte/language-tools/packages/language-server/test/plugins/typescript/features/CompletionProvider.test.ts	mismatch
 svelte/language-tools/packages/language-server/test/plugins/typescript/module-loader.test.ts	mismatch
 svelte/language-tools/packages/svelte-check/src/index.ts	refused
 svelte/language-tools/packages/svelte-check/src/writers.ts	refused
@@ -268,7 +267,6 @@ svelte/language-tools/packages/typescript-plugin/src/module-loader.ts	refused
 svelte/language-tools/packages/typescript-plugin/src/project-svelte-files.ts	refused
 svelte/language-tools/packages/typescript-plugin/src/svelte-snapshots.ts	refused
 svelte/layerchart/bundle-analyzer/bundle-scenarios.ts	mismatch
-svelte/layerchart/docs/src/lib/llms/utils.ts	mismatch
 svelte/layerchart/docs/src/routes/docs/showcase/dependency.remote.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/Highlight/Highlight.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/TransformContext.svelte.test.ts	mismatch
@@ -398,7 +396,6 @@ svelte/skeleton/sites/plus.skeleton.dev/src/lib/navigation/routes.ts	mismatch
 svelte/skeleton/sites/plus.skeleton.dev/src/lib/remote/templates/get-templates.remote.ts	mismatch
 svelte/skeleton/sites/skeleton.dev/src/pages/api/og-image/index.ts	mismatch
 svelte/svar-grid/store/src/DataStore.ts	mismatch
-svelte/svar-grid/store/test/datastore.spec.ts	mismatch
 svelte/svelte-command-palette/src/tests/utils/runAction.test.ts	mismatch
 svelte/svelte-eslint-parser/src/parser/analyze-scope.ts	mismatch
 svelte/svelte-eslint-parser/src/parser/style-context.ts	mismatch
@@ -440,7 +437,6 @@ svelte/svelte-material-ui/packages/tooltip/src/mdc/foundation.ts	refused
 svelte/svelte-put/sites/docs/src/lib/popover/compute.ts	mismatch
 svelte/svelte-toolbelt/src/lib/utils/is.test.ts	mismatch
 svelte/svelte-virtuallists/src/lib/index.ts	refused
-svelte/sveltepress/packages/theme-blog/src/rehype-figure.ts	mismatch
 svelte/sveltepress/packages/twoslash/src/components/types.ts	refused
 svelte/sveltepress/packages/twoslash/src/renderer-floating-svelte/index.ts	mismatch
 svelte/svelteui/packages/svelteui-composables/src/actions/use-download/use-download.ts	mismatch
@@ -520,6 +516,7 @@ svelte/typescript/classes/constructorDeclarations/classConstructorParametersAcce
 svelte/typescript/classes/constructorDeclarations/classConstructorParametersAccessibility2.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorDefaultValuesReferencingThis.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorImplementationWithDefaultValues2.svelte.ts	refused
+svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorOverloadsWithDefaultValues.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorParameterProperties.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorParameterProperties2.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/declarationEmitReadonly.svelte.ts	refused
@@ -753,6 +750,8 @@ svelte/typescript/parser/ecmascript5/ModuleDeclarations/parserModuleDeclaration3
 svelte/typescript/parser/ecmascript5/ObjectTypes/parserObjectType6.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList11.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList13.svelte.ts	refused
+svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList15.svelte.ts	refused
+svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList17.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList3.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList5.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList7.svelte.ts	refused
@@ -783,6 +782,7 @@ svelte/typescript/statements/VariableStatements/usingDeclarations/usingDeclarati
 svelte/typescript/statements/for-inStatements/for-inStatements.svelte.ts	refused
 svelte/typescript/statements/forStatements/forStatements.svelte.ts	refused
 svelte/typescript/statements/forStatements/forStatementsMultipleInvalidDecl.svelte.ts	refused
+svelte/typescript/statements/forStatements/forStatementsMultipleValidDecl.svelte.ts	mismatch
 svelte/typescript/statements/ifDoWhileStatements/ifDoWhileStatements.svelte.ts	refused
 svelte/typescript/statements/returnStatements/returnStatementNoAsiAfterTransform.svelte.ts	mismatch
 svelte/typescript/statements/switchStatements/switchStatements.svelte.ts	refused

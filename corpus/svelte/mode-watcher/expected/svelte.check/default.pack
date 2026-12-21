@@ -116,49 +116,11 @@
 	}
 ]
 
-=== 424 packages/mode-watcher/src/lib/components/mode-watcher-full.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../mode.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 32
-		},
-		"end": {
-			"line": 1,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 34
-		},
-		"end": {
-			"line": 2,
-			"character": 47
-		}
-	}
-]
+=== 3 packages/mode-watcher/src/lib/components/mode-watcher-full.svelte	json
+[]
 
-=== 214 packages/mode-watcher/src/lib/components/mode-watcher-lite.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 34
-		},
-		"end": {
-			"line": 1,
-			"character": 47
-		}
-	}
-]
+=== 3 packages/mode-watcher/src/lib/components/mode-watcher-lite.svelte	json
+[]
 
 === 1324 packages/mode-watcher/src/lib/components/mode-watcher.svelte	json
 [

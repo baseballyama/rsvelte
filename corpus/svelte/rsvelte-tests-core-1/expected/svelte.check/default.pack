@@ -7857,12 +7857,6 @@
 === 3 compiler/tests/diagnostic_locates_default_slot_content_conflict/4b834b21886cb0b9.svelte	json
 []
 
-=== 3 compiler/tests/diagnostic_locates_dollar_binding_declarations/006355ef73142e17.svelte	json
-[]
-
-=== 3 compiler/tests/diagnostic_locates_dollar_binding_imports/d9fbfc9cb461187b.svelte	json
-[]
-
 === 3 compiler/tests/diagnostic_locates_duplicate_component_slot_attributes/e5280b1a65fd62b7.svelte	json
 []
 
@@ -7906,21 +7900,6 @@
 		}
 	}
 ]
-
-=== 3 compiler/tests/diagnostics_locate_global_css_validation_nodes/78ba1da507b27d53.svelte	json
-[]
-
-=== 3 compiler/tests/diagnostics_locate_global_css_validation_nodes/a6ad980048d214df.svelte	json
-[]
-
-=== 3 compiler/tests/diagnostics_locate_global_css_validation_nodes/aa386de067c642e6.svelte	json
-[]
-
-=== 3 compiler/tests/diagnostics_locate_global_css_validation_nodes/c091945fafbacfc1.svelte	json
-[]
-
-=== 3 compiler/tests/diagnostics_locate_global_css_validation_nodes/f0bea7f51d3ad2b0.svelte	json
-[]
 
 === 3 compiler/tests/dollar_import_diagnostic_uses_the_imported_identifier/22cf7bd0b1ec7220.svelte	json
 []
@@ -9988,9 +9967,6 @@
 []
 
 === 3 css_sass_error_position/a_pseudo_element_and_a_vendor_prefix_read_as_names_too/86105588f2241e84.svelte	json
-[]
-
-=== 3 css_sass_error_position/content_that_forms_no_rule_at_all_still_reports_at_the_block_end/27754a3a62db163d.svelte	json
 []
 
 === 3 css_sass_error_position/unprocessed_indented_sass_errors_after_the_first_property_colon/b00e59ebc1ef01f6.svelte	json

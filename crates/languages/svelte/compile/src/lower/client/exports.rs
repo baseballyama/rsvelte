@@ -56,7 +56,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             if let Some(setter) = setter {
                 let parameters = b.parameters(["$$value"]);
                 properties.push(b.accessor(
-                    oxc_ast::ast::PropertyKind::Set,
+                    oxc_ast::ast::ObjectMethodKind::Set,
                     alias,
                     parameters,
                     [setter],

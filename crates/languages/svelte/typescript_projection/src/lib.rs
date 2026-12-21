@@ -4,7 +4,7 @@ mod buffers;
 pub mod content_mapper;
 mod lower;
 mod syntax_tree;
-pub use lower::{Refusal, Resolve, lower, lower_alone, store_reads};
+pub use lower::{Refusal, Resolve, component_tags, lower, lower_alone, store_reads};
 pub use syntax_tree::SyntaxTree;
 mod emit;
 pub use emit::emit;

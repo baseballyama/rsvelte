@@ -106,7 +106,7 @@ impl Builder<'_> {
                             document_span(declaration.span),
                             &mut bindings,
                             &mut edits,
-                        )?);
+                        ));
                     }
                 }
             }
@@ -283,7 +283,11 @@ impl Builder<'_> {
                 self.export_pattern(&assignment.left, exports)?;
             }
             BindingPattern::ArrayPattern(array) => {
-                for element in array.elements.iter().flatten() {
+                for element in array
+                    .elements
+                    .iter()
+                    .filter_map(oxc_ast::ast::ArrayPatternElement::as_binding_pattern)
+                {
                     self.export_pattern(element, exports)?;
                 }
                 if let Some(rest) = &array.rest {
@@ -294,9 +298,14 @@ impl Builder<'_> {
         Ok(())
     }
 
-    fn export_property(&mut self, name: oxc_span::Span, exports: &mut Buffer<Export>) {
-        let name = self.source(name, None);
-        let value = self.tree.push(Node::TypeQuery(name));
+    fn export_property(&mut self, name_span: oxc_span::Span, exports: &mut Buffer<Export>) {
+        let name = self.source(name_span, None);
+        // svelte2tsx writes the contract unmapped, so svelte-check drops what TypeScript finds in
+        // it, such as a name a stray `}` left out of scope.
+        let read = self
+            .tree
+            .push(Node::UnmappedSource(document_span(name_span)));
+        let value = self.tree.push(Node::TypeQuery(read));
         exports.push(Export { name, value });
     }
 
@@ -309,25 +318,23 @@ impl Builder<'_> {
         declaration: Span,
         bindings: &mut Buffer<NodeIdentifier>,
         edits: &mut Buffer<Edit>,
-    ) -> Result<NodeIdentifier> {
+    ) -> NodeIdentifier {
         let statement = declaration.start_offset;
         let BindingPattern::ObjectPattern(object) = pattern else {
             if let Some(typed) = typed {
-                return Ok(self.typed_props(typed, statement, edits));
+                return self.typed_props(typed, statement, edits);
             }
             // svelte2tsx names an undeclared `$$ComponentProps` here, which TypeScript reads as
             // `any`.
-            return Ok(self.tree.push(Node::Identifier("any")));
+            return self.tree.push(Node::Identifier("any"));
         };
         // svelte2tsx types a route file's untyped props by their names alone.
         let route = self.route.filter(|_| typed.is_none());
         let mut reads = Buffer::new(0);
         for property in &object.properties {
+            // svelte2tsx types the other props and reads a computed key as any name.
             if property.key.is_computed() {
-                return Err(refuse(
-                    "computed props contracts",
-                    document_span(property.span),
-                ));
+                continue;
             }
             let default = match &property.value {
                 BindingPattern::AssignmentPattern(assignment) => Some(&assignment.right),
@@ -357,13 +364,13 @@ impl Builder<'_> {
             });
         }
         if let Some(typed) = typed {
-            return Ok(self.typed_props(typed, statement, edits));
+            return self.typed_props(typed, statement, edits);
         }
         let at = [statement, at, pattern.span().end];
         if let Some(route) = route {
-            return Ok(self.route_props(route, object, at, edits));
+            return self.route_props(route, object, at, edits);
         }
-        Ok(self.untyped_props(object, at, edits))
+        self.untyped_props(object, at, edits)
     }
 
     fn untyped_prop(&mut self) -> NodeIdentifier {
@@ -390,7 +397,7 @@ impl Builder<'_> {
             // The compiler names the prop `String(key.value)`, not as the key is written.
             _ => match literal_key_name(key) {
                 Some(name) => self.tree.computed_string_literal(&name),
-                None => unreachable!("a computed props key is refused before its binding"),
+                None => unreachable!("a computed props key is skipped before its binding"),
             },
         }
     }

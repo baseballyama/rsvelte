@@ -50,7 +50,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             if path.default {
                 value = b.runtime("derived_safe_equal", [value]);
             }
-            declarations.push(b.let_(&path.binding.name, Some(value)));
+            declarations.push(b.let_at(&path.binding.name, path.binding.span, Some(value)));
         }
     }
 }

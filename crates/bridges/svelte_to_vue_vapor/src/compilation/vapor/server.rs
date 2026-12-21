@@ -48,7 +48,7 @@ impl<'o> Emitter<'_, 'o> {
         let render = b.arrow(b.parameters(["$$ssr_parent"]), content);
         let printed = b.call(b.member(b.id("_ctx"), "renderContent"), [b.id("_parent")]);
         let push = b.statement(b.call(b.id("_push"), [printed]));
-        let ssr_render = b.function_expression(
+        let ssr_render = b.function(
             None,
             b.parameters(["_ctx", "_push", "_parent"]),
             [push],
