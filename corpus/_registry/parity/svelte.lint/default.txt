@@ -1,4 +1,4 @@
-# svelte.lint/default: 40954 match
+# svelte.lint/default: 40949 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	js-equivalent
@@ -34,15 +34,12 @@ svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	js-equivalent
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	js-equivalent
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	js-equivalent
-svelte/language-tools/packages/svelte2tsx/test/htmlx2jsx/samples/directive-quoted/input.svelte	mismatch
 svelte/language-tools/packages/svelte2tsx/test/htmlx2jsx/samples/editing-animation/input.svelte	js-equivalent
 svelte/language-tools/packages/svelte2tsx/test/htmlx2jsx/samples/editing-if/input.svelte	js-equivalent
 svelte/language-tools/packages/svelte2tsx/test/htmlx2jsx/samples/ts-in-template.v5/input.svelte	mismatch
-svelte/language-tools/packages/svelte2tsx/test/sourcemaps/samples/action-directive/input.svelte	mismatch
 svelte/language-tools/packages/svelte2tsx/test/sourcemaps/samples/import-equal/input.svelte	mismatch
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/$store-as-directive/input.svelte	mismatch
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	js-equivalent
-svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/comments-in-attributes.v5/input.svelte	mismatch
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/editing-mustache/input.svelte	js-equivalent
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/store-destructuring/input.svelte	js-equivalent
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes/+page.svelte	js-equivalent
@@ -100,6 +97,7 @@ svelte/rsvelte-tests-core-1/compiler/tests/typescript_is_stripped_on_the_parser_
 svelte/rsvelte-tests-core-1/const_tag_parse_error_3691/an_unparseable_initializer_is_rejected/5be5d4786e84cdc5.svelte	js-equivalent
 svelte/rsvelte-tests-core-1/const_tag_parse_error_3691/an_unparseable_initializer_is_rejected/7629f90e90227ecd.svelte	js-equivalent
 svelte/rsvelte-tests-core-1/const_tag_parse_error_3691/an_unparseable_initializer_is_rejected/a6407f7a66469096.svelte	js-equivalent
+svelte/rsvelte-tests-core-1/css_identifier_required/a_pseudo_class_and_an_attribute_still_need_one/82707306ed0bcdd9.svelte	unexpected
 svelte/rsvelte-tests-core-2/declaration_tag_keyword_3692/a_type_alias_is_a_declaration_only_in_typescript/31d56272e52457e9.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/declaration_tag_missing_initializer_3705/neighbouring_declaration_shapes_keep_their_existing_outcomes/79df455b3881d80f.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/duplicate_let_function/let_then_function_errors/38b2ebf41a65088d.svelte	js-equivalent
@@ -235,7 +233,6 @@ svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/an_optional_class_memb
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/an_optional_class_member_is_rejected_with_acorn_wording/933c43b5ecea7c0f.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/an_optional_class_member_is_rejected_with_acorn_wording/b611f4664876adf7.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/an_optional_class_member_is_rejected_with_acorn_wording/d914ca9004dacbb3.svelte	js-equivalent
-svelte/rsvelte-tests-core-2/parse_ast_comment_attachment_4133/a_comment_before_a_parenthesized_template_expression_is_dropped_with_the_parens/29a76cd13f320fec.svelte	mismatch
 svelte/rsvelte-tests-core-2/parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/0f1f907a1ad44d35.svelte	mismatch
 svelte/rsvelte-tests-core-2/parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/3dd12a7cda8e4165.svelte	mismatch
 svelte/rsvelte-tests-core-2/parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/58cef0969dcf6b6c.svelte	mismatch
@@ -258,6 +255,10 @@ svelte/rsvelte-tests-core-3/real_world_false_positives/typescript_grammar_rules_
 svelte/rsvelte-tests-core-3/real_world_false_positives/typescript_grammar_rules_acorn_does_check_stay_parse_errors/af2787da59b35a7f.svelte	js-equivalent
 svelte/rsvelte-tests-core-3/snippet_header_typescript_guard/an_unterminated_type_parameter_list_is_unexpected_eof/691e470a6e4c4d4e.svelte	mismatch
 svelte/rsvelte-tests-core-3/snippet_param_default_parens_4384/the_client_matches_the_official_compiler/4a893afa07686248.svelte	js-equivalent
+svelte/rsvelte-tests-core-3/snippet_template_errors/let_directive_on_a_component_with_a_children_snippet/286cd4ee2b4823d0.svelte	mismatch
+svelte/rsvelte-tests-core-3/snippet_template_errors/let_directive_on_a_component_with_a_children_snippet/f601b84b3fb695c0.svelte	mismatch
+svelte/rsvelte-tests-core-3/snippet_template_errors/let_directive_on_a_component_with_a_children_snippet/fa9f939c4b5ce5ff.svelte	mismatch
+svelte/rsvelte-tests-core-3/snippet_template_errors/svelte_component_is_checked_too/fb85c1939a22f116.svelte	mismatch
 svelte/rsvelte-tests-core-3/tag_directive_parse_errors/await_head_propagates_js_parse_errors/79f5f25882e6934e.svelte	js-equivalent
 svelte/rsvelte-tests-core-3/tag_directive_parse_errors/const_tag_propagates_js_parse_errors/4f3b5e818c6180ec.svelte	js-equivalent
 svelte/rsvelte-tests-core-3/tag_directive_parse_errors/render_tag_propagates_js_parse_errors/a88a72d75ba45a21.svelte	js-equivalent
@@ -797,12 +798,17 @@ svelte/rsvelte-tests-core-3/wrapper_absorbs_leftover_bracket_4387/the_residue_is
 svelte/rsvelte-tests-core-3/wrapper_absorbs_leftover_bracket_4387/the_residue_is_still_the_residue/b17a6f720624283f.svelte	js-equivalent
 svelte/rsvelte-tests-core-3/wrapper_absorbs_leftover_bracket_4387/the_residue_is_still_the_residue/c61a87689f5ef542.svelte	js-equivalent
 svelte/rsvelte-tests-core-3/wrapper_absorbs_leftover_bracket_4387/the_residue_is_still_the_residue/db15c02548f82f9d.svelte	js-equivalent
+svelte/rsvelte-tests-core-3/wrapper_only_parse_error_4083/every_host_accepts_what_upstream_accepts/cac5edaa93e04d7d.svelte	mismatch
 svelte/rsvelte-tests-core-3/wrapper_only_parse_error_4083/the_retry_widens_nothing_upstream_rejects/3eaadf3dbbde0f43.svelte	mismatch
+svelte/rsvelte-tests-core-3/wrapper_only_parse_error_4083/the_source_s_own_parenthesis_is_still_rejected/ba198887ad071d57.svelte	mismatch
 svelte/rsvelte-tests-formatter/typescript/non_ts_component_does_not_parse_ts_syntax/9bf10663481a3c3d.svelte	mismatch
 svelte/rsvelte-tests-formatter/typescript/plain_script_with_import_type_formats_as_ts/4c8f2777ba39e75b.svelte	js-equivalent
 svelte/rsvelte-tests-formatter/typescript/plain_script_with_ts_template_expr_triggers_ts_retry/676842df71c3cf7b.svelte	mismatch
 svelte/rsvelte-tests-formatter/typescript/plain_script_with_typeof_generic_formats_as_ts/021c26b1a4368b0c.svelte	js-equivalent
 svelte/rsvelte-tests-formatter/typescript/plain_script_with_typeof_generic_formats_as_ts/d64ae6148180ecd1.svelte	js-equivalent
+svelte/rsvelte-tests-formatter/wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/28b0870e9f3ca7af.svelte	mismatch
+svelte/rsvelte-tests-formatter/wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/e7a499ef98703348.svelte	mismatch
+svelte/rsvelte-tests-formatter/wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/f9f986055bb8c660.svelte	mismatch
 svelte/rsvelte-tests/rsvelte_capi/envelope/parse_error_returns_ok_false_envelope/8e1bcd9b9718852e.svelte	mismatch
 svelte/rsvelte-tests/rsvelte_check/svelte_check/overlay/tests/external_package_emits_every_component_shadow/757870d4c00a9bdd.svelte	js-equivalent
 svelte/rsvelte-tests/rsvelte_check/svelte_check/runner/tests/compiler_errors_keep_their_specific_code/a2b0f77fff2325e8.svelte	js-equivalent
@@ -865,11 +871,11 @@ svelte/svelte-material-ui/packages/data-table/src/Pagination.svelte	unexpected
 svelte/svelte-material-ui/packages/layout-grid/src/LayoutGrid.svelte	mismatch
 svelte/svelte-material-ui/packages/menu/src/SelectionGroup.svelte	unexpected
 svelte/svelte-virtuallists/src/lib/VirtualListNew.svelte	unexpected
+svelte/svelte/packages/svelte/tests/compiler-errors/samples/const-tag-snippet-invalid-reference-2/main.svelte	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/dollar-binding-global/main.svelte	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/illegal-expression/main.svelte	js-equivalent
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/malformed-snippet-2/main.svelte	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/render-tag-invalid-call/main.svelte	mismatch
-svelte/svelte/packages/svelte/tests/compiler-errors/samples/runes-export-let/main.svelte	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/runes-wrong-derived-args/main.svelte	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/runes-wrong-derived-args/main.svelte.js	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/store-autosub-context-module/main.svelte	mismatch
@@ -878,7 +884,6 @@ svelte/svelte/packages/svelte/tests/preprocess/samples/comments/output.svelte	mi
 svelte/svelte/packages/svelte/tests/preprocess/samples/script-multiple/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/preprocess/samples/script-multiple/output.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/declaration-tag-already-declared/input.svelte	mismatch
-svelte/svelte/packages/svelte/tests/validator/samples/default-export-indirect/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/dollar-global-in-markup/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/dollar-global-in-script/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/dynamic-element-invalid-tag/input.svelte	mismatch
