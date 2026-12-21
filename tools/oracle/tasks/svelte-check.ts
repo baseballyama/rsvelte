@@ -24,6 +24,11 @@ interface Finding {
 	end: unknown;
 }
 
+/** Whether `file` is a `svelte.config.*`, which svelte-check loads from its directory. */
+function isSvelteConfig(file: string): boolean {
+	return /(^|\/)svelte\.config\.[cm]?[jt]s$/.test(file);
+}
+
 /** One svelte-check run over a workspace holding every unit of a source at its own path. */
 function check(units: Unit[]): Map<string, Record<string, Artifact>> {
 	const ws = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'svelte-check-')));
@@ -32,8 +37,9 @@ function check(units: Unit[]): Map<string, Record<string, Artifact>> {
 		// Only `svelte` resolves, as for rsvelte, which is given the same package.
 		fs.mkdirSync(path.join(ws, 'node_modules'));
 		fs.symlinkSync(path.join(NODE_MODULES, 'svelte'), path.join(ws, 'node_modules/svelte'));
-		// A plain `.ts` unit stays out, as it does from rsvelte's corpus project.
-		for (const unit of units.filter((u) => u.lang !== 'ts')) {
+		// Every unit of the source is in the project, so a component reads the `.ts` files it imports,
+		// except a Svelte configuration, which svelte-check would load and run.
+		for (const unit of units.filter((u) => !isSvelteConfig(u.path))) {
 			const file = path.join(ws, unit.path);
 			fs.mkdirSync(path.dirname(file), { recursive: true });
 			fs.writeFileSync(file, unit.src);

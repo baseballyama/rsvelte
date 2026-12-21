@@ -4,15 +4,15 @@
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
+use base::{BaseProject, base_project};
 use overlay::{overlay_roots, tsconfig_json};
 use rsvelte_kernel::performance::measurement;
 use rsvelte_kernel::source::paths;
 use rsvelte_kernel::source::positions::{LineBreaks, LineIndex, Span};
 use rsvelte_typescript_api::{Layer, Position, Project, Session};
-use selection::Selected;
-use shares::{Checked, Helpers, check_shares};
+use shares::{Checked, Helpers, Idle, Modules, check_shares};
 use untyped::{UntypedDocuments, UntypedImport, UntypedJavaScript, ambient};
 
 use super::{StandIn, Tsc, TypeScriptEnv};
@@ -119,7 +119,7 @@ impl Tsc {
                 req,
                 (base.as_deref(), &root),
                 (&overlay, &store),
-                &javascript,
+                (&javascript, &paths),
                 &mut layer,
             )
             .map_err(failed)?;
@@ -131,61 +131,63 @@ impl Tsc {
             declarations,
             (&overlay, &mut layer),
         );
+        let mut external = std::mem::take(&mut own.selected.external);
+        let documents = (root.as_path(), paths.as_slice());
+        // Where the selection resolved the imports, the components a search of `node_modules`
+        // finds read as untyped in the one check.
+        let resolved = own.modules.take();
+        let untyped_projections = match &resolved {
+            Some(modules) => untyped_store(req, documents, modules, &mut external, &store)?,
+            None => None,
+        };
+        let store = untyped_projections.clone().unwrap_or(store);
         let config = root.join(OVERLAY_CONFIG);
         layer.files.insert(
             config.clone(),
             tsconfig_json(base.as_deref(), req, &own, &roots, Some(&store)),
         );
-        let files: Vec<&Path> = paths.iter().map(PathBuf::as_path).collect();
-        let mut external = std::mem::take(&mut own.selected.external);
+        let mut files: Vec<&Path> = paths.iter().map(PathBuf::as_path).collect();
         // Where an import of JavaScript may be untyped, the checker resolves each import.
-        let resolve =
-            (all_untyped || !external.is_empty()).then_some((req, paths.as_slice(), &javascript));
+        let resolve = resolved.is_none() && (all_untyped || !external.is_empty());
+        let resolve = resolve.then_some((req, paths.as_slice(), &javascript));
         // Where the overlay adds no root, no `paths` and no option, and the layer only what the
         // disk holds, the check's project is the one the listing opened.
-        let opened = (left.check.zip(left.open)).filter(|_| {
-            !adds_roots
-                && req.env.paths.is_empty()
-                && !own.script_modules
-                && resolve.is_none()
-                && as_on_disk(req, (&root, &paths), &layer, &config)
-        });
+        let opened = if untyped_projections.is_some() {
+            Some(open_loaded(&mut session, &config, &layer, &mut files).map_err(failed)?)
+        } else {
+            (left.check.zip(left.open)).filter(|_| {
+                !adds_roots
+                    && req.env.paths.is_empty()
+                    && !own.script_modules
+                    && resolve.is_none()
+                    && as_on_disk(req, (&root, &paths), &layer, &config)
+            })
+        };
         let helpers = self.helpers(paths.len(), &root, left.open);
-        let (mut checked, idle) = check_shares(
-            &mut session,
-            helpers,
-            (&config, opened),
-            &layer,
-            &files,
-            resolve,
-        )
-        .map_err(failed)?;
-        untyped::drop_loaded(req, &checked.modules, &mut external);
-        if !external.is_empty() {
+        let shares = (config.as_path(), opened);
+        let (mut checked, idle) =
+            check_shares(&mut session, helpers, shares, &layer, &files, resolve).map_err(failed)?;
+        let again = match resolved {
+            Some(modules) => {
+                checked.modules = modules;
+                None
+            }
+            None => untyped_store(req, documents, &checked.modules, &mut external, &store)?,
+        };
+        if let Some(untyped_store) = again {
             // The components a search of `node_modules` finds read as untyped JavaScript, which
             // the projections say, so the files are checked again with them, by as many
             // processes as checked them before.
-            let store = mapped::untyped_store(req, &root, &paths, &external, store)?;
-            let text = tsconfig_json(base.as_deref(), req, &own, &roots, Some(&store));
-            layer.files.insert(config.clone(), text);
-            let helpers = Helpers {
-                most: idle.len() + 1,
-                at_once: true,
-                idle,
-                ..self.helpers(paths.len(), &root, None)
-            };
-            let modules = std::mem::take(&mut checked.modules);
-            checked = check_shares(&mut session, helpers, (&config, None), &layer, &files, None)
-                .map_err(failed)?
-                .0;
-            checked.modules = modules;
+            let text = tsconfig_json(base.as_deref(), req, &own, &roots, Some(&untyped_store));
+            let again = (config.as_path(), text, &mut layer, &mut files);
+            let first = (checked, idle);
+            checked = (self.check_again(&mut session, again, first, &root)).map_err(failed)?;
         }
         let untyped_documents = UntypedDocuments {
             all: all_untyped,
             javascript,
             external,
         };
-        let index = path_index(&paths);
         let mut untyped = untyped::imports(req, &checked.modules, &untyped_documents);
         let extensions = req.mapped_extensions();
         let config = |roots: &[PathBuf]| tsconfig_json(base.as_deref(), req, &own, roots, None);
@@ -200,16 +202,38 @@ impl Tsc {
         )
         .map_err(failed)?;
         // The session ends when it drops, which frees the snapshot with the process.
-        // A document the program does not reach at all is one the run was given, which
-        // svelte-check checks as a root.
-        let unloaded: Vec<bool> = (paths.iter())
-            .map(|path| untyped_documents.unloaded(path, &own.selected.reached))
-            .collect();
-        let diagnostics = self.findings(req, checked, &index, &unloaded, &untyped)?;
+        let unloaded = unloaded(&paths, &files, &untyped_documents, &own.selected.reached);
+        let diagnostics = self.findings(req, checked, &path_index(&paths), &unloaded, &untyped)?;
         Ok(Report {
             diagnostics,
             unloaded,
             root,
+        })
+    }
+
+    /// What a second check of `files` finds with the tsconfig `text` at `config`, by as many
+    /// processes as made the first check, with that check's modules; `files` keeps those its
+    /// program loads.
+    fn check_again(
+        &self,
+        session: &mut Session,
+        (config, text, layer, files): (&Path, String, &mut Layer, &mut Vec<&Path>),
+        (first, idle): (Checked, Vec<Idle>),
+        root: &Path,
+    ) -> Result<Checked, String> {
+        layer.files.insert(config.to_owned(), text);
+        let opened = open_loaded(session, config, layer, files)?;
+        let helpers = Helpers {
+            most: idle.len() + 1,
+            at_once: true,
+            idle,
+            ..self.helpers(files.len(), root, None)
+        };
+        let (checked, _) =
+            check_shares(session, helpers, (config, Some(opened)), layer, files, None)?;
+        Ok(Checked {
+            modules: first.modules,
+            ..checked
         })
     }
 
@@ -221,7 +245,7 @@ impl Tsc {
         req: &CheckRequest<'_>,
         (base, root): (Option<&Path>, &Path),
         overlay: (&Path, &Path),
-        javascript: &HashSet<PathBuf>,
+        (javascript, paths): (&HashSet<PathBuf>, &[PathBuf]),
         layer: &mut Layer,
     ) -> Result<(Session, Left, BaseProject), String> {
         let listed = (self.listed.lock())
@@ -229,7 +253,7 @@ impl Tsc {
             .take();
         let Some(listed) = listed else {
             let mut session = self.checker.session(root)?;
-            let own = base_project(&mut session, base, req, overlay, javascript, layer)?;
+            let own = base_project(&mut session, base, req, overlay, javascript, paths, layer)?;
             return Ok((session, Left::default(), own));
         };
         let Listed {
@@ -248,7 +272,7 @@ impl Tsc {
         if let Some(check) = check {
             session.release(check.snapshot)?;
         }
-        let own = base_project(&mut session, base, req, overlay, javascript, layer)?;
+        let own = base_project(&mut session, base, req, overlay, javascript, paths, layer)?;
         Ok((session, Left { open, check: None }, own))
     }
 
@@ -420,97 +444,6 @@ fn layer(
     Ok((layer, store, declarations))
 }
 
-/// What the overlay keeps of the project its tsconfig describes.
-#[derive(Default)]
-pub(super) struct BaseProject {
-    /// The root files, as the tsconfig selects them, components included.
-    roots: Vec<PathBuf>,
-    /// `compilerOptions.paths`, which the overlay's own `paths` would otherwise replace.
-    paths: Vec<(String, Vec<PathBuf>)>,
-    /// Which imports of JavaScript the options make untyped. Without a tsconfig,
-    /// `noImplicitAny` is off and such an import stays quiet.
-    untyped: UntypedJavaScript,
-    /// Whether modules resolve as `node16` or `nodenext` do.
-    node_resolution: bool,
-    /// Whether the file layer holds a declaration of a script module, such as `x.d.svelte.ts`.
-    script_modules: bool,
-    /// What the project the tsconfig selects holds beyond its roots, and of the JavaScript
-    /// documents where a package's JavaScript is untyped, those a search of `node_modules`
-    /// found.
-    selected: Selected,
-}
-
-/// The project of the tsconfig `base`, whose `javascript` documents a search of `node_modules`
-/// may find.
-fn base_project(
-    session: &mut Session,
-    base: Option<&Path>,
-    req: &CheckRequest<'_>,
-    (overlay, store): (&Path, &Path),
-    javascript: &HashSet<PathBuf>,
-    layer: &mut Layer,
-) -> Result<BaseProject, String> {
-    let Some(base) = base else {
-        return Ok(BaseProject::default());
-    };
-    let root = base.parent().ok_or("a tsconfig has a directory")?;
-    // Without a content-mapped document the tsconfig's own project is the selection's.
-    let selection = (req.env.content_mapper.is_some() && !req.mapped_extensions().is_empty())
-        .then(|| selection::config(req, root, base, store));
-    layer.files.extend(selection.iter().cloned());
-    let probe = (!javascript.is_empty()).then(|| untyped::probe(root, overlay, base));
-    layer.files.extend(probe.iter().flatten().cloned());
-    let mut configs = vec![base];
-    configs.extend(selection.iter().map(|(config, _)| config.as_path()));
-    configs.extend(probe.iter().map(|[.., (config, _)]| config.as_path()));
-    // One snapshot holds every project.
-    let mut projects = session.open(&configs, layer)?.into_iter();
-    let project = projects.next().ok_or("the checker opened no project")?;
-    let selection = match selection {
-        Some(_) => Some(projects.next().ok_or("the checker opened no selection")?),
-        None => None,
-    };
-    let untyped = match projects.next() {
-        Some(probe) => untyped::reported(session, &probe, overlay)?,
-        None => UntypedJavaScript::None,
-    };
-    let ask = (untyped == UntypedJavaScript::Packages).then_some(javascript);
-    let selection_project = selection.as_ref().unwrap_or(&project);
-    let mut selected = selection::selected(session, selection_project, ask)?;
-    let packaged = untyped::packaged(req, &selected.reached, javascript);
-    // The probe is opened only where a JavaScript file may be imported.
-    let untyped = if probe.is_none() && !packaged.is_empty() {
-        let probe = untyped::probe(root, overlay, base);
-        let config = probe[5].0.clone();
-        layer.files.extend(probe);
-        let opened = session.open(&[config.as_path()], layer)?;
-        let probe = opened.first().ok_or("the checker opened no probe")?;
-        let untyped = untyped::reported(session, probe, overlay)?;
-        session.release(probe.snapshot)?;
-        untyped
-    } else {
-        untyped
-    };
-    // TypeScript loads a package's JavaScript only where `allowJs` and `maxNodeModuleJsDepth` let
-    // it, as the probe says.
-    if untyped != UntypedJavaScript::None {
-        for path in packaged {
-            if session.from_external_library(selection_project, &path)? == Some(true) {
-                selected.external.insert(path);
-            }
-        }
-    }
-    session.release(project.snapshot)?;
-    Ok(BaseProject {
-        roots: selection.map_or(project.root_files, |selection| selection.root_files),
-        paths: project.paths,
-        untyped,
-        node_resolution: project.node_resolution,
-        script_modules: false,
-        selected,
-    })
-}
-
 /// What native TypeScript adds to a finding in code a content mapper synthesized.
 pub(super) const VIRTUAL_CODE: &str =
     "This location is in virtual code produced by the content mapper";
@@ -552,6 +485,52 @@ fn located(
     })
 }
 
+/// Drops from `external` each component an import of a typed document loads, as `modules` say,
+/// and the store in which those left read as untyped JavaScript, where one is a document.
+fn untyped_store(
+    req: &CheckRequest<'_>,
+    (root, paths): (&Path, &[PathBuf]),
+    modules: &Modules,
+    external: &mut HashSet<PathBuf>,
+    store: &Path,
+) -> Result<Option<PathBuf>, String> {
+    untyped::drop_loaded(req, modules, external);
+    let untyped = mapped::untyped_store(req, root, paths, external, store.to_owned())?;
+    Ok((untyped != store).then_some(untyped))
+}
+
+/// Per document at `paths`, whether TypeScript does not load it: the check's program holds
+/// `loaded`, and `untyped` says which TypeScript would not load. A document the program does not
+/// reach at all is one the run was given, which svelte-check checks as a root.
+fn unloaded(
+    paths: &[PathBuf],
+    loaded: &[&Path],
+    untyped: &UntypedDocuments,
+    reached: &HashSet<PathBuf>,
+) -> Vec<bool> {
+    let loaded: HashSet<&Path> = loaded.iter().copied().collect();
+    (paths.iter())
+        .map(|path| untyped.unloaded(path, reached) || !loaded.contains(path.as_path()))
+        .collect()
+}
+
+/// The check's project, opened with `config`, with `files` cut to those its program loads: an
+/// untyped projection imports nothing, so what only such a document imports is not loaded.
+fn open_loaded(
+    session: &mut Session,
+    config: &Path,
+    layer: &Layer,
+    files: &mut Vec<&Path>,
+) -> Result<(Project, Duration), String> {
+    let opening = Instant::now();
+    let project = (session.open(&[config], layer)?.into_iter().next())
+        .ok_or("the checker opened no project")?;
+    let open = opening.elapsed();
+    let program: HashSet<PathBuf> = session.source_file_names(&project)?.into_iter().collect();
+    files.retain(|file| program.contains(*file));
+    Ok((project, open))
+}
+
 /// `File '{0}' not found.`
 const FILE_NOT_FOUND: u32 = 6053;
 
@@ -568,6 +547,7 @@ fn unlocated(checker: &TypeChecker, d: &rsvelte_typescript_api::Diagnostic) -> S
     )
 }
 
+mod base;
 mod mapped;
 mod overlay;
 mod project;

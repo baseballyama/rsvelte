@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 424 src/lib/components/base/APITable.svelte	json
+=== 213 src/lib/components/base/APITable.svelte	json
 [
 	{
 		"code": 2307,
@@ -11,18 +11,6 @@
 		"end": {
 			"line": 8,
 			"character": 32
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../markdown' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 20
-		},
-		"end": {
-			"line": 9,
-			"character": 33
 		}
 	}
 ]
@@ -2334,20 +2322,8 @@
 	}
 ]
 
-=== 670 src/lib/components/blocks/integration/integration-eight.svelte	json
+=== 456 src/lib/components/blocks/integration/integration-eight.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../logos/logos' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 74
-		},
-		"end": {
-			"line": 1,
-			"character": 90
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/components/ui/button/button.svelte' or its corresponding type declarations.",
@@ -2374,20 +2350,8 @@
 	}
 ]
 
-=== 456 src/lib/components/blocks/integration/integration-five.svelte	json
+=== 242 src/lib/components/blocks/integration/integration-five.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../logos/logos' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 74
-		},
-		"end": {
-			"line": 3,
-			"character": 90
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/components/ui/button/button.svelte' or its corresponding type declarations.",
@@ -2402,20 +2366,8 @@
 	}
 ]
 
-=== 456 src/lib/components/blocks/integration/integration-four.svelte	json
+=== 242 src/lib/components/blocks/integration/integration-four.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../logos/logos' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 74
-		},
-		"end": {
-			"line": 3,
-			"character": 90
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/components/ui/button/button.svelte' or its corresponding type declarations.",
@@ -2430,23 +2382,10 @@
 	}
 ]
 
-=== 217 src/lib/components/blocks/integration/integration-one.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../logos/logos' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 74
-		},
-		"end": {
-			"line": 3,
-			"character": 90
-		}
-	}
-]
+=== 3 src/lib/components/blocks/integration/integration-one.svelte	json
+[]
 
-=== 685 src/lib/components/blocks/integration/integration-seven.svelte	json
+=== 471 src/lib/components/blocks/integration/integration-seven.svelte	json
 [
 	{
 		"code": 2307,
@@ -2471,35 +2410,11 @@
 			"line": 2,
 			"character": 56
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../logos/logos' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 74
-		},
-		"end": {
-			"line": 4,
-			"character": 90
-		}
 	}
 ]
 
-=== 895 src/lib/components/blocks/integration/integration-six.svelte	json
+=== 681 src/lib/components/blocks/integration/integration-six.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../logos/logos' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 44
-		},
-		"end": {
-			"line": 1,
-			"character": 60
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/components/ui/button/button.svelte' or its corresponding type declarations.",
@@ -2538,7 +2453,7 @@
 	}
 ]
 
-=== 688 src/lib/components/blocks/integration/integration-three.svelte	json
+=== 474 src/lib/components/blocks/integration/integration-three.svelte	json
 [
 	{
 		"code": 2307,
@@ -2550,18 +2465,6 @@
 		"end": {
 			"line": 2,
 			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../logos/logos' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 74
-		},
-		"end": {
-			"line": 3,
-			"character": 90
 		}
 	},
 	{
@@ -2578,20 +2481,8 @@
 	}
 ]
 
-=== 456 src/lib/components/blocks/integration/integration-two.svelte	json
+=== 242 src/lib/components/blocks/integration/integration-two.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../logos/logos' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 74
-		},
-		"end": {
-			"line": 3,
-			"character": 90
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/components/ui/button/button.svelte' or its corresponding type declarations.",
@@ -2852,20 +2743,8 @@
 === 3 src/lib/components/blocks/testimonial/testimonial-two.svelte	json
 []
 
-=== 414 src/lib/components/icons/code.svelte	json
+=== 213 src/lib/components/icons/code.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 31
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils' or its corresponding type declarations.",
@@ -2880,20 +2759,8 @@
 	}
 ]
 
-=== 420 src/lib/components/icons/css.svelte	json
+=== 213 src/lib/components/icons/css.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 37
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils' or its corresponding type declarations.",
@@ -2908,20 +2775,8 @@
 	}
 ]
 
-=== 420 src/lib/components/icons/github.svelte	json
+=== 213 src/lib/components/icons/github.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 37
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils' or its corresponding type declarations.",
@@ -2936,20 +2791,8 @@
 	}
 ]
 
-=== 420 src/lib/components/icons/linkedin.svelte	json
+=== 213 src/lib/components/icons/linkedin.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 37
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils' or its corresponding type declarations.",
@@ -2964,20 +2807,8 @@
 	}
 ]
 
-=== 420 src/lib/components/icons/markdown.svelte	json
+=== 213 src/lib/components/icons/markdown.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 37
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils' or its corresponding type declarations.",
@@ -2992,20 +2823,8 @@
 	}
 ]
 
-=== 414 src/lib/components/icons/mcp.svelte	json
+=== 213 src/lib/components/icons/mcp.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 31
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils' or its corresponding type declarations.",
@@ -3020,20 +2839,8 @@
 	}
 ]
 
-=== 414 src/lib/components/icons/svelte.svelte	json
+=== 213 src/lib/components/icons/svelte.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 31
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils' or its corresponding type declarations.",
@@ -3048,20 +2855,8 @@
 	}
 ]
 
-=== 414 src/lib/components/icons/terminal.svelte	json
+=== 213 src/lib/components/icons/terminal.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 31
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils' or its corresponding type declarations.",
@@ -3076,20 +2871,8 @@
 	}
 ]
 
-=== 423 src/lib/components/icons/twitter.svelte	json
+=== 213 src/lib/components/icons/twitter.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 40
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils' or its corresponding type declarations.",
@@ -3104,20 +2887,8 @@
 	}
 ]
 
-=== 414 src/lib/components/icons/typescript.svelte	json
+=== 213 src/lib/components/icons/typescript.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 31
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils' or its corresponding type declarations.",
@@ -3132,20 +2903,8 @@
 	}
 ]
 
-=== 414 src/lib/components/icons/youtube.svelte	json
+=== 213 src/lib/components/icons/youtube.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 31
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils' or its corresponding type declarations.",
@@ -3160,7 +2919,7 @@
 	}
 ]
 
-=== 458 src/lib/components/layout/DocsPageShell.svelte	json
+=== 235 src/lib/components/layout/DocsPageShell.svelte	json
 [
 	{
 		"code": 2307,
@@ -3172,18 +2931,6 @@
 		"end": {
 			"line": 11,
 			"character": 63
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './docs-layout-context' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 38
-		},
-		"end": {
-			"line": 12,
-			"character": 61
 		}
 	}
 ]
@@ -7699,7 +7446,7 @@
 	}
 ]
 
-=== 656 src/lib/components/ui/code/code-copy-button.svelte	json
+=== 446 src/lib/components/ui/code/code-copy-button.svelte	json
 [
 	{
 		"code": 2307,
@@ -7724,22 +7471,10 @@
 			"line": 2,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 42
-		},
-		"end": {
-			"line": 4,
-			"character": 54
-		}
 	}
 ]
 
-=== 1059 src/lib/components/ui/code/code-overflow.svelte	json
+=== 852 src/lib/components/ui/code/code-overflow.svelte	json
 [
 	{
 		"code": 2307,
@@ -7763,18 +7498,6 @@
 		"end": {
 			"line": 3,
 			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 40
-		},
-		"end": {
-			"line": 4,
-			"character": 49
 		}
 	},
 	{
@@ -7803,7 +7526,7 @@
 	}
 ]
 
-=== 839 src/lib/components/ui/code/code.svelte	json
+=== 431 src/lib/components/ui/code/code.svelte	json
 [
 	{
 		"code": 2307,
@@ -7815,30 +7538,6 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 36
-		},
-		"end": {
-			"line": 3,
-			"character": 45
 		}
 	},
 	{
@@ -7855,32 +7554,8 @@
 	}
 ]
 
-=== 1320 src/lib/components/ui/code/multiple-code.svelte	json
+=== 906 src/lib/components/ui/code/multiple-code.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 23
-		},
-		"end": {
-			"line": 2,
-			"character": 32
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 45
-		},
-		"end": {
-			"line": 3,
-			"character": 54
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@lucide/svelte/icons/chevron-down' or its corresponding type declarations.",
@@ -8275,7 +7950,7 @@
 	}
 ]
 
-=== 1787 src/lib/components/ui/copy-button/copy-button.svelte	json
+=== 1578 src/lib/components/ui/copy-button/copy-button.svelte	json
 [
 	{
 		"code": 2307,
@@ -8360,22 +8035,10 @@
 			"line": 16,
 			"character": 39
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 38
-		},
-		"end": {
-			"line": 17,
-			"character": 47
-		}
 	}
 ]
 
-=== 855 src/lib/components/ui/dialog/dialog-content.svelte	json
+=== 645 src/lib/components/ui/dialog/dialog-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -8399,18 +8062,6 @@
 		"end": {
 			"line": 2,
 			"character": 39
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 25
-		},
-		"end": {
-			"line": 4,
-			"character": 37
 		}
 	},
 	{
@@ -9795,7 +9446,7 @@
 	}
 ]
 
-=== 633 src/lib/components/ui/select/select-content.svelte	json
+=== 423 src/lib/components/ui/select/select-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -9807,18 +9458,6 @@
 		"end": {
 			"line": 1,
 			"character": 71
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 25
-		},
-		"end": {
-			"line": 2,
-			"character": 37
 		}
 	},
 	{
@@ -13722,7 +13361,7 @@
 	}
 ]
 
-=== 1901 src/lib/components/web/BlockPreview.svelte	json
+=== 1466 src/lib/components/web/BlockPreview.svelte	json
 [
 	{
 		"code": 2307,
@@ -13762,18 +13401,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../ui/copy-button' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 28
-		},
-		"end": {
-			"line": 9,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module 'runed' or its corresponding type declarations.",
 		"start": {
 			"line": 12,
@@ -13794,18 +13421,6 @@
 		"end": {
 			"line": 88,
 			"character": 36
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../ui/code/shiki' or its corresponding type declarations.",
-		"start": {
-			"line": 89,
-			"character": 40
-		},
-		"end": {
-			"line": 89,
-			"character": 58
 		}
 	},
 	{
@@ -13913,7 +13528,7 @@
 === 3 src/lib/components/web/Logo.svelte	json
 []
 
-=== 2341 src/lib/components/web/MistBlockPreview.svelte	json
+=== 1904 src/lib/components/web/MistBlockPreview.svelte	json
 [
 	{
 		"code": 2307,
@@ -13977,18 +13592,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../ui/copy-button' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 28
-		},
-		"end": {
-			"line": 10,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module 'runed' or its corresponding type declarations.",
 		"start": {
 			"line": 13,
@@ -14009,18 +13612,6 @@
 		"end": {
 			"line": 92,
 			"character": 36
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../ui/code/shiki' or its corresponding type declarations.",
-		"start": {
-			"line": 94,
-			"character": 40
-		},
-		"end": {
-			"line": 94,
-			"character": 58
 		}
 	},
 	{

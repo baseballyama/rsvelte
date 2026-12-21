@@ -109,6 +109,7 @@ fn typescript_view(
                 hidden: Vec::new(),
                 drops_unmapped: false,
                 inserted: Vec::new(),
+                component_tags: Vec::new(),
             })))
         }
     }

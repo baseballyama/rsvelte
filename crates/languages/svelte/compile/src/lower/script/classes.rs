@@ -9,7 +9,7 @@ use oxc_ast::ast::{
     UpdateOperator,
 };
 use oxc_ast_visit::{VisitMut, walk_mut};
-use oxc_span::SPAN;
+use oxc_span::{GetSpan, SPAN};
 use oxc_syntax::scope::ScopeFlags;
 
 use super::ScriptRewrite;
@@ -161,7 +161,13 @@ impl<'o> ScriptRewrite<'_, 'o> {
             signal: true,
             keeps: true,
         };
-        Some(rune_value(self, rune, argument, storage))
+        Some(rune_value(
+            self,
+            rune,
+            call.callee.span(),
+            argument,
+            storage,
+        ))
     }
 
     /// The getter and the setter of a public state field: on the client they read and write

@@ -141,7 +141,7 @@
 	}
 ]
 
-=== 654 packages/svelteui-composables/src/actions/use-click-outside/use-click-outside.stories.svelte	json
+=== 447 packages/svelteui-composables/src/actions/use-click-outside/use-click-outside.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -166,22 +166,10 @@
 			"line": 2,
 			"character": 50
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 30
-		},
-		"end": {
-			"line": 3,
-			"character": 39
-		}
 	}
 ]
 
-=== 663 packages/svelteui-composables/src/actions/use-focus-trap/use-focus-trap.stories.svelte	json
+=== 447 packages/svelteui-composables/src/actions/use-focus-trap/use-focus-trap.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -206,22 +194,10 @@
 			"line": 2,
 			"character": 81
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './use-focus-trap' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 27
-		},
-		"end": {
-			"line": 3,
-			"character": 45
-		}
 	}
 ]
 
-=== 437 packages/svelteui-composables/src/actions/use-move/use-move.stories.svelte	json
+=== 230 packages/svelteui-composables/src/actions/use-move/use-move.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -234,22 +210,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 22
-		},
-		"end": {
-			"line": 2,
-			"character": 31
-		}
 	}
 ]
 
-=== 654 packages/svelteui-composables/src/utilities/use-debounce/use-debounce.stories.svelte	json
+=== 447 packages/svelteui-composables/src/utilities/use-debounce/use-debounce.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -274,18 +238,6 @@
 			"line": 2,
 			"character": 56
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 29
-		},
-		"end": {
-			"line": 3,
-			"character": 38
-		}
 	}
 ]
 
@@ -305,7 +257,7 @@
 	}
 ]
 
-=== 437 packages/svelteui-core/src/components/Accordion/Accordion.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Accordion/Accordion.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -318,22 +270,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 27
-		},
-		"end": {
-			"line": 2,
-			"character": 36
-		}
 	}
 ]
 
-=== 856 packages/svelteui-core/src/components/ActionIcon/ActionIcon.stories.svelte	json
+=== 441 packages/svelteui-core/src/components/ActionIcon/ActionIcon.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -358,34 +298,10 @@
 			"line": 2,
 			"character": 47
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Group' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 23
-		},
-		"end": {
-			"line": 3,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 28
-		},
-		"end": {
-			"line": 4,
-			"character": 37
-		}
 	}
 ]
 
-=== 437 packages/svelteui-core/src/components/Alert/Alert.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Alert/Alert.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -398,22 +314,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 23
-		},
-		"end": {
-			"line": 2,
-			"character": 32
-		}
 	}
 ]
 
-=== 1269 packages/svelteui-core/src/components/AppShell/AppShell.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/AppShell/AppShell.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -426,70 +330,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Anchor' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 24
-		},
-		"end": {
-			"line": 2,
-			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Stack' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 23
-		},
-		"end": {
-			"line": 3,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Text' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 22
-		},
-		"end": {
-			"line": 4,
-			"character": 31
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Title' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 23
-		},
-		"end": {
-			"line": 5,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 56
-		},
-		"end": {
-			"line": 6,
-			"character": 65
-		}
 	}
 ]
 
-=== 645 packages/svelteui-core/src/components/AspectRatio/AspectRatio.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/AspectRatio/AspectRatio.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -502,34 +346,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 29
-		},
-		"end": {
-			"line": 2,
-			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Image' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 23
-		},
-		"end": {
-			"line": 3,
-			"character": 33
-		}
 	}
 ]
 
-=== 645 packages/svelteui-core/src/components/Badge/Badge.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Badge/Badge.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -542,34 +362,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Group' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 23
-		},
-		"end": {
-			"line": 2,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 23
-		},
-		"end": {
-			"line": 3,
-			"character": 32
-		}
 	}
 ]
 
-=== 870 packages/svelteui-core/src/components/Blockquote/Blockquote.stories.svelte	json
+=== 448 packages/svelteui-core/src/components/Blockquote/Blockquote.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -581,30 +377,6 @@
 		"end": {
 			"line": 1,
 			"character": 68
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 28
-		},
-		"end": {
-			"line": 2,
-			"character": 37
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Center/index' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 24
-		},
-		"end": {
-			"line": 3,
-			"character": 41
 		}
 	},
 	{
@@ -621,7 +393,7 @@
 	}
 ]
 
-=== 890 packages/svelteui-core/src/components/Breadcrumbs/Breadcrumbs.stories.svelte	json
+=== 683 packages/svelteui-core/src/components/Breadcrumbs/Breadcrumbs.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -633,18 +405,6 @@
 		"end": {
 			"line": 1,
 			"character": 68
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 29
-		},
-		"end": {
-			"line": 2,
-			"character": 38
 		}
 	},
 	{
@@ -673,7 +433,7 @@
 	}
 ]
 
-=== 646 packages/svelteui-core/src/components/Burger/Burger.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Burger/Burger.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -686,34 +446,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 24
-		},
-		"end": {
-			"line": 2,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Button' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 24
-		},
-		"end": {
-			"line": 3,
-			"character": 35
-		}
 	}
 ]
 
-=== 1074 packages/svelteui-core/src/components/Button/Button.stories.svelte	json
+=== 659 packages/svelteui-core/src/components/Button/Button.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -750,34 +486,10 @@
 			"line": 3,
 			"character": 47
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Group' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 23
-		},
-		"end": {
-			"line": 4,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 24
-		},
-		"end": {
-			"line": 5,
-			"character": 33
-		}
 	}
 ]
 
-=== 1694 packages/svelteui-core/src/components/Card/Card.stories.svelte	json
+=== 448 packages/svelteui-core/src/components/Card/Card.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -789,78 +501,6 @@
 		"end": {
 			"line": 1,
 			"character": 68
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Button' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 24
-		},
-		"end": {
-			"line": 2,
-			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Group' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 23
-		},
-		"end": {
-			"line": 3,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Image' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 23
-		},
-		"end": {
-			"line": 4,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Text' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 22
-		},
-		"end": {
-			"line": 5,
-			"character": 31
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Menu' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 22
-		},
-		"end": {
-			"line": 6,
-			"character": 31
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 22
-		},
-		"end": {
-			"line": 7,
-			"character": 31
 		}
 	},
 	{
@@ -877,7 +517,7 @@
 	}
 ]
 
-=== 648 packages/svelteui-core/src/components/Checkbox/Checkbox.stories.svelte	json
+=== 441 packages/svelteui-core/src/components/Checkbox/Checkbox.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -902,22 +542,10 @@
 			"line": 2,
 			"character": 47
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 26
-		},
-		"end": {
-			"line": 3,
-			"character": 35
-		}
 	}
 ]
 
-=== 1064 packages/svelteui-core/src/components/Chip/Chip.stories.svelte	json
+=== 441 packages/svelteui-core/src/components/Chip/Chip.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -942,46 +570,10 @@
 			"line": 2,
 			"character": 47
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Group' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 23
-		},
-		"end": {
-			"line": 3,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Stack' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 23
-		},
-		"end": {
-			"line": 4,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 22
-		},
-		"end": {
-			"line": 5,
-			"character": 31
-		}
 	}
 ]
 
-=== 2225 packages/svelteui-core/src/components/Chip/ChipGroup/ChipGroup.stories.svelte	json
+=== 2017 packages/svelteui-core/src/components/Chip/ChipGroup/ChipGroup.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -1005,18 +597,6 @@
 		"end": {
 			"line": 2,
 			"character": 68
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../index' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 27
-		},
-		"end": {
-			"line": 3,
-			"character": 37
 		}
 	},
 	{
@@ -1117,7 +697,7 @@
 	}
 ]
 
-=== 854 packages/svelteui-core/src/components/Collapse/Collapse.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Collapse/Collapse.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -1130,46 +710,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Button' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 24
-		},
-		"end": {
-			"line": 2,
-			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Paper' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 23
-		},
-		"end": {
-			"line": 3,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 26
-		},
-		"end": {
-			"line": 4,
-			"character": 35
-		}
 	}
 ]
 
-=== 643 packages/svelteui-core/src/components/Divider/Divider.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Divider/Divider.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -1182,34 +726,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Box' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 21
-		},
-		"end": {
-			"line": 2,
-			"character": 29
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 25
-		},
-		"end": {
-			"line": 3,
-			"character": 34
-		}
 	}
 ]
 
-=== 2690 packages/svelteui-core/src/components/FileUpload/FileUpload.stories.svelte	json
+=== 2276 packages/svelteui-core/src/components/FileUpload/FileUpload.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -1257,30 +777,6 @@
 		"end": {
 			"line": 4,
 			"character": 63
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Text' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 22
-		},
-		"end": {
-			"line": 5,
-			"character": 31
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 28
-		},
-		"end": {
-			"line": 6,
-			"character": 37
 		}
 	},
 	{
@@ -1369,7 +865,7 @@
 	}
 ]
 
-=== 646 packages/svelteui-core/src/components/Flex/Flex.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Flex/Flex.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -1381,30 +877,6 @@
 		"end": {
 			"line": 1,
 			"character": 68
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 22
-		},
-		"end": {
-			"line": 2,
-			"character": 31
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Button' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 24
-		},
-		"end": {
-			"line": 3,
-			"character": 35
 		}
 	}
 ]
@@ -1585,7 +1057,7 @@
 	}
 ]
 
-=== 864 packages/svelteui-core/src/components/Input/Input.stories.svelte	json
+=== 448 packages/svelteui-core/src/components/Input/Input.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -1597,18 +1069,6 @@
 		"end": {
 			"line": 1,
 			"character": 68
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 23
-		},
-		"end": {
-			"line": 2,
-			"character": 32
 		}
 	},
 	{
@@ -1622,22 +1082,10 @@
 			"line": 3,
 			"character": 52
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Button' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 24
-		},
-		"end": {
-			"line": 4,
-			"character": 35
-		}
 	}
 ]
 
-=== 437 packages/svelteui-core/src/components/JsonInput/JsonInput.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/JsonInput/JsonInput.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -1650,22 +1098,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 27
-		},
-		"end": {
-			"line": 2,
-			"character": 36
-		}
 	}
 ]
 
-=== 437 packages/svelteui-core/src/components/Loader/Loader.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Loader/Loader.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -1678,22 +1114,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 24
-		},
-		"end": {
-			"line": 2,
-			"character": 33
-		}
 	}
 ]
 
-=== 656 packages/svelteui-core/src/components/Mark/Mark.stories.svelte	json
+=== 449 packages/svelteui-core/src/components/Mark/Mark.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -1705,18 +1129,6 @@
 		"end": {
 			"line": 1,
 			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 22
-		},
-		"end": {
-			"line": 2,
-			"character": 31
 		}
 	},
 	{
@@ -1733,7 +1145,7 @@
 	}
 ]
 
-=== 2939 packages/svelteui-core/src/components/Menu/Menu.stories.svelte	json
+=== 1473 packages/svelteui-core/src/components/Menu/Menu.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -1745,90 +1157,6 @@
 		"end": {
 			"line": 1,
 			"character": 68
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Button' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 24
-		},
-		"end": {
-			"line": 3,
-			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Kbd' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 21
-		},
-		"end": {
-			"line": 4,
-			"character": 29
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Divider' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 25
-		},
-		"end": {
-			"line": 5,
-			"character": 37
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Center' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 24
-		},
-		"end": {
-			"line": 6,
-			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../SimpleGrid' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 28
-		},
-		"end": {
-			"line": 7,
-			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../TextInput' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 27
-		},
-		"end": {
-			"line": 8,
-			"character": 41
 		}
 	},
 	{
@@ -1905,7 +1233,7 @@
 	}
 ]
 
-=== 863 packages/svelteui-core/src/components/Modal/Modal.stories.svelte	json
+=== 447 packages/svelteui-core/src/components/Modal/Modal.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -1930,34 +1258,10 @@
 			"line": 2,
 			"character": 67
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 23
-		},
-		"end": {
-			"line": 3,
-			"character": 32
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Button' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 24
-		},
-		"end": {
-			"line": 4,
-			"character": 35
-		}
 	}
 ]
 
-=== 437 packages/svelteui-core/src/components/NativeSelect/NativeSelect.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/NativeSelect/NativeSelect.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -1970,22 +1274,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"character": 39
-		}
 	}
 ]
 
-=== 655 packages/svelteui-core/src/components/NumberInput/NumberInput.stories.svelte	json
+=== 448 packages/svelteui-core/src/components/NumberInput/NumberInput.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -2010,22 +1302,10 @@
 			"line": 2,
 			"character": 52
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 29
-		},
-		"end": {
-			"line": 3,
-			"character": 38
-		}
 	}
 ]
 
-=== 437 packages/svelteui-core/src/components/Paper/Paper.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Paper/Paper.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -2038,22 +1318,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 23
-		},
-		"end": {
-			"line": 2,
-			"character": 32
-		}
 	}
 ]
 
-=== 437 packages/svelteui-core/src/components/PasswordInput/PasswordInput.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/PasswordInput/PasswordInput.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -2066,22 +1334,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 31
-		},
-		"end": {
-			"line": 2,
-			"character": 40
-		}
 	}
 ]
 
-=== 437 packages/svelteui-core/src/components/Progress/Progress.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Progress/Progress.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -2094,22 +1350,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 26
-		},
-		"end": {
-			"line": 2,
-			"character": 35
-		}
 	}
 ]
 
-=== 878 packages/svelteui-core/src/components/Radio/Radio.stories.svelte	json
+=== 671 packages/svelteui-core/src/components/Radio/Radio.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -2146,25 +1390,13 @@
 			"line": 3,
 			"character": 56
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 23
-		},
-		"end": {
-			"line": 4,
-			"character": 32
-		}
 	}
 ]
 
 === 3 packages/svelteui-core/src/components/SegmentedControl/SegmentedControl.svelte	json
 []
 
-=== 646 packages/svelteui-core/src/components/Stack/Stack.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Stack/Stack.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -2177,34 +1409,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Button' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 24
-		},
-		"end": {
-			"line": 2,
-			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 23
-		},
-		"end": {
-			"line": 3,
-			"character": 32
-		}
 	}
 ]
 
-=== 437 packages/svelteui-core/src/components/Switch/Switch.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Switch/Switch.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -2217,22 +1425,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 24
-		},
-		"end": {
-			"line": 2,
-			"character": 33
-		}
 	}
 ]
 
-=== 1699 packages/svelteui-core/src/components/Tabs/Tabs.stories.svelte	json
+=== 448 packages/svelteui-core/src/components/Tabs/Tabs.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -2257,82 +1453,10 @@
 			"line": 2,
 			"character": 66
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Badge' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 23
-		},
-		"end": {
-			"line": 3,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Image' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 23
-		},
-		"end": {
-			"line": 4,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../SimpleGrid' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 28
-		},
-		"end": {
-			"line": 5,
-			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Text' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 22
-		},
-		"end": {
-			"line": 6,
-			"character": 31
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Title' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 23
-		},
-		"end": {
-			"line": 7,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 22
-		},
-		"end": {
-			"line": 8,
-			"character": 31
-		}
 	}
 ]
 
-=== 437 packages/svelteui-core/src/components/Text/Text.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Text/Text.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -2345,22 +1469,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 22
-		},
-		"end": {
-			"line": 2,
-			"character": 31
-		}
 	}
 ]
 
-=== 655 packages/svelteui-core/src/components/TextInput/TextInput.stories.svelte	json
+=== 448 packages/svelteui-core/src/components/TextInput/TextInput.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -2385,22 +1497,10 @@
 			"line": 2,
 			"character": 52
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 27
-		},
-		"end": {
-			"line": 3,
-			"character": 36
-		}
 	}
 ]
 
-=== 437 packages/svelteui-core/src/components/Textarea/Textarea.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Textarea/Textarea.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -2413,22 +1513,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 26
-		},
-		"end": {
-			"line": 2,
-			"character": 35
-		}
 	}
 ]
 
-=== 437 packages/svelteui-core/src/components/Title/Title.stories.svelte	json
+=== 230 packages/svelteui-core/src/components/Title/Title.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -2441,22 +1529,10 @@
 			"line": 1,
 			"character": 68
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 23
-		},
-		"end": {
-			"line": 2,
-			"character": 32
-		}
 	}
 ]
 
-=== 437 packages/svelteui-dates/src/components/Month/Month.stories.svelte	json
+=== 230 packages/svelteui-dates/src/components/Month/Month.stories.svelte	json
 [
 	{
 		"code": 2307,
@@ -2468,18 +1544,6 @@
 		"end": {
 			"line": 1,
 			"character": 68
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 23
-		},
-		"end": {
-			"line": 2,
-			"character": 32
 		}
 	}
 ]

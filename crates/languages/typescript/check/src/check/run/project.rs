@@ -5,6 +5,7 @@
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use rsvelte_kernel::computation::registry::Project;
@@ -16,7 +17,7 @@ use rsvelte_typescript_api::{Layer, Session};
 use super::mapped::{normalized, package_json};
 use super::selection::Selected;
 use super::{BaseProject, OVERLAY_CONFIG, in_temporary_directory, untyped};
-use crate::check::{MappedLanguage, Tsc};
+use crate::check::{MappedLanguage, Tsc, TypeScriptEnv};
 
 impl Tsc {
     /// Every file of the tsconfig's program that svelte-check reports, with the files of each of
@@ -32,9 +33,18 @@ impl Tsc {
         )?;
         let config = rsvelte_kernel::source::paths::canonicalize(config)
             .map_err(|e| format!("{}: {e}", config.display()))?;
+        *(self.languages.lock()).unwrap_or_else(std::sync::PoisonError::into_inner) =
+            languages.iter().filter_map(|l| l.env.clone()).collect();
         in_temporary_directory("rsvelte-project", |dir| {
             root_files(self, &config, languages, dir)
         })
+    }
+
+    /// The envs of the languages the project's listing named.
+    pub(crate) fn languages(&self) -> Vec<Arc<TypeScriptEnv>> {
+        (self.languages.lock())
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone()
     }
 }
 
@@ -181,6 +191,7 @@ fn own_project(
             reached,
             external: HashSet::new(),
         },
+        modules: None,
     })
 }
 

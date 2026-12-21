@@ -12,6 +12,7 @@ mod facts;
 pub mod folding;
 pub mod highlight;
 pub mod hover;
+pub mod lint;
 mod nodes;
 mod places;
 mod reading;

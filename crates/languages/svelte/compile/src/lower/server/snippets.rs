@@ -7,7 +7,9 @@ use rsvelte_typescript_tree::node_span;
 
 use super::template::Template;
 use super::{EMPTY_COMMENT, R, ServerCompilationContext};
-use crate::lower::snippets::{Place, place, render_arguments, render_call, snippet_name};
+use crate::lower::snippets::{
+    Place, place, render_arguments, render_call, snippet_name, snippet_name_span,
+};
 use crate::lower::unsupported;
 
 impl<'o> ServerCompilationContext<'_, 'o> {
@@ -78,12 +80,18 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         let body = self.fragment(snippet.body)?;
         let mut parameters = vec![b.parameter(b.binding("$$renderer"))];
         parameters.extend(self.parameters(snippet.parameters));
-        Ok(b.function_declaration(
+        let mut declaration = b.function_declaration(
             self.snippet_name(snippet),
             b.formal_parameters(parameters),
             body,
             false,
-        ))
+        );
+        if let Statement::FunctionDeclaration(function) = &mut declaration
+            && let Some(id) = &mut function.id
+        {
+            id.span = snippet_name_span(self.javascript, snippet);
+        }
+        Ok(declaration)
     }
 
     /// Upstream `RenderTag`; a `standalone` tag is its fragment's only node, so it needs no

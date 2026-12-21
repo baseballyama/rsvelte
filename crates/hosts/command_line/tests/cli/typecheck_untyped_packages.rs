@@ -308,3 +308,93 @@ fn typecheck_reads_a_javascript_component_inside_node_modules_as_untyped() {
         );
     }
 }
+
+/// TypeScript never loads the package's JavaScript component, so it never reaches the TypeScript
+/// component only that one imports, which is not checked. svelte-check 4.7.8 reports only the
+/// TS7016.
+#[test]
+fn typecheck_does_not_check_what_only_an_untyped_package_component_imports() {
+    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let project = Project::new(&[
+        ("app/rsvelte.config.json", &config),
+        (
+            "app/tsconfig.json",
+            r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
+"types":[],"allowJs":true},"include":["src"]}"#,
+        ),
+        (
+            "app/src/Page.svelte",
+            "<script lang=\"ts\">\n\timport Outer from \"dep/src/Outer.svelte\";\n</script>\n\n\
+             <Outer />\n",
+        ),
+        ("dep/package.json", r#"{"name":"dep","type":"module"}"#),
+        (
+            "dep/src/Outer.svelte",
+            "<script>\n\timport Child from \"./Child.svelte\";\n</script>\n\n<Child />\n",
+        ),
+        (
+            "dep/src/Child.svelte",
+            "<script lang=\"ts\">\n\tconst x: number = \"s\";\n</script>\n\n{x}\n",
+        ),
+    ]);
+    let app = project.0.join("app");
+    std::fs::create_dir_all(app.join("node_modules")).expect("node_modules");
+    link("../../dep", app.join("node_modules/dep"));
+    let output = project.rsvelte_in("app", &["typecheck"]);
+    let outer = project.0.join("dep/src/Outer.svelte");
+    assert_eq!(
+        format!("{}{}", text(&output.stdout), text(&output.stderr)),
+        format!(
+            "src/Page.svelte(2,20): error TS7016: Could not find a declaration file for module \
+             'dep/src/Outer.svelte'. '{}' implicitly has an 'any' type.\n\nFound 1 error in 1 \
+             file.\n",
+            typescript(&outer)
+        )
+        .native()
+    );
+}
+
+/// At `maxNodeModuleJsDepth` 1, TypeScript loads the JavaScript component a package's page
+/// imports, and not the one of another package that component imports, which is one level
+/// deeper: that one is not checked. svelte-check 4.7.8 reports nothing.
+#[test]
+fn typecheck_does_not_check_a_javascript_component_beyond_the_node_module_javascript_depth() {
+    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let project = Project::new(&[
+        ("app/rsvelte.config.json", &config),
+        (
+            "app/tsconfig.json",
+            r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
+"types":[],"allowJs":true,"maxNodeModuleJsDepth":1},"include":["src"]}"#,
+        ),
+        (
+            "app/src/Page.svelte",
+            "<script lang=\"ts\">\n\timport Outer from \"dep/src/Outer.svelte\";\n</script>\n\n\
+             <Outer />\n",
+        ),
+        ("dep/package.json", r#"{"name":"dep","type":"module"}"#),
+        (
+            "dep/src/Outer.svelte",
+            "<script>\n\timport Inner from \"dep2/src/Inner.svelte\";\n</script>\n\n<Inner />\n",
+        ),
+        ("dep2/package.json", r#"{"name":"dep2","type":"module"}"#),
+        (
+            "dep2/src/Inner.svelte",
+            "<script>\n\ttype T = number;\n</script>\n\n<p></p>\n",
+        ),
+    ]);
+    for (at, target) in [
+        ("app/node_modules", "../../dep"),
+        ("dep/node_modules", "../../dep2"),
+    ] {
+        let modules = project.0.join(at);
+        std::fs::create_dir_all(&modules).expect("node_modules");
+        let name = if at.starts_with("app") { "dep" } else { "dep2" };
+        link(target, modules.join(name));
+    }
+    let output = project.rsvelte_in("app", &["typecheck"]);
+    assert_eq!(
+        format!("{}{}", text(&output.stdout), text(&output.stderr)),
+        ""
+    );
+}

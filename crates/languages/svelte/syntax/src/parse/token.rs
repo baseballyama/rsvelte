@@ -1,7 +1,7 @@
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
 
-use super::Parser;
+use super::{Parser, TextTokens};
 use crate::syntax_tree::TokenType;
 
 impl Parser<'_, '_> {
@@ -14,6 +14,10 @@ impl Parser<'_, '_> {
     /// Text from `start_offset` to here as words and the whitespace between them, the way
     /// `svelte-eslint-parser` splits `HTMLText`: a rule asks which word starts a line.
     pub(super) fn words(&mut self, kind: TokenType, start_offset: usize) {
+        if self.text_tokens == TextTokens::Whole {
+            self.token(kind, start_offset);
+            return;
+        }
         let source_text = self.source_text;
         let text = &source_text[start_offset..self.position];
         let mut at = start_offset;

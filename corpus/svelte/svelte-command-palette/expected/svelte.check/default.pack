@@ -55,68 +55,8 @@
 	}
 ]
 
-=== 2516 src/lib/components/CommandPalette.svelte	json
+=== 1222 src/lib/components/CommandPalette.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store/PaletteStore' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 30
-		},
-		"end": {
-			"line": 4,
-			"character": 53
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../utils/createShortcuts' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 29
-		},
-		"end": {
-			"line": 8,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../utils' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 85
-		},
-		"end": {
-			"line": 9,
-			"character": 95
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../utils/createStoreMethods' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 32
-		},
-		"end": {
-			"line": 10,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../utils/createActionMap' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 29
-		},
-		"end": {
-			"line": 11,
-			"character": 55
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '../constants' or its corresponding type declarations.",
@@ -151,18 +91,6 @@
 		"end": {
 			"line": 14,
 			"character": 42
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'n' implicitly has an 'any' type.",
-		"start": {
-			"line": 106,
-			"character": 23
-		},
-		"end": {
-			"line": 106,
-			"character": 24
 		}
 	},
 	{
@@ -234,32 +162,8 @@
 === 3 src/lib/components/Portal.svelte	json
 []
 
-=== 1252 src/lib/components/Result.svelte	json
+=== 635 src/lib/components/Result.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store/PaletteStore' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 30
-		},
-		"end": {
-			"line": 1,
-			"character": 53
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../utils' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 27
-		},
-		"end": {
-			"line": 3,
-			"character": 37
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '../constants' or its corresponding type declarations.",
@@ -295,47 +199,11 @@
 			"line": 56,
 			"character": 42
 		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 66,
-			"character": 23
-		},
-		"end": {
-			"line": 66,
-			"character": 28
-		}
 	}
 ]
 
-=== 854 src/lib/components/ResultPanel.svelte	json
+=== 425 src/lib/components/ResultPanel.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store/PaletteStore' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"character": 53
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../utils' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 48
-		},
-		"end": {
-			"line": 5,
-			"character": 58
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '../constants' or its corresponding type declarations.",
@@ -378,7 +246,7 @@
 	}
 ]
 
-=== 1238 src/routes/+page.svelte	json
+=== 831 src/routes/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -406,18 +274,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../store/themeStore' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 24
-		},
-		"end": {
-			"line": 6,
-			"character": 45
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '../utils/switchTheme' or its corresponding type declarations.",
 		"start": {
 			"line": 7,
@@ -426,18 +282,6 @@
 		"end": {
 			"line": 7,
 			"character": 47
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 15,
-			"character": 24
-		},
-		"end": {
-			"line": 15,
-			"character": 29
 		}
 	},
 	{

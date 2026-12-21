@@ -1,19 +1,17 @@
 //! The Svelte compiler's own errors and warnings, which svelte-check reports in a component
 //! before TypeScript's findings.
 
+use std::path::Path;
+
 use rsvelte_kernel::computation::database::{Artifact, DocumentContext};
+use rsvelte_kernel::computation::file_facts::{FileFact, FileFacts};
 use rsvelte_kernel::diagnostics::{Diagnostic, Severity};
 use rsvelte_kernel::source::positions::Span;
+use rsvelte_svelte_compile::svelte_config::{self, SvelteConfig, Warning};
 use rsvelte_svelte_semantic::warnings::{self, Options};
 use rsvelte_svelte_semantic::{Analyzed, Lowered, Resolved};
 use rsvelte_svelte_syntax::Parsed;
 use rsvelte_svelte_syntax::parse::{Languages, checked_scripts};
-
-/// svelte-check compiles with no option but the file name, so runes mode is inferred.
-const OPTIONS: Options = Options {
-    runes: None,
-    custom_element: false,
-};
 
 /// What svelte-check reports of a compile: the error that stops it, else the warnings it shows.
 #[derive(Debug)]
@@ -26,6 +24,18 @@ impl Artifact for Compiled {
 
     fn compute(context: &DocumentContext<'_>) -> Self::Output {
         let source = context.source_text();
+        let config = context
+            .document
+            .file
+            .as_deref()
+            .map_or_else(SvelteConfig::default, |file| {
+                config_near(context.files(), file)
+            });
+        // Svelte validates its options before it parses the component.
+        let experimental_async = match config.experimental_async.enabled() {
+            Ok(enabled) => enabled,
+            Err(error) => return vec![error],
+        };
         let component = match context.get::<Parsed>() {
             Ok(component) => component,
             Err(error) => return thrown(source, error),
@@ -49,24 +59,69 @@ impl Artifact for Compiled {
             analysis,
             source,
             Some(&context.document.path),
-            OPTIONS,
+            Options {
+                runes: config.runes,
+                custom_element: false,
+            },
         );
         // A style sheet that does not parse stops the compile before analysis.
         let first_error = component.style_error().cloned().or_else(|| {
             let others = rsvelte_svelte_compile::compile_errors(context, found.runes);
-            (found.first_error_with(component, false, &others.raised)).or(others.after_analysis)
+            (found.first_error_with(component, experimental_async, &others.raised))
+                .or(others.after_analysis)
         });
         if let Some(error) = first_error {
             return thrown(source, &error);
         }
         let languages = checked_scripts(source).languages;
+        // `compile` drops what the config's `warningFilter` rejects.
+        let kept = |warning: &Diagnostic| {
+            config.on_warning.as_ref().is_none_or(|filter| {
+                (filter.0)(Warning {
+                    code: warning.code.to_string(),
+                    message: warning.message.clone(),
+                })
+                .is_some()
+            })
+        };
         (found.compiled())
-            .filter(|warning| shows(&languages, &warning.code))
+            .filter(|warning| kept(warning) && shows(&languages, &warning.code))
             .map(|warning| Diagnostic {
                 severity: Severity::Warning,
                 ..warning.clone()
             })
             .collect()
+    }
+}
+
+/// The `svelte.config.*` nearest above the component, as svelte-check loads it, read without
+/// running it; the default without one or when it does not parse, as svelte-check falls back.
+fn config_near(files: &FileFacts, file: &Path) -> SvelteConfig {
+    let file = std::path::absolute(file).unwrap_or_else(|_| file.to_owned());
+    (file.ancestors().skip(1))
+        .find_map(|directory| (*files.get::<ConfigFile>(directory)).clone())
+        .unwrap_or_default()
+}
+
+/// The `svelte.config.js`, `.cjs` or `.mjs` of a directory, in that order; `None` without one.
+struct ConfigFile;
+
+impl FileFact for ConfigFile {
+    type Output = Option<SvelteConfig>;
+
+    const NAME: &'static str = "svelte.check.svelte_config";
+
+    fn read(path: &Path) -> Self::Output {
+        let file = ["js", "cjs", "mjs"]
+            .iter()
+            .map(|extension| path.join(format!("svelte.config.{extension}")))
+            .find(|file| file.is_file())?;
+        let source = std::fs::read_to_string(file).ok();
+        Some(
+            source
+                .and_then(|source| svelte_config::parse(&source).ok())
+                .unwrap_or_default(),
+        )
     }
 }
 

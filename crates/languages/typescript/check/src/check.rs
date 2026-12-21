@@ -27,6 +27,8 @@ pub struct Tsc {
     pub processes: Option<std::num::NonZeroUsize>,
     /// What listing the project's files leaves for its check, which every clone shares.
     listed: Arc<std::sync::Mutex<Option<run::Listed>>>,
+    /// The envs of the languages the listing names, which the check adds without their documents.
+    languages: Arc<std::sync::Mutex<Vec<Arc<TypeScriptEnv>>>>,
 }
 
 impl Tsc {
@@ -41,6 +43,7 @@ impl Tsc {
             tsconfig,
             processes,
             listed: Arc::default(),
+            languages: Arc::default(),
         }
     }
 }
@@ -101,6 +104,8 @@ pub struct CheckedDocument {
     /// The types svelte2tsx's `upsertKitFile` inserts into a `SvelteKit` file: each one's range in
     /// the projection, then the source range svelte-check reports a finding in it at.
     pub inserted: Vec<(Span, Span)>,
+    /// Each component's start tag, in order, with the name svelte-check moves a missing prop to.
+    pub component_tags: Vec<(Span, Span)>,
 }
 
 /// A module specifier a document imports, by its string literal's range, with the names the
@@ -121,15 +126,6 @@ pub struct Hidden {
     pub codes: &'static [u32],
     pub at: Span,
     pub whole: bool,
-}
-
-impl Hidden {
-    fn hides(&self, code: u32, span: Span) -> bool {
-        let inside = |at: u32| (self.at.start_offset..=self.at.end_offset).contains(&at);
-        (self.codes.is_empty() || self.codes.contains(&code))
-            && inside(span.start_offset)
-            && (!self.whole || inside(span.end_offset))
-    }
 }
 
 /// What a language adds to the checked project besides its documents.
@@ -269,6 +265,8 @@ pub struct MappedLanguage {
     pub extension: &'static str,
     /// The executable that serves the language's projections.
     pub content_mapper: PathBuf,
+    /// What the language adds to the project, with or without a document of it.
+    pub env: Option<Arc<TypeScriptEnv>>,
 }
 
 /// The checker each configured check runs, so a host can serve its projects in an editor with
@@ -445,7 +443,12 @@ impl FinishTask for Check {
         }
         let mut env = TypeScriptEnv::default();
         let mut merged: Vec<&Arc<TypeScriptEnv>> = Vec::new();
-        for own in docs.iter().map(|d| &d.document.env).chain(&envs) {
+        // svelte-check adds its shims to a project without components too.
+        let languages = tsc.languages();
+        for own in (docs.iter().map(|d| &d.document.env))
+            .chain(&envs)
+            .chain(&languages)
+        {
             if merged.iter().any(|e| Arc::ptr_eq(e, own)) {
                 continue;
             }

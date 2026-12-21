@@ -531,3 +531,69 @@ fn typecheck_reports_a_missing_slot_prop_at_the_slot_tag() {
         .native(),
     );
 }
+
+/// A missing prop of a component with slots is TS2322, which svelte-check reports at the tag
+/// name's last character, where svelte2tsx maps the props. TS2741, of a component without slots,
+/// it moves to the name's first character. svelte-check 4.7.8 reports these lines.
+#[test]
+fn typecheck_reports_a_missing_prop_where_svelte_check_moves_it() {
+    let parent = "<script lang=\"ts\">\n\tlet { value }: { value: number } = $props();\n\
+                  </script>\n<slot name=\"item\" item={value} />\n<slot />\n";
+    let plain = "<script lang=\"ts\">\n\tlet { value }: { value: number } = $props();\n\
+                 </script>\n{value}\n";
+    let app = "<script lang=\"ts\">\n\timport Parent from \"./Parent.svelte\";\n\
+               \timport Plain from \"./Plain.svelte\";\n</script>\n\
+               <Parent />\n<Parent><div slot=\"item\"></div></Parent>\n<Plain />\n";
+    let report = check(&[
+        ("src/Parent.svelte", parent),
+        ("src/Plain.svelte", plain),
+        ("src/App.svelte", app),
+    ]);
+    let with_slots = "error TS2322: Type '{}' is not assignable to type \
+                      '__sveltets_2_PropsWithChildren<$$ComponentProps, { item: { item: number; \
+                      }; default: {}; }>'.\n  Property 'value' is missing in type '{}' but \
+                      required in type '$$ComponentProps'.";
+    assert_eq!(
+        report,
+        [
+            slot_deprecated("src/Parent.svelte(4,1)"),
+            slot_deprecated("src/Parent.svelte(5,1)"),
+            format!(
+                "src/App.svelte(5,7): {with_slots}\n\
+                 src/App.svelte(6,7): {with_slots}\n\
+                 src/App.svelte(7,2): error TS2741: Property 'value' is missing in type '{{}}' \
+                 but required in type '$$ComponentProps'.\n\
+                 \nFound 3 errors in 1 file.\n"
+            )
+            .native(),
+        ]
+        .concat()
+    );
+}
+
+/// An unknown slot name with a `let:` after it: svelte-check 4.7.8 reports TS7053 at 5:16, the
+/// closing quote, and rsvelte at the last `let:`, as `DIVERGENCES.md` explains.
+#[test]
+fn typecheck_reports_an_unknown_slot_name_before_a_let_at_the_let() {
+    let parent = "<script lang=\"ts\">\n\tlet { value }: { value: number } = $props();\n\
+                  </script>\n<slot name=\"item\" item={value} />\n<slot />\n";
+    let app = "<script lang=\"ts\">\n\timport Parent from \"./Parent.svelte\";\n</script>\n\
+               <Parent value={1}>\n<div slot=\"nope\" let:item>{item}</div>\n</Parent>\n";
+    let report = check(&[("src/Parent.svelte", parent), ("src/App.svelte", app)]);
+    let slots = "{ item: { item: number; }; default: {}; }";
+    assert_eq!(
+        report,
+        [
+            slot_deprecated("src/Parent.svelte(4,1)"),
+            slot_deprecated("src/Parent.svelte(5,1)"),
+            format!(
+                "src/App.svelte(5,25): error TS7053: Element implicitly has an 'any' type because \
+                 expression of type '\"nope\"' can't be used to index type '{slots}'.\n  Property \
+                 'nope' does not exist on type '{slots}'.\n\
+                 \nFound 1 error in 1 file.\n"
+            )
+            .native(),
+        ]
+        .concat()
+    );
+}
