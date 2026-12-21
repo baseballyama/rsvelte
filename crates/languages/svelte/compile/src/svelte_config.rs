@@ -374,7 +374,7 @@ impl<'a> Evaluator<'a> {
                     .elements
                     .iter()
                     .enumerate()
-                    .find_map(|(i, e)| e.as_ref().map(|e| (i, e)))?;
+                    .find_map(|(i, e)| e.as_binding_pattern().map(|e| (i, e)))?;
                 out.push(Step::Member(index.to_string()));
                 Self::steps(target, element, out)
             }
@@ -401,6 +401,12 @@ impl<'a> Evaluator<'a> {
                         None => unknown = true,
                     }
                 }
+                // A method is a function, which has no value to evaluate.
+                ObjectPropertyKind::MethodProperty(method) => match self.key(&method.key, depth) {
+                    Some(name) if name == key => return None,
+                    Some(_) => {}
+                    None => unknown = true,
+                },
                 ObjectPropertyKind::SpreadProperty(spread) => {
                     if let Some(Evaluated::Object(spread)) =
                         self.expression(&spread.argument, depth + 1)
@@ -458,6 +464,7 @@ impl<'a> Evaluator<'a> {
                         self.to_static(&self.expression(&property.value, depth + 1)?, depth + 1)?;
                     out.push((name, value));
                 }
+                ObjectPropertyKind::MethodProperty(_) => return None,
                 ObjectPropertyKind::SpreadProperty(spread) => {
                     let spread = self.expression(&spread.argument, depth + 1)?;
                     if let Static::Object(properties) = self.to_static(&spread, depth + 1)? {

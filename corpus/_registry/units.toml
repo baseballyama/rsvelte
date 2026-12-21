@@ -11669,6 +11669,21 @@
 ["svelte/rsvelte/pattern/issues/3149-scoped-class-escape.svelte".skip]
 "svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
 
+["svelte/appwrite-console/src/routes/(public)/hackathon/+page.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#slash-spacing"
+
+["svelte/svelte/packages/svelte/tests/print/samples/style-comments/input.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#commented-as-uncommented"
+
+["svelte/svelte/packages/svelte/tests/print/samples/style-comments/output.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#commented-as-uncommented"
+
+["svelte/rsvelte-tests-core-2/parse_ast_official_shapes/print_reinserts_value_and_prelude_comments/6b51af6dc8919444.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#commented-as-uncommented"
+
+["svelte/rsvelte-tests-core-2/import_trailing_comment_4668/an_import_attributes_clause_on_the_next_line_still_joins/170dceea1f791cca.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#head-body-comment-relocation"
+
 ["svelte/rsvelte-tests-formatter/markup_wrap/leading_regex_expression_tag_still_wraps_at_width/3ce6e102c001fabb.svelte".skip]
 "svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 drops the parentheses around a regular expression that starts a markup tag (`{(/a/).b}` prints as `{/a/.b}`), which Svelte reads as a block's closing tag, so the output does not compile"
 

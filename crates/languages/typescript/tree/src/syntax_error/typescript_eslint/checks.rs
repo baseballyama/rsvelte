@@ -2,7 +2,8 @@
 //! reports from its checker and a host may let pass.
 
 use oxc_ast::ast::{
-    Function, PropertyDefinition, VariableDeclaration, VariableDeclarationKind, VariableDeclarator,
+    AccessorProperty, Function, PropertyDefinition, VariableDeclaration, VariableDeclarationKind,
+    VariableDeclarator,
 };
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::{GetSpan, Span};
@@ -72,7 +73,7 @@ enum Kind {
     /// A variable declarator or a class property.
     Declarator,
     Function,
-    /// A class property's initializer.
+    /// A class property's or accessor's initializer.
     Initializer,
     /// A `declare let` or `var`, or one with a type, that has an initializer; not a property's.
     AmbientVariable,
@@ -123,6 +124,13 @@ impl<'a> Visit<'a> for Node {
             self.enter(Kind::Initializer, it.span, value.span().start);
         }
         walk::walk_property_definition(self, it);
+    }
+
+    fn visit_accessor_property(&mut self, it: &AccessorProperty<'a>) {
+        if let Some(value) = &it.value {
+            self.enter(Kind::Initializer, it.span, value.span().start);
+        }
+        walk::walk_accessor_property(self, it);
     }
 
     fn visit_function(&mut self, it: &Function<'a>, flags: ScopeFlags) {

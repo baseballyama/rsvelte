@@ -115,11 +115,12 @@ impl Task for CountCoverage {
                 let own = script_errors(component, source);
                 let rejected = rejected_default_exports(component, source);
                 // The projection keeps the script's own grammar, which may break these rules, and
-                // moves its statements into a function, where an `await` is outside an async one.
+                // moves its statements into a function, where an `await` is outside an async one
+                // and an import or an export is below the top level.
                 let added = result.diagnostics.iter().any(|d| {
                     let unchecked = d.code.scope.as_deref() == Some("TS")
                         && d.code.number.as_deref().is_some_and(|n| {
-                            n == "1308"
+                            matches!(n, "1232" | "1233" | "1308")
                                 || rsvelte_svelte_syntax::parse::ACORN_UNCHECKED_TYPESCRIPT_RULES
                                     .contains(&n)
                         });

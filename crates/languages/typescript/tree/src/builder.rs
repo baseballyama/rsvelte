@@ -3,7 +3,7 @@ use oxc_ast::ast::{
     AssignmentTarget, Comment, Expression, FormalParameter, FormalParameters, Program, Statement,
     TSTypeParameterDeclaration, VariableDeclaration,
 };
-use oxc_ast::builder::AstBuilder;
+use oxc_ast::builder::DummyAstBuilder;
 use oxc_ast_visit::{Visit, VisitMut};
 use oxc_parser::config::TokensParserConfig;
 use oxc_parser::{Kind, Parser, Token};
@@ -188,8 +188,8 @@ impl<'a> TreeBuilder<'a> {
 
     /// Builds the nodes a host makes itself, such as the declaration a `{@const}` tag stands for.
     #[must_use]
-    pub fn nodes(&self) -> AstBuilder<'a> {
-        AstBuilder::new(self.allocator)
+    pub fn nodes(&self) -> DummyAstBuilder<'a> {
+        DummyAstBuilder::new(self.allocator)
     }
 
     /// The arena, for a host that copies nodes into it or builds them with its own constructors.

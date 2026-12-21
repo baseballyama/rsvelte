@@ -1,4 +1,4 @@
-# ts.compile/default: 9914 match
+# ts.compile/default: 9910 match
 svelte/appwrite-console/src/lib/actions/analytics.ts	refused
 svelte/appwrite-console/src/lib/charts/config.ts	refused
 svelte/appwrite-console/src/lib/components/filters/store.ts	refused
@@ -516,6 +516,7 @@ svelte/typescript/classes/constructorDeclarations/classConstructorParametersAcce
 svelte/typescript/classes/constructorDeclarations/classConstructorParametersAccessibility2.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorDefaultValuesReferencingThis.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorImplementationWithDefaultValues2.svelte.ts	refused
+svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorOverloadsWithDefaultValues.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorParameterProperties.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorParameterProperties2.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/declarationEmitReadonly.svelte.ts	refused
@@ -749,6 +750,8 @@ svelte/typescript/parser/ecmascript5/ModuleDeclarations/parserModuleDeclaration3
 svelte/typescript/parser/ecmascript5/ObjectTypes/parserObjectType6.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList11.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList13.svelte.ts	refused
+svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList15.svelte.ts	refused
+svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList17.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList3.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList5.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList7.svelte.ts	refused
@@ -779,6 +782,7 @@ svelte/typescript/statements/VariableStatements/usingDeclarations/usingDeclarati
 svelte/typescript/statements/for-inStatements/for-inStatements.svelte.ts	refused
 svelte/typescript/statements/forStatements/forStatements.svelte.ts	refused
 svelte/typescript/statements/forStatements/forStatementsMultipleInvalidDecl.svelte.ts	refused
+svelte/typescript/statements/forStatements/forStatementsMultipleValidDecl.svelte.ts	mismatch
 svelte/typescript/statements/ifDoWhileStatements/ifDoWhileStatements.svelte.ts	refused
 svelte/typescript/statements/returnStatements/returnStatementNoAsiAfterTransform.svelte.ts	mismatch
 svelte/typescript/statements/switchStatements/switchStatements.svelte.ts	refused

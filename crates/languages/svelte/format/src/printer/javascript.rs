@@ -137,6 +137,8 @@ impl<'x> Printer<'_, '_, 'x> {
                 reads_as_statements: false,
                 in_parens: false,
                 without_parent: true,
+                in_jsx_braces: false,
+                host_suffix: 0,
             }),
             Part::Script | Part::Statement => JsRoot::Program {
                 semicolons: ProgramSemicolons::AsOptions,
@@ -153,10 +155,13 @@ impl<'x> Printer<'_, '_, 'x> {
             source_type,
             options,
             root,
+            // The tree decided about U+0085 and U+200B already, as the plugin's parser reads them.
             JsEmbeddedIn {
                 keeps_recovered: Some(keeps_recovered),
+                whitespace_beyond_ecmascript: true,
                 ..JsEmbeddedIn::default()
             },
+            None,
         )
         .map_err(|_| Unsupported::at("code that oxc's formatter does not format", span))?;
         self.embedder.kept.push(span);
@@ -226,9 +231,9 @@ impl Printer<'_, '_, '_> {
 /// tsc's codes of the errors after which oxc's recovered program prints as Prettier prints the
 /// code, measured on the samples in the tests: a recovered program can drop nodes or panic the
 /// printer.
-const RECOVERED_WHOLE: [u32; 20] = [
-    1015, 1016, 1029, 1038, 1039, 1049, 1051, 1093, 1094, 1095, 1108, 1147, 1194, 1222, 1257, 1308,
-    2368, 2681, 5085, 18010,
+const RECOVERED_WHOLE: [u32; 22] = [
+    1015, 1016, 1029, 1038, 1039, 1049, 1051, 1093, 1094, 1095, 1108, 1147, 1194, 1222, 1232, 1233,
+    1257, 1308, 2368, 2681, 5085, 18010,
 ];
 
 /// Whether oxc's `program` recovered from an error of tsc's `code` at `at` holds all of the code.

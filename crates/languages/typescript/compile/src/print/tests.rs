@@ -16,6 +16,7 @@ fn indexed(source: &str) -> (Vec<u32>, Vec<u32>) {
     let printed = Codegen::new()
         .with_options(CodegenOptions {
             source_map_path: Some("source".into()),
+            source_map_nodes_only: true,
             ..CodegenOptions::default()
         })
         .build(&program);
