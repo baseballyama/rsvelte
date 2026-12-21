@@ -52,6 +52,7 @@ fn the_package_does_what_svelte_compiler_and_the_executable_do() {
     let output = Command::new("node")
         .args([
             "--test",
+            "compiler-api.test.ts",
             "compiler.test.ts",
             "command.test.ts",
             "format.test.ts",
