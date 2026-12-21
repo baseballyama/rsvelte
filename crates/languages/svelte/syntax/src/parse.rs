@@ -291,7 +291,7 @@ fn parse_as(
     });
     let component = match parsed {
         Ok((javascript, template)) => {
-            let component = template.into_component(javascript);
+            let component = template.into_component(javascript, typescript);
             // Upstream reads the options once the template is parsed; a style sheet's error comes
             // first.
             match component.style_error().map_or_else(
