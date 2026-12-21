@@ -17,6 +17,8 @@ const DOCUMENTS = {
 	'A.svelte':
 		'<script lang="ts">\n\timport { s } from \'./other\';\n\tconst é: number = s;\n</script>\n{é}{b}\n',
 	'Bom.svelte': '﻿<script lang="ts">const n: number = "";</script>\n{n}\n',
+	'Legacy.svelte':
+		'<svelte:options runes={false} />\n<script lang="ts">export let a = 1;</script>\n',
 	'Unparsed.svelte': '<p>{a +}</p>\n',
 	'module.ts': 'export const m: number = "";\n',
 };
@@ -61,7 +63,7 @@ function onDisk(name: string) {
 	return name.endsWith('.ts') ? 'export {};\n' : RIGHT;
 }
 
-/** The errors `rsvelte typecheck` prints for `name` when the file on disk has `text`. */
+/** What `rsvelte typecheck` prints for `name` when the file on disk has `text`. */
 function checkedByCommand(name: string, text: string) {
 	const executable = process.env.RSVELTE_COMMAND;
 	assert.ok(executable, 'RSVELTE_COMMAND names the rsvelte executable');
@@ -70,9 +72,9 @@ function checkedByCommand(name: string, text: string) {
 		const { error, stdout } = spawnSync(executable, ['typecheck'], { encoding: 'utf8' });
 		if (error) throw error;
 		assert.match(stdout, /^other\.ts\(2,14\): error TS2322/m);
-		return [...stdout.matchAll(/^([^(\n]+)\((\d+),(\d+)\): error (\S+): (.*)$/gm)]
+		return [...stdout.matchAll(/^([^(\n]+)\((\d+),(\d+)\): (\w+) (\S+): (.*)$/gm)]
 			.filter(([, file]) => file === name)
-			.map(([, , line, column, code, message]) => [line, column, code, message].join(' '));
+			.map(([, , ...reported]) => reported.join(' '));
 	} finally {
 		writeFileSync(join(project, name), onDisk(name));
 	}
@@ -80,14 +82,9 @@ function checkedByCommand(name: string, text: string) {
 
 for (const [name, text] of Object.entries(DOCUMENTS)) {
 	test(`check() reports for ${name} what rsvelte typecheck does`, async () => {
-		const findings = (await check(name, text)).map(({ code, message, start }) => {
+		const findings = (await check(name, text)).map(({ severity, code, message, start }) => {
 			const [first] = message.split('\n');
-			return [
-				start.line + 1,
-				start.character + 1,
-				code === -1 ? 'check_rejected' : `TS${code}`,
-				first,
-			].join(' ');
+			return [start.line + 1, start.character + 1, severity, code, first].join(' ');
 		});
 		assert.notEqual(findings.length, 0);
 		assert.deepEqual(findings, checkedByCommand(name, text));
@@ -105,7 +102,7 @@ test('check() takes an absolute path, and checks at the same time as another', a
 	]);
 	assert.deepEqual(
 		wrong.map(({ code }) => code),
-		[2322, 2304],
+		['TS2322', 'TS2304'],
 	);
 	assert.deepEqual(right, []);
 });
@@ -113,11 +110,6 @@ test('check() takes an absolute path, and checks at the same time as another', a
 for (const [name, text, message] of [
 	['Outside.svelte', RIGHT, /the project does not select it/],
 	['Missing.svelte', RIGHT, /Missing\.svelte/],
-	[
-		'A.svelte',
-		'<svelte:options runes={false} />\n<script lang="ts">export let a = 1;</script>\n',
-		/not supported/,
-	],
 ] as const) {
 	test(`check() rejects ${name}: ${message}`, async () => {
 		await assert.rejects(check(name, text), message);

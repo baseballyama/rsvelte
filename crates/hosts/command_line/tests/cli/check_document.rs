@@ -39,7 +39,8 @@ fn check_document_reports_the_text_it_is_given_and_no_other_file() {
     assert_eq!(
         checked(WRONG),
         serde_json::json!([{
-            "code": 2322,
+            "severity": "error",
+            "code": "TS2322",
             "message": "Type 'string' is not assignable to type 'number'.",
             "start": { "line": 2, "character": 7 },
             "end": { "line": 2, "character": 8 },
