@@ -97,7 +97,7 @@ impl<'o> ScriptRewrite<'_, 'o> {
             unreachable!("the value is a name or `$$value`")
         };
         let iife = b.arrow_block(
-            b.parameters([parameter.name.as_str()]),
+            b.formal_parameters([b.parameter(b.binding_at(&parameter.name, parameter.span))]),
             statements,
             asynchronous,
         );
@@ -232,7 +232,8 @@ impl<'o> Extract<'_, '_, 'o> {
                     match property {
                         AssignmentTargetProperty::AssignmentTargetPropertyIdentifier(p) => {
                             let p = p.unbox();
-                            let read = b.member(value, &p.binding.name);
+                            // Upstream reads each key as written.
+                            let read = b.member_at(value, &p.binding.name, p.binding.span);
                             let read = match p.init {
                                 Some(init) => fallback(b, read, init),
                                 None => read,
@@ -245,7 +246,9 @@ impl<'o> Extract<'_, '_, 'o> {
                         AssignmentTargetProperty::AssignmentTargetPropertyProperty(p) => {
                             let p = p.unbox();
                             let read = match p.name {
-                                PropertyKey::StaticIdentifier(key) => b.member(value, &key.name),
+                                PropertyKey::StaticIdentifier(key) => {
+                                    b.member_at(value, &key.name, key.span)
+                                }
                                 key => b.computed(value, b.key_expression(key)),
                             };
                             self.element(p.binding, read);
