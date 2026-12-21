@@ -30,7 +30,7 @@ impl Semantic {
 /// A program with no statements, at the start of `tree`, to analyze a host's parts in.
 #[must_use]
 pub fn empty_program(tree: &Tree) -> &Program<'_> {
-    let nodes = oxc_ast::builder::AstBuilder::new(tree.allocator());
+    let nodes = oxc_ast::builder::DummyAstBuilder::new(tree.allocator());
     let program = Program::new(
         Span::empty(0),
         SourceType::mjs(),

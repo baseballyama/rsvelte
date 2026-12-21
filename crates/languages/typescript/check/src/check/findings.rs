@@ -202,7 +202,7 @@ fn write_outputs(
     for ((((d, &unloaded), out), mut keyed), unmapped) in docs.zip(outs).zip(per_doc).zip(unmapped)
     {
         if !unloaded {
-            out.diagnostics.extend(d.language.iter().cloned());
+            out.findings.extend(d.language.iter().cloned());
         }
         keyed.sort_by_key(|f| (f.semantic, f.generated, f.span.start_offset));
         let found: Vec<_> = keyed

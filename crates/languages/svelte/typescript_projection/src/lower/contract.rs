@@ -283,7 +283,11 @@ impl Builder<'_> {
                 self.export_pattern(&assignment.left, exports)?;
             }
             BindingPattern::ArrayPattern(array) => {
-                for element in array.elements.iter().flatten() {
+                for element in array
+                    .elements
+                    .iter()
+                    .filter_map(oxc_ast::ast::ArrayPatternElement::as_binding_pattern)
+                {
                     self.export_pattern(element, exports)?;
                 }
                 if let Some(rest) = &array.rest {

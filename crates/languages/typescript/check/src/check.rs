@@ -10,7 +10,7 @@ use std::sync::Arc;
 use rsvelte_kernel::computation::database::{ArtifactRegistry, DocumentContext, Facet};
 use rsvelte_kernel::computation::registry::Contribution;
 use rsvelte_kernel::computation::task::{FinishTask, Part, TaskOutput};
-use rsvelte_kernel::diagnostics::Diagnostic;
+use rsvelte_kernel::diagnostics::{Diagnostic, Finding};
 use rsvelte_kernel::output::emitter::{Atom, Emitter, Mapping};
 use rsvelte_kernel::source::document::Document;
 use rsvelte_kernel::source::positions::Span;
@@ -326,7 +326,7 @@ struct Prepared {
     on_disk: bool,
     document: Arc<CheckedDocument>,
     /// The document's [`LanguageDiagnostics`] the check reports.
-    language: Vec<Diagnostic>,
+    language: Vec<Finding>,
 }
 
 impl FinishTask for Check {
@@ -362,12 +362,12 @@ impl FinishTask for Check {
         let language = || self.language_diagnostics(context);
         match context.facet::<TypeScriptView>()? {
             Err(d) => {
-                out.diagnostics.extend(language());
+                out.findings.extend(language());
                 out.diagnostics.push(d.clone());
                 self.stand_in(context, false, None)
             }
             Ok(TypeScriptDocument::Unchecked { env }) => {
-                out.diagnostics.extend(language());
+                out.findings.extend(language());
                 out.file(
                     "json",
                     render_findings::<&str>(
@@ -383,7 +383,7 @@ impl FinishTask for Check {
                 javascript,
                 env,
             }) => {
-                out.diagnostics.extend(language());
+                out.findings.extend(language());
                 out.file(
                     "json",
                     render_findings(

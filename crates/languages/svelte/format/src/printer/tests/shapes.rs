@@ -429,3 +429,66 @@ fn a_blank_line_in_an_array_breaks_it_as_oxc_does() {
         "<script>\n  let a = [\n    x,\n\n    y,\n  ];\n</script>\n"
     );
 }
+
+/// Svelte reads `{/` in the markup as a block's closing tag (`{/if}`) unless `/*` or `//` follows,
+/// whitespace between too, so a tag whose code would print starting with a regular expression
+/// keeps it in parentheses. Elsewhere a `/` after the `{` is code, and the parentheses go.
+#[test]
+fn a_regular_expression_starting_a_markup_tag_stays_in_parentheses() {
+    let wrong: Vec<String> = [
+        ("<p>{(/a/).source}</p>\n", "<p>{(/a/.source)}</p>\n"),
+        (
+            "<p>{(/a/.test(s)) && \"y\"}</p>\n",
+            "<p>{(/a/.test(s) && \"y\")}</p>\n",
+        ),
+        (
+            "<b>{(/a/).test(s) ? \"yes\" : \"no\"}</b>\n",
+            "<b>{(/a/.test(s) ? \"yes\" : \"no\")}</b>\n",
+        ),
+        ("<p>x {(/b/).source} y</p>\n", "<p>x {(/b/.source)} y</p>\n"),
+        ("{(/a/).source}\n", "{(/a/.source)}\n"),
+        ("<p>{ (/a/).source }</p>\n", "<p>{(/a/.source)}</p>\n"),
+        ("<p>{\n  (/a/).source}</p>\n", "<p>{(/a/.source)}</p>\n"),
+        ("<p>{(/a/g)}</p>\n", "<p>{(/a/g)}</p>\n"),
+        ("<p>{(/a/)`x`}</p>\n", "<p>{(/a/`x`)}</p>\n"),
+        // Not at the start of the code, or not in a markup tag: no parentheses.
+        ("<p>{x / 2}</p>\n", "<p>{x / 2}</p>\n"),
+        ("<p>{f(/a/)}</p>\n", "<p>{f(/a/)}</p>\n"),
+        ("<p>{x && (/a/).source}</p>\n", "<p>{x && /a/.source}</p>\n"),
+        (
+            "<p>{(/* c */ /a/).source}</p>\n",
+            "<p>{/* c */ /a/.source}</p>\n",
+        ),
+        (
+            "<p title={(/a/).source}>t</p>\n",
+            "<p title={/a/.source}>t</p>\n",
+        ),
+        (
+            "<p title=\"q {(/a/).source}\">t</p>\n",
+            "<p title=\"q {/a/.source}\">t</p>\n",
+        ),
+        ("<p {...(/a/).x}>t</p>\n", "<p {.../a/.x}>t</p>\n"),
+        ("{#if (/a/).test(s)}r{/if}\n", "{#if /a/.test(s)}r{/if}\n"),
+        (
+            "{#if x}r{:else if (/a/).test(s)}q{/if}\n",
+            "{#if x}r{:else if /a/.test(s)}q{/if}\n",
+        ),
+        (
+            "{#each (/a/).exec(s) as m}{m}{/each}\n",
+            "{#each /a/.exec(s) as m}{m}{/each}\n",
+        ),
+        ("{#key (/a/).source}k{/key}\n", "{#key /a/.source}k{/key}\n"),
+        ("{@html (/a/).source}\n", "{@html /a/.source}\n"),
+        (
+            "{#if x}{@const y = (/a/).source}{y}{/if}\n",
+            "{#if x}{@const y = /a/.source}{y}{/if}\n",
+        ),
+    ]
+    .into_iter()
+    .filter_map(|(source_text, want)| {
+        let got = formatted(source_text);
+        (got != want).then(|| format!("{source_text:?}\n  want {want:?}\n  got  {got:?}"))
+    })
+    .collect();
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}

@@ -132,7 +132,7 @@ impl<'o> Emitter<'_, 'o> {
         &mut self,
         body: Vec<Statement<'o>>,
         module: &mut Vec<Statement<'o>>,
-    ) -> Expression<'o> {
+    ) -> oxc_allocator::Box<'o, Function<'o>> {
         let b = self.b;
         let asynchronous = program_has_await(self.res.tree().get_program(self.t.script));
         let mut body = body;
@@ -150,7 +150,7 @@ impl<'o> Emitter<'_, 'o> {
         if self.exposed {
             parameters.push("$$setup_context");
         }
-        b.function_expression(
+        b.function(
             None,
             b.parameters(parameters),
             body,
