@@ -7,6 +7,10 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { test } from 'node:test';
 import {
+	ADDON,
+	API_PACKAGE,
+	bindingName,
+	type Builds,
 	cargoVersion,
 	COMMAND_PACKAGE,
 	ESLINT_PLUGIN_PACKAGE,
@@ -15,6 +19,35 @@ import {
 	PROGRAMS,
 	stage,
 } from './stage.ts';
+
+/** Writes `text` to `file`, with its directory. */
+function write(file: string, text: string) {
+	fs.mkdirSync(path.dirname(file), { recursive: true });
+	fs.writeFileSync(file, text);
+}
+
+/** Stand-ins below `root` for what each platform's build makes, every program printing `program`. */
+function builds(root: string, program: string): Builds {
+	const made = {
+		programs: path.join(root, 'programs'),
+		bindings: path.join(root, 'bindings'),
+		wasm: path.join(root, 'wasm'),
+	};
+	for (const platform of PLATFORMS) {
+		for (const name of PROGRAMS)
+			write(
+				path.join(
+					made.programs,
+					platform.target,
+					`${name}${platform.os === 'win32' ? '.exe' : ''}`,
+				),
+				program,
+			);
+		write(path.join(made.bindings, platform.target, ADDON), 'not an addon');
+	}
+	for (const file of ['rsvelte.js', 'rsvelte_bg.wasm']) write(path.join(made.wasm, file), '');
+	return made;
+}
 
 test('the version is the workspace package version, not a dependency version', () => {
 	const manifest = [
@@ -37,23 +70,20 @@ test(
 	() => {
 		const root = fs.mkdtempSync(path.join(os.tmpdir(), 'rsvelte-stage-'));
 		try {
-			const artifacts = path.join(root, 'artifacts');
-			for (const platform of PLATFORMS)
-				for (const program of PROGRAMS) {
-					const file = path.join(
-						artifacts,
-						platform.target,
-						`${program}${platform.os === 'win32' ? '.exe' : ''}`,
-					);
-					fs.mkdirSync(path.dirname(file), { recursive: true });
-					fs.writeFileSync(file, '#!/bin/sh\necho "$0 $*"\nexit 3\n');
-				}
-			const order = stage(artifacts, path.join(root, 'out'), '1.2.3');
-			assert.equal(order.length, PLATFORMS.length + 2);
-			assert.equal(path.basename(order.at(-1)!), 'cli', 'the command package is published last');
-			const manifest = JSON.parse(
-				fs.readFileSync(path.join(order.at(-1)!, 'package.json'), 'utf8'),
+			const order = stage(
+				builds(root, '#!/bin/sh\necho "$0 $*"\nexit 3\n'),
+				path.join(root, 'out'),
+				'1.2.3',
 			);
+			assert.equal(order.length, 2 * PLATFORMS.length + 3);
+			const cli = order.find((d) => path.basename(d) === 'cli')!;
+			assert.ok(
+				PLATFORMS.every(
+					(p) => order.indexOf(path.join(root, 'out', `cli-${p.suffix}`)) < order.indexOf(cli),
+				),
+				'the command package is published after its platform packages',
+			);
+			const manifest = JSON.parse(fs.readFileSync(path.join(cli, 'package.json'), 'utf8'));
 			assert.deepEqual(
 				Object.keys(manifest.optionalDependencies).toSorted(),
 				PLATFORMS.map(packageName).toSorted(),
@@ -65,7 +95,7 @@ test(
 			assert.ok(here, `no platform package for ${process.platform}-${process.arch}`);
 			const modules = path.join(root, 'project/node_modules');
 			fs.mkdirSync(path.join(modules, '@rsvelte'), { recursive: true });
-			fs.cpSync(order.at(-1)!, path.join(modules, COMMAND_PACKAGE), { recursive: true });
+			fs.cpSync(cli, path.join(modules, COMMAND_PACKAGE), { recursive: true });
 			fs.cpSync(
 				path.join(root, 'out', `cli-${here.suffix}`),
 				path.join(modules, packageName(here)),
@@ -102,18 +132,7 @@ test(
 test('the staged @rsvelte/eslint-plugin loads on its own and reports the release version', async () => {
 	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'rsvelte-stage-plugin-'));
 	try {
-		const artifacts = path.join(root, 'artifacts');
-		for (const platform of PLATFORMS)
-			for (const program of PROGRAMS) {
-				const file = path.join(
-					artifacts,
-					platform.target,
-					`${program}${platform.os === 'win32' ? '.exe' : ''}`,
-				);
-				fs.mkdirSync(path.dirname(file), { recursive: true });
-				fs.writeFileSync(file, '');
-			}
-		const order = stage(artifacts, path.join(root, 'out'), '1.2.3');
+		const order = stage(builds(root, ''), path.join(root, 'out'), '1.2.3');
 		const directory = order.find((d) => path.basename(d) === 'eslint-plugin');
 		assert.ok(directory, 'the plugin package is staged');
 		const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'package.json'), 'utf8'));
@@ -141,6 +160,66 @@ test('the staged @rsvelte/eslint-plugin loads on its own and reports the release
 		assert.ok('svelte/indent' in svelteRules);
 		const { styleRules } = require(`${ESLINT_PLUGIN_PACKAGE}/rules-by-category`);
 		assert.ok('svelte/indent' in styleRules);
+	} finally {
+		fs.rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test('the staged @rsvelte/rsvelte loads the addon package npm installed for the machine', () => {
+	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'rsvelte-stage-api-'));
+	try {
+		const order = stage(builds(root, ''), path.join(root, 'out'), '1.2.3');
+		assert.equal(path.basename(order.at(-1)!), 'rsvelte', 'the package is published last');
+		const directory = order.at(-1)!;
+		const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'package.json'), 'utf8'));
+		assert.equal(manifest.name, API_PACKAGE);
+		assert.equal(manifest.private, undefined);
+		assert.deepEqual(manifest.devDependencies, undefined);
+		assert.deepEqual(
+			manifest.optionalDependencies,
+			Object.fromEntries(PLATFORMS.map((p) => [bindingName(p), '1.2.3'])),
+		);
+		for (const file of [...manifest.files, 'README.md'])
+			assert.ok(fs.existsSync(path.join(directory, file)), `${file} is staged`);
+		for (const platform of PLATFORMS) {
+			const binding = path.join(root, 'out', `binding-${platform.os}-${platform.cpu}`);
+			assert.ok(order.indexOf(binding) < order.indexOf(directory), `${binding} is published first`);
+			const {
+				name,
+				os: system,
+				cpu,
+				files,
+			} = JSON.parse(fs.readFileSync(path.join(binding, 'package.json'), 'utf8'));
+			assert.deepEqual([name, system, cpu], [bindingName(platform), [platform.os], [platform.cpu]]);
+			for (const file of files) assert.ok(fs.existsSync(path.join(binding, file)), file);
+		}
+
+		// binding.js finds the machine's addon by name, so loading the stand-in fails in dlopen.
+		const here = PLATFORMS.find((p) => p.os === process.platform && p.cpu === process.arch);
+		assert.ok(here, `no platform package for ${process.platform}-${process.arch}`);
+		const modules = path.join(root, 'project/node_modules');
+		fs.cpSync(directory, path.join(modules, API_PACKAGE), { recursive: true });
+		const load = () => {
+			const run = spawnSync(
+				process.execPath,
+				[
+					'--input-type=module',
+					'--eval',
+					'import(process.argv[1]).catch((error) => console.log(error.cause.code));',
+					pathToFileURL(path.join(modules, API_PACKAGE, 'binding.js')).href,
+				],
+				{ encoding: 'utf8', env: { ...process.env, RSVELTE_BINDING: undefined } },
+			);
+			assert.equal(run.status, 0, run.stderr);
+			return run.stdout.trim();
+		};
+		assert.equal(load(), 'MODULE_NOT_FOUND');
+		fs.cpSync(
+			path.join(root, 'out', `binding-${here.os}-${here.cpu}`),
+			path.join(modules, bindingName(here)),
+			{ recursive: true },
+		);
+		assert.equal(load(), 'ERR_DLOPEN_FAILED');
 	} finally {
 		fs.rmSync(root, { recursive: true, force: true });
 	}
