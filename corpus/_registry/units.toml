@@ -11848,3 +11848,6 @@
 
 ["svelte/svelte-sites/sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte".skip]
 "svelte.check" = "checker: TS gives at most 10 spelling suggestions per checker; svelte-check checks the whole source with one TS 6 checker, whose other files use them up, so it reports 2304 where TS 7 reports 2552 with a suggestion, as svelte-check does for the component alone"
+
+["svelte/svelte/packages/svelte/tests/sourcemaps/samples/effects/input.svelte".skip]
+"svelte.check" = "upstream bug: svelte-check 4.7.8 gives a component that does not parse its script text as is, which has no import or export, so TS reads it as a global script, and the `let foo;` of validator/samples/script-invalid-context and two others becomes a global that this file then finds"
