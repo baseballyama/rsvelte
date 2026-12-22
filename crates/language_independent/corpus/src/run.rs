@@ -326,6 +326,7 @@ impl Conformance {
             .map(|c| c.task)
             .chain(self.also_run.iter().copied())
             .chain(self.out_of_scope)
+            .filter(|task| registry.runs(&source.name, task))
             .collect();
         let (lists, list_of) = tasks_per_unit(&tasks, &self.applies, &units);
         let options = RunOptions {

@@ -131,7 +131,7 @@ fn custom_element(tree: &Tree, attribute: &Attribute) -> R<CustomElement> {
                 let ObjectPropertyKind::ObjectProperty(p) = property else {
                     return refuse();
                 };
-                if p.key.is_computed() || p.method {
+                if p.key.is_computed() {
                     return refuse();
                 }
                 let Some(name) = key_name(&p.key) else {
@@ -171,7 +171,7 @@ fn check_properties(props: &ObjectExpression<'_>, attribute: &Attribute) -> R<()
         let ObjectPropertyKind::ObjectProperty(p) = property else {
             return Err(unsupported("this custom element prop", span));
         };
-        if p.key.is_computed() || p.method {
+        if p.key.is_computed() {
             return Err(unsupported("this custom element prop", span));
         }
         if key_name(&p.key).is_none() {
@@ -184,8 +184,7 @@ fn check_properties(props: &ObjectExpression<'_>, attribute: &Attribute) -> R<()
             let ObjectPropertyKind::ObjectProperty(f) = field else {
                 return Err(unsupported("this custom element prop option", span));
             };
-            let (false, false, Some(name)) = (f.key.is_computed(), f.method, key_name(&f.key))
-            else {
+            let (false, Some(name)) = (f.key.is_computed(), key_name(&f.key)) else {
                 return Err(unsupported("this custom element prop option", span));
             };
             let value = f.value.get_inner_expression();

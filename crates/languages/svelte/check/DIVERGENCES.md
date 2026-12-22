@@ -7,7 +7,7 @@ built yet is not listed here.
 ## The TypeScript 7 checker
 
 The checker of svelte-check 4.7.8 is TypeScript 6.0.3. rsvelte checks with TypeScript 7.1
-(`7.1.0-dev.20261102.1` in the corpus): the API that the content mapper and the batch check need
+(`7.1.2` in the corpus): the API that the content mapper and the batch check need
 exists from 7.1 on. `CONTRACT` and the version test in the TypeScript check crate's
 [`type_checker.rs`](../../typescript/check/src/type_checker.rs) require it.
 

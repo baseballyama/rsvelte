@@ -3,7 +3,7 @@
 use std::path::{Component, Path};
 
 use rsvelte_kernel::computation::database::{DocumentContext, Facet};
-use rsvelte_kernel::diagnostics::Diagnostic;
+use rsvelte_kernel::diagnostics::{Diagnostic, Finding};
 
 use super::Check;
 
@@ -19,10 +19,10 @@ impl Facet for LanguageDiagnostics {
 }
 
 impl Check {
-    /// The document's [`LanguageDiagnostics`], where the check reports them: svelte-check
-    /// compiles only the files it finds under its workspace: the tsconfig's directory here, else
-    /// the current one.
-    pub(super) fn language_diagnostics(&self, context: &DocumentContext<'_>) -> Vec<Diagnostic> {
+    /// The document's [`LanguageDiagnostics`] as findings about it, where the check reports them:
+    /// svelte-check compiles only the files it finds under its workspace: the tsconfig's directory
+    /// here, else the current one.
+    pub(super) fn language_diagnostics(&self, context: &DocumentContext<'_>) -> Vec<Finding> {
         if !self.languages {
             return Vec::new();
         }
@@ -41,7 +41,11 @@ impl Check {
         if !workspace.is_ok_and(|root| in_workspace(context.document.file_path(), &root)) {
             return Vec::new();
         }
-        found.clone()
+        let finding = |diagnostic: &Diagnostic| Finding {
+            diagnostic: diagnostic.clone(),
+            fix: Vec::new(),
+        };
+        found.iter().map(finding).collect()
     }
 }
 

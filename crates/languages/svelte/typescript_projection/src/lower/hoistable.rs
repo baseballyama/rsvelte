@@ -282,7 +282,11 @@ fn bound<'a>(pattern: &'a BindingPattern<'a>, names: &mut Vec<&'a str>) {
             }
         }
         BindingPattern::ArrayPattern(array) => {
-            for element in array.elements.iter().flatten() {
+            for element in array
+                .elements
+                .iter()
+                .filter_map(oxc_ast::ast::ArrayPatternElement::as_binding_pattern)
+            {
                 bound(element, names);
             }
             if let Some(rest) = &array.rest {

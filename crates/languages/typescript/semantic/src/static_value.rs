@@ -10,8 +10,8 @@ use std::cell::RefCell;
 use oxc_ast::AstKind;
 use oxc_ast::ast::{
     Argument, ArrayExpressionElement, BindingPattern, CallExpression, ChainElement, Expression,
-    LogicalOperator, MemberExpression, ObjectPropertyKind, PropertyKey, PropertyKind,
-    TemplateLiteral, UnaryOperator,
+    LogicalOperator, MemberExpression, ObjectPropertyKind, PropertyKey, TemplateLiteral,
+    UnaryOperator,
 };
 use oxc_semantic::{NodeId, SymbolFlags, SymbolId};
 use oxc_span::GetSpan;
@@ -311,10 +311,8 @@ impl<'a> StaticValues<'a> {
         let mut out = Entries::default();
         for property in properties {
             match property {
+                ObjectPropertyKind::MethodProperty(_) => return None,
                 ObjectPropertyKind::ObjectProperty(p) => {
-                    if p.method || p.kind != PropertyKind::Init {
-                        return None;
-                    }
                     let name = self.property_key(&p.key, visiting)?;
                     // A literal `__proto__: x` sets the prototype instead of a property.
                     if name == "__proto__" && !p.key.is_computed() && !p.shorthand {

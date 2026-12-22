@@ -5,7 +5,7 @@ use oxc_ast::ast::{
     AssignmentTarget, AssignmentTargetMaybeDefault, AssignmentTargetProperty, BindingIdentifier,
     Expression, Program,
 };
-use oxc_ast::builder::AstBuilder;
+use oxc_ast::builder::DummyAstBuilder;
 use oxc_semantic::{Host, HostVisitor, ScopeFlags, ScopeId, SymbolFlags};
 use rsvelte_typescript_tree::{
     DeclarationIdentifier, ExpressionIdentifier, ParametersIdentifier, PatternIdentifier, Tree,
@@ -45,7 +45,7 @@ impl<'a> Names<'a> {
         allocator: &'a Allocator,
         compiler_syntax_tree: &CompilerSyntaxTree,
     ) -> Self {
-        let nodes = AstBuilder::new(allocator);
+        let nodes = DummyAstBuilder::new(allocator);
         let source_text: &'a str = tree.source_text();
         let mut names = Self {
             snippets: FxHashMap::default(),
@@ -137,6 +137,7 @@ pub(super) fn for_each_target<'a>(
                     oxc_ast::ast::ObjectPropertyKind::SpreadProperty(s) => {
                         for_each_target(&s.argument, default, f);
                     }
+                    oxc_ast::ast::ObjectPropertyKind::MethodProperty(_) => {}
                 }
             }
         }
@@ -192,7 +193,9 @@ fn for_each_assigned<'a>(
             }
         }
         AssignmentTarget::ArrayAssignmentTarget(array) => {
-            for element in array.elements.iter().flatten() {
+            for element in (array.elements.iter()).filter_map(
+                oxc_ast::ast::ArrayAssignmentTargetElement::as_assignment_target_maybe_default,
+            ) {
                 for_each_maybe_default(element, default, f);
             }
             if let Some(rest) = &array.rest {

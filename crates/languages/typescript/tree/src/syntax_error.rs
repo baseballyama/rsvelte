@@ -99,7 +99,9 @@ pub(crate) use unreserved::{Unreserved, UnreservedWords};
 mod typescript_eslint;
 mod word;
 
-pub use readers::{Reader, babel_typescript_throws, function_as_body, typescript_estree_throws};
+pub use readers::{
+    Reader, babel_typescript_throws, function_as_body, in_pattern, typescript_estree_throws,
+};
 pub(crate) use typescript_eslint::typescript_eslint_at;
 pub use typescript_eslint::{
     TYPESCRIPT_ESLINT_UNCHECKED, typescript_eslint_check, typescript_eslint_error,

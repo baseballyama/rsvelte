@@ -46,7 +46,7 @@ pub(super) fn each_items<'a>(
             }
             BindingPattern::ArrayPattern(array) => {
                 for (index, element) in array.elements.iter().enumerate() {
-                    if let Some(element) = element {
+                    if let Some(element) = element.as_binding_pattern() {
                         path.push(Cow::Owned(index.to_string()));
                         names(element, collection, statics, path, items);
                         path.pop();

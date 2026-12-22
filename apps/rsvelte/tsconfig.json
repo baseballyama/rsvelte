@@ -2,8 +2,9 @@
 	"extends": "../../tsconfig.base.json",
 	"compilerOptions": {
 		"allowJs": true,
-		"checkJs": true
+		"checkJs": true,
+		"resolveJsonModule": true
 	},
-	"include": ["**/*.ts", "**/*.js"],
+	"include": ["**/*.ts", "**/*.js", "**/*.cts", "**/*.cjs"],
 	"exclude": ["node_modules", "generated"]
 }

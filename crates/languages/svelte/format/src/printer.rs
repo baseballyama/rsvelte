@@ -24,7 +24,7 @@ use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_syntax::syntax_tree::{
     Attribute, AttributeKind, AttributeValue, Component, Part, Script, TagAttributes, TemplateNode,
-    TemplateNodeIdentifier, TokenType,
+    TemplateNodeIdentifier, TokenType, decode_attribute,
 };
 use rsvelte_typescript_format::options::{indent_width, line_width};
 use rsvelte_typescript_tree::SyntaxError;
@@ -91,20 +91,12 @@ pub(crate) fn print_component(
             },
         );
     }
-    let unparsed_scripts = unparsed::unparsed_scripts(c, source_text, rejected)?;
-    awaits::refuse_misread_awaits(c, source_text, &unparsed_scripts)?;
+    let readings = unparsed::readings(c, source_text, rejected)?;
+    awaits::refuse_misread_awaits(c, source_text, &readings)?;
 
     let core = core_options(options)?;
     let printed = rsvelte_typescript_tree::with_scratch_arena(|allocator| {
-        print(
-            c,
-            options,
-            source_text,
-            text,
-            core,
-            unparsed_scripts,
-            allocator,
-        )
+        print(c, options, source_text, text, core, readings, allocator)
     })?;
     let eol = match options.end_of_line {
         EndOfLine::Lf => "\n",
@@ -147,7 +139,7 @@ fn print(
     source_text: &str,
     text: &str,
     core: CoreFormatOptions,
-    unparsed_scripts: Vec<Span>,
+    readings: unparsed::Readings,
     allocator: &Allocator,
 ) -> R<String> {
     let mut docs = LayoutInstructions::new();
@@ -174,7 +166,7 @@ fn print(
         last_in_block: None,
         buffers: Vec::new(),
         ignore: Ignore::default(),
-        unparsed_scripts,
+        readings,
         comments: (c.tokens.iter())
             .filter(|t| t.kind == TokenType::JavaScriptComment)
             .map(|t| t.span)
@@ -232,22 +224,68 @@ fn is_typescript(c: &Component, source_text: &str) -> bool {
     })
 }
 
-/// The plugin's `isTypeScript`: whether it reads `script` with Prettier's TypeScript parser, as
-/// its `lang`, or else its `type`, without a leading `text/`, is `typescript` or `ts`. Any other
-/// script goes to `babel-ts`.
-fn in_typescript(script: &Script, source_text: &str) -> bool {
-    let value = |attribute: &str| {
-        (script.attributes.iter())
-            .find(|(name, _)| name.text(source_text) == attribute)
-            .and_then(|(_, value)| value.as_ref())
-            .map(|value| value.text(source_text))
-            .filter(|value| !value.is_empty())
+/// The parser the plugin reads a script's body with.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ScriptParser {
+    BabelTypescript,
+    Typescript,
+    Json,
+}
+
+impl ScriptParser {
+    /// Whether it throws on whitespace between tokens that ECMAScript does not allow: Babel,
+    /// which reads JSON too, does, and typescript-estree reads it as tsc does.
+    fn throws_on_non_ecmascript_whitespace(self) -> bool {
+        self != Self::Typescript
+    }
+}
+
+/// The plugin's `getLangAttribute`: the decoded text of `lang`, else `type`, without a `text/`
+/// prefix, with the attribute's name.
+fn tag_language<'s>(
+    attributes: &[TagAttributes],
+    source_text: &'s str,
+) -> Option<(Span, Cow<'s, str>)> {
+    let value = |name: &str| {
+        attributes
+            .iter()
+            .find(|(n, _)| n.text(source_text) == name)
+            .and_then(|&(n, v)| Some((n, decode_attribute(v?.text(source_text)))))
+            .filter(|(_, v)| !v.is_empty())
     };
-    let lang = value("lang").or_else(|| value("type")).unwrap_or_default();
-    matches!(
-        lang.strip_prefix("text/").unwrap_or(lang),
-        "typescript" | "ts"
-    )
+    let (at, language) = value("lang").or_else(|| value("type"))?;
+    Some((
+        at,
+        match language {
+            Cow::Borrowed(l) => Cow::Borrowed(l.strip_prefix("text/").unwrap_or(l)),
+            Cow::Owned(l) => Cow::Owned(l.strip_prefix("text/").unwrap_or(&l).to_owned()),
+        },
+    ))
+}
+
+/// The plugin's `isTypeScript` and `isJSON`: the language is `typescript` or `ts`, or ends in
+/// `json` or `importmap`. Any other script goes to `babel-ts`.
+fn script_parser(attributes: &[TagAttributes], source_text: &str) -> ScriptParser {
+    match tag_language(attributes, source_text) {
+        Some((_, lang)) if matches!(&*lang, "typescript" | "ts") => ScriptParser::Typescript,
+        Some((_, lang)) if lang.ends_with("json") || lang.ends_with("importmap") => {
+            ScriptParser::Json
+        }
+        _ => ScriptParser::BabelTypescript,
+    }
+}
+
+fn in_typescript(script: &Script, source_text: &str) -> bool {
+    script_parser(&script.attributes, source_text) == ScriptParser::Typescript
+}
+
+/// The top-level scripts the plugin reads as JavaScript or TypeScript.
+fn javascript_scripts<'c>(
+    c: &'c Component,
+    source_text: &'c str,
+) -> impl Iterator<Item = &'c Script> {
+    (c.scripts())
+        .filter(move |script| script_parser(&script.attributes, source_text) != ScriptParser::Json)
 }
 
 /// The plugin's `hasPragma`: `/^\s*<!--\s*@(format|prettier)\W/`.
@@ -337,8 +375,8 @@ struct Printer<'a: 'x, 'd, 'x> {
     /// Emptied lists of child layouts, kept so each text node and child list does not allocate.
     buffers: Vec<Vec<LayoutInstructionIdentifier>>,
     ignore: Ignore,
-    /// The bodies of the scripts the plugin's parser throws on, which it prints as they are.
-    unparsed_scripts: Vec<Span>,
+    /// How the plugin's parsers read the top-level scripts.
+    readings: unparsed::Readings,
     /// Every JavaScript comment's span, in order.
     comments: Vec<Span>,
 }

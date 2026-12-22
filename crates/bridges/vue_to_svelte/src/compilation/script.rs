@@ -2,8 +2,8 @@
 
 use oxc_ast::ast::{
     ArrayExpressionElement, BindingPattern, Expression, ImportDeclarationSpecifier,
-    ModuleExportName, ObjectPropertyKind, Program, PropertyKey, PropertyKind, Statement,
-    UnaryOperator, VariableDeclarationKind,
+    ModuleExportName, ObjectPropertyKind, Program, PropertyKey, Statement, UnaryOperator,
+    VariableDeclarationKind,
 };
 use oxc_semantic::SymbolId;
 use oxc_span::GetSpan;
@@ -266,11 +266,7 @@ fn props<'v>(
                 .properties
                 .iter()
                 .map(|property| match property {
-                    ObjectPropertyKind::ObjectProperty(property)
-                        if !property.key.is_computed()
-                            && !property.method
-                            && property.kind == PropertyKind::Init =>
-                    {
+                    ObjectPropertyKind::ObjectProperty(property) if !property.key.is_computed() => {
                         let key = match &property.key {
                             PropertyKey::StaticIdentifier(key) => Some(key.name.as_str()),
                             PropertyKey::StaticStringLiteral(key) => key.value.as_str(),
@@ -444,14 +440,10 @@ fn prop_options<'v>(d: &'v Expression<'v>) -> R<(Vec<String>, Option<&'v Express
     let (mut ty, mut default) = (Vec::new(), None);
     for property in &object.properties {
         let option = match property {
-            ObjectPropertyKind::ObjectProperty(p)
-                if !p.key.is_computed() && !p.method && p.kind == PropertyKind::Init =>
-            {
-                match &p.key {
-                    PropertyKey::StaticIdentifier(key) => Some((key.name.as_str(), p)),
-                    _ => None,
-                }
-            }
+            ObjectPropertyKind::ObjectProperty(p) if !p.key.is_computed() => match &p.key {
+                PropertyKey::StaticIdentifier(key) => Some((key.name.as_str(), p)),
+                _ => None,
+            },
             _ => None,
         };
         let Some((k, p)) = option else {

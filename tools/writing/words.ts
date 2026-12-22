@@ -55,6 +55,7 @@ export const words = [
 	...acronyms,
 	...lowercaseNames,
 	'APIs',
+	'addons?',
 	'async',
 	'Async',
 	'autofocus',

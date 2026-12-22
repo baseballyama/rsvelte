@@ -3,7 +3,7 @@
 
 use oxc_allocator::{Allocator, CloneIn};
 use oxc_ast_visit::VisitMut;
-use oxc_parser::Parser;
+use oxc_parser::{ParseOptions, Parser};
 use oxc_span::SourceType;
 use rsvelte_typescript_compile::emit;
 use rsvelte_typescript_compile::features::{
@@ -415,7 +415,14 @@ fn a_number_in_parentheses_or_before_a_comment_or_a_line_break_gets_no_second_do
             for declaration in ["export const a", "const a"] {
                 let allocator = Allocator::default();
                 let source_text = format!("{declaration} = {};\n", shape(number));
-                let parsed = Parser::new(&allocator, &source_text, SourceType::ts()).parse();
+                // As the tree reads a script, which leaves U+0085 and U+200B to its host.
+                let options = ParseOptions {
+                    whitespace_beyond_ecmascript: true,
+                    ..ParseOptions::default()
+                };
+                let parsed = Parser::new(&allocator, &source_text, SourceType::ts())
+                    .with_options(options)
+                    .parse();
                 assert!(parsed.diagnostics.is_empty(), "{:?}", parsed.diagnostics);
                 let emitted = emit(&parsed.program);
                 assert_eq!(

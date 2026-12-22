@@ -70,11 +70,10 @@ impl<'a> Visit<'a> for Awaits {
         self.depth -= 1;
     }
 
-    fn visit_object_property(&mut self, it: &oxc_ast::ast::ObjectProperty<'a>) {
-        let method = it.method || it.kind != oxc_ast::ast::PropertyKind::Init;
-        self.depth += u32::from(method);
-        walk::walk_object_property(self, it);
-        self.depth -= u32::from(method);
+    fn visit_object_method_property(&mut self, it: &oxc_ast::ast::ObjectMethodProperty<'a>) {
+        self.depth += 1;
+        walk::walk_object_method_property(self, it);
+        self.depth -= 1;
     }
 
     // TypeScript reads `await` in a namespace as a name, which awaits nothing.

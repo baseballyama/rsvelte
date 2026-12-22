@@ -1,6 +1,6 @@
 // The rules `rsvelte lint` adds to oxlint's, read from the list a Rust test keeps equal to the
 // implementation.
-import list from '../../../eslint-plugin/rules.json' with { type: 'json' };
+import list from '../../../rsvelte/eslint-plugin/rules.json' with { type: 'json' };
 
 export type Rule = { name: string; category: string; files: string; url: string };
 

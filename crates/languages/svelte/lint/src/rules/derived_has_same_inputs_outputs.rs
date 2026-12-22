@@ -1,5 +1,6 @@
 use oxc_ast::ast::{
-    ArrayExpressionElement, BindingIdentifier, BindingPattern, Expression, FormalParameter,
+    ArrayExpressionElement, ArrayPatternElement, BindingIdentifier, BindingPattern, Expression,
+    FormalParameter,
 };
 use rsvelte_lint_runner::catalog::Category;
 use rsvelte_lint_runner::finding::Suggestion;
@@ -58,7 +59,7 @@ impl SvelteRule for DerivedHasSameInputsOutputs {
                     Some(BindingPattern::ArrayPattern(outputs)),
                 ) => {
                     for (input, output) in inputs.elements.iter().zip(&outputs.elements) {
-                        if let Some(BindingPattern::BindingIdentifier(output)) = output {
+                        if let ArrayPatternElement::BindingIdentifier(output) = output {
                             let input = match input {
                                 ArrayExpressionElement::Identifier(input) => {
                                     Some(input.name.as_str())

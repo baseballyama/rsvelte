@@ -30,12 +30,25 @@ pub(super) struct Embedder<'x> {
 }
 
 /// The plugin's adjustments to a part: `forceSingleQuote` inside a quoted attribute,
-/// `forceSingleLine` in a block's head, and `removeParentheses` around a `bind:` sequence.
+/// `forceSingleLine` in a block's head, and `removeParentheses` around a `bind:` sequence; and how
+/// the host reads a `/` the code starts with.
 #[derive(Clone, Copy, Default)]
 pub(super) struct Adjust {
     pub(super) single_quote: bool,
     pub(super) single_line: bool,
     pub(super) remove_parentheses: bool,
+    pub(super) leading_slash: LeadingSlash,
+}
+
+/// How the host reads a `/` at the start of the code.
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub(super) enum LeadingSlash {
+    /// As code.
+    #[default]
+    Code,
+    /// As a block's closing tag (Svelte's `{/if}`), unless a comment starts there: code that
+    /// starts with a regular expression prints in parentheses.
+    ClosesBlock,
 }
 
 /// How a part is parsed and printed.
@@ -70,7 +83,14 @@ impl<'x> Printer<'_, '_, 'x> {
         if adjust.remove_parentheses {
             remove_parentheses(&mut ir);
         }
-        Ok(self.keep(ir))
+        let in_parens = adjust.leading_slash == LeadingSlash::ClosesBlock && starts_with_regex(&ir);
+        let d = self.keep(ir);
+        if !in_parens {
+            return Ok(d);
+        }
+        let open = self.lit("(");
+        let close = self.lit(")");
+        Ok(self.cat(&[open, d, close]))
     }
 
     /// Writes `ir` into the document.
@@ -117,28 +137,42 @@ impl<'x> Printer<'_, '_, 'x> {
                 reads_as_statements: false,
                 in_parens: false,
                 without_parent: true,
+                in_jsx_braces: false,
+                host_suffix: 0,
             }),
             Part::Script | Part::Statement => JsRoot::Program {
                 semicolons: ProgramSemicolons::AsOptions,
                 layout: ProgramLayout::Bare,
             },
         };
+        let format = |source_type| {
+            oxc_formatter::format_to_ir(
+                embedder.embedding.session(),
+                text,
+                source_type,
+                options.clone(),
+                root,
+                // The tree decided about U+0085 and U+200B already, as the plugin's parser reads
+                // them.
+                JsEmbeddedIn {
+                    keeps_recovered: Some(keeps_recovered),
+                    whitespace_beyond_ecmascript: true,
+                    ..JsEmbeddedIn::default()
+                },
+                None,
+            )
+        };
+        // Both of the plugin's script parsers read JSX where TypeScript alone fails.
+        let ir = match format(source_type) {
+            Err(_) if part == Part::Script => format(source_type.with_jsx(true)),
+            formatted => formatted,
+        };
         #[expect(
             clippy::map_err_ignore,
             reason = "oxc's diagnostic points into the text it wraps, not the component"
         )]
-        let ir = oxc_formatter::format_to_ir(
-            embedder.embedding.session(),
-            text,
-            source_type,
-            options,
-            root,
-            JsEmbeddedIn {
-                keeps_recovered: Some(keeps_recovered),
-                ..JsEmbeddedIn::default()
-            },
-        )
-        .map_err(|_| Unsupported::at("code that oxc's formatter does not format", span))?;
+        let ir =
+            ir.map_err(|_| Unsupported::at("code that oxc's formatter does not format", span))?;
         self.embedder.kept.push(span);
         Ok(ir.ir)
     }
@@ -206,16 +240,20 @@ impl Printer<'_, '_, '_> {
 /// tsc's codes of the errors after which oxc's recovered program prints as Prettier prints the
 /// code, measured on the samples in the tests: a recovered program can drop nodes or panic the
 /// printer.
-const RECOVERED_WHOLE: [u32; 20] = [
-    1015, 1016, 1029, 1038, 1039, 1049, 1051, 1093, 1094, 1095, 1108, 1147, 1194, 1222, 1257, 1308,
-    2368, 2681, 5085, 18010,
+const RECOVERED_WHOLE: [u32; 22] = [
+    1015, 1016, 1029, 1038, 1039, 1049, 1051, 1093, 1094, 1095, 1108, 1147, 1194, 1222, 1232, 1233,
+    1257, 1308, 2368, 2681, 5085, 18010,
 ];
 
 /// Whether oxc's `program` recovered from an error of tsc's `code` at `at` holds all of the code.
-/// A function declared as a statement's body, which oxc reports without a code, stays in it.
+/// A function declared as a statement's body and a regular expression's pattern, which oxc reports
+/// without a code, stay in it.
 fn recovered_whole(code: Option<u32>, at: u32, program: &Program<'_>) -> bool {
     code.map_or_else(
-        || rsvelte_typescript_tree::function_as_body(program, at).is_some(),
+        || {
+            rsvelte_typescript_tree::function_as_body(program, at).is_some()
+                || rsvelte_typescript_tree::in_pattern(program, at)
+        },
         |code| RECOVERED_WHOLE.contains(&code),
     )
 }
@@ -280,6 +318,26 @@ fn remove_parentheses(ir: &mut ArenaVec<'_, FormatElement<'_>>) {
         ir.remove(end);
         ir.remove(start);
     }
+}
+
+/// Whether the code `ir` prints starts with a regular expression, not with a comment.
+fn starts_with_regex(ir: &[FormatElement<'_>]) -> bool {
+    first_printed(ir)
+        .is_some_and(|t| t.starts_with('/') && !t.starts_with("/*") && !t.starts_with("//"))
+}
+
+/// The first token or text `ir` prints, in its flattest layout.
+fn first_printed<'b>(ir: &'b [FormatElement<'_>]) -> Option<&'b str> {
+    ir.iter().find_map(|element| match element {
+        FormatElement::Token { text } | FormatElement::Text { text, .. }
+            if !text.as_str().is_empty() =>
+        {
+            Some(text.as_str())
+        }
+        FormatElement::Interned(interned) => first_printed(interned),
+        FormatElement::BestFitting(variants) => first_printed(variants.most_flat()),
+        _ => None,
+    })
 }
 
 /// Makes the first soft line after a line comment a hard line, so the comment ends its own line
@@ -351,6 +409,22 @@ fn is_token(element: &FormatElement<'_>, token: &str) -> bool {
 fn last_content(ir: &[FormatElement<'_>]) -> Option<usize> {
     ir.iter()
         .rposition(|e| !matches!(e, FormatElement::Tag(t) if t.is_end()))
+}
+
+/// Whether `text`, a script whose TypeScript has errors, parses as TypeScript with JSX, which
+/// both of the plugin's script parsers try.
+pub(super) fn reads_as_jsx(text: &str) -> bool {
+    let allocator = oxc_allocator::Allocator::default();
+    // U+0085 and U+200B are whitespace here; whether the plugin's parser throws on them is decided
+    // apart.
+    let options = oxc_parser::ParseOptions {
+        whitespace_beyond_ecmascript: true,
+        ..oxc_parser::ParseOptions::default()
+    };
+    let parsed = oxc_parser::Parser::new(&allocator, text, SourceType::tsx().with_module(true))
+        .with_options(options)
+        .parse();
+    parsed.diagnostics.is_empty() && !parsed.fatal_error
 }
 
 /// The errors inside a script's `body`: the TypeScript errors oxc reported for the scripts, and the
