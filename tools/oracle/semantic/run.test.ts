@@ -141,7 +141,7 @@ test('the population report records versions, source identity and measured contr
 	const report = await comparePopulation({ tools, projector: binary, inputs: fixture });
 	assert.equal(report.population, 1);
 	assert.equal(report.selected, 1);
-	assert.equal(report.versions.typescript, '7.1.0-dev.20261102.1');
+	assert.equal(report.versions.typescript, '7.1.2');
 	assert.equal(report.versions.svelte2tsx, '0.7.63');
 	assert.equal(report.rows[0]!.sourceHash.length, 64);
 	assert.ok(report.queries.match > 0);
