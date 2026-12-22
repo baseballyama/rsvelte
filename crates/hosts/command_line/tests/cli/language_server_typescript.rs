@@ -356,3 +356,63 @@ fn names_in_the_script_and_the_markup_are_colored_by_the_checker() {
     );
     assert_eq!(client.exit(), Some(0));
 }
+
+#[test]
+fn the_calls_of_a_function_in_a_component_come_from_the_checker() {
+    // Each call's function by its name and its file, and where it calls.
+    type Call = (Value, Value, Vec<(Value, Value)>);
+    let app = "<script lang=\"ts\">\n\
+               \timport { double } from './math';\n\
+               \tfunction quadruple(n: number) { return double(double(n)); }\n\
+               \tfunction octuple(n: number) { return double(quadruple(n)); }\n\
+               </script>\n\
+               \n\
+               <p>{octuple(1)}</p>\n";
+    let root = project();
+    let (mut client, initialized) = Client::start(&root, false);
+    assert_eq!(initialized["capabilities"]["callHierarchyProvider"], true);
+    let file = root.join("src/App.svelte");
+    client.open(&file, app);
+    let items = client.request("textDocument/prepareCallHierarchy", &at(&file, 2, 12));
+    let quadruple = &items[0];
+    assert_eq!(quadruple["name"], "quadruple", "{items}");
+    let start = |range: &Value| {
+        (
+            range["start"]["line"].clone(),
+            range["start"]["character"].clone(),
+        )
+    };
+    let mut calls = |direction: &str, end: &str| -> Vec<Call> {
+        let calls = client.request(
+            &format!("callHierarchy/{direction}"),
+            &json!({ "item": quadruple }),
+        );
+        (calls.as_array().into_iter().flatten())
+            .map(|call| {
+                let ranges = call["fromRanges"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(start)
+                    .collect();
+                (call[end]["name"].clone(), call[end]["uri"].clone(), ranges)
+            })
+            .collect()
+    };
+    let math = json!(uri(&root.join("src/math.ts")));
+    let app = json!(uri(&file));
+    let (line, two) = (json!(2), json!(3));
+    assert_eq!(
+        calls("outgoingCalls", "to"),
+        [(
+            json!("double"),
+            math,
+            vec![(line.clone(), json!(40)), (line, json!(47))]
+        )]
+    );
+    assert_eq!(
+        calls("incomingCalls", "from"),
+        [(json!("octuple"), app, vec![(two, json!(45))])]
+    );
+    assert_eq!(client.exit(), Some(0));
+}

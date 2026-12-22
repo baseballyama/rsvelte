@@ -39,6 +39,9 @@ pub(super) const METHODS: &[&str] = &[
     "textDocument/inlayHint",
     "textDocument/semanticTokens/full",
     "textDocument/semanticTokens/range",
+    "textDocument/prepareCallHierarchy",
+    "callHierarchy/incomingCalls",
+    "callHierarchy/outgoingCalls",
 ];
 
 /// The capabilities that tell the editor the checker answers [`METHODS`].
@@ -55,6 +58,7 @@ pub(super) const CAPABILITIES: &[&str] = &[
     "codeActionProvider",
     "inlayHintProvider",
     "semanticTokensProvider",
+    "callHierarchyProvider",
 ];
 
 /// The requests of the checker that the editor answers, beside those for its settings.
