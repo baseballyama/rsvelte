@@ -42,6 +42,8 @@ pub(super) const METHODS: &[&str] = &[
     "textDocument/prepareCallHierarchy",
     "callHierarchy/incomingCalls",
     "callHierarchy/outgoingCalls",
+    "textDocument/codeLens",
+    "codeLens/resolve",
 ];
 
 /// The capabilities that tell the editor the checker answers [`METHODS`].
@@ -59,10 +61,11 @@ pub(super) const CAPABILITIES: &[&str] = &[
     "inlayHintProvider",
     "semanticTokensProvider",
     "callHierarchyProvider",
+    "codeLensProvider",
 ];
 
 /// The requests of the checker that the editor answers, beside those for its settings.
-const TO_EDITOR: &[&str] = &["workspace/inlayHint/refresh"];
+const TO_EDITOR: &[&str] = &["workspace/inlayHint/refresh", "workspace/codeLens/refresh"];
 
 /// Whether the checker answers for the document at `uri`: a component, since the editor's own
 /// TypeScript serves the other files.
@@ -260,13 +263,22 @@ async fn from_checker(
 }
 
 /// The initialize parameters of the editor, as the checker needs them: with the option that lets
-/// it run a content mapper; asking for its configuration, which this server answers; and without
+/// it run a content mapper, and the editor's command that shows the places a code lens counts;
+/// asking for its configuration, which this server answers; and without
 /// the position encodings the editor offers, since the router answers that positions count UTF-16
 /// code units, as the protocol does by default.
 fn for_checker(parameters: &RawValue) -> Option<Box<RawValue>> {
     let mut parameters: Object = serde_json::from_str(parameters.get()).ok()?;
-    let options = RawValue::from_string(r#"{"runExternalCode":true}"#.to_owned()).ok()?;
-    parameters.insert("initializationOptions".to_owned(), options);
+    let given = object(parameters.get("initializationOptions").map(AsRef::as_ref));
+    let mut options = Object::new();
+    if let Some(command) = given.and_then(|mut given| given.remove(SHOW_LOCATIONS)) {
+        options.insert(SHOW_LOCATIONS.to_owned(), command);
+    }
+    options.insert(
+        "runExternalCode".to_owned(),
+        RawValue::from_string("true".to_owned()).ok()?,
+    );
+    parameters.insert("initializationOptions".to_owned(), raw(&options)?);
     let mut capabilities = object(parameters.get("capabilities").map(AsRef::as_ref))?;
     let mut general = object(capabilities.get("general").map(AsRef::as_ref))?;
     general.remove("positionEncodings");
@@ -278,6 +290,9 @@ fn for_checker(parameters: &RawValue) -> Option<Box<RawValue>> {
     parameters.insert("capabilities".to_owned(), raw(&capabilities)?);
     raw(&parameters)
 }
+
+/// The initialization option that names the editor's command for the places a code lens counts.
+const SHOW_LOCATIONS: &str = "codeLensShowLocationsCommandName";
 
 type Object = BTreeMap<String, Box<RawValue>>;
 

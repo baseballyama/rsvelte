@@ -76,7 +76,7 @@
 					],
 					"default": "auto",
 					"scope": "resource",
-					"description": "Offer TypeScript's hover, completion, definitions, references, renames, calls, inlay hints and the colors of names in Svelte components, from the type checker that rsvelte typecheck runs."
+					"description": "Offer TypeScript's hover, completion, definitions, references, renames, calls, inlay hints, code lenses and the colors of names in Svelte components, from the type checker that rsvelte typecheck runs."
 				},
 				"rsvelte.trace.server": {
 					"type": "string",
