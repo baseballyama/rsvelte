@@ -4,7 +4,7 @@ use oxc_span::SourceType;
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_markup_syntax::script_language::is_typescript;
-use rsvelte_typescript_tree::{Holes, ProgramIdentifier, SyntaxError};
+use rsvelte_typescript_tree::{Holes, ProgramIdentifier, SyntaxError, TreeBuilder};
 
 use super::javascript::javascript_failure;
 use super::{ParseResult, Parser, Scripts};
@@ -261,16 +261,28 @@ impl Parser<'_, '_> {
         source_type: SourceType,
     ) -> Result<(ProgramIdentifier, bool), SyntaxError> {
         let typescript = SourceType::ts().with_module(true);
-        let read = if source_type.is_typescript() {
-            self.builder.program_or_errors(content, source_type)
-        } else {
-            match self.builder.program(content, source_type) {
-                Ok(program) => return Ok((program, false)),
-                Err(_) => self.builder.program_or_errors(content, typescript),
+        let read = |builder: &mut TreeBuilder<'_>| {
+            if source_type.is_typescript() {
+                return builder
+                    .program_or_errors(content, source_type)
+                    .map(|p| (p, true));
             }
+            builder.program(content, source_type).map_or_else(
+                |_| {
+                    builder
+                        .program_or_errors(content, typescript)
+                        .map(|p| (p, true))
+                },
+                |program| Ok((program, false)),
+            )
+        };
+        let read = if self.scripts == Scripts::ReadAsPrettier {
+            self.builder.read_unread_by_acorn(read)
+        } else {
+            read(self.builder)
         };
         let rejected = match read {
-            Ok(program) => return Ok((program, true)),
+            Ok(read) => return Ok(read),
             Err(rejected) => rejected,
         };
         self.component
@@ -325,7 +337,7 @@ impl Parser<'_, '_> {
                     source_type,
                 )
                 .map(|p| whole((p, typescript))),
-            Scripts::ReadAsTypeScript => self
+            Scripts::ReadAsTypeScript | Scripts::ReadAsPrettier => self
                 .program_read_as_typescript(content, source_type)
                 .map(whole),
             Scripts::ReadAsChecked => Ok(self.program_read_as_checked(content)),
