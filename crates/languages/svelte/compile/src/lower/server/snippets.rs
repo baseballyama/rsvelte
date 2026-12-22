@@ -9,7 +9,7 @@ use super::template::Template;
 use super::{EMPTY_COMMENT, R, ServerCompilationContext};
 use crate::lower::builder::Runtime;
 use crate::lower::snippets::{
-    Place, place, render_arguments, render_call, snippet_name, snippet_name_span,
+    Place, is_dynamic_render, place, render_arguments, render_call, snippet_name, snippet_name_span,
 };
 use crate::lower::unsupported;
 
@@ -119,9 +119,14 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             unreachable!("a render tag")
         };
         let (call, optional) = render_call(self.javascript.get_expression(expression));
-        let callee = self
+        let mut callee = self
             .rewrite()
             .expression(call.callee.get_inner_expression());
+        if self.dev && is_dynamic_render(self.res, call) {
+            let mut validated = vec![callee];
+            validated.extend(optional.then(|| b.boolean(true)));
+            callee = b.runtime("validate_snippet", validated);
+        }
         let mut arguments = vec![b.id("$$renderer")];
         arguments
             .extend(render_arguments(call).map(|argument| self.rewrite().expression(argument)));

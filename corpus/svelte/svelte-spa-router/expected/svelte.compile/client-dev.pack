@@ -998,6 +998,24 @@ export default function Router($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 384 src/Router.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 605,
+			"column": 4,
+			"character": 19821
+		},
+		"end": {
+			"line": 605,
+			"column": 34,
+			"character": 19851
+		}
+	}
+]
+
 === 270 test/app/src/App.svelte	css
 
 /* Style for "active" links; need to mark this :global because the router adds the class directly */
@@ -1361,9 +1379,149 @@ export default function App($$anchor, $$props) {
 }
 
 $.delegate(['click']);
-=== 1631 test/app/src/App.svelte	warnings.json
+=== 5617 test/app/src/App.svelte	warnings.json
 [
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 20,
+			"character": 227
+		},
+		"end": {
+			"line": 6,
+			"column": 28,
+			"character": 235
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 29,
+			"character": 236
+		},
+		"end": {
+			"line": 6,
+			"column": 39,
+			"character": 246
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 7,
+			"column": 25,
+			"character": 286
+		},
+		"end": {
+			"line": 7,
+			"column": 33,
+			"character": 294
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 11,
+			"column": 12,
+			"character": 382
+		},
+		"end": {
+			"line": 11,
+			"column": 20,
+			"character": 390
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 12,
+			"column": 12,
+			"character": 403
+		},
+		"end": {
+			"line": 16,
+			"column": 14,
+			"character": 562
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 19,
+			"column": 34,
+			"character": 628
+		},
+		"end": {
+			"line": 19,
+			"column": 42,
+			"character": 636
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 30,
+			"column": 37,
+			"character": 1008
+		},
+		"end": {
+			"line": 30,
+			"column": 45,
+			"character": 1016
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 30,
+			"column": 46,
+			"character": 1017
+		},
+		"end": {
+			"line": 30,
+			"column": 69,
+			"character": 1040
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 56,
+			"column": 56,
+			"character": 1702
+		},
+		"end": {
+			"line": 56,
+			"column": 64,
+			"character": 1710
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 56,
+			"column": 65,
+			"character": 1711
+		},
+		"end": {
+			"line": 56,
+			"column": 75,
+			"character": 1721
+		}
+	},
+	{
 		"code": "a11y_interactive_supports_focus",
 		"message": "Elements with the 'button' interactive role must have a tabindex value\nhttps://svelte.dev/e/a11y_interactive_supports_focus",
 		"start": {
@@ -1392,6 +1550,34 @@ $.delegate(['click']);
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 73,
+			"column": 53,
+			"character": 2230
+		},
+		"end": {
+			"line": 73,
+			"column": 71,
+			"character": 2248
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 73,
+			"column": 72,
+			"character": 2249
+		},
+		"end": {
+			"line": 73,
+			"column": 82,
+			"character": 2259
+		}
+	},
+	{
 		"code": "a11y_interactive_supports_focus",
 		"message": "Elements with the 'button' interactive role must have a tabindex value\nhttps://svelte.dev/e/a11y_interactive_supports_focus",
 		"start": {
@@ -1417,6 +1603,20 @@ $.delegate(['click']);
 			"line": 83,
 			"column": 16,
 			"character": 2570
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 90,
+			"column": 17,
+			"character": 2676
+		},
+		"end": {
+			"line": 90,
+			"column": 39,
+			"character": 2698
 		}
 	}
 ]
@@ -1456,6 +1656,38 @@ export default function Catalog($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 609 test/app/src/routes/Catalog.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 3,
+			"column": 22,
+			"character": 55
+		},
+		"end": {
+			"line": 3,
+			"column": 53,
+			"character": 86
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 4,
+			"column": 18,
+			"character": 118
+		},
+		"end": {
+			"line": 4,
+			"column": 49,
+			"character": 149
+		}
+	}
+]
+
 === 1750 test/app/src/routes/Foo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

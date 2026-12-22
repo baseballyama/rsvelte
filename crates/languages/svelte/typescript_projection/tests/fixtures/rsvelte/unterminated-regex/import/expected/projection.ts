@@ -1,30 +1,30 @@
 ;
-import CloseParen from './close-paren.svelte';;
-import InArray from './array.svelte';;
-import Group from './group.svelte';;
-import SpaceBeforeSemicolon from './space-before-semicolon.svelte';;
-import NoBracket from './no-bracket.svelte';;
-import Block from './block.svelte';;
-import Class from './class.svelte';;
-import Escape from './escape.svelte';;
-import Quantifier from './quantifier.svelte';;
-import TrailingSemicolon from './trailing-semicolon.svelte';;
+import CloseParen from './close-paren.svelte';
+;
+import InArray from './array.svelte';
+;
+import Group from './group.svelte';
+;
+import SpaceBeforeSemicolon from './space-before-semicolon.svelte';
+;
+import NoBracket from './no-bracket.svelte';
+;
+import Block from './block.svelte';
+;
+import Class from './class.svelte';
+;
+import Escape from './escape.svelte';
+;
+import Quantifier from './quantifier.svelte';
+;
+import TrailingSemicolon from './trailing-semicolon.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-
+										
 ;
 
   async () => {

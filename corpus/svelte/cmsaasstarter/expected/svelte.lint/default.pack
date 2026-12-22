@@ -360,7 +360,7 @@
 22:3 22:44 svelte/sort-attributes "Attribute 'formTarget' should go before 'title'."
 23:3 36:5 svelte/sort-attributes "Attribute 'fields' should go before 'title'."
 
-=== 7557 src/routes/(admin)/account/(menu)/settings/settings_module.svelte	lint.txt
+=== 7725 src/routes/(admin)/account/(menu)/settings/settings_module.svelte	lint.txt
 1:1 64:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 6:33 6:56 no-undef "'FormAccountUpdateResult' is not defined."
 7:9 7:15 svelte/prefer-const "'errors' is never reassigned. Use 'const' instead."
@@ -401,6 +401,7 @@
 93:7 98:8 svelte/no-unused-class-name "Unused class \"flex\"."
 93:7 98:8 svelte/no-unused-class-name "Unused class \"flex-col\"."
 96:9 96:28 svelte/sort-attributes "Attribute 'action' should go before 'method'."
+97:9 97:35 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 99:9 99:32 svelte/require-each-key "Each block should have a key"
 102:15 102:51 svelte/no-unused-class-name "Unused class \"text-sm\"."
 102:15 102:51 svelte/no-unused-class-name "Unused class \"text-gray-500\"."
@@ -464,7 +465,7 @@
 === 90 src/routes/(admin)/account/+layout.svelte	lint.txt
 1:1 19:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 5538 src/routes/(admin)/account/create_profile/+page.svelte	lint.txt
+=== 5706 src/routes/(admin)/account/create_profile/+page.svelte	lint.txt
 1:1 44:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:11 18:34 no-undef "'FormAccountUpdateResult' is not defined."
 31:33 31:56 no-undef "'FormAccountUpdateResult' is not defined."
@@ -488,6 +489,7 @@
 55:7 55:43 svelte/no-unused-class-name "Unused class \"mb-6\"."
 56:7 61:8 svelte/no-unused-class-name "Unused class \"form-widget\"."
 59:9 59:45 svelte/sort-attributes "Attribute 'action' should go before 'method'."
+60:9 60:35 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 62:9 62:27 svelte/no-unused-class-name "Unused class \"mt-4\"."
 64:13 64:46 svelte/no-unused-class-name "Unused class \"text-l\"."
 64:13 64:46 svelte/no-unused-class-name "Unused class \"text-center\"."
@@ -1100,7 +1102,7 @@
 35:11 35:44 svelte/no-unused-class-name "Unused class \"text-accent\"."
 42:11 42:39 svelte/no-unused-class-name "Unused class \"text-slate-500\"."
 
-=== 8442 src/routes/(marketing)/contact_us/+page.svelte	lint.txt
+=== 8613 src/routes/(marketing)/contact_us/+page.svelte	lint.txt
 1:1 72:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 74:1 76:2 svelte/no-unused-class-name "Unused class \"flex\"."
 74:1 76:2 svelte/no-unused-class-name "Unused class \"flex-col\"."
@@ -1175,6 +1177,7 @@
 111:9 116:10 svelte/no-unused-class-name "Unused class \"flex\"."
 111:9 116:10 svelte/no-unused-class-name "Unused class \"flex-col\"."
 114:11 114:37 svelte/sort-attributes "Attribute 'action' should go before 'method'."
+115:11 115:37 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 117:11 117:38 svelte/require-each-key "Each block should have a key"
 119:15 119:42 svelte/no-unused-class-name "Unused class \"flex\"."
 119:15 119:42 svelte/no-unused-class-name "Unused class \"flex-row\"."

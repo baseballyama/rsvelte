@@ -1764,7 +1764,7 @@
 {"version":3,"mappings":";;qDAAA,CAAC;;CACG,GAAG,CAAC,KAAK,GAAG,EAAE,CAAC;CACf,GAAG,CAAC,EAAE,GAAG,kDAAO,EAAE,EAAE,CAAC;;oCAExB,EAAE,cAAG,KAAK;;;AADH,CAAC"}
 
 === 135 rsvelte_projection/svelte2tsx/script/stores/tests/state_snapshot_member_access_still_subscribes/94c15692a417ad7d.svelte	js.map
-{"version":3,"mappings":";;qDAAA,CAAC;CACG,GAAG,CAAC,KAAK,GAAU,EAAE,CAAE;CACvB,KAAK,CAAC,IAAI,GAAmB,KAAK,CAAE;;oCAEvC,IAAI;AADG,CAAC"}
+{"version":3,"mappings":";;qDAAA,CAAC;CACG,GAAG,CAAC,KAAK,GAAU,EAAE,CAAE;CACvB,KAAK,CAAC,IAAI,cAAmB,KAAK,EAAE;;oCAEvC,IAAI;AADG,CAAC"}
 
 === 1393 rsvelte_projection/svelte2tsx/script/stores/tests/store_scan_context_preserves_instance_then_module_import_order_at_scale/aac437e8d8008b44.svelte	js.map
 {"version":3,"mappings":";;AAA++B,MAAM;CAAG,cAAc;CAAE,cAAc;CAAE,cAAc;CAAE,cAAc;CAAE,cAAc;CAAE,cAAc;CAAE,cAAc;CAAE,cAAc;CAAE,cAAc;CAAE,cAAc;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;CAAE,eAAe;OAAQ,YAAY,CAAA;;AAAjjE,MAAM;CAAG,YAAY;CAAE,YAAY;CAAE,YAAY;CAAE,YAAY;CAAE,YAAY;CAAE,YAAY;CAAE,YAAY;CAAE,YAAY;CAAE,YAAY;CAAE,YAAY;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;CAAE,aAAa;OAAQ,UAAU,CAAA;;qDAAS,CAAC;;;;;;AAAgmC,CAAC"}
@@ -4093,9 +4093,6 @@ Cannot read properties of undefined (reading 'data')
 
 === 123 rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/28a6d07dd145067a.svelte	js.map
 {"version":3,"mappings":";;qDAAA,CAAC;CACD,KAAK,CAAC,CAAC,GAAG,YAAa,KAAK,CAAC,KAAK,CAAC,IAAI,CAAC,AAAa,CAAC;;;AAC9C,CAAC"}
-
-=== 108 rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/60997a38b3c5b08f.svelte	js.map
-{"version":3,"mappings":";;qDAAA,CAAC;CACD,GAAG,QAAQ,KAAK,CAAC,CAAC,IAAI,CAAC,EAAE,CAAC,CAAC;;;AACnB,CAAC"}
 
 === 117 rsvelte_projection/svelte2tsx_ts_props_ignores_jsdoc/a_js_script_still_honours_the_jsdoc/bf13ec085506f873.svelte	js.map
 {"version":3,"mappings":";;8DAAA,CAAC;;CAEA,GAAG,CAAC,EAAE,IAAI,EAAE,MAAM,GAAG,KAAK,EAAE,OAAO,EAAE,WAAW;AACzC,CAAC"}

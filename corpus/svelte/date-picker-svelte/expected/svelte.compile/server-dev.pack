@@ -760,6 +760,38 @@ DemoDateInput.render = function () {
 };
 
 export default DemoDateInput;
+=== 683 src/routes/DemoDateInput.svelte	warnings.json
+[
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 46,
+			"column": 2,
+			"character": 1582
+		},
+		"end": {
+			"line": 46,
+			"column": 13,
+			"character": 1593
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 66,
+			"column": 1,
+			"character": 1869
+		},
+		"end": {
+			"line": 98,
+			"column": 19,
+			"character": 3246
+		}
+	}
+]
+
 === 5504 src/routes/DemoDatePicker.svelte	js
 DemoDatePicker[$.FILENAME] = 'src/routes/DemoDatePicker.svelte';
 
@@ -978,6 +1010,38 @@ DemoDatePicker.render = function () {
 };
 
 export default DemoDatePicker;
+=== 718 src/routes/DemoDatePicker.svelte	warnings.json
+[
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 25,
+			"column": 19,
+			"character": 945
+		},
+		"end": {
+			"line": 25,
+			"column": 30,
+			"character": 956
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 36,
+			"column": 6,
+			"character": 1118
+		},
+		"end": {
+			"line": 36,
+			"column": 18,
+			"character": 1130
+		}
+	}
+]
+
 === 1239 src/routes/bug/+page.svelte	js
 _page[$.FILENAME] = 'src/routes/bug/+page.svelte';
 

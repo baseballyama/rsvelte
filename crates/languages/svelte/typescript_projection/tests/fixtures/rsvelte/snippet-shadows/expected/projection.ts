@@ -1,12 +1,12 @@
 ;
-import List from './List.svelte';;
+import List from './List.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	let /** @typedef {{ item: any, label: any }} $$ComponentProps *//** @type {$$ComponentProps} */ { item, label } = $props();
+		let /** @typedef {{ item: any, label: any }} $$ComponentProps *//** @type {$$ComponentProps} */ { item, label } = $props();
 	let count = $state(0);
 	let items = $state([1]);
 

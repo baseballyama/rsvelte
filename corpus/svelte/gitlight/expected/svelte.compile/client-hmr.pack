@@ -8,7 +8,7 @@
 		inset: 0 0 auto;
 	}
 
-=== 826 src/lib/components/common/DragRegion.svelte	js
+=== 850 src/lib/components/common/DragRegion.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -35,6 +35,8 @@ if (import.meta.hot) {
 	DragRegion = $.hmr(DragRegion);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-tovx2c');
 		DragRegion[$.HMR].update(module.default);
 	});
@@ -123,7 +125,7 @@ export default DragRegion;
 		}
 	}
 
-=== 4222 src/lib/components/dashboard/Banner.svelte	js
+=== 4246 src/lib/components/dashboard/Banner.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -291,6 +293,8 @@ if (import.meta.hot) {
 	Banner = $.hmr(Banner);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1gwi47l');
 		Banner[$.HMR].update(module.default);
 	});
@@ -405,7 +409,7 @@ export default Banner;
 		}
 	}
 
-=== 1550 src/lib/components/dashboard/LoadingScreen.svelte	js
+=== 1574 src/lib/components/dashboard/LoadingScreen.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -442,6 +446,8 @@ if (import.meta.hot) {
 	LoadingScreen = $.hmr(LoadingScreen);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-xcf0tf');
 		LoadingScreen[$.HMR].update(module.default);
 	});
@@ -506,7 +512,7 @@ export default LoadingScreen;
 		grid-template-columns: 1fr 1fr;
 	}
 
-=== 2342 src/lib/components/settings/accounts/Accounts.svelte	js
+=== 2366 src/lib/components/settings/accounts/Accounts.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -602,12 +608,46 @@ if (import.meta.hot) {
 	Accounts = $.hmr(Accounts);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-sf1dmd');
 		Accounts[$.HMR].update(module.default);
 	});
 }
 
 export default Accounts;
+=== 717 src/lib/components/settings/accounts/Accounts.svelte	warnings.json
+[
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 12,
+			"column": 14,
+			"character": 373
+		},
+		"end": {
+			"line": 12,
+			"column": 25,
+			"character": 384
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 15,
+			"column": 14,
+			"character": 476
+		},
+		"end": {
+			"line": 15,
+			"column": 25,
+			"character": 487
+		}
+	}
+]
+
 === 201 src/lib/components/settings/gitlab-settings/GitlabSettings.svelte	css
 
 	.text.svelte-dljcew {
@@ -624,7 +664,7 @@ export default Accounts;
 		width: fit-content;
 	}
 
-=== 2976 src/lib/components/settings/gitlab-settings/GitlabSettings.svelte	js
+=== 3000 src/lib/components/settings/gitlab-settings/GitlabSettings.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -724,6 +764,8 @@ if (import.meta.hot) {
 	GitlabSettings = $.hmr(GitlabSettings);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-dljcew');
 		GitlabSettings[$.HMR].update(module.default);
 	});
@@ -762,7 +804,7 @@ export default GitlabSettings;
 	}
 ]
 
-=== 1546 src/lib/icons/AnsweredDiscussionIcon.svelte	js
+=== 1570 src/lib/icons/AnsweredDiscussionIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -789,12 +831,14 @@ if (import.meta.hot) {
 	AnsweredDiscussionIcon = $.hmr(AnsweredDiscussionIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		AnsweredDiscussionIcon[$.HMR].update(module.default);
 	});
 }
 
 export default AnsweredDiscussionIcon;
-=== 1047 src/lib/icons/ArrowRightIcon.svelte	js
+=== 1071 src/lib/icons/ArrowRightIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -821,12 +865,14 @@ if (import.meta.hot) {
 	ArrowRightIcon = $.hmr(ArrowRightIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ArrowRightIcon[$.HMR].update(module.default);
 	});
 }
 
 export default ArrowRightIcon;
-=== 1019 src/lib/icons/ArrowUpIcon.svelte	js
+=== 1043 src/lib/icons/ArrowUpIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -853,12 +899,14 @@ if (import.meta.hot) {
 	ArrowUpIcon = $.hmr(ArrowUpIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ArrowUpIcon[$.HMR].update(module.default);
 	});
 }
 
 export default ArrowUpIcon;
-=== 909 src/lib/icons/CheckIcon.svelte	js
+=== 933 src/lib/icons/CheckIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -885,12 +933,14 @@ if (import.meta.hot) {
 	CheckIcon = $.hmr(CheckIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CheckIcon[$.HMR].update(module.default);
 	});
 }
 
 export default CheckIcon;
-=== 1026 src/lib/icons/ClosedIssueIcon.svelte	js
+=== 1050 src/lib/icons/ClosedIssueIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -917,12 +967,14 @@ if (import.meta.hot) {
 	ClosedIssueIcon = $.hmr(ClosedIssueIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ClosedIssueIcon[$.HMR].update(module.default);
 	});
 }
 
 export default ClosedIssueIcon;
-=== 1320 src/lib/icons/ClosedPullRequestIcon.svelte	js
+=== 1344 src/lib/icons/ClosedPullRequestIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -949,12 +1001,14 @@ if (import.meta.hot) {
 	ClosedPullRequestIcon = $.hmr(ClosedPullRequestIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ClosedPullRequestIcon[$.HMR].update(module.default);
 	});
 }
 
 export default ClosedPullRequestIcon;
-=== 971 src/lib/icons/CommitIcon.svelte	js
+=== 995 src/lib/icons/CommitIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -981,12 +1035,14 @@ if (import.meta.hot) {
 	CommitIcon = $.hmr(CommitIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CommitIcon[$.HMR].update(module.default);
 	});
 }
 
 export default CommitIcon;
-=== 1074 src/lib/icons/CompletedIssueIcon.svelte	js
+=== 1098 src/lib/icons/CompletedIssueIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1013,12 +1069,14 @@ if (import.meta.hot) {
 	CompletedIssueIcon = $.hmr(CompletedIssueIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CompletedIssueIcon[$.HMR].update(module.default);
 	});
 }
 
 export default CompletedIssueIcon;
-=== 886 src/lib/icons/CrossIcon.svelte	js
+=== 910 src/lib/icons/CrossIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1045,12 +1103,14 @@ if (import.meta.hot) {
 	CrossIcon = $.hmr(CrossIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CrossIcon[$.HMR].update(module.default);
 	});
 }
 
 export default CrossIcon;
-=== 1474 src/lib/icons/DiscussionIcon.svelte	js
+=== 1498 src/lib/icons/DiscussionIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1077,12 +1137,14 @@ if (import.meta.hot) {
 	DiscussionIcon = $.hmr(DiscussionIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DiscussionIcon[$.HMR].update(module.default);
 	});
 }
 
 export default DiscussionIcon;
-=== 970 src/lib/icons/DoubleArrowIcon.svelte	js
+=== 994 src/lib/icons/DoubleArrowIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1109,12 +1171,14 @@ if (import.meta.hot) {
 	DoubleArrowIcon = $.hmr(DoubleArrowIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DoubleArrowIcon[$.HMR].update(module.default);
 	});
 }
 
 export default DoubleArrowIcon;
-=== 1270 src/lib/icons/DoubleCheckIcon.svelte	js
+=== 1294 src/lib/icons/DoubleCheckIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1141,12 +1205,14 @@ if (import.meta.hot) {
 	DoubleCheckIcon = $.hmr(DoubleCheckIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DoubleCheckIcon[$.HMR].update(module.default);
 	});
 }
 
 export default DoubleCheckIcon;
-=== 1214 src/lib/icons/DraftPullRequestIcon.svelte	js
+=== 1238 src/lib/icons/DraftPullRequestIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1173,12 +1239,14 @@ if (import.meta.hot) {
 	DraftPullRequestIcon = $.hmr(DraftPullRequestIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DraftPullRequestIcon[$.HMR].update(module.default);
 	});
 }
 
 export default DraftPullRequestIcon;
-=== 1149 src/lib/icons/ExclamationMarkIcon.svelte	js
+=== 1173 src/lib/icons/ExclamationMarkIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1205,12 +1273,14 @@ if (import.meta.hot) {
 	ExclamationMarkIcon = $.hmr(ExclamationMarkIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ExclamationMarkIcon[$.HMR].update(module.default);
 	});
 }
 
 export default ExclamationMarkIcon;
-=== 1123 src/lib/icons/ExternalLinkIcon.svelte	js
+=== 1147 src/lib/icons/ExternalLinkIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1237,12 +1307,14 @@ if (import.meta.hot) {
 	ExternalLinkIcon = $.hmr(ExternalLinkIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ExternalLinkIcon[$.HMR].update(module.default);
 	});
 }
 
 export default ExternalLinkIcon;
-=== 4689 src/lib/icons/GearIcon.svelte	js
+=== 4713 src/lib/icons/GearIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1269,12 +1341,14 @@ if (import.meta.hot) {
 	GearIcon = $.hmr(GearIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		GearIcon[$.HMR].update(module.default);
 	});
 }
 
 export default GearIcon;
-=== 1492 src/lib/icons/GithubIcon.svelte	js
+=== 1516 src/lib/icons/GithubIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1301,12 +1375,14 @@ if (import.meta.hot) {
 	GithubIcon = $.hmr(GithubIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		GithubIcon[$.HMR].update(module.default);
 	});
 }
 
 export default GithubIcon;
-=== 964 src/lib/icons/GitlabIcon.svelte	js
+=== 988 src/lib/icons/GitlabIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1333,12 +1409,14 @@ if (import.meta.hot) {
 	GitlabIcon = $.hmr(GitlabIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		GitlabIcon[$.HMR].update(module.default);
 	});
 }
 
 export default GitlabIcon;
-=== 948 src/lib/icons/HeartIcon.svelte	js
+=== 972 src/lib/icons/HeartIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1365,12 +1443,14 @@ if (import.meta.hot) {
 	HeartIcon = $.hmr(HeartIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		HeartIcon[$.HMR].update(module.default);
 	});
 }
 
 export default HeartIcon;
-=== 927 src/lib/icons/LightningIcon.svelte	js
+=== 951 src/lib/icons/LightningIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1397,12 +1477,14 @@ if (import.meta.hot) {
 	LightningIcon = $.hmr(LightningIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		LightningIcon[$.HMR].update(module.default);
 	});
 }
 
 export default LightningIcon;
-=== 3922 src/lib/icons/LinuxIcon.svelte	js
+=== 3946 src/lib/icons/LinuxIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1429,12 +1511,14 @@ if (import.meta.hot) {
 	LinuxIcon = $.hmr(LinuxIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		LinuxIcon[$.HMR].update(module.default);
 	});
 }
 
 export default LinuxIcon;
-=== 1350 src/lib/icons/MacosIcon.svelte	js
+=== 1374 src/lib/icons/MacosIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1461,12 +1545,14 @@ if (import.meta.hot) {
 	MacosIcon = $.hmr(MacosIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		MacosIcon[$.HMR].update(module.default);
 	});
 }
 
 export default MacosIcon;
-=== 1208 src/lib/icons/MergedPullRequestIcon.svelte	js
+=== 1232 src/lib/icons/MergedPullRequestIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1493,12 +1579,14 @@ if (import.meta.hot) {
 	MergedPullRequestIcon = $.hmr(MergedPullRequestIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		MergedPullRequestIcon[$.HMR].update(module.default);
 	});
 }
 
 export default MergedPullRequestIcon;
-=== 1083 src/lib/icons/MuteIcon.svelte	js
+=== 1107 src/lib/icons/MuteIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1525,12 +1613,14 @@ if (import.meta.hot) {
 	MuteIcon = $.hmr(MuteIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		MuteIcon[$.HMR].update(module.default);
 	});
 }
 
 export default MuteIcon;
-=== 1400 src/lib/icons/MutedIcon.svelte	js
+=== 1424 src/lib/icons/MutedIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1557,12 +1647,14 @@ if (import.meta.hot) {
 	MutedIcon = $.hmr(MutedIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		MutedIcon[$.HMR].update(module.default);
 	});
 }
 
 export default MutedIcon;
-=== 962 src/lib/icons/OpenIssueIcon.svelte	js
+=== 986 src/lib/icons/OpenIssueIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1589,12 +1681,14 @@ if (import.meta.hot) {
 	OpenIssueIcon = $.hmr(OpenIssueIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		OpenIssueIcon[$.HMR].update(module.default);
 	});
 }
 
 export default OpenIssueIcon;
-=== 1232 src/lib/icons/OpenPullRequestIcon.svelte	js
+=== 1256 src/lib/icons/OpenPullRequestIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1621,12 +1715,14 @@ if (import.meta.hot) {
 	OpenPullRequestIcon = $.hmr(OpenPullRequestIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		OpenPullRequestIcon[$.HMR].update(module.default);
 	});
 }
 
 export default OpenPullRequestIcon;
-=== 983 src/lib/icons/PersonIcon.svelte	js
+=== 1007 src/lib/icons/PersonIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1653,12 +1749,14 @@ if (import.meta.hot) {
 	PersonIcon = $.hmr(PersonIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		PersonIcon[$.HMR].update(module.default);
 	});
 }
 
 export default PersonIcon;
-=== 1105 src/lib/icons/PinIcon.svelte	js
+=== 1129 src/lib/icons/PinIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1685,12 +1783,14 @@ if (import.meta.hot) {
 	PinIcon = $.hmr(PinIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		PinIcon[$.HMR].update(module.default);
 	});
 }
 
 export default PinIcon;
-=== 871 src/lib/icons/PlusIcon.svelte	js
+=== 895 src/lib/icons/PlusIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1717,12 +1817,14 @@ if (import.meta.hot) {
 	PlusIcon = $.hmr(PlusIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		PlusIcon[$.HMR].update(module.default);
 	});
 }
 
 export default PlusIcon;
-=== 1083 src/lib/icons/PriorityDownIcon.svelte	js
+=== 1107 src/lib/icons/PriorityDownIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1749,12 +1851,14 @@ if (import.meta.hot) {
 	PriorityDownIcon = $.hmr(PriorityDownIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		PriorityDownIcon[$.HMR].update(module.default);
 	});
 }
 
 export default PriorityDownIcon;
-=== 1046 src/lib/icons/PriorityIcon.svelte	js
+=== 1070 src/lib/icons/PriorityIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1781,12 +1885,14 @@ if (import.meta.hot) {
 	PriorityIcon = $.hmr(PriorityIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		PriorityIcon[$.HMR].update(module.default);
 	});
 }
 
 export default PriorityIcon;
-=== 1064 src/lib/icons/PriorityUpIcon.svelte	js
+=== 1088 src/lib/icons/PriorityUpIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1813,12 +1919,14 @@ if (import.meta.hot) {
 	PriorityUpIcon = $.hmr(PriorityUpIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		PriorityUpIcon[$.HMR].update(module.default);
 	});
 }
 
 export default PriorityUpIcon;
-=== 1102 src/lib/icons/RefreshIcon.svelte	js
+=== 1126 src/lib/icons/RefreshIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1845,12 +1953,14 @@ if (import.meta.hot) {
 	RefreshIcon = $.hmr(RefreshIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RefreshIcon[$.HMR].update(module.default);
 	});
 }
 
 export default RefreshIcon;
-=== 1067 src/lib/icons/ReleaseIcon.svelte	js
+=== 1091 src/lib/icons/ReleaseIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1877,12 +1987,14 @@ if (import.meta.hot) {
 	ReleaseIcon = $.hmr(ReleaseIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ReleaseIcon[$.HMR].update(module.default);
 	});
 }
 
 export default ReleaseIcon;
-=== 1230 src/lib/icons/RepositoryIcon.svelte	js
+=== 1254 src/lib/icons/RepositoryIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1909,12 +2021,14 @@ if (import.meta.hot) {
 	RepositoryIcon = $.hmr(RepositoryIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RepositoryIcon[$.HMR].update(module.default);
 	});
 }
 
 export default RepositoryIcon;
-=== 1049 src/lib/icons/RestoreIcon.svelte	js
+=== 1073 src/lib/icons/RestoreIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1941,12 +2055,14 @@ if (import.meta.hot) {
 	RestoreIcon = $.hmr(RestoreIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RestoreIcon[$.HMR].update(module.default);
 	});
 }
 
 export default RestoreIcon;
-=== 995 src/lib/icons/SearchIcon.svelte	js
+=== 1019 src/lib/icons/SearchIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1973,12 +2089,14 @@ if (import.meta.hot) {
 	SearchIcon = $.hmr(SearchIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SearchIcon[$.HMR].update(module.default);
 	});
 }
 
 export default SearchIcon;
-=== 939 src/lib/icons/SmallArrowIcon.svelte	js
+=== 963 src/lib/icons/SmallArrowIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2005,12 +2123,14 @@ if (import.meta.hot) {
 	SmallArrowIcon = $.hmr(SmallArrowIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SmallArrowIcon[$.HMR].update(module.default);
 	});
 }
 
 export default SmallArrowIcon;
-=== 1301 src/lib/icons/SparklesIcon.svelte	js
+=== 1325 src/lib/icons/SparklesIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2037,12 +2157,14 @@ if (import.meta.hot) {
 	SparklesIcon = $.hmr(SparklesIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SparklesIcon[$.HMR].update(module.default);
 	});
 }
 
 export default SparklesIcon;
-=== 1022 src/lib/icons/ThreeDotsIcon.svelte	js
+=== 1046 src/lib/icons/ThreeDotsIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2069,12 +2191,14 @@ if (import.meta.hot) {
 	ThreeDotsIcon = $.hmr(ThreeDotsIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ThreeDotsIcon[$.HMR].update(module.default);
 	});
 }
 
 export default ThreeDotsIcon;
-=== 1214 src/lib/icons/TrashIcon.svelte	js
+=== 1238 src/lib/icons/TrashIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2101,12 +2225,14 @@ if (import.meta.hot) {
 	TrashIcon = $.hmr(TrashIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TrashIcon[$.HMR].update(module.default);
 	});
 }
 
 export default TrashIcon;
-=== 1348 src/lib/icons/UnpinIcon.svelte	js
+=== 1372 src/lib/icons/UnpinIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2133,12 +2259,14 @@ if (import.meta.hot) {
 	UnpinIcon = $.hmr(UnpinIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		UnpinIcon[$.HMR].update(module.default);
 	});
 }
 
 export default UnpinIcon;
-=== 1040 src/lib/icons/UnreadIcon.svelte	js
+=== 1064 src/lib/icons/UnreadIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2165,12 +2293,14 @@ if (import.meta.hot) {
 	UnreadIcon = $.hmr(UnreadIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		UnreadIcon[$.HMR].update(module.default);
 	});
 }
 
 export default UnreadIcon;
-=== 992 src/lib/icons/WindowsIcon.svelte	js
+=== 1016 src/lib/icons/WindowsIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2197,12 +2327,14 @@ if (import.meta.hot) {
 	WindowsIcon = $.hmr(WindowsIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		WindowsIcon[$.HMR].update(module.default);
 	});
 }
 
 export default WindowsIcon;
-=== 944 src/lib/icons/WorkflowFailIcon.svelte	js
+=== 968 src/lib/icons/WorkflowFailIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2229,12 +2361,14 @@ if (import.meta.hot) {
 	WorkflowFailIcon = $.hmr(WorkflowFailIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		WorkflowFailIcon[$.HMR].update(module.default);
 	});
 }
 
 export default WorkflowFailIcon;
-=== 994 src/lib/icons/WorkflowSuccessIcon.svelte	js
+=== 1018 src/lib/icons/WorkflowSuccessIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2261,12 +2395,14 @@ if (import.meta.hot) {
 	WorkflowSuccessIcon = $.hmr(WorkflowSuccessIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		WorkflowSuccessIcon[$.HMR].update(module.default);
 	});
 }
 
 export default WorkflowSuccessIcon;
-=== 989 src/lib/icons/XIcon.svelte	js
+=== 1013 src/lib/icons/XIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2293,6 +2429,8 @@ if (import.meta.hot) {
 	XIcon = $.hmr(XIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		XIcon[$.HMR].update(module.default);
 	});
 }
@@ -2326,7 +2464,7 @@ export default XIcon;
 		}
 	}
 
-=== 2097 src/routes/(app)/deeplink/+page.svelte	js
+=== 2121 src/routes/(app)/deeplink/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2388,6 +2526,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1571mmu');
 		_page[$.HMR].update(module.default);
 	});
@@ -2404,7 +2544,7 @@ export default _page;
 		height: 100vh;
 	}
 
-=== 3414 src/routes/(tray)/tray/+page.svelte	js
+=== 3438 src/routes/(tray)/tray/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2544,6 +2684,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-15f85af');
 		_page[$.HMR].update(module.default);
 	});

@@ -300,7 +300,7 @@ Header.render = function () {
 };
 
 export default Header;
-=== 711 docs-svelte-kit/src/lib/header/Header.svelte	warnings.json
+=== 1737 docs-svelte-kit/src/lib/header/Header.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -328,6 +328,48 @@ export default Header;
 			"line": 22,
 			"column": 90,
 			"character": 554
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 47,
+			"column": 7,
+			"character": 1324
+		},
+		"end": {
+			"line": 47,
+			"column": 42,
+			"character": 1359
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 50,
+			"column": 7,
+			"character": 1413
+		},
+		"end": {
+			"line": 50,
+			"column": 53,
+			"character": 1459
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 53,
+			"column": 7,
+			"character": 1530
+		},
+		"end": {
+			"line": 53,
+			"column": 48,
+			"character": 1571
 		}
 	}
 ]
@@ -2704,7 +2746,7 @@ Class01_input.render = function () {
 };
 
 export default Class01_input;
-=== 844 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/id-class-type/class01-input.svelte	warnings.json
+=== 1184 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/id-class-type/class01-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_missing_attribute",
@@ -2732,6 +2774,20 @@ export default Class01_input;
 			"line": 3,
 			"column": 33,
 			"character": 64
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 3,
+			"character": 155
+		},
+		"end": {
+			"line": 11,
+			"column": 27,
+			"character": 179
 		}
 	},
 	{
@@ -2974,7 +3030,7 @@ Class01_input.render = function () {
 };
 
 export default Class01_input;
-=== 564 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/id-type-class/class01-input.svelte	warnings.json
+=== 904 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/id-type-class/class01-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_missing_attribute",
@@ -2988,6 +3044,20 @@ export default Class01_input;
 			"line": 1,
 			"column": 29,
 			"character": 29
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 3,
+			"character": 171
+		},
+		"end": {
+			"line": 11,
+			"column": 27,
+			"character": 195
 		}
 	},
 	{
@@ -3174,7 +3244,7 @@ Class01_input.render = function () {
 };
 
 export default Class01_input;
-=== 844 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-class-id/class01-input.svelte	warnings.json
+=== 1184 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-class-id/class01-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_missing_attribute",
@@ -3202,6 +3272,20 @@ export default Class01_input;
 			"line": 3,
 			"column": 33,
 			"character": 64
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 3,
+			"character": 155
+		},
+		"end": {
+			"line": 11,
+			"column": 27,
+			"character": 179
 		}
 	},
 	{
@@ -3805,7 +3889,7 @@ Class01_input.render = function () {
 };
 
 export default Class01_input;
-=== 1396 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id-class/class01-input.svelte	warnings.json
+=== 2076 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id-class/class01-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_missing_attribute",
@@ -3847,6 +3931,34 @@ export default Class01_input;
 			"line": 5,
 			"column": 22,
 			"character": 88
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 13,
+			"column": 3,
+			"character": 179
+		},
+		"end": {
+			"line": 13,
+			"column": 27,
+			"character": 203
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 3,
+			"character": 258
+		},
+		"end": {
+			"line": 17,
+			"column": 31,
+			"character": 286
 		}
 	},
 	{
@@ -4621,7 +4733,7 @@ Class01_input.render = function () {
 };
 
 export default Class01_input;
-=== 1396 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id/class01-input.svelte	warnings.json
+=== 1736 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id/class01-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_missing_attribute",
@@ -4663,6 +4775,20 @@ export default Class01_input;
 			"line": 5,
 			"column": 22,
 			"character": 88
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 13,
+			"column": 3,
+			"character": 179
+		},
+		"end": {
+			"line": 13,
+			"column": 26,
+			"character": 202
 		}
 	},
 	{
@@ -4779,7 +4905,7 @@ Class01_input.render = function () {
 };
 
 export default Class01_input;
-=== 1677 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type/class01-input.svelte	warnings.json
+=== 2017 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type/class01-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_missing_attribute",
@@ -4835,6 +4961,20 @@ export default Class01_input;
 			"line": 7,
 			"column": 37,
 			"character": 127
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 15,
+			"column": 3,
+			"character": 218
+		},
+		"end": {
+			"line": 15,
+			"column": 27,
+			"character": 242
 		}
 	},
 	{
@@ -9151,6 +9291,38 @@ Declaration_tag_input.render = function () {
 };
 
 export default Declaration_tag_input;
+=== 721 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/declaration-tag-input.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `box`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 35
+		},
+		"end": {
+			"line": 5,
+			"column": 3,
+			"character": 38
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `box`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 7,
+			"column": 0,
+			"character": 47
+		},
+		"end": {
+			"line": 7,
+			"column": 3,
+			"character": 50
+		}
+	}
+]
+
 === 1088 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/declaration-tag-output.svelte	js
 Declaration_tag_output[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/declaration-tag-output.svelte';
 
@@ -9185,6 +9357,38 @@ Declaration_tag_output.render = function () {
 };
 
 export default Declaration_tag_output;
+=== 722 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/declaration-tag-output.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `box`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 5,
+			"column": 6,
+			"character": 53
+		},
+		"end": {
+			"line": 5,
+			"column": 9,
+			"character": 56
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `box`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 7,
+			"column": 8,
+			"character": 81
+		},
+		"end": {
+			"line": 7,
+			"column": 11,
+			"character": 84
+		}
+	}
+]
+
 === 299 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-input.svelte	error.json
 {
 	"code": "block_unexpected_character",
@@ -12413,7 +12617,7 @@ Ts_function02_output.render = function () {
 };
 
 export default Ts_function02_output;
-=== 682 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-import-type01-input.svelte	js
+=== 702 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-import-type01-input.svelte	js
 Ts_import_type01_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-import-type01-input.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -12423,7 +12627,7 @@ function Ts_import_type01_input($$renderer, $$props) {
 		($$renderer) => {
 			const { children } = $$props;
 
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		Ts_import_type01_input
@@ -12435,7 +12639,7 @@ Ts_import_type01_input.render = function () {
 };
 
 export default Ts_import_type01_input;
-=== 688 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-import-type01-output.svelte	js
+=== 708 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-import-type01-output.svelte	js
 Ts_import_type01_output[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-import-type01-output.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -12445,7 +12649,7 @@ function Ts_import_type01_output($$renderer, $$props) {
 		($$renderer) => {
 			const { children } = $$props;
 
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		Ts_import_type01_output
@@ -14306,8 +14510,36 @@ Test01_input.render = function () {
 };
 
 export default Test01_input;
-=== 689 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always-after-expression/test01-input.svelte	warnings.json
+=== 1309 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always-after-expression/test01-input.svelte	warnings.json
 [
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 23,
+			"column": 0,
+			"character": 404
+		},
+		"end": {
+			"line": 23,
+			"column": 11,
+			"character": 415
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 24,
+			"column": 0,
+			"character": 416
+		},
+		"end": {
+			"line": 24,
+			"column": 15,
+			"character": 431
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`text` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -14539,8 +14771,36 @@ Test01_output.render = function () {
 };
 
 export default Test01_output;
-=== 689 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always-after-expression/test01-output.svelte	warnings.json
+=== 1309 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always-after-expression/test01-output.svelte	warnings.json
 [
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 23,
+			"column": 0,
+			"character": 417
+		},
+		"end": {
+			"line": 23,
+			"column": 12,
+			"character": 429
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 24,
+			"column": 0,
+			"character": 430
+		},
+		"end": {
+			"line": 24,
+			"column": 16,
+			"character": 446
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`text` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -14788,8 +15048,36 @@ Test01_input.render = function () {
 };
 
 export default Test01_input;
-=== 689 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/test01-input.svelte	warnings.json
+=== 1309 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/test01-input.svelte	warnings.json
 [
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 23,
+			"column": 0,
+			"character": 404
+		},
+		"end": {
+			"line": 23,
+			"column": 11,
+			"character": 415
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 24,
+			"column": 0,
+			"character": 416
+		},
+		"end": {
+			"line": 24,
+			"column": 15,
+			"character": 431
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`text` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -14864,6 +15152,38 @@ Declaration_tag_input.render = function () {
 };
 
 export default Declaration_tag_input;
+=== 725 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/declaration-tag-input.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `box`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 2,
+			"column": 14,
+			"character": 35
+		},
+		"end": {
+			"line": 2,
+			"column": 17,
+			"character": 38
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `box`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 2,
+			"column": 26,
+			"character": 47
+		},
+		"end": {
+			"line": 2,
+			"column": 29,
+			"character": 50
+		}
+	}
+]
+
 === 883 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/declaration-tag-output.svelte	js
 Declaration_tag_output[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/declaration-tag-output.svelte';
 
@@ -14892,6 +15212,38 @@ Declaration_tag_output.render = function () {
 };
 
 export default Declaration_tag_output;
+=== 725 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/declaration-tag-output.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `box`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 2,
+			"column": 13,
+			"character": 34
+		},
+		"end": {
+			"line": 2,
+			"column": 16,
+			"character": 37
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `box`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 2,
+			"column": 25,
+			"character": 46
+		},
+		"end": {
+			"line": 2,
+			"column": 28,
+			"character": 49
+		}
+	}
+]
+
 === 299 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/test01-input.svelte	error.json
 {
 	"code": "block_unexpected_character",
@@ -15112,8 +15464,36 @@ Test01_output.render = function () {
 };
 
 export default Test01_output;
-=== 689 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/test01-output.svelte	warnings.json
+=== 1309 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/test01-output.svelte	warnings.json
 [
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 25,
+			"column": 0,
+			"character": 435
+		},
+		"end": {
+			"line": 25,
+			"column": 11,
+			"character": 446
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 26,
+			"column": 0,
+			"character": 447
+		},
+		"end": {
+			"line": 26,
+			"column": 15,
+			"character": 462
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`text` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -15305,6 +15685,24 @@ Const01_input.render = function () {
 };
 
 export default Const01_input;
+=== 376 packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-const-tags/invalid/const01-input.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 9,
+			"column": 1,
+			"character": 126
+		},
+		"end": {
+			"line": 9,
+			"column": 39,
+			"character": 164
+		}
+	}
+]
+
 === 1029 packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-const-tags/invalid/const01-output.svelte	js
 Const01_output[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-const-tags/invalid/const01-output.svelte';
 
@@ -15369,6 +15767,38 @@ Declaration_tag_input.render = function () {
 };
 
 export default Declaration_tag_input;
+=== 729 packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-const-tags/valid/declaration-tag-input.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `box`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 9,
+			"column": 15,
+			"character": 132
+		},
+		"end": {
+			"line": 9,
+			"column": 18,
+			"character": 135
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `box`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 9,
+			"column": 27,
+			"character": 144
+		},
+		"end": {
+			"line": 9,
+			"column": 30,
+			"character": 147
+		}
+	}
+]
+
 === 1059 packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-debug-tags/invalid/debug01-input.svelte	js
 Debug01_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-debug-tags/invalid/debug01-input.svelte';
 
@@ -15403,6 +15833,24 @@ Debug01_input.render = function () {
 };
 
 export default Debug01_input;
+=== 312 packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-debug-tags/invalid/debug01-input.svelte	warnings.json
+[
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 11,
+			"column": 0,
+			"character": 157
+		},
+		"end": {
+			"line": 11,
+			"column": 8,
+			"character": 165
+		}
+	}
+]
+
 === 1065 packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-debug-tags/invalid/debug02-input.svelte	js
 Debug02_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-debug-tags/invalid/debug02-input.svelte';
 
@@ -15437,6 +15885,24 @@ Debug02_input.render = function () {
 };
 
 export default Debug02_input;
+=== 313 packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-debug-tags/invalid/debug02-input.svelte	warnings.json
+[
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 11,
+			"column": 0,
+			"character": 157
+		},
+		"end": {
+			"line": 11,
+			"column": 13,
+			"character": 170
+		}
+	}
+]
+
 === 1593 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/invalid/checkbox-bind-value-input.svelte	js
 Checkbox_bind_value_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/invalid/checkbox-bind-value-input.svelte';
 
@@ -15545,7 +16011,7 @@ Checkbox_bind_checked.render = function () {
 };
 
 export default Checkbox_bind_checked;
-=== 1291 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/valid/checkbox-bind-group.svelte	js
+=== 1299 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/valid/checkbox-bind-group.svelte	js
 Checkbox_bind_group[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/valid/checkbox-bind-group.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -15564,7 +16030,7 @@ function Checkbox_bind_group($$renderer, $$props) {
 
 				$$renderer.push(`<label>`);
 				$.push_element($$renderer, 'label', 6, 1);
-				$$renderer.push(`<input type="checkbox" name="flavours"${$.attr('value', flavour)}${$.attr('checked', flavours.includes(flavour), true)}/>`);
+				$$renderer.push(`<input type="checkbox" name="flavours"${$.attr('value', flavour)}${$.attr('checked', (flavours ?? []).includes(flavour), true)}/>`);
 				$.push_element($$renderer, 'input', 7, 2);
 				$.pop_element();
 				$$renderer.push(` ${$.escape(flavour)}</label>`);
@@ -16510,7 +16976,7 @@ export default Non_element01_input;
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 13,
 			"column": 0,
@@ -17032,7 +17498,7 @@ Modifier_input.render = function () {
 };
 
 export default Modifier_input;
-=== 2472 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/invalid/modifier-input.svelte	warnings.json
+=== 2519 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/invalid/modifier-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_consider_explicit_label",
@@ -17064,7 +17530,7 @@ export default Modifier_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 8,
@@ -17078,7 +17544,7 @@ export default Modifier_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 22,
@@ -17092,7 +17558,7 @@ export default Modifier_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 31,
@@ -17106,7 +17572,7 @@ export default Modifier_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclickcapture` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 45,
@@ -17120,7 +17586,7 @@ export default Modifier_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 62,
@@ -17204,7 +17670,7 @@ Multiple_element_input.render = function () {
 };
 
 export default Multiple_element_input;
-=== 15094 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/invalid/multiple-element-input.svelte	warnings.json
+=== 15174 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/invalid/multiple-element-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_no_static_element_interactions",
@@ -17222,7 +17688,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 5,
@@ -17236,7 +17702,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 18,
@@ -17264,7 +17730,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 2,
 			"column": 6,
@@ -17278,7 +17744,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 2,
 			"column": 19,
@@ -17320,7 +17786,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 3,
 			"column": 7,
@@ -17362,7 +17828,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 4,
 			"column": 7,
@@ -17376,7 +17842,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 4,
 			"column": 20,
@@ -17418,7 +17884,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 5,
 			"column": 7,
@@ -17460,7 +17926,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 6,
 			"column": 7,
@@ -17474,7 +17940,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 6,
 			"column": 20,
@@ -17516,7 +17982,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 7,
 			"column": 7,
@@ -17544,7 +18010,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 9,
 			"column": 6,
@@ -17586,7 +18052,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 10,
 			"column": 7,
@@ -17600,7 +18066,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 10,
 			"column": 20,
@@ -17642,7 +18108,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 11,
 			"column": 7,
@@ -17684,7 +18150,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 12,
 			"column": 7,
@@ -17698,7 +18164,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 12,
 			"column": 20,
@@ -17740,7 +18206,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 13,
 			"column": 7,
@@ -17782,7 +18248,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 14,
 			"column": 7,
@@ -17796,7 +18262,7 @@ export default Multiple_element_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:mousemove` to forward events is deprecated. Accept and forward a callback prop such as `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 14,
 			"column": 20,
@@ -17848,7 +18314,7 @@ Test01_input.render = function () {
 };
 
 export default Test01_input;
-=== 5761 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/invalid/test01-input.svelte	warnings.json
+=== 5785 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/invalid/test01-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_consider_explicit_label",
@@ -17880,7 +18346,7 @@ export default Test01_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 8,
 			"column": 8,
@@ -17992,7 +18458,7 @@ export default Test01_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 12,
 			"column": 8,
@@ -18006,7 +18472,7 @@ export default Test01_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 12,
 			"column": 17,
@@ -18098,7 +18564,7 @@ Test02_input.render = function () {
 };
 
 export default Test02_input;
-=== 3516 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/invalid/test02-input.svelte	warnings.json
+=== 3580 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/invalid/test02-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_consider_explicit_label",
@@ -18130,7 +18596,7 @@ export default Test02_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 8,
@@ -18144,7 +18610,7 @@ export default Test02_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 17,
@@ -18158,7 +18624,7 @@ export default Test02_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 26,
@@ -18172,7 +18638,7 @@ export default Test02_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 35,
@@ -18186,7 +18652,7 @@ export default Test02_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 44,
@@ -18200,7 +18666,7 @@ export default Test02_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 53,
@@ -18214,7 +18680,7 @@ export default Test02_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 62,
@@ -18228,7 +18694,7 @@ export default Test02_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 1,
 			"column": 71,
@@ -18272,7 +18738,7 @@ Test01_input.render = function () {
 };
 
 export default Test01_input;
-=== 2873 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/valid/test01-input.svelte	warnings.json
+=== 2881 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/valid/test01-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_consider_explicit_label",
@@ -18304,7 +18770,7 @@ export default Test01_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 8,
 			"column": 8,
@@ -18410,7 +18876,7 @@ Test02_input.render = function () {
 };
 
 export default Test02_input;
-=== 2135 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/valid/test02-input.svelte	warnings.json
+=== 2143 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/valid/test02-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_consider_explicit_label",
@@ -18442,7 +18908,7 @@ export default Test02_input;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:focus` to listen to the focus event is deprecated. Use the event attribute `onfocus` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:focus` to forward events is deprecated. Accept and forward a callback prop such as `onfocus` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 2,
 			"column": 1,
@@ -18689,7 +19155,7 @@ Inline_expression_input.render = function () {
 };
 
 export default Inline_expression_input;
-=== 1475 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/invalid/inline-expression-input.svelte	warnings.json
+=== 2690 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/invalid/inline-expression-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_consider_explicit_label",
@@ -18720,6 +19186,34 @@ export default Inline_expression_input;
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 8,
+			"character": 66
+		},
+		"end": {
+			"line": 6,
+			"column": 42,
+			"character": 100
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 43,
+			"character": 101
+		},
+		"end": {
+			"line": 6,
+			"column": 77,
+			"character": 135
+		}
+	},
+	{
 		"code": "a11y_consider_explicit_label",
 		"message": "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label",
 		"start": {
@@ -18745,6 +19239,34 @@ export default Inline_expression_input;
 			"line": 16,
 			"column": 2,
 			"character": 249
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 9,
+			"column": 1,
+			"character": 149
+		},
+		"end": {
+			"line": 11,
+			"column": 21,
+			"character": 194
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 12,
+			"column": 1,
+			"character": 196
+		},
+		"end": {
+			"line": 15,
+			"column": 15,
+			"character": 246
 		}
 	}
 ]
@@ -18821,8 +19343,64 @@ Multiple_element_input.render = function () {
 };
 
 export default Multiple_element_input;
-=== 3706 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/invalid/multiple-element-input.svelte	warnings.json
+=== 9787 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/invalid/multiple-element-input.svelte	warnings.json
 [
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 44
+		},
+		"end": {
+			"line": 5,
+			"column": 12,
+			"character": 51
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 13,
+			"character": 52
+		},
+		"end": {
+			"line": 5,
+			"column": 20,
+			"character": 59
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 6,
+			"character": 67
+		},
+		"end": {
+			"line": 6,
+			"column": 13,
+			"character": 74
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 14,
+			"character": 75
+		},
+		"end": {
+			"line": 6,
+			"column": 21,
+			"character": 82
+		}
+	},
 	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
@@ -18835,6 +19413,20 @@ export default Multiple_element_input;
 			"line": 7,
 			"column": 17,
 			"character": 101
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 7,
+			"column": 7,
+			"character": 91
+		},
+		"end": {
+			"line": 7,
+			"column": 14,
+			"character": 98
 		}
 	},
 	{
@@ -18852,6 +19444,34 @@ export default Multiple_element_input;
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 8,
+			"column": 7,
+			"character": 109
+		},
+		"end": {
+			"line": 8,
+			"column": 14,
+			"character": 116
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 8,
+			"column": 15,
+			"character": 117
+		},
+		"end": {
+			"line": 8,
+			"column": 22,
+			"character": 124
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -18863,6 +19483,20 @@ export default Multiple_element_input;
 			"line": 9,
 			"column": 17,
 			"character": 145
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 9,
+			"column": 7,
+			"character": 135
+		},
+		"end": {
+			"line": 9,
+			"column": 14,
+			"character": 142
 		}
 	},
 	{
@@ -18880,6 +19514,34 @@ export default Multiple_element_input;
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 7,
+			"character": 153
+		},
+		"end": {
+			"line": 10,
+			"column": 14,
+			"character": 160
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 15,
+			"character": 161
+		},
+		"end": {
+			"line": 10,
+			"column": 22,
+			"character": 168
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -18891,6 +19553,34 @@ export default Multiple_element_input;
 			"line": 11,
 			"column": 17,
 			"character": 189
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 11,
+			"column": 7,
+			"character": 179
+		},
+		"end": {
+			"line": 11,
+			"column": 14,
+			"character": 186
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 13,
+			"column": 6,
+			"character": 204
+		},
+		"end": {
+			"line": 13,
+			"column": 13,
+			"character": 211
 		}
 	},
 	{
@@ -18908,6 +19598,34 @@ export default Multiple_element_input;
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 14,
+			"column": 7,
+			"character": 220
+		},
+		"end": {
+			"line": 14,
+			"column": 14,
+			"character": 227
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 14,
+			"column": 15,
+			"character": 228
+		},
+		"end": {
+			"line": 14,
+			"column": 22,
+			"character": 235
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -18919,6 +19637,20 @@ export default Multiple_element_input;
 			"line": 15,
 			"column": 17,
 			"character": 256
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 15,
+			"column": 7,
+			"character": 246
+		},
+		"end": {
+			"line": 15,
+			"column": 14,
+			"character": 253
 		}
 	},
 	{
@@ -18936,6 +19668,34 @@ export default Multiple_element_input;
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 16,
+			"column": 7,
+			"character": 264
+		},
+		"end": {
+			"line": 16,
+			"column": 14,
+			"character": 271
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 16,
+			"column": 15,
+			"character": 272
+		},
+		"end": {
+			"line": 16,
+			"column": 22,
+			"character": 279
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -18950,6 +19710,20 @@ export default Multiple_element_input;
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 17,
+			"column": 7,
+			"character": 290
+		},
+		"end": {
+			"line": 17,
+			"column": 14,
+			"character": 297
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -18961,6 +19735,34 @@ export default Multiple_element_input;
 			"line": 18,
 			"column": 25,
 			"character": 326
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 18,
+			"column": 7,
+			"character": 308
+		},
+		"end": {
+			"line": 18,
+			"column": 14,
+			"character": 315
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 18,
+			"column": 15,
+			"character": 316
+		},
+		"end": {
+			"line": 18,
+			"column": 22,
+			"character": 323
 		}
 	}
 ]
@@ -19005,7 +19807,7 @@ Test01_input.render = function () {
 };
 
 export default Test01_input;
-=== 1485 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/invalid/test01-input.svelte	warnings.json
+=== 3925 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/invalid/test01-input.svelte	warnings.json
 [
 	{
 		"code": "element_invalid_self_closing_tag",
@@ -19019,6 +19821,34 @@ export default Test01_input;
 			"line": 9,
 			"column": 49,
 			"character": 166
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 9,
+			"column": 5,
+			"character": 122
+		},
+		"end": {
+			"line": 9,
+			"column": 21,
+			"character": 138
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 9,
+			"column": 22,
+			"character": 139
+		},
+		"end": {
+			"line": 9,
+			"column": 46,
+			"character": 163
 		}
 	},
 	{
@@ -19036,6 +19866,34 @@ export default Test01_input;
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 5,
+			"character": 172
+		},
+		"end": {
+			"line": 10,
+			"column": 27,
+			"character": 194
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 28,
+			"character": 195
+		},
+		"end": {
+			"line": 10,
+			"column": 50,
+			"character": 217
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -19050,6 +19908,34 @@ export default Test01_input;
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 13,
+			"column": 5,
+			"character": 242
+		},
+		"end": {
+			"line": 13,
+			"column": 21,
+			"character": 258
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 13,
+			"column": 22,
+			"character": 259
+		},
+		"end": {
+			"line": 13,
+			"column": 38,
+			"character": 275
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -19061,6 +19947,34 @@ export default Test01_input;
 			"line": 14,
 			"column": 57,
 			"character": 336
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 14,
+			"column": 5,
+			"character": 284
+		},
+		"end": {
+			"line": 14,
+			"column": 29,
+			"character": 308
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 14,
+			"column": 30,
+			"character": 309
+		},
+		"end": {
+			"line": 14,
+			"column": 54,
+			"character": 333
 		}
 	}
 ]
@@ -19089,7 +20003,7 @@ Test02_input.render = function () {
 };
 
 export default Test02_input;
-=== 371 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/invalid/test02-input.svelte	warnings.json
+=== 4911 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/invalid/test02-input.svelte	warnings.json
 [
 	{
 		"code": "element_invalid_self_closing_tag",
@@ -19103,6 +20017,216 @@ export default Test02_input;
 			"line": 5,
 			"column": 97,
 			"character": 134
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 42
+		},
+		"end": {
+			"line": 5,
+			"column": 10,
+			"character": 47
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 11,
+			"character": 48
+		},
+		"end": {
+			"line": 5,
+			"column": 16,
+			"character": 53
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 17,
+			"character": 54
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 59
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 23,
+			"character": 60
+		},
+		"end": {
+			"line": 5,
+			"column": 28,
+			"character": 65
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 29,
+			"character": 66
+		},
+		"end": {
+			"line": 5,
+			"column": 34,
+			"character": 71
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 35,
+			"character": 72
+		},
+		"end": {
+			"line": 5,
+			"column": 40,
+			"character": 77
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 41,
+			"character": 78
+		},
+		"end": {
+			"line": 5,
+			"column": 46,
+			"character": 83
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 47,
+			"character": 84
+		},
+		"end": {
+			"line": 5,
+			"column": 52,
+			"character": 89
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 53,
+			"character": 90
+		},
+		"end": {
+			"line": 5,
+			"column": 58,
+			"character": 95
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 59,
+			"character": 96
+		},
+		"end": {
+			"line": 5,
+			"column": 64,
+			"character": 101
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 65,
+			"character": 102
+		},
+		"end": {
+			"line": 5,
+			"column": 70,
+			"character": 107
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 71,
+			"character": 108
+		},
+		"end": {
+			"line": 5,
+			"column": 76,
+			"character": 113
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 77,
+			"character": 114
+		},
+		"end": {
+			"line": 5,
+			"column": 82,
+			"character": 119
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 83,
+			"character": 120
+		},
+		"end": {
+			"line": 5,
+			"column": 88,
+			"character": 125
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 89,
+			"character": 126
+		},
+		"end": {
+			"line": 5,
+			"column": 94,
+			"character": 131
 		}
 	}
 ]
@@ -19146,7 +20270,7 @@ Inline_expression_input.render = function () {
 };
 
 export default Inline_expression_input;
-=== 1480 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/valid/inline-expression-input.svelte	warnings.json
+=== 3909 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/valid/inline-expression-input.svelte	warnings.json
 [
 	{
 		"code": "element_invalid_self_closing_tag",
@@ -19160,6 +20284,34 @@ export default Inline_expression_input;
 			"line": 7,
 			"column": 31,
 			"character": 108
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 7,
+			"column": 5,
+			"character": 82
+		},
+		"end": {
+			"line": 7,
+			"column": 12,
+			"character": 89
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 7,
+			"column": 13,
+			"character": 90
+		},
+		"end": {
+			"line": 7,
+			"column": 28,
+			"character": 105
 		}
 	},
 	{
@@ -19177,6 +20329,34 @@ export default Inline_expression_input;
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 8,
+			"column": 5,
+			"character": 114
+		},
+		"end": {
+			"line": 8,
+			"column": 24,
+			"character": 133
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 8,
+			"column": 25,
+			"character": 134
+		},
+		"end": {
+			"line": 8,
+			"column": 44,
+			"character": 153
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -19191,6 +20371,34 @@ export default Inline_expression_input;
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 9,
+			"column": 5,
+			"character": 162
+		},
+		"end": {
+			"line": 9,
+			"column": 24,
+			"character": 181
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 9,
+			"column": 25,
+			"character": 182
+		},
+		"end": {
+			"line": 9,
+			"column": 44,
+			"character": 201
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -19202,6 +20410,34 @@ export default Inline_expression_input;
 			"line": 10,
 			"column": 54,
 			"character": 259
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 5,
+			"character": 210
+		},
+		"end": {
+			"line": 10,
+			"column": 24,
+			"character": 229
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 25,
+			"character": 230
+		},
+		"end": {
+			"line": 10,
+			"column": 51,
+			"character": 256
 		}
 	}
 ]
@@ -19238,7 +20474,7 @@ Test01_input.render = function () {
 };
 
 export default Test01_input;
-=== 743 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/valid/test01-input.svelte	warnings.json
+=== 1961 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/valid/test01-input.svelte	warnings.json
 [
 	{
 		"code": "element_invalid_self_closing_tag",
@@ -19255,6 +20491,34 @@ export default Test01_input;
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 9,
+			"column": 5,
+			"character": 122
+		},
+		"end": {
+			"line": 9,
+			"column": 21,
+			"character": 138
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 9,
+			"column": 22,
+			"character": 139
+		},
+		"end": {
+			"line": 9,
+			"column": 46,
+			"character": 163
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -19266,6 +20530,34 @@ export default Test01_input;
 			"line": 10,
 			"column": 53,
 			"character": 220
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 5,
+			"character": 172
+		},
+		"end": {
+			"line": 10,
+			"column": 27,
+			"character": 194
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 28,
+			"character": 195
+		},
+		"end": {
+			"line": 10,
+			"column": 50,
+			"character": 217
 		}
 	}
 ]
@@ -20221,6 +21513,24 @@ Class_directive01_input.render = function () {
 };
 
 export default Class_directive01_input;
+=== 338 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inline-styles/valid/class-directive01-input.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 6,
+			"character": 6
+		},
+		"end": {
+			"line": 1,
+			"column": 22,
+			"character": 22
+		}
+	}
+]
+
 === 805 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inner-declarations/invalid/both/test01-input.svelte	js
 Test01_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/no-inner-declarations/invalid/both/test01-input.svelte';
 
@@ -25090,6 +26400,24 @@ String01_input.render = function () {
 };
 
 export default String01_input;
+=== 339 packages/eslint-plugin-svelte/tests/fixtures/rules/no-object-in-text-mustaches/valid/string01-input.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 7,
+			"character": 74
+		},
+		"end": {
+			"line": 7,
+			"column": 24,
+			"character": 91
+		}
+	}
+]
+
 === 1364 packages/eslint-plugin-svelte/tests/fixtures/rules/no-raw-special-elements/invalid/test01-input.svelte	js
 Test01_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/no-raw-special-elements/invalid/test01-input.svelte';
 
@@ -27900,6 +29228,38 @@ Class_directive01_input.render = function () {
 };
 
 export default Class_directive01_input;
+=== 674 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/invalid/class-directive01-input.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 5,
+			"character": 5
+		},
+		"end": {
+			"line": 1,
+			"column": 23,
+			"character": 23
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 3,
+			"column": 6,
+			"character": 43
+		},
+		"end": {
+			"line": 3,
+			"column": 26,
+			"character": 63
+		}
+	}
+]
+
 === 930 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/invalid/duplicated-class-name-input.svelte	js
 Duplicated_class_name_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/invalid/duplicated-class-name-input.svelte';
 
@@ -29555,11 +30915,11 @@ Assignment_input.render = function () {
 };
 
 export default Assignment_input;
-=== 358 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/assignment-input.svelte	warnings.json
+=== 366 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/assignment-input.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `props`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `props`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 3,
 			"column": 18,
@@ -29789,11 +31149,11 @@ Computed_member_input.render = function () {
 };
 
 export default Computed_member_input;
-=== 358 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/computed-member-input.svelte	warnings.json
+=== 366 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/computed-member-input.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `props`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `props`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 3,
 			"column": 15,
@@ -31098,11 +32458,11 @@ Record_type_input.render = function () {
 };
 
 export default Record_type_input;
-=== 717 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/record-type-input.svelte	warnings.json
+=== 733 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/record-type-input.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `props`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `props`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 8,
 			"column": 15,
@@ -31116,7 +32476,7 @@ export default Record_type_input;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `props`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `props`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 9,
 			"column": 17,
@@ -36583,6 +37943,80 @@ Test01_output.render = function () {
 };
 
 export default Test01_output;
+=== 1699 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/empty/test01-output.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 8,
+			"character": 70
+		},
+		"end": {
+			"line": 6,
+			"column": 33,
+			"character": 95
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 20,
+			"character": 129
+		},
+		"end": {
+			"line": 7,
+			"column": 45,
+			"character": 154
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 20,
+			"character": 188
+		},
+		"end": {
+			"line": 8,
+			"column": 45,
+			"character": 213
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 10,
+			"column": 20,
+			"character": 248
+		},
+		"end": {
+			"line": 10,
+			"column": 46,
+			"character": 274
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 20,
+			"character": 305
+		},
+		"end": {
+			"line": 11,
+			"column": 48,
+			"character": 333
+		}
+	}
+]
+
 === 122 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/simple-test01-input.svelte	css
 
 	button.svelte-hk31ny {
@@ -36729,8 +38163,22 @@ Simple_test01_output.render = function () {
 };
 
 export default Simple_test01_output;
-=== 1398 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/simple-test01-output.svelte	warnings.json
+=== 2410 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/simple-test01-output.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 8,
+			"character": 50
+		},
+		"end": {
+			"line": 5,
+			"column": 42,
+			"character": 84
+		}
+	},
 	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
@@ -36746,6 +38194,20 @@ export default Simple_test01_output;
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 8,
+			"character": 142
+		},
+		"end": {
+			"line": 7,
+			"column": 42,
+			"character": 176
+		}
+	},
+	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
@@ -36757,6 +38219,20 @@ export default Simple_test01_output;
 			"line": 7,
 			"column": 77,
 			"character": 211
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 8,
+			"character": 234
+		},
+		"end": {
+			"line": 9,
+			"column": 42,
+			"character": 268
 		}
 	},
 	{
@@ -36847,6 +38323,24 @@ Svelte_element01_output.render = function () {
 };
 
 export default Svelte_element01_output;
+=== 342 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/svelte-element01-output.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 34,
+			"character": 101
+		},
+		"end": {
+			"line": 6,
+			"column": 68,
+			"character": 135
+		}
+	}
+]
+
 === 1071 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test01-input.svelte	js
 Test01_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test01-input.svelte';
 
@@ -36911,6 +38405,52 @@ Test01_output.render = function () {
 };
 
 export default Test01_output;
+=== 1017 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test01-output.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 8,
+			"character": 51
+		},
+		"end": {
+			"line": 5,
+			"column": 33,
+			"character": 76
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 20,
+			"character": 110
+		},
+		"end": {
+			"line": 6,
+			"column": 45,
+			"character": 135
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 20,
+			"character": 169
+		},
+		"end": {
+			"line": 7,
+			"column": 45,
+			"character": 194
+		}
+	}
+]
+
 === 764 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test02-input.svelte	js
 Test02_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test02-input.svelte';
 
@@ -36965,6 +38505,24 @@ Test02_output.render = function () {
 };
 
 export default Test02_output;
+=== 342 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test02-output.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 70,
+			"character": 150
+		},
+		"end": {
+			"line": 8,
+			"column": 81,
+			"character": 161
+		}
+	}
+]
+
 === 1123 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test03-input.svelte	js
 Test03_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test03-input.svelte';
 
@@ -37033,6 +38591,24 @@ Test03_output.render = function () {
 };
 
 export default Test03_output;
+=== 339 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test03-output.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 8,
+			"character": 72
+		},
+		"end": {
+			"line": 7,
+			"column": 19,
+			"character": 83
+		}
+	}
+]
+
 === 1409 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/transform-test01-input.svelte	js
 Transform_test01_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/transform-test01-input.svelte';
 
@@ -37111,6 +38687,66 @@ Transform_test01_output.render = function () {
 };
 
 export default Transform_test01_output;
+=== 1357 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/transform-test01-output.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 8,
+			"character": 88
+		},
+		"end": {
+			"line": 8,
+			"column": 19,
+			"character": 99
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 8,
+			"character": 138
+		},
+		"end": {
+			"line": 9,
+			"column": 23,
+			"character": 153
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 10,
+			"column": 8,
+			"character": 187
+		},
+		"end": {
+			"line": 10,
+			"column": 30,
+			"character": 209
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 8,
+			"character": 231
+		},
+		"end": {
+			"line": 11,
+			"column": 34,
+			"character": 257
+		}
+	}
+]
+
 === 1069 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/transform-test02-input.svelte	js
 Transform_test02_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/transform-test02-input.svelte';
 
@@ -37173,6 +38809,38 @@ Transform_test02_output.render = function () {
 };
 
 export default Transform_test02_output;
+=== 678 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/transform-test02-output.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 8,
+			"character": 88
+		},
+		"end": {
+			"line": 8,
+			"column": 29,
+			"character": 109
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 8,
+			"character": 165
+		},
+		"end": {
+			"line": 9,
+			"column": 33,
+			"character": 190
+		}
+	}
+]
+
 === 781 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/trim-test01-input.svelte	js
 Trim_test01_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/trim-test01-input.svelte';
 
@@ -37223,6 +38891,24 @@ Trim_test01_output.render = function () {
 };
 
 export default Trim_test01_output;
+=== 342 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/trim-test01-output.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 54,
+			"character": 116
+		},
+		"end": {
+			"line": 6,
+			"column": 75,
+			"character": 137
+		}
+	}
+]
+
 === 859 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/trim-test01.2-input.svelte	js
 Trim_test01_2_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/trim-test01.2-input.svelte';
 
@@ -37248,6 +38934,24 @@ Trim_test01_2_input.render = function () {
 };
 
 export default Trim_test01_2_input;
+=== 342 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/trim-test01.2-input.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 52,
+			"character": 114
+		},
+		"end": {
+			"line": 6,
+			"column": 64,
+			"character": 126
+		}
+	}
+]
+
 === 855 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/trim-test01.2-output.svelte	js
 Trim_test01_2_output[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/trim-test01.2-output.svelte';
 
@@ -37273,6 +38977,24 @@ Trim_test01_2_output.render = function () {
 };
 
 export default Trim_test01_2_output;
+=== 340 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/trim-test01.2-output.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 8,
+			"character": 70
+		},
+		"end": {
+			"line": 6,
+			"column": 42,
+			"character": 104
+		}
+	}
+]
+
 === 1337 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/valid/empty/ignore-test05-input.svelte	js
 Ignore_test05_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/valid/empty/ignore-test05-input.svelte';
 
@@ -37593,11 +39315,11 @@ Test01_input.render = function () {
 };
 
 export default Test01_input;
-=== 360 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-const/invalid/test01-input.svelte	warnings.json
+=== 368 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-const/invalid/test01-input.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `state`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `state`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 6,
 			"column": 15,
@@ -37638,11 +39360,11 @@ Test01_output.render = function () {
 };
 
 export default Test01_output;
-=== 360 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-const/invalid/test01-output.svelte	warnings.json
+=== 368 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-const/invalid/test01-output.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `state`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `state`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 6,
 			"column": 17,
@@ -38094,7 +39816,7 @@ Builtin_vars01_input.render = function () {
 };
 
 export default Builtin_vars01_input;
-=== 654 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/valid/builtin-vars01-input.svelte	warnings.json
+=== 969 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/valid/builtin-vars01-input.svelte	warnings.json
 [
 	{
 		"code": "slot_element_deprecated",
@@ -38122,6 +39844,20 @@ export default Builtin_vars01_input;
 			"line": 5,
 			"column": 29,
 			"character": 94
+		}
+	},
+	{
+		"code": "slots_deprecated",
+		"message": "`$$slots` is deprecated. Check whether the corresponding snippet prop was provided instead\nhttps://svelte.dev/e/slots_deprecated",
+		"start": {
+			"line": 3,
+			"column": 6,
+			"character": 35
+		},
+		"end": {
+			"line": 3,
+			"column": 13,
+			"character": 42
 		}
 	}
 ]
@@ -40651,11 +42387,11 @@ Basic1_input.render = function () {
 };
 
 export default Basic1_input;
-=== 362 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/basic1-input.svelte	warnings.json
+=== 370 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/basic1-input.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 4,
 			"column": 27,
@@ -40693,11 +42429,11 @@ Basic2_input.render = function () {
 };
 
 export default Basic2_input;
-=== 362 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/basic2-input.svelte	warnings.json
+=== 370 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/basic2-input.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 4,
 			"column": 27,
@@ -40735,11 +42471,11 @@ Effect_pre1_input.render = function () {
 };
 
 export default Effect_pre1_input;
-=== 362 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/effect-pre1-input.svelte	warnings.json
+=== 370 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/effect-pre1-input.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 4,
 			"column": 27,
@@ -40777,11 +42513,11 @@ Effect_pre2_input.render = function () {
 };
 
 export default Effect_pre2_input;
-=== 362 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/effect-pre2-input.svelte	warnings.json
+=== 370 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/effect-pre2-input.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 4,
 			"column": 27,
@@ -40826,11 +42562,11 @@ Multiple_reassign1_input.render = function () {
 };
 
 export default Multiple_reassign1_input;
-=== 362 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/multiple-reassign1-input.svelte	warnings.json
+=== 370 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/multiple-reassign1-input.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 4,
 			"column": 27,
@@ -40870,11 +42606,11 @@ Multiple_reassign2_input.render = function () {
 };
 
 export default Multiple_reassign2_input;
-=== 362 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/multiple-reassign2-input.svelte	warnings.json
+=== 370 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/multiple-reassign2-input.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 4,
 			"column": 27,
@@ -40912,11 +42648,11 @@ Multiple_reassign3_input.render = function () {
 };
 
 export default Multiple_reassign3_input;
-=== 362 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/multiple-reassign3-input.svelte	warnings.json
+=== 370 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/multiple-reassign3-input.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 4,
 			"column": 27,
@@ -40954,11 +42690,11 @@ Condition1_input.render = function () {
 };
 
 export default Condition1_input;
-=== 362 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/valid/condition1-input.svelte	warnings.json
+=== 370 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/valid/condition1-input.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 4,
 			"column": 27,
@@ -41002,11 +42738,11 @@ Condition2_input.render = function () {
 };
 
 export default Condition2_input;
-=== 362 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/valid/condition2-input.svelte	warnings.json
+=== 370 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/valid/condition2-input.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `albumName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 4,
 			"column": 27,
@@ -42441,7 +44177,7 @@ Directives_store01_input.render = function () {
 };
 
 export default Directives_store01_input;
-=== 5176 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/directives-store01-input.svelte	warnings.json
+=== 6841 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/directives-store01-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_consider_explicit_label",
@@ -42528,6 +44264,20 @@ export default Directives_store01_input;
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 14,
+			"column": 5,
+			"character": 339
+		},
+		"end": {
+			"line": 14,
+			"column": 14,
+			"character": 348
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -42584,6 +44334,20 @@ export default Directives_store01_input;
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 21,
+			"column": 5,
+			"character": 470
+		},
+		"end": {
+			"line": 21,
+			"column": 28,
+			"character": 493
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -42595,6 +44359,20 @@ export default Directives_store01_input;
 			"line": 21,
 			"column": 31,
 			"character": 496
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 22,
+			"column": 5,
+			"character": 502
+		},
+		"end": {
+			"line": 22,
+			"column": 21,
+			"character": 518
 		}
 	},
 	{
@@ -42612,6 +44390,20 @@ export default Directives_store01_input;
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 25,
+			"column": 5,
+			"character": 544
+		},
+		"end": {
+			"line": 25,
+			"column": 23,
+			"character": 562
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -42623,6 +44415,20 @@ export default Directives_store01_input;
 			"line": 25,
 			"column": 26,
 			"character": 565
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 26,
+			"column": 5,
+			"character": 571
+		},
+		"end": {
+			"line": 26,
+			"column": 16,
+			"character": 582
 		}
 	},
 	{
@@ -42730,7 +44536,7 @@ Directives_store01_output.render = function () {
 };
 
 export default Directives_store01_output;
-=== 5176 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/directives-store01-output.svelte	warnings.json
+=== 6841 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/directives-store01-output.svelte	warnings.json
 [
 	{
 		"code": "a11y_consider_explicit_label",
@@ -42817,6 +44623,20 @@ export default Directives_store01_output;
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 14,
+			"column": 5,
+			"character": 341
+		},
+		"end": {
+			"line": 14,
+			"column": 15,
+			"character": 351
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -42873,6 +44693,20 @@ export default Directives_store01_output;
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 21,
+			"column": 5,
+			"character": 477
+		},
+		"end": {
+			"line": 21,
+			"column": 29,
+			"character": 501
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -42884,6 +44718,20 @@ export default Directives_store01_output;
 			"line": 21,
 			"column": 32,
 			"character": 504
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 22,
+			"column": 5,
+			"character": 510
+		},
+		"end": {
+			"line": 22,
+			"column": 21,
+			"character": 526
 		}
 	},
 	{
@@ -42901,6 +44749,20 @@ export default Directives_store01_output;
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 25,
+			"column": 5,
+			"character": 552
+		},
+		"end": {
+			"line": 25,
+			"column": 23,
+			"character": 570
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -42912,6 +44774,20 @@ export default Directives_store01_output;
 			"line": 25,
 			"column": 26,
 			"character": 573
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 26,
+			"column": 5,
+			"character": 579
+		},
+		"end": {
+			"line": 26,
+			"column": 16,
+			"character": 590
 		}
 	},
 	{
@@ -43095,8 +44971,22 @@ If_block01_input.render = function () {
 };
 
 export default If_block01_input;
-=== 743 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/if-block01-input.svelte	warnings.json
+=== 1421 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/if-block01-input.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 6,
+			"character": 167
+		},
+		"end": {
+			"line": 9,
+			"column": 23,
+			"character": 184
+		}
+	},
 	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
@@ -43109,6 +44999,20 @@ export default If_block01_input;
 			"line": 9,
 			"column": 26,
 			"character": 187
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 12,
+			"column": 6,
+			"character": 217
+		},
+		"end": {
+			"line": 12,
+			"column": 28,
+			"character": 239
 		}
 	},
 	{
@@ -43176,8 +45080,22 @@ If_block01_output.render = function () {
 };
 
 export default If_block01_output;
-=== 743 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/if-block01-output.svelte	warnings.json
+=== 1421 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/if-block01-output.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 6,
+			"character": 167
+		},
+		"end": {
+			"line": 9,
+			"column": 23,
+			"character": 184
+		}
+	},
 	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
@@ -43190,6 +45108,20 @@ export default If_block01_output;
 			"line": 9,
 			"column": 26,
 			"character": 187
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 12,
+			"column": 6,
+			"character": 218
+		},
+		"end": {
+			"line": 12,
+			"column": 29,
+			"character": 241
 		}
 	},
 	{
@@ -43551,7 +45483,7 @@ export default Svelte_component01_input;
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 8,
 			"column": 0,
@@ -43565,7 +45497,7 @@ export default Svelte_component01_input;
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 9,
 			"column": 0,
@@ -43579,7 +45511,7 @@ export default Svelte_component01_input;
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 10,
 			"column": 0,
@@ -43593,7 +45525,7 @@ export default Svelte_component01_input;
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 11,
 			"column": 0,
@@ -43706,7 +45638,7 @@ export default Svelte_component01_output;
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 8,
 			"column": 0,
@@ -43720,7 +45652,7 @@ export default Svelte_component01_output;
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 9,
 			"column": 0,
@@ -43734,7 +45666,7 @@ export default Svelte_component01_output;
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 10,
 			"column": 0,
@@ -43748,7 +45680,7 @@ export default Svelte_component01_output;
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 11,
 			"column": 0,
@@ -44092,7 +46024,7 @@ Ts_class_directives01_input.render = function () {
 };
 
 export default Ts_class_directives01_input;
-=== 1852 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-class-directives01-input.svelte	warnings.json
+=== 3208 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-class-directives01-input.svelte	warnings.json
 [
 	{
 		"code": "element_invalid_self_closing_tag",
@@ -44106,6 +46038,20 @@ export default Ts_class_directives01_input;
 			"line": 7,
 			"column": 27,
 			"character": 192
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 5,
+			"character": 198
+		},
+		"end": {
+			"line": 8,
+			"column": 28,
+			"character": 221
 		}
 	},
 	{
@@ -44123,6 +46069,20 @@ export default Ts_class_directives01_input;
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 5,
+			"character": 230
+		},
+		"end": {
+			"line": 9,
+			"column": 21,
+			"character": 246
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -44137,6 +46097,20 @@ export default Ts_class_directives01_input;
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 12,
+			"column": 5,
+			"character": 272
+		},
+		"end": {
+			"line": 12,
+			"column": 23,
+			"character": 290
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -44148,6 +46122,20 @@ export default Ts_class_directives01_input;
 			"line": 12,
 			"column": 26,
 			"character": 293
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 13,
+			"column": 5,
+			"character": 299
+		},
+		"end": {
+			"line": 13,
+			"column": 16,
+			"character": 310
 		}
 	},
 	{
@@ -44215,7 +46203,7 @@ Ts_class_directives01_output.render = function () {
 };
 
 export default Ts_class_directives01_output;
-=== 1852 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-class-directives01-output.svelte	warnings.json
+=== 3208 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-class-directives01-output.svelte	warnings.json
 [
 	{
 		"code": "element_invalid_self_closing_tag",
@@ -44229,6 +46217,20 @@ export default Ts_class_directives01_output;
 			"line": 7,
 			"column": 28,
 			"character": 193
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 5,
+			"character": 199
+		},
+		"end": {
+			"line": 8,
+			"column": 29,
+			"character": 223
 		}
 	},
 	{
@@ -44246,6 +46248,20 @@ export default Ts_class_directives01_output;
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 5,
+			"character": 232
+		},
+		"end": {
+			"line": 9,
+			"column": 21,
+			"character": 248
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -44260,6 +46276,20 @@ export default Ts_class_directives01_output;
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 12,
+			"column": 5,
+			"character": 274
+		},
+		"end": {
+			"line": 12,
+			"column": 23,
+			"character": 292
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -44271,6 +46301,20 @@ export default Ts_class_directives01_output;
 			"line": 12,
 			"column": 26,
 			"character": 295
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 13,
+			"column": 5,
+			"character": 301
+		},
+		"end": {
+			"line": 13,
+			"column": 16,
+			"character": 312
 		}
 	},
 	{
@@ -44382,8 +46426,22 @@ Ts_if_block01_input.render = function () {
 };
 
 export default Ts_if_block01_input;
-=== 743 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-if-block01-input.svelte	warnings.json
+=== 1421 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-if-block01-input.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 6,
+			"character": 199
+		},
+		"end": {
+			"line": 9,
+			"column": 23,
+			"character": 216
+		}
+	},
 	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
@@ -44396,6 +46454,20 @@ export default Ts_if_block01_input;
 			"line": 9,
 			"column": 26,
 			"character": 219
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 12,
+			"column": 6,
+			"character": 249
+		},
+		"end": {
+			"line": 12,
+			"column": 28,
+			"character": 271
 		}
 	},
 	{
@@ -44463,8 +46535,22 @@ Ts_if_block01_output.render = function () {
 };
 
 export default Ts_if_block01_output;
-=== 743 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-if-block01-output.svelte	warnings.json
+=== 1421 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-if-block01-output.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 6,
+			"character": 199
+		},
+		"end": {
+			"line": 9,
+			"column": 24,
+			"character": 217
+		}
+	},
 	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
@@ -44477,6 +46563,20 @@ export default Ts_if_block01_output;
 			"line": 9,
 			"column": 27,
 			"character": 220
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 12,
+			"column": 6,
+			"character": 251
+		},
+		"end": {
+			"line": 12,
+			"column": 29,
+			"character": 274
 		}
 	},
 	{
@@ -44905,7 +47005,7 @@ Directives_store01_input.render = function () {
 };
 
 export default Directives_store01_input;
-=== 4805 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/directives-store01-input.svelte	warnings.json
+=== 6470 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/directives-store01-input.svelte	warnings.json
 [
 	{
 		"code": "a11y_consider_explicit_label",
@@ -44978,6 +47078,20 @@ export default Directives_store01_input;
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 12,
+			"column": 5,
+			"character": 282
+		},
+		"end": {
+			"line": 12,
+			"column": 15,
+			"character": 292
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -45034,6 +47148,20 @@ export default Directives_store01_input;
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 20,
+			"column": 5,
+			"character": 419
+		},
+		"end": {
+			"line": 20,
+			"column": 23,
+			"character": 437
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -45045,6 +47173,20 @@ export default Directives_store01_input;
 			"line": 20,
 			"column": 26,
 			"character": 440
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 21,
+			"column": 5,
+			"character": 446
+		},
+		"end": {
+			"line": 21,
+			"column": 16,
+			"character": 457
 		}
 	},
 	{
@@ -45062,6 +47204,20 @@ export default Directives_store01_input;
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 22,
+			"column": 5,
+			"character": 466
+		},
+		"end": {
+			"line": 22,
+			"column": 24,
+			"character": 485
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -45073,6 +47229,20 @@ export default Directives_store01_input;
 			"line": 22,
 			"column": 27,
 			"character": 488
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 23,
+			"column": 5,
+			"character": 494
+		},
+		"end": {
+			"line": 23,
+			"column": 17,
+			"character": 506
 		}
 	},
 	{
@@ -46028,8 +48198,50 @@ Test01_input.render = function () {
 };
 
 export default Test01_input;
-=== 347 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/always/test01-input.svelte	warnings.json
+=== 1365 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/always/test01-input.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 5,
+			"character": 125
+		},
+		"end": {
+			"line": 9,
+			"column": 17,
+			"character": 137
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 16,
+			"column": 5,
+			"character": 273
+		},
+		"end": {
+			"line": 16,
+			"column": 26,
+			"character": 294
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 21,
+			"column": 5,
+			"character": 396
+		},
+		"end": {
+			"line": 21,
+			"column": 28,
+			"character": 419
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -46098,8 +48310,50 @@ Test01_output.render = function () {
 };
 
 export default Test01_output;
-=== 347 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/always/test01-output.svelte	warnings.json
+=== 1365 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/always/test01-output.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 5,
+			"character": 125
+		},
+		"end": {
+			"line": 9,
+			"column": 17,
+			"character": 137
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 16,
+			"column": 5,
+			"character": 265
+		},
+		"end": {
+			"line": 16,
+			"column": 17,
+			"character": 277
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 21,
+			"column": 5,
+			"character": 371
+		},
+		"end": {
+			"line": 21,
+			"column": 17,
+			"character": 383
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -46160,8 +48414,36 @@ Test01_input.render = function () {
 };
 
 export default Test01_input;
-=== 347 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/never/test01-input.svelte	warnings.json
+=== 1025 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/never/test01-input.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 5,
+			"character": 125
+		},
+		"end": {
+			"line": 9,
+			"column": 17,
+			"character": 137
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 16,
+			"column": 5,
+			"character": 273
+		},
+		"end": {
+			"line": 16,
+			"column": 26,
+			"character": 294
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -46222,8 +48504,36 @@ Test01_output.render = function () {
 };
 
 export default Test01_output;
-=== 347 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/never/test01-output.svelte	warnings.json
+=== 1025 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/never/test01-output.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 5,
+			"character": 133
+		},
+		"end": {
+			"line": 9,
+			"column": 26,
+			"character": 154
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 16,
+			"column": 5,
+			"character": 298
+		},
+		"end": {
+			"line": 16,
+			"column": 26,
+			"character": 319
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -46284,8 +48594,36 @@ Test01_output.render = function () {
 };
 
 export default Test01_output;
-=== 347 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/test01-output.svelte	warnings.json
+=== 1025 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/test01-output.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 5,
+			"character": 125
+		},
+		"end": {
+			"line": 9,
+			"column": 17,
+			"character": 137
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 16,
+			"column": 5,
+			"character": 265
+		},
+		"end": {
+			"line": 16,
+			"column": 17,
+			"character": 277
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -46335,8 +48673,22 @@ Test01_input.render = function () {
 };
 
 export default Test01_input;
-=== 347 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/valid/always/test01-input.svelte	warnings.json
+=== 685 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/valid/always/test01-input.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 5,
+			"character": 125
+		},
+		"end": {
+			"line": 9,
+			"column": 17,
+			"character": 137
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -46386,8 +48738,22 @@ Test01_input.render = function () {
 };
 
 export default Test01_input;
-=== 347 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/valid/never/test01-input.svelte	warnings.json
+=== 687 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/valid/never/test01-input.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 5,
+			"character": 181
+		},
+		"end": {
+			"line": 11,
+			"column": 26,
+			"character": 202
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -46457,8 +48823,36 @@ Test01_input.render = function () {
 };
 
 export default Test01_input;
-=== 688 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/valid/test01-input.svelte	warnings.json
+=== 1368 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/valid/test01-input.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 10,
+			"column": 5,
+			"character": 140
+		},
+		"end": {
+			"line": 10,
+			"column": 17,
+			"character": 152
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 5,
+			"character": 223
+		},
+		"end": {
+			"line": 14,
+			"column": 23,
+			"character": 241
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -46770,8 +49164,22 @@ Class_test_input.render = function () {
 };
 
 export default Class_test_input;
-=== 1107 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/class-test-input.svelte	warnings.json
+=== 2119 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/class-test-input.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 17,
+			"character": 48
+		},
+		"end": {
+			"line": 5,
+			"column": 24,
+			"character": 55
+		}
+	},
 	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
@@ -46787,6 +49195,20 @@ export default Class_test_input;
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 17,
+			"character": 84
+		},
+		"end": {
+			"line": 6,
+			"column": 24,
+			"character": 91
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -46798,6 +49220,20 @@ export default Class_test_input;
 			"line": 6,
 			"column": 35,
 			"character": 102
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 5,
+			"character": 108
+		},
+		"end": {
+			"line": 7,
+			"column": 12,
+			"character": 115
 		}
 	},
 	{
@@ -46849,8 +49285,22 @@ Class_test_output.render = function () {
 };
 
 export default Class_test_output;
-=== 1107 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/class-test-output.svelte	warnings.json
+=== 2120 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/class-test-output.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 17,
+			"character": 48
+		},
+		"end": {
+			"line": 5,
+			"column": 24,
+			"character": 55
+		}
+	},
 	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
@@ -46866,6 +49316,20 @@ export default Class_test_output;
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 17,
+			"character": 84
+		},
+		"end": {
+			"line": 6,
+			"column": 24,
+			"character": 91
+		}
+	},
+	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
 		"start": {
@@ -46877,6 +49341,20 @@ export default Class_test_output;
 			"line": 6,
 			"column": 35,
 			"character": 102
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 17,
+			"character": 120
+		},
+		"end": {
+			"line": 7,
+			"column": 24,
+			"character": 127
 		}
 	},
 	{
@@ -47158,6 +49636,52 @@ Let_test_input.render = function () {
 };
 
 export default Let_test_input;
+=== 931 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/let-test-input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 11,
+			"character": 109
+		},
+		"end": {
+			"line": 6,
+			"column": 24,
+			"character": 122
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 10,
+			"column": 11,
+			"character": 197
+		},
+		"end": {
+			"line": 10,
+			"column": 24,
+			"character": 210
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 19,
+			"character": 293
+		},
+		"end": {
+			"line": 14,
+			"column": 33,
+			"character": 307
+		}
+	}
+]
+
 === 1733 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/let-test-output.svelte	js
 Let_test_output[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/let-test-output.svelte';
 
@@ -47223,6 +49747,52 @@ Let_test_output.render = function () {
 };
 
 export default Let_test_output;
+=== 931 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/let-test-output.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 19,
+			"character": 117
+		},
+		"end": {
+			"line": 6,
+			"column": 32,
+			"character": 130
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 10,
+			"column": 19,
+			"character": 205
+		},
+		"end": {
+			"line": 10,
+			"column": 32,
+			"character": 218
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 19,
+			"character": 293
+		},
+		"end": {
+			"line": 14,
+			"column": 32,
+			"character": 306
+		}
+	}
+]
+
 === 1146 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/slot-test-input.svelte	js
 Slot_test_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/slot-test-input.svelte';
 
@@ -47262,6 +49832,38 @@ Slot_test_input.render = function () {
 };
 
 export default Slot_test_input;
+=== 666 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/slot-test-input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 19,
+			"character": 130
+		},
+		"end": {
+			"line": 7,
+			"column": 27,
+			"character": 138
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 8,
+			"column": 19,
+			"character": 188
+		},
+		"end": {
+			"line": 8,
+			"column": 32,
+			"character": 201
+		}
+	}
+]
+
 === 1152 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/slot-test-output.svelte	js
 Slot_test_output[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/slot-test-output.svelte';
 
@@ -47301,6 +49903,38 @@ Slot_test_output.render = function () {
 };
 
 export default Slot_test_output;
+=== 665 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/slot-test-output.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 31,
+			"character": 142
+		},
+		"end": {
+			"line": 7,
+			"column": 39,
+			"character": 150
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 8,
+			"column": 4,
+			"character": 173
+		},
+		"end": {
+			"line": 8,
+			"column": 17,
+			"character": 186
+		}
+	}
+]
+
 === 791 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/spread-test01-input.svelte	js
 Spread_test01_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/spread-test01-input.svelte';
 
@@ -47648,7 +50282,7 @@ Use_test_input.render = function () {
 };
 
 export default Use_test_input;
-=== 370 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/use-test-input.svelte	warnings.json
+=== 973 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/use-test-input.svelte	warnings.json
 [
 	{
 		"code": "element_invalid_self_closing_tag",
@@ -47662,6 +50296,34 @@ export default Use_test_input;
 			"line": 6,
 			"column": 19,
 			"character": 73
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 5,
+			"character": 59
+		},
+		"end": {
+			"line": 6,
+			"column": 10,
+			"character": 64
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 11,
+			"character": 65
+		},
+		"end": {
+			"line": 6,
+			"column": 16,
+			"character": 70
 		}
 	}
 ]
@@ -47691,7 +50353,7 @@ Use_test_output.render = function () {
 };
 
 export default Use_test_output;
-=== 370 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/use-test-output.svelte	warnings.json
+=== 973 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/use-test-output.svelte	warnings.json
 [
 	{
 		"code": "element_invalid_self_closing_tag",
@@ -47705,6 +50367,34 @@ export default Use_test_output;
 			"line": 6,
 			"column": 19,
 			"character": 73
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 5,
+			"character": 59
+		},
+		"end": {
+			"line": 6,
+			"column": 10,
+			"character": 64
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 11,
+			"character": 65
+		},
+		"end": {
+			"line": 6,
+			"column": 16,
+			"character": 70
 		}
 	}
 ]
@@ -48486,8 +51176,22 @@ Class_test_input.render = function () {
 };
 
 export default Class_test_input;
-=== 370 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/class-test-input.svelte	warnings.json
+=== 707 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/class-test-input.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 17,
+			"character": 48
+		},
+		"end": {
+			"line": 5,
+			"column": 24,
+			"character": 55
+		}
+	},
 	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
@@ -48633,6 +51337,24 @@ Let_test_input.render = function () {
 };
 
 export default Let_test_input;
+=== 311 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/let-test-input.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 19,
+			"character": 117
+		},
+		"end": {
+			"line": 6,
+			"column": 32,
+			"character": 130
+		}
+	}
+]
+
 === 789 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/spread-test01-input.svelte	js
 Spread_test01_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/spread-test01-input.svelte';
 
@@ -50013,6 +52735,24 @@ Const_key01_input.render = function () {
 };
 
 export default Const_key01_input;
+=== 378 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-each-key/invalid/const-key01-input.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 12,
+			"column": 1,
+			"character": 213
+		},
+		"end": {
+			"line": 12,
+			"column": 24,
+			"character": 236
+		}
+	}
+]
+
 === 1089 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-each-key/invalid/out-vars-key01-input.svelte	js
 Out_vars_key01_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/valid-each-key/invalid/out-vars-key01-input.svelte';
 
@@ -50391,7 +53131,7 @@ _error.render = function () {
 };
 
 export default _error;
-=== 629 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/svelte5-layout/+layout.svelte	js
+=== 649 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/svelte5-layout/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/svelte5-layout/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -50401,7 +53141,7 @@ function _layout($$renderer, $$props) {
 		($$renderer) => {
 			let { data, children } = $$props;
 
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout

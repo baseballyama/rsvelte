@@ -63,7 +63,7 @@
 		opacity: 1;
 	}
 
-=== 4955 src/components/CodeBlock.svelte	js
+=== 4979 src/components/CodeBlock.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -207,6 +207,8 @@ if (import.meta.hot) {
 	CodeBlock = $.hmr(CodeBlock);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-ipr7k2');
 		CodeBlock[$.HMR].update(module.default);
 	});
@@ -215,7 +217,7 @@ if (import.meta.hot) {
 export default CodeBlock;
 
 $.delegate(['click']);
-=== 717 src/components/Custom.svelte	js
+=== 741 src/components/Custom.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -242,12 +244,14 @@ if (import.meta.hot) {
 	Custom = $.hmr(Custom);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Custom[$.HMR].update(module.default);
 	});
 }
 
 export default Custom;
-=== 2009 src/components/Expand.svelte	js
+=== 2033 src/components/Expand.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -323,6 +327,8 @@ if (import.meta.hot) {
 	Expand = $.hmr(Expand);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Expand[$.HMR].update(module.default);
 	});
 }
@@ -368,7 +374,7 @@ $.delegate(['click']);
 		}
 	}
 
-=== 1031 src/components/Footer.svelte	js
+=== 1055 src/components/Footer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -395,6 +401,8 @@ if (import.meta.hot) {
 	Footer = $.hmr(Footer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1sr6y3t');
 		Footer[$.HMR].update(module.default);
 	});
@@ -558,7 +566,7 @@ export default Footer;
 		}
 	}
 
-=== 1791 src/components/Hero.svelte	js
+=== 1815 src/components/Hero.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -612,6 +620,8 @@ if (import.meta.hot) {
 	Hero = $.hmr(Hero);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-juboms');
 		Hero[$.HMR].update(module.default);
 	});
@@ -659,7 +669,7 @@ $.delegate(['click']);
 		display: flex;
 	}
 
-=== 2762 src/components/Installation.svelte	js
+=== 2786 src/components/Installation.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -736,6 +746,8 @@ if (import.meta.hot) {
 	Installation = $.hmr(Installation);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-ieftj0');
 		Installation[$.HMR].update(module.default);
 	});
@@ -818,7 +830,7 @@ $.delegate(['click']);
 	}
 ]
 
-=== 4951 src/components/Other.svelte	js
+=== 4975 src/components/Other.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1015,6 +1027,8 @@ if (import.meta.hot) {
 	Other = $.hmr(Other);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Other[$.HMR].update(module.default);
 	});
 }
@@ -1022,7 +1036,7 @@ if (import.meta.hot) {
 export default Other;
 
 $.delegate(['click']);
-=== 2386 src/components/Position.svelte	js
+=== 2410 src/components/Position.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1114,6 +1128,8 @@ if (import.meta.hot) {
 	Position = $.hmr(Position);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Position[$.HMR].update(module.default);
 	});
 }
@@ -1169,7 +1185,7 @@ $.delegate(['click']);
 		color: var(--gray12);
 	}
 
-=== 1926 src/components/Test.svelte	js
+=== 1950 src/components/Test.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1206,6 +1222,8 @@ if (import.meta.hot) {
 	Test = $.hmr(Test);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-hx6gt8');
 		Test[$.HMR].update(module.default);
 	});
@@ -1214,7 +1232,7 @@ if (import.meta.hot) {
 export default Test;
 
 $.delegate(['click']);
-=== 862 src/components/TestWithProps.svelte	js
+=== 886 src/components/TestWithProps.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1243,12 +1261,14 @@ if (import.meta.hot) {
 	TestWithProps = $.hmr(TestWithProps);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestWithProps[$.HMR].update(module.default);
 	});
 }
 
 export default TestWithProps;
-=== 4664 src/components/Types.svelte	js
+=== 4688 src/components/Types.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1449,6 +1469,8 @@ if (import.meta.hot) {
 	Types = $.hmr(Types);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Types[$.HMR].update(module.default);
 	});
 }
@@ -1456,7 +1478,7 @@ if (import.meta.hot) {
 export default Types;
 
 $.delegate(['click']);
-=== 1079 src/components/Usage.svelte	js
+=== 1103 src/components/Usage.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1500,12 +1522,14 @@ if (import.meta.hot) {
 	Usage = $.hmr(Usage);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Usage[$.HMR].update(module.default);
 	});
 }
 
 export default Usage;
-=== 4052 src/lib/Icon.svelte	js
+=== 4076 src/lib/Icon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1578,12 +1602,14 @@ if (import.meta.hot) {
 	Icon = $.hmr(Icon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Icon[$.HMR].update(module.default);
 	});
 }
 
 export default Icon;
-=== 1397 src/lib/Loader.svelte	js
+=== 1421 src/lib/Loader.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1639,12 +1665,14 @@ if (import.meta.hot) {
 	Loader = $.hmr(Loader);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Loader[$.HMR].update(module.default);
 	});
 }
 
 export default Loader;
-=== 37678 src/lib/Toast.svelte	js
+=== 37702 src/lib/Toast.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2861,6 +2889,8 @@ if (import.meta.hot) {
 	Toast = $.hmr(Toast);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Toast[$.HMR].update(module.default);
 	});
 }
@@ -2868,11 +2898,11 @@ if (import.meta.hot) {
 export default Toast;
 
 $.delegate(['pointermove', 'pointerup', 'pointerdown', 'click']);
-=== 743 src/lib/Toast.svelte	warnings.json
+=== 1902 src/lib/Toast.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `toast`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `toast`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 113,
 			"column": 21,
@@ -2886,7 +2916,7 @@ $.delegate(['pointermove', 'pointerup', 'pointerdown', 'click']);
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `durationFromToaster`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `durationFromToaster`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 113,
 			"column": 39,
@@ -2896,6 +2926,48 @@ $.delegate(['pointermove', 'pointerup', 'pointerdown', 'click']);
 			"line": 113,
 			"column": 58,
 			"character": 2415
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 581,
+			"column": 2,
+			"character": 15947
+		},
+		"end": {
+			"line": 581,
+			"column": 38,
+			"character": 15983
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 621,
+			"column": 6,
+			"character": 17165
+		},
+		"end": {
+			"line": 621,
+			"column": 34,
+			"character": 17193
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 639,
+			"column": 6,
+			"character": 17560
+		},
+		"end": {
+			"line": 639,
+			"column": 46,
+			"character": 17600
 		}
 	}
 ]
@@ -3687,7 +3759,7 @@ $.delegate(['pointermove', 'pointerup', 'pointerdown', 'click']);
 		}
 	/*}*/
 
-=== 23690 src/lib/Toaster.svelte	js
+=== 23720 src/lib/Toaster.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3930,7 +4002,7 @@ function Toaster($$anchor, $$props) {
 
 	$.user_effect(() => {
 		if ($.strict_equals(theme(), 'system', false)) {
-			$.set(actualTheme, theme());
+			$.set(actualTheme, theme(), true);
 		}
 
 		if ($.strict_equals(typeof window, 'undefined', false)) {
@@ -4469,17 +4541,19 @@ if (import.meta.hot) {
 	Toaster = $.hmr(Toaster);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-3r7513');
 		Toaster[$.HMR].update(module.default);
 	});
 }
 
 export default Toaster;
-=== 366 src/lib/Toaster.svelte	warnings.json
+=== 1517 src/lib/Toaster.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `theme`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `theme`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 196,
 			"column": 42,
@@ -4490,10 +4564,52 @@ export default Toaster;
 			"column": 47,
 			"character": 5055
 		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 397,
+			"column": 3,
+			"character": 10285
+		},
+		"end": {
+			"line": 397,
+			"column": 40,
+			"character": 10322
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 398,
+			"column": 3,
+			"character": 10326
+		},
+		"end": {
+			"line": 398,
+			"column": 64,
+			"character": 10387
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 399,
+			"column": 3,
+			"character": 10391
+		},
+		"end": {
+			"line": 403,
+			"column": 19,
+			"character": 10540
+		}
 	}
 ]
 
-=== 1036 src/lib/icons/CloseIcon.svelte	js
+=== 1060 src/lib/icons/CloseIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4520,12 +4636,14 @@ if (import.meta.hot) {
 	CloseIcon = $.hmr(CloseIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CloseIcon[$.HMR].update(module.default);
 	});
 }
 
 export default CloseIcon;
-=== 1050 src/lib/icons/ErrorIcon.svelte	js
+=== 1074 src/lib/icons/ErrorIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4552,12 +4670,14 @@ if (import.meta.hot) {
 	ErrorIcon = $.hmr(ErrorIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ErrorIcon[$.HMR].update(module.default);
 	});
 }
 
 export default ErrorIcon;
-=== 1140 src/lib/icons/InfoIcon.svelte	js
+=== 1164 src/lib/icons/InfoIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4584,12 +4704,14 @@ if (import.meta.hot) {
 	InfoIcon = $.hmr(InfoIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InfoIcon[$.HMR].update(module.default);
 	});
 }
 
 export default InfoIcon;
-=== 1089 src/lib/icons/SuccessIcon.svelte	js
+=== 1113 src/lib/icons/SuccessIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4616,12 +4738,14 @@ if (import.meta.hot) {
 	SuccessIcon = $.hmr(SuccessIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SuccessIcon[$.HMR].update(module.default);
 	});
 }
 
 export default SuccessIcon;
-=== 1824 src/lib/icons/WarningIcon.svelte	js
+=== 1848 src/lib/icons/WarningIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4648,12 +4772,14 @@ if (import.meta.hot) {
 	WarningIcon = $.hmr(WarningIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		WarningIcon[$.HMR].update(module.default);
 	});
 }
 
 export default WarningIcon;
-=== 758 src/routes/+layout.svelte	js
+=== 782 src/routes/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4680,12 +4806,14 @@ if (import.meta.hot) {
 	_layout = $.hmr(_layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_layout[$.HMR].update(module.default);
 	});
 }
 
 export default _layout;
-=== 5056 src/routes/+page.svelte	js
+=== 5080 src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4863,12 +4991,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 4211 src/routes/test/+page.svelte	js
+=== 4235 src/routes/test/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5022,6 +5152,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
@@ -5029,7 +5161,7 @@ if (import.meta.hot) {
 export default _page;
 
 $.delegate(['click']);
-=== 864 src/routes/test/CustomIcon.svelte	js
+=== 888 src/routes/test/CustomIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5056,12 +5188,14 @@ if (import.meta.hot) {
 	CustomIcon = $.hmr(CustomIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CustomIcon[$.HMR].update(module.default);
 	});
 }
 
 export default CustomIcon;
-=== 805 src/routes/test/WideDescription.svelte	js
+=== 829 src/routes/test/WideDescription.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5088,12 +5222,14 @@ if (import.meta.hot) {
 	WideDescription = $.hmr(WideDescription);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		WideDescription[$.HMR].update(module.default);
 	});
 }
 
 export default WideDescription;
-=== 1548 src/tests/MultiToasterTest.svelte	js
+=== 1572 src/tests/MultiToasterTest.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5139,6 +5275,8 @@ if (import.meta.hot) {
 	MultiToasterTest = $.hmr(MultiToasterTest);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		MultiToasterTest[$.HMR].update(module.default);
 	});
 }
@@ -5146,7 +5284,7 @@ if (import.meta.hot) {
 export default MultiToasterTest;
 
 $.delegate(['click']);
-=== 1330 src/tests/PropsToastTest.svelte	js
+=== 1354 src/tests/PropsToastTest.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5187,6 +5325,8 @@ if (import.meta.hot) {
 	PropsToastTest = $.hmr(PropsToastTest);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		PropsToastTest[$.HMR].update(module.default);
 	});
 }
@@ -5194,7 +5334,7 @@ if (import.meta.hot) {
 export default PropsToastTest;
 
 $.delegate(['click']);
-=== 812 src/tests/TestIcon.svelte	js
+=== 836 src/tests/TestIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5221,12 +5361,14 @@ if (import.meta.hot) {
 	TestIcon = $.hmr(TestIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestIcon[$.HMR].update(module.default);
 	});
 }
 
 export default TestIcon;
-=== 1099 src/tests/ToastTest.svelte	js
+=== 1123 src/tests/ToastTest.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5264,6 +5406,8 @@ if (import.meta.hot) {
 	ToastTest = $.hmr(ToastTest);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ToastTest[$.HMR].update(module.default);
 	});
 }

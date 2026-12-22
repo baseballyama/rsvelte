@@ -132,7 +132,7 @@
     transform: translateY(-1px);
   }
 
-=== 6934 src/lib/components/AppInfo.svelte	js
+=== 6958 src/lib/components/AppInfo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -370,14 +370,30 @@ if (import.meta.hot) {
 	AppInfo = $.hmr(AppInfo);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-w37f43');
 		AppInfo[$.HMR].update(module.default);
 	});
 }
 
 export default AppInfo;
-=== 2132 src/lib/components/AppInfo.svelte	warnings.json
+=== 2817 src/lib/components/AppInfo.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 63,
+			"column": 4,
+			"character": 1761
+		},
+		"end": {
+			"line": 63,
+			"column": 28,
+			"character": 1785
+		}
+	},
 	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
@@ -390,6 +406,20 @@ export default AppInfo;
 			"line": 65,
 			"column": 43,
 			"character": 1862
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 68,
+			"column": 23,
+			"character": 1923
+		},
+		"end": {
+			"line": 68,
+			"column": 57,
+			"character": 1957
 		}
 	},
 	{
@@ -501,7 +531,7 @@ export default AppInfo;
     align-items: center;
   }
 
-=== 980 src/lib/components/TitleBar.svelte	js
+=== 1004 src/lib/components/TitleBar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -528,13 +558,15 @@ if (import.meta.hot) {
 	TitleBar = $.hmr(TitleBar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-tq03kl');
 		TitleBar[$.HMR].update(module.default);
 	});
 }
 
 export default TitleBar;
-=== 709 src/routes/+layout.svelte	js
+=== 733 src/routes/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -561,6 +593,8 @@ if (import.meta.hot) {
 	_layout = $.hmr(_layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_layout[$.HMR].update(module.default);
 	});
 }

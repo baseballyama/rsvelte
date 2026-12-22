@@ -1499,6 +1499,24 @@ export default function Settings_module($$anchor, $$props) {
 
 	return $$pop;
 }
+=== 310 src/routes/(admin)/account/(menu)/settings/settings_module.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 97,
+			"column": 8,
+			"character": 2516
+		},
+		"end": {
+			"line": 97,
+			"column": 34,
+			"character": 2542
+		}
+	}
+]
+
 === 1122 src/routes/(admin)/account/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -1701,6 +1719,24 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 310 src/routes/(admin)/account/create_profile/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 60,
+			"column": 8,
+			"character": 1493
+		},
+		"end": {
+			"line": 60,
+			"column": 34,
+			"character": 1519
+		}
+	}
+]
+
 === 1410 src/routes/(admin)/account/select_plan/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -2915,6 +2951,24 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 313 src/routes/(marketing)/contact_us/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 115,
+			"column": 10,
+			"character": 3326
+		},
+		"end": {
+			"line": 115,
+			"column": 36,
+			"character": 3352
+		}
+	}
+]
+
 === 1323 src/routes/(marketing)/login/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

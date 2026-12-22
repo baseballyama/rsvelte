@@ -3,6 +3,7 @@
 use oxc_ast::ast::Expression;
 use oxc_span::GetSpan;
 use rsvelte_kernel::source::positions::Span;
+use rsvelte_svelte_syntax::names::PASSIVE_EVENTS;
 use rsvelte_svelte_syntax::syntax_tree::{Attribute, AttributeKind, AttributeValue, Part, Range};
 use rsvelte_typescript_tree::{ExpressionIdentifier, document_span};
 
@@ -33,7 +34,14 @@ impl Template<'_> {
     }
 
     /// `validate_element`'s warnings, attribute by attribute.
-    pub(super) fn validate_element(&mut self, at: u32, tag: Tag, name: &str, attributes: Range) {
+    pub(super) fn validate_element(
+        &mut self,
+        at: u32,
+        tag: Tag,
+        name: &str,
+        attributes: Range,
+        slot_owner: bool,
+    ) {
         let component = self.context.component;
         let source = self.context.source;
         let custom = tag == Tag::Regular
@@ -42,7 +50,18 @@ impl Template<'_> {
                     .attributes(attributes)
                     .iter()
                     .any(|a| a.kind == AttributeKind::Attribute && a.name.text(source) == "is"));
+        let mut class_directive = false;
         for attribute in component.attributes(attributes) {
+            // One `class` attribute replaces all of an element's `class:` directives.
+            if attribute.kind == AttributeKind::Class && !class_directive {
+                class_directive = true;
+                self.warn(at, warning(
+                    "class_directive_deprecated",
+                    "`class:` directives are deprecated. Use a `class` attribute with an object or \
+                        array instead",
+                    attribute.span,
+                ));
+            }
             if attribute.kind != AttributeKind::Attribute {
                 continue;
             }
@@ -52,6 +71,9 @@ impl Template<'_> {
             }
             if attribute_name.len() > 2 && attribute_name.starts_with("on") {
                 self.global_event_reference(at, attribute);
+            }
+            if attribute_name == "slot" && slot_owner {
+                self.slot_deprecated(at, attribute);
             }
             if attribute_name == "is" {
                 self.warn(
@@ -82,7 +104,13 @@ impl Template<'_> {
     }
 
     /// `visit_component`'s warnings of each attribute.
-    pub(super) fn validate_component(&mut self, at: u32, name: &str, attributes: Range) {
+    pub(super) fn validate_component(
+        &mut self,
+        at: u32,
+        name: &str,
+        attributes: Range,
+        slot_owner: bool,
+    ) {
         let component = self.context.component;
         for attribute in component.attributes(attributes) {
             // The parser takes `<svelte:component this>` out of the attributes.
@@ -95,6 +123,41 @@ impl Template<'_> {
                 self.quoted(at, attribute);
             }
             self.colon(at, attribute);
+            if slot_owner && attribute.name.text(self.context.source) == "slot" {
+                self.slot_deprecated(at, attribute);
+            }
+        }
+    }
+
+    /// Whether `attributes` hold a `let:` directive.
+    pub(in super::super) fn has_let(&self, attributes: Range) -> bool {
+        (self.context.component.attributes(attributes).iter()).any(|a| a.kind == AttributeKind::Let)
+    }
+
+    /// `warn_slot_attribute` of the `slot` attribute among `attributes`.
+    pub(in super::super) fn slot_attribute(&mut self, at: u32, attributes: Range) {
+        let component = self.context.component;
+        let slot = (component.attributes(attributes).iter()).find(|a| {
+            a.kind == AttributeKind::Attribute && a.name.text(self.context.source) == "slot"
+        });
+        if let Some(slot) = slot {
+            self.slot_deprecated(at, slot);
+        }
+    }
+
+    /// `slot_attribute_deprecated`, for a `slot` whose value is text: any other value is an
+    /// error, which stops the compiler.
+    fn slot_deprecated(&mut self, at: u32, attribute: &Attribute) {
+        let component = self.context.component;
+        let text = matches!(attribute.value, AttributeValue::Parts(parts)
+            if matches!(component.parts(parts), [Part::Text(_)]));
+        if text {
+            self.warn(at, warning(
+                "slot_attribute_deprecated",
+                "Using the `slot` attribute to pass content to a component is deprecated. Use a \
+                    `{#snippet ...}` block instead",
+                attribute.span,
+            ));
         }
     }
 
@@ -133,29 +196,47 @@ impl Template<'_> {
         }
     }
 
-    /// The directives' own visitors: `on:` on an element, and `bind:`.
-    pub(super) fn directives(&mut self, attributes: Range, element: bool) {
+    /// The directives' own visitors: `on:`, `use:`, `let:` and `bind:`.
+    pub(super) fn directives(&mut self, attributes: Range, tag: Tag, name: &str) {
         let component = self.context.component;
         let source = self.context.source;
+        let element = matches!(tag, Tag::Regular | Tag::Dynamic);
+        let mut first_let = name != "svelte:fragment";
         for attribute in component.attributes(attributes) {
             let at = attribute.span.start_offset;
             if element {
                 self.event_syntaxes(attribute);
             }
             match attribute.kind {
-                AttributeKind::On if element && self.context.runes => {
-                    let Some(name) = attribute.directive_name(&component.modifiers) else {
+                AttributeKind::On => {
+                    let Some(event) = attribute.directive_name(&component.modifiers) else {
                         continue;
                     };
-                    let name = name.text(source);
-                    let message = format!(
-                        "Using `on:{name}` to listen to the {name} event is deprecated. Use the \
-                            event attribute `on{name}` instead"
+                    let message = event_message(
+                        event.text(source),
+                        component.modifiers(attribute.modifiers),
+                        source,
+                        !matches!(attribute.value, AttributeValue::True),
+                        tag == Tag::Component,
                     );
                     self.warn(
                         at,
                         warning("event_directive_deprecated", &message, attribute.span),
                     );
+                }
+                AttributeKind::Use if tag != Tag::Component => self.warn(at, warning(
+                    "action_deprecated",
+                    "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead",
+                    attribute.span,
+                )),
+                // One warning per slot: the first `let:` stands for the others.
+                AttributeKind::Let if first_let => {
+                    first_let = false;
+                    self.warn(at, warning(
+                        "let_directive_deprecated",
+                        "`let:` directives are deprecated. Use snippet parameters instead",
+                        attribute.span,
+                    ));
                 }
                 AttributeKind::Bind => {
                     let Some(value) = expression(attribute, component) else {
@@ -269,6 +350,54 @@ impl Template<'_> {
             at,
             warning("bind_invalid_each_rest", &message, document_span(declared)),
         );
+    }
+}
+
+/// `event_directive_deprecated`'s message for `on:{name}` with `modifiers`, a handler or none,
+/// on a component or not.
+fn event_message(
+    name: &str,
+    modifiers: &[Span],
+    source: &str,
+    handler: bool,
+    on_component: bool,
+) -> String {
+    let has = |wanted: &str| modifiers.iter().any(|m| m.text(source) == wanted);
+    let capture = has("capture");
+    let passive = has("passive");
+    let nonpassive = has("nonpassive") || (PASSIVE_EVENTS.contains(&name) && has("preventDefault"));
+    if passive || nonpassive {
+        let capture = if capture { ", capture: true" } else { "" };
+        let options = format!("{{ passive: {passive}{capture} }}");
+        return if handler {
+            format!(
+                "Using `on:{name}` to listen to the {name} event is deprecated. Use `on` from \
+                    `svelte/events` with `{options}` instead"
+            )
+        } else {
+            format!(
+                "Using `on:{name}` to forward events is deprecated. Pass a callback prop to `on` \
+                    from `svelte/events` with `{options}` instead"
+            )
+        };
+    }
+    if handler && on_component {
+        return format!(
+            "Using `on:{name}` to listen to component events is deprecated. Use a callback prop \
+                instead"
+        );
+    }
+    let capture = if capture { "capture" } else { "" };
+    if handler {
+        format!(
+            "Using `on:{name}` to listen to the {name} event is deprecated. Use the event \
+                attribute `on{name}{capture}` instead"
+        )
+    } else {
+        format!(
+            "Using `on:{name}` to forward events is deprecated. Accept and forward a callback \
+                prop such as `on{name}{capture}` instead"
+        )
     }
 }
 

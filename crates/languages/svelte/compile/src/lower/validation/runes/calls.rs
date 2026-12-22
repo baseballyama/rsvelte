@@ -104,6 +104,22 @@ impl RuneWalk<'_> {
                     "`$effect()` can only be used as an expression statement".to_owned(),
                 )
             }
+            "$inspect" | "$inspect().with"
+                if !matches!(
+                    parent,
+                    Parent::Statement(_)
+                        | Parent::LoneExpression
+                        | Parent::TagExpression
+                        | Parent::InitializerInspect
+                ) =>
+            {
+                (
+                    "inspect_invalid_placement",
+                    "`$inspect(...)` can only be used as a standalone statement or template \
+                        expression"
+                        .to_owned(),
+                )
+            }
             "$inspect.trace" => match parent {
                 Parent::Statement(Some((
                     Body {

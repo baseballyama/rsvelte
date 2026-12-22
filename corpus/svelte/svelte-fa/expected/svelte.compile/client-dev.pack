@@ -2378,11 +2378,11 @@ export default function Showcase($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1072 src/routes/showcase.svelte	warnings.json
+=== 1079 src/routes/showcase.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:submit` to listen to the submit event is deprecated. Use the event attribute `onsubmit` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:submit` to forward events is deprecated. Accept and forward a callback prop such as `onsubmit` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 78,
 			"column": 12,

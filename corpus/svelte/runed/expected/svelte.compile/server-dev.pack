@@ -256,7 +256,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 712 sites/docs/src/lib/components/blueprint.svelte	js
+=== 738 sites/docs/src/lib/components/blueprint.svelte	js
 Blueprint[$.FILENAME] = 'sites/docs/src/lib/components/blueprint.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -289,7 +289,7 @@ function Blueprint($$renderer, $$props) {
 		($$renderer) => {
 			let { children } = $$props;
 
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		Blueprint
@@ -301,7 +301,7 @@ Blueprint.render = function () {
 };
 
 export default Blueprint;
-=== 750 sites/docs/src/lib/components/demo-note.svelte	js
+=== 776 sites/docs/src/lib/components/demo-note.svelte	js
 Demo_note[$.FILENAME] = 'sites/docs/src/lib/components/demo-note.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -313,7 +313,7 @@ function Demo_note($$renderer, $$props) {
 
 			$$renderer.push(`<div class="text-muted-foreground flex flex-col gap-1.5 text-center text-xs md:text-right">`);
 			$.push_element($$renderer, 'div', 7, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 		},
@@ -3187,7 +3187,7 @@ Runed_light.render = function () {
 };
 
 export default Runed_light;
-=== 1441 sites/docs/src/routes/(docs)/+layout.svelte	js
+=== 1467 sites/docs/src/routes/(docs)/+layout.svelte	js
 _layout[$.FILENAME] = 'sites/docs/src/routes/(docs)/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3219,7 +3219,7 @@ function _layout($$renderer, $$props) {
 					navigation,
 					logo,
 					children: $.prevent_snippet_stringification(($$renderer) => {
-						children?.($$renderer);
+						$.validate_snippet(children, true)?.($$renderer);
 						$$renderer.push(`<!---->`);
 					}),
 					$$slots: { logo: true, default: true }
@@ -3314,7 +3314,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 1061 sites/docs/src/routes/+layout.svelte	js
+=== 1087 sites/docs/src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'sites/docs/src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3341,7 +3341,7 @@ function _layout($$renderer, $$props) {
 				$$renderer.push(`<!--]-->`);
 			});
 
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout

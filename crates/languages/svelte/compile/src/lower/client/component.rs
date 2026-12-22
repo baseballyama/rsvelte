@@ -270,14 +270,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 (None, "svelte:self") => &self.component_name,
                 (None, name) => name,
             };
-            let name = self.res.scoping().symbol_name(symbol);
+            // The prop is looked up on `$$props`, so it goes by its public name.
+            let name = (self.res.binding(symbol).prop_key)
+                .and_then(|key| crate::lower::javascript::prop_key(b, key))
+                .unwrap_or_else(|| b.string(self.res.scoping().symbol_name(symbol)));
             let call = b.call(
                 b.member(b.id("$$ownership_validator"), "binding"),
-                [
-                    b.string(name),
-                    b.id(component),
-                    b.thunk(self.expression(target)),
-                ],
+                [name, b.id(component), b.thunk(self.expression(target))],
             );
             ownership.push(b.statement(call));
         }

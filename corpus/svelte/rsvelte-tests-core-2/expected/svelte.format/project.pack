@@ -7229,9 +7229,9 @@ https://svelte.dev/e/unexpected_reserved_word
 > 1 | {#each ['a', 'b'] as const as tab (tab)}<span>{tab}</span>{/each}
     |                     ^
 
-=== 154 each_block_as_const/each_block_with_as_typeannotation_alias/777574d3543f09b6.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 191 each_block_as_const/each_block_with_as_typeannotation_alias/777574d3543f09b6.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 > 1 | {#each items as readonly string[] as item}<p>{item}</p>{/each}
     |                         ^
 
@@ -15960,9 +15960,9 @@ https://svelte.dev/e/js_parse_error
 > 1 | <script>let x = 1;</script>{#if x}<p>a</p>{/if}
     |                                                 ^
 
-=== 164 js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/4359fe0ee1f2b351.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 171 js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/4359fe0ee1f2b351.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 > 1 | <script>let x = 1;</script>{#if x}<p>a</p>{//if}
     |                                                 ^
 
@@ -18472,99 +18472,63 @@ let a = 1;
 === 23 malformed_markup_positions/well_formed_markup_still_compiles/f4120cad1616bb13.svelte	svelte
 <textarea>a</textarea>
 
-=== 155 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2cd944404c6f582d.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
-  1 | <script lang="ts"></script>
-  2 | {#snippet row(a // )
-> 3 | )}<p>{a}</p>{/snippet}
-    |     ^
+=== 71 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2cd944404c6f582d.svelte	svelte
+<script lang="ts"></script>
 
-=== 174 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2e89c1157ec74951.svelte	error.txt
-Unterminated string constant
-https://svelte.dev/e/js_parse_error
-  1 | <script lang="ts"></script>
-> 2 | {#snippet row(a = ')')}<p>{a}</p>{/snippet}
-    |                  ^
+{#snippet row(a // )}<p>{a}</p>{/snippet}
 
-=== 166 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/4e771fa40bd97617.svelte	error.txt
-Unterminated comment
-https://svelte.dev/e/js_parse_error
-  1 | <script lang="ts"></script>
-> 2 | {#snippet row(a /* ) */)}<p>{a}</p>{/snippet}
-    |                ^
+=== 73 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2e89c1157ec74951.svelte	svelte
+<script lang="ts"></script>
 
-=== 145 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/7370e3b0d921b9a6.svelte	error.txt
-Unterminated regular expression
-https://svelte.dev/e/js_parse_error
-> 1 | {#snippet row(a = /\)/)}<p>{a}</p>{/snippet}
-    |                   ^
+{#snippet row(a = ')')}<p>{a}</p>{/snippet}
 
-=== 174 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/739c024643461abe.svelte	error.txt
-Unterminated string constant
-https://svelte.dev/e/js_parse_error
-  1 | <script lang="ts"></script>
-> 2 | {#snippet row(a = ")")}<p>{a}</p>{/snippet}
-    |                  ^
+=== 71 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/4e771fa40bd97617.svelte	svelte
+<script lang="ts"></script>
 
-=== 179 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/740eda764e0c6d24.svelte	error.txt
-Unterminated regular expression
-https://svelte.dev/e/js_parse_error
-  1 | <script lang="ts"></script>
-> 2 | {#snippet row(a = /\)/)}<p>{a}</p>{/snippet}
-    |                   ^
+{#snippet row(a /* )}<p>{a}</p>{/snippet}
 
-=== 168 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/83677579220f056e.svelte	error.txt
-Unterminated template
-https://svelte.dev/e/js_parse_error
-  1 | <script lang="ts"></script>
-> 2 | {#snippet row(a = `)`)}<p>{a}</p>{/snippet}
-    |                   ^
+=== 45 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/7370e3b0d921b9a6.svelte	svelte
+{#snippet row(a = /\)/)}<p>{a}</p>{/snippet}
 
-=== 178 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/9050855e3dca6c79.svelte	error.txt
-Unterminated string constant
-https://svelte.dev/e/js_parse_error
-  1 | <script lang="ts"></script>
-> 2 | {#snippet row(a: ')' | 'b')}<p>{a}</p>{/snippet}
-    |                 ^
+=== 73 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/739c024643461abe.svelte	svelte
+<script lang="ts"></script>
 
-=== 153 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/ac06de890973951c.svelte	error.txt
-Expected token )
-https://svelte.dev/e/expected_token
-> 1 | {#snippet row(a = "(")}<p>{a}</p>{/snippet}
-    |                                           ^
+{#snippet row(a = ')')}<p>{a}</p>{/snippet}
 
-=== 190 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/b6bcad46807ea3c1.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
-  1 | <script lang="ts"></script>
-> 2 | {#snippet row(cb: (x: ')') => void)}<p>{cb}</p>{/snippet}
-    |                                ^
+=== 74 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/740eda764e0c6d24.svelte	svelte
+<script lang="ts"></script>
 
-=== 121 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/c5bc4d862a4fa46e.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
-  1 | {#snippet row(a // )
-> 2 | )}<p>{a}</p>{/snippet}
-    |     ^
+{#snippet row(a = /\)/)}<p>{a}</p>{/snippet}
 
-=== 134 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/cbcfea7d5e126f53.svelte	error.txt
-Unterminated template
-https://svelte.dev/e/js_parse_error
-> 1 | {#snippet row(a = `)`)}<p>{a}</p>{/snippet}
-    |                   ^
+=== 73 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/83677579220f056e.svelte	svelte
+<script lang="ts"></script>
 
-=== 132 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/edb4326baad78ed4.svelte	error.txt
-Unterminated comment
-https://svelte.dev/e/js_parse_error
-> 1 | {#snippet row(a /* ) */)}<p>{a}</p>{/snippet}
-    |                ^
+{#snippet row(a = `)`)}<p>{a}</p>{/snippet}
 
-=== 140 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/f3d69febbb423077.svelte	error.txt
-Unterminated string constant
-https://svelte.dev/e/js_parse_error
-> 1 | {#snippet row(a = ")")}<p>{a}</p>{/snippet}
-    |                  ^
+=== 78 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/9050855e3dca6c79.svelte	svelte
+<script lang="ts"></script>
+
+{#snippet row(a: ')' | 'b')}<p>{a}</p>{/snippet}
+
+=== 44 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/ac06de890973951c.svelte	svelte
+{#snippet row(a = '(')}<p>{a}</p>{/snippet}
+
+=== 87 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/b6bcad46807ea3c1.svelte	svelte
+<script lang="ts"></script>
+
+{#snippet row(cb: (x: ')') => void)}<p>{cb}</p>{/snippet}
+
+=== 42 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/c5bc4d862a4fa46e.svelte	svelte
+{#snippet row(a // )}<p>{a}</p>{/snippet}
+
+=== 44 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/cbcfea7d5e126f53.svelte	svelte
+{#snippet row(a = `)`)}<p>{a}</p>{/snippet}
+
+=== 42 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/edb4326baad78ed4.svelte	svelte
+{#snippet row(a /* )}<p>{a}</p>{/snippet}
+
+=== 44 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/f3d69febbb423077.svelte	svelte
+{#snippet row(a = ')')}<p>{a}</p>{/snippet}
 
 === 167 malformed_snippet_header/an_apostrophe_in_a_parameter_comment_is_not_a_string/bba758e354c38861.svelte	svelte
 <script lang="ts">
@@ -18598,11 +18562,11 @@ const x = 1;
 
 {@render row({ name: 'a' })}
 
-=== 133 malformed_snippet_header/an_optional_parameter_marker_without_lang_ts_fails_after_the_question_mark/8584ad3a7a51e39c.svelte	error.txt
-Unexpected token
+=== 169 malformed_snippet_header/an_optional_parameter_marker_without_lang_ts_fails_after_the_question_mark/8584ad3a7a51e39c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 > 1 | {#snippet row(c?: number = 5)}<p>{c}</p>{/snippet}
-    |                ^
+    |               ^
 
 === 128 malformed_snippet_header/an_optional_parameter_marker_without_lang_ts_fails_after_the_question_mark/b3bb5205f2b15d5c.svelte	error.txt
 Unexpected token
@@ -18610,11 +18574,11 @@ https://svelte.dev/e/js_parse_error
 > 1 | {#snippet row(a b = ")")}<p>{a}</p>{/snippet}
     |                ^
 
-=== 135 malformed_snippet_header/an_unclosed_snippet_parameter_list_requires_the_closing_paren/4b3afcfbeea8e458.svelte	error.txt
-Expected token )
-https://svelte.dev/e/expected_token
+=== 125 malformed_snippet_header/an_unclosed_snippet_parameter_list_requires_the_closing_paren/4b3afcfbeea8e458.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
 > 1 | {#snippet children(hi{/snippet}
-    |                               ^
+    |                     ^
   2 |
 
 === 45 malformed_snippet_header/balanced_literals_and_comments_in_a_header_compile/23027a36b068b3c3.svelte	svelte
@@ -18697,19 +18661,19 @@ https://svelte.dev/e/unexpected_eof
   3 |
   4 |
 
-=== 208 malformed_snippet_header/type_parameters_are_matched_as_upstream/90bcb294528162d3.svelte	error.txt
-Unterminated string constant
-https://svelte.dev/e/unterminated_string_constant
+=== 187 malformed_snippet_header/type_parameters_are_matched_as_upstream/90bcb294528162d3.svelte	error.txt
+Unterminated template
+https://svelte.dev/e/js_parse_error
   1 | <script lang="ts"></script>
 > 2 | {#snippet foo<T extends `abc>(x: T)}<p>{x}</p>{/snippet}
     |                         ^
 
-=== 208 malformed_snippet_header/type_parameters_are_matched_as_upstream/bd84f87d4116a0bf.svelte	error.txt
+=== 193 malformed_snippet_header/type_parameters_are_matched_as_upstream/bd84f87d4116a0bf.svelte	error.txt
 Unterminated string constant
-https://svelte.dev/e/unterminated_string_constant
+https://svelte.dev/e/js_parse_error
   1 | <script lang="ts"></script>
 > 2 | {#snippet foo<T extends "abc>(x: T)}<p>{x}</p>{/snippet}
-    |                         ^
+    |                        ^
 
 === 73 malformed_snippet_header/type_params_keep_their_inner_whitespace/be13e292dd0e50e2.svelte	svelte
 <script lang="ts"></script>
@@ -25098,11 +25062,11 @@ let x: [a: number, b?: string, ...rest: boolean[]] = y;
 let x: Array<string> = y;
 </script>
 
-=== 122 parser_hardening/declaration_tag_multibyte_type_annotation_does_not_panic/47244ebc480a595e.svelte	error.txt
-Expected token =
-https://svelte.dev/e/expected_token
+=== 162 parser_hardening/declaration_tag_multibyte_type_annotation_does_not_panic/47244ebc480a595e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 > 1 | {#if true}{@const café: T = e}{/if}
-    |                   ^
+    |                      ^
 
 === 24 parser_hardening/high_codepoint_type_selector_parses/09576c64dce4eb66.svelte	svelte
 <style>
@@ -25110,27 +25074,27 @@ https://svelte.dev/e/expected_token
 }
 </style>
 
-=== 95 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/0f1f907a1ad44d35.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 102 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/0f1f907a1ad44d35.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 > 1 | <div a={x} b={
     |              ^
 
-=== 107 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/3dd12a7cda8e4165.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 114 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/3dd12a7cda8e4165.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 > 1 | <div on:click={() =>
     |                    ^
 
-=== 85 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/58cef0969dcf6b6c.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 92 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/58cef0969dcf6b6c.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 > 1 | <div a={(
     |         ^
 
-=== 83 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/8bdf1ffdc0afa0d0.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 90 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/8bdf1ffdc0afa0d0.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 > 1 | <div a={
     |        ^
 

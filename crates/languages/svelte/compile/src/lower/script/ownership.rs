@@ -1,5 +1,5 @@
 //! Upstream `validate_mutation`: a development build checks that a component mutates only the
-//! props it owns, through `$$ownership_validator.mutation(prop, path, write, line, column)`.
+//! props it owns, through `$$ownership_validator.mutation(path, write, line, column)`.
 
 use oxc_allocator::{CloneIn, GetAllocator, TakeIn};
 use oxc_ast::ast::{
@@ -20,7 +20,6 @@ use crate::lower::javascript::{member_root, prop_key};
 
 /// The arguments of the check, read before the write is rewritten.
 pub(super) struct Mutation<'o> {
-    prop: Expression<'o>,
     path: Vec<Expression<'o>>,
     line: u32,
     column: u32,
@@ -67,20 +66,16 @@ impl<'o> ScriptRewrite<'_, 'o> {
         ) {
             return None;
         }
+        // The prop is looked up on `$$props`, so the path starts at its public name.
         let prop = info
             .prop_key
             .and_then(|key| prop_key(b, key))
             .unwrap_or_else(|| b.string(&root.name));
-        path.push(b.string(&root.name));
+        path.push(prop);
         path.reverse();
         tracker.mutation_validation.set(true);
         let (line, column) = tracker.locate(root.span.start);
-        Some(Mutation {
-            prop,
-            path,
-            line,
-            column,
-        })
+        Some(Mutation { path, line, column })
     }
 
     /// `write`, through the check.
@@ -94,7 +89,6 @@ impl<'o> ScriptRewrite<'_, 'o> {
         b.call(
             callee,
             [
-                mutation.prop,
                 b.array(mutation.path),
                 write,
                 b.number(f64::from(mutation.line)),

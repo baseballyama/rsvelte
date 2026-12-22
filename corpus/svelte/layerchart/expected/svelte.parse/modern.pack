@@ -1416,7 +1416,7 @@ e0c2f743e89904bedd369ab1173149dcc9d6aa0d9fc2df8c6052cc1d3f43e703
 a7883f773c73e3034ac0a23352c7f5ba4eb4e4b6c7190430157c98dd901e0d01
 
 === 65 docs/src/examples/components/Dodge/bank-failures.svelte	ast.sha256
-c43dd8ae0456e3f8992177209b33783a7cfe6ab4859924cbe45b70ed482cea39
+44b1f42c6aa2669812eb27f359c07af1909e8241a63930d1e25c757fb1d2223e
 
 === 65 docs/src/examples/components/Dodge/beeswarm.svelte	ast.sha256
 fcb9640f588f09009540816e24688e1bdc5898dbf05e976b83be266195d884ef
@@ -1437,10 +1437,10 @@ cfa787fd498f06fdc0320947d79e111b63b83ff26fdd04e37e93ad2fc5215e14
 289d1ef86899b12f9229212c3615a7463d19bb840983947765d1c453443b5bba
 
 === 65 docs/src/examples/components/Dodge/tech-layoffs.svelte	ast.sha256
-f09bbe0fe27c78e38ca9cebf5f8d41a24e3170e5b88db3b27a4467d019fea965
+2e1da7f25e1c8dd4d855c636172615fba2524e55af98bb6d18af8dd6137c248a
 
 === 65 docs/src/examples/components/Dodge/text-beeswarm.svelte	ast.sha256
-83435320ac390500c05fc9a4958abd8edc7de8651bec2f97f41cf60f209dd0f1
+73acba600ed118ee47096b386730396fc07e2b1aafa0d1848a2447b98410998c
 
 === 65 docs/src/examples/components/Dodge/timeline-bidirectional.svelte	ast.sha256
 9ec46e54f501673efe150567c3b41f347f4343ae7e003febb2fb12135548b01f
@@ -1566,7 +1566,7 @@ f371b89c4c6a98cf3102daa40f0aa0571a6898cf961468c02e91f35f6d6dc77d
 8a0b5060692d994bea87348c55447d8b54f9e25706abbc4e8b7a630c5a6db85c
 
 === 65 docs/src/examples/components/GeoPath/timezones.svelte	ast.sha256
-cf39ceb52d54bcab7544eeaac255db46df6714954079805f0c8b2dbdfe658a47
+c329bd752ae487806f7a838f0e0f33be081a59523eeb6be0a6b9f689ab64f7e9
 
 === 65 docs/src/examples/components/GeoPath/transform-canvas-scale-extent.svelte	ast.sha256
 5025c653e8c2d1913adc18679bfd9f811f332c55ed533e743bcb6d71f5630c82
@@ -3024,7 +3024,7 @@ c7d812299440abb51df12798048582696a8389a0a59c59c7f4ee9d5796af5e44
 54ebf7d7fd0afd656f8a1f03733ce2b6304dd18c66711fb9820c1f82bc8feb46
 
 === 65 docs/src/lib/components/controls/TransformContextControls.svelte	ast.sha256
-952770802c9de1983180ecfbf771a0053170190e6301a34721875053ffd2506d
+d65fdcf2dff4bfaf8fcbb1a19ae4f84c2dc33b5795fe814ff03a97b282e614d1
 
 === 65 docs/src/lib/components/controls/TransformContextPlaygroundControls.svelte	ast.sha256
 1ff94d04b22ef8c12bd1a5552df3848ee300ea2c7b0d6bccd87435f39071bfe9
@@ -3111,7 +3111,7 @@ b4399abe34075dd8b5105d14b130807d53b2d38cf4e7f46d652fd73157a98459
 876c9fb8e89fe45e55f93596bb2301c692485e081cc01eed7627868f8e14735b
 
 === 65 docs/src/routes/docs/playground/+page.svelte	ast.sha256
-9f9976cfa2b9db120828311c062e5f9db62b6e7321e22fe007cc522120a9ae9c
+af0868cc987b363b8630f1441e61e9e4b28a2fce3bf01765234d679db0451d13
 
 === 65 docs/src/routes/docs/playground/CodeEditor.svelte	ast.sha256
 cb9cd6fa71d46f8d58cd521ec9a787f26e9da5485fe565347211f5e39066bf2f
@@ -3228,7 +3228,7 @@ a1f2b100ac42a29582b35ed446f2da311795ec2fa330a2da79a8214a95678932
 a6a602b0965391d49db4161db2fab68cd452dc2699f667796ea2860f41c33107
 
 === 65 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.base.svelte	ast.sha256
-5b5a8bb68726e260c68526daa1e9ba29a24f9367af91dc4da59c4f31f8e47c8b
+7d98aa9469bebe907e5b3a6c5a5ad2899fe826bef97043709cb241a02d55e30b
 
 === 65 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.canvas.svelte	ast.sha256
 18040f35ea05d6e27fd07ea82141c1826b8c7489747ecf4d1a836e4994da8cef
@@ -3294,7 +3294,7 @@ f86fa6e4005084207df000809ff588533112fcff8bb01aa57f193a7e828cece1
 64ba88a447bb2eea1034e108dfa8f5bb6f8fa362383c9c58123f3016fac5180a
 
 === 65 packages/layerchart/src/lib/components/Axis/Axis.base.svelte	ast.sha256
-2e63c844a42a423bb254c09fdd0bb5a90b516e7e3b7b60157825300c3d920e80
+33c790d353069a715f93650a9433c6b0a02515e2973b720517c1dc0b599817cd
 
 === 65 packages/layerchart/src/lib/components/Axis/Axis.canvas.svelte	ast.sha256
 124bccae5e5e13491e5409da8496418c795fc42a9cb4901656e52cf766f35b54
@@ -3309,7 +3309,7 @@ e4497327ce551c1220d4c79465dfae3ef0a9002a7a30fb1716e5c905f9e79f95
 6e7fa99713424a8a56a88a4407a4a935ffb3c8e27a1b3817237768aa3483c068
 
 === 65 packages/layerchart/src/lib/components/Bar/Bar.base.svelte	ast.sha256
-9dc7aafdba211add0e22c2b55c49061a1cfcf8e386eaab94bfee5351ffbe776b
+f25fbd7c3b444c18cd94f3f3e9253934047c7ebeb8a59027a51fb699f60a20c0
 
 === 65 packages/layerchart/src/lib/components/Bar/Bar.canvas.svelte	ast.sha256
 290fb2be1504b24e974ecc9654775c00531496ede5dd3eb32088ac67c01c1a29
@@ -3366,7 +3366,7 @@ e39d055111e44c964b1fd4c09afe85159f5ec99ddb45e65c1eb5f3887462e014
 05bf1ce144ebc784746b7b14c41884a3de1224b269975a4f2d24b7d81349102b
 
 === 65 packages/layerchart/src/lib/components/Brush/Brush.base.svelte	ast.sha256
-8bd2def71aca6c745d5ec291f5c2fc0295a0c10336ffa1b0c0588d0b5b443556
+ba137fb96e5e53ff38649b634e3c4c8e218d8820ff666612ec05c5a9218ac1e3
 
 === 65 packages/layerchart/src/lib/components/Brush/Brush.canvas.svelte	ast.sha256
 c0da343fe53acfc06ae4d1a1451071a5269e40afd303872c5d328d578f9b5d16
@@ -3381,7 +3381,7 @@ c785348fe80e5e40c7e55bf6efb3211b423f59abb34197b50a8cea8b3d7a12fd
 15fa566cda95f450a9d20be28c919a82e71a222f1b513e4d61386b03d4e43663
 
 === 65 packages/layerchart/src/lib/components/BrushContext.svelte	ast.sha256
-cfb1371b96103ef057bc559d64234a5479627cea33053d3a61f45cdb4077e8d9
+9a0c10055ffdd91a3c30abdbcb2f654a3bb656a699d87df4bbab1016c15584c4
 
 === 65 packages/layerchart/src/lib/components/Calendar/Calendar.base.svelte	ast.sha256
 d204618b433d750a81de9a941c9ccb6b1735191257b99b5785535fc553cf5a97
@@ -3414,7 +3414,7 @@ c18851c20c7d704b722226c43cdabc476fb080fc19fd5d923484e14a86a19d43
 57cd9d04aae44ea34df8d06f4410081d0553b8f0e59f36282b36b8be32a1d5d6
 
 === 65 packages/layerchart/src/lib/components/Chart/Chart.base.svelte	ast.sha256
-0f2e19ac99c90d3665532817c539ba1e73e67bb219754b619402df32d918f2c6
+a5ed01fafc9307c6e45483f5788bed7542079c9e6ba2cd81a9caafca5322b052
 
 === 65 packages/layerchart/src/lib/components/Chart/Chart.canvas.svelte	ast.sha256
 eaa750924ad07f8ce6890b840b5c8b6c18a4d0f678bf365447b20527ec389976
@@ -3429,10 +3429,10 @@ c7ec38ef971dba591d0daaa2e4ecf2dc66b9eed80ace9e19894480bcbe2d1196
 485e460eaf1be40f734215cc644d49f86733820e1fd1d4b7e1bf062fc6b8e0d0
 
 === 65 packages/layerchart/src/lib/components/Chart/ChartCore.svelte	ast.sha256
-16c039727ad1d525c21a5c37aafc04d331488a504d0554747116a51c5fb08c97
+0026cd7d4ef34c809a0407fbdc1b4f0393f1a9aaa6c18a11155ebddd5923d11f
 
 === 65 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.base.svelte	ast.sha256
-eb815a29ee19951fec7aae7371a63e899ea2900d5fde129ad1d7af6e77b3c070
+61b9c549486418800de967979d42c58173075744c7b3bf27ebb7fde43e7f52c0
 
 === 65 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.canvas.svelte	ast.sha256
 9c9f94fe05058818e32047ccab54f20ec446eefb788ce0aade978c4476cb761a
@@ -3462,7 +3462,7 @@ c2bba3ee0bcbb0d2868372ada446c605d4b8d706e79775c3dc5310af136d7a62
 4864a25a1047f05e668b490b2dc74b784e5409a0fbdb2c48f83ad355d4c824e9
 
 === 65 packages/layerchart/src/lib/components/ChartGroup.svelte	ast.sha256
-ec52cf8fa6e77deae77b1c29cdf9d088d427d3300ad7fdf1a18b8b3dc3586646
+2745850bd5eef6ac2163c797a3615c5e045dfd2da6836edece60ff2330953d13
 
 === 65 packages/layerchart/src/lib/components/Circle/Circle.canvas.svelte	ast.sha256
 4f1deb8a0ce29184d4a5951b60f8f91311d6250e1ec77aa9d5bc0e63a57d861e
@@ -3471,7 +3471,7 @@ ec52cf8fa6e77deae77b1c29cdf9d088d427d3300ad7fdf1a18b8b3dc3586646
 0db2e493cb88b0415112d190b2164731743f7596cb9d9fbb74689b259d4f58a1
 
 === 65 packages/layerchart/src/lib/components/Circle/Circle.svelte	ast.sha256
-1a532dd6def38cd092d364bf496dafe6dbc00a8de19f9926a35f27f21bc09ce4
+b87d0eaa1aec661185378515a4380ef30c714c41317c27f11c7cf0141229db7a
 
 === 65 packages/layerchart/src/lib/components/Circle/Circle.svg.svelte	ast.sha256
 90d5e4a0bef7d390c189144b125d8f29ac51e4f33610d1ea4148fa692b7fcb25
@@ -3492,7 +3492,7 @@ fbcde5a12e7c46a5c9a87d2b172d2089de0d328c21cb2055d04b73586c6135dd
 ad0d7a793e588e88e21e255d4e690375610c3271116c8eab351f54ec7eaeb639
 
 === 65 packages/layerchart/src/lib/components/CircleLegend.svelte	ast.sha256
-96058440d9943bd568b85f73b5127f453335c97713c79b03c6a3a50a6033e473
+ffdb84c6d15cf1344fcf6425d2b2147aa7fa13d86bb20df8ecd3870b0bed4dc2
 
 === 65 packages/layerchart/src/lib/components/ClipPath/ClipPath.canvas.svelte	ast.sha256
 1b0f3723dc53c154ca6acf0e26b1ec04be8129177d62c3dc75c4459ba4f18d61
@@ -3507,7 +3507,7 @@ cbfe80ef0d955e131ccc3b0ddde3ce216c2aa2d94dc4a5231bfd5dc0454ccc4b
 493f136c3ef32e2baf378d9b270ede9ac2d2821cd3076c04946af071bac1ffc1
 
 === 65 packages/layerchart/src/lib/components/ColorRamp.svelte	ast.sha256
-f1b469667813437250496c70df0f14763d7a373942431da4a3bb086ecf0be108
+c2ce0af46342c8679950034404826f0083c10abcaf61244dac69dcdbc0d974c5
 
 === 65 packages/layerchart/src/lib/components/ComputedStyles.svelte	ast.sha256
 098e995f53908406d5c9c550c3d19ce6f700c2a013db21072b205d450535fb4f
@@ -3552,7 +3552,7 @@ a96fac4efac1e17452c36166a61f6ffad8e9b70cd885d44d943d1a1a645a9cab
 e3107991712d96f603b7689ce2f99bb7d58bfc01c1506148522f89bb7358a962
 
 === 65 packages/layerchart/src/lib/components/Facet.svelte	ast.sha256
-70f8856f06d16f4bfa15dcfe63fa891c578dfafeb2990bbda372a3c244b109dd
+d1b4aac2294329dd46a09ec960fbcc20fe4a552ed3218372e8d6d7920fc77468
 
 === 65 packages/layerchart/src/lib/components/FacetAxis.svelte	ast.sha256
 21e66df222ac2c042d1c3d2d5e6e1a075f7d97501fe2134a47a8643fa3284e7c
@@ -3576,7 +3576,7 @@ b61e9d65f6298c24290b2c35c7eb774d131b6aaa299a7bfbae3ee0613fbcaca3
 5c33cecab83351035f619302e53401bec2182f72f125ffdf417cda44b222fc61
 
 === 65 packages/layerchart/src/lib/components/Grid/Grid.base.svelte	ast.sha256
-a6a8c21631d833771cbcb185fed50f75d90bc71e885c8f3e9eedbb07b2cac49c
+608ff5c4abdb7e409cd0424c91fe09b09c80fe4c8582b3d9d225b65c40971ebd
 
 === 65 packages/layerchart/src/lib/components/Grid/Grid.canvas.svelte	ast.sha256
 e497ecae4d0543c13ab9d76d719ba8aabae8beca077d4f993076da61e122699d
@@ -3603,7 +3603,7 @@ a27034753c2849ad865bca747ea28fca486268f07b4e6c7de6c83d46231da03f
 2a19f14fa12c92a564f05f9d1a65675919d0621acf61e9833a098a8e97d31049
 
 === 65 packages/layerchart/src/lib/components/Highlight/Highlight.base.svelte	ast.sha256
-efe3f742c9b9a74b39bdefbeafee0ae0e4c01fb50ca18271a476841aa588c8f1
+2738c56b5f95c820c7c51d74a6f657d1a20767a6f9e05bf15cb34768439bede8
 
 === 65 packages/layerchart/src/lib/components/Highlight/Highlight.canvas.svelte	ast.sha256
 56d7b35f5127235d0edfe29a8a959bf5f15347f0dab50d3b0cfce1123bdfe691
@@ -3642,7 +3642,7 @@ c7054d270fa11d9e4a1b75dd0e594845a35cc8b61f1d1cf98323f206b3141d34
 4db635e137adb3e251f7debddaa488d2e6c4c9f2d30faacfcd9d95662349eb56
 
 === 65 packages/layerchart/src/lib/components/Labels/Labels.base.svelte	ast.sha256
-7cb1cbeb7cb2fce1196d6b1317f43bad39dad42656278a79f45e382a09245c1a
+d920ec19fc92b17c4e3bfded0d9ef5cc75c3e0c1820a1dc03e5a9e3c82849259
 
 === 65 packages/layerchart/src/lib/components/Labels/Labels.canvas.svelte	ast.sha256
 efeb44b6ac0ad93c94197f1608b9862e479e6c4281f454f81040bf910af3cdb1
@@ -3657,7 +3657,7 @@ fc50709d03cbf0d7b873e6cf86ed6049cd54d36931354265d341c2186ed30d64
 a34092b21478343081414b84bc67c3ec238f9c6fb900ffed3a8c20c5563fc362
 
 === 65 packages/layerchart/src/lib/components/Legend.svelte	ast.sha256
-d4a80298564865a5ee185c2b6b7cb493c3e135e51a5a71d9317957509e687ded
+75f90bb63144a82bdad99c42f6611f6c7ccc06f0d83bbcb4f93f11811a85cfb2
 
 === 65 packages/layerchart/src/lib/components/Line/Line.canvas.svelte	ast.sha256
 419b1eda2118b82a36736ad1de92324e2995a13efccb4272c81a05c8427c096b
@@ -3666,7 +3666,7 @@ d4a80298564865a5ee185c2b6b7cb493c3e135e51a5a71d9317957509e687ded
 fb243aa94b68865b74d813d86d3faedb89b779de3a0fccbb387867c1cc58d4e1
 
 === 65 packages/layerchart/src/lib/components/Line/Line.svelte	ast.sha256
-d01a2b17e3f3290b449677d0fc462cb21ace92c4cacea3d4f959c438aec72cb3
+5e16c7ecc4e6f436409ed53e594bd442c83588ab7433ddffc88b2317ef148db3
 
 === 65 packages/layerchart/src/lib/components/Line/Line.svg.svelte	ast.sha256
 d2860ea42692f1a9b0bacb2dbdc953aaefaef6e940ced0a4af53ff1313da06a4
@@ -3696,10 +3696,10 @@ cb9df633a8dac83335f084464b3966a047c4f29692c1b42ae71ed5240384ba8d
 6ae9bfa22eb3eb6d548187297d33a323d5cfc717103513e701c5a4e47649668d
 
 === 65 packages/layerchart/src/lib/components/Marker.svelte	ast.sha256
-67c870a15c8d6daf2eff2a45f137418727ae8eb8628d770c4a48c0ab9cf30c4f
+59a6faf048589a6fb8d6e56b2b623d9e11866228d5d50f5ae8ceecc1260852bc
 
 === 65 packages/layerchart/src/lib/components/MarkerWrapper.svelte	ast.sha256
-26bc811a283ba2dbd8a0e44b05cdb19c771df9c4c6d7de3382629f6cd77264f6
+d2d04632b1ac4b62cbf72a874b124081f1c96d3a27231edc60a69550efe145cb
 
 === 65 packages/layerchart/src/lib/components/Month/Month.base.svelte	ast.sha256
 b5e1d991f5d1b6ea67194ee825f6fe7ce09aa68d998c277dce4359a9ba2a0648
@@ -3717,16 +3717,16 @@ bad7b27529ac0867f9fc0bc96b5149bfdb466f253518d731278b581da4b5983e
 3c95caabc2a64c17ca6248e70480bde55ab3054fdc48c884b8f3a4a98576fa32
 
 === 65 packages/layerchart/src/lib/components/MonthPath.svelte	ast.sha256
-ba857ab3c0cc51c937f37599f5b66679888f16252b2adb8f70112939718a2e2e
+04d84d482ae7b631ea965888ba6824705e931843d96b888928ecfed0e558c901
 
 === 65 packages/layerchart/src/lib/components/MotionPath.svelte	ast.sha256
-04ff82e3682bbfd779ddbc43cb7537a3543ea3d9e58a0ef7f1fb25bbe3a10ecf
+a2b5e86ff9bd11cb65cfd4ca53f2bfe3fe62967ac008315601a8f1d88e947609
 
 === 65 packages/layerchart/src/lib/components/Path/Path.canvas.svelte	ast.sha256
 81fd821dae8ae0892f84dd4fa92bf649d9aae1b76023e971af8b71a2d09d16f6
 
 === 65 packages/layerchart/src/lib/components/Path/Path.svelte	ast.sha256
-de494cea4c017f55595ee58f005b19636adb01c2c14a4b1b8e88e7a415cbfe87
+b8a5623f7f75fff66e8493fd5dc3017f41e391f67149f338c1a402aaa253eb41
 
 === 65 packages/layerchart/src/lib/components/Path/Path.svg.svelte	ast.sha256
 7aabef65c70b17dec6af71f502588780803bd18abf6db4c77202b625bc0876fe
@@ -3756,7 +3756,7 @@ de494cea4c017f55595ee58f005b19636adb01c2c14a4b1b8e88e7a415cbfe87
 f5c9460568d8305f36ce633bc009a27d0770240eeab6047d334337c4985b43f2
 
 === 65 packages/layerchart/src/lib/components/Point.svelte	ast.sha256
-6daf58651788e816378df91bc1b4db663aef0aac2dbe7b5cacab4d9b7042af5e
+7eb22a8f85aaaad265ca57f8214df39d5aa08a35ea2fc2cf59a397a813a2fa29
 
 === 65 packages/layerchart/src/lib/components/Points/Points.base.svelte	ast.sha256
 1ba0467d1618044511c51d5331fac2530bbcaffc80fe7fbd7ba01bcff8c58b98
@@ -3813,7 +3813,7 @@ b92dea5170fb9d887b9f46db7173190ba79168a4da52637e5027d1eff72b79b9
 f8401a27ffb20ea9965d3c0a5357636f440f37c6e6bc21f710b5ead9fb6ea83f
 
 === 65 packages/layerchart/src/lib/components/Rect/Rect.svelte	ast.sha256
-a9c8c277c6956b9650f5614b2295710adf083fa81d2107f37547009b05ea5e50
+1c8983c522625af0c407ce4ae1e4c32e289108cb2183378b6abec4545e9e568f
 
 === 65 packages/layerchart/src/lib/components/Rect/Rect.svg.svelte	ast.sha256
 69080871af2da2295867fc635147cdf05b9e76966ee3cda336bb8ff479f9c2a2
@@ -3834,7 +3834,7 @@ a1f5d922def02298b3cad2631646c6f49ec8a2deed8cbe5027a7c96ad523e323
 ed1b0487bf97d9097b9e8ab27424811ce27a9810acff98c653d797ee70747d96
 
 === 65 packages/layerchart/src/lib/components/Rule/Rule.base.svelte	ast.sha256
-f2bd4784047acd19bdf1fcc542e137876962697e9c295073d1598d61646a8ed0
+7e52005afd0d248328d0c79ad27afee2cc1e4031b0bd79b8b4feba281ebce359
 
 === 65 packages/layerchart/src/lib/components/Rule/Rule.canvas.svelte	ast.sha256
 0b9bf35e662d34030546899b7e01ae17827db6f395e5544eee5e1b623c4dbb91
@@ -3867,7 +3867,7 @@ bac74a8a3c4e975ba913bcc0b8d11b4ad2781eb41fd9b6fa704f8786af9e386e
 de2a62678030e754f9f5512d46beb73679d5686f05b13eedc1c45998b30312c8
 
 === 65 packages/layerchart/src/lib/components/Text/Text.svelte	ast.sha256
-7b6a7bc5d6a467c56c7b5be40a85e94d60ca290d13dc2eb7dd4422930d341cda
+152bf80cb490ab2fb2a13a935c8cb41752cd617588a4f9f46c13b6425b6cff65
 
 === 65 packages/layerchart/src/lib/components/Text/Text.svg.svelte	ast.sha256
 a0d80cf8efee969c1f99b372d4028548d408a2e61783842cda8b345ae3213f53
@@ -3897,7 +3897,7 @@ cdeab6e8fd71246d46c0fb3d1cc05aed1b51f0461c088b0feb37a70b07922592
 beb2bf0929cd1acbcc736cc4d71343af5b2d1bda12303ef70e07b82bfa83ef9f
 
 === 65 packages/layerchart/src/lib/components/TransformContext.svelte	ast.sha256
-47a647aaf2280a394702e5ad3ba40d617bfd4f0fbf700c2c862e0fc21ec95f20
+a504cdcc3e5eb77c1798235cc59e1bed4b747e48166c5be2f3d58a8da44f1550
 
 === 65 packages/layerchart/src/lib/components/Vector/Vector.base.svelte	ast.sha256
 618cda845ebe171a039afa6c402b957fc282d3a8fe1b2846c75f4353dd2154cb
@@ -4026,7 +4026,7 @@ aef6018044a871f8f04125a787033b6cf33d79824a87d5cc092d80512a392387
 156a1aeb82ef1a33b5368f8ce57cb1bb67f56670fec251b23ca69fe05fbadf45
 
 === 65 packages/layerchart/src/lib/components/force/ForceSimulation.svelte	ast.sha256
-c2937da31369630e991c8f955fe9fc0e825c3b7c31d91388bd4970ebae36b892
+e84f632998603d70bb048b1a240e9274cc6c50f9adbf0b472cd38c52456e4f92
 
 === 65 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.base.svelte	ast.sha256
 effb79a254c349b010f25e1c139c9d3e681593b530d7ee5662c0bf7b598a3be3
@@ -4065,7 +4065,7 @@ d5ea07973f98c21962c632ffcbc36931491ab993a6e114cfb140b9fce79cd5fb
 d2779dbcb894092d9bafbfda7ebac410bc43517a09f8440f10420fb819c5e112
 
 === 65 packages/layerchart/src/lib/components/geo/GeoLegend/GeoLegend.svelte	ast.sha256
-38830ed90e059e11f48e91c498c96ffe35ca3d2b0aeecc9cee9498d5bbeac3bc
+1b867c9220482cd44c22774eb1980a891e297ab81b7b14cb25b7c9767f25235c
 
 === 65 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.base.svelte	ast.sha256
 cf2912a672f6072ca071c2115bc59990674349bd12bc67287ef3400bb00e2f21
@@ -4095,7 +4095,7 @@ e28651e2bd284d4cdf1de2cd41f5996bb01e0f75d7a45400c351737cb0b87b67
 e627adbc3198f5cedaa7f77f87f9693aa70a7879ff39be495bc7cd28eae296ce
 
 === 65 packages/layerchart/src/lib/components/geo/GeoRaster/GeoRaster.svelte	ast.sha256
-75e63d3f8ee1c0088da01253f0900cad317a68bc7736e6eb35da6710e0d1f89a
+e3276d7f2de9b84844f8fbad8563d4034a2509d065178d753fd4879684136046
 
 === 65 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.base.svelte	ast.sha256
 30d451e105408355f06778597949150f914a7f88452a6280f4a89ead12948a1b
@@ -4122,7 +4122,7 @@ b9896179454f2fe90d9f7e4f1821bf9ac2de17ed529033df7c4eb645cc4199af
 ebc1cd891e2b3f79f803780944a90816030ccd6161db38b671e4fda891c351b6
 
 === 65 packages/layerchart/src/lib/components/geo/GeoVisible/GeoVisible.svelte	ast.sha256
-2253beae596744f906a699d953a9e2c5f86ec4584b2e916cf5ad11154f51c8de
+74f3f8786537244573c8320d84a6b32e5cf30272d9178a70591032e97f1e530a
 
 === 65 packages/layerchart/src/lib/components/geo/Graticule/Graticule.base.svelte	ast.sha256
 bcc25e7d27aa82066afedeb2ae15be17c2c93f652d8612a50e677d9797bea5f2
@@ -4149,10 +4149,10 @@ a1c2bf54174fab37ec7b0a4ebb99ab02d8d4d3ad41d013c4bc578d3fafaa91d1
 12ebd438cb837af75a9eecb424301c43e7da55753b235378179da861b9640ffb
 
 === 65 packages/layerchart/src/lib/components/graph/Chord.svelte	ast.sha256
-84f31930920b00df1b6df1fac9b39ebd488023d7c05383a859434cb33da82d9f
+52bed78a314436a1bae6ae21380ea3ebcd0363cfaec96fd49744f52e20a5b22b
 
 === 65 packages/layerchart/src/lib/components/graph/Dagre.svelte	ast.sha256
-13cc31d9c662afd96426a9272486b4a932449cacb933480b106d5224cda498e3
+f93bf147f94829914dae4e1a858e0d40abb0022a619e61ad7cc08f8a9a881102
 
 === 65 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.base.svelte	ast.sha256
 d169779478f9a5b09a23247378caba686f1e8813a24773d341b69e4faec96a62
@@ -4167,40 +4167,40 @@ d169779478f9a5b09a23247378caba686f1e8813a24773d341b69e4faec96a62
 4980a184545907cd1c658cb8a32101d8804b7b1c761b86ccec7bd74863c3a1c0
 
 === 65 packages/layerchart/src/lib/components/graph/Sankey.svelte	ast.sha256
-7e79bc3c68003bca59e928ea0370de5adf320967c0c1ebc951fa92f655e5f8a1
+da1576b6dc173bd8f9bdbf27d0f3869323978c79aca660fa8f3c9151ab979814
 
 === 65 packages/layerchart/src/lib/components/hierarchy/Pack.svelte	ast.sha256
-50a23a1d92466a6921aa58307590a94a214ef64089d32da820613489a91ad7e8
+70ad73c0c960ff9a1302820ef00d4c84767fa7cb999e82217cd0d1569be165ce
 
 === 65 packages/layerchart/src/lib/components/hierarchy/Partition.svelte	ast.sha256
-5a47ad2cee95493730903289d290bb5899c4d7e9efb85f052b97ef334534d812
+5b09514c0867553cfacb78b1e110c187ae707419dbcbf589f10377229a9ff0da
 
 === 65 packages/layerchart/src/lib/components/hierarchy/Tree.svelte	ast.sha256
-301af317493048d519d11f1b933c9d4619cf26f4cba986c2ef2cec466ae67a93
+74154c06bd3b05d9ece9ecfadda02f4dae91de1de79030a480f3f060804384f0
 
 === 65 packages/layerchart/src/lib/components/hierarchy/Treemap.svelte	ast.sha256
-6ac91a7a5876565aadc3813ddad688af07444652160a25452354083e722fbf99
+ada874a1ae164aaaf4e319da923f11380d7865e6b0e8ee4e00ed9b05759f5a53
 
 === 65 packages/layerchart/src/lib/components/layers/Canvas.svelte	ast.sha256
-71c85297576aacfe4633fe208bcf97d1dcde4324a33185f4747d1e05e6a3c365
+72bc1a85ef92d03dc78a39faee8aef8e4c7eafb56f412d669955510c0190cbe1
 
 === 65 packages/layerchart/src/lib/components/layers/Html.svelte	ast.sha256
-ce26d5dbbd93eb452417037e3c9a53230175b5b223e1208de4614c1cf0617737
+04955cc1080e8f5510a2d20d144921b9d48853b85cc9180cc0c020ca59d852a0
 
 === 65 packages/layerchart/src/lib/components/layers/Layer.svelte	ast.sha256
 6b3bac3c6421fc726bdc47fa6bb7d9ca7b7d26d59b8071965facd5b622f41e76
 
 === 65 packages/layerchart/src/lib/components/layers/Svg.svelte	ast.sha256
-db542b6a99d441b386b78780da2deadb1409d0a3be6ce6618893010384653ebf
+9569415719a87a897d76b92573c979a0a0b9f0b88146c801174f5598fd89c474
 
 === 65 packages/layerchart/src/lib/components/layers/WebGL.svelte	ast.sha256
-b9a96594f5c5a13cd983dec63eff592becf539f161892259bf06992423fd3e83
+7f8b561bf9db905c0161e11d15951eab7e189290f5c44b887f886035dca990db
 
 === 65 packages/layerchart/src/lib/components/tests/BarsStackTestHarness.svelte	ast.sha256
 6b568bed83225d50d329681160c7b1ec36a31328fdaac82c9c6c96caefd2ac0f
 
 === 65 packages/layerchart/src/lib/components/tests/BrushContextAccessHarness.svelte	ast.sha256
-b1fb877b8315fba9f33cf3a649a298a3e4717dacd704b4c285064be3901be932
+755e4b47eebc19d2596df24660f7c2f1c40e119207ddbc69d4f35ff0844f1ae9
 
 === 65 packages/layerchart/src/lib/components/tests/BrushMarkHarness.svelte	ast.sha256
 b2ba92dd76fb0d67da3aa24ee53f4969a3d2df91595c106f0e97efdfe26524d8
@@ -4230,22 +4230,22 @@ c0756ee2811a24b76cdf8c7620fc0dd866eadcef90b35755794f86f172775cf9
 85102f57ee328b0be17fb0ecf7c1bc6b7b815bea51c1558093df803625e8b5f5
 
 === 65 packages/layerchart/src/lib/components/tooltip/Tooltip.svelte	ast.sha256
-497326d940917bd00419ea05942d8ae06e4ff182cab0c73fa768fb44d12f2be5
+cdf5feeaf49968aa4c92f993b11d1ca26960989a58ed583a7eed3707a1f438fc
 
 === 65 packages/layerchart/src/lib/components/tooltip/TooltipContext.svelte	ast.sha256
-672fe6cc0b41db45b0ec8ee56d4c93abb3d32ea3c684f763b7cf5c3d43ac6815
+4c0277bb053b345b3dc33ce88531f8062c1f27d974790055e68a2a2a0ced5927
 
 === 65 packages/layerchart/src/lib/components/tooltip/TooltipHeader.svelte	ast.sha256
-bf94a7eacf41de66ddbe18debc76abc3201e098f31d2b41726b5cce19919254b
+76a7e6b4d2d64c4ec3aa0a7069e48f6dcd0728882e7d3e65405a4b1fb05dd0b8
 
 === 65 packages/layerchart/src/lib/components/tooltip/TooltipItem.svelte	ast.sha256
-091d26e358fe64ee953a8a682ababd6a342915145c0213423567d4d633cffea0
+80bb30ec977eab39018cb9de6ae3d5a22ea75f79efc5b43776cf51cb44463123
 
 === 65 packages/layerchart/src/lib/components/tooltip/TooltipList.svelte	ast.sha256
-571f70a27f124a445735cc2744270f50fcae9470fa32824a017ea91c43db087a
+fc5c650fff1ef5223c930c03f1267bb5d65ad091c93b98aeafdd93d04c016222
 
 === 65 packages/layerchart/src/lib/components/tooltip/TooltipSeparator.svelte	ast.sha256
-98dd5866035d7280b5dd09940a197dd4955bc254c914a306c823fba350ba2749
+f83c14fb8b4bcf249ff613e7b7dfde39000b26449d9ee59678e2d00c932702d3
 
 === 65 packages/layerchart/src/lib/server/ContextCapture.svelte	ast.sha256
 fda159d97ea414000fce66543907309aebdf09f891c608ece79ebbb1de15f877

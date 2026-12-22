@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 5903 docs/src/components/motion.svelte	js
+=== 5927 docs/src/components/motion.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -243,16 +243,18 @@ if (import.meta.hot) {
 	Motion = $.hmr(Motion);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Motion[$.HMR].update(module.default);
 	});
 }
 
 export default Motion;
-=== 733 docs/src/components/motion.svelte	warnings.json
+=== 749 docs/src/components/motion.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `initial`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `initial`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 107,
 			"column": 46,
@@ -266,7 +268,7 @@ export default Motion;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `animate`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `animate`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 107,
 			"column": 57,
@@ -299,7 +301,7 @@ export default Motion;
 			translate 0.15s var(--ease-out-quad);
 	}
 
-=== 9552 docs/src/components/preview.svelte	js
+=== 9576 docs/src/components/preview.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -609,6 +611,8 @@ if (import.meta.hot) {
 	Preview = $.hmr(Preview);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-em1rhw');
 		Preview[$.HMR].update(module.default);
 	});
@@ -617,7 +621,25 @@ if (import.meta.hot) {
 export default Preview;
 
 $.delegate(['click']);
-=== 9400 docs/src/components/transition.svelte	js
+=== 382 docs/src/components/preview.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 101,
+			"column": 5,
+			"character": 2733
+		},
+		"end": {
+			"line": 101,
+			"column": 35,
+			"character": 2763
+		}
+	}
+]
+
+=== 9424 docs/src/components/transition.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -950,30 +972,18 @@ if (import.meta.hot) {
 	Transition = $.hmr(Transition);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Transition[$.HMR].update(module.default);
 	});
 }
 
 export default Transition;
-=== 2142 docs/src/components/transition.svelte	warnings.json
+=== 2492 docs/src/components/transition.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
-	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 102,
 			"column": 16,
@@ -987,7 +997,7 @@ export default Transition;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `applyImmediately`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `applyImmediately`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 106,
 			"column": 55,
@@ -1001,7 +1011,7 @@ export default Transition;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 115,
 			"column": 22,
@@ -1015,7 +1025,7 @@ export default Transition;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `unmount`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `unmount`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 116,
 			"column": 23,
@@ -1029,7 +1039,7 @@ export default Transition;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 116,
 			"column": 34,
@@ -1039,6 +1049,34 @@ export default Transition;
 			"line": 116,
 			"column": 38,
 			"character": 3499
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 285,
+			"column": 19,
+			"character": 7840
+		},
+		"end": {
+			"line": 285,
+			"column": 40,
+			"character": 7861
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -1063,7 +1101,7 @@ export default Transition;
 		-webkit-mask-image: var(--mask-image);
 	}
 
-=== 8775 docs/src/previews/SpatialMenu.svelte	js
+=== 8799 docs/src/previews/SpatialMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1361,12 +1399,60 @@ if (import.meta.hot) {
 	SpatialMenu_1 = $.hmr(SpatialMenu_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-9l4vau');
 		SpatialMenu_1[$.HMR].update(module.default);
 	});
 }
 
 export default SpatialMenu_1;
+=== 1133 docs/src/previews/SpatialMenu.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 69,
+			"column": 6,
+			"character": 1927
+		},
+		"end": {
+			"line": 69,
+			"column": 76,
+			"character": 1997
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 70,
+			"column": 6,
+			"character": 2004
+		},
+		"end": {
+			"line": 73,
+			"column": 9,
+			"character": 2140
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 74,
+			"column": 6,
+			"character": 2147
+		},
+		"end": {
+			"line": 74,
+			"column": 67,
+			"character": 2208
+		}
+	}
+]
+
 === 154 docs/src/previews/accordion.svelte	css
 
 	.focus-ring.svelte-1y3lud5 {
@@ -1377,7 +1463,7 @@ export default SpatialMenu_1;
 		display: block;
 	}
 
-=== 5615 docs/src/previews/accordion.svelte	js
+=== 5639 docs/src/previews/accordion.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1576,12 +1662,60 @@ if (import.meta.hot) {
 	Accordion_1 = $.hmr(Accordion_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1y3lud5');
 		Accordion_1[$.HMR].update(module.default);
 	});
 }
 
 export default Accordion_1;
+=== 1134 docs/src/previews/accordion.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 51,
+			"column": 3,
+			"character": 1186
+		},
+		"end": {
+			"line": 51,
+			"column": 39,
+			"character": 1222
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 52,
+			"column": 3,
+			"character": 1226
+		},
+		"end": {
+			"line": 52,
+			"column": 31,
+			"character": 1254
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 53,
+			"column": 3,
+			"character": 1258
+		},
+		"end": {
+			"line": 53,
+			"column": 45,
+			"character": 1300
+		}
+	}
+]
+
 === 251 docs/src/previews/avatar.svelte	css
 
 	.fade-in.svelte-1yyvp2u {
@@ -1601,7 +1735,7 @@ export default Accordion_1;
 		}
 	}
 
-=== 4602 docs/src/previews/avatar.svelte	js
+=== 4626 docs/src/previews/avatar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1765,13 +1899,15 @@ if (import.meta.hot) {
 	Avatar_1 = $.hmr(Avatar_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1yyvp2u');
 		Avatar_1[$.HMR].update(module.default);
 	});
 }
 
 export default Avatar_1;
-=== 4695 docs/src/previews/collapsible.svelte	js
+=== 4719 docs/src/previews/collapsible.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1907,11 +2043,31 @@ if (import.meta.hot) {
 	Collapsible_1 = $.hmr(Collapsible_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Collapsible_1[$.HMR].update(module.default);
 	});
 }
 
 export default Collapsible_1;
+=== 345 docs/src/previews/collapsible.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 5,
+			"character": 1048
+		},
+		"end": {
+			"line": 28,
+			"column": 39,
+			"character": 1082
+		}
+	}
+]
+
 === 401 docs/src/previews/combobox.svelte	css
 
 	[data-melt-combobox-content].svelte-1ldzhpo {
@@ -1933,7 +2089,7 @@ export default Collapsible_1;
 		transform: scale(1);
 	}
 
-=== 7219 docs/src/previews/combobox.svelte	js
+=== 7243 docs/src/previews/combobox.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2199,6 +2355,8 @@ if (import.meta.hot) {
 	Combobox_1 = $.hmr(Combobox_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1ldzhpo');
 		Combobox_1[$.HMR].update(module.default);
 	});
@@ -2256,7 +2414,7 @@ export default Combobox_1;
 		}
 	}
 
-=== 16283 docs/src/previews/dialog.svelte	js
+=== 16307 docs/src/previews/dialog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2733,6 +2891,8 @@ if (import.meta.hot) {
 	Dialog_1 = $.hmr(Dialog_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-152tzhz');
 		Dialog_1[$.HMR].update(module.default);
 	});
@@ -2741,7 +2901,25 @@ if (import.meta.hot) {
 export default Dialog_1;
 
 $.delegate(['click']);
-=== 7976 docs/src/previews/file-upload.svelte	js
+=== 380 docs/src/previews/dialog.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 62,
+			"column": 1,
+			"character": 1816
+		},
+		"end": {
+			"line": 62,
+			"column": 53,
+			"character": 1868
+		}
+	}
+]
+
+=== 8000 docs/src/previews/file-upload.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2995,6 +3173,8 @@ if (import.meta.hot) {
 	File_upload = $.hmr(File_upload);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		File_upload[$.HMR].update(module.default);
 	});
 }
@@ -3002,7 +3182,25 @@ if (import.meta.hot) {
 export default File_upload;
 
 $.delegate(['click']);
-=== 2931 docs/src/previews/pin-input.svelte	js
+=== 345 docs/src/previews/file-upload.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 67,
+			"column": 3,
+			"character": 1869
+		},
+		"end": {
+			"line": 67,
+			"column": 51,
+			"character": 1917
+		}
+	}
+]
+
+=== 2955 docs/src/previews/pin-input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3113,6 +3311,8 @@ if (import.meta.hot) {
 	Pin_input = $.hmr(Pin_input);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Pin_input[$.HMR].update(module.default);
 	});
 }
@@ -3138,7 +3338,7 @@ export default Pin_input;
 		transform: scale(1);
 	}
 
-=== 7075 docs/src/previews/popover-multiple-triggers.svelte	js
+=== 7099 docs/src/previews/popover-multiple-triggers.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3357,12 +3557,32 @@ if (import.meta.hot) {
 	Popover_multiple_triggers = $.hmr(Popover_multiple_triggers);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1okmgpl');
 		Popover_multiple_triggers[$.HMR].update(module.default);
 	});
 }
 
 export default Popover_multiple_triggers;
+=== 380 docs/src/previews/popover-multiple-triggers.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 86,
+			"column": 3,
+			"character": 2258
+		},
+		"end": {
+			"line": 86,
+			"column": 53,
+			"character": 2308
+		}
+	}
+]
+
 === 321 docs/src/previews/popover.svelte	css
 
 	[data-melt-popover-content].svelte-ishmsc {
@@ -3383,7 +3603,7 @@ export default Popover_multiple_triggers;
 		transform: scale(1);
 	}
 
-=== 4482 docs/src/previews/popover.svelte	js
+=== 4506 docs/src/previews/popover.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3532,13 +3752,15 @@ if (import.meta.hot) {
 	Popover_1 = $.hmr(Popover_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-ishmsc');
 		Popover_1[$.HMR].update(module.default);
 	});
 }
 
 export default Popover_1;
-=== 4288 docs/src/previews/progress.svelte	js
+=== 4312 docs/src/previews/progress.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3698,12 +3920,14 @@ if (import.meta.hot) {
 	Progress_1 = $.hmr(Progress_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Progress_1[$.HMR].update(module.default);
 	});
 }
 
 export default Progress_1;
-=== 4831 docs/src/previews/radio-group.svelte	js
+=== 4855 docs/src/previews/radio-group.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3869,11 +4093,31 @@ if (import.meta.hot) {
 	Radio_group = $.hmr(Radio_group);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Radio_group[$.HMR].update(module.default);
 	});
 }
 
 export default Radio_group;
+=== 380 docs/src/previews/radio-group.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 53,
+			"column": 4,
+			"character": 1237
+		},
+		"end": {
+			"line": 53,
+			"column": 36,
+			"character": 1269
+		}
+	}
+]
+
 === 397 docs/src/previews/select.svelte	css
 
 	[data-melt-select-content].svelte-1ctrcbj {
@@ -3895,7 +4139,7 @@ export default Radio_group;
 		transform: scale(1);
 	}
 
-=== 5687 docs/src/previews/select.svelte	js
+=== 5711 docs/src/previews/select.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4071,13 +4315,15 @@ if (import.meta.hot) {
 	Select_1 = $.hmr(Select_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1ctrcbj');
 		Select_1[$.HMR].update(module.default);
 	});
 }
 
 export default Select_1;
-=== 3161 docs/src/previews/slider.svelte	js
+=== 3185 docs/src/previews/slider.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4172,6 +4418,8 @@ if (import.meta.hot) {
 	Slider_1 = $.hmr(Slider_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Slider_1[$.HMR].update(module.default);
 	});
 }
@@ -4286,7 +4534,7 @@ export default Slider_1;
 		grid-column: 7 / 13;
 	}
 
-=== 14363 docs/src/previews/tabs.svelte	js
+=== 14387 docs/src/previews/tabs.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4691,12 +4939,32 @@ if (import.meta.hot) {
 	Tabs_1 = $.hmr(Tabs_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1upx803');
 		Tabs_1[$.HMR].update(module.default);
 	});
 }
 
 export default Tabs_1;
+=== 382 docs/src/previews/tabs.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 125,
+			"column": 5,
+			"character": 4397
+		},
+		"end": {
+			"line": 125,
+			"column": 52,
+			"character": 4444
+		}
+	}
+]
+
 === 1885 docs/src/previews/toaster.svelte	css
 
 	[popover] {
@@ -4775,7 +5043,7 @@ export default Tabs_1;
 		translate: 0 calc(var(--percentage) - var(--toast-gap));
 	}
 
-=== 8300 docs/src/previews/toaster.svelte	js
+=== 8324 docs/src/previews/toaster.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5085,6 +5353,8 @@ if (import.meta.hot) {
 	Toaster_1 = $.hmr(Toaster_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1n95umn');
 		Toaster_1[$.HMR].update(module.default);
 	});
@@ -5093,7 +5363,25 @@ if (import.meta.hot) {
 export default Toaster_1;
 
 $.delegate(['click']);
-=== 3189 docs/src/previews/toggle.svelte	js
+=== 348 docs/src/previews/toaster.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 114,
+			"column": 10,
+			"character": 3124
+		},
+		"end": {
+			"line": 114,
+			"column": 63,
+			"character": 3177
+		}
+	}
+]
+
+=== 3213 docs/src/previews/toggle.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5204,6 +5492,8 @@ if (import.meta.hot) {
 	Toggle_1 = $.hmr(Toggle_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Toggle_1[$.HMR].update(module.default);
 	});
 }
@@ -5231,7 +5521,7 @@ export default Toggle_1;
 		transform: scale(1);
 	}
 
-=== 3354 docs/src/previews/tooltip.svelte	js
+=== 3378 docs/src/previews/tooltip.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5348,13 +5638,15 @@ if (import.meta.hot) {
 	Tooltip_1 = $.hmr(Tooltip_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-23mhte');
 		Tooltip_1[$.HMR].update(module.default);
 	});
 }
 
 export default Tooltip_1;
-=== 10638 docs/src/previews/tree.svelte	js
+=== 10662 docs/src/previews/tree.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5745,6 +6037,8 @@ if (import.meta.hot) {
 	Tree_1 = $.hmr(Tree_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Tree_1[$.HMR].update(module.default);
 	});
 }
@@ -5752,11 +6046,25 @@ if (import.meta.hot) {
 export default Tree_1;
 
 $.delegate(['click']);
-=== 344 docs/src/previews/tree.svelte	warnings.json
+=== 723 docs/src/previews/tree.svelte	warnings.json
 [
 	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 111,
+			"column": 1,
+			"character": 2235
+		},
+		"end": {
+			"line": 111,
+			"column": 31,
+			"character": 2265
+		}
+	},
+	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 114,
 			"column": 2,
@@ -5770,7 +6078,7 @@ $.delegate(['click']);
 	}
 ]
 
-=== 2576 packages/melt/src/lib/builders/tests/ComboboxTest.svelte	js
+=== 2600 packages/melt/src/lib/builders/tests/ComboboxTest.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5863,12 +6171,14 @@ if (import.meta.hot) {
 	ComboboxTest = $.hmr(ComboboxTest);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ComboboxTest[$.HMR].update(module.default);
 	});
 }
 
 export default ComboboxTest;
-=== 2599 packages/melt/src/lib/builders/tests/SelectTest.svelte	js
+=== 2623 packages/melt/src/lib/builders/tests/SelectTest.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5965,6 +6275,8 @@ if (import.meta.hot) {
 	SelectTest = $.hmr(SelectTest);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SelectTest[$.HMR].update(module.default);
 	});
 }
@@ -6086,7 +6398,7 @@ export default SelectTest;
 		font-weight: bold;
 	}
 
-=== 6010 packages/melt/src/lib/builders/tests/SpatialMenuDisabledTest.svelte	js
+=== 6034 packages/melt/src/lib/builders/tests/SpatialMenuDisabledTest.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6301,17 +6613,19 @@ if (import.meta.hot) {
 	SpatialMenuDisabledTest = $.hmr(SpatialMenuDisabledTest);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1ir5fmg');
 		SpatialMenuDisabledTest[$.HMR].update(module.default);
 	});
 }
 
 export default SpatialMenuDisabledTest;
-=== 361 packages/melt/src/lib/builders/tests/SpatialMenuDisabledTest.svelte	warnings.json
+=== 1465 packages/melt/src/lib/builders/tests/SpatialMenuDisabledTest.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `wrap`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `wrap`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 41,
 			"column": 2,
@@ -6321,6 +6635,48 @@ export default SpatialMenuDisabledTest;
 			"line": 41,
 			"column": 6,
 			"character": 1144
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 63,
+			"column": 3,
+			"character": 1614
+		},
+		"end": {
+			"line": 63,
+			"column": 56,
+			"character": 1667
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 64,
+			"column": 3,
+			"character": 1671
+		},
+		"end": {
+			"line": 64,
+			"column": 74,
+			"character": 1742
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 70,
+			"column": 4,
+			"character": 1861
+		},
+		"end": {
+			"line": 70,
+			"column": 44,
+			"character": 1901
 		}
 	}
 ]
@@ -6347,7 +6703,7 @@ export default SpatialMenuDisabledTest;
 		opacity: 0.5;
 	}
 
-=== 3011 packages/melt/src/lib/builders/tests/SpatialMenuNavTest.svelte	js
+=== 3035 packages/melt/src/lib/builders/tests/SpatialMenuNavTest.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6466,17 +6822,19 @@ if (import.meta.hot) {
 	SpatialMenuNavTest = $.hmr(SpatialMenuNavTest);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-13vftyf');
 		SpatialMenuNavTest[$.HMR].update(module.default);
 	});
 }
 
 export default SpatialMenuNavTest;
-=== 1441 packages/melt/src/lib/builders/tests/SpatialMenuNavTest.svelte	warnings.json
+=== 1842 packages/melt/src/lib/builders/tests/SpatialMenuNavTest.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `initial`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `initial`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 11,
 			"column": 14,
@@ -6504,7 +6862,7 @@ export default SpatialMenuNavTest;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `wrap`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `wrap`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 43,
 			"column": 2,
@@ -6518,7 +6876,7 @@ export default SpatialMenuNavTest;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `crossAxis`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `crossAxis`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 44,
 			"column": 2,
@@ -6528,6 +6886,20 @@ export default SpatialMenuNavTest;
 			"line": 44,
 			"column": 11,
 			"character": 884
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 53,
+			"column": 3,
+			"character": 1098
+		},
+		"end": {
+			"line": 53,
+			"column": 67,
+			"character": 1162
 		}
 	}
 ]
@@ -6626,7 +6998,7 @@ export default SpatialMenuNavTest;
 		font-weight: bold;
 	}
 
-=== 5602 packages/melt/src/lib/builders/tests/SpatialMenuTest.svelte	js
+=== 5626 packages/melt/src/lib/builders/tests/SpatialMenuTest.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6825,17 +7197,19 @@ if (import.meta.hot) {
 	SpatialMenuTest = $.hmr(SpatialMenuTest);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-iqs62g');
 		SpatialMenuTest[$.HMR].update(module.default);
 	});
 }
 
 export default SpatialMenuTest;
-=== 1820 packages/melt/src/lib/builders/tests/SpatialMenuTest.svelte	warnings.json
+=== 2579 packages/melt/src/lib/builders/tests/SpatialMenuTest.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `items`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `items`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 45,
 			"column": 49,
@@ -6849,7 +7223,7 @@ export default SpatialMenuTest;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `wrap`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `wrap`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 57,
 			"column": 2,
@@ -6863,7 +7237,7 @@ export default SpatialMenuTest;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `crossAxis`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `crossAxis`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 58,
 			"column": 2,
@@ -6877,7 +7251,7 @@ export default SpatialMenuTest;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `toleranceCol`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `toleranceCol`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 59,
 			"column": 2,
@@ -6891,7 +7265,7 @@ export default SpatialMenuTest;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `toleranceRow`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `toleranceRow`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 60,
 			"column": 2,
@@ -6902,10 +7276,38 @@ export default SpatialMenuTest;
 			"column": 14,
 			"character": 1602
 		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 82,
+			"column": 3,
+			"character": 2056
+		},
+		"end": {
+			"line": 82,
+			"column": 48,
+			"character": 2101
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 87,
+			"column": 4,
+			"character": 2189
+		},
+		"end": {
+			"line": 87,
+			"column": 44,
+			"character": 2229
+		}
 	}
 ]
 
-=== 1980 packages/melt/src/lib/builders/tests/ToastTest.svelte	js
+=== 2004 packages/melt/src/lib/builders/tests/ToastTest.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6976,12 +7378,14 @@ if (import.meta.hot) {
 	ToastTest = $.hmr(ToastTest);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ToastTest[$.HMR].update(module.default);
 	});
 }
 
 export default ToastTest;
-=== 1283 packages/melt/src/lib/components/Accordion.svelte	js
+=== 1307 packages/melt/src/lib/components/Accordion.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7028,16 +7432,18 @@ if (import.meta.hot) {
 	Accordion = $.hmr(Accordion);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Accordion[$.HMR].update(module.default);
 	});
 }
 
 export default Accordion;
-=== 361 packages/melt/src/lib/components/Accordion.svelte	warnings.json
+=== 369 packages/melt/src/lib/components/Accordion.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 19,
 			"column": 18,
@@ -7051,7 +7457,7 @@ export default Accordion;
 	}
 ]
 
-=== 1147 packages/melt/src/lib/components/Avatar.svelte	js
+=== 1171 packages/melt/src/lib/components/Avatar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7096,16 +7502,18 @@ if (import.meta.hot) {
 	Avatar = $.hmr(Avatar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Avatar[$.HMR].update(module.default);
 	});
 }
 
 export default Avatar;
-=== 361 packages/melt/src/lib/components/Avatar.svelte	warnings.json
+=== 369 packages/melt/src/lib/components/Avatar.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 18,
 			"column": 48,
@@ -7119,7 +7527,7 @@ export default Avatar;
 	}
 ]
 
-=== 1301 packages/melt/src/lib/components/Collapsible.svelte	js
+=== 1325 packages/melt/src/lib/components/Collapsible.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7164,16 +7572,18 @@ if (import.meta.hot) {
 	Collapsible = $.hmr(Collapsible);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Collapsible[$.HMR].update(module.default);
 	});
 }
 
 export default Collapsible;
-=== 361 packages/melt/src/lib/components/Collapsible.svelte	warnings.json
+=== 369 packages/melt/src/lib/components/Collapsible.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 13,
@@ -7187,7 +7597,7 @@ export default Collapsible;
 	}
 ]
 
-=== 1567 packages/melt/src/lib/components/Combobox.svelte	js
+=== 1591 packages/melt/src/lib/components/Combobox.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7249,16 +7659,18 @@ if (import.meta.hot) {
 	Combobox = $.hmr(Combobox);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Combobox[$.HMR].update(module.default);
 	});
 }
 
 export default Combobox;
-=== 1079 packages/melt/src/lib/components/Combobox.svelte	warnings.json
+=== 1103 packages/melt/src/lib/components/Combobox.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 24,
 			"column": 18,
@@ -7272,7 +7684,7 @@ export default Combobox;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 26,
 			"column": 14,
@@ -7286,7 +7698,7 @@ export default Combobox;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 14,
@@ -7300,7 +7712,7 @@ export default Combobox;
 	}
 ]
 
-=== 1337 packages/melt/src/lib/components/FileUpload.svelte	js
+=== 1361 packages/melt/src/lib/components/FileUpload.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7350,16 +7762,18 @@ if (import.meta.hot) {
 	FileUpload_1 = $.hmr(FileUpload_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FileUpload_1[$.HMR].update(module.default);
 	});
 }
 
 export default FileUpload_1;
-=== 361 packages/melt/src/lib/components/FileUpload.svelte	warnings.json
+=== 369 packages/melt/src/lib/components/FileUpload.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 14,
 			"column": 13,
@@ -7373,7 +7787,7 @@ export default FileUpload_1;
 	}
 ]
 
-=== 1256 packages/melt/src/lib/components/PinInput.svelte	js
+=== 1280 packages/melt/src/lib/components/PinInput.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7418,16 +7832,18 @@ if (import.meta.hot) {
 	PinInput = $.hmr(PinInput);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		PinInput[$.HMR].update(module.default);
 	});
 }
 
 export default PinInput;
-=== 361 packages/melt/src/lib/components/PinInput.svelte	warnings.json
+=== 369 packages/melt/src/lib/components/PinInput.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 13,
@@ -7441,7 +7857,7 @@ export default PinInput;
 	}
 ]
 
-=== 1273 packages/melt/src/lib/components/Popover.svelte	js
+=== 1297 packages/melt/src/lib/components/Popover.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7487,16 +7903,18 @@ if (import.meta.hot) {
 	Popover = $.hmr(Popover);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Popover[$.HMR].update(module.default);
 	});
 }
 
 export default Popover;
-=== 719 packages/melt/src/lib/components/Popover.svelte	warnings.json
+=== 735 packages/melt/src/lib/components/Popover.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 13,
@@ -7510,7 +7928,7 @@ export default Popover;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 18,
 			"column": 14,
@@ -7524,7 +7942,7 @@ export default Popover;
 	}
 ]
 
-=== 1256 packages/melt/src/lib/components/Progress.svelte	js
+=== 1280 packages/melt/src/lib/components/Progress.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7569,16 +7987,18 @@ if (import.meta.hot) {
 	Progress = $.hmr(Progress);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Progress[$.HMR].update(module.default);
 	});
 }
 
 export default Progress;
-=== 361 packages/melt/src/lib/components/Progress.svelte	warnings.json
+=== 369 packages/melt/src/lib/components/Progress.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 13,
@@ -7592,7 +8012,7 @@ export default Progress;
 	}
 ]
 
-=== 1277 packages/melt/src/lib/components/RadioGroup.svelte	js
+=== 1301 packages/melt/src/lib/components/RadioGroup.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7637,16 +8057,18 @@ if (import.meta.hot) {
 	RadioGroup = $.hmr(RadioGroup);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RadioGroup[$.HMR].update(module.default);
 	});
 }
 
 export default RadioGroup;
-=== 361 packages/melt/src/lib/components/RadioGroup.svelte	warnings.json
+=== 369 packages/melt/src/lib/components/RadioGroup.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 13,
@@ -7660,7 +8082,7 @@ export default RadioGroup;
 	}
 ]
 
-=== 1545 packages/melt/src/lib/components/Select.svelte	js
+=== 1569 packages/melt/src/lib/components/Select.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7722,16 +8144,18 @@ if (import.meta.hot) {
 	Select = $.hmr(Select);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Select[$.HMR].update(module.default);
 	});
 }
 
 export default Select;
-=== 1079 packages/melt/src/lib/components/Select.svelte	warnings.json
+=== 1103 packages/melt/src/lib/components/Select.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 24,
 			"column": 18,
@@ -7745,7 +8169,7 @@ export default Select;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 26,
 			"column": 14,
@@ -7759,7 +8183,7 @@ export default Select;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 14,
@@ -7773,7 +8197,7 @@ export default Select;
 	}
 ]
 
-=== 1226 packages/melt/src/lib/components/Slider.svelte	js
+=== 1250 packages/melt/src/lib/components/Slider.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7818,16 +8242,18 @@ if (import.meta.hot) {
 	Slider = $.hmr(Slider);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Slider[$.HMR].update(module.default);
 	});
 }
 
 export default Slider;
-=== 361 packages/melt/src/lib/components/Slider.svelte	warnings.json
+=== 369 packages/melt/src/lib/components/Slider.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 13,
@@ -7841,7 +8267,7 @@ export default Slider;
 	}
 ]
 
-=== 1085 packages/melt/src/lib/components/SpatialMenu.svelte	js
+=== 1109 packages/melt/src/lib/components/SpatialMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7872,16 +8298,18 @@ if (import.meta.hot) {
 	SpatialMenu = $.hmr(SpatialMenu);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SpatialMenu[$.HMR].update(module.default);
 	});
 }
 
 export default SpatialMenu;
-=== 361 packages/melt/src/lib/components/SpatialMenu.svelte	warnings.json
+=== 369 packages/melt/src/lib/components/SpatialMenu.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 15,
 			"column": 44,
@@ -7895,7 +8323,7 @@ export default SpatialMenu;
 	}
 ]
 
-=== 1196 packages/melt/src/lib/components/Tabs.svelte	js
+=== 1220 packages/melt/src/lib/components/Tabs.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7940,16 +8368,18 @@ if (import.meta.hot) {
 	Tabs = $.hmr(Tabs);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Tabs[$.HMR].update(module.default);
 	});
 }
 
 export default Tabs;
-=== 361 packages/melt/src/lib/components/Tabs.svelte	warnings.json
+=== 369 packages/melt/src/lib/components/Tabs.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 13,
@@ -7963,7 +8393,7 @@ export default Tabs;
 	}
 ]
 
-=== 1193 packages/melt/src/lib/components/Toggle.svelte	js
+=== 1217 packages/melt/src/lib/components/Toggle.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8007,12 +8437,14 @@ if (import.meta.hot) {
 	Toggle = $.hmr(Toggle);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Toggle[$.HMR].update(module.default);
 	});
 }
 
 export default Toggle;
-=== 1182 packages/melt/src/lib/components/Tooltip.svelte	js
+=== 1206 packages/melt/src/lib/components/Tooltip.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8051,16 +8483,18 @@ if (import.meta.hot) {
 	Tooltip = $.hmr(Tooltip);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Tooltip[$.HMR].update(module.default);
 	});
 }
 
 export default Tooltip;
-=== 361 packages/melt/src/lib/components/Tooltip.svelte	warnings.json
+=== 369 packages/melt/src/lib/components/Tooltip.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 13,

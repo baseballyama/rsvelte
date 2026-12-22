@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 11897 src/routes/(admin)/account/(menu)/+layout.svelte	js
+=== 11923 src/routes/(admin)/account/(menu)/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/(admin)/account/(menu)/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -69,7 +69,7 @@ function _layout($$renderer, $$props) {
 			$.pop_element();
 			$$renderer.push(` <div class="container px-6 lg:px-12 py-3 lg:py-6">`);
 			$.push_element($$renderer, 'div', 54, 4);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$$renderer.push(`</div>`);
@@ -1275,7 +1275,25 @@ Settings_module.render = function () {
 };
 
 export default Settings_module;
-=== 999 src/routes/(admin)/account/+layout.svelte	js
+=== 310 src/routes/(admin)/account/(menu)/settings/settings_module.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 97,
+			"column": 8,
+			"character": 2516
+		},
+		"end": {
+			"line": 97,
+			"column": 34,
+			"character": 2542
+		}
+	}
+]
+
+=== 1025 src/routes/(admin)/account/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/(admin)/account/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1299,7 +1317,7 @@ function _layout($$renderer, $$props) {
 				return () => data.subscription.unsubscribe();
 			});
 
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -1455,6 +1473,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 310 src/routes/(admin)/account/create_profile/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 60,
+			"column": 8,
+			"character": 1493
+		},
+		"end": {
+			"line": 60,
+			"column": 34,
+			"character": 1519
+		}
+	}
+]
+
 === 1801 src/routes/(admin)/account/select_plan/+page.svelte	js
 _page[$.FILENAME] = 'src/routes/(admin)/account/select_plan/+page.svelte';
 
@@ -1545,7 +1581,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 9269 src/routes/(marketing)/+layout.svelte	js
+=== 9295 src/routes/(marketing)/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/(marketing)/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1687,7 +1723,7 @@ function _layout($$renderer, $$props) {
 			$.pop_element();
 			$$renderer.push(` <div>`);
 			$.push_element($$renderer, 'div', 80, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$$renderer.push(` <div class="grow">`);
@@ -2289,7 +2325,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 3915 src/routes/(marketing)/blog/(posts)/+layout.svelte	js
+=== 3941 src/routes/(marketing)/blog/(posts)/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/(marketing)/blog/(posts)/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -2380,7 +2416,7 @@ function _layout($$renderer, $$props) {
 			$$renderer.push(`${$.escape(currentPost().title)}</h1>`);
 			$.pop_element();
 			$$renderer.push(` `);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></article>`);
 			$.pop_element();
 
@@ -2859,7 +2895,25 @@ _page.render = function () {
 };
 
 export default _page;
-=== 1294 src/routes/(marketing)/login/+layout.svelte	js
+=== 313 src/routes/(marketing)/contact_us/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 115,
+			"column": 10,
+			"character": 3326
+		},
+		"end": {
+			"line": 115,
+			"column": 36,
+			"character": 3352
+		}
+	}
+]
+
+=== 1320 src/routes/(marketing)/login/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/(marketing)/login/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -2880,7 +2934,7 @@ function _layout($$renderer, $$props) {
 			$.push_element($$renderer, 'div', 17, 0);
 			$$renderer.push(`<div class="flex flex-col w-64 lg:w-80">`);
 			$.push_element($$renderer, 'div', 20, 2);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----> <div${$.attr_class(`mt-8 ${isEurope ? 'block' : 'hidden'}`)}>`);
 			$.push_element($$renderer, 'div', 22, 4);
 			$$renderer.push(`🍪 Logging in uses Cookies 🍪</div>`);
@@ -3906,7 +3960,7 @@ _error.render = function () {
 };
 
 export default _error;
-=== 1115 src/routes/+layout.svelte	js
+=== 1141 src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3931,7 +3985,7 @@ function _layout($$renderer, $$props) {
 			}
 
 			$$renderer.push(`<!--]--> `);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!---->`);
 
 			if ($$store_subs) $.unsubscribe_stores($$store_subs);

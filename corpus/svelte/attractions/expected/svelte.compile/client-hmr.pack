@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 1093 attractions/autocomplete/more-horizontal.svelte	js
+=== 1117 attractions/autocomplete/more-horizontal.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -26,12 +26,14 @@ if (import.meta.hot) {
 	More_horizontal = $.hmr(More_horizontal);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		More_horizontal[$.HMR].update(module.default);
 	});
 }
 
 export default More_horizontal;
-=== 977 attractions/date-picker/chevron-left.svelte	js
+=== 1001 attractions/date-picker/chevron-left.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -58,12 +60,14 @@ if (import.meta.hot) {
 	Chevron_left = $.hmr(Chevron_left);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Chevron_left[$.HMR].update(module.default);
 	});
 }
 
 export default Chevron_left;
-=== 985 attractions/date-picker/chevron-right.svelte	js
+=== 1009 attractions/date-picker/chevron-right.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -90,12 +94,14 @@ if (import.meta.hot) {
 	Chevron_right = $.hmr(Chevron_right);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Chevron_right[$.HMR].update(module.default);
 	});
 }
 
 export default Chevron_right;
-=== 922 attractions/dialog/x.svelte	js
+=== 946 attractions/dialog/x.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -122,12 +128,14 @@ if (import.meta.hot) {
 	X = $.hmr(X);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		X[$.HMR].update(module.default);
 	});
 }
 
 export default X;
-=== 1278 attractions/file-input/paperclip.svelte	js
+=== 1302 attractions/file-input/paperclip.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -168,6 +176,8 @@ if (import.meta.hot) {
 	Paperclip = $.hmr(Paperclip);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Paperclip[$.HMR].update(module.default);
 	});
 }
@@ -191,7 +201,7 @@ export default Paperclip;
 	}
 ]
 
-=== 1199 attractions/file-input/plus.svelte	js
+=== 1223 attractions/file-input/plus.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -232,6 +242,8 @@ if (import.meta.hot) {
 	Plus = $.hmr(Plus);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Plus[$.HMR].update(module.default);
 	});
 }
@@ -255,7 +267,7 @@ export default Plus;
 	}
 ]
 
-=== 1141 attractions/file-input/trash-2.svelte	js
+=== 1165 attractions/file-input/trash-2.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -282,6 +294,8 @@ if (import.meta.hot) {
 	Trash_2 = $.hmr(Trash_2);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Trash_2[$.HMR].update(module.default);
 	});
 }
@@ -290,7 +304,7 @@ export default Trash_2;
 === 1 attractions/loading/loading.svelte	css
 
 
-=== 1100 attractions/loading/loading.svelte	js
+=== 1124 attractions/loading/loading.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -331,6 +345,8 @@ if (import.meta.hot) {
 	Loading = $.hmr(Loading);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-94dn2m');
 		Loading[$.HMR].update(module.default);
 	});
@@ -397,7 +413,7 @@ export default Loading;
 	}
 ]
 
-=== 970 attractions/star-rating/star.svelte	js
+=== 994 attractions/star-rating/star.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -424,12 +440,14 @@ if (import.meta.hot) {
 	Star = $.hmr(Star);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Star[$.HMR].update(module.default);
 	});
 }
 
 export default Star;
-=== 964 attractions/time-picker/clock.svelte	js
+=== 988 attractions/time-picker/clock.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -456,6 +474,8 @@ if (import.meta.hot) {
 	Clock = $.hmr(Clock);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Clock[$.HMR].update(module.default);
 	});
 }
@@ -464,7 +484,7 @@ export default Clock;
 === 1 docs/src/containers/docs/showcase.svelte	css
 
 
-=== 2198 docs/src/containers/docs/showcase.svelte	js
+=== 2222 docs/src/containers/docs/showcase.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -558,6 +578,8 @@ if (import.meta.hot) {
 	Showcase = $.hmr(Showcase);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-4zzn3z');
 		Showcase[$.HMR].update(module.default);
 	});
@@ -599,7 +621,7 @@ export default Showcase;
 === 1 docs/src/containers/home/info-tiles.svelte	css
 
 
-=== 4102 docs/src/containers/home/info-tiles.svelte	js
+=== 4126 docs/src/containers/home/info-tiles.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -774,6 +796,8 @@ if (import.meta.hot) {
 	Info_tiles = $.hmr(Info_tiles);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-shr3a0');
 		Info_tiles[$.HMR].update(module.default);
 	});
@@ -798,7 +822,7 @@ export default Info_tiles;
 	}
 ]
 
-=== 1461 docs/src/mdsvex/layout-no-head.svelte	js
+=== 1485 docs/src/mdsvex/layout-no-head.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -849,6 +873,8 @@ if (import.meta.hot) {
 	Layout_no_head = $.hmr(Layout_no_head);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Layout_no_head[$.HMR].update(module.default);
 	});
 }
@@ -856,20 +882,6 @@ if (import.meta.hot) {
 export default Layout_no_head;
 === 644 docs/src/mdsvex/layout-no-head.svelte	warnings.json
 [
-	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 8,
-			"character": 8
-		},
-		"end": {
-			"line": 1,
-			"column": 24,
-			"character": 24
-		}
-	},
 	{
 		"code": "slot_element_deprecated",
 		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
@@ -883,13 +895,27 @@ export default Layout_no_head;
 			"column": 8,
 			"character": 809
 		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"column": 24,
+			"character": 24
+		}
 	}
 ]
 
 === 1 docs/src/mdsvex/li.svelte	css
 
 
-=== 791 docs/src/mdsvex/li.svelte	js
+=== 815 docs/src/mdsvex/li.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -919,6 +945,8 @@ if (import.meta.hot) {
 	Li = $.hmr(Li);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1fo7hsc');
 		Li[$.HMR].update(module.default);
 	});
@@ -946,7 +974,7 @@ export default Li;
 === 1 docs/src/mdsvex/mark.svelte	css
 
 
-=== 824 docs/src/mdsvex/mark.svelte	js
+=== 848 docs/src/mdsvex/mark.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -976,6 +1004,8 @@ if (import.meta.hot) {
 	Mark = $.hmr(Mark);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-62p4t6');
 		Mark[$.HMR].update(module.default);
 	});
@@ -1003,7 +1033,7 @@ export default Mark;
 === 1 docs/src/mdsvex/p.svelte	css
 
 
-=== 773 docs/src/mdsvex/p.svelte	js
+=== 797 docs/src/mdsvex/p.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1033,6 +1063,8 @@ if (import.meta.hot) {
 	P = $.hmr(P);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-ue9u3r');
 		P[$.HMR].update(module.default);
 	});
@@ -1060,7 +1092,7 @@ export default P;
 === 1 docs/src/mdsvex/table.svelte	css
 
 
-=== 842 docs/src/mdsvex/table.svelte	js
+=== 866 docs/src/mdsvex/table.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1090,6 +1122,8 @@ if (import.meta.hot) {
 	Table = $.hmr(Table);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1kpd94v');
 		Table[$.HMR].update(module.default);
 	});
@@ -1117,7 +1151,7 @@ export default Table;
 === 1 docs/src/mdsvex/td.svelte	css
 
 
-=== 790 docs/src/mdsvex/td.svelte	js
+=== 814 docs/src/mdsvex/td.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1147,6 +1181,8 @@ if (import.meta.hot) {
 	Td = $.hmr(Td);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-n8uprj');
 		Td[$.HMR].update(module.default);
 	});
@@ -1174,7 +1210,7 @@ export default Td;
 === 1 docs/src/mdsvex/th.svelte	css
 
 
-=== 1151 docs/src/mdsvex/th.svelte	js
+=== 1175 docs/src/mdsvex/th.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1222,6 +1258,8 @@ if (import.meta.hot) {
 	Th = $.hmr(Th);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-fhb04r');
 		Th[$.HMR].update(module.default);
 	});
@@ -1249,7 +1287,7 @@ export default Th;
 === 1 docs/src/mdsvex/tr.svelte	css
 
 
-=== 790 docs/src/mdsvex/tr.svelte	js
+=== 814 docs/src/mdsvex/tr.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1279,6 +1317,8 @@ if (import.meta.hot) {
 	Tr = $.hmr(Tr);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-d1wvlx');
 		Tr[$.HMR].update(module.default);
 	});
@@ -1306,7 +1346,7 @@ export default Tr;
 === 1 docs/src/mdsvex/ul.svelte	css
 
 
-=== 791 docs/src/mdsvex/ul.svelte	js
+=== 815 docs/src/mdsvex/ul.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1336,6 +1376,8 @@ if (import.meta.hot) {
 	Ul = $.hmr(Ul);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1ou718u');
 		Ul[$.HMR].update(module.default);
 	});
@@ -1363,7 +1405,7 @@ export default Ul;
 === 1 docs/src/routes/index.svelte	css
 
 
-=== 4753 docs/src/routes/index.svelte	js
+=== 4777 docs/src/routes/index.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1533,6 +1575,8 @@ if (import.meta.hot) {
 	Routes = $.hmr(Routes);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1iahb9e');
 		Routes[$.HMR].update(module.default);
 	});

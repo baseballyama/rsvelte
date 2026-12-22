@@ -72,5 +72,27 @@
 				"suggestions": null
 			}
 		]
+	},
+	"valid-compile/valid/svelte-config-runes-fn/legacy-input.svelte": {
+		"reason": "the fixture predates Svelte 5.62, which deprecates `on:` in legacy mode as well; 5.62 also warns legacy_mode_deprecated here, which rsvelte does not port yet",
+		"errors": [
+			{
+				"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)",
+				"line": 8,
+				"column": 9,
+				"suggestions": null
+			}
+		]
+	},
+	"valid-compile/valid/svelte-config-runes/legacy-opt-out-input.svelte": {
+		"reason": "the fixture predates Svelte 5.62, which deprecates `on:` in legacy mode as well; 5.62 also warns legacy_mode_deprecated here, which rsvelte does not port yet",
+		"errors": [
+			{
+				"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)",
+				"line": 10,
+				"column": 9,
+				"suggestions": null
+			}
+		]
 	}
 }

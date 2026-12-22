@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 2711 src/lib/components/action.svelte	js
+=== 2735 src/lib/components/action.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -106,12 +106,32 @@ if (import.meta.hot) {
 	Action_1 = $.hmr(Action_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Action_1[$.HMR].update(module.default);
 	});
 }
 
 export default Action_1;
-=== 22468 src/lib/components/code.svelte	js
+=== 378 src/lib/components/action.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 31,
+			"column": 2,
+			"character": 674
+		},
+		"end": {
+			"line": 31,
+			"column": 59,
+			"character": 731
+		}
+	}
+]
+
+=== 22492 src/lib/components/code.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1031,6 +1051,8 @@ if (import.meta.hot) {
 	Code_1 = $.hmr(Code_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Code_1[$.HMR].update(module.default);
 	});
 }
@@ -1047,7 +1069,7 @@ export default Code_1;
 		}
 	}
 
-=== 4478 src/lib/components/embed.svelte	js
+=== 4502 src/lib/components/embed.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1221,13 +1243,15 @@ if (import.meta.hot) {
 	Embed = $.hmr(Embed);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-2a7m49');
 		Embed[$.HMR].update(module.default);
 	});
 }
 
 export default Embed;
-=== 870 src/lib/components/notes.svelte	js
+=== 894 src/lib/components/notes.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1257,12 +1281,14 @@ if (import.meta.hot) {
 	Notes = $.hmr(Notes);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Notes[$.HMR].update(module.default);
 	});
 }
 
 export default Notes;
-=== 5584 src/lib/components/presentation.svelte	js
+=== 5608 src/lib/components/presentation.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1505,6 +1531,8 @@ if (import.meta.hot) {
 	Presentation = $.hmr(Presentation);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Presentation[$.HMR].update(module.default);
 	});
 }
@@ -1572,7 +1600,7 @@ export default Presentation;
 		}
 	}
 
-=== 6175 src/lib/components/recorder.svelte	js
+=== 6199 src/lib/components/recorder.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1819,6 +1847,8 @@ if (import.meta.hot) {
 	Recorder = $.hmr(Recorder);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1aujns6');
 		Recorder[$.HMR].update(module.default);
 	});
@@ -1827,7 +1857,7 @@ if (import.meta.hot) {
 export default Recorder;
 
 $.delegate(['click']);
-=== 2721 src/lib/components/slide.svelte	js
+=== 2745 src/lib/components/slide.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1914,12 +1944,14 @@ if (import.meta.hot) {
 	Slide = $.hmr(Slide);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Slide[$.HMR].update(module.default);
 	});
 }
 
 export default Slide;
-=== 2500 src/lib/components/slides.svelte	js
+=== 2524 src/lib/components/slides.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2021,18 +2053,52 @@ if (import.meta.hot) {
 	Slides = $.hmr(Slides);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Slides[$.HMR].update(module.default);
 	});
 }
 
 export default Slides;
+=== 752 src/lib/components/slides.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 26,
+			"column": 1,
+			"character": 591
+		},
+		"end": {
+			"line": 26,
+			"column": 53,
+			"character": 643
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 27,
+			"column": 1,
+			"character": 645
+		},
+		"end": {
+			"line": 30,
+			"column": 3,
+			"character": 766
+		}
+	}
+]
+
 === 47 src/lib/components/transition.svelte	css
 
 	.ignore.svelte-1oofcvt {
 		display: none;
 	}
 
-=== 6031 src/lib/components/transition.svelte	js
+=== 6055 src/lib/components/transition.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2278,13 +2344,47 @@ if (import.meta.hot) {
 	Transition_1 = $.hmr(Transition_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1oofcvt');
 		Transition_1[$.HMR].update(module.default);
 	});
 }
 
 export default Transition_1;
-=== 866 src/routes/+layout.svelte	js
+=== 726 src/lib/components/transition.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 147,
+			"column": 2,
+			"character": 3355
+		},
+		"end": {
+			"line": 147,
+			"column": 67,
+			"character": 3420
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 153,
+			"column": 2,
+			"character": 3522
+		},
+		"end": {
+			"line": 153,
+			"column": 27,
+			"character": 3547
+		}
+	}
+]
+
+=== 890 src/routes/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2318,12 +2418,14 @@ if (import.meta.hot) {
 	_layout = $.hmr(_layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_layout[$.HMR].update(module.default);
 	});
 }
 
 export default _layout;
-=== 12693 src/routes/+page.svelte	js
+=== 12717 src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2759,12 +2861,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 1229 src/routes/file-based/+page.svelte	js
+=== 1253 src/routes/file-based/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2815,12 +2919,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 736 src/slides/100/slide.svelte	js
+=== 760 src/slides/100/slide.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2847,12 +2953,14 @@ if (import.meta.hot) {
 	Slide = $.hmr(Slide);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Slide[$.HMR].update(module.default);
 	});
 }
 
 export default Slide;
-=== 5289 src/slides/200/slide.svelte	js
+=== 5313 src/slides/200/slide.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3057,12 +3165,14 @@ if (import.meta.hot) {
 	Slide = $.hmr(Slide);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Slide[$.HMR].update(module.default);
 	});
 }
 
 export default Slide;
-=== 3701 src/slides/300/slide.svelte	js
+=== 3725 src/slides/300/slide.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3214,12 +3324,14 @@ if (import.meta.hot) {
 	Slide = $.hmr(Slide);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Slide[$.HMR].update(module.default);
 	});
 }
 
 export default Slide;
-=== 916 src/slides/400/slide.svelte	js
+=== 940 src/slides/400/slide.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3247,6 +3359,8 @@ if (import.meta.hot) {
 	Slide = $.hmr(Slide);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Slide[$.HMR].update(module.default);
 	});
 }

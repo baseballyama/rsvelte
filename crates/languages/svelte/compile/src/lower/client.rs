@@ -38,6 +38,7 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_svelte_semantic::analyze::Analysis;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, CompilerSyntaxTree};
 use rsvelte_svelte_semantic::resolve::Resolution;
+pub use rsvelte_svelte_syntax::names::PASSIVE_EVENTS;
 use rsvelte_typescript_tree::{ExpressionIdentifier, Tree};
 use rustc_hash::{FxHashMap, FxHashSet};
 
@@ -48,9 +49,6 @@ use super::script::Read;
 use super::{Builder, Prepared, props_id_declaration, takes_props, uses_slots};
 use crate::input::{Renderer, Target};
 use crate::render_plan::RenderPlan;
-
-/// Svelte's passive events: a listener for them cannot prevent the default.
-pub const PASSIVE_EVENTS: &[&str] = &["touchstart", "touchmove"];
 
 type R<T> = Result<T, Diagnostic>;
 
@@ -427,7 +425,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let b = self.b;
         let name = self.component_name.as_str();
         let hot = || b.member(Expression::new_import_meta(SPAN, b), "hot");
-        let mut accept = Vec::new();
+        // Vite passes no module when the updated one fails to load.
+        let missing = b.unary(oxc_ast::ast::UnaryOperator::LogicalNot, b.id("module"));
+        let mut accept = vec![b.if_(missing, b.return_(None), None)];
         if let Some(hash) = &self.identity.stylesheet_hash {
             accept.push(b.statement(b.runtime("cleanup_styles", [b.string(hash)])));
         }

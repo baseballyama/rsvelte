@@ -1,0 +1,2 @@
+warning action_deprecated 12:4-12:15 Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead
+    https://svelte.dev/e/action_deprecated

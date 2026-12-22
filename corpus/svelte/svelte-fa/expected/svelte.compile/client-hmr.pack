@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 713 src/routes/+layout.svelte	js
+=== 737 src/routes/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -26,6 +26,8 @@ if (import.meta.hot) {
 	_layout = $.hmr(_layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_layout[$.HMR].update(module.default);
 	});
 }
@@ -49,7 +51,7 @@ export default _layout;
 	}
 ]
 
-=== 1195 src/routes/+page.svelte	js
+=== 1219 src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -92,12 +94,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 7216 src/routes/components/sections/additional-styling.svelte	js
+=== 7240 src/routes/components/sections/additional-styling.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -489,12 +493,14 @@ if (import.meta.hot) {
 	Additional_styling = $.hmr(Additional_styling);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Additional_styling[$.HMR].update(module.default);
 	});
 }
 
 export default Additional_styling;
-=== 2970 src/routes/components/sections/animating-icons.svelte	js
+=== 2994 src/routes/components/sections/animating-icons.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -649,12 +655,14 @@ if (import.meta.hot) {
 	Animating_icons = $.hmr(Animating_icons);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Animating_icons[$.HMR].update(module.default);
 	});
 }
 
 export default Animating_icons;
-=== 2630 src/routes/components/sections/basic-use.svelte	js
+=== 2654 src/routes/components/sections/basic-use.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -762,12 +770,14 @@ if (import.meta.hot) {
 	Basic_use = $.hmr(Basic_use);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Basic_use[$.HMR].update(module.default);
 	});
 }
 
 export default Basic_use;
-=== 6227 src/routes/components/sections/duotone-icons.svelte	js
+=== 6251 src/routes/components/sections/duotone-icons.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1064,12 +1074,14 @@ if (import.meta.hot) {
 	Duotone_icons = $.hmr(Duotone_icons);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Duotone_icons[$.HMR].update(module.default);
 	});
 }
 
 export default Duotone_icons;
-=== 3194 src/routes/components/sections/installation.svelte	js
+=== 3218 src/routes/components/sections/installation.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1193,12 +1205,14 @@ if (import.meta.hot) {
 	Installation = $.hmr(Installation);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Installation[$.HMR].update(module.default);
 	});
 }
 
 export default Installation;
-=== 9415 src/routes/components/sections/layering-and-text.svelte	js
+=== 9439 src/routes/components/sections/layering-and-text.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1660,12 +1674,14 @@ if (import.meta.hot) {
 	Layering_and_text = $.hmr(Layering_and_text);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Layering_and_text[$.HMR].update(module.default);
 	});
 }
 
 export default Layering_and_text;
-=== 7562 src/routes/components/sections/power-transforms.svelte	js
+=== 7586 src/routes/components/sections/power-transforms.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2076,12 +2092,14 @@ if (import.meta.hot) {
 	Power_transforms = $.hmr(Power_transforms);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Power_transforms[$.HMR].update(module.default);
 	});
 }
 
 export default Power_transforms;
-=== 2270 src/routes/docs.svelte	js
+=== 2294 src/routes/docs.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2142,6 +2160,8 @@ if (import.meta.hot) {
 	Docs = $.hmr(Docs);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Docs[$.HMR].update(module.default);
 	});
 }
@@ -2164,7 +2184,7 @@ export default Docs;
     }
   }
 
-=== 9192 src/routes/showcase.svelte	js
+=== 9216 src/routes/showcase.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2483,17 +2503,19 @@ if (import.meta.hot) {
 	Showcase = $.hmr(Showcase);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-8eaich');
 		Showcase[$.HMR].update(module.default);
 	});
 }
 
 export default Showcase;
-=== 1072 src/routes/showcase.svelte	warnings.json
+=== 1079 src/routes/showcase.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:submit` to listen to the submit event is deprecated. Use the event attribute `onsubmit` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:submit` to forward events is deprecated. Accept and forward a callback prop such as `onsubmit` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 78,
 			"column": 12,

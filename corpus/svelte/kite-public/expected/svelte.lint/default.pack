@@ -28,7 +28,7 @@
 134:3 134:10 no-undef "'console' is not defined."
 155:3 155:10 no-undef "'console' is not defined."
 
-=== 45730 src/lib/components/AppNavigation.svelte	lint.txt
+=== 46552 src/lib/components/AppNavigation.svelte	lint.txt
 1:1 84:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -435,6 +435,7 @@
 205:1 205:69 svelte/no-unused-class-name "Unused class \"relative\"."
 205:1 205:69 svelte/no-unused-class-name "Unused class \"flex\"."
 205:46 205:68 svelte/max-attributes-per-line "'class:is-open' should be on a new line."
+205:46 205:68 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 206:1 206:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 207:1 207:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 207:3 215:4 svelte/button-has-type "Missing an explicit type attribute for button."
@@ -458,6 +459,7 @@
 211:4 211:202 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 212:1 212:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 212:4 212:44 svelte/sort-attributes "Attribute 'class:app-menu-button--selected' should go before 'onclick'."
+212:4 212:44 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 213:1 213:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 213:4 213:24 svelte/sort-attributes "Attribute 'aria-haspopup' should go before 'onclick'."
 214:1 214:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -510,6 +512,7 @@
 231:6 237:7 svelte/no-unused-class-name "Unused class \"nav-item-link\"."
 232:1 232:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 233:1 233:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
+233:7 233:48 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 234:1 234:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 235:1 235:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 236:1 236:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
@@ -537,6 +540,7 @@
 258:1 258:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 259:1 259:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 259:36 259:78 svelte/max-attributes-per-line "'class:app-menu-label--active' should be on a new line."
+259:36 259:78 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 260:1 260:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 261:1 261:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 262:1 262:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
@@ -648,7 +652,7 @@
 6:2 6:63 svelte/no-unused-class-name "Unused class \"font-bold\"."
 6:2 6:63 svelte/no-unused-class-name "Unused class \"uppercase\"."
 
-=== 87472 src/lib/components/ChaosIndex.svelte	lint.txt
+=== 87954 src/lib/components/ChaosIndex.svelte	lint.txt
 1:1 411:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -1166,6 +1170,7 @@
 489:1 489:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."
 490:1 490:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."
 490:11 490:56 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+490:11 490:56 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 491:1 491:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."
 491:11 491:63 svelte/no-unused-class-name "Unused class \"mb-6\"."
 491:11 491:63 svelte/no-unused-class-name "Unused class \"flex\"."
@@ -1315,6 +1320,7 @@
 562:1 562:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."
 563:1 563:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."
 563:11 563:75 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+563:11 563:75 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 564:1 564:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."
 564:11 564:75 svelte/no-unused-class-name "Unused class \"mb-6\"."
 564:11 564:75 svelte/no-unused-class-name "Unused class \"rounded-lg\"."
@@ -2808,7 +2814,7 @@
 102:9 102:40 svelte/no-unused-class-name "Unused class \"sm:inline\"."
 102:81 103:9 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
 
-=== 50390 src/lib/components/Header.svelte	lint.txt
+=== 50596 src/lib/components/Header.svelte	lint.txt
 1:1 327:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -3291,6 +3297,7 @@
 478:15 478:37 svelte/sort-attributes "Attribute 'disabled' should go before 'onclick'."
 479:15 479:77 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 480:15 480:50 svelte/sort-attributes "Attribute 'class:cursor-pointer' should go before 'onclick'."
+480:15 480:50 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 481:15 481:49 svelte/sort-attributes "Attribute 'class:cursor-default' should go before 'onclick'."
 483:15 490:17 svelte/no-unused-class-name "Unused class \"w-[90px]\"."
 483:15 490:17 svelte/no-unused-class-name "Unused class \"h-auto\"."
@@ -4889,7 +4896,7 @@
 355:34 355:44 svelte/max-attributes-per-line "'stroke' should be on a new line."
 355:45 355:65 svelte/sort-attributes "Attribute 'class' should go before 'size'."
 
-=== 60886 src/lib/components/Select.svelte	lint.txt
+=== 61849 src/lib/components/Select.svelte	lint.txt
 1:1 348:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -5292,6 +5299,7 @@
 436:5 440:6 svelte/no-unused-class-name "Unused class \"text-ellipsis\"."
 436:5 440:6 svelte/no-unused-class-name "Unused class \"whitespace-nowrap\"."
 442:9 442:53 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+442:9 442:53 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 452:5 452:49 svelte/no-unused-class-name "Unused class \"relative\"."
 452:5 452:49 svelte/no-unused-class-name "Unused class \"h-4\"."
 452:5 452:49 svelte/no-unused-class-name "Unused class \"w-4\"."
@@ -5377,6 +5385,7 @@
 523:17 523:81 svelte/no-unused-class-name "Unused class \"dark:text-gray-400\"."
 527:17 527:55 svelte/require-each-key "Each block should have a key"
 528:19 528:77 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+528:19 528:77 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 530:21 533:22 svelte/no-unused-class-name "Unused class \"px-4\"."
 530:21 533:22 svelte/no-unused-class-name "Unused class \"py-2\"."
 530:21 533:22 svelte/no-unused-class-name "Unused class \"text-center\"."
@@ -5510,6 +5519,7 @@
 631:1 631:23 svelte/indent "Expected indentation of 28 spaces but found 22 spaces."
 632:1 632:25 svelte/indent "Expected indentation of 30 spaces but found 24 spaces."
 632:25 632:61 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+632:25 632:61 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 633:1 633:25 svelte/indent "Expected indentation of 30 spaces but found 24 spaces."
 634:1 634:23 svelte/indent "Expected indentation of 28 spaces but found 22 spaces."
 635:1 635:23 svelte/indent "Expected indentation of 28 spaces but found 22 spaces."
@@ -5634,6 +5644,7 @@
 737:1 737:25 svelte/indent "Expected indentation of 26 spaces but found 24 spaces."
 738:1 738:27 svelte/indent "Expected indentation of 28 spaces but found 26 spaces."
 738:27 738:63 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+738:27 738:63 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 739:1 739:27 svelte/indent "Expected indentation of 28 spaces but found 26 spaces."
 740:1 740:25 svelte/indent "Expected indentation of 26 spaces but found 24 spaces."
 741:1 741:25 svelte/indent "Expected indentation of 26 spaces but found 24 spaces."
@@ -5649,7 +5660,7 @@
 753:1 753:23 svelte/indent "Expected indentation of 24 spaces but found 22 spaces."
 754:1 754:21 svelte/indent "Expected indentation of 22 spaces but found 20 spaces."
 
-=== 60922 src/lib/components/Settings.svelte	lint.txt
+=== 62434 src/lib/components/Settings.svelte	lint.txt
 1:1 335:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -6003,6 +6014,7 @@
 351:1 351:7 svelte/indent "Expected indentation of 8 spaces but found 6 spaces."
 352:1 352:7 svelte/indent "Expected indentation of 8 spaces but found 6 spaces."
 353:1 353:7 svelte/indent "Expected indentation of 8 spaces but found 6 spaces."
+353:7 353:45 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 354:1 354:7 svelte/indent "Expected indentation of 8 spaces but found 6 spaces."
 355:1 355:7 svelte/indent "Expected indentation of 8 spaces but found 6 spaces."
 356:1 356:5 svelte/indent "Expected indentation of 6 spaces but found 4 spaces."
@@ -6015,6 +6027,7 @@
 358:7 358:115 svelte/no-unused-class-name "Unused class \"dark:bg-gray-800\"."
 358:7 358:115 svelte/no-unused-class-name "Unused class \"md:hidden\"."
 358:78 358:114 svelte/max-attributes-per-line "'class:md:hidden' should be on a new line."
+358:78 358:114 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 359:1 359:9 svelte/indent "Expected indentation of 10 spaces but found 8 spaces."
 360:1 360:9 svelte/indent "Expected indentation of 10 spaces but found 8 spaces."
 360:9 360:68 svelte/no-unused-class-name "Unused class \"mb-3\"."
@@ -6121,6 +6134,7 @@
 398:19 398:146 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 399:1 399:19 svelte/indent "Expected indentation of 20 spaces but found 18 spaces."
 399:19 399:63 svelte/sort-attributes "Attribute 'class:border-blue-500' should go before 'onclick'."
+399:19 399:63 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 400:1 400:19 svelte/indent "Expected indentation of 20 spaces but found 18 spaces."
 400:19 400:61 svelte/sort-attributes "Attribute 'class:text-blue-600' should go before 'onclick'."
 401:1 401:19 svelte/indent "Expected indentation of 20 spaces but found 18 spaces."
@@ -6143,6 +6157,7 @@
 411:1 411:19 svelte/indent "Expected indentation of 20 spaces but found 18 spaces."
 412:1 412:21 svelte/indent "Expected indentation of 22 spaces but found 20 spaces."
 412:21 412:45 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+412:21 412:45 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 413:1 413:21 svelte/indent "Expected indentation of 22 spaces but found 20 spaces."
 414:1 414:19 svelte/indent "Expected indentation of 20 spaces but found 18 spaces."
 415:1 415:19 svelte/indent "Expected indentation of 20 spaces but found 18 spaces."
@@ -6274,6 +6289,7 @@
 460:11 460:30 svelte/require-each-key "Each block should have a key"
 461:1 461:13 svelte/indent "Expected indentation of 16 spaces but found 12 spaces."
 461:13 461:37 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+461:13 461:37 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 462:1 462:13 svelte/indent "Expected indentation of 16 spaces but found 12 spaces."
 462:13 473:14 svelte/button-has-type "Missing an explicit type attribute for button."
 462:13 473:14 svelte/no-unused-class-name "Unused class \"w-full\"."
@@ -6320,6 +6336,7 @@
 483:7 483:142 svelte/no-unused-class-name "Unused class \"md:rounded-r-xl\"."
 483:7 483:142 svelte/no-unused-class-name "Unused class \"md:rounded-xl\"."
 483:57 483:99 svelte/max-attributes-per-line "'class:md:rounded-r-xl' should be on a new line."
+483:57 483:99 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 484:1 484:9 svelte/indent "Expected indentation of 10 spaces but found 8 spaces."
 485:1 485:9 svelte/indent "Expected indentation of 10 spaces but found 8 spaces."
 485:9 485:85 svelte/no-unused-class-name "Unused class \"hidden\"."
@@ -6328,6 +6345,7 @@
 485:9 485:85 svelte/no-unused-class-name "Unused class \"pb-0\"."
 485:9 485:85 svelte/no-unused-class-name "Unused class \"md:flex\"."
 485:50 485:84 svelte/max-attributes-per-line "'class:md:flex' should be on a new line."
+485:50 485:84 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 486:1 486:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."
 486:11 491:12 svelte/button-has-type "Missing an explicit type attribute for button."
 486:11 491:12 svelte/no-unused-class-name "Unused class \"text-gray-500\"."
@@ -6669,7 +6687,7 @@
 267:28 267:40 svelte/max-attributes-per-line "'stroke' should be on a new line."
 267:41 267:59 svelte/sort-attributes "Attribute 'class' should go before 'size'."
 
-=== 35085 src/lib/components/SourceOverlay.svelte	lint.txt
+=== 35703 src/lib/components/SourceOverlay.svelte	lint.txt
 1:1 173:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -6904,6 +6922,7 @@
 231:13 244:14 svelte/no-unused-class-name "Unused class \"text-gray-400\"."
 235:15 235:125 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 236:15 236:86 svelte/sort-attributes "Attribute 'class:text-blue-500' should go before 'onclick'."
+236:15 236:86 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 237:15 237:87 svelte/sort-attributes "Attribute 'class:text-gray-400' should go before 'onclick'."
 238:15 240:72 svelte/sort-attributes "Attribute 'aria-label' should go before 'onclick'."
 252:13 256:14 svelte/button-has-type "Missing an explicit type attribute for button."
@@ -6959,6 +6978,7 @@
 303:21 303:34 svelte/sort-attributes "Attribute 'alt' should go before 'src'."
 304:21 304:108 svelte/sort-attributes "Attribute 'class' should go before 'src'."
 305:21 305:70 svelte/sort-attributes "Attribute 'class:opacity-0' should go before 'src'."
+305:21 305:70 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 306:21 308:23 svelte/sort-attributes "Attribute 'onload' should go before 'src'."
 307:43 307:59 no-undef "'HTMLImageElement' is not defined."
 309:21 314:23 svelte/sort-attributes "Attribute 'onerror' should go before 'src'."
@@ -7000,6 +7020,7 @@
 349:13 355:14 svelte/no-unused-class-name "Unused class \"transform\"."
 349:13 355:14 svelte/no-unused-class-name "Unused class \"transition-transform\"."
 349:13 355:14 svelte/no-unused-class-name "Unused class \"rotate-180\"."
+351:15 351:48 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 353:15 353:34 svelte/sort-attributes "Attribute 'viewBox' should go before 'xmlns'."
 354:15 354:34 svelte/sort-attributes "Attribute 'fill' should go before 'xmlns'."
 358:17 358:135 svelte/sort-attributes "Attribute 'd' should go before 'fill-rule'."
@@ -7125,7 +7146,7 @@
 503:23 503:42 svelte/sort-attributes "Attribute 'fill' should go before 'xmlns'."
 506:25 506:742 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
 
-=== 10433 src/lib/components/SplashScreen.svelte	lint.txt
+=== 10839 src/lib/components/SplashScreen.svelte	lint.txt
 1:1 55:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -7200,6 +7221,7 @@
 65:9 65:15 svelte/sort-attributes "Attribute 'alt' should go before 'src'."
 66:9 66:65 svelte/sort-attributes "Attribute 'class' should go before 'src'."
 67:9 67:39 svelte/sort-attributes "Attribute 'class:brightness-75' should go before 'src'."
+67:9 67:39 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 68:9 68:31 svelte/sort-attributes "Attribute 'class:sepia' should go before 'src'."
 69:9 69:45 svelte/sort-attributes "Attribute 'class:hue-rotate-[320deg]' should go before 'src'."
 70:9 70:38 svelte/sort-attributes "Attribute 'class:saturate-150' should go before 'src'."
@@ -7215,6 +7237,7 @@
 78:9 78:15 svelte/sort-attributes "Attribute 'alt' should go before 'src'."
 79:9 79:68 svelte/sort-attributes "Attribute 'class' should go before 'src'."
 80:9 80:39 svelte/sort-attributes "Attribute 'class:brightness-75' should go before 'src'."
+80:9 80:39 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 81:9 81:31 svelte/sort-attributes "Attribute 'class:sepia' should go before 'src'."
 82:9 82:45 svelte/sort-attributes "Attribute 'class:hue-rotate-[320deg]' should go before 'src'."
 83:9 83:38 svelte/sort-attributes "Attribute 'class:saturate-150' should go before 'src'."
@@ -7265,7 +7288,7 @@
 125:5 125:76 svelte/no-unused-class-name "Unused class \"text-gray-500\"."
 125:5 125:76 svelte/no-unused-class-name "Unused class \"dark:text-gray-400\"."
 
-=== 31476 src/lib/components/StoryList.svelte	lint.txt
+=== 33398 src/lib/components/StoryList.svelte	lint.txt
 1:1 265:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -7582,13 +7605,21 @@
 338:15 338:49 svelte/no-unused-class-name "Unused class \"font-medium\"."
 342:13 342:34 svelte/no-unused-class-name "Unused class \"text-base\"."
 351:7 352:64 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+351:7 352:64 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 353:7 353:64 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+353:7 353:64 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 354:7 354:79 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+354:7 354:79 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 355:7 355:62 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+355:7 355:62 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 356:7 356:77 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+356:7 356:77 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 357:7 357:62 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+357:7 357:62 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 358:7 358:109 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+358:7 358:109 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 359:7 359:158 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+359:7 359:158 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 363:9 363:97 svelte/no-unused-class-name "Unused class \"mb-4\"."
 363:9 363:97 svelte/no-unused-class-name "Unused class \"mt-8\"."
 363:9 363:97 svelte/no-unused-class-name "Unused class \"first:mt-0\"."
@@ -7767,7 +7798,7 @@
 101:9 101:104 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
 103:9 103:38 svelte/no-unused-class-name "Unused class \"whitespace-nowrap\"."
 
-=== 9167 src/lib/components/Toast.svelte	lint.txt
+=== 9405 src/lib/components/Toast.svelte	lint.txt
 1:1 32:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -7812,6 +7843,7 @@
 37:1 37:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 38:1 38:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 38:4 38:39 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+38:4 38:39 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 39:1 39:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 39:4 42:5 svelte/no-unused-class-name "Unused class \"p-4\"."
 39:4 42:5 svelte/no-unused-class-name "Unused class \"rounded-lg\"."
@@ -8677,7 +8709,7 @@
 10:1 10:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 13:21 13:30 svelte/max-attributes-per-line "'onClose' should be on a new line."
 
-=== 8094 src/lib/components/common/FaviconImage.svelte	lint.txt
+=== 8299 src/lib/components/common/FaviconImage.svelte	lint.txt
 1:1 110:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 4:1 4:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -8772,6 +8804,7 @@
 114:3 114:35 svelte/sort-attributes "Attribute 'alt' should go before 'src'."
 115:3 115:20 svelte/sort-attributes "Attribute 'class' should go before 'src'."
 116:3 116:37 svelte/sort-attributes "Attribute 'class:high-quality' should go before 'src'."
+116:3 116:37 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 117:3 117:35 svelte/sort-attributes "Attribute 'class:needs-invert' should go before 'src'."
 118:3 118:12 svelte/sort-attributes "Attribute 'loading' should go before 'src'."
 119:3 119:26 svelte/sort-attributes "Attribute 'crossorigin' should go before 'src'."
@@ -9159,7 +9192,7 @@
 428:10 428:26 svelte/prefer-style-directive "Can use style directives instead."
 428:27 428:44 svelte/prefer-style-directive "Can use style directives instead."
 
-=== 39573 src/lib/components/contribute/ContributeCategoryStep.svelte	lint.txt
+=== 40293 src/lib/components/contribute/ContributeCategoryStep.svelte	lint.txt
 1:1 120:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -9374,8 +9407,10 @@
 178:1 178:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 179:1 179:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 179:5 179:67 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+179:5 179:67 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 180:1 180:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 180:5 180:60 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+180:5 180:60 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 182:1 182:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 183:1 183:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 183:6 183:72 svelte/no-unused-class-name "Unused class \"mt-3\"."
@@ -9502,6 +9537,7 @@
 247:1 247:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 248:1 248:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 248:5 248:60 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+248:5 248:60 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 249:1 249:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 250:1 250:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 250:6 250:90 svelte/no-unused-class-name "Unused class \"mt-3\"."
@@ -10029,7 +10065,7 @@
 226:1 226:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 227:1 227:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 29951 src/lib/components/contribute/ContributeHistory.svelte	lint.txt
+=== 30667 src/lib/components/contribute/ContributeHistory.svelte	lint.txt
 1:1 74:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -10110,8 +10146,10 @@
 82:1 82:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 83:1 83:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 83:4 83:64 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+83:4 83:64 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 84:1 84:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 84:4 84:56 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+84:4 84:56 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 85:1 85:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 85:4 85:58 svelte/no-unused-class-name "Unused class \"rounded-md\"."
 85:4 85:58 svelte/no-unused-class-name "Unused class \"bg-primary-50\"."
@@ -10253,6 +10291,7 @@
 161:8 161:32 svelte/require-each-key "Each block should have a key"
 162:1 162:9 svelte/indent "Expected indentation of 16 spaces but found 8 whitespaces."
 162:9 164:60 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+162:9 164:60 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 163:1 163:10 svelte/indent "Expected indentation of 18 spaces but found 9 whitespaces."
 164:1 164:10 svelte/indent "Expected indentation of 18 spaces but found 9 whitespaces."
 165:1 165:9 svelte/indent "Expected indentation of 16 spaces but found 8 whitespaces."
@@ -10403,7 +10442,7 @@
 237:1 237:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 238:1 238:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 72958 src/lib/components/contribute/ContributeOnboarding.svelte	lint.txt
+=== 73984 src/lib/components/contribute/ContributeOnboarding.svelte	lint.txt
 1:1 159:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -10607,6 +10646,7 @@
 183:2 183:55 svelte/no-unused-class-name "Unused class \"space-y-12\"."
 184:1 184:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 185:1 185:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+185:12 185:22 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 185:23 185:45 svelte/max-attributes-per-line "'class' should be on a new line."
 185:23 185:45 svelte/sort-attributes "Attribute 'class' should go before 'use:reveal'."
 186:1 186:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -10865,6 +10905,7 @@
 294:3 294:36 svelte/no-unused-class-name "Unused class \"border-primary-200\"."
 296:1 296:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 297:1 297:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+297:12 297:22 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 297:23 297:45 svelte/max-attributes-per-line "'class' should be on a new line."
 297:23 297:45 svelte/sort-attributes "Attribute 'class' should go before 'use:reveal'."
 298:1 298:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -10998,6 +11039,7 @@
 372:3 372:36 svelte/no-unused-class-name "Unused class \"border-primary-200\"."
 374:1 374:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 375:1 375:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+375:12 375:22 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 375:23 375:45 svelte/max-attributes-per-line "'class' should be on a new line."
 375:23 375:45 svelte/sort-attributes "Attribute 'class' should go before 'use:reveal'."
 376:1 376:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -11099,6 +11141,7 @@
 425:3 425:36 svelte/no-unused-class-name "Unused class \"border-primary-200\"."
 427:1 427:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 428:1 428:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+428:12 428:22 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 428:23 428:45 svelte/max-attributes-per-line "'class' should be on a new line."
 428:23 428:45 svelte/sort-attributes "Attribute 'class' should go before 'use:reveal'."
 429:1 429:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -11161,6 +11204,7 @@
 462:3 462:36 svelte/no-unused-class-name "Unused class \"border-primary-200\"."
 464:1 464:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 465:1 465:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+465:12 465:22 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 465:23 465:45 svelte/max-attributes-per-line "'class' should be on a new line."
 465:23 465:45 svelte/sort-attributes "Attribute 'class' should go before 'use:reveal'."
 466:1 466:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -11258,6 +11302,7 @@
 504:1 504:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 504:3 504:63 svelte/no-unused-class-name "Unused class \"text-center\"."
 504:3 504:63 svelte/no-unused-class-name "Unused class \"pt-4\"."
+504:12 504:22 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 504:23 504:62 svelte/max-attributes-per-line "'class' should be on a new line."
 504:23 504:62 svelte/sort-attributes "Attribute 'class' should go before 'use:reveal'."
 505:1 505:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -11308,7 +11353,7 @@
 526:1 526:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 527:1 527:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 31492 src/lib/components/contribute/ContributeSubmitStep.svelte	lint.txt
+=== 31732 src/lib/components/contribute/ContributeSubmitStep.svelte	lint.txt
 1:1 67:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -11461,6 +11506,7 @@
 109:1 109:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 110:1 110:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 110:3 110:42 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+110:3 110:42 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 111:1 111:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 111:3 111:26 svelte/no-unused-class-name "Unused class \"space-y-4\"."
 112:1 112:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -11704,7 +11750,7 @@
 235:1 235:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 236:1 236:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 21524 src/lib/components/crypto/CryptoGrid.svelte	lint.txt
+=== 22244 src/lib/components/crypto/CryptoGrid.svelte	lint.txt
 1:1 125:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -11863,10 +11909,13 @@
 143:3 143:28 svelte/require-each-key "Each block should have a key"
 144:1 144:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 144:4 144:44 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+144:4 144:44 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 145:1 145:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 145:4 145:73 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+145:4 145:73 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 146:1 146:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 146:4 146:99 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+146:4 146:99 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 148:1 148:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 148:4 148:102 svelte/no-unused-class-name "Unused class \"rounded-lg\"."
 148:4 148:102 svelte/no-unused-class-name "Unused class \"border\"."
@@ -12239,7 +12288,7 @@
 212:1 212:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 213:1 213:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 30189 src/lib/components/f1/F1Schedule.svelte	lint.txt
+=== 31390 src/lib/components/f1/F1Schedule.svelte	lint.txt
 1:1 104:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -12417,8 +12466,10 @@
 138:5 138:34 svelte/require-each-key "Each block should have a key"
 139:1 139:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 139:6 139:61 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+139:6 139:61 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 140:1 140:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 140:6 140:60 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+140:6 140:60 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 141:1 141:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 141:6 141:61 svelte/no-unused-class-name "Unused class \"flex\"."
 141:6 141:61 svelte/no-unused-class-name "Unused class \"items-center\"."
@@ -12498,8 +12549,10 @@
 182:7 182:33 svelte/require-each-key "Each block should have a key"
 183:1 183:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 183:8 183:61 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+183:8 183:61 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 184:1 184:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 184:8 184:61 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+184:8 184:61 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 184:16 184:22 no-unused-vars "'isLast' is assigned a value but never used."
 186:1 186:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 186:8 190:9 svelte/no-unused-class-name "Unused class \"rounded-lg\"."
@@ -12582,6 +12635,7 @@
 223:1 223:11 svelte/indent "Expected indentation of 20 spaces but found 10 whitespaces."
 224:1 224:12 svelte/indent "Expected indentation of 22 spaces but found 11 whitespaces."
 224:12 224:62 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+224:12 224:62 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 225:1 225:12 svelte/indent "Expected indentation of 22 spaces but found 11 whitespaces."
 225:12 225:71 svelte/no-unused-class-name "Unused class \"mt-1\"."
 225:12 225:71 svelte/no-unused-class-name "Unused class \"text-sm\"."
@@ -13061,7 +13115,7 @@
 247:1 247:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 248:1 248:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 57224 src/lib/components/nfl/NFLScores.svelte	lint.txt
+=== 58184 src/lib/components/nfl/NFLScores.svelte	lint.txt
 1:1 289:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -13420,8 +13474,10 @@
 326:1 326:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 327:1 327:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 327:7 327:35 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+327:7 327:35 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 328:1 328:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 328:7 328:53 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+328:7 328:53 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 329:1 329:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 329:7 329:144 svelte/no-unused-class-name "Unused class \"flex\"."
 329:7 329:144 svelte/no-unused-class-name "Unused class \"min-w-[140px]\"."
@@ -13590,8 +13646,10 @@
 402:1 402:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 403:1 403:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 403:8 403:36 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+403:8 403:36 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 404:1 404:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 404:8 404:54 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+404:8 404:54 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 405:1 405:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 405:8 405:76 svelte/no-unused-class-name "Unused class \"px-4\"."
 405:8 405:76 svelte/no-unused-class-name "Unused class \"py-3\"."
@@ -13766,7 +13824,7 @@
 499:1 499:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 500:1 500:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 41695 src/lib/components/nfl/NFLStandings.svelte	lint.txt
+=== 41936 src/lib/components/nfl/NFLStandings.svelte	lint.txt
 1:1 115:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -14148,6 +14206,7 @@
 218:12 218:49 svelte/require-each-key "Each block should have a key"
 219:1 219:13 svelte/indent "Expected indentation of 24 spaces but found 12 whitespaces."
 219:13 219:61 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+219:13 219:61 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 220:1 220:13 svelte/indent "Expected indentation of 24 spaces but found 12 whitespaces."
 220:13 220:111 svelte/no-unused-class-name "Unused class \"border-t\"."
 220:13 220:111 svelte/no-unused-class-name "Unused class \"border-gray-200\"."
@@ -14297,7 +14356,7 @@
 273:1 273:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 274:1 274:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 57304 src/lib/components/nhl/NHLScores.svelte	lint.txt
+=== 58264 src/lib/components/nhl/NHLScores.svelte	lint.txt
 1:1 292:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -14658,8 +14717,10 @@
 329:1 329:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 330:1 330:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 330:7 330:35 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+330:7 330:35 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 331:1 331:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 331:7 331:53 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+331:7 331:53 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 332:1 332:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 332:7 332:144 svelte/no-unused-class-name "Unused class \"flex\"."
 332:7 332:144 svelte/no-unused-class-name "Unused class \"min-w-[140px]\"."
@@ -14828,8 +14889,10 @@
 405:1 405:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 406:1 406:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 406:8 406:36 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+406:8 406:36 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 407:1 407:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 407:8 407:54 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+407:8 407:54 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 408:1 408:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 408:8 408:76 svelte/no-unused-class-name "Unused class \"px-4\"."
 408:8 408:76 svelte/no-unused-class-name "Unused class \"py-3\"."
@@ -15004,7 +15067,7 @@
 503:1 503:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 504:1 504:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 39060 src/lib/components/nhl/NHLStandings.svelte	lint.txt
+=== 39301 src/lib/components/nhl/NHLStandings.svelte	lint.txt
 1:1 107:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -15368,6 +15431,7 @@
 208:11 208:48 svelte/require-each-key "Each block should have a key"
 209:1 209:12 svelte/indent "Expected indentation of 22 spaces but found 11 whitespaces."
 209:12 209:64 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+209:12 209:64 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 210:1 210:12 svelte/indent "Expected indentation of 22 spaces but found 11 whitespaces."
 210:12 210:110 svelte/no-unused-class-name "Unused class \"border-t\"."
 210:12 210:110 svelte/no-unused-class-name "Unused class \"border-gray-200\"."
@@ -15874,7 +15938,7 @@
 257:64 257:74 svelte/max-attributes-per-line "'dir' should be on a new line."
 258:11 261:13 svelte/no-at-html-tags "`{@html}` can lead to XSS attack."
 
-=== 10673 src/lib/components/onthisday/OnThisDaySkeleton.svelte	lint.txt
+=== 10876 src/lib/components/onthisday/OnThisDaySkeleton.svelte	lint.txt
 1:1 1:80 svelte/no-unused-class-name "Unused class \"animate-pulse\"."
 1:28 1:41 svelte/max-attributes-per-line "'role' should be on a new line."
 1:42 1:79 svelte/sort-attributes "Attribute 'aria-label' should go before 'role'."
@@ -15904,6 +15968,7 @@
 9:7 12:8 svelte/no-unused-class-name "Unused class \"md:items-start\"."
 9:7 12:8 svelte/no-unused-class-name "Unused class \"md:gap-4\"."
 10:196 10:228 svelte/prefer-class-directive "Unexpected class using the ternary operator."
+11:9 11:38 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 14:9 14:40 svelte/no-unused-class-name "Unused class \"flex\"."
 14:9 14:40 svelte/no-unused-class-name "Unused class \"items-center\"."
 15:11 15:89 svelte/no-unused-class-name "Unused class \"relative\"."
@@ -16794,7 +16859,7 @@
 559:13 561:14 svelte/no-unused-class-name "Unused class \"text-xs\"."
 560:15 560:81 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
 
-=== 44221 src/lib/components/search/SearchResults.svelte	lint.txt
+=== 44462 src/lib/components/search/SearchResults.svelte	lint.txt
 1:1 283:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -17143,6 +17208,7 @@
 403:15 403:58 svelte/no-unused-class-name "Unused class \"overflow-hidden\"."
 404:17 404:49 svelte/require-each-key "Each block should have a key"
 405:19 405:43 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+405:19 405:43 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 406:19 414:20 svelte/no-unused-class-name "Unused class \"absolute\"."
 406:19 414:20 svelte/no-unused-class-name "Unused class \"inset-0\"."
 406:19 414:20 svelte/no-unused-class-name "Unused class \"flex\"."
@@ -18108,7 +18174,7 @@
 238:1 238:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 239:1 239:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 20466 src/lib/components/settings/SettingsAppearance.svelte	lint.txt
+=== 21702 src/lib/components/settings/SettingsAppearance.svelte	lint.txt
 1:1 76:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -18244,6 +18310,7 @@
 135:9 146:10 svelte/no-unused-class-name "Unused class \"dark:bg-gray-600\"."
 139:11 139:113 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 140:11 140:60 svelte/sort-attributes "Attribute 'class:bg-blue-600' should go before 'onclick'."
+140:11 140:60 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 141:11 141:61 svelte/sort-attributes "Attribute 'class:bg-gray-200' should go before 'onclick'."
 142:11 142:66 svelte/sort-attributes "Attribute 'class:dark:bg-gray-600' should go before 'onclick'."
 143:11 143:24 svelte/sort-attributes "Attribute 'role' should go before 'type'."
@@ -18260,6 +18327,7 @@
 147:11 153:12 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-6\"."
 147:11 153:12 svelte/no-unused-class-name "Unused class \"ltr:translate-x-1\"."
 147:11 153:12 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-1\"."
+149:13 149:68 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 151:13 151:69 svelte/sort-attributes "Attribute 'class:ltr:translate-x-1' should go before 'class:ltr:translate-x-6'."
 152:13 152:70 svelte/sort-attributes "Attribute 'class:rtl:-translate-x-1' should go before 'class:rtl:-translate-x-6'."
 158:7 158:142 svelte/no-unused-class-name "Unused class \"flex\"."
@@ -18298,6 +18366,7 @@
 172:9 183:10 svelte/no-unused-class-name "Unused class \"dark:bg-gray-600\"."
 176:11 176:113 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 177:11 177:61 svelte/sort-attributes "Attribute 'class:bg-blue-600' should go before 'onclick'."
+177:11 177:61 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 178:11 178:62 svelte/sort-attributes "Attribute 'class:bg-gray-200' should go before 'onclick'."
 179:11 179:67 svelte/sort-attributes "Attribute 'class:dark:bg-gray-600' should go before 'onclick'."
 180:11 180:24 svelte/sort-attributes "Attribute 'role' should go before 'type'."
@@ -18314,6 +18383,7 @@
 184:11 190:12 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-6\"."
 184:11 190:12 svelte/no-unused-class-name "Unused class \"ltr:translate-x-1\"."
 184:11 190:12 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-1\"."
+186:13 186:69 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 188:13 188:70 svelte/sort-attributes "Attribute 'class:ltr:translate-x-1' should go before 'class:ltr:translate-x-6'."
 189:13 189:71 svelte/sort-attributes "Attribute 'class:rtl:-translate-x-1' should go before 'class:rtl:-translate-x-6'."
 195:7 195:142 svelte/no-unused-class-name "Unused class \"flex\"."
@@ -18352,6 +18422,7 @@
 209:9 220:10 svelte/no-unused-class-name "Unused class \"dark:bg-gray-600\"."
 213:11 213:113 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 214:11 214:58 svelte/sort-attributes "Attribute 'class:bg-blue-600' should go before 'onclick'."
+214:11 214:58 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 215:11 215:59 svelte/sort-attributes "Attribute 'class:bg-gray-200' should go before 'onclick'."
 216:11 216:64 svelte/sort-attributes "Attribute 'class:dark:bg-gray-600' should go before 'onclick'."
 217:11 217:24 svelte/sort-attributes "Attribute 'role' should go before 'type'."
@@ -18368,10 +18439,11 @@
 221:11 227:12 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-6\"."
 221:11 227:12 svelte/no-unused-class-name "Unused class \"ltr:translate-x-1\"."
 221:11 227:12 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-1\"."
+223:13 223:66 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 225:13 225:67 svelte/sort-attributes "Attribute 'class:ltr:translate-x-1' should go before 'class:ltr:translate-x-6'."
 226:13 226:68 svelte/sort-attributes "Attribute 'class:rtl:-translate-x-1' should go before 'class:rtl:-translate-x-6'."
 
-=== 49748 src/lib/components/settings/SettingsContentFilter.svelte	lint.txt
+=== 49988 src/lib/components/settings/SettingsContentFilter.svelte	lint.txt
 1:1 214:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -18695,6 +18767,7 @@
 306:7 306:77 svelte/no-unused-class-name "Unused class \"mb-2\"."
 311:7 311:54 svelte/require-each-key "Each block should have a key"
 312:9 312:74 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+312:9 312:74 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 314:11 314:29 svelte/no-unused-class-name "Unused class \"mb-3\"."
 315:13 315:72 svelte/no-unused-class-name "Unused class \"text-xs\"."
 315:13 315:72 svelte/no-unused-class-name "Unused class \"text-gray-500\"."
@@ -19022,7 +19095,7 @@
 597:13 600:14 svelte/no-unused-class-name "Unused class \"rounded-md\"."
 599:15 599:92 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 
-=== 17590 src/lib/components/settings/SettingsExperimental.svelte	lint.txt
+=== 19226 src/lib/components/settings/SettingsExperimental.svelte	lint.txt
 1:1 21:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -19077,6 +19150,7 @@
 41:7 52:8 svelte/no-unused-class-name "Unused class \"dark:bg-gray-600\"."
 45:9 45:102 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 46:9 46:58 svelte/sort-attributes "Attribute 'class:bg-blue-600' should go before 'onclick'."
+46:9 46:58 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 47:9 47:59 svelte/sort-attributes "Attribute 'class:bg-gray-200' should go before 'onclick'."
 48:9 48:64 svelte/sort-attributes "Attribute 'class:dark:bg-gray-600' should go before 'onclick'."
 49:9 49:22 svelte/sort-attributes "Attribute 'role' should go before 'type'."
@@ -19093,6 +19167,7 @@
 53:9 59:10 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-6\"."
 53:9 59:10 svelte/no-unused-class-name "Unused class \"ltr:translate-x-1\"."
 53:9 59:10 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-1\"."
+55:11 55:66 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 57:11 57:67 svelte/sort-attributes "Attribute 'class:ltr:translate-x-1' should go before 'class:ltr:translate-x-6'."
 58:11 58:68 svelte/sort-attributes "Attribute 'class:rtl:-translate-x-1' should go before 'class:rtl:-translate-x-6'."
 62:5 62:57 svelte/no-unused-class-name "Unused class \"text-xs\"."
@@ -19126,6 +19201,7 @@
 79:7 90:8 svelte/no-unused-class-name "Unused class \"dark:bg-gray-600\"."
 83:9 83:102 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 84:9 84:59 svelte/sort-attributes "Attribute 'class:bg-blue-600' should go before 'onclick'."
+84:9 84:59 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 85:9 85:60 svelte/sort-attributes "Attribute 'class:bg-gray-200' should go before 'onclick'."
 86:9 86:65 svelte/sort-attributes "Attribute 'class:dark:bg-gray-600' should go before 'onclick'."
 87:9 87:22 svelte/sort-attributes "Attribute 'role' should go before 'type'."
@@ -19142,6 +19218,7 @@
 91:9 97:10 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-6\"."
 91:9 97:10 svelte/no-unused-class-name "Unused class \"ltr:translate-x-1\"."
 91:9 97:10 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-1\"."
+93:11 93:67 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 95:11 95:68 svelte/sort-attributes "Attribute 'class:ltr:translate-x-1' should go before 'class:ltr:translate-x-6'."
 96:11 96:69 svelte/sort-attributes "Attribute 'class:rtl:-translate-x-1' should go before 'class:rtl:-translate-x-6'."
 100:5 100:57 svelte/no-unused-class-name "Unused class \"text-xs\"."
@@ -19175,6 +19252,7 @@
 117:7 128:8 svelte/no-unused-class-name "Unused class \"dark:bg-gray-600\"."
 121:9 121:102 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 122:9 122:62 svelte/sort-attributes "Attribute 'class:bg-blue-600' should go before 'onclick'."
+122:9 122:62 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 123:9 123:63 svelte/sort-attributes "Attribute 'class:bg-gray-200' should go before 'onclick'."
 124:9 124:68 svelte/sort-attributes "Attribute 'class:dark:bg-gray-600' should go before 'onclick'."
 125:9 125:22 svelte/sort-attributes "Attribute 'role' should go before 'type'."
@@ -19191,6 +19269,7 @@
 129:9 135:10 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-6\"."
 129:9 135:10 svelte/no-unused-class-name "Unused class \"ltr:translate-x-1\"."
 129:9 135:10 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-1\"."
+131:11 131:70 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 133:11 133:71 svelte/sort-attributes "Attribute 'class:ltr:translate-x-1' should go before 'class:ltr:translate-x-6'."
 134:11 134:72 svelte/sort-attributes "Attribute 'class:rtl:-translate-x-1' should go before 'class:rtl:-translate-x-6'."
 138:5 138:57 svelte/no-unused-class-name "Unused class \"text-xs\"."
@@ -19224,6 +19303,7 @@
 155:7 166:8 svelte/no-unused-class-name "Unused class \"dark:bg-gray-600\"."
 159:9 159:102 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 160:9 160:56 svelte/sort-attributes "Attribute 'class:bg-blue-600' should go before 'onclick'."
+160:9 160:56 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 161:9 161:57 svelte/sort-attributes "Attribute 'class:bg-gray-200' should go before 'onclick'."
 162:9 162:62 svelte/sort-attributes "Attribute 'class:dark:bg-gray-600' should go before 'onclick'."
 163:9 163:22 svelte/sort-attributes "Attribute 'role' should go before 'type'."
@@ -19245,13 +19325,14 @@
 171:9 177:10 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-6\"."
 171:9 177:10 svelte/no-unused-class-name "Unused class \"ltr:translate-x-1\"."
 171:9 177:10 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-1\"."
+173:11 173:64 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 175:11 175:65 svelte/sort-attributes "Attribute 'class:ltr:translate-x-1' should go before 'class:ltr:translate-x-6'."
 176:11 176:66 svelte/sort-attributes "Attribute 'class:rtl:-translate-x-1' should go before 'class:rtl:-translate-x-6'."
 180:5 180:57 svelte/no-unused-class-name "Unused class \"text-xs\"."
 180:5 180:57 svelte/no-unused-class-name "Unused class \"text-gray-500\"."
 180:5 180:57 svelte/no-unused-class-name "Unused class \"dark:text-gray-400\"."
 
-=== 50800 src/lib/components/settings/SettingsFilters.svelte	lint.txt
+=== 51450 src/lib/components/settings/SettingsFilters.svelte	lint.txt
 1:1 214:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -19575,6 +19656,7 @@
 306:7 306:77 svelte/no-unused-class-name "Unused class \"mb-2\"."
 311:7 311:54 svelte/require-each-key "Each block should have a key"
 312:9 312:74 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+312:9 312:74 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 314:11 314:29 svelte/no-unused-class-name "Unused class \"mb-3\"."
 315:13 315:72 svelte/no-unused-class-name "Unused class \"text-xs\"."
 315:13 315:72 svelte/no-unused-class-name "Unused class \"text-gray-500\"."
@@ -19724,6 +19806,7 @@
 468:7 468:91 svelte/sort-attributes "Attribute 'onclick' should go before 'role'."
 469:7 469:107 svelte/sort-attributes "Attribute 'class' should go before 'role'."
 470:7 470:58 svelte/sort-attributes "Attribute 'class:bg-blue-600' should go before 'role'."
+470:7 470:58 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 471:7 471:59 svelte/sort-attributes "Attribute 'class:bg-gray-200' should go before 'role'."
 472:7 472:64 svelte/sort-attributes "Attribute 'class:dark:bg-gray-600' should go before 'role'."
 474:7 480:8 svelte/no-unused-class-name "Unused class \"inline-block\"."
@@ -19737,6 +19820,7 @@
 474:7 480:8 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-6\"."
 474:7 480:8 svelte/no-unused-class-name "Unused class \"ltr:translate-x-1\"."
 474:7 480:8 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-1\"."
+476:9 476:66 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 478:9 478:67 svelte/sort-attributes "Attribute 'class:ltr:translate-x-1' should go before 'class:ltr:translate-x-6'."
 479:9 479:68 svelte/sort-attributes "Attribute 'class:rtl:-translate-x-1' should go before 'class:rtl:-translate-x-6'."
 485:3 485:67 svelte/no-unused-class-name "Unused class \"pt-4\"."
@@ -20342,7 +20426,7 @@
 166:7 167:67 svelte/sort-attributes "Attribute 'onchange' should go before 'type'."
 168:7 168:80 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 
-=== 22179 src/lib/components/settings/SettingsLanguage.svelte	lint.txt
+=== 22661 src/lib/components/settings/SettingsLanguage.svelte	lint.txt
 1:1 131:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -20545,7 +20629,9 @@
 228:13 228:36 svelte/no-unused-class-name "Unused class \"space-y-2\"."
 229:15 229:52 svelte/require-each-key "Each block should have a key"
 230:17 230:76 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+230:17 230:76 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 231:17 231:91 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+231:17 231:91 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 232:17 232:131 svelte/no-unused-class-name "Unused class \"flex\"."
 232:17 232:131 svelte/no-unused-class-name "Unused class \"items-center\"."
 232:17 232:131 svelte/no-unused-class-name "Unused class \"justify-between\"."
@@ -20627,7 +20713,7 @@
 300:13 300:38 svelte/sort-attributes "Attribute 'rel' should go before 'target'."
 301:13 301:124 svelte/sort-attributes "Attribute 'class' should go before 'href'."
 
-=== 16829 src/lib/components/settings/SettingsSections.svelte	lint.txt
+=== 17580 src/lib/components/settings/SettingsSections.svelte	lint.txt
 1:1 68:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -20715,6 +20801,7 @@
 81:7 86:8 svelte/no-unused-class-name "Unused class \"rounded\"."
 85:9 85:102 svelte/sort-attributes "Attribute 'aria-label' should go before 'onclick'."
 91:5 106:6 svelte/no-unused-class-name "Unused class \"space-y-2\"."
+93:7 103:9 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 104:7 104:34 svelte/sort-attributes "Attribute 'onconsider' should go before 'use:dragHandleZone'."
 105:7 105:34 svelte/sort-attributes "Attribute 'onfinalize' should go before 'use:dragHandleZone'."
 108:9 111:10 svelte/no-unused-class-name "Unused class \"flex\"."
@@ -20741,6 +20828,7 @@
 114:13 118:14 svelte/no-unused-class-name "Unused class \"dark:text-gray-500\"."
 114:13 118:14 svelte/no-unused-class-name "Unused class \"dark:hover:text-gray-300\"."
 114:13 118:14 svelte/no-unused-class-name "Unused class \"touch-manipulation\"."
+116:15 116:29 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 117:15 117:80 svelte/sort-attributes "Attribute 'aria-label' should go before 'use:dragHandle'."
 121:17 121:28 svelte/sort-attributes "Attribute 'height' should go before 'width'."
 122:17 122:36 svelte/sort-attributes "Attribute 'viewBox' should go before 'width'."
@@ -20799,6 +20887,7 @@
 162:13 171:14 svelte/no-unused-class-name "Unused class \"dark:bg-gray-600\"."
 164:15 164:115 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 165:15 165:50 svelte/sort-attributes "Attribute 'class:bg-blue-600' should go before 'onclick'."
+165:15 165:50 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 166:15 166:51 svelte/sort-attributes "Attribute 'class:bg-gray-200' should go before 'onclick'."
 167:15 167:56 svelte/sort-attributes "Attribute 'class:dark:bg-gray-600' should go before 'onclick'."
 169:15 169:45 svelte/sort-attributes "Attribute 'aria-checked' should go before 'onclick'."
@@ -20815,6 +20904,7 @@
 172:15 178:16 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-6\"."
 172:15 178:16 svelte/no-unused-class-name "Unused class \"ltr:translate-x-1\"."
 172:15 178:16 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-1\"."
+174:17 174:58 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 176:17 176:59 svelte/sort-attributes "Attribute 'class:ltr:translate-x-1' should go before 'class:ltr:translate-x-6'."
 177:17 177:60 svelte/sort-attributes "Attribute 'class:rtl:-translate-x-1' should go before 'class:rtl:-translate-x-6'."
 187:3 187:33 svelte/no-unused-class-name "Unused class \"text-center\"."
@@ -21455,7 +21545,7 @@
 246:1 246:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 247:1 247:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 22289 src/lib/components/settings/snippets/DataLanguageSelector.svelte	lint.txt
+=== 24943 src/lib/components/settings/snippets/DataLanguageSelector.svelte	lint.txt
 1:1 127:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -21635,7 +21725,9 @@
 228:11 228:33 svelte/no-unused-class-name "Unused class \"space-y-2\"."
 229:13 229:69 svelte/require-each-key "Each block should have a key"
 230:15 230:81 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+230:15 230:81 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 231:15 231:52 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+231:15 231:52 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 232:15 232:139 svelte/no-unused-class-name "Unused class \"flex\"."
 232:15 232:139 svelte/no-unused-class-name "Unused class \"items-center\"."
 232:15 232:139 svelte/no-unused-class-name "Unused class \"gap-2\"."
@@ -21693,10 +21785,15 @@
 284:13 284:70 svelte/no-unused-class-name "Unused class \"dark:text-gray-400\"."
 284:13 284:70 svelte/no-unused-class-name "Unused class \"mt-2\"."
 290:13 290:145 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+290:13 290:145 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 291:13 291:46 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+291:13 291:46 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 292:13 292:59 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+292:13 292:59 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 293:13 293:87 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+293:13 293:87 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 294:13 294:108 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+294:13 294:108 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 296:13 296:121 svelte/no-unused-class-name "Unused class \"text-xs\"."
 296:13 296:121 svelte/no-unused-class-name "Unused class \"text-gray-600\"."
 296:13 296:121 svelte/no-unused-class-name "Unused class \"dark:text-gray-400\"."
@@ -21706,9 +21803,13 @@
 296:13 296:121 svelte/no-unused-class-name "Unused class \"border-gray-200\"."
 296:13 296:121 svelte/no-unused-class-name "Unused class \"dark:border-gray-700\"."
 300:17 300:171 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+300:17 300:171 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 303:17 306:20 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+303:17 306:20 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 307:17 307:76 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+307:17 307:76 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 308:17 308:76 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+308:17 308:76 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 319:5 321:6 svelte/no-unused-class-name "Unused class \"mt-1\"."
 319:5 321:6 svelte/no-unused-class-name "Unused class \"flex\"."
 319:5 321:6 svelte/no-unused-class-name "Unused class \"items-center\"."
@@ -21838,7 +21939,7 @@
 120:9 122:10 svelte/no-unused-class-name "Unused class \"rounded-full\"."
 121:11 121:139 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
 
-=== 16596 src/lib/components/settings/snippets/SectionsList.svelte	lint.txt
+=== 17549 src/lib/components/settings/snippets/SectionsList.svelte	lint.txt
 1:1 60:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -21898,6 +21999,7 @@
 64:5 64:72 svelte/no-unused-class-name "Unused class \"text-gray-700\"."
 64:5 64:72 svelte/no-unused-class-name "Unused class \"dark:text-gray-300\"."
 69:3 69:32 svelte/no-unused-class-name "Unused class \"ps-2\"."
+69:8 69:31 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 70:5 70:57 svelte/no-unused-class-name "Unused class \"mb-3\"."
 70:5 70:57 svelte/no-unused-class-name "Unused class \"flex\"."
 70:5 70:57 svelte/no-unused-class-name "Unused class \"justify-between\"."
@@ -21916,6 +22018,7 @@
 76:7 81:8 svelte/no-unused-class-name "Unused class \"rounded\"."
 80:9 80:102 svelte/sort-attributes "Attribute 'aria-label' should go before 'onclick'."
 86:5 101:6 svelte/no-unused-class-name "Unused class \"space-y-2\"."
+88:7 98:9 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 99:7 99:41 svelte/sort-attributes "Attribute 'onconsider' should go before 'use:dragHandleZone'."
 100:7 100:41 svelte/sort-attributes "Attribute 'onfinalize' should go before 'use:dragHandleZone'."
 103:9 106:10 svelte/no-unused-class-name "Unused class \"flex\"."
@@ -21946,6 +22049,7 @@
 110:13 117:14 svelte/no-unused-class-name "Unused class \"rounded\"."
 110:13 117:14 svelte/no-unused-class-name "Unused class \"p-1\"."
 113:15 113:185 svelte/sort-attributes "Attribute 'class' should go before 'role'."
+114:15 114:29 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 115:15 115:174 svelte/sort-attributes "Attribute 'aria-label' should go before 'role'."
 116:15 116:46 svelte/sort-attributes "Attribute 'aria-roledescription' should go before 'role'."
 120:17 120:28 svelte/sort-attributes "Attribute 'height' should go before 'width'."
@@ -22006,6 +22110,7 @@
 162:13 171:14 svelte/no-unused-class-name "Unused class \"dark:bg-gray-600\"."
 164:15 164:115 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 165:15 165:50 svelte/sort-attributes "Attribute 'class:bg-blue-600' should go before 'onclick'."
+165:15 165:50 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 166:15 166:51 svelte/sort-attributes "Attribute 'class:bg-gray-200' should go before 'onclick'."
 167:15 167:56 svelte/sort-attributes "Attribute 'class:dark:bg-gray-600' should go before 'onclick'."
 169:15 169:45 svelte/sort-attributes "Attribute 'aria-checked' should go before 'onclick'."
@@ -22022,6 +22127,7 @@
 172:15 178:16 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-6\"."
 172:15 178:16 svelte/no-unused-class-name "Unused class \"ltr:translate-x-1\"."
 172:15 178:16 svelte/no-unused-class-name "Unused class \"rtl:-translate-x-1\"."
+174:17 174:58 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 176:17 176:59 svelte/sort-attributes "Attribute 'class:ltr:translate-x-1' should go before 'class:ltr:translate-x-6'."
 177:17 177:60 svelte/sort-attributes "Attribute 'class:rtl:-translate-x-1' should go before 'class:rtl:-translate-x-6'."
 187:7 187:37 svelte/no-unused-class-name "Unused class \"text-center\"."
@@ -22204,7 +22310,7 @@
 14:3 14:75 svelte/no-unused-class-name "Unused class \"text-gray-800\"."
 14:3 14:75 svelte/no-unused-class-name "Unused class \"dark:text-gray-200\"."
 
-=== 19324 src/lib/components/story/SelectableText.svelte	lint.txt
+=== 20525 src/lib/components/story/SelectableText.svelte	lint.txt
 1:1 204:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -22392,17 +22498,22 @@
 207:2 207:30 svelte/require-each-key "Each block should have a key"
 208:1 208:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 208:3 208:55 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+208:3 208:55 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 209:1 209:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 209:3 211:52 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+209:3 211:52 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 210:1 210:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 211:1 211:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 212:1 212:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 212:3 212:53 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+212:3 212:53 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 213:1 213:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 213:3 213:131 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+213:3 213:131 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 215:1 215:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 216:1 216:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 216:4 216:93 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+216:4 216:93 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 217:1 217:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 218:1 218:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 218:6 218:13 no-undef "'console' is not defined."
@@ -22600,7 +22711,7 @@
 86:1 86:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 87:1 87:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 5167 src/lib/components/story/StoryActionItems.svelte	lint.txt
+=== 5404 src/lib/components/story/StoryActionItems.svelte	lint.txt
 1:1 39:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -22654,6 +22765,7 @@
 45:3 45:78 svelte/no-unused-class-name "Unused class \"dark:text-gray-200\"."
 46:5 46:33 svelte/require-each-key "Each block should have a key"
 47:7 51:9 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+47:7 51:9 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 56:13 56:28 svelte/sort-attributes "Attribute 'flashcardMode' should go before 'text'."
 57:13 57:28 svelte/sort-attributes "Attribute 'selectedWords' should go before 'text'."
 58:13 58:30 svelte/sort-attributes "Attribute 'selectedPhrases' should go before 'text'."
@@ -23141,7 +23253,7 @@
 59:9 59:26 svelte/sort-attributes "Attribute 'citationMapping' should go before 'text'."
 60:9 60:25 svelte/sort-attributes "Attribute 'storyLocalizer' should go before 'text'."
 
-=== 38702 src/lib/components/story/StoryHeader.svelte	lint.txt
+=== 39113 src/lib/components/story/StoryHeader.svelte	lint.txt
 1:1 178:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 2:21 2:33 no-unused-vars "'IconDownload' is defined but never used."
@@ -23561,6 +23673,7 @@
 384:5 390:6 svelte/no-unused-class-name "Unused class \"focus-visible-ring\"."
 384:5 390:6 svelte/no-unused-class-name "Unused class \"rounded\"."
 384:5 390:6 svelte/no-unused-class-name "Unused class \"font-semibold\"."
+386:7 386:36 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 388:7 388:32 svelte/sort-attributes "Attribute 'aria-label' should go before 'onclick'."
 389:7 389:28 svelte/sort-attributes "Attribute 'aria-expanded' should go before 'onclick'."
 392:9 392:47 svelte/no-unused-class-name "Unused class \"me-2\"."
@@ -23579,6 +23692,7 @@
 407:9 416:10 svelte/no-unused-class-name "Unused class \"text-blue-500\"."
 407:9 416:10 svelte/no-unused-class-name "Unused class \"text-gray-300\"."
 407:9 416:10 svelte/no-unused-class-name "Unused class \"dark:text-gray-600\"."
+409:11 409:39 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 411:11 411:45 svelte/sort-attributes "Attribute 'class:dark:text-gray-600' should go before 'class:text-blue-500'."
 413:11 413:30 svelte/sort-attributes "Attribute 'viewBox' should go before 'xmlns'."
 414:11 414:53 svelte/sort-attributes "Attribute 'fill' should go before 'xmlns'."
@@ -23629,7 +23743,7 @@
 444:7 444:43 svelte/sort-attributes "Attribute 'disabled' should go before 'type'."
 445:7 445:171 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 
-=== 9394 src/lib/components/story/StoryHighlights.svelte	lint.txt
+=== 10351 src/lib/components/story/StoryHighlights.svelte	lint.txt
 1:1 41:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -23681,6 +23795,7 @@
 47:87 47:114 svelte/sort-attributes "Attribute 'aria-label' should go before 'role'."
 48:5 48:42 svelte/require-each-key "Each block should have a key"
 49:7 49:51 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+49:7 49:51 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 50:7 55:8 svelte/no-unused-class-name "Unused class \"relative\"."
 50:7 55:8 svelte/no-unused-class-name "Unused class \"border-b\"."
 50:7 55:8 svelte/no-unused-class-name "Unused class \"border-dashed\"."
@@ -23706,7 +23821,9 @@
 60:13 60:63 svelte/no-unused-class-name "Unused class \"font-semibold\"."
 60:13 60:63 svelte/no-unused-class-name "Unused class \"text-gray-800\"."
 64:11 68:13 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+64:11 68:13 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 69:11 73:13 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+69:11 73:13 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 75:13 75:88 svelte/no-unused-class-name "Unused class \"mb-2\"."
 75:13 75:88 svelte/no-unused-class-name "Unused class \"font-semibold\"."
 75:13 75:88 svelte/no-unused-class-name "Unused class \"text-gray-800\"."
@@ -23734,6 +23851,7 @@
 113:19 113:36 svelte/sort-attributes "Attribute 'citationMapping' should go before 'text'."
 114:19 114:35 svelte/sort-attributes "Attribute 'storyLocalizer' should go before 'text'."
 120:11 124:13 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+120:11 124:13 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 125:11 125:100 svelte/no-unused-class-name "Unused class \"text-base\"."
 125:11 125:100 svelte/no-unused-class-name "Unused class \"text-gray-700\"."
 125:11 125:100 svelte/no-unused-class-name "Unused class \"dark:text-gray-300\"."
@@ -23748,7 +23866,7 @@
 140:17 140:34 svelte/sort-attributes "Attribute 'citationMapping' should go before 'text'."
 141:17 141:33 svelte/sort-attributes "Attribute 'storyLocalizer' should go before 'text'."
 
-=== 11594 src/lib/components/story/StoryImage.svelte	lint.txt
+=== 12006 src/lib/components/story/StoryImage.svelte	lint.txt
 1:1 94:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -23846,6 +23964,7 @@
 105:13 105:148 svelte/sort-attributes "Attribute 'aria-label' should go before 'href'."
 106:13 106:35 svelte/sort-attributes "Attribute 'class' should go before 'href'."
 107:13 107:54 svelte/sort-attributes "Attribute 'class:pointer-events-none' should go before 'href'."
+107:13 107:54 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 109:13 118:15 svelte/no-unused-class-name "Unused class \"h-auto\"."
 109:13 118:15 svelte/no-unused-class-name "Unused class \"w-full\"."
 109:13 118:15 svelte/no-unused-class-name "Unused class \"rounded-lg\"."
@@ -23854,6 +23973,7 @@
 111:15 111:59 svelte/sort-attributes "Attribute 'alt' should go before 'src'."
 112:15 112:57 svelte/sort-attributes "Attribute 'class' should go before 'src'."
 113:15 113:61 svelte/sort-attributes "Attribute 'class:opacity-50' should go before 'src'."
+113:15 113:61 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 114:15 114:61 svelte/sort-attributes "Attribute 'loading' should go before 'src'."
 115:15 115:62 svelte/sort-attributes "Attribute 'decoding' should go before 'src'."
 116:15 116:39 svelte/sort-attributes "Attribute 'onload' should go before 'src'."
@@ -23897,7 +24017,7 @@
 151:19 151:32 svelte/sort-attributes "Attribute 'onWordClick' should go before 'text'."
 152:19 152:42 svelte/sort-attributes "Attribute 'section' should go before 'text'."
 
-=== 7874 src/lib/components/story/StoryInternationalReactions.svelte	lint.txt
+=== 8349 src/lib/components/story/StoryInternationalReactions.svelte	lint.txt
 1:1 54:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -23955,7 +24075,9 @@
 60:3 60:26 svelte/no-unused-class-name "Unused class \"space-y-2\"."
 61:5 61:41 svelte/require-each-key "Each block should have a key"
 62:7 62:56 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+62:7 62:56 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 63:7 67:9 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+63:7 67:9 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 68:7 68:68 svelte/no-unused-class-name "Unused class \"rounded-lg\"."
 68:7 68:68 svelte/no-unused-class-name "Unused class \"bg-gray-100\"."
 68:7 68:68 svelte/no-unused-class-name "Unused class \"p-4\"."
@@ -23996,7 +24118,7 @@
 115:17 115:34 svelte/sort-attributes "Attribute 'citationMapping' should go before 'text'."
 116:17 116:33 svelte/sort-attributes "Attribute 'storyLocalizer' should go before 'text'."
 
-=== 6534 src/lib/components/story/StoryListSection.svelte	lint.txt
+=== 7010 src/lib/components/story/StoryListSection.svelte	lint.txt
 1:1 42:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -24050,6 +24172,7 @@
 50:7 50:84 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
 52:7 52:35 svelte/require-each-key "Each block should have a key"
 53:9 57:11 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+53:9 57:11 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 62:15 62:30 svelte/sort-attributes "Attribute 'flashcardMode' should go before 'text'."
 63:15 63:30 svelte/sort-attributes "Attribute 'selectedWords' should go before 'text'."
 64:15 64:32 svelte/sort-attributes "Attribute 'selectedPhrases' should go before 'text'."
@@ -24068,6 +24191,7 @@
 83:5 83:76 svelte/no-unused-class-name "Unused class \"dark:text-gray-300\"."
 84:7 84:35 svelte/require-each-key "Each block should have a key"
 85:9 89:11 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+85:9 89:11 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 93:13 93:28 svelte/sort-attributes "Attribute 'flashcardMode' should go before 'text'."
 94:13 94:28 svelte/sort-attributes "Attribute 'selectedWords' should go before 'text'."
 95:13 95:27 svelte/sort-attributes "Attribute 'shouldJiggle' should go before 'text'."
@@ -24079,7 +24203,7 @@
 105:13 105:51 svelte/sort-attributes "Attribute 'articles' should go before 'text'."
 106:13 106:30 svelte/sort-attributes "Attribute 'citationMapping' should go before 'text'."
 
-=== 30805 src/lib/components/story/StoryPerspectives.svelte	lint.txt
+=== 31768 src/lib/components/story/StoryPerspectives.svelte	lint.txt
 1:1 108:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -24202,6 +24326,7 @@
 124:5 124:47 svelte/require-each-key "Each block should have a key"
 125:1 125:7 svelte/indent "Expected indentation of 8 spaces but found 6 spaces."
 125:7 125:62 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+125:7 125:62 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 126:1 126:7 svelte/indent "Expected indentation of 8 spaces but found 6 spaces."
 126:7 128:8 svelte/no-unused-class-name "Unused class \"w-52\"."
 126:7 128:8 svelte/no-unused-class-name "Unused class \"shrink-0\"."
@@ -24215,12 +24340,14 @@
 129:1 129:9 svelte/indent "Expected indentation of 10 spaces but found 8 spaces."
 130:1 130:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."
 130:11 134:13 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+130:11 134:13 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 131:1 131:13 svelte/indent "Expected indentation of 14 spaces but found 12 spaces."
 132:1 132:13 svelte/indent "Expected indentation of 14 spaces but found 12 spaces."
 133:1 133:13 svelte/indent "Expected indentation of 14 spaces but found 12 spaces."
 134:1 134:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."
 135:1 135:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."
 135:11 139:13 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+135:11 139:13 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 136:1 136:13 svelte/indent "Expected indentation of 14 spaces but found 12 spaces."
 137:1 137:13 svelte/indent "Expected indentation of 14 spaces but found 12 spaces."
 138:1 138:13 svelte/indent "Expected indentation of 14 spaces but found 12 spaces."
@@ -24306,6 +24433,7 @@
 184:1 184:9 svelte/indent "Expected indentation of 10 spaces but found 8 spaces."
 185:1 185:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."
 185:11 189:13 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+185:11 189:13 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 186:1 186:13 svelte/indent "Expected indentation of 14 spaces but found 12 spaces."
 187:1 187:13 svelte/indent "Expected indentation of 14 spaces but found 12 spaces."
 188:1 188:13 svelte/indent "Expected indentation of 14 spaces but found 12 spaces."
@@ -24621,7 +24749,7 @@
 132:5 132:62 svelte/no-unused-class-name "Unused class \"text-gray-600\"."
 132:5 132:62 svelte/no-unused-class-name "Unused class \"dark:text-gray-400\"."
 
-=== 33904 src/lib/components/story/StorySectionManager.svelte	lint.txt
+=== 34862 src/lib/components/story/StorySectionManager.svelte	lint.txt
 1:1 166:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -24789,11 +24917,13 @@
 170:112 170:126 svelte/sort-attributes "Attribute 'shouldJiggle' should go before 'story'."
 170:127 170:140 svelte/sort-attributes "Attribute 'onWordClick' should go before 'story'."
 174:7 176:9 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+174:7 176:9 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 186:9 186:24 svelte/sort-attributes "Attribute 'flashcardMode' should go before 'imagesPreloaded'."
 187:9 187:24 svelte/sort-attributes "Attribute 'selectedWords' should go before 'showCaption'."
 188:9 188:23 svelte/sort-attributes "Attribute 'shouldJiggle' should go before 'showCaption'."
 189:9 189:22 svelte/sort-attributes "Attribute 'onWordClick' should go before 'showCaption'."
 193:7 193:72 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+193:7 193:72 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 195:44 195:61 svelte/max-attributes-per-line "'imagesPreloaded' should be on a new line."
 195:62 195:77 svelte/sort-attributes "Attribute 'flashcardMode' should go before 'imagesPreloaded'."
 195:94 195:111 svelte/sort-attributes "Attribute 'selectedPhrases' should go before 'selectedWords'."
@@ -24816,11 +24946,13 @@
 222:7 222:21 svelte/sort-attributes "Attribute 'shouldJiggle' should go before 'sourceUrl'."
 223:7 223:20 svelte/sort-attributes "Attribute 'onWordClick' should go before 'quote'."
 228:7 230:9 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+228:7 230:9 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 240:9 240:24 svelte/sort-attributes "Attribute 'flashcardMode' should go before 'imagesPreloaded'."
 241:9 241:24 svelte/sort-attributes "Attribute 'selectedWords' should go before 'showCaption'."
 242:9 242:23 svelte/sort-attributes "Attribute 'shouldJiggle' should go before 'showCaption'."
 243:9 243:22 svelte/sort-attributes "Attribute 'onWordClick' should go before 'showCaption'."
 247:7 247:79 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+247:7 247:79 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 249:46 249:63 svelte/max-attributes-per-line "'imagesPreloaded' should be on a new line."
 249:64 249:79 svelte/sort-attributes "Attribute 'flashcardMode' should go before 'imagesPreloaded'."
 249:96 249:113 svelte/sort-attributes "Attribute 'selectedPhrases' should go before 'selectedWords'."
@@ -25013,7 +25145,7 @@
 539:7 539:32 svelte/sort-attributes "Attribute 'articles' should go before 'domains'."
 545:7 545:23 svelte/sort-attributes "Attribute 'storyLocalizer' should go before 'bind:showSourceOverlay'."
 
-=== 14156 src/lib/components/story/StorySources.svelte	lint.txt
+=== 14844 src/lib/components/story/StorySources.svelte	lint.txt
 1:1 108:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -25145,6 +25277,7 @@
 132:9 139:10 svelte/no-unused-class-name "Unused class \"rotate-180\"."
 134:11 134:88 svelte/sort-attributes "Attribute 'class' should go before 'xmlns'."
 135:11 135:44 svelte/sort-attributes "Attribute 'class:rotate-180' should go before 'xmlns'."
+135:11 135:44 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 136:11 136:22 svelte/sort-attributes "Attribute 'fill' should go before 'xmlns'."
 137:11 137:30 svelte/sort-attributes "Attribute 'viewBox' should go before 'xmlns'."
 138:11 138:32 svelte/sort-attributes "Attribute 'stroke' should go before 'xmlns'."
@@ -25193,9 +25326,11 @@
 193:11 193:71 svelte/no-unused-class-name "Unused class \"text-gray-500\"."
 193:11 193:71 svelte/no-unused-class-name "Unused class \"dark:text-gray-400\"."
 195:15 197:24 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+195:15 197:24 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 198:15 201:17 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+198:15 201:17 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
-=== 7049 src/lib/components/story/StorySuggestedQnA.svelte	lint.txt
+=== 7523 src/lib/components/story/StorySuggestedQnA.svelte	lint.txt
 1:1 45:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -25246,7 +25381,9 @@
 52:3 52:26 svelte/no-unused-class-name "Unused class \"space-y-4\"."
 53:5 53:29 svelte/require-each-key "Each block should have a key"
 54:7 58:9 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+54:7 58:9 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 59:7 63:9 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+59:7 63:9 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 64:7 64:64 svelte/no-unused-class-name "Unused class \"rounded-lg\"."
 64:7 64:64 svelte/no-unused-class-name "Unused class \"bg-gray-100\"."
 64:7 64:64 svelte/no-unused-class-name "Unused class \"p-4\"."
@@ -25558,7 +25695,7 @@
 61:9 61:19 svelte/sort-attributes "Attribute 'articles' should go before 'text'."
 62:9 62:26 svelte/sort-attributes "Attribute 'citationMapping' should go before 'text'."
 
-=== 7754 src/lib/components/story/StoryTimeline.svelte	lint.txt
+=== 7991 src/lib/components/story/StoryTimeline.svelte	lint.txt
 1:1 68:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -25633,6 +25770,7 @@
 77:5 77:50 svelte/sort-attributes "Attribute 'aria-label' should go before 'role'."
 79:5 79:42 svelte/require-each-key "Each block should have a key"
 80:7 84:9 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+80:7 84:9 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 88:9 88:65 svelte/sort-attributes "Attribute 'aria-label' should go before 'role'."
 90:38 90:56 svelte/max-attributes-per-line "'aria-hidden' should be on a new line."
 97:40 97:50 svelte/max-attributes-per-line "'dir' should be on a new line."
@@ -25653,7 +25791,7 @@
 141:3 141:17 svelte/consistent-selector-style "Selector should select by element type instead of class"
 184:3 184:17 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
-=== 15636 src/lib/components/weather/Weather.svelte	lint.txt
+=== 15874 src/lib/components/weather/Weather.svelte	lint.txt
 1:1 68:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -25789,6 +25927,7 @@
 98:1 98:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 99:1 99:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 99:4 99:64 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+99:4 99:64 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 101:1 101:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 101:4 101:50 svelte/no-unused-class-name "Unused class \"flex\"."
 101:4 101:50 svelte/no-unused-class-name "Unused class \"items-start\"."
@@ -26141,7 +26280,7 @@
 8:1 8:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
 9:1 9:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
-=== 65421 src/routes/+page.svelte	lint.txt
+=== 67351 src/routes/+page.svelte	lint.txt
 1:1 577:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -26717,6 +26856,7 @@
 580:23 580:33 svelte/sort-attributes "Attribute 'as' should go before 'rel'."
 580:34 580:59 svelte/sort-attributes "Attribute 'href' should go before 'rel'."
 584:3 584:41 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+584:3 584:41 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 588:5 588:39 svelte/sort-attributes "Attribute 'initialBatchId' should go before 'onDataLoaded'."
 589:5 589:45 svelte/sort-attributes "Attribute 'initialCategoryId' should go before 'onDataLoaded'."
 592:31 592:65 svelte/max-attributes-per-line "'onClose' should be on a new line."
@@ -26788,8 +26928,11 @@
 692:13 692:91 svelte/sort-attributes "Attribute 'onTemporaryScrollStart' should go before 'temporaryCategory'."
 693:13 693:88 svelte/sort-attributes "Attribute 'onTemporaryScrollEnd' should go before 'temporaryCategory'."
 700:11 700:106 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+700:11 700:106 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 701:11 701:74 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+701:11 701:74 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 702:11 706:19 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+702:11 706:19 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 707:11 707:168 svelte/no-unused-class-name "Unused class \"mt-4\"."
 707:11 707:168 svelte/no-unused-class-name "Unused class \"mb-6\"."
 707:11 707:168 svelte/no-unused-class-name "Unused class \"border-l-4\"."
@@ -26819,9 +26962,13 @@
 715:13 718:14 svelte/no-unused-class-name "Unused class \"underline\"."
 717:15 717:162 svelte/sort-attributes "Attribute 'class' should go before 'onclick'."
 725:11 725:106 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+725:11 725:106 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 726:11 726:74 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+726:11 726:74 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 727:11 731:19 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+727:11 731:19 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 732:11 732:110 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+732:11 732:110 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 732:44 732:52 no-undef "'document' is not defined."
 732:66 732:74 no-undef "'document' is not defined."
 732:93 732:101 no-undef "'location' is not defined."
@@ -26955,7 +27102,7 @@
 7:1 7:5 svelte/indent "Expected indentation of 0 spaces but found 4 spaces."
 8:1 8:5 svelte/no-trailing-spaces "Trailing spaces not allowed."
 
-=== 42024 src/routes/contribute/+page.svelte	lint.txt
+=== 42032 src/routes/contribute/+page.svelte	lint.txt
 1:1 368:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
@@ -26986,7 +27133,7 @@
 30:1 30:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 32:1 32:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 33:1 33:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
-33:30 33:34 svelte/valid-compile "This reference only captures the initial value of `data`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+33:30 33:34 svelte/valid-compile "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 35:1 35:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 36:1 36:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 37:1 37:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."

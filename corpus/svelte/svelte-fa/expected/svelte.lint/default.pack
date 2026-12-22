@@ -263,7 +263,7 @@
 
 === 0 src/routes/docs.svelte	lint.txt
 
-=== 9003 src/routes/showcase.svelte	lint.txt
+=== 9010 src/routes/showcase.svelte	lint.txt
 1:1 46:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:7 13:19 svelte/prefer-const "'model' is never reassigned. Use 'const' instead."
 20:7 20:11 svelte/prefer-const "'pull' is never reassigned. Use 'const' instead."
@@ -302,7 +302,7 @@
 75:61 75:76 svelte/no-target-blank "Using target=\"_blank\" without rel=\"noopener noreferrer\" is a security risk."
 76:38 76:64 svelte/max-attributes-per-line "'href' should be on a new line."
 76:65 76:80 svelte/no-target-blank "Using target=\"_blank\" without rel=\"noopener noreferrer\" is a security risk."
-78:13 78:37 svelte/valid-compile "Using `on:submit` to listen to the submit event is deprecated. Use the event attribute `onsubmit` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+78:13 78:37 svelte/valid-compile "Using `on:submit` to forward events is deprecated. Accept and forward a callback prop such as `onsubmit` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 79:9 79:31 svelte/no-unused-class-name "Unused class \"row\"."
 79:9 79:31 svelte/no-unused-class-name "Unused class \"mb-3\"."
 80:11 80:70 svelte/no-unused-class-name "Unused class \"col-sm-3\"."

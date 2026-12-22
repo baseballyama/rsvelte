@@ -508,7 +508,7 @@ export default function Mode_watcher($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 5234 packages/mode-watcher/src/lib/components/mode-watcher.svelte	warnings.json
+=== 5290 packages/mode-watcher/src/lib/components/mode-watcher.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
@@ -610,7 +610,7 @@ export default function Mode_watcher($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `defaultMode`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `defaultMode`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 88,
 			"column": 2,
@@ -624,7 +624,7 @@ export default function Mode_watcher($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `themeColorsProp`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `themeColorsProp`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 89,
 			"column": 15,
@@ -638,7 +638,7 @@ export default function Mode_watcher($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `darkClassNamesProp`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `darkClassNamesProp`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 90,
 			"column": 18,
@@ -652,7 +652,7 @@ export default function Mode_watcher($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `lightClassNamesProp`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `lightClassNamesProp`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 91,
 			"column": 19,
@@ -666,7 +666,7 @@ export default function Mode_watcher($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `defaultTheme`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `defaultTheme`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 92,
 			"column": 2,
@@ -680,7 +680,7 @@ export default function Mode_watcher($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `modeStorageKeyProp`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `modeStorageKeyProp`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 93,
 			"column": 18,
@@ -694,7 +694,7 @@ export default function Mode_watcher($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `themeStorageKeyProp`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `themeStorageKeyProp`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 94,
 			"column": 19,

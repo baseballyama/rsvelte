@@ -11,7 +11,6 @@ pub(super) struct Template {
     arena: Vec<TplNode>,
     roots: Vec<usize>,
     stack: Vec<usize>,
-    pub(super) needs_import_node: bool,
     /// Upstream `contains_script_tag`: the fragment must recreate its scripts so they run.
     pub(super) contains_script: bool,
 }

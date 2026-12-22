@@ -3508,7 +3508,7 @@ export default function Label($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 2615 packages/skeleton-svelte/src/components/date-picker/anatomy/month-select.svelte	js
+=== 2627 packages/skeleton-svelte/src/components/date-picker/anatomy/month-select.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3520,7 +3520,7 @@ import { mergeProps } from '@zag-js/svelte';
 
 var rest_excludes = new Set(['$$slots', '$$events', '$$legacy']);
 var root = $.add_locations($.from_html(`<option> </option>`), Month_select[$.FILENAME], [[26, 3]]);
-var root_1 = $.add_locations($.from_html(`<select></select>`), Month_select[$.FILENAME], [[24, 1]]);
+var root_1 = $.add_locations($.from_html(`<select multiple=""></select>`), Month_select[$.FILENAME], [[24, 1]]);
 
 export default function Month_select($$anchor, $$props) {
 	$.check_target(new.target);
@@ -4936,7 +4936,7 @@ export default function View($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 2599 packages/skeleton-svelte/src/components/date-picker/anatomy/year-select.svelte	js
+=== 2611 packages/skeleton-svelte/src/components/date-picker/anatomy/year-select.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4948,7 +4948,7 @@ import { mergeProps } from '@zag-js/svelte';
 
 var rest_excludes = new Set(['$$slots', '$$events', '$$legacy']);
 var root = $.add_locations($.from_html(`<option> </option>`), Year_select[$.FILENAME], [[26, 3]]);
-var root_1 = $.add_locations($.from_html(`<select></select>`), Year_select[$.FILENAME], [[24, 1]]);
+var root_1 = $.add_locations($.from_html(`<select multiple=""></select>`), Year_select[$.FILENAME], [[24, 1]]);
 
 export default function Year_select($$anchor, $$props) {
 	$.check_target(new.target);
@@ -29677,6 +29677,66 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 1515 playgrounds/skeleton-svelte/src/routes/components/navigation/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 63,
+			"column": 6,
+			"character": 2193
+		},
+		"end": {
+			"line": 63,
+			"column": 31,
+			"character": 2218
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 88,
+			"column": 7,
+			"character": 3007
+		},
+		"end": {
+			"line": 88,
+			"column": 32,
+			"character": 3032
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 133,
+			"column": 9,
+			"character": 4638
+		},
+		"end": {
+			"line": 133,
+			"column": 34,
+			"character": 4663
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 166,
+			"column": 7,
+			"character": 5886
+		},
+		"end": {
+			"line": 166,
+			"column": 32,
+			"character": 5911
+		}
+	}
+]
+
 === 5911 playgrounds/skeleton-svelte/src/routes/components/pagination/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -34871,6 +34931,24 @@ export default function Footer($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 380 sites/plus.skeleton.dev/src/lib/components/layout/footer.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 27,
+			"column": 6,
+			"character": 1052
+		},
+		"end": {
+			"line": 27,
+			"column": 49,
+			"character": 1095
+		}
+	}
+]
+
 === 8114 sites/plus.skeleton.dev/src/lib/components/layout/page-header.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -61220,6 +61298,24 @@ export default function Default($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 378 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/default.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 24,
+			"column": 4,
+			"character": 856
+		},
+		"end": {
+			"line": 24,
+			"column": 29,
+			"character": 881
+		}
+	}
+]
+
 === 7949 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/rail.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -61471,6 +61567,24 @@ export default function Rail($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 380 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/rail.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 29,
+			"column": 5,
+			"character": 1071
+		},
+		"end": {
+			"line": 29,
+			"column": 30,
+			"character": 1096
+		}
+	}
+]
+
 === 15082 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/sidebar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -61913,6 +62027,24 @@ export default function Sidebar($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 380 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/sidebar.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 57,
+			"column": 7,
+			"character": 2222
+		},
+		"end": {
+			"line": 57,
+			"column": 32,
+			"character": 2247
+		}
+	}
+]
+
 === 9117 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/toggle.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -62194,6 +62326,24 @@ export default function Toggle($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 380 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/toggle.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 39,
+			"column": 5,
+			"character": 1488
+		},
+		"end": {
+			"line": 39,
+			"column": 30,
+			"character": 1513
+		}
+	}
+]
+
 === 7165 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/default.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -79338,6 +79488,24 @@ export default function Feed($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 378 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/feed.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 27,
+			"column": 2,
+			"character": 544
+		},
+		"end": {
+			"line": 27,
+			"column": 57,
+			"character": 599
+		}
+	}
+]
+
 === 1397 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/rows.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -80911,7 +81079,7 @@ export default function Default($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1957 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte	js
+=== 1928 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -80921,7 +81089,7 @@ import { createHighlighterCore } from 'shiki/core';
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 import * as $ from 'svelte/internal/client';
 
-const highlighter = (await $.track_reactivity_loss(createHighlighterCore({
+const highlighter = await createHighlighterCore({
 	langs: [
 		import('@shikijs/langs/bash'),
 		import('@shikijs/langs/css'),
@@ -80930,7 +81098,7 @@ const highlighter = (await $.track_reactivity_loss(createHighlighterCore({
 	],
 	themes: [import('@shikijs/themes/github-dark')],
 	engine: createJavaScriptRegexEngine()
-})))();
+});
 
 var root = $.add_locations($.from_html(`<div></div>`), Code_block[$.FILENAME], [[53, 0]]);
 
@@ -80962,11 +81130,11 @@ export default function Code_block($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 721 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte	warnings.json
+=== 737 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `code`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `code`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 47,
 			"column": 46,
@@ -80980,7 +81148,7 @@ export default function Code_block($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `lang`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `lang`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 48,
 			"column": 2,
@@ -87097,6 +87265,24 @@ export default function Preview($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 347 sites/skeleton.dev/src/components/ui/preview.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 140,
+			"column": 4,
+			"character": 4324
+		},
+		"end": {
+			"line": 140,
+			"column": 37,
+			"character": 4357
+		}
+	}
+]
+
 === 7254 sites/skeleton.dev/src/components/ui/table-of-contents.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -88113,7 +88299,7 @@ $.delegate(['click']);
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 88,
 			"column": 8,
@@ -88127,7 +88313,7 @@ $.delegate(['click']);
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 105,
 			"column": 6,
@@ -88141,7 +88327,7 @@ $.delegate(['click']);
 	}
 ]
 
-=== 8760 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsBackgrounds.svelte	js
+=== 9076 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsBackgrounds.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -88300,7 +88486,9 @@ export default function ControlsBackgrounds($$anchor, $$props) {
 					return $.get(lightShade);
 				},
 				function set($$value) {
-					$.set(lightShade, $$value);
+					$.set(lightShade, select_1.multiple
+						? $.proxy_selection($.get(lightShade), $$value)
+						: $$value);
 				}
 			);
 
@@ -88398,7 +88586,9 @@ export default function ControlsBackgrounds($$anchor, $$props) {
 					return $.get(darkShade);
 				},
 				function set($$value) {
-					$.set(darkShade, $$value);
+					$.set(darkShade, select_3.multiple
+						? $.proxy_selection($.get(darkShade), $$value)
+						: $$value);
 				}
 			);
 
@@ -88432,7 +88622,9 @@ export default function ControlsBackgrounds($$anchor, $$props) {
 			return $.get(lightColorName);
 		},
 		function set($$value) {
-			$.set(lightColorName, $$value);
+			$.set(lightColorName, select.multiple
+				? $.proxy_selection($.get(lightColorName), $$value)
+				: $$value);
 		}
 	);
 
@@ -88442,7 +88634,9 @@ export default function ControlsBackgrounds($$anchor, $$props) {
 			return $.get(darkColorName);
 		},
 		function set($$value) {
-			$.set(darkColorName, $$value);
+			$.set(darkColorName, select_2.multiple
+				? $.proxy_selection($.get(darkColorName), $$value)
+				: $$value);
 		}
 	);
 
@@ -88451,7 +88645,7 @@ export default function ControlsBackgrounds($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 7122 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsBrand.svelte	js
+=== 7430 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsBrand.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -88660,7 +88854,9 @@ export default function ControlsBrand($$anchor, $$props) {
 			return $.get(lightColorName);
 		},
 		function set($$value) {
-			$.set(lightColorName, $$value);
+			$.set(lightColorName, select.multiple
+				? $.proxy_selection($.get(lightColorName), $$value)
+				: $$value);
 		}
 	);
 
@@ -88670,7 +88866,9 @@ export default function ControlsBrand($$anchor, $$props) {
 			return $.get(lightShade);
 		},
 		function set($$value) {
-			$.set(lightShade, $$value);
+			$.set(lightShade, select_1.multiple
+				? $.proxy_selection($.get(lightShade), $$value)
+				: $$value);
 		}
 	);
 
@@ -88680,7 +88878,9 @@ export default function ControlsBrand($$anchor, $$props) {
 			return $.get(darkColorName);
 		},
 		function set($$value) {
-			$.set(darkColorName, $$value);
+			$.set(darkColorName, select_2.multiple
+				? $.proxy_selection($.get(darkColorName), $$value)
+				: $$value);
 		}
 	);
 
@@ -88690,7 +88890,9 @@ export default function ControlsBrand($$anchor, $$props) {
 			return $.get(darkShade);
 		},
 		function set($$value) {
-			$.set(darkShade, $$value);
+			$.set(darkShade, select_3.multiple
+				? $.proxy_selection($.get(darkShade), $$value)
+				: $$value);
 		}
 	);
 
@@ -89288,7 +89490,25 @@ export default function ControlsColors($$anchor, $$props) {
 }
 
 $.delegate(['click', 'input']);
-=== 8896 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColorsContrast.svelte	js
+=== 380 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColors.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 82,
+			"column": 5,
+			"character": 3555
+		},
+		"end": {
+			"line": 82,
+			"column": 99,
+			"character": 3649
+		}
+	}
+]
+
+=== 9212 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColorsContrast.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -89441,7 +89661,9 @@ export default function ControlsColorsContrast($$anchor, $$props) {
 					return $.get(lightShade);
 				},
 				function set($$value) {
-					$.set(lightShade, $$value);
+					$.set(lightShade, select_1.multiple
+						? $.proxy_selection($.get(lightShade), $$value)
+						: $$value);
 				}
 			);
 
@@ -89539,7 +89761,9 @@ export default function ControlsColorsContrast($$anchor, $$props) {
 					return $.get(darkShade);
 				},
 				function set($$value) {
-					$.set(darkShade, $$value);
+					$.set(darkShade, select_3.multiple
+						? $.proxy_selection($.get(darkShade), $$value)
+						: $$value);
 				}
 			);
 
@@ -89578,7 +89802,9 @@ export default function ControlsColorsContrast($$anchor, $$props) {
 			return $.get(lightColorName);
 		},
 		function set($$value) {
-			$.set(lightColorName, $$value);
+			$.set(lightColorName, select.multiple
+				? $.proxy_selection($.get(lightColorName), $$value)
+				: $$value);
 		}
 	);
 
@@ -89588,7 +89814,9 @@ export default function ControlsColorsContrast($$anchor, $$props) {
 			return $.get(darkColorName);
 		},
 		function set($$value) {
-			$.set(darkColorName, $$value);
+			$.set(darkColorName, select_2.multiple
+				? $.proxy_selection($.get(darkColorName), $$value)
+				: $$value);
 		}
 	);
 
@@ -89990,7 +90218,7 @@ export default function ControlsSpacing($$anchor, $$props) {
 }
 
 $.delegate(['click']);
-=== 123044 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsTypography.svelte	js
+=== 124240 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsTypography.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -90585,7 +90813,9 @@ export default function ControlsTypography($$anchor, $$props) {
 												return $.get(baseLightShade);
 											},
 											function set($$value) {
-												$.set(baseLightShade, $$value);
+												$.set(baseLightShade, select_1.multiple
+													? $.proxy_selection($.get(baseLightShade), $$value)
+													: $$value);
 											}
 										);
 
@@ -90683,7 +90913,9 @@ export default function ControlsTypography($$anchor, $$props) {
 												return $.get(baseDarkShade);
 											},
 											function set($$value) {
-												$.set(baseDarkShade, $$value);
+												$.set(baseDarkShade, select_3.multiple
+													? $.proxy_selection($.get(baseDarkShade), $$value)
+													: $$value);
 											}
 										);
 
@@ -91142,7 +91374,9 @@ export default function ControlsTypography($$anchor, $$props) {
 										return $.get(baseLightColorName);
 									},
 									function set($$value) {
-										$.set(baseLightColorName, $$value);
+										$.set(baseLightColorName, select.multiple
+											? $.proxy_selection($.get(baseLightColorName), $$value)
+											: $$value);
 									}
 								);
 
@@ -91152,7 +91386,9 @@ export default function ControlsTypography($$anchor, $$props) {
 										return $.get(baseDarkColorName);
 									},
 									function set($$value) {
-										$.set(baseDarkColorName, $$value);
+										$.set(baseDarkColorName, select_2.multiple
+											? $.proxy_selection($.get(baseDarkColorName), $$value)
+											: $$value);
 									}
 								);
 
@@ -91379,7 +91615,9 @@ export default function ControlsTypography($$anchor, $$props) {
 												return $.get(headingLightShade);
 											},
 											function set($$value) {
-												$.set(headingLightShade, $$value);
+												$.set(headingLightShade, select_17.multiple
+													? $.proxy_selection($.get(headingLightShade), $$value)
+													: $$value);
 											}
 										);
 
@@ -91481,7 +91719,9 @@ export default function ControlsTypography($$anchor, $$props) {
 												return $.get(headingDarkShade);
 											},
 											function set($$value) {
-												$.set(headingDarkShade, $$value);
+												$.set(headingDarkShade, select_19.multiple
+													? $.proxy_selection($.get(headingDarkShade), $$value)
+													: $$value);
 											}
 										);
 
@@ -91882,7 +92122,9 @@ export default function ControlsTypography($$anchor, $$props) {
 										return $.get(headingLightColorName);
 									},
 									function set($$value) {
-										$.set(headingLightColorName, $$value);
+										$.set(headingLightColorName, select_16.multiple
+											? $.proxy_selection($.get(headingLightColorName), $$value)
+											: $$value);
 									}
 								);
 
@@ -91892,7 +92134,9 @@ export default function ControlsTypography($$anchor, $$props) {
 										return $.get(headingDarkColorName);
 									},
 									function set($$value) {
-										$.set(headingDarkColorName, $$value);
+										$.set(headingDarkColorName, select_18.multiple
+											? $.proxy_selection($.get(headingDarkColorName), $$value)
+											: $$value);
 									}
 								);
 
@@ -92095,7 +92339,9 @@ export default function ControlsTypography($$anchor, $$props) {
 												return $.get(anchorLightShade);
 											},
 											function set($$value) {
-												$.set(anchorLightShade, $$value);
+												$.set(anchorLightShade, select_31.multiple
+													? $.proxy_selection($.get(anchorLightShade), $$value)
+													: $$value);
 											}
 										);
 
@@ -92193,7 +92439,9 @@ export default function ControlsTypography($$anchor, $$props) {
 												return $.get(anchorDarkShade);
 											},
 											function set($$value) {
-												$.set(anchorDarkShade, $$value);
+												$.set(anchorDarkShade, select_33.multiple
+													? $.proxy_selection($.get(anchorDarkShade), $$value)
+													: $$value);
 											}
 										);
 
@@ -93146,7 +93394,9 @@ export default function ControlsTypography($$anchor, $$props) {
 										return $.get(anchorLightColorName);
 									},
 									function set($$value) {
-										$.set(anchorLightColorName, $$value);
+										$.set(anchorLightColorName, select_30.multiple
+											? $.proxy_selection($.get(anchorLightColorName), $$value)
+											: $$value);
 									}
 								);
 
@@ -93156,7 +93406,9 @@ export default function ControlsTypography($$anchor, $$props) {
 										return $.get(anchorDarkColorName);
 									},
 									function set($$value) {
-										$.set(anchorDarkColorName, $$value);
+										$.set(anchorDarkColorName, select_32.multiple
+											? $.proxy_selection($.get(anchorDarkColorName), $$value)
+											: $$value);
 									}
 								);
 
@@ -95721,6 +95973,24 @@ export default function PreviewPalette($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 347 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewPalette.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 141,
+			"column": 9,
+			"character": 7744
+		},
+		"end": {
+			"line": 141,
+			"column": 46,
+			"character": 7781
+		}
+	}
+]
+
 === 5498 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewTypography.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

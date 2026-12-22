@@ -176,8 +176,11 @@ fn many_ignored_script_warnings_take_linear_time() {
 }
 
 /// The error a file reports, as `svelte`'s `compile` prints it: code, line, 0-based column.
+/// What `code` reports besides svelte 5.62's deprecations, which any legacy syntax in a case adds.
 fn first_error(code: &str) -> Vec<(String, u32, u32)> {
-    codes(code)
+    let mut found = codes(code);
+    found.retain(|(code, ..)| !code.ends_with("_deprecated"));
+    found
 }
 
 #[test]
@@ -290,11 +293,11 @@ fn unused_exports_named_by_an_export_list() {
 #[test]
 fn a_let_directive_shadows_an_export() {
     assert_eq!(
-        codes("<script>\n  export let a;\n</script>\n<Foo let:a>{a}</Foo>\n"),
+        first_error("<script>\n  export let a;\n</script>\n<Foo let:a>{a}</Foo>\n"),
         [("export_let_unused".to_owned(), 2, 13)]
     );
     assert_eq!(
-        codes("<script>\n  export let a;\n</script>\n<Foo let:b>{a}</Foo>\n"),
+        first_error("<script>\n  export let a;\n</script>\n<Foo let:b>{a}</Foo>\n"),
         []
     );
 }

@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 1320 examples/basic-routing/src/App.svelte	js
+=== 1344 examples/basic-routing/src/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -55,12 +55,14 @@ if (import.meta.hot) {
 	App = $.hmr(App);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		App[$.HMR].update(module.default);
 	});
 }
 
 export default App;
-=== 1214 examples/basic-routing/src/routes/Home.svelte	js
+=== 1238 examples/basic-routing/src/routes/Home.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -93,12 +95,14 @@ if (import.meta.hot) {
 	Home = $.hmr(Home);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Home[$.HMR].update(module.default);
 	});
 }
 
 export default Home;
-=== 1709 examples/basic-routing/src/routes/Name.svelte	js
+=== 1733 examples/basic-routing/src/routes/Name.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -159,12 +163,14 @@ if (import.meta.hot) {
 	Name = $.hmr(Name);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Name[$.HMR].update(module.default);
 	});
 }
 
 export default Name;
-=== 802 examples/basic-routing/src/routes/NotFound.svelte	js
+=== 826 examples/basic-routing/src/routes/NotFound.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -192,12 +198,14 @@ if (import.meta.hot) {
 	NotFound = $.hmr(NotFound);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		NotFound[$.HMR].update(module.default);
 	});
 }
 
 export default NotFound;
-=== 1106 examples/basic-routing/src/routes/Wild.svelte	js
+=== 1130 examples/basic-routing/src/routes/Wild.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -228,12 +236,14 @@ if (import.meta.hot) {
 	Wild = $.hmr(Wild);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Wild[$.HMR].update(module.default);
 	});
 }
 
 export default Wild;
-=== 1417 examples/dynamic-imports/src/App.svelte	js
+=== 1441 examples/dynamic-imports/src/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -289,12 +299,14 @@ if (import.meta.hot) {
 	App = $.hmr(App);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		App[$.HMR].update(module.default);
 	});
 }
 
 export default App;
-=== 1551 examples/dynamic-imports/src/routes/Home.svelte	js
+=== 1575 examples/dynamic-imports/src/routes/Home.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -327,12 +339,14 @@ if (import.meta.hot) {
 	Home = $.hmr(Home);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Home[$.HMR].update(module.default);
 	});
 }
 
 export default Home;
-=== 1015 examples/dynamic-imports/src/routes/Loading.svelte	js
+=== 1039 examples/dynamic-imports/src/routes/Loading.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -362,12 +376,14 @@ if (import.meta.hot) {
 	Loading = $.hmr(Loading);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Loading[$.HMR].update(module.default);
 	});
 }
 
 export default Loading;
-=== 1323 examples/dynamic-imports/src/routes/Wild.svelte	js
+=== 1347 examples/dynamic-imports/src/routes/Wild.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -404,12 +420,14 @@ if (import.meta.hot) {
 	Wild = $.hmr(Wild);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Wild[$.HMR].update(module.default);
 	});
 }
 
 export default Wild;
-=== 17515 src/Router.svelte	js
+=== 17539 src/Router.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1093,11 +1111,31 @@ if (import.meta.hot) {
 	Router = $.hmr(Router);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Router[$.HMR].update(module.default);
 	});
 }
 
 export default Router;
+=== 384 src/Router.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 605,
+			"column": 4,
+			"character": 19821
+		},
+		"end": {
+			"line": 605,
+			"column": 34,
+			"character": 19851
+		}
+	}
+]
+
 === 270 test/app/src/App.svelte	css
 
 /* Style for "active" links; need to mark this :global because the router adds the class directly */
@@ -1109,7 +1147,7 @@ a.inactive {
     color: gray;
 }
 
-=== 10013 test/app/src/App.svelte	js
+=== 10037 test/app/src/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1464,6 +1502,8 @@ if (import.meta.hot) {
 	App = $.hmr(App);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-17824tt');
 		App[$.HMR].update(module.default);
 	});
@@ -1472,9 +1512,149 @@ if (import.meta.hot) {
 export default App;
 
 $.delegate(['click']);
-=== 1631 test/app/src/App.svelte	warnings.json
+=== 5617 test/app/src/App.svelte	warnings.json
 [
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 20,
+			"character": 227
+		},
+		"end": {
+			"line": 6,
+			"column": 28,
+			"character": 235
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 29,
+			"character": 236
+		},
+		"end": {
+			"line": 6,
+			"column": 39,
+			"character": 246
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 7,
+			"column": 25,
+			"character": 286
+		},
+		"end": {
+			"line": 7,
+			"column": 33,
+			"character": 294
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 11,
+			"column": 12,
+			"character": 382
+		},
+		"end": {
+			"line": 11,
+			"column": 20,
+			"character": 390
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 12,
+			"column": 12,
+			"character": 403
+		},
+		"end": {
+			"line": 16,
+			"column": 14,
+			"character": 562
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 19,
+			"column": 34,
+			"character": 628
+		},
+		"end": {
+			"line": 19,
+			"column": 42,
+			"character": 636
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 30,
+			"column": 37,
+			"character": 1008
+		},
+		"end": {
+			"line": 30,
+			"column": 45,
+			"character": 1016
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 30,
+			"column": 46,
+			"character": 1017
+		},
+		"end": {
+			"line": 30,
+			"column": 69,
+			"character": 1040
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 56,
+			"column": 56,
+			"character": 1702
+		},
+		"end": {
+			"line": 56,
+			"column": 64,
+			"character": 1710
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 56,
+			"column": 65,
+			"character": 1711
+		},
+		"end": {
+			"line": 56,
+			"column": 75,
+			"character": 1721
+		}
+	},
+	{
 		"code": "a11y_interactive_supports_focus",
 		"message": "Elements with the 'button' interactive role must have a tabindex value\nhttps://svelte.dev/e/a11y_interactive_supports_focus",
 		"start": {
@@ -1503,6 +1683,34 @@ $.delegate(['click']);
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 73,
+			"column": 53,
+			"character": 2230
+		},
+		"end": {
+			"line": 73,
+			"column": 71,
+			"character": 2248
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 73,
+			"column": 72,
+			"character": 2249
+		},
+		"end": {
+			"line": 73,
+			"column": 82,
+			"character": 2259
+		}
+	},
+	{
 		"code": "a11y_interactive_supports_focus",
 		"message": "Elements with the 'button' interactive role must have a tabindex value\nhttps://svelte.dev/e/a11y_interactive_supports_focus",
 		"start": {
@@ -1528,11 +1736,25 @@ $.delegate(['click']);
 			"line": 83,
 			"column": 16,
 			"character": 2570
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 90,
+			"column": 17,
+			"character": 2676
+		},
+		"end": {
+			"line": 90,
+			"column": 39,
+			"character": 2698
 		}
 	}
 ]
 
-=== 1376 test/app/src/routes/Catalog.svelte	js
+=== 1400 test/app/src/routes/Catalog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1572,12 +1794,46 @@ if (import.meta.hot) {
 	Catalog = $.hmr(Catalog);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Catalog[$.HMR].update(module.default);
 	});
 }
 
 export default Catalog;
-=== 1882 test/app/src/routes/Foo.svelte	js
+=== 609 test/app/src/routes/Catalog.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 3,
+			"column": 22,
+			"character": 55
+		},
+		"end": {
+			"line": 3,
+			"column": 53,
+			"character": 86
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 4,
+			"column": 18,
+			"character": 118
+		},
+		"end": {
+			"line": 4,
+			"column": 49,
+			"character": 149
+		}
+	}
+]
+
+=== 1906 test/app/src/routes/Foo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1647,6 +1903,8 @@ if (import.meta.hot) {
 	Foo = $.hmr(Foo);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Foo[$.HMR].update(module.default);
 	});
 }
@@ -1654,7 +1912,7 @@ if (import.meta.hot) {
 export default Foo;
 
 $.delegate(['click']);
-=== 1297 test/app/src/routes/Home.svelte	js
+=== 1321 test/app/src/routes/Home.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1696,12 +1954,14 @@ if (import.meta.hot) {
 	Home = $.hmr(Home);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Home[$.HMR].update(module.default);
 	});
 }
 
 export default Home;
-=== 1408 test/app/src/routes/Loading.svelte	js
+=== 1432 test/app/src/routes/Loading.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1752,12 +2012,14 @@ if (import.meta.hot) {
 	Loading = $.hmr(Loading);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Loading[$.HMR].update(module.default);
 	});
 }
 
 export default Loading;
-=== 909 test/app/src/routes/Lucky.svelte	js
+=== 933 test/app/src/routes/Lucky.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1793,12 +2055,14 @@ if (import.meta.hot) {
 	Lucky = $.hmr(Lucky);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Lucky[$.HMR].update(module.default);
 	});
 }
 
 export default Lucky;
-=== 1768 test/app/src/routes/Name.svelte	js
+=== 1792 test/app/src/routes/Name.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1861,6 +2125,8 @@ if (import.meta.hot) {
 	Name = $.hmr(Name);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Name[$.HMR].update(module.default);
 	});
 }
@@ -1900,7 +2166,7 @@ $.delegate(['click']);
 	}
 ]
 
-=== 1333 test/app/src/routes/Nested.svelte	js
+=== 1357 test/app/src/routes/Nested.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1956,12 +2222,14 @@ if (import.meta.hot) {
 	Nested = $.hmr(Nested);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Nested[$.HMR].update(module.default);
 	});
 }
 
 export default Nested;
-=== 807 test/app/src/routes/NotFound.svelte	js
+=== 831 test/app/src/routes/NotFound.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1989,12 +2257,14 @@ if (import.meta.hot) {
 	NotFound = $.hmr(NotFound);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		NotFound[$.HMR].update(module.default);
 	});
 }
 
 export default NotFound;
-=== 1066 test/app/src/routes/Regex.svelte	js
+=== 1090 test/app/src/routes/Regex.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2027,12 +2297,14 @@ if (import.meta.hot) {
 	Regex = $.hmr(Regex);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Regex[$.HMR].update(module.default);
 	});
 }
 
 export default Regex;
-=== 946 test/app/src/routes/Wild.svelte	js
+=== 970 test/app/src/routes/Wild.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2063,6 +2335,8 @@ if (import.meta.hot) {
 	Wild = $.hmr(Wild);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Wild[$.HMR].update(module.default);
 	});
 }

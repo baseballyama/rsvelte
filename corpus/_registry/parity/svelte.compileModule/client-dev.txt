@@ -1,4 +1,7 @@
-# svelte.compileModule/client-dev: 5658 match
+# svelte.compileModule/client-dev: 5652 match
+svelte/bits-ui/docs/src/lib/utils/use-toc.svelte.ts	mismatch
+svelte/layerchart/packages/layerchart/src/lib/utils/key.svelte.ts	mismatch
+svelte/networking-toolbox/src/lib/composables/useValidation.svelte.ts	mismatch
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/4141f97ded0c1b17.svelte.js	js-equivalent
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/ad97a54f92d09056.svelte.js	js-equivalent
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/3f444903d7c83c4f.svelte.js	js-equivalent
@@ -103,6 +106,7 @@ svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte.js	js-equiva
 svelte/rsvelte/pattern/adversarial/typescript/ts-enum-namespace-module.svelte.ts	mismatch
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	js-equivalent
 svelte/rsvelte/pattern/module-top-level-return.svelte.ts	js-equivalent
+svelte/shadcn-svelte/docs/src/lib/hooks/use-mutation-observer.svelte.ts	mismatch
 svelte/test262/block-scope/syntax/redeclaration-global/allowed-to-redeclare-function-declaration-with-var.svelte.js	js-equivalent
 svelte/test262/block-scope/syntax/redeclaration-global/allowed-to-redeclare-var-with-function-declaration.svelte.js	js-equivalent
 svelte/test262/expressions/assignment/dstr/obj-prop-elem-init-evaluation.svelte.js	mismatch
@@ -136,6 +140,9 @@ svelte/test262/statements/class/decorator/syntax/valid/decorator-member-expr-ide
 svelte/test262/statements/class/decorator/syntax/valid/decorator-parenthesized-expr-identifier-reference.svelte.js	js-equivalent
 svelte/test262/statements/if/S12.5_A12_T4.svelte.js	mismatch
 svelte/test262/statements/labeled/value-await-non-module-escaped.svelte.js	js-equivalent
+svelte/threlte/packages/core/src/lib/context/fragments/renderer.svelte.ts	mismatch
+svelte/threlte/packages/core/src/lib/context/fragments/scheduler.svelte.ts	mismatch
+svelte/threlte/packages/extras/src/lib/hooks/useFBO.svelte.ts	mismatch
 svelte/typescript/async/es2017/asyncArrowFunction/asyncArrowFunction2_es2017.svelte.ts	unexpected
 svelte/typescript/async/es2017/asyncArrowFunction/asyncArrowFunction3_es2017.svelte.ts	unexpected
 svelte/typescript/async/es2017/asyncArrowFunction/asyncArrowFunction4_es2017.svelte.ts	unexpected
@@ -169,7 +176,6 @@ svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractMe
 svelte/typescript/classes/classDeclarations/classAndVariableWithSameName.svelte.ts	js-equivalent
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendingOptionalChain.svelte.ts	refused
 svelte/typescript/classes/classDeclarations/classWithPredefinedTypesAsNames.svelte.ts	refused
-svelte/typescript/classes/classStaticBlock/classStaticBlock1.svelte.ts	unexpected
 svelte/typescript/classes/classStaticBlock/classStaticBlock20.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorParameterProperties2.svelte.ts	unexpected
 svelte/typescript/classes/constructorDeclarations/superCalls/derivedClassConstructorWithoutSuperCall.svelte.ts	js-equivalent

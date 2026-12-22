@@ -41,6 +41,10 @@ pub trait Roots {
     /// An expression the template reads and assigns: `bind:value={x}`.
     fn bound(&mut self, expression: ExpressionIdentifier);
     fn declaration(&mut self, declaration: DeclarationIdentifier);
+    /// A `{let …}` or `{const …}` tag's declaration; a `{@const}` is a [`Self::declaration`].
+    fn declaration_tag(&mut self, declaration: DeclarationIdentifier) {
+        self.declaration(declaration);
+    }
     fn pattern(&mut self, pattern: PatternIdentifier);
     fn parameters(&mut self, parameters: ParametersIdentifier);
     /// The `<T>` of `{#snippet name<T>()}`, which only types read.
@@ -184,9 +188,8 @@ fn node(
         &(NodeKind::Expression { expression }
         | NodeKind::Render { expression }
         | NodeKind::Html { expression }) => roots.expression(expression),
-        &(NodeKind::Const { declaration } | NodeKind::Declaration { declaration }) => {
-            roots.declaration(declaration);
-        }
+        &NodeKind::Const { declaration } => roots.declaration(declaration),
+        &NodeKind::Declaration { declaration } => roots.declaration_tag(declaration),
         &NodeKind::Debug { identifiers } => {
             for &e in compiler_syntax_tree.debug_identifiers(identifiers) {
                 roots.expression(e);

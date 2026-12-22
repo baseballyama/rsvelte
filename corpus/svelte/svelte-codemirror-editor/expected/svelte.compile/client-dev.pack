@@ -638,7 +638,7 @@ export default function _layout($$anchor, $$props) {
         text-align: right;
     }
 
-=== 17566 src/routes/+page.svelte	js
+=== 17693 src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1260,7 +1260,7 @@ export default function _page($$anchor, $$props) {
 			return $.get(language);
 		},
 		function set($$value) {
-			$.set(language, $$value);
+			$.set(language, select.multiple ? $.proxy_selection($.get(language), $$value) : $$value);
 		}
 	);
 
@@ -1272,7 +1272,7 @@ export default function _page($$anchor, $$props) {
 			return $.get(theme);
 		},
 		function set($$value) {
-			$.set(theme, $$value);
+			$.set(theme, select_1.multiple ? $.proxy_selection($.get(theme), $$value) : $$value);
 		}
 	);
 

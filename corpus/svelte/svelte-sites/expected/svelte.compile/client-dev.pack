@@ -149,6 +149,38 @@ export default function Nav($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 684 sites/hn.svelte.dev/src/lib/Nav.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 5,
+			"character": 437
+		},
+		"end": {
+			"line": 19,
+			"column": 38,
+			"character": 470
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 25,
+			"column": 31,
+			"character": 559
+		},
+		"end": {
+			"line": 25,
+			"column": 67,
+			"character": 595
+		}
+	}
+]
+
 === 650 sites/hn.svelte.dev/src/lib/PreloadingIndicator.svelte	css
 
 	.progress-container.svelte-1mgdynx {
@@ -489,6 +521,38 @@ export default function SubsetHTML($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 757 sites/hn.svelte.dev/src/lib/SubsetHTML.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 39,
+			"column": 2,
+			"character": 1135
+		},
+		"end": {
+			"line": 39,
+			"column": 44,
+			"character": 1177
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 41,
+			"column": 3,
+			"character": 1240
+		},
+		"end": {
+			"line": 41,
+			"column": 55,
+			"character": 1292
+		}
+	}
+]
+
 === 512 sites/hn.svelte.dev/src/lib/ThemeToggler.svelte	css
 
 	button.svelte-1hcnzc8 {
@@ -595,6 +659,24 @@ export default function ThemeToggler($$anchor, $$props) {
 }
 
 $.delegate(['mousedown', 'click']);
+=== 343 sites/hn.svelte.dev/src/lib/ThemeToggler.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 35,
+			"column": 1,
+			"character": 690
+		},
+		"end": {
+			"line": 35,
+			"column": 11,
+			"character": 700
+		}
+	}
+]
+
 === 209 sites/hn.svelte.dev/src/routes/+error.svelte	css
 
 	h1.svelte-1oilzc3 {

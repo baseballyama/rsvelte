@@ -253,7 +253,7 @@ b720b325615e862d8268be7854cb36f0cd75402581ed20af00a9f7d445393216
 06484c591291f661f69a45b62ade9ec9d2922704bf0ca4a92921aec356799532
 
 === 65 src/routes/(site)/admin/videos/[playlist_id]/+page.svelte	ast.sha256
-254599edb607ab895de6ede7c2e544793bc3d617c30a01814f1777eecf20fe55
+5b78fd83e836f1ca43afae55d5fbe8f09d3995722f9f2fa1bce84dde76295ed4
 
 === 65 src/routes/(site)/admin/videos/import/+page.svelte	ast.sha256
 b011e48e0f1b63469cd07ea4fbdf687d1e646a77e3daa075e27697bc944bc3ab

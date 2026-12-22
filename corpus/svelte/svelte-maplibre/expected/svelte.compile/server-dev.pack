@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 1010 src/lib/AttributionControl.svelte	js
+=== 1018 src/lib/AttributionControl.svelte	js
 AttributionControl[$.FILENAME] = 'src/lib/AttributionControl.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -10,7 +10,7 @@ import { onDestroy } from 'svelte';
 function AttributionControl($$renderer, $$props) {
 	$$renderer.component(
 		($$renderer) => {
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				loaded = $.derived(() => $$d().loaded);
 
@@ -37,7 +37,7 @@ AttributionControl.render = function () {
 };
 
 export default AttributionControl;
-=== 2190 src/lib/BackgroundLayer.svelte	js
+=== 2216 src/lib/BackgroundLayer.svelte	js
 BackgroundLayer[$.FILENAME] = 'src/lib/BackgroundLayer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -107,7 +107,7 @@ function BackgroundLayer($$renderer, $$props) {
 					},
 
 					children: $.prevent_snippet_stringification(($$renderer) => {
-						children?.($$renderer);
+						$.validate_snippet(children, true)?.($$renderer);
 						$$renderer.push(`<!---->`);
 					}),
 					$$slots: { default: true }
@@ -132,7 +132,7 @@ BackgroundLayer.render = function () {
 };
 
 export default BackgroundLayer;
-=== 2215 src/lib/CircleLayer.svelte	js
+=== 2241 src/lib/CircleLayer.svelte	js
 CircleLayer[$.FILENAME] = 'src/lib/CircleLayer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -205,7 +205,7 @@ function CircleLayer($$renderer, $$props) {
 					},
 
 					children: $.prevent_snippet_stringification(($$renderer) => {
-						children?.($$renderer);
+						$.validate_snippet(children, true)?.($$renderer);
 						$$renderer.push(`<!---->`);
 					}),
 					$$slots: { default: true }
@@ -230,7 +230,7 @@ CircleLayer.render = function () {
 };
 
 export default CircleLayer;
-=== 1189 src/lib/Control.svelte	js
+=== 1223 src/lib/Control.svelte	js
 Control[$.FILENAME] = 'src/lib/Control.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -247,7 +247,7 @@ function Control($$renderer, $$props) {
 				children
 			} = $$props;
 
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map);
 
 			let el = void 0;
@@ -268,7 +268,7 @@ function Control($$renderer, $$props) {
 
 			$$renderer.push(`<div${$.attr_class($.clsx(classNames), void 0, { 'maplibregl-ctrl': defaultStyling })}>`);
 			$.push_element($$renderer, 'div', 42, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 		},
@@ -281,6 +281,24 @@ Control.render = function () {
 };
 
 export default Control;
+=== 344 src/lib/Control.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 42,
+			"column": 39,
+			"character": 889
+		},
+		"end": {
+			"line": 42,
+			"column": 77,
+			"character": 927
+		}
+	}
+]
+
 === 131 src/lib/ControlButton.svelte	css
 
   .ctrl-btn-center.svelte-1tv6if0 {
@@ -290,7 +308,7 @@ export default Control;
     place-items: center;
   }
 
-=== 1275 src/lib/ControlButton.svelte	js
+=== 1301 src/lib/ControlButton.svelte	js
 ControlButton[$.FILENAME] = 'src/lib/ControlButton.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -314,7 +332,7 @@ function ControlButton($$renderer, $$props) {
 			$.push_element($$renderer, 'button', 27, 0);
 			$$renderer.push(`<div${$.attr_class($.clsx(classNames), 'svelte-1tv6if0', { 'maplibregl-ctrl-icon': icon, 'ctrl-btn-center': center })}>`);
 			$.push_element($$renderer, 'div', 28, 2);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$$renderer.push(`</button>`);
@@ -329,7 +347,25 @@ ControlButton.render = function () {
 };
 
 export default ControlButton;
-=== 752 src/lib/ControlGroup.svelte	js
+=== 343 src/lib/ControlButton.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 7,
+			"character": 654
+		},
+		"end": {
+			"line": 28,
+			"column": 40,
+			"character": 687
+		}
+	}
+]
+
+=== 778 src/lib/ControlGroup.svelte	js
 ControlGroup[$.FILENAME] = 'src/lib/ControlGroup.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -341,7 +377,7 @@ function ControlGroup($$renderer, $$props) {
 
 			$$renderer.push(`<div${$.attr_class(`maplibregl-ctrl-group ${$.stringify(classNames)}`)}>`);
 			$.push_element($$renderer, 'div', 12, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 		},
@@ -354,7 +390,7 @@ ControlGroup.render = function () {
 };
 
 export default ControlGroup;
-=== 3192 src/lib/DeckGlLayer.svelte	js
+=== 3218 src/lib/DeckGlLayer.svelte	js
 DeckGlLayer[$.FILENAME] = 'src/lib/DeckGlLayer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -472,7 +508,7 @@ function DeckGlLayer($$renderer, $$props) {
 
 			if (layer) {
 				$$renderer.push('<!--[0-->');
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push('<!--[-1-->');
@@ -508,7 +544,7 @@ export default DeckGlLayer;
 	}
 ]
 
-=== 3285 src/lib/DefaultMarker.svelte	js
+=== 3319 src/lib/DefaultMarker.svelte	js
 DefaultMarker[$.FILENAME] = 'src/lib/DefaultMarker.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -543,7 +579,7 @@ function DefaultMarker($$renderer, $$props) {
 				ondragend = undefined
 			} = $$props;
 
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map);
 
 			const { layerEvent, marker } = updatedMarkerContext();
@@ -613,7 +649,7 @@ function DefaultMarker($$renderer, $$props) {
 
 			if (marker.value) {
 				$$renderer.push('<!--[0-->');
-				children?.($$renderer, { marker: marker.value });
+				$.validate_snippet(children, true)?.($$renderer, { marker: marker.value });
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push('<!--[-1-->');
@@ -631,7 +667,7 @@ DefaultMarker.render = function () {
 };
 
 export default DefaultMarker;
-=== 2198 src/lib/FillExtrusionLayer.svelte	js
+=== 2224 src/lib/FillExtrusionLayer.svelte	js
 FillExtrusionLayer[$.FILENAME] = 'src/lib/FillExtrusionLayer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -702,7 +738,7 @@ function FillExtrusionLayer($$renderer, $$props) {
 					},
 
 					children: $.prevent_snippet_stringification(($$renderer) => {
-						children?.($$renderer);
+						$.validate_snippet(children, true)?.($$renderer);
 						$$renderer.push(`<!---->`);
 					}),
 					$$slots: { default: true }
@@ -727,7 +763,7 @@ FillExtrusionLayer.render = function () {
 };
 
 export default FillExtrusionLayer;
-=== 2132 src/lib/FillLayer.svelte	js
+=== 2158 src/lib/FillLayer.svelte	js
 FillLayer[$.FILENAME] = 'src/lib/FillLayer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -798,7 +834,7 @@ function FillLayer($$renderer, $$props) {
 					},
 
 					children: $.prevent_snippet_stringification(($$renderer) => {
-						children?.($$renderer);
+						$.validate_snippet(children, true)?.($$renderer);
 						$$renderer.push(`<!---->`);
 					}),
 					$$slots: { default: true }
@@ -823,7 +859,7 @@ FillLayer.render = function () {
 };
 
 export default FillLayer;
-=== 1141 src/lib/FullscreenControl.svelte	js
+=== 1149 src/lib/FullscreenControl.svelte	js
 FullscreenControl[$.FILENAME] = 'src/lib/FullscreenControl.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -834,7 +870,7 @@ import { onDestroy } from 'svelte';
 function FullscreenControl($$renderer, $$props) {
 	$$renderer.component(
 		($$renderer) => {
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				loaded = $.derived(() => $$d().loaded);
 
@@ -864,7 +900,7 @@ FullscreenControl.render = function () {
 };
 
 export default FullscreenControl;
-=== 2273 src/lib/GeoJSON.svelte	js
+=== 2307 src/lib/GeoJSON.svelte	js
 GeoJSON[$.FILENAME] = 'src/lib/GeoJSON.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -895,7 +931,7 @@ function GeoJSON($$renderer, $$props) {
 				children
 			} = $$props;
 
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				loaded = $.derived(() => $$d().loaded);
 
@@ -924,7 +960,7 @@ function GeoJSON($$renderer, $$props) {
 				$$renderer.push(`<!--[0--><!---->`);
 
 				{
-					children?.($$renderer);
+					$.validate_snippet(children, true)?.($$renderer);
 					$$renderer.push(`<!---->`);
 				}
 
@@ -944,7 +980,7 @@ GeoJSON.render = function () {
 };
 
 export default GeoJSON;
-=== 1124 src/lib/GeolocateControl.svelte	js
+=== 1132 src/lib/GeolocateControl.svelte	js
 GeolocateControl[$.FILENAME] = 'src/lib/GeolocateControl.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -955,7 +991,7 @@ import { onDestroy } from 'svelte';
 function GeolocateControl($$renderer, $$props) {
 	$$renderer.component(
 		($$renderer) => {
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				loaded = $.derived(() => $$d().loaded);
 
@@ -986,7 +1022,7 @@ GeolocateControl.render = function () {
 };
 
 export default GeolocateControl;
-=== 2156 src/lib/HeatmapLayer.svelte	js
+=== 2182 src/lib/HeatmapLayer.svelte	js
 HeatmapLayer[$.FILENAME] = 'src/lib/HeatmapLayer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1057,7 +1093,7 @@ function HeatmapLayer($$renderer, $$props) {
 					},
 
 					children: $.prevent_snippet_stringification(($$renderer) => {
-						children?.($$renderer);
+						$.validate_snippet(children, true)?.($$renderer);
 						$$renderer.push(`<!---->`);
 					}),
 					$$slots: { default: true }
@@ -1082,7 +1118,7 @@ HeatmapLayer.render = function () {
 };
 
 export default HeatmapLayer;
-=== 1428 src/lib/HillshadeLayer.svelte	js
+=== 1454 src/lib/HillshadeLayer.svelte	js
 HillshadeLayer[$.FILENAME] = 'src/lib/HillshadeLayer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1127,7 +1163,7 @@ function HillshadeLayer($$renderer, $$props) {
 				onmousemove,
 				onmouseleave,
 				children: $.prevent_snippet_stringification(($$renderer) => {
-					children?.($$renderer);
+					$.validate_snippet(children, true)?.($$renderer);
 					$$renderer.push(`<!---->`);
 				}),
 				$$slots: { default: true }
@@ -1142,7 +1178,7 @@ HillshadeLayer.render = function () {
 };
 
 export default HillshadeLayer;
-=== 1754 src/lib/ImageSource.svelte	js
+=== 1788 src/lib/ImageSource.svelte	js
 ImageSource[$.FILENAME] = 'src/lib/ImageSource.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1156,7 +1192,7 @@ function ImageSource($$renderer, $$props) {
 		($$renderer) => {
 			let { id = getId('image'), url, coordinates, children } = $$props;
 
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				loaded = $.derived(() => $$d().loaded);
 
@@ -1185,7 +1221,7 @@ function ImageSource($$renderer, $$props) {
 				$$renderer.push(`<!--[0--><!---->`);
 
 				{
-					children?.($$renderer);
+					$.validate_snippet(children, true)?.($$renderer);
 					$$renderer.push(`<!---->`);
 				}
 
@@ -1205,7 +1241,7 @@ ImageSource.render = function () {
 };
 
 export default ImageSource;
-=== 726 src/lib/JoinedData.svelte	js
+=== 734 src/lib/JoinedData.svelte	js
 JoinedData[$.FILENAME] = 'src/lib/JoinedData.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1217,7 +1253,7 @@ function JoinedData($$renderer, $$props) {
 			let { data, idCol, sourceLayer = undefined } = $$props;
 			let lastSeenIds = new Set();
 
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map);
 
 			const source = getSource();
@@ -1231,7 +1267,7 @@ JoinedData.render = function () {
 };
 
 export default JoinedData;
-=== 6976 src/lib/Layer.svelte	js
+=== 7018 src/lib/Layer.svelte	js
 Layer[$.FILENAME] = 'src/lib/Layer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1274,12 +1310,12 @@ function Layer($$renderer, $$props) {
 
 			const sourceName = getSource();
 
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				loaded = $.derived(() => $$d().loaded);
 
 			const { layer } = updatedLayerContext();
 
-			const $$d_1 = $.derived(getMapContext),
+			const $$d_1 = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d_1().map),
 				eventTopMost = $.derived(() => $$d_1().eventTopMost),
 				layerInfo = $.derived(() => $$d_1().layerInfo),
@@ -1485,7 +1521,7 @@ function Layer($$renderer, $$props) {
 				$$renderer.push(`<!--[0--><!---->`);
 
 				{
-					children?.($$renderer);
+					$.validate_snippet(children, true)?.($$renderer);
 					$$renderer.push(`<!---->`);
 				}
 
@@ -1506,7 +1542,7 @@ Layer.render = function () {
 };
 
 export default Layer;
-=== 2144 src/lib/LineLayer.svelte	js
+=== 2170 src/lib/LineLayer.svelte	js
 LineLayer[$.FILENAME] = 'src/lib/LineLayer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1577,7 +1613,7 @@ function LineLayer($$renderer, $$props) {
 					},
 
 					children: $.prevent_snippet_stringification(($$renderer) => {
-						children?.($$renderer);
+						$.validate_snippet(children, true)?.($$renderer);
 						$$renderer.push(`<!---->`);
 					}),
 					$$slots: { default: true }
@@ -1602,7 +1638,7 @@ LineLayer.render = function () {
 };
 
 export default LineLayer;
-=== 1780 src/lib/MapEvents.svelte	js
+=== 1788 src/lib/MapEvents.svelte	js
 MapEvents[$.FILENAME] = 'src/lib/MapEvents.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1616,7 +1652,7 @@ function MapEvents($$renderer, $$props) {
 			/** Limit the event handlers to a certain layer. */
 			let { layer = undefined, $$slots, $$events, ...eventCbs } = $$props;
 
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map);
 
 			function getHandler(event) {
@@ -1696,7 +1732,7 @@ export default MapEvents;
     right: 0;
   }
 
-=== 12456 src/lib/MapLibre.svelte	js
+=== 12482 src/lib/MapLibre.svelte	js
 MapLibre[$.FILENAME] = 'src/lib/MapLibre.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -2103,7 +2139,7 @@ function MapLibre($$renderer, $$props) {
 
 				$$renderer.push(`<!--]--> `);
 
-				children?.($$renderer, {
+				$.validate_snippet(children, true)?.($$renderer, {
 					map,
 					loaded,
 					loadedImages: mapContext.loadedImages,
@@ -2138,11 +2174,11 @@ MapLibre.render = function () {
 };
 
 export default MapLibre;
-=== 368 src/lib/MapLibre.svelte	warnings.json
+=== 1033 src/lib/MapLibre.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `style`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `style`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 430,
 			"column": 25,
@@ -2153,10 +2189,38 @@ export default MapLibre;
 			"column": 30,
 			"character": 13721
 		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 531,
+			"column": 2,
+			"character": 16522
+		},
+		"end": {
+			"line": 531,
+			"column": 32,
+			"character": 16552
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 532,
+			"column": 2,
+			"character": 16555
+		},
+		"end": {
+			"line": 532,
+			"column": 15,
+			"character": 16568
+		}
 	}
 ]
 
-=== 4153 src/lib/Marker.svelte	js
+=== 4187 src/lib/Marker.svelte	js
 Marker[$.FILENAME] = 'src/lib/Marker.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -2194,7 +2258,7 @@ function Marker($$renderer, $$props) {
 				...eventCbs
 			} = $$props;
 
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				markerClickManager = $.derived(() => $$d().markerClickManager);
 
@@ -2299,7 +2363,7 @@ function Marker($$renderer, $$props) {
 
 			$$renderer.push(`<div${$.attr('tabindex', asButton ? 0 : undefined)}${$.attr('role', asButton ? 'button' : undefined)}${$.attr_style('', { 'z-index': zIndex })}>`);
 			$.push_element($$renderer, 'div', 244, 0);
-			children?.($$renderer, { marker: marker.value });
+			$.validate_snippet(children, true)?.($$renderer, { marker: marker.value });
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { marker: markerProp, lngLat });
@@ -2313,7 +2377,39 @@ Marker.render = function () {
 };
 
 export default Marker;
-=== 7001 src/lib/MarkerLayer.svelte	js
+=== 621 src/lib/Marker.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 245,
+			"column": 2,
+			"character": 7000
+		},
+		"end": {
+			"line": 245,
+			"column": 15,
+			"character": 7013
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 246,
+			"column": 2,
+			"character": 7016
+		},
+		"end": {
+			"line": 246,
+			"column": 19,
+			"character": 7033
+		}
+	}
+]
+
+=== 7035 src/lib/MarkerLayer.svelte	js
 MarkerLayer[$.FILENAME] = 'src/lib/MarkerLayer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -2328,7 +2424,7 @@ import { dequal } from 'dequal/lite';
 function MarkerLayer($$renderer, $$props) {
 	$$renderer.component(
 		($$renderer) => {
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				loaded = $.derived(() => $$d().loaded);
 
@@ -2531,7 +2627,7 @@ function MarkerLayer($$renderer, $$props) {
 						ondblclick: (e) => ondblclick?.({ ...e, source: source?.value, feature }),
 						oncontextmenu: (e) => oncontextmenu?.({ ...e, source: source?.value, feature }),
 						children: $.prevent_snippet_stringification(($$renderer) => {
-							children?.($$renderer, { feature, position: c });
+							$.validate_snippet(children, true)?.($$renderer, { feature, position: c });
 							$$renderer.push(`<!---->`);
 						}),
 						$$slots: { default: true }
@@ -2555,7 +2651,39 @@ MarkerLayer.render = function () {
 };
 
 export default MarkerLayer;
-=== 1009 src/lib/NavigationControl.svelte	js
+=== 761 src/lib/MarkerLayer.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 238,
+			"column": 4,
+			"character": 7425
+		},
+		"end": {
+			"line": 238,
+			"column": 38,
+			"character": 7459
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 239,
+			"column": 4,
+			"character": 7464
+		},
+		"end": {
+			"line": 239,
+			"column": 72,
+			"character": 7532
+		}
+	}
+]
+
+=== 1017 src/lib/NavigationControl.svelte	js
 NavigationControl[$.FILENAME] = 'src/lib/NavigationControl.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -2566,7 +2694,7 @@ import { onDestroy } from 'svelte';
 function NavigationControl($$renderer, $$props) {
 	$$renderer.component(
 		($$renderer) => {
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				loaded = $.derived(() => $$d().loaded);
 
@@ -2600,7 +2728,7 @@ export default NavigationControl;
     z-index: 200;
   }
 
-=== 8569 src/lib/Popup.svelte	js
+=== 8603 src/lib/Popup.svelte	js
 Popup[$.FILENAME] = 'src/lib/Popup.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -2657,7 +2785,7 @@ function Popup($$renderer, $$props) {
 
 			let inheritedLngLat = getLngLatContext();
 
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				eventTopMost = $.derived(() => $$d().eventTopMost),
 				markerClickManager = $.derived(() => $$d().markerClickManager),
@@ -2886,7 +3014,7 @@ function Popup($$renderer, $$props) {
 				if (features?.length || popupTarget?.value instanceof maplibregl.Marker || !popupTarget && open) {
 					$$renderer.push('<!--[0-->');
 
-					children?.($$renderer, {
+					$.validate_snippet(children, true)?.($$renderer, {
 						features,
 						data: features?.[0] ?? undefined,
 						map: map(),
@@ -2917,7 +3045,7 @@ Popup.render = function () {
 };
 
 export default Popup;
-=== 2113 src/lib/RasterDEMTileSource.svelte	js
+=== 2147 src/lib/RasterDEMTileSource.svelte	js
 RasterDEMTileSource[$.FILENAME] = 'src/lib/RasterDEMTileSource.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -2946,7 +3074,7 @@ function RasterDEMTileSource($$renderer, $$props) {
 				children
 			} = $$props;
 
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				loaded = $.derived(() => $$d().loaded);
 
@@ -2975,7 +3103,7 @@ function RasterDEMTileSource($$renderer, $$props) {
 				$$renderer.push(`<!--[0--><!---->`);
 
 				{
-					children?.($$renderer);
+					$.validate_snippet(children, true)?.($$renderer);
 					$$renderer.push(`<!---->`);
 				}
 
@@ -2995,7 +3123,7 @@ RasterDEMTileSource.render = function () {
 };
 
 export default RasterDEMTileSource;
-=== 1392 src/lib/RasterLayer.svelte	js
+=== 1418 src/lib/RasterLayer.svelte	js
 RasterLayer[$.FILENAME] = 'src/lib/RasterLayer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3040,7 +3168,7 @@ function RasterLayer($$renderer, $$props) {
 				onmousemove,
 				onmouseleave,
 				children: $.prevent_snippet_stringification(($$renderer) => {
-					children?.($$renderer);
+					$.validate_snippet(children, true)?.($$renderer);
 					$$renderer.push(`<!---->`);
 				}),
 				$$slots: { default: true }
@@ -3055,7 +3183,7 @@ RasterLayer.render = function () {
 };
 
 export default RasterLayer;
-=== 2561 src/lib/RasterTileSource.svelte	js
+=== 2595 src/lib/RasterTileSource.svelte	js
 RasterTileSource[$.FILENAME] = 'src/lib/RasterTileSource.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3094,7 +3222,7 @@ function RasterTileSource($$renderer, $$props) {
 				}
 			}
 
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				loaded = $.derived(() => $$d().loaded);
 
@@ -3123,7 +3251,7 @@ function RasterTileSource($$renderer, $$props) {
 				$$renderer.push(`<!--[0--><!---->`);
 
 				{
-					children?.($$renderer);
+					$.validate_snippet(children, true)?.($$renderer);
 					$$renderer.push(`<!---->`);
 				}
 
@@ -3175,7 +3303,7 @@ export default RasterTileSource;
 	}
 ]
 
-=== 956 src/lib/ScaleControl.svelte	js
+=== 964 src/lib/ScaleControl.svelte	js
 ScaleControl[$.FILENAME] = 'src/lib/ScaleControl.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3186,7 +3314,7 @@ import { onDestroy } from 'svelte';
 function ScaleControl($$renderer, $$props) {
 	$$renderer.component(
 		($$renderer) => {
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				loaded = $.derived(() => $$d().loaded);
 
@@ -3213,7 +3341,7 @@ ScaleControl.render = function () {
 };
 
 export default ScaleControl;
-=== 2227 src/lib/SymbolLayer.svelte	js
+=== 2253 src/lib/SymbolLayer.svelte	js
 SymbolLayer[$.FILENAME] = 'src/lib/SymbolLayer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3286,7 +3414,7 @@ function SymbolLayer($$renderer, $$props) {
 					},
 
 					children: $.prevent_snippet_stringification(($$renderer) => {
-						children?.($$renderer);
+						$.validate_snippet(children, true)?.($$renderer);
 						$$renderer.push(`<!---->`);
 					}),
 					$$slots: { default: true }
@@ -3311,7 +3439,7 @@ SymbolLayer.render = function () {
 };
 
 export default SymbolLayer;
-=== 824 src/lib/Terrain.svelte	js
+=== 832 src/lib/Terrain.svelte	js
 Terrain[$.FILENAME] = 'src/lib/Terrain.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3321,7 +3449,7 @@ import { onDestroy } from 'svelte';
 function Terrain($$renderer, $$props) {
 	$$renderer.component(
 		($$renderer) => {
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				loaded = $.derived(() => $$d().loaded);
 
@@ -3342,7 +3470,7 @@ Terrain.render = function () {
 };
 
 export default Terrain;
-=== 940 src/lib/TerrainControl.svelte	js
+=== 948 src/lib/TerrainControl.svelte	js
 TerrainControl[$.FILENAME] = 'src/lib/TerrainControl.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3353,7 +3481,7 @@ import { onDestroy } from 'svelte';
 function TerrainControl($$renderer, $$props) {
 	$$renderer.component(
 		($$renderer) => {
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				loaded = $.derived(() => $$d().loaded);
 
@@ -3375,7 +3503,7 @@ TerrainControl.render = function () {
 };
 
 export default TerrainControl;
-=== 3205 src/lib/TopoJSON.svelte	js
+=== 3231 src/lib/TopoJSON.svelte	js
 TopoJSON[$.FILENAME] = 'src/lib/TopoJSON.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3462,7 +3590,7 @@ function TopoJSON($$renderer, $$props) {
 					buffer,
 					tolerance,
 					children: $.prevent_snippet_stringification(($$renderer) => {
-						children?.($$renderer);
+						$.validate_snippet(children, true)?.($$renderer);
 						$$renderer.push(`<!---->`);
 					}),
 					$$slots: { default: true }
@@ -3482,7 +3610,7 @@ TopoJSON.render = function () {
 };
 
 export default TopoJSON;
-=== 2278 src/lib/VectorTileSource.svelte	js
+=== 2312 src/lib/VectorTileSource.svelte	js
 VectorTileSource[$.FILENAME] = 'src/lib/VectorTileSource.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3518,7 +3646,7 @@ function VectorTileSource($$renderer, $$props) {
 				}
 			}
 
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				loaded = $.derived(() => $$d().loaded);
 
@@ -3547,7 +3675,7 @@ function VectorTileSource($$renderer, $$props) {
 				$$renderer.push(`<!--[0--><!---->`);
 
 				{
-					children?.($$renderer);
+					$.validate_snippet(children, true)?.($$renderer);
 					$$renderer.push(`<!---->`);
 				}
 
@@ -3599,7 +3727,7 @@ export default VectorTileSource;
 	}
 ]
 
-=== 1587 src/lib/ZoomRange.svelte	js
+=== 1621 src/lib/ZoomRange.svelte	js
 ZoomRange[$.FILENAME] = 'src/lib/ZoomRange.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3618,7 +3746,7 @@ function ZoomRange($$renderer, $$props) {
 				children
 			} = $$props;
 
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map),
 				loaded = $.derived(() => $$d().loaded);
 
@@ -3643,7 +3771,7 @@ function ZoomRange($$renderer, $$props) {
 
 			if (!enforce || zoomLimits.minzoom <= zoom && zoom <= zoomLimits.maxzoom) {
 				$$renderer.push('<!--[0-->');
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push('<!--[-1-->');
@@ -3660,11 +3788,11 @@ ZoomRange.render = function () {
 };
 
 export default ZoomRange;
-=== 725 src/lib/ZoomRange.svelte	warnings.json
+=== 741 src/lib/ZoomRange.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `minzoom`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `minzoom`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 19,
 			"column": 33,
@@ -3678,7 +3806,7 @@ export default ZoomRange;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `maxzoom`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `maxzoom`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 19,
 			"column": 42,
@@ -3692,7 +3820,7 @@ export default ZoomRange;
 	}
 ]
 
-=== 5650 src/routes/+layout.svelte	js
+=== 5676 src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3858,7 +3986,7 @@ function _layout($$renderer, $$props) {
 				$.pop_element();
 				$$renderer.push(` <main class="flex-1 overflow-auto p-4">`);
 				$.push_element($$renderer, 'main', 53, 4);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></main>`);
 				$.pop_element();
 				$$renderer.push(`</div>`);
@@ -4155,7 +4283,7 @@ NavBar.render = function () {
 };
 
 export default NavBar;
-=== 1594 src/routes/examples/+layout.svelte	js
+=== 1620 src/routes/examples/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/examples/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -4174,7 +4302,7 @@ function _layout($$renderer, $$props) {
 			$$renderer.push(`${$.escape($.store_get($$store_subs ??= {}, '$page', page).data.title)}</h1>`);
 			$.pop_element();
 			$$renderer.push(` `);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----> <p>`);
 			$.push_element($$renderer, 'p', 14, 2);
 			$$renderer.push(`<a href="/">`);
@@ -4489,7 +4617,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 1804 src/routes/examples/ClusterPopup.svelte	js
+=== 1812 src/routes/examples/ClusterPopup.svelte	js
 ClusterPopup[$.FILENAME] = 'src/routes/examples/ClusterPopup.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -4498,7 +4626,7 @@ import { getSource, getMapContext } from '$lib/context.svelte.js';
 function ClusterPopup($$renderer, $$props) {
 	$$renderer.component(
 		($$renderer) => {
-			const $$d = $.derived(getMapContext),
+			const $$d = $.derived(() => getMapContext()),
 				map = $.derived(() => $$d().map);
 
 			const source = getSource();
@@ -5150,6 +5278,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 383 src/routes/examples/clusters/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 133,
+			"column": 10,
+			"character": 4608
+		},
+		"end": {
+			"line": 133,
+			"column": 43,
+			"character": 4641
+		}
+	}
+]
+
 === 4386 src/routes/examples/controls/+page.svelte	js
 _page[$.FILENAME] = 'src/routes/examples/controls/+page.svelte';
 
@@ -5774,6 +5920,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 381 src/routes/examples/custom_marker_clusters/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 96,
+			"column": 10,
+			"character": 3495
+		},
+		"end": {
+			"line": 96,
+			"column": 45,
+			"character": 3530
+		}
+	}
+]
+
 === 4413 src/routes/examples/data_join/+page.svelte	js
 _page[$.FILENAME] = 'src/routes/examples/data_join/+page.svelte';
 
@@ -6470,6 +6634,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 381 src/routes/examples/geojson_extrusion/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 50,
+			"column": 10,
+			"character": 1589
+		},
+		"end": {
+			"line": 50,
+			"column": 43,
+			"character": 1622
+		}
+	}
+]
+
 === 3426 src/routes/examples/geojson_line_layer/+page.svelte	js
 _page[$.FILENAME] = 'src/routes/examples/geojson_line_layer/+page.svelte';
 
@@ -7995,6 +8177,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 381 src/routes/examples/popup_remote/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 78,
+			"column": 10,
+			"character": 2080
+		},
+		"end": {
+			"line": 78,
+			"column": 39,
+			"character": 2109
+		}
+	}
+]
+
 === 3616 src/routes/examples/raster_source/+page.svelte	js
 _page[$.FILENAME] = 'src/routes/examples/raster_source/+page.svelte';
 
@@ -8361,6 +8561,66 @@ _page.render = function () {
 };
 
 export default _page;
+=== 1515 src/routes/examples/zoom_transition/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 69,
+			"column": 4,
+			"character": 2300
+		},
+		"end": {
+			"line": 69,
+			"column": 88,
+			"character": 2384
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 70,
+			"column": 4,
+			"character": 2389
+		},
+		"end": {
+			"line": 70,
+			"column": 86,
+			"character": 2471
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 108,
+			"column": 4,
+			"character": 3452
+		},
+		"end": {
+			"line": 108,
+			"column": 92,
+			"character": 3540
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 109,
+			"column": 4,
+			"character": 3545
+		},
+		"end": {
+			"line": 109,
+			"column": 90,
+			"character": 3631
+		}
+	}
+]
+
 === 3558 src/routes/tests/change_center_zoom/+page.svelte	js
 _page[$.FILENAME] = 'src/routes/tests/change_center_zoom/+page.svelte';
 
@@ -8982,7 +9242,7 @@ CodeBlock.render = function () {
 };
 
 export default CodeBlock;
-=== 4174 src/site/components/ui/button/button.svelte	js
+=== 4226 src/site/components/ui/button/button.svelte	js
 Button[$.FILENAME] = 'src/site/components/ui/button/button.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -9043,7 +9303,7 @@ function Button($$renderer, $$props) {
 				})}>`);
 
 				$.push_element($$renderer, 'a', 66, 2);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></a>`);
 				$.pop_element();
 			} else {
@@ -9056,7 +9316,7 @@ function Button($$renderer, $$props) {
 				})}>`);
 
 				$.push_element($$renderer, 'button', 79, 2);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></button>`);
 				$.pop_element();
 			}
@@ -9130,7 +9390,7 @@ Sheet_close.render = function () {
 };
 
 export default Sheet_close;
-=== 4952 src/site/components/ui/sheet/sheet-content.svelte	js
+=== 4978 src/site/components/ui/sheet/sheet-content.svelte	js
 Sheet_content[$.FILENAME] = 'src/site/components/ui/sheet/sheet-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -9188,7 +9448,7 @@ function Sheet_content($$renderer, $$props) {
 										},
 
 										children: $.prevent_snippet_stringification(($$renderer) => {
-											children?.($$renderer);
+											$.validate_snippet(children, true)?.($$renderer);
 											$$renderer.push(`<!----> `);
 
 											if (showCloseButton) {
@@ -9336,7 +9596,7 @@ Sheet_description.render = function () {
 };
 
 export default Sheet_description;
-=== 987 src/site/components/ui/sheet/sheet-footer.svelte	js
+=== 1013 src/site/components/ui/sheet/sheet-footer.svelte	js
 Sheet_footer[$.FILENAME] = 'src/site/components/ui/sheet/sheet-footer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -9361,7 +9621,7 @@ function Sheet_footer($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 13, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -9375,7 +9635,7 @@ Sheet_footer.render = function () {
 };
 
 export default Sheet_footer;
-=== 981 src/site/components/ui/sheet/sheet-header.svelte	js
+=== 1007 src/site/components/ui/sheet/sheet-header.svelte	js
 Sheet_header[$.FILENAME] = 'src/site/components/ui/sheet/sheet-header.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -9400,7 +9660,7 @@ function Sheet_header($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 13, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });

@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 1013 src/lib/utils/RendererUtils.svelte	js
+=== 1037 src/lib/utils/RendererUtils.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -40,6 +40,8 @@ if (import.meta.hot) {
 	RendererUtils = $.hmr(RendererUtils);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RendererUtils[$.HMR].update(module.default);
 	});
 }

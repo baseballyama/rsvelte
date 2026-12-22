@@ -73,7 +73,7 @@
 		border-width: 0;
 	}
 
-=== 24159 src/lib/components/ColorPicker.svelte	js
+=== 24191 src/lib/components/ColorPicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -384,7 +384,7 @@ function ColorPicker($$anchor, $$props) {
 		if ($.get(innerWidth) && $.get(innerHeight) && isOpen()) wrapperBoundaryCheck();
 	});
 
-	const CPComponents = $.tag($.derived(getComponents), 'CPComponents');
+	const CPComponents = $.tag($.derived(() => getComponents()), 'CPComponents');
 	var $$exports = { ...$.legacy_api() };
 	var span = root_3();
 
@@ -898,6 +898,8 @@ if (import.meta.hot) {
 	ColorPicker = $.hmr(ColorPicker);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-13rslnh');
 		ColorPicker[$.HMR].update(module.default);
 	});
@@ -945,7 +947,7 @@ export default ColorPicker;
 		--track-width: calc(var(--picker-height, 200px) - 4px);
 	}
 
-=== 4819 src/lib/components/Picker.svelte	js
+=== 4843 src/lib/components/Picker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1126,6 +1128,8 @@ if (import.meta.hot) {
 	Picker = $.hmr(Picker);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1f35vwa');
 		Picker[$.HMR].update(module.default);
 	});
@@ -1180,7 +1184,7 @@ $.delegate(['mousedown', 'touchstart', 'touchmove', 'touchend']);
 		z-index: var(--picker-z-index, 2);
 	}
 
-=== 1646 src/lib/components/variant/accessibility/A11yHorizontalWrapper.svelte	js
+=== 1670 src/lib/components/variant/accessibility/A11yHorizontalWrapper.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1224,12 +1228,32 @@ if (import.meta.hot) {
 	A11yHorizontalWrapper = $.hmr(A11yHorizontalWrapper);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-h6u3ly');
 		A11yHorizontalWrapper[$.HMR].update(module.default);
 	});
 }
 
 export default A11yHorizontalWrapper;
+=== 343 src/lib/components/variant/accessibility/A11yHorizontalWrapper.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 1,
+			"character": 507
+		},
+		"end": {
+			"line": 19,
+			"column": 23,
+			"character": 529
+		}
+	}
+]
+
 === 726 src/lib/components/variant/accessibility/A11yNotice.svelte	css
 
 	.a11y-notice.svelte-1j34xld {
@@ -1269,7 +1293,7 @@ export default A11yHorizontalWrapper;
 		outline-offset: 2px;
 	}
 
-=== 4274 src/lib/components/variant/accessibility/A11yNotice.svelte	js
+=== 4298 src/lib/components/variant/accessibility/A11yNotice.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1420,6 +1444,8 @@ if (import.meta.hot) {
 	A11yNotice = $.hmr(A11yNotice);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1j34xld');
 		A11yNotice[$.HMR].update(module.default);
 	});
@@ -1461,7 +1487,7 @@ export default A11yNotice;
 		margin: 0;
 	}
 
-=== 2988 src/lib/components/variant/accessibility/A11ySingleNotice.svelte	js
+=== 3012 src/lib/components/variant/accessibility/A11ySingleNotice.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1553,12 +1579,60 @@ if (import.meta.hot) {
 	A11ySingleNotice = $.hmr(A11ySingleNotice);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-ybn3ap');
 		A11ySingleNotice[$.HMR].update(module.default);
 	});
 }
 
 export default A11ySingleNotice;
+=== 1029 src/lib/components/variant/accessibility/A11ySingleNotice.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 32,
+			"column": 17,
+			"character": 770
+		},
+		"end": {
+			"line": 32,
+			"column": 47,
+			"character": 800
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 37,
+			"column": 21,
+			"character": 996
+		},
+		"end": {
+			"line": 37,
+			"column": 75,
+			"character": 1050
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 39,
+			"column": 22,
+			"character": 1110
+		},
+		"end": {
+			"line": 39,
+			"column": 77,
+			"character": 1165
+		}
+	}
+]
+
 === 601 src/lib/components/variant/chrome-picker/Wrapper.svelte	css
 
 	div.svelte-1q15mvd {
@@ -1587,7 +1661,7 @@ export default A11ySingleNotice;
 		flex-direction: column;
 	}
 
-=== 1497 src/lib/components/variant/chrome-picker/Wrapper.svelte	js
+=== 1521 src/lib/components/variant/chrome-picker/Wrapper.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1631,12 +1705,32 @@ if (import.meta.hot) {
 	Wrapper = $.hmr(Wrapper);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1q15mvd');
 		Wrapper[$.HMR].update(module.default);
 	});
 }
 
 export default Wrapper;
+=== 343 src/lib/components/variant/chrome-picker/Wrapper.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 1,
+			"character": 508
+		},
+		"end": {
+			"line": 19,
+			"column": 23,
+			"character": 530
+		}
+	}
+]
+
 === 1048 src/lib/components/variant/default/Input.svelte	css
 
 	label.svelte-159r51c {
@@ -1693,7 +1787,7 @@ export default Wrapper;
 		outline-offset: 2px;
 	}
 
-=== 2246 src/lib/components/variant/default/Input.svelte	js
+=== 2270 src/lib/components/variant/default/Input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1761,6 +1855,8 @@ if (import.meta.hot) {
 	Input = $.hmr(Input);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-159r51c');
 		Input[$.HMR].update(module.default);
 	});
@@ -1804,7 +1900,7 @@ $.delegate(['click', 'mousedown']);
 		transform: translate(-50%, -50%);
 	}
 
-=== 1747 src/lib/components/variant/default/NullabilityCheckbox.svelte	js
+=== 1771 src/lib/components/variant/default/NullabilityCheckbox.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1856,6 +1952,8 @@ if (import.meta.hot) {
 	NullabilityCheckbox = $.hmr(NullabilityCheckbox);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-16zqh08');
 		NullabilityCheckbox[$.HMR].update(module.default);
 	});
@@ -1880,7 +1978,7 @@ export default NullabilityCheckbox;
 		transition: box-shadow 0.2s;
 	}
 
-=== 1030 src/lib/components/variant/default/PickerIndicator.svelte	js
+=== 1054 src/lib/components/variant/default/PickerIndicator.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1912,6 +2010,8 @@ if (import.meta.hot) {
 	PickerIndicator = $.hmr(PickerIndicator);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1k6x07n');
 		PickerIndicator[$.HMR].update(module.default);
 	});
@@ -1944,7 +2044,7 @@ export default PickerIndicator;
 		outline-offset: 2px;
 	}
 
-=== 1968 src/lib/components/variant/default/Swatches.svelte	js
+=== 1992 src/lib/components/variant/default/Swatches.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2018,6 +2118,8 @@ if (import.meta.hot) {
 	Swatches = $.hmr(Swatches);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-33r1sg');
 		Swatches[$.HMR].update(module.default);
 	});
@@ -2104,7 +2206,7 @@ $.delegate(['click']);
 		outline-offset: 2px;
 	}
 
-=== 9316 src/lib/components/variant/default/TextInput.svelte	js
+=== 9340 src/lib/components/variant/default/TextInput.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2381,6 +2483,8 @@ if (import.meta.hot) {
 	TextInput = $.hmr(TextInput);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-12x11tl');
 		TextInput[$.HMR].update(module.default);
 	});
@@ -2410,7 +2514,7 @@ $.delegate(['input', 'click']);
 		z-index: var(--picker-z-index, 2);
 	}
 
-=== 1489 src/lib/components/variant/default/Wrapper.svelte	js
+=== 1513 src/lib/components/variant/default/Wrapper.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2454,13 +2558,33 @@ if (import.meta.hot) {
 	Wrapper = $.hmr(Wrapper);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-rvh4bn');
 		Wrapper[$.HMR].update(module.default);
 	});
 }
 
 export default Wrapper;
-=== 1297 src/routes/+layout.svelte	js
+=== 343 src/lib/components/variant/default/Wrapper.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 1,
+			"character": 501
+		},
+		"end": {
+			"line": 19,
+			"column": 23,
+			"character": 523
+		}
+	}
+]
+
+=== 1321 src/routes/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2508,12 +2632,14 @@ if (import.meta.hot) {
 	_layout = $.hmr(_layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_layout[$.HMR].update(module.default);
 	});
 }
 
 export default _layout;
-=== 2040 src/routes/standalone/+page.svelte	js
+=== 2064 src/routes/standalone/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2606,6 +2732,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }

@@ -2,3 +2,7 @@ warning slot_element_deprecated 7:10-7:32 Using `<slot>` to render parent conten
     https://svelte.dev/e/slot_element_deprecated
 warning slot_element_deprecated 10:1-10:9 Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead
     https://svelte.dev/e/slot_element_deprecated
+warning slots_deprecated 3:16-3:23 `$$slots` is deprecated. Check whether the corresponding snippet prop was provided instead
+    https://svelte.dev/e/slots_deprecated
+warning slots_deprecated 6:6-6:13 `$$slots` is deprecated. Check whether the corresponding snippet prop was provided instead
+    https://svelte.dev/e/slots_deprecated

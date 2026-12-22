@@ -1,7 +1,7 @@
 import "svelte/internal/init-operations";
 import "svelte/internal/disclose-version";
 import * as $ from "svelte/internal/client";
-var root = $.from_html(`<my-el></my-el> <lite-youtube></lite-youtube> <x-foo><span> </span></x-foo> <x-bar></x-bar> <div is="my-div"></div> <x-baz></x-baz> <p is="my-p"></p> <x-qux></x-qux>`, 3);
+var root = $.from_html(`<my-el></my-el> <lite-youtube></lite-youtube> <x-foo><span> </span></x-foo> <x-bar></x-bar> <div is="my-div"></div> <x-baz></x-baz> <p is="my-p"></p> <x-qux></x-qux>`, 1);
 export default function Custom_element_attributes($$anchor, $$props) {
 	let v = $.prop($$props, "v", 3, 1), o = $.prop($$props, "o", 7);
 	let s = $.state(2);

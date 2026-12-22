@@ -76,6 +76,8 @@ enum Parent {
     /// and the `$inspect(…)` in it.
     InitializerWith,
     InitializerInspect,
+    /// The expression of a `{…}` tag in a fragment.
+    TagExpression,
     /// The value of a class field that is neither static nor computed.
     ClassField,
     /// The value of `this.x = …`, a statement of a constructor's body.
@@ -128,7 +130,8 @@ struct RuneWalk<'a> {
     res: &'a Resolution,
     unit: Unit,
     target: Target,
-    /// Whether the build is a development one, which lowers an `$inspect` anywhere.
+    /// Whether the build is a development one, which lowers an `$inspect` wherever upstream
+    /// allows one.
     dev: bool,
     custom_element: bool,
     awaits: Awaits,
@@ -268,6 +271,11 @@ fn walk_template<'a>(input: &CompileInput<'a>, mut walk: RuneWalk<'a>) -> Result
                     break;
                 }
                 walk.tag = tags.get(&identifier).copied();
+                walk.root.parent = if walk.tag.is_some() {
+                    Parent::TagExpression
+                } else {
+                    Parent::Other
+                };
                 walk.bind_arrows = match e {
                     Expression::SequenceExpression(pair) if binds.contains_key(&identifier) => {
                         let mut arrows = pair.expressions.iter().map(|e| match e {
@@ -286,6 +294,7 @@ fn walk_template<'a>(input: &CompileInput<'a>, mut walk: RuneWalk<'a>) -> Result
             }
             Root::Declaration(d) => {
                 walk.tag = None;
+                walk.root.parent = Parent::Other;
                 walk.visit_variable_declaration(d);
             }
         }

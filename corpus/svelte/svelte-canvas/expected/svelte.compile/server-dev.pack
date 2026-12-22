@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 2832 src/lib/components/Canvas.svelte	js
+=== 2858 src/lib/components/Canvas.svelte	js
 Canvas[$.FILENAME] = 'src/lib/components/Canvas.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -108,7 +108,7 @@ function Canvas($$renderer, $$props) {
 			$.pop_element();
 			$$renderer.push(` <div${$.attr_style('', { display: 'none' })}>`);
 			$.push_element($$renderer, 'div', 97, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { redraw, canvas, context });
@@ -122,11 +122,11 @@ Canvas.render = function () {
 };
 
 export default Canvas;
-=== 366 src/lib/components/Canvas.svelte	warnings.json
+=== 374 src/lib/components/Canvas.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `handlers`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `handlers`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 65,
 			"column": 4,
@@ -166,11 +166,11 @@ Layer.render = function () {
 };
 
 export default Layer;
-=== 360 src/lib/components/Layer.svelte	warnings.json
+=== 368 src/lib/components/Layer.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `layer`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `layer`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 6,
 			"column": 27,
@@ -354,6 +354,24 @@ Code.render = function () {
 };
 
 export default Code;
+=== 344 src/routes/_components/Code.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 35,
+			"column": 10,
+			"character": 755
+		},
+		"end": {
+			"line": 35,
+			"column": 43,
+			"character": 788
+		}
+	}
+]
+
 === 1271 src/routes/_components/Demo/Blob.svelte	js
 Blob[$.FILENAME] = 'src/routes/_components/Demo/Blob.svelte';
 
@@ -725,7 +743,7 @@ export default Tooltip;
     background-color: var(--bg-light);
   }
 
-=== 919 src/routes/_components/Example.svelte	js
+=== 939 src/routes/_components/Example.svelte	js
 Example[$.FILENAME] = 'src/routes/_components/Example.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -738,7 +756,7 @@ function Example($$renderer, $$props) {
 
 			$$renderer.push(`<div class="svelte-3hti2i"${$.attr_style('', { 'max-width': width, 'aspect-ratio': aspectRatio })}>`);
 			$.push_element($$renderer, 'div', 18, 0);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$$renderer.push(` `);
@@ -903,7 +921,7 @@ export default Example;
     }
   }
 
-=== 5243 src/routes/_components/Layout.svelte	js
+=== 5263 src/routes/_components/Layout.svelte	js
 Layout[$.FILENAME] = 'src/routes/_components/Layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -995,7 +1013,7 @@ function Layout($$renderer, $$props) {
 			$.pop_element();
 			$$renderer.push(` <main${$.attr_class('svelte-18s1yha', void 0, { 'article': article() })}>`);
 			$.push_element($$renderer, 'main', 82, 2);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!----></main>`);
 			$.pop_element();
 			$$renderer.push(`</div>`);
@@ -1012,6 +1030,38 @@ Layout.render = function () {
 };
 
 export default Layout;
+=== 688 src/routes/_components/Layout.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 77,
+			"column": 22,
+			"character": 2828
+		},
+		"end": {
+			"line": 77,
+			"column": 49,
+			"character": 2855
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 82,
+			"column": 8,
+			"character": 2922
+		},
+		"end": {
+			"line": 82,
+			"column": 21,
+			"character": 2935
+		}
+	}
+]
+
 === 282 src/routes/_components/NavMenu.svelte	css
 
   a.svelte-1uzwzmu {
@@ -1091,6 +1141,38 @@ NavMenu_1.render = function () {
 };
 
 export default NavMenu_1;
+=== 718 src/routes/_components/NavMenu.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 16,
+			"column": 4,
+			"character": 355
+		},
+		"end": {
+			"line": 16,
+			"column": 44,
+			"character": 395
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 7,
+			"character": 403
+		},
+		"end": {
+			"line": 17,
+			"column": 68,
+			"character": 464
+		}
+	}
+]
+
 === 224 src/routes/examples/canvas-svg/App.svelte	css
 
   div.svelte-jgosct {
@@ -1805,7 +1887,25 @@ App.render = function () {
 };
 
 export default App;
-=== 2796 src/routes/examples/resize/ResizableLayer.svelte	js
+=== 378 src/routes/examples/resize/App.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 13,
+			"column": 4,
+			"character": 380
+		},
+		"end": {
+			"line": 13,
+			"column": 29,
+			"character": 405
+		}
+	}
+]
+
+=== 2816 src/routes/examples/resize/ResizableLayer.svelte	js
 ResizableLayer[$.FILENAME] = 'src/routes/examples/resize/ResizableLayer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1838,7 +1938,7 @@ function ResizableLayer($$renderer, $$props) {
 			const sortedHandles = $.derived(() => HANDLES.sort((a, b) => a === hoveredHandle ? 1 : b === hoveredHandle ? -1 : 0));
 			const setCursor = ({ style }) => ({ update: (cursor) => style.cursor = cursor });
 
-			content($$renderer, bounds());
+			$.validate_snippet(content)($$renderer, bounds());
 			$$renderer.push(`<!----> `);
 
 			Surface($$renderer, {
@@ -1909,11 +2009,11 @@ ResizableLayer.render = function () {
 };
 
 export default ResizableLayer;
-=== 1471 src/routes/examples/resize/ResizableLayer.svelte	warnings.json
+=== 1810 src/routes/examples/resize/ResizableLayer.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 18,
@@ -1927,7 +2027,7 @@ export default ResizableLayer;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 17,
 			"column": 18,
@@ -1941,7 +2041,7 @@ export default ResizableLayer;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 18,
 			"column": 18,
@@ -1955,7 +2055,7 @@ export default ResizableLayer;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 19,
 			"column": 18,
@@ -1965,6 +2065,20 @@ export default ResizableLayer;
 			"line": 19,
 			"column": 31,
 			"character": 518
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 39,
+			"column": 2,
+			"character": 1000
+		},
+		"end": {
+			"line": 39,
+			"column": 45,
+			"character": 1043
 		}
 	}
 ]
@@ -2220,11 +2334,11 @@ Point.render = function () {
 };
 
 export default Point;
-=== 358 src/routes/examples/scatterplot/Point.svelte	warnings.json
+=== 366 src/routes/examples/scatterplot/Point.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `r`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `r`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 14,
 			"column": 24,

@@ -34,11 +34,21 @@ fn warned(code: &str) -> Vec<String> {
 #[test]
 fn a_component_visits_its_default_slot_before_its_named_slots() {
     let code = "<C>\n<b slot=\"x\"><p /></b>\n<em />\n<C><i slot=\"y\"><q /></i><s /></C>\n</C>";
-    assert_eq!(warned(code), ["<em />", "<s />", "<q />", "<p />"]);
+    assert_eq!(
+        warned(code),
+        [
+            "<em />",
+            "<s />",
+            "slot=\"y\"",
+            "<q />",
+            "slot=\"x\"",
+            "<p />"
+        ]
+    );
 }
 
 #[test]
 fn the_default_children_on_both_sides_of_a_named_slot_come_first() {
     let code = "<C>\n<em />\n<b slot=\"x\"><p /></b>\n<i />\n</C>";
-    assert_eq!(warned(code), ["<em />", "<i />", "<p />"]);
+    assert_eq!(warned(code), ["<em />", "<i />", "slot=\"x\"", "<p />"]);
 }

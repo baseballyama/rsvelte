@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 2146 src/lib/components/Logo.svelte	js
+=== 2170 src/lib/components/Logo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -82,6 +82,8 @@ if (import.meta.hot) {
 	Logo = $.hmr(Logo);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Logo[$.HMR].update(module.default);
 	});
 }
@@ -130,7 +132,7 @@ export default Logo;
 		transform: rotate(0deg);
 	}
 
-=== 3637 src/lib/components/RenderScan.svelte	js
+=== 3661 src/lib/components/RenderScan.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -268,6 +270,8 @@ if (import.meta.hot) {
 	RenderScan = $.hmr(RenderScan);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-4esu0v');
 		RenderScan[$.HMR].update(module.default);
 	});
@@ -276,11 +280,11 @@ if (import.meta.hot) {
 export default RenderScan;
 
 $.delegate(['click']);
-=== 371 src/lib/components/RenderScan.svelte	warnings.json
+=== 721 src/lib/components/RenderScan.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `initialEnabled`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `initialEnabled`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 22,
 			"column": 22,
@@ -291,10 +295,24 @@ $.delegate(['click']);
 			"column": 36,
 			"character": 530
 		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 55,
+			"column": 7,
+			"character": 1388
+		},
+		"end": {
+			"line": 55,
+			"column": 20,
+			"character": 1401
+		}
 	}
 ]
 
-=== 5850 src/lib/components/RenderScanObserver.svelte	js
+=== 5874 src/lib/components/RenderScanObserver.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -539,12 +557,14 @@ if (import.meta.hot) {
 	RenderScanObserver = $.hmr(RenderScanObserver);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RenderScanObserver[$.HMR].update(module.default);
 	});
 }
 
 export default RenderScanObserver;
-=== 2373 src/routes/+layout.svelte	js
+=== 2397 src/routes/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -616,6 +636,8 @@ if (import.meta.hot) {
 	_layout = $.hmr(_layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_layout[$.HMR].update(module.default);
 	});
 }

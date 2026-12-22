@@ -380,7 +380,7 @@
 282:1 282:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 283:1 283:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 26418 src/lib/components/docs/ComponentList.svelte	lint.txt
+=== 27206 src/lib/components/docs/ComponentList.svelte	lint.txt
 1:1 103:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -486,6 +486,7 @@
 107:1 107:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 109:1 109:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 109:40 109:75 svelte/max-attributes-per-line "'class:disabled' should be on a new line."
+109:40 109:75 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 110:1 110:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 111:1 111:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 111:21 111:32 svelte/max-attributes-per-line "'height' should be on a new line."
@@ -530,6 +531,7 @@
 127:1 127:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 129:1 129:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 129:28 129:50 svelte/max-attributes-per-line "'class:show' should be on a new line."
+129:28 129:50 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 130:1 130:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 130:27 130:47 svelte/max-attributes-per-line "'class' should be on a new line."
 130:27 130:47 svelte/sort-attributes "Attribute 'class' should go before 'type'."
@@ -587,6 +589,7 @@
 162:1 162:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 163:1 163:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 164:1 164:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
+164:15 164:38 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 164:39 164:43 svelte/max-attributes-per-line "'loop' should be on a new line."
 164:39 164:43 svelte/sort-attributes "Attribute 'loop' should go before 'use:setVideo'."
 164:44 164:49 svelte/sort-attributes "Attribute 'muted' should go before 'use:setVideo'."
@@ -614,6 +617,7 @@
 178:7 178:30 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 179:1 179:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 179:7 179:72 svelte/sort-attributes "Attribute 'class:visible' should go before 'type'."
+179:7 179:72 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 180:1 180:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 180:7 180:43 svelte/sort-attributes "Attribute 'class:saved' should go before 'type'."
 181:1 181:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
@@ -7630,7 +7634,7 @@
 61:1 61:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 62:1 62:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 11091 src/lib/components/docs/pages/GlassIconsDemo.svelte	lint.txt
+=== 11329 src/lib/components/docs/pages/GlassIconsDemo.svelte	lint.txt
 1:1 20:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -7729,6 +7733,7 @@
 45:1 45:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 46:1 46:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 46:3 53:25 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+46:3 53:25 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 47:1 47:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 48:1 48:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 49:1 49:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -9517,7 +9522,7 @@
 48:1 48:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 49:1 49:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 34832 src/lib/components/docs/pages/Installation.svelte	lint.txt
+=== 36061 src/lib/components/docs/pages/Installation.svelte	lint.txt
 1:1 50:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -9593,6 +9598,7 @@
 77:4 77:31 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 78:1 78:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 78:4 78:45 svelte/sort-attributes "Attribute 'class:method-active' should go before 'type'."
+78:4 78:45 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 79:1 79:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 79:4 79:39 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 80:1 80:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -9629,6 +9635,7 @@
 99:4 99:31 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 100:1 100:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 100:4 100:45 svelte/sort-attributes "Attribute 'class:method-active' should go before 'type'."
+100:4 100:45 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 101:1 101:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 101:4 101:39 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 102:1 102:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -9653,6 +9660,7 @@
 117:4 117:31 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 118:1 118:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 118:4 118:45 svelte/sort-attributes "Attribute 'class:method-active' should go before 'type'."
+118:4 118:45 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 119:1 119:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 119:4 119:39 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 120:1 120:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -9738,6 +9746,7 @@
 183:1 183:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 184:1 184:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 185:1 185:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
+185:7 185:28 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 186:1 186:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 187:1 187:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 187:7 187:18 svelte/sort-attributes "Attribute 'height' should go before 'width'."
@@ -9759,6 +9768,7 @@
 197:1 197:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 198:1 198:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 198:38 198:59 svelte/max-attributes-per-line "'class:open' should be on a new line."
+198:38 198:59 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 199:1 199:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 200:1 200:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 201:1 201:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
@@ -9766,6 +9776,7 @@
 202:8 202:35 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 203:1 203:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 203:8 203:35 svelte/sort-attributes "Attribute 'class:active' should go before 'type'."
+203:8 203:35 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 204:1 204:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 204:8 204:37 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 205:1 205:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
@@ -12502,7 +12513,7 @@
 94:1 94:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 95:1 95:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 18262 src/lib/components/docs/pages/McpServer.svelte	lint.txt
+=== 18871 src/lib/components/docs/pages/McpServer.svelte	lint.txt
 1:1 24:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -12574,6 +12585,7 @@
 69:4 69:31 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 70:1 70:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 70:4 70:45 svelte/sort-attributes "Attribute 'class:method-active' should go before 'type'."
+70:4 70:45 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 71:1 71:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 71:4 71:39 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 72:1 72:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -12591,6 +12603,7 @@
 80:4 80:31 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 81:1 81:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 81:4 81:45 svelte/sort-attributes "Attribute 'class:method-active' should go before 'type'."
+81:4 81:45 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 82:1 82:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 82:4 82:39 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 83:1 83:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -12608,6 +12621,7 @@
 91:4 91:31 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 92:1 92:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 92:4 92:45 svelte/sort-attributes "Attribute 'class:method-active' should go before 'type'."
+92:4 92:45 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 93:1 93:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 93:4 93:39 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 94:1 94:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -20230,7 +20244,7 @@
 299:3 299:24 svelte/consistent-selector-style "Selector should select by ID instead of class"
 303:3 303:24 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 16414 src/lib/components/docs/preview/CliInstall.svelte	lint.txt
+=== 16820 src/lib/components/docs/preview/CliInstall.svelte	lint.txt
 1:1 39:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -20292,6 +20306,7 @@
 59:6 59:31 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 60:1 60:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 60:6 60:33 svelte/sort-attributes "Attribute 'class:disabled' should go before 'type'."
+60:6 60:33 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 61:1 61:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 61:6 61:36 svelte/sort-attributes "Attribute 'data-active' should go before 'type'."
 62:1 62:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
@@ -20333,6 +20348,7 @@
 92:6 92:22 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 93:1 93:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 93:6 93:35 svelte/sort-attributes "Attribute 'class:done' should go before 'type'."
+93:6 93:35 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 94:1 94:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 94:6 94:45 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 95:1 95:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
@@ -21376,7 +21392,7 @@
 234:1 234:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 235:1 235:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 7500 src/lib/components/landing/CTA/CTA.svelte	lint.txt
+=== 7704 src/lib/components/landing/CTA/CTA.svelte	lint.txt
 1:1 25:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -21408,6 +21424,7 @@
 30:2 30:75 svelte/no-unused-class-name "Unused class \"ln-cta-inner\"."
 30:2 30:75 svelte/no-unused-class-name "Unused class \"is-visible\"."
 30:27 30:47 svelte/max-attributes-per-line "'class' should be on a new line."
+30:48 30:74 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 31:1 31:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 31:3 31:36 svelte/no-unused-class-name "Unused class \"ln-cta-card-wrapper\"."
 32:1 32:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -22028,7 +22045,7 @@
 101:1 101:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 102:1 102:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 9354 src/lib/components/landing/Features/Features.svelte	lint.txt
+=== 9557 src/lib/components/landing/Features/Features.svelte	lint.txt
 1:1 74:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -22114,6 +22131,7 @@
 83:1 83:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 84:1 84:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 85:1 85:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
+85:6 85:35 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 86:1 86:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 86:6 86:43 svelte/no-inline-styles "Found disallowed style attribute."
 86:6 86:43 svelte/sort-attributes "Attribute 'style' should go before 'class'."
@@ -22246,7 +22264,7 @@
 219:3 219:30 svelte/consistent-selector-style "Selector should select by ID instead of class"
 223:3 223:26 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 10679 src/lib/components/landing/Footer/Footer.svelte	lint.txt
+=== 10883 src/lib/components/landing/Footer/Footer.svelte	lint.txt
 1:1 28:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -22282,6 +22300,7 @@
 35:2 35:78 svelte/no-unused-class-name "Unused class \"ln-footer-inner\"."
 35:2 35:78 svelte/no-unused-class-name "Unused class \"is-visible\"."
 35:27 35:50 svelte/max-attributes-per-line "'class' should be on a new line."
+35:51 35:77 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 36:1 36:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 36:3 36:30 svelte/no-unused-class-name "Unused class \"ln-footer-top\"."
 37:1 37:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -22379,7 +22398,7 @@
 100:1 100:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 101:1 101:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 18428 src/lib/components/landing/Hero/ColorValue.svelte	lint.txt
+=== 18436 src/lib/components/landing/Hero/ColorValue.svelte	lint.txt
 1:1 90:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -22404,7 +22423,7 @@
 25:1 25:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 27:1 27:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-28:28 28:33 svelte/valid-compile "This reference only captures the initial value of `value`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+28:28 28:33 svelte/valid-compile "This reference only captures the initial value of `value`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 29:14 29:29 no-undef "'HTMLSpanElement' is not defined."
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -23600,7 +23619,7 @@
 195:2 195:17 svelte/consistent-selector-style "Selector should select by ID instead of class"
 200:2 200:18 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 9720 src/lib/components/landing/LiveDemo/LiveDemo.svelte	lint.txt
+=== 9923 src/lib/components/landing/LiveDemo/LiveDemo.svelte	lint.txt
 1:1 78:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -23690,6 +23709,7 @@
 87:1 87:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 88:1 88:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 89:1 89:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
+89:6 89:42 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 90:1 90:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 90:6 90:35 svelte/sort-attributes "Attribute 'class:is-visible' should go before 'class:ln-demo-card--tall'."
 91:1 91:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
@@ -23720,7 +23740,7 @@
 104:1 104:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 105:1 105:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 24887 src/lib/components/landing/QuickStart/QuickStart.svelte	lint.txt
+=== 26526 src/lib/components/landing/QuickStart/QuickStart.svelte	lint.txt
 1:1 77:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -23804,6 +23824,7 @@
 81:3 81:83 svelte/no-unused-class-name "Unused class \"ln-qs-header\"."
 81:3 81:83 svelte/no-unused-class-name "Unused class \"is-visible\"."
 81:29 81:49 svelte/max-attributes-per-line "'class' should be on a new line."
+81:50 81:82 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 82:1 82:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 82:4 82:28 svelte/no-unused-class-name "Unused class \"ln-qs-title\"."
 83:1 83:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -23811,6 +23832,7 @@
 85:3 85:94 svelte/no-unused-class-name "Unused class \"ln-qs-terminal-wrap\"."
 85:3 85:94 svelte/no-unused-class-name "Unused class \"is-visible\"."
 85:31 85:58 svelte/max-attributes-per-line "'class' should be on a new line."
+85:59 85:93 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 86:1 86:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 86:4 86:28 svelte/no-unused-class-name "Unused class \"ln-qs-glow\"."
 87:1 87:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -23827,6 +23849,7 @@
 92:8 92:25 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 93:1 93:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 93:8 93:56 svelte/sort-attributes "Attribute 'class:ln-qs-tab--active' should go before 'type'."
+93:8 93:56 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 94:1 94:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 94:8 94:46 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 95:1 95:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
@@ -23854,6 +23877,7 @@
 109:8 109:25 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 110:1 110:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 110:8 110:56 svelte/sort-attributes "Attribute 'class:ln-qs-tab--active' should go before 'type'."
+110:8 110:56 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 111:1 111:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 111:8 111:46 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 112:1 112:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
@@ -23897,6 +23921,7 @@
 137:9 148:10 svelte/no-unused-class-name "Unused class \"open\"."
 138:1 138:10 svelte/indent "Expected indentation of 18 spaces but found 9 whitespaces."
 139:1 139:10 svelte/indent "Expected indentation of 18 spaces but found 9 whitespaces."
+139:10 139:31 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 140:1 140:10 svelte/indent "Expected indentation of 18 spaces but found 9 whitespaces."
 141:1 141:10 svelte/indent "Expected indentation of 18 spaces but found 9 whitespaces."
 141:10 141:21 svelte/sort-attributes "Attribute 'height' should go before 'width'."
@@ -23920,6 +23945,7 @@
 152:8 152:61 svelte/no-unused-class-name "Unused class \"ln-qs-runner-menu\"."
 152:8 152:61 svelte/no-unused-class-name "Unused class \"open\"."
 152:39 152:60 svelte/max-attributes-per-line "'class:open' should be on a new line."
+152:39 152:60 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 153:1 153:9 svelte/indent "Expected indentation of 16 spaces but found 8 whitespaces."
 154:1 154:10 svelte/indent "Expected indentation of 18 spaces but found 9 whitespaces."
 154:10 159:11 svelte/no-unused-class-name "Unused class \"ln-qs-runner-item\"."
@@ -23929,6 +23955,7 @@
 156:11 156:36 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 157:1 157:11 svelte/indent "Expected indentation of 20 spaces but found 10 whitespaces."
 157:11 157:38 svelte/sort-attributes "Attribute 'class:active' should go before 'type'."
+157:11 157:38 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 158:1 158:11 svelte/indent "Expected indentation of 20 spaces but found 10 whitespaces."
 158:11 158:40 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 159:1 159:10 svelte/indent "Expected indentation of 18 spaces but found 9 whitespaces."
@@ -23956,6 +23983,7 @@
 175:7 175:25 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 176:1 176:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 176:7 176:48 svelte/sort-attributes "Attribute 'class:ln-qs-copy--done' should go before 'type'."
+176:7 176:48 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 177:1 177:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 177:7 177:46 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 178:1 178:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
@@ -24335,7 +24363,7 @@
 214:1 214:57 svelte/no-unused-class-name "Unused class \"h-full\"."
 214:23 214:56 svelte/max-attributes-per-line "'class' should be on a new line."
 
-=== 12214 src/lib/components/library/Animations/BlobCursor/BlobCursor.svelte	lint.txt
+=== 12222 src/lib/components/library/Animations/BlobCursor/BlobCursor.svelte	lint.txt
 8:1 76:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 11:1 11:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -24386,7 +24414,7 @@
 57:17 57:31 no-undef "'HTMLDivElement' is not defined."
 58:1 58:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 58:16 58:30 no-undef "'HTMLDivElement' is not defined."
-58:56 58:66 svelte/valid-compile "This reference only captures the initial value of `trailCount`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+58:56 58:66 svelte/valid-compile "This reference only captures the initial value of `trailCount`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 60:1 60:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 60:19 60:29 no-undef "'MouseEvent' is not defined."
 60:32 60:42 no-undef "'TouchEvent' is not defined."
@@ -28062,7 +28090,7 @@
 83:2 83:35 svelte/no-inline-styles "Found disallowed style directive."
 83:2 83:35 svelte/sort-attributes "Attribute 'style:image-rendering' should go before 'class'."
 
-=== 24985 src/lib/components/library/Animations/OrbitImages/OrbitImages.svelte	lint.txt
+=== 25465 src/lib/components/library/Animations/OrbitImages/OrbitImages.svelte	lint.txt
 8:1 78:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 8:16 8:25 svelte/max-attributes-per-line "'lang' should be on a new line."
 8:16 8:25 svelte/sort-attributes "Attribute 'lang' should go before 'module'."
@@ -28324,8 +28352,10 @@
 249:1 249:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 250:1 250:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 250:5 250:60 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+250:5 250:60 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 251:1 251:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 251:5 251:68 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+251:5 251:68 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 252:1 252:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 252:5 255:6 svelte/no-unused-class-name "Unused class \"absolute\"."
 252:5 255:6 svelte/no-unused-class-name "Unused class \"will-change-transform\"."
@@ -31286,7 +31316,7 @@
 267:1 267:62 svelte/no-unused-class-name "Unused class \"w-full\"."
 267:31 267:61 svelte/max-attributes-per-line "'class' should be on a new line."
 
-=== 17416 src/lib/components/library/Backgrounds/ColorBends/ColorBends.svelte	lint.txt
+=== 17432 src/lib/components/library/Backgrounds/ColorBends/ColorBends.svelte	lint.txt
 8:1 124:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 8:16 8:25 svelte/max-attributes-per-line "'lang' should be on a new line."
 8:16 8:25 svelte/sort-attributes "Attribute 'lang' should go before 'module'."
@@ -31345,9 +31375,9 @@
 166:22 166:36 no-undef "'ResizeObserver' is not defined."
 167:1 167:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 168:1 168:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-168:20 168:28 svelte/valid-compile "This reference only captures the initial value of `rotation`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+168:20 168:28 svelte/valid-compile "This reference only captures the initial value of `rotation`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 169:1 169:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-169:22 169:32 svelte/valid-compile "This reference only captures the initial value of `autoRotate`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+169:22 169:32 svelte/valid-compile "This reference only captures the initial value of `autoRotate`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 170:1 170:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 171:1 171:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 172:1 172:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -33589,7 +33619,7 @@
 184:36 184:49 svelte/prefer-style-directive "Can use style directives instead."
 184:50 184:64 svelte/prefer-style-directive "Can use style directives instead."
 
-=== 11525 src/lib/components/library/Backgrounds/GridMotion/GridMotion.svelte	lint.txt
+=== 11763 src/lib/components/library/Backgrounds/GridMotion/GridMotion.svelte	lint.txt
 2:1 4:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:19 2:25 svelte/max-attributes-per-line "'module' should be on a new line."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -33696,6 +33726,7 @@
 69:1 69:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 70:1 70:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 70:7 70:65 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+70:7 70:65 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 71:1 71:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 71:7 71:29 svelte/no-unused-class-name "Unused class \"relative\"."
 72:1 72:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
@@ -35348,7 +35379,7 @@
 177:1 177:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 178:1 178:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 19748 src/lib/components/library/Backgrounds/LightPillar/LightPillar.svelte	lint.txt
+=== 19756 src/lib/components/library/Backgrounds/LightPillar/LightPillar.svelte	lint.txt
 2:1 288:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -35413,7 +35444,7 @@
 67:1 67:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 69:1 69:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 69:6 69:46 svelte/prefer-writable-derived "Prefer using writable $derived instead of $state and $effect"
-69:32 69:45 svelte/valid-compile "This reference only captures the initial value of `rotationSpeed`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+69:32 69:45 svelte/valid-compile "This reference only captures the initial value of `rotationSpeed`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 70:1 70:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 72:1 72:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 73:1 73:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -40878,7 +40909,7 @@
 137:1 137:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 138:1 138:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 24515 src/lib/components/library/Components/Carousel/Carousel.svelte	lint.txt
+=== 24523 src/lib/components/library/Components/Carousel/Carousel.svelte	lint.txt
 8:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 8:16 8:25 svelte/max-attributes-per-line "'lang' should be on a new line."
 8:16 8:25 svelte/sort-attributes "Attribute 'lang' should go before 'module'."
@@ -40928,7 +40959,7 @@
 59:1 59:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 60:1 60:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 62:1 62:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-62:24 62:28 svelte/valid-compile "This reference only captures the initial value of `loop`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+62:24 62:28 svelte/valid-compile "This reference only captures the initial value of `loop`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 63:1 63:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 64:1 64:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 65:1 65:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -42029,7 +42060,7 @@
 99:1 99:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 100:1 100:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 22081 src/lib/components/library/Components/Dock/Dock.svelte	lint.txt
+=== 22274 src/lib/components/library/Components/Dock/Dock.svelte	lint.txt
 8:1 72:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 8:16 8:25 svelte/max-attributes-per-line "'lang' should be on a new line."
 8:16 8:25 svelte/sort-attributes "Attribute 'lang' should go before 'module'."
@@ -42117,10 +42148,10 @@
 101:1 101:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 102:1 102:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 104:1 104:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-104:27 104:38 svelte/valid-compile "This reference only captures the initial value of `panelHeight`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+104:27 104:38 svelte/valid-compile "This reference only captures the initial value of `panelHeight`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 106:1 106:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 107:1 107:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-107:31 107:36 svelte/valid-compile "This reference only captures the initial value of `items`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+107:31 107:36 svelte/valid-compile "This reference only captures the initial value of `items`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 108:1 108:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 109:1 109:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 110:1 110:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -42129,7 +42160,7 @@
 113:1 113:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 115:1 115:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 116:1 116:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-116:39 116:44 svelte/valid-compile "This reference only captures the initial value of `items`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+116:39 116:44 svelte/valid-compile "This reference only captures the initial value of `items`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 117:1 117:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 118:1 118:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 119:1 119:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -42211,6 +42242,7 @@
 167:4 194:5 svelte/no-unused-class-name "Unused class \"shadow-md\"."
 167:4 194:5 svelte/no-unused-class-name "Unused class \"cursor-pointer\"."
 168:1 168:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
+168:5 175:7 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 169:1 169:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 170:1 170:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 171:1 171:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
@@ -42983,7 +43015,7 @@
 521:1 521:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 522:1 522:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 16871 src/lib/components/library/Components/ElasticSlider/ElasticSlider.svelte	lint.txt
+=== 16879 src/lib/components/library/Components/ElasticSlider/ElasticSlider.svelte	lint.txt
 8:1 142:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -43010,7 +43042,7 @@
 34:1 34:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 35:1 35:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 35:6 35:34 svelte/prefer-writable-derived "Prefer using writable $derived instead of $state and $effect"
-35:21 35:33 svelte/valid-compile "This reference only captures the initial value of `defaultValue`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+35:21 35:33 svelte/valid-compile "This reference only captures the initial value of `defaultValue`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 36:1 36:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 38:1 38:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 39:1 39:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -44264,7 +44296,7 @@
 205:1 205:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 206:1 206:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 17341 src/lib/components/library/Components/GooeyNav/GooeyNav.svelte	lint.txt
+=== 17349 src/lib/components/library/Components/GooeyNav/GooeyNav.svelte	lint.txt
 8:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 8:16 8:25 svelte/max-attributes-per-line "'lang' should be on a new line."
 8:16 8:25 svelte/sort-attributes "Attribute 'lang' should go before 'module'."
@@ -44300,7 +44332,7 @@
 40:1 40:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 40:15 40:30 no-undef "'HTMLSpanElement' is not defined."
 41:1 41:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-41:27 41:45 svelte/valid-compile "This reference only captures the initial value of `initialActiveIndex`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+41:27 41:45 svelte/valid-compile "This reference only captures the initial value of `initialActiveIndex`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 43:1 43:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 44:1 44:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 45:1 45:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -45142,7 +45174,7 @@
 678:1 678:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 679:1 679:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 24595 src/lib/components/library/Components/MagicBento/MagicBento.svelte	lint.txt
+=== 24766 src/lib/components/library/Components/MagicBento/MagicBento.svelte	lint.txt
 8:1 28:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 8:16 8:25 svelte/max-attributes-per-line "'lang' should be on a new line."
 8:16 8:25 svelte/sort-attributes "Attribute 'lang' should go before 'module'."
@@ -45429,6 +45461,7 @@
 276:31 276:60 svelte/max-attributes-per-line "'style' should be on a new line."
 276:31 276:60 svelte/sort-attributes "Attribute 'style' should go before 'class'."
 276:37 276:60 svelte/require-optimized-style-attribute "It cannot be optimized because too complex."
+276:61 276:79 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 277:1 277:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 278:1 278:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 279:1 279:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
@@ -47533,7 +47566,7 @@
 50:1 50:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 51:1 51:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 20561 src/lib/components/library/Components/Stack/Stack.svelte	lint.txt
+=== 21297 src/lib/components/library/Components/Stack/Stack.svelte	lint.txt
 8:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 8:16 8:25 svelte/max-attributes-per-line "'lang' should be on a new line."
 8:16 8:25 svelte/sort-attributes "Attribute 'lang' should go before 'module'."
@@ -47574,8 +47607,8 @@
 48:1 48:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 49:1 49:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 51:1 51:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-51:34 51:43 svelte/valid-compile "This reference only captures the initial value of `cardsData`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-51:54 51:63 svelte/valid-compile "This reference only captures the initial value of `cardsData`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+51:34 51:43 svelte/valid-compile "This reference only captures the initial value of `cardsData`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+51:54 51:63 svelte/valid-compile "This reference only captures the initial value of `cardsData`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 52:1 52:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 53:1 53:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 55:1 55:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -47725,10 +47758,13 @@
 188:1 188:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 189:1 189:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 189:3 189:37 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+189:3 189:37 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 190:1 190:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 190:3 190:67 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+190:3 190:67 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 191:1 191:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 191:3 191:55 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+191:3 191:55 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 192:1 192:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 192:3 199:4 svelte/no-unused-class-name "Unused class \"absolute\"."
 192:3 199:4 svelte/no-unused-class-name "Unused class \"inset-0\"."
@@ -47778,7 +47814,7 @@
 210:1 210:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 211:1 211:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 19814 src/lib/components/library/Components/Stepper/Stepper.svelte	lint.txt
+=== 20299 src/lib/components/library/Components/Stepper/Stepper.svelte	lint.txt
 8:1 80:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -47811,7 +47847,7 @@
 39:1 39:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 40:1 40:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 42:1 42:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-42:27 42:38 svelte/valid-compile "This reference only captures the initial value of `initialStep`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+42:27 42:38 svelte/valid-compile "This reference only captures the initial value of `initialStep`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 43:1 43:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 44:1 44:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 45:1 45:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -47869,8 +47905,10 @@
 85:20 85:21 no-unused-vars "'_' is defined but never used."
 86:1 86:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 86:5 86:32 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+86:5 86:32 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 87:1 87:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 87:5 87:113 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+87:5 87:113 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 88:1 88:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 89:1 89:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 89:12 89:135 svelte/prefer-attribute-interpolation "Prefer attribute interpolation over a template literal."
@@ -48848,7 +48886,7 @@
 182:1 182:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 183:1 183:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 2549 src/lib/components/library/TextAnimations/CircularText/CircularText.svelte	lint.txt
+=== 3749 src/lib/components/library/TextAnimations/CircularText/CircularText.svelte	lint.txt
 8:1 96:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 27:22 27:36 no-undef "'HTMLDivElement' is not defined."
 98:1 104:2 svelte/no-unused-class-name "Unused class \"m-0\"."
@@ -48866,10 +48904,15 @@
 102:3 102:34 svelte/sort-attributes "Attribute 'onmouseenter' should go before 'role'."
 103:3 103:34 svelte/sort-attributes "Attribute 'onmouseleave' should go before 'role'."
 106:5 106:54 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+106:5 106:54 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 107:5 107:47 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+107:5 107:47 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 108:5 108:28 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+108:5 108:28 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 109:5 109:28 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+109:5 109:28 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 110:5 110:85 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+110:5 110:85 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 111:5 115:6 svelte/no-unused-class-name "Unused class \"inline-block\"."
 111:5 115:6 svelte/no-unused-class-name "Unused class \"absolute\"."
 111:5 115:6 svelte/no-unused-class-name "Unused class \"inset-0\"."
@@ -49150,7 +49193,7 @@
 166:1 166:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 167:1 167:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 27418 src/lib/components/library/TextAnimations/DecryptedText/DecryptedText.svelte	lint.txt
+=== 27658 src/lib/components/library/TextAnimations/DecryptedText/DecryptedText.svelte	lint.txt
 8:1 310:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -49471,6 +49514,7 @@
 328:1 328:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 329:1 329:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 329:4 329:91 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+329:4 329:91 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 330:1 330:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 331:1 331:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 332:1 332:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -49896,7 +49940,7 @@
 39:2 39:38 svelte/sort-attributes "Attribute 'style:--before-shadow' should go before 'class'."
 41:1 41:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 23711 src/lib/components/library/TextAnimations/RotatingText/RotatingText.svelte	lint.txt
+=== 23951 src/lib/components/library/TextAnimations/RotatingText/RotatingText.svelte	lint.txt
 8:1 239:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 11:1 11:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -50149,6 +50193,7 @@
 252:1 252:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 253:1 253:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 253:4 255:55 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+253:4 255:55 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 254:1 254:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 255:1 255:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 256:1 256:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -50515,7 +50560,7 @@
 129:1 129:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 130:1 130:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 10162 src/lib/components/library/TextAnimations/ShinyText/ShinyText.svelte	lint.txt
+=== 10170 src/lib/components/library/TextAnimations/ShinyText/ShinyText.svelte	lint.txt
 7:1 105:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 9:1 9:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -50544,7 +50589,7 @@
 33:1 33:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 34:1 34:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 36:1 36:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-36:24 36:33 svelte/valid-compile "This reference only captures the initial value of `direction`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+36:24 36:33 svelte/valid-compile "This reference only captures the initial value of `direction`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 37:1 37:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 39:1 39:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 40:1 40:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -51194,7 +51239,7 @@
 153:1 153:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 155:1 155:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 16607 src/lib/components/library/TextAnimations/TextCursor/TextCursor.svelte	lint.txt
+=== 16777 src/lib/components/library/TextAnimations/TextCursor/TextCursor.svelte	lint.txt
 8:1 185:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 11:1 11:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -51378,6 +51423,7 @@
 190:4 197:5 svelte/no-unused-class-name "Unused class \"text-3xl\"."
 191:1 191:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 192:1 192:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
+192:5 192:25 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 193:1 193:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 193:5 193:60 svelte/sort-attributes "Attribute 'class' should go before 'use:nodeEntry'."
 194:1 194:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
@@ -51618,7 +51664,7 @@
 156:1 156:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 157:1 157:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 13600 src/lib/components/library/TextAnimations/VariableProximity/VariableProximity.svelte	lint.txt
+=== 14080 src/lib/components/library/TextAnimations/VariableProximity/VariableProximity.svelte	lint.txt
 8:1 143:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 11:1 11:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -51762,10 +51808,12 @@
 148:1 148:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 149:1 149:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 149:3 149:36 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+149:3 149:36 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 150:1 150:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 151:1 151:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 152:1 152:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 152:5 152:44 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+152:5 152:44 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 153:1 153:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 154:1 154:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 155:1 155:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."

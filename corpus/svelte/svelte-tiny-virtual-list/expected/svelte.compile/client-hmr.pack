@@ -13,7 +13,7 @@
 		width: 100%;
 	}
 
-=== 13630 src/lib/VirtualList.svelte	js
+=== 13654 src/lib/VirtualList.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -429,17 +429,19 @@ if (import.meta.hot) {
 	VirtualList = $.hmr(VirtualList);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-16nckvm');
 		VirtualList[$.HMR].update(module.default);
 	});
 }
 
 export default VirtualList;
-=== 6617 src/lib/VirtualList.svelte	warnings.json
+=== 6761 src/lib/VirtualList.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `itemSize`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `itemSize`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 53,
 			"column": 59,
@@ -453,7 +455,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `itemCount`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `itemCount`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 53,
 			"column": 69,
@@ -467,7 +469,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `estimatedItemSize`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `estimatedItemSize`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 53,
 			"column": 80,
@@ -481,7 +483,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `scrollOffset`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `scrollOffset`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 64,
 			"column": 10,
@@ -495,7 +497,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `scrollToIndex`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `scrollToIndex`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 64,
 			"column": 27,
@@ -509,7 +511,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `scrollToIndex`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `scrollToIndex`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 64,
 			"column": 76,
@@ -523,7 +525,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `scroll`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `scroll`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 67,
 			"column": 34,
@@ -537,7 +539,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `scrollToIndex`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `scrollToIndex`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 72,
 			"column": 33,
@@ -551,7 +553,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `scrollToAlignment`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `scrollToAlignment`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 73,
 			"column": 37,
@@ -565,7 +567,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `scrollOffset`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `scrollOffset`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 74,
 			"column": 32,
@@ -579,7 +581,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `itemCount`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `itemCount`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 75,
 			"column": 29,
@@ -593,7 +595,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `itemSize`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `itemSize`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 76,
 			"column": 19,
@@ -607,7 +609,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `itemSize`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `itemSize`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 76,
 			"column": 45,
@@ -621,7 +623,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `itemSize`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `itemSize`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 76,
 			"column": 72,
@@ -635,7 +637,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `estimatedItemSize`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `estimatedItemSize`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 77,
 			"column": 37,
@@ -649,7 +651,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `heightNumber`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `heightNumber`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 78,
 			"column": 32,
@@ -663,7 +665,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `widthNumber`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `widthNumber`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 79,
 			"column": 31,
@@ -677,7 +679,7 @@ export default VirtualList;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `stickyIndices`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `stickyIndices`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 80,
 			"column": 33,
@@ -691,7 +693,7 @@ export default VirtualList;
 	}
 ]
 
-=== 2322 src/lib/VirtualList.test.svelte	js
+=== 2346 src/lib/VirtualList.test.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -780,6 +782,8 @@ if (import.meta.hot) {
 	VirtualList_test = $.hmr(VirtualList_test);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		VirtualList_test[$.HMR].update(module.default);
 	});
 }
@@ -789,7 +793,7 @@ export default VirtualList_test;
 
 	@import '../app.css';
 
-=== 14760 src/routes/+layout.svelte	js
+=== 14784 src/routes/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1173,6 +1177,8 @@ if (import.meta.hot) {
 	_layout = $.hmr(_layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-12qhfyh');
 		_layout[$.HMR].update(module.default);
 	});
@@ -1181,6 +1187,220 @@ if (import.meta.hot) {
 export default _layout;
 
 $.delegate(['click']);
+=== 5156 src/routes/+layout.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 45,
+			"column": 24,
+			"character": 1056
+		},
+		"end": {
+			"line": 45,
+			"column": 60,
+			"character": 1092
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 74,
+			"column": 2,
+			"character": 2803
+		},
+		"end": {
+			"line": 74,
+			"column": 71,
+			"character": 2872
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 81,
+			"column": 2,
+			"character": 3015
+		},
+		"end": {
+			"line": 81,
+			"column": 63,
+			"character": 3076
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 88,
+			"column": 2,
+			"character": 3205
+		},
+		"end": {
+			"line": 88,
+			"column": 62,
+			"character": 3265
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 95,
+			"column": 2,
+			"character": 3394
+		},
+		"end": {
+			"line": 95,
+			"column": 62,
+			"character": 3454
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 102,
+			"column": 2,
+			"character": 3586
+		},
+		"end": {
+			"line": 102,
+			"column": 71,
+			"character": 3655
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 110,
+			"column": 41,
+			"character": 3849
+		},
+		"end": {
+			"line": 110,
+			"column": 94,
+			"character": 3902
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 134,
+			"column": 25,
+			"character": 4656
+		},
+		"end": {
+			"line": 134,
+			"column": 54,
+			"character": 4685
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 151,
+			"column": 3,
+			"character": 5132
+		},
+		"end": {
+			"line": 151,
+			"column": 39,
+			"character": 5168
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 182,
+			"column": 3,
+			"character": 6954
+		},
+		"end": {
+			"line": 182,
+			"column": 72,
+			"character": 7023
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 190,
+			"column": 3,
+			"character": 7217
+		},
+		"end": {
+			"line": 190,
+			"column": 64,
+			"character": 7278
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 198,
+			"column": 3,
+			"character": 7458
+		},
+		"end": {
+			"line": 198,
+			"column": 63,
+			"character": 7518
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 206,
+			"column": 3,
+			"character": 7698
+		},
+		"end": {
+			"line": 206,
+			"column": 63,
+			"character": 7758
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 214,
+			"column": 3,
+			"character": 7941
+		},
+		"end": {
+			"line": 214,
+			"column": 72,
+			"character": 8010
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 225,
+			"column": 3,
+			"character": 8261
+		},
+		"end": {
+			"line": 225,
+			"column": 56,
+			"character": 8314
+		}
+	}
+]
+
 === 2060 src/routes/+page.svelte	css
 
 	.markdown-body.svelte-1uha8ag {
@@ -1289,7 +1509,7 @@ $.delegate(['click']);
 		text-align: center;
 	}
 
-=== 1439 src/routes/+page.svelte	js
+=== 1463 src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1334,6 +1554,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1uha8ag');
 		_page[$.HMR].update(module.default);
 	});
@@ -1439,7 +1661,7 @@ export default _page;
 		text-decoration: underline;
 	}
 
-=== 8016 src/routes/demos/hacker-news/+page.svelte	js
+=== 8040 src/routes/demos/hacker-news/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1698,13 +1920,33 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1i8y5ma');
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 2885 src/routes/examples/controlled-scroll-offset/+page.svelte	js
+=== 349 src/routes/demos/hacker-news/+page.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:infinite` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 131,
+			"column": 22,
+			"character": 4015
+		},
+		"end": {
+			"line": 131,
+			"column": 51,
+			"character": 4044
+		}
+	}
+]
+
+=== 2909 src/routes/examples/controlled-scroll-offset/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1823,12 +2065,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 2610 src/routes/examples/elements-of-equal-height/+page.svelte	js
+=== 2634 src/routes/examples/elements-of-equal-height/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1943,6 +2187,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
@@ -1966,7 +2212,7 @@ export default _page;
 	}
 ]
 
-=== 2256 src/routes/examples/horizontal-list/+page.svelte	js
+=== 2280 src/routes/examples/horizontal-list/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2058,12 +2304,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 5246 src/routes/examples/scroll-to-index/+page.svelte	js
+=== 5434 src/routes/examples/scroll-to-index/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2260,7 +2508,9 @@ function _page($$anchor, $$props) {
 			return $.get(scrollToAlignment);
 		},
 		function set($$value) {
-			$.set(scrollToAlignment, $$value);
+			$.set(scrollToAlignment, select.multiple
+				? $.proxy_selection($.get(scrollToAlignment), $$value)
+				: $$value);
 		}
 	);
 
@@ -2270,7 +2520,9 @@ function _page($$anchor, $$props) {
 			return $.get(scrollToBehaviour);
 		},
 		function set($$value) {
-			$.set(scrollToBehaviour, $$value);
+			$.set(scrollToBehaviour, select_1.multiple
+				? $.proxy_selection($.get(scrollToBehaviour), $$value)
+				: $$value);
 		}
 	);
 
@@ -2284,12 +2536,32 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 2535 src/routes/examples/variable-heights/+page.svelte	js
+=== 346 src/routes/examples/scroll-to-index/+page.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 70,
+			"column": 42,
+			"character": 1838
+		},
+		"end": {
+			"line": 70,
+			"column": 85,
+			"character": 1881
+		}
+	}
+]
+
+=== 2559 src/routes/examples/variable-heights/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2389,6 +2661,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }

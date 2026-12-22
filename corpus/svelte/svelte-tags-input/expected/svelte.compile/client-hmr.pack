@@ -149,7 +149,7 @@
 		border: 0;
 	}
 
-=== 18329 src/Tags.svelte	js
+=== 18353 src/Tags.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -734,6 +734,8 @@ if (import.meta.hot) {
 	Tags = $.hmr(Tags);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1m7ml2m');
 		Tags[$.HMR].update(module.default);
 	});
@@ -742,7 +744,39 @@ if (import.meta.hot) {
 export default Tags;
 
 $.delegate(['click', 'pointerdown', 'keydown', 'keyup']);
-=== 2891 tests/TagsWrapper.svelte	js
+=== 695 src/Tags.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 366,
+			"column": 1,
+			"character": 10192
+		},
+		"end": {
+			"line": 366,
+			"column": 35,
+			"character": 10226
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 421,
+			"column": 5,
+			"character": 11527
+		},
+		"end": {
+			"line": 421,
+			"column": 46,
+			"character": 11568
+		}
+	}
+]
+
+=== 2915 tests/TagsWrapper.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -868,6 +902,8 @@ if (import.meta.hot) {
 	TagsWrapper = $.hmr(TagsWrapper);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TagsWrapper[$.HMR].update(module.default);
 	});
 }

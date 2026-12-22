@@ -201,6 +201,38 @@ export default function CodeEditor($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 689 apps/docs/src/components/editor/CodeEditor.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 73,
+			"column": 33,
+			"character": 1835
+		},
+		"end": {
+			"line": 73,
+			"column": 44,
+			"character": 1846
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 74,
+			"column": 19,
+			"character": 1867
+		},
+		"end": {
+			"line": 74,
+			"column": 30,
+			"character": 1878
+		}
+	}
+]
+
 === 3974 apps/docs/src/components/global-opts/GlobalOptionsList.svelte	css
 
   .global-options.svelte-14mtmgv {
@@ -1277,7 +1309,7 @@ $.delegate(['click']);
     --picker-z-index: 9999;
   }
 
-=== 18686 apps/docs/src/components/theming/DefineTheme.svelte	js
+=== 18907 apps/docs/src/components/theming/DefineTheme.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1845,7 +1877,9 @@ export default function DefineTheme($$anchor, $$props) {
 			return $.get(selectedPreset);
 		},
 		function set($$value) {
-			$.set(selectedPreset, $$value);
+			$.set(selectedPreset, select.multiple
+				? $.proxy_selection($.get(selectedPreset), $$value)
+				: $$value);
 		}
 	);
 
@@ -1857,7 +1891,9 @@ export default function DefineTheme($$anchor, $$props) {
 			return $.get(backgroundColor);
 		},
 		function set($$value) {
-			$.set(backgroundColor, $$value);
+			$.set(backgroundColor, select_1.multiple
+				? $.proxy_selection($.get(backgroundColor), $$value)
+				: $$value);
 		}
 	);
 
@@ -1897,7 +1933,7 @@ export default function DefineTheme($$anchor, $$props) {
 			return $.get(font);
 		},
 		function set($$value) {
-			$.set(font, $$value);
+			$.set(font, select_2.multiple ? $.proxy_selection($.get(font), $$value) : $$value);
 		}
 	);
 
@@ -3175,7 +3211,7 @@ export default function GettingStarted($$anchor, $$props) {
     }
   }
 
-=== 4963 apps/docs/src/examples/HTMLElements.svelte	js
+=== 5172 apps/docs/src/examples/HTMLElements.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3359,7 +3395,7 @@ export default function HTMLElements($$anchor, $$props) {
 			return $.get(classes);
 		},
 		function set($$value) {
-			$.set(classes, $$value);
+			$.set(classes, select.multiple ? $.proxy_selection($.get(classes), $$value) : $$value);
 		}
 	);
 
@@ -3371,7 +3407,7 @@ export default function HTMLElements($$anchor, $$props) {
 			return $.get(group);
 		},
 		function set($$value) {
-			$.set(group, $$value);
+			$.set(group, input_2.type === 'checkbox' ? $.proxy_selection($.get(group), $$value) : $$value);
 		}
 	);
 
@@ -3383,7 +3419,7 @@ export default function HTMLElements($$anchor, $$props) {
 			return $.get(group);
 		},
 		function set($$value) {
-			$.set(group, $$value);
+			$.set(group, input_3.type === 'checkbox' ? $.proxy_selection($.get(group), $$value) : $$value);
 		}
 	);
 
@@ -3706,7 +3742,7 @@ export default function Promises($$anchor, $$props) {
 }
 
 $.delegate(['click']);
-=== 2682 apps/docs/src/examples/Stores.svelte	js
+=== 2756 apps/docs/src/examples/Stores.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3810,7 +3846,9 @@ export default function Stores($$anchor, $$props) {
 			return $.get(storesMode);
 		},
 		function set($$value) {
-			$.set(storesMode, $$value);
+			$.set(storesMode, select.multiple
+				? $.proxy_selection($.get(storesMode), $$value)
+				: $$value);
 		}
 	);
 
@@ -5844,7 +5882,7 @@ $.delegate(['click', 'keydown']);
     height: 555px;
   }
 
-=== 3099 apps/docs/src/examples/search/Narrowing.svelte	js
+=== 3161 apps/docs/src/examples/search/Narrowing.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5968,7 +6006,7 @@ export default function Narrowing($$anchor, $$props) {
 			return $.get(search);
 		},
 		function set($$value) {
-			$.set(search, $$value);
+			$.set(search, select.multiple ? $.proxy_selection($.get(search), $$value) : $$value);
 		}
 	);
 
@@ -6324,6 +6362,24 @@ export default function Ace($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 346 packages/svelte/src/doclib/Ace.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 71,
+			"column": 21,
+			"character": 1785
+		},
+		"end": {
+			"line": 71,
+			"column": 32,
+			"character": 1796
+		}
+	}
+]
+
 === 1204 packages/svelte/src/doclib/Code.svelte	css
 
   .code.svelte-1g6xvrs {
@@ -6585,6 +6641,38 @@ export default function Code($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 689 packages/svelte/src/doclib/Code.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 44,
+			"column": 20,
+			"character": 1242
+		},
+		"end": {
+			"line": 44,
+			"column": 31,
+			"character": 1253
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 49,
+			"column": 14,
+			"character": 1373
+		},
+		"end": {
+			"line": 49,
+			"column": 26,
+			"character": 1385
+		}
+	}
+]
+
 === 1666 packages/svelte/src/doclib/DocSearch.svelte	css
 
   /*! @docsearch/css Variables 3.9.0 | MIT License | © Algolia, Inc. and contributors | https://docsearch.algolia.com */
@@ -6662,6 +6750,24 @@ export default function DocSearch($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 308 packages/svelte/src/doclib/DocSearch.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 18,
+			"column": 5,
+			"character": 418
+		},
+		"end": {
+			"line": 18,
+			"column": 13,
+			"character": 426
+		}
+	}
+]
+
 === 1367 packages/svelte/src/doclib/Editor.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -8077,7 +8183,7 @@ export default function GettersAndSetters($$anchor, $$props) {
     }
   }
 
-=== 4665 packages/svelte/src/doclib/examples/HTMLElements.svelte	js
+=== 4872 packages/svelte/src/doclib/examples/HTMLElements.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8236,7 +8342,7 @@ export default function HTMLElements($$anchor, $$props) {
 			return $.get(group);
 		},
 		function set($$value) {
-			$.set(group, $$value);
+			$.set(group, input.type === 'checkbox' ? $.proxy_selection($.get(group), $$value) : $$value);
 		}
 	);
 
@@ -8248,7 +8354,7 @@ export default function HTMLElements($$anchor, $$props) {
 			return $.get(group);
 		},
 		function set($$value) {
-			$.set(group, $$value);
+			$.set(group, input_1.type === 'checkbox' ? $.proxy_selection($.get(group), $$value) : $$value);
 		}
 	);
 
@@ -8278,7 +8384,7 @@ export default function HTMLElements($$anchor, $$props) {
 			return $.get(classes);
 		},
 		function set($$value) {
-			$.set(classes, $$value);
+			$.set(classes, select.multiple ? $.proxy_selection($.get(classes), $$value) : $$value);
 		}
 	);
 
@@ -8700,6 +8806,24 @@ export default function MultiCode($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 344 packages/svelte/src/doclib/examples/MultiCode.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 21,
+			"column": 14,
+			"character": 532
+		},
+		"end": {
+			"line": 21,
+			"column": 51,
+			"character": 569
+		}
+	}
+]
+
 === 1248 packages/svelte/src/doclib/examples/MultiLineStrings.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -11973,6 +12097,24 @@ export default function Resize($$anchor, $$props) {
 }
 
 $.delegate(['mousedown', 'dblclick']);
+=== 345 packages/svelte/src/lib/Resize.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 92,
+			"column": 6,
+			"character": 2480
+		},
+		"end": {
+			"line": 92,
+			"column": 43,
+			"character": 2517
+		}
+	}
+]
+
 === 10616 packages/svelte/src/lib/Wrapper.svelte	css
 
   @import './vars.css';
@@ -13095,6 +13237,24 @@ export default function Wrapper($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 347 packages/svelte/src/lib/Wrapper.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 192,
+			"column": 6,
+			"character": 5548
+		},
+		"end": {
+			"line": 192,
+			"column": 21,
+			"character": 5563
+		}
+	}
+]
+
 === 3684 packages/svelte/src/lib/components/ArrayView.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -13377,6 +13537,24 @@ export default function Bullet($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 343 packages/svelte/src/lib/components/Bullet.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 24,
+			"column": 4,
+			"character": 575
+		},
+		"end": {
+			"line": 24,
+			"column": 18,
+			"character": 589
+		}
+	}
+]
+
 === 5481 packages/svelte/src/lib/components/ClassView.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -15327,6 +15505,24 @@ export default function FunctionBody($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 346 packages/svelte/src/lib/components/FunctionBody.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 38,
+			"column": 40,
+			"character": 1142
+		},
+		"end": {
+			"line": 38,
+			"column": 52,
+			"character": 1154
+		}
+	}
+]
+
 === 72 packages/svelte/src/lib/components/FunctionView.svelte	css
 
   .preview.value.function.svelte-fxbdh5 {
@@ -17083,7 +17279,7 @@ export default function HTMLViewSimple($$anchor, $$props) {
     text-decoration-color: transparent;
   }
 
-=== 5183 packages/svelte/src/lib/components/Highlight.svelte	js
+=== 5191 packages/svelte/src/lib/components/Highlight.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -17122,7 +17318,7 @@ export default function Highlight($$anchor, $$props) {
 	const searchCtx = useSearchContext();
 	const options = useOptions();
 
-	const $$d = $.derived(searchCtx),
+	const $$d = $.derived(() => searchCtx()),
 		query = $.tag($.derived(() => $.get($$d).query), 'query'),
 		matchingPaths = $.tag($.derived(() => $.get($$d).matchingPaths), 'matchingPaths'),
 		terms = $.tag($.derived(() => $.get($$d).terms), 'terms');
@@ -18778,7 +18974,7 @@ export default function MapView($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 6315 packages/svelte/src/lib/components/Node.svelte	js
+=== 6323 packages/svelte/src/lib/components/Node.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18873,7 +19069,7 @@ export default function Node($$anchor, $$props) {
 	let stringifiedPath = $.tag($.derived(() => stringifyPath($.get(path))), 'stringifiedPath');
 	const searchResult = useSearchContext();
 
-	const $$d_1 = $.derived(searchResult),
+	const $$d_1 = $.derived(() => searchResult()),
 		matchingPaths = $.tag($.derived(() => $.get($$d_1).matchingPaths), 'matchingPaths');
 
 	let match = $.tag(
@@ -19032,6 +19228,24 @@ export default function Node($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 381 packages/svelte/src/lib/components/Node.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 114,
+			"column": 6,
+			"character": 3484
+		},
+		"end": {
+			"line": 116,
+			"column": 9,
+			"character": 3610
+		}
+	}
+]
+
 === 1091 packages/svelte/src/lib/components/NodeActionButton.svelte	css
 
   button.svelte-1n0q7vk {
@@ -19262,6 +19476,24 @@ export default function NodeIconButton($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 343 packages/svelte/src/lib/components/NodeIconButton.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 34,
+			"column": 2,
+			"character": 863
+		},
+		"end": {
+			"line": 34,
+			"column": 15,
+			"character": 876
+		}
+	}
+]
+
 === 412 packages/svelte/src/lib/components/NodeNote.svelte	css
 
   span.svelte-1e8qtma {
@@ -20719,6 +20951,52 @@ export default function Preview($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 1141 packages/svelte/src/lib/components/Preview.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 127,
+			"column": 12,
+			"character": 3508
+		},
+		"end": {
+			"line": 127,
+			"column": 67,
+			"character": 3563
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 156,
+			"column": 2,
+			"character": 4633
+		},
+		"end": {
+			"line": 156,
+			"column": 57,
+			"character": 4688
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 157,
+			"column": 2,
+			"character": 4691
+		},
+		"end": {
+			"line": 157,
+			"column": 61,
+			"character": 4750
+		}
+	}
+]
+
 === 415 packages/svelte/src/lib/components/PromiseView.svelte	css
 
   span.value.svelte-xznbea {
@@ -21177,6 +21455,24 @@ export default function PropertyList($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 378 packages/svelte/src/lib/components/PropertyList.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 34,
+			"column": 2,
+			"character": 886
+		},
+		"end": {
+			"line": 34,
+			"column": 72,
+			"character": 956
+		}
+	}
+]
+
 === 4432 packages/svelte/src/lib/components/RegexpView.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -22062,7 +22358,7 @@ export default function Search($$anchor, $$props) {
     }
   }
 
-=== 2774 packages/svelte/src/lib/components/Select.svelte	js
+=== 2786 packages/svelte/src/lib/components/Select.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22084,7 +22380,7 @@ var rest_excludes = new Set([
 ]);
 
 var root = $.add_locations($.from_html(`<div class="prefix svelte-1m3mdsy"> </div>`), Select[$.FILENAME], [[35, 4]]);
-var root_1 = $.add_locations($.from_html(`<div><!> <select><!></select></div>`), Select[$.FILENAME], [[28, 0, [[37, 2]]]]);
+var root_1 = $.add_locations($.from_html(`<div><!> <select multiple=""><!></select></div>`), Select[$.FILENAME], [[28, 0, [[37, 2]]]]);
 
 export default function Select($$anchor, $$props) {
 	$.check_target(new.target);
@@ -22188,6 +22484,38 @@ export default function Select($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 684 packages/svelte/src/lib/components/Select.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 30,
+			"column": 2,
+			"character": 612
+		},
+		"end": {
+			"line": 30,
+			"column": 28,
+			"character": 638
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 37,
+			"column": 10,
+			"character": 808
+		},
+		"end": {
+			"line": 37,
+			"column": 41,
+			"character": 839
+		}
+	}
+]
+
 === 2982 packages/svelte/src/lib/components/SetView.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -25802,6 +26130,80 @@ export default function _layout($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 1762 packages/svelte/src/routes/(app)/+layout.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 251,
+			"column": 2,
+			"character": 6580
+		},
+		"end": {
+			"line": 251,
+			"column": 87,
+			"character": 6665
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 257,
+			"column": 18,
+			"character": 6844
+		},
+		"end": {
+			"line": 257,
+			"column": 30,
+			"character": 6856
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 273,
+			"column": 13,
+			"character": 7315
+		},
+		"end": {
+			"line": 273,
+			"column": 25,
+			"character": 7327
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 275,
+			"column": 16,
+			"character": 7396
+		},
+		"end": {
+			"line": 275,
+			"column": 28,
+			"character": 7408
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 352,
+			"column": 10,
+			"character": 9570
+		},
+		"end": {
+			"line": 352,
+			"column": 42,
+			"character": 9602
+		}
+	}
+]
+
 === 331 packages/svelte/src/routes/(app)/+page.svelte	css
 
   .center.svelte-voieyz {
@@ -26165,7 +26567,7 @@ $.delegate(['click']);
     white-space: nowrap;
   }
 
-=== 17149 packages/svelte/src/routes/(app)/GlobalOptions.svelte	js
+=== 16929 packages/svelte/src/routes/(app)/GlobalOptions.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -26237,7 +26639,7 @@ export default function GlobalOptions($$anchor, $$props) {
 				},
 
 				set checked($$value) {
-					$$ownership_validator.mutation('options', ['options', 'showLength'], options(options().showLength = $$value, true), 30, 30);
+					$$ownership_validator.mutation(['options', 'showLength'], options(options().showLength = $$value, true), 30, 30);
 				},
 
 				children: $.wrap_snippet(GlobalOptions, ($$anchor, $$slotProps) => {
@@ -26271,7 +26673,7 @@ export default function GlobalOptions($$anchor, $$props) {
 				},
 
 				set checked($$value) {
-					$$ownership_validator.mutation('options', ['options', 'showTypes'], options(options().showTypes = $$value, true), 32, 30);
+					$$ownership_validator.mutation(['options', 'showTypes'], options(options().showTypes = $$value, true), 32, 30);
 				},
 
 				children: $.wrap_snippet(GlobalOptions, ($$anchor, $$slotProps) => {
@@ -26305,7 +26707,7 @@ export default function GlobalOptions($$anchor, $$props) {
 				},
 
 				set checked($$value) {
-					$$ownership_validator.mutation('options', ['options', 'showTools'], options(options().showTools = $$value, true), 34, 30);
+					$$ownership_validator.mutation(['options', 'showTools'], options(options().showTools = $$value, true), 34, 30);
 				},
 
 				children: $.wrap_snippet(GlobalOptions, ($$anchor, $$slotProps) => {
@@ -26339,7 +26741,7 @@ export default function GlobalOptions($$anchor, $$props) {
 				},
 
 				set checked($$value) {
-					$$ownership_validator.mutation('options', ['options', 'showPreview'], options(options().showPreview = $$value, true), 36, 30);
+					$$ownership_validator.mutation(['options', 'showPreview'], options(options().showPreview = $$value, true), 36, 30);
 				},
 
 				children: $.wrap_snippet(GlobalOptions, ($$anchor, $$slotProps) => {
@@ -26373,7 +26775,7 @@ export default function GlobalOptions($$anchor, $$props) {
 				},
 
 				set checked($$value) {
-					$$ownership_validator.mutation('options', ['options', 'noanimate'], options(options().noanimate = $$value, true), 38, 30);
+					$$ownership_validator.mutation(['options', 'noanimate'], options(options().noanimate = $$value, true), 38, 30);
 				},
 
 				children: $.wrap_snippet(GlobalOptions, ($$anchor, $$slotProps) => {
@@ -26407,7 +26809,7 @@ export default function GlobalOptions($$anchor, $$props) {
 				},
 
 				set checked($$value) {
-					$$ownership_validator.mutation('options', ['options', 'heading'], options(options().heading = $$value, true), 40, 30);
+					$$ownership_validator.mutation(['options', 'heading'], options(options().heading = $$value, true), 40, 30);
 				},
 
 				children: $.wrap_snippet(GlobalOptions, ($$anchor, $$slotProps) => {
@@ -26441,7 +26843,7 @@ export default function GlobalOptions($$anchor, $$props) {
 				},
 
 				set checked($$value) {
-					$$ownership_validator.mutation('options', ['options', 'borderless'], options(options().borderless = $$value, true), 42, 30);
+					$$ownership_validator.mutation(['options', 'borderless'], options(options().borderless = $$value, true), 42, 30);
 				},
 
 				children: $.wrap_snippet(GlobalOptions, ($$anchor, $$slotProps) => {
@@ -26475,7 +26877,7 @@ export default function GlobalOptions($$anchor, $$props) {
 				},
 
 				set checked($$value) {
-					$$ownership_validator.mutation('options', ['options', 'flashOnUpdate'], options(options().flashOnUpdate = $$value, true), 44, 30);
+					$$ownership_validator.mutation(['options', 'flashOnUpdate'], options(options().flashOnUpdate = $$value, true), 44, 30);
 				},
 
 				children: $.wrap_snippet(GlobalOptions, ($$anchor, $$slotProps) => {
@@ -26509,7 +26911,7 @@ export default function GlobalOptions($$anchor, $$props) {
 				},
 
 				set checked($$value) {
-					$$ownership_validator.mutation('options', ['options', 'embedMedia'], options(options().embedMedia = $$value, true), 46, 30);
+					$$ownership_validator.mutation(['options', 'embedMedia'], options(options().embedMedia = $$value, true), 46, 30);
 				},
 
 				children: $.wrap_snippet(GlobalOptions, ($$anchor, $$slotProps) => {
@@ -26543,7 +26945,7 @@ export default function GlobalOptions($$anchor, $$props) {
 				},
 
 				set checked($$value) {
-					$$ownership_validator.mutation('options', ['options', 'parseJson'], options(options().parseJson = $$value, true), 48, 30);
+					$$ownership_validator.mutation(['options', 'parseJson'], options(options().parseJson = $$value, true), 48, 30);
 				},
 
 				children: $.wrap_snippet(GlobalOptions, ($$anchor, $$slotProps) => {
@@ -26647,7 +27049,7 @@ export default function GlobalOptions($$anchor, $$props) {
 						},
 
 						set checked($$value) {
-							$$ownership_validator.mutation('options', ['options', 'highlightMatches'], options(options().highlightMatches = $$value, true), 132, 32);
+							$$ownership_validator.mutation(['options', 'highlightMatches'], options(options().highlightMatches = $$value, true), 132, 32);
 						},
 
 						children: $.wrap_snippet(GlobalOptions, ($$anchor, $$slotProps) => {
@@ -26691,7 +27093,7 @@ export default function GlobalOptions($$anchor, $$props) {
 			return options().theme;
 		},
 		function set($$value) {
-			$$ownership_validator.mutation('options', ['options', 'theme'], options(options().theme = $$value, true), 20, 24);
+			$$ownership_validator.mutation(['options', 'theme'], options(options().theme = $$value, true), 20, 24);
 		}
 	);
 
@@ -26701,7 +27103,7 @@ export default function GlobalOptions($$anchor, $$props) {
 			return options().animRate;
 		},
 		function set($$value) {
-			$$ownership_validator.mutation('options', ['options', 'animRate'], options(options().animRate = $$value, true), 54, 18);
+			$$ownership_validator.mutation(['options', 'animRate'], options(options().animRate = $$value, true), 54, 18);
 		}
 	);
 
@@ -26711,7 +27113,7 @@ export default function GlobalOptions($$anchor, $$props) {
 			return options().stores;
 		},
 		function set($$value) {
-			$$ownership_validator.mutation('options', ['options', 'stores'], options(options().stores = $$value, true), 65, 24);
+			$$ownership_validator.mutation(['options', 'stores'], options(options().stores = $$value, true), 65, 24);
 		}
 	);
 
@@ -26721,7 +27123,7 @@ export default function GlobalOptions($$anchor, $$props) {
 			return options().elementView;
 		},
 		function set($$value) {
-			$$ownership_validator.mutation('options', ['options', 'elementView'], options(options().elementView = $$value, true), 74, 24);
+			$$ownership_validator.mutation(['options', 'elementView'], options(options().elementView = $$value, true), 74, 24);
 		}
 	);
 
@@ -26731,7 +27133,7 @@ export default function GlobalOptions($$anchor, $$props) {
 			return options().quotes;
 		},
 		function set($$value) {
-			$$ownership_validator.mutation('options', ['options', 'quotes'], options(options().quotes = $$value, true), 82, 24);
+			$$ownership_validator.mutation(['options', 'quotes'], options(options().quotes = $$value, true), 82, 24);
 		}
 	);
 
@@ -26741,7 +27143,7 @@ export default function GlobalOptions($$anchor, $$props) {
 			return options().stringCollapse;
 		},
 		function set($$value) {
-			$$ownership_validator.mutation('options', ['options', 'stringCollapse'], options(options().stringCollapse = $$value, true), 93, 18);
+			$$ownership_validator.mutation(['options', 'stringCollapse'], options(options().stringCollapse = $$value, true), 93, 18);
 		}
 	);
 
@@ -26751,7 +27153,7 @@ export default function GlobalOptions($$anchor, $$props) {
 			return options().previewDepth;
 		},
 		function set($$value) {
-			$$ownership_validator.mutation('options', ['options', 'previewDepth'], options(options().previewDepth = $$value, true), 104, 18);
+			$$ownership_validator.mutation(['options', 'previewDepth'], options(options().previewDepth = $$value, true), 104, 18);
 		}
 	);
 
@@ -26761,7 +27163,7 @@ export default function GlobalOptions($$anchor, $$props) {
 			return options().previewEntries;
 		},
 		function set($$value) {
-			$$ownership_validator.mutation('options', ['options', 'previewEntries'], options(options().previewEntries = $$value, true), 114, 18);
+			$$ownership_validator.mutation(['options', 'previewEntries'], options(options().previewEntries = $$value, true), 114, 18);
 		}
 	);
 
@@ -26771,7 +27173,7 @@ export default function GlobalOptions($$anchor, $$props) {
 			return options().search;
 		},
 		function set($$value) {
-			$$ownership_validator.mutation('options', ['options', 'search'], options(options().search = $$value, true), 123, 24);
+			$$ownership_validator.mutation(['options', 'search'], options(options().search = $$value, true), 123, 24);
 		}
 	);
 
@@ -26872,6 +27274,24 @@ export default function ToggleButton($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 343 packages/svelte/src/routes/(app)/ToggleButton.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 18,
+			"column": 2,
+			"character": 463
+		},
+		"end": {
+			"line": 18,
+			"column": 15,
+			"character": 476
+		}
+	}
+]
+
 === 412 packages/svelte/src/routes/(app)/docs/+layout.svelte	css
 
   ul.svelte-1ktby0k {
@@ -27105,11 +27525,11 @@ export default function _layout($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 361 packages/svelte/src/routes/(app)/docs/+layout.svelte	warnings.json
+=== 369 packages/svelte/src/routes/(app)/docs/+layout.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 10,
 			"column": 16,
@@ -27266,11 +27686,11 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 359 packages/svelte/src/routes/(app)/docs/+page.svelte	warnings.json
+=== 367 packages/svelte/src/routes/(app)/docs/+page.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 6,
 			"column": 16,
@@ -27375,11 +27795,11 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 359 packages/svelte/src/routes/(app)/docs/functions/+page.svelte	warnings.json
+=== 367 packages/svelte/src/routes/(app)/docs/functions/+page.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 6,
 			"column": 16,
@@ -27498,11 +27918,11 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 359 packages/svelte/src/routes/(app)/docs/types/+page.svelte	warnings.json
+=== 367 packages/svelte/src/routes/(app)/docs/types/+page.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 6,
 			"column": 16,
@@ -30188,7 +30608,7 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 5393 packages/svelte/src/routes/(app)/testing/search/+page.svelte	js
+=== 5471 packages/svelte/src/routes/(app)/testing/search/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -30420,7 +30840,9 @@ export default function _page($$anchor, $$props) {
 			return $.get(selectedOption);
 		},
 		function set($$value) {
-			$.set(selectedOption, $$value);
+			$.set(selectedOption, select.multiple
+				? $.proxy_selection($.get(selectedOption), $$value)
+				: $$value);
 		}
 	);
 
@@ -30617,7 +31039,7 @@ $.delegate(['click']);
     }
   }
 
-=== 18895 packages/svelte/src/routes/(app)/theming/define/+page.svelte	js
+=== 19035 packages/svelte/src/routes/(app)/theming/define/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -31231,7 +31653,9 @@ export default function _page($$anchor, $$props) {
 			return $.get(selectedPreset);
 		},
 		function set($$value) {
-			$.set(selectedPreset, $$value);
+			$.set(selectedPreset, select.multiple
+				? $.proxy_selection($.get(selectedPreset), $$value)
+				: $$value);
 		}
 	);
 
@@ -31253,7 +31677,7 @@ export default function _page($$anchor, $$props) {
 			return $.get(font);
 		},
 		function set($$value) {
-			$.set(font, $$value);
+			$.set(font, select_1.multiple ? $.proxy_selection($.get(font), $$value) : $$value);
 		}
 	);
 
@@ -31281,6 +31705,24 @@ export default function _page($$anchor, $$props) {
 }
 
 $.delegate(['click', 'change']);
+=== 382 packages/svelte/src/routes/(app)/theming/define/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 116,
+			"column": 6,
+			"character": 3479
+		},
+		"end": {
+			"line": 116,
+			"column": 50,
+			"character": 3523
+		}
+	}
+]
+
 === 2173 packages/svelte/src/routes/(app)/theming/define/HueRotate.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

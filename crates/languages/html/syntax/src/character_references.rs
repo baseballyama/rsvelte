@@ -26,8 +26,8 @@ pub enum Place {
 /// Whose parser the result must match.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Rules {
-    /// Svelte's `decode_character_references`: a name decodes to one code point, `&#10;` in text
-    /// to a space, a zero number stays as written and a number outside its planes to NUL; `_`
+    /// Svelte's `decode_character_references`: the specification's, except that `&#10;` in text,
+    /// and a one-code-point name such as `&NewLine;`, decode as a number does, so to a space; `_`
     /// also stops a name without a semicolon in an attribute.
     Svelte,
     /// The HTML parsing spec, which Vue's template parser follows: a zero, surrogate or
@@ -93,7 +93,7 @@ pub fn decode(text: &str, place: Place, rules: Rules) -> Cow<'_, str> {
 fn reference(text: &str, place: Place, rules: Rules) -> Option<(usize, [Option<char>; 2])> {
     if let Some(number) = text.strip_prefix('#') {
         let (length, code) = numeric(number)?;
-        return Some((1 + length, [Some(code_point(code, place, rules)?), None]));
+        return Some((1 + length, [Some(code_point(code, place, rules)), None]));
     }
     let bytes = text.as_bytes();
     let run = bytes
@@ -135,13 +135,10 @@ fn characters(
     place: Place,
     rules: Rules,
 ) -> [Option<char>; 2] {
-    match rules {
-        // Svelte checks a named reference's code point as it checks a number (`&NewLine;`).
-        Rules::Svelte => [code_point(first, place, rules), None],
-        Rules::Specification => {
-            [first, second].map(|code| char::from_u32(code).filter(|_| code != 0))
-        }
+    if rules == Rules::Svelte && second == 0 {
+        return [Some(code_point(first, place, rules)), None];
     }
+    [first, second].map(|code| char::from_u32(code).filter(|_| code != 0))
 }
 
 /// The bytes of `&#…` after `#`, and its number (saturated when it overflows).
@@ -162,26 +159,15 @@ fn numeric(number: &str) -> Option<(usize, u32)> {
     (length > 0).then_some((prefix + length + semicolon, code))
 }
 
-/// What a numeric reference decodes to; `None` leaves it as written.
-fn code_point(code: u32, place: Place, rules: Rules) -> Option<char> {
-    let windows = |code: u32| WINDOWS_1252[(code - 128) as usize];
-    let code = match rules {
-        Rules::Svelte => match code {
-            0 => return None,
-            10 if place == Place::Text => 32,
-            1..=127 | 160..=55_295 | 57_344..=196_607 | 917_504..=917_631 | 917_760..=917_999 => {
-                code
-            }
-            128..=159 => windows(code),
-            _ => 0,
-        },
-        Rules::Specification => match code {
-            0 => 0xFFFD,
-            128..=159 => windows(code),
-            _ => code,
-        },
+/// What a numeric reference decodes to: a zero, surrogate or out-of-range number to U+FFFD.
+fn code_point(code: u32, place: Place, rules: Rules) -> char {
+    let code = match code {
+        0 => 0xFFFD,
+        10 if rules == Rules::Svelte && place == Place::Text => 32,
+        128..=159 => WINDOWS_1252[(code - 128) as usize],
+        _ => code,
     };
-    Some(char::from_u32(code).unwrap_or('\u{FFFD}'))
+    char::from_u32(code).unwrap_or('\u{FFFD}')
 }
 
 #[cfg(test)]

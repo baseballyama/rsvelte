@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 4335 packages/runed/src/routes/(test)/test-search/[mode]/+page.svelte	js
+=== 4359 packages/runed/src/routes/(test)/test-search/[mode]/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -129,6 +129,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
@@ -151,7 +153,7 @@ $.delegate(['click']);
 		margin: 1rem 0;
 	}
 
-=== 4507 packages/runed/src/routes/(test)/test-zod-codec/+page.svelte	js
+=== 4531 packages/runed/src/routes/(test)/test-zod-codec/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -293,6 +295,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-nopl95');
 		_page[$.HMR].update(module.default);
 	});
@@ -301,7 +305,7 @@ if (import.meta.hot) {
 export default _page;
 
 $.delegate(['click']);
-=== 930 sites/docs/src/lib/components/blueprint.svelte	js
+=== 954 sites/docs/src/lib/components/blueprint.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -350,12 +354,14 @@ if (import.meta.hot) {
 	Blueprint = $.hmr(Blueprint);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Blueprint[$.HMR].update(module.default);
 	});
 }
 
 export default Blueprint;
-=== 987 sites/docs/src/lib/components/demo-note.svelte	js
+=== 1011 sites/docs/src/lib/components/demo-note.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -385,12 +391,14 @@ if (import.meta.hot) {
 	Demo_note = $.hmr(Demo_note);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Demo_note[$.HMR].update(module.default);
 	});
 }
 
 export default Demo_note;
-=== 1482 sites/docs/src/lib/components/demos/active-element.svelte	js
+=== 1506 sites/docs/src/lib/components/demos/active-element.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -440,12 +448,14 @@ if (import.meta.hot) {
 	Active_element = $.hmr(Active_element);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Active_element[$.HMR].update(module.default);
 	});
 }
 
 export default Active_element;
-=== 6041 sites/docs/src/lib/components/demos/animation-frames.svelte	js
+=== 6065 sites/docs/src/lib/components/demos/animation-frames.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -642,12 +652,14 @@ if (import.meta.hot) {
 	Animation_frames = $.hmr(Animation_frames);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Animation_frames[$.HMR].update(module.default);
 	});
 }
 
 export default Animation_frames;
-=== 2628 sites/docs/src/lib/components/demos/debounced.svelte	js
+=== 2652 sites/docs/src/lib/components/demos/debounced.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -748,12 +760,14 @@ if (import.meta.hot) {
 	Debounced_1 = $.hmr(Debounced_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Debounced_1[$.HMR].update(module.default);
 	});
 }
 
 export default Debounced_1;
-=== 1778 sites/docs/src/lib/components/demos/element-rect.svelte	js
+=== 1802 sites/docs/src/lib/components/demos/element-rect.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -822,12 +836,14 @@ if (import.meta.hot) {
 	Element_rect = $.hmr(Element_rect);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Element_rect[$.HMR].update(module.default);
 	});
 }
 
 export default Element_rect;
-=== 1743 sites/docs/src/lib/components/demos/element-size.svelte	js
+=== 1767 sites/docs/src/lib/components/demos/element-size.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -896,12 +912,14 @@ if (import.meta.hot) {
 	Element_size = $.hmr(Element_size);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Element_size[$.HMR].update(module.default);
 	});
 }
 
 export default Element_size;
-=== 2301 sites/docs/src/lib/components/demos/is-document-visible.svelte	js
+=== 2325 sites/docs/src/lib/components/demos/is-document-visible.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -980,12 +998,14 @@ if (import.meta.hot) {
 	Is_document_visible = $.hmr(Is_document_visible);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Is_document_visible[$.HMR].update(module.default);
 	});
 }
 
 export default Is_document_visible;
-=== 4684 sites/docs/src/lib/components/demos/is-focus-within.svelte	js
+=== 4708 sites/docs/src/lib/components/demos/is-focus-within.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1155,12 +1175,14 @@ if (import.meta.hot) {
 	Is_focus_within = $.hmr(Is_focus_within);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Is_focus_within[$.HMR].update(module.default);
 	});
 }
 
 export default Is_focus_within;
-=== 2827 sites/docs/src/lib/components/demos/is-idle.svelte	js
+=== 2851 sites/docs/src/lib/components/demos/is-idle.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1258,12 +1280,14 @@ if (import.meta.hot) {
 	Is_idle = $.hmr(Is_idle);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Is_idle[$.HMR].update(module.default);
 	});
 }
 
 export default Is_idle;
-=== 2335 sites/docs/src/lib/components/demos/is-in-viewport.svelte	js
+=== 2359 sites/docs/src/lib/components/demos/is-in-viewport.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1330,12 +1354,14 @@ if (import.meta.hot) {
 	Is_in_viewport = $.hmr(Is_in_viewport);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Is_in_viewport[$.HMR].update(module.default);
 	});
 }
 
 export default Is_in_viewport;
-=== 1399 sites/docs/src/lib/components/demos/is-mounted.svelte	js
+=== 1423 sites/docs/src/lib/components/demos/is-mounted.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1386,12 +1412,14 @@ if (import.meta.hot) {
 	Is_mounted = $.hmr(Is_mounted);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Is_mounted[$.HMR].update(module.default);
 	});
 }
 
 export default Is_mounted;
-=== 3463 sites/docs/src/lib/components/demos/on-click-outside-dialog.svelte	js
+=== 3487 sites/docs/src/lib/components/demos/on-click-outside-dialog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1516,12 +1544,14 @@ if (import.meta.hot) {
 	On_click_outside_dialog = $.hmr(On_click_outside_dialog);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		On_click_outside_dialog[$.HMR].update(module.default);
 	});
 }
 
 export default On_click_outside_dialog;
-=== 4230 sites/docs/src/lib/components/demos/on-click-outside.svelte	js
+=== 4254 sites/docs/src/lib/components/demos/on-click-outside.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1670,12 +1700,14 @@ if (import.meta.hot) {
 	On_click_outside = $.hmr(On_click_outside);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		On_click_outside[$.HMR].update(module.default);
 	});
 }
 
 export default On_click_outside;
-=== 3138 sites/docs/src/lib/components/demos/persisted-state.svelte	js
+=== 3162 sites/docs/src/lib/components/demos/persisted-state.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1798,12 +1830,14 @@ if (import.meta.hot) {
 	Persisted_state = $.hmr(Persisted_state);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Persisted_state[$.HMR].update(module.default);
 	});
 }
 
 export default Persisted_state;
-=== 6013 sites/docs/src/lib/components/demos/pressed-keys.svelte	js
+=== 6037 sites/docs/src/lib/components/demos/pressed-keys.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1984,6 +2018,8 @@ if (import.meta.hot) {
 	Pressed_keys = $.hmr(Pressed_keys);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Pressed_keys[$.HMR].update(module.default);
 	});
 }
@@ -1991,7 +2027,7 @@ if (import.meta.hot) {
 export default Pressed_keys;
 
 $.delegate(['click']);
-=== 2040 sites/docs/src/lib/components/demos/previous.svelte	js
+=== 2064 sites/docs/src/lib/components/demos/previous.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2065,12 +2101,14 @@ if (import.meta.hot) {
 	Previous_1 = $.hmr(Previous_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Previous_1[$.HMR].update(module.default);
 	});
 }
 
 export default Previous_1;
-=== 4383 sites/docs/src/lib/components/demos/resource.svelte	js
+=== 4407 sites/docs/src/lib/components/demos/resource.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2229,12 +2267,14 @@ if (import.meta.hot) {
 	Resource = $.hmr(Resource);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Resource[$.HMR].update(module.default);
 	});
 }
 
 export default Resource;
-=== 5342 sites/docs/src/lib/components/demos/state-history.svelte	js
+=== 5366 sites/docs/src/lib/components/demos/state-history.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2440,12 +2480,14 @@ if (import.meta.hot) {
 	State_history = $.hmr(State_history);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		State_history[$.HMR].update(module.default);
 	});
 }
 
 export default State_history;
-=== 2146 sites/docs/src/lib/components/demos/textarea-autosize.svelte	js
+=== 2170 sites/docs/src/lib/components/demos/textarea-autosize.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2525,12 +2567,14 @@ if (import.meta.hot) {
 	Textarea_autosize = $.hmr(Textarea_autosize);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Textarea_autosize[$.HMR].update(module.default);
 	});
 }
 
 export default Textarea_autosize;
-=== 4168 sites/docs/src/lib/components/demos/throttled.svelte	js
+=== 4192 sites/docs/src/lib/components/demos/throttled.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2701,12 +2745,14 @@ if (import.meta.hot) {
 	Throttled_1 = $.hmr(Throttled_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Throttled_1[$.HMR].update(module.default);
 	});
 }
 
 export default Throttled_1;
-=== 4856 sites/docs/src/lib/components/demos/use-debounce.svelte	js
+=== 4880 sites/docs/src/lib/components/demos/use-debounce.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2919,12 +2965,14 @@ if (import.meta.hot) {
 	Use_debounce = $.hmr(Use_debounce);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Use_debounce[$.HMR].update(module.default);
 	});
 }
 
 export default Use_debounce;
-=== 1586 sites/docs/src/lib/components/demos/use-event-listener.svelte	js
+=== 1610 sites/docs/src/lib/components/demos/use-event-listener.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2977,12 +3025,14 @@ if (import.meta.hot) {
 	Use_event_listener = $.hmr(Use_event_listener);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Use_event_listener[$.HMR].update(module.default);
 	});
 }
 
 export default Use_event_listener;
-=== 3428 sites/docs/src/lib/components/demos/use-geolocation.svelte	js
+=== 3452 sites/docs/src/lib/components/demos/use-geolocation.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3115,12 +3165,14 @@ if (import.meta.hot) {
 	Use_geolocation = $.hmr(Use_geolocation);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Use_geolocation[$.HMR].update(module.default);
 	});
 }
 
 export default Use_geolocation;
-=== 3849 sites/docs/src/lib/components/demos/use-intersection-observer.svelte	js
+=== 3873 sites/docs/src/lib/components/demos/use-intersection-observer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3257,12 +3309,14 @@ if (import.meta.hot) {
 	Use_intersection_observer = $.hmr(Use_intersection_observer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Use_intersection_observer[$.HMR].update(module.default);
 	});
 }
 
 export default Use_intersection_observer;
-=== 4739 sites/docs/src/lib/components/demos/use-interval.svelte	js
+=== 4763 sites/docs/src/lib/components/demos/use-interval.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3471,12 +3525,14 @@ if (import.meta.hot) {
 	Use_interval = $.hmr(Use_interval);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Use_interval[$.HMR].update(module.default);
 	});
 }
 
 export default Use_interval;
-=== 2906 sites/docs/src/lib/components/demos/use-mutation-observer.svelte	js
+=== 2930 sites/docs/src/lib/components/demos/use-mutation-observer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3590,12 +3646,14 @@ if (import.meta.hot) {
 	Use_mutation_observer = $.hmr(Use_mutation_observer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Use_mutation_observer[$.HMR].update(module.default);
 	});
 }
 
 export default Use_mutation_observer;
-=== 1936 sites/docs/src/lib/components/demos/use-resize-observer.svelte	js
+=== 1960 sites/docs/src/lib/components/demos/use-resize-observer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3674,12 +3732,14 @@ if (import.meta.hot) {
 	Use_resize_observer = $.hmr(Use_resize_observer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Use_resize_observer[$.HMR].update(module.default);
 	});
 }
 
 export default Use_resize_observer;
-=== 5618 sites/docs/src/lib/components/demos/use-search-params.svelte	js
+=== 5642 sites/docs/src/lib/components/demos/use-search-params.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3909,12 +3969,14 @@ if (import.meta.hot) {
 	Use_search_params = $.hmr(Use_search_params);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Use_search_params[$.HMR].update(module.default);
 	});
 }
 
 export default Use_search_params;
-=== 4576 sites/docs/src/lib/components/demos/use-throttle.svelte	js
+=== 4600 sites/docs/src/lib/components/demos/use-throttle.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4095,12 +4157,14 @@ if (import.meta.hot) {
 	Use_throttle = $.hmr(Use_throttle);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Use_throttle[$.HMR].update(module.default);
 	});
 }
 
 export default Use_throttle;
-=== 6811 sites/docs/src/lib/components/logos/runed-dark.svelte	js
+=== 6835 sites/docs/src/lib/components/logos/runed-dark.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4153,12 +4217,14 @@ if (import.meta.hot) {
 	Runed_dark = $.hmr(Runed_dark);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Runed_dark[$.HMR].update(module.default);
 	});
 }
 
 export default Runed_dark;
-=== 2171 sites/docs/src/lib/components/logos/runed-icon.svelte	js
+=== 2195 sites/docs/src/lib/components/logos/runed-icon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4196,12 +4262,14 @@ if (import.meta.hot) {
 	Runed_icon = $.hmr(Runed_icon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Runed_icon[$.HMR].update(module.default);
 	});
 }
 
 export default Runed_icon;
-=== 6824 sites/docs/src/lib/components/logos/runed-light.svelte	js
+=== 6848 sites/docs/src/lib/components/logos/runed-light.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4254,12 +4322,14 @@ if (import.meta.hot) {
 	Runed_light = $.hmr(Runed_light);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Runed_light[$.HMR].update(module.default);
 	});
 }
 
 export default Runed_light;
-=== 2176 sites/docs/src/routes/(docs)/+layout.svelte	js
+=== 2200 sites/docs/src/routes/(docs)/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4330,12 +4400,14 @@ if (import.meta.hot) {
 	_layout = $.hmr(_layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_layout[$.HMR].update(module.default);
 	});
 }
 
 export default _layout;
-=== 1715 sites/docs/src/routes/(docs)/docs/+page.svelte	js
+=== 1739 sites/docs/src/routes/(docs)/docs/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4403,12 +4475,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 1800 sites/docs/src/routes/(docs)/docs/[...slug]/+page.svelte	js
+=== 1824 sites/docs/src/routes/(docs)/docs/[...slug]/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4480,12 +4554,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 1657 sites/docs/src/routes/+layout.svelte	js
+=== 1681 sites/docs/src/routes/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4546,6 +4622,8 @@ if (import.meta.hot) {
 	_layout = $.hmr(_layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_layout[$.HMR].update(module.default);
 	});
 }

@@ -4,7 +4,7 @@ use rsvelte_stylesheet_syntax::syntax_tree::{ComplexSelector, Rule, RuleKind, Si
 use rsvelte_svelte_syntax::syntax_tree::Component;
 
 use super::found::{Found, Stage};
-use super::ignore::{extract, preceding_comment};
+use super::ignore::{extract, preceding_comments};
 use super::warning;
 use crate::analyze::Analysis;
 
@@ -12,7 +12,8 @@ use crate::analyze::Analysis;
 /// the style sheet reads. Its code warnings come just before the selectors'.
 pub(super) fn ignored(component: &Component, source: &str, runes: bool, found: &mut Found) -> bool {
     component.style.as_ref().is_some_and(|style| {
-        preceding_comment(component, source, style.span.start_offset).is_some_and(|data| {
+        let nearest = preceding_comments(component, source, style.span.start_offset).next();
+        nearest.is_some_and(|data| {
             extract(data.start_offset, data.text(source), runes, |w| {
                 found.before(Stage::Stylesheet, 0, w);
             })

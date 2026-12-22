@@ -1,11 +1,13 @@
 # Codes of svelte no corpus unit raises. Write with `node error-coverage.ts --update`.
 a11y_incorrect_aria_attribute_type_id
+await_block_deprecated
 const_tag_cycle
 const_tag_invalid_reference
 declaration_tag_no_legacy_mode
 illegal_await_expression
 incompatible_with_custom_renderer
 legacy_await_invalid
+options_deprecated_component_api
 options_invalid_value
 options_removed
 options_removed_enable_sourcemap
@@ -18,3 +20,5 @@ reactive_declaration_invalid_placement
 reactive_declaration_module_script_dependency
 rune_invalid_usage
 svelte_options_customrenderer_disabled
+transition_invalid_modifier
+unterminated_string_constant

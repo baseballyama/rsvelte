@@ -154,7 +154,7 @@
 		}
 	}
 
-=== 7276 site/src/Demo.svelte	js
+=== 7300 site/src/Demo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -405,17 +405,19 @@ if (import.meta.hot) {
 	Demo = $.hmr(Demo);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-11jsci0');
 		Demo[$.HMR].update(module.default);
 	});
 }
 
 export default Demo;
-=== 368 site/src/Demo.svelte	warnings.json
+=== 1398 site/src/Demo.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `productLink`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `productLink`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 20,
 			"column": 53,
@@ -425,6 +427,48 @@ export default Demo;
 			"line": 20,
 			"column": 64,
 			"character": 522
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 51,
+			"column": 1,
+			"character": 937
+		},
+		"end": {
+			"line": 51,
+			"column": 32,
+			"character": 968
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 52,
+			"column": 1,
+			"character": 970
+		},
+		"end": {
+			"line": 52,
+			"column": 19,
+			"character": 988
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 84,
+			"column": 8,
+			"character": 1715
+		},
+		"end": {
+			"line": 84,
+			"column": 35,
+			"character": 1742
 		}
 	}
 ]
@@ -454,7 +498,7 @@ export default Demo;
 		min-height: 474px;
 	}
 
-=== 1955 site/src/Main.svelte	js
+=== 1979 site/src/Main.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -509,13 +553,15 @@ if (import.meta.hot) {
 	Main = $.hmr(Main);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-l0ke6q');
 		Main[$.HMR].update(module.default);
 	});
 }
 
 export default Main;
-=== 2976 site/src/ThemeSelect.svelte	js
+=== 3000 site/src/ThemeSelect.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -645,6 +691,8 @@ if (import.meta.hot) {
 	ThemeSelect = $.hmr(ThemeSelect);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ThemeSelect[$.HMR].update(module.default);
 	});
 }
@@ -667,7 +715,7 @@ export default ThemeSelect;
 		flex-grow: 1;
 	}
 
-=== 1343 site/src/components/CalendarUploader.svelte	js
+=== 1367 site/src/components/CalendarUploader.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -713,6 +761,8 @@ if (import.meta.hot) {
 	CalendarUploader = $.hmr(CalendarUploader);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1cpnak4');
 		CalendarUploader[$.HMR].update(module.default);
 	});
@@ -731,7 +781,7 @@ export default CalendarUploader;
 		background-image: url(../assets/icons/Willow_dark.svg);
 	}
 
-=== 1833 site/src/components/CustomThemeSelect.svelte	js
+=== 1857 site/src/components/CustomThemeSelect.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -807,12 +857,32 @@ if (import.meta.hot) {
 	CustomThemeSelect = $.hmr(CustomThemeSelect);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-nvqmc8');
 		CustomThemeSelect[$.HMR].update(module.default);
 	});
 }
 
 export default CustomThemeSelect;
+=== 344 site/src/components/CustomThemeSelect.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 29,
+			"column": 20,
+			"character": 518
+		},
+		"end": {
+			"line": 29,
+			"column": 56,
+			"character": 554
+		}
+	}
+]
+
 === 1127 site/src/components/Form.svelte	css
 
 	.column.svelte-1edxl3m {
@@ -866,7 +936,7 @@ export default CustomThemeSelect;
 		margin-top: 8px;
 	}
 
-=== 12636 site/src/components/Form.svelte	js
+=== 12660 site/src/components/Form.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1451,13 +1521,15 @@ if (import.meta.hot) {
 	Form = $.hmr(Form);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1edxl3m');
 		Form[$.HMR].update(module.default);
 	});
 }
 
 export default Form;
-=== 2024 site/src/components/Icons/LockIcon.svelte	js
+=== 2048 site/src/components/Icons/LockIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1484,6 +1556,8 @@ if (import.meta.hot) {
 	LockIcon = $.hmr(LockIcon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		LockIcon[$.HMR].update(module.default);
 	});
 }
@@ -1510,7 +1584,7 @@ export default LockIcon;
 		margin-bottom: 0;
 	}
 
-=== 2042 site/src/components/RadioCheckboxes.svelte	js
+=== 2066 site/src/components/RadioCheckboxes.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1596,6 +1670,8 @@ if (import.meta.hot) {
 	RadioCheckboxes = $.hmr(RadioCheckboxes);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1b19rd6');
 		RadioCheckboxes[$.HMR].update(module.default);
 	});
@@ -1670,7 +1746,7 @@ export default RadioCheckboxes;
 		white-space: nowrap;
 	}
 
-=== 3873 site/src/components/SearchList.svelte	js
+=== 3897 site/src/components/SearchList.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1804,6 +1880,8 @@ if (import.meta.hot) {
 	SearchList = $.hmr(SearchList);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1hhf5b0');
 		SearchList[$.HMR].update(module.default);
 	});
@@ -1860,7 +1938,7 @@ export default SearchList;
 		text-wrap: nowrap;
 	}
 
-=== 3354 site/src/components/Topbar.svelte	js
+=== 3378 site/src/components/Topbar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1996,13 +2074,15 @@ if (import.meta.hot) {
 	Topbar = $.hmr(Topbar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1j3ty4w');
 		Topbar[$.HMR].update(module.default);
 	});
 }
 
 export default Topbar;
-=== 1646 site/src/icons/Logo.svelte	js
+=== 1670 site/src/icons/Logo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2035,12 +2115,14 @@ if (import.meta.hot) {
 	Logo = $.hmr(Logo);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Logo[$.HMR].update(module.default);
 	});
 }
 
 export default Logo;
-=== 2427 site/src/icons/Willow.svelte	js
+=== 2451 site/src/icons/Willow.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2067,12 +2149,14 @@ if (import.meta.hot) {
 	Willow = $.hmr(Willow);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Willow[$.HMR].update(module.default);
 	});
 }
 
 export default Willow;
-=== 1810 site/src/icons/WillowDark.svelte	js
+=== 1834 site/src/icons/WillowDark.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2099,12 +2183,14 @@ if (import.meta.hot) {
 	WillowDark = $.hmr(WillowDark);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		WillowDark[$.HMR].update(module.default);
 	});
 }
 
 export default WillowDark;
-=== 5174 svelte/demos/cases/Area.svelte	js
+=== 5198 svelte/demos/cases/Area.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2364,13 +2450,85 @@ if (import.meta.hot) {
 	Area_1 = $.hmr(Area_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Area_1[$.HMR].update(module.default);
 	});
 }
 
 export default Area_1;
-=== 684 svelte/demos/cases/Area.svelte	warnings.json
+=== 2232 svelte/demos/cases/Area.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 24,
+			"character": 160
+		},
+		"end": {
+			"line": 8,
+			"column": 30,
+			"character": 166
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 25,
+			"character": 259
+		},
+		"end": {
+			"line": 11,
+			"column": 31,
+			"character": 265
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 25,
+			"character": 367
+		},
+		"end": {
+			"line": 14,
+			"column": 31,
+			"character": 373
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 22,
+			"character": 472
+		},
+		"end": {
+			"line": 17,
+			"column": 28,
+			"character": 478
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 30,
+			"column": 40,
+			"character": 705
+		},
+		"end": {
+			"line": 30,
+			"column": 46,
+			"character": 711
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`v1` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -2461,7 +2619,7 @@ export default Area_1;
 		padding: 8px;
 	}
 
-=== 10012 svelte/demos/cases/Avatar.svelte	js
+=== 10036 svelte/demos/cases/Avatar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2959,13 +3117,15 @@ if (import.meta.hot) {
 	Avatar_1 = $.hmr(Avatar_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-15yo1bu');
 		Avatar_1[$.HMR].update(module.default);
 	});
 }
 
 export default Avatar_1;
-=== 2955 svelte/demos/cases/Basic.svelte	js
+=== 2979 svelte/demos/cases/Basic.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3100,12 +3260,14 @@ if (import.meta.hot) {
 	Basic = $.hmr(Basic);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Basic[$.HMR].update(module.default);
 	});
 }
 
 export default Basic;
-=== 10920 svelte/demos/cases/Buttons.svelte	js
+=== 10944 svelte/demos/cases/Buttons.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3631,6 +3793,8 @@ if (import.meta.hot) {
 	Buttons = $.hmr(Buttons);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Buttons[$.HMR].update(module.default);
 	});
 }
@@ -3650,7 +3814,7 @@ export default Buttons;
 		max-width: 300px;
 	}
 
-=== 4807 svelte/demos/cases/Calendar.svelte	js
+=== 4831 svelte/demos/cases/Calendar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3797,13 +3961,15 @@ if (import.meta.hot) {
 	Calendar_1 = $.hmr(Calendar_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1k56x1f');
 		Calendar_1[$.HMR].update(module.default);
 	});
 }
 
 export default Calendar_1;
-=== 7724 svelte/demos/cases/Checkbox.svelte	js
+=== 7748 svelte/demos/cases/Checkbox.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4158,12 +4324,14 @@ if (import.meta.hot) {
 	Checkbox_1 = $.hmr(Checkbox_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Checkbox_1[$.HMR].update(module.default);
 	});
 }
 
 export default Checkbox_1;
-=== 4886 svelte/demos/cases/ColorPicker.svelte	js
+=== 4910 svelte/demos/cases/ColorPicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4366,12 +4534,14 @@ if (import.meta.hot) {
 	ColorPicker_1 = $.hmr(ColorPicker_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ColorPicker_1[$.HMR].update(module.default);
 	});
 }
 
 export default ColorPicker_1;
-=== 4924 svelte/demos/cases/ColorSelect.svelte	js
+=== 4948 svelte/demos/cases/ColorSelect.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4584,12 +4754,14 @@ if (import.meta.hot) {
 	ColorSelect_1 = $.hmr(ColorSelect_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ColorSelect_1[$.HMR].update(module.default);
 	});
 }
 
 export default ColorSelect_1;
-=== 13412 svelte/demos/cases/Combo.svelte	js
+=== 13436 svelte/demos/cases/Combo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5236,12 +5408,14 @@ if (import.meta.hot) {
 	Combo_1 = $.hmr(Combo_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Combo_1[$.HMR].update(module.default);
 	});
 }
 
 export default Combo_1;
-=== 6967 svelte/demos/cases/Counter.svelte	js
+=== 6991 svelte/demos/cases/Counter.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5531,12 +5705,14 @@ if (import.meta.hot) {
 	Counter_1 = $.hmr(Counter_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Counter_1[$.HMR].update(module.default);
 	});
 }
 
 export default Counter_1;
-=== 9104 svelte/demos/cases/DatePicker.svelte	js
+=== 9128 svelte/demos/cases/DatePicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5917,12 +6093,14 @@ if (import.meta.hot) {
 	DatePicker_1 = $.hmr(DatePicker_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DatePicker_1[$.HMR].update(module.default);
 	});
 }
 
 export default DatePicker_1;
-=== 8100 svelte/demos/cases/DateRangePicker.svelte	js
+=== 8124 svelte/demos/cases/DateRangePicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6294,6 +6472,8 @@ if (import.meta.hot) {
 	DateRangePicker_1 = $.hmr(DateRangePicker_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DateRangePicker_1[$.HMR].update(module.default);
 	});
 }
@@ -6319,7 +6499,7 @@ export default DateRangePicker_1;
 		background: var(--wx-background-alt) !important;
 	}
 
-=== 4202 svelte/demos/cases/Dropdown.svelte	js
+=== 4226 svelte/demos/cases/Dropdown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6489,6 +6669,8 @@ if (import.meta.hot) {
 	Dropdown_1 = $.hmr(Dropdown_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-7yu0ai');
 		Dropdown_1[$.HMR].update(module.default);
 	});
@@ -6506,7 +6688,7 @@ export default Dropdown_1;
 		padding: 20px;
 	}
 
-=== 2982 svelte/demos/cases/DropdownScroll.svelte	js
+=== 3006 svelte/demos/cases/DropdownScroll.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6607,13 +6789,15 @@ if (import.meta.hot) {
 	DropdownScroll = $.hmr(DropdownScroll);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1ozhjsx');
 		DropdownScroll[$.HMR].update(module.default);
 	});
 }
 
 export default DropdownScroll;
-=== 6980 svelte/demos/cases/Field.svelte	js
+=== 7004 svelte/demos/cases/Field.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6944,6 +7128,8 @@ if (import.meta.hot) {
 	Field_1 = $.hmr(Field_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Field_1[$.HMR].update(module.default);
 	});
 }
@@ -6978,7 +7164,7 @@ export default Field_1;
 		}
 	}
 
-=== 6288 svelte/demos/cases/Fullscreen.svelte	js
+=== 6312 svelte/demos/cases/Fullscreen.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7156,13 +7342,15 @@ if (import.meta.hot) {
 	Fullscreen_1 = $.hmr(Fullscreen_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-fufkhu');
 		Fullscreen_1[$.HMR].update(module.default);
 	});
 }
 
 export default Fullscreen_1;
-=== 1887 svelte/demos/cases/Icon.svelte	js
+=== 1911 svelte/demos/cases/Icon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7245,6 +7433,8 @@ if (import.meta.hot) {
 	Icon_1 = $.hmr(Icon_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Icon_1[$.HMR].update(module.default);
 	});
 }
@@ -7266,7 +7456,7 @@ export default Icon_1;
 		width: 150px;
 	}
 
-=== 4412 svelte/demos/cases/Locales.svelte	js
+=== 4436 svelte/demos/cases/Locales.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7440,13 +7630,15 @@ if (import.meta.hot) {
 	Locales = $.hmr(Locales);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-6me0l2');
 		Locales[$.HMR].update(module.default);
 	});
 }
 
 export default Locales;
-=== 10034 svelte/demos/cases/Messages.svelte	js
+=== 10058 svelte/demos/cases/Messages.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7904,6 +8096,8 @@ if (import.meta.hot) {
 	Messages = $.hmr(Messages);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Messages[$.HMR].update(module.default);
 	});
 }
@@ -7918,7 +8112,7 @@ export default Messages;
 		text-align: center;
 	}
 
-=== 3589 svelte/demos/cases/ModalArea.svelte	js
+=== 3613 svelte/demos/cases/ModalArea.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8053,6 +8247,8 @@ if (import.meta.hot) {
 	ModalArea_1 = $.hmr(ModalArea_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-6645p5');
 		ModalArea_1[$.HMR].update(module.default);
 	});
@@ -8088,7 +8284,7 @@ export default ModalArea_1;
 		width: 220px;
 	}
 
-=== 2817 svelte/demos/cases/Month.svelte	js
+=== 2841 svelte/demos/cases/Month.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8212,13 +8408,15 @@ if (import.meta.hot) {
 	Month_1 = $.hmr(Month_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-t2pv3');
 		Month_1[$.HMR].update(module.default);
 	});
 }
 
 export default Month_1;
-=== 11595 svelte/demos/cases/MultiCombo.svelte	js
+=== 11619 svelte/demos/cases/MultiCombo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8760,12 +8958,14 @@ if (import.meta.hot) {
 	MultiCombo_1 = $.hmr(MultiCombo_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		MultiCombo_1[$.HMR].update(module.default);
 	});
 }
 
 export default MultiCombo_1;
-=== 1458 svelte/demos/cases/Pager.svelte	js
+=== 1482 svelte/demos/cases/Pager.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8826,6 +9026,8 @@ if (import.meta.hot) {
 	Pager_1 = $.hmr(Pager_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Pager_1[$.HMR].update(module.default);
 	});
 }
@@ -8837,7 +9039,7 @@ export default Pager_1;
 		padding: 10px 30px;
 	}
 
-=== 4123 svelte/demos/cases/Popup.svelte	js
+=== 4147 svelte/demos/cases/Popup.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9016,13 +9218,15 @@ if (import.meta.hot) {
 	Popup_1 = $.hmr(Popup_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-pw83zv');
 		Popup_1[$.HMR].update(module.default);
 	});
 }
 
 export default Popup_1;
-=== 7065 svelte/demos/cases/Radio.svelte	js
+=== 7089 svelte/demos/cases/Radio.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9317,12 +9521,14 @@ if (import.meta.hot) {
 	Radio = $.hmr(Radio);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Radio[$.HMR].update(module.default);
 	});
 }
 
 export default Radio;
-=== 2742 svelte/demos/cases/RangeCalendar.svelte	js
+=== 2766 svelte/demos/cases/RangeCalendar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9389,12 +9595,14 @@ if (import.meta.hot) {
 	RangeCalendar_1 = $.hmr(RangeCalendar_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RangeCalendar_1[$.HMR].update(module.default);
 	});
 }
 
 export default RangeCalendar_1;
-=== 11786 svelte/demos/cases/RichSelect.svelte	js
+=== 11810 svelte/demos/cases/RichSelect.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9938,6 +10146,8 @@ if (import.meta.hot) {
 	RichSelect_1 = $.hmr(RichSelect_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RichSelect_1[$.HMR].update(module.default);
 	});
 }
@@ -9957,7 +10167,7 @@ export default RichSelect_1;
 		margin-left: 10px;
 	}
 
-=== 4734 svelte/demos/cases/Segmented.svelte	js
+=== 4758 svelte/demos/cases/Segmented.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10177,13 +10387,15 @@ if (import.meta.hot) {
 	Segmented_1 = $.hmr(Segmented_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1i607ph');
 		Segmented_1[$.HMR].update(module.default);
 	});
 }
 
 export default Segmented_1;
-=== 3947 svelte/demos/cases/Select.svelte	js
+=== 3971 svelte/demos/cases/Select.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10373,6 +10585,8 @@ if (import.meta.hot) {
 	Select_1 = $.hmr(Select_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Select_1[$.HMR].update(module.default);
 	});
 }
@@ -10386,7 +10600,7 @@ export default Select_1;
 		padding: 20px;
 	}
 
-=== 2928 svelte/demos/cases/SideArea.svelte	js
+=== 2952 svelte/demos/cases/SideArea.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10497,13 +10711,15 @@ if (import.meta.hot) {
 	SideArea_1 = $.hmr(SideArea_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-10nhmtn');
 		SideArea_1[$.HMR].update(module.default);
 	});
 }
 
 export default SideArea_1;
-=== 4813 svelte/demos/cases/Slider.svelte	js
+=== 4837 svelte/demos/cases/Slider.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10718,12 +10934,14 @@ if (import.meta.hot) {
 	Slider_1 = $.hmr(Slider_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Slider_1[$.HMR].update(module.default);
 	});
 }
 
 export default Slider_1;
-=== 3072 svelte/demos/cases/Switch.svelte	js
+=== 3096 svelte/demos/cases/Switch.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10857,6 +11075,8 @@ if (import.meta.hot) {
 	Switch_1 = $.hmr(Switch_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Switch_1[$.HMR].update(module.default);
 	});
 }
@@ -10873,7 +11093,7 @@ export default Switch_1;
 		margin-left: 20px;
 	}
 
-=== 3328 svelte/demos/cases/Tabs.svelte	js
+=== 3352 svelte/demos/cases/Tabs.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11021,13 +11241,15 @@ if (import.meta.hot) {
 	Tabs_1 = $.hmr(Tabs_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1r34yl9');
 		Tabs_1[$.HMR].update(module.default);
 	});
 }
 
 export default Tabs_1;
-=== 11913 svelte/demos/cases/Text.svelte	js
+=== 11937 svelte/demos/cases/Text.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11562,12 +11784,14 @@ if (import.meta.hot) {
 	Text_1 = $.hmr(Text_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Text_1[$.HMR].update(module.default);
 	});
 }
 
 export default Text_1;
-=== 4825 svelte/demos/cases/TextArea.svelte	js
+=== 4849 svelte/demos/cases/TextArea.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11797,12 +12021,14 @@ if (import.meta.hot) {
 	TextArea_1 = $.hmr(TextArea_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TextArea_1[$.HMR].update(module.default);
 	});
 }
 
 export default TextArea_1;
-=== 7812 svelte/demos/cases/TimePicker.svelte	js
+=== 7836 svelte/demos/cases/TimePicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12159,6 +12385,8 @@ if (import.meta.hot) {
 	TimePicker_1 = $.hmr(TimePicker_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TimePicker_1[$.HMR].update(module.default);
 	});
 }
@@ -12211,7 +12439,7 @@ export default TimePicker_1;
 		width: 150px;
 	}
 
-=== 14586 svelte/demos/cases/Tooltips.svelte	js
+=== 14610 svelte/demos/cases/Tooltips.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12860,13 +13088,15 @@ if (import.meta.hot) {
 	Tooltips = $.hmr(Tooltips);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-od1v3x');
 		Tooltips[$.HMR].update(module.default);
 	});
 }
 
 export default Tooltips;
-=== 9391 svelte/demos/cases/TwoState.svelte	js
+=== 9415 svelte/demos/cases/TwoState.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13303,6 +13533,8 @@ if (import.meta.hot) {
 	TwoState_1 = $.hmr(TwoState_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TwoState_1[$.HMR].update(module.default);
 	});
 }
@@ -13699,7 +13931,7 @@ export default TwoState_1;
 		background-color: var(--demo-segmented-bg);
 	}
 
-=== 12405 svelte/demos/common/Index.svelte	js
+=== 12429 svelte/demos/common/Index.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14209,6 +14441,8 @@ if (import.meta.hot) {
 	Index = $.hmr(Index);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-50cyl5');
 		Index[$.HMR].update(module.default);
 	});
@@ -14217,11 +14451,11 @@ if (import.meta.hot) {
 export default Index;
 
 $.delegate(['click']);
-=== 362 svelte/demos/common/Index.svelte	warnings.json
+=== 1744 svelte/demos/common/Index.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `skins`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `skins`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 15,
 			"column": 19,
@@ -14231,6 +14465,62 @@ $.delegate(['click']);
 			"line": 15,
 			"column": 24,
 			"character": 375
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 65,
+			"column": 20,
+			"character": 1188
+		},
+		"end": {
+			"line": 65,
+			"column": 39,
+			"character": 1207
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 69,
+			"column": 22,
+			"character": 1433
+		},
+		"end": {
+			"line": 69,
+			"column": 41,
+			"character": 1452
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 152,
+			"column": 8,
+			"character": 3362
+		},
+		"end": {
+			"line": 152,
+			"column": 35,
+			"character": 3389
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 185,
+			"column": 8,
+			"character": 4109
+		},
+		"end": {
+			"line": 185,
+			"column": 26,
+			"character": 4127
 		}
 	}
 ]
@@ -14261,7 +14551,7 @@ $.delegate(['click']);
 		background-color: var(--demo-link-active-bg);
 	}
 
-=== 1597 svelte/demos/common/Link.svelte	js
+=== 1621 svelte/demos/common/Link.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14314,6 +14604,8 @@ if (import.meta.hot) {
 	Link = $.hmr(Link);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-3ib7bl');
 		Link[$.HMR].update(module.default);
 	});
@@ -14322,7 +14614,39 @@ if (import.meta.hot) {
 export default Link;
 
 $.delegate(['click']);
-=== 1883 svelte/demos/common/Router.svelte	js
+=== 648 svelte/demos/common/Link.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 1,
+			"character": 292
+		},
+		"end": {
+			"line": 14,
+			"column": 24,
+			"character": 315
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 11,
+			"column": 1,
+			"character": 247
+		},
+		"end": {
+			"line": 11,
+			"column": 20,
+			"character": 266
+		}
+	}
+]
+
+=== 1907 svelte/demos/common/Router.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14397,16 +14721,18 @@ if (import.meta.hot) {
 	Router_1 = $.hmr(Router_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Router_1[$.HMR].update(module.default);
 	});
 }
 
 export default Router_1;
-=== 366 svelte/demos/common/Router.svelte	warnings.json
+=== 374 svelte/demos/common/Router.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `productTag`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `productTag`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 13,
 			"column": 2,
@@ -14420,7 +14746,7 @@ export default Router_1;
 	}
 ]
 
-=== 1401 svelte/demos/custom/MyTooltipContent.svelte	js
+=== 1425 svelte/demos/custom/MyTooltipContent.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14470,6 +14796,8 @@ if (import.meta.hot) {
 	MyTooltipContent = $.hmr(MyTooltipContent);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		MyTooltipContent[$.HMR].update(module.default);
 	});
 }
@@ -14515,7 +14843,7 @@ export default MyTooltipContent;
 		object-fit: cover;
 	}
 
-=== 1967 svelte/demos/custom/UserOption.svelte	js
+=== 1991 svelte/demos/custom/UserOption.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14583,13 +14911,15 @@ if (import.meta.hot) {
 	UserOption = $.hmr(UserOption);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-vd97sx');
 		UserOption[$.HMR].update(module.default);
 	});
 }
 
 export default UserOption;
-=== 1164 svelte/src/Locale.svelte	js
+=== 1188 svelte/src/Locale.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14632,6 +14962,8 @@ if (import.meta.hot) {
 	Locale = $.hmr(Locale);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Locale[$.HMR].update(module.default);
 	});
 }
@@ -14728,7 +15060,7 @@ export default Locale;
 		min-width: 0;
 	}
 
-=== 7220 svelte/src/components/Avatar.svelte	js
+=== 7244 svelte/src/components/Avatar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14977,12 +15309,32 @@ if (import.meta.hot) {
 	Avatar = $.hmr(Avatar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-kjji69');
 		Avatar[$.HMR].update(module.default);
 	});
 }
 
 export default Avatar;
+=== 345 svelte/src/components/Avatar.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 90,
+			"column": 5,
+			"character": 2770
+		},
+		"end": {
+			"line": 91,
+			"column": 51,
+			"character": 2857
+		}
+	}
+]
+
 === 3950 svelte/src/components/Button.svelte	css
 
 	.wx-button.svelte-1s0tks0 {
@@ -15133,7 +15485,7 @@ export default Avatar;
 		color: var(--wx-color-font-disabled);
 	}
 
-=== 2882 svelte/src/components/Button.svelte	js
+=== 2906 svelte/src/components/Button.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15244,6 +15596,8 @@ if (import.meta.hot) {
 	Button = $.hmr(Button);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1s0tks0');
 		Button[$.HMR].update(module.default);
 	});
@@ -15252,7 +15606,25 @@ if (import.meta.hot) {
 export default Button;
 
 $.delegate(['click']);
-=== 2337 svelte/src/components/Calendar.svelte	js
+=== 343 svelte/src/components/Button.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 33,
+			"column": 1,
+			"character": 486
+		},
+		"end": {
+			"line": 33,
+			"column": 34,
+			"character": 519
+		}
+	}
+]
+
+=== 2361 svelte/src/components/Calendar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15362,6 +15734,8 @@ if (import.meta.hot) {
 	Calendar = $.hmr(Calendar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Calendar[$.HMR].update(module.default);
 	});
 }
@@ -15471,7 +15845,7 @@ export default Calendar;
 		pointer-events: none;
 	}
 
-=== 2456 svelte/src/components/Checkbox.svelte	js
+=== 2480 svelte/src/components/Checkbox.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15553,6 +15927,8 @@ if (import.meta.hot) {
 	Checkbox = $.hmr(Checkbox);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1t6xk35');
 		Checkbox[$.HMR].update(module.default);
 	});
@@ -15561,11 +15937,11 @@ if (import.meta.hot) {
 export default Checkbox;
 
 $.delegate(['change']);
-=== 359 svelte/src/components/Checkbox.svelte	warnings.json
+=== 367 svelte/src/components/Checkbox.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 14,
 			"column": 35,
@@ -15605,7 +15981,7 @@ $.delegate(['change']);
 		padding-right: var(--wx-field-gutter);
 	}
 
-=== 2356 svelte/src/components/CheckboxGroup.svelte	js
+=== 2380 svelte/src/components/CheckboxGroup.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15691,6 +16067,8 @@ if (import.meta.hot) {
 	CheckboxGroup = $.hmr(CheckboxGroup);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1577ppk');
 		CheckboxGroup[$.HMR].update(module.default);
 	});
@@ -15809,7 +16187,7 @@ export default CheckboxGroup;
 		border: var(--wx-input-border-focus);
 	}
 
-=== 7750 svelte/src/components/ColorBoard.svelte	js
+=== 7774 svelte/src/components/ColorBoard.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16082,6 +16460,8 @@ if (import.meta.hot) {
 	ColorBoard = $.hmr(ColorBoard);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-a8fdvd');
 		ColorBoard[$.HMR].update(module.default);
 	});
@@ -16090,6 +16470,38 @@ if (import.meta.hot) {
 export default ColorBoard;
 
 $.delegate(['keydown', 'input']);
+=== 621 svelte/src/components/ColorBoard.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 174,
+			"column": 2,
+			"character": 3801
+		},
+		"end": {
+			"line": 174,
+			"column": 38,
+			"character": 3837
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 189,
+			"column": 2,
+			"character": 4216
+		},
+		"end": {
+			"line": 189,
+			"column": 37,
+			"character": 4251
+		}
+	}
+]
+
 === 2360 svelte/src/components/ColorPicker.svelte	css
 
 	.wx-colorpicker.svelte-1h4catv {
@@ -16179,7 +16591,7 @@ $.delegate(['keydown', 'input']);
 		border-radius: var(--wx-icon-border-radius);
 	}
 
-=== 4215 svelte/src/components/ColorPicker.svelte	js
+=== 4239 svelte/src/components/ColorPicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16337,6 +16749,8 @@ if (import.meta.hot) {
 	ColorPicker = $.hmr(ColorPicker);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1h4catv');
 		ColorPicker[$.HMR].update(module.default);
 	});
@@ -16345,11 +16759,11 @@ if (import.meta.hot) {
 export default ColorPicker;
 
 $.delegate(['click']);
-=== 359 svelte/src/components/ColorPicker.svelte	warnings.json
+=== 709 svelte/src/components/ColorPicker.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 20,
 			"column": 35,
@@ -16359,6 +16773,20 @@ $.delegate(['click']);
 			"line": 20,
 			"column": 37,
 			"character": 386
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 58,
+			"column": 2,
+			"character": 1032
+		},
+		"end": {
+			"line": 58,
+			"column": 24,
+			"character": 1054
 		}
 	}
 ]
@@ -16477,7 +16905,7 @@ $.delegate(['click']);
 		border-radius: var(--wx-icon-border-radius);
 	}
 
-=== 5800 svelte/src/components/ColorSelect.svelte	js
+=== 5824 svelte/src/components/ColorSelect.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16687,6 +17115,8 @@ if (import.meta.hot) {
 	ColorSelect = $.hmr(ColorSelect);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-kv4v0t');
 		ColorSelect[$.HMR].update(module.default);
 	});
@@ -16695,11 +17125,11 @@ if (import.meta.hot) {
 export default ColorSelect;
 
 $.delegate(['click']);
-=== 359 svelte/src/components/ColorSelect.svelte	warnings.json
+=== 709 svelte/src/components/ColorSelect.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 35,
@@ -16709,6 +17139,20 @@ $.delegate(['click']);
 			"line": 29,
 			"column": 37,
 			"character": 485
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 64,
+			"column": 2,
+			"character": 1132
+		},
+		"end": {
+			"line": 64,
+			"column": 24,
+			"character": 1154
 		}
 	}
 ]
@@ -16798,7 +17242,7 @@ $.delegate(['click']);
 		border-radius: var(--wx-icon-border-radius);
 	}
 
-=== 7319 svelte/src/components/Combo.svelte	js
+=== 7343 svelte/src/components/Combo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -17091,6 +17535,8 @@ if (import.meta.hot) {
 	Combo = $.hmr(Combo);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-7wd1iy');
 		Combo[$.HMR].update(module.default);
 	});
@@ -17099,11 +17545,11 @@ if (import.meta.hot) {
 export default Combo;
 
 $.delegate(['click', 'keydown', 'input']);
-=== 359 svelte/src/components/Combo.svelte	warnings.json
+=== 711 svelte/src/components/Combo.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 24,
 			"column": 35,
@@ -17113,6 +17559,20 @@ $.delegate(['click', 'keydown', 'input']);
 			"line": 24,
 			"column": 37,
 			"character": 430
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 132,
+			"column": 2,
+			"character": 2631
+		},
+		"end": {
+			"line": 132,
+			"column": 24,
+			"character": 2653
 		}
 	}
 ]
@@ -17209,7 +17669,7 @@ $.delegate(['click', 'keydown', 'input']);
 		cursor: default;
 	}
 
-=== 3622 svelte/src/components/Counter.svelte	js
+=== 3646 svelte/src/components/Counter.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -17329,6 +17789,8 @@ if (import.meta.hot) {
 	Counter = $.hmr(Counter);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-x094r8');
 		Counter[$.HMR].update(module.default);
 	});
@@ -17337,11 +17799,11 @@ if (import.meta.hot) {
 export default Counter;
 
 $.delegate(['click', 'input']);
-=== 359 svelte/src/components/Counter.svelte	warnings.json
+=== 707 svelte/src/components/Counter.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 18,
 			"column": 35,
@@ -17351,6 +17813,20 @@ $.delegate(['click', 'input']);
 			"line": 18,
 			"column": 37,
 			"character": 288
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 48,
+			"column": 1,
+			"character": 877
+		},
+		"end": {
+			"line": 48,
+			"column": 29,
+			"character": 905
 		}
 	}
 ]
@@ -17362,7 +17838,7 @@ $.delegate(['click', 'input']);
 		width: var(--wx-input-width);
 	}
 
-=== 5240 svelte/src/components/DatePicker.svelte	js
+=== 5264 svelte/src/components/DatePicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -17575,6 +18051,8 @@ if (import.meta.hot) {
 	DatePicker = $.hmr(DatePicker);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-10o1gum');
 		DatePicker[$.HMR].update(module.default);
 	});
@@ -17583,11 +18061,11 @@ if (import.meta.hot) {
 export default DatePicker;
 
 $.delegate(['click']);
-=== 363 svelte/src/components/DatePicker.svelte	warnings.json
+=== 371 svelte/src/components/DatePicker.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `format`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `format`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 31,
 			"column": 11,
@@ -17608,7 +18086,7 @@ $.delegate(['click']);
 		width: var(--wx-input-width);
 	}
 
-=== 6095 svelte/src/components/DateRangePicker.svelte	js
+=== 6119 svelte/src/components/DateRangePicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -17847,6 +18325,8 @@ if (import.meta.hot) {
 	DateRangePicker = $.hmr(DateRangePicker);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-19yqpdd');
 		DateRangePicker[$.HMR].update(module.default);
 	});
@@ -17855,11 +18335,11 @@ if (import.meta.hot) {
 export default DateRangePicker;
 
 $.delegate(['click']);
-=== 363 svelte/src/components/DateRangePicker.svelte	warnings.json
+=== 713 svelte/src/components/DateRangePicker.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `format`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `format`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 32,
 			"column": 11,
@@ -17870,6 +18350,20 @@ $.delegate(['click']);
 			"column": 17,
 			"character": 725
 		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 97,
+			"column": 1,
+			"character": 2457
+		},
+		"end": {
+			"line": 97,
+			"column": 29,
+			"character": 2485
+		}
 	}
 ]
 
@@ -17879,7 +18373,7 @@ $.delegate(['click']);
 		display: none;
 	}
 
-=== 3711 svelte/src/components/Dropdown.svelte	js
+=== 3735 svelte/src/components/Dropdown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18046,6 +18540,8 @@ if (import.meta.hot) {
 	Dropdown = $.hmr(Dropdown);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-5utc01');
 		Dropdown[$.HMR].update(module.default);
 	});
@@ -18126,7 +18622,7 @@ export default Dropdown;
 		width: 100%;
 	}
 
-=== 3175 svelte/src/components/Field.svelte	js
+=== 3199 svelte/src/components/Field.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18237,17 +18733,19 @@ if (import.meta.hot) {
 	Field = $.hmr(Field);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-rvw8fk');
 		Field[$.HMR].update(module.default);
 	});
 }
 
 export default Field;
-=== 715 svelte/src/components/Field.svelte	warnings.json
+=== 1071 svelte/src/components/Field.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 17,
@@ -18261,7 +18759,7 @@ export default Field;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 44,
@@ -18271,6 +18769,20 @@ export default Field;
 			"line": 16,
 			"column": 46,
 			"character": 282
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 22,
+			"column": 1,
+			"character": 376
+		},
+		"end": {
+			"line": 22,
+			"column": 23,
+			"character": 398
 		}
 	}
 ]
@@ -18303,7 +18815,7 @@ export default Field;
 		padding: initial;
 	}
 
-=== 3538 svelte/src/components/Fullscreen.svelte	js
+=== 3562 svelte/src/components/Fullscreen.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18429,13 +18941,15 @@ if (import.meta.hot) {
 	Fullscreen = $.hmr(Fullscreen);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1oh95pl');
 		Fullscreen[$.HMR].update(module.default);
 	});
 }
 
 export default Fullscreen;
-=== 2908 svelte/src/components/Globals.svelte	js
+=== 2932 svelte/src/components/Globals.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18573,6 +19087,8 @@ if (import.meta.hot) {
 	Globals = $.hmr(Globals);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Globals[$.HMR].update(module.default);
 	});
 }
@@ -18593,7 +19109,7 @@ export default Globals;
 		background-color: var(--wx-background-hover);
 	}
 
-=== 2205 svelte/src/components/Icon.svelte	js
+=== 2229 svelte/src/components/Icon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18674,6 +19190,8 @@ if (import.meta.hot) {
 	Icon = $.hmr(Icon);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1tklajd');
 		Icon[$.HMR].update(module.default);
 	});
@@ -18730,7 +19248,7 @@ $.delegate(['click']);
 		padding: 0 calc(var(--wx-modal-gutter) / 2);
 	}
 
-=== 5189 svelte/src/components/Modal.svelte	js
+=== 5213 svelte/src/components/Modal.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18920,6 +19438,8 @@ if (import.meta.hot) {
 	Modal = $.hmr(Modal);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-fhpbhj');
 		Modal[$.HMR].update(module.default);
 	});
@@ -18951,7 +19471,7 @@ $.delegate(['keydown']);
 		min-width: var(--wx-modal-width);
 	}
 
-=== 1164 svelte/src/components/ModalArea.svelte	js
+=== 1188 svelte/src/components/ModalArea.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18985,13 +19505,15 @@ if (import.meta.hot) {
 	ModalArea = $.hmr(ModalArea);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-6x8wgo');
 		ModalArea[$.HMR].update(module.default);
 	});
 }
 
 export default ModalArea;
-=== 1299 svelte/src/components/Month.svelte	js
+=== 1323 svelte/src/components/Month.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -19039,6 +19561,8 @@ if (import.meta.hot) {
 	Month_1 = $.hmr(Month_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Month_1[$.HMR].update(module.default);
 	});
 }
@@ -19181,7 +19705,7 @@ export default Month_1;
 		cursor: pointer;
 	}
 
-=== 8147 svelte/src/components/MultiCombo.svelte	js
+=== 8171 svelte/src/components/MultiCombo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -19505,6 +20029,8 @@ if (import.meta.hot) {
 	MultiCombo = $.hmr(MultiCombo);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-k28o9d');
 		MultiCombo[$.HMR].update(module.default);
 	});
@@ -19513,11 +20039,11 @@ if (import.meta.hot) {
 export default MultiCombo;
 
 $.delegate(['click', 'keydown', 'input']);
-=== 359 svelte/src/components/MultiCombo.svelte	warnings.json
+=== 709 svelte/src/components/MultiCombo.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 24,
 			"column": 35,
@@ -19527,6 +20053,20 @@ $.delegate(['click', 'keydown', 'input']);
 			"line": 24,
 			"column": 37,
 			"character": 448
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 86,
+			"column": 1,
+			"character": 1652
+		},
+		"end": {
+			"line": 86,
+			"column": 23,
+			"character": 1674
 		}
 	}
 ]
@@ -19655,7 +20195,7 @@ $.delegate(['click', 'keydown', 'input']);
 		opacity: var(--wx-notice-type-close-hover-opacity);
 	}
 
-=== 1501 svelte/src/components/Notice.svelte	js
+=== 1525 svelte/src/components/Notice.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -19702,6 +20242,8 @@ if (import.meta.hot) {
 	Notice = $.hmr(Notice);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1y31rgg');
 		Notice[$.HMR].update(module.default);
 	});
@@ -19719,7 +20261,7 @@ $.delegate(['click']);
 		right: 0;
 	}
 
-=== 1306 svelte/src/components/Notices.svelte	js
+=== 1330 svelte/src/components/Notices.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -19775,6 +20317,8 @@ if (import.meta.hot) {
 	Notices = $.hmr(Notices);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-2lhd9z');
 		Notices[$.HMR].update(module.default);
 	});
@@ -19842,7 +20386,7 @@ export default Notices;
 		gap: var(--wx-padding);
 	}
 
-=== 4526 svelte/src/components/Pager.svelte	js
+=== 4550 svelte/src/components/Pager.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20005,6 +20549,8 @@ if (import.meta.hot) {
 	Pager = $.hmr(Pager);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-a9l91d');
 		Pager[$.HMR].update(module.default);
 	});
@@ -20013,6 +20559,66 @@ if (import.meta.hot) {
 export default Pager;
 
 $.delegate(['input', 'click']);
+=== 1371 svelte/src/components/Pager.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 74,
+			"column": 3,
+			"character": 1490
+		},
+		"end": {
+			"line": 74,
+			"column": 34,
+			"character": 1521
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 81,
+			"column": 3,
+			"character": 1747
+		},
+		"end": {
+			"line": 81,
+			"column": 34,
+			"character": 1778
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 89,
+			"column": 3,
+			"character": 2033
+		},
+		"end": {
+			"line": 89,
+			"column": 42,
+			"character": 2072
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 96,
+			"column": 3,
+			"character": 2289
+		},
+		"end": {
+			"line": 96,
+			"column": 42,
+			"character": 2328
+		}
+	}
+]
+
 === 250 svelte/src/components/Popup.svelte	css
 
 	.wx-popup.svelte-18sx8fa {
@@ -20024,7 +20630,7 @@ $.delegate(['input', 'click']);
 		overflow: hidden;
 	}
 
-=== 3317 svelte/src/components/Popup.svelte	js
+=== 3341 svelte/src/components/Popup.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20138,19 +20744,39 @@ if (import.meta.hot) {
 	Popup = $.hmr(Popup);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-18sx8fa');
 		Popup[$.HMR].update(module.default);
 	});
 }
 
 export default Popup;
+=== 310 svelte/src/components/Popup.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 78,
+			"column": 1,
+			"character": 1633
+		},
+		"end": {
+			"line": 78,
+			"column": 60,
+			"character": 1692
+		}
+	}
+]
+
 === 50 svelte/src/components/Portal.svelte	css
 
 	.wx-portal.svelte-1kiw21a {
 		display: none;
 	}
 
-=== 2010 svelte/src/components/Portal.svelte	js
+=== 2034 svelte/src/components/Portal.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20224,6 +20850,8 @@ if (import.meta.hot) {
 	Portal = $.hmr(Portal);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1kiw21a');
 		Portal[$.HMR].update(module.default);
 	});
@@ -20328,7 +20956,7 @@ export default Portal;
 		background: var(--wx-checkbox-border-color-disabled);
 	}
 
-=== 2566 svelte/src/components/RadioButton.svelte	js
+=== 2590 svelte/src/components/RadioButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20413,6 +21041,8 @@ if (import.meta.hot) {
 	RadioButton = $.hmr(RadioButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-frw14h');
 		RadioButton[$.HMR].update(module.default);
 	});
@@ -20421,11 +21051,11 @@ if (import.meta.hot) {
 export default RadioButton;
 
 $.delegate(['change']);
-=== 359 svelte/src/components/RadioButton.svelte	warnings.json
+=== 367 svelte/src/components/RadioButton.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 15,
 			"column": 35,
@@ -20465,7 +21095,7 @@ $.delegate(['change']);
 		padding-right: var(--wx-field-gutter);
 	}
 
-=== 2379 svelte/src/components/RadioButtonGroup.svelte	js
+=== 2403 svelte/src/components/RadioButtonGroup.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20557,6 +21187,8 @@ if (import.meta.hot) {
 	RadioButtonGroup = $.hmr(RadioButtonGroup);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-l13ghu');
 		RadioButtonGroup[$.HMR].update(module.default);
 	});
@@ -20574,7 +21206,7 @@ export default RadioButtonGroup;
 		flex: 1;
 	}
 
-=== 6275 svelte/src/components/RangeCalendar.svelte	js
+=== 6299 svelte/src/components/RangeCalendar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20849,6 +21481,8 @@ if (import.meta.hot) {
 	RangeCalendar = $.hmr(RangeCalendar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-lgxeuh');
 		RangeCalendar[$.HMR].update(module.default);
 	});
@@ -20944,7 +21578,7 @@ export default RangeCalendar;
 		text-overflow: ellipsis;
 	}
 
-=== 6912 svelte/src/components/RichSelect.svelte	js
+=== 6936 svelte/src/components/RichSelect.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21215,6 +21849,8 @@ if (import.meta.hot) {
 	RichSelect = $.hmr(RichSelect);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-bh7w1q');
 		RichSelect[$.HMR].update(module.default);
 	});
@@ -21223,6 +21859,24 @@ if (import.meta.hot) {
 export default RichSelect;
 
 $.delegate(['click', 'keydown']);
+=== 345 svelte/src/components/RichSelect.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 57,
+			"column": 1,
+			"character": 1018
+		},
+		"end": {
+			"line": 57,
+			"column": 23,
+			"character": 1040
+		}
+	}
+]
+
 === 1885 svelte/src/components/Segmented.svelte	css
 
 	.wx-segmented.svelte-rsvny4 {
@@ -21302,7 +21956,7 @@ $.delegate(['click', 'keydown']);
 		margin-left: 4px;
 	}
 
-=== 3974 svelte/src/components/Segmented.svelte	js
+=== 3998 svelte/src/components/Segmented.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21442,6 +22096,8 @@ if (import.meta.hot) {
 	Segmented = $.hmr(Segmented);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-rsvny4');
 		Segmented[$.HMR].update(module.default);
 	});
@@ -21450,6 +22106,24 @@ if (import.meta.hot) {
 export default Segmented;
 
 $.delegate(['click']);
+=== 343 svelte/src/components/Segmented.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 21,
+			"column": 3,
+			"character": 332
+		},
+		"end": {
+			"line": 21,
+			"column": 41,
+			"character": 370
+		}
+	}
+]
+
 === 2971 svelte/src/components/Select.svelte	css
 
 	.wx-select.svelte-1oopn40 {
@@ -21558,7 +22232,7 @@ $.delegate(['click']);
 		border-radius: var(--wx-icon-border-radius);
 	}
 
-=== 4274 svelte/src/components/Select.svelte	js
+=== 4298 svelte/src/components/Select.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21714,6 +22388,8 @@ if (import.meta.hot) {
 	Select = $.hmr(Select);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1oopn40');
 		Select[$.HMR].update(module.default);
 	});
@@ -21722,11 +22398,11 @@ if (import.meta.hot) {
 export default Select;
 
 $.delegate(['change', 'click']);
-=== 359 svelte/src/components/Select.svelte	warnings.json
+=== 707 svelte/src/components/Select.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 19,
 			"column": 35,
@@ -21736,6 +22412,20 @@ $.delegate(['change', 'click']);
 			"line": 19,
 			"column": 37,
 			"character": 318
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 36,
+			"column": 2,
+			"character": 585
+		},
+		"end": {
+			"line": 36,
+			"column": 24,
+			"character": 607
 		}
 	}
 ]
@@ -21758,7 +22448,7 @@ $.delegate(['change', 'click']);
 		top: 0;
 	}
 
-=== 1427 svelte/src/components/SideArea.svelte	js
+=== 1451 svelte/src/components/SideArea.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21796,12 +22486,32 @@ if (import.meta.hot) {
 	SideArea = $.hmr(SideArea);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-4hvxcm');
 		SideArea[$.HMR].update(module.default);
 	});
 }
 
 export default SideArea;
+=== 308 svelte/src/components/SideArea.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 1,
+			"character": 234
+		},
+		"end": {
+			"line": 10,
+			"column": 48,
+			"character": 281
+		}
+	}
+]
+
 === 4995 svelte/src/components/Slider.svelte	css
 
 	.wx-slider.svelte-1082wop {
@@ -21987,7 +22697,7 @@ export default SideArea;
 		background: var(--wx-color-disabled);
 	}
 
-=== 3515 svelte/src/components/Slider.svelte	js
+=== 3539 svelte/src/components/Slider.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22105,6 +22815,8 @@ if (import.meta.hot) {
 	Slider = $.hmr(Slider);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1082wop');
 		Slider[$.HMR].update(module.default);
 	});
@@ -22113,11 +22825,11 @@ if (import.meta.hot) {
 export default Slider;
 
 $.delegate(['input', 'change']);
-=== 359 svelte/src/components/Slider.svelte	warnings.json
+=== 367 svelte/src/components/Slider.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 19,
 			"column": 35,
@@ -22207,7 +22919,7 @@ $.delegate(['input', 'change']);
 		background: var(--wx-switch-thumb-background-disabled);
 	}
 
-=== 1603 svelte/src/components/Switch.svelte	js
+=== 1627 svelte/src/components/Switch.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22259,6 +22971,8 @@ if (import.meta.hot) {
 	Switch = $.hmr(Switch);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-136ytug');
 		Switch[$.HMR].update(module.default);
 	});
@@ -22267,11 +22981,11 @@ if (import.meta.hot) {
 export default Switch;
 
 $.delegate(['change']);
-=== 359 svelte/src/components/Switch.svelte	warnings.json
+=== 367 svelte/src/components/Switch.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 12,
 			"column": 35,
@@ -22419,7 +23133,7 @@ $.delegate(['change']);
 		margin-left: 4px;
 	}
 
-=== 3027 svelte/src/components/Tabs.svelte	js
+=== 3051 svelte/src/components/Tabs.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22527,6 +23241,8 @@ if (import.meta.hot) {
 	Tabs = $.hmr(Tabs);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-n0xhas');
 		Tabs[$.HMR].update(module.default);
 	});
@@ -22535,6 +23251,24 @@ if (import.meta.hot) {
 export default Tabs;
 
 $.delegate(['click']);
+=== 343 svelte/src/components/Tabs.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 3,
+			"character": 201
+		},
+		"end": {
+			"line": 14,
+			"column": 39,
+			"character": 237
+		}
+	}
+]
+
 === 2881 svelte/src/components/Text.svelte	css
 
 	.wx-text.svelte-rzzsv7 {
@@ -22642,7 +23376,7 @@ $.delegate(['click']);
 		);
 	}
 
-=== 6944 svelte/src/components/Text.svelte	js
+=== 6968 svelte/src/components/Text.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22888,6 +23622,8 @@ if (import.meta.hot) {
 	Text = $.hmr(Text);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-rzzsv7');
 		Text[$.HMR].update(module.default);
 	});
@@ -22896,11 +23632,11 @@ if (import.meta.hot) {
 export default Text;
 
 $.delegate(['input', 'change', 'click']);
-=== 359 svelte/src/components/Text.svelte	warnings.json
+=== 709 svelte/src/components/Text.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 23,
 			"column": 35,
@@ -22910,6 +23646,20 @@ $.delegate(['input', 'change', 'click']);
 			"line": 23,
 			"column": 37,
 			"character": 399
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 54,
+			"column": 1,
+			"character": 1098
+		},
+		"end": {
+			"line": 54,
+			"column": 23,
+			"character": 1120
 		}
 	}
 ]
@@ -22957,7 +23707,7 @@ $.delegate(['input', 'change', 'click']);
 		color: var(--wx-color-danger);
 	}
 
-=== 2143 svelte/src/components/TextArea.svelte	js
+=== 2167 svelte/src/components/TextArea.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23026,6 +23776,8 @@ if (import.meta.hot) {
 	TextArea = $.hmr(TextArea);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-vseiui');
 		TextArea[$.HMR].update(module.default);
 	});
@@ -23034,11 +23786,11 @@ if (import.meta.hot) {
 export default TextArea;
 
 $.delegate(['input', 'change']);
-=== 359 svelte/src/components/TextArea.svelte	warnings.json
+=== 707 svelte/src/components/TextArea.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 17,
 			"column": 35,
@@ -23048,6 +23800,20 @@ $.delegate(['input', 'change']);
 			"line": 17,
 			"column": 37,
 			"character": 282
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 22,
+			"column": 1,
+			"character": 335
+		},
+		"end": {
+			"line": 22,
+			"column": 23,
+			"character": 357
 		}
 	}
 ]
@@ -23095,7 +23861,7 @@ $.delegate(['input', 'change']);
 		line-height: 38px;
 	}
 
-=== 10269 svelte/src/components/TimePicker.svelte	js
+=== 10293 svelte/src/components/TimePicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23492,6 +24258,8 @@ if (import.meta.hot) {
 	TimePicker = $.hmr(TimePicker);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-iumw9v');
 		TimePicker[$.HMR].update(module.default);
 	});
@@ -23500,11 +24268,11 @@ if (import.meta.hot) {
 export default TimePicker;
 
 $.delegate(['click']);
-=== 359 svelte/src/components/TimePicker.svelte	warnings.json
+=== 711 svelte/src/components/TimePicker.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 35,
@@ -23514,6 +24282,20 @@ $.delegate(['click']);
 			"line": 29,
 			"column": 37,
 			"character": 713
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 127,
+			"column": 1,
+			"character": 2870
+		},
+		"end": {
+			"line": 127,
+			"column": 23,
+			"character": 2892
 		}
 	}
 ]
@@ -23603,7 +24385,7 @@ $.delegate(['click']);
 		filter: drop-shadow(-1px 0 0 var(--wx-tooltip-border, transparent));
 	}
 
-=== 13173 svelte/src/components/Tooltip.svelte	js
+=== 13197 svelte/src/components/Tooltip.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24045,6 +24827,8 @@ if (import.meta.hot) {
 	Tooltip = $.hmr(Tooltip);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-5wzvst');
 		Tooltip[$.HMR].update(module.default);
 	});
@@ -24053,7 +24837,25 @@ if (import.meta.hot) {
 export default Tooltip;
 
 $.delegate(['mousemove']);
-=== 4974 svelte/src/components/TwoState.svelte	js
+=== 347 svelte/src/components/Tooltip.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 259,
+			"column": 4,
+			"character": 6450
+		},
+		"end": {
+			"line": 259,
+			"column": 58,
+			"character": 6504
+		}
+	}
+]
+
+=== 4998 svelte/src/components/TwoState.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24279,6 +25081,8 @@ if (import.meta.hot) {
 	TwoState = $.hmr(TwoState);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TwoState[$.HMR].update(module.default);
 	});
 }
@@ -24317,7 +25121,7 @@ export default TwoState;
 		opacity: 0.8;
 	}
 
-=== 1102 svelte/src/components/calendar/Button.svelte	js
+=== 1126 svelte/src/components/calendar/Button.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24352,6 +25156,8 @@ if (import.meta.hot) {
 	Button = $.hmr(Button);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-11un7qt');
 		Button[$.HMR].update(module.default);
 	});
@@ -24400,7 +25206,7 @@ $.delegate(['click']);
 		margin-top: var(--wx-calendar-gap);
 	}
 
-=== 3371 svelte/src/components/calendar/Duodecade.svelte	js
+=== 3395 svelte/src/components/calendar/Duodecade.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24529,12 +25335,46 @@ if (import.meta.hot) {
 	Duodecade = $.hmr(Duodecade);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1qvxscp');
 		Duodecade[$.HMR].update(module.default);
 	});
 }
 
 export default Duodecade;
+=== 653 svelte/src/components/calendar/Duodecade.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 54,
+			"column": 22,
+			"character": 1081
+		},
+		"end": {
+			"line": 54,
+			"column": 53,
+			"character": 1112
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 58,
+			"column": 3,
+			"character": 1166
+		},
+		"end": {
+			"line": 58,
+			"column": 31,
+			"character": 1194
+		}
+	}
+]
+
 === 1169 svelte/src/components/calendar/Header.svelte	css
 
 	.wx-header.svelte-e82y9a {
@@ -24583,7 +25423,7 @@ export default Duodecade;
 		text-overflow: ellipsis;
 	}
 
-=== 3726 svelte/src/components/calendar/Header.svelte	js
+=== 3750 svelte/src/components/calendar/Header.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24712,6 +25552,8 @@ if (import.meta.hot) {
 	Header = $.hmr(Header);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-e82y9a');
 		Header[$.HMR].update(module.default);
 	});
@@ -24788,7 +25630,7 @@ $.delegate(['click']);
 		pointer-events: none;
 	}
 
-=== 4913 svelte/src/components/calendar/Month.svelte	js
+=== 4937 svelte/src/components/calendar/Month.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24962,17 +25804,19 @@ if (import.meta.hot) {
 	Month = $.hmr(Month);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1bel263');
 		Month[$.HMR].update(module.default);
 	});
 }
 
 export default Month;
-=== 361 svelte/src/components/calendar/Month.svelte	warnings.json
+=== 1023 svelte/src/components/calendar/Month.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `part`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `part`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 28,
 			"column": 14,
@@ -24982,6 +25826,34 @@ export default Month;
 			"line": 28,
 			"column": 18,
 			"character": 642
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 113,
+			"column": 22,
+			"character": 2538
+		},
+		"end": {
+			"line": 113,
+			"column": 53,
+			"character": 2569
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 117,
+			"column": 4,
+			"character": 2645
+		},
+		"end": {
+			"line": 117,
+			"column": 26,
+			"character": 2667
 		}
 	}
 ]
@@ -25017,7 +25889,7 @@ export default Month;
 		margin-left: calc(var(--wx-calendar-gap) * 3);
 	}
 
-=== 5358 svelte/src/components/calendar/Panel.svelte	js
+=== 5382 svelte/src/components/calendar/Panel.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -25232,6 +26104,8 @@ if (import.meta.hot) {
 	Panel = $.hmr(Panel);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-4c5n4z');
 		Panel[$.HMR].update(module.default);
 	});
@@ -25275,7 +26149,7 @@ export default Panel;
 		margin-top: var(--wx-calendar-gap);
 	}
 
-=== 3091 svelte/src/components/calendar/Year.svelte	js
+=== 3115 svelte/src/components/calendar/Year.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -25387,12 +26261,46 @@ if (import.meta.hot) {
 	Year = $.hmr(Year);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1nbu5oq');
 		Year[$.HMR].update(module.default);
 	});
 }
 
 export default Year;
+=== 653 svelte/src/components/calendar/Year.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 48,
+			"column": 23,
+			"character": 991
+		},
+		"end": {
+			"line": 48,
+			"column": 55,
+			"character": 1023
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 50,
+			"column": 24,
+			"character": 1077
+		},
+		"end": {
+			"line": 50,
+			"column": 57,
+			"character": 1110
+		}
+	}
+]
+
 === 2232 svelte/src/components/colorboard/Layout.svelte	css
 
 	.wx-colorboard.svelte-1r3unn0 {
@@ -25505,7 +26413,7 @@ export default Year;
 		border: var(--wx-input-border-focus);
 	}
 
-=== 7456 svelte/src/components/colorboard/Layout.svelte	js
+=== 7480 svelte/src/components/colorboard/Layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -25780,6 +26688,8 @@ if (import.meta.hot) {
 	Layout = $.hmr(Layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1r3unn0');
 		Layout[$.HMR].update(module.default);
 	});
@@ -25788,6 +26698,38 @@ if (import.meta.hot) {
 export default Layout;
 
 $.delegate(['keydown', 'change']);
+=== 621 svelte/src/components/colorboard/Layout.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 160,
+			"column": 2,
+			"character": 3544
+		},
+		"end": {
+			"line": 160,
+			"column": 38,
+			"character": 3580
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 175,
+			"column": 2,
+			"character": 3959
+		},
+		"end": {
+			"line": 175,
+			"column": 37,
+			"character": 3994
+		}
+	}
+]
+
 === 91 svelte/src/components/datepicker/Layout.svelte	css
 
 	.wx-datepicker.svelte-18fmx2z {
@@ -25795,7 +26737,7 @@ $.delegate(['keydown', 'change']);
 		width: var(--wx-input-width);
 	}
 
-=== 5273 svelte/src/components/datepicker/Layout.svelte	js
+=== 5297 svelte/src/components/datepicker/Layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -26017,6 +26959,8 @@ if (import.meta.hot) {
 	Layout = $.hmr(Layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-18fmx2z');
 		Layout[$.HMR].update(module.default);
 	});
@@ -26025,11 +26969,11 @@ if (import.meta.hot) {
 export default Layout;
 
 $.delegate(['click']);
-=== 363 svelte/src/components/datepicker/Layout.svelte	warnings.json
+=== 371 svelte/src/components/datepicker/Layout.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `format`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `format`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 28,
 			"column": 11,
@@ -26050,7 +26994,7 @@ $.delegate(['click']);
 		width: var(--wx-input-width);
 	}
 
-=== 5966 svelte/src/components/daterangepicker/Layout.svelte	js
+=== 5990 svelte/src/components/daterangepicker/Layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -26296,6 +27240,8 @@ if (import.meta.hot) {
 	Layout = $.hmr(Layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1pj8s4q');
 		Layout[$.HMR].update(module.default);
 	});
@@ -26304,11 +27250,11 @@ if (import.meta.hot) {
 export default Layout;
 
 $.delegate(['click']);
-=== 363 svelte/src/components/daterangepicker/Layout.svelte	warnings.json
+=== 713 svelte/src/components/daterangepicker/Layout.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `format`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `format`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 11,
@@ -26318,6 +27264,20 @@ $.delegate(['click']);
 			"line": 29,
 			"column": 17,
 			"character": 627
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 93,
+			"column": 1,
+			"character": 2236
+		},
+		"end": {
+			"line": 93,
+			"column": 29,
+			"character": 2264
 		}
 	}
 ]
@@ -26406,7 +27366,7 @@ $.delegate(['click']);
 		transform: translateX(100%) translateX(2px);
 	}
 
-=== 2091 svelte/src/components/helpers/InlineDropdown.svelte	js
+=== 2115 svelte/src/components/helpers/InlineDropdown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -26475,12 +27435,32 @@ if (import.meta.hot) {
 	InlineDropdown = $.hmr(InlineDropdown);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-12vw1za');
 		InlineDropdown[$.HMR].update(module.default);
 	});
 }
 
 export default InlineDropdown;
+=== 308 svelte/src/components/helpers/InlineDropdown.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 37,
+			"column": 1,
+			"character": 622
+		},
+		"end": {
+			"line": 37,
+			"column": 24,
+			"character": 645
+		}
+	}
+]
+
 === 956 svelte/src/components/helpers/SuggestDropdown.svelte	css
 
 	.wx-list.svelte-19gmo0j {
@@ -26527,7 +27507,7 @@ export default InlineDropdown;
 		padding: var(--wx-input-padding);
 	}
 
-=== 13628 svelte/src/components/helpers/SuggestDropdown.svelte	js
+=== 13652 svelte/src/components/helpers/SuggestDropdown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27005,6 +27985,8 @@ if (import.meta.hot) {
 	SuggestDropdown = $.hmr(SuggestDropdown);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-19gmo0j');
 		SuggestDropdown[$.HMR].update(module.default);
 	});
@@ -27013,6 +27995,38 @@ if (import.meta.hot) {
 export default SuggestDropdown;
 
 $.delegate(['click', 'mousemove']);
+=== 691 svelte/src/components/helpers/SuggestDropdown.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 190,
+			"column": 4,
+			"character": 4143
+		},
+		"end": {
+			"line": 190,
+			"column": 67,
+			"character": 4206
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 199,
+			"column": 4,
+			"character": 4355
+		},
+		"end": {
+			"line": 199,
+			"column": 67,
+			"character": 4418
+		}
+	}
+]
+
 === 764 svelte/src/components/helpers/suggestDropdown/Layout.svelte	css
 
 	.wx-list.svelte-1y59czs {
@@ -27046,7 +28060,7 @@ $.delegate(['click', 'mousemove']);
 		padding: var(--wx-input-padding);
 	}
 
-=== 5075 svelte/src/components/helpers/suggestDropdown/Layout.svelte	js
+=== 5099 svelte/src/components/helpers/suggestDropdown/Layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27221,6 +28235,8 @@ if (import.meta.hot) {
 	Layout = $.hmr(Layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1y59czs');
 		Layout[$.HMR].update(module.default);
 	});
@@ -27229,6 +28245,24 @@ if (import.meta.hot) {
 export default Layout;
 
 $.delegate(['click', 'mousemove']);
+=== 345 svelte/src/components/helpers/suggestDropdown/Layout.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 42,
+			"column": 6,
+			"character": 1046
+		},
+		"end": {
+			"line": 42,
+			"column": 41,
+			"character": 1081
+		}
+	}
+]
+
 === 1174 svelte/src/components/modal/Layout.svelte	css
 
 	.wx-modal.svelte-mkj13s {
@@ -27277,7 +28311,7 @@ $.delegate(['click', 'mousemove']);
 		padding: 0 calc(var(--wx-modal-gutter) / 2);
 	}
 
-=== 5005 svelte/src/components/modal/Layout.svelte	js
+=== 5029 svelte/src/components/modal/Layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27464,6 +28498,8 @@ if (import.meta.hot) {
 	Layout = $.hmr(Layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-mkj13s');
 		Layout[$.HMR].update(module.default);
 	});
@@ -27532,7 +28568,7 @@ $.delegate(['keydown']);
 		gap: var(--wx-padding);
 	}
 
-=== 4393 svelte/src/components/pager/Layout.svelte	js
+=== 4417 svelte/src/components/pager/Layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27692,6 +28728,8 @@ if (import.meta.hot) {
 	Layout = $.hmr(Layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-htuz56');
 		Layout[$.HMR].update(module.default);
 	});
@@ -27700,6 +28738,66 @@ if (import.meta.hot) {
 export default Layout;
 
 $.delegate(['input', 'click']);
+=== 1371 svelte/src/components/pager/Layout.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 72,
+			"column": 3,
+			"character": 1400
+		},
+		"end": {
+			"line": 72,
+			"column": 34,
+			"character": 1431
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 79,
+			"column": 3,
+			"character": 1657
+		},
+		"end": {
+			"line": 79,
+			"column": 34,
+			"character": 1688
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 87,
+			"column": 3,
+			"character": 1943
+		},
+		"end": {
+			"line": 87,
+			"column": 42,
+			"character": 1982
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 94,
+			"column": 3,
+			"character": 2199
+		},
+		"end": {
+			"line": 94,
+			"column": 42,
+			"character": 2238
+		}
+	}
+]
+
 === 770 svelte/src/components/timepicker/Layout.svelte	css
 
 	.wx-timepicker.svelte-sxn4ra {
@@ -27743,7 +28841,7 @@ $.delegate(['input', 'click']);
 		line-height: 38px;
 	}
 
-=== 9713 svelte/src/components/timepicker/Layout.svelte	js
+=== 9737 svelte/src/components/timepicker/Layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -28128,6 +29226,8 @@ if (import.meta.hot) {
 	Layout = $.hmr(Layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-sxn4ra');
 		Layout[$.HMR].update(module.default);
 	});
@@ -28136,7 +29236,25 @@ if (import.meta.hot) {
 export default Layout;
 
 $.delegate(['click']);
-=== 1784 svelte/src/themes/FontOpenSans.svelte	js
+=== 347 svelte/src/components/timepicker/Layout.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 119,
+			"column": 1,
+			"character": 2636
+		},
+		"end": {
+			"line": 119,
+			"column": 23,
+			"character": 2658
+		}
+	}
+]
+
+=== 1808 svelte/src/themes/FontOpenSans.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -28204,12 +29322,14 @@ if (import.meta.hot) {
 	FontOpenSans = $.hmr(FontOpenSans);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FontOpenSans[$.HMR].update(module.default);
 	});
 }
 
 export default FontOpenSans;
-=== 1253 svelte/src/themes/FonttRoboto.svelte	js
+=== 1277 svelte/src/themes/FonttRoboto.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -28261,6 +29381,8 @@ if (import.meta.hot) {
 	FonttRoboto = $.hmr(FonttRoboto);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FonttRoboto[$.HMR].update(module.default);
 	});
 }
@@ -28577,7 +29699,7 @@ export default FonttRoboto;
 		box-sizing: border-box;
 	}
 
-=== 2342 svelte/src/themes/Material.svelte	js
+=== 2366 svelte/src/themes/Material.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -28663,6 +29785,8 @@ if (import.meta.hot) {
 	Material = $.hmr(Material);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-18cl9nb');
 		Material[$.HMR].update(module.default);
 	});
@@ -28995,7 +30119,7 @@ export default Material;
 		box-sizing: border-box;
 	}
 
-=== 2324 svelte/src/themes/Willow.svelte	js
+=== 2348 svelte/src/themes/Willow.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -29081,6 +30205,8 @@ if (import.meta.hot) {
 	Willow = $.hmr(Willow);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-2awslg');
 		Willow[$.HMR].update(module.default);
 	});
@@ -29410,7 +30536,7 @@ export default Willow;
 		box-sizing: border-box;
 	}
 
-=== 2392 svelte/src/themes/WillowDark.svelte	js
+=== 2416 svelte/src/themes/WillowDark.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -29496,6 +30622,8 @@ if (import.meta.hot) {
 	WillowDark = $.hmr(WillowDark);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1uge87s');
 		WillowDark[$.HMR].update(module.default);
 	});
@@ -29541,7 +30669,7 @@ export default WillowDark;
 		padding-left: 10px;
 	}
 
-=== 2815 svelte/tests/Index.svelte	js
+=== 2839 svelte/tests/Index.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -29657,9 +30785,29 @@ if (import.meta.hot) {
 	Index = $.hmr(Index);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1uq20qa');
 		Index[$.HMR].update(module.default);
 	});
 }
 
 export default Index;
+=== 309 svelte/tests/Index.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 51,
+			"column": 37,
+			"character": 955
+		},
+		"end": {
+			"line": 51,
+			"column": 55,
+			"character": 973
+		}
+	}
+]
+

@@ -98,6 +98,24 @@ export default function AdminMenu($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 309 src/lib/AdminMenu.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 49,
+			"column": 31,
+			"character": 748
+		},
+		"end": {
+			"line": 49,
+			"column": 58,
+			"character": 775
+		}
+	}
+]
+
 === 197 src/lib/AdminSearch.svelte	css
 
 	input.svelte-2dcw36 {
@@ -385,6 +403,24 @@ export default function DropdownMenu($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 308 src/lib/DropdownMenu.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 22,
+			"column": 2,
+			"character": 472
+		},
+		"end": {
+			"line": 22,
+			"column": 64,
+			"character": 534
+		}
+	}
+]
+
 === 633 src/lib/FacePile.svelte	css
 
 	.pile.svelte-1gjzk3q {
@@ -510,6 +546,24 @@ export default function FormButton($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 307 src/lib/FormButton.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 24,
+			"column": 1,
+			"character": 397
+		},
+		"end": {
+			"line": 32,
+			"column": 3,
+			"character": 502
+		}
+	}
+]
+
 === 2540 src/lib/FormWithLoader.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -602,6 +656,24 @@ export default function FormWithLoader($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 311 src/lib/FormWithLoader.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 57,
+			"column": 16,
+			"character": 1570
+		},
+		"end": {
+			"line": 57,
+			"column": 43,
+			"character": 1597
+		}
+	}
+]
+
 === 107 src/lib/HostsAndGuests.svelte	css
 
 	.guests-and-hosts.svelte-1batlym {
@@ -1215,6 +1287,24 @@ export default function Pagination($$anchor, $$props) {
 
 	return $$pop;
 }
+=== 345 src/lib/Pagination.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 44,
+			"column": 3,
+			"character": 1422
+		},
+		"end": {
+			"line": 44,
+			"column": 38,
+			"character": 1457
+		}
+	}
+]
+
 === 1554 src/lib/PodcastHero.svelte	css
 
 	section.svelte-zmz253 {
@@ -1824,11 +1914,11 @@ export default function SelectMenu($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 367 src/lib/SelectMenu.svelte	warnings.json
+=== 1332 src/lib/SelectMenu.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `popover_id`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `popover_id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 32,
 			"column": 10,
@@ -1838,6 +1928,48 @@ export default function SelectMenu($$anchor, $$props) {
 			"line": 32,
 			"column": 20,
 			"character": 833
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 63,
+			"column": 2,
+			"character": 1636
+		},
+		"end": {
+			"line": 63,
+			"column": 63,
+			"character": 1697
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 74,
+			"column": 30,
+			"character": 1876
+		},
+		"end": {
+			"line": 74,
+			"column": 58,
+			"character": 1904
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 78,
+			"column": 5,
+			"character": 1988
+		},
+		"end": {
+			"line": 78,
+			"column": 44,
+			"character": 2027
 		}
 	}
 ]
@@ -2393,11 +2525,11 @@ export default function ShowCard($$anchor, $$props) {
 }
 
 $.delegate(['click']);
-=== 1080 src/lib/ShowCard.svelte	warnings.json
+=== 1811 src/lib/ShowCard.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 43,
 			"column": 32,
@@ -2435,6 +2567,34 @@ $.delegate(['click']);
 			"line": 50,
 			"column": 6,
 			"character": 1466
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 106,
+			"column": 4,
+			"character": 2898
+		},
+		"end": {
+			"line": 106,
+			"column": 71,
+			"character": 2965
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 137,
+			"column": 7,
+			"character": 3687
+		},
+		"end": {
+			"line": 137,
+			"column": 43,
+			"character": 3723
 		}
 	}
 ]
@@ -3037,6 +3197,24 @@ export default function Input($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 309 src/lib/forms/Input.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 25,
+			"column": 18,
+			"character": 418
+		},
+		"end": {
+			"line": 25,
+			"column": 32,
+			"character": 432
+		}
+	}
+]
+
 === 1421 src/lib/forms/UserSubmissionForm.svelte	css
 
 	form.svelte-1s1w3qe {
@@ -3403,6 +3581,24 @@ export default function UserSubmissionForm($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 308 src/lib/forms/UserSubmissionForm.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 32,
+			"column": 1,
+			"character": 886
+		},
+		"end": {
+			"line": 40,
+			"column": 4,
+			"character": 1109
+		}
+	}
+]
+
 === 804 src/lib/hosts/Host.svelte	css
 
 	.person.svelte-nnwa4d {
@@ -3715,11 +3911,11 @@ export default function HostSocialLink($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1435 src/lib/hosts/HostSocialLink.svelte	warnings.json
+=== 1467 src/lib/hosts/HostSocialLink.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `host`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `host`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 21,
@@ -3733,7 +3929,7 @@ export default function HostSocialLink($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `host`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `host`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 49,
@@ -3747,7 +3943,7 @@ export default function HostSocialLink($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `host`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `host`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 61,
@@ -3761,7 +3957,7 @@ export default function HostSocialLink($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `host`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `host`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 83,
@@ -3833,7 +4029,7 @@ export default function HostSocialLink($$anchor, $$props) {
 		background: rgba(0, 0, 0, 0.8);
 	}
 
-=== 3123 src/lib/hotkeys/HotkeyDialog.svelte	js
+=== 3110 src/lib/hotkeys/HotkeyDialog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3867,7 +4063,6 @@ export default function HotkeyDialog($$anchor, $$props) {
 	}
 
 	$$ownership_validator.mutation(
-		'hotkeys',
 		['hotkeys', 'showHideHotkeys'],
 		hotkeys(
 			hotkeys()['showHideHotkeys'] = {
@@ -3935,6 +4130,24 @@ export default function HotkeyDialog($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 308 src/lib/hotkeys/HotkeyDialog.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 41,
+			"column": 1,
+			"character": 763
+		},
+		"end": {
+			"line": 41,
+			"column": 19,
+			"character": 781
+		}
+	}
+]
+
 === 373 src/lib/hotkeys/Hotkeys.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -4565,6 +4778,24 @@ export default function Page_loading_indicator($$anchor, $$props) {
 
 	return $$pop;
 }
+=== 346 src/lib/page_loading_indicator.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 36,
+			"column": 22,
+			"character": 1127
+		},
+		"end": {
+			"line": 36,
+			"column": 35,
+			"character": 1140
+		}
+	}
+]
+
 === 129 src/lib/player/Album.svelte	css
 
 	.album.svelte-1xdvv76 {
@@ -4750,6 +4981,24 @@ export default function AlbumArt($$anchor, $$props) {
 
 	return $$pop;
 }
+=== 344 src/lib/player/AlbumArt.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 20,
+			"column": 26,
+			"character": 469
+		},
+		"end": {
+			"line": 20,
+			"column": 70,
+			"character": 513
+		}
+	}
+]
+
 === 3296 src/lib/player/Player.svelte	css
 
 	.media-bar.svelte-kzll0m {
@@ -4921,7 +5170,7 @@ export default function AlbumArt($$anchor, $$props) {
 		--button-fg: var(--fg);
 	}
 
-=== 9567 src/lib/player/Player.svelte	js
+=== 9561 src/lib/player/Player.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4938,7 +5187,7 @@ import { onMount } from 'svelte';
 
 var root = $.add_locations($.from_html(`<p class="svelte-kzll0m"><a id="player_show_title" class="svelte-kzll0m"> </a></p>`), Player[$.FILENAME], [[46, 4, [[47, 5]]]]);
 
-var root_1 = $.add_locations($.from_html(`<media-control-bar><div class="media-controls svelte-kzll0m"><media-seek-backward-button><span slot="icon"><!></span></media-seek-backward-button> <media-play-button><span slot="play" style="--icon_size: 26px;"><!></span> <span slot="pause" style="--icon_size: 26px;"><!></span></media-play-button> <media-seek-forward-button><span slot="icon"><!></span></media-seek-forward-button></div> <div class="media-range svelte-kzll0m"><media-time-display></media-time-display> <div class="media-range-bookmarks svelte-kzll0m"><media-time-range></media-time-range></div> <media-duration-display></media-duration-display></div> <div class="media-sound"><media-playback-rate-button></media-playback-rate-button> <media-mute-button></media-mute-button> <media-volume-range></media-volume-range></div></media-control-bar>`, 2), Player[$.FILENAME], [
+var root_1 = $.add_locations($.from_html(`<media-control-bar><div class="media-controls svelte-kzll0m"><media-seek-backward-button><span slot="icon"><!></span></media-seek-backward-button> <media-play-button><span slot="play" style="--icon_size: 26px;"><!></span> <span slot="pause" style="--icon_size: 26px;"><!></span></media-play-button> <media-seek-forward-button><span slot="icon"><!></span></media-seek-forward-button></div> <div class="media-range svelte-kzll0m"><media-time-display></media-time-display> <div class="media-range-bookmarks svelte-kzll0m"><media-time-range></media-time-range></div> <media-duration-display></media-duration-display></div> <div class="media-sound"><media-playback-rate-button></media-playback-rate-button> <media-mute-button></media-mute-button> <media-volume-range></media-volume-range></div></media-control-bar>`), Player[$.FILENAME], [
 	[
 		69,
 		5,
@@ -4958,7 +5207,7 @@ var root_1 = $.add_locations($.from_html(`<media-control-bar><div class="media-c
 	]
 ]);
 
-var root_2 = $.add_locations($.from_html(`<section><div class="window-controls svelte-kzll0m"><!> <button class="minimize svelte-kzll0m"><!></button> <button class="close svelte-kzll0m" aria-label="Close Player" title="Close Player">×</button></div> <div class="player-container svelte-kzll0m"><!> <div style="flex-grow: 1;"><!> <media-controller><audio slot="media" preload="metadata" crossorigin="anonymous"></audio> <!></media-controller></div></div></section>`, 2), Player[$.FILENAME], [
+var root_2 = $.add_locations($.from_html(`<section><div class="window-controls svelte-kzll0m"><!> <button class="minimize svelte-kzll0m"><!></button> <button class="close svelte-kzll0m" aria-label="Close Player" title="Close Player">×</button></div> <div class="player-container svelte-kzll0m"><!> <div style="flex-grow: 1;"><!> <media-controller><audio slot="media" preload="metadata" crossorigin="anonymous"></audio> <!></media-controller></div></div></section>`), Player[$.FILENAME], [
 	[
 		25,
 		0,
@@ -6299,6 +6548,66 @@ export default function SearchBox($$anchor, $$props) {
 }
 
 $.delegate(['keydown', 'input', 'click']);
+=== 1342 src/lib/search/SearchBox.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 142,
+			"column": 1,
+			"character": 2989
+		},
+		"end": {
+			"line": 142,
+			"column": 19,
+			"character": 3007
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:select` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 170,
+			"column": 6,
+			"character": 3735
+		},
+		"end": {
+			"line": 173,
+			"column": 8,
+			"character": 3811
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 202,
+			"column": 40,
+			"character": 4609
+		},
+		"end": {
+			"line": 202,
+			"column": 82,
+			"character": 4651
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:select` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 213,
+			"column": 8,
+			"character": 4932
+		},
+		"end": {
+			"line": 216,
+			"column": 10,
+			"character": 5014
+		}
+	}
+]
+
 === 2205 src/lib/search/SearchResultList.svelte	css
 
 	.remove-from-recent.svelte-qth84j {
@@ -6672,6 +6981,24 @@ export default function SearchResults($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 365 src/lib/search/SearchResults.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:select` to forward events is deprecated. Accept and forward a callback prop such as `onselect` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 37,
+			"character": 292
+		},
+		"end": {
+			"line": 14,
+			"column": 46,
+			"character": 301
+		}
+	}
+]
+
 === 96 src/lib/share/HairButton.svelte	css
 
 	button.svelte-a8z3u7 {
@@ -7027,6 +7354,24 @@ export default function ShareWindow($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 308 src/lib/share/ShareWindow.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 36,
+			"column": 1,
+			"character": 724
+		},
+		"end": {
+			"line": 36,
+			"column": 19,
+			"character": 742
+		}
+	}
+]
+
 === 91 src/lib/theme/ThemeToggle.svelte	css
 
 	button.svelte-1flis1a {
@@ -7626,6 +7971,24 @@ export default function ThemeMaker($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 310 src/params/ThemeMaker.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 53,
+			"column": 2,
+			"character": 1620
+		},
+		"end": {
+			"line": 53,
+			"column": 18,
+			"character": 1636
+		}
+	}
+]
+
 === 659 src/routes/(blank)/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -7778,7 +8141,7 @@ export default function _layout($$anchor, $$props) {
 		padding: 0;
 	}
 
-=== 8291 src/routes/(blank)/embed/[show_number]/+page.svelte	js
+=== 8288 src/routes/(blank)/embed/[show_number]/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7797,7 +8160,7 @@ import { fade } from 'svelte/transition';
 import { episode_share_status } from '$/state/player.js';
 import { browser } from '$app/environment';
 
-var root = $.add_locations($.from_html(`<media-controller><audio slot="media" preload="metadata" crossorigin="anonymous"></audio> <media-control-bar><div class="media-controls svelte-5isbmk"><media-play-button><span slot="play" style="--icon_size: 32px;"><!></span> <span slot="pause" style="--icon_size: 32px;"><!></span></media-play-button></div> <div class="media-range svelte-5isbmk"><media-time-display></media-time-display> <div class="media-range-bookmarks svelte-5isbmk"><media-time-range></media-time-range></div> <media-duration-display></media-duration-display></div> <div class="media-sound"><media-playback-rate-button></media-playback-rate-button></div></media-control-bar></media-controller>`, 2), _page[$.FILENAME], [
+var root = $.add_locations($.from_html(`<media-controller><audio slot="media" preload="metadata" crossorigin="anonymous"></audio> <media-control-bar><div class="media-controls svelte-5isbmk"><media-play-button><span slot="play" style="--icon_size: 32px;"><!></span> <span slot="pause" style="--icon_size: 32px;"><!></span></media-play-button></div> <div class="media-range svelte-5isbmk"><media-time-display></media-time-display> <div class="media-range-bookmarks svelte-5isbmk"><media-time-range></media-time-range></div> <media-duration-display></media-duration-display></div> <div class="media-sound"><media-playback-rate-button></media-playback-rate-button></div></media-control-bar></media-controller>`), _page[$.FILENAME], [
 	[
 		39,
 		4,
@@ -8738,11 +9101,11 @@ export default function ShowOg($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1074 src/routes/(blank)/og/[show_number_or_title]/ShowOg.svelte	warnings.json
+=== 1752 src/routes/(blank)/og/[show_number_or_title]/ShowOg.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 2,
@@ -8756,7 +9119,7 @@ export default function ShowOg($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 27,
@@ -8770,7 +9133,7 @@ export default function ShowOg($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 27,
 			"column": 6,
@@ -8780,6 +9143,34 @@ export default function ShowOg($$anchor, $$props) {
 			"line": 27,
 			"column": 10,
 			"character": 706
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 103,
+			"column": 37,
+			"character": 3080
+		},
+		"end": {
+			"line": 103,
+			"column": 63,
+			"character": 3106
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 103,
+			"column": 6,
+			"character": 3049
+		},
+		"end": {
+			"line": 103,
+			"column": 17,
+			"character": 3060
 		}
 	}
 ]
@@ -9465,6 +9856,24 @@ export default function Header($$anchor, $$props) {
 
 	return $$pop;
 }
+=== 344 src/routes/(site)/Header.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 13,
+			"column": 28,
+			"character": 323
+		},
+		"end": {
+			"line": 13,
+			"column": 45,
+			"character": 340
+		}
+	}
+]
+
 === 1250 src/routes/(site)/MobileNav.svelte	css
 
 	.mobile_nav.svelte-1d8gtus {
@@ -9724,6 +10133,24 @@ export default function UserMenu($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 308 src/routes/(site)/UserMenu.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 23,
+			"column": 9,
+			"character": 549
+		},
+		"end": {
+			"line": 23,
+			"column": 58,
+			"character": 598
+		}
+	}
+]
+
 === 2180 src/routes/(site)/about/+page.svelte	css
 
 	img.avatar.svelte-1xhdrad {
@@ -10252,6 +10679,94 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 1857 src/routes/(site)/about/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 107,
+			"column": 4,
+			"character": 2839
+		},
+		"end": {
+			"line": 107,
+			"column": 11,
+			"character": 2846
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 133,
+			"column": 4,
+			"character": 3610
+		},
+		"end": {
+			"line": 133,
+			"column": 11,
+			"character": 3617
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 156,
+			"column": 4,
+			"character": 4316
+		},
+		"end": {
+			"line": 156,
+			"column": 11,
+			"character": 4323
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 173,
+			"column": 4,
+			"character": 4829
+		},
+		"end": {
+			"line": 173,
+			"column": 11,
+			"character": 4836
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 195,
+			"column": 4,
+			"character": 5534
+		},
+		"end": {
+			"line": 195,
+			"column": 11,
+			"character": 5541
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 216,
+			"column": 8,
+			"character": 6176
+		},
+		"end": {
+			"line": 216,
+			"column": 15,
+			"character": 6183
+		}
+	}
+]
+
 === 251 src/routes/(site)/admin/+layout.svelte	css
 
 	nav.svelte-1k5m4xw {
@@ -10346,6 +10861,24 @@ export default function _layout($$anchor, $$props) {
 
 	return $$pop;
 }
+=== 343 src/routes/(site)/admin/+layout.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 38,
+			"column": 5,
+			"character": 549
+		},
+		"end": {
+			"line": 38,
+			"column": 52,
+			"character": 596
+		}
+	}
+]
+
 === 1286 src/routes/(site)/admin/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -10504,6 +11037,24 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 309 src/routes/(site)/admin/cache/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 13,
+			"column": 30,
+			"character": 310
+		},
+		"end": {
+			"line": 13,
+			"column": 57,
+			"character": 337
+		}
+	}
+]
+
 === 226 src/routes/(site)/admin/shows/+page.svelte	css
 
 	tr.svelte-19oyn9c {
@@ -10997,6 +11548,52 @@ export default function _page($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 922 src/routes/(site)/admin/shows/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 20,
+			"column": 49,
+			"character": 574
+		},
+		"end": {
+			"line": 20,
+			"column": 76,
+			"character": 601
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 24,
+			"column": 44,
+			"character": 713
+		},
+		"end": {
+			"line": 24,
+			"column": 71,
+			"character": 740
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 37,
+			"column": 3,
+			"character": 1044
+		},
+		"end": {
+			"line": 37,
+			"column": 30,
+			"character": 1071
+		}
+	}
+]
+
 === 748 src/routes/(site)/admin/shows/[show_number]/+page.svelte	css
 
 	form.svelte-jf39l4 {
@@ -11229,6 +11826,24 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 344 src/routes/(site)/admin/shows/[show_number]/+page.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 28,
+			"character": 689
+		},
+		"end": {
+			"line": 31,
+			"column": 56,
+			"character": 717
+		}
+	}
+]
+
 === 333 src/routes/(site)/admin/shows/[show_number]/Dump.svelte	css
 
 	table.svelte-1u1fciw {
@@ -11455,11 +12070,11 @@ export default function Dump_1($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 361 src/routes/(site)/admin/shows/[show_number]/Dump.svelte	warnings.json
+=== 369 src/routes/(site)/admin/shows/[show_number]/Dump.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 10,
 			"column": 30,
@@ -12077,6 +12692,38 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 615 src/routes/(site)/admin/transcripts/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 17,
+			"column": 51,
+			"character": 428
+		},
+		"end": {
+			"line": 17,
+			"column": 78,
+			"character": 455
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 20,
+			"column": 55,
+			"character": 577
+		},
+		"end": {
+			"line": 20,
+			"column": 82,
+			"character": 604
+		}
+	}
+]
+
 === 3448 src/routes/(site)/admin/videos/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -12334,11 +12981,11 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 361 src/routes/(site)/admin/videos/[playlist_id]/+page.svelte	warnings.json
+=== 369 src/routes/(site)/admin/videos/[playlist_id]/+page.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 11,
 			"column": 30,
@@ -13074,11 +13721,11 @@ export default function _page($$anchor, $$props) {
 }
 
 $.delegate(['click']);
-=== 359 src/routes/(site)/login/+page.svelte	warnings.json
+=== 672 src/routes/(site)/login/+page.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 8,
 			"column": 18,
@@ -13088,6 +13735,20 @@ $.delegate(['click']);
 			"line": 8,
 			"column": 22,
 			"character": 241
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 16,
+			"column": 9,
+			"character": 398
+		},
+		"end": {
+			"line": 16,
+			"column": 58,
+			"character": 447
 		}
 	}
 ]
@@ -13846,11 +14507,11 @@ export default function _layout($$anchor, $$props) {
 }
 
 $.delegate(['click']);
-=== 1442 src/routes/(site)/show/[show_number]/[slug]/+layout.svelte	warnings.json
+=== 2471 src/routes/(site)/show/[show_number]/[slug]/+layout.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 55,
 			"column": 8,
@@ -13864,7 +14525,7 @@ $.delegate(['click']);
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 56,
 			"column": 24,
@@ -13878,7 +14539,7 @@ $.delegate(['click']);
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 59,
 			"column": 15,
@@ -13892,7 +14553,7 @@ $.delegate(['click']);
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 62,
 			"column": 15,
@@ -13902,6 +14563,48 @@ $.delegate(['click']);
 			"line": 62,
 			"column": 19,
 			"character": 2096
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 147,
+			"column": 7,
+			"character": 4273
+		},
+		"end": {
+			"line": 147,
+			"column": 23,
+			"character": 4289
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 154,
+			"column": 2,
+			"character": 4390
+		},
+		"end": {
+			"line": 154,
+			"column": 59,
+			"character": 4447
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 158,
+			"column": 2,
+			"character": 4533
+		},
+		"end": {
+			"line": 158,
+			"column": 58,
+			"character": 4589
 		}
 	}
 ]
@@ -15028,7 +15731,7 @@ export default function _layout($$anchor, $$props) {
 		color: var(--fg_demo_color);
 	}
 
-=== 5003 src/routes/(site)/system/colors/+page.svelte	js
+=== 5063 src/routes/(site)/system/colors/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15194,7 +15897,7 @@ export default function _page($$anchor, $$props) {
 			return $.get(type);
 		},
 		function set($$value) {
-			$.set(type, $$value);
+			$.set(type, select.multiple ? $.proxy_selection($.get(type), $$value) : $$value);
 		}
 	);
 
@@ -15528,11 +16231,11 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 359 src/routes/(site)/system/theme/+page.svelte	warnings.json
+=== 367 src/routes/(site)/system/theme/+page.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 8,
 			"column": 18,
@@ -15859,7 +16562,7 @@ export default function _page($$anchor, $$props) {
 		width: 100%;
 	}
 
-=== 3422 src/routes/(site)/videos/[p_slug]/[v_slug]/+page.svelte	js
+=== 3419 src/routes/(site)/videos/[p_slug]/[v_slug]/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15870,7 +16573,7 @@ import ShowCard from '$/lib/ShowCard.svelte';
 
 var root = $.add_locations($.from_html(`<h2 class="h5">Related Shows</h2>`), _page[$.FILENAME], [[36, 5]]);
 
-var root_1 = $.add_locations($.from_html(`<div class="video_page layout full svelte-fkg8c8"><div class="content"><youtube-video></youtube-video> <h1 class="h3"> </h1></div> <section class="layout full"><div class="main"></div> <aside class="sidebar"><!> <!></aside></section></div>`, 2), _page[$.FILENAME], [
+var root_1 = $.add_locations($.from_html(`<div class="video_page layout full svelte-fkg8c8"><div class="content"><youtube-video></youtube-video> <h1 class="h3"> </h1></div> <section class="layout full"><div class="main"></div> <aside class="sidebar"><!> <!></aside></section></div>`), _page[$.FILENAME], [
 	[
 		24,
 		1,

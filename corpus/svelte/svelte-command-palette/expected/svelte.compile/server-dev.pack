@@ -1032,6 +1032,38 @@ Navbar.render = function () {
 };
 
 export default Navbar;
+=== 689 src/components/Navbar.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 35,
+			"column": 27,
+			"character": 1584
+		},
+		"end": {
+			"line": 35,
+			"column": 52,
+			"character": 1609
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 36,
+			"column": 39,
+			"character": 1650
+		},
+		"end": {
+			"line": 36,
+			"column": 92,
+			"character": 1703
+		}
+	}
+]
+
 === 2875 src/components/Sidebar.svelte	css
 
 	.sidebar-toggle.svelte-181dlmc {
@@ -1341,6 +1373,38 @@ Sidebar.render = function () {
 };
 
 export default Sidebar;
+=== 688 src/components/Sidebar.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 66,
+			"column": 23,
+			"character": 1574
+		},
+		"end": {
+			"line": 66,
+			"column": 52,
+			"character": 1603
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 86,
+			"column": 8,
+			"character": 2259
+		},
+		"end": {
+			"line": 86,
+			"column": 55,
+			"character": 2306
+		}
+	}
+]
+
 === 3311 src/lib/components/CommandPalette.svelte	css
 
 	.sr-only.svelte-wh9uu8 {
@@ -1875,6 +1939,52 @@ CommandPalette.render = function () {
 };
 
 export default CommandPalette;
+=== 1039 src/lib/components/CommandPalette.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 327,
+			"column": 4,
+			"character": 9937
+		},
+		"end": {
+			"line": 327,
+			"column": 32,
+			"character": 9965
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 338,
+			"column": 6,
+			"character": 10157
+		},
+		"end": {
+			"line": 338,
+			"column": 36,
+			"character": 10187
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 368,
+			"column": 9,
+			"character": 11140
+		},
+		"end": {
+			"line": 368,
+			"column": 35,
+			"character": 11166
+		}
+	}
+]
+
 === 882 src/lib/components/KeyboardButton.svelte	css
 
 	/* Default: Dark mode styles */
@@ -1915,7 +2025,7 @@ export default CommandPalette;
 		}
 	}
 
-=== 1495 src/lib/components/KeyboardButton.svelte	js
+=== 1515 src/lib/components/KeyboardButton.svelte	js
 KeyboardButton[$.FILENAME] = 'src/lib/components/KeyboardButton.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1941,7 +2051,7 @@ function KeyboardButton($$renderer, $$props) {
 
 			if (children) {
 				$$renderer.push('<!--[0-->');
-				children($$renderer);
+				$.validate_snippet(children)($$renderer);
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push('<!--[-1-->');
@@ -1961,7 +2071,25 @@ KeyboardButton.render = function () {
 };
 
 export default KeyboardButton;
-=== 1429 src/lib/components/Portal.svelte	js
+=== 343 src/lib/components/KeyboardButton.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 1,
+			"character": 818
+		},
+		"end": {
+			"line": 28,
+			"column": 25,
+			"character": 842
+		}
+	}
+]
+
+=== 1449 src/lib/components/Portal.svelte	js
 Portal[$.FILENAME] = 'src/lib/components/Portal.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -2004,7 +2132,7 @@ function Portal($$renderer, $$props) {
 
 			if (children) {
 				$$renderer.push('<!--[0-->');
-				children($$renderer);
+				$.validate_snippet(children)($$renderer);
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push('<!--[-1-->');
@@ -2022,6 +2150,24 @@ Portal.render = function () {
 };
 
 export default Portal;
+=== 308 src/lib/components/Portal.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 39,
+			"column": 5,
+			"character": 825
+		},
+		"end": {
+			"line": 39,
+			"column": 24,
+			"character": 844
+		}
+	}
+]
+
 === 2669 src/lib/components/Result.svelte	css
 
 	.cp-result.svelte-16jqtxf {
@@ -2151,7 +2297,7 @@ export default Portal;
 		}
 	}
 
-=== 5986 src/lib/components/Result.svelte	js
+=== 6006 src/lib/components/Result.svelte	js
 Result[$.FILENAME] = 'src/lib/components/Result.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -2230,7 +2376,7 @@ function Result($$renderer, $$props) {
 
 				if (typeof actionProp.icon === 'function') {
 					$$renderer.push('<!--[0-->');
-					actionProp.icon($$renderer);
+					$.validate_snippet(actionProp.icon)($$renderer);
 					$$renderer.push(`<!---->`);
 				} else if (typeof actionProp.icon === 'string') {
 					$$renderer.push('<!--[1-->');
@@ -2338,6 +2484,38 @@ Result.render = function () {
 };
 
 export default Result;
+=== 690 src/lib/components/Result.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 83,
+			"column": 1,
+			"character": 1926
+		},
+		"end": {
+			"line": 83,
+			"column": 28,
+			"character": 1953
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 115,
+			"column": 53,
+			"character": 3026
+		},
+		"end": {
+			"line": 115,
+			"column": 76,
+			"character": 3049
+		}
+	}
+]
+
 === 1889 src/lib/components/ResultPanel.svelte	css
 
 	.cp-results.svelte-1wexb39 {
@@ -2428,7 +2606,7 @@ export default Result;
 		}
 	}
 
-=== 4114 src/lib/components/ResultPanel.svelte	js
+=== 4134 src/lib/components/ResultPanel.svelte	js
 ResultPanel[$.FILENAME] = 'src/lib/components/ResultPanel.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -2499,7 +2677,7 @@ function ResultPanel($$renderer, $$props) {
 
 				if (emptyState) {
 					$$renderer.push('<!--[0-->');
-					emptyState($$renderer);
+					$.validate_snippet(emptyState)($$renderer);
 					$$renderer.push(`<!---->`);
 				} else {
 					$$renderer.push(`<!--[-1--><div class="cp-empty-content svelte-1wexb39">`);
@@ -2545,13 +2723,31 @@ ResultPanel.render = function () {
 };
 
 export default ResultPanel;
+=== 345 src/lib/components/ResultPanel.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 36,
+			"column": 2,
+			"character": 1114
+		},
+		"end": {
+			"line": 36,
+			"column": 30,
+			"character": 1142
+		}
+	}
+]
+
 === 48 src/routes/+layout.svelte	css
 
 	main.svelte-12qhfyh {
 		min-height: 100vh;
 	}
 
-=== 2296 src/routes/+layout.svelte	js
+=== 2316 src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -2600,7 +2796,7 @@ function _layout($$renderer, $$props) {
 			Navbar($$renderer, {});
 			$$renderer.push(`<!----> <main class="svelte-12qhfyh">`);
 			$.push_element($$renderer, 'main', 34, 0);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!----></main>`);
 			$.pop_element();
 		},
@@ -3009,7 +3205,7 @@ export default _page;
 		}
 	}
 
-=== 5604 src/routes/docs/+layout.svelte	js
+=== 5624 src/routes/docs/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/docs/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3220,7 +3416,7 @@ function _layout($$renderer, $$props) {
 			$.push_element($$renderer, 'main', 164, 1);
 			$$renderer.push(`<article class="docs-content svelte-1bpnej">`);
 			$.push_element($$renderer, 'article', 165, 2);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!----></article>`);
 			$.pop_element();
 			$$renderer.push(`</main>`);

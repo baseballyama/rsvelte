@@ -1114,7 +1114,7 @@ export default Output;
 	}
 ]
 
-=== 629 packages/enhanced-img/test/apps/basics/src/routes/+layout.svelte	js
+=== 655 packages/enhanced-img/test/apps/basics/src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/enhanced-img/test/apps/basics/src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1125,7 +1125,7 @@ function _layout($$renderer, $$props) {
 			/** @type {{children?: import('svelte').Snippet}} */
 			let { children } = $$props;
 
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -1285,7 +1285,7 @@ Error.render = function () {
 };
 
 export default Error;
-=== 553 packages/kit/src/runtime/components/layout.svelte	js
+=== 573 packages/kit/src/runtime/components/layout.svelte	js
 Layout[$.FILENAME] = 'packages/kit/src/runtime/components/layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1295,7 +1295,7 @@ function Layout($$renderer, $$props) {
 		($$renderer) => {
 			const { children } = $$props;
 
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		Layout
@@ -1496,7 +1496,7 @@ _error.render = function () {
 };
 
 export default _error;
-=== 623 packages/kit/test/apps/async/src/routes/+layout.svelte	js
+=== 649 packages/kit/test/apps/async/src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1508,7 +1508,7 @@ function _layout($$renderer, $$props) {
 			const { children } = $$props;
 
 			setup();
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -3994,6 +3994,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 307 packages/kit/test/apps/async/src/routes/remote/server-action/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 9,
+			"column": 20,
+			"character": 147
+		},
+		"end": {
+			"line": 9,
+			"column": 31,
+			"character": 158
+		}
+	}
+]
+
 === 915 packages/kit/test/apps/async/src/routes/remote/server-endpoint/+page.svelte	js
 _page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/server-endpoint/+page.svelte';
 
@@ -4164,7 +4182,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 861 packages/kit/test/apps/async/src/routes/server-error-boundary/+layout.svelte	js
+=== 887 packages/kit/test/apps/async/src/routes/server-error-boundary/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/server-error-boundary/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -4181,7 +4199,7 @@ function _layout($$renderer, $$props) {
 			$$renderer.push(`Nested Layout</h2>`);
 			$.pop_element();
 			$$renderer.push(` `);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 		},
@@ -4242,7 +4260,7 @@ _error.render = function () {
 };
 
 export default _error;
-=== 763 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+layout.svelte	js
+=== 789 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -4256,7 +4274,7 @@ function _layout($$renderer, $$props) {
 
 			$$renderer.push(`<div id="throwing-layout">`);
 			$.push_element($$renderer, 'div', 7, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 		},
@@ -4602,6 +4620,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 309 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/b/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 11,
+			"column": 20,
+			"character": 139
+		},
+		"end": {
+			"line": 11,
+			"column": 31,
+			"character": 150
+		}
+	}
+]
+
 === 747 packages/kit/test/apps/basics/src/routes/accessibility/b/+page.svelte	js
 _page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/accessibility/b/+page.svelte';
 
@@ -4731,6 +4767,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 309 packages/kit/test/apps/basics/src/routes/accessibility/c/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 11,
+			"column": 20,
+			"character": 139
+		},
+		"end": {
+			"line": 11,
+			"column": 31,
+			"character": 150
+		}
+	}
+]
+
 === 731 packages/kit/test/apps/basics/src/routes/actions/cross-page/destination/+error.svelte	js
 _error[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/actions/cross-page/destination/+error.svelte';
 
@@ -4810,6 +4864,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 307 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 1,
+			"character": 184
+		},
+		"end": {
+			"line": 13,
+			"column": 4,
+			"character": 273
+		}
+	}
+]
+
 === 833 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+error.svelte	js
 _error[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+error.svelte';
 
@@ -4880,6 +4952,52 @@ _page.render = function () {
 };
 
 export default _page;
+=== 917 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 73,
+			"character": 132
+		},
+		"end": {
+			"line": 5,
+			"column": 84,
+			"character": 143
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 9,
+			"column": 83,
+			"character": 275
+		},
+		"end": {
+			"line": 9,
+			"column": 94,
+			"character": 286
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 13,
+			"column": 84,
+			"character": 419
+		},
+		"end": {
+			"line": 13,
+			"column": 95,
+			"character": 430
+		}
+	}
+]
+
 === 944 packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte	js
 _page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte';
 
@@ -4910,6 +5028,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 305 packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 20,
+			"character": 79
+		},
+		"end": {
+			"line": 5,
+			"column": 31,
+			"character": 90
+		}
+	}
+]
+
 === 739 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+error.svelte	js
 _error[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+error.svelte';
 
@@ -4960,6 +5096,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 305 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 20,
+			"character": 79
+		},
+		"end": {
+			"line": 5,
+			"column": 31,
+			"character": 90
+		}
+	}
+]
+
 === 805 packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte	js
 _page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte';
 
@@ -4987,6 +5141,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 305 packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 20,
+			"character": 79
+		},
+		"end": {
+			"line": 5,
+			"column": 31,
+			"character": 90
+		}
+	}
+]
+
 === 137 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/+page.svelte	css
 
 	body {
@@ -5681,7 +5853,7 @@ export default _page;
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 12,
 			"column": 0,
@@ -5989,7 +6161,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 1463 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+layout.svelte	js
+=== 1483 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -6021,7 +6193,7 @@ function _layout($$renderer, $$props) {
 			$$renderer.push(`</ul>`);
 			$.pop_element();
 			$$renderer.push(` `);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -8069,7 +8241,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 1571 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+layout.svelte	js
+=== 1591 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -8101,7 +8273,7 @@ function _layout($$renderer, $$props) {
 			$$renderer.push(`</nav>`);
 			$.pop_element();
 			$$renderer.push(` `);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -8912,7 +9084,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 712 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/+layout.svelte	js
+=== 732 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -8927,7 +9099,7 @@ function _layout($$renderer, $$props) {
 				return () => {};
 			});
 
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -9188,7 +9360,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 1260 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/event/+layout.svelte	js
+=== 1280 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/event/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/event/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -9214,7 +9386,7 @@ function _layout($$renderer, $$props) {
 			$$renderer.push(`b</a>`);
 			$.pop_element();
 			$$renderer.push(` `);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -10206,7 +10378,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 888 packages/kit/test/apps/basics/src/routes/params-prop/+layout.svelte	js
+=== 908 packages/kit/test/apps/basics/src/routes/params-prop/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/params-prop/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -10225,7 +10397,7 @@ function _layout($$renderer, $$props) {
 			$$renderer.push(`456</a>`);
 			$.pop_element();
 			$$renderer.push(` `);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -11892,8 +12064,22 @@ _page.render = function () {
 };
 
 export default _page;
-=== 347 packages/kit/test/apps/basics/src/routes/routing/hashes/pagestate/+page.svelte	warnings.json
+=== 714 packages/kit/test/apps/basics/src/routes/routing/hashes/pagestate/+page.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:hashchange` to listen to the hashchange event is deprecated. Use the event attribute `onhashchange` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 15,
+			"column": 15,
+			"character": 220
+		},
+		"end": {
+			"line": 15,
+			"column": 39,
+			"character": 244
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`hash` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -12406,6 +12592,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 364 packages/kit/test/apps/basics/src/routes/routing/preloading/hash-route/+page.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:popstate` to listen to the popstate event is deprecated. Use the event attribute `onpopstate` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 15,
+			"character": 532
+		},
+		"end": {
+			"line": 28,
+			"column": 39,
+			"character": 556
+		}
+	}
+]
+
 === 1663 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/+page.svelte	js
 _page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/+page.svelte';
 
@@ -12831,7 +13035,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 2296 packages/kit/test/apps/basics/src/routes/routing/trailing-slash-server/+layout.svelte	js
+=== 2316 packages/kit/test/apps/basics/src/routes/routing/trailing-slash-server/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/routing/trailing-slash-server/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -12887,7 +13091,7 @@ function _layout($$renderer, $$props) {
 			$$renderer.push(`${$.escape(data.pathname)}</p>`);
 			$.pop_element();
 			$$renderer.push(` `);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -13323,6 +13527,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 307 packages/kit/test/apps/basics/src/routes/serialization-form-enhanced/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 7,
+			"column": 20,
+			"character": 118
+		},
+		"end": {
+			"line": 7,
+			"column": 31,
+			"character": 129
+		}
+	}
+]
+
 === 1126 packages/kit/test/apps/basics/src/routes/serialization-form-non-enhanced/+page.svelte	js
 _page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/serialization-form-non-enhanced/+page.svelte';
 
@@ -14381,7 +14603,7 @@ export default _page;
 	}
 ]
 
-=== 1103 packages/kit/test/apps/basics/src/routes/snapshot/helper/+layout.svelte	js
+=== 1123 packages/kit/test/apps/basics/src/routes/snapshot/helper/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/snapshot/helper/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -14408,7 +14630,7 @@ function _layout($$renderer, $$props) {
 			$$renderer.push(`</label>`);
 			$.pop_element();
 			$$renderer.push(` `);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -14785,7 +15007,7 @@ export default _layout;
 	}
 ]
 
-=== 1201 packages/kit/test/apps/basics/src/routes/state/data/state-update/+layout.svelte	js
+=== 1221 packages/kit/test/apps/basics/src/routes/state/data/state-update/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/state/data/state-update/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -14812,7 +15034,7 @@ function _layout($$renderer, $$props) {
 			$$renderer.push(`b</a>`);
 			$.pop_element();
 			$$renderer.push(` `);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -15252,6 +15474,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 308 packages/kit/test/apps/basics/src/routes/use-action/focus-and-scroll/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 15,
+			"column": 8,
+			"character": 367
+		},
+		"end": {
+			"line": 15,
+			"column": 26,
+			"character": 385
+		}
+	}
+]
+
 === 666 packages/kit/test/apps/basics/src/routes/xss/[path]/+page.svelte	js
 _page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/xss/[path]/+page.svelte';
 
@@ -15788,7 +16028,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 2321 packages/kit/test/apps/hash-based-routing/src/routes/+layout.svelte	js
+=== 2341 packages/kit/test/apps/hash-based-routing/src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/kit/test/apps/hash-based-routing/src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -15847,7 +16087,7 @@ function _layout($$renderer, $$props) {
 			$$renderer.push(`shallow replace /#/a#b</button>`);
 			$.pop_element();
 			$$renderer.push(` `);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -17359,7 +17599,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 1674 packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte	js
+=== 1694 packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -17404,7 +17644,7 @@ function _layout($$renderer, $$props) {
 			$$renderer.push(`</ul>`);
 			$.pop_element();
 			$$renderer.push(` `);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -17613,7 +17853,7 @@ _error.render = function () {
 };
 
 export default _error;
-=== 645 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+layout.svelte	js
+=== 671 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/kit/test/apps/prerendered-app-error-pages/src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -17625,7 +17865,7 @@ function _layout($$renderer, $$props) {
 			const { children } = $$props;
 
 			setup();
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -17708,20 +17948,6 @@ export default _page;
 === 665 packages/kit/test/apps/writes/src/routes/double-mount/+page.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 8,
-			"character": 8
-		},
-		"end": {
-			"line": 1,
-			"column": 24,
-			"character": 24
-		}
-	},
-	{
 		"code": "non_reactive_update",
 		"message": "`mounted` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
 		"start": {
@@ -17733,6 +17959,20 @@ export default _page;
 			"line": 13,
 			"column": 12,
 			"character": 232
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"column": 24,
+			"character": 24
 		}
 	}
 ]

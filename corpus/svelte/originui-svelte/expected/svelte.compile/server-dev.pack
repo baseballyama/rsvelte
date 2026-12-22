@@ -915,11 +915,11 @@ Team_switcher.render = function () {
 };
 
 export default Team_switcher;
-=== 368 src/lib/components/_extras/navbars/team-switcher.svelte	warnings.json
+=== 376 src/lib/components/_extras/navbars/team-switcher.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `defaultTeam`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `defaultTeam`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 20,
 			"column": 27,
@@ -31844,11 +31844,11 @@ Pagination_06.render = function () {
 };
 
 export default Pagination_06;
-=== 1107 src/lib/components/paginations/pagination-06.svelte	warnings.json
+=== 1131 src/lib/components/paginations/pagination-06.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 27,
 			"column": 2,
@@ -31862,7 +31862,7 @@ export default Pagination_06;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 28,
 			"column": 2,
@@ -31876,7 +31876,7 @@ export default Pagination_06;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 2,
@@ -32066,11 +32066,11 @@ Pagination_07.render = function () {
 };
 
 export default Pagination_07;
-=== 1107 src/lib/components/paginations/pagination-07.svelte	warnings.json
+=== 1131 src/lib/components/paginations/pagination-07.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 2,
@@ -32084,7 +32084,7 @@ export default Pagination_07;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 30,
 			"column": 2,
@@ -32098,7 +32098,7 @@ export default Pagination_07;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 31,
 			"column": 2,
@@ -32259,11 +32259,11 @@ Pagination_08.render = function () {
 };
 
 export default Pagination_08;
-=== 1107 src/lib/components/paginations/pagination-08.svelte	warnings.json
+=== 1131 src/lib/components/paginations/pagination-08.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 2,
@@ -32277,7 +32277,7 @@ export default Pagination_08;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 30,
 			"column": 2,
@@ -32291,7 +32291,7 @@ export default Pagination_08;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 31,
 			"column": 2,
@@ -32542,11 +32542,11 @@ Pagination_09.render = function () {
 };
 
 export default Pagination_09;
-=== 1107 src/lib/components/paginations/pagination-09.svelte	warnings.json
+=== 1131 src/lib/components/paginations/pagination-09.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 28,
 			"column": 2,
@@ -32560,7 +32560,7 @@ export default Pagination_09;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 2,
@@ -32574,7 +32574,7 @@ export default Pagination_09;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 30,
 			"column": 2,
@@ -33027,11 +33027,11 @@ Pagination_11.render = function () {
 };
 
 export default Pagination_11;
-=== 367 src/lib/components/paginations/pagination-11.svelte	warnings.json
+=== 375 src/lib/components/paginations/pagination-11.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 21,
 			"column": 62,
@@ -33216,11 +33216,11 @@ Pagination_12.render = function () {
 };
 
 export default Pagination_12;
-=== 1107 src/lib/components/paginations/pagination-12.svelte	warnings.json
+=== 1131 src/lib/components/paginations/pagination-12.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 2,
@@ -33234,7 +33234,7 @@ export default Pagination_12;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 30,
 			"column": 2,
@@ -33248,7 +33248,7 @@ export default Pagination_12;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 31,
 			"column": 2,
@@ -43980,6 +43980,24 @@ Select_45.render = function () {
 };
 
 export default Select_45;
+=== 382 src/lib/components/selects/select-45.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 105,
+			"column": 6,
+			"character": 2566
+		},
+		"end": {
+			"line": 105,
+			"column": 48,
+			"character": 2608
+		}
+	}
+]
+
 === 2593 src/lib/components/selects/select-48.svelte	js
 Select_48[$.FILENAME] = 'src/lib/components/selects/select-48.svelte';
 
@@ -50411,7 +50429,7 @@ Table_11.render = function () {
 };
 
 export default Table_11;
-=== 9227 src/lib/components/tables/table-12.svelte	js
+=== 9264 src/lib/components/tables/table-12.svelte	js
 Table_12[$.FILENAME] = 'src/lib/components/tables/table-12.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -50663,6 +50681,8 @@ function Table_12($$renderer, $$props) {
 									}),
 									$$slots: { default: true }
 								});
+
+								$$renderer.push(`<!---->`);
 							}
 
 							$$renderer.push(`<!--]-->`);
@@ -50729,7 +50749,7 @@ Table_12.render = function () {
 };
 
 export default Table_12;
-=== 22845 src/lib/components/tables/table-13.svelte	js
+=== 22882 src/lib/components/tables/table-13.svelte	js
 Table_13[$.FILENAME] = 'src/lib/components/tables/table-13.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -51444,6 +51464,8 @@ function Table_13($$renderer, $$props) {
 									}),
 									$$slots: { default: true }
 								});
+
+								$$renderer.push(`<!---->`);
 							}
 
 							$$renderer.push(`<!--]-->`);
@@ -51476,22 +51498,8 @@ Table_13.render = function () {
 };
 
 export default Table_13;
-=== 1357 src/lib/components/tables/table-13.svelte	warnings.json
+=== 2881 src/lib/components/tables/table-13.svelte	warnings.json
 [
-	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 8,
-			"character": 8
-		},
-		"end": {
-			"line": 1,
-			"column": 24,
-			"character": 24
-		}
-	},
 	{
 		"code": "a11y_no_noninteractive_tabindex",
 		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
@@ -51533,10 +51541,80 @@ export default Table_13;
 			"column": 52,
 			"character": 12128
 		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 496,
+			"column": 1,
+			"character": 13270
+		},
+		"end": {
+			"line": 496,
+			"column": 99,
+			"character": 13368
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 497,
+			"column": 1,
+			"character": 13370
+		},
+		"end": {
+			"line": 497,
+			"column": 53,
+			"character": 13422
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 498,
+			"column": 1,
+			"character": 13424
+		},
+		"end": {
+			"line": 498,
+			"column": 68,
+			"character": 13491
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 499,
+			"column": 1,
+			"character": 13493
+		},
+		"end": {
+			"line": 499,
+			"column": 75,
+			"character": 13567
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"column": 24,
+			"character": 24
+		}
 	}
 ]
 
-=== 9851 src/lib/components/tables/table-14.svelte	js
+=== 9888 src/lib/components/tables/table-14.svelte	js
 Table_14[$.FILENAME] = 'src/lib/components/tables/table-14.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -51814,6 +51892,8 @@ function Table_14($$renderer, $$props) {
 									}),
 									$$slots: { default: true }
 								});
+
+								$$renderer.push(`<!---->`);
 							}
 
 							$$renderer.push(`<!--]-->`);
@@ -51906,7 +51986,7 @@ export default Table_14;
 	}
 ]
 
-=== 15289 src/lib/components/tables/table-15.svelte	js
+=== 15326 src/lib/components/tables/table-15.svelte	js
 Table_15[$.FILENAME] = 'src/lib/components/tables/table-15.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -52295,6 +52375,8 @@ function Table_15($$renderer, $$props) {
 									}),
 									$$slots: { default: true }
 								});
+
+								$$renderer.push(`<!---->`);
 							}
 
 							$$renderer.push(`<!--]-->`);
@@ -52327,8 +52409,50 @@ Table_15.render = function () {
 };
 
 export default Table_15;
-=== 728 src/lib/components/tables/table-15.svelte	warnings.json
+=== 3002 src/lib/components/tables/table-15.svelte	warnings.json
 [
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 206,
+			"column": 6,
+			"character": 5066
+		},
+		"end": {
+			"line": 206,
+			"column": 53,
+			"character": 5113
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 207,
+			"column": 6,
+			"character": 5120
+		},
+		"end": {
+			"line": 207,
+			"column": 94,
+			"character": 5208
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 208,
+			"column": 6,
+			"character": 5215
+		},
+		"end": {
+			"line": 209,
+			"column": 71,
+			"character": 5315
+		}
+	},
 	{
 		"code": "a11y_no_static_element_interactions",
 		"message": "`<div>` with a dblclick, mousedown or touchstart handler must have an ARIA role\nhttps://svelte.dev/e/a11y_no_static_element_interactions",
@@ -52356,10 +52480,52 @@ export default Table_15;
 			"column": 11,
 			"character": 8618
 		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 290,
+			"column": 6,
+			"character": 8910
+		},
+		"end": {
+			"line": 290,
+			"column": 51,
+			"character": 8955
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 291,
+			"column": 6,
+			"character": 8962
+		},
+		"end": {
+			"line": 291,
+			"column": 92,
+			"character": 9048
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 292,
+			"column": 6,
+			"character": 9055
+		},
+		"end": {
+			"line": 293,
+			"column": 69,
+			"character": 9153
+		}
 	}
 ]
 
-=== 11147 src/lib/components/tables/table-17.svelte	js
+=== 11184 src/lib/components/tables/table-17.svelte	js
 Table_17[$.FILENAME] = 'src/lib/components/tables/table-17.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -52698,6 +52864,8 @@ function Table_17($$renderer, $$props) {
 									}),
 									$$slots: { default: true }
 								});
+
+								$$renderer.push(`<!---->`);
 							}
 
 							$$renderer.push(`<!--]-->`);
@@ -52730,7 +52898,7 @@ Table_17.render = function () {
 };
 
 export default Table_17;
-=== 17350 src/lib/components/tables/table-18.svelte	js
+=== 17387 src/lib/components/tables/table-18.svelte	js
 Table_18[$.FILENAME] = 'src/lib/components/tables/table-18.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -53054,6 +53222,8 @@ function Table_18($$renderer, $$props) {
 									}),
 									$$slots: { default: true }
 								});
+
+								$$renderer.push(`<!---->`);
 							}
 
 							$$renderer.push(`<!--]-->`);
@@ -53290,7 +53460,7 @@ export default Table_18;
 	}
 ]
 
-=== 17357 src/lib/components/tables/table-19.svelte	js
+=== 17394 src/lib/components/tables/table-19.svelte	js
 Table_19[$.FILENAME] = 'src/lib/components/tables/table-19.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -53624,6 +53794,8 @@ function Table_19($$renderer, $$props) {
 									}),
 									$$slots: { default: true }
 								});
+
+								$$renderer.push(`<!---->`);
 							}
 
 							$$renderer.push(`<!--]-->`);
@@ -53847,11 +54019,11 @@ Table_19.render = function () {
 };
 
 export default Table_19;
-=== 702 src/lib/components/tables/table-19.svelte	warnings.json
+=== 1089 src/lib/components/tables/table-19.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `pageSize`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `pageSize`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 149,
 			"column": 12,
@@ -53876,10 +54048,24 @@ export default Table_19;
 			"column": 15,
 			"character": 6637
 		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 323,
+			"column": 6,
+			"character": 8591
+		},
+		"end": {
+			"line": 323,
+			"column": 76,
+			"character": 8661
+		}
 	}
 ]
 
-=== 40860 src/lib/components/tables/table-20.svelte	js
+=== 40898 src/lib/components/tables/table-20.svelte	js
 Table_20[$.FILENAME] = 'src/lib/components/tables/table-20.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -54947,6 +55133,8 @@ function Table_20($$renderer, $$props) {
 										}),
 										$$slots: { default: true }
 									});
+
+									$$renderer.push(`<!---->`);
 								}
 
 								$$renderer.push(`<!--]-->`);
@@ -59993,8 +60181,22 @@ Timeline_10.render = function () {
 };
 
 export default Timeline_10;
-=== 559 src/lib/components/timelines/timeline-10.svelte	warnings.json
+=== 936 src/lib/components/timelines/timeline-10.svelte	warnings.json
 [
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 92,
+			"column": 3,
+			"character": 2487
+		},
+		"end": {
+			"line": 92,
+			"column": 51,
+			"character": 2535
+		}
+	},
 	{
 		"code": "a11y_invalid_attribute",
 		"message": "'#' is not a valid href attribute\nhttps://svelte.dev/e/a11y_invalid_attribute",
@@ -61532,7 +61734,7 @@ Tooltip_12.render = function () {
 };
 
 export default Tooltip_12;
-=== 2017 src/lib/components/ui/accordion/accordion-content.svelte	js
+=== 2043 src/lib/components/ui/accordion/accordion-content.svelte	js
 Accordion_content[$.FILENAME] = 'src/lib/components/ui/accordion/accordion-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -61577,7 +61779,7 @@ function Accordion_content($$renderer, $$props) {
 							children: $.prevent_snippet_stringification(($$renderer) => {
 								$$renderer.push(`<div${$.attr_class($.clsx(cn('pt-0 pb-4', className)))}>`);
 								$.push_element($$renderer, 'div', 20, 1);
-								children?.($$renderer);
+								$.validate_snippet(children, true)?.($$renderer);
 								$$renderer.push(`<!----></div>`);
 								$.pop_element();
 							}),
@@ -61678,7 +61880,7 @@ Accordion_item.render = function () {
 };
 
 export default Accordion_item;
-=== 2788 src/lib/components/ui/accordion/accordion-trigger.svelte	js
+=== 2814 src/lib/components/ui/accordion/accordion-trigger.svelte	js
 Accordion_trigger[$.FILENAME] = 'src/lib/components/ui/accordion/accordion-trigger.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -61727,7 +61929,7 @@ function Accordion_trigger($$renderer, $$props) {
 										},
 
 										children: $.prevent_snippet_stringification(($$renderer) => {
-											children?.($$renderer);
+											$.validate_snippet(children, true)?.($$renderer);
 											$$renderer.push(`<!----> `);
 
 											ChevronDown($$renderer, {
@@ -62062,7 +62264,7 @@ Alert_dialog_description.render = function () {
 };
 
 export default Alert_dialog_description;
-=== 950 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	js
+=== 976 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	js
 Alert_dialog_footer[$.FILENAME] = 'src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -62079,7 +62281,7 @@ function Alert_dialog_footer($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 14, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 		},
@@ -62092,7 +62294,7 @@ Alert_dialog_footer.render = function () {
 };
 
 export default Alert_dialog_footer;
-=== 940 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	js
+=== 966 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	js
 Alert_dialog_header[$.FILENAME] = 'src/lib/components/ui/alert-dialog/alert-dialog-header.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -62109,7 +62311,7 @@ function Alert_dialog_header($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 14, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 		},
@@ -62453,7 +62655,7 @@ Avatar.render = function () {
 };
 
 export default Avatar;
-=== 1827 src/lib/components/ui/badge.svelte	js
+=== 1853 src/lib/components/ui/badge.svelte	js
 Badge[$.FILENAME] = 'src/lib/components/ui/badge.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -62492,7 +62694,7 @@ function Badge($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 44, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -62550,7 +62752,7 @@ Breadcrumb_ellipsis.render = function () {
 };
 
 export default Breadcrumb_ellipsis;
-=== 973 src/lib/components/ui/breadcrumb/breadcrumb-item.svelte	js
+=== 999 src/lib/components/ui/breadcrumb/breadcrumb-item.svelte	js
 Breadcrumb_item[$.FILENAME] = 'src/lib/components/ui/breadcrumb/breadcrumb-item.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -62574,7 +62776,7 @@ function Breadcrumb_item($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'li', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></li>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -62588,7 +62790,7 @@ Breadcrumb_item.render = function () {
 };
 
 export default Breadcrumb_item;
-=== 1254 src/lib/components/ui/breadcrumb/breadcrumb-link.svelte	js
+=== 1300 src/lib/components/ui/breadcrumb/breadcrumb-link.svelte	js
 Breadcrumb_link[$.FILENAME] = 'src/lib/components/ui/breadcrumb/breadcrumb-link.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -62616,12 +62818,12 @@ function Breadcrumb_link($$renderer, $$props) {
 
 			if (child) {
 				$$renderer.push('<!--[0-->');
-				child($$renderer, { props: attrs() });
+				$.validate_snippet(child)($$renderer, { props: attrs() });
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push(`<!--[-1--><a${$.attributes({ ...attrs() })}>`);
 				$.push_element($$renderer, 'a', 29, 1);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></a>`);
 				$.pop_element();
 			}
@@ -62638,7 +62840,7 @@ Breadcrumb_link.render = function () {
 };
 
 export default Breadcrumb_link;
-=== 1029 src/lib/components/ui/breadcrumb/breadcrumb-list.svelte	js
+=== 1055 src/lib/components/ui/breadcrumb/breadcrumb-list.svelte	js
 Breadcrumb_list[$.FILENAME] = 'src/lib/components/ui/breadcrumb/breadcrumb-list.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -62662,7 +62864,7 @@ function Breadcrumb_list($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'ol', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></ol>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -62676,7 +62878,7 @@ Breadcrumb_list.render = function () {
 };
 
 export default Breadcrumb_list;
-=== 1037 src/lib/components/ui/breadcrumb/breadcrumb-page.svelte	js
+=== 1063 src/lib/components/ui/breadcrumb/breadcrumb-page.svelte	js
 Breadcrumb_page[$.FILENAME] = 'src/lib/components/ui/breadcrumb/breadcrumb-page.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -62703,7 +62905,7 @@ function Breadcrumb_page($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'span', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></span>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -62717,7 +62919,7 @@ Breadcrumb_page.render = function () {
 };
 
 export default Breadcrumb_page;
-=== 1228 src/lib/components/ui/breadcrumb/breadcrumb-separator.svelte	js
+=== 1254 src/lib/components/ui/breadcrumb/breadcrumb-separator.svelte	js
 Breadcrumb_separator[$.FILENAME] = 'src/lib/components/ui/breadcrumb/breadcrumb-separator.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -62746,7 +62948,7 @@ function Breadcrumb_separator($$renderer, $$props) {
 
 			if (children) {
 				$$renderer.push('<!--[0-->');
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push('<!--[-1-->');
@@ -62766,7 +62968,7 @@ Breadcrumb_separator.render = function () {
 };
 
 export default Breadcrumb_separator;
-=== 904 src/lib/components/ui/breadcrumb/breadcrumb.svelte	js
+=== 930 src/lib/components/ui/breadcrumb/breadcrumb.svelte	js
 Breadcrumb[$.FILENAME] = 'src/lib/components/ui/breadcrumb/breadcrumb.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -62790,7 +62992,7 @@ function Breadcrumb($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'nav', 13, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></nav>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -62804,7 +63006,7 @@ Breadcrumb.render = function () {
 };
 
 export default Breadcrumb;
-=== 2606 src/lib/components/ui/button.svelte	js
+=== 2658 src/lib/components/ui/button.svelte	js
 Button[$.FILENAME] = 'src/lib/components/ui/button.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -62855,7 +63057,7 @@ function Button($$renderer, $$props) {
 				})}>`);
 
 				$.push_element($$renderer, 'button', 59, 1);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></button>`);
 				$.pop_element();
 			} else {
@@ -62866,7 +63068,7 @@ function Button($$renderer, $$props) {
 				})}>`);
 
 				$.push_element($$renderer, 'a', 68, 1);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></a>`);
 				$.pop_element();
 			}
@@ -62883,7 +63085,7 @@ Button.render = function () {
 };
 
 export default Button;
-=== 2080 src/lib/components/ui/checkbox-tree.svelte	js
+=== 2100 src/lib/components/ui/checkbox-tree.svelte	js
 Checkbox_tree[$.FILENAME] = 'src/lib/components/ui/checkbox-tree.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -62954,7 +63156,7 @@ function Checkbox_tree($$renderer, $$props) {
 				};
 			}
 
-			renderNode($$renderer, renderTreeNode(tree));
+			$.validate_snippet(renderNode)($$renderer, renderTreeNode(tree));
 			$$renderer.push(`<!---->`);
 		},
 		Checkbox_tree
@@ -63722,7 +63924,7 @@ Command_separator.render = function () {
 };
 
 export default Command_separator;
-=== 1116 src/lib/components/ui/command/command-shortcut.svelte	js
+=== 1142 src/lib/components/ui/command/command-shortcut.svelte	js
 Command_shortcut[$.FILENAME] = 'src/lib/components/ui/command/command-shortcut.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -63746,7 +63948,7 @@ function Command_shortcut($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'kbd', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></kbd>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -63837,7 +64039,7 @@ Command.render = function () {
 };
 
 export default Command;
-=== 1745 src/lib/components/ui/data-table/flex-render.svelte	js
+=== 1765 src/lib/components/ui/data-table/flex-render.svelte	js
 Flex_render[$.FILENAME] = 'src/lib/components/ui/data-table/flex-render.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -63875,7 +64077,7 @@ function Flex_render($$renderer, $$props) {
 
 					const { params, snippet } = result;
 
-					snippet($$renderer, params);
+					$.validate_snippet(snippet)($$renderer, params);
 					$$renderer.push(`<!---->`);
 				} else {
 					$$renderer.push(`<!--[-1-->${$.escape(result)}`);
@@ -63897,7 +64099,53 @@ Flex_render.render = function () {
 };
 
 export default Flex_render;
-=== 1194 src/lib/components/ui/datefield-rac/date-field.svelte	js
+=== 1134 src/lib/components/ui/data-table/flex-render.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 33,
+			"column": 1,
+			"character": 1105
+		},
+		"end": {
+			"line": 33,
+			"column": 42,
+			"character": 1146
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 35,
+			"column": 2,
+			"character": 1196
+		},
+		"end": {
+			"line": 35,
+			"column": 51,
+			"character": 1245
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 38,
+			"column": 2,
+			"character": 1325
+		},
+		"end": {
+			"line": 38,
+			"column": 39,
+			"character": 1362
+		}
+	}
+]
+
+=== 1220 src/lib/components/ui/datefield-rac/date-field.svelte	js
 Date_field[$.FILENAME] = 'src/lib/components/ui/datefield-rac/date-field.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -63917,7 +64165,7 @@ function Date_field($$renderer, $$props) {
 						children: $.prevent_snippet_stringification(($$renderer) => {
 							$$renderer.push(`<div${$.attr_class($.clsx(className))}>`);
 							$.push_element($$renderer, 'div', 12, 1);
-							children?.($$renderer);
+							$.validate_snippet(children, true)?.($$renderer);
 							$$renderer.push(`<!----></div>`);
 							$.pop_element();
 						}),
@@ -64044,7 +64292,7 @@ Date_segment.render = function () {
 };
 
 export default Date_segment;
-=== 1194 src/lib/components/ui/datefield-rac/time-field.svelte	js
+=== 1220 src/lib/components/ui/datefield-rac/time-field.svelte	js
 Time_field[$.FILENAME] = 'src/lib/components/ui/datefield-rac/time-field.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -64064,7 +64312,7 @@ function Time_field($$renderer, $$props) {
 						children: $.prevent_snippet_stringification(($$renderer) => {
 							$$renderer.push(`<div${$.attr_class($.clsx(className))}>`);
 							$.push_element($$renderer, 'div', 11, 1);
-							children?.($$renderer);
+							$.validate_snippet(children, true)?.($$renderer);
 							$$renderer.push(`<!----></div>`);
 							$.pop_element();
 						}),
@@ -64198,7 +64446,7 @@ Time_segment.render = function () {
 };
 
 export default Time_segment;
-=== 3855 src/lib/components/ui/dialog/dialog-content.svelte	js
+=== 3881 src/lib/components/ui/dialog/dialog-content.svelte	js
 Dialog_content[$.FILENAME] = 'src/lib/components/ui/dialog/dialog-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -64253,7 +64501,7 @@ function Dialog_content($$renderer, $$props) {
 											},
 
 											children: $.prevent_snippet_stringification(($$renderer) => {
-												children?.($$renderer);
+												$.validate_snippet(children, true)?.($$renderer);
 												$$renderer.push(`<!----> `);
 
 												if (DialogPrimitive.Close) {
@@ -64385,7 +64633,7 @@ Dialog_description.render = function () {
 };
 
 export default Dialog_description;
-=== 917 src/lib/components/ui/dialog/dialog-footer.svelte	js
+=== 943 src/lib/components/ui/dialog/dialog-footer.svelte	js
 Dialog_footer[$.FILENAME] = 'src/lib/components/ui/dialog/dialog-footer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -64402,7 +64650,7 @@ function Dialog_footer($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 14, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 		},
@@ -64415,7 +64663,7 @@ Dialog_footer.render = function () {
 };
 
 export default Dialog_footer;
-=== 904 src/lib/components/ui/dialog/dialog-header.svelte	js
+=== 930 src/lib/components/ui/dialog/dialog-header.svelte	js
 Dialog_header[$.FILENAME] = 'src/lib/components/ui/dialog/dialog-header.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -64432,7 +64680,7 @@ function Dialog_header($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 14, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 		},
@@ -64577,7 +64825,7 @@ Dialog_title.render = function () {
 };
 
 export default Dialog_title;
-=== 2958 src/lib/components/ui/dropdowns/dropdown-menu-checkbox-item.svelte	js
+=== 2984 src/lib/components/ui/dropdowns/dropdown-menu-checkbox-item.svelte	js
 Dropdown_menu_checkbox_item[$.FILENAME] = 'src/lib/components/ui/dropdowns/dropdown-menu-checkbox-item.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -64622,7 +64870,7 @@ function Dropdown_menu_checkbox_item($$renderer, $$props) {
 						$$renderer.push(`<!--]--></span>`);
 						$.pop_element();
 						$$renderer.push(` `);
-						childrenProp?.($$renderer);
+						$.validate_snippet(childrenProp, true)?.($$renderer);
 						$$renderer.push(`<!---->`);
 					}
 
@@ -64869,7 +65117,7 @@ Dropdown_menu_item.render = function () {
 };
 
 export default Dropdown_menu_item;
-=== 1048 src/lib/components/ui/dropdowns/dropdown-menu-label.svelte	js
+=== 1074 src/lib/components/ui/dropdowns/dropdown-menu-label.svelte	js
 Dropdown_menu_label[$.FILENAME] = 'src/lib/components/ui/dropdowns/dropdown-menu-label.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -64894,7 +65142,7 @@ function Dropdown_menu_label($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 19, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -64908,7 +65156,7 @@ Dropdown_menu_label.render = function () {
 };
 
 export default Dropdown_menu_label;
-=== 2621 src/lib/components/ui/dropdowns/dropdown-menu-radio-item.svelte	js
+=== 2647 src/lib/components/ui/dropdowns/dropdown-menu-radio-item.svelte	js
 Dropdown_menu_radio_item[$.FILENAME] = 'src/lib/components/ui/dropdowns/dropdown-menu-radio-item.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -64950,7 +65198,7 @@ function Dropdown_menu_radio_item($$renderer, $$props) {
 						$$renderer.push(`<!--]--></span>`);
 						$.pop_element();
 						$$renderer.push(` `);
-						childrenProp?.($$renderer, { checked });
+						$.validate_snippet(childrenProp, true)?.($$renderer, { checked });
 						$$renderer.push(`<!---->`);
 					}
 
@@ -65067,7 +65315,7 @@ Dropdown_menu_separator.render = function () {
 };
 
 export default Dropdown_menu_separator;
-=== 1157 src/lib/components/ui/dropdowns/dropdown-menu-shortcut.svelte	js
+=== 1183 src/lib/components/ui/dropdowns/dropdown-menu-shortcut.svelte	js
 Dropdown_menu_shortcut[$.FILENAME] = 'src/lib/components/ui/dropdowns/dropdown-menu-shortcut.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -65091,7 +65339,7 @@ function Dropdown_menu_shortcut($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'span', 16, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></span>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -65172,7 +65420,7 @@ Dropdown_menu_sub_content.render = function () {
 };
 
 export default Dropdown_menu_sub_content;
-=== 2195 src/lib/components/ui/dropdowns/dropdown-menu-sub-trigger.svelte	js
+=== 2221 src/lib/components/ui/dropdowns/dropdown-menu-sub-trigger.svelte	js
 Dropdown_menu_sub_trigger[$.FILENAME] = 'src/lib/components/ui/dropdowns/dropdown-menu-sub-trigger.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -65216,7 +65464,7 @@ function Dropdown_menu_sub_trigger($$renderer, $$props) {
 							},
 
 							children: $.prevent_snippet_stringification(($$renderer) => {
-								children?.($$renderer);
+								$.validate_snippet(children, true)?.($$renderer);
 								$$renderer.push(`<!----> `);
 								ChevronRight($$renderer, { class: 'text-muted-foreground/80 ml-auto' });
 								$$renderer.push(`<!---->`);
@@ -65250,7 +65498,7 @@ Dropdown_menu_sub_trigger.render = function () {
 };
 
 export default Dropdown_menu_sub_trigger;
-=== 3438 src/lib/components/ui/hover-card/hover-card-content.svelte	js
+=== 3458 src/lib/components/ui/hover-card/hover-card-content.svelte	js
 Hover_card_content[$.FILENAME] = 'src/lib/components/ui/hover-card/hover-card-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -65305,7 +65553,7 @@ function Hover_card_content($$renderer, $$props) {
 											},
 
 											children: $.prevent_snippet_stringification(($$renderer) => {
-												children($$renderer);
+												$.validate_snippet(children)($$renderer);
 												$$renderer.push(`<!----> `);
 
 												if (showArrow) {
@@ -65827,7 +66075,7 @@ Navigation_menu_list.render = function () {
 };
 
 export default Navigation_menu_list;
-=== 2764 src/lib/components/ui/navigation-menu/navigation-menu-trigger.svelte	js
+=== 2790 src/lib/components/ui/navigation-menu/navigation-menu-trigger.svelte	js
 Navigation_menu_trigger[$.FILENAME] = 'src/lib/components/ui/navigation-menu/navigation-menu-trigger.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -65876,7 +66124,7 @@ function Navigation_menu_trigger($$renderer, $$props) {
 							},
 
 							children: $.prevent_snippet_stringification(($$renderer) => {
-								children?.($$renderer);
+								$.validate_snippet(children, true)?.($$renderer);
 								$$renderer.push(`<!----> `);
 
 								ChevronDownIcon($$renderer, {
@@ -65989,7 +66237,7 @@ Navigation_menu_viewport.render = function () {
 };
 
 export default Navigation_menu_viewport;
-=== 2190 src/lib/components/ui/navigation-menu/navigation-menu.svelte	js
+=== 2216 src/lib/components/ui/navigation-menu/navigation-menu.svelte	js
 Navigation_menu[$.FILENAME] = 'src/lib/components/ui/navigation-menu/navigation-menu.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -66035,7 +66283,7 @@ function Navigation_menu($$renderer, $$props) {
 							},
 
 							children: $.prevent_snippet_stringification(($$renderer) => {
-								children?.($$renderer);
+								$.validate_snippet(children, true)?.($$renderer);
 								$$renderer.push(`<!----> `);
 
 								if (viewport) {
@@ -66076,7 +66324,7 @@ Navigation_menu.render = function () {
 };
 
 export default Navigation_menu;
-=== 982 src/lib/components/ui/pagination/pagination-content.svelte	js
+=== 1008 src/lib/components/ui/pagination/pagination-content.svelte	js
 Pagination_content[$.FILENAME] = 'src/lib/components/ui/pagination/pagination-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -66100,7 +66348,7 @@ function Pagination_content($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'ul', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></ul>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -66157,7 +66405,7 @@ Pagination_ellipsis.render = function () {
 };
 
 export default Pagination_ellipsis;
-=== 814 src/lib/components/ui/pagination/pagination-item.svelte	js
+=== 840 src/lib/components/ui/pagination/pagination-item.svelte	js
 Pagination_item[$.FILENAME] = 'src/lib/components/ui/pagination/pagination-item.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -66169,7 +66417,7 @@ function Pagination_item($$renderer, $$props) {
 
 			$$renderer.push(`<li${$.attributes({ ...restProps })}>`);
 			$.push_element($$renderer, 'li', 12, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></li>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -66183,7 +66431,7 @@ Pagination_item.render = function () {
 };
 
 export default Pagination_item;
-=== 1158 src/lib/components/ui/pagination/pagination-link.svelte	js
+=== 1178 src/lib/components/ui/pagination/pagination-link.svelte	js
 Pagination_link[$.FILENAME] = 'src/lib/components/ui/pagination/pagination-link.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -66211,7 +66459,7 @@ function Pagination_link($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'a', 28, 0);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!----></a>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -66367,7 +66615,7 @@ Pagination_prev_button.render = function () {
 };
 
 export default Pagination_prev_button;
-=== 978 src/lib/components/ui/pagination/pagination.svelte	js
+=== 998 src/lib/components/ui/pagination/pagination.svelte	js
 Pagination[$.FILENAME] = 'src/lib/components/ui/pagination/pagination.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -66392,7 +66640,7 @@ function Pagination($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'nav', 15, 0);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!----></nav>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -66406,7 +66654,7 @@ Pagination.render = function () {
 };
 
 export default Pagination;
-=== 3484 src/lib/components/ui/popover/popover-content.svelte	js
+=== 3504 src/lib/components/ui/popover/popover-content.svelte	js
 Popover_content[$.FILENAME] = 'src/lib/components/ui/popover/popover-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -66481,7 +66729,7 @@ function Popover_content($$renderer, $$props) {
 												}
 
 												$$renderer.push(`<!--]--> `);
-												children($$renderer);
+												$.validate_snippet(children)($$renderer);
 												$$renderer.push(`<!---->`);
 											}),
 											$$slots: { default: true }
@@ -66621,7 +66869,7 @@ Radio_group_item.render = function () {
 };
 
 export default Radio_group_item;
-=== 1913 src/lib/components/ui/radio-group/radio-group.svelte	js
+=== 1939 src/lib/components/ui/radio-group/radio-group.svelte	js
 Radio_group[$.FILENAME] = 'src/lib/components/ui/radio-group/radio-group.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -66673,7 +66921,7 @@ function Radio_group($$renderer, $$props) {
 							},
 
 							children: $.prevent_snippet_stringification(($$renderer) => {
-								children?.($$renderer);
+								$.validate_snippet(children, true)?.($$renderer);
 								$$renderer.push(`<!---->`);
 							}),
 							$$slots: { default: true }
@@ -66705,7 +66953,7 @@ Radio_group.render = function () {
 };
 
 export default Radio_group;
-=== 2395 src/lib/components/ui/scroll-area/scroll-area-scrollbar.svelte	js
+=== 2421 src/lib/components/ui/scroll-area/scroll-area-scrollbar.svelte	js
 Scroll_area_scrollbar[$.FILENAME] = 'src/lib/components/ui/scroll-area/scroll-area-scrollbar.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -66749,7 +66997,7 @@ function Scroll_area_scrollbar($$renderer, $$props) {
 							},
 
 							children: $.prevent_snippet_stringification(($$renderer) => {
-								children?.($$renderer);
+								$.validate_snippet(children, true)?.($$renderer);
 								$$renderer.push(`<!----> `);
 
 								if (ScrollAreaPrimitive.Thumb) {
@@ -66794,7 +67042,7 @@ Scroll_area_scrollbar.render = function () {
 };
 
 export default Scroll_area_scrollbar;
-=== 3316 src/lib/components/ui/scroll-area/scroll-area.svelte	js
+=== 3342 src/lib/components/ui/scroll-area/scroll-area.svelte	js
 Scroll_area[$.FILENAME] = 'src/lib/components/ui/scroll-area/scroll-area.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -66844,7 +67092,7 @@ function Scroll_area($$renderer, $$props) {
 									ScrollAreaPrimitive.Viewport($$renderer, {
 										class: 'h-full w-full  rounded-[inherit]',
 										children: $.prevent_snippet_stringification(($$renderer) => {
-											children?.($$renderer);
+											$.validate_snippet(children, true)?.($$renderer);
 											$$renderer.push(`<!---->`);
 										}),
 										$$slots: { default: true }
@@ -66914,7 +67162,7 @@ Scroll_area.render = function () {
 };
 
 export default Scroll_area;
-=== 2203 src/lib/components/ui/select-native.svelte	js
+=== 2229 src/lib/components/ui/select-native.svelte	js
 Select_native[$.FILENAME] = 'src/lib/components/ui/select-native.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -66951,7 +67199,7 @@ function Select_native($$renderer, $$props) {
 					...restProps
 				},
 				($$renderer) => {
-					children?.($$renderer);
+					$.validate_snippet(children, true)?.($$renderer);
 					$$renderer.push(`<!---->`);
 				},
 				void 0,
@@ -66986,7 +67234,7 @@ Select_native.render = function () {
 };
 
 export default Select_native;
-=== 3733 src/lib/components/ui/select/select-content.svelte	js
+=== 3759 src/lib/components/ui/select/select-content.svelte	js
 Select_content[$.FILENAME] = 'src/lib/components/ui/select/select-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -67049,7 +67297,7 @@ function Select_content($$renderer, $$props) {
 													SelectPrimitive.Viewport($$renderer, {
 														class: cn('p1 h-(--bits-select-anchor-height) p-1'),
 														children: $.prevent_snippet_stringification(($$renderer) => {
-															children?.($$renderer);
+															$.validate_snippet(children, true)?.($$renderer);
 															$$renderer.push(`<!---->`);
 														}),
 														$$slots: { default: true }
@@ -67171,7 +67419,7 @@ Select_group_heading.render = function () {
 };
 
 export default Select_group_heading;
-=== 2830 src/lib/components/ui/select/select-item.svelte	js
+=== 2850 src/lib/components/ui/select/select-item.svelte	js
 Select_item[$.FILENAME] = 'src/lib/components/ui/select/select-item.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -67219,7 +67467,7 @@ function Select_item($$renderer, $$props) {
 
 						if (childrenProp) {
 							$$renderer.push('<!--[0-->');
-							childrenProp($$renderer, { highlighted, selected });
+							$.validate_snippet(childrenProp)($$renderer, { highlighted, selected });
 							$$renderer.push(`<!---->`);
 						} else {
 							$$renderer.push(`<!--[-1-->${$.escape(label || value)}`);
@@ -67489,7 +67737,7 @@ Select_separator.render = function () {
 };
 
 export default Select_separator;
-=== 2398 src/lib/components/ui/select/select-trigger.svelte	js
+=== 2424 src/lib/components/ui/select/select-trigger.svelte	js
 Select_trigger[$.FILENAME] = 'src/lib/components/ui/select/select-trigger.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -67534,7 +67782,7 @@ function Select_trigger($$renderer, $$props) {
 							children: $.prevent_snippet_stringification(($$renderer) => {
 								$$renderer.push(`<span class="pointer-events-none">`);
 								$.push_element($$renderer, 'span', 23, 1);
-								children?.($$renderer);
+								$.validate_snippet(children, true)?.($$renderer);
 								$$renderer.push(`<!----></span>`);
 								$.pop_element();
 								$$renderer.push(` `);
@@ -67882,7 +68130,7 @@ Switch.render = function () {
 };
 
 export default Switch;
-=== 941 src/lib/components/ui/table/table-body.svelte	js
+=== 967 src/lib/components/ui/table/table-body.svelte	js
 Table_body[$.FILENAME] = 'src/lib/components/ui/table/table-body.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -67906,7 +68154,7 @@ function Table_body($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'tbody', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></tbody>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -67920,7 +68168,7 @@ Table_body.render = function () {
 };
 
 export default Table_body;
-=== 973 src/lib/components/ui/table/table-caption.svelte	js
+=== 999 src/lib/components/ui/table/table-caption.svelte	js
 Table_caption[$.FILENAME] = 'src/lib/components/ui/table/table-caption.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -67944,7 +68192,7 @@ function Table_caption($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'caption', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></caption>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -67958,7 +68206,7 @@ Table_caption.render = function () {
 };
 
 export default Table_caption;
-=== 952 src/lib/components/ui/table/table-cell.svelte	js
+=== 978 src/lib/components/ui/table/table-cell.svelte	js
 Table_cell[$.FILENAME] = 'src/lib/components/ui/table/table-cell.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -67982,7 +68230,7 @@ function Table_cell($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'td', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></td>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -67996,7 +68244,7 @@ Table_cell.render = function () {
 };
 
 export default Table_cell;
-=== 982 src/lib/components/ui/table/table-footer.svelte	js
+=== 1008 src/lib/components/ui/table/table-footer.svelte	js
 Table_footer[$.FILENAME] = 'src/lib/components/ui/table/table-footer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -68020,7 +68268,7 @@ function Table_footer($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'tfoot', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></tfoot>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -68034,7 +68282,7 @@ Table_footer.render = function () {
 };
 
 export default Table_footer;
-=== 1027 src/lib/components/ui/table/table-head.svelte	js
+=== 1053 src/lib/components/ui/table/table-head.svelte	js
 Table_head[$.FILENAME] = 'src/lib/components/ui/table/table-head.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -68058,7 +68306,7 @@ function Table_head($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'th', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></th>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -68072,7 +68320,7 @@ Table_head.render = function () {
 };
 
 export default Table_head;
-=== 911 src/lib/components/ui/table/table-header.svelte	js
+=== 937 src/lib/components/ui/table/table-header.svelte	js
 Table_header[$.FILENAME] = 'src/lib/components/ui/table/table-header.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -68092,7 +68340,7 @@ function Table_header($$renderer, $$props) {
 
 			$$renderer.push(`<thead${$.attributes({ class: $.clsx(cn(className)), ...restProps })}>`);
 			$.push_element($$renderer, 'thead', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></thead>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -68106,7 +68354,7 @@ Table_header.render = function () {
 };
 
 export default Table_header;
-=== 975 src/lib/components/ui/table/table-row.svelte	js
+=== 1001 src/lib/components/ui/table/table-row.svelte	js
 Table_row[$.FILENAME] = 'src/lib/components/ui/table/table-row.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -68130,7 +68378,7 @@ function Table_row($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'tr', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></tr>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -68144,7 +68392,7 @@ Table_row.render = function () {
 };
 
 export default Table_row;
-=== 1077 src/lib/components/ui/table/table.svelte	js
+=== 1103 src/lib/components/ui/table/table.svelte	js
 Table[$.FILENAME] = 'src/lib/components/ui/table/table.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -68171,7 +68419,7 @@ function Table($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'table', 16, 1);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></table>`);
 			$.pop_element();
 			$$renderer.push(`</div>`);
@@ -68499,7 +68747,7 @@ Textarea.render = function () {
 };
 
 export default Textarea;
-=== 1011 src/lib/components/ui/timeline/timeline-content.svelte	js
+=== 1037 src/lib/components/ui/timeline/timeline-content.svelte	js
 Timeline_content[$.FILENAME] = 'src/lib/components/ui/timeline/timeline-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -68524,7 +68772,7 @@ function Timeline_content($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -68538,7 +68786,7 @@ Timeline_content.render = function () {
 };
 
 export default Timeline_content;
-=== 1374 src/lib/components/ui/timeline/timeline-date.svelte	js
+=== 1420 src/lib/components/ui/timeline/timeline-date.svelte	js
 Timeline_date[$.FILENAME] = 'src/lib/components/ui/timeline/timeline-date.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -68565,12 +68813,12 @@ function Timeline_date($$renderer, $$props) {
 
 			if (child) {
 				$$renderer.push('<!--[0-->');
-				child($$renderer, { props: mergedProps() });
+				$.validate_snippet(child)($$renderer, { props: mergedProps() });
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push(`<!--[-1--><time${$.attributes({ ...mergedProps() })}>`);
 				$.push_element($$renderer, 'time', 28, 1);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></time>`);
 				$.pop_element();
 			}
@@ -68587,7 +68835,7 @@ Timeline_date.render = function () {
 };
 
 export default Timeline_date;
-=== 971 src/lib/components/ui/timeline/timeline-header.svelte	js
+=== 997 src/lib/components/ui/timeline/timeline-header.svelte	js
 Timeline_header[$.FILENAME] = 'src/lib/components/ui/timeline/timeline-header.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -68612,7 +68860,7 @@ function Timeline_header($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -68626,7 +68874,7 @@ Timeline_header.render = function () {
 };
 
 export default Timeline_header;
-=== 1454 src/lib/components/ui/timeline/timeline-indicator.svelte	js
+=== 1480 src/lib/components/ui/timeline/timeline-indicator.svelte	js
 Timeline_indicator[$.FILENAME] = 'src/lib/components/ui/timeline/timeline-indicator.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -68652,7 +68900,7 @@ function Timeline_indicator($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -68666,7 +68914,7 @@ Timeline_indicator.render = function () {
 };
 
 export default Timeline_indicator;
-=== 1476 src/lib/components/ui/timeline/timeline-item.svelte	js
+=== 1502 src/lib/components/ui/timeline/timeline-item.svelte	js
 Timeline_item[$.FILENAME] = 'src/lib/components/ui/timeline/timeline-item.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -68696,7 +68944,7 @@ function Timeline_item($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 17, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -68710,7 +68958,7 @@ Timeline_item.render = function () {
 };
 
 export default Timeline_item;
-=== 1677 src/lib/components/ui/timeline/timeline-separator.svelte	js
+=== 1703 src/lib/components/ui/timeline/timeline-separator.svelte	js
 Timeline_separator[$.FILENAME] = 'src/lib/components/ui/timeline/timeline-separator.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -68736,7 +68984,7 @@ function Timeline_separator($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -68750,7 +68998,7 @@ Timeline_separator.render = function () {
 };
 
 export default Timeline_separator;
-=== 984 src/lib/components/ui/timeline/timeline-title.svelte	js
+=== 1010 src/lib/components/ui/timeline/timeline-title.svelte	js
 Timeline_title[$.FILENAME] = 'src/lib/components/ui/timeline/timeline-title.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -68775,7 +69023,7 @@ function Timeline_title($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'h3', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></h3>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -68789,7 +69037,7 @@ Timeline_title.render = function () {
 };
 
 export default Timeline_title;
-=== 1535 src/lib/components/ui/timeline/timeline.svelte	js
+=== 1561 src/lib/components/ui/timeline/timeline.svelte	js
 Timeline[$.FILENAME] = 'src/lib/components/ui/timeline/timeline.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -68834,7 +69082,7 @@ function Timeline($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 44, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -68848,11 +69096,11 @@ Timeline.render = function () {
 };
 
 export default Timeline;
-=== 734 src/lib/components/ui/timeline/timeline.svelte	warnings.json
+=== 742 src/lib/components/ui/timeline/timeline.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `defaultValue`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `defaultValue`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 26,
 			"column": 25,
@@ -69166,7 +69414,7 @@ Toggle.render = function () {
 };
 
 export default Toggle;
-=== 2626 src/lib/components/ui/tooltip/tooltip-content.svelte	js
+=== 2652 src/lib/components/ui/tooltip/tooltip-content.svelte	js
 Tooltip_content[$.FILENAME] = 'src/lib/components/ui/tooltip/tooltip-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -69204,7 +69452,7 @@ function Tooltip_content($$renderer, $$props) {
 								restProps,
 								{
 									children: $.prevent_snippet_stringification(($$renderer) => {
-										children?.($$renderer);
+										$.validate_snippet(children, true)?.($$renderer);
 										$$renderer.push(`<!----> `);
 
 										if (showArrow) {
@@ -69258,7 +69506,7 @@ Tooltip_content.render = function () {
 };
 
 export default Tooltip_content;
-=== 3011 src/lib/demo/category-card.svelte	js
+=== 3031 src/lib/demo/category-card.svelte	js
 Category_card[$.FILENAME] = 'src/lib/demo/category-card.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -69311,7 +69559,7 @@ function Category_card($$renderer, $$props) {
 			$.pop_element();
 			$$renderer.push(` <div class="mb-0.5 [&amp;_a]:peer-hover:underline">`);
 			$.push_element($$renderer, 'div', 64, 1);
-			details($$renderer);
+			$.validate_snippet(details)($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$$renderer.push(`</div>`);
@@ -69378,7 +69626,7 @@ export default Code_preview;
 		scrollbar-color: hsl(var(--border)) transparent;
 	}
 
-=== 1646 src/lib/demo/component-card.svelte	js
+=== 1666 src/lib/demo/component-card.svelte	js
 Component_card[$.FILENAME] = 'src/lib/demo/component-card.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -69436,7 +69684,7 @@ function Component_card($$renderer, $$props) {
 			)}>`);
 
 			$.push_element($$renderer, 'div', 54, 0);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -69706,11 +69954,11 @@ Component_head.render = function () {
 };
 
 export default Component_head;
-=== 2181 src/lib/demo/component-head.svelte	warnings.json
+=== 2229 src/lib/demo/component-head.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 12,
 			"column": 18,
@@ -69724,7 +69972,7 @@ export default Component_head;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 12,
 			"column": 53,
@@ -69738,7 +69986,7 @@ export default Component_head;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 13,
 			"column": 40,
@@ -69752,7 +70000,7 @@ export default Component_head;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 13,
 			"column": 77,
@@ -69766,7 +70014,7 @@ export default Component_head;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 14,
 			"column": 40,
@@ -69780,7 +70028,7 @@ export default Component_head;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 14,
 			"column": 59,
@@ -69794,7 +70042,7 @@ export default Component_head;
 	}
 ]
 
-=== 813 src/lib/demo/component-preview/component-dialog-context-provider.svelte	js
+=== 833 src/lib/demo/component-preview/component-dialog-context-provider.svelte	js
 Component_dialog_context_provider[$.FILENAME] = 'src/lib/demo/component-preview/component-dialog-context-provider.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -69806,7 +70054,7 @@ function Component_dialog_context_provider($$renderer, $$props) {
 			let { children } = $$props;
 
 			setComponentDialogCtx({});
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		Component_dialog_context_provider
@@ -70359,7 +70607,7 @@ Component_unavailable.render = function () {
 };
 
 export default Component_unavailable;
-=== 1867 src/lib/demo/component.svelte	js
+=== 1893 src/lib/demo/component.svelte	js
 Component[$.FILENAME] = 'src/lib/demo/component.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -70402,7 +70650,7 @@ function Component($$renderer, $$props) {
 			actionButtons($$renderer, { source: componentData.code.raw.content });
 			$$renderer.push(`<!----> <div>`);
 			$.push_element($$renderer, 'div', 34, 1);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$$renderer.push(`</div>`);
@@ -71001,7 +71249,7 @@ Header.render = function () {
 };
 
 export default Header;
-=== 932 src/lib/demo/page-grid.svelte	js
+=== 952 src/lib/demo/page-grid.svelte	js
 Page_grid[$.FILENAME] = 'src/lib/demo/page-grid.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -71015,7 +71263,7 @@ function Page_grid($$renderer, $$props) {
 			$.push_element($$renderer, 'div', 7, 0);
 			$$renderer.push(`<div class="-m-px grid grid-cols-12 *:px-1 *:py-12 sm:*:px-8 xl:*:px-12 [&amp;_>*:not(:first-child)]:-ms-px [&amp;_>*:not(:first-child)]:-mt-px">`);
 			$.push_element($$renderer, 'div', 8, 1);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$$renderer.push(`</div>`);
@@ -71030,7 +71278,7 @@ Page_grid.render = function () {
 };
 
 export default Page_grid;
-=== 1235 src/lib/demo/page-header.svelte	js
+=== 1261 src/lib/demo/page-header.svelte	js
 Page_header[$.FILENAME] = 'src/lib/demo/page-header.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -71049,7 +71297,7 @@ function Page_header($$renderer, $$props) {
 			$.pop_element();
 			$$renderer.push(` <p class="text-muted-foreground text-lg">`);
 			$.push_element($$renderer, 'p', 17, 1);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></p>`);
 			$.pop_element();
 			$$renderer.push(`</div>`);
@@ -71261,7 +71509,7 @@ export default Theme_toggle;
 		scrollbar-color: hsl(var(--border)) transparent;
 	}
 
-=== 4377 src/lib/demo/ui/dialog/dialog-content.svelte	js
+=== 4403 src/lib/demo/ui/dialog/dialog-content.svelte	js
 Dialog_content[$.FILENAME] = 'src/lib/demo/ui/dialog/dialog-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -71315,7 +71563,7 @@ function Dialog_content($$renderer, $$props) {
 							},
 
 							children: $.prevent_snippet_stringification(($$renderer) => {
-								children?.($$renderer);
+								$.validate_snippet(children, true)?.($$renderer);
 								$$renderer.push(`<!----> `);
 
 								if (DialogPrimitive.Close) {
@@ -71449,7 +71697,7 @@ Dialog_description.render = function () {
 };
 
 export default Dialog_description;
-=== 983 src/lib/demo/ui/dialog/dialog-footer.svelte	js
+=== 1009 src/lib/demo/ui/dialog/dialog-footer.svelte	js
 Dialog_footer[$.FILENAME] = 'src/lib/demo/ui/dialog/dialog-footer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -71473,7 +71721,7 @@ function Dialog_footer($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 14, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -71487,7 +71735,7 @@ Dialog_footer.render = function () {
 };
 
 export default Dialog_footer;
-=== 972 src/lib/demo/ui/dialog/dialog-header.svelte	js
+=== 998 src/lib/demo/ui/dialog/dialog-header.svelte	js
 Dialog_header[$.FILENAME] = 'src/lib/demo/ui/dialog/dialog-header.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -71511,7 +71759,7 @@ function Dialog_header($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 14, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -71659,7 +71907,7 @@ Dialog_title.render = function () {
 };
 
 export default Dialog_title;
-=== 2052 src/lib/demo/ui/drawer/drawer-close.svelte	js
+=== 2078 src/lib/demo/ui/drawer/drawer-close.svelte	js
 Drawer_close[$.FILENAME] = 'src/lib/demo/ui/drawer/drawer-close.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -71694,7 +71942,7 @@ function Drawer_close($$renderer, $$props) {
 							props,
 							{
 								children: $.prevent_snippet_stringification(($$renderer) => {
-									children?.($$renderer);
+									$.validate_snippet(children, true)?.($$renderer);
 									$$renderer.push(`<!---->`);
 								}),
 								$$slots: { default: true }
@@ -71748,7 +71996,7 @@ Drawer_close.render = function () {
 };
 
 export default Drawer_close;
-=== 2606 src/lib/demo/ui/drawer/drawer-content.svelte	js
+=== 2632 src/lib/demo/ui/drawer/drawer-content.svelte	js
 Drawer_content[$.FILENAME] = 'src/lib/demo/ui/drawer/drawer-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -71804,7 +72052,7 @@ function Drawer_content($$renderer, $$props) {
 											$$renderer.push(`</div>`);
 											$.pop_element();
 											$$renderer.push(` `);
-											children?.($$renderer);
+											$.validate_snippet(children, true)?.($$renderer);
 											$$renderer.push(`<!---->`);
 										}),
 										$$slots: { default: true }
@@ -71910,7 +72158,7 @@ Drawer_description.render = function () {
 };
 
 export default Drawer_description;
-=== 971 src/lib/demo/ui/drawer/drawer-footer.svelte	js
+=== 997 src/lib/demo/ui/drawer/drawer-footer.svelte	js
 Drawer_footer[$.FILENAME] = 'src/lib/demo/ui/drawer/drawer-footer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -71934,7 +72182,7 @@ function Drawer_footer($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 17, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref, class: className });
@@ -71948,7 +72196,7 @@ Drawer_footer.render = function () {
 };
 
 export default Drawer_footer;
-=== 963 src/lib/demo/ui/drawer/drawer-header.svelte	js
+=== 989 src/lib/demo/ui/drawer/drawer-header.svelte	js
 Drawer_header[$.FILENAME] = 'src/lib/demo/ui/drawer/drawer-header.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -71972,7 +72220,7 @@ function Drawer_header($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -72118,7 +72366,7 @@ Drawer_title.render = function () {
 };
 
 export default Drawer_title;
-=== 2068 src/lib/demo/ui/drawer/drawer-trigger.svelte	js
+=== 2094 src/lib/demo/ui/drawer/drawer-trigger.svelte	js
 Drawer_trigger[$.FILENAME] = 'src/lib/demo/ui/drawer/drawer-trigger.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -72153,7 +72401,7 @@ function Drawer_trigger($$renderer, $$props) {
 							props,
 							{
 								children: $.prevent_snippet_stringification(($$renderer) => {
-									children?.($$renderer);
+									$.validate_snippet(children, true)?.($$renderer);
 									$$renderer.push(`<!---->`);
 								}),
 								$$slots: { default: true }
@@ -72282,7 +72530,7 @@ Drawer.render = function () {
 };
 
 export default Drawer;
-=== 4107 src/lib/demo/ui/sheet/sheet-content.svelte	js
+=== 4133 src/lib/demo/ui/sheet/sheet-content.svelte	js
 Sheet_content[$.FILENAME] = 'src/lib/demo/ui/sheet/sheet-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -72347,7 +72595,7 @@ function Sheet_content($$renderer, $$props) {
 										},
 
 										children: $.prevent_snippet_stringification(($$renderer) => {
-											children?.($$renderer);
+											$.validate_snippet(children, true)?.($$renderer);
 											$$renderer.push(`<!----> `);
 
 											if (SheetPrimitive.Close) {
@@ -72474,7 +72722,7 @@ Sheet_description.render = function () {
 };
 
 export default Sheet_description;
-=== 976 src/lib/demo/ui/sheet/sheet-footer.svelte	js
+=== 1002 src/lib/demo/ui/sheet/sheet-footer.svelte	js
 Sheet_footer[$.FILENAME] = 'src/lib/demo/ui/sheet/sheet-footer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -72498,7 +72746,7 @@ function Sheet_footer($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -72512,7 +72760,7 @@ Sheet_footer.render = function () {
 };
 
 export default Sheet_footer;
-=== 963 src/lib/demo/ui/sheet/sheet-header.svelte	js
+=== 989 src/lib/demo/ui/sheet/sheet-header.svelte	js
 Sheet_header[$.FILENAME] = 'src/lib/demo/ui/sheet/sheet-header.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -72536,7 +72784,7 @@ function Sheet_header($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 15, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -72802,7 +73050,7 @@ View_component_button.render = function () {
 };
 
 export default View_component_button;
-=== 1803 src/routes/(components)/+layout.svelte	js
+=== 1823 src/routes/(components)/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/(components)/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -72831,7 +73079,7 @@ function _layout($$renderer, $$props) {
 					children: $.prevent_snippet_stringification(($$renderer) => {
 						$$renderer.push(`<main class="grow">`);
 						$.push_element($$renderer, 'main', 13, 1);
-						children($$renderer);
+						$.validate_snippet(children)($$renderer);
 						$$renderer.push(`<!----> `);
 						Cta($$renderer, {});
 						$$renderer.push(`<!----></main>`);
@@ -73139,7 +73387,7 @@ _error.render = function () {
 };
 
 export default _error;
-=== 2348 src/routes/+layout.svelte	js
+=== 2368 src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -73170,7 +73418,7 @@ function _layout($$renderer, $$props) {
 			$.push_element($$renderer, 'div', 38, 2);
 			Header($$renderer, {});
 			$$renderer.push(`<!----> `);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!----> `);
 			Footer($$renderer, { footerLinks: data.footerLinks });
 			$$renderer.push(`<!----></div>`);
@@ -73358,3 +73606,35 @@ _page.render = function () {
 };
 
 export default _page;
+=== 757 src/routes/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 77,
+			"column": 4,
+			"character": 2788
+		},
+		"end": {
+			"line": 77,
+			"column": 82,
+			"character": 2866
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 78,
+			"column": 4,
+			"character": 2871
+		},
+		"end": {
+			"line": 78,
+			"column": 62,
+			"character": 2929
+		}
+	}
+]
+

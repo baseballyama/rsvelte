@@ -551,6 +551,38 @@ export default function Accounts($$anchor, $$props) {
 
 	return $$pop;
 }
+=== 717 src/lib/components/settings/accounts/Accounts.svelte	warnings.json
+[
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 12,
+			"column": 14,
+			"character": 373
+		},
+		"end": {
+			"line": 12,
+			"column": 25,
+			"character": 384
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 15,
+			"column": 14,
+			"character": 476
+		},
+		"end": {
+			"line": 15,
+			"column": 25,
+			"character": 487
+		}
+	}
+]
+
 === 201 src/lib/components/settings/gitlab-settings/GitlabSettings.svelte	css
 
 	.text.svelte-dljcew {

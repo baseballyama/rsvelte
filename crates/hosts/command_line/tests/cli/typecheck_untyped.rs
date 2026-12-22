@@ -208,7 +208,10 @@ fn typecheck_reads_a_javascript_component_it_does_not_check_as_untyped() {
     assert_eq!(
         format!("{}{}", text(&output.stdout), text(&output.stderr)),
         format!(
-            "{}{}{}{}\nFound 4 errors in 2 files.\n",
+            "src/Module.svelte(1,9): warning script_context_deprecated: `context=\"module\"` is \
+             deprecated, use the `module` attribute instead\n\
+             https://svelte.dev/e/script_context_deprecated\n\
+             {}{}{}{}\nFound 4 errors in 2 files.\n",
             untyped("src/Page.svelte(2,21)", "./Legacy.svelte", "Legacy.svelte"),
             untyped(
                 "src/Page.svelte(3,24)",

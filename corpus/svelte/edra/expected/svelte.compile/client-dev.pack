@@ -479,6 +479,24 @@ export default function AppSidebar($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 382 src/lib/components/custom/AppSidebar.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 147,
+			"column": 8,
+			"character": 3622
+		},
+		"end": {
+			"line": 147,
+			"column": 58,
+			"character": 3672
+		}
+	}
+]
+
 === 1307 src/lib/components/custom/ToggleMode.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -5447,6 +5465,24 @@ export default function Sidebar_menu_button($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 380 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 69,
+			"column": 1,
+			"character": 2928
+		},
+		"end": {
+			"line": 69,
+			"column": 54,
+			"character": 2981
+		}
+	}
+]
+
 === 1409 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -7061,6 +7097,24 @@ export default function IFrame($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 378 src/lib/edra/headless/components/IFrame.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 11,
+			"column": 1,
+			"character": 263
+		},
+		"end": {
+			"line": 11,
+			"column": 26,
+			"character": 288
+		}
+	}
+]
+
 === 123 src/lib/edra/headless/components/ImageExtended.svelte	css
 
 	.img-custom.svelte-1fn7yhb {
@@ -7129,6 +7183,24 @@ export default function ImageExtended($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 378 src/lib/edra/headless/components/ImageExtended.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 11,
+			"column": 1,
+			"character": 263
+		},
+		"end": {
+			"line": 11,
+			"column": 26,
+			"character": 288
+		}
+	}
+]
+
 === 17764 src/lib/edra/headless/components/MediaExtended.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -8027,6 +8099,38 @@ export default function MediaPlaceHolder($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 757 src/lib/edra/headless/components/MediaPlaceHolder.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 62,
+			"column": 1,
+			"character": 1598
+		},
+		"end": {
+			"line": 62,
+			"column": 36,
+			"character": 1633
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 63,
+			"column": 1,
+			"character": 1635
+		},
+		"end": {
+			"line": 63,
+			"column": 36,
+			"character": 1670
+		}
+	}
+]
+
 === 6053 src/lib/edra/headless/components/Mermaid.svelte	css
 
 	.mermaid-wrapper {
@@ -9324,6 +9428,52 @@ export default function SlashCommand($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 1106 src/lib/edra/headless/components/SlashCommand.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 110,
+			"column": 57,
+			"character": 2939
+		},
+		"end": {
+			"line": 110,
+			"column": 93,
+			"character": 2975
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 117,
+			"column": 3,
+			"character": 3143
+		},
+		"end": {
+			"line": 117,
+			"column": 31,
+			"character": 3171
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 118,
+			"column": 3,
+			"character": 3175
+		},
+		"end": {
+			"line": 118,
+			"column": 97,
+			"character": 3269
+		}
+	}
+]
+
 === 258 src/lib/edra/headless/components/Toolbar.svelte	css
 
 	.toolbar-container.svelte-177aoc0 {
@@ -9538,6 +9688,38 @@ export default function Toolbar($$anchor, $$props) {
 }
 
 $.delegate(['mousedown', 'click']);
+=== 757 src/lib/edra/headless/components/Toolbar.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 51,
+			"column": 2,
+			"character": 1418
+		},
+		"end": {
+			"line": 51,
+			"column": 32,
+			"character": 1448
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 53,
+			"column": 3,
+			"character": 1490
+		},
+		"end": {
+			"line": 53,
+			"column": 31,
+			"character": 1518
+		}
+	}
+]
+
 === 917 src/lib/edra/headless/components/Tooltip.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -9575,7 +9757,7 @@ export default function Tooltip($$anchor, $$props) {
 		border-radius: var(--edra-radius-md);
 	}
 
-=== 1658 src/lib/edra/headless/components/VideoExtended.svelte	js
+=== 1655 src/lib/edra/headless/components/VideoExtended.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9585,7 +9767,7 @@ import * as $ from 'svelte/internal/client';
 import MediaExtended from './MediaExtended.svelte';
 
 var rest_excludes = new Set(['$$slots', '$$events', '$$legacy']);
-var root = $.add_locations($.from_html(`<video preload="none" playsinline="" controls="" class="video-custom svelte-1l1pelt"></video>`, 2), VideoExtended[$.FILENAME], [[14, 1]]);
+var root = $.add_locations($.from_html(`<video preload="none" playsinline="" controls="" class="video-custom svelte-1l1pelt"></video>`), VideoExtended[$.FILENAME], [[14, 1]]);
 
 export default function VideoExtended($$anchor, $$props) {
 	$.check_target(new.target);
@@ -9633,6 +9815,24 @@ export default function VideoExtended($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 378 src/lib/edra/headless/components/VideoExtended.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 11,
+			"column": 1,
+			"character": 263
+		},
+		"end": {
+			"line": 11,
+			"column": 26,
+			"character": 288
+		}
+	}
+]
+
 === 3258 src/lib/edra/headless/components/menu/AI.svelte	css
 
 	.quick-action-item.svelte-1v5syb9 {
@@ -10631,6 +10831,24 @@ export default function AI($$anchor, $$props) {
 }
 
 $.delegate(['click', 'input']);
+=== 384 src/lib/edra/headless/components/menu/AI.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 463,
+			"column": 1,
+			"character": 11672
+		},
+		"end": {
+			"line": 463,
+			"column": 28,
+			"character": 11699
+		}
+	}
+]
+
 === 395 src/lib/edra/headless/components/menu/BubbleMenu.svelte	css
 
 	.bubble-menu-panel {
@@ -11021,6 +11239,38 @@ export default function BubbleMenu_1($$anchor, $$props) {
 }
 
 $.delegate(['mousedown', 'click']);
+=== 761 src/lib/edra/headless/components/menu/BubbleMenu.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 131,
+			"column": 2,
+			"character": 4129
+		},
+		"end": {
+			"line": 131,
+			"column": 32,
+			"character": 4159
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 143,
+			"column": 5,
+			"character": 4424
+		},
+		"end": {
+			"line": 143,
+			"column": 33,
+			"character": 4452
+		}
+	}
+]
+
 === 709 src/lib/edra/headless/components/menu/Link.svelte	css
 
 	.link-menu {
@@ -12353,6 +12603,38 @@ export default function AlignMent($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 756 src/lib/edra/headless/components/tools/AlignMent.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 36,
+			"column": 3,
+			"character": 975
+		},
+		"end": {
+			"line": 36,
+			"column": 34,
+			"character": 1006
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 44,
+			"column": 3,
+			"character": 1172
+		},
+		"end": {
+			"line": 44,
+			"column": 33,
+			"character": 1202
+		}
+	}
+]
+
 === 841 src/lib/edra/headless/components/tools/Colors.svelte	css
 
 	.colors-trigger.svelte-1wtg13v {
@@ -13438,6 +13720,38 @@ export default function Lists($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 755 src/lib/edra/headless/components/tools/Lists.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 34,
+			"column": 2,
+			"character": 831
+		},
+		"end": {
+			"line": 34,
+			"column": 28,
+			"character": 857
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 43,
+			"column": 3,
+			"character": 1090
+		},
+		"end": {
+			"line": 43,
+			"column": 28,
+			"character": 1115
+		}
+	}
+]
+
 === 1681 src/lib/edra/headless/drag-handle.svelte	css
 
 	.drag-handle-container.svelte-1nuzr05 {
@@ -14654,6 +14968,38 @@ export default function Drag_handle($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 761 src/lib/edra/headless/drag-handle.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 214,
+			"column": 8,
+			"character": 6035
+		},
+		"end": {
+			"line": 214,
+			"column": 36,
+			"character": 6063
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 283,
+			"column": 7,
+			"character": 8188
+		},
+		"end": {
+			"line": 283,
+			"column": 37,
+			"character": 8218
+		}
+	}
+]
+
 === 2120 src/lib/edra/headless/editor.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -16491,6 +16837,24 @@ export default function IFrame($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 378 src/lib/edra/shadcn/components/IFrame.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 11,
+			"column": 1,
+			"character": 263
+		},
+		"end": {
+			"line": 11,
+			"column": 26,
+			"character": 288
+		}
+	}
+]
+
 === 1636 src/lib/edra/shadcn/components/ImageExtended.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -16550,6 +16914,24 @@ export default function ImageExtended($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 378 src/lib/edra/shadcn/components/ImageExtended.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 11,
+			"column": 1,
+			"character": 263
+		},
+		"end": {
+			"line": 11,
+			"column": 26,
+			"character": 288
+		}
+	}
+]
+
 === 20025 src/lib/edra/shadcn/components/MediaExtended.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -17572,6 +17954,38 @@ export default function MediaPlaceHolder($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 757 src/lib/edra/shadcn/components/MediaPlaceHolder.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 64,
+			"column": 1,
+			"character": 1695
+		},
+		"end": {
+			"line": 64,
+			"column": 36,
+			"character": 1730
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 65,
+			"column": 1,
+			"character": 1732
+		},
+		"end": {
+			"line": 65,
+			"column": 36,
+			"character": 1767
+		}
+	}
+]
+
 === 27910 src/lib/edra/shadcn/components/Mermaid.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -18651,6 +19065,52 @@ export default function SlashCommand($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 1105 src/lib/edra/shadcn/components/SlashCommand.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 113,
+			"column": 1,
+			"character": 3037
+		},
+		"end": {
+			"line": 113,
+			"column": 29,
+			"character": 3065
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 121,
+			"column": 3,
+			"character": 3288
+		},
+		"end": {
+			"line": 121,
+			"column": 31,
+			"character": 3316
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 122,
+			"column": 3,
+			"character": 3320
+		},
+		"end": {
+			"line": 122,
+			"column": 97,
+			"character": 3414
+		}
+	}
+]
+
 === 5745 src/lib/edra/shadcn/components/Toolbar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -18873,6 +19333,38 @@ export default function Toolbar($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 757 src/lib/edra/shadcn/components/Toolbar.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 54,
+			"column": 2,
+			"character": 1553
+		},
+		"end": {
+			"line": 54,
+			"column": 32,
+			"character": 1583
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 56,
+			"column": 3,
+			"character": 1625
+		},
+		"end": {
+			"line": 56,
+			"column": 31,
+			"character": 1653
+		}
+	}
+]
+
 === 4047 src/lib/edra/shadcn/components/Tooltip.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -19003,7 +19495,7 @@ export default function Tooltip_1($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1620 src/lib/edra/shadcn/components/VideoExtended.svelte	js
+=== 1617 src/lib/edra/shadcn/components/VideoExtended.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -19013,7 +19505,7 @@ import * as $ from 'svelte/internal/client';
 import MediaExtended from './MediaExtended.svelte';
 
 var rest_excludes = new Set(['$$slots', '$$events', '$$legacy']);
-var root = $.add_locations($.from_html(`<video preload="none" playsinline="" controls=""></video>`, 2), VideoExtended[$.FILENAME], [[14, 1]]);
+var root = $.add_locations($.from_html(`<video preload="none" playsinline="" controls=""></video>`), VideoExtended[$.FILENAME], [[14, 1]]);
 
 export default function VideoExtended($$anchor, $$props) {
 	$.check_target(new.target);
@@ -19061,6 +19553,24 @@ export default function VideoExtended($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 378 src/lib/edra/shadcn/components/VideoExtended.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 11,
+			"column": 1,
+			"character": 263
+		},
+		"end": {
+			"line": 11,
+			"column": 26,
+			"character": 288
+		}
+	}
+]
+
 === 11781 src/lib/edra/shadcn/components/menu/BubbleMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -19447,6 +19957,38 @@ export default function BubbleMenu_1($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 761 src/lib/edra/shadcn/components/menu/BubbleMenu.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 146,
+			"column": 2,
+			"character": 4567
+		},
+		"end": {
+			"line": 146,
+			"column": 32,
+			"character": 4597
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 158,
+			"column": 5,
+			"character": 4862
+		},
+		"end": {
+			"line": 158,
+			"column": 33,
+			"character": 4890
+		}
+	}
+]
+
 === 9386 src/lib/edra/shadcn/components/menu/Link.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -20649,6 +21191,38 @@ export default function AlignMent($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 757 src/lib/edra/shadcn/components/tools/AlignMent.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 37,
+			"column": 3,
+			"character": 1112
+		},
+		"end": {
+			"line": 37,
+			"column": 34,
+			"character": 1143
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 48,
+			"column": 3,
+			"character": 1463
+		},
+		"end": {
+			"line": 48,
+			"column": 33,
+			"character": 1493
+		}
+	}
+]
+
 === 14745 src/lib/edra/shadcn/components/tools/Colors.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -21076,6 +21650,38 @@ export default function Colors($$anchor, $$props) {
 
 	return $$pop;
 }
+=== 757 src/lib/edra/shadcn/components/tools/Colors.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 43,
+			"column": 4,
+			"character": 1458
+		},
+		"end": {
+			"line": 46,
+			"column": 50,
+			"character": 1586
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 75,
+			"column": 4,
+			"character": 2469
+		},
+		"end": {
+			"line": 78,
+			"column": 61,
+			"character": 2612
+		}
+	}
+]
+
 === 7689 src/lib/edra/shadcn/components/tools/Export.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -21784,6 +22390,24 @@ export default function Link_1($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 345 src/lib/edra/shadcn/components/tools/Link.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 38,
+			"column": 4,
+			"character": 1113
+		},
+		"end": {
+			"line": 38,
+			"column": 31,
+			"character": 1140
+		}
+	}
+]
+
 === 7643 src/lib/edra/shadcn/components/tools/Lists.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -22046,6 +22670,38 @@ export default function Lists($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 755 src/lib/edra/shadcn/components/tools/Lists.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 29,
+			"column": 2,
+			"character": 913
+		},
+		"end": {
+			"line": 29,
+			"column": 28,
+			"character": 939
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 47,
+			"column": 3,
+			"character": 1381
+		},
+		"end": {
+			"line": 47,
+			"column": 28,
+			"character": 1406
+		}
+	}
+]
+
 === 56337 src/lib/edra/shadcn/drag-handle.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -23434,6 +24090,38 @@ export default function Drag_handle($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 762 src/lib/edra/shadcn/drag-handle.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 220,
+			"column": 10,
+			"character": 6763
+		},
+		"end": {
+			"line": 220,
+			"column": 38,
+			"character": 6791
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 305,
+			"column": 7,
+			"character": 9693
+		},
+		"end": {
+			"line": 305,
+			"column": 37,
+			"character": 9723
+		}
+	}
+]
+
 === 2028 src/lib/edra/shadcn/editor.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -29482,8 +30170,22 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 356 src/routes/realtime/+page.svelte	warnings.json
+=== 735 src/routes/realtime/+page.svelte	warnings.json
 [
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 237,
+			"column": 1,
+			"character": 7093
+		},
+		"end": {
+			"line": 244,
+			"column": 44,
+			"character": 7389
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`provider` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",

@@ -1,9 +1,9 @@
 # rsvelte pack 1
-=== 1508 src/lib/components/Canvas.svelte	lint.txt
+=== 1516 src/lib/components/Canvas.svelte	lint.txt
 1:1 80:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 23:15 23:32 no-undef "'HTMLCanvasElement' is not defined."
 25:17 25:31 no-undef "'HTMLDivElement' is not defined."
-65:5 65:13 svelte/valid-compile "This reference only captures the initial value of `handlers`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+65:5 65:13 svelte/valid-compile "This reference only captures the initial value of `handlers`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 88:3 88:20 svelte/sort-attributes "Attribute 'class' should go before 'bind:clientWidth'."
 89:3 89:29 svelte/sort-attributes "Attribute 'width' should go before 'bind:clientWidth'."
 90:3 90:31 svelte/sort-attributes "Attribute 'height' should go before 'bind:clientWidth'."
@@ -17,9 +17,9 @@
 97:27 97:47 svelte/max-attributes-per-line "'bind:this' should be on a new line."
 97:27 97:47 svelte/sort-attributes "Attribute 'bind:this' should go before 'style:display'."
 
-=== 309 src/lib/components/Layer.svelte	lint.txt
+=== 317 src/lib/components/Layer.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-6:28 6:33 svelte/valid-compile "This reference only captures the initial value of `layer`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:28 6:33 svelte/valid-compile "This reference only captures the initial value of `layer`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
 === 862 src/lib/util/LayerManager.svelte.ts	lint.txt
 32:20 32:36 no-undef "'MutationObserver' is not defined."
@@ -38,11 +38,12 @@
 173:42 173:52 no-undef "'TouchEvent' is not defined."
 191:5 191:25 no-undef "'cancelAnimationFrame' is not defined."
 
-=== 1242 src/routes/_components/Code.svelte	lint.txt
+=== 1446 src/routes/_components/Code.svelte	lint.txt
 10:1 27:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 31:5 31:29 svelte/no-unused-class-name "Unused class \"hljs\"."
 32:7 32:34 svelte/require-each-key "Each block should have a key"
 33:9 37:10 svelte/button-has-type "Missing an explicit type attribute for button."
+35:11 35:44 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 45:7 49:8 svelte/button-has-type "Missing an explicit type attribute for button."
 48:24 48:33 no-undef "'navigator' is not defined."
 52:13 52:2632 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
@@ -89,7 +90,7 @@
 18:30 18:62 svelte/max-attributes-per-line "'style:aspect-ratio' should be on a new line."
 22:12 22:19 svelte/max-attributes-per-line "'files' should be on a new line."
 
-=== 2700 src/routes/_components/Layout.svelte	lint.txt
+=== 3107 src/routes/_components/Layout.svelte	lint.txt
 1:1 26:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 24:5 24:13 no-undef "'document' is not defined."
 29:3 31:11 svelte/no-nested-style-tag "Nested `<style>` elements are not scoped and may lead to unintended styles being applied."
@@ -112,6 +113,8 @@
 71:13 71:844 svelte/sort-attributes "Attribute 'd' should go before 'fill-rule'."
 72:13 72:32 svelte/sort-attributes "Attribute 'fill' should go before 'fill-rule'."
 77:23 77:50 svelte/max-attributes-per-line "'class:visible' should be on a new line."
+77:23 77:50 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
+82:9 82:22 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 88:3 88:8 svelte/consistent-selector-style "Selector should select by ID instead of class"
 98:3 98:10 svelte/consistent-selector-style "Selector should select by ID instead of class"
 130:3 130:10 svelte/consistent-selector-style "Selector should select by ID instead of class"
@@ -179,16 +182,18 @@
 === 52 src/routes/examples/reactive-render/App.svelte	lint.txt
 10:5 10:16 no-undef "'setInterval' is not defined."
 
-=== 266 src/routes/examples/resize/App.svelte	lint.txt
+=== 504 src/routes/examples/resize/App.svelte	lint.txt
 8:1 8:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 11:36 11:47 svelte/max-attributes-per-line "'layerEvents' should be on a new line."
 13:5 13:30 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+13:5 13:30 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
-=== 2056 src/routes/examples/resize/ResizableLayer.svelte	lint.txt
-16:19 16:32 svelte/valid-compile "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-17:19 17:32 svelte/valid-compile "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-18:19 18:32 svelte/valid-compile "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-19:19 19:32 svelte/valid-compile "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+=== 2256 src/routes/examples/resize/ResizableLayer.svelte	lint.txt
+16:19 16:32 svelte/valid-compile "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+17:19 17:32 svelte/valid-compile "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+18:19 18:32 svelte/valid-compile "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+19:19 19:32 svelte/valid-compile "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+39:3 39:46 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 40:3 45:5 svelte/sort-attributes "Attribute 'onmousemove' should go before 'use:setCursor'."
 46:3 46:43 svelte/sort-attributes "Attribute 'onmouseup' should go before 'use:setCursor'."
 47:3 47:47 svelte/sort-attributes "Attribute 'onpointerdown' should go before 'use:setCursor'."
@@ -229,6 +234,6 @@
 
 === 0 src/routes/examples/scatterplot/Axis.svelte	lint.txt
 
-=== 218 src/routes/examples/scatterplot/Point.svelte	lint.txt
-14:25 14:26 svelte/valid-compile "This reference only captures the initial value of `r`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+=== 226 src/routes/examples/scatterplot/Point.svelte	lint.txt
+14:25 14:26 svelte/valid-compile "This reference only captures the initial value of `r`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 

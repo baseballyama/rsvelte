@@ -13,7 +13,7 @@
     max-width: 800px;
   }
 
-=== 1189 demos/plaintext-editor/src/App.svelte	js
+=== 1213 demos/plaintext-editor/src/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -44,13 +44,15 @@ if (import.meta.hot) {
 	App = $.hmr(App);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-zmsgzz');
 		App[$.HMR].update(module.default);
 	});
 }
 
 export default App;
-=== 2576 demos/plaintext-editor/src/PlainTextComposer.svelte	js
+=== 2600 demos/plaintext-editor/src/PlainTextComposer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -138,6 +140,8 @@ if (import.meta.hot) {
 	PlainTextComposer = $.hmr(PlainTextComposer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		PlainTextComposer[$.HMR].update(module.default);
 	});
 }
@@ -162,7 +166,7 @@ export default PlainTextComposer;
     color: var(--link-color);
   }
 
-=== 2606 demos/playground-lite/src/App.svelte	js
+=== 2630 demos/playground-lite/src/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -246,6 +250,8 @@ if (import.meta.hot) {
 	App = $.hmr(App);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1n9qyie');
 		App[$.HMR].update(module.default);
 	});
@@ -258,7 +264,7 @@ export default App;
     width: 15em;
   }
 
-=== 5620 demos/playground-lite/src/InsertImageDialog.svelte	js
+=== 5644 demos/playground-lite/src/InsertImageDialog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -462,6 +468,8 @@ if (import.meta.hot) {
 	InsertImageDialog = $.hmr(InsertImageDialog);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-rywddl');
 		InsertImageDialog[$.HMR].update(module.default);
 	});
@@ -470,7 +478,7 @@ if (import.meta.hot) {
 export default InsertImageDialog;
 
 $.delegate(['click']);
-=== 22479 demos/playground-lite/src/RichTextComposer.svelte	js
+=== 22503 demos/playground-lite/src/RichTextComposer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1095,12 +1103,14 @@ if (import.meta.hot) {
 	RichTextComposer = $.hmr(RichTextComposer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RichTextComposer[$.HMR].update(module.default);
 	});
 }
 
 export default RichTextComposer;
-=== 13904 demos/playground-lite/src/ToolbarPlayground.svelte	js
+=== 13928 demos/playground-lite/src/ToolbarPlayground.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1493,6 +1503,8 @@ if (import.meta.hot) {
 	ToolbarPlayground = $.hmr(ToolbarPlayground);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ToolbarPlayground[$.HMR].update(module.default);
 	});
 }
@@ -1563,7 +1575,7 @@ export default ToolbarPlayground;
     }
   }
 
-=== 5068 demos/playground-lite/src/settings/Settings.svelte	js
+=== 5092 demos/playground-lite/src/settings/Settings.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1778,6 +1790,8 @@ if (import.meta.hot) {
 	Settings = $.hmr(Settings);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1txr692');
 		Settings[$.HMR].update(module.default);
 	});
@@ -1845,7 +1859,7 @@ $.delegate(['click']);
     transform: translateX(20px);
   }
 
-=== 1621 demos/playground-lite/src/ui/Switch.svelte	js
+=== 1645 demos/playground-lite/src/ui/Switch.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1892,6 +1906,8 @@ if (import.meta.hot) {
 	Switch = $.hmr(Switch);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-43el62');
 		Switch[$.HMR].update(module.default);
 	});
@@ -1919,7 +1935,7 @@ $.delegate(['click']);
     color: var(--link-color);
   }
 
-=== 2387 demos/playground/src/App.svelte	js
+=== 2411 demos/playground/src/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1997,13 +2013,15 @@ if (import.meta.hot) {
 	App = $.hmr(App);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-346k45');
 		App[$.HMR].update(module.default);
 	});
 }
 
 export default App;
-=== 23377 demos/playground/src/RichTextComposer.svelte	js
+=== 23401 demos/playground/src/RichTextComposer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2656,12 +2674,14 @@ if (import.meta.hot) {
 	RichTextComposer = $.hmr(RichTextComposer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RichTextComposer[$.HMR].update(module.default);
 	});
 }
 
 export default RichTextComposer;
-=== 14805 demos/playground/src/ToolbarPlayground.svelte	js
+=== 14829 demos/playground/src/ToolbarPlayground.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3090,6 +3110,8 @@ if (import.meta.hot) {
 	ToolbarPlayground = $.hmr(ToolbarPlayground);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ToolbarPlayground[$.HMR].update(module.default);
 	});
 }
@@ -3160,7 +3182,7 @@ export default ToolbarPlayground;
     }
   }
 
-=== 5455 demos/playground/src/settings/Settings.svelte	js
+=== 5479 demos/playground/src/settings/Settings.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3395,6 +3417,8 @@ if (import.meta.hot) {
 	Settings = $.hmr(Settings);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-ob2upx');
 		Settings[$.HMR].update(module.default);
 	});
@@ -3466,7 +3490,7 @@ $.delegate(['click']);
     background: #b48ef0;
   }
 
-=== 2765 demos/qalam/src/App.svelte	js
+=== 2789 demos/qalam/src/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3566,6 +3590,8 @@ if (import.meta.hot) {
 	App = $.hmr(App);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-zzvfli');
 		App[$.HMR].update(module.default);
 	});
@@ -3658,7 +3684,7 @@ $.delegate(['click']);
     will-change: auto;
   }
 
-=== 14883 demos/qalam/src/lib/Editor.svelte	js
+=== 14907 demos/qalam/src/lib/Editor.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4179,6 +4205,8 @@ if (import.meta.hot) {
 	Editor = $.hmr(Editor);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1g8o6ha');
 		Editor[$.HMR].update(module.default);
 	});
@@ -4223,7 +4251,7 @@ $.delegate(['keydown']);
     margin-top: 6px;
   }
 
-=== 9931 demos/qalam/src/lib/InsertImageDialog.svelte	js
+=== 9955 demos/qalam/src/lib/InsertImageDialog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4569,6 +4597,8 @@ if (import.meta.hot) {
 	InsertImageDialog = $.hmr(InsertImageDialog);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1he4r45');
 		InsertImageDialog[$.HMR].update(module.default);
 	});
@@ -4680,7 +4710,7 @@ $.delegate(['change', 'click']);
     background: #b48ef0;
   }
 
-=== 2802 demos/qalam/src/lib/Settings.svelte	js
+=== 2826 demos/qalam/src/lib/Settings.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4771,6 +4801,8 @@ if (import.meta.hot) {
 	Settings = $.hmr(Settings);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1fqbcn2');
 		Settings[$.HMR].update(module.default);
 	});
@@ -4951,7 +4983,7 @@ $.delegate(['click']);
     color: #1e1e2e;
   }
 
-=== 8250 demos/qalam/src/lib/Sidebar.svelte	js
+=== 8274 demos/qalam/src/lib/Sidebar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5224,6 +5256,8 @@ if (import.meta.hot) {
 	Sidebar = $.hmr(Sidebar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-uv8ryn');
 		Sidebar[$.HMR].update(module.default);
 	});
@@ -5232,7 +5266,25 @@ if (import.meta.hot) {
 export default Sidebar;
 
 $.delegate(['click', 'keydown', 'dblclick']);
-=== 13566 demos/qalam/src/lib/Toolbar.svelte	js
+=== 346 demos/qalam/src/lib/Sidebar.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 84,
+			"column": 10,
+			"character": 2373
+		},
+		"end": {
+			"line": 84,
+			"column": 60,
+			"character": 2423
+		}
+	}
+]
+
+=== 13590 demos/qalam/src/lib/Toolbar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5627,6 +5679,8 @@ if (import.meta.hot) {
 	Toolbar_1 = $.hmr(Toolbar_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Toolbar_1[$.HMR].update(module.default);
 	});
 }
@@ -5646,7 +5700,7 @@ export default Toolbar_1;
     max-width: 800px;
   }
 
-=== 1346 demos/richtext-editor/src/App.svelte	js
+=== 1370 demos/richtext-editor/src/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5690,13 +5744,15 @@ if (import.meta.hot) {
 	App = $.hmr(App);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-4ipybl');
 		App[$.HMR].update(module.default);
 	});
 }
 
 export default App;
-=== 4343 demos/sveltekit/src/RichTextComposer.svelte	js
+=== 4367 demos/sveltekit/src/RichTextComposer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5842,6 +5898,8 @@ if (import.meta.hot) {
 	RichTextComposer = $.hmr(RichTextComposer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RichTextComposer[$.HMR].update(module.default);
 	});
 }
@@ -5861,7 +5919,7 @@ export default RichTextComposer;
     max-width: 800px;
   }
 
-=== 1368 demos/sveltekit/src/routes/+page.svelte	js
+=== 1392 demos/sveltekit/src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5895,13 +5953,15 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1crsdnr');
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 1394 packages/svelte-lexical/src/lib/components/actionbar/ActionBar.svelte	js
+=== 1418 packages/svelte-lexical/src/lib/components/actionbar/ActionBar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5942,12 +6002,14 @@ if (import.meta.hot) {
 	ActionBar = $.hmr(ActionBar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ActionBar[$.HMR].update(module.default);
 	});
 }
 
 export default ActionBar;
-=== 1246 packages/svelte-lexical/src/lib/components/actionbar/ExportButton.svelte	js
+=== 1270 packages/svelte-lexical/src/lib/components/actionbar/ExportButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5984,6 +6046,8 @@ if (import.meta.hot) {
 	ExportButton = $.hmr(ExportButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ExportButton[$.HMR].update(module.default);
 	});
 }
@@ -5991,7 +6055,7 @@ if (import.meta.hot) {
 export default ExportButton;
 
 $.delegate(['click']);
-=== 1162 packages/svelte-lexical/src/lib/components/actionbar/ImportButton.svelte	js
+=== 1186 packages/svelte-lexical/src/lib/components/actionbar/ImportButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6025,6 +6089,8 @@ if (import.meta.hot) {
 	ImportButton = $.hmr(ImportButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ImportButton[$.HMR].update(module.default);
 	});
 }
@@ -6032,7 +6098,7 @@ if (import.meta.hot) {
 export default ImportButton;
 
 $.delegate(['click']);
-=== 1647 packages/svelte-lexical/src/lib/components/actionbar/ReadonlyButton.svelte	js
+=== 1671 packages/svelte-lexical/src/lib/components/actionbar/ReadonlyButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6083,6 +6149,8 @@ if (import.meta.hot) {
 	ReadonlyButton = $.hmr(ReadonlyButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ReadonlyButton[$.HMR].update(module.default);
 	});
 }
@@ -6112,7 +6180,7 @@ $.delegate(['click']);
     stroke-width: 2;
   }
 
-=== 1263 packages/svelte-lexical/src/lib/components/generic/button/CloseCircleButton.svelte	js
+=== 1287 packages/svelte-lexical/src/lib/components/generic/button/CloseCircleButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6143,6 +6211,8 @@ if (import.meta.hot) {
 	CloseCircleButton = $.hmr(CloseCircleButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-cugtz2');
 		CloseCircleButton[$.HMR].update(module.default);
 	});
@@ -6206,7 +6276,7 @@ $.delegate(['click']);
     height: 20px;
   }
 
-=== 6236 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPicker.svelte	js
+=== 6260 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6412,6 +6482,8 @@ if (import.meta.hot) {
 	ColorPicker = $.hmr(ColorPicker);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-edbnig');
 		ColorPicker[$.HMR].update(module.default);
 	});
@@ -6420,7 +6492,7 @@ if (import.meta.hot) {
 export default ColorPicker;
 
 $.delegate(['click']);
-=== 3144 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPickerDialog.svelte	js
+=== 3168 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPickerDialog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6540,12 +6612,14 @@ if (import.meta.hot) {
 	ColorPickerDialog = $.hmr(ColorPickerDialog);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ColorPickerDialog[$.HMR].update(module.default);
 	});
 }
 
 export default ColorPickerDialog;
-=== 2542 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPickerDropDown.svelte	js
+=== 2566 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPickerDropDown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6651,6 +6725,8 @@ if (import.meta.hot) {
 	ColorPickerDropDown = $.hmr(ColorPickerDropDown);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ColorPickerDropDown[$.HMR].update(module.default);
 	});
 }
@@ -6687,7 +6763,7 @@ export default ColorPickerDropDown;
     user-select: none;
   }
 
-=== 2866 packages/svelte-lexical/src/lib/components/generic/colorpicker/MoveWrapper.svelte	js
+=== 2890 packages/svelte-lexical/src/lib/components/generic/colorpicker/MoveWrapper.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6789,6 +6865,8 @@ if (import.meta.hot) {
 	MoveWrapper = $.hmr(MoveWrapper);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-6d2tvl');
 		MoveWrapper[$.HMR].update(module.default);
 	});
@@ -6797,7 +6875,7 @@ if (import.meta.hot) {
 export default MoveWrapper;
 
 $.delegate(['mousedown']);
-=== 6526 packages/svelte-lexical/src/lib/components/generic/contextmenu/ContextMenu.svelte	js
+=== 6550 packages/svelte-lexical/src/lib/components/generic/contextmenu/ContextMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7032,12 +7110,14 @@ if (import.meta.hot) {
 	ContextMenu = $.hmr(ContextMenu);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ContextMenu[$.HMR].update(module.default);
 	});
 }
 
 export default ContextMenu;
-=== 9309 packages/svelte-lexical/src/lib/components/generic/contextmenu/TypeAheadMenu.svelte	js
+=== 9333 packages/svelte-lexical/src/lib/components/generic/contextmenu/TypeAheadMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7363,6 +7443,8 @@ if (import.meta.hot) {
 	TypeAheadMenu = $.hmr(TypeAheadMenu);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TypeAheadMenu[$.HMR].update(module.default);
 	});
 }
@@ -7404,7 +7486,7 @@ export default TypeAheadMenu;
     }
   }
 
-=== 2319 packages/svelte-lexical/src/lib/components/generic/dialog/ModalDialog.svelte	js
+=== 2343 packages/svelte-lexical/src/lib/components/generic/dialog/ModalDialog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7492,6 +7574,8 @@ if (import.meta.hot) {
 	ModalDialog = $.hmr(ModalDialog);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-fampxd');
 		ModalDialog[$.HMR].update(module.default);
 	});
@@ -7500,7 +7584,7 @@ if (import.meta.hot) {
 export default ModalDialog;
 
 $.delegate(['click']);
-=== 5814 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDown.svelte	js
+=== 5838 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7718,6 +7802,8 @@ if (import.meta.hot) {
 	DropDown = $.hmr(DropDown);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DropDown[$.HMR].update(module.default);
 	});
 }
@@ -7725,7 +7811,7 @@ if (import.meta.hot) {
 export default DropDown;
 
 $.delegate(['click']);
-=== 1857 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItem.svelte	js
+=== 1881 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7783,6 +7869,8 @@ if (import.meta.hot) {
 	DropDownItem = $.hmr(DropDownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DropDownItem[$.HMR].update(module.default);
 	});
 }
@@ -7790,7 +7878,7 @@ if (import.meta.hot) {
 export default DropDownItem;
 
 $.delegate(['click']);
-=== 2545 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItems.svelte	js
+=== 2569 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItems.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7874,6 +7962,8 @@ if (import.meta.hot) {
 	DropDownItems = $.hmr(DropDownItems);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DropDownItems[$.HMR].update(module.default);
 	});
 }
@@ -7881,7 +7971,7 @@ if (import.meta.hot) {
 export default DropDownItems;
 
 $.delegate(['keydown']);
-=== 1469 packages/svelte-lexical/src/lib/components/generic/input/FileInput.svelte	js
+=== 1493 packages/svelte-lexical/src/lib/components/generic/input/FileInput.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7928,6 +8018,8 @@ if (import.meta.hot) {
 	FileInput = $.hmr(FileInput);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FileInput[$.HMR].update(module.default);
 	});
 }
@@ -7935,7 +8027,7 @@ if (import.meta.hot) {
 export default FileInput;
 
 $.delegate(['change']);
-=== 1970 packages/svelte-lexical/src/lib/components/generic/input/NumberInput.svelte	js
+=== 1994 packages/svelte-lexical/src/lib/components/generic/input/NumberInput.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8001,6 +8093,8 @@ if (import.meta.hot) {
 	NumberInput = $.hmr(NumberInput);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		NumberInput[$.HMR].update(module.default);
 	});
 }
@@ -8008,7 +8102,7 @@ if (import.meta.hot) {
 export default NumberInput;
 
 $.delegate(['change']);
-=== 1950 packages/svelte-lexical/src/lib/components/generic/input/TextInput.svelte	js
+=== 1974 packages/svelte-lexical/src/lib/components/generic/input/TextInput.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8074,6 +8168,8 @@ if (import.meta.hot) {
 	TextInput = $.hmr(TextInput);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TextInput[$.HMR].update(module.default);
 	});
 }
@@ -8081,7 +8177,7 @@ if (import.meta.hot) {
 export default TextInput;
 
 $.delegate(['change']);
-=== 1342 packages/svelte-lexical/src/lib/components/generic/portal/Portal.svelte	js
+=== 1366 packages/svelte-lexical/src/lib/components/generic/portal/Portal.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8128,12 +8224,14 @@ if (import.meta.hot) {
 	Portal = $.hmr(Portal);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Portal[$.HMR].update(module.default);
 	});
 }
 
 export default Portal;
-=== 1668 packages/svelte-lexical/src/lib/components/generic/theme/ThemeImage.svelte	js
+=== 1692 packages/svelte-lexical/src/lib/components/generic/theme/ThemeImage.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8195,6 +8293,8 @@ if (import.meta.hot) {
 	ThemeImage = $.hmr(ThemeImage);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ThemeImage[$.HMR].update(module.default);
 	});
 }
@@ -8267,7 +8367,7 @@ export default ThemeImage;
     flex-shrink: 0;
   }
 
-=== 8022 packages/svelte-lexical/src/lib/components/generic/theme/ThemeSelector.svelte	js
+=== 8046 packages/svelte-lexical/src/lib/components/generic/theme/ThemeSelector.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8511,6 +8611,8 @@ if (import.meta.hot) {
 	ThemeSelector = $.hmr(ThemeSelector);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1ie1u2t');
 		ThemeSelector[$.HMR].update(module.default);
 	});
@@ -8519,7 +8621,7 @@ if (import.meta.hot) {
 export default ThemeSelector;
 
 $.delegate(['click']);
-=== 5866 packages/svelte-lexical/src/lib/components/richtext/RichTextComposer.svelte	js
+=== 5890 packages/svelte-lexical/src/lib/components/richtext/RichTextComposer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8699,12 +8801,14 @@ if (import.meta.hot) {
 	RichTextComposer = $.hmr(RichTextComposer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RichTextComposer[$.HMR].update(module.default);
 	});
 }
 
 export default RichTextComposer;
-=== 9084 packages/svelte-lexical/src/lib/components/richtext/ToolbarRichText.svelte	js
+=== 9108 packages/svelte-lexical/src/lib/components/richtext/ToolbarRichText.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8933,12 +9037,14 @@ if (import.meta.hot) {
 	ToolbarRichText = $.hmr(ToolbarRichText);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ToolbarRichText[$.HMR].update(module.default);
 	});
 }
 
 export default ToolbarRichText;
-=== 2361 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BlockFormatDropDown.svelte	js
+=== 2385 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BlockFormatDropDown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9019,12 +9125,14 @@ if (import.meta.hot) {
 	BlockFormatDropDown = $.hmr(BlockFormatDropDown);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		BlockFormatDropDown[$.HMR].update(module.default);
 	});
 }
 
 export default BlockFormatDropDown;
-=== 2389 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BulletDropDrownItem.svelte	js
+=== 2413 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BulletDropDrownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9096,12 +9204,14 @@ if (import.meta.hot) {
 	BulletDropDrownItem = $.hmr(BulletDropDrownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		BulletDropDrownItem[$.HMR].update(module.default);
 	});
 }
 
 export default BulletDropDrownItem;
-=== 2372 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CheckDropDrownItem.svelte	js
+=== 2396 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CheckDropDrownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9173,12 +9283,14 @@ if (import.meta.hot) {
 	CheckDropDrownItem = $.hmr(CheckDropDrownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CheckDropDrownItem[$.HMR].update(module.default);
 	});
 }
 
 export default CheckDropDrownItem;
-=== 2344 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CodeDropDrownItem.svelte	js
+=== 2368 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CodeDropDrownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9250,12 +9362,14 @@ if (import.meta.hot) {
 	CodeDropDrownItem = $.hmr(CodeDropDrownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CodeDropDrownItem[$.HMR].update(module.default);
 	});
 }
 
 export default CodeDropDrownItem;
-=== 2782 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/HeadingDropDownItem.svelte	js
+=== 2806 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/HeadingDropDownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9345,12 +9459,14 @@ if (import.meta.hot) {
 	HeadingDropDownItem = $.hmr(HeadingDropDownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		HeadingDropDownItem[$.HMR].update(module.default);
 	});
 }
 
 export default HeadingDropDownItem;
-=== 2399 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/NumberDropDrownItem.svelte	js
+=== 2423 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/NumberDropDrownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9422,12 +9538,14 @@ if (import.meta.hot) {
 	NumberDropDrownItem = $.hmr(NumberDropDrownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		NumberDropDrownItem[$.HMR].update(module.default);
 	});
 }
 
 export default NumberDropDrownItem;
-=== 2386 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/ParagraphDropDownItem.svelte	js
+=== 2410 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/ParagraphDropDownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9499,12 +9617,14 @@ if (import.meta.hot) {
 	ParagraphDropDownItem = $.hmr(ParagraphDropDownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ParagraphDropDownItem[$.HMR].update(module.default);
 	});
 }
 
 export default ParagraphDropDownItem;
-=== 2349 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/QuoteDropDrownItem.svelte	js
+=== 2373 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/QuoteDropDrownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9576,12 +9696,14 @@ if (import.meta.hot) {
 	QuoteDropDrownItem = $.hmr(QuoteDropDrownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		QuoteDropDrownItem[$.HMR].update(module.default);
 	});
 }
 
 export default QuoteDropDrownItem;
-=== 2011 packages/svelte-lexical/src/lib/components/toolbar/BoldButton.svelte	js
+=== 2035 packages/svelte-lexical/src/lib/components/toolbar/BoldButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9645,6 +9767,8 @@ if (import.meta.hot) {
 	BoldButton = $.hmr(BoldButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		BoldButton[$.HMR].update(module.default);
 	});
 }
@@ -9652,7 +9776,7 @@ if (import.meta.hot) {
 export default BoldButton;
 
 $.delegate(['click']);
-=== 4751 packages/svelte-lexical/src/lib/components/toolbar/CodeLanguageDropDown.svelte	js
+=== 4775 packages/svelte-lexical/src/lib/components/toolbar/CodeLanguageDropDown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9823,12 +9947,14 @@ if (import.meta.hot) {
 	CodeLanguageDropDown = $.hmr(CodeLanguageDropDown);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CodeLanguageDropDown[$.HMR].update(module.default);
 	});
 }
 
 export default CodeLanguageDropDown;
-=== 5045 packages/svelte-lexical/src/lib/components/toolbar/CodeThemeShikiDropDown.svelte	js
+=== 5069 packages/svelte-lexical/src/lib/components/toolbar/CodeThemeShikiDropDown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10007,12 +10133,14 @@ if (import.meta.hot) {
 	CodeThemeShikiDropDown = $.hmr(CodeThemeShikiDropDown);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CodeThemeShikiDropDown[$.HMR].update(module.default);
 	});
 }
 
 export default CodeThemeShikiDropDown;
-=== 743 packages/svelte-lexical/src/lib/components/toolbar/Divider.svelte	js
+=== 767 packages/svelte-lexical/src/lib/components/toolbar/Divider.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10039,12 +10167,14 @@ if (import.meta.hot) {
 	Divider = $.hmr(Divider);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Divider[$.HMR].update(module.default);
 	});
 }
 
 export default Divider;
-=== 9151 packages/svelte-lexical/src/lib/components/toolbar/DropDownAlign.svelte	js
+=== 9175 packages/svelte-lexical/src/lib/components/toolbar/DropDownAlign.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10319,12 +10449,14 @@ if (import.meta.hot) {
 	DropDownAlign = $.hmr(DropDownAlign);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DropDownAlign[$.HMR].update(module.default);
 	});
 }
 
 export default DropDownAlign;
-=== 2314 packages/svelte-lexical/src/lib/components/toolbar/DropDownBackColorPicker.svelte	js
+=== 2338 packages/svelte-lexical/src/lib/components/toolbar/DropDownBackColorPicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10406,12 +10538,14 @@ if (import.meta.hot) {
 	DropDownBackColorPicker = $.hmr(DropDownBackColorPicker);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DropDownBackColorPicker[$.HMR].update(module.default);
 	});
 }
 
 export default DropDownBackColorPicker;
-=== 2362 packages/svelte-lexical/src/lib/components/toolbar/DropDownTextColorPicker.svelte	js
+=== 2386 packages/svelte-lexical/src/lib/components/toolbar/DropDownTextColorPicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10494,12 +10628,14 @@ if (import.meta.hot) {
 	DropDownTextColorPicker = $.hmr(DropDownTextColorPicker);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DropDownTextColorPicker[$.HMR].update(module.default);
 	});
 }
 
 export default DropDownTextColorPicker;
-=== 4342 packages/svelte-lexical/src/lib/components/toolbar/FontFamilyDropDown.svelte	js
+=== 4366 packages/svelte-lexical/src/lib/components/toolbar/FontFamilyDropDown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10657,12 +10793,14 @@ if (import.meta.hot) {
 	FontFamilyDropDown = $.hmr(FontFamilyDropDown);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FontFamilyDropDown[$.HMR].update(module.default);
 	});
 }
 
 export default FontFamilyDropDown;
-=== 4190 packages/svelte-lexical/src/lib/components/toolbar/FontSizeDropDown.svelte	js
+=== 4214 packages/svelte-lexical/src/lib/components/toolbar/FontSizeDropDown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10825,6 +10963,8 @@ if (import.meta.hot) {
 	FontSizeDropDown = $.hmr(FontSizeDropDown);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FontSizeDropDown[$.HMR].update(module.default);
 	});
 }
@@ -10843,7 +10983,7 @@ export default FontSizeDropDown;
     -moz-appearance: textfield;
   }
 
-=== 4476 packages/svelte-lexical/src/lib/components/toolbar/FontSizeEntry.svelte	js
+=== 4500 packages/svelte-lexical/src/lib/components/toolbar/FontSizeEntry.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10986,6 +11126,8 @@ if (import.meta.hot) {
 	FontSizeEntry = $.hmr(FontSizeEntry);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-131dsfp');
 		FontSizeEntry[$.HMR].update(module.default);
 	});
@@ -10994,7 +11136,7 @@ if (import.meta.hot) {
 export default FontSizeEntry;
 
 $.delegate(['click', 'keydown']);
-=== 2073 packages/svelte-lexical/src/lib/components/toolbar/FormatCodeButton.svelte	js
+=== 2097 packages/svelte-lexical/src/lib/components/toolbar/FormatCodeButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11058,6 +11200,8 @@ if (import.meta.hot) {
 	FormatCodeButton = $.hmr(FormatCodeButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FormatCodeButton[$.HMR].update(module.default);
 	});
 }
@@ -11065,7 +11209,7 @@ if (import.meta.hot) {
 export default FormatCodeButton;
 
 $.delegate(['click']);
-=== 1640 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertBlueskyDropDownItem.svelte	js
+=== 1664 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertBlueskyDropDownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11117,12 +11261,14 @@ if (import.meta.hot) {
 	InsertBlueskyDropDownItem = $.hmr(InsertBlueskyDropDownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InsertBlueskyDropDownItem[$.HMR].update(module.default);
 	});
 }
 
 export default InsertBlueskyDropDownItem;
-=== 1695 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertColumnLayoutDropDownItem.svelte	js
+=== 1719 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertColumnLayoutDropDownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11174,12 +11320,14 @@ if (import.meta.hot) {
 	InsertColumnLayoutDropDownItem = $.hmr(InsertColumnLayoutDropDownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InsertColumnLayoutDropDownItem[$.HMR].update(module.default);
 	});
 }
 
 export default InsertColumnLayoutDropDownItem;
-=== 1885 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertDropDown.svelte	js
+=== 1909 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertDropDown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11246,12 +11394,14 @@ if (import.meta.hot) {
 	InsertDropDown = $.hmr(InsertDropDown);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InsertDropDown[$.HMR].update(module.default);
 	});
 }
 
 export default InsertDropDown;
-=== 1958 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertHRDropDownItem.svelte	js
+=== 1982 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertHRDropDownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11314,12 +11464,14 @@ if (import.meta.hot) {
 	InsertHRDropDownItem = $.hmr(InsertHRDropDownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InsertHRDropDownItem[$.HMR].update(module.default);
 	});
 }
 
 export default InsertHRDropDownItem;
-=== 1609 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertImageDropDownItem.svelte	js
+=== 1633 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertImageDropDownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11371,12 +11523,14 @@ if (import.meta.hot) {
 	InsertImageDropDownItem = $.hmr(InsertImageDropDownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InsertImageDropDownItem[$.HMR].update(module.default);
 	});
 }
 
 export default InsertImageDropDownItem;
-=== 1607 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertTableDropDownItem.svelte	js
+=== 1631 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertTableDropDownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11428,12 +11582,14 @@ if (import.meta.hot) {
 	InsertTableDropDownItem = $.hmr(InsertTableDropDownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InsertTableDropDownItem[$.HMR].update(module.default);
 	});
 }
 
 export default InsertTableDropDownItem;
-=== 1607 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertTweetDropDownItem.svelte	js
+=== 1631 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertTweetDropDownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11485,12 +11641,14 @@ if (import.meta.hot) {
 	InsertTweetDropDownItem = $.hmr(InsertTweetDropDownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InsertTweetDropDownItem[$.HMR].update(module.default);
 	});
 }
 
 export default InsertTweetDropDownItem;
-=== 1641 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertYoutubeDropDownItem.svelte	js
+=== 1665 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertYoutubeDropDownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11542,12 +11700,14 @@ if (import.meta.hot) {
 	InsertYoutubeDropDownItem = $.hmr(InsertYoutubeDropDownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InsertYoutubeDropDownItem[$.HMR].update(module.default);
 	});
 }
 
 export default InsertYoutubeDropDownItem;
-=== 2023 packages/svelte-lexical/src/lib/components/toolbar/InsertLink.svelte	js
+=== 2047 packages/svelte-lexical/src/lib/components/toolbar/InsertLink.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11611,6 +11771,8 @@ if (import.meta.hot) {
 	InsertLink_1 = $.hmr(InsertLink_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InsertLink_1[$.HMR].update(module.default);
 	});
 }
@@ -11618,7 +11780,7 @@ if (import.meta.hot) {
 export default InsertLink_1;
 
 $.delegate(['click']);
-=== 2092 packages/svelte-lexical/src/lib/components/toolbar/ItalicButton.svelte	js
+=== 2116 packages/svelte-lexical/src/lib/components/toolbar/ItalicButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11683,6 +11845,8 @@ if (import.meta.hot) {
 	ItalicButton = $.hmr(ItalicButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ItalicButton[$.HMR].update(module.default);
 	});
 }
@@ -11690,7 +11854,7 @@ if (import.meta.hot) {
 export default ItalicButton;
 
 $.delegate(['click']);
-=== 2340 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/ClearFormattingDropDownItem.svelte	js
+=== 2364 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/ClearFormattingDropDownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11756,12 +11920,14 @@ if (import.meta.hot) {
 	ClearFormattingDropDownItem = $.hmr(ClearFormattingDropDownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ClearFormattingDropDownItem[$.HMR].update(module.default);
 	});
 }
 
 export default ClearFormattingDropDownItem;
-=== 1961 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/MoreStylesDropDown.svelte	js
+=== 1985 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/MoreStylesDropDown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11828,12 +11994,14 @@ if (import.meta.hot) {
 	MoreStylesDropDown = $.hmr(MoreStylesDropDown);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		MoreStylesDropDown[$.HMR].update(module.default);
 	});
 }
 
 export default MoreStylesDropDown;
-=== 2755 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/StrikethroughDropDownItem.svelte	js
+=== 2779 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/StrikethroughDropDownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11915,12 +12083,14 @@ if (import.meta.hot) {
 	StrikethroughDropDownItem = $.hmr(StrikethroughDropDownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		StrikethroughDropDownItem[$.HMR].update(module.default);
 	});
 }
 
 export default StrikethroughDropDownItem;
-=== 2641 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SubscriptDropDownItem.svelte	js
+=== 2665 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SubscriptDropDownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12002,12 +12172,14 @@ if (import.meta.hot) {
 	SubscriptDropDownItem = $.hmr(SubscriptDropDownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SubscriptDropDownItem[$.HMR].update(module.default);
 	});
 }
 
 export default SubscriptDropDownItem;
-=== 2691 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SuperscriptDropDownItem.svelte	js
+=== 2715 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SuperscriptDropDownItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12089,12 +12261,14 @@ if (import.meta.hot) {
 	SuperscriptDropDownItem = $.hmr(SuperscriptDropDownItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SuperscriptDropDownItem[$.HMR].update(module.default);
 	});
 }
 
 export default SuperscriptDropDownItem;
-=== 2184 packages/svelte-lexical/src/lib/components/toolbar/RedoButton.svelte	js
+=== 2208 packages/svelte-lexical/src/lib/components/toolbar/RedoButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12168,6 +12342,8 @@ if (import.meta.hot) {
 	RedoButton = $.hmr(RedoButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RedoButton[$.HMR].update(module.default);
 	});
 }
@@ -12175,7 +12351,7 @@ if (import.meta.hot) {
 export default RedoButton;
 
 $.delegate(['click']);
-=== 4859 packages/svelte-lexical/src/lib/components/toolbar/ShortcutsPlugin.svelte	js
+=== 4883 packages/svelte-lexical/src/lib/components/toolbar/ShortcutsPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12340,12 +12516,14 @@ if (import.meta.hot) {
 	ShortcutsPlugin = $.hmr(ShortcutsPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ShortcutsPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default ShortcutsPlugin;
-=== 9589 packages/svelte-lexical/src/lib/components/toolbar/StateStoreRichTextUpdator.svelte	js
+=== 9613 packages/svelte-lexical/src/lib/components/toolbar/StateStoreRichTextUpdator.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12665,12 +12843,14 @@ if (import.meta.hot) {
 	StateStoreRichTextUpdator = $.hmr(StateStoreRichTextUpdator);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		StateStoreRichTextUpdator[$.HMR].update(module.default);
 	});
 }
 
 export default StateStoreRichTextUpdator;
-=== 2194 packages/svelte-lexical/src/lib/components/toolbar/StrikethroughButton.svelte	js
+=== 2218 packages/svelte-lexical/src/lib/components/toolbar/StrikethroughButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12734,6 +12914,8 @@ if (import.meta.hot) {
 	StrikethroughButton = $.hmr(StrikethroughButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		StrikethroughButton[$.HMR].update(module.default);
 	});
 }
@@ -12741,7 +12923,7 @@ if (import.meta.hot) {
 export default StrikethroughButton;
 
 $.delegate(['click']);
-=== 2770 packages/svelte-lexical/src/lib/components/toolbar/Toolbar.svelte	js
+=== 2794 packages/svelte-lexical/src/lib/components/toolbar/Toolbar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12833,12 +13015,14 @@ if (import.meta.hot) {
 	Toolbar = $.hmr(Toolbar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Toolbar[$.HMR].update(module.default);
 	});
 }
 
 export default Toolbar;
-=== 2164 packages/svelte-lexical/src/lib/components/toolbar/UnderlineButton.svelte	js
+=== 2188 packages/svelte-lexical/src/lib/components/toolbar/UnderlineButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12903,6 +13087,8 @@ if (import.meta.hot) {
 	UnderlineButton = $.hmr(UnderlineButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		UnderlineButton[$.HMR].update(module.default);
 	});
 }
@@ -12910,7 +13096,7 @@ if (import.meta.hot) {
 export default UnderlineButton;
 
 $.delegate(['click']);
-=== 2188 packages/svelte-lexical/src/lib/components/toolbar/UndoButton.svelte	js
+=== 2212 packages/svelte-lexical/src/lib/components/toolbar/UndoButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12984,6 +13170,8 @@ if (import.meta.hot) {
 	UndoButton = $.hmr(UndoButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		UndoButton[$.HMR].update(module.default);
 	});
 }
@@ -12997,7 +13185,7 @@ $.delegate(['click']);
     width: 30em;
   }
 
-=== 5801 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	js
+=== 5825 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13220,6 +13408,8 @@ if (import.meta.hot) {
 	InsertBlueskyDialog = $.hmr(InsertBlueskyDialog);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-168fvwl');
 		InsertBlueskyDialog[$.HMR].update(module.default);
 	});
@@ -13228,13 +13418,31 @@ if (import.meta.hot) {
 export default InsertBlueskyDialog;
 
 $.delegate(['click']);
+=== 348 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 128,
+			"column": 10,
+			"character": 3605
+		},
+		"end": {
+			"line": 128,
+			"column": 45,
+			"character": 3640
+		}
+	}
+]
+
 === 47 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertColumnsDialog.svelte	css
 
   .modal.svelte-vihosr {
     width: 20em;
   }
 
-=== 6300 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertColumnsDialog.svelte	js
+=== 6324 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertColumnsDialog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13436,6 +13644,8 @@ if (import.meta.hot) {
 	InsertColumnsDialog = $.hmr(InsertColumnsDialog);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-vihosr');
 		InsertColumnsDialog[$.HMR].update(module.default);
 	});
@@ -13444,7 +13654,7 @@ if (import.meta.hot) {
 export default InsertColumnsDialog;
 
 $.delegate(['click']);
-=== 2356 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageDialog.svelte	js
+=== 2380 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageDialog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13528,6 +13738,8 @@ if (import.meta.hot) {
 	InsertImageDialog = $.hmr(InsertImageDialog);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InsertImageDialog[$.HMR].update(module.default);
 	});
 }
@@ -13539,7 +13751,7 @@ export default InsertImageDialog;
     width: 30em;
   }
 
-=== 3400 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageUploadedDialogBody.svelte	js
+=== 3424 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageUploadedDialogBody.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13651,6 +13863,8 @@ if (import.meta.hot) {
 	InsertImageUploadedDialogBody = $.hmr(InsertImageUploadedDialogBody);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-176zzxt');
 		InsertImageUploadedDialogBody[$.HMR].update(module.default);
 	});
@@ -13665,7 +13879,7 @@ $.delegate(['click']);
     width: 30em;
   }
 
-=== 3153 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageUriDialogBody.svelte	js
+=== 3177 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageUriDialogBody.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13767,6 +13981,8 @@ if (import.meta.hot) {
 	InsertImageUriDialogBody = $.hmr(InsertImageUriDialogBody);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-19n1zc7');
 		InsertImageUriDialogBody[$.HMR].update(module.default);
 	});
@@ -13781,7 +13997,7 @@ $.delegate(['click']);
     width: 20em;
   }
 
-=== 4783 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	js
+=== 4807 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13953,6 +14169,8 @@ if (import.meta.hot) {
 	InsertTableDialog = $.hmr(InsertTableDialog);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-ftr5co');
 		InsertTableDialog[$.HMR].update(module.default);
 	});
@@ -13961,13 +14179,31 @@ if (import.meta.hot) {
 export default InsertTableDialog;
 
 $.delegate(['click']);
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 72,
+			"column": 10,
+			"character": 2031
+		},
+		"end": {
+			"line": 72,
+			"column": 45,
+			"character": 2066
+		}
+	}
+]
+
 === 48 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	css
 
   .modal.svelte-15n62ux {
     width: 30em;
   }
 
-=== 4060 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	js
+=== 4084 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14106,6 +14342,8 @@ if (import.meta.hot) {
 	InsertTweetDialog = $.hmr(InsertTweetDialog);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-15n62ux');
 		InsertTweetDialog[$.HMR].update(module.default);
 	});
@@ -14114,13 +14352,31 @@ if (import.meta.hot) {
 export default InsertTweetDialog;
 
 $.delegate(['click']);
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 68,
+			"column": 10,
+			"character": 1941
+		},
+		"end": {
+			"line": 68,
+			"column": 45,
+			"character": 1976
+		}
+	}
+]
+
 === 47 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	css
 
   .modal.svelte-s77q3h {
     width: 30em;
   }
 
-=== 4123 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	js
+=== 4147 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14257,6 +14513,8 @@ if (import.meta.hot) {
 	InsertYoutubeDialog = $.hmr(InsertYoutubeDialog);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-s77q3h');
 		InsertYoutubeDialog[$.HMR].update(module.default);
 	});
@@ -14265,7 +14523,25 @@ if (import.meta.hot) {
 export default InsertYoutubeDialog;
 
 $.delegate(['click']);
-=== 2463 packages/svelte-lexical/src/lib/core/Composer.svelte	js
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 66,
+			"column": 10,
+			"character": 1979
+		},
+		"end": {
+			"line": 66,
+			"column": 45,
+			"character": 2014
+		}
+	}
+]
+
+=== 2487 packages/svelte-lexical/src/lib/core/Composer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14369,12 +14645,14 @@ if (import.meta.hot) {
 	Composer = $.hmr(Composer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Composer[$.HMR].update(module.default);
 	});
 }
 
 export default Composer;
-=== 4225 packages/svelte-lexical/src/lib/core/ContentEditable.svelte	js
+=== 4249 packages/svelte-lexical/src/lib/core/ContentEditable.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14474,12 +14752,14 @@ if (import.meta.hot) {
 	ContentEditable = $.hmr(ContentEditable);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ContentEditable[$.HMR].update(module.default);
 	});
 }
 
 export default ContentEditable;
-=== 2728 packages/svelte-lexical/src/lib/core/Decorator.svelte	js
+=== 2752 packages/svelte-lexical/src/lib/core/Decorator.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14566,12 +14846,14 @@ if (import.meta.hot) {
 	Decorator = $.hmr(Decorator);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Decorator[$.HMR].update(module.default);
 	});
 }
 
 export default Decorator;
-=== 2882 packages/svelte-lexical/src/lib/core/NestedComposer.svelte	js
+=== 2821 packages/svelte-lexical/src/lib/core/NestedComposer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14602,12 +14884,12 @@ function NestedComposer($$anchor, $$props) {
 	const composerTheme = initialTheme() || $$props.parentEditor._config.theme;
 
 	if (composerTheme) {
-		$$ownership_validator.mutation('initialEditor', ['initialEditor', '_config', 'theme'], initialEditor(initialEditor()._config.theme = composerTheme, true), 42, 4);
+		$$ownership_validator.mutation(['initialEditor', '_config', 'theme'], initialEditor(initialEditor()._config.theme = composerTheme, true), 42, 4);
 	}
 
-	$$ownership_validator.mutation('initialEditor', ['initialEditor', '_parentEditor'], initialEditor(initialEditor()._parentEditor = $$props.parentEditor, true), 45, 2);
+	$$ownership_validator.mutation(['initialEditor', '_parentEditor'], initialEditor(initialEditor()._parentEditor = $$props.parentEditor, true), 45, 2);
 
-	const parentNodes = $$ownership_validator.mutation('initialEditor', ['initialEditor', '_nodes'], initialEditor(initialEditor()._nodes = new Map($$props.parentEditor._nodes), true), 47, 23);
+	const parentNodes = $$ownership_validator.mutation(['initialEditor', '_nodes'], initialEditor(initialEditor()._nodes = new Map($$props.parentEditor._nodes), true), 47, 23);
 
 	for (const [type, entry] of parentNodes) {
 		initialEditor()._nodes.set(type, {
@@ -14620,8 +14902,8 @@ function NestedComposer($$anchor, $$props) {
 		});
 	}
 
-	$$ownership_validator.mutation('initialEditor', ['initialEditor', '_config', 'namespace'], initialEditor(initialEditor()._config.namespace = $$props.parentEditor._config.namespace, true), 59, 2);
-	$$ownership_validator.mutation('initialEditor', ['initialEditor', '_editable'], initialEditor(initialEditor()._editable = $$props.parentEditor._editable, true), 61, 2);
+	$$ownership_validator.mutation(['initialEditor', '_config', 'namespace'], initialEditor(initialEditor()._config.namespace = $$props.parentEditor._config.namespace, true), 59, 2);
+	$$ownership_validator.mutation(['initialEditor', '_editable'], initialEditor(initialEditor()._editable = $$props.parentEditor._editable, true), 61, 2);
 
 	onMount(() => {
 		return $$props.parentEditor.registerEditableListener((editable) => {
@@ -14643,12 +14925,14 @@ if (import.meta.hot) {
 	NestedComposer = $.hmr(NestedComposer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		NestedComposer[$.HMR].update(module.default);
 	});
 }
 
 export default NestedComposer;
-=== 830 packages/svelte-lexical/src/lib/core/plugins/AutoFocusPlugin.svelte	js
+=== 854 packages/svelte-lexical/src/lib/core/plugins/AutoFocusPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14678,12 +14962,14 @@ if (import.meta.hot) {
 	AutoFocusPlugin = $.hmr(AutoFocusPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		AutoFocusPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default AutoFocusPlugin;
-=== 1985 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPlugin.svelte	js
+=== 2009 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14759,12 +15045,14 @@ if (import.meta.hot) {
 	AutoLinkPlugin = $.hmr(AutoLinkPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		AutoLinkPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default AutoLinkPlugin;
-=== 13015 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPluginCore.svelte	js
+=== 13039 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPluginCore.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15213,12 +15501,14 @@ if (import.meta.hot) {
 	AutoLinkPluginCore = $.hmr(AutoLinkPluginCore);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		AutoLinkPluginCore[$.HMR].update(module.default);
 	});
 }
 
 export default AutoLinkPluginCore;
-=== 3509 packages/svelte-lexical/src/lib/core/plugins/BlockWithAlignableContents.svelte	js
+=== 3533 packages/svelte-lexical/src/lib/core/plugins/BlockWithAlignableContents.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15353,12 +15643,14 @@ if (import.meta.hot) {
 	BlockWithAlignableContents = $.hmr(BlockWithAlignableContents);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		BlockWithAlignableContents[$.HMR].update(module.default);
 	});
 }
 
 export default BlockWithAlignableContents;
-=== 839 packages/svelte-lexical/src/lib/core/plugins/CheckListPlugin.svelte	js
+=== 863 packages/svelte-lexical/src/lib/core/plugins/CheckListPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15388,6 +15680,8 @@ if (import.meta.hot) {
 	CheckListPlugin = $.hmr(CheckListPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CheckListPlugin[$.HMR].update(module.default);
 	});
 }
@@ -15442,7 +15736,7 @@ export default CheckListPlugin;
     border: 1px solid rgba(0, 0, 0, 0.45);
   }
 
-=== 5989 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/CodeActionMenuPlugin.svelte	js
+=== 6013 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/CodeActionMenuPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15679,13 +15973,15 @@ if (import.meta.hot) {
 	CodeActionMenuPlugin = $.hmr(CodeActionMenuPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1jq56rf');
 		CodeActionMenuPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default CodeActionMenuPlugin;
-=== 2826 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/CopyButton.svelte	js
+=== 2850 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/CopyButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15794,6 +16090,8 @@ if (import.meta.hot) {
 	CopyButton = $.hmr(CopyButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CopyButton[$.HMR].update(module.default);
 	});
 }
@@ -15818,7 +16116,7 @@ $.delegate(['click']);
     right: 0;
   }
 
-=== 4697 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/PrettierButton.svelte	js
+=== 4721 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/PrettierButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15995,6 +16293,8 @@ if (import.meta.hot) {
 	PrettierButton = $.hmr(PrettierButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1cvo3ne');
 		PrettierButton[$.HMR].update(module.default);
 	});
@@ -16003,7 +16303,7 @@ if (import.meta.hot) {
 export default PrettierButton;
 
 $.delegate(['click']);
-=== 938 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeHighlightPrismPlugin.svelte	js
+=== 962 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeHighlightPrismPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16033,12 +16333,14 @@ if (import.meta.hot) {
 	CodeHighlightPrismPlugin = $.hmr(CodeHighlightPrismPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CodeHighlightPrismPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default CodeHighlightPrismPlugin;
-=== 920 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeHighlightShikiPlugin.svelte	js
+=== 944 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeHighlightShikiPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16067,12 +16369,14 @@ if (import.meta.hot) {
 	CodeHighlightShikiPlugin = $.hmr(CodeHighlightShikiPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CodeHighlightShikiPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default CodeHighlightShikiPlugin;
-=== 6594 packages/svelte-lexical/src/lib/core/plugins/ColumnsLayout/ColumnLayoutPlugin.svelte	js
+=== 6618 packages/svelte-lexical/src/lib/core/plugins/ColumnsLayout/ColumnLayoutPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16284,12 +16588,14 @@ if (import.meta.hot) {
 	ColumnLayoutPlugin = $.hmr(ColumnLayoutPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ColumnLayoutPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default ColumnLayoutPlugin;
-=== 2040 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuItem.svelte	js
+=== 2054 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16316,7 +16622,7 @@ function ComponentPickerMenuItem($$anchor, $$props) {
 	var text = $.only_child(span, true);
 
 	$.reset(li);
-	$.bind_this(li, ($$value) => $$ownership_validator.mutation('option', ['option', 'ref'], option().ref = $$value, 26, 13), () => option()?.ref);
+	$.bind_this(li, ($$value) => $$ownership_validator.mutation(['option', 'ref'], option().ref = $$value, 26, 13), () => option()?.ref);
 
 	$.template_effect(() => {
 		$.set_class(li, 1, $.clsx($.get(className)));
@@ -16344,6 +16650,8 @@ if (import.meta.hot) {
 	ComponentPickerMenuItem = $.hmr(ComponentPickerMenuItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ComponentPickerMenuItem[$.HMR].update(module.default);
 	});
 }
@@ -16351,7 +16659,7 @@ if (import.meta.hot) {
 export default ComponentPickerMenuItem;
 
 $.delegate(['click']);
-=== 5422 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuPlugin.svelte	js
+=== 5446 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16552,12 +16860,14 @@ if (import.meta.hot) {
 	ComponentPickerMenuPlugin = $.hmr(ComponentPickerMenuPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ComponentPickerMenuPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default ComponentPickerMenuPlugin;
-=== 11138 packages/svelte-lexical/src/lib/core/plugins/HashtagPlugin.svelte	js
+=== 11162 packages/svelte-lexical/src/lib/core/plugins/HashtagPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16697,12 +17007,14 @@ if (import.meta.hot) {
 	HashtagPlugin = $.hmr(HashtagPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		HashtagPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default HashtagPlugin;
-=== 1044 packages/svelte-lexical/src/lib/core/plugins/HistoryPlugin.svelte	js
+=== 1068 packages/svelte-lexical/src/lib/core/plugins/HistoryPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16734,12 +17046,14 @@ if (import.meta.hot) {
 	HistoryPlugin = $.hmr(HistoryPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		HistoryPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default HistoryPlugin;
-=== 1906 packages/svelte-lexical/src/lib/core/plugins/HorizontalRuleComponent.svelte	js
+=== 1930 packages/svelte-lexical/src/lib/core/plugins/HorizontalRuleComponent.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16810,12 +17124,14 @@ if (import.meta.hot) {
 	HorizontalRuleComponent = $.hmr(HorizontalRuleComponent);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		HorizontalRuleComponent[$.HMR].update(module.default);
 	});
 }
 
 export default HorizontalRuleComponent;
-=== 1599 packages/svelte-lexical/src/lib/core/plugins/HorizontalRulePlugin.svelte	js
+=== 1623 packages/svelte-lexical/src/lib/core/plugins/HorizontalRulePlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16878,12 +17194,14 @@ if (import.meta.hot) {
 	HorizontalRulePlugin = $.hmr(HorizontalRulePlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		HorizontalRulePlugin[$.HMR].update(module.default);
 	});
 }
 
 export default HorizontalRulePlugin;
-=== 1063 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorCollaborationPlugin.svelte	js
+=== 1087 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorCollaborationPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16914,12 +17232,14 @@ if (import.meta.hot) {
 	CaptionEditorCollaborationPlugin = $.hmr(CaptionEditorCollaborationPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CaptionEditorCollaborationPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default CaptionEditorCollaborationPlugin;
-=== 911 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorHistoryPlugin.svelte	js
+=== 935 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorHistoryPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16943,12 +17263,14 @@ if (import.meta.hot) {
 	CaptionEditorHistoryPlugin = $.hmr(CaptionEditorHistoryPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CaptionEditorHistoryPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default CaptionEditorHistoryPlugin;
-=== 14503 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	js
+=== 14527 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -17486,12 +17808,74 @@ if (import.meta.hot) {
 	ImageComponent = $.hmr(ImageComponent);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ImageComponent[$.HMR].update(module.default);
 	});
 }
 
 export default ImageComponent;
-=== 5653 packages/svelte-lexical/src/lib/core/plugins/Image/ImagePlugin.svelte	js
+=== 1457 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 79,
+			"column": 44,
+			"character": 2229
+		},
+		"end": {
+			"line": 79,
+			"column": 50,
+			"character": 2235
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `nodeKey`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 79,
+			"column": 52,
+			"character": 2237
+		},
+		"end": {
+			"line": 79,
+			"column": 59,
+			"character": 2244
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `src`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 274,
+			"column": 27,
+			"character": 7265
+		},
+		"end": {
+			"line": 274,
+			"column": 30,
+			"character": 7268
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 334,
+			"column": 6,
+			"character": 8731
+		},
+		"end": {
+			"line": 334,
+			"column": 31,
+			"character": 8756
+		}
+	}
+]
+
+=== 5677 packages/svelte-lexical/src/lib/core/plugins/Image/ImagePlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -17739,12 +18123,14 @@ if (import.meta.hot) {
 	ImagePlugin = $.hmr(ImagePlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ImagePlugin[$.HMR].update(module.default);
 	});
 }
 
 export default ImagePlugin;
-=== 9854 packages/svelte-lexical/src/lib/core/plugins/Image/ImageResizer.svelte	js
+=== 9878 packages/svelte-lexical/src/lib/core/plugins/Image/ImageResizer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18038,6 +18424,8 @@ if (import.meta.hot) {
 	ImageResizer = $.hmr(ImageResizer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ImageResizer[$.HMR].update(module.default);
 	});
 }
@@ -18045,7 +18433,7 @@ if (import.meta.hot) {
 export default ImageResizer;
 
 $.delegate(['click', 'pointerdown']);
-=== 1641 packages/svelte-lexical/src/lib/core/plugins/KeywordPlugin.svelte	js
+=== 1665 packages/svelte-lexical/src/lib/core/plugins/KeywordPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18099,12 +18487,14 @@ if (import.meta.hot) {
 	KeywordPlugin = $.hmr(KeywordPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		KeywordPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default KeywordPlugin;
-=== 825 packages/svelte-lexical/src/lib/core/plugins/ListPlugin.svelte	js
+=== 849 packages/svelte-lexical/src/lib/core/plugins/ListPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18135,12 +18525,14 @@ if (import.meta.hot) {
 	ListPlugin = $.hmr(ListPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ListPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default ListPlugin;
-=== 961 packages/svelte-lexical/src/lib/core/plugins/MarkdownShortcut/MarkdownShortcutPlugin.svelte	js
+=== 985 packages/svelte-lexical/src/lib/core/plugins/MarkdownShortcut/MarkdownShortcutPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18170,12 +18562,14 @@ if (import.meta.hot) {
 	MarkdownShortcutPlugin = $.hmr(MarkdownShortcutPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		MarkdownShortcutPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default MarkdownShortcutPlugin;
-=== 1421 packages/svelte-lexical/src/lib/core/plugins/OnChangePlugin.svelte	js
+=== 1445 packages/svelte-lexical/src/lib/core/plugins/OnChangePlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18224,6 +18618,8 @@ if (import.meta.hot) {
 	OnChangePlugin = $.hmr(OnChangePlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		OnChangePlugin[$.HMR].update(module.default);
 	});
 }
@@ -18252,7 +18648,7 @@ export default OnChangePlugin;
     }
   }
 
-=== 2314 packages/svelte-lexical/src/lib/core/plugins/PlaceHolder.svelte	js
+=== 2338 packages/svelte-lexical/src/lib/core/plugins/PlaceHolder.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18327,13 +18723,15 @@ if (import.meta.hot) {
 	PlaceHolder = $.hmr(PlaceHolder);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-2g746g');
 		PlaceHolder[$.HMR].update(module.default);
 	});
 }
 
 export default PlaceHolder;
-=== 926 packages/svelte-lexical/src/lib/core/plugins/PlainTextPlugin.svelte	js
+=== 950 packages/svelte-lexical/src/lib/core/plugins/PlainTextPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18363,12 +18761,14 @@ if (import.meta.hot) {
 	PlainTextPlugin = $.hmr(PlainTextPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		PlainTextPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default PlainTextPlugin;
-=== 1189 packages/svelte-lexical/src/lib/core/plugins/RichTextPlugin.svelte	js
+=== 1213 packages/svelte-lexical/src/lib/core/plugins/RichTextPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18412,12 +18812,14 @@ if (import.meta.hot) {
 	RichTextPlugin = $.hmr(RichTextPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RichTextPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default RichTextPlugin;
-=== 1129 packages/svelte-lexical/src/lib/core/plugins/SharedHistoryPlugin.svelte	js
+=== 1153 packages/svelte-lexical/src/lib/core/plugins/SharedHistoryPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18461,12 +18863,14 @@ if (import.meta.hot) {
 	SharedHistoryPlugin = $.hmr(SharedHistoryPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SharedHistoryPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default SharedHistoryPlugin;
-=== 3565 packages/svelte-lexical/src/lib/core/plugins/TabIndentationPlugin.svelte	js
+=== 3589 packages/svelte-lexical/src/lib/core/plugins/TabIndentationPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18602,12 +19006,14 @@ if (import.meta.hot) {
 	TabIndentationPlugin = $.hmr(TabIndentationPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TabIndentationPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default TabIndentationPlugin;
-=== 24085 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenu.svelte	js
+=== 24109 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -19387,6 +19793,8 @@ if (import.meta.hot) {
 	TableActionMenu = $.hmr(TableActionMenu);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TableActionMenu[$.HMR].update(module.default);
 	});
 }
@@ -19394,7 +19802,7 @@ if (import.meta.hot) {
 export default TableActionMenu;
 
 $.delegate(['click']);
-=== 10924 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenuPlugin.svelte	js
+=== 10948 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenuPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -19752,6 +20160,8 @@ if (import.meta.hot) {
 	TableActionMenuPlugin = $.hmr(TableActionMenuPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TableActionMenuPlugin[$.HMR].update(module.default);
 	});
 }
@@ -19773,7 +20183,7 @@ $.delegate(['click']);
     }
   }
 
-=== 13927 packages/svelte-lexical/src/lib/core/plugins/Table/TableCellResizerPlugin.svelte	js
+=== 13951 packages/svelte-lexical/src/lib/core/plugins/Table/TableCellResizerPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20252,6 +20662,8 @@ if (import.meta.hot) {
 	TableCellResizerPlugin = $.hmr(TableCellResizerPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-44612d');
 		TableCellResizerPlugin[$.HMR].update(module.default);
 	});
@@ -20260,7 +20672,7 @@ if (import.meta.hot) {
 export default TableCellResizerPlugin;
 
 $.delegate(['pointerdown']);
-=== 10428 packages/svelte-lexical/src/lib/core/plugins/Table/TableHoverActionPlugin.svelte	js
+=== 10452 packages/svelte-lexical/src/lib/core/plugins/Table/TableHoverActionPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20636,6 +21048,8 @@ if (import.meta.hot) {
 	TableHoverActionPlugin = $.hmr(TableHoverActionPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TableHoverActionPlugin[$.HMR].update(module.default);
 	});
 }
@@ -20643,7 +21057,7 @@ if (import.meta.hot) {
 export default TableHoverActionPlugin;
 
 $.delegate(['click']);
-=== 2493 packages/svelte-lexical/src/lib/core/plugins/Table/TablePlugin.svelte	js
+=== 2517 packages/svelte-lexical/src/lib/core/plugins/Table/TablePlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20726,12 +21140,14 @@ if (import.meta.hot) {
 	TablePlugin = $.hmr(TablePlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TablePlugin[$.HMR].update(module.default);
 	});
 }
 
 export default TablePlugin;
-=== 1554 packages/svelte-lexical/src/lib/core/plugins/TreeView/CommandsLog.svelte	js
+=== 1578 packages/svelte-lexical/src/lib/core/plugins/TreeView/CommandsLog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20793,6 +21209,8 @@ if (import.meta.hot) {
 	CommandsLog = $.hmr(CommandsLog);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CommandsLog[$.HMR].update(module.default);
 	});
 }
@@ -20820,7 +21238,7 @@ export default CommandsLog;
     background: #999;
   }
 
-=== 23993 packages/svelte-lexical/src/lib/core/plugins/TreeView/TreeView.svelte	js
+=== 24017 packages/svelte-lexical/src/lib/core/plugins/TreeView/TreeView.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21641,6 +22059,8 @@ if (import.meta.hot) {
 	TreeView = $.hmr(TreeView);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1i97yq6');
 		TreeView[$.HMR].update(module.default);
 	});
@@ -21649,7 +22069,7 @@ if (import.meta.hot) {
 export default TreeView;
 
 $.delegate(['click', 'change']);
-=== 1248 packages/svelte-lexical/src/lib/core/plugins/TreeView/TreeViewPlugin.svelte	js
+=== 1272 packages/svelte-lexical/src/lib/core/plugins/TreeView/TreeViewPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21692,12 +22112,14 @@ if (import.meta.hot) {
 	TreeViewPlugin = $.hmr(TreeViewPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TreeViewPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default TreeViewPlugin;
-=== 1416 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPlugin.svelte	js
+=== 1440 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21744,6 +22166,8 @@ if (import.meta.hot) {
 	BlueskyPlugin = $.hmr(BlueskyPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		BlueskyPlugin[$.HMR].update(module.default);
 	});
 }
@@ -21757,7 +22181,7 @@ export default BlueskyPlugin;
     @import 'bluesky-post-embed/themes/dim.css' (prefers-color-scheme: dark);
   /*}*/
 
-=== 3519 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	js
+=== 3540 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21767,7 +22191,7 @@ import * as $ from 'svelte/internal/client';
 import { renderPost, fetchPost } from 'bluesky-post-embed/core';
 import BlockWithAlignableContents from '../BlockWithAlignableContents.svelte';
 
-var root = $.add_locations($.from_html(`<bluesky-post></bluesky-post>`, 2), BlueskyPostComponent[$.FILENAME], [[32, 8]]);
+var root = $.add_locations($.from_html(`<bluesky-post></bluesky-post>`), BlueskyPostComponent[$.FILENAME], [[32, 8]]);
 var root_1 = $.add_locations($.from_html(`<p>...rendering</p>`), BlueskyPostComponent[$.FILENAME], [[30, 8]]);
 var root_2 = $.add_locations($.from_html(`<p>...loading</p>`), BlueskyPostComponent[$.FILENAME], [[26, 6]]);
 var root_3 = $.add_locations($.from_html(`<div style="display: inline-block; width: 550px"><!></div>`), BlueskyPostComponent[$.FILENAME], [[24, 2]]);
@@ -21880,13 +22304,33 @@ if (import.meta.hot) {
 	BlueskyPostComponent = $.hmr(BlueskyPostComponent);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-18feecp');
 		BlueskyPostComponent[$.HMR].update(module.default);
 	});
 }
 
 export default BlueskyPostComponent;
-=== 3914 packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte	js
+=== 378 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 28,
+			"column": 6,
+			"character": 798
+		},
+		"end": {
+			"line": 28,
+			"column": 40,
+			"character": 832
+		}
+	}
+]
+
+=== 3938 packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22057,12 +22501,14 @@ if (import.meta.hot) {
 	CollaborationPlugin = $.hmr(CollaborationPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CollaborationPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default CollaborationPlugin;
-=== 8126 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsCollaboration.svelte	js
+=== 8139 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsCollaboration.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22222,7 +22668,7 @@ function YjsCollaboration($$anchor, $$props) {
 		const target = cursorsContainerRef() || document.body;
 
 		target.appendChild(ref);
-		$$ownership_validator.mutation('binding', ['binding', 'cursorsContainer'], binding(binding().cursorsContainer = ref, true), 198, 4);
+		$$ownership_validator.mutation(['binding', 'cursorsContainer'], binding(binding().cursorsContainer = ref, true), 198, 4);
 
 		return () => {
 			if (ref?.parentNode) {
@@ -22366,12 +22812,14 @@ if (import.meta.hot) {
 	YjsCollaboration = $.hmr(YjsCollaboration);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		YjsCollaboration[$.HMR].update(module.default);
 	});
 }
 
 export default YjsCollaboration;
-=== 1426 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsFocusTracking.svelte	js
+=== 1450 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsFocusTracking.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22421,12 +22869,14 @@ if (import.meta.hot) {
 	YjsFocusTracking = $.hmr(YjsFocusTracking);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		YjsFocusTracking[$.HMR].update(module.default);
 	});
 }
 
 export default YjsFocusTracking;
-=== 2134 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsHistory.svelte	js
+=== 2158 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsHistory.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22509,12 +22959,14 @@ if (import.meta.hot) {
 	YjsHistory = $.hmr(YjsHistory);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		YjsHistory[$.HMR].update(module.default);
 	});
 }
 
 export default YjsHistory;
-=== 10320 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditor.svelte	js
+=== 10344 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditor.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22909,6 +23361,8 @@ if (import.meta.hot) {
 	FloatingLinkEditor = $.hmr(FloatingLinkEditor);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FloatingLinkEditor[$.HMR].update(module.default);
 	});
 }
@@ -22916,7 +23370,7 @@ if (import.meta.hot) {
 export default FloatingLinkEditor;
 
 $.delegate(['keydown', 'mousedown', 'click']);
-=== 4631 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditorPlugin.svelte	js
+=== 4655 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditorPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23097,12 +23551,14 @@ if (import.meta.hot) {
 	FloatingLinkEditorPlugin = $.hmr(FloatingLinkEditorPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FloatingLinkEditorPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default FloatingLinkEditorPlugin;
-=== 2930 packages/svelte-lexical/src/lib/core/plugins/link/LinkPlugin.svelte	js
+=== 2954 packages/svelte-lexical/src/lib/core/plugins/link/LinkPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23211,12 +23667,14 @@ if (import.meta.hot) {
 	LinkPlugin = $.hmr(LinkPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		LinkPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default LinkPlugin;
-=== 3245 packages/svelte-lexical/src/lib/core/plugins/twitter/TweetComponent.svelte	js
+=== 3269 packages/svelte-lexical/src/lib/core/plugins/twitter/TweetComponent.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23345,12 +23803,14 @@ if (import.meta.hot) {
 	TweetComponent = $.hmr(TweetComponent);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TweetComponent[$.HMR].update(module.default);
 	});
 }
 
 export default TweetComponent;
-=== 1370 packages/svelte-lexical/src/lib/core/plugins/twitter/TwitterPlugin.svelte	js
+=== 1394 packages/svelte-lexical/src/lib/core/plugins/twitter/TwitterPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23397,12 +23857,14 @@ if (import.meta.hot) {
 	TwitterPlugin = $.hmr(TwitterPlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TwitterPlugin[$.HMR].update(module.default);
 	});
 }
 
 export default TwitterPlugin;
-=== 1774 packages/svelte-lexical/src/lib/core/plugins/youtube/YouTubeComponent.svelte	js
+=== 1798 packages/svelte-lexical/src/lib/core/plugins/youtube/YouTubeComponent.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23461,12 +23923,14 @@ if (import.meta.hot) {
 	YouTubeComponent = $.hmr(YouTubeComponent);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		YouTubeComponent[$.HMR].update(module.default);
 	});
 }
 
 export default YouTubeComponent;
-=== 1394 packages/svelte-lexical/src/lib/core/plugins/youtube/YoutubePlugin.svelte	js
+=== 1418 packages/svelte-lexical/src/lib/core/plugins/youtube/YoutubePlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23513,6 +23977,8 @@ if (import.meta.hot) {
 	YoutubePlugin = $.hmr(YoutubePlugin);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		YoutubePlugin[$.HMR].update(module.default);
 	});
 }
@@ -23549,7 +24015,7 @@ export default YoutubePlugin;
     border-radius: 0.2em;
   }
 
-=== 2802 packages/svelte-lexical/src/routes/+page.svelte	js
+=== 2826 packages/svelte-lexical/src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23631,6 +24097,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-ocq595');
 		_page[$.HMR].update(module.default);
 	});
@@ -23645,7 +24113,7 @@ export default _page;
     --hover-bk-color: rgb(36 41 47 / 0.8);
   }
 
-=== 1729 packages/svelte-lexical/src/routes/GitHubButton.svelte	js
+=== 1753 packages/svelte-lexical/src/routes/GitHubButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23673,6 +24141,8 @@ if (import.meta.hot) {
 	GitHubButton = $.hmr(GitHubButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1pnftwu');
 		GitHubButton[$.HMR].update(module.default);
 	});
@@ -23682,7 +24152,7 @@ export default GitHubButton;
 === 1 packages/svelte-lexical/src/routes/PlaygroundButton.svelte	css
 
 
-=== 4673 packages/svelte-lexical/src/routes/PlaygroundButton.svelte	js
+=== 4697 packages/svelte-lexical/src/routes/PlaygroundButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23736,13 +24206,15 @@ if (import.meta.hot) {
 	PlaygroundButton = $.hmr(PlaygroundButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-bhzlkg');
 		PlaygroundButton[$.HMR].update(module.default);
 	});
 }
 
 export default PlaygroundButton;
-=== 11452 packages/svelte-lexical/src/routes/RichTextComposer.svelte	js
+=== 11476 packages/svelte-lexical/src/routes/RichTextComposer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24135,12 +24607,14 @@ if (import.meta.hot) {
 	RichTextComposer = $.hmr(RichTextComposer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RichTextComposer[$.HMR].update(module.default);
 	});
 }
 
 export default RichTextComposer;
-=== 15078 packages/svelte-lexical/src/routes/RichTextToolbar.svelte	js
+=== 15102 packages/svelte-lexical/src/routes/RichTextToolbar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24518,6 +24992,8 @@ if (import.meta.hot) {
 	RichTextToolbar = $.hmr(RichTextToolbar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RichTextToolbar[$.HMR].update(module.default);
 	});
 }
@@ -24542,7 +25018,7 @@ export default RichTextToolbar;
     margin: 70px auto 10px auto;
   }
 
-=== 5156 packages/svelte-lexical/src/routes/examples/+page.svelte	js
+=== 5180 packages/svelte-lexical/src/routes/examples/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24673,13 +25149,15 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-rlb485');
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 2831 packages/svelte-lexical/src/routes/examples/Composer1PlainText.svelte	js
+=== 2855 packages/svelte-lexical/src/routes/examples/Composer1PlainText.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24772,12 +25250,14 @@ if (import.meta.hot) {
 	Composer1PlainText = $.hmr(Composer1PlainText);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Composer1PlainText[$.HMR].update(module.default);
 	});
 }
 
 export default Composer1PlainText;
-=== 1703 packages/svelte-lexical/src/routes/examples/Composer1Toolbar.svelte	js
+=== 1727 packages/svelte-lexical/src/routes/examples/Composer1Toolbar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24835,12 +25315,14 @@ if (import.meta.hot) {
 	Composer1Toolbar = $.hmr(Composer1Toolbar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Composer1Toolbar[$.HMR].update(module.default);
 	});
 }
 
 export default Composer1Toolbar;
-=== 3372 packages/svelte-lexical/src/routes/examples/Composer2RichTextBasic.svelte	js
+=== 3396 packages/svelte-lexical/src/routes/examples/Composer2RichTextBasic.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24939,12 +25421,14 @@ if (import.meta.hot) {
 	Composer2RichTextBasic = $.hmr(Composer2RichTextBasic);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Composer2RichTextBasic[$.HMR].update(module.default);
 	});
 }
 
 export default Composer2RichTextBasic;
-=== 3509 packages/svelte-lexical/src/routes/examples/Composer2Toolbar.svelte	js
+=== 3533 packages/svelte-lexical/src/routes/examples/Composer2Toolbar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -25043,12 +25527,14 @@ if (import.meta.hot) {
 	Composer2Toolbar = $.hmr(Composer2Toolbar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Composer2Toolbar[$.HMR].update(module.default);
 	});
 }
 
 export default Composer2Toolbar;
-=== 5223 packages/svelte-lexical/src/routes/examples/Composer3RichTextAdv.svelte	js
+=== 5247 packages/svelte-lexical/src/routes/examples/Composer3RichTextAdv.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -25227,12 +25713,14 @@ if (import.meta.hot) {
 	Composer3RichTextAdv = $.hmr(Composer3RichTextAdv);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Composer3RichTextAdv[$.HMR].update(module.default);
 	});
 }
 
 export default Composer3RichTextAdv;
-=== 9119 packages/svelte-lexical/src/routes/examples/Composer3Toolbar.svelte	js
+=== 9143 packages/svelte-lexical/src/routes/examples/Composer3Toolbar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -25471,12 +25959,14 @@ if (import.meta.hot) {
 	Composer3Toolbar = $.hmr(Composer3Toolbar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Composer3Toolbar[$.HMR].update(module.default);
 	});
 }
 
 export default Composer3Toolbar;
-=== 7148 packages/svelte-lexical/src/routes/examples/Composer4RTLinks.svelte	js
+=== 7172 packages/svelte-lexical/src/routes/examples/Composer4RTLinks.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -25741,12 +26231,14 @@ if (import.meta.hot) {
 	Composer4RTLinks = $.hmr(Composer4RTLinks);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Composer4RTLinks[$.HMR].update(module.default);
 	});
 }
 
 export default Composer4RTLinks;
-=== 9300 packages/svelte-lexical/src/routes/examples/Composer4Toolbar.svelte	js
+=== 9324 packages/svelte-lexical/src/routes/examples/Composer4Toolbar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -25989,12 +26481,14 @@ if (import.meta.hot) {
 	Composer4Toolbar = $.hmr(Composer4Toolbar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Composer4Toolbar[$.HMR].update(module.default);
 	});
 }
 
 export default Composer4Toolbar;
-=== 7741 packages/svelte-lexical/src/routes/examples/Composer5Code.svelte	js
+=== 7765 packages/svelte-lexical/src/routes/examples/Composer5Code.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -26285,12 +26779,14 @@ if (import.meta.hot) {
 	Composer5Code = $.hmr(Composer5Code);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Composer5Code[$.HMR].update(module.default);
 	});
 }
 
 export default Composer5Code;
-=== 10402 packages/svelte-lexical/src/routes/examples/Composer5Toolbar.svelte	js
+=== 10426 packages/svelte-lexical/src/routes/examples/Composer5Toolbar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -26571,6 +27067,8 @@ if (import.meta.hot) {
 	Composer5Toolbar = $.hmr(Composer5Toolbar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Composer5Toolbar[$.HMR].update(module.default);
 	});
 }
@@ -26583,7 +27081,7 @@ export default Composer5Toolbar;
     margin: 2rem auto;
   }
 
-=== 2010 packages/svelte-lexical/src/routes/examples/html/+page.svelte	js
+=== 2034 packages/svelte-lexical/src/routes/examples/html/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -26656,13 +27154,15 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1sg8n9f');
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 11259 packages/svelte-lexical/src/routes/examples/html/RichTextComposer.svelte	js
+=== 11283 packages/svelte-lexical/src/routes/examples/html/RichTextComposer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27050,6 +27550,8 @@ if (import.meta.hot) {
 	RichTextComposer = $.hmr(RichTextComposer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RichTextComposer[$.HMR].update(module.default);
 	});
 }

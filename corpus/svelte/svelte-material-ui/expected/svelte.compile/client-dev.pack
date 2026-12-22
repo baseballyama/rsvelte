@@ -174,6 +174,24 @@ export default function Accordion($$anchor, $$props) {
 	// Nested check.
 	// Nested check.
 }
+=== 304 packages/accordion/src/Accordion.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 6393 packages/accordion/src/Header.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -439,6 +457,38 @@ export default function Header($$anchor, $$props) {
 
 	return $$pop;
 }
+=== 606 packages/accordion/src/Header.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 2,
+			"character": 78
+		},
+		"end": {
+			"line": 14,
+			"column": 4,
+			"character": 250
+		}
+	}
+]
+
 === 8190 packages/accordion/src/Panel.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -770,11 +820,11 @@ export default function Panel($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 741 packages/accordion/src/Panel.svelte	warnings.json
+=== 757 packages/accordion/src/Panel.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `disabled`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `disabled`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 106,
 			"column": 33,
@@ -788,7 +838,7 @@ export default function Panel($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `nonInteractive`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `nonInteractive`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 111,
 			"column": 39,
@@ -802,7 +852,7 @@ export default function Panel($$anchor, $$props) {
 	}
 ]
 
-=== 28350 packages/autocomplete/src/Autocomplete.svelte	js
+=== 28502 packages/autocomplete/src/Autocomplete.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1620,22 +1670,25 @@ export default function Autocomplete($$anchor, $$props) {
 															}
 														},
 														($$anchor) => {
+															var fragment_18 = $.comment();
+															var node_11 = $.first_child(fragment_18);
+
 															$.add_svelte_meta(
-																() => Item($$anchor, {
+																() => Item(node_11, {
 																	get disabled() {
 																		return noMatchesActionDisabled();
 																	},
 																	onSMUIAction: (e) => dispatch(getElement(), 'SMUIAutocompleteNoMatchesAction', e),
 																	children: $.wrap_snippet(Autocomplete, ($$anchor, $$slotProps) => {
 																		var fragment_19 = $.comment();
-																		var node_11 = $.first_child(fragment_19);
+																		var node_12 = $.first_child(fragment_19);
 
 																		{
 																			var consequent_6 = ($$anchor) => {
 																				var fragment_20 = $.comment();
-																				var node_12 = $.first_child(fragment_20);
+																				var node_13 = $.first_child(fragment_20);
 
-																				$.add_svelte_meta(() => $.snippet(node_12, () => $$props.noMatches), 'render', Autocomplete, 103, 14, { snippetName: 'noMatches' });
+																				$.add_svelte_meta(() => $.snippet(node_13, () => $$props.noMatches), 'render', Autocomplete, 103, 14, { snippetName: 'noMatches' });
 																				$.append($$anchor, fragment_20);
 																			};
 
@@ -1660,7 +1713,7 @@ export default function Autocomplete($$anchor, $$props) {
 																			};
 
 																			$.add_svelte_meta(
-																				() => $.if(node_11, ($$render) => {
+																				() => $.if(node_12, ($$render) => {
 																					if ($$props.noMatches) $$render(consequent_6); else $$render(alternate_4, -1);
 																				}),
 																				'if',
@@ -1680,6 +1733,8 @@ export default function Autocomplete($$anchor, $$props) {
 																10,
 																{ componentTag: 'Item' }
 															);
+
+															$.append($$anchor, fragment_18);
 														}
 													),
 													'each',
@@ -1838,11 +1893,11 @@ export default function Autocomplete($$anchor, $$props) {
 }
 
 $.delegate(['focusin', 'input']);
-=== 723 packages/autocomplete/src/Autocomplete.svelte	warnings.json
+=== 1333 packages/autocomplete/src/Autocomplete.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 317,
 			"column": 4,
@@ -1852,6 +1907,34 @@ $.delegate(['focusin', 'input']);
 			"line": 317,
 			"column": 13,
 			"character": 8428
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 12,
+			"character": 65
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 2,
+			"character": 68
+		},
+		"end": {
+			"line": 6,
+			"column": 22,
+			"character": 88
 		}
 	},
 	{
@@ -1961,6 +2044,24 @@ export default function Badge($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/badge/src/Badge.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 56
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 76
+		}
+	}
+]
+
 === 11329 packages/banner/src/Banner.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -2416,11 +2517,11 @@ export default function Banner($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 374 packages/banner/src/Banner.svelte	warnings.json
+=== 684 packages/banner/src/Banner.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `mobileStacked`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `mobileStacked`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 212,
 			"column": 30,
@@ -2430,6 +2531,20 @@ export default function Banner($$anchor, $$props) {
 			"line": 212,
 			"column": 43,
 			"character": 5411
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 7,
+			"column": 2,
+			"character": 92
+		},
+		"end": {
+			"line": 7,
+			"column": 22,
+			"character": 112
 		}
 	}
 ]
@@ -3058,11 +3173,11 @@ export default function BottomAppBar($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 1455 packages/bottom-app-bar/src/BottomAppBar.svelte	warnings.json
+=== 1790 packages/bottom-app-bar/src/BottomAppBar.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `color`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `color`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 69,
 			"column": 30,
@@ -3076,7 +3191,7 @@ export default function BottomAppBar($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `withFab`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `withFab`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 85,
 			"column": 6,
@@ -3090,7 +3205,7 @@ export default function BottomAppBar($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `adjustOffset`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `adjustOffset`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 86,
 			"column": 6,
@@ -3104,7 +3219,7 @@ export default function BottomAppBar($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `variant`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `variant`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 87,
 			"column": 6,
@@ -3114,6 +3229,20 @@ export default function BottomAppBar($$anchor, $$props) {
 			"line": 87,
 			"column": 13,
 			"character": 2211
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 7,
+			"column": 2,
+			"character": 134
+		},
+		"end": {
+			"line": 7,
+			"column": 22,
+			"character": 154
 		}
 	}
 ]
@@ -3525,11 +3654,11 @@ export default function Button($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 370 packages/button/src/Button.svelte	warnings.json
+=== 378 packages/button/src/Button.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 167,
 			"column": 25,
@@ -3617,6 +3746,24 @@ export default function Group($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/button/src/Group.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 1396 packages/card/src/ActionButtons.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -3800,6 +3947,24 @@ export default function Actions($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/card/src/Actions.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 1884 packages/card/src/Card.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -3879,6 +4044,24 @@ export default function Card($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/card/src/Card.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 1348 packages/card/src/Content.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -4005,6 +4188,24 @@ export default function Media($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/card/src/Media.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 1388 packages/card/src/MediaContent.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -4197,6 +4398,38 @@ export default function PrimaryAction($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 606 packages/card/src/PrimaryAction.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 2,
+			"character": 78
+		},
+		"end": {
+			"line": 13,
+			"column": 4,
+			"character": 186
+		}
+	}
+]
+
 === 12743 packages/checkbox/src/Checkbox.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -4643,11 +4876,11 @@ export default function Checkbox($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 374 packages/checkbox/src/Checkbox.svelte	warnings.json
+=== 1290 packages/checkbox/src/Checkbox.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `nativeChecked`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `nativeChecked`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 210,
 			"column": 30,
@@ -4657,6 +4890,48 @@ export default function Checkbox($$anchor, $$props) {
 			"line": 210,
 			"column": 43,
 			"character": 5818
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 2,
+			"character": 78
+		},
+		"end": {
+			"line": 13,
+			"column": 4,
+			"character": 215
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 39,
+			"column": 4,
+			"character": 906
+		},
+		"end": {
+			"line": 39,
+			"column": 30,
+			"character": 932
 		}
 	}
 ]
@@ -5295,6 +5570,24 @@ export default function ChipInput($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/chip-input/src/ChipInput.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 2359 packages/chips/src/Checkmark.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -5386,6 +5679,24 @@ export default function Checkmark($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/chips/src/Checkmark.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 56
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 76
+		}
+	}
+]
+
 === 14348 packages/chips/src/Chip.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -5922,11 +6233,11 @@ export default function Chip($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 1123 packages/chips/src/Chip.svelte	warnings.json
+=== 1139 packages/chips/src/Chip.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `shouldRemoveOnTrailingIconClick`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `shouldRemoveOnTrailingIconClick`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 197,
 			"column": 4,
@@ -5940,7 +6251,7 @@ export default function Chip($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `selected`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `selected`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 207,
 			"column": 35,
@@ -6425,7 +6736,7 @@ export default function ChipSet($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 3281 packages/chips/src/ChipSet.svelte	warnings.json
+=== 3614 packages/chips/src/ChipSet.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
@@ -6499,7 +6810,7 @@ export default function ChipSet($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `nonInteractive`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `nonInteractive`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 178,
 			"column": 39,
@@ -6513,7 +6824,7 @@ export default function ChipSet($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `choice`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `choice`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 183,
 			"column": 31,
@@ -6527,7 +6838,7 @@ export default function ChipSet($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `filter`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `filter`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 188,
 			"column": 31,
@@ -6541,7 +6852,7 @@ export default function ChipSet($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `filter`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `filter`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 194,
 			"column": 25,
@@ -6551,6 +6862,20 @@ export default function ChipSet($$anchor, $$props) {
 			"line": 194,
 			"column": 31,
 			"character": 5404
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
 		}
 	}
 ]
@@ -6650,6 +6975,24 @@ export default function LeadingIcon($$anchor, $$props) {
 
 	return $$pop;
 }
+=== 304 packages/chips/src/LeadingIcon.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 53
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 73
+		}
+	}
+]
+
 === 6465 packages/chips/src/Text.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -6913,8 +7256,22 @@ export default function Text($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 715 packages/chips/src/Text.svelte	warnings.json
+=== 1020 packages/chips/src/Text.svelte	warnings.json
 [
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 12,
+			"column": 2,
+			"character": 187
+		},
+		"end": {
+			"line": 12,
+			"column": 22,
+			"character": 207
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`input` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -7231,6 +7588,52 @@ export default function TrailingAction($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 915 packages/chips/src/TrailingAction.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 58
+		},
+		"end": {
+			"line": 11,
+			"column": 4,
+			"character": 155
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 12,
+			"column": 2,
+			"character": 158
+		},
+		"end": {
+			"line": 12,
+			"column": 22,
+			"character": 178
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 45,
+			"column": 4,
+			"character": 967
+		},
+		"end": {
+			"line": 45,
+			"column": 29,
+			"character": 992
+		}
+	}
+]
+
 === 1743 packages/chips/src/TrailingIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -7301,6 +7704,24 @@ export default function TrailingIcon($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 305 packages/chips/src/TrailingIcon.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 3,
+			"column": 26,
+			"character": 52
+		},
+		"end": {
+			"line": 3,
+			"column": 46,
+			"character": 72
+		}
+	}
+]
+
 === 7400 packages/circular-progress/src/CircularProgress.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -7551,6 +7972,24 @@ export default function CircularProgress($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/circular-progress/src/CircularProgress.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 3192 packages/common/src/CommonIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -8001,8 +8440,50 @@ export default function SmuiElement($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 355 packages/common/src/SmuiElement.svelte	warnings.json
+=== 1267 packages/common/src/SmuiElement.svelte	warnings.json
 [
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 4,
+			"column": 27,
+			"character": 73
+		},
+		"end": {
+			"line": 4,
+			"column": 47,
+			"character": 93
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 11,
+			"column": 4,
+			"character": 230
+		},
+		"end": {
+			"line": 11,
+			"column": 24,
+			"character": 250
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 18,
+			"column": 4,
+			"character": 344
+		},
+		"end": {
+			"line": 18,
+			"column": 24,
+			"character": 364
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`element` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -8073,7 +8554,25 @@ export default function Svg($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 3927 packages/common/src/classadder/ClassAdder.svelte	js
+=== 305 packages/common/src/Svg.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 3,
+			"column": 25,
+			"character": 51
+		},
+		"end": {
+			"line": 3,
+			"column": 45,
+			"character": 71
+		}
+	}
+]
+
+=== 3910 packages/common/src/classadder/ClassAdder.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8156,7 +8655,7 @@ export default function ClassAdder($$anchor, $$props) {
 
 		if (store && 'subscribe' in store) {
 			smuiClassUnsubscribes.push(store.subscribe((value) => {
-				$$ownership_validator.mutation('_smuiClassMap', ['_smuiClassMap', name], _smuiClassMap()[name] = value, 103, 10);
+				$$ownership_validator.mutation(['_smuiClassMap', name], _smuiClassMap()[name] = value, 103, 10);
 			}));
 		}
 	});
@@ -8409,6 +8908,24 @@ export default function Body($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/data-table/src/Body.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 57
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 77
+		}
+	}
+]
+
 === 8524 packages/data-table/src/Cell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -8739,7 +9256,7 @@ export default function Cell($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 1088 packages/data-table/src/Cell.svelte	warnings.json
+=== 1696 packages/data-table/src/Cell.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
@@ -8767,6 +9284,34 @@ export default function Cell($$anchor, $$props) {
 			"line": 153,
 			"column": 60,
 			"character": 4382
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 4,
+			"character": 73
+		},
+		"end": {
+			"line": 6,
+			"column": 24,
+			"character": 93
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 52,
+			"column": 4,
+			"character": 1350
+		},
+		"end": {
+			"line": 52,
+			"column": 24,
+			"character": 1370
 		}
 	},
 	{
@@ -9325,7 +9870,7 @@ export default function DataTable($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 1129 packages/data-table/src/DataTable.svelte	warnings.json
+=== 2042 packages/data-table/src/DataTable.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
@@ -9367,6 +9912,48 @@ export default function DataTable($$anchor, $$props) {
 			"line": 220,
 			"column": 27,
 			"character": 6203
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 34,
+			"column": 4,
+			"character": 868
+		},
+		"end": {
+			"line": 34,
+			"column": 34,
+			"character": 898
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 42,
+			"column": 6,
+			"character": 1075
+		},
+		"end": {
+			"line": 42,
+			"column": 32,
+			"character": 1101
 		}
 	}
 ]
@@ -9487,6 +10074,24 @@ export default function Head($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 305 packages/data-table/src/Head.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 3,
+			"column": 27,
+			"character": 53
+		},
+		"end": {
+			"line": 3,
+			"column": 47,
+			"character": 73
+		}
+	}
+]
+
 === 4207 packages/data-table/src/Pagination.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -9639,6 +10244,38 @@ export default function Pagination($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 609 packages/data-table/src/Pagination.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 13,
+			"column": 4,
+			"character": 219
+		},
+		"end": {
+			"line": 13,
+			"column": 33,
+			"character": 248
+		}
+	}
+]
+
 === 5051 packages/data-table/src/Row.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -9858,6 +10495,24 @@ export default function Row($$anchor, $$props) {
 	 * If none is provided, one will be generated.
 	 */
 }
+=== 304 packages/data-table/src/Row.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 54
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 74
+		}
+	}
+]
+
 === 1556 packages/dialog/src/Actions.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -10600,11 +11255,11 @@ export default function Dialog($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 1468 packages/dialog/src/Dialog.svelte	warnings.json
+=== 1781 packages/dialog/src/Dialog.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `fullscreen`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `fullscreen`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 228,
 			"column": 37,
@@ -10656,6 +11311,20 @@ export default function Dialog($$anchor, $$props) {
 			"line": 262,
 			"column": 11,
 			"character": 7347
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 11,
+			"column": 2,
+			"character": 280
+		},
+		"end": {
+			"line": 11,
+			"column": 22,
+			"character": 300
 		}
 	}
 ]
@@ -11175,11 +11844,11 @@ export default function Drawer($$anchor, $$props) {
 	 */
 	// Component handles focusing on active nav item.
 }
-=== 368 packages/drawer/src/Drawer.svelte	warnings.json
+=== 677 packages/drawer/src/Drawer.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `variant`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `variant`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 117,
 			"column": 19,
@@ -11189,6 +11858,20 @@ export default function Drawer($$anchor, $$props) {
 			"line": 117,
 			"column": 26,
 			"character": 2910
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 57
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 77
 		}
 	}
 ]
@@ -12036,8 +12719,36 @@ export default function FloatingLabel($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 357 packages/floating-label/src/FloatingLabel.svelte	warnings.json
+=== 963 packages/floating-label/src/FloatingLabel.svelte	warnings.json
 [
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 4,
+			"character": 76
+		},
+		"end": {
+			"line": 6,
+			"column": 24,
+			"character": 96
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 23,
+			"column": 4,
+			"character": 545
+		},
+		"end": {
+			"line": 23,
+			"column": 24,
+			"character": 565
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`element` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -12229,7 +12940,7 @@ export default function FormField($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 368 packages/form-field/src/FormField.svelte	warnings.json
+=== 974 packages/form-field/src/FormField.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
@@ -12243,6 +12954,34 @@ export default function FormField($$anchor, $$props) {
 			"line": 116,
 			"column": 54,
 			"character": 2741
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 18,
+			"column": 4,
+			"character": 409
+		},
+		"end": {
+			"line": 18,
+			"column": 30,
+			"character": 435
 		}
 	}
 ]
@@ -12689,11 +13428,11 @@ export default function IconButton($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 370 packages/icon-button/src/IconButton.svelte	warnings.json
+=== 378 packages/icon-button/src/IconButton.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 226,
 			"column": 27,
@@ -12902,6 +13641,24 @@ export default function ImageList($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/image-list/src/ImageList.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 54
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 74
+		}
+	}
+]
+
 === 1334 packages/image-list/src/Item.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -13103,6 +13860,24 @@ export default function Cell($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/layout-grid/src/Cell.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 1619 packages/layout-grid/src/InnerGrid.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -13167,6 +13942,24 @@ export default function InnerGrid($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/layout-grid/src/InnerGrid.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 2631 packages/layout-grid/src/LayoutGrid.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -13269,6 +14062,24 @@ export default function LayoutGrid($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/layout-grid/src/LayoutGrid.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 3681 packages/line-ripple/src/LineRipple.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -13425,6 +14236,24 @@ export default function LineRipple($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/line-ripple/src/LineRipple.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 7747 packages/linear-progress/src/LinearProgress.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -13737,6 +14566,24 @@ export default function LinearProgress($$anchor, $$props) {
 
 	return $$pop;
 }
+=== 304 packages/linear-progress/src/LinearProgress.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 1804 packages/list/src/Graphic.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -13807,6 +14654,24 @@ export default function Graphic($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/list/src/Graphic.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 56
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 76
+		}
+	}
+]
+
 === 1341 packages/list/src/Group.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -14501,6 +15366,24 @@ export default function Label($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/list/src/Label.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 57
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 77
+		}
+	}
+]
+
 === 15553 packages/list/src/List.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -16165,6 +17048,24 @@ export default function MenuSurface($$anchor, $$props) {
 	 */
 	// Ignore error.
 }
+=== 306 packages/menu-surface/src/MenuSurface.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 7,
+			"column": 2,
+			"character": 105
+		},
+		"end": {
+			"line": 7,
+			"column": 22,
+			"character": 125
+		}
+	}
+]
+
 === 8907 packages/menu/src/Menu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -16601,6 +17502,38 @@ export default function SelectionGroup($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 608 packages/menu/src/SelectionGroup.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 3,
+			"column": 24,
+			"character": 50
+		},
+		"end": {
+			"line": 3,
+			"column": 44,
+			"character": 70
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 4,
+			"character": 117
+		},
+		"end": {
+			"line": 5,
+			"column": 29,
+			"character": 142
+		}
+	}
+]
+
 === 1550 packages/menu/src/SelectionGroupIcon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -16870,6 +17803,24 @@ export default function NotchedOutline($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/notched-outline/src/NotchedOutline.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 1350 packages/paper/src/Content.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -17025,6 +17976,24 @@ export default function Paper($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/paper/src/Paper.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 1357 packages/paper/src/Subtitle.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -17399,6 +18368,52 @@ export default function Radio($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 915 packages/radio/src/Radio.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 11,
+			"column": 4,
+			"character": 165
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 12,
+			"column": 2,
+			"character": 168
+		},
+		"end": {
+			"line": 12,
+			"column": 22,
+			"character": 188
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 27,
+			"column": 4,
+			"character": 533
+		},
+		"end": {
+			"line": 27,
+			"column": 30,
+			"character": 559
+		}
+	}
+]
+
 === 7996 packages/segmented-button/src/Segment.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -17724,6 +18739,38 @@ export default function Segment($$anchor, $$props) {
 
 	return $$pop;
 }
+=== 610 packages/segmented-button/src/Segment.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 58
+		},
+		"end": {
+			"line": 11,
+			"column": 4,
+			"character": 155
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 12,
+			"column": 2,
+			"character": 158
+		},
+		"end": {
+			"line": 12,
+			"column": 22,
+			"character": 178
+		}
+	}
+]
+
 === 10336 packages/segmented-button/src/SegmentedButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -18098,7 +19145,7 @@ export default function SegmentedButton($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 1843 packages/segmented-button/src/SegmentedButton.svelte	warnings.json
+=== 2168 packages/segmented-button/src/SegmentedButton.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
@@ -18130,7 +19177,7 @@ export default function SegmentedButton($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `segments`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `segments`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 113,
 			"column": 24,
@@ -18144,7 +19191,7 @@ export default function SegmentedButton($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `singleSelect`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `singleSelect`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 127,
 			"column": 37,
@@ -18158,7 +19205,7 @@ export default function SegmentedButton($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `singleSelect`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `singleSelect`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 133,
 			"column": 25,
@@ -18168,6 +19215,20 @@ export default function SegmentedButton($$anchor, $$props) {
 			"line": 133,
 			"column": 37,
 			"character": 3932
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
 		}
 	}
 ]
@@ -19528,11 +20589,11 @@ export default function Select($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 1460 packages/select/src/Select.svelte	warnings.json
+=== 3614 packages/select/src/Select.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `selectedIndex`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `selectedIndex`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 558,
 			"column": 30,
@@ -19542,6 +20603,104 @@ export default function Select($$anchor, $$props) {
 			"line": 558,
 			"column": 43,
 			"character": 15897
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 11,
+			"column": 4,
+			"character": 174
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 12,
+			"column": 2,
+			"character": 177
+		},
+		"end": {
+			"line": 12,
+			"column": 40,
+			"character": 215
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 13,
+			"column": 2,
+			"character": 218
+		},
+		"end": {
+			"line": 13,
+			"column": 22,
+			"character": 238
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 63,
+			"column": 4,
+			"character": 1598
+		},
+		"end": {
+			"line": 63,
+			"column": 31,
+			"character": 1625
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 139,
+			"column": 6,
+			"character": 3904
+		},
+		"end": {
+			"line": 139,
+			"column": 48,
+			"character": 3946
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 147,
+			"column": 8,
+			"character": 4166
+		},
+		"end": {
+			"line": 147,
+			"column": 41,
+			"character": 4199
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 162,
+			"column": 6,
+			"character": 4603
+		},
+		"end": {
+			"line": 162,
+			"column": 39,
+			"character": 4636
 		}
 	},
 	{
@@ -19789,6 +20948,24 @@ export default function HelperText($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/select/src/helper-text/HelperText.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 4490 packages/select/src/icon/Icon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -19963,6 +21140,24 @@ export default function Icon($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/select/src/icon/Icon.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 53
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 73
+		}
+	}
+]
+
 === 824 packages/site/src/lib/Demo.svelte	css
 
   .demo-file.svelte-1sqykeq {
@@ -20706,11 +21901,11 @@ export default function Demo($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 366 packages/site/src/lib/Demo.svelte	warnings.json
+=== 374 packages/site/src/lib/Demo.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `files`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `files`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 137,
 			"column": 23,
@@ -20776,7 +21971,7 @@ export default function LoremIpsum($$anchor, $$props) {
     }
   }
 
-=== 51275 packages/site/src/routes/+layout.svelte	js
+=== 51427 packages/site/src/routes/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21611,8 +22806,11 @@ export default function _layout($$anchor, $$props) {
 															}
 														},
 														($$anchor) => {
+															var fragment_19 = $.comment();
+															var node_13 = $.first_child(fragment_19);
+
 															$.add_svelte_meta(
-																() => IconButton($$anchor, {
+																() => IconButton(node_13, {
 																	href: 'https://github.com/hperrin/svelte-material-ui',
 																	title: 'SMUI on GitHub',
 																	children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
@@ -21644,6 +22842,8 @@ export default function _layout($$anchor, $$props) {
 																10,
 																{ componentTag: 'IconButton' }
 															);
+
+															$.append($$anchor, fragment_19);
 														}
 													),
 													'each',
@@ -21653,10 +22853,10 @@ export default function _layout($$anchor, $$props) {
 												);
 
 												var div = $.sibling(node_12, 2);
-												var node_13 = $.child(div);
+												var node_14 = $.child(div);
 
 												$.add_svelte_meta(
-													() => IconButton(node_13, {
+													() => IconButton(node_14, {
 														onclick: () => $.get(themeMenu)?.setOpen(true),
 														title: 'Pick a theme or toggle dark mode.',
 														children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
@@ -21689,29 +22889,29 @@ export default function _layout($$anchor, $$props) {
 													{ componentTag: 'IconButton' }
 												);
 
-												var node_14 = $.sibling(node_13, 2);
+												var node_15 = $.sibling(node_14, 2);
 
 												$.add_svelte_meta(
 													() => $.bind_this(
-														Menu(node_14, {
+														Menu(node_15, {
 															children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																$.add_svelte_meta(
 																	() => List($$anchor, {
 																		children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																			var fragment_23 = root_22();
-																			var node_15 = $.first_child(fragment_23);
+																			var node_16 = $.first_child(fragment_23);
 
 																			$.add_svelte_meta(
-																				() => SelectionGroup(node_15, {
+																				() => SelectionGroup(node_16, {
 																					children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																						var fragment_24 = root_16();
-																						var node_16 = $.first_child(fragment_24);
+																						var node_17 = $.first_child(fragment_24);
 
 																						{
 																							let $0 = $.derived(() => $.equals($.get(lightTheme), null));
 
 																							$.add_svelte_meta(
-																								() => Item(node_16, {
+																								() => Item(node_17, {
 																									onSMUIAction: () => $.set(lightTheme, null),
 																									get selected() {
 																										return $.get($0);
@@ -21719,10 +22919,10 @@ export default function _layout($$anchor, $$props) {
 
 																									children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																										var fragment_25 = root_13();
-																										var node_17 = $.first_child(fragment_25);
+																										var node_18 = $.first_child(fragment_25);
 
 																										$.add_svelte_meta(
-																											() => SelectionGroupIcon(node_17, {
+																											() => SelectionGroupIcon(node_18, {
 																												children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																													var i = root_12();
 
@@ -21738,10 +22938,10 @@ export default function _layout($$anchor, $$props) {
 																											{ componentTag: 'SelectionGroupIcon' }
 																										);
 
-																										var node_18 = $.sibling(node_17, 2);
+																										var node_19 = $.sibling(node_18, 2);
 
 																										$.add_svelte_meta(
-																											() => Text(node_18, {
+																											() => Text(node_19, {
 																												children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																													$.next();
 
@@ -21770,11 +22970,11 @@ export default function _layout($$anchor, $$props) {
 																							);
 																						}
 
-																						var node_19 = $.sibling(node_16, 2);
+																						var node_20 = $.sibling(node_17, 2);
 
 																						$.add_svelte_meta(
 																							() => $.each(
-																								node_19,
+																								node_20,
 																								16,
 																								() => [
 																									{ label: 'Light', value: true },
@@ -21794,10 +22994,10 @@ export default function _layout($$anchor, $$props) {
 
 																												children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																													var fragment_27 = root_15();
-																													var node_20 = $.first_child(fragment_27);
+																													var node_21 = $.first_child(fragment_27);
 
 																													$.add_svelte_meta(
-																														() => SelectionGroupIcon(node_20, {
+																														() => SelectionGroupIcon(node_21, {
 																															children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																																var i_1 = root_14();
 
@@ -21813,10 +23013,10 @@ export default function _layout($$anchor, $$props) {
 																														{ componentTag: 'SelectionGroupIcon' }
 																													);
 
-																													var node_21 = $.sibling(node_20, 2);
+																													var node_22 = $.sibling(node_21, 2);
 
 																													$.add_svelte_meta(
-																														() => Text(node_21, {
+																														() => Text(node_22, {
 																															children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																																$.next();
 
@@ -21864,23 +23064,23 @@ export default function _layout($$anchor, $$props) {
 																				{ componentTag: 'SelectionGroup' }
 																			);
 
-																			var node_22 = $.sibling(node_15, 2);
+																			var node_23 = $.sibling(node_16, 2);
 
-																			$.add_svelte_meta(() => Separator(node_22, {}), 'component', _layout, 162, 14, { componentTag: 'Separator' });
+																			$.add_svelte_meta(() => Separator(node_23, {}), 'component', _layout, 162, 14, { componentTag: 'Separator' });
 
-																			var node_23 = $.sibling(node_22, 2);
+																			var node_24 = $.sibling(node_23, 2);
 
 																			$.add_svelte_meta(
-																				() => SelectionGroup(node_23, {
+																				() => SelectionGroup(node_24, {
 																					children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																						var fragment_29 = root_21();
-																						var node_24 = $.first_child(fragment_29);
+																						var node_25 = $.first_child(fragment_29);
 
 																						{
 																							let $0 = $.derived(() => $.equals($.get(theme), null));
 
 																							$.add_svelte_meta(
-																								() => Item(node_24, {
+																								() => Item(node_25, {
 																									onSMUIAction: () => $.set(theme, null),
 																									get selected() {
 																										return $.get($0);
@@ -21888,10 +23088,10 @@ export default function _layout($$anchor, $$props) {
 
 																									children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																										var fragment_30 = root_18();
-																										var node_25 = $.first_child(fragment_30);
+																										var node_26 = $.first_child(fragment_30);
 
 																										$.add_svelte_meta(
-																											() => SelectionGroupIcon(node_25, {
+																											() => SelectionGroupIcon(node_26, {
 																												children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																													var i_2 = root_17();
 
@@ -21907,10 +23107,10 @@ export default function _layout($$anchor, $$props) {
 																											{ componentTag: 'SelectionGroupIcon' }
 																										);
 
-																										var node_26 = $.sibling(node_25, 2);
+																										var node_27 = $.sibling(node_26, 2);
 
 																										$.add_svelte_meta(
-																											() => Text(node_26, {
+																											() => Text(node_27, {
 																												children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																													$.next();
 
@@ -21939,10 +23139,10 @@ export default function _layout($$anchor, $$props) {
 																							);
 																						}
 
-																						var node_27 = $.sibling(node_24, 2);
+																						var node_28 = $.sibling(node_25, 2);
 
 																						$.add_svelte_meta(
-																							() => $.each(node_27, 17, () => themes, $.index, ($$anchor, item) => {
+																							() => $.each(node_28, 17, () => themes, $.index, ($$anchor, item) => {
 																								{
 																									let $0 = $.derived(() => $.strict_equals($.get(theme), $.get(item).value));
 
@@ -21955,10 +23155,10 @@ export default function _layout($$anchor, $$props) {
 
 																											children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																												var fragment_32 = root_20();
-																												var node_28 = $.first_child(fragment_32);
+																												var node_29 = $.first_child(fragment_32);
 
 																												$.add_svelte_meta(
-																													() => SelectionGroupIcon(node_28, {
+																													() => SelectionGroupIcon(node_29, {
 																														children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																															var i_3 = root_19();
 
@@ -21974,10 +23174,10 @@ export default function _layout($$anchor, $$props) {
 																													{ componentTag: 'SelectionGroupIcon' }
 																												);
 
-																												var node_29 = $.sibling(node_28, 2);
+																												var node_30 = $.sibling(node_29, 2);
 
 																												$.add_svelte_meta(
-																													() => Text(node_29, {
+																													() => Text(node_30, {
 																														children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 																															$.next();
 
@@ -22024,14 +23224,14 @@ export default function _layout($$anchor, $$props) {
 																				{ componentTag: 'SelectionGroup' }
 																			);
 
-																			var node_30 = $.sibling(node_23, 2);
+																			var node_31 = $.sibling(node_24, 2);
 
-																			$.add_svelte_meta(() => Separator(node_30, {}), 'component', _layout, 185, 14, { componentTag: 'Separator' });
+																			$.add_svelte_meta(() => Separator(node_31, {}), 'component', _layout, 185, 14, { componentTag: 'Separator' });
 
-																			var node_31 = $.sibling(node_30, 2);
+																			var node_32 = $.sibling(node_31, 2);
 
 																			$.add_svelte_meta(
-																				() => Item(node_31, {
+																				() => Item(node_32, {
 																					tag: 'a',
 																					href: '/THEMING.md',
 																					style: 'color: inherit;',
@@ -22063,10 +23263,10 @@ export default function _layout($$anchor, $$props) {
 																				{ componentTag: 'Item' }
 																			);
 
-																			var node_32 = $.sibling(node_31, 2);
+																			var node_33 = $.sibling(node_32, 2);
 
 																			$.add_svelte_meta(
-																				() => Item(node_32, {
+																				() => Item(node_33, {
 																					tag: 'a',
 																					href: 'https://github.com/hperrin/svelte-material-ui/tree/master/packages/site/src/theme',
 																					target: '_blank',
@@ -22157,7 +23357,7 @@ export default function _layout($$anchor, $$props) {
 			);
 
 			var div_1 = $.sibling(node_7, 2);
-			var node_33 = $.child(div_1);
+			var node_34 = $.child(div_1);
 
 			{
 				let $0 = $.derived(() => $.get(miniWindow) ? 'modal' : undefined);
@@ -22165,7 +23365,7 @@ export default function _layout($$anchor, $$props) {
 
 				$.add_svelte_meta(
 					() => $.bind_this(
-						Drawer(node_33, {
+						Drawer(node_34, {
 							get variant() {
 								return $.get($0);
 							},
@@ -22191,12 +23391,12 @@ export default function _layout($$anchor, $$props) {
 												() => List($$anchor, {
 													children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 														var fragment_38 = $.comment();
-														var node_34 = $.first_child(fragment_38);
+														var node_35 = $.first_child(fragment_38);
 
 														$.add_svelte_meta(
-															() => $.each(node_34, 17, () => sections, (section) => section.name, ($$anchor, section) => {
+															() => $.each(node_35, 17, () => sections, (section) => section.name, ($$anchor, section) => {
 																var fragment_39 = $.comment();
-																var node_35 = $.first_child(fragment_39);
+																var node_36 = $.first_child(fragment_39);
 
 																{
 																	var consequent_8 = ($$anchor) => {
@@ -22268,7 +23468,7 @@ export default function _layout($$anchor, $$props) {
 																	};
 
 																	$.add_svelte_meta(
-																		() => $.if(node_35, ($$render) => {
+																		() => $.if(node_36, ($$render) => {
 																			if ('separator' in $.get(section)) $$render(consequent_8); else $$render(alternate, -1);
 																		}),
 																		'if',
@@ -22319,7 +23519,7 @@ export default function _layout($$anchor, $$props) {
 				);
 			}
 
-			var node_36 = $.sibling(node_33, 2);
+			var node_37 = $.sibling(node_34, 2);
 
 			{
 				var consequent_9 = ($$anchor) => {
@@ -22327,7 +23527,7 @@ export default function _layout($$anchor, $$props) {
 				};
 
 				$.add_svelte_meta(
-					() => $.if(node_36, ($$render) => {
+					() => $.if(node_37, ($$render) => {
 						if ($.get(miniWindow)) $$render(consequent_9);
 					}),
 					'if',
@@ -22337,16 +23537,16 @@ export default function _layout($$anchor, $$props) {
 				);
 			}
 
-			var node_37 = $.sibling(node_36, 2);
+			var node_38 = $.sibling(node_37, 2);
 
 			$.add_svelte_meta(
-				() => AppContent(node_37, {
+				() => AppContent(node_38, {
 					class: 'demo-app-content',
 					children: $.wrap_snippet(_layout, ($$anchor, $$slotProps) => {
 						var main = root_25();
-						var node_38 = $.child(main);
+						var node_39 = $.child(main);
 
-						$.add_svelte_meta(() => $.snippet(node_38, () => $$props.children ?? $.noop), 'render', _layout, 245, 8, { snippetName: 'children' });
+						$.add_svelte_meta(() => $.snippet(node_39, () => $$props.children ?? $.noop), 'render', _layout, 245, 8, { snippetName: 'children' });
 						$.reset(main);
 						$.bind_this(main, ($$value) => $.set(mainContent, $$value), () => $.get(mainContent));
 						root_25.hydrate_assign_locations(main);
@@ -39220,6 +40420,38 @@ export default function _SplitButtons($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 611 packages/site/src/routes/demo/button/_SplitButtons.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 7,
+			"character": 130
+		},
+		"end": {
+			"line": 5,
+			"column": 20,
+			"character": 143
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 34,
+			"column": 7,
+			"character": 906
+		},
+		"end": {
+			"line": 34,
+			"column": 20,
+			"character": 919
+		}
+	}
+]
+
 === 3568 packages/site/src/routes/demo/button/_Touch.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -47479,6 +48711,24 @@ export default function _UseActionsComponent($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 305 packages/site/src/routes/demo/common/_UseActionsComponent.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 1,
+			"column": 20,
+			"character": 20
+		},
+		"end": {
+			"line": 1,
+			"column": 40,
+			"character": 40
+		}
+	}
+]
+
 === 4085 packages/site/src/routes/demo/data-table/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -56465,6 +57715,52 @@ export default function _TransitionsAndColor($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 1023 packages/site/src/routes/demo/elevation/_TransitionsAndColor.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 18,
+			"column": 4,
+			"character": 380
+		},
+		"end": {
+			"line": 18,
+			"column": 38,
+			"character": 414
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 24,
+			"column": 4,
+			"character": 518
+		},
+		"end": {
+			"line": 24,
+			"column": 29,
+			"character": 543
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 30,
+			"column": 4,
+			"character": 648
+		},
+		"end": {
+			"line": 30,
+			"column": 29,
+			"character": 673
+		}
+	}
+]
+
 === 158 packages/site/src/routes/demo/fab/+page.svelte	css
 
   .svelte-ahwvx4 .flexy {
@@ -65027,6 +66323,24 @@ export default function _ManualAnchor($$anchor, $$props) {
 	// This sets the menu surface's origin corner to the top end instead of the
 	// top start.
 }
+=== 305 packages/site/src/routes/demo/menu-surface/_ManualAnchor.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 3,
+			"column": 2,
+			"character": 54
+		},
+		"end": {
+			"line": 14,
+			"column": 4,
+			"character": 326
+		}
+	}
+]
+
 === 1121 packages/site/src/routes/demo/menu-surface/_Simple.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -67126,6 +68440,24 @@ export default function _TwoLineManunalAnchor($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 305 packages/site/src/routes/demo/menu/_TwoLineManunalAnchor.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 3,
+			"column": 2,
+			"character": 54
+		},
+		"end": {
+			"line": 14,
+			"column": 4,
+			"character": 326
+		}
+	}
+]
+
 === 272 packages/site/src/routes/demo/paper/+page.svelte	css
 
   .svelte-x2s8yd .paper-container {
@@ -70381,6 +71713,24 @@ export default function _KeyboardActivation($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 303 packages/site/src/routes/demo/ripple/_KeyboardActivation.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 2,
+			"column": 2,
+			"character": 7
+		},
+		"end": {
+			"line": 2,
+			"column": 40,
+			"character": 45
+		}
+	}
+]
+
 === 131 packages/site/src/routes/demo/ripple/_PrimaryColor.svelte	css
 
   div.svelte-1d3jlhp {
@@ -70416,6 +71766,24 @@ export default function _PrimaryColor($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 303 packages/site/src/routes/demo/ripple/_PrimaryColor.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 2,
+			"column": 2,
+			"character": 7
+		},
+		"end": {
+			"line": 2,
+			"column": 50,
+			"character": 55
+		}
+	}
+]
+
 === 131 packages/site/src/routes/demo/ripple/_SecondaryColor.svelte	css
 
   div.svelte-1lkgrl5 {
@@ -70451,6 +71819,24 @@ export default function _SecondaryColor($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 303 packages/site/src/routes/demo/ripple/_SecondaryColor.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 2,
+			"column": 2,
+			"character": 7
+		},
+		"end": {
+			"line": 2,
+			"column": 52,
+			"character": 57
+		}
+	}
+]
+
 === 129 packages/site/src/routes/demo/ripple/_Simple.svelte	css
 
   div.svelte-wz4sgq {
@@ -70486,6 +71872,24 @@ export default function _Simple($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 303 packages/site/src/routes/demo/ripple/_Simple.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 1,
+			"column": 5,
+			"character": 5
+		},
+		"end": {
+			"line": 1,
+			"column": 35,
+			"character": 35
+		}
+	}
+]
+
 === 321 packages/site/src/routes/demo/ripple/_Unbounded.svelte	css
 
   p.svelte-2ngptc {
@@ -70609,6 +72013,52 @@ export default function _Unbounded($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 916 packages/site/src/routes/demo/ripple/_Unbounded.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 3,
+			"column": 4,
+			"character": 16
+		},
+		"end": {
+			"line": 19,
+			"column": 6,
+			"character": 538
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 27,
+			"column": 4,
+			"character": 667
+		},
+		"end": {
+			"line": 44,
+			"column": 6,
+			"character": 1241
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 52,
+			"column": 4,
+			"character": 1377
+		},
+		"end": {
+			"line": 69,
+			"column": 6,
+			"character": 1961
+		}
+	}
+]
+
 === 3441 packages/site/src/routes/demo/segmented-button/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -91928,11 +93378,11 @@ export default function Slider($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 11985 packages/slider/src/Slider.svelte	warnings.json
+=== 13351 packages/slider/src/Slider.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 354,
 			"column": 20,
@@ -91946,7 +93396,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `max`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `max`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 364,
 			"column": 20,
@@ -91960,7 +93410,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `step`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `step`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 374,
 			"column": 21,
@@ -91974,7 +93424,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `discrete`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `discrete`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 384,
 			"column": 25,
@@ -91988,7 +93438,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `tickMarks`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `tickMarks`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 394,
 			"column": 26,
@@ -92030,7 +93480,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `max`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `max`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 405,
 			"column": 19,
@@ -92044,7 +93494,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 405,
 			"column": 34,
@@ -92072,7 +93522,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 407,
 			"column": 40,
@@ -92086,7 +93536,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 408,
 			"column": 36,
@@ -92170,7 +93620,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 417,
 			"column": 40,
@@ -92226,7 +93676,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `max`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `max`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 426,
 			"column": 37,
@@ -92240,7 +93690,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 426,
 			"column": 43,
@@ -92254,7 +93704,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `max`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `max`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 427,
 			"column": 34,
@@ -92268,7 +93718,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 427,
 			"column": 40,
@@ -92282,7 +93732,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `max`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `max`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 428,
 			"column": 30,
@@ -92296,7 +93746,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 428,
 			"column": 36,
@@ -92310,7 +93760,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `max`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `max`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 433,
 			"column": 29,
@@ -92324,7 +93774,7 @@ export default function Slider($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `min`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 433,
 			"column": 35,
@@ -92334,6 +93784,62 @@ export default function Slider($$anchor, $$props) {
 			"line": 433,
 			"column": 38,
 			"character": 12455
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 46,
+			"column": 6,
+			"character": 1289
+		},
+		"end": {
+			"line": 55,
+			"column": 8,
+			"character": 1687
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 98,
+			"column": 6,
+			"character": 2903
+		},
+		"end": {
+			"line": 107,
+			"column": 8,
+			"character": 3280
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 152,
+			"column": 6,
+			"character": 4503
+		},
+		"end": {
+			"line": 161,
+			"column": 8,
+			"character": 4880
 		}
 	},
 	{
@@ -92806,6 +94312,38 @@ export default function Snackbar($$anchor, $$props) {
 	 * A space separated list of CSS classes.
 	 */
 }
+=== 609 packages/snackbar/src/Snackbar.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 57
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 77
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 26,
+			"column": 4,
+			"character": 535
+		},
+		"end": {
+			"line": 26,
+			"column": 32,
+			"character": 563
+		}
+	}
+]
+
 === 9903 packages/snackbar/src/kitchen/Kitchen.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -93588,11 +95126,11 @@ export default function Switch($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 369 packages/switch/src/Switch.svelte	warnings.json
+=== 1288 packages/switch/src/Switch.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `selected`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `selected`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 220,
 			"column": 25,
@@ -93602,6 +95140,48 @@ export default function Switch($$anchor, $$props) {
 			"line": 220,
 			"column": 33,
 			"character": 5677
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 58
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 78
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 2,
+			"character": 81
+		},
+		"end": {
+			"line": 15,
+			"column": 4,
+			"character": 280
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 47,
+			"column": 10,
+			"character": 1147
+		},
+		"end": {
+			"line": 47,
+			"column": 36,
+			"character": 1173
 		}
 	}
 ]
@@ -93935,11 +95515,11 @@ export default function TabBar($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1457 packages/tab-bar/src/TabBar.svelte	warnings.json
+=== 1766 packages/tab-bar/src/TabBar.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `tabs`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `tabs`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 129,
 			"column": 8,
@@ -93991,6 +95571,20 @@ export default function TabBar($$anchor, $$props) {
 			"line": 138,
 			"column": 7,
 			"character": 3873
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
 		}
 	}
 ]
@@ -94235,11 +95829,11 @@ export default function TabIndicator($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 371 packages/tab-indicator/src/TabIndicator.svelte	warnings.json
+=== 985 packages/tab-indicator/src/TabIndicator.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `transition`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `transition`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 108,
 			"column": 22,
@@ -94249,6 +95843,34 @@ export default function TabIndicator($$anchor, $$props) {
 			"line": 108,
 			"column": 32,
 			"character": 2871
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 56
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 76
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 17,
+			"column": 4,
+			"character": 354
+		},
+		"end": {
+			"line": 17,
+			"column": 32,
+			"character": 382
 		}
 	}
 ]
@@ -94592,6 +96214,52 @@ export default function TabScroller($$anchor, $$props) {
 	 * A space separated list of CSS classes.
 	 */
 }
+=== 916 packages/tab-scroller/src/TabScroller.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 18,
+			"column": 4,
+			"character": 446
+		},
+		"end": {
+			"line": 18,
+			"column": 35,
+			"character": 477
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 61,
+			"column": 6,
+			"character": 1550
+		},
+		"end": {
+			"line": 61,
+			"column": 40,
+			"character": 1584
+		}
+	}
+]
+
 === 10719 packages/tab/src/Tab.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -95011,11 +96679,11 @@ export default function Tab($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 728 packages/tab/src/Tab.svelte	warnings.json
+=== 1041 packages/tab/src/Tab.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `tabId`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `tabId`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 203,
 			"column": 24,
@@ -95039,6 +96707,20 @@ export default function Tab($$anchor, $$props) {
 			"line": 210,
 			"column": 12,
 			"character": 5378
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 46,
+			"column": 4,
+			"character": 937
+		},
+		"end": {
+			"line": 46,
+			"column": 32,
+			"character": 965
 		}
 	}
 ]
@@ -95390,6 +97072,24 @@ export default function Input($$anchor, $$props) {
 	// Always having a placeholder fixes Safari's baseline alignment.
 	// See: https://github.com/philipwalton/flexbugs/issues/270
 }
+=== 304 packages/textfield/src/Input.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 57
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 77
+		}
+	}
+]
+
 === 1419 packages/textfield/src/Prefix.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -95694,6 +97394,24 @@ export default function Textarea($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/textfield/src/Textarea.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 60
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 80
+		}
+	}
+]
+
 === 39600 packages/textfield/src/Textfield.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -97122,11 +98840,11 @@ export default function Textfield($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1106 packages/textfield/src/Textfield.svelte	warnings.json
+=== 2346 packages/textfield/src/Textfield.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 502,
 			"column": 28,
@@ -97140,7 +98858,7 @@ export default function Textfield($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `propInitialInvalid`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `propInitialInvalid`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 519,
 			"column": 30,
@@ -97150,6 +98868,62 @@ export default function Textfield($$anchor, $$props) {
 			"line": 519,
 			"column": 48,
 			"character": 14962
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 4,
+			"character": 76
+		},
+		"end": {
+			"line": 15,
+			"column": 6,
+			"character": 306
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 16,
+			"column": 4,
+			"character": 311
+		},
+		"end": {
+			"line": 16,
+			"column": 24,
+			"character": 331
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 191,
+			"column": 4,
+			"character": 5807
+		},
+		"end": {
+			"line": 197,
+			"column": 6,
+			"character": 5916
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 198,
+			"column": 4,
+			"character": 5921
+		},
+		"end": {
+			"line": 198,
+			"column": 24,
+			"character": 5941
 		}
 	},
 	{
@@ -97292,6 +99066,24 @@ export default function CharacterCounter($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/textfield/src/character-counter/CharacterCounter.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 5019 packages/textfield/src/helper-text/HelperText.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -97493,6 +99285,24 @@ export default function HelperText($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 304 packages/textfield/src/helper-text/HelperText.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 5366 packages/textfield/src/icon/Icon.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -97695,6 +99505,24 @@ export default function Icon($$anchor, $$props) {
 
 	return $$pop;
 }
+=== 304 packages/textfield/src/icon/Icon.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 53
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 73
+		}
+	}
+]
+
 === 1353 packages/tooltip/src/Content.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -98596,6 +100424,24 @@ export default function Tooltip($$anchor, $$props) {
 	// Purposefully capitalized differently to match MDC.
 	// Purposefully capitalized differently to match MDC.
 }
+=== 304 packages/tooltip/src/Tooltip.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 55
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 75
+		}
+	}
+]
+
 === 3197 packages/tooltip/src/Wrapper.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -98725,7 +100571,7 @@ export default function Wrapper($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 715 packages/tooltip/src/Wrapper.svelte	warnings.json
+=== 1016 packages/tooltip/src/Wrapper.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
@@ -98739,6 +100585,20 @@ export default function Wrapper($$anchor, $$props) {
 			"line": 60,
 			"column": 38,
 			"character": 1542
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 4,
+			"character": 72
+		},
+		"end": {
+			"line": 6,
+			"column": 24,
+			"character": 92
 		}
 	},
 	{
@@ -99055,7 +100915,7 @@ export default function Section($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 727 packages/top-app-bar/src/Section.svelte	warnings.json
+=== 1028 packages/top-app-bar/src/Section.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
@@ -99083,6 +100943,20 @@ export default function Section($$anchor, $$props) {
 			"line": 62,
 			"column": 11,
 			"character": 1463
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 59
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 79
 		}
 	}
 ]
@@ -99456,11 +101330,11 @@ export default function TopAppBar($$anchor, $$props) {
 	// Some trickery to detect uninitialized values but also have the right types.
 	// Done with the trickery.
 }
-=== 1463 packages/top-app-bar/src/TopAppBar.svelte	warnings.json
+=== 1800 packages/top-app-bar/src/TopAppBar.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `variant`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `variant`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 148,
 			"column": 29,
@@ -99474,7 +101348,7 @@ export default function TopAppBar($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `prominent`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `prominent`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 148,
 			"column": 38,
@@ -99488,7 +101362,7 @@ export default function TopAppBar($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `dense`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `dense`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 148,
 			"column": 49,
@@ -99502,7 +101376,7 @@ export default function TopAppBar($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `variant`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `variant`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 180,
 			"column": 19,
@@ -99512,6 +101386,20 @@ export default function TopAppBar($$anchor, $$props) {
 			"line": 180,
 			"column": 26,
 			"character": 4744
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 14,
+			"column": 2,
+			"character": 264
+		},
+		"end": {
+			"line": 14,
+			"column": 22,
+			"character": 284
 		}
 	}
 ]

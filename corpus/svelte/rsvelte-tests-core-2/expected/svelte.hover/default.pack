@@ -3937,9 +3937,9 @@ https://svelte.dev/e/expected_token
 'const' is a reserved word in JavaScript and cannot be used here
 https://svelte.dev/e/unexpected_reserved_word
 
-=== 53 each_block_as_const/each_block_with_as_typeannotation_alias/777574d3543f09b6.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 each_block_as_const/each_block_with_as_typeannotation_alias/777574d3543f09b6.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 82 each_block_as_const/each_block_without_typescript_cast_still_works/398a6ff674f75eb0.svelte	hover.txt
 0:22 0:22-0:23 markdown d23d57b2c55694f8
@@ -10178,9 +10178,9 @@ https://svelte.dev/e/js_parse_error
 Unexpected character ''
 https://svelte.dev/e/js_parse_error
 
-=== 53 js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/4359fe0ee1f2b351.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 60 js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/4359fe0ee1f2b351.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 
 === 53 js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/440d0a985ae24eb5.svelte	error.txt
 Unexpected token
@@ -11963,61 +11963,85 @@ https://svelte.dev/e/unexpected_eof
 0:1 0:1-0:9 markdown e4deae833a4d2824
 0:13 0:13-0:21 markdown e4deae833a4d2824
 
-=== 53 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2cd944404c6f582d.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 197 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2cd944404c6f582d.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:20 0:20-0:26 markdown a8665280a436c6a6
+2:3 2:3-2:4 markdown d23d57b2c55694f8
+2:10 2:10-2:11 markdown d23d57b2c55694f8
 
-=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2e89c1157ec74951.svelte	error.txt
-Unterminated string constant
-https://svelte.dev/e/js_parse_error
+=== 200 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2e89c1157ec74951.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:20 0:20-0:26 markdown a8665280a436c6a6
+1:24 1:24-1:25 markdown d23d57b2c55694f8
+1:31 1:31-1:32 markdown d23d57b2c55694f8
 
-=== 57 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/4e771fa40bd97617.svelte	error.txt
-Unterminated comment
-https://svelte.dev/e/js_parse_error
+=== 200 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/4e771fa40bd97617.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:20 0:20-0:26 markdown a8665280a436c6a6
+1:26 1:26-1:27 markdown d23d57b2c55694f8
+1:33 1:33-1:34 markdown d23d57b2c55694f8
 
-=== 68 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/7370e3b0d921b9a6.svelte	error.txt
-Unterminated regular expression
-https://svelte.dev/e/js_parse_error
+=== 82 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/7370e3b0d921b9a6.svelte	hover.txt
+0:25 0:25-0:26 markdown d23d57b2c55694f8
+0:32 0:32-0:33 markdown d23d57b2c55694f8
 
-=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/739c024643461abe.svelte	error.txt
-Unterminated string constant
-https://svelte.dev/e/js_parse_error
+=== 200 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/739c024643461abe.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:20 0:20-0:26 markdown a8665280a436c6a6
+1:24 1:24-1:25 markdown d23d57b2c55694f8
+1:31 1:31-1:32 markdown d23d57b2c55694f8
 
-=== 68 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/740eda764e0c6d24.svelte	error.txt
-Unterminated regular expression
-https://svelte.dev/e/js_parse_error
+=== 200 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/740eda764e0c6d24.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:20 0:20-0:26 markdown a8665280a436c6a6
+1:25 1:25-1:26 markdown d23d57b2c55694f8
+1:32 1:32-1:33 markdown d23d57b2c55694f8
 
-=== 58 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/83677579220f056e.svelte	error.txt
-Unterminated template
-https://svelte.dev/e/js_parse_error
+=== 200 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/83677579220f056e.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:20 0:20-0:26 markdown a8665280a436c6a6
+1:24 1:24-1:25 markdown d23d57b2c55694f8
+1:31 1:31-1:32 markdown d23d57b2c55694f8
 
-=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/9050855e3dca6c79.svelte	error.txt
-Unterminated string constant
-https://svelte.dev/e/js_parse_error
+=== 200 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/9050855e3dca6c79.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:20 0:20-0:26 markdown a8665280a436c6a6
+1:29 1:29-1:30 markdown d23d57b2c55694f8
+1:36 1:36-1:37 markdown d23d57b2c55694f8
 
-=== 53 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/ac06de890973951c.svelte	error.txt
-Expected token )
-https://svelte.dev/e/expected_token
+=== 82 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/ac06de890973951c.svelte	hover.txt
+0:24 0:24-0:25 markdown d23d57b2c55694f8
+0:31 0:31-0:32 markdown d23d57b2c55694f8
 
-=== 53 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/b6bcad46807ea3c1.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 200 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/b6bcad46807ea3c1.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:20 0:20-0:26 markdown a8665280a436c6a6
+1:37 1:37-1:38 markdown d23d57b2c55694f8
+1:45 1:45-1:46 markdown d23d57b2c55694f8
 
-=== 53 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/c5bc4d862a4fa46e.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 79 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/c5bc4d862a4fa46e.svelte	hover.txt
+1:3 1:3-1:4 markdown d23d57b2c55694f8
+1:10 1:10-1:11 markdown d23d57b2c55694f8
 
-=== 58 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/cbcfea7d5e126f53.svelte	error.txt
-Unterminated template
-https://svelte.dev/e/js_parse_error
+=== 82 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/cbcfea7d5e126f53.svelte	hover.txt
+0:24 0:24-0:25 markdown d23d57b2c55694f8
+0:31 0:31-0:32 markdown d23d57b2c55694f8
 
-=== 57 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/edb4326baad78ed4.svelte	error.txt
-Unterminated comment
-https://svelte.dev/e/js_parse_error
+=== 82 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/edb4326baad78ed4.svelte	hover.txt
+0:26 0:26-0:27 markdown d23d57b2c55694f8
+0:33 0:33-0:34 markdown d23d57b2c55694f8
 
-=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/f3d69febbb423077.svelte	error.txt
-Unterminated string constant
-https://svelte.dev/e/js_parse_error
+=== 82 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/f3d69febbb423077.svelte	hover.txt
+0:24 0:24-0:25 markdown d23d57b2c55694f8
+0:31 0:31-0:32 markdown d23d57b2c55694f8
 
 === 200 malformed_snippet_header/an_apostrophe_in_a_parameter_comment_is_not_a_string/bba758e354c38861.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -12033,8 +12057,8 @@ https://svelte.dev/e/js_parse_error
 10:3 10:3-10:4 markdown d23d57b2c55694f8
 10:16 10:16-10:17 markdown d23d57b2c55694f8
 
-=== 53 malformed_snippet_header/an_optional_parameter_marker_without_lang_ts_fails_after_the_question_mark/8584ad3a7a51e39c.svelte	error.txt
-Unexpected token
+=== 90 malformed_snippet_header/an_optional_parameter_marker_without_lang_ts_fails_after_the_question_mark/8584ad3a7a51e39c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 53 malformed_snippet_header/an_optional_parameter_marker_without_lang_ts_fails_after_the_question_mark/b3bb5205f2b15d5c.svelte	error.txt
@@ -12042,8 +12066,8 @@ Unexpected token
 https://svelte.dev/e/js_parse_error
 
 === 53 malformed_snippet_header/an_unclosed_snippet_parameter_list_requires_the_closing_paren/4b3afcfbeea8e458.svelte	error.txt
-Expected token )
-https://svelte.dev/e/expected_token
+Unexpected token
+https://svelte.dev/e/js_parse_error
 
 === 82 malformed_snippet_header/balanced_literals_and_comments_in_a_header_compile/23027a36b068b3c3.svelte	hover.txt
 0:25 0:25-0:26 markdown d23d57b2c55694f8
@@ -12136,13 +12160,13 @@ https://svelte.dev/e/unexpected_eof
 Unexpected end of input
 https://svelte.dev/e/unexpected_eof
 
-=== 79 malformed_snippet_header/type_parameters_are_matched_as_upstream/90bcb294528162d3.svelte	error.txt
-Unterminated string constant
-https://svelte.dev/e/unterminated_string_constant
+=== 58 malformed_snippet_header/type_parameters_are_matched_as_upstream/90bcb294528162d3.svelte	error.txt
+Unterminated template
+https://svelte.dev/e/js_parse_error
 
-=== 79 malformed_snippet_header/type_parameters_are_matched_as_upstream/bd84f87d4116a0bf.svelte	error.txt
+=== 65 malformed_snippet_header/type_parameters_are_matched_as_upstream/bd84f87d4116a0bf.svelte	error.txt
 Unterminated string constant
-https://svelte.dev/e/unterminated_string_constant
+https://svelte.dev/e/js_parse_error
 
 === 200 malformed_snippet_header/type_params_keep_their_inner_whitespace/be13e292dd0e50e2.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -15640,9 +15664,9 @@ https://svelte.dev/e/block_unclosed
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 2:2 2:2-2:8 markdown a8665280a436c6a6
 
-=== 53 parser_hardening/declaration_tag_multibyte_type_annotation_does_not_panic/47244ebc480a595e.svelte	error.txt
-Expected token =
-https://svelte.dev/e/expected_token
+=== 90 parser_hardening/declaration_tag_multibyte_type_annotation_does_not_panic/47244ebc480a595e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 77 parser_hardening/empty_style_selector_reports_css_expected_identifier/b88d5f3115712610.svelte	error.txt
 Expected a valid CSS identifier
@@ -15652,21 +15676,21 @@ https://svelte.dev/e/css_expected_identifier
 0:1 0:1-0:6 markdown d347c7749687dae8
 0:13 0:13-0:18 markdown d347c7749687dae8
 
-=== 53 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/0f1f907a1ad44d35.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 60 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/0f1f907a1ad44d35.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 
-=== 53 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/3dd12a7cda8e4165.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 60 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/3dd12a7cda8e4165.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 
-=== 53 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/58cef0969dcf6b6c.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 60 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/58cef0969dcf6b6c.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 
-=== 53 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/8bdf1ffdc0afa0d0.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 60 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/8bdf1ffdc0afa0d0.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 
 === 53 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/e49f51aa2c20c21b.svelte	error.txt
 Expected token }
@@ -15784,60 +15808,60 @@ https://svelte.dev/e/expected_token
 3:1 3:1-3:2 markdown a60774ccc4d47eed
 3:10 3:10-3:11 markdown a60774ccc4d47eed
 
-=== 53 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/05b2487cbe722987.svelte	error.txt
-Unexpected token
+=== 90 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/05b2487cbe722987.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/0987dd6e6407d320.svelte	error.txt
-Unexpected token
+=== 90 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/0987dd6e6407d320.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 67 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/20d491fc9d358155.svelte	error.txt
-The keyword 'enum' is reserved
+=== 104 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/20d491fc9d358155.svelte	error.txt
+The keyword 'enum' is reserved (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 53 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/31199e86a6586877.svelte	error.txt
 Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 53 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/39fb701037e389d2.svelte	error.txt
-Unexpected token
+=== 90 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/39fb701037e389d2.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 70 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/3a490aac23c3444d.svelte	error.txt
-The keyword 'private' is reserved
+=== 107 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/3a490aac23c3444d.svelte	error.txt
+The keyword 'private' is reserved (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/3d56d9801c12773d.svelte	error.txt
-Unexpected token
+=== 90 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/3d56d9801c12773d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 53 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/47c9312bd7216844.svelte	error.txt
 Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 53 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/571789c13b1b8d12.svelte	error.txt
-Unexpected token
+=== 90 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/571789c13b1b8d12.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 72 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/a1651bcbdae2de8a.svelte	error.txt
-The keyword 'interface' is reserved
+=== 109 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/a1651bcbdae2de8a.svelte	error.txt
+The keyword 'interface' is reserved (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/ca077147de19dd9b.svelte	error.txt
-Unexpected token
+=== 90 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/ca077147de19dd9b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/ca21d6f4785b170c.svelte	error.txt
-Unexpected token
+=== 90 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/ca21d6f4785b170c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/e714ffce293f85b2.svelte	error.txt
-Unexpected token
+=== 90 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/e714ffce293f85b2.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/f58d1a5521286042.svelte	error.txt
-Unexpected token
+=== 90 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/f58d1a5521286042.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 115 plain_js_typescript_diagnostics_3304/component_typescript_mode_still_accepts_the_grammar_plain_javascript_rejects/c57d2ddcf9c0ee25.svelte	hover.txt

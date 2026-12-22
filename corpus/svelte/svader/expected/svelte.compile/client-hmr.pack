@@ -44,7 +44,7 @@
         font-style: italic;
     }
 
-=== 2149 packages/logo/src/routes/+page.svelte	js
+=== 2173 packages/logo/src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -114,13 +114,15 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-i2fmny');
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 5545 packages/test-site/src/invalid.svelte	js
+=== 5569 packages/test-site/src/invalid.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -352,12 +354,14 @@ if (import.meta.hot) {
 	Invalid = $.hmr(Invalid);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Invalid[$.HMR].update(module.default);
 	});
 }
 
 export default Invalid;
-=== 1962 packages/test-site/src/routes/+page.svelte	js
+=== 1986 packages/test-site/src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -431,12 +435,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 1147 packages/test-site/src/routes/hello-world/+page.svelte	js
+=== 1171 packages/test-site/src/routes/hello-world/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -481,12 +487,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 1383 packages/test-site/src/routes/hello-world/webgl/+page.svelte	js
+=== 1407 packages/test-site/src/routes/hello-world/webgl/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -543,12 +551,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 1410 packages/test-site/src/routes/hello-world/webgpu/+page.svelte	js
+=== 1434 packages/test-site/src/routes/hello-world/webgpu/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -605,12 +615,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 1174 packages/test-site/src/routes/landing-page-bubbles/+page.svelte	js
+=== 1198 packages/test-site/src/routes/landing-page-bubbles/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -655,6 +667,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
@@ -700,7 +714,7 @@ export default _page;
         }
     }
 
-=== 2433 packages/test-site/src/routes/landing-page-bubbles/webgl/+page.svelte	js
+=== 2457 packages/test-site/src/routes/landing-page-bubbles/webgl/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -786,6 +800,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1wbdv87');
 		_page[$.HMR].update(module.default);
 	});
@@ -832,7 +848,7 @@ export default _page;
         }
     }
 
-=== 2430 packages/test-site/src/routes/landing-page-bubbles/webgpu/+page.svelte	js
+=== 2454 packages/test-site/src/routes/landing-page-bubbles/webgpu/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -917,13 +933,15 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1hz7ps');
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 1165 packages/test-site/src/routes/landing-page-halo/+page.svelte	js
+=== 1189 packages/test-site/src/routes/landing-page-halo/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -968,6 +986,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
@@ -1012,7 +1032,7 @@ export default _page;
         }
     }
 
-=== 1844 packages/test-site/src/routes/landing-page-halo/webgl/+page.svelte	js
+=== 1868 packages/test-site/src/routes/landing-page-halo/webgl/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1074,6 +1094,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1m16zh0');
 		_page[$.HMR].update(module.default);
 	});
@@ -1119,7 +1141,7 @@ export default _page;
         }
     }
 
-=== 1870 packages/test-site/src/routes/landing-page-halo/webgpu/+page.svelte	js
+=== 1894 packages/test-site/src/routes/landing-page-halo/webgpu/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1181,13 +1203,15 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1bv6x0d');
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 1162 packages/test-site/src/routes/oversized-canvas/+page.svelte	js
+=== 1186 packages/test-site/src/routes/oversized-canvas/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1232,12 +1256,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 1392 packages/test-site/src/routes/oversized-canvas/webgl/+page.svelte	js
+=== 1416 packages/test-site/src/routes/oversized-canvas/webgl/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1294,12 +1320,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 1419 packages/test-site/src/routes/oversized-canvas/webgpu/+page.svelte	js
+=== 1443 packages/test-site/src/routes/oversized-canvas/webgpu/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1356,12 +1384,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 1135 packages/test-site/src/routes/remount/+page.svelte	js
+=== 1159 packages/test-site/src/routes/remount/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1406,12 +1436,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 2190 packages/test-site/src/routes/remount/webgl/+page.svelte	js
+=== 2214 packages/test-site/src/routes/remount/webgl/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1504,12 +1536,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 2217 packages/test-site/src/routes/remount/webgpu/+page.svelte	js
+=== 2241 packages/test-site/src/routes/remount/webgpu/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1602,12 +1636,14 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
 
 export default _page;
-=== 1132 packages/test-site/src/routes/slider/+page.svelte	js
+=== 1156 packages/test-site/src/routes/slider/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1652,6 +1688,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_page[$.HMR].update(module.default);
 	});
 }
@@ -1697,7 +1735,7 @@ export default _page;
         cursor: ew-resize;
     }
 
-=== 1941 packages/test-site/src/routes/slider/webgl/+page.svelte	js
+=== 1965 packages/test-site/src/routes/slider/webgl/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1774,6 +1812,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1sp0hbd');
 		_page[$.HMR].update(module.default);
 	});
@@ -1820,7 +1860,7 @@ export default _page;
         cursor: ew-resize;
     }
 
-=== 2009 packages/test-site/src/routes/slider/webgpu/+page.svelte	js
+=== 2033 packages/test-site/src/routes/slider/webgpu/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1901,6 +1941,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1jcq176');
 		_page[$.HMR].update(module.default);
 	});

@@ -48,7 +48,11 @@ pub(super) fn lower_value_declarator<'o>(
     let keeps = rune == "$derived" && keeps_callee(rw.res, argument, Created::Script(node_span(d)));
     let callee = rune_callee(d);
     let mut value = rune_argument(rw, d);
-    rw.visit_expression(&mut value);
+    if rune == "$derived" {
+        rw.outside_async(|rw| rw.visit_expression(&mut value));
+    } else {
+        rw.visit_expression(&mut value);
+    }
     walk_mut::walk_binding_pattern(rw, &mut d.id);
     let signal = (d.id.get_binding_identifier())
         .and_then(|identifier| identifier.symbol_id.get())
@@ -270,7 +274,11 @@ pub(super) fn lower_destructured_derived<'o>(
         rw.expression(argument)
     } else {
         let name = names.generate("$$d");
-        let value = rw.expression(argument);
+        let value = if rune == "$derived" {
+            rw.outside_async(|rw| rw.expression(argument))
+        } else {
+            rw.expression(argument)
+        };
         let value = if rune == "$derived" {
             let created = Created::Script(node_span(d));
             callback(b, rw.res, Some(argument), value, created)

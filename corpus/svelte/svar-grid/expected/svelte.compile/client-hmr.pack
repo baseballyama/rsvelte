@@ -29,7 +29,7 @@
 		background-color: #2f343c;
 	}
 
-=== 2049 site/src/Component.svelte	js
+=== 2073 site/src/Component.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -116,6 +116,8 @@ if (import.meta.hot) {
 	Component = $.hmr(Component);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1cuq3wa');
 		Component[$.HMR].update(module.default);
 	});
@@ -279,7 +281,7 @@ export default Component;
 		}
 	}
 
-=== 7276 site/src/Demo.svelte	js
+=== 7300 site/src/Demo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -530,17 +532,19 @@ if (import.meta.hot) {
 	Demo = $.hmr(Demo);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-11jsci0');
 		Demo[$.HMR].update(module.default);
 	});
 }
 
 export default Demo;
-=== 368 site/src/Demo.svelte	warnings.json
+=== 1398 site/src/Demo.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `productLink`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `productLink`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 20,
 			"column": 53,
@@ -550,6 +554,48 @@ export default Demo;
 			"line": 20,
 			"column": 64,
 			"character": 522
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 51,
+			"column": 1,
+			"character": 937
+		},
+		"end": {
+			"line": 51,
+			"column": 32,
+			"character": 968
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 52,
+			"column": 1,
+			"character": 970
+		},
+		"end": {
+			"line": 52,
+			"column": 19,
+			"character": 988
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 84,
+			"column": 8,
+			"character": 1715
+		},
+		"end": {
+			"line": 84,
+			"column": 35,
+			"character": 1742
 		}
 	}
 ]
@@ -592,7 +638,7 @@ export default Demo;
 		background-color: #2f343c;
 	}
 
-=== 2299 site/src/Main.svelte	js
+=== 2323 site/src/Main.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -691,6 +737,8 @@ if (import.meta.hot) {
 	Main = $.hmr(Main);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-l0ke6q');
 		Main[$.HMR].update(module.default);
 	});
@@ -724,7 +772,7 @@ export default Main;
 		object-fit: cover;
 	}
 
-=== 2469 site/src/components/AssignCell.svelte	js
+=== 2493 site/src/components/AssignCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -813,13 +861,15 @@ if (import.meta.hot) {
 	AssignCell = $.hmr(AssignCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-18tc0gp');
 		AssignCell[$.HMR].update(module.default);
 	});
 }
 
 export default AssignCell;
-=== 2412 site/src/components/CheckboxCell.svelte	js
+=== 2436 site/src/components/CheckboxCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -914,16 +964,18 @@ if (import.meta.hot) {
 	CheckboxCell = $.hmr(CheckboxCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CheckboxCell[$.HMR].update(module.default);
 	});
 }
 
 export default CheckboxCell;
-=== 358 site/src/components/CheckboxCell.svelte	warnings.json
+=== 366 site/src/components/CheckboxCell.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `api`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `api`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 6,
 			"column": 32,
@@ -937,7 +989,7 @@ export default CheckboxCell;
 	}
 ]
 
-=== 1077 site/src/components/StatusCell.svelte	js
+=== 1101 site/src/components/StatusCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -979,6 +1031,8 @@ if (import.meta.hot) {
 	StatusCell = $.hmr(StatusCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		StatusCell[$.HMR].update(module.default);
 	});
 }
@@ -1037,7 +1091,7 @@ export default StatusCell;
 		color: var(--wx-color-font-alt);
 	}
 
-=== 1205 site/src/components/StatusStub.svelte	js
+=== 1229 site/src/components/StatusStub.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1075,6 +1129,8 @@ if (import.meta.hot) {
 	StatusStub = $.hmr(StatusStub);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-5yz92a');
 		StatusStub[$.HMR].update(module.default);
 	});
@@ -1101,7 +1157,7 @@ export default StatusStub;
 		height: 24px;
 	}
 
-=== 2266 site/src/components/TagsCell.svelte	js
+=== 2290 site/src/components/TagsCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1187,13 +1243,15 @@ if (import.meta.hot) {
 	TagsCell = $.hmr(TagsCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-nyssxx');
 		TagsCell[$.HMR].update(module.default);
 	});
 }
 
 export default TagsCell;
-=== 1313 svelte/demos/cases/AutoConfigColumns.svelte	js
+=== 1337 svelte/demos/cases/AutoConfigColumns.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1245,12 +1303,14 @@ if (import.meta.hot) {
 	AutoConfigColumns = $.hmr(AutoConfigColumns);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		AutoConfigColumns[$.HMR].update(module.default);
 	});
 }
 
 export default AutoConfigColumns;
-=== 1157 svelte/demos/cases/BasicInit.svelte	js
+=== 1181 svelte/demos/cases/BasicInit.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1301,12 +1361,14 @@ if (import.meta.hot) {
 	BasicInit = $.hmr(BasicInit);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		BasicInit[$.HMR].update(module.default);
 	});
 }
 
 export default BasicInit;
-=== 1946 svelte/demos/cases/CollapsibleColumns.svelte	js
+=== 1970 svelte/demos/cases/CollapsibleColumns.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1391,12 +1453,14 @@ if (import.meta.hot) {
 	CollapsibleColumns = $.hmr(CollapsibleColumns);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CollapsibleColumns[$.HMR].update(module.default);
 	});
 }
 
 export default CollapsibleColumns;
-=== 3284 svelte/demos/cases/ColumnsToContent.svelte	js
+=== 3308 svelte/demos/cases/ColumnsToContent.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1523,12 +1587,14 @@ if (import.meta.hot) {
 	ColumnsToContent = $.hmr(ColumnsToContent);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ColumnsToContent[$.HMR].update(module.default);
 	});
 }
 
 export default ColumnsToContent;
-=== 2405 svelte/demos/cases/ContextMenu.svelte	js
+=== 2429 svelte/demos/cases/ContextMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1626,6 +1692,8 @@ if (import.meta.hot) {
 	ContextMenu_1 = $.hmr(ContextMenu_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ContextMenu_1[$.HMR].update(module.default);
 	});
 }
@@ -1641,7 +1709,7 @@ export default ContextMenu_1;
 		padding-top: 25px !important;
 	}
 
-=== 2521 svelte/demos/cases/CustomCells.svelte	js
+=== 2545 svelte/demos/cases/CustomCells.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1736,13 +1804,15 @@ if (import.meta.hot) {
 	CustomCells = $.hmr(CustomCells);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-rstult');
 		CustomCells[$.HMR].update(module.default);
 	});
 }
 
 export default CustomCells;
-=== 3018 svelte/demos/cases/CustomContextMenu.svelte	js
+=== 3042 svelte/demos/cases/CustomContextMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1855,6 +1925,8 @@ if (import.meta.hot) {
 	CustomContextMenu = $.hmr(CustomContextMenu);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CustomContextMenu[$.HMR].update(module.default);
 	});
 }
@@ -1869,7 +1941,7 @@ export default CustomContextMenu;
 		float: right;
 	}
 
-=== 4812 svelte/demos/cases/CustomEmbedingActions.svelte	js
+=== 4836 svelte/demos/cases/CustomEmbedingActions.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2067,13 +2139,15 @@ if (import.meta.hot) {
 	CustomEmbedingActions = $.hmr(CustomEmbedingActions);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1xv6noa');
 		CustomEmbedingActions[$.HMR].update(module.default);
 	});
 }
 
 export default CustomEmbedingActions;
-=== 3785 svelte/demos/cases/CustomRowHeight.svelte	js
+=== 3809 svelte/demos/cases/CustomRowHeight.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2239,6 +2313,8 @@ if (import.meta.hot) {
 	CustomRowHeight = $.hmr(CustomRowHeight);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CustomRowHeight[$.HMR].update(module.default);
 	});
 }
@@ -2312,7 +2388,7 @@ export default CustomRowHeight;
 		margin-top: 2px;
 	}
 
-=== 5246 svelte/demos/cases/DragFromGrid.svelte	js
+=== 5270 svelte/demos/cases/DragFromGrid.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2497,12 +2573,32 @@ if (import.meta.hot) {
 	DragFromGrid = $.hmr(DragFromGrid);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-4e3hfn');
 		DragFromGrid[$.HMR].update(module.default);
 	});
 }
 
 export default DragFromGrid;
+=== 345 svelte/demos/cases/DragFromGrid.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 63,
+			"column": 2,
+			"character": 1674
+		},
+		"end": {
+			"line": 63,
+			"column": 26,
+			"character": 1698
+		}
+	}
+]
+
 === 1258 svelte/demos/cases/DragToGrid.svelte	css
 
 	.demo.svelte-ogo8i8 {
@@ -2567,7 +2663,7 @@ export default DragFromGrid;
 		box-shadow: inset 0 0 0 2px var(--wx-color-primary);
 	}
 
-=== 5645 svelte/demos/cases/DragToGrid.svelte	js
+=== 5669 svelte/demos/cases/DragToGrid.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2785,13 +2881,15 @@ if (import.meta.hot) {
 	DragToGrid = $.hmr(DragToGrid);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-ogo8i8');
 		DragToGrid[$.HMR].update(module.default);
 	});
 }
 
 export default DragToGrid;
-=== 6051 svelte/demos/cases/DynamicData.svelte	js
+=== 6075 svelte/demos/cases/DynamicData.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3039,12 +3137,14 @@ if (import.meta.hot) {
 	DynamicData = $.hmr(DynamicData);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DynamicData[$.HMR].update(module.default);
 	});
 }
 
 export default DynamicData;
-=== 4753 svelte/demos/cases/EventHandling.svelte	js
+=== 4777 svelte/demos/cases/EventHandling.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3250,12 +3350,14 @@ if (import.meta.hot) {
 	EventHandling = $.hmr(EventHandling);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		EventHandling[$.HMR].update(module.default);
 	});
 }
 
 export default EventHandling;
-=== 3161 svelte/demos/cases/ExportCSV.svelte	js
+=== 3185 svelte/demos/cases/ExportCSV.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3400,12 +3502,14 @@ if (import.meta.hot) {
 	ExportCSV = $.hmr(ExportCSV);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ExportCSV[$.HMR].update(module.default);
 	});
 }
 
 export default ExportCSV;
-=== 4311 svelte/demos/cases/ExternalEditor.svelte	js
+=== 4335 svelte/demos/cases/ExternalEditor.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3600,6 +3704,8 @@ if (import.meta.hot) {
 	ExternalEditor = $.hmr(ExternalEditor);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ExternalEditor[$.HMR].update(module.default);
 	});
 }
@@ -3611,7 +3717,7 @@ export default ExternalEditor;
 		text-align: center;
 	}
 
-=== 4830 svelte/demos/cases/ExternalEditorComments.svelte	js
+=== 4854 svelte/demos/cases/ExternalEditorComments.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3814,13 +3920,15 @@ if (import.meta.hot) {
 	ExternalEditorComments = $.hmr(ExternalEditorComments);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-16kmrz1');
 		ExternalEditorComments[$.HMR].update(module.default);
 	});
 }
 
 export default ExternalEditorComments;
-=== 5070 svelte/demos/cases/ExternalEditorTasklist.svelte	js
+=== 5094 svelte/demos/cases/ExternalEditorTasklist.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4052,6 +4160,8 @@ if (import.meta.hot) {
 	ExternalEditorTasklist = $.hmr(ExternalEditorTasklist);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ExternalEditorTasklist[$.HMR].update(module.default);
 	});
 }
@@ -4064,7 +4174,7 @@ export default ExternalEditorTasklist;
 		gap: 10px;
 	}
 
-=== 4812 svelte/demos/cases/ExternalFilters.svelte	js
+=== 4836 svelte/demos/cases/ExternalFilters.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4269,13 +4379,15 @@ if (import.meta.hot) {
 	ExternalFilters = $.hmr(ExternalFilters);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-bvxjbr');
 		ExternalFilters[$.HMR].update(module.default);
 	});
 }
 
 export default ExternalFilters;
-=== 6306 svelte/demos/cases/ExternalToolbar.svelte	js
+=== 6330 svelte/demos/cases/ExternalToolbar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4584,12 +4696,14 @@ if (import.meta.hot) {
 	ExternalToolbar = $.hmr(ExternalToolbar);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ExternalToolbar[$.HMR].update(module.default);
 	});
 }
 
 export default ExternalToolbar;
-=== 1576 svelte/demos/cases/FillspaceColumns.svelte	js
+=== 1600 svelte/demos/cases/FillspaceColumns.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4649,12 +4763,14 @@ if (import.meta.hot) {
 	FillspaceColumns = $.hmr(FillspaceColumns);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FillspaceColumns[$.HMR].update(module.default);
 	});
 }
 
 export default FillspaceColumns;
-=== 3979 svelte/demos/cases/FilterBar.svelte	js
+=== 4003 svelte/demos/cases/FilterBar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4838,12 +4954,14 @@ if (import.meta.hot) {
 	FilterBar_1 = $.hmr(FilterBar_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FilterBar_1[$.HMR].update(module.default);
 	});
 }
 
 export default FilterBar_1;
-=== 2638 svelte/demos/cases/FilterBuilder.svelte	js
+=== 2662 svelte/demos/cases/FilterBuilder.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4959,6 +5077,8 @@ if (import.meta.hot) {
 	FilterBuilder_1 = $.hmr(FilterBuilder_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FilterBuilder_1[$.HMR].update(module.default);
 	});
 }
@@ -4979,7 +5099,7 @@ export default FilterBuilder_1;
 		margin: 4px 0;
 	}
 
-=== 4554 svelte/demos/cases/FilterQuery.svelte	js
+=== 4578 svelte/demos/cases/FilterQuery.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5141,13 +5261,15 @@ if (import.meta.hot) {
 	FilterQuery_1 = $.hmr(FilterQuery_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-o01vfb');
 		FilterQuery_1[$.HMR].update(module.default);
 	});
 }
 
 export default FilterQuery_1;
-=== 2486 svelte/demos/cases/FilterSimpleFilterBuilder.svelte	js
+=== 2510 svelte/demos/cases/FilterSimpleFilterBuilder.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5248,6 +5370,8 @@ if (import.meta.hot) {
 	FilterSimpleFilterBuilder = $.hmr(FilterSimpleFilterBuilder);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FilterSimpleFilterBuilder[$.HMR].update(module.default);
 	});
 }
@@ -5259,7 +5383,7 @@ export default FilterSimpleFilterBuilder;
 		margin-bottom: 20px;
 	}
 
-=== 2320 svelte/demos/cases/FilterSimpleQuery.svelte	js
+=== 2344 svelte/demos/cases/FilterSimpleQuery.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5357,6 +5481,8 @@ if (import.meta.hot) {
 	FilterSimpleQuery = $.hmr(FilterSimpleQuery);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-u9y4qt');
 		FilterSimpleQuery[$.HMR].update(module.default);
 	});
@@ -5373,7 +5499,7 @@ export default FilterSimpleQuery;
 		justify-content: right;
 	}
 
-=== 5147 svelte/demos/cases/Filters.svelte	js
+=== 5171 svelte/demos/cases/Filters.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5635,6 +5761,8 @@ if (import.meta.hot) {
 	Filters = $.hmr(Filters);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-14bainq');
 		Filters[$.HMR].update(module.default);
 	});
@@ -5653,7 +5781,7 @@ export default Filters;
 		padding: 1px 8px;
 	}
 
-=== 2901 svelte/demos/cases/FiltersCustom.svelte	js
+=== 2925 svelte/demos/cases/FiltersCustom.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5784,13 +5912,15 @@ if (import.meta.hot) {
 	FiltersCustom = $.hmr(FiltersCustom);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1vma4tt');
 		FiltersCustom[$.HMR].update(module.default);
 	});
 }
 
 export default FiltersCustom;
-=== 2638 svelte/demos/cases/FiltersCustomHandler.svelte	js
+=== 2662 svelte/demos/cases/FiltersCustomHandler.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5905,6 +6035,8 @@ if (import.meta.hot) {
 	FiltersCustomHandler = $.hmr(FiltersCustomHandler);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FiltersCustomHandler[$.HMR].update(module.default);
 	});
 }
@@ -5916,7 +6048,7 @@ export default FiltersCustomHandler;
 		margin-bottom: 10px;
 	}
 
-=== 2363 svelte/demos/cases/FixedColumns.svelte	js
+=== 2387 svelte/demos/cases/FixedColumns.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6019,13 +6151,15 @@ if (import.meta.hot) {
 	FixedColumns = $.hmr(FixedColumns);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-hadqve');
 		FixedColumns[$.HMR].update(module.default);
 	});
 }
 
 export default FixedColumns;
-=== 2433 svelte/demos/cases/HotkeysCustom.svelte	js
+=== 2457 svelte/demos/cases/HotkeysCustom.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6139,12 +6273,14 @@ if (import.meta.hot) {
 	HotkeysCustom = $.hmr(HotkeysCustom);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		HotkeysCustom[$.HMR].update(module.default);
 	});
 }
 
 export default HotkeysCustom;
-=== 2269 svelte/demos/cases/InlineEditors.svelte	js
+=== 2293 svelte/demos/cases/InlineEditors.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6253,12 +6389,14 @@ if (import.meta.hot) {
 	InlineEditors = $.hmr(InlineEditors);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InlineEditors[$.HMR].update(module.default);
 	});
 }
 
 export default InlineEditors;
-=== 2881 svelte/demos/cases/InlineEditorsCells.svelte	js
+=== 2905 svelte/demos/cases/InlineEditorsCells.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6368,6 +6506,8 @@ if (import.meta.hot) {
 	InlineEditorsCells = $.hmr(InlineEditorsCells);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InlineEditorsCells[$.HMR].update(module.default);
 	});
 }
@@ -6380,7 +6520,7 @@ export default InlineEditorsCells;
 		color: #e63946;
 	}
 
-=== 2495 svelte/demos/cases/InlineEditorsDisabled.svelte	js
+=== 2519 svelte/demos/cases/InlineEditorsDisabled.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6477,13 +6617,15 @@ if (import.meta.hot) {
 	InlineEditorsDisabled = $.hmr(InlineEditorsDisabled);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-573bu8');
 		InlineEditorsDisabled[$.HMR].update(module.default);
 	});
 }
 
 export default InlineEditorsDisabled;
-=== 2268 svelte/demos/cases/InlineEditorsHandler.svelte	js
+=== 2292 svelte/demos/cases/InlineEditorsHandler.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6574,6 +6716,8 @@ if (import.meta.hot) {
 	InlineEditorsHandler = $.hmr(InlineEditorsHandler);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InlineEditorsHandler[$.HMR].update(module.default);
 	});
 }
@@ -6588,7 +6732,7 @@ export default InlineEditorsHandler;
 		gap: 20px;
 	}
 
-=== 6811 svelte/demos/cases/Localization.svelte	js
+=== 6835 svelte/demos/cases/Localization.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6881,6 +7025,8 @@ if (import.meta.hot) {
 	Localization = $.hmr(Localization);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-sl324a');
 		Localization[$.HMR].update(module.default);
 	});
@@ -6898,7 +7044,7 @@ export default Localization;
 		height: calc(100% - 50px);
 	}
 
-=== 2714 svelte/demos/cases/MultilineRows.svelte	js
+=== 2738 svelte/demos/cases/MultilineRows.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7019,13 +7165,15 @@ if (import.meta.hot) {
 	MultilineRows = $.hmr(MultilineRows);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-o6efzn');
 		MultilineRows[$.HMR].update(module.default);
 	});
 }
 
 export default MultilineRows;
-=== 2047 svelte/demos/cases/Overlay.svelte	js
+=== 2071 svelte/demos/cases/Overlay.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7121,12 +7269,14 @@ if (import.meta.hot) {
 	Overlay_1 = $.hmr(Overlay_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Overlay_1[$.HMR].update(module.default);
 	});
 }
 
 export default Overlay_1;
-=== 1612 svelte/demos/cases/Paging.svelte	js
+=== 1636 svelte/demos/cases/Paging.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7205,6 +7355,8 @@ if (import.meta.hot) {
 	Paging = $.hmr(Paging);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Paging[$.HMR].update(module.default);
 	});
 }
@@ -7217,7 +7369,7 @@ export default Paging;
 		background: #457b9d;
 	}
 
-=== 4118 svelte/demos/cases/Print.svelte	js
+=== 4142 svelte/demos/cases/Print.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7420,6 +7572,8 @@ if (import.meta.hot) {
 	Print = $.hmr(Print);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1bwvzr2');
 		Print[$.HMR].update(module.default);
 	});
@@ -7435,7 +7589,7 @@ export default Print;
 		width: fit-content;
 	}
 
-=== 4201 svelte/demos/cases/PrintWideGrid.svelte	js
+=== 4225 svelte/demos/cases/PrintWideGrid.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7626,13 +7780,15 @@ if (import.meta.hot) {
 	PrintWideGrid = $.hmr(PrintWideGrid);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-3g0hu5');
 		PrintWideGrid[$.HMR].update(module.default);
 	});
 }
 
 export default PrintWideGrid;
-=== 2814 svelte/demos/cases/Reordering.svelte	js
+=== 2838 svelte/demos/cases/Reordering.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7750,12 +7906,14 @@ if (import.meta.hot) {
 	Reordering = $.hmr(Reordering);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Reordering[$.HMR].update(module.default);
 	});
 }
 
 export default Reordering;
-=== 1559 svelte/demos/cases/Resize.svelte	js
+=== 1583 svelte/demos/cases/Resize.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7816,6 +7974,8 @@ if (import.meta.hot) {
 	Resize = $.hmr(Resize);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Resize[$.HMR].update(module.default);
 	});
 }
@@ -7840,7 +8000,7 @@ export default Resize;
 		}
 	}
 
-=== 4855 svelte/demos/cases/ResponsiveMode.svelte	js
+=== 4879 svelte/demos/cases/ResponsiveMode.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8046,13 +8206,15 @@ if (import.meta.hot) {
 	ResponsiveMode = $.hmr(ResponsiveMode);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-cd1n12');
 		ResponsiveMode[$.HMR].update(module.default);
 	});
 }
 
 export default ResponsiveMode;
-=== 3060 svelte/demos/cases/RestBackend.svelte	js
+=== 3084 svelte/demos/cases/RestBackend.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8205,12 +8367,14 @@ if (import.meta.hot) {
 	RestBackend = $.hmr(RestBackend);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RestBackend[$.HMR].update(module.default);
 	});
 }
 
 export default RestBackend;
-=== 2023 svelte/demos/cases/RowMultiSelection.svelte	js
+=== 2047 svelte/demos/cases/RowMultiSelection.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8288,12 +8452,14 @@ if (import.meta.hot) {
 	RowMultiSelection = $.hmr(RowMultiSelection);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RowMultiSelection[$.HMR].update(module.default);
 	});
 }
 
 export default RowMultiSelection;
-=== 1934 svelte/demos/cases/RowSelection.svelte	js
+=== 1958 svelte/demos/cases/RowSelection.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8370,12 +8536,14 @@ if (import.meta.hot) {
 	RowSelection = $.hmr(RowSelection);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		RowSelection[$.HMR].update(module.default);
 	});
 }
 
 export default RowSelection;
-=== 4557 svelte/demos/cases/ScrollTable.svelte	js
+=== 4581 svelte/demos/cases/ScrollTable.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8581,6 +8749,8 @@ if (import.meta.hot) {
 	ScrollTable = $.hmr(ScrollTable);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ScrollTable[$.HMR].update(module.default);
 	});
 }
@@ -8592,7 +8762,7 @@ export default ScrollTable;
 		--wx-checkbox-border-width: 1px;
 	}
 
-=== 2681 svelte/demos/cases/SelectionCheckboxes.svelte	js
+=== 2705 svelte/demos/cases/SelectionCheckboxes.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8690,6 +8860,8 @@ if (import.meta.hot) {
 	SelectionCheckboxes = $.hmr(SelectionCheckboxes);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1xzn48y');
 		SelectionCheckboxes[$.HMR].update(module.default);
 	});
@@ -8712,7 +8884,7 @@ export default SelectionCheckboxes;
 		margin-bottom: 30px;
 	}
 
-=== 5077 svelte/demos/cases/SizeToContainer.svelte	js
+=== 5101 svelte/demos/cases/SizeToContainer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8963,13 +9135,15 @@ if (import.meta.hot) {
 	SizeToContainer = $.hmr(SizeToContainer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-yctoe6');
 		SizeToContainer[$.HMR].update(module.default);
 	});
 }
 
 export default SizeToContainer;
-=== 2962 svelte/demos/cases/SizeToContent.svelte	js
+=== 2986 svelte/demos/cases/SizeToContent.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9106,6 +9280,8 @@ if (import.meta.hot) {
 	SizeToContent = $.hmr(SizeToContent);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SizeToContent[$.HMR].update(module.default);
 	});
 }
@@ -9123,7 +9299,7 @@ export default SizeToContent;
 		margin-bottom: 16px;
 	}
 
-=== 2483 svelte/demos/cases/Sort.svelte	js
+=== 2507 svelte/demos/cases/Sort.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9240,6 +9416,8 @@ if (import.meta.hot) {
 	Sort = $.hmr(Sort);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1utfudl');
 		Sort[$.HMR].update(module.default);
 	});
@@ -9258,7 +9436,7 @@ export default Sort;
 		margin-bottom: 16px;
 	}
 
-=== 3507 svelte/demos/cases/SortCustom.svelte	js
+=== 3531 svelte/demos/cases/SortCustom.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9410,13 +9588,15 @@ if (import.meta.hot) {
 	SortCustom = $.hmr(SortCustom);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-ygh8xg');
 		SortCustom[$.HMR].update(module.default);
 	});
 }
 
 export default SortCustom;
-=== 4584 svelte/demos/cases/StaticData.svelte	js
+=== 4608 svelte/demos/cases/StaticData.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9627,6 +9807,8 @@ if (import.meta.hot) {
 	StaticData = $.hmr(StaticData);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		StaticData[$.HMR].update(module.default);
 	});
 }
@@ -9646,7 +9828,7 @@ export default StaticData;
 		background: rgba(82, 179, 163, 0.8);
 	}
 
-=== 2204 svelte/demos/cases/Styling.svelte	js
+=== 2228 svelte/demos/cases/Styling.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9741,6 +9923,8 @@ if (import.meta.hot) {
 	Styling = $.hmr(Styling);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1t0p3rz');
 		Styling[$.HMR].update(module.default);
 	});
@@ -9753,7 +9937,7 @@ export default Styling;
 		padding: 6px 0;
 	}
 
-=== 4576 svelte/demos/cases/TableAPI.svelte	js
+=== 4600 svelte/demos/cases/TableAPI.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9967,6 +10151,8 @@ if (import.meta.hot) {
 	TableAPI = $.hmr(TableAPI);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-18nfjwp');
 		TableAPI[$.HMR].update(module.default);
 	});
@@ -9983,7 +10169,7 @@ export default TableAPI;
 		justify-content: right;
 	}
 
-=== 2005 svelte/demos/cases/TableHeaderFooterSpans.svelte	js
+=== 2029 svelte/demos/cases/TableHeaderFooterSpans.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10061,6 +10247,8 @@ if (import.meta.hot) {
 	TableHeaderFooterSpans = $.hmr(TableHeaderFooterSpans);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1dxi0as');
 		TableHeaderFooterSpans[$.HMR].update(module.default);
 	});
@@ -10077,7 +10265,7 @@ export default TableHeaderFooterSpans;
 		justify-content: right;
 	}
 
-=== 1966 svelte/demos/cases/TableHeaderFooterVertical.svelte	js
+=== 1990 svelte/demos/cases/TableHeaderFooterVertical.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10158,13 +10346,15 @@ if (import.meta.hot) {
 	TableHeaderFooterVertical = $.hmr(TableHeaderFooterVertical);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1wuh3lt');
 		TableHeaderFooterVertical[$.HMR].update(module.default);
 	});
 }
 
 export default TableHeaderFooterVertical;
-=== 2006 svelte/demos/cases/Toolbar.svelte	js
+=== 2030 svelte/demos/cases/Toolbar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10270,12 +10460,14 @@ if (import.meta.hot) {
 	Toolbar_1 = $.hmr(Toolbar_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Toolbar_1[$.HMR].update(module.default);
 	});
 }
 
 export default Toolbar_1;
-=== 4036 svelte/demos/cases/ToolbarCustom.svelte	js
+=== 4060 svelte/demos/cases/ToolbarCustom.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10472,12 +10664,14 @@ if (import.meta.hot) {
 	ToolbarCustom = $.hmr(ToolbarCustom);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ToolbarCustom[$.HMR].update(module.default);
 	});
 }
 
 export default ToolbarCustom;
-=== 3509 svelte/demos/cases/Tooltips.svelte	js
+=== 3533 svelte/demos/cases/Tooltips.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10633,6 +10827,8 @@ if (import.meta.hot) {
 	Tooltips = $.hmr(Tooltips);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Tooltips[$.HMR].update(module.default);
 	});
 }
@@ -10644,7 +10840,7 @@ export default Tooltips;
 		margin-bottom: 10px;
 	}
 
-=== 2493 svelte/demos/cases/TreeTable.svelte	js
+=== 2517 svelte/demos/cases/TreeTable.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10759,6 +10955,8 @@ if (import.meta.hot) {
 	TreeTable = $.hmr(TreeTable);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-51cyyt');
 		TreeTable[$.HMR].update(module.default);
 	});
@@ -10772,7 +10970,7 @@ export default TreeTable;
 		gap: 10px;
 	}
 
-=== 4593 svelte/demos/cases/UndoRedo.svelte	js
+=== 4617 svelte/demos/cases/UndoRedo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10991,13 +11189,15 @@ if (import.meta.hot) {
 	UndoRedo = $.hmr(UndoRedo);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1gxrzrn');
 		UndoRedo[$.HMR].update(module.default);
 	});
 }
 
 export default UndoRedo;
-=== 3661 svelte/demos/cases/VisibilityColumns.svelte	js
+=== 3685 svelte/demos/cases/VisibilityColumns.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11152,6 +11352,8 @@ if (import.meta.hot) {
 	VisibilityColumns = $.hmr(VisibilityColumns);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		VisibilityColumns[$.HMR].update(module.default);
 	});
 }
@@ -11563,7 +11765,7 @@ export default VisibilityColumns;
 		background-color: var(--demo-segmented-bg);
 	}
 
-=== 13299 svelte/demos/common/Index.svelte	js
+=== 13323 svelte/demos/common/Index.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12104,6 +12306,8 @@ if (import.meta.hot) {
 	Index = $.hmr(Index);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-50cyl5');
 		Index[$.HMR].update(module.default);
 	});
@@ -12112,11 +12316,11 @@ if (import.meta.hot) {
 export default Index;
 
 $.delegate(['click']);
-=== 362 svelte/demos/common/Index.svelte	warnings.json
+=== 1744 svelte/demos/common/Index.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `skins`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `skins`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 15,
 			"column": 19,
@@ -12127,6 +12331,62 @@ $.delegate(['click']);
 			"column": 24,
 			"character": 375
 		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 65,
+			"column": 20,
+			"character": 1188
+		},
+		"end": {
+			"line": 65,
+			"column": 39,
+			"character": 1207
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 69,
+			"column": 22,
+			"character": 1433
+		},
+		"end": {
+			"line": 69,
+			"column": 41,
+			"character": 1452
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 156,
+			"column": 8,
+			"character": 3512
+		},
+		"end": {
+			"line": 156,
+			"column": 35,
+			"character": 3539
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 189,
+			"column": 8,
+			"character": 4259
+		},
+		"end": {
+			"line": 189,
+			"column": 26,
+			"character": 4277
+		}
 	}
 ]
 
@@ -12136,7 +12396,7 @@ $.delegate(['click']);
 		white-space: pre-wrap;
 	}
 
-=== 1210 svelte/demos/common/ListRoutes.svelte	js
+=== 1234 svelte/demos/common/ListRoutes.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12191,6 +12451,8 @@ if (import.meta.hot) {
 	ListRoutes = $.hmr(ListRoutes);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-67utvj');
 		ListRoutes[$.HMR].update(module.default);
 	});
@@ -12206,7 +12468,7 @@ export default ListRoutes;
 		gap: 4px;
 	}
 
-=== 3696 svelte/demos/custom/AvatarCell.svelte	js
+=== 3720 svelte/demos/custom/AvatarCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12364,6 +12626,8 @@ if (import.meta.hot) {
 	AvatarCell = $.hmr(AvatarCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-a8wcp2');
 		AvatarCell[$.HMR].update(module.default);
 	});
@@ -12381,7 +12645,7 @@ export default AvatarCell;
 		text-overflow: ellipsis;
 	}
 
-=== 1713 svelte/demos/custom/ButtonCell.svelte	js
+=== 1737 svelte/demos/custom/ButtonCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12447,13 +12711,15 @@ if (import.meta.hot) {
 	ButtonCell = $.hmr(ButtonCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1bbmz5f');
 		ButtonCell[$.HMR].update(module.default);
 	});
 }
 
 export default ButtonCell;
-=== 1269 svelte/demos/custom/CheckboxCell.svelte	js
+=== 1293 svelte/demos/custom/CheckboxCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12506,6 +12772,8 @@ if (import.meta.hot) {
 	CheckboxCell = $.hmr(CheckboxCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CheckboxCell[$.HMR].update(module.default);
 	});
 }
@@ -12523,7 +12791,7 @@ export default CheckboxCell;
 		padding-left: 26px;
 	}
 
-=== 1437 svelte/demos/custom/ColorCell.svelte	js
+=== 1461 svelte/demos/custom/ColorCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12579,6 +12847,8 @@ if (import.meta.hot) {
 	ColorCell = $.hmr(ColorCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1wiuuwy');
 		ColorCell[$.HMR].update(module.default);
 	});
@@ -12595,7 +12865,7 @@ export default ColorCell;
 		border: 1px solid var(--wx-color-primary);
 	}
 
-=== 2615 svelte/demos/custom/ColorEditor.svelte	js
+=== 2639 svelte/demos/custom/ColorEditor.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12695,6 +12965,8 @@ if (import.meta.hot) {
 	ColorEditor = $.hmr(ColorEditor);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-k0tcm9');
 		ColorEditor[$.HMR].update(module.default);
 	});
@@ -12703,11 +12975,11 @@ if (import.meta.hot) {
 export default ColorEditor;
 
 $.delegate(['click']);
-=== 361 svelte/demos/custom/ColorEditor.svelte	warnings.json
+=== 674 svelte/demos/custom/ColorEditor.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 7,
 			"column": 20,
@@ -12718,10 +12990,24 @@ $.delegate(['click']);
 			"column": 26,
 			"character": 238
 		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 30,
+			"column": 6,
+			"character": 795
+		},
+		"end": {
+			"line": 30,
+			"column": 43,
+			"character": 832
+		}
 	}
 ]
 
-=== 1969 svelte/demos/custom/ComboCell.svelte	js
+=== 1993 svelte/demos/custom/ComboCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12813,6 +13099,8 @@ if (import.meta.hot) {
 	ComboCell = $.hmr(ComboCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ComboCell[$.HMR].update(module.default);
 	});
 }
@@ -12842,7 +13130,7 @@ export default ComboCell;
 		color: gold;
 	}
 
-=== 3113 svelte/demos/custom/CustomTooltip.svelte	js
+=== 3137 svelte/demos/custom/CustomTooltip.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12957,19 +13245,39 @@ if (import.meta.hot) {
 	CustomTooltip = $.hmr(CustomTooltip);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1mtuc6h');
 		CustomTooltip[$.HMR].update(module.default);
 	});
 }
 
 export default CustomTooltip;
+=== 344 svelte/demos/custom/CustomTooltip.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 22,
+			"character": 683
+		},
+		"end": {
+			"line": 31,
+			"column": 48,
+			"character": 709
+		}
+	}
+]
+
 === 69 svelte/demos/custom/DestinationCell.svelte	css
 
 	.empty.svelte-100i8wr {
 		color: var(--wx-color-font-disabled);
 	}
 
-=== 2296 svelte/demos/custom/DestinationCell.svelte	js
+=== 2320 svelte/demos/custom/DestinationCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13049,6 +13357,8 @@ if (import.meta.hot) {
 	DestinationCell = $.hmr(DestinationCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-100i8wr');
 		DestinationCell[$.HMR].update(module.default);
 	});
@@ -13071,7 +13381,7 @@ export default DestinationCell;
 		color: var(--wx-color-font-disabled);
 	}
 
-=== 1702 svelte/demos/custom/EditorDateCell.svelte	js
+=== 1726 svelte/demos/custom/EditorDateCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13129,6 +13439,8 @@ if (import.meta.hot) {
 	EditorDateCell = $.hmr(EditorDateCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-l1v42m');
 		EditorDateCell[$.HMR].update(module.default);
 	});
@@ -13162,7 +13474,7 @@ export default EditorDateCell;
 		color: var(--wx-color-font-disabled);
 	}
 
-=== 3454 svelte/demos/custom/EditorDestinationsCell.svelte	js
+=== 3478 svelte/demos/custom/EditorDestinationsCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13275,6 +13587,8 @@ if (import.meta.hot) {
 	EditorDestinationsCell = $.hmr(EditorDestinationsCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1fo3vwf');
 		EditorDestinationsCell[$.HMR].update(module.default);
 	});
@@ -13306,7 +13620,7 @@ export default EditorDestinationsCell;
 		color: var(--wx-color-font-disabled);
 	}
 
-=== 1948 svelte/demos/custom/EditorSelectCell.svelte	js
+=== 1972 svelte/demos/custom/EditorSelectCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13375,13 +13689,15 @@ if (import.meta.hot) {
 	EditorSelectCell = $.hmr(EditorSelectCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1yvh7he');
 		EditorSelectCell[$.HMR].update(module.default);
 	});
 }
 
 export default EditorSelectCell;
-=== 1171 svelte/demos/custom/FooterTextCell.svelte	js
+=== 1195 svelte/demos/custom/FooterTextCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13426,12 +13742,14 @@ if (import.meta.hot) {
 	FooterTextCell = $.hmr(FooterTextCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FooterTextCell[$.HMR].update(module.default);
 	});
 }
 
 export default FooterTextCell;
-=== 1360 svelte/demos/custom/HeaderButtonCell.svelte	js
+=== 1384 svelte/demos/custom/HeaderButtonCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13492,12 +13810,14 @@ if (import.meta.hot) {
 	HeaderButtonCell = $.hmr(HeaderButtonCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		HeaderButtonCell[$.HMR].update(module.default);
 	});
 }
 
 export default HeaderButtonCell;
-=== 1679 svelte/demos/custom/HeaderCheckboxCell.svelte	js
+=== 1703 svelte/demos/custom/HeaderCheckboxCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13565,6 +13885,8 @@ if (import.meta.hot) {
 	HeaderCheckboxCell = $.hmr(HeaderCheckboxCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		HeaderCheckboxCell[$.HMR].update(module.default);
 	});
 }
@@ -13588,7 +13910,7 @@ export default HeaderCheckboxCell;
 	}
 ]
 
-=== 1291 svelte/demos/custom/HeaderTextCell.svelte	js
+=== 1315 svelte/demos/custom/HeaderTextCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13636,6 +13958,8 @@ if (import.meta.hot) {
 	HeaderTextCell = $.hmr(HeaderTextCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		HeaderTextCell[$.HMR].update(module.default);
 	});
 }
@@ -13650,7 +13974,7 @@ export default HeaderTextCell;
 		text-align: center;
 	}
 
-=== 1117 svelte/demos/custom/IconCell.svelte	js
+=== 1141 svelte/demos/custom/IconCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13686,6 +14010,8 @@ if (import.meta.hot) {
 	IconCell = $.hmr(IconCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-17ze49a');
 		IconCell[$.HMR].update(module.default);
 	});
@@ -13694,7 +14020,7 @@ if (import.meta.hot) {
 export default IconCell;
 
 $.delegate(['click']);
-=== 1369 svelte/demos/custom/Overlay.svelte	js
+=== 1393 svelte/demos/custom/Overlay.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13747,12 +14073,14 @@ if (import.meta.hot) {
 	Overlay = $.hmr(Overlay);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Overlay[$.HMR].update(module.default);
 	});
 }
 
 export default Overlay;
-=== 1130 svelte/demos/custom/SelectEditorCell.svelte	js
+=== 1154 svelte/demos/custom/SelectEditorCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13800,12 +14128,14 @@ if (import.meta.hot) {
 	SelectEditorCell = $.hmr(SelectEditorCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SelectEditorCell[$.HMR].update(module.default);
 	});
 }
 
 export default SelectEditorCell;
-=== 1698 svelte/demos/custom/SelectionCheckboxBind.svelte	js
+=== 1722 svelte/demos/custom/SelectionCheckboxBind.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13871,16 +14201,18 @@ if (import.meta.hot) {
 	SelectionCheckboxBind = $.hmr(SelectionCheckboxBind);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SelectionCheckboxBind[$.HMR].update(module.default);
 	});
 }
 
 export default SelectionCheckboxBind;
-=== 358 svelte/demos/custom/SelectionCheckboxBind.svelte	warnings.json
+=== 366 svelte/demos/custom/SelectionCheckboxBind.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `api`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `api`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 6,
 			"column": 22,
@@ -13894,7 +14226,7 @@ export default SelectionCheckboxBind;
 	}
 ]
 
-=== 1221 svelte/demos/custom/SelectionCheckboxCell.svelte	js
+=== 1245 svelte/demos/custom/SelectionCheckboxCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -13931,6 +14263,8 @@ if (import.meta.hot) {
 	SelectionCheckboxCell = $.hmr(SelectionCheckboxCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SelectionCheckboxCell[$.HMR].update(module.default);
 	});
 }
@@ -13981,7 +14315,7 @@ export default SelectionCheckboxCell;
 		border-radius: 50%;
 	}
 
-=== 1210 svelte/demos/custom/StatusCell.svelte	js
+=== 1234 svelte/demos/custom/StatusCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14019,6 +14353,8 @@ if (import.meta.hot) {
 	StatusCell = $.hmr(StatusCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-wpn3rp');
 		StatusCell[$.HMR].update(module.default);
 	});
@@ -14062,7 +14398,7 @@ export default StatusCell;
 		background-color: #dfe2e6;
 	}
 
-=== 1969 svelte/demos/custom/UserCell.svelte	js
+=== 1993 svelte/demos/custom/UserCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14130,6 +14466,8 @@ if (import.meta.hot) {
 	UserCell = $.hmr(UserCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1x76k6c');
 		UserCell[$.HMR].update(module.default);
 	});
@@ -14204,7 +14542,7 @@ export default UserCell;
 		background-color: #ffeb3b;
 	}
 
-=== 9609 svelte/src/components/Cell.svelte	js
+=== 9633 svelte/src/components/Cell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14556,12 +14894,32 @@ if (import.meta.hot) {
 	Cell = $.hmr(Cell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-ys2x3c');
 		Cell[$.HMR].update(module.default);
 	});
 }
 
 export default Cell;
+=== 345 svelte/src/components/Cell.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 86,
+			"column": 1,
+			"character": 1922
+		},
+		"end": {
+			"line": 87,
+			"column": 28,
+			"character": 2013
+		}
+	}
+]
+
 === 1702 svelte/src/components/FooterCell.svelte	css
 
 	.wx-measure-cell-footer,
@@ -14640,7 +14998,7 @@ export default Cell;
 		border-bottom: var(--wx-table-header-cell-border);
 	}
 
-=== 3438 svelte/src/components/FooterCell.svelte	js
+=== 3462 svelte/src/components/FooterCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14769,13 +15127,33 @@ if (import.meta.hot) {
 	FooterCell = $.hmr(FooterCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1p0egin');
 		FooterCell[$.HMR].update(module.default);
 	});
 }
 
 export default FooterCell;
-=== 8079 svelte/src/components/Grid.svelte	js
+=== 343 svelte/src/components/FooterCell.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 1,
+			"character": 596
+		},
+		"end": {
+			"line": 31,
+			"column": 58,
+			"character": 653
+		}
+	}
+]
+
+=== 8103 svelte/src/components/Grid.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15136,6 +15514,8 @@ if (import.meta.hot) {
 	Grid = $.hmr(Grid);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Grid[$.HMR].update(module.default);
 	});
 }
@@ -15332,7 +15712,7 @@ export default Grid;
 		border-bottom: var(--wx-table-header-cell-border);
 	}
 
-=== 14339 svelte/src/components/HeaderCell.svelte	js
+=== 14363 svelte/src/components/HeaderCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15804,6 +16184,8 @@ if (import.meta.hot) {
 	HeaderCell = $.hmr(HeaderCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1t83xbl');
 		HeaderCell[$.HMR].update(module.default);
 	});
@@ -15812,6 +16194,38 @@ if (import.meta.hot) {
 export default HeaderCell;
 
 $.delegate(['keydown', 'click']);
+=== 656 svelte/src/components/HeaderCell.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 173,
+			"column": 2,
+			"character": 4149
+		},
+		"end": {
+			"line": 173,
+			"column": 31,
+			"character": 4178
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 229,
+			"column": 4,
+			"character": 5628
+		},
+		"end": {
+			"line": 229,
+			"column": 35,
+			"character": 5659
+		}
+	}
+]
+
 === 293 svelte/src/components/HeaderFooter.svelte	css
 
 	.wx-header.svelte-b4gut6,
@@ -15831,7 +16245,7 @@ $.delegate(['keydown', 'click']);
 		border-top: var(--wx-table-header-border);
 	}
 
-=== 6563 svelte/src/components/HeaderFooter.svelte	js
+=== 6587 svelte/src/components/HeaderFooter.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16111,12 +16525,32 @@ if (import.meta.hot) {
 	HeaderFooter = $.hmr(HeaderFooter);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-b4gut6');
 		HeaderFooter[$.HMR].update(module.default);
 	});
 }
 
 export default HeaderFooter;
+=== 380 svelte/src/components/HeaderFooter.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 91,
+			"column": 4,
+			"character": 2168
+		},
+		"end": {
+			"line": 91,
+			"column": 40,
+			"character": 2204
+		}
+	}
+]
+
 === 1684 svelte/src/components/Layout.svelte	css
 
 	.wx-grid.svelte-kalntq {
@@ -16204,7 +16638,7 @@ export default HeaderFooter;
 		border-right: var(--wx-table-cell-border);
 	}
 
-=== 33906 svelte/src/components/Layout.svelte	js
+=== 33930 svelte/src/components/Layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -17431,6 +17865,8 @@ if (import.meta.hot) {
 	Layout = $.hmr(Layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-kalntq');
 		Layout[$.HMR].update(module.default);
 	});
@@ -17439,6 +17875,122 @@ if (import.meta.hot) {
 export default Layout;
 
 $.delegate(['mousedown']);
+=== 2593 svelte/src/components/Layout.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 770,
+			"column": 2,
+			"character": 18561
+		},
+		"end": {
+			"line": 770,
+			"column": 23,
+			"character": 18582
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 771,
+			"column": 2,
+			"character": 18585
+		},
+		"end": {
+			"line": 777,
+			"column": 4,
+			"character": 18754
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 778,
+			"column": 2,
+			"character": 18757
+		},
+		"end": {
+			"line": 786,
+			"column": 4,
+			"character": 18944
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 799,
+			"column": 3,
+			"character": 19304
+		},
+		"end": {
+			"line": 806,
+			"column": 5,
+			"character": 19540
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 827,
+			"column": 4,
+			"character": 20098
+		},
+		"end": {
+			"line": 829,
+			"column": 54,
+			"character": 20195
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 830,
+			"column": 4,
+			"character": 20200
+		},
+		"end": {
+			"line": 830,
+			"column": 41,
+			"character": 20237
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 842,
+			"column": 6,
+			"character": 20527
+		},
+		"end": {
+			"line": 843,
+			"column": 44,
+			"character": 20592
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 845,
+			"column": 7,
+			"character": 20611
+		},
+		"end": {
+			"line": 845,
+			"column": 42,
+			"character": 20646
+		}
+	}
+]
+
 === 1902 svelte/src/components/MultiSelect.svelte	css
 
 	.wx-multiselect.svelte-nmwr83 {
@@ -17520,7 +18072,7 @@ $.delegate(['mousedown']);
 		gap: 8px;
 	}
 
-=== 8399 svelte/src/components/MultiSelect.svelte	js
+=== 8423 svelte/src/components/MultiSelect.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -17839,6 +18391,8 @@ if (import.meta.hot) {
 	MultiSelect = $.hmr(MultiSelect);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-nmwr83');
 		MultiSelect[$.HMR].update(module.default);
 	});
@@ -17847,6 +18401,38 @@ if (import.meta.hot) {
 export default MultiSelect;
 
 $.delegate(['click', 'keydown']);
+=== 759 svelte/src/components/MultiSelect.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 79,
+			"column": 3,
+			"character": 1521
+		},
+		"end": {
+			"line": 79,
+			"column": 32,
+			"character": 1550
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 110,
+			"column": 5,
+			"character": 2360
+		},
+		"end": {
+			"line": 110,
+			"column": 34,
+			"character": 2389
+		}
+	}
+]
+
 === 185 svelte/src/components/Overlay.svelte	css
 
 	.wx-overlay.svelte-abcd2c {
@@ -17859,7 +18445,7 @@ $.delegate(['click', 'keydown']);
 		text-align: center;
 	}
 
-=== 1943 svelte/src/components/Overlay.svelte	js
+=== 1967 svelte/src/components/Overlay.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -17938,13 +18524,33 @@ if (import.meta.hot) {
 	Overlay = $.hmr(Overlay);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-abcd2c');
 		Overlay[$.HMR].update(module.default);
 	});
 }
 
 export default Overlay;
-=== 4497 svelte/src/components/Toolbar.svelte	js
+=== 378 svelte/src/components/Overlay.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 13,
+			"column": 2,
+			"character": 252
+		},
+		"end": {
+			"line": 13,
+			"column": 36,
+			"character": 286
+		}
+	}
+]
+
+=== 4521 svelte/src/components/Toolbar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18114,12 +18720,14 @@ if (import.meta.hot) {
 	Toolbar_1 = $.hmr(Toolbar_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Toolbar_1[$.HMR].update(module.default);
 	});
 }
 
 export default Toolbar_1;
-=== 2145 svelte/src/components/Tooltip.svelte	js
+=== 2169 svelte/src/components/Tooltip.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18213,12 +18821,14 @@ if (import.meta.hot) {
 	Tooltip_1 = $.hmr(Tooltip_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Tooltip_1[$.HMR].update(module.default);
 	});
 }
 
 export default Tooltip_1;
-=== 10529 svelte/src/components/editor/Editor.svelte	js
+=== 10553 svelte/src/components/editor/Editor.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18642,6 +19252,8 @@ if (import.meta.hot) {
 	Editor = $.hmr(Editor);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Editor[$.HMR].update(module.default);
 	});
 }
@@ -18661,7 +19273,7 @@ export default Editor;
 		border: 1px solid var(--wx-color-primary);
 	}
 
-=== 4726 svelte/src/components/inlineEditors/Combo.svelte	js
+=== 4750 svelte/src/components/inlineEditors/Combo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -18851,6 +19463,8 @@ if (import.meta.hot) {
 	Combo = $.hmr(Combo);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-19odm8k');
 		Combo[$.HMR].update(module.default);
 	});
@@ -18859,11 +19473,11 @@ if (import.meta.hot) {
 export default Combo;
 
 $.delegate(['input', 'keydown']);
-=== 719 svelte/src/components/inlineEditors/Combo.svelte	warnings.json
+=== 1112 svelte/src/components/inlineEditors/Combo.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 7,
 			"column": 69,
@@ -18877,7 +19491,7 @@ $.delegate(['input', 'keydown']);
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 9,
 			"column": 48,
@@ -18887,6 +19501,20 @@ $.delegate(['input', 'keydown']);
 			"line": 9,
 			"column": 54,
 			"character": 301
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 64,
+			"column": 3,
+			"character": 1315
+		},
+		"end": {
+			"line": 64,
+			"column": 36,
+			"character": 1348
 		}
 	}
 ]
@@ -18909,7 +19537,7 @@ $.delegate(['input', 'keydown']);
 		display: block;
 	}
 
-=== 4279 svelte/src/components/inlineEditors/Datepicker.svelte	js
+=== 4303 svelte/src/components/inlineEditors/Datepicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -19075,6 +19703,8 @@ if (import.meta.hot) {
 	Datepicker = $.hmr(Datepicker);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1vdx3gg');
 		Datepicker[$.HMR].update(module.default);
 	});
@@ -19083,11 +19713,11 @@ if (import.meta.hot) {
 export default Datepicker;
 
 $.delegate(['click', 'keydown']);
-=== 719 svelte/src/components/inlineEditors/Datepicker.svelte	warnings.json
+=== 1110 svelte/src/components/inlineEditors/Datepicker.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 8,
 			"column": 20,
@@ -19101,7 +19731,7 @@ $.delegate(['click', 'keydown']);
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 9,
 			"column": 48,
@@ -19111,6 +19741,20 @@ $.delegate(['click', 'keydown']);
 			"line": 9,
 			"column": 54,
 			"character": 275
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 43,
+			"column": 2,
+			"character": 935
+		},
+		"end": {
+			"line": 43,
+			"column": 33,
+			"character": 966
 		}
 	}
 ]
@@ -19130,7 +19774,7 @@ $.delegate(['click', 'keydown']);
 		box-shadow: var(--wx-table-editor-dropdown-shadow);
 	}
 
-=== 3726 svelte/src/components/inlineEditors/Editor.svelte	js
+=== 3750 svelte/src/components/inlineEditors/Editor.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -19268,6 +19912,8 @@ if (import.meta.hot) {
 	Editor = $.hmr(Editor);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-16l51lz');
 		Editor[$.HMR].update(module.default);
 	});
@@ -19294,7 +19940,7 @@ $.delegate(['click', 'dblclick', 'keydown']);
 		border: 1px solid var(--wx-color-primary);
 	}
 
-=== 2293 svelte/src/components/inlineEditors/MultiSelect.svelte	js
+=== 2317 svelte/src/components/inlineEditors/MultiSelect.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -19383,6 +20029,8 @@ if (import.meta.hot) {
 	MultiSelect_1 = $.hmr(MultiSelect_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-q9un91');
 		MultiSelect_1[$.HMR].update(module.default);
 	});
@@ -19391,11 +20039,11 @@ if (import.meta.hot) {
 export default MultiSelect_1;
 
 $.delegate(['click']);
-=== 361 svelte/src/components/inlineEditors/MultiSelect.svelte	warnings.json
+=== 674 svelte/src/components/inlineEditors/MultiSelect.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 7,
 			"column": 23,
@@ -19405,6 +20053,20 @@ $.delegate(['click']);
 			"line": 7,
 			"column": 29,
 			"character": 195
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 27,
+			"column": 1,
+			"character": 686
+		},
+		"end": {
+			"line": 27,
+			"column": 38,
+			"character": 723
 		}
 	}
 ]
@@ -19431,7 +20093,7 @@ $.delegate(['click']);
 		display: block;
 	}
 
-=== 6127 svelte/src/components/inlineEditors/Richselect.svelte	js
+=== 6151 svelte/src/components/inlineEditors/Richselect.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -19665,6 +20327,8 @@ if (import.meta.hot) {
 	Richselect = $.hmr(Richselect);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1kf9vkg');
 		Richselect[$.HMR].update(module.default);
 	});
@@ -19673,11 +20337,11 @@ if (import.meta.hot) {
 export default Richselect;
 
 $.delegate(['click', 'keydown']);
-=== 1079 svelte/src/components/inlineEditors/Richselect.svelte	warnings.json
+=== 2164 svelte/src/components/inlineEditors/Richselect.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 8,
 			"column": 19,
@@ -19691,7 +20355,7 @@ $.delegate(['click', 'keydown']);
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 9,
 			"column": 33,
@@ -19705,7 +20369,7 @@ $.delegate(['click', 'keydown']);
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 10,
 			"column": 48,
@@ -19715,6 +20379,48 @@ $.delegate(['click', 'keydown']);
 			"line": 10,
 			"column": 54,
 			"character": 387
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 50,
+			"column": 1,
+			"character": 1213
+		},
+		"end": {
+			"line": 50,
+			"column": 38,
+			"character": 1250
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 55,
+			"column": 2,
+			"character": 1307
+		},
+		"end": {
+			"line": 55,
+			"column": 33,
+			"character": 1338
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 69,
+			"column": 3,
+			"character": 1643
+		},
+		"end": {
+			"line": 69,
+			"column": 36,
+			"character": 1676
 		}
 	}
 ]
@@ -19733,7 +20439,7 @@ $.delegate(['click', 'keydown']);
 		border: 1px solid var(--wx-color-primary);
 	}
 
-=== 1804 svelte/src/components/inlineEditors/Text.svelte	js
+=== 1828 svelte/src/components/inlineEditors/Text.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -19791,6 +20497,8 @@ if (import.meta.hot) {
 	Text = $.hmr(Text);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-185hkbp');
 		Text[$.HMR].update(module.default);
 	});
@@ -19799,11 +20507,11 @@ if (import.meta.hot) {
 export default Text;
 
 $.delegate(['input', 'keydown']);
-=== 361 svelte/src/components/inlineEditors/Text.svelte	warnings.json
+=== 674 svelte/src/components/inlineEditors/Text.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 7,
 			"column": 20,
@@ -19813,6 +20521,20 @@ $.delegate(['input', 'keydown']);
 			"line": 7,
 			"column": 26,
 			"character": 167
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 24,
+			"column": 1,
+			"character": 457
+		},
+		"end": {
+			"line": 24,
+			"column": 38,
+			"character": 494
 		}
 	}
 ]
@@ -19824,7 +20546,7 @@ $.delegate(['input', 'keydown']);
 		padding: 4px 8px;
 	}
 
-=== 1296 svelte/src/components/inlineFilters/DatePicker.svelte	js
+=== 1320 svelte/src/components/inlineFilters/DatePicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -19872,13 +20594,15 @@ if (import.meta.hot) {
 	DatePicker_1 = $.hmr(DatePicker_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-gmfud7');
 		DatePicker_1[$.HMR].update(module.default);
 	});
 }
 
 export default DatePicker_1;
-=== 1632 svelte/src/components/inlineFilters/Filter.svelte	js
+=== 1656 svelte/src/components/inlineFilters/Filter.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -19946,6 +20670,8 @@ if (import.meta.hot) {
 	Filter = $.hmr(Filter);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Filter[$.HMR].update(module.default);
 	});
 }
@@ -19961,7 +20687,7 @@ export default Filter;
 		padding: 4px 8px;
 	}
 
-=== 2344 svelte/src/components/inlineFilters/MultiSelect.svelte	js
+=== 2368 svelte/src/components/inlineFilters/MultiSelect.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20054,6 +20780,8 @@ if (import.meta.hot) {
 	MultiSelect_1 = $.hmr(MultiSelect_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1thas4a');
 		MultiSelect_1[$.HMR].update(module.default);
 	});
@@ -20073,7 +20801,7 @@ $.delegate(['keydown']);
 		padding: 0;
 	}
 
-=== 3214 svelte/src/components/inlineFilters/Richselect.svelte	js
+=== 3238 svelte/src/components/inlineFilters/Richselect.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20198,6 +20926,8 @@ if (import.meta.hot) {
 	Richselect = $.hmr(Richselect);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-o0d2sr');
 		Richselect[$.HMR].update(module.default);
 	});
@@ -20225,7 +20955,7 @@ $.delegate(['keydown']);
 		text-overflow: ellipsis;
 	}
 
-=== 1047 svelte/src/components/inlineFilters/Text.svelte	js
+=== 1071 svelte/src/components/inlineFilters/Text.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20269,6 +20999,8 @@ if (import.meta.hot) {
 	Text_1 = $.hmr(Text_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-cbtn7u');
 		Text_1[$.HMR].update(module.default);
 	});
@@ -20285,7 +21017,7 @@ export default Text_1;
 		color: var(--wx-color-font-disabled);
 	}
 
-=== 4534 svelte/src/components/menus/ContextMenu.svelte	js
+=== 4558 svelte/src/components/menus/ContextMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20477,13 +21209,15 @@ if (import.meta.hot) {
 	ContextMenu_1 = $.hmr(ContextMenu_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-17wotnd');
 		ContextMenu_1[$.HMR].update(module.default);
 	});
 }
 
 export default ContextMenu_1;
-=== 2549 svelte/src/components/menus/HeaderMenu.svelte	js
+=== 2573 svelte/src/components/menus/HeaderMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20594,6 +21328,8 @@ if (import.meta.hot) {
 	HeaderMenu = $.hmr(HeaderMenu);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		HeaderMenu[$.HMR].update(module.default);
 	});
 }
@@ -20611,7 +21347,7 @@ export default HeaderMenu;
 		color: var(--wx-color-font-disabled);
 	}
 
-=== 1371 svelte/src/components/menus/HeaderMenuItem.svelte	js
+=== 1395 svelte/src/components/menus/HeaderMenuItem.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20653,19 +21389,39 @@ if (import.meta.hot) {
 	HeaderMenuItem = $.hmr(HeaderMenuItem);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1v2bw4o');
 		HeaderMenuItem[$.HMR].update(module.default);
 	});
 }
 
 export default HeaderMenuItem;
+=== 344 svelte/src/components/menus/HeaderMenuItem.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 12,
+			"column": 22,
+			"character": 195
+		},
+		"end": {
+			"line": 12,
+			"column": 53,
+			"character": 226
+		}
+	}
+]
+
 === 54 svelte/src/components/print/Grid.svelte	css
 
 	.wx-flex-columns.svelte-1adch4k {
 		width: 100%;
 	}
 
-=== 9236 svelte/src/components/print/Grid.svelte	js
+=== 9260 svelte/src/components/print/Grid.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21026,17 +21782,19 @@ if (import.meta.hot) {
 	Grid = $.hmr(Grid);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1adch4k');
 		Grid[$.HMR].update(module.default);
 	});
 }
 
 export default Grid;
-=== 1441 svelte/src/components/print/Grid.svelte	warnings.json
+=== 1815 svelte/src/components/print/Grid.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `header`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `header`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 17,
 			"column": 2,
@@ -21050,7 +21808,7 @@ export default Grid;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `columns`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `columns`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 18,
 			"column": 30,
@@ -21064,7 +21822,7 @@ export default Grid;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `footer`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `footer`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 20,
 			"column": 2,
@@ -21078,7 +21836,7 @@ export default Grid;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `columns`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `columns`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 21,
 			"column": 30,
@@ -21089,6 +21847,20 @@ export default Grid;
 			"column": 37,
 			"character": 581
 		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 39,
+			"column": 1,
+			"character": 1004
+		},
+		"end": {
+			"line": 39,
+			"column": 54,
+			"character": 1057
+		}
 	}
 ]
 
@@ -21098,7 +21870,7 @@ export default Grid;
 		vertical-align: bottom;
 	}
 
-=== 4480 svelte/src/components/print/HeaderFooter.svelte	js
+=== 4504 svelte/src/components/print/HeaderFooter.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21258,12 +22030,46 @@ if (import.meta.hot) {
 	HeaderFooter = $.hmr(HeaderFooter);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1p4rh02');
 		HeaderFooter[$.HMR].update(module.default);
 	});
 }
 
 export default HeaderFooter;
+=== 718 svelte/src/components/print/HeaderFooter.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 18,
+			"column": 3,
+			"character": 452
+		},
+		"end": {
+			"line": 18,
+			"column": 57,
+			"character": 506
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 22,
+			"column": 4,
+			"character": 629
+		},
+		"end": {
+			"line": 22,
+			"column": 44,
+			"character": 669
+		}
+	}
+]
+
 === 595 svelte/src/components/print/Print.svelte	css
 
 	.wx-print-container {
@@ -21299,7 +22105,7 @@ export default HeaderFooter;
 		}
 	}
 
-=== 2632 svelte/src/components/print/Print.svelte	js
+=== 2656 svelte/src/components/print/Print.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21393,17 +22199,19 @@ if (import.meta.hot) {
 	Print = $.hmr(Print);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1cli7v5');
 		Print[$.HMR].update(module.default);
 	});
 }
 
 export default Print;
-=== 363 svelte/src/components/print/Print.svelte	warnings.json
+=== 371 svelte/src/components/print/Print.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `config`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `config`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 11,
 			"column": 38,
@@ -21444,7 +22252,7 @@ export default Print;
 		outline: none;
 	}
 
-=== 2027 svelte/src/themes/Material.svelte	js
+=== 2051 svelte/src/themes/Material.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21532,6 +22340,8 @@ if (import.meta.hot) {
 	Material_1 = $.hmr(Material_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-18cl9nb');
 		Material_1[$.HMR].update(module.default);
 	});
@@ -21566,7 +22376,7 @@ export default Material_1;
 		outline: 1px solid #e6e6e6;
 	}
 
-=== 1990 svelte/src/themes/Willow.svelte	js
+=== 2014 svelte/src/themes/Willow.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21654,6 +22464,8 @@ if (import.meta.hot) {
 	Willow_1 = $.hmr(Willow_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-2awslg');
 		Willow_1[$.HMR].update(module.default);
 	});
@@ -21689,7 +22501,7 @@ export default Willow_1;
 		outline: var(--wx-border);
 	}
 
-=== 2063 svelte/src/themes/WillowDark.svelte	js
+=== 2087 svelte/src/themes/WillowDark.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21777,6 +22589,8 @@ if (import.meta.hot) {
 	WillowDark_1 = $.hmr(WillowDark_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1uge87s');
 		WillowDark_1[$.HMR].update(module.default);
 	});
@@ -21822,7 +22636,7 @@ export default WillowDark_1;
 		padding-left: 10px;
 	}
 
-=== 3281 svelte/tests/Index.svelte	js
+=== 3305 svelte/tests/Index.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21965,12 +22779,32 @@ if (import.meta.hot) {
 	Index = $.hmr(Index);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1uq20qa');
 		Index[$.HMR].update(module.default);
 	});
 }
 
 export default Index;
+=== 310 svelte/tests/Index.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 53,
+			"column": 37,
+			"character": 998
+		},
+		"end": {
+			"line": 53,
+			"column": 55,
+			"character": 1016
+		}
+	}
+]
+
 === 324 svelte/tests/cases/CollapsibleColumns.svelte	css
 
 	.demo.svelte-hlgz5 .center {
@@ -21986,7 +22820,7 @@ export default Index;
 		border-bottom: var(--wx-table-cell-border);
 	}
 
-=== 3106 svelte/tests/cases/CollapsibleColumns.svelte	js
+=== 3130 svelte/tests/cases/CollapsibleColumns.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22107,13 +22941,15 @@ if (import.meta.hot) {
 	CollapsibleColumns = $.hmr(CollapsibleColumns);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-hlgz5');
 		CollapsibleColumns[$.HMR].update(module.default);
 	});
 }
 
 export default CollapsibleColumns;
-=== 3133 svelte/tests/cases/ContextMenu.svelte	js
+=== 3157 svelte/tests/cases/ContextMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22238,12 +23074,14 @@ if (import.meta.hot) {
 	ContextMenu_1 = $.hmr(ContextMenu_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ContextMenu_1[$.HMR].update(module.default);
 	});
 }
 
 export default ContextMenu_1;
-=== 4423 svelte/tests/cases/CustomContextMenu.svelte	js
+=== 4447 svelte/tests/cases/CustomContextMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22419,12 +23257,14 @@ if (import.meta.hot) {
 	CustomContextMenu = $.hmr(CustomContextMenu);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CustomContextMenu[$.HMR].update(module.default);
 	});
 }
 
 export default CustomContextMenu;
-=== 5444 svelte/tests/cases/FilterBar.svelte	js
+=== 5468 svelte/tests/cases/FilterBar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22635,12 +23475,14 @@ if (import.meta.hot) {
 	FilterBar_1 = $.hmr(FilterBar_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FilterBar_1[$.HMR].update(module.default);
 	});
 }
 
 export default FilterBar_1;
-=== 4146 svelte/tests/cases/FilterQuery.svelte	js
+=== 4170 svelte/tests/cases/FilterQuery.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22804,6 +23646,8 @@ if (import.meta.hot) {
 	FilterQuery = $.hmr(FilterQuery);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FilterQuery[$.HMR].update(module.default);
 	});
 }
@@ -22815,7 +23659,7 @@ export default FilterQuery;
 		margin-bottom: 20px;
 	}
 
-=== 4385 svelte/tests/cases/FilterSimpleQuery.svelte	js
+=== 4409 svelte/tests/cases/FilterSimpleQuery.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -22982,6 +23826,8 @@ if (import.meta.hot) {
 	FilterSimpleQuery = $.hmr(FilterSimpleQuery);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1ntpvso');
 		FilterSimpleQuery[$.HMR].update(module.default);
 	});
@@ -22994,7 +23840,7 @@ export default FilterSimpleQuery;
 		margin-bottom: 10px;
 	}
 
-=== 3629 svelte/tests/cases/FixedColumns.svelte	js
+=== 3653 svelte/tests/cases/FixedColumns.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23138,6 +23984,8 @@ if (import.meta.hot) {
 	FixedColumns = $.hmr(FixedColumns);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-19qlfyz');
 		FixedColumns[$.HMR].update(module.default);
 	});
@@ -23153,7 +24001,7 @@ export default FixedColumns;
 		justify-content: right;
 	}
 
-=== 4555 svelte/tests/cases/FixedRightColumns.svelte	js
+=== 4579 svelte/tests/cases/FixedRightColumns.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23387,13 +24235,15 @@ if (import.meta.hot) {
 	FixedRightColumns = $.hmr(FixedRightColumns);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1g8xwz');
 		FixedRightColumns[$.HMR].update(module.default);
 	});
 }
 
 export default FixedRightColumns;
-=== 3166 svelte/tests/cases/HeaderMenu.svelte	js
+=== 3190 svelte/tests/cases/HeaderMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23515,12 +24365,14 @@ if (import.meta.hot) {
 	HeaderMenu_1 = $.hmr(HeaderMenu_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		HeaderMenu_1[$.HMR].update(module.default);
 	});
 }
 
 export default HeaderMenu_1;
-=== 3418 svelte/tests/cases/InlineEditors.svelte	js
+=== 3442 svelte/tests/cases/InlineEditors.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23673,12 +24525,14 @@ if (import.meta.hot) {
 	InlineEditors = $.hmr(InlineEditors);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		InlineEditors[$.HMR].update(module.default);
 	});
 }
 
 export default InlineEditors;
-=== 1986 svelte/tests/cases/LocalData.svelte	js
+=== 2010 svelte/tests/cases/LocalData.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23762,12 +24616,14 @@ if (import.meta.hot) {
 	LocalData = $.hmr(LocalData);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		LocalData[$.HMR].update(module.default);
 	});
 }
 
 export default LocalData;
-=== 3945 svelte/tests/cases/MenuOptions.svelte	js
+=== 3969 svelte/tests/cases/MenuOptions.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -23924,6 +24780,8 @@ if (import.meta.hot) {
 	MenuOptions = $.hmr(MenuOptions);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		MenuOptions[$.HMR].update(module.default);
 	});
 }
@@ -23937,7 +24795,7 @@ export default MenuOptions;
 		border-bottom: var(--wx-border);
 	}
 
-=== 3871 svelte/tests/cases/PivotTableConfig.svelte	js
+=== 3895 svelte/tests/cases/PivotTableConfig.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24095,13 +24953,15 @@ if (import.meta.hot) {
 	PivotTableConfig = $.hmr(PivotTableConfig);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1715t4m');
 		PivotTableConfig[$.HMR].update(module.default);
 	});
 }
 
 export default PivotTableConfig;
-=== 2292 svelte/tests/cases/ReorderingBasic.svelte	js
+=== 2316 svelte/tests/cases/ReorderingBasic.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24191,12 +25051,14 @@ if (import.meta.hot) {
 	ReorderingBasic = $.hmr(ReorderingBasic);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ReorderingBasic[$.HMR].update(module.default);
 	});
 }
 
 export default ReorderingBasic;
-=== 2401 svelte/tests/cases/ReorderingHandlers.svelte	js
+=== 2425 svelte/tests/cases/ReorderingHandlers.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24289,6 +25151,8 @@ if (import.meta.hot) {
 	ReorderingHandlers = $.hmr(ReorderingHandlers);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ReorderingHandlers[$.HMR].update(module.default);
 	});
 }
@@ -24322,7 +25186,7 @@ export default ReorderingHandlers;
 		background-color: #a0995b;
 	}
 
-=== 7091 svelte/tests/cases/SearchRows.svelte	js
+=== 7115 svelte/tests/cases/SearchRows.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24605,6 +25469,8 @@ if (import.meta.hot) {
 	SearchRows = $.hmr(SearchRows);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-13iihmv');
 		SearchRows[$.HMR].update(module.default);
 	});
@@ -24626,7 +25492,7 @@ export default SearchRows;
 		border-bottom: none;
 	}
 
-=== 3417 svelte/tests/cases/TableHeaderFooterSpans.svelte	js
+=== 3441 svelte/tests/cases/TableHeaderFooterSpans.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24769,6 +25635,8 @@ if (import.meta.hot) {
 	TableHeaderFooterSpans = $.hmr(TableHeaderFooterSpans);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1jkthzh');
 		TableHeaderFooterSpans[$.HMR].update(module.default);
 	});
@@ -24785,7 +25653,7 @@ export default TableHeaderFooterSpans;
 		height: 50%;
 	}
 
-=== 2883 svelte/tests/cases/TableHeaderFooterVertical.svelte	js
+=== 2907 svelte/tests/cases/TableHeaderFooterVertical.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24899,13 +25767,15 @@ if (import.meta.hot) {
 	TableHeaderFooterVertical = $.hmr(TableHeaderFooterVertical);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1i2jdcc');
 		TableHeaderFooterVertical[$.HMR].update(module.default);
 	});
 }
 
 export default TableHeaderFooterVertical;
-=== 2010 svelte/tests/cases/TreeMode.svelte	js
+=== 2034 svelte/tests/cases/TreeMode.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24990,6 +25860,8 @@ if (import.meta.hot) {
 	TreeMode = $.hmr(TreeMode);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TreeMode[$.HMR].update(module.default);
 	});
 }
@@ -25010,7 +25882,7 @@ export default TreeMode;
 		justify-content: right;
 	}
 
-=== 2596 svelte/tests/cases/headerFooterVerticalText/SpansVerticalText.svelte	js
+=== 2620 svelte/tests/cases/headerFooterVerticalText/SpansVerticalText.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -25107,6 +25979,8 @@ if (import.meta.hot) {
 	SpansVerticalText = $.hmr(SpansVerticalText);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1l9cqfc');
 		SpansVerticalText[$.HMR].update(module.default);
 	});
@@ -25124,7 +25998,7 @@ export default SpansVerticalText;
 		border-bottom: none;
 	}
 
-=== 3940 svelte/tests/cases/headerFooterVerticalText/SpansVerticalTextLong.svelte	js
+=== 3964 svelte/tests/cases/headerFooterVerticalText/SpansVerticalTextLong.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -25292,6 +26166,8 @@ if (import.meta.hot) {
 	SpansVerticalTextLong = $.hmr(SpansVerticalTextLong);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-19uo3vq');
 		SpansVerticalTextLong[$.HMR].update(module.default);
 	});
@@ -25309,7 +26185,7 @@ export default SpansVerticalTextLong;
 		border-bottom: none;
 	}
 
-=== 2493 svelte/tests/cases/headerFooterVerticalText/VerticalText.svelte	js
+=== 2517 svelte/tests/cases/headerFooterVerticalText/VerticalText.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -25406,6 +26282,8 @@ if (import.meta.hot) {
 	VerticalText = $.hmr(VerticalText);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-zwyq79');
 		VerticalText[$.HMR].update(module.default);
 	});
@@ -25451,7 +26329,7 @@ export default VerticalText;
 		padding-left: 10px;
 	}
 
-=== 3586 svelte/tests/common/Index.svelte	js
+=== 3610 svelte/tests/common/Index.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -25596,19 +26474,39 @@ if (import.meta.hot) {
 	Index = $.hmr(Index);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1cj1c6c');
 		Index[$.HMR].update(module.default);
 	});
 }
 
 export default Index;
+=== 311 svelte/tests/common/Index.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 58,
+			"column": 51,
+			"character": 1373
+		},
+		"end": {
+			"line": 58,
+			"column": 69,
+			"character": 1391
+		}
+	}
+]
+
 === 51 svelte/tests/common/ListRoutes.svelte	css
 
 	pre.svelte-174jzdu {
 		white-space: pre-wrap;
 	}
 
-=== 1227 svelte/tests/common/ListRoutes.svelte	js
+=== 1251 svelte/tests/common/ListRoutes.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -25664,6 +26562,8 @@ if (import.meta.hot) {
 	ListRoutes = $.hmr(ListRoutes);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-174jzdu');
 		ListRoutes[$.HMR].update(module.default);
 	});

@@ -4708,9 +4708,9 @@ https://svelte.dev/e/css_expected_identifier
 
 === 0 typescript/mustache_ts_casts_round_trip/ddab471432ec6493.svelte	hover.txt
 
-=== 53 typescript/non_ts_component_does_not_parse_ts_syntax/9bf10663481a3c3d.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 typescript/non_ts_component_does_not_parse_ts_syntax/9bf10663481a3c3d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 0 typescript/plain_script_valid_js_is_untouched_by_fallback/845cfe0efd36ff17.svelte	hover.txt
 
@@ -4718,20 +4718,20 @@ https://svelte.dev/e/expected_token
 Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 53 typescript/plain_script_with_ts_template_expr_triggers_ts_retry/676842df71c3cf7b.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
-
-=== 53 typescript/plain_script_with_typeof_generic_formats_as_ts/021c26b1a4368b0c.svelte	error.txt
-Unexpected token
+=== 90 typescript/plain_script_with_ts_template_expr_triggers_ts_retry/676842df71c3cf7b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 typescript/plain_script_with_typeof_generic_formats_as_ts/d64ae6148180ecd1.svelte	error.txt
-Unexpected token
+=== 90 typescript/plain_script_with_typeof_generic_formats_as_ts/021c26b1a4368b0c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 typescript/plain_ts_script_ambiguous_generic_expr_formats_as_js/6f506a9c7c78c0d3.svelte	error.txt
-Unexpected token
+=== 90 typescript/plain_script_with_typeof_generic_formats_as_ts/d64ae6148180ecd1.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
+
+=== 90 typescript/plain_ts_script_ambiguous_generic_expr_formats_as_js/6f506a9c7c78c0d3.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 0 typescript/reflow_does_not_touch_block_comment_with_sibling_as_union/34f277beb33d1857.svelte	hover.txt

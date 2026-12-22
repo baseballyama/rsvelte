@@ -801,7 +801,7 @@ export default Accordion_1;
 		}
 	}
 
-=== 1661 posts/learn-svelte/examples/accordion/accordion-item.svelte	js
+=== 1687 posts/learn-svelte/examples/accordion/accordion-item.svelte	js
 Accordion_item[$.FILENAME] = 'posts/learn-svelte/examples/accordion/accordion-item.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -836,7 +836,7 @@ function Accordion_item($$renderer, $$props) {
 			if (open) {
 				$$renderer.push(`<!--[0--><div class="accordion-content svelte-sjmdz8">`);
 				$.push_element($$renderer, 'div', 26, 2);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></div>`);
 				$.pop_element();
 			} else {
@@ -855,7 +855,25 @@ Accordion_item.render = function () {
 };
 
 export default Accordion_item;
-=== 690 posts/learn-svelte/examples/accordion/accordion.svelte	js
+=== 344 posts/learn-svelte/examples/accordion/accordion-item.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 22,
+			"column": 33,
+			"character": 418
+		},
+		"end": {
+			"line": 22,
+			"column": 43,
+			"character": 428
+		}
+	}
+]
+
+=== 716 posts/learn-svelte/examples/accordion/accordion.svelte	js
 Accordion[$.FILENAME] = 'posts/learn-svelte/examples/accordion/accordion.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -867,7 +885,7 @@ function Accordion($$renderer, $$props) {
 
 			$$renderer.push(`<div class="accordion">`);
 			$.push_element($$renderer, 'div', 5, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 		},
@@ -2834,6 +2852,94 @@ Svg_grid.render = function () {
 };
 
 export default Svg_grid;
+=== 2253 posts/learn-svelte/examples/svg-grid.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 10,
+			"column": 4,
+			"character": 188
+		},
+		"end": {
+			"line": 10,
+			"column": 32,
+			"character": 216
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 11,
+			"column": 4,
+			"character": 221
+		},
+		"end": {
+			"line": 11,
+			"column": 27,
+			"character": 244
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 12,
+			"column": 4,
+			"character": 249
+		},
+		"end": {
+			"line": 12,
+			"column": 27,
+			"character": 272
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 13,
+			"column": 4,
+			"character": 277
+		},
+		"end": {
+			"line": 13,
+			"column": 25,
+			"character": 298
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 14,
+			"column": 4,
+			"character": 303
+		},
+		"end": {
+			"line": 14,
+			"column": 26,
+			"character": 325
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 15,
+			"column": 4,
+			"character": 330
+		},
+		"end": {
+			"line": 15,
+			"column": 65,
+			"character": 391
+		}
+	}
+]
+
 === 296 posts/learn-svelte/examples/todo-list.svelte	css
 
 	.container.svelte-15bpv6s {
@@ -2854,7 +2960,7 @@ export default Svg_grid;
 		border-radius: var(--rounded-20);
 	}
 
-=== 3757 posts/learn-svelte/examples/todo-list.svelte	js
+=== 3773 posts/learn-svelte/examples/todo-list.svelte	js
 Todo_list[$.FILENAME] = 'posts/learn-svelte/examples/todo-list.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -2866,8 +2972,8 @@ function Todo_list($$renderer, $$props) {
 			let todo = '';
 			let todos = [];
 			let filter = 'all';
-			let filteredTodos = $.derived(filterTodos);
-			let remaining = $.derived(remainingTodos);
+			let filteredTodos = $.derived(() => filterTodos());
+			let remaining = $.derived(() => remainingTodos());
 
 			function addTodo(e) {
 				e.preventDefault();
@@ -3123,7 +3229,7 @@ export default Video_bindings;
 		}
 	}
 
-=== 3831 src/lib/components/card.svelte	js
+=== 3891 src/lib/components/card.svelte	js
 Card[$.FILENAME] = 'src/lib/components/card.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3153,7 +3259,7 @@ function Card($$renderer, $$props) {
 				$$renderer.push(`</svg>`);
 				$.pop_element();
 				$$renderer.push(` `);
-				children($$renderer);
+				$.validate_snippet(children)($$renderer);
 				$$renderer.push(`<!----></div>`);
 				$.pop_element();
 			} else {
@@ -3182,7 +3288,7 @@ function Card($$renderer, $$props) {
 				$$renderer.push(`</svg>`);
 				$.pop_element();
 				$$renderer.push(` `);
-				children($$renderer);
+				$.validate_snippet(children)($$renderer);
 				$$renderer.push(`<!----></div>`);
 				$.pop_element();
 			} else {
@@ -3211,7 +3317,7 @@ function Card($$renderer, $$props) {
 				$$renderer.push(`</svg>`);
 				$.pop_element();
 				$$renderer.push(` `);
-				children($$renderer);
+				$.validate_snippet(children)($$renderer);
 				$$renderer.push(`<!----></div>`);
 				$.pop_element();
 			} else {
@@ -4366,6 +4472,24 @@ Header.render = function () {
 };
 
 export default Header;
+=== 343 src/lib/ui/header/header.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 15,
+			"column": 8,
+			"character": 371
+		},
+		"end": {
+			"line": 15,
+			"column": 22,
+			"character": 385
+		}
+	}
+]
+
 === 1956 src/lib/ui/header/logo.svelte	js
 Logo[$.FILENAME] = 'src/lib/ui/header/logo.svelte';
 
@@ -4538,8 +4662,64 @@ Menu_1.render = function () {
 };
 
 export default Menu_1;
-=== 295 src/lib/ui/header/menu.svelte	warnings.json
+=== 1516 src/lib/ui/header/menu.svelte	warnings.json
 [
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 14,
+			"column": 8,
+			"character": 368
+		},
+		"end": {
+			"line": 14,
+			"column": 27,
+			"character": 387
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 19,
+			"column": 19,
+			"character": 534
+		},
+		"end": {
+			"line": 19,
+			"column": 35,
+			"character": 550
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 20,
+			"column": 7,
+			"character": 595
+		},
+		"end": {
+			"line": 20,
+			"column": 24,
+			"character": 612
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 24,
+			"column": 8,
+			"character": 740
+		},
+		"end": {
+			"line": 24,
+			"column": 24,
+			"character": 756
+		}
+	},
 	{
 		"code": "css_unused_selector",
 		"message": "Unused CSS selector \"[data-melt-dropdown-menu-arrow]\"\nhttps://svelte.dev/e/css_unused_selector",
@@ -4667,8 +4847,50 @@ Dyslexic.render = function () {
 };
 
 export default Dyslexic;
-=== 553 src/lib/ui/header/preferences/dyslexic.svelte	warnings.json
+=== 1470 src/lib/ui/header/preferences/dyslexic.svelte	warnings.json
 [
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 45,
+			"column": 3,
+			"character": 848
+		},
+		"end": {
+			"line": 45,
+			"column": 19,
+			"character": 864
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 52,
+			"column": 9,
+			"character": 975
+		},
+		"end": {
+			"line": 52,
+			"column": 26,
+			"character": 992
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 52,
+			"column": 27,
+			"character": 993
+		},
+		"end": {
+			"line": 52,
+			"column": 36,
+			"character": 1002
+		}
+	},
 	{
 		"code": "css_unused_selector",
 		"message": "Unused CSS selector \"&[data-state='checked']\"\nhttps://svelte.dev/e/css_unused_selector",
@@ -4835,8 +5057,50 @@ Preferences.render = function () {
 };
 
 export default Preferences;
-=== 295 src/lib/ui/header/preferences/index.svelte	warnings.json
+=== 1211 src/lib/ui/header/preferences/index.svelte	warnings.json
 [
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 19,
+			"column": 1,
+			"character": 475
+		},
+		"end": {
+			"line": 19,
+			"column": 20,
+			"character": 494
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 27,
+			"column": 19,
+			"character": 644
+		},
+		"end": {
+			"line": 27,
+			"column": 35,
+			"character": 660
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 28,
+			"column": 7,
+			"character": 705
+		},
+		"end": {
+			"line": 28,
+			"column": 24,
+			"character": 722
+		}
+	},
 	{
 		"code": "css_unused_selector",
 		"message": "Unused CSS selector \"[data-melt-dropdown-menu-arrow]\"\nhttps://svelte.dev/e/css_unused_selector",
@@ -5170,6 +5434,66 @@ Themes.render = function () {
 };
 
 export default Themes;
+=== 1231 src/lib/ui/header/preferences/themes.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 79,
+			"column": 8,
+			"character": 2008
+		},
+		"end": {
+			"line": 79,
+			"column": 25,
+			"character": 2025
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 80,
+			"column": 9,
+			"character": 2049
+		},
+		"end": {
+			"line": 80,
+			"column": 28,
+			"character": 2068
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 84,
+			"column": 7,
+			"character": 2177
+		},
+		"end": {
+			"line": 84,
+			"column": 23,
+			"character": 2193
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 86,
+			"column": 9,
+			"character": 2309
+		},
+		"end": {
+			"line": 86,
+			"column": 69,
+			"character": 2369
+		}
+	}
+]
+
 === 1218 src/lib/ui/header/search/search-icon.svelte	js
 Search_icon[$.FILENAME] = 'src/lib/ui/header/search/search-icon.svelte';
 
@@ -5465,6 +5789,66 @@ Search.render = function () {
 };
 
 export default Search;
+=== 1232 src/lib/ui/header/search/search.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 63,
+			"column": 8,
+			"character": 1494
+		},
+		"end": {
+			"line": 63,
+			"column": 27,
+			"character": 1513
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 71,
+			"column": 5,
+			"character": 1710
+		},
+		"end": {
+			"line": 71,
+			"column": 26,
+			"character": 1731
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 73,
+			"column": 35,
+			"character": 1781
+		},
+		"end": {
+			"line": 73,
+			"column": 54,
+			"character": 1800
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 74,
+			"column": 7,
+			"character": 1831
+		},
+		"end": {
+			"line": 74,
+			"column": 26,
+			"character": 1850
+		}
+	}
+]
+
 === 149 src/lib/ui/header/socials.svelte	css
 
 	.socials.svelte-21474c {
@@ -5535,7 +5919,7 @@ export default Socials;
 		}
 	}
 
-=== 677 src/lib/ui/heading.svelte	js
+=== 703 src/lib/ui/heading.svelte	js
 Heading[$.FILENAME] = 'src/lib/ui/heading.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -5547,7 +5931,7 @@ function Heading($$renderer, $$props) {
 
 			$$renderer.push(`<h1 class="svelte-qy2nrw">`);
 			$.push_element($$renderer, 'h1', 5, 0);
-			props.children?.($$renderer);
+			$.validate_snippet(props.children, true)?.($$renderer);
 			$$renderer.push(`<!----></h1>`);
 			$.pop_element();
 		},
@@ -5767,7 +6151,7 @@ export default Newsletter;
 		margin-top: var(--spacing-32);
 	}
 
-=== 2258 src/lib/ui/posts.svelte	js
+=== 2310 src/lib/ui/posts.svelte	js
 Posts[$.FILENAME] = 'src/lib/ui/posts.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -5781,7 +6165,7 @@ function Posts($$renderer, $$props) {
 
 			$$renderer.push(`<section class="svelte-55b60l">`);
 			$.push_element($$renderer, 'section', 17, 0);
-			title?.($$renderer);
+			$.validate_snippet(title, true)?.($$renderer);
 			$$renderer.push(`<!----> <div class="cards">`);
 			$.push_element($$renderer, 'div', 20, 1);
 			$$renderer.push(`<!--[-->`);
@@ -5820,7 +6204,7 @@ function Posts($$renderer, $$props) {
 			$$renderer.push(`<!--]--></div>`);
 			$.pop_element();
 			$$renderer.push(` `);
-			more?.($$renderer);
+			$.validate_snippet(more, true)?.($$renderer);
 			$$renderer.push(`<!----></section>`);
 			$.pop_element();
 		},
@@ -5904,7 +6288,7 @@ export default _error;
 		}
 	}
 
-=== 1287 src/routes/+layout.svelte	js
+=== 1313 src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -5929,7 +6313,7 @@ function _layout($$renderer, $$props) {
 			Header($$renderer, {});
 			$$renderer.push(`<!----> <div class="layout svelte-12qhfyh">`);
 			$.push_element($$renderer, 'div', 21, 1);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----> `);
 			Footer($$renderer, {});
 			$$renderer.push(`<!----></div>`);

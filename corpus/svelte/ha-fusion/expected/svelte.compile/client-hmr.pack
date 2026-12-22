@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 1278 src/lib/Components/CustomJs.svelte	js
+=== 1302 src/lib/Components/CustomJs.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -50,6 +50,8 @@ if (import.meta.hot) {
 	CustomJs = $.hmr(CustomJs);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		CustomJs[$.HMR].update(module.default);
 	});
 }
@@ -103,7 +105,7 @@ export default CustomJs;
 		}
 	}
 
-=== 1641 src/lib/Components/Loader.svelte	js
+=== 1665 src/lib/Components/Loader.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -169,6 +171,8 @@ if (import.meta.hot) {
 	Loader = $.hmr(Loader);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1e75gt5');
 		Loader[$.HMR].update(module.default);
 	});
@@ -193,7 +197,7 @@ export default Loader;
 	}
 ]
 
-=== 2793 src/lib/Drawer/AppearanceButton.svelte	js
+=== 2817 src/lib/Drawer/AppearanceButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -297,12 +301,14 @@ if (import.meta.hot) {
 	AppearanceButton = $.hmr(AppearanceButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		AppearanceButton[$.HMR].update(module.default);
 	});
 }
 
 export default AppearanceButton;
-=== 1095 src/lib/Drawer/AppearanceButton.svelte	warnings.json
+=== 1400 src/lib/Drawer/AppearanceButton.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -345,6 +351,20 @@ export default AppearanceButton;
 			"column": 31,
 			"character": 897
 		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 43,
+			"column": 1,
+			"character": 899
+		},
+		"end": {
+			"line": 43,
+			"column": 21,
+			"character": 919
+		}
 	}
 ]
 
@@ -354,7 +374,7 @@ export default AppearanceButton;
 		text-transform: capitalize;
 	}
 
-=== 2255 src/lib/Drawer/CodeButton.svelte	js
+=== 2279 src/lib/Drawer/CodeButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -429,13 +449,15 @@ if (import.meta.hot) {
 	CodeButton = $.hmr(CodeButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1lcp3iu');
 		CodeButton[$.HMR].update(module.default);
 	});
 }
 
 export default CodeButton;
-=== 1095 src/lib/Drawer/CodeButton.svelte	warnings.json
+=== 1400 src/lib/Drawer/CodeButton.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -478,6 +500,20 @@ export default CodeButton;
 			"column": 31,
 			"character": 555
 		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 27,
+			"column": 1,
+			"character": 557
+		},
+		"end": {
+			"line": 27,
+			"column": 21,
+			"character": 577
+		}
 	}
 ]
 
@@ -488,7 +524,7 @@ export default CodeButton;
 		align-self: center;
 	}
 
-=== 6329 src/lib/Drawer/SayButton.svelte	js
+=== 6353 src/lib/Drawer/SayButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -723,13 +759,15 @@ if (import.meta.hot) {
 	SayButton = $.hmr(SayButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-10agxu6');
 		SayButton[$.HMR].update(module.default);
 	});
 }
 
 export default SayButton;
-=== 2522 src/lib/Drawer/SayButton.svelte	warnings.json
+=== 2831 src/lib/Drawer/SayButton.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -771,6 +809,20 @@ export default SayButton;
 			"line": 112,
 			"column": 34,
 			"character": 2520
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 113,
+			"column": 1,
+			"character": 2522
+		},
+		"end": {
+			"line": 113,
+			"column": 21,
+			"character": 2542
 		}
 	},
 	{
@@ -848,7 +900,7 @@ export default SayButton;
 		}
 	}
 
-=== 759 src/lib/Drawer/Separator.svelte	js
+=== 783 src/lib/Drawer/Separator.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -875,6 +927,8 @@ if (import.meta.hot) {
 	Separator = $.hmr(Separator);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-kl1ok6');
 		Separator[$.HMR].update(module.default);
 	});
@@ -888,7 +942,7 @@ export default Separator;
 		transform: scaleX(-1);
 	}
 
-=== 2550 src/lib/Drawer/SidebarButton.svelte	js
+=== 2574 src/lib/Drawer/SidebarButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -986,13 +1040,15 @@ if (import.meta.hot) {
 	SidebarButton = $.hmr(SidebarButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-sruxp5');
 		SidebarButton[$.HMR].update(module.default);
 	});
 }
 
 export default SidebarButton;
-=== 355 src/lib/Drawer/SidebarButton.svelte	warnings.json
+=== 661 src/lib/Drawer/SidebarButton.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -1007,10 +1063,24 @@ export default SidebarButton;
 			"column": 54,
 			"character": 605
 		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 28,
+			"column": 55,
+			"character": 606
+		},
+		"end": {
+			"line": 28,
+			"column": 75,
+			"character": 626
+		}
 	}
 ]
 
-=== 3089 src/lib/Drawer/ViewButton.svelte	js
+=== 3113 src/lib/Drawer/ViewButton.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1118,12 +1188,14 @@ if (import.meta.hot) {
 	ViewButton = $.hmr(ViewButton);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ViewButton[$.HMR].update(module.default);
 	});
 }
 
 export default ViewButton;
-=== 357 src/lib/Drawer/ViewButton.svelte	warnings.json
+=== 665 src/lib/Drawer/ViewButton.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -1138,6 +1210,20 @@ export default ViewButton;
 			"column": 54,
 			"character": 1204
 		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 55,
+			"column": 55,
+			"character": 1205
+		},
+		"end": {
+			"line": 55,
+			"column": 75,
+			"character": 1225
+		}
 	}
 ]
 
@@ -1151,7 +1237,7 @@ export default ViewButton;
 		aspect-ratio: 16/9;
 	}
 
-=== 973 src/lib/Main/Camera/Broken.svelte	js
+=== 997 src/lib/Main/Camera/Broken.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1182,6 +1268,8 @@ if (import.meta.hot) {
 	Broken = $.hmr(Broken);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1b4pumk');
 		Broken[$.HMR].update(module.default);
 	});
@@ -1206,7 +1294,7 @@ export default Broken;
 		overflow: hidden;
 	}
 
-=== 1674 src/lib/Main/DragIndicator.svelte	js
+=== 1698 src/lib/Main/DragIndicator.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1258,6 +1346,8 @@ if (import.meta.hot) {
 	DragIndicator = $.hmr(DragIndicator);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-4zcatm');
 		DragIndicator[$.HMR].update(module.default);
 	});
@@ -1321,7 +1411,7 @@ export default DragIndicator;
 		border-radius: 0.4rem;
 	}
 
-=== 2245 src/lib/Settings/CustomJs.svelte	js
+=== 2269 src/lib/Settings/CustomJs.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1416,6 +1506,8 @@ if (import.meta.hot) {
 	CustomJs = $.hmr(CustomJs);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-17atuhh');
 		CustomJs[$.HMR].update(module.default);
 	});
@@ -1446,7 +1538,7 @@ export default CustomJs;
 		margin-top: 1.3rem;
 	}
 
-=== 2322 src/lib/Settings/Logout.svelte	js
+=== 2346 src/lib/Settings/Logout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1534,13 +1626,15 @@ if (import.meta.hot) {
 	Logout = $.hmr(Logout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-panqhr');
 		Logout[$.HMR].update(module.default);
 	});
 }
 
 export default Logout;
-=== 354 src/lib/Settings/Logout.svelte	warnings.json
+=== 658 src/lib/Settings/Logout.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -1554,6 +1648,20 @@ export default Logout;
 			"line": 29,
 			"column": 39,
 			"character": 623
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 30,
+			"column": 2,
+			"character": 626
+		},
+		"end": {
+			"line": 33,
+			"column": 4,
+			"character": 691
 		}
 	}
 ]
@@ -1574,7 +1682,7 @@ export default Logout;
 		cursor: default;
 	}
 
-=== 2356 src/lib/Settings/Token.svelte	js
+=== 2380 src/lib/Settings/Token.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1664,6 +1772,8 @@ if (import.meta.hot) {
 	Token = $.hmr(Token);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-10okbuk');
 		Token[$.HMR].update(module.default);
 	});
@@ -1743,7 +1853,7 @@ export default Token;
 		color: #00dbff;
 	}
 
-=== 6378 src/lib/Settings/Version.svelte	js
+=== 6402 src/lib/Settings/Version.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1967,13 +2077,15 @@ if (import.meta.hot) {
 	Version = $.hmr(Version);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1qqrdc9');
 		Version[$.HMR].update(module.default);
 	});
 }
 
 export default Version;
-=== 1755 src/lib/Settings/Version.svelte	warnings.json
+=== 2063 src/lib/Settings/Version.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -1987,6 +2099,20 @@ export default Version;
 			"line": 135,
 			"column": 4,
 			"character": 3007
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 136,
+			"column": 2,
+			"character": 3010
+		},
+		"end": {
+			"line": 139,
+			"column": 4,
+			"character": 3075
 		}
 	},
 	{
@@ -2090,7 +2216,7 @@ export default Version;
 		transition: opacity 100ms ease-out;
 	}
 
-=== 2863 src/routes/+layout.svelte	js
+=== 2887 src/routes/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2192,14 +2318,30 @@ if (import.meta.hot) {
 	_layout = $.hmr(_layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-12qhfyh');
 		_layout[$.HMR].update(module.default);
 	});
 }
 
 export default _layout;
-=== 1039 src/routes/+layout.svelte	warnings.json
+=== 1757 src/routes/+layout.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 18,
+			"column": 2,
+			"character": 440
+		},
+		"end": {
+			"line": 18,
+			"column": 17,
+			"character": 455
+		}
+	},
 	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
@@ -2216,7 +2358,7 @@ export default _layout;
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:keydown` to listen to the keydown event is deprecated. Use the event attribute `onkeydown` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:keydown` to forward events is deprecated. Accept and forward a callback prop such as `onkeydown` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 28,
 			"column": 2,
@@ -2226,6 +2368,20 @@ export default _layout;
 			"line": 28,
 			"column": 12,
 			"character": 627
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 33,
+			"column": 6,
+			"character": 675
+		},
+		"end": {
+			"line": 33,
+			"column": 20,
+			"character": 689
 		}
 	},
 	{

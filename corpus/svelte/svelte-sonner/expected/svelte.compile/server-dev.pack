@@ -1389,7 +1389,7 @@ Loader.render = function () {
 };
 
 export default Loader;
-=== 20438 src/lib/Toast.svelte	js
+=== 20588 src/lib/Toast.svelte	js
 Toast[$.FILENAME] = 'src/lib/Toast.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1743,7 +1743,7 @@ function Toast($$renderer, $$props) {
 				if (loadingIcon) {
 					$$renderer.push(`<!--[0--><div${$.attr_class($.clsx(cn(classes()?.loader, toast?.classes?.loader, 'sonner-loader')))}${$.attr('data-visible', toastType() === 'loading')}>`);
 					$.push_element($$renderer, 'div', 506, 2);
-					loadingIcon($$renderer);
+					$.validate_snippet(loadingIcon)($$renderer);
 					$$renderer.push(`<!----></div>`);
 					$.pop_element();
 				} else {
@@ -1771,7 +1771,7 @@ function Toast($$renderer, $$props) {
 			if (closeButton() && !toast.component && toastType() !== 'loading' && closeIcon !== null) {
 				$$renderer.push(`<!--[0--><button${$.attr('aria-label', closeButtonAriaLabel)}${$.attr('data-disabled', disabled())} data-close-button=""${$.attr_class($.clsx(cn(classes()?.closeButton, toast?.classes?.closeButton)))}>`);
 				$.push_element($$renderer, 'button', 565, 2);
-				closeIcon?.($$renderer);
+				$.validate_snippet(closeIcon, true)?.($$renderer);
 				$$renderer.push(`<!----></button>`);
 				$.pop_element();
 			} else {
@@ -1845,19 +1845,19 @@ function Toast($$renderer, $$props) {
 							}
 						} else if (toastType() === 'success') {
 							$$renderer.push('<!--[1-->');
-							successIcon?.($$renderer);
+							$.validate_snippet(successIcon, true)?.($$renderer);
 							$$renderer.push(`<!---->`);
 						} else if (toastType() === 'error') {
 							$$renderer.push('<!--[2-->');
-							errorIcon?.($$renderer);
+							$.validate_snippet(errorIcon, true)?.($$renderer);
 							$$renderer.push(`<!---->`);
 						} else if (toastType() === 'warning') {
 							$$renderer.push('<!--[3-->');
-							warningIcon?.($$renderer);
+							$.validate_snippet(warningIcon, true)?.($$renderer);
 							$$renderer.push(`<!---->`);
 						} else if (toastType() === 'info') {
 							$$renderer.push('<!--[4-->');
-							infoIcon?.($$renderer);
+							$.validate_snippet(infoIcon, true)?.($$renderer);
 							$$renderer.push(`<!---->`);
 						} else {
 							$$renderer.push('<!--[-1-->');
@@ -2012,11 +2012,11 @@ Toast.render = function () {
 };
 
 export default Toast;
-=== 743 src/lib/Toast.svelte	warnings.json
+=== 1902 src/lib/Toast.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `toast`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `toast`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 113,
 			"column": 21,
@@ -2030,7 +2030,7 @@ export default Toast;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `durationFromToaster`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `durationFromToaster`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 113,
 			"column": 39,
@@ -2040,6 +2040,48 @@ export default Toast;
 			"line": 113,
 			"column": 58,
 			"character": 2415
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 581,
+			"column": 2,
+			"character": 15947
+		},
+		"end": {
+			"line": 581,
+			"column": 38,
+			"character": 15983
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 621,
+			"column": 6,
+			"character": 17165
+		},
+		"end": {
+			"line": 621,
+			"column": 34,
+			"character": 17193
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 639,
+			"column": 6,
+			"character": 17560
+		},
+		"end": {
+			"line": 639,
+			"column": 46,
+			"character": 17600
 		}
 	}
 ]
@@ -2831,7 +2873,7 @@ export default Toast;
 		}
 	/*}*/
 
-=== 13619 src/lib/Toaster.svelte	js
+=== 13749 src/lib/Toaster.svelte	js
 Toaster[$.FILENAME] = 'src/lib/Toaster.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3139,7 +3181,7 @@ function Toaster($$renderer, $$props) {
 
 								if (successIconProp) {
 									$$renderer.push('<!--[0-->');
-									successIconProp?.($$renderer);
+									$.validate_snippet(successIconProp, true)?.($$renderer);
 									$$renderer.push(`<!---->`);
 								} else if (successIconProp !== null) {
 									$$renderer.push('<!--[1-->');
@@ -3158,7 +3200,7 @@ function Toaster($$renderer, $$props) {
 
 								if (errorIconProp) {
 									$$renderer.push('<!--[0-->');
-									errorIconProp?.($$renderer);
+									$.validate_snippet(errorIconProp, true)?.($$renderer);
 									$$renderer.push(`<!---->`);
 								} else if (errorIconProp !== null) {
 									$$renderer.push('<!--[1-->');
@@ -3177,7 +3219,7 @@ function Toaster($$renderer, $$props) {
 
 								if (warningIconProp) {
 									$$renderer.push('<!--[0-->');
-									warningIconProp?.($$renderer);
+									$.validate_snippet(warningIconProp, true)?.($$renderer);
 									$$renderer.push(`<!---->`);
 								} else if (warningIconProp !== null) {
 									$$renderer.push('<!--[1-->');
@@ -3196,7 +3238,7 @@ function Toaster($$renderer, $$props) {
 
 								if (infoIconProp) {
 									$$renderer.push('<!--[0-->');
-									infoIconProp?.($$renderer);
+									$.validate_snippet(infoIconProp, true)?.($$renderer);
 									$$renderer.push(`<!---->`);
 								} else if (infoIconProp !== null) {
 									$$renderer.push('<!--[1-->');
@@ -3215,7 +3257,7 @@ function Toaster($$renderer, $$props) {
 
 								if (closeIconProp) {
 									$$renderer.push('<!--[0-->');
-									closeIconProp?.($$renderer);
+									$.validate_snippet(closeIconProp, true)?.($$renderer);
 									$$renderer.push(`<!---->`);
 								} else if (closeIconProp !== null) {
 									$$renderer.push('<!--[1-->');
@@ -3288,11 +3330,11 @@ Toaster.render = function () {
 };
 
 export default Toaster;
-=== 366 src/lib/Toaster.svelte	warnings.json
+=== 1517 src/lib/Toaster.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `theme`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `theme`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 196,
 			"column": 42,
@@ -3302,6 +3344,48 @@ export default Toaster;
 			"line": 196,
 			"column": 47,
 			"character": 5055
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 397,
+			"column": 3,
+			"character": 10285
+		},
+		"end": {
+			"line": 397,
+			"column": 40,
+			"character": 10322
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 398,
+			"column": 3,
+			"character": 10326
+		},
+		"end": {
+			"line": 398,
+			"column": 64,
+			"character": 10387
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 399,
+			"column": 3,
+			"character": 10391
+		},
+		"end": {
+			"line": 403,
+			"column": 19,
+			"character": 10540
 		}
 	}
 ]
@@ -3444,7 +3528,7 @@ WarningIcon.render = function () {
 };
 
 export default WarningIcon;
-=== 555 src/routes/+layout.svelte	js
+=== 575 src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -3455,7 +3539,7 @@ function _layout($$renderer, $$props) {
 		($$renderer) => {
 			let { children } = $$props;
 
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout

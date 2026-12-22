@@ -7,6 +7,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
 use super::{ClientCompilationContext, Frag, Lists, NodeVar, R};
 use crate::lower::attributes::{DynamicTag, dynamic_tag, is_behaviour, single_expression};
 use crate::lower::builder::Runtime;
+use crate::render_plan::Namespace;
 
 impl<'o> ClientCompilationContext<'_, 'o> {
     pub(super) fn dynamic_element(
@@ -89,8 +90,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         body.extend(self.fragment(element.children)?);
         let callback = (!body.is_empty())
             .then(|| b.arrow_block(b.parameters([name.name(), "$$anchor"]), body, false));
-        let namespace = self.dynamic_namespace(attributes);
-        let foreign = self.plan.named(identifier) != crate::render_plan::Namespace::Html;
+        let plan = self.plan.named(identifier);
+        let namespace = self.dynamic_namespace(attributes, plan);
         let location = self.location(tree.node(identifier).span.start_offset, false);
         let mut statements = if location.is_some() {
             self.tag_checks(&get_tag, !tree.children(element.children).is_empty())
@@ -102,7 +103,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             vec![
                 Some(node.id(b)),
                 Some(get_tag),
-                Some(b.boolean(foreign)),
+                Some(b.boolean(plan == Namespace::Svg)),
                 callback,
                 namespace,
                 location,
@@ -128,15 +129,23 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         checks
     }
 
-    fn dynamic_namespace(&self, attributes: &[Attribute]) -> Option<Expression<'o>> {
+    /// The namespace `$.element` creates the element in: its `xmlns` expression, or the
+    /// `MathML` one for a `MathML` element.
+    fn dynamic_namespace(
+        &self,
+        attributes: &[Attribute],
+        plan: Namespace,
+    ) -> Option<Expression<'o>> {
+        let b = self.b;
         let namespace = attributes.iter().find(|a| {
             a.name.text(self.source_text) == "xmlns"
                 && !matches!(a.value, AttributeValue::Static(_))
         });
-        namespace.map(|a| {
-            let value =
-                self.expression(single_expression(&a.value).expect("a namespace expression"));
-            self.b.arrow(self.b.parameters([]), value)
-        })
+        let value = namespace
+            .map(|a| self.expression(single_expression(&a.value).expect("a namespace expression")))
+            .or_else(|| {
+                (plan == Namespace::Mathml).then(|| b.string("http://www.w3.org/1998/Math/MathML"))
+            })?;
+        Some(b.arrow(b.parameters([]), value))
     }
 }

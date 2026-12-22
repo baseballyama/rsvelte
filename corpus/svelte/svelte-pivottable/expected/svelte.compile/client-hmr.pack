@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 1127 src/lib/PivotTable.svelte	js
+=== 1151 src/lib/PivotTable.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -41,12 +41,14 @@ if (import.meta.hot) {
 	PivotTable = $.hmr(PivotTable);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		PivotTable[$.HMR].update(module.default);
 	});
 }
 
 export default PivotTable;
-=== 9809 src/lib/PivotTableUI.svelte	js
+=== 9833 src/lib/PivotTableUI.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -453,12 +455,14 @@ if (import.meta.hot) {
 	PivotTableUI = $.hmr(PivotTableUI);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		PivotTableUI[$.HMR].update(module.default);
 	});
 }
 
 export default PivotTableUI;
-=== 4927 src/lib/PlotlyRenderer.svelte	js
+=== 4951 src/lib/PlotlyRenderer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -658,12 +662,14 @@ if (import.meta.hot) {
 	PlotlyRenderer = $.hmr(PlotlyRenderer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		PlotlyRenderer[$.HMR].update(module.default);
 	});
 }
 
 export default PlotlyRenderer;
-=== 2822 src/lib/ScatterRenderer.svelte	js
+=== 2846 src/lib/ScatterRenderer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -790,12 +796,14 @@ if (import.meta.hot) {
 	ScatterRenderer = $.hmr(ScatterRenderer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		ScatterRenderer[$.HMR].update(module.default);
 	});
 }
 
 export default ScatterRenderer;
-=== 2304 src/lib/TSVExportRenderer.svelte	js
+=== 2328 src/lib/TSVExportRenderer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -878,12 +886,32 @@ if (import.meta.hot) {
 	TSVExportRenderer = $.hmr(TSVExportRenderer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TSVExportRenderer[$.HMR].update(module.default);
 	});
 }
 
 export default TSVExportRenderer;
-=== 22316 src/lib/TableRenderer.svelte	js
+=== 311 src/lib/TSVExportRenderer.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 52,
+			"column": 10,
+			"character": 1508
+		},
+		"end": {
+			"line": 52,
+			"column": 20,
+			"character": 1518
+		}
+	}
+]
+
+=== 22340 src/lib/TableRenderer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1609,6 +1637,8 @@ if (import.meta.hot) {
 	TableRenderer = $.hmr(TableRenderer);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TableRenderer[$.HMR].update(module.default);
 	});
 }
@@ -1616,11 +1646,11 @@ if (import.meta.hot) {
 export default TableRenderer;
 
 $.delegate(['click']);
-=== 366 src/lib/TableRenderer.svelte	warnings.json
+=== 6082 src/lib/TableRenderer.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 45,
@@ -1631,10 +1661,220 @@ $.delegate(['click']);
 			"column": 54,
 			"character": 447
 		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 166,
+			"column": 12,
+			"character": 6781
+		},
+		"end": {
+			"line": 166,
+			"column": 80,
+			"character": 6849
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 167,
+			"column": 12,
+			"character": 6862
+		},
+		"end": {
+			"line": 167,
+			"column": 74,
+			"character": 6924
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 180,
+			"column": 20,
+			"character": 7462
+		},
+		"end": {
+			"line": 180,
+			"column": 57,
+			"character": 7499
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 208,
+			"column": 20,
+			"character": 8643
+		},
+		"end": {
+			"line": 208,
+			"column": 88,
+			"character": 8711
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 209,
+			"column": 20,
+			"character": 8732
+		},
+		"end": {
+			"line": 209,
+			"column": 82,
+			"character": 8794
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 227,
+			"column": 12,
+			"character": 9350
+		},
+		"end": {
+			"line": 227,
+			"column": 74,
+			"character": 9412
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 228,
+			"column": 12,
+			"character": 9425
+		},
+		"end": {
+			"line": 228,
+			"column": 73,
+			"character": 9486
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 229,
+			"column": 12,
+			"character": 9499
+		},
+		"end": {
+			"line": 229,
+			"column": 61,
+			"character": 9548
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 233,
+			"column": 20,
+			"character": 9702
+		},
+		"end": {
+			"line": 233,
+			"column": 88,
+			"character": 9770
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 234,
+			"column": 20,
+			"character": 9791
+		},
+		"end": {
+			"line": 234,
+			"column": 86,
+			"character": 9857
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 235,
+			"column": 20,
+			"character": 9878
+		},
+		"end": {
+			"line": 235,
+			"column": 91,
+			"character": 9949
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 262,
+			"column": 20,
+			"character": 11340
+		},
+		"end": {
+			"line": 262,
+			"column": 81,
+			"character": 11401
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 263,
+			"column": 20,
+			"character": 11422
+		},
+		"end": {
+			"line": 263,
+			"column": 81,
+			"character": 11483
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 292,
+			"column": 16,
+			"character": 12756
+		},
+		"end": {
+			"line": 292,
+			"column": 78,
+			"character": 12818
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 293,
+			"column": 16,
+			"character": 12835
+		},
+		"end": {
+			"line": 293,
+			"column": 77,
+			"character": 12896
+		}
 	}
 ]
 
-=== 3244 src/lib/UI/Aggregators.svelte	js
+=== 3268 src/lib/UI/Aggregators.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1776,12 +2016,14 @@ if (import.meta.hot) {
 	Aggregators = $.hmr(Aggregators);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Aggregators[$.HMR].update(module.default);
 	});
 }
 
 export default Aggregators;
-=== 2522 src/lib/UI/DnDCell.svelte	js
+=== 2546 src/lib/UI/DnDCell.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1896,6 +2138,8 @@ if (import.meta.hot) {
 	DnDCell = $.hmr(DnDCell);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DnDCell[$.HMR].update(module.default);
 	});
 }
@@ -1909,7 +2153,7 @@ export default DnDCell;
         position: relative;
     }
 
-=== 2017 src/lib/UI/Draggable.svelte	js
+=== 2041 src/lib/UI/Draggable.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1982,13 +2226,15 @@ if (import.meta.hot) {
 	Draggable = $.hmr(Draggable);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-4amd0x');
 		Draggable[$.HMR].update(module.default);
 	});
 }
 
 export default Draggable;
-=== 3019 src/lib/UI/DraggableAttribute.svelte	js
+=== 3043 src/lib/UI/DraggableAttribute.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2107,6 +2353,8 @@ if (import.meta.hot) {
 	DraggableAttribute = $.hmr(DraggableAttribute);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		DraggableAttribute[$.HMR].update(module.default);
 	});
 }
@@ -2114,7 +2362,7 @@ if (import.meta.hot) {
 export default DraggableAttribute;
 
 $.delegate(['click']);
-=== 3533 src/lib/UI/Dropdown.svelte	js
+=== 3557 src/lib/UI/Dropdown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2247,6 +2495,8 @@ if (import.meta.hot) {
 	Dropdown = $.hmr(Dropdown);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Dropdown[$.HMR].update(module.default);
 	});
 }
@@ -2254,7 +2504,39 @@ if (import.meta.hot) {
 export default Dropdown;
 
 $.delegate(['click']);
-=== 6452 src/lib/UI/FilterBox.svelte	js
+=== 652 src/lib/UI/Dropdown.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 25,
+			"character": 243
+		},
+		"end": {
+			"line": 10,
+			"column": 41,
+			"character": 259
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 34,
+			"column": 20,
+			"character": 1154
+		},
+		"end": {
+			"line": 34,
+			"column": 64,
+			"character": 1198
+		}
+	}
+]
+
+=== 6476 src/lib/UI/FilterBox.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2477,6 +2759,8 @@ if (import.meta.hot) {
 	FilterBox = $.hmr(FilterBox);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		FilterBox[$.HMR].update(module.default);
 	});
 }
@@ -2484,11 +2768,11 @@ if (import.meta.hot) {
 export default FilterBox;
 
 $.delegate(['click']);
-=== 361 src/lib/UI/FilterBox.svelte	warnings.json
+=== 677 src/lib/UI/FilterBox.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `name`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `name`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 13,
 			"column": 42,
@@ -2499,10 +2783,24 @@ $.delegate(['click']);
 			"column": 46,
 			"character": 329
 		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 61,
+			"column": 71,
+			"character": 1915
+		},
+		"end": {
+			"line": 61,
+			"column": 79,
+			"character": 1923
+		}
 	}
 ]
 
-=== 5254 src/lib/UI/MainTable.svelte	js
+=== 5278 src/lib/UI/MainTable.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2672,12 +2970,14 @@ if (import.meta.hot) {
 	MainTable = $.hmr(MainTable);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		MainTable[$.HMR].update(module.default);
 	});
 }
 
 export default MainTable;
-=== 1743 src/lib/UI/Plotly.svelte	js
+=== 1767 src/lib/UI/Plotly.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2748,6 +3048,8 @@ if (import.meta.hot) {
 	Plotly_1 = $.hmr(Plotly_1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		Plotly_1[$.HMR].update(module.default);
 	});
 }
@@ -2829,7 +3131,7 @@ export default Plotly_1;
         border: 2px dashed red;
     } */
 
-=== 6854 src/routes/+page.svelte	js
+=== 6878 src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3071,6 +3373,8 @@ if (import.meta.hot) {
 	_page = $.hmr(_page);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1uha8ag');
 		_page[$.HMR].update(module.default);
 	});

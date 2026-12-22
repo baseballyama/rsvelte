@@ -15,7 +15,7 @@ use crate::computation::CompileConfiguration;
 use crate::{Configuration, CssHash, Development, Target};
 
 /// The version of the official compiler whose output this compiler reproduces.
-pub const VERSION: &str = "5.59.1";
+pub const VERSION: &str = "5.62.0";
 
 /// The filename of a source the caller did not name.
 pub const UNKNOWN_FILENAME: &str = "(unknown)";

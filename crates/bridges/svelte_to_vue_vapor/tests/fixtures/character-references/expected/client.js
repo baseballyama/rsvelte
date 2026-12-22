@@ -137,13 +137,13 @@ const $$v_n5 = $$v_template("<span> </span>");
 const $$v_n8 = $$v_template("<button>");
 const $$v_n10 = $$v_template("<span>change</span>");
 const $$v_n13 = $$v_template("<span> </span>");
-const $$v_n16 = $$v_template("<p title=\"&amp;notit;|&amp;amp_|&amp;amp=|©!|\n|{|f\">");
+const $$v_n16 = $$v_template("<p title=\"&amp;notit;|&amp;amp_|&amp;amp=|©!|\n|{|fj\">");
 const $$v_n18 = $$v_template("<span>&notit;|&amp_|&amp=|&copy!|&#10;|&lbrace;|&fjlig;|&unknown;</span>");
 const $$v_n21 = $$v_template("<span> </span>");
 const $$v_n24 = $$v_template("<p>");
 const $$v_n26 = $$v_template(" ");
 const $$v_n28 = $$v_template("<span> </span>");
-const $$v_n31 = $$v_template("<p title=\"Asuffix|€|\0|\0|󠄀|\0\">");
+const $$v_n31 = $$v_template("<p title=\"Asuffix|€|�|𰀀|󠄀|�\">");
 const $$v_n33 = $$v_template("<span>&#65suffix|&#x80|&#xD800;|&#x30000;|&#xE0100;|&#999999999999999999999;</span>");
 const $$v_n36 = $$v_template("<span> </span>");
 const $$v_n39 = $$v_template("<div>");
@@ -154,7 +154,7 @@ export default $$v_defineVaporComponent({
 	inheritAttrs: false,
 	setup(__props) {
 		const count = $$ref(0);
-		$$v_watchPostEffect(() => document.title = ["f ©   title"].join(""));
+		$$v_watchPostEffect(() => document.title = ["fj ©   title"].join(""));
 		$$v_insert([[]], document.head);
 		$$v_onScopeDispose(() => $$v_remove([[]], document.head));
 		const $$v_n1 = $$v_n0();
@@ -198,8 +198,8 @@ export default $$v_defineVaporComponent({
 		$$v_insert([$$v_n42, $$v_n45], $$v_n40);
 		$$v_renderEffect(() => {
 			$$v_setAttr($$v_n25, "title", `${count.value ?? ""}:&notit;|&amp_|&amp=|©!|
-|{|f`);
-			$$v_setText($$v_n27, `${count.value ?? ""}:¬it;|&_|&=|©!| |{|f`);
+|{|fj`);
+			$$v_setText($$v_n27, `${count.value ?? ""}:¬it;|&_|&=|©!| |{|fj`);
 		});
 		return [
 			[],

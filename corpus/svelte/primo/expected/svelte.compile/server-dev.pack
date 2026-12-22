@@ -39,7 +39,7 @@
 		font-size: 10px;
 	}
 
-=== 7682 src/lib/builder/Primo.svelte	js
+=== 7734 src/lib/builder/Primo.svelte	js
 Primo[$.FILENAME] = 'src/lib/builder/Primo.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -189,7 +189,7 @@ function Primo($$renderer, $$props) {
 
 			Toolbar($$renderer, {
 				children: $.prevent_snippet_stringification(($$renderer) => {
-					toolbar?.($$renderer);
+					$.validate_snippet(toolbar, true)?.($$renderer);
 					$$renderer.push(`<!---->`);
 				}),
 				$$slots: { default: true }
@@ -277,7 +277,7 @@ function Primo($$renderer, $$props) {
 						class: 'relative bg-white',
 						defaultSize: 80,
 						children: $.prevent_snippet_stringification(($$renderer) => {
-							children?.($$renderer);
+							$.validate_snippet(children, true)?.($$renderer);
 							$$renderer.push(`<!---->`);
 						}),
 						$$slots: { default: true }
@@ -302,11 +302,11 @@ Primo.render = function () {
 };
 
 export default Primo;
-=== 723 src/lib/builder/Primo.svelte	warnings.json
+=== 731 src/lib/builder/Primo.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `site`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `site`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 36,
 			"column": 33,
@@ -1325,11 +1325,11 @@ CodeMirror.render = function () {
 };
 
 export default CodeMirror;
-=== 3247 src/lib/builder/components/CodeEditor/CodeMirror.svelte	warnings.json
+=== 3311 src/lib/builder/components/CodeEditor/CodeMirror.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `mode`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `mode`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 398,
 			"column": 30,
@@ -1343,7 +1343,7 @@ export default CodeMirror;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `disabled`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `disabled`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 459,
 			"column": 27,
@@ -1357,7 +1357,7 @@ export default CodeMirror;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `mode`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `mode`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 464,
 			"column": 8,
@@ -1371,7 +1371,7 @@ export default CodeMirror;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `mode`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `mode`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 569,
 			"column": 7,
@@ -1385,7 +1385,7 @@ export default CodeMirror;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `completions`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `completions`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 569,
 			"column": 106,
@@ -1399,7 +1399,7 @@ export default CodeMirror;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `mode`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `mode`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 570,
 			"column": 7,
@@ -1413,7 +1413,7 @@ export default CodeMirror;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `mode`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `mode`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 571,
 			"column": 7,
@@ -1427,7 +1427,7 @@ export default CodeMirror;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `mode`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `mode`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 571,
 			"column": 47,
@@ -2500,11 +2500,11 @@ ComponentPreview.render = function () {
 };
 
 export default ComponentPreview;
-=== 1459 src/lib/builder/components/ComponentPreview.svelte	warnings.json
+=== 3189 src/lib/builder/components/ComponentPreview.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `code`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `code`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 423,
 			"column": 25,
@@ -2518,7 +2518,7 @@ export default ComponentPreview;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `code`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `code`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 423,
 			"column": 39,
@@ -2532,7 +2532,7 @@ export default ComponentPreview;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 453,
 			"column": 29,
@@ -2546,7 +2546,7 @@ export default ComponentPreview;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 454,
 			"column": 34,
@@ -2556,6 +2556,76 @@ export default ComponentPreview;
 			"line": 454,
 			"column": 38,
 			"character": 12105
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 508,
+			"column": 25,
+			"character": 13653
+		},
+		"end": {
+			"line": 508,
+			"column": 56,
+			"character": 13684
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 528,
+			"column": 40,
+			"character": 14339
+		},
+		"end": {
+			"line": 528,
+			"column": 53,
+			"character": 14352
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 533,
+			"column": 3,
+			"character": 14542
+		},
+		"end": {
+			"line": 533,
+			"column": 35,
+			"character": 14574
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 550,
+			"column": 7,
+			"character": 15055
+		},
+		"end": {
+			"line": 555,
+			"column": 9,
+			"character": 15211
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 584,
+			"column": 85,
+			"character": 16053
+		},
+		"end": {
+			"line": 584,
+			"column": 114,
+			"character": 16082
 		}
 	}
 ]
@@ -2836,6 +2906,80 @@ Condition.render = function () {
 };
 
 export default Condition;
+=== 1705 src/lib/builder/components/Fields/Condition.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 27,
+			"column": 23,
+			"character": 694
+		},
+		"end": {
+			"line": 27,
+			"column": 38,
+			"character": 709
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 33,
+			"column": 3,
+			"character": 866
+		},
+		"end": {
+			"line": 42,
+			"column": 5,
+			"character": 1244
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 52,
+			"column": 13,
+			"character": 1493
+		},
+		"end": {
+			"line": 52,
+			"column": 83,
+			"character": 1563
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 55,
+			"column": 56,
+			"character": 1736
+		},
+		"end": {
+			"line": 55,
+			"column": 116,
+			"character": 1796
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:toggle` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 60,
+			"column": 4,
+			"character": 1968
+		},
+		"end": {
+			"line": 62,
+			"column": 6,
+			"character": 2043
+		}
+	}
+]
+
 === 376 src/lib/builder/components/Fields/EntryContent.svelte	css
 
 	.dynamic-header.svelte-1fa7dtb {
@@ -3051,6 +3195,52 @@ EntryContent.render = function () {
 };
 
 export default EntryContent;
+=== 1140 src/lib/builder/components/Fields/EntryContent.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 111,
+			"column": 1,
+			"character": 3852
+		},
+		"end": {
+			"line": 111,
+			"column": 59,
+			"character": 3910
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 112,
+			"column": 1,
+			"character": 3912
+		},
+		"end": {
+			"line": 112,
+			"column": 81,
+			"character": 3992
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 113,
+			"column": 1,
+			"character": 3994
+		},
+		"end": {
+			"line": 113,
+			"column": 26,
+			"character": 4019
+		}
+	}
+]
+
 === 2595 src/lib/builder/components/Fields/FieldItem.svelte	css
 
 	.hidden.svelte-1v2427j {
@@ -3981,11 +4171,11 @@ FieldItem_1.render = function () {
 };
 
 export default FieldItem_1;
-=== 1455 src/lib/builder/components/Fields/FieldItem.svelte	warnings.json
+=== 6005 src/lib/builder/components/Fields/FieldItem.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `field`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `field`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 100,
 			"column": 25,
@@ -3999,7 +4189,7 @@ export default FieldItem_1;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `field`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `field`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 126,
 			"column": 38,
@@ -4013,7 +4203,7 @@ export default FieldItem_1;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `field`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `field`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 223,
 			"column": 27,
@@ -4027,7 +4217,7 @@ export default FieldItem_1;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `field`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `field`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 224,
 			"column": 31,
@@ -4037,6 +4227,188 @@ export default FieldItem_1;
 			"line": 224,
 			"column": 36,
 			"character": 7695
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 239,
+			"column": 27,
+			"character": 8085
+		},
+		"end": {
+			"line": 239,
+			"column": 42,
+			"character": 8100
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 240,
+			"column": 30,
+			"character": 8148
+		},
+		"end": {
+			"line": 240,
+			"column": 43,
+			"character": 8161
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 253,
+			"column": 4,
+			"character": 8596
+		},
+		"end": {
+			"line": 288,
+			"column": 6,
+			"character": 10162
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:keydown` to forward events is deprecated. Accept and forward a callback prop such as `onkeydown` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 431,
+			"column": 5,
+			"character": 13851
+		},
+		"end": {
+			"line": 431,
+			"column": 15,
+			"character": 13861
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:keydown` to forward events is deprecated. Accept and forward a callback prop such as `onkeydown` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 489,
+			"column": 5,
+			"character": 15804
+		},
+		"end": {
+			"line": 489,
+			"column": 15,
+			"character": 15814
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 559,
+			"column": 21,
+			"character": 17573
+		},
+		"end": {
+			"line": 559,
+			"column": 47,
+			"character": 17599
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 563,
+			"column": 4,
+			"character": 17665
+		},
+		"end": {
+			"line": 565,
+			"column": 6,
+			"character": 17746
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 571,
+			"column": 4,
+			"character": 17830
+		},
+		"end": {
+			"line": 574,
+			"column": 6,
+			"character": 17993
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 580,
+			"column": 4,
+			"character": 18079
+		},
+		"end": {
+			"line": 582,
+			"column": 6,
+			"character": 18160
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 588,
+			"column": 4,
+			"character": 18246
+		},
+		"end": {
+			"line": 590,
+			"column": 6,
+			"character": 18327
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 596,
+			"column": 4,
+			"character": 18402
+		},
+		"end": {
+			"line": 598,
+			"column": 6,
+			"character": 18483
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 604,
+			"column": 4,
+			"character": 18567
+		},
+		"end": {
+			"line": 606,
+			"column": 6,
+			"character": 18648
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 615,
+			"column": 4,
+			"character": 18846
+		},
+		"end": {
+			"line": 618,
+			"column": 6,
+			"character": 19004
 		}
 	}
 ]
@@ -4548,11 +4920,11 @@ FieldsContent.render = function () {
 };
 
 export default FieldsContent;
-=== 365 src/lib/builder/components/Fields/FieldsContent.svelte	warnings.json
+=== 1440 src/lib/builder/components/Fields/FieldsContent.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `entity`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `entity`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 77,
 			"column": 87,
@@ -4562,6 +4934,48 @@ export default FieldsContent;
 			"line": 77,
 			"column": 93,
 			"character": 2547
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 203,
+			"column": 2,
+			"character": 6481
+		},
+		"end": {
+			"line": 203,
+			"column": 58,
+			"character": 6537
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 209,
+			"column": 6,
+			"character": 6689
+		},
+		"end": {
+			"line": 209,
+			"column": 43,
+			"character": 6726
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 235,
+			"column": 6,
+			"character": 7510
+		},
+		"end": {
+			"line": 235,
+			"column": 43,
+			"character": 7547
 		}
 	}
 ]
@@ -4728,6 +5142,24 @@ PageField.render = function () {
 };
 
 export default PageField;
+=== 340 src/lib/builder/components/Fields/PageField.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 25,
+			"column": 3,
+			"character": 865
+		},
+		"end": {
+			"line": 32,
+			"column": 5,
+			"character": 998
+		}
+	}
+]
+
 === 416 src/lib/builder/components/Fields/PageFieldField.svelte	css
 
 	.container.svelte-piuez1 {
@@ -4937,6 +5369,24 @@ PageFieldField.render = function () {
 };
 
 export default PageFieldField;
+=== 344 src/lib/builder/components/Fields/PageFieldField.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 115,
+			"column": 4,
+			"character": 3951
+		},
+		"end": {
+			"line": 125,
+			"column": 6,
+			"character": 4333
+		}
+	}
+]
+
 === 64 src/lib/builder/components/Fields/PageListField.svelte	css
 
 	.container.svelte-yy6369 {
@@ -4998,6 +5448,24 @@ PageListField.render = function () {
 };
 
 export default PageListField;
+=== 340 src/lib/builder/components/Fields/PageListField.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 3,
+			"character": 503
+		},
+		"end": {
+			"line": 24,
+			"column": 5,
+			"character": 636
+		}
+	}
+]
+
 === 1655 src/lib/builder/components/Fields/SelectField.svelte	css
 
 	.SelectField.svelte-1r2bcda {
@@ -5274,11 +5742,11 @@ SelectField.render = function () {
 };
 
 export default SelectField;
-=== 362 src/lib/builder/components/Fields/SelectField.svelte	warnings.json
+=== 709 src/lib/builder/components/Fields/SelectField.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `field`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `field`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 12,
 			"column": 22,
@@ -5288,6 +5756,20 @@ export default SelectField;
 			"line": 12,
 			"column": 27,
 			"character": 466
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 83,
+			"column": 5,
+			"character": 2678
+		},
+		"end": {
+			"line": 86,
+			"column": 7,
+			"character": 2793
 		}
 	}
 ]
@@ -5397,6 +5879,24 @@ SiteFieldField.render = function () {
 };
 
 export default SiteFieldField;
+=== 342 src/lib/builder/components/Fields/SiteFieldField.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 63,
+			"column": 3,
+			"character": 1539
+		},
+		"end": {
+			"line": 70,
+			"column": 5,
+			"character": 1668
+		}
+	}
+]
+
 === 752 src/lib/builder/components/IFrame.svelte	css
 
 	.IFrame.svelte-1yiye7s {
@@ -5625,6 +6125,24 @@ IFrame.render = function () {
 };
 
 export default IFrame;
+=== 347 src/lib/builder/components/IFrame.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 143,
+			"column": 4,
+			"character": 3829
+		},
+		"end": {
+			"line": 143,
+			"column": 36,
+			"character": 3861
+		}
+	}
+]
+
 === 1418 src/lib/builder/components/IconPicker.svelte	css
 
 	.IconPicker.small.svelte-mby8vt {
@@ -5957,6 +6475,80 @@ IconPicker.render = function () {
 };
 
 export default IconPicker;
+=== 1612 src/lib/builder/components/IconPicker.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 82,
+			"column": 57,
+			"character": 2141
+		},
+		"end": {
+			"line": 82,
+			"column": 70,
+			"character": 2154
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 91,
+			"column": 3,
+			"character": 2339
+		},
+		"end": {
+			"line": 91,
+			"column": 19,
+			"character": 2355
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 93,
+			"column": 3,
+			"character": 2412
+		},
+		"end": {
+			"line": 95,
+			"column": 5,
+			"character": 2503
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 120,
+			"column": 7,
+			"character": 3105
+		},
+		"end": {
+			"line": 120,
+			"column": 35,
+			"character": 3133
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 159,
+			"column": 5,
+			"character": 3894
+		},
+		"end": {
+			"line": 159,
+			"column": 33,
+			"character": 3922
+		}
+	}
+]
+
 === 806 src/lib/builder/components/ImageEditorOverlay.svelte	css
 
 	.image-editor-overlay.svelte-o8c9g0 {
@@ -7155,11 +7747,11 @@ PageType_Sidebar.render = function () {
 };
 
 export default PageType_Sidebar;
-=== 368 src/lib/builder/components/Sidebar/PageType_Sidebar.svelte	warnings.json
+=== 2483 src/lib/builder/components/Sidebar/PageType_Sidebar.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `page_type`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `page_type`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 54,
 			"column": 33,
@@ -7169,6 +7761,90 @@ export default PageType_Sidebar;
 			"line": 54,
 			"column": 42,
 			"character": 2639
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 342,
+			"column": 7,
+			"character": 11054
+		},
+		"end": {
+			"line": 342,
+			"column": 94,
+			"character": 11141
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 343,
+			"column": 7,
+			"character": 11149
+		},
+		"end": {
+			"line": 343,
+			"column": 36,
+			"character": 11178
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 344,
+			"column": 59,
+			"character": 11238
+		},
+		"end": {
+			"line": 344,
+			"column": 83,
+			"character": 11262
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:toggle` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 351,
+			"column": 9,
+			"character": 11434
+		},
+		"end": {
+			"line": 371,
+			"column": 11,
+			"character": 12249
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:edit` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 372,
+			"column": 9,
+			"character": 12259
+		},
+		"end": {
+			"line": 372,
+			"column": 54,
+			"character": 12304
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:delete` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 373,
+			"column": 9,
+			"character": 12314
+		},
+		"end": {
+			"line": 376,
+			"column": 11,
+			"character": 12408
 		}
 	}
 ]
@@ -7575,6 +8251,38 @@ Page_Sidebar.render = function () {
 };
 
 export default Page_Sidebar;
+=== 655 src/lib/builder/components/Sidebar/Page_Sidebar.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 99,
+			"column": 9,
+			"character": 3430
+		},
+		"end": {
+			"line": 99,
+			"column": 33,
+			"character": 3454
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 134,
+			"column": 32,
+			"character": 4464
+		},
+		"end": {
+			"line": 134,
+			"column": 56,
+			"character": 4488
+		}
+	}
+]
+
 === 2098 src/lib/builder/components/Sidebar/Sidebar_Symbol.svelte	css
 
 	.sidebar-symbol.svelte-ykqz1w {
@@ -8307,11 +9015,11 @@ Sidebar_Symbol.render = function () {
 };
 
 export default Sidebar_Symbol;
-=== 365 src/lib/builder/components/Sidebar/Sidebar_Symbol.svelte	warnings.json
+=== 1086 src/lib/builder/components/Sidebar/Sidebar_Symbol.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `symbol`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `symbol`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 50,
 			"column": 23,
@@ -8321,6 +9029,34 @@ export default Sidebar_Symbol;
 			"line": 50,
 			"column": 29,
 			"character": 1877
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:toggle` to forward events is deprecated. Accept and forward a callback prop such as `ontoggle` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 264,
+			"column": 119,
+			"character": 8299
+		},
+		"end": {
+			"line": 264,
+			"column": 128,
+			"character": 8308
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 305,
+			"column": 31,
+			"character": 9155
+		},
+		"end": {
+			"line": 305,
+			"column": 63,
+			"character": 9187
 		}
 	}
 ]
@@ -8445,7 +9181,7 @@ export default PrimoButton;
 		}
 	}
 
-=== 1669 src/lib/builder/components/buttons/SaveButton.svelte	js
+=== 1695 src/lib/builder/components/buttons/SaveButton.svelte	js
 SaveButton[$.FILENAME] = 'src/lib/builder/components/buttons/SaveButton.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -8490,7 +9226,7 @@ function SaveButton($$renderer, $$props) {
 				}
 			} else {
 				$$renderer.push('<!--[-1-->');
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!---->`);
 			}
 
@@ -8506,6 +9242,24 @@ SaveButton.render = function () {
 };
 
 export default SaveButton;
+=== 344 src/lib/builder/components/buttons/SaveButton.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 20,
+			"column": 25,
+			"character": 506
+		},
+		"end": {
+			"line": 20,
+			"column": 61,
+			"character": 542
+		}
+	}
+]
+
 === 40 src/lib/builder/field-types/Date.svelte	css
 
 	div.svelte-rrz7ta {
@@ -8783,6 +9537,24 @@ IconField.render = function () {
 };
 
 export default IconField;
+=== 344 src/lib/builder/field-types/IconField.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 56,
+			"column": 48,
+			"character": 1508
+		},
+		"end": {
+			"line": 56,
+			"column": 98,
+			"character": 1558
+		}
+	}
+]
+
 === 2841 src/lib/builder/field-types/ImageField.svelte	css
 
 	.svelte-1k4e24l {
@@ -9214,6 +9986,24 @@ ImageField.render = function () {
 };
 
 export default ImageField;
+=== 348 src/lib/builder/field-types/ImageField.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 179,
+			"column": 49,
+			"character": 5674
+		},
+		"end": {
+			"line": 179,
+			"column": 64,
+			"character": 5689
+		}
+	}
+]
+
 === 516 src/lib/builder/field-types/Information.svelte	css
 
 	.main.svelte-1oatjoc {
@@ -9554,6 +10344,52 @@ Link.render = function () {
 };
 
 export default Link;
+=== 1034 src/lib/builder/field-types/Link.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 117,
+			"column": 12,
+			"character": 3083
+		},
+		"end": {
+			"line": 117,
+			"column": 46,
+			"character": 3117
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 121,
+			"column": 12,
+			"character": 3262
+		},
+		"end": {
+			"line": 121,
+			"column": 45,
+			"character": 3295
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 131,
+			"column": 5,
+			"character": 3570
+		},
+		"end": {
+			"line": 136,
+			"column": 7,
+			"character": 3799
+		}
+	}
+]
+
 === 238 src/lib/builder/field-types/Markdown.svelte	css
 
 	label.svelte-1ntnb93 {
@@ -9606,6 +10442,24 @@ Markdown.render = function () {
 };
 
 export default Markdown;
+=== 344 src/lib/builder/field-types/Markdown.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 26,
+			"column": 56,
+			"character": 722
+		},
+		"end": {
+			"line": 26,
+			"column": 111,
+			"character": 777
+		}
+	}
+]
+
 === 41 src/lib/builder/field-types/Number.svelte	css
 
 	div.svelte-1cqjwkz {
@@ -9713,6 +10567,24 @@ PageField.render = function () {
 };
 
 export default PageField;
+=== 340 src/lib/builder/field-types/PageField.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 26,
+			"column": 2,
+			"character": 910
+		},
+		"end": {
+			"line": 28,
+			"column": 4,
+			"character": 997
+		}
+	}
+]
+
 === 4313 src/lib/builder/field-types/PageFieldField.svelte	js
 PageFieldField[$.FILENAME] = 'src/lib/builder/field-types/PageFieldField.svelte';
 
@@ -9843,6 +10715,24 @@ PageFieldField.render = function () {
 };
 
 export default PageFieldField;
+=== 380 src/lib/builder/field-types/PageFieldField.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 90,
+			"column": 1,
+			"character": 2658
+		},
+		"end": {
+			"line": 90,
+			"column": 47,
+			"character": 2704
+		}
+	}
+]
+
 === 420 src/lib/builder/field-types/PageList.svelte	css
 
 	.page-list.svelte-1wy94tl {
@@ -10120,7 +11010,7 @@ RepeaterField.render = function () {
 };
 
 export default RepeaterField;
-=== 363 src/lib/builder/field-types/RepeaterField.svelte	warnings.json
+=== 4329 src/lib/builder/field-types/RepeaterField.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
@@ -10134,6 +11024,160 @@ export default RepeaterField;
 			"line": 67,
 			"column": 14,
 			"character": 1797
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 91,
+			"column": 3,
+			"character": 2286
+		},
+		"end": {
+			"line": 91,
+			"column": 31,
+			"character": 2314
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 92,
+			"column": 3,
+			"character": 2318
+		},
+		"end": {
+			"line": 92,
+			"column": 49,
+			"character": 2364
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 93,
+			"column": 3,
+			"character": 2368
+		},
+		"end": {
+			"line": 93,
+			"column": 60,
+			"character": 2425
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 94,
+			"column": 3,
+			"character": 2429
+		},
+		"end": {
+			"line": 94,
+			"column": 44,
+			"character": 2470
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:toggle` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 109,
+			"column": 5,
+			"character": 2716
+		},
+		"end": {
+			"line": 109,
+			"column": 87,
+			"character": 2798
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:toggleall` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 110,
+			"column": 5,
+			"character": 2804
+		},
+		"end": {
+			"line": 115,
+			"column": 7,
+			"character": 3049
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:hover` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 116,
+			"column": 5,
+			"character": 3055
+		},
+		"end": {
+			"line": 119,
+			"column": 7,
+			"character": 3146
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:move` to forward events is deprecated. Accept and forward a callback prop such as `onmove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 122,
+			"column": 5,
+			"character": 3190
+		},
+		"end": {
+			"line": 122,
+			"column": 12,
+			"character": 3197
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:remove` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 123,
+			"column": 5,
+			"character": 3203
+		},
+		"end": {
+			"line": 132,
+			"column": 7,
+			"character": 3510
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:keydown` to forward events is deprecated. Accept and forward a callback prop such as `onkeydown` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 133,
+			"column": 5,
+			"character": 3516
+		},
+		"end": {
+			"line": 133,
+			"column": 15,
+			"character": 3526
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:add` to forward events is deprecated. Accept and forward a callback prop such as `onadd` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 134,
+			"column": 5,
+			"character": 3532
+		},
+		"end": {
+			"line": 134,
+			"column": 11,
+			"character": 3538
 		}
 	}
 ]
@@ -10485,6 +11529,24 @@ RepeaterFieldItem.render = function () {
 };
 
 export default RepeaterFieldItem;
+=== 347 src/lib/builder/field-types/RepeaterFieldItem.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 139,
+			"column": 1,
+			"character": 4132
+		},
+		"end": {
+			"line": 139,
+			"column": 60,
+			"character": 4191
+		}
+	}
+]
+
 === 1214 src/lib/builder/field-types/RichText.svelte	css
 
 	.RichText.svelte-w985o7 {
@@ -11451,6 +12513,24 @@ SelectField.render = function () {
 };
 
 export default SelectField;
+=== 345 src/lib/builder/field-types/SelectField.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 39,
+			"column": 98,
+			"character": 1155
+		},
+		"end": {
+			"line": 39,
+			"column": 176,
+			"character": 1233
+		}
+	}
+]
+
 === 1 src/lib/builder/field-types/SiteField.svelte	css
 
 
@@ -11569,6 +12649,24 @@ SiteField.render = function () {
 };
 
 export default SiteField;
+=== 380 src/lib/builder/field-types/SiteField.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 65,
+			"column": 1,
+			"character": 1864
+		},
+		"end": {
+			"line": 65,
+			"column": 47,
+			"character": 1910
+		}
+	}
+]
+
 === 476 src/lib/builder/field-types/Slider.svelte	css
 
 	div.svelte-eoac43 {
@@ -11881,7 +12979,7 @@ export default URL;
 		}
 	}
 
-=== 2699 src/lib/builder/ui/Button.svelte	js
+=== 2719 src/lib/builder/ui/Button.svelte	js
 Button[$.FILENAME] = 'src/lib/builder/ui/Button.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -11950,7 +13048,7 @@ function Button($$renderer, $$props) {
 
 			if (children) {
 				$$renderer.push('<!--[0-->');
-				children($$renderer);
+				$.validate_snippet(children)($$renderer);
 				$$renderer.push(`<!---->`);
 			} else if (label) {
 				$$renderer.push(`<!--[1--><span${$.attr_class('', void 0, { 'hidden': loading })}>`);
@@ -11982,6 +13080,38 @@ Button.render = function () {
 };
 
 export default Button;
+=== 685 src/lib/builder/ui/Button.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 8,
+			"character": 937
+		},
+		"end": {
+			"line": 28,
+			"column": 30,
+			"character": 959
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 35,
+			"column": 8,
+			"character": 1062
+		},
+		"end": {
+			"line": 35,
+			"column": 30,
+			"character": 1084
+		}
+	}
+]
+
 === 1297 src/lib/builder/ui/Card.svelte	css
 
 	.Card.svelte-4b7mq8 {
@@ -12045,7 +13175,7 @@ export default Button;
 		}
 	}
 
-=== 3624 src/lib/builder/ui/Card.svelte	js
+=== 3702 src/lib/builder/ui/Card.svelte	js
 Card[$.FILENAME] = 'src/lib/builder/ui/Card.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -12155,9 +13285,9 @@ function Card($$renderer, $$props) {
 			if (!hidden) {
 				$$renderer.push(`<!--[0--><div class="card-body svelte-4b7mq8">`);
 				$.push_element($$renderer, 'div', 71, 3);
-				body?.($$renderer);
+				$.validate_snippet(body, true)?.($$renderer);
 				$$renderer.push(`<!----> `);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></div>`);
 				$.pop_element();
 			} else {
@@ -12165,7 +13295,7 @@ function Card($$renderer, $$props) {
 			}
 
 			$$renderer.push(`<!--]--> `);
-			footer?.($$renderer, { class: 'card-footer' });
+			$.validate_snippet(footer, true)?.($$renderer, { class: 'card-footer' });
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$$renderer.push(`</div>`);
@@ -12180,6 +13310,24 @@ Card.render = function () {
 };
 
 export default Card;
+=== 344 src/lib/builder/ui/Card.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 40,
+			"column": 23,
+			"character": 910
+		},
+		"end": {
+			"line": 40,
+			"column": 36,
+			"character": 923
+		}
+	}
+]
+
 === 6125 src/lib/builder/ui/Dropdown.svelte	js
 Dropdown[$.FILENAME] = 'src/lib/builder/ui/Dropdown.svelte';
 
@@ -12438,6 +13586,24 @@ IconButton.render = function () {
 };
 
 export default IconButton;
+=== 344 src/lib/builder/ui/IconButton.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 16,
+			"column": 26,
+			"character": 351
+		},
+		"end": {
+			"line": 16,
+			"column": 48,
+			"character": 373
+		}
+	}
+]
+
 === 1308 src/lib/builder/ui/LargeSwitch.svelte	css
 
 	.LargeSwitch.svelte-uxy6ld {
@@ -12626,6 +13792,38 @@ LargeSwitch.render = function () {
 };
 
 export default LargeSwitch;
+=== 687 src/lib/builder/ui/LargeSwitch.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 34,
+			"column": 20,
+			"character": 898
+		},
+		"end": {
+			"line": 34,
+			"column": 59,
+			"character": 937
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 42,
+			"column": 20,
+			"character": 1250
+		},
+		"end": {
+			"line": 42,
+			"column": 62,
+			"character": 1292
+		}
+	}
+]
+
 === 322 src/lib/builder/ui/Letter.svelte	css
 
 	.letter.svelte-1hg97mq {
@@ -13138,11 +14336,11 @@ Select.render = function () {
 };
 
 export default Select;
-=== 1454 src/lib/builder/ui/Select.svelte	warnings.json
+=== 3476 src/lib/builder/ui/Select.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `placement`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `placement`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 43,
 			"column": 2,
@@ -13156,7 +14354,7 @@ export default Select;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `fullwidth`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `fullwidth`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 45,
 			"column": 13,
@@ -13184,7 +14382,7 @@ export default Select;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `value`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 91,
 			"column": 25,
@@ -13194,6 +14392,90 @@ export default Select;
 			"line": 91,
 			"column": 30,
 			"character": 2552
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 113,
+			"column": 30,
+			"character": 3010
+		},
+		"end": {
+			"line": 113,
+			"column": 46,
+			"character": 3026
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 125,
+			"column": 41,
+			"character": 3334
+		},
+		"end": {
+			"line": 125,
+			"column": 58,
+			"character": 3351
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 125,
+			"column": 73,
+			"character": 3366
+		},
+		"end": {
+			"line": 125,
+			"column": 86,
+			"character": 3379
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 146,
+			"column": 49,
+			"character": 3937
+		},
+		"end": {
+			"line": 146,
+			"column": 66,
+			"character": 3954
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 150,
+			"column": 6,
+			"character": 4047
+		},
+		"end": {
+			"line": 150,
+			"column": 64,
+			"character": 4105
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 153,
+			"column": 8,
+			"character": 4154
+		},
+		"end": {
+			"line": 153,
+			"column": 45,
+			"character": 4191
 		}
 	}
 ]
@@ -13242,11 +14524,11 @@ Spinner.render = function () {
 };
 
 export default Spinner;
-=== 363 src/lib/builder/ui/Spinner.svelte	warnings.json
+=== 371 src/lib/builder/ui/Spinner.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `variant`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `variant`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 15,
 			"column": 3,
@@ -13904,8 +15186,36 @@ Toggle.render = function () {
 };
 
 export default Toggle;
-=== 716 src/lib/builder/ui/Toggle/Toggle.svelte	warnings.json
+=== 1401 src/lib/builder/ui/Toggle/Toggle.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 41,
+			"column": 25,
+			"character": 1466
+		},
+		"end": {
+			"line": 41,
+			"column": 40,
+			"character": 1481
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 44,
+			"column": 4,
+			"character": 1521
+		},
+		"end": {
+			"line": 44,
+			"column": 15,
+			"character": 1532
+		}
+	},
 	{
 		"code": "attribute_global_event_reference",
 		"message": "You are referencing `globalThis.onfocus`. Did you forget to declare a variable with that name?\nhttps://svelte.dev/e/attribute_global_event_reference",
@@ -13936,7 +15246,7 @@ export default Toggle;
 	}
 ]
 
-=== 1332 src/lib/builder/ui/Toggle/ToggleCore.svelte	js
+=== 1358 src/lib/builder/ui/Toggle/ToggleCore.svelte	js
 ToggleCore[$.FILENAME] = 'src/lib/builder/ui/Toggle/ToggleCore.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -13973,7 +15283,7 @@ function ToggleCore($$renderer, $$props) {
 				role: 'switch'
 			}));
 
-			children?.($$renderer, { label: label(), button: button() });
+			$.validate_snippet(children, true)?.($$renderer, { label: label(), button: button() });
 			$$renderer.push(`<!---->`);
 			$.bind_props($$props, { toggled });
 		},
@@ -14257,6 +15567,38 @@ BlockToolbar_simple.render = function () {
 };
 
 export default BlockToolbar_simple;
+=== 654 src/lib/builder/views/editor/Layout/BlockToolbar-simple.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 37,
+			"column": 12,
+			"character": 1234
+		},
+		"end": {
+			"line": 37,
+			"column": 50,
+			"character": 1272
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 55,
+			"column": 29,
+			"character": 1886
+		},
+		"end": {
+			"line": 55,
+			"column": 46,
+			"character": 1903
+		}
+	}
+]
+
 === 2304 src/lib/builder/views/editor/Layout/BlockToolbar.svelte	css
 
 	.BlockToolbar.svelte-15zkeyd {
@@ -14738,6 +16080,38 @@ BlockToolbar.render = function () {
 };
 
 export default BlockToolbar;
+=== 657 src/lib/builder/views/editor/Layout/BlockToolbar.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 103,
+			"column": 3,
+			"character": 3459
+		},
+		"end": {
+			"line": 103,
+			"column": 41,
+			"character": 3497
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 129,
+			"column": 30,
+			"character": 4295
+		},
+		"end": {
+			"line": 129,
+			"column": 47,
+			"character": 4312
+		}
+	}
+]
+
 === 1205 src/lib/builder/views/editor/Layout/ComponentNode.svelte	css
 
 	iframe.svelte-qbpdp0 {
@@ -16476,7 +17850,7 @@ ComponentNode.render = function () {
 };
 
 export default ComponentNode;
-=== 737 src/lib/builder/views/editor/Layout/ComponentNode.svelte	warnings.json
+=== 2613 src/lib/builder/views/editor/Layout/ComponentNode.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
@@ -16504,6 +17878,76 @@ export default ComponentNode;
 			"line": 837,
 			"column": 29,
 			"character": 28769
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 844,
+			"column": 2,
+			"character": 28964
+		},
+		"end": {
+			"line": 845,
+			"column": 187,
+			"character": 29167
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 846,
+			"column": 2,
+			"character": 29170
+		},
+		"end": {
+			"line": 852,
+			"column": 11,
+			"character": 29319
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1106,
+			"column": 2,
+			"character": 39103
+		},
+		"end": {
+			"line": 1107,
+			"column": 189,
+			"character": 39308
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1108,
+			"column": 2,
+			"character": 39311
+		},
+		"end": {
+			"line": 1114,
+			"column": 11,
+			"character": 39504
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:save` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1243,
+			"column": 68,
+			"character": 43814
+		},
+		"end": {
+			"line": 1243,
+			"column": 98,
+			"character": 43844
 		}
 	}
 ]
@@ -16646,6 +18090,24 @@ RichTextButton.render = function () {
 };
 
 export default RichTextButton;
+=== 344 src/lib/builder/views/editor/Layout/RichTextButton.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 18,
+			"character": 393
+		},
+		"end": {
+			"line": 17,
+			"column": 30,
+			"character": 405
+		}
+	}
+]
+
 === 342 src/lib/builder/views/editor/Layout/SymbolPalette.svelte	css
 
 	.SymbolPalette.svelte-l8lq2s {
@@ -16982,6 +18444,66 @@ LocaleSelector.render = function () {
 };
 
 export default LocaleSelector;
+=== 1374 src/lib/builder/views/editor/LocaleSelector.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 49,
+			"column": 28,
+			"character": 1409
+		},
+		"end": {
+			"line": 49,
+			"column": 57,
+			"character": 1438
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 52,
+			"column": 2,
+			"character": 1513
+		},
+		"end": {
+			"line": 52,
+			"column": 32,
+			"character": 1543
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 83,
+			"column": 8,
+			"character": 4185
+		},
+		"end": {
+			"line": 83,
+			"column": 45,
+			"character": 4222
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 116,
+			"column": 8,
+			"character": 5875
+		},
+		"end": {
+			"line": 116,
+			"column": 42,
+			"character": 5909
+		}
+	}
+]
+
 === 1929 src/lib/builder/views/editor/Page.svelte	css
 
 	[data-section].svelte-we0o6z {
@@ -17907,7 +19429,7 @@ Page.render = function () {
 };
 
 export default Page;
-=== 723 src/lib/builder/views/editor/Page.svelte	warnings.json
+=== 8820 src/lib/builder/views/editor/Page.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
@@ -17925,7 +19447,7 @@ export default Page;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `page`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `page`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 31,
 			"column": 33,
@@ -17935,6 +19457,328 @@ export default Page;
 			"line": 31,
 			"column": 37,
 			"character": 1596
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:delete` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 605,
+			"column": 3,
+			"character": 18055
+		},
+		"end": {
+			"line": 615,
+			"column": 5,
+			"character": 18443
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:edit-code` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 616,
+			"column": 3,
+			"character": 18447
+		},
+		"end": {
+			"line": 616,
+			"column": 44,
+			"character": 18488
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:edit-content` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 617,
+			"column": 3,
+			"character": 18492
+		},
+		"end": {
+			"line": 617,
+			"column": 50,
+			"character": 18539
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:moveUp` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 618,
+			"column": 3,
+			"character": 18543
+		},
+		"end": {
+			"line": 639,
+			"column": 5,
+			"character": 19156
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:moveDown` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 640,
+			"column": 3,
+			"character": 19160
+		},
+		"end": {
+			"line": 661,
+			"column": 5,
+			"character": 19793
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 667,
+			"column": 36,
+			"character": 19887
+		},
+		"end": {
+			"line": 667,
+			"column": 63,
+			"character": 19914
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 667,
+			"column": 113,
+			"character": 19964
+		},
+		"end": {
+			"line": 667,
+			"column": 130,
+			"character": 19981
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 670,
+			"column": 2,
+			"character": 20055
+		},
+		"end": {
+			"line": 670,
+			"column": 64,
+			"character": 20117
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 673,
+			"column": 4,
+			"character": 20229
+		},
+		"end": {
+			"line": 673,
+			"column": 62,
+			"character": 20287
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mount` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 708,
+			"column": 7,
+			"character": 21267
+		},
+		"end": {
+			"line": 708,
+			"column": 42,
+			"character": 21302
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:resize` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 709,
+			"column": 7,
+			"character": 21310
+		},
+		"end": {
+			"line": 713,
+			"column": 9,
+			"character": 21419
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 726,
+			"column": 4,
+			"character": 21706
+		},
+		"end": {
+			"line": 726,
+			"column": 53,
+			"character": 21755
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 727,
+			"column": 4,
+			"character": 21760
+		},
+		"end": {
+			"line": 727,
+			"column": 66,
+			"character": 21822
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 759,
+			"column": 5,
+			"character": 22747
+		},
+		"end": {
+			"line": 759,
+			"column": 28,
+			"character": 22770
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mount` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 764,
+			"column": 6,
+			"character": 22833
+		},
+		"end": {
+			"line": 764,
+			"column": 41,
+			"character": 22868
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:resize` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 765,
+			"column": 6,
+			"character": 22875
+		},
+		"end": {
+			"line": 769,
+			"column": 8,
+			"character": 22980
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 779,
+			"column": 5,
+			"character": 23202
+		},
+		"end": {
+			"line": 779,
+			"column": 55,
+			"character": 23252
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 798,
+			"column": 2,
+			"character": 23656
+		},
+		"end": {
+			"line": 798,
+			"column": 64,
+			"character": 23718
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 801,
+			"column": 4,
+			"character": 23830
+		},
+		"end": {
+			"line": 801,
+			"column": 62,
+			"character": 23888
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:lock` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 836,
+			"column": 7,
+			"character": 24868
+		},
+		"end": {
+			"line": 836,
+			"column": 25,
+			"character": 24886
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:unlock` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 837,
+			"column": 7,
+			"character": 24894
+		},
+		"end": {
+			"line": 837,
+			"column": 27,
+			"character": 24914
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mount` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 838,
+			"column": 7,
+			"character": 24922
+		},
+		"end": {
+			"line": 838,
+			"column": 42,
+			"character": 24957
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:resize` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 839,
+			"column": 7,
+			"character": 24965
+		},
+		"end": {
+			"line": 843,
+			"column": 9,
+			"character": 25074
 		}
 	}
 ]
@@ -19066,7 +20910,7 @@ PageType.render = function () {
 };
 
 export default PageType;
-=== 1828 src/lib/builder/views/editor/PageType.svelte	warnings.json
+=== 11095 src/lib/builder/views/editor/PageType.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
@@ -19084,7 +20928,7 @@ export default PageType;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `page_type`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `page_type`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 30,
 			"column": 33,
@@ -19098,7 +20942,7 @@ export default PageType;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `page_type`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `page_type`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 47,
 			"column": 19,
@@ -19112,7 +20956,7 @@ export default PageType;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `page_type`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `page_type`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 48,
 			"column": 19,
@@ -19126,7 +20970,7 @@ export default PageType;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `page_type`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `page_type`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 58,
 			"column": 43,
@@ -19136,6 +20980,384 @@ export default PageType;
 			"line": 58,
 			"column": 52,
 			"character": 2727
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:delete` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 610,
+			"column": 3,
+			"character": 18725
+		},
+		"end": {
+			"line": 633,
+			"column": 5,
+			"character": 19700
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:edit-code` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 634,
+			"column": 3,
+			"character": 19704
+		},
+		"end": {
+			"line": 634,
+			"column": 46,
+			"character": 19747
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:edit-content` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 635,
+			"column": 3,
+			"character": 19751
+		},
+		"end": {
+			"line": 635,
+			"column": 52,
+			"character": 19800
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:moveUp` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 636,
+			"column": 3,
+			"character": 19804
+		},
+		"end": {
+			"line": 674,
+			"column": 5,
+			"character": 21235
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:moveDown` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 675,
+			"column": 3,
+			"character": 21239
+		},
+		"end": {
+			"line": 713,
+			"column": 5,
+			"character": 22695
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 719,
+			"column": 47,
+			"character": 22789
+		},
+		"end": {
+			"line": 719,
+			"column": 74,
+			"character": 22816
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:save` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 725,
+			"column": 46,
+			"character": 23175
+		},
+		"end": {
+			"line": 725,
+			"column": 75,
+			"character": 23204
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 728,
+			"column": 57,
+			"character": 23337
+		},
+		"end": {
+			"line": 728,
+			"column": 85,
+			"character": 23365
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 738,
+			"column": 42,
+			"character": 23615
+		},
+		"end": {
+			"line": 738,
+			"column": 95,
+			"character": 23668
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 740,
+			"column": 5,
+			"character": 23746
+		},
+		"end": {
+			"line": 740,
+			"column": 72,
+			"character": 23813
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 743,
+			"column": 6,
+			"character": 23850
+		},
+		"end": {
+			"line": 743,
+			"column": 29,
+			"character": 23873
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mount` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 774,
+			"column": 8,
+			"character": 24697
+		},
+		"end": {
+			"line": 774,
+			"column": 43,
+			"character": 24732
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:resize` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 775,
+			"column": 8,
+			"character": 24741
+		},
+		"end": {
+			"line": 779,
+			"column": 10,
+			"character": 24854
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 789,
+			"column": 29,
+			"character": 25172
+		},
+		"end": {
+			"line": 789,
+			"column": 59,
+			"character": 25202
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 804,
+			"column": 40,
+			"character": 25544
+		},
+		"end": {
+			"line": 804,
+			"column": 91,
+			"character": 25595
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 806,
+			"column": 5,
+			"character": 25669
+		},
+		"end": {
+			"line": 806,
+			"column": 72,
+			"character": 25736
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 809,
+			"column": 6,
+			"character": 25773
+		},
+		"end": {
+			"line": 809,
+			"column": 29,
+			"character": 25796
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mount` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 840,
+			"column": 8,
+			"character": 26620
+		},
+		"end": {
+			"line": 840,
+			"column": 43,
+			"character": 26655
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:resize` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 841,
+			"column": 8,
+			"character": 26664
+		},
+		"end": {
+			"line": 845,
+			"column": 10,
+			"character": 26777
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 855,
+			"column": 39,
+			"character": 27103
+		},
+		"end": {
+			"line": 855,
+			"column": 67,
+			"character": 27131
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 867,
+			"column": 42,
+			"character": 27476
+		},
+		"end": {
+			"line": 867,
+			"column": 95,
+			"character": 27529
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 869,
+			"column": 5,
+			"character": 27607
+		},
+		"end": {
+			"line": 869,
+			"column": 72,
+			"character": 27674
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 872,
+			"column": 6,
+			"character": 27711
+		},
+		"end": {
+			"line": 872,
+			"column": 29,
+			"character": 27734
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mount` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 903,
+			"column": 8,
+			"character": 28558
+		},
+		"end": {
+			"line": 903,
+			"column": 43,
+			"character": 28593
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:resize` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 904,
+			"column": 8,
+			"character": 28602
+		},
+		"end": {
+			"line": 908,
+			"column": 10,
+			"character": 28715
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 918,
+			"column": 29,
+			"character": 29033
+		},
+		"end": {
+			"line": 918,
+			"column": 59,
+			"character": 29063
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:save` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 927,
+			"column": 46,
+			"character": 29312
+		},
+		"end": {
+			"line": 927,
+			"column": 75,
+			"character": 29341
 		}
 	}
 ]
@@ -19278,7 +21500,7 @@ export default PageType;
 	}
 
 
-=== 34499 src/lib/builder/views/editor/Toolbar.svelte	js
+=== 34533 src/lib/builder/views/editor/Toolbar.svelte	js
 Toolbar[$.FILENAME] = 'src/lib/builder/views/editor/Toolbar.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -19447,7 +21669,7 @@ function Toolbar($$renderer, $$props) {
 				publishing = true;
 			});
 
-			const user_activities = $.derived(getUserActivity);
+			const user_activities = $.derived(() => getUserActivity());
 			let $$settled = true;
 			let $$inner_renderer;
 
@@ -20314,7 +22536,7 @@ function Toolbar($$renderer, $$props) {
 				}
 
 				$$renderer.push(` `);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----> `);
 
 				ToolbarButton($$renderer, {
@@ -20352,6 +22574,80 @@ Toolbar.render = function () {
 };
 
 export default Toolbar;
+=== 1800 src/lib/builder/views/editor/Toolbar.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 234,
+			"column": 51,
+			"character": 8373
+		},
+		"end": {
+			"line": 234,
+			"column": 89,
+			"character": 8411
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 245,
+			"column": 65,
+			"character": 8981
+		},
+		"end": {
+			"line": 245,
+			"column": 104,
+			"character": 9020
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 281,
+			"column": 6,
+			"character": 10462
+		},
+		"end": {
+			"line": 281,
+			"column": 114,
+			"character": 10570
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 296,
+			"column": 5,
+			"character": 11092
+		},
+		"end": {
+			"line": 296,
+			"column": 51,
+			"character": 11138
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 376,
+			"column": 178,
+			"character": 14807
+		},
+		"end": {
+			"line": 376,
+			"column": 214,
+			"character": 14843
+		}
+	}
+]
+
 === 2086 src/lib/builder/views/editor/ToolbarButton.svelte	css
 
 	/* @tailwind base; */
@@ -20462,7 +22758,7 @@ export default Toolbar;
 		white-space: nowrap;
 	}
 
-=== 4868 src/lib/builder/views/editor/ToolbarButton.svelte	js
+=== 4888 src/lib/builder/views/editor/ToolbarButton.svelte	js
 ToolbarButton[$.FILENAME] = 'src/lib/builder/views/editor/ToolbarButton.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -20602,7 +22898,7 @@ function ToolbarButton($$renderer, $$props) {
 				$$renderer.push(`<!--]-->`);
 			} else if (children) {
 				$$renderer.push('<!--[1-->');
-				children($$renderer);
+				$.validate_snippet(children)($$renderer);
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push(`<!--[-1--><span>`);
@@ -20625,8 +22921,78 @@ ToolbarButton.render = function () {
 };
 
 export default ToolbarButton;
-=== 366 src/lib/builder/views/editor/ToolbarButton.svelte	warnings.json
+=== 2080 src/lib/builder/views/editor/ToolbarButton.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 53,
+			"column": 1,
+			"character": 1113
+		},
+		"end": {
+			"line": 53,
+			"column": 31,
+			"character": 1143
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 68,
+			"column": 20,
+			"character": 1455
+		},
+		"end": {
+			"line": 68,
+			"column": 58,
+			"character": 1493
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 71,
+			"column": 23,
+			"character": 1544
+		},
+		"end": {
+			"line": 71,
+			"column": 61,
+			"character": 1582
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 74,
+			"column": 23,
+			"character": 1715
+		},
+		"end": {
+			"line": 74,
+			"column": 61,
+			"character": 1753
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 76,
+			"column": 20,
+			"character": 1806
+		},
+		"end": {
+			"line": 76,
+			"column": 58,
+			"character": 1844
+		}
+	},
 	{
 		"code": "a11y_incorrect_aria_attribute_type_boolean",
 		"message": "The value of 'aria-hidden' must be either 'true' or 'false'. It cannot be empty\nhttps://svelte.dev/e/a11y_incorrect_aria_attribute_type_boolean",
@@ -21022,6 +23388,52 @@ BlockEditor.render = function () {
 };
 
 export default BlockEditor;
+=== 1036 src/lib/builder/views/modal/BlockEditor.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:save` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 187,
+			"column": 93,
+			"character": 6165
+		},
+		"end": {
+			"line": 187,
+			"column": 117,
+			"character": 6189
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mod-e` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 187,
+			"column": 118,
+			"character": 6190
+		},
+		"end": {
+			"line": 187,
+			"column": 139,
+			"character": 6211
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mod-r` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 187,
+			"column": 140,
+			"character": 6212
+		},
+		"end": {
+			"line": 187,
+			"column": 175,
+			"character": 6247
+		}
+	}
+]
+
 === 2411 src/lib/builder/views/modal/BlockPicker.svelte	js
 BlockPicker[$.FILENAME] = 'src/lib/builder/views/modal/BlockPicker.svelte';
 
@@ -22689,6 +25101,52 @@ Item.render = function () {
 };
 
 export default Item;
+=== 1028 src/lib/builder/views/modal/PageTypeModal/Item.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:create` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 68,
+			"column": 2,
+			"character": 2429
+		},
+		"end": {
+			"line": 72,
+			"column": 4,
+			"character": 2572
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 79,
+			"column": 35,
+			"character": 2741
+		},
+		"end": {
+			"line": 79,
+			"column": 47,
+			"character": 2753
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:create` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 175,
+			"column": 3,
+			"character": 5617
+		},
+		"end": {
+			"line": 184,
+			"column": 5,
+			"character": 5975
+		}
+	}
+]
+
 === 1232 src/lib/builder/views/modal/PageTypeModal/PageTypeForm.svelte	css
 
 	.top.svelte-1ldfa0q {
@@ -23010,11 +25468,11 @@ PageTypeForm.render = function () {
 };
 
 export default PageTypeForm;
-=== 1475 src/lib/builder/views/modal/PageTypeModal/PageTypeForm.svelte	warnings.json
+=== 4074 src/lib/builder/views/modal/PageTypeModal/PageTypeForm.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `initial_name`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `initial_name`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 50,
 			"column": 28,
@@ -23028,7 +25486,7 @@ export default PageTypeForm;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `initial_color`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `initial_color`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 51,
 			"column": 24,
@@ -23042,7 +25500,7 @@ export default PageTypeForm;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `initial_icon`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `initial_icon`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 52,
 			"column": 23,
@@ -23066,6 +25524,118 @@ export default PageTypeForm;
 			"line": 86,
 			"column": 17,
 			"character": 2598
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 109,
+			"column": 4,
+			"character": 3240
+		},
+		"end": {
+			"line": 109,
+			"column": 17,
+			"character": 3253
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 133,
+			"column": 4,
+			"character": 3781
+		},
+		"end": {
+			"line": 133,
+			"column": 22,
+			"character": 3799
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 158,
+			"column": 4,
+			"character": 4399
+		},
+		"end": {
+			"line": 158,
+			"column": 21,
+			"character": 4416
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 159,
+			"column": 4,
+			"character": 4421
+		},
+		"end": {
+			"line": 159,
+			"column": 20,
+			"character": 4437
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 170,
+			"column": 5,
+			"character": 4734
+		},
+		"end": {
+			"line": 172,
+			"column": 7,
+			"character": 4786
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 177,
+			"column": 8,
+			"character": 4849
+		},
+		"end": {
+			"line": 177,
+			"column": 30,
+			"character": 4871
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 177,
+			"column": 31,
+			"character": 4872
+		},
+		"end": {
+			"line": 177,
+			"column": 47,
+			"character": 4888
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 180,
+			"column": 6,
+			"character": 5037
+		},
+		"end": {
+			"line": 180,
+			"column": 59,
+			"character": 5090
 		}
 	}
 ]
@@ -23169,6 +25739,24 @@ PageTypeModal.render = function () {
 };
 
 export default PageTypeModal;
+=== 343 src/lib/builder/views/modal/PageTypeModal/PageTypeModal.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:create` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 41,
+			"column": 5,
+			"character": 1206
+		},
+		"end": {
+			"line": 44,
+			"column": 7,
+			"character": 1328
+		}
+	}
+]
+
 === 113 src/lib/builder/views/modal/SectionEditor/FullCodeEditor.svelte	css
 
 	.editor-container.svelte-9apz4g {
@@ -23326,6 +25914,80 @@ FullCodeEditor.render = function () {
 };
 
 export default FullCodeEditor;
+=== 1799 src/lib/builder/views/modal/SectionEditor/FullCodeEditor.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mod-e` to forward events is deprecated. Accept and forward a callback prop such as `onmod-e` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 103,
+			"column": 2,
+			"character": 2671
+		},
+		"end": {
+			"line": 103,
+			"column": 10,
+			"character": 2679
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mod-r` to forward events is deprecated. Accept and forward a callback prop such as `onmod-r` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 104,
+			"column": 2,
+			"character": 2682
+		},
+		"end": {
+			"line": 104,
+			"column": 10,
+			"character": 2690
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 105,
+			"column": 2,
+			"character": 2693
+		},
+		"end": {
+			"line": 105,
+			"column": 32,
+			"character": 2723
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:save` to forward events is deprecated. Accept and forward a callback prop such as `onsave` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 106,
+			"column": 2,
+			"character": 2726
+		},
+		"end": {
+			"line": 106,
+			"column": 9,
+			"character": 2733
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:refresh` to forward events is deprecated. Accept and forward a callback prop such as `onrefresh` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 107,
+			"column": 2,
+			"character": 2736
+		},
+		"end": {
+			"line": 107,
+			"column": 12,
+			"character": 2746
+		}
+	}
+]
+
 === 347 src/lib/builder/views/modal/SectionEditor/SectionEditor.svelte	css
 
 	main.svelte-11nn2v3 {
@@ -23764,6 +26426,52 @@ SectionEditor.render = function () {
 };
 
 export default SectionEditor;
+=== 1037 src/lib/builder/views/modal/SectionEditor/SectionEditor.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:save` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 222,
+			"column": 108,
+			"character": 7237
+		},
+		"end": {
+			"line": 222,
+			"column": 132,
+			"character": 7261
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mod-e` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 222,
+			"column": 133,
+			"character": 7262
+		},
+		"end": {
+			"line": 222,
+			"column": 154,
+			"character": 7283
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mod-r` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 222,
+			"column": 155,
+			"character": 7284
+		},
+		"end": {
+			"line": 222,
+			"column": 190,
+			"character": 7319
+		}
+	}
+]
+
 === 995 src/lib/builder/views/modal/SiteEditor/SiteEditor.svelte	css
 
 	.SiteEditor.svelte-1oh7pfp {
@@ -24133,11 +26841,11 @@ SiteEditor.render = function () {
 };
 
 export default SiteEditor;
-=== 368 src/lib/builder/views/modal/SiteEditor/SiteEditor.svelte	warnings.json
+=== 1060 src/lib/builder/views/modal/SiteEditor/SiteEditor.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `site_data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `site_data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 28,
 			"column": 34,
@@ -24147,6 +26855,34 @@ export default SiteEditor;
 			"line": 28,
 			"column": 43,
 			"character": 1352
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:save` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 155,
+			"column": 50,
+			"character": 4491
+		},
+		"end": {
+			"line": 155,
+			"column": 73,
+			"character": 4514
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:save` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 166,
+			"column": 50,
+			"character": 4892
+		},
+		"end": {
+			"line": 166,
+			"column": 73,
+			"character": 4915
 		}
 	}
 ]
@@ -24312,6 +27048,38 @@ PageForm.render = function () {
 };
 
 export default PageForm;
+=== 685 src/lib/builder/views/modal/SitePages/PageForm.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 47,
+			"column": 1,
+			"character": 1475
+		},
+		"end": {
+			"line": 47,
+			"column": 59,
+			"character": 1533
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:input` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 57,
+			"column": 3,
+			"character": 2013
+		},
+		"end": {
+			"line": 57,
+			"column": 79,
+			"character": 2089
+		}
+	}
+]
+
 === 435 src/lib/builder/views/modal/VideoModal.svelte	css
 
 	.VideoModal.svelte-blkp1u {
@@ -26726,11 +29494,11 @@ CreateSite.render = function () {
 };
 
 export default CreateSite;
-=== 1501 src/lib/components/CreateSite.svelte	warnings.json
+=== 1907 src/lib/components/CreateSite.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `all_site_groups`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `all_site_groups`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 35,
 			"column": 39,
@@ -26744,7 +29512,7 @@ export default CreateSite;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `marketplace_site_groups`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `marketplace_site_groups`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 50,
 			"column": 51,
@@ -26758,7 +29526,7 @@ export default CreateSite;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `marketplace_site_groups`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `marketplace_site_groups`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 50,
 			"column": 118,
@@ -26768,6 +29536,20 @@ export default CreateSite;
 			"line": 50,
 			"column": 141,
 			"character": 2661
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 562,
+			"column": 6,
+			"character": 22152
+		},
+		"end": {
+			"line": 562,
+			"column": 154,
+			"character": 22300
 		}
 	},
 	{
@@ -27070,7 +29852,7 @@ export default EmptyState;
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 9,
 			"column": 2,
@@ -27084,7 +29866,7 @@ export default EmptyState;
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 21,
 			"column": 4,
@@ -27098,7 +29880,7 @@ export default EmptyState;
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 28,
 			"column": 4,
@@ -27581,7 +30363,7 @@ export default MarketplaceSymbolButton;
 		gap: 1rem;
 	}
 
-=== 3606 src/lib/components/Masonry.svelte	js
+=== 3626 src/lib/components/Masonry.svelte	js
 Masonry[$.FILENAME] = 'src/lib/components/Masonry.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -27674,7 +30456,7 @@ function Masonry($$renderer, $$props) {
 
 						$$renderer.push(`<li>`);
 						$.push_element($$renderer, 'li', 52, 5);
-						children($$renderer, item);
+						$.validate_snippet(children)($$renderer, item);
 						$$renderer.push(`<!----></li>`);
 						$.pop_element();
 					}
@@ -28050,6 +30832,24 @@ Deploy.render = function () {
 };
 
 export default Deploy;
+=== 346 src/lib/components/Modals/Deploy/Deploy.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 54,
+			"column": 11,
+			"character": 1857
+		},
+		"end": {
+			"line": 54,
+			"column": 54,
+			"character": 1900
+		}
+	}
+]
+
 === 609 src/lib/components/SitePreview.svelte	css
 
 	.iframe-root.svelte-d5jpdx {
@@ -28178,6 +30978,24 @@ SitePreview.render = function () {
 };
 
 export default SitePreview;
+=== 345 src/lib/components/SitePreview.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 60,
+			"column": 4,
+			"character": 1613
+		},
+		"end": {
+			"line": 60,
+			"column": 31,
+			"character": 1640
+		}
+	}
+]
+
 === 763 src/lib/components/Site_Symbol.svelte	css
 
 	.sidebar-symbol.svelte-1w96kt8 {
@@ -28444,7 +31262,7 @@ StarterButton.render = function () {
 };
 
 export default StarterButton;
-=== 3324 src/lib/components/SymbolButton.svelte	js
+=== 3344 src/lib/components/SymbolButton.svelte	js
 SymbolButton[$.FILENAME] = 'src/lib/components/SymbolButton.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -28512,7 +31330,7 @@ function SymbolButton($$renderer, $$props) {
 				if (children) {
 					$$renderer.push(`<!--[0--><div>`);
 					$.push_element($$renderer, 'div', 73, 4);
-					children($$renderer);
+					$.validate_snippet(children)($$renderer);
 					$$renderer.push(`<!----></div>`);
 					$.pop_element();
 				} else {
@@ -28539,6 +31357,24 @@ SymbolButton.render = function () {
 };
 
 export default SymbolButton;
+=== 347 src/lib/components/SymbolButton.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 59,
+			"column": 72,
+			"character": 1562
+		},
+		"end": {
+			"line": 59,
+			"column": 103,
+			"character": 1593
+		}
+	}
+]
+
 === 69725 src/lib/components/app-sidebar.svelte	js
 App_sidebar[$.FILENAME] = 'src/lib/components/app-sidebar.svelte';
 
@@ -30284,6 +33120,94 @@ App_sidebar.render = function () {
 };
 
 export default App_sidebar;
+=== 2289 src/lib/components/app-sidebar.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 201,
+			"column": 11,
+			"character": 6731
+		},
+		"end": {
+			"line": 201,
+			"column": 129,
+			"character": 6849
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 219,
+			"column": 11,
+			"character": 7879
+		},
+		"end": {
+			"line": 219,
+			"column": 129,
+			"character": 7997
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 269,
+			"column": 6,
+			"character": 9837
+		},
+		"end": {
+			"line": 269,
+			"column": 63,
+			"character": 9894
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 302,
+			"column": 6,
+			"character": 10980
+		},
+		"end": {
+			"line": 302,
+			"column": 65,
+			"character": 11039
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 351,
+			"column": 12,
+			"character": 12906
+		},
+		"end": {
+			"line": 351,
+			"column": 84,
+			"character": 12978
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 385,
+			"column": 12,
+			"character": 14340
+		},
+		"end": {
+			"line": 385,
+			"column": 82,
+			"character": 14410
+		}
+	}
+]
+
 === 399 src/lib/components/ui/Tabs.svelte	css
 
 	.tabs.svelte-h216gr {
@@ -30362,6 +33286,24 @@ Tabs.render = function () {
 };
 
 export default Tabs;
+=== 344 src/lib/components/ui/Tabs.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 11,
+			"character": 418
+		},
+		"end": {
+			"line": 17,
+			"column": 50,
+			"character": 457
+		}
+	}
+]
+
 === 1613 src/lib/components/ui/alert-dialog/alert-dialog-action.svelte	js
 Alert_dialog_action[$.FILENAME] = 'src/lib/components/ui/alert-dialog/alert-dialog-action.svelte';
 
@@ -30650,7 +33592,7 @@ Alert_dialog_description.render = function () {
 };
 
 export default Alert_dialog_description;
-=== 1030 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	js
+=== 1056 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	js
 Alert_dialog_footer[$.FILENAME] = 'src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -30674,7 +33616,7 @@ function Alert_dialog_footer($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -30688,7 +33630,7 @@ Alert_dialog_footer.render = function () {
 };
 
 export default Alert_dialog_footer;
-=== 1017 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	js
+=== 1043 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	js
 Alert_dialog_header[$.FILENAME] = 'src/lib/components/ui/alert-dialog/alert-dialog-header.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -30712,7 +33654,7 @@ function Alert_dialog_header($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -31074,7 +34016,7 @@ Avatar.render = function () {
 };
 
 export default Avatar;
-=== 2233 src/lib/components/ui/badge/badge.svelte	js
+=== 2259 src/lib/components/ui/badge/badge.svelte	js
 Badge[$.FILENAME] = 'src/lib/components/ui/badge/badge.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -31126,7 +34068,7 @@ function Badge($$renderer, $$props) {
 					})}`);
 				},
 				() => {
-					children?.($$renderer);
+					$.validate_snippet(children, true)?.($$renderer);
 					$$renderer.push(`<!---->`);
 				}
 			);
@@ -31143,7 +34085,7 @@ Badge.render = function () {
 };
 
 export default Badge;
-=== 2495 src/lib/components/ui/button/button.svelte	js
+=== 2547 src/lib/components/ui/button/button.svelte	js
 Button[$.FILENAME] = 'src/lib/components/ui/button/button.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -31195,7 +34137,7 @@ function Button($$renderer, $$props) {
 				})}>`);
 
 				$.push_element($$renderer, 'a', 47, 1);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></a>`);
 				$.pop_element();
 			} else {
@@ -31206,7 +34148,7 @@ function Button($$renderer, $$props) {
 				})}>`);
 
 				$.push_element($$renderer, 'button', 51, 1);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></button>`);
 				$.pop_element();
 			}
@@ -31223,7 +34165,7 @@ Button.render = function () {
 };
 
 export default Button;
-=== 3963 src/lib/components/ui/dialog/dialog-content.svelte	js
+=== 3989 src/lib/components/ui/dialog/dialog-content.svelte	js
 Dialog_content[$.FILENAME] = 'src/lib/components/ui/dialog/dialog-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -31286,7 +34228,7 @@ function Dialog_content($$renderer, $$props) {
 											},
 
 											children: $.prevent_snippet_stringification(($$renderer) => {
-												children?.($$renderer);
+												$.validate_snippet(children, true)?.($$renderer);
 												$$renderer.push(`<!----> `);
 
 												if (DialogPrimitive.Close) {
@@ -31414,7 +34356,7 @@ Dialog_description.render = function () {
 };
 
 export default Dialog_description;
-=== 3646 src/lib/components/ui/dialog/dialog-header.svelte	js
+=== 3672 src/lib/components/ui/dialog/dialog-header.svelte	js
 Dialog_header[$.FILENAME] = 'src/lib/components/ui/dialog/dialog-header.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -31450,7 +34392,7 @@ function Dialog_header($$renderer, $$props) {
 			$.push_element($$renderer, 'div', 34, 0);
 			$$renderer.push(`<div class="ml-6">`);
 			$.push_element($$renderer, 'div', 35, 1);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$$renderer.push(` `);
@@ -31538,6 +34480,24 @@ Dialog_header.render = function () {
 };
 
 export default Dialog_header;
+=== 345 src/lib/components/ui/dialog/dialog-header.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 46,
+			"column": 9,
+			"character": 1248
+		},
+		"end": {
+			"line": 46,
+			"column": 75,
+			"character": 1314
+		}
+	}
+]
+
 === 1642 src/lib/components/ui/dialog/dialog-overlay.svelte	js
 Dialog_overlay[$.FILENAME] = 'src/lib/components/ui/dialog/dialog-overlay.svelte';
 
@@ -31670,7 +34630,7 @@ Dialog_title.render = function () {
 };
 
 export default Dialog_title;
-=== 3197 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	js
+=== 3223 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	js
 Dropdown_menu_checkbox_item[$.FILENAME] = 'src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -31716,7 +34676,7 @@ function Dropdown_menu_checkbox_item($$renderer, $$props) {
 						$$renderer.push(`<!--]--></span>`);
 						$.pop_element();
 						$$renderer.push(` `);
-						childrenProp?.($$renderer);
+						$.validate_snippet(childrenProp, true)?.($$renderer);
 						$$renderer.push(`<!---->`);
 					}
 
@@ -32009,7 +34969,7 @@ Dropdown_menu_item.render = function () {
 };
 
 export default Dropdown_menu_item;
-=== 1032 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	js
+=== 1058 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	js
 Dropdown_menu_label[$.FILENAME] = 'src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -32034,7 +34994,7 @@ function Dropdown_menu_label($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 17, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -32048,7 +35008,7 @@ Dropdown_menu_label.render = function () {
 };
 
 export default Dropdown_menu_label;
-=== 2635 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	js
+=== 2661 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	js
 Dropdown_menu_radio_item[$.FILENAME] = 'src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -32090,7 +35050,7 @@ function Dropdown_menu_radio_item($$renderer, $$props) {
 						$$renderer.push(`<!--]--></span>`);
 						$.pop_element();
 						$$renderer.push(` `);
-						childrenProp?.($$renderer, { checked });
+						$.validate_snippet(childrenProp, true)?.($$renderer, { checked });
 						$$renderer.push(`<!---->`);
 					}
 
@@ -32207,7 +35167,7 @@ Dropdown_menu_separator.render = function () {
 };
 
 export default Dropdown_menu_separator;
-=== 1033 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	js
+=== 1059 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	js
 Dropdown_menu_shortcut[$.FILENAME] = 'src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -32231,7 +35191,7 @@ function Dropdown_menu_shortcut($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'span', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></span>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -32312,7 +35272,7 @@ Dropdown_menu_sub_content.render = function () {
 };
 
 export default Dropdown_menu_sub_content;
-=== 2184 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	js
+=== 2210 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	js
 Dropdown_menu_sub_trigger[$.FILENAME] = 'src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -32356,7 +35316,7 @@ function Dropdown_menu_sub_trigger($$renderer, $$props) {
 							},
 
 							children: $.prevent_snippet_stringification(($$renderer) => {
-								children?.($$renderer);
+								$.validate_snippet(children, true)?.($$renderer);
 								$$renderer.push(`<!----> `);
 								ChevronRight($$renderer, { class: 'ml-auto' });
 								$$renderer.push(`<!---->`);
@@ -32754,7 +35714,7 @@ Radio_group.render = function () {
 };
 
 export default Radio_group;
-=== 4126 src/lib/components/ui/select/select-content.svelte	js
+=== 4152 src/lib/components/ui/select/select-content.svelte	js
 Select_content[$.FILENAME] = 'src/lib/components/ui/select/select-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -32824,7 +35784,7 @@ function Select_content($$renderer, $$props) {
 													SelectPrimitive.Viewport($$renderer, {
 														class: cn('h-[var(--bits-select-anchor-height)] w-full min-w-[var(--bits-select-anchor-width)] p-1'),
 														children: $.prevent_snippet_stringification(($$renderer) => {
-															children?.($$renderer);
+															$.validate_snippet(children, true)?.($$renderer);
 															$$renderer.push(`<!---->`);
 														}),
 														$$slots: { default: true }
@@ -32951,7 +35911,7 @@ Select_group_heading.render = function () {
 };
 
 export default Select_group_heading;
-=== 2762 src/lib/components/ui/select/select-item.svelte	js
+=== 2782 src/lib/components/ui/select/select-item.svelte	js
 Select_item[$.FILENAME] = 'src/lib/components/ui/select/select-item.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -32998,7 +35958,7 @@ function Select_item($$renderer, $$props) {
 
 						if (childrenProp) {
 							$$renderer.push('<!--[0-->');
-							childrenProp($$renderer, { selected, highlighted });
+							$.validate_snippet(childrenProp)($$renderer, { selected, highlighted });
 							$$renderer.push(`<!---->`);
 						} else {
 							$$renderer.push(`<!--[-1-->${$.escape(label || value)}`);
@@ -33258,7 +36218,7 @@ Select_separator.render = function () {
 };
 
 export default Select_separator;
-=== 2167 src/lib/components/ui/select/select-trigger.svelte	js
+=== 2193 src/lib/components/ui/select/select-trigger.svelte	js
 Select_trigger[$.FILENAME] = 'src/lib/components/ui/select/select-trigger.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -33301,7 +36261,7 @@ function Select_trigger($$renderer, $$props) {
 							},
 
 							children: $.prevent_snippet_stringification(($$renderer) => {
-								children?.($$renderer);
+								$.validate_snippet(children, true)?.($$renderer);
 								$$renderer.push(`<!----> `);
 								ChevronDown($$renderer, { class: 'size-4 opacity-50' });
 								$$renderer.push(`<!---->`);
@@ -33404,7 +36364,7 @@ Separator.render = function () {
 };
 
 export default Separator;
-=== 4338 src/lib/components/ui/sheet/sheet-content.svelte	js
+=== 4364 src/lib/components/ui/sheet/sheet-content.svelte	js
 Sheet_content[$.FILENAME] = 'src/lib/components/ui/sheet/sheet-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -33472,7 +36432,7 @@ function Sheet_content($$renderer, $$props) {
 											},
 
 											children: $.prevent_snippet_stringification(($$renderer) => {
-												children?.($$renderer);
+												$.validate_snippet(children, true)?.($$renderer);
 												$$renderer.push(`<!----> `);
 
 												if (SheetPrimitive.Close) {
@@ -33603,7 +36563,7 @@ Sheet_description.render = function () {
 };
 
 export default Sheet_description;
-=== 981 src/lib/components/ui/sheet/sheet-footer.svelte	js
+=== 1007 src/lib/components/ui/sheet/sheet-footer.svelte	js
 Sheet_footer[$.FILENAME] = 'src/lib/components/ui/sheet/sheet-footer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -33627,7 +36587,7 @@ function Sheet_footer($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -33641,7 +36601,7 @@ Sheet_footer.render = function () {
 };
 
 export default Sheet_footer;
-=== 968 src/lib/components/ui/sheet/sheet-header.svelte	js
+=== 994 src/lib/components/ui/sheet/sheet-header.svelte	js
 Sheet_header[$.FILENAME] = 'src/lib/components/ui/sheet/sheet-header.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -33665,7 +36625,7 @@ function Sheet_header($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -33813,7 +36773,7 @@ Sheet_title.render = function () {
 };
 
 export default Sheet_title;
-=== 1065 src/lib/components/ui/sidebar/sidebar-content.svelte	js
+=== 1091 src/lib/components/ui/sidebar/sidebar-content.svelte	js
 Sidebar_content[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -33838,7 +36798,7 @@ function Sidebar_content($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -33852,7 +36812,7 @@ Sidebar_content.render = function () {
 };
 
 export default Sidebar_content;
-=== 987 src/lib/components/ui/sidebar/sidebar-footer.svelte	js
+=== 1013 src/lib/components/ui/sidebar/sidebar-footer.svelte	js
 Sidebar_footer[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-footer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -33877,7 +36837,7 @@ function Sidebar_footer($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -33891,7 +36851,7 @@ Sidebar_footer.render = function () {
 };
 
 export default Sidebar_footer;
-=== 1720 src/lib/components/ui/sidebar/sidebar-group-action.svelte	js
+=== 1766 src/lib/components/ui/sidebar/sidebar-group-action.svelte	js
 Sidebar_group_action[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-group-action.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -33924,12 +36884,12 @@ function Sidebar_group_action($$renderer, $$props) {
 
 			if (child) {
 				$$renderer.push('<!--[0-->');
-				child($$renderer, { props: propObj() });
+				$.validate_snippet(child)($$renderer, { props: propObj() });
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push(`<!--[-1--><button${$.attributes({ ...propObj() })}>`);
 				$.push_element($$renderer, 'button', 33, 1);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></button>`);
 				$.pop_element();
 			}
@@ -33946,7 +36906,7 @@ Sidebar_group_action.render = function () {
 };
 
 export default Sidebar_group_action;
-=== 1027 src/lib/components/ui/sidebar/sidebar-group-content.svelte	js
+=== 1053 src/lib/components/ui/sidebar/sidebar-group-content.svelte	js
 Sidebar_group_content[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-group-content.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -33971,7 +36931,7 @@ function Sidebar_group_content($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -33985,7 +36945,7 @@ Sidebar_group_content.render = function () {
 };
 
 export default Sidebar_group_content;
-=== 1570 src/lib/components/ui/sidebar/sidebar-group-label.svelte	js
+=== 1616 src/lib/components/ui/sidebar/sidebar-group-label.svelte	js
 Sidebar_group_label[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-group-label.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34012,12 +36972,12 @@ function Sidebar_group_label($$renderer, $$props) {
 
 			if (child) {
 				$$renderer.push('<!--[0-->');
-				child($$renderer, { props: mergedProps() });
+				$.validate_snippet(child)($$renderer, { props: mergedProps() });
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push(`<!--[-1--><div${$.attributes({ ...mergedProps() })}>`);
 				$.push_element($$renderer, 'div', 31, 1);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></div>`);
 				$.pop_element();
 			}
@@ -34034,7 +36994,7 @@ Sidebar_group_label.render = function () {
 };
 
 export default Sidebar_group_label;
-=== 998 src/lib/components/ui/sidebar/sidebar-group.svelte	js
+=== 1024 src/lib/components/ui/sidebar/sidebar-group.svelte	js
 Sidebar_group[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-group.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34059,7 +37019,7 @@ function Sidebar_group($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -34073,7 +37033,7 @@ Sidebar_group.render = function () {
 };
 
 export default Sidebar_group;
-=== 987 src/lib/components/ui/sidebar/sidebar-header.svelte	js
+=== 1013 src/lib/components/ui/sidebar/sidebar-header.svelte	js
 Sidebar_header[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-header.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34098,7 +37058,7 @@ function Sidebar_header($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -34181,7 +37141,7 @@ Sidebar_input.render = function () {
 };
 
 export default Sidebar_input;
-=== 1250 src/lib/components/ui/sidebar/sidebar-inset.svelte	js
+=== 1276 src/lib/components/ui/sidebar/sidebar-inset.svelte	js
 Sidebar_inset[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-inset.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34205,7 +37165,7 @@ function Sidebar_inset($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'main', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></main>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -34219,7 +37179,7 @@ Sidebar_inset.render = function () {
 };
 
 export default Sidebar_inset;
-=== 2159 src/lib/components/ui/sidebar/sidebar-menu-action.svelte	js
+=== 2205 src/lib/components/ui/sidebar/sidebar-menu-action.svelte	js
 Sidebar_menu_action[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-menu-action.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34257,12 +37217,12 @@ function Sidebar_menu_action($$renderer, $$props) {
 
 			if (child) {
 				$$renderer.push('<!--[0-->');
-				child($$renderer, { props: mergedProps() });
+				$.validate_snippet(child)($$renderer, { props: mergedProps() });
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push(`<!--[-1--><button${$.attributes({ ...mergedProps() })}>`);
 				$.push_element($$renderer, 'button', 40, 1);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></button>`);
 				$.pop_element();
 			}
@@ -34279,7 +37239,7 @@ Sidebar_menu_action.render = function () {
 };
 
 export default Sidebar_menu_action;
-=== 1454 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	js
+=== 1480 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	js
 Sidebar_menu_badge[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-menu-badge.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34304,7 +37264,7 @@ function Sidebar_menu_badge($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'div', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -34318,7 +37278,7 @@ Sidebar_menu_badge.render = function () {
 };
 
 export default Sidebar_menu_badge;
-=== 4786 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	js
+=== 4832 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	js
 Sidebar_menu_button[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-menu-button.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34381,12 +37341,12 @@ function Sidebar_menu_button($$renderer, $$props) {
 
 				if (child) {
 					$$renderer.push('<!--[0-->');
-					child($$renderer, { props: mergedProps });
+					$.validate_snippet(child)($$renderer, { props: mergedProps });
 					$$renderer.push(`<!---->`);
 				} else {
 					$$renderer.push(`<!--[-1--><button${$.attributes({ ...mergedProps })}>`);
 					$.push_element($$renderer, 'button', 71, 2);
-					children?.($$renderer);
+					$.validate_snippet(children, true)?.($$renderer);
 					$$renderer.push(`<!----></button>`);
 					$.pop_element();
 				}
@@ -34466,7 +37426,25 @@ Sidebar_menu_button.render = function () {
 };
 
 export default Sidebar_menu_button;
-=== 1006 src/lib/components/ui/sidebar/sidebar-menu-item.svelte	js
+=== 380 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 67,
+			"column": 1,
+			"character": 2886
+		},
+		"end": {
+			"line": 67,
+			"column": 54,
+			"character": 2939
+		}
+	}
+]
+
+=== 1032 src/lib/components/ui/sidebar/sidebar-menu-item.svelte	js
 Sidebar_menu_item[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-menu-item.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34491,7 +37469,7 @@ function Sidebar_menu_item($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'li', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></li>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -34505,7 +37483,7 @@ Sidebar_menu_item.render = function () {
 };
 
 export default Sidebar_menu_item;
-=== 1695 src/lib/components/ui/sidebar/sidebar-menu-skeleton.svelte	js
+=== 1721 src/lib/components/ui/sidebar/sidebar-menu-skeleton.svelte	js
 Sidebar_menu_skeleton[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-menu-skeleton.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34556,7 +37534,7 @@ function Sidebar_menu_skeleton($$renderer, $$props) {
 			});
 
 			$$renderer.push(`<!----> `);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -34570,7 +37548,7 @@ Sidebar_menu_skeleton.render = function () {
 };
 
 export default Sidebar_menu_skeleton;
-=== 2047 src/lib/components/ui/sidebar/sidebar-menu-sub-button.svelte	js
+=== 2093 src/lib/components/ui/sidebar/sidebar-menu-sub-button.svelte	js
 Sidebar_menu_sub_button[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-menu-sub-button.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34601,12 +37579,12 @@ function Sidebar_menu_sub_button($$renderer, $$props) {
 
 			if (child) {
 				$$renderer.push('<!--[0-->');
-				child($$renderer, { props: mergedProps() });
+				$.validate_snippet(child)($$renderer, { props: mergedProps() });
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push(`<!--[-1--><a${$.attributes({ ...mergedProps() })}>`);
 				$.push_element($$renderer, 'a', 40, 1);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></a>`);
 				$.pop_element();
 			}
@@ -34623,7 +37601,7 @@ Sidebar_menu_sub_button.render = function () {
 };
 
 export default Sidebar_menu_sub_button;
-=== 879 src/lib/components/ui/sidebar/sidebar-menu-sub-item.svelte	js
+=== 905 src/lib/components/ui/sidebar/sidebar-menu-sub-item.svelte	js
 Sidebar_menu_sub_item[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-menu-sub-item.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34635,7 +37613,7 @@ function Sidebar_menu_sub_item($$renderer, $$props) {
 
 			$$renderer.push(`<li${$.attributes({ 'data-sidebar': 'menu-sub-item', ...restProps })}>`);
 			$.push_element($$renderer, 'li', 8, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></li>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -34649,7 +37627,7 @@ Sidebar_menu_sub_item.render = function () {
 };
 
 export default Sidebar_menu_sub_item;
-=== 1109 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	js
+=== 1135 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	js
 Sidebar_menu_sub[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-menu-sub.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34674,7 +37652,7 @@ function Sidebar_menu_sub($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'ul', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></ul>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -34688,7 +37666,7 @@ Sidebar_menu_sub.render = function () {
 };
 
 export default Sidebar_menu_sub;
-=== 981 src/lib/components/ui/sidebar/sidebar-menu.svelte	js
+=== 1007 src/lib/components/ui/sidebar/sidebar-menu.svelte	js
 Sidebar_menu[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-menu.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34713,7 +37691,7 @@ function Sidebar_menu($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'ul', 9, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></ul>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -34727,7 +37705,7 @@ Sidebar_menu.render = function () {
 };
 
 export default Sidebar_menu;
-=== 2141 src/lib/components/ui/sidebar/sidebar-provider.svelte	js
+=== 2167 src/lib/components/ui/sidebar/sidebar-provider.svelte	js
 Sidebar_provider[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-provider.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34782,7 +37760,7 @@ function Sidebar_provider($$renderer, $$props) {
 						})}>`);
 
 						$.push_element($$renderer, 'div', 37, 1);
-						children?.($$renderer);
+						$.validate_snippet(children, true)?.($$renderer);
 						$$renderer.push(`<!----></div>`);
 						$.pop_element();
 					}),
@@ -34806,7 +37784,7 @@ Sidebar_provider.render = function () {
 };
 
 export default Sidebar_provider;
-=== 1841 src/lib/components/ui/sidebar/sidebar-rail.svelte	js
+=== 1867 src/lib/components/ui/sidebar/sidebar-rail.svelte	js
 Sidebar_rail[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar-rail.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -34837,7 +37815,7 @@ function Sidebar_rail($$renderer, $$props) {
 			})}>`);
 
 			$.push_element($$renderer, 'button', 12, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></button>`);
 			$.pop_element();
 			$.bind_props($$props, { ref });
@@ -34969,7 +37947,7 @@ Sidebar_trigger.render = function () {
 };
 
 export default Sidebar_trigger;
-=== 3492 src/lib/components/ui/sidebar/sidebar.svelte	js
+=== 3544 src/lib/components/ui/sidebar/sidebar.svelte	js
 Sidebar[$.FILENAME] = 'src/lib/components/ui/sidebar/sidebar.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -35002,7 +37980,7 @@ function Sidebar($$renderer, $$props) {
 				})}>`);
 
 				$.push_element($$renderer, 'div', 27, 1);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></div>`);
 				$.pop_element();
 			} else {
@@ -35034,7 +38012,7 @@ function Sidebar($$renderer, $$props) {
 				$.push_element($$renderer, 'div', 48, 2);
 				$$renderer.push(`<div data-sidebar="sidebar" class="bg-sidebar group-data-[variant=floating]:border-sidebar-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm">`);
 				$.push_element($$renderer, 'div', 60, 3);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></div>`);
 				$.pop_element();
 				$$renderer.push(`</div>`);
@@ -35599,7 +38577,7 @@ export default _error;
 		border-width: 0;
 	}
 
-=== 1669 src/routes/+layout.svelte	js
+=== 1695 src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -35640,7 +38618,7 @@ function _layout($$renderer, $$props) {
 
 			Toaster($$renderer, {});
 			$$renderer.push(`<!----> `);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!---->`);
 
 			if ($$store_subs) $.unsubscribe_stores($$store_subs);
@@ -35692,7 +38670,7 @@ export default _page;
 		color: #888;
 	}
 
-=== 2031 src/routes/auth/+layout.svelte	js
+=== 2057 src/routes/auth/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/auth/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -35761,7 +38739,7 @@ function _layout($$renderer, $$props) {
 				$.pop_element();
 			} else {
 				$$renderer.push('<!--[-1-->');
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!---->`);
 			}
 
@@ -35999,7 +38977,7 @@ export default _page;
 		margin-top: 1rem;
 	}
 
-=== 11456 src/routes/auth/AuthForm.svelte	js
+=== 11476 src/routes/auth/AuthForm.svelte	js
 AuthForm[$.FILENAME] = 'src/routes/auth/AuthForm.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -36313,7 +39291,7 @@ function AuthForm($$renderer, $$props) {
 			if (footer) {
 				$$renderer.push(`<!--[0--><span class="footer-text svelte-2n9ygt">`);
 				$.push_element($$renderer, 'span', 193, 1);
-				footer($$renderer);
+				$.validate_snippet(footer)($$renderer);
 				$$renderer.push(`<!----></span>`);
 				$.pop_element();
 			} else {
@@ -36332,7 +39310,25 @@ AuthForm.render = function () {
 };
 
 export default AuthForm;
-=== 3230 src/routes/dashboard/+layout.svelte	js
+=== 347 src/routes/auth/AuthForm.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 184,
+			"column": 8,
+			"character": 6129
+		},
+		"end": {
+			"line": 184,
+			"column": 33,
+			"character": 6154
+		}
+	}
+]
+
+=== 3256 src/routes/dashboard/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/dashboard/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -36408,7 +39404,7 @@ function _layout($$renderer, $$props) {
 
 								Sidebar.Inset($$renderer, {
 									children: $.prevent_snippet_stringification(($$renderer) => {
-										children?.($$renderer);
+										$.validate_snippet(children, true)?.($$renderer);
 										$$renderer.push(`<!---->`);
 									}),
 									$$slots: { default: true }
@@ -40386,11 +43382,11 @@ _page.render = function () {
 };
 
 export default _page;
-=== 372 src/routes/dashboard/sites/+page.svelte	warnings.json
+=== 380 src/routes/dashboard/sites/+page.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `site_groups`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `site_groups`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 171,
 			"column": 32,
@@ -40885,8 +43881,22 @@ _page.render = function () {
 };
 
 export default _page;
-=== 5697 src/routes/setup/+page.svelte	warnings.json
+=== 6042 src/routes/setup/+page.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 130,
+			"column": 12,
+			"character": 3545
+		},
+		"end": {
+			"line": 130,
+			"column": 37,
+			"character": 3570
+		}
+	},
 	{
 		"code": "css_unused_selector",
 		"message": "Unused CSS selector \".steps-indicator\"\nhttps://svelte.dev/e/css_unused_selector",
@@ -41193,7 +44203,7 @@ export default _page;
 		color: white;
 	}
 
-=== 5229 src/routes/site/+layout.svelte	js
+=== 5255 src/routes/site/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/site/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -41307,7 +44317,7 @@ function _layout($$renderer, $$props) {
 				Primo($$renderer, {
 					site: site(),
 					children: $.prevent_snippet_stringification(($$renderer) => {
-						children?.($$renderer);
+						$.validate_snippet(children, true)?.($$renderer);
 						$$renderer.push(`<!---->`);
 					}),
 					$$slots: { default: true }
@@ -41455,7 +44465,7 @@ export default _page;
 		color: white;
 	}
 
-=== 2108 src/routes/sites/[site_id]/+layout.svelte	js
+=== 2134 src/routes/sites/[site_id]/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/sites/[site_id]/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -41499,7 +44509,7 @@ function _layout($$renderer, $$props) {
 				Primo($$renderer, {
 					site: site(),
 					children: $.prevent_snippet_stringification(($$renderer) => {
-						children?.($$renderer);
+						$.validate_snippet(children, true)?.($$renderer);
 						$$renderer.push(`<!---->`);
 					}),
 					$$slots: { default: true }

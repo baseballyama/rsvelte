@@ -87,6 +87,8 @@ pub(super) struct ScriptRewrite<'r, 'o> {
     /// The member writes upstream's development `$.assign` leaves as they are: a statement's own,
     /// and the body of an element's event handler or a component's callback.
     pub unchecked: Vec<Span>,
+    /// Whether the rewrite is in an async function, outside any `$derived`'s argument.
+    pub in_async: bool,
 }
 
 impl<'r, 'o> ScriptRewrite<'r, 'o> {
@@ -115,6 +117,7 @@ impl<'r, 'o> ScriptRewrite<'r, 'o> {
             held: Vec::new(),
             removed: Vec::new(),
             unchecked: Vec::new(),
+            in_async: false,
         }
     }
 }
@@ -482,7 +485,9 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
     fn visit_function(&mut self, it: &mut Function<'o>, flags: ScopeFlags) {
         let name = it.id.as_ref().map(|id| id.name.as_str());
         let tracing = self.tracing(it.span, name, it.body.as_deref());
+        let in_async = std::mem::replace(&mut self.in_async, it.r#async);
         self.class_function(it, flags);
+        self.in_async = in_async;
         if let (Some(tracing), Some(body)) = (tracing, it.body.as_deref_mut()) {
             self.traced(tracing, body, it.r#async);
         }
@@ -494,7 +499,9 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
             _ => None,
         };
         let tracing = self.tracing(it.span, None, body);
+        let in_async = std::mem::replace(&mut self.in_async, it.r#async);
         self.class_arrow(it);
+        self.in_async = in_async;
         if let (Some(tracing), oxc_ast::ast::ArrowFunctionBody::FunctionBody(body)) =
             (tracing, &mut it.body)
         {
@@ -519,22 +526,12 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
     }
 }
 
-/// Upstream `should_proxy` on a value it has already visited, where a prop's name has become a
-/// call or a member read and so proxies whatever its default, and where `compared` says an
-/// equality has become a runtime call.
+/// Upstream `should_proxy` on a value it has already visited, where `compared` says an equality
+/// has become a runtime call.
 #[must_use]
 pub(super) fn should_proxy_read(res: &Resolution, e: &Expression<'_>, compared: bool) -> bool {
-    let prop = match e {
-        Expression::BinaryExpression(binary) if compared => binary.operator.is_equality(),
-        Expression::Identifier(identifier) => res.symbol(identifier).is_some_and(|symbol| {
-            matches!(
-                res.binding(symbol).kind,
-                BindingKind::Property | BindingKind::BindableProperty
-            )
-        }),
-        _ => false,
-    };
-    prop || res.should_proxy(e)
+    matches!(e, Expression::BinaryExpression(binary) if compared && binary.operator.is_equality())
+        || res.should_proxy(e)
 }
 
 /// Where the instance script stands in the source, or [`SPAN`](oxc_span::SPAN) without one.

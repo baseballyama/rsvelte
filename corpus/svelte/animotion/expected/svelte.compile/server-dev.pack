@@ -45,6 +45,24 @@ Action_1.render = function () {
 };
 
 export default Action_1;
+=== 378 src/lib/components/action.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 31,
+			"column": 2,
+			"character": 674
+		},
+		"end": {
+			"line": 31,
+			"column": 59,
+			"character": 731
+		}
+	}
+]
+
 === 20569 src/lib/components/code.svelte	js
 Code_1[$.FILENAME] = 'src/lib/components/code.svelte';
 
@@ -841,7 +859,7 @@ export default Code_1;
 		}
 	}
 
-=== 3961 src/lib/components/embed.svelte	js
+=== 3981 src/lib/components/embed.svelte	js
 Embed[$.FILENAME] = 'src/lib/components/embed.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -977,7 +995,7 @@ function Embed($$renderer, $$props) {
 			$.push_element($$renderer, 'div', 145, 0);
 			$$renderer.push(`<div${$.attr_class(`slides ${$.stringify(props.class)}`, 'svelte-2a7m49')}>`);
 			$.push_element($$renderer, 'div', 146, 1);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$$renderer.push(`</div>`);
@@ -992,7 +1010,7 @@ Embed.render = function () {
 };
 
 export default Embed;
-=== 648 src/lib/components/notes.svelte	js
+=== 668 src/lib/components/notes.svelte	js
 Notes[$.FILENAME] = 'src/lib/components/notes.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1004,7 +1022,7 @@ function Notes($$renderer, $$props) {
 
 			$$renderer.push(`<aside class="notes">`);
 			$.push_element($$renderer, 'aside', 11, 0);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!----></aside>`);
 			$.pop_element();
 		},
@@ -1017,7 +1035,7 @@ Notes.render = function () {
 };
 
 export default Notes;
-=== 5036 src/lib/components/presentation.svelte	js
+=== 5056 src/lib/components/presentation.svelte	js
 Presentation[$.FILENAME] = 'src/lib/components/presentation.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1206,7 +1224,7 @@ function Presentation($$renderer, $$props) {
 
 			if (children) {
 				$$renderer.push('<!--[0-->');
-				children($$renderer);
+				$.validate_snippet(children)($$renderer);
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push('<!--[-1-->');
@@ -1486,7 +1504,7 @@ Recorder.render = function () {
 };
 
 export default Recorder;
-=== 1880 src/lib/components/slide.svelte	js
+=== 1900 src/lib/components/slide.svelte	js
 Slide[$.FILENAME] = 'src/lib/components/slide.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1517,7 +1535,7 @@ function Slide($$renderer, $$props) {
 
 			if (children) {
 				$$renderer.push('<!--[0-->');
-				children($$renderer);
+				$.validate_snippet(children)($$renderer);
 				$$renderer.push(`<!---->`);
 			} else {
 				$$renderer.push('<!--[-1-->');
@@ -1605,13 +1623,45 @@ Slides.render = function () {
 };
 
 export default Slides;
+=== 752 src/lib/components/slides.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 26,
+			"column": 1,
+			"character": 591
+		},
+		"end": {
+			"line": 26,
+			"column": 53,
+			"character": 643
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 27,
+			"column": 1,
+			"character": 645
+		},
+		"end": {
+			"line": 30,
+			"column": 3,
+			"character": 766
+		}
+	}
+]
+
 === 47 src/lib/components/transition.svelte	css
 
 	.ignore.svelte-1oofcvt {
 		display: none;
 	}
 
-=== 3131 src/lib/components/transition.svelte	js
+=== 3157 src/lib/components/transition.svelte	js
 Transition_1[$.FILENAME] = 'src/lib/components/transition.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1715,7 +1765,7 @@ function Transition_1($$renderer, $$props) {
 			} else {
 				$$renderer.push(`<!--[-1--><div${$.attr_class($.clsx([{ hidden: !visible, ignore: hidden }, props.class]), 'svelte-1oofcvt', { 'fragment': !visible })}${$.attr('data-fragment-index', order)}${$.attr('data-autoslide', stepDuration)}${$.attr_style(props.style, { 'view-transition-name': viewTransitionName() })}>`);
 				$.push_element($$renderer, 'div', 151, 1);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></div>`);
 				$.pop_element();
 			}
@@ -1731,7 +1781,39 @@ Transition_1.render = function () {
 };
 
 export default Transition_1;
-=== 716 src/routes/+layout.svelte	js
+=== 726 src/lib/components/transition.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 147,
+			"column": 2,
+			"character": 3355
+		},
+		"end": {
+			"line": 147,
+			"column": 67,
+			"character": 3420
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 153,
+			"column": 2,
+			"character": 3522
+		},
+		"end": {
+			"line": 153,
+			"column": 27,
+			"character": 3547
+		}
+	}
+]
+
+=== 736 src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -1748,7 +1830,7 @@ function _layout($$renderer, $$props) {
 				});
 			});
 
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout

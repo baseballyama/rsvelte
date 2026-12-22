@@ -399,6 +399,38 @@ export default function AppList($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 722 src/lib/components/AppList.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 51,
+			"column": 1,
+			"character": 1146
+		},
+		"end": {
+			"line": 51,
+			"column": 44,
+			"character": 1189
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 55,
+			"column": 2,
+			"character": 1297
+		},
+		"end": {
+			"line": 55,
+			"column": 51,
+			"character": 1346
+		}
+	}
+]
+
 === 3829 src/lib/components/BaseList.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -689,6 +721,24 @@ export default function Calculator($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 345 src/lib/components/Calculator.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 65,
+			"column": 2,
+			"character": 1391
+		},
+		"end": {
+			"line": 65,
+			"column": 30,
+			"character": 1419
+		}
+	}
+]
+
 === 26727 src/lib/components/ClipboardHistoryView.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -1587,6 +1637,24 @@ export default function ClipboardHistoryView($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 382 src/lib/components/ClipboardHistoryView.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 272,
+			"column": 7,
+			"character": 8007
+		},
+		"end": {
+			"line": 272,
+			"column": 58,
+			"character": 8058
+		}
+	}
+]
+
 === 9567 src/lib/components/CommandDeeplinkConfirm.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -2458,6 +2526,24 @@ export default function Extensions($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 382 src/lib/components/Extensions.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 293,
+			"column": 3,
+			"character": 8866
+		},
+		"end": {
+			"line": 293,
+			"column": 68,
+			"character": 8931
+		}
+	}
+]
+
 === 11902 src/lib/components/FileSearchView.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -3178,11 +3264,11 @@ export default function Icon($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 370 src/lib/components/Icon.svelte	warnings.json
+=== 378 src/lib/components/Icon.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `propAssetsPath`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `propAssetsPath`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 17,
 			"column": 2,
@@ -3726,11 +3812,11 @@ export default function KeyboardShortcut($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1457 src/lib/components/KeyboardShortcut.svelte	warnings.json
+=== 1489 src/lib/components/KeyboardShortcut.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `shortcut`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `shortcut`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 41,
 			"column": 21,
@@ -3744,7 +3830,7 @@ export default function KeyboardShortcut($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `shortcut`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `shortcut`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 44,
 			"column": 17,
@@ -3758,7 +3844,7 @@ export default function KeyboardShortcut($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `shortcut`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `shortcut`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 44,
 			"column": 34,
@@ -3772,7 +3858,7 @@ export default function KeyboardShortcut($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `shortcut`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `shortcut`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 44,
 			"column": 73,
@@ -4632,6 +4718,24 @@ export default function PluginRunner($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 382 src/lib/components/PluginRunner.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 101,
+			"column": 5,
+			"character": 3249
+		},
+		"end": {
+			"line": 101,
+			"column": 80,
+			"character": 3324
+		}
+	}
+]
+
 === 12792 src/lib/components/QuicklinkForm.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -5091,11 +5195,11 @@ export default function QuicklinkForm($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1461 src/lib/components/QuicklinkForm.svelte	warnings.json
+=== 1872 src/lib/components/QuicklinkForm.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `quicklink`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `quicklink`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 30,
 			"column": 19,
@@ -5109,7 +5213,7 @@ export default function QuicklinkForm($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `quicklink`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `quicklink`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 31,
 			"column": 19,
@@ -5123,7 +5227,7 @@ export default function QuicklinkForm($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `quicklink`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `quicklink`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 32,
 			"column": 26,
@@ -5137,7 +5241,7 @@ export default function QuicklinkForm($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `quicklink`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `quicklink`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 33,
 			"column": 19,
@@ -5147,6 +5251,20 @@ export default function QuicklinkForm($$anchor, $$props) {
 			"line": 33,
 			"column": 28,
 			"character": 1123
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 109,
+			"column": 7,
+			"character": 3336
+		},
+		"end": {
+			"line": 109,
+			"column": 78,
+			"character": 3407
 		}
 	}
 ]
@@ -5627,6 +5745,24 @@ export default function SearchSnippets($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 382 src/lib/components/SearchSnippets.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 194,
+			"column": 8,
+			"character": 5100
+		},
+		"end": {
+			"line": 194,
+			"column": 51,
+			"character": 5143
+		}
+	}
+]
+
 === 40401 src/lib/components/SettingsView.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -6739,6 +6875,66 @@ export default function SettingsView($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 1490 src/lib/components/SettingsView.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 198,
+			"column": 7,
+			"character": 6098
+		},
+		"end": {
+			"line": 198,
+			"column": 75,
+			"character": 6166
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 203,
+			"column": 9,
+			"character": 6327
+		},
+		"end": {
+			"line": 203,
+			"column": 37,
+			"character": 6355
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 307,
+			"column": 14,
+			"character": 10079
+		},
+		"end": {
+			"line": 309,
+			"column": 16,
+			"character": 10201
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 325,
+			"column": 14,
+			"character": 10853
+		},
+		"end": {
+			"line": 327,
+			"column": 16,
+			"character": 10960
+		}
+	}
+]
+
 === 11806 src/lib/components/SnippetForm.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -7183,6 +7379,24 @@ export default function SnippetForm($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 347 src/lib/components/SnippetForm.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 200,
+			"column": 9,
+			"character": 5721
+		},
+		"end": {
+			"line": 200,
+			"column": 60,
+			"character": 5772
+		}
+	}
+]
+
 === 2935 src/lib/components/command-palette/ActionBar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -7873,11 +8087,11 @@ export default function CommandPalette($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 369 src/lib/components/command-palette/CommandPalette.svelte	warnings.json
+=== 756 src/lib/components/command-palette/CommandPalette.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `onRunPlugin`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `onRunPlugin`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 85,
 			"column": 2,
@@ -7887,6 +8101,20 @@ export default function CommandPalette($$anchor, $$props) {
 			"line": 85,
 			"column": 13,
 			"character": 2632
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 183,
+			"column": 6,
+			"character": 5353
+		},
+		"end": {
+			"line": 183,
+			"column": 74,
+			"character": 5421
 		}
 	}
 ]
@@ -9333,6 +9561,66 @@ export default function ExtensionDetailView($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 1522 src/lib/components/extensions/ExtensionDetailView.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 205,
+			"column": 6,
+			"character": 6284
+		},
+		"end": {
+			"line": 207,
+			"column": 19,
+			"character": 6421
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 208,
+			"column": 6,
+			"character": 6428
+		},
+		"end": {
+			"line": 210,
+			"column": 19,
+			"character": 6571
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 326,
+			"column": 8,
+			"character": 9991
+		},
+		"end": {
+			"line": 328,
+			"column": 21,
+			"character": 10132
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 329,
+			"column": 8,
+			"character": 10141
+		},
+		"end": {
+			"line": 331,
+			"column": 21,
+			"character": 10288
+		}
+	}
+]
+
 === 14187 src/lib/components/extensions/ExtensionInstallConfirm.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -10784,6 +11072,38 @@ export default function Grid($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 757 src/lib/components/nodes/Grid.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 64,
+			"column": 6,
+			"character": 1964
+		},
+		"end": {
+			"line": 64,
+			"column": 53,
+			"character": 2011
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 70,
+			"column": 8,
+			"character": 2198
+		},
+		"end": {
+			"line": 70,
+			"column": 81,
+			"character": 2271
+		}
+	}
+]
+
 === 3153 src/lib/components/nodes/GridEmptyView.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -11160,6 +11480,38 @@ export default function GridItem($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 722 src/lib/components/nodes/GridItem.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 52,
+			"column": 2,
+			"character": 1279
+		},
+		"end": {
+			"line": 52,
+			"column": 38,
+			"character": 1315
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 57,
+			"column": 3,
+			"character": 1440
+		},
+		"end": {
+			"line": 62,
+			"column": 21,
+			"character": 1601
+		}
+	}
+]
+
 === 1437 src/lib/components/nodes/GridSection.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -11593,6 +11945,122 @@ export default function ListItem($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 3019 src/lib/components/nodes/ListItem.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 45,
+			"column": 4,
+			"character": 1474
+		},
+		"end": {
+			"line": 45,
+			"column": 57,
+			"character": 1527
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 46,
+			"column": 4,
+			"character": 1532
+		},
+		"end": {
+			"line": 46,
+			"column": 41,
+			"character": 1569
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 56,
+			"column": 6,
+			"character": 1816
+		},
+		"end": {
+			"line": 59,
+			"column": 21,
+			"character": 1969
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 60,
+			"column": 6,
+			"character": 1976
+		},
+		"end": {
+			"line": 63,
+			"column": 20,
+			"character": 2132
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 64,
+			"column": 6,
+			"character": 2139
+		},
+		"end": {
+			"line": 64,
+			"column": 87,
+			"character": 2220
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 65,
+			"column": 6,
+			"character": 2227
+		},
+		"end": {
+			"line": 67,
+			"column": 41,
+			"character": 2362
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 78,
+			"column": 6,
+			"character": 2651
+		},
+		"end": {
+			"line": 78,
+			"column": 92,
+			"character": 2737
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 79,
+			"column": 6,
+			"character": 2744
+		},
+		"end": {
+			"line": 82,
+			"column": 20,
+			"character": 2915
+		}
+	}
+]
+
 === 742 src/lib/components/nodes/ListSection.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -11780,6 +12248,52 @@ export default function Detail($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 1025 src/lib/components/nodes/detail/Detail.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 26,
+			"column": 2,
+			"character": 763
+		},
+		"end": {
+			"line": 26,
+			"column": 42,
+			"character": 803
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 3,
+			"character": 893
+		},
+		"end": {
+			"line": 31,
+			"column": 38,
+			"character": 928
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 46,
+			"column": 4,
+			"character": 1280
+		},
+		"end": {
+			"line": 46,
+			"column": 40,
+			"character": 1316
+		}
+	}
+]
+
 === 1781 src/lib/components/nodes/detail/Metadata.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -12832,11 +13346,11 @@ export default function Dropdown($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 365 src/lib/components/nodes/form/Dropdown.svelte	warnings.json
+=== 373 src/lib/components/nodes/form/Dropdown.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `nodeId`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `nodeId`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 38,
 			"column": 34,
@@ -13866,11 +14380,11 @@ export default function AccessoryDropdown($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 365 src/lib/components/nodes/shared/AccessoryDropdown.svelte	warnings.json
+=== 373 src/lib/components/nodes/shared/AccessoryDropdown.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `nodeId`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `nodeId`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 40,
 			"column": 39,
@@ -14934,6 +15448,24 @@ export default function ListItemBase($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 343 src/lib/components/nodes/shared/ListItemBase.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 23,
+			"column": 1,
+			"character": 637
+		},
+		"end": {
+			"line": 23,
+			"column": 30,
+			"character": 666
+		}
+	}
+]
+
 === 10667 src/lib/components/nodes/shared/Toast.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -16357,6 +16889,24 @@ export default function Carousel_content($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 307 src/lib/components/ui/carousel/carousel-content.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 20,
+			"column": 1,
+			"character": 514
+		},
+		"end": {
+			"line": 28,
+			"column": 3,
+			"character": 746
+		}
+	}
+]
+
 === 1525 src/lib/components/ui/carousel/carousel-item.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -16762,11 +17312,11 @@ export default function Carousel($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1084 src/lib/components/ui/carousel/carousel.svelte	warnings.json
+=== 1108 src/lib/components/ui/carousel/carousel.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `orientation`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `orientation`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 25,
 			"column": 2,
@@ -16780,7 +17330,7 @@ export default function Carousel($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `opts`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `opts`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 11,
@@ -16794,7 +17344,7 @@ export default function Carousel($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `plugins`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `plugins`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 30,
 			"column": 2,

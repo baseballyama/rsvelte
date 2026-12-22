@@ -103,20 +103,6 @@ export default GatheringRound;
 === 646 src/lib/internal/GatheringRound.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
-	{
 		"code": "slot_element_deprecated",
 		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
 		"start": {
@@ -128,6 +114,20 @@ export default GatheringRound;
 			"line": 11,
 			"column": 8,
 			"character": 193
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -396,8 +396,22 @@ _layout.render = function () {
 };
 
 export default _layout;
-=== 681 src/routes/+layout.svelte	warnings.json
+=== 1023 src/routes/+layout.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 65,
+			"column": 8,
+			"character": 2434
+		},
+		"end": {
+			"line": 65,
+			"column": 36,
+			"character": 2462
+		}
+	},
 	{
 		"code": "slot_element_deprecated",
 		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
@@ -679,8 +693,36 @@ Code.render = function () {
 };
 
 export default Code;
-=== 708 src/routes/examples/change-orientation/code.svelte	warnings.json
+=== 1382 src/routes/examples/change-orientation/code.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 2,
+			"character": 187
+		},
+		"end": {
+			"line": 13,
+			"column": 4,
+			"character": 239
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 2,
+			"character": 320
+		},
+		"end": {
+			"line": 19,
+			"column": 4,
+			"character": 378
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`horizontal` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -1102,8 +1144,120 @@ Code.render = function () {
 };
 
 export default Code;
-=== 346 src/routes/examples/listen-to-events/code.svelte	warnings.json
+=== 3084 src/routes/examples/listen-to-events/code.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:ready` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 16,
+			"column": 2,
+			"character": 425
+		},
+		"end": {
+			"line": 16,
+			"column": 26,
+			"character": 449
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:resize` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 2,
+			"character": 452
+		},
+		"end": {
+			"line": 17,
+			"column": 27,
+			"character": 477
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:resized` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 18,
+			"column": 2,
+			"character": 480
+		},
+		"end": {
+			"line": 18,
+			"column": 28,
+			"character": 506
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:pane-click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 2,
+			"character": 509
+		},
+		"end": {
+			"line": 19,
+			"column": 31,
+			"character": 538
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:pane-maximize` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 20,
+			"column": 2,
+			"character": 541
+		},
+		"end": {
+			"line": 20,
+			"column": 34,
+			"character": 573
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:pane-add` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 21,
+			"column": 2,
+			"character": 576
+		},
+		"end": {
+			"line": 21,
+			"column": 29,
+			"character": 603
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:pane-remove` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 22,
+			"column": 2,
+			"character": 606
+		},
+		"end": {
+			"line": 22,
+			"column": 32,
+			"character": 636
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:splitter-click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 23,
+			"column": 2,
+			"character": 639
+		},
+		"end": {
+			"line": 23,
+			"column": 35,
+			"character": 672
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`val` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -1679,6 +1833,24 @@ Code.render = function () {
 };
 
 export default Code;
+=== 340 src/routes/examples/reordering-panes/code.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 10,
+			"column": 2,
+			"character": 189
+		},
+		"end": {
+			"line": 14,
+			"column": 4,
+			"character": 292
+		}
+	}
+]
+
 === 778 src/routes/examples/snap/middle/+page.svelte	js
 _page[$.FILENAME] = 'src/routes/examples/snap/middle/+page.svelte';
 
@@ -2777,8 +2949,22 @@ Code.render = function () {
 };
 
 export default Code;
-=== 353 src/routes/examples/toggle-panes/code.svelte	warnings.json
+=== 691 src/routes/examples/toggle-panes/code.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 13,
+			"column": 8,
+			"character": 204
+		},
+		"end": {
+			"line": 13,
+			"column": 26,
+			"character": 222
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`visible` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",

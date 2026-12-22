@@ -250,11 +250,11 @@ export default function RenderScan($$anchor, $$props) {
 }
 
 $.delegate(['click']);
-=== 371 src/lib/components/RenderScan.svelte	warnings.json
+=== 721 src/lib/components/RenderScan.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `initialEnabled`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `initialEnabled`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 22,
 			"column": 22,
@@ -264,6 +264,20 @@ $.delegate(['click']);
 			"line": 22,
 			"column": 36,
 			"character": 530
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 55,
+			"column": 7,
+			"character": 1388
+		},
+		"end": {
+			"line": 55,
+			"column": 20,
+			"character": 1401
 		}
 	}
 ]

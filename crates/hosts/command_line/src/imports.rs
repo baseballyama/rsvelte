@@ -21,21 +21,26 @@ struct TypeScriptImports(Resolver);
 
 impl TypeScriptImports {
     fn new() -> Self {
-        let strings = |names: &[&str]| names.iter().map(|&name| name.to_owned()).collect();
-        Self(Resolver::new(ResolveOptions {
-            tsconfig: Some(TsconfigDiscovery::Auto),
-            extensions: strings(&[
-                ".ts", ".tsx", ".mts", ".cts", ".d.ts", ".js", ".mjs", ".cjs",
-            ]),
-            extension_alias: vec![
-                (".js".to_owned(), strings(&[".ts", ".tsx", ".d.ts", ".js"])),
-                (".mjs".to_owned(), strings(&[".mts", ".mjs"])),
-                (".cjs".to_owned(), strings(&[".cts", ".cjs"])),
-            ],
-            condition_names: strings(&["types", "import", "default"]),
-            main_fields: strings(&["types", "typings", "module", "main"]),
-            ..ResolveOptions::default()
-        }))
+        Self(Resolver::new(options()))
+    }
+}
+
+/// How TypeScript resolves a module name for a bundler.
+pub(crate) fn options() -> ResolveOptions {
+    let strings = |names: &[&str]| names.iter().map(|&name| name.to_owned()).collect();
+    ResolveOptions {
+        tsconfig: Some(TsconfigDiscovery::Auto),
+        extensions: strings(&[
+            ".ts", ".tsx", ".mts", ".cts", ".d.ts", ".js", ".mjs", ".cjs",
+        ]),
+        extension_alias: vec![
+            (".js".to_owned(), strings(&[".ts", ".tsx", ".d.ts", ".js"])),
+            (".mjs".to_owned(), strings(&[".mts", ".mjs"])),
+            (".cjs".to_owned(), strings(&[".cts", ".cjs"])),
+        ],
+        condition_names: strings(&["types", "import", "default"]),
+        main_fields: strings(&["types", "typings", "module", "main"]),
+        ..ResolveOptions::default()
     }
 }
 

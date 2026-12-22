@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 2986 src/lib/components/calendar/Calendar.svelte	lint.txt
+=== 3159 src/lib/components/calendar/Calendar.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -9,6 +9,7 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 11:1 11:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+14:20 14:27 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 14:28 14:36 svelte/max-attributes-per-line "'let:send' should be on a new line."
 14:37 14:48 svelte/sort-attributes "Attribute 'let:receive' should go before 'let:send'."
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -67,7 +68,7 @@
 10:52 10:66 svelte/prefer-destructured-store-props "Destructure receive from $store for better change tracking & fewer redraws"
 10:68 10:70 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
-=== 4447 src/lib/docs/JSONEditorModal.svelte	lint.txt
+=== 4963 src/lib/docs/JSONEditorModal.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -78,6 +79,7 @@
 10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 11:1 11:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 11:6 11:14 svelte/valid-compile "`newValue` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
+14:20 14:27 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 14:28 14:36 svelte/max-attributes-per-line "'let:send' should be on a new line."
 14:37 14:48 svelte/sort-attributes "Attribute 'let:receive' should go before 'let:send'."
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -85,12 +87,13 @@
 16:1 16:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 16:3 33:9 svelte/valid-compile "`<div>` with a keydown handler must have an ARIA role\nhttps://svelte.dev/e/a11y_no_static_element_interactions(a11y_no_static_element_interactions)"
 17:1 17:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
+17:4 17:13 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 18:1 18:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 18:4 18:39 svelte/sort-attributes "Attribute 'on:blurr' should go before 'use:blurr'."
 18:4 18:39 svelte/valid-compile "Using `on:blurr` to listen to the blurr event is deprecated. Use the event attribute `onblurr` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 19:1 19:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 19:4 19:30 svelte/sort-attributes "Attribute 'on:keydown|stopPropagation' should go before 'use:blurr'."
-19:4 19:30 svelte/valid-compile "Using `on:keydown` to listen to the keydown event is deprecated. Use the event attribute `onkeydown` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+19:4 19:30 svelte/valid-compile "Using `on:keydown` to forward events is deprecated. Accept and forward a callback prop such as `onkeydown` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 20:1 20:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 21:1 21:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 22:1 22:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -104,6 +107,7 @@
 28:1 28:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 29:1 29:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 29:24 29:45 svelte/max-attributes-per-line "'bind:value' should be on a new line."
+29:46 29:76 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 30:1 30:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 31:1 31:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 31:5 31:82 svelte/button-has-type "Missing an explicit type attribute for button."
@@ -200,12 +204,13 @@
 13:1 13:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 20:1 20:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 1626 src/lib/docs/examples/CustomTrigger.svelte	lint.txt
+=== 1797 src/lib/docs/examples/CustomTrigger.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:6 5:11 svelte/valid-compile "`store` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 8:24 8:31 svelte/max-attributes-per-line "'let:key' should be on a new line."
+8:24 8:31 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 8:41 8:52 svelte/sort-attributes "Attribute 'let:receive' should go before 'let:send'."
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 9:2 9:62 svelte/button-has-type "Missing an explicit type attribute for button."
@@ -291,7 +296,7 @@
 33:2 33:7 svelte/consistent-selector-style "Selector should select by element type instead of class"
 55:3 55:8 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
-=== 12097 src/routes/docs/examples.svelte	lint.txt
+=== 13018 src/routes/docs/examples.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -374,10 +379,12 @@
 75:1 75:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 76:1 76:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 77:1 77:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+80:12 80:19 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 80:20 80:28 svelte/max-attributes-per-line "'let:send' should be on a new line."
 80:29 80:40 svelte/sort-attributes "Attribute 'let:receive' should go before 'let:send'."
 81:1 81:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 82:1 82:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+82:3 82:59 svelte/valid-compile "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated(svelte_fragment_deprecated)"
 83:1 83:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 84:1 84:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 84:4 84:26 svelte/require-each-key "Each block should have a key"
@@ -401,12 +408,14 @@
 98:1 98:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 99:1 99:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 99:23 99:32 svelte/max-attributes-per-line "'let:style' should be on a new line."
+99:23 99:32 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 100:1 100:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 101:1 101:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 102:1 102:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 102:5 102:12 svelte/sort-attributes "Attribute 'style' should go before 'class'."
 102:5 102:12 svelte/require-optimized-style-attribute "It cannot be optimized because style attribute is specified using shorthand."
 103:1 103:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
+103:5 103:14 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 104:1 104:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 104:5 104:28 svelte/sort-attributes "Attribute 'on:blurr' should go before 'use:blurr'."
 104:5 104:28 svelte/valid-compile "Using `on:blurr` to listen to the blurr event is deprecated. Use the event attribute `onblurr` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
@@ -417,6 +426,7 @@
 109:1 109:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 109:24 109:35 svelte/max-attributes-per-line "'slot' should be on a new line."
 109:24 109:35 svelte/sort-attributes "Attribute 'slot' should go before 'class'."
+109:24 109:35 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 110:1 110:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 111:1 111:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 112:1 112:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
@@ -426,7 +436,7 @@
 114:1 114:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 115:1 115:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 116:1 116:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
-116:8 116:53 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+116:8 116:53 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 117:1 117:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 118:1 118:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 119:1 119:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
@@ -434,7 +444,7 @@
 121:1 121:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 122:1 122:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 6176 src/routes/docs/props.svelte	lint.txt
+=== 6359 src/routes/docs/props.svelte	lint.txt
 1:9 1:25 svelte/valid-compile "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated(script_context_deprecated)"
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -492,6 +502,7 @@
 59:1 59:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 60:1 60:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 64:1 64:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+64:2 64:55 svelte/valid-compile "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated(svelte_fragment_deprecated)"
 65:1 65:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 66:1 66:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 67:1 67:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -509,7 +520,7 @@
 75:1 75:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 76:1 76:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 2212 src/routes/docs/quick-start.svelte	lint.txt
+=== 2395 src/routes/docs/quick-start.svelte	lint.txt
 1:9 1:25 svelte/valid-compile "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated(script_context_deprecated)"
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -519,6 +530,7 @@
 12:1 12:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 12:8 12:9 no-unused-vars "'x' is assigned a value but never used."
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+16:2 16:61 svelte/valid-compile "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated(svelte_fragment_deprecated)"
 17:1 17:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 18:1 18:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 19:1 19:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."

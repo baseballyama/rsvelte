@@ -1,12 +1,12 @@
 ;
-import { vmodel, vModelText } from './runtime.js';;
+import { vmodel, vModelText } from './runtime.js';
+;
 
 ;
 
 function $$render() {
   
 	
-
 	let /** @typedef {{ own?: string } & Record<string, any>} $$ComponentProps *//** @type {$$ComponentProps} */ { own = 'a', ...rest } = $props();
 	let text = $state('');
 	let attrs = $derived.by(() => ({ ...rest, title: text }));

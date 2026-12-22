@@ -8,7 +8,7 @@
     text-align: left;
   }
 
-=== 3976 example/Example1.svelte	js
+=== 4000 example/Example1.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -173,6 +173,8 @@ if (import.meta.hot) {
 	Example1 = $.hmr(Example1);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1xnmtke');
 		Example1[$.HMR].update(module.default);
 	});
@@ -188,7 +190,7 @@ export default Example1;
     text-align: left;
   }
 
-=== 6144 example/Example5.svelte	js
+=== 6168 example/Example5.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -439,6 +441,8 @@ if (import.meta.hot) {
 	Example5 = $.hmr(Example5);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-15hlp8y');
 		Example5[$.HMR].update(module.default);
 	});
@@ -556,7 +560,7 @@ export default Example5;
     text-align: left;
   }
 
-=== 2474 example/Example6.svelte	js
+=== 2498 example/Example6.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -674,6 +678,8 @@ if (import.meta.hot) {
 	Example6 = $.hmr(Example6);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1sbr1x7');
 		Example6[$.HMR].update(module.default);
 	});
@@ -690,7 +696,7 @@ export default Example6;
     background: rgba(0, 0, 0, 0.05);
   }
 
-=== 3595 example/Example8.svelte	js
+=== 3619 example/Example8.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -854,13 +860,15 @@ if (import.meta.hot) {
 	Example8 = $.hmr(Example8);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-47t1wd');
 		Example8[$.HMR].update(module.default);
 	});
 }
 
 export default Example8;
-=== 960 example/example6/HelpButtonComponent.svelte	js
+=== 984 example/example6/HelpButtonComponent.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -891,6 +899,8 @@ if (import.meta.hot) {
 	HelpButtonComponent = $.hmr(HelpButtonComponent);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		HelpButtonComponent[$.HMR].update(module.default);
 	});
 }

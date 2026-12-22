@@ -9,7 +9,7 @@ be875afb4da722cfb8e5c232310ee8736c05aa70c2f01f6b0cf72ea7662a4e92
 033da120daf7c54c049f0c2c3cc5eddc874f6eb2b15255427fea345d155bbe1a
 
 === 65 demos/playground-lite/src/InsertImageDialog.svelte	ast.sha256
-5b4e568cdb378b7be6862adbffee5b66a44ca5023b8a2728fffa6fb1c20a47ed
+65c4ee2592a21b7af34696e418f53f66ca7f8ca67be0d4ddf87ec1d4dea82229
 
 === 65 demos/playground-lite/src/RichTextComposer.svelte	ast.sha256
 2252c04de674880b0813eff45762f20314ff2b070922cc2eb82785c19d13f6db
@@ -42,7 +42,7 @@ c697d30744875beef4c0e018a702631cb188133b33b07f9e9ad2d23ee88f8eb1
 349db21fc8713dd0bacdd1b69bae5602b0c0eb84070a202966261f8bc2ea7cd5
 
 === 65 demos/qalam/src/lib/InsertImageDialog.svelte	ast.sha256
-c8dec546cceec4d64a77b247bf4381dd2722d56a88db8ecf3eea4e62e899db2a
+8052e5e8496a592dad2a698de07d4d5d724d8a2a97e72569d7521236386da13d
 
 === 65 demos/qalam/src/lib/Settings.svelte	ast.sha256
 6916033f91c23e4a57bda98702a2ecd497304128d5174243793cf9e43bd73178
@@ -78,7 +78,7 @@ aabbbd9f234017031c270d367ee28623060e6e6c7a0e2ecf08b6247a8a9a6deb
 642fb18c925ff2b41db672eb8aac8f674047ba0ccc485c9cc62a2acc6fc65faf
 
 === 65 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPicker.svelte	ast.sha256
-3f6b020e190012e9ba2fac90c3bde865e81bfd5b115e6d25158d795e89686053
+20d5466394d8fd73c6933cfc0bc94cc3652966dbbc822f560c4778d85958ea58
 
 === 65 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPickerDialog.svelte	ast.sha256
 22c61efdcbd2c11155191eb55dab94ec62b1a9898abc5ffcccf67979e7ba0f38
@@ -93,7 +93,7 @@ ba6d56310ab3ffbe14f0fa51a1ab117019073f37fa119d9b219c7b7451c796cb
 c9e30417e3b6e8b6fe3bdd35fdc1a1def605270593a2bbe2cf39992e7c255e6d
 
 === 65 packages/svelte-lexical/src/lib/components/generic/contextmenu/TypeAheadMenu.svelte	ast.sha256
-76956a8b1279b56378c10aaf337b52f1add7abd8aff52f978784b67e8920936d
+85d756626d2b1b10a6eac3e3d9dbabbea8099168a0aa023b8ce6093c649c0a9d
 
 === 65 packages/svelte-lexical/src/lib/components/generic/dialog/ModalDialog.svelte	ast.sha256
 7fbdbe7705eae0901c1a99ca63d58fa82602ccb1392886dba11cc0ae0690c503
@@ -126,7 +126,7 @@ c414e4faa8d8a8a27ca7b11651a4b92c5b12c8848a0f3c94e58632e9a6da29ff
 f83f81cf9e60b4c9f7bd7cadb1153fba5b9ffd9ad7713029e2d3ba38a0a77fa7
 
 === 65 packages/svelte-lexical/src/lib/components/richtext/RichTextComposer.svelte	ast.sha256
-98d003415daa0acf09c32ce89fec4bd7bea76a85b92ee3be5ec3970cd78aeaea
+28d03554b6acce119f24a88ffdbb308834c4f7c3e6a044cb206374582803b9db
 
 === 65 packages/svelte-lexical/src/lib/components/richtext/ToolbarRichText.svelte	ast.sha256
 10ce17a403469c1b35dae1275694029083bce45b54e1c0d8a169ea29178ce70c
@@ -255,13 +255,13 @@ a6dc3582667dd3452810e53bb084c4159edca2fe57ca04a597b81a3dddf70237
 b89562cac99cdcbda8d95b48ce18fdeae7cb97f95e65b519aa480d498cce28fc
 
 === 65 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	ast.sha256
-6662a4e64e1e593b1832cbdc24cf23cf044b4e5afcc1a7c464e0919644e26966
+f5f3629e902670ffdfa0603a77788f23185020cdf8519440cddd84845712b712
 
 === 65 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertColumnsDialog.svelte	ast.sha256
-257dccf68e4b42cb6f4b7aa87e6dc23aae3e60bb926280f302222a0901baa572
+cf6b30808e40ec87465b4efa4af1b644048ce2e1f806ffa3fae5fdfb6b472bd3
 
 === 65 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageDialog.svelte	ast.sha256
-5573a4666e3576cde679678a2377cad49a99edd971b0f0826af29f8e95048165
+ab29e2f4d59fc43bb0a04bd5162d1d7b32ef9e36676d90417a7f76b5748930da
 
 === 65 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageUploadedDialogBody.svelte	ast.sha256
 7bbe9b50b2944d38d1fde37599d6ac00b0d6c0e23d4e0d0555fa7b7aa7f277ba
@@ -270,25 +270,25 @@ b89562cac99cdcbda8d95b48ce18fdeae7cb97f95e65b519aa480d498cce28fc
 102dab3f8f30b0ec3db1edcf11e71ca2a3e386d39a097c5a39ecdf44669ad359
 
 === 65 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	ast.sha256
-49aeaccad08cc845dbf7847013d4b2487661dd8e9dd3cbd1faf9dcaf27bed04f
+b8b1b61ced91e0a0360e5ca9b47456935436744df86583d76a81bf66f84d40c0
 
 === 65 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	ast.sha256
-700f01b68f15ee8a8922fec69689543e7e642c7653d1c095dffdc9abd8654855
+46110bead2ba52e20d30289aff6aed6b6ab28ffdc9c2d5fa0216b2ce2308c97c
 
 === 65 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	ast.sha256
-82795b7afbac1877f51bc7ef2acc8a6576378fb3ca1cb2f4054509ffafb58a79
+3bf9dcb16d1f2d299a928acac148f13a7628be44db5526a36f41af91a3a6ab1b
 
 === 65 packages/svelte-lexical/src/lib/core/Composer.svelte	ast.sha256
-2a235bcab7031b6081ea587cfa4be8d4372a97b3373b4e9cf41e5afc73eb4297
+605edcdff725697a534cb693e064005762ff788d9ce9f013bd845f3b86786b41
 
 === 65 packages/svelte-lexical/src/lib/core/ContentEditable.svelte	ast.sha256
 387b1aacfa93d6183134d181e675cc8e1097103e9cc2be084bbb9f543c3377a3
 
 === 65 packages/svelte-lexical/src/lib/core/Decorator.svelte	ast.sha256
-ff80b2fc68f9a20b1668c2c489c361a764c8aaa4878732e8ae49a127561edbad
+e893f62416f5ce2abe0db7c51b72493cf66de9372abe34acef885a6061cfe842
 
 === 65 packages/svelte-lexical/src/lib/core/NestedComposer.svelte	ast.sha256
-7058fd721c691c3807464e59d8c313b6f7f0134f4465abf17efca324ddad863a
+df605b37f3c6ff8ec5516c72be963207dad5bddbf5144ced7d4fc6a5dbaeaf17
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/AutoFocusPlugin.svelte	ast.sha256
 ae2ee9727eb4461bd4b51f081d6559632116e6337beff73c3b887391ab855482
@@ -300,7 +300,7 @@ ae2ee9727eb4461bd4b51f081d6559632116e6337beff73c3b887391ab855482
 e950f9cf38618361bd030e1b6967f457ec5371b1ce21d54965dcabca5baaf3e5
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/BlockWithAlignableContents.svelte	ast.sha256
-93d5e7372070b17d953e758edf0762dde8cba7d238aad9735f6097ce3b19c7a8
+cb9e57821307eb648dd05ef5a814dd19be63ddd3afa48e8b3d091a784ad26435
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/CheckListPlugin.svelte	ast.sha256
 291f9f57c246c7f8bfab6c263963b1a84c7c55024fd85c421fc8734434b90379
@@ -327,7 +327,7 @@ a1b7b40b0b40235d26c4345d107241cec000f4b10e0761fce8fd84c06cc4a942
 0721d1ecbf87c8917a34b54dfd5aaddee975cdbfcd3053fe0a9945bf8d3e10ac
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuPlugin.svelte	ast.sha256
-226f515669a29e3d7f2d073412cd8da9b12492c843d98522509d958792bdaf33
+1551d310176c878a9859f7b13c57d3dd55819d81464b0032da790824ef05232f
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/HashtagPlugin.svelte	ast.sha256
 d84ad7394be3d020733a7eb2c14ec8c318f2bbcfc9caa30007f2014d1b89ba73
@@ -336,25 +336,25 @@ d84ad7394be3d020733a7eb2c14ec8c318f2bbcfc9caa30007f2014d1b89ba73
 23fb3506fdb800ab0cac5b788ffa749a557b8b0fa2a1b7d9012fa541d7579866
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/HorizontalRuleComponent.svelte	ast.sha256
-2d02b25baa5b0c9307dfa032ee1d8997fe18cf520c31bc7fc9e45342e6aa1db6
+bb7c6e87e0accbfe3a5fd4f1f6f41808b9259b56576911f8ad28df6034d1825b
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/HorizontalRulePlugin.svelte	ast.sha256
 a0ac869bc0d110d07f0ad2eec39986fc835e48e5e24d3b1a2866b577ba281b28
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorCollaborationPlugin.svelte	ast.sha256
-201cc3592ba88a0ddc36284197affb7a2b8df6bb2777a9a3c6b29242aa4e9862
+f68a3bcc8635ea0c2a684f075f74b42640627e95f3ea5db3c55f830932d37f7e
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorHistoryPlugin.svelte	ast.sha256
 02481e1cd33a0fd673f359fd8ef32433a2569dc3ba70d40930bb60e71b8ab5ef
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	ast.sha256
-06f07498701a1d105cadf5f388be6dc1d3326a7d0f3a5175f019266f05debd5b
+4619386379e44a88cfd7c18176a41f0e5a1bbbaeabea85a005000aca05e9621f
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/Image/ImagePlugin.svelte	ast.sha256
 2c7db40a4cff812b6d17f6ba83ad8675e9d74b9837208e5e4a5b38fedcd4fd90
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/Image/ImageResizer.svelte	ast.sha256
-eeead98925c279128abd202c3105ca5e78c9f4b833b1404342a1148ae0fd6a7a
+c12dba9317ff9ea0c400907b3dcc7ce0c152ee0015eae48c18cf7c8b9767832e
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/KeywordPlugin.svelte	ast.sha256
 0f41e07af9dc25d6ced00eeb915cb40e714d62192036192c9cb0220bfcd45738
@@ -381,13 +381,13 @@ d00dde67f210171a81ba36c10f2b8d64dcf0467a024c666bcbecf2da603304b1
 84ff315c046c66eb62f93cd69604a3193f870f168748f2493e90b40f46030d76
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/TabIndentationPlugin.svelte	ast.sha256
-ee4b976871b9165cb903a7b8fe7dc2d1faec62b0a78d1be49c73d07577430dcd
+ea84b4c3d39685397f0debfeacd0bc2051b1ce72e54f8bb3938a3217a1c34aa6
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenu.svelte	ast.sha256
-cc12cb51cdf26e2a3695c80adc383eaed58f1a97075c6feb8051c3fcc454ad4a
+52c297b03edf2911fedc4a429d1861488ffa5496e929a198d324f7b383221a52
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenuPlugin.svelte	ast.sha256
-482bf4ebe025e45f2b14e08eb0293147a4cf5eace552a407ef227ea5442b25b7
+7a11d95024cc12ba77be0a4b378686e2925f0905170071c958fdb238687ff558
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/Table/TableCellResizerPlugin.svelte	ast.sha256
 fcf6437745305665be2b72ee582df5b9685844325b6b41201de8983fc1db0e91
@@ -414,16 +414,16 @@ e49f689bacf4353f7193b24accb459854571fab709982723582569ba0e2d6d92
 4a48ad3a4a9bfc4d43823ae70137c4ce9e39558519f3775255d3f5d00752b03b
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte	ast.sha256
-7bb80fcd8eecb69c0dc11d8b279cb330458ddd16f6dbfd84216961fa00a53f54
+93ec073b850e752beb4731a7e46dbc58ff45d8e1db255b7165e54b4ee1c38318
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsCollaboration.svelte	ast.sha256
-18aa2e78fc192bda227eb0f7ce3053c871d350d5d10a6c370ccebedeec14f25b
+a722dc4a3acba0d01577f34be4d9cdd63823197efbc73624481101667520e3e1
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsFocusTracking.svelte	ast.sha256
 6e2e85fa6b5c0db57bbac9739d1c1446b748786765e96fab523f2c36fc47e6f5
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsHistory.svelte	ast.sha256
-0cdc447eae2cb0e2e0550437b4948f536b3bfc86c36ff6382d151ab8fe56a7cc
+1d4ae96836781d87c13e16933ae087c72eec2161b252f43f4dd3e60f5b72f1d1
 
 === 65 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditor.svelte	ast.sha256
 dc3ffa3560be74c12ea2851edf69fdacb45111e03818c589466b51b4fd6662f1
@@ -495,7 +495,7 @@ c485494ae28baf9b4839b7bfbcaac14405dbce1e6dbb00d2262b441f5512a35c
 3648a7eaf2fea477b3e6d658a3c6356348c7e3edf1bb3710b1d44bb2df06a944
 
 === 65 packages/svelte-lexical/src/routes/examples/html/+page.svelte	ast.sha256
-aef6dde4cc43354dbb97bb058391b2165ae674142690eae742583118f2651aab
+f2851d6bc76d836eef85d78cc42514bdb63247fda76a5a7bc41bb604369fb704
 
 === 65 packages/svelte-lexical/src/routes/examples/html/RichTextComposer.svelte	ast.sha256
 2ffe96ab80a3b5d7bc873eee321dfb5ec481d1f0a0205be085b480b85ae503e2

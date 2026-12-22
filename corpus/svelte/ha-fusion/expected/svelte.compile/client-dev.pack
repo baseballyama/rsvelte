@@ -271,7 +271,7 @@ export default function AppearanceButton($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 1095 src/lib/Drawer/AppearanceButton.svelte	warnings.json
+=== 1400 src/lib/Drawer/AppearanceButton.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -313,6 +313,20 @@ export default function AppearanceButton($$anchor, $$props) {
 			"line": 42,
 			"column": 31,
 			"character": 897
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 43,
+			"column": 1,
+			"character": 899
+		},
+		"end": {
+			"line": 43,
+			"column": 21,
+			"character": 919
 		}
 	}
 ]
@@ -393,7 +407,7 @@ export default function CodeButton($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 1095 src/lib/Drawer/CodeButton.svelte	warnings.json
+=== 1400 src/lib/Drawer/CodeButton.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -435,6 +449,20 @@ export default function CodeButton($$anchor, $$props) {
 			"line": 26,
 			"column": 31,
 			"character": 555
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 27,
+			"column": 1,
+			"character": 557
+		},
+		"end": {
+			"line": 27,
+			"column": 21,
+			"character": 577
 		}
 	}
 ]
@@ -676,7 +704,7 @@ export default function SayButton($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 2522 src/lib/Drawer/SayButton.svelte	warnings.json
+=== 2831 src/lib/Drawer/SayButton.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -718,6 +746,20 @@ export default function SayButton($$anchor, $$props) {
 			"line": 112,
 			"column": 34,
 			"character": 2520
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 113,
+			"column": 1,
+			"character": 2522
+		},
+		"end": {
+			"line": 113,
+			"column": 21,
+			"character": 2542
 		}
 	},
 	{
@@ -917,7 +959,7 @@ export default function SidebarButton($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 355 src/lib/Drawer/SidebarButton.svelte	warnings.json
+=== 661 src/lib/Drawer/SidebarButton.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -931,6 +973,20 @@ export default function SidebarButton($$anchor, $$props) {
 			"line": 28,
 			"column": 54,
 			"character": 605
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 28,
+			"column": 55,
+			"character": 606
+		},
+		"end": {
+			"line": 28,
+			"column": 75,
+			"character": 626
 		}
 	}
 ]
@@ -1038,7 +1094,7 @@ export default function ViewButton($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 357 src/lib/Drawer/ViewButton.svelte	warnings.json
+=== 665 src/lib/Drawer/ViewButton.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -1052,6 +1108,20 @@ export default function ViewButton($$anchor, $$props) {
 			"line": 55,
 			"column": 54,
 			"character": 1204
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 55,
+			"column": 55,
+			"character": 1205
+		},
+		"end": {
+			"line": 55,
+			"column": 75,
+			"character": 1225
 		}
 	}
 ]
@@ -1411,7 +1481,7 @@ export default function Logout($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 354 src/lib/Settings/Logout.svelte	warnings.json
+=== 658 src/lib/Settings/Logout.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -1425,6 +1495,20 @@ export default function Logout($$anchor, $$props) {
 			"line": 29,
 			"column": 39,
 			"character": 623
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 30,
+			"column": 2,
+			"character": 626
+		},
+		"end": {
+			"line": 33,
+			"column": 4,
+			"character": 691
 		}
 	}
 ]
@@ -1822,7 +1906,7 @@ export default function Version($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 1755 src/lib/Settings/Version.svelte	warnings.json
+=== 2063 src/lib/Settings/Version.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -1836,6 +1920,20 @@ export default function Version($$anchor, $$props) {
 			"line": 135,
 			"column": 4,
 			"character": 3007
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 136,
+			"column": 2,
+			"character": 3010
+		},
+		"end": {
+			"line": 139,
+			"column": 4,
+			"character": 3075
 		}
 	},
 	{
@@ -2036,8 +2134,22 @@ export default function _layout($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 1039 src/routes/+layout.svelte	warnings.json
+=== 1757 src/routes/+layout.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 18,
+			"column": 2,
+			"character": 440
+		},
+		"end": {
+			"line": 18,
+			"column": 17,
+			"character": 455
+		}
+	},
 	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
@@ -2054,7 +2166,7 @@ export default function _layout($$anchor, $$props) {
 	},
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:keydown` to listen to the keydown event is deprecated. Use the event attribute `onkeydown` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:keydown` to forward events is deprecated. Accept and forward a callback prop such as `onkeydown` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 28,
 			"column": 2,
@@ -2064,6 +2176,20 @@ export default function _layout($$anchor, $$props) {
 			"line": 28,
 			"column": 12,
 			"character": 627
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 33,
+			"column": 6,
+			"character": 675
+		},
+		"end": {
+			"line": 33,
+			"column": 20,
+			"character": 689
 		}
 	},
 	{

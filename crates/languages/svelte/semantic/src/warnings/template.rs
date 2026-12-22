@@ -57,6 +57,8 @@ pub(super) struct Template<'a> {
     each_rest: FxHashSet<SymbolId>,
     /// Upstream `parent_element`: the enclosing regular element, until a component or snippet.
     parent_element: Option<&'a str>,
+    /// The node being walked is a component's child, where a `slot` attribute names a slot.
+    component_child: bool,
     /// The elements, blocks and boundaries around the walk, outermost first.
     ancestry: Vec<placement::Ancestor<'a>>,
     /// Scratch space for the element path each placement check builds, reused across elements.
@@ -95,6 +97,7 @@ impl<'a> Template<'a> {
             event_attributes: false,
             each_rest: FxHashSet::default(),
             parent_element: None,
+            component_child: false,
             ancestry: Vec::new(),
             placement_path: Vec::new(),
         }
@@ -313,9 +316,10 @@ impl<'a> Template<'a> {
         let component = self.context.component;
         let node = component.node(child);
         let at = node.span().start_offset;
+        let component_child = std::mem::replace(&mut self.component_child, false);
         self.opening_tag(node);
         match *node {
-            TemplateNode::Element { .. } => self.element(child, parent),
+            TemplateNode::Element { .. } => self.element(child, parent, component_child),
             TemplateNode::If {
                 consequent,
                 alternate,
@@ -368,18 +372,40 @@ impl<'a> Template<'a> {
                 }
                 self.blocks -= 1;
             }
-            TemplateNode::Const { span, .. } if self.owner != Owner::Declarations => {
-                let found = error(
-                    "const_tag_invalid_placement",
-                    "`{@const}` must be the immediate child of `{#snippet}`, `{#if}`, `{:else \
-                        if}`, `{:else}`, `{#each}`, `{:then}`, `{:catch}`, `<svelte:fragment>`, \
-                        `<svelte:boundary>` or `<Component>`",
-                    span,
-                );
-                self.error(span, found);
+            TemplateNode::Const { span, .. } => {
+                if self.context.runes {
+                    self.warn(
+                        at,
+                        warning(
+                            "const_tag_deprecated",
+                            "`{@const ...}` is deprecated in runes mode. Use declaration tags with \
+                            `$derived` instead. You can auto-migrate with `npx sv migrate const`",
+                            span,
+                        ),
+                    );
+                }
+                if self.owner != Owner::Declarations {
+                    let found = error(
+                        "const_tag_invalid_placement",
+                        "`{@const}` must be the immediate child of `{#snippet}`, `{#if}`, `{:else \
+                            if}`, `{:else}`, `{#each}`, `{:then}`, `{:catch}`, \
+                            `<svelte:fragment>`, `<svelte:boundary>` or `<Component>`",
+                        span,
+                    );
+                    self.error(span, found);
+                }
             }
+            TemplateNode::Debug { span, .. } => self.warn(
+                at,
+                warning(
+                    "debug_tag_deprecated",
+                    "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead",
+                    span,
+                ),
+            ),
             _ => {}
         }
+        self.component_child = component_child;
     }
 
     /// Records the identifiers of an `{#each}` context that a rest element declares.

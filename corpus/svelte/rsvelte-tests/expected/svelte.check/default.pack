@@ -77,11 +77,11 @@
 === 3 rsvelte_capi/envelope/css_block_yields_css_object_with_documented_fields/ac5f7fe4cd275a44.svelte	json
 []
 
-=== 193 rsvelte_capi/envelope/parse_error_returns_ok_false_envelope/8e1bcd9b9718852e.svelte	json
+=== 200 rsvelte_capi/envelope/parse_error_returns_ok_false_envelope/8e1bcd9b9718852e.svelte	json
 [
 	{
 		"code": -1,
-		"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+		"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
 		"start": {
 			"line": 0,
 			"character": 17
@@ -2049,11 +2049,11 @@
 	}
 ]
 
-=== 191 rsvelte_language_server/folding/tests/no_input_panics/2a41f21ad90803ef.svelte	json
+=== 198 rsvelte_language_server/folding/tests/no_input_panics/2a41f21ad90803ef.svelte	json
 [
 	{
 		"code": -1,
-		"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+		"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
 		"start": {
 			"line": 0,
 			"character": 1
@@ -2392,11 +2392,11 @@
 === 3 rsvelte_language_server/hover/tests/an_attribute_hover_carries_its_range/c0d262fbc96b450d.svelte	json
 []
 
-=== 191 rsvelte_language_server/hover/tests/at_tags_hover/1dbb24bfa4df915d.svelte	json
+=== 198 rsvelte_language_server/hover/tests/at_tags_hover/1dbb24bfa4df915d.svelte	json
 [
 	{
 		"code": -1,
-		"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+		"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
 		"start": {
 			"line": 0,
 			"character": 7
@@ -3718,11 +3718,11 @@
 === 3 rsvelte_language_server/tsgo_symbols/tests/a_module_script_end_is_not_the_instance_script_end/7e4e8cbc41a0cbbb.svelte	json
 []
 
-=== 191 rsvelte_language_server/tsgo_symbols/tests/a_result_without_anonymous_functions_is_left_alone/477348a05994e72e.svelte	json
+=== 198 rsvelte_language_server/tsgo_symbols/tests/a_result_without_anonymous_functions_is_left_alone/477348a05994e72e.svelte	json
 [
 	{
 		"code": -1,
-		"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+		"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
 		"start": {
 			"line": 0,
 			"character": 4

@@ -112,14 +112,16 @@
 1:2 1:7 no-undef "'Alert' is not defined."
 3:3 3:48 svelte/sort-attributes "Attribute 'description' should go before 'pattern'."
 
-=== 299 attr_width/class_directive_value_breaks_narrowed_by_its_prefix/7af31728a13dde48.svelte	lint.txt
+=== 501 attr_width/class_directive_value_breaks_narrowed_by_its_prefix/7af31728a13dde48.svelte	lint.txt
 1:1 4:2 svelte/no-unused-class-name "Unused class \"template-option-selected\"."
 3:3 3:108 svelte/sort-attributes "Attribute 'class:template-option-selected' should go before 'role'."
+3:3 3:108 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 3:35 3:56 no-undef "'selectedUserDefinedId' is not defined."
 3:61 3:75 no-undef "'templateOption' is not defined."
 
-=== 112 attr_width/class_directive_value_that_fits_stays_flat/c7f46519458ea8e0.svelte	lint.txt
+=== 313 attr_width/class_directive_value_that_fits_stays_flat/c7f46519458ea8e0.svelte	lint.txt
 1:1 1:30 svelte/no-unused-class-name "Unused class \"active\"."
+1:6 1:29 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 1:20 1:28 no-undef "'isActive' is not defined."
 
 === 270 attr_width/interp_led_value_continuation_indents_relative_to_attr_column/371db2ccf43ff858.svelte	lint.txt
@@ -1011,33 +1013,38 @@
 === 41 collapse/tests/flow_block_child_breaks_svelte_head_into_the_hug_shape/abd554f5f0c754f9.svelte	lint.txt
 1:19 1:20 no-undef "'n' is not defined."
 
-=== 253 const_tag_line_comment/a_block_comment_is_not_treated_as_a_line_comment/dfd12cb86a630e8f.svelte	lint.txt
+=== 489 const_tag_line_comment/a_block_comment_is_not_treated_as_a_line_comment/dfd12cb86a630e8f.svelte	lint.txt
 1:6 1:7 no-undef "'a' is not defined."
 1:8 1:33 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+1:8 1:33 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 1:16 1:17 no-unused-vars "'x' is assigned a value but never used."
 1:20 1:24 no-undef "'flag' is not defined."
 
-=== 253 const_tag_line_comment/a_const_without_a_trailing_comment_is_unchanged/aa4f7828d9b3165f.svelte	lint.txt
+=== 489 const_tag_line_comment/a_const_without_a_trailing_comment_is_unchanged/aa4f7828d9b3165f.svelte	lint.txt
 1:6 1:7 no-undef "'a' is not defined."
 1:8 1:25 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+1:8 1:25 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 1:16 1:17 no-unused-vars "'x' is assigned a value but never used."
 1:20 1:24 no-undef "'flag' is not defined."
 
-=== 249 const_tag_line_comment/a_regex_literal_followed_by_a_real_comment_still_breaks/16da57cccecd6f20.svelte	lint.txt
+=== 484 const_tag_line_comment/a_regex_literal_followed_by_a_real_comment_still_breaks/16da57cccecd6f20.svelte	lint.txt
 1:6 1:7 no-undef "'a' is not defined."
 1:8 2:2 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+1:8 2:2 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 1:16 1:17 no-unused-vars "'p' is assigned a value but never used."
 1:20 1:21 no-undef "'s' is not defined."
 
-=== 250 const_tag_line_comment/a_regex_literal_is_not_a_line_comment/8fb88ec9beed7075.svelte	lint.txt
+=== 486 const_tag_line_comment/a_regex_literal_is_not_a_line_comment/8fb88ec9beed7075.svelte	lint.txt
 1:6 1:7 no-undef "'a' is not defined."
 1:8 1:41 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+1:8 1:41 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 1:16 1:17 no-unused-vars "'p' is assigned a value but never used."
 1:20 1:21 no-undef "'s' is not defined."
 
-=== 209 const_tag_line_comment/a_slash_slash_inside_a_string_is_not_a_comment/738bed12292d9c6b.svelte	lint.txt
+=== 445 const_tag_line_comment/a_slash_slash_inside_a_string_is_not_a_comment/738bed12292d9c6b.svelte	lint.txt
 1:6 1:7 no-undef "'a' is not defined."
 1:8 1:27 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+1:8 1:27 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 1:16 1:17 no-unused-vars "'x' is assigned a value but never used."
 
 === 99 css_native/unparseable_style_body_is_spliced_without_a_blank_line/f8bd54d445626702.svelte	lint.txt
@@ -1065,7 +1072,7 @@
 1:32 1:36 no-undef "'fade' is not defined."
 1:47 1:51 no-undef "'fade' is not defined."
 
-=== 902 directive_value_first_line_budget_4119/every_cell_formats_to_the_oracle_output/693bdc8795850054.svelte	lint.txt
+=== 1107 directive_value_first_line_budget_4119/every_cell_formats_to_the_oracle_output/693bdc8795850054.svelte	lint.txt
 1:1 1:16 svelte/no-unused-class-name "Unused class \"a\"."
 2:3 2:18 svelte/no-unused-class-name "Unused class \"b\"."
 3:5 3:20 svelte/no-unused-class-name "Unused class \"c\"."
@@ -1078,10 +1085,11 @@
 9:17 11:18 svelte/button-has-type "Missing an explicit type attribute for button."
 9:17 11:18 svelte/no-unused-class-name "Unused class \"nnnnnnnnnnnnnnnnnnnnnnnn\"."
 10:19 10:109 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
+10:19 10:109 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:51 10:68 no-undef "'selected_category' is not defined."
 10:72 10:89 no-undef "'selected_category' is not defined."
 
-=== 894 directive_value_first_line_budget_4119/every_cell_formats_to_the_oracle_output/81e67e114be593e4.svelte	lint.txt
+=== 1099 directive_value_first_line_budget_4119/every_cell_formats_to_the_oracle_output/81e67e114be593e4.svelte	lint.txt
 1:1 1:16 svelte/no-unused-class-name "Unused class \"a\"."
 2:3 2:18 svelte/no-unused-class-name "Unused class \"b\"."
 3:5 3:20 svelte/no-unused-class-name "Unused class \"c\"."
@@ -1094,10 +1102,11 @@
 9:17 11:18 svelte/button-has-type "Missing an explicit type attribute for button."
 9:17 11:18 svelte/no-unused-class-name "Unused class \"nnnnnnnnnnnnnnnn\"."
 10:19 10:101 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
+10:19 10:101 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:43 10:60 no-undef "'selected_category' is not defined."
 10:64 10:81 no-undef "'selected_category' is not defined."
 
-=== 893 directive_value_first_line_budget_4119/every_cell_formats_to_the_oracle_output/8960e7a6a489b9a8.svelte	lint.txt
+=== 1098 directive_value_first_line_budget_4119/every_cell_formats_to_the_oracle_output/8960e7a6a489b9a8.svelte	lint.txt
 1:1 1:16 svelte/no-unused-class-name "Unused class \"a\"."
 2:3 2:18 svelte/no-unused-class-name "Unused class \"b\"."
 3:5 3:20 svelte/no-unused-class-name "Unused class \"c\"."
@@ -1110,10 +1119,11 @@
 9:17 11:18 svelte/button-has-type "Missing an explicit type attribute for button."
 9:17 11:18 svelte/no-unused-class-name "Unused class \"nnnnnnnnnnnnnnn\"."
 10:19 10:100 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
+10:19 10:100 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:42 10:59 no-undef "'selected_category' is not defined."
 10:63 10:80 no-undef "'selected_category' is not defined."
 
-=== 815 directive_value_first_line_budget_4119/every_cell_formats_to_the_oracle_output/8dc33662f9f4479b.svelte	lint.txt
+=== 1019 directive_value_first_line_budget_4119/every_cell_formats_to_the_oracle_output/8dc33662f9f4479b.svelte	lint.txt
 1:1 1:16 svelte/no-unused-class-name "Unused class \"a\"."
 2:3 2:18 svelte/no-unused-class-name "Unused class \"b\"."
 3:5 3:20 svelte/no-unused-class-name "Unused class \"c\"."
@@ -1126,6 +1136,7 @@
 9:17 11:18 svelte/button-has-type "Missing an explicit type attribute for button."
 9:17 11:18 svelte/no-unused-class-name "Unused class \"active\"."
 10:19 10:61 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
+10:19 10:61 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:49 10:57 no-undef "'selected' is not defined."
 
 === 970 directive_value_first_line_budget_4119/every_cell_formats_to_the_oracle_output/9b1a1e9399ace50d.svelte	lint.txt
@@ -1155,7 +1166,7 @@
 7:17 7:25 no-undef "'cubicOut' is not defined."
 10:7 10:19 svelte/sort-attributes "Attribute 'class' should go before 'out:fly|local'."
 
-=== 1055 directive_value_first_line_budget_4119/the_oracle_output_is_a_fixed_point/1e5c316809c77dff.svelte	lint.txt
+=== 1259 directive_value_first_line_budget_4119/the_oracle_output_is_a_fixed_point/1e5c316809c77dff.svelte	lint.txt
 1:1 1:16 svelte/no-unused-class-name "Unused class \"a\"."
 2:3 2:18 svelte/no-unused-class-name "Unused class \"b\"."
 3:5 3:20 svelte/no-unused-class-name "Unused class \"c\"."
@@ -1167,12 +1178,13 @@
 8:22 8:26 no-undef "'list' is not defined."
 9:17 11:59 svelte/button-has-type "Missing an explicit type attribute for button."
 9:17 11:59 svelte/no-unused-class-name "Unused class \"nnnnnnnnnnnnnnnnnnnnnnnn\"."
+10:19 11:58 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:51 10:68 no-undef "'selected_category' is not defined."
 11:21 11:38 no-undef "'selected_category' is not defined."
 11:58 11:58 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 11:68 12:17 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
 
-=== 1046 directive_value_first_line_budget_4119/the_oracle_output_is_a_fixed_point/28371521f04bd842.svelte	lint.txt
+=== 1250 directive_value_first_line_budget_4119/the_oracle_output_is_a_fixed_point/28371521f04bd842.svelte	lint.txt
 1:1 1:16 svelte/no-unused-class-name "Unused class \"a\"."
 2:3 2:18 svelte/no-unused-class-name "Unused class \"b\"."
 3:5 3:20 svelte/no-unused-class-name "Unused class \"c\"."
@@ -1184,6 +1196,7 @@
 8:22 8:26 no-undef "'list' is not defined."
 9:17 11:59 svelte/button-has-type "Missing an explicit type attribute for button."
 9:17 11:59 svelte/no-unused-class-name "Unused class \"nnnnnnnnnnnnnnn\"."
+10:19 11:58 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:42 10:59 no-undef "'selected_category' is not defined."
 11:21 11:38 no-undef "'selected_category' is not defined."
 11:58 11:58 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
@@ -1205,7 +1218,7 @@
 11:71 11:71 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 11:81 12:17 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
 
-=== 719 directive_value_first_line_budget_4119/the_oracle_output_is_a_fixed_point/b2bd84ff78efc815.svelte	lint.txt
+=== 921 directive_value_first_line_budget_4119/the_oracle_output_is_a_fixed_point/b2bd84ff78efc815.svelte	lint.txt
 1:1 1:16 svelte/no-unused-class-name "Unused class \"a\"."
 2:3 2:18 svelte/no-unused-class-name "Unused class \"b\"."
 3:5 3:20 svelte/no-unused-class-name "Unused class \"c\"."
@@ -1217,6 +1230,7 @@
 8:22 8:26 no-undef "'list' is not defined."
 9:17 9:68 svelte/button-has-type "Missing an explicit type attribute for button."
 9:17 9:68 svelte/no-unused-class-name "Unused class \"active\"."
+9:25 9:67 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 9:55 9:63 no-undef "'selected' is not defined."
 
 === 59 edge_whitespace/a_block_element_drops_it_around_a_block_child/3ffcf7cffb2863ca.svelte	lint.txt
@@ -1266,28 +1280,32 @@
 === 39 edge_whitespace/two_element_children_are_out_of_scope/9be4769a510291d3.svelte	lint.txt
 1:2 1:3 no-undef "'A' is not defined."
 
-=== 291 expression/a_nested_assignment_in_a_const_body_keeps_the_parens_it_needs/00fec0c62b97f8c5.svelte	lint.txt
+=== 527 expression/a_nested_assignment_in_a_const_body_keeps_the_parens_it_needs/00fec0c62b97f8c5.svelte	lint.txt
 1:6 1:7 no-undef "'x' is not defined."
 1:8 1:36 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+1:8 1:36 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 1:16 1:17 no-unused-vars "'y' is assigned a value but never used."
 1:20 1:21 no-undef "'c' is not defined."
 1:25 1:26 no-undef "'h' is not defined."
 
-=== 250 expression/a_nested_assignment_in_a_const_body_keeps_the_parens_it_needs/9685697e2aba7cde.svelte	lint.txt
+=== 486 expression/a_nested_assignment_in_a_const_body_keeps_the_parens_it_needs/9685697e2aba7cde.svelte	lint.txt
 1:6 1:7 no-undef "'x' is not defined."
 1:8 1:34 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+1:8 1:34 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 1:16 1:17 no-unused-vars "'f' is assigned a value but never used."
 1:27 1:28 no-undef "'h' is not defined."
 
-=== 250 expression/a_nested_assignment_in_a_const_body_keeps_the_parens_it_needs/dad724e56118b8bd.svelte	lint.txt
+=== 486 expression/a_nested_assignment_in_a_const_body_keeps_the_parens_it_needs/dad724e56118b8bd.svelte	lint.txt
 1:6 1:7 no-undef "'x' is not defined."
 1:8 1:32 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+1:8 1:32 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 1:16 1:17 no-unused-vars "'y' is assigned a value but never used."
 1:21 1:22 no-undef "'h' is not defined."
 
-=== 250 expression/an_assignment_used_as_a_const_body_loses_the_declarator_parens/8a038a7692fddaa5.svelte	lint.txt
+=== 486 expression/an_assignment_used_as_a_const_body_loses_the_declarator_parens/8a038a7692fddaa5.svelte	lint.txt
 1:6 1:7 no-undef "'x' is not defined."
 1:8 1:26 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+1:8 1:26 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 1:16 1:17 no-unused-vars "'y' is assigned a value but never used."
 1:20 1:21 no-undef "'h' is not defined."
 
@@ -9860,15 +9878,17 @@
 1:29 1:31 svelte/mustache-spacing "Expected no space before '}', but found."
 1:31 1:33 svelte/html-closing-bracket-spacing "Expected space before '>', but not found."
 
-=== 299 markup_expressions/class_directive_expression/341307cb2c7ed45b.svelte	lint.txt
+=== 500 markup_expressions/class_directive_expression/341307cb2c7ed45b.svelte	lint.txt
 1:1 1:28 svelte/no-unused-class-name "Unused class \"active\"."
+1:6 1:27 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 1:19 1:21 svelte/mustache-spacing "Expected no space after '{', but found."
 1:21 1:22 no-undef "'a' is not defined."
 1:24 1:25 no-undef "'b' is not defined."
 1:25 1:27 svelte/mustache-spacing "Expected no space before '}', but found."
 
-=== 180 markup_expressions/debug_tag_multiple_identifiers/6e7a46e936fa5b11.svelte	lint.txt
+=== 351 markup_expressions/debug_tag_multiple_identifiers/6e7a46e936fa5b11.svelte	lint.txt
 1:1 1:17 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+1:1 1:17 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 1:9 1:10 no-undef "'a' is not defined."
 1:12 1:13 no-undef "'b' is not defined."
 1:15 1:16 no-undef "'c' is not defined."
@@ -9900,13 +9920,14 @@
 === 41 markup_expressions/each_key_sequence_and_redundant_parens_are_idempotent/9eff84072baaad15.svelte	lint.txt
 1:8 1:10 no-undef "'xs' is not defined."
 
-=== 1184 markup_expressions/end_to_end_mix/2466c2847d293607.svelte	lint.txt
+=== 1386 markup_expressions/end_to_end_mix/2466c2847d293607.svelte	lint.txt
 1:13 1:18 svelte/valid-compile "`count` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 2:1 2:57 svelte/button-has-type "Missing an explicit type attribute for button."
 2:1 2:57 svelte/no-unused-class-name "Unused class \"active\"."
 2:9 2:32 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 2:33 2:56 svelte/max-attributes-per-line "'class:active' should be on a new line."
 2:33 2:56 svelte/sort-attributes "Attribute 'class:active' should go before 'on:click'."
+2:33 2:56 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 3:1 3:3 svelte/mustache-spacing "Expected no space after '{', but found."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:11 3:13 svelte/mustache-spacing "Expected no space before '}', but found."
@@ -9943,9 +9964,9 @@
 1:9 1:32 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 1:24 1:29 no-undef "'count' is not defined."
 
-=== 293 markup_expressions/on_directive_without_handler/28ba1ebaf2b28fc6.svelte	lint.txt
+=== 301 markup_expressions/on_directive_without_handler/28ba1ebaf2b28fc6.svelte	lint.txt
 1:1 1:18 svelte/button-has-type "Missing an explicit type attribute for button."
-1:9 1:17 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+1:9 1:17 svelte/valid-compile "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
 === 125 markup_expressions/render_tag/48694876fe1e1bb6.svelte	lint.txt
 1:10 1:13 no-undef "'foo' is not defined."
@@ -9977,7 +9998,7 @@
 1:39 1:41 svelte/mustache-spacing "Expected no space before '}', but found."
 
 === 443 markup_expressions/svelte_component_this/cdd6222006c667cc.svelte	lint.txt
-1:1 1:46 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:1 1:46 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:24 1:26 svelte/mustache-spacing "Expected no space after '{', but found."
 1:26 1:30 no-undef "'Comp' is not defined."
 1:33 1:41 no-undef "'Fallback' is not defined."
@@ -10001,7 +10022,8 @@
 1:22 1:24 svelte/mustache-spacing "Expected no space after '{', but found."
 1:42 1:44 svelte/mustache-spacing "Expected no space before '}', but found."
 
-=== 199 markup_expressions/use_directive_with_argument/8ff2afa44898f757.svelte	lint.txt
+=== 365 markup_expressions/use_directive_with_argument/8ff2afa44898f757.svelte	lint.txt
+1:6 1:26 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 1:10 1:16 no-undef "'action' is not defined."
 1:17 1:19 svelte/mustache-spacing "Expected no space after '{', but found."
 1:24 1:26 svelte/mustache-spacing "Expected no space before '}', but found."
@@ -10090,9 +10112,10 @@
 2:3 2:11 svelte/valid-compile "Unknown role 'x'\nhttps://svelte.dev/e/a11y_unknown_role(a11y_unknown_role)"
 4:3 4:12 svelte/sort-attributes "Attribute 'class' should go before 'role'."
 
-=== 178 markup_open_tag/class_directive_shorthand/994c8c86fdb719a5.svelte	lint.txt
+=== 379 markup_open_tag/class_directive_shorthand/994c8c86fdb719a5.svelte	lint.txt
 1:1 1:28 svelte/no-unused-class-name "Unused class \"active\"."
 1:6 1:27 svelte/shorthand-directive "Expected shorthand directive."
+1:6 1:27 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 1:20 1:26 no-undef "'active' is not defined."
 
 === 59 markup_open_tag/closing_tag_not_treated_as_self_closing/d73f925c3284e95c.svelte	lint.txt
@@ -10114,13 +10137,14 @@
 1:33 1:36 no-undef "'foo' is not defined."
 1:38 1:40 svelte/mustache-spacing "Expected no space before '}', but found."
 
-=== 902 markup_open_tag/end_to_end_realistic_component/6f7c1b5a772a01f4.svelte	lint.txt
+=== 1104 markup_open_tag/end_to_end_realistic_component/6f7c1b5a772a01f4.svelte	lint.txt
 1:13 1:18 svelte/valid-compile "`count` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 2:1 2:82 svelte/button-has-type "Missing an explicit type attribute for button."
 2:1 2:82 svelte/no-unused-class-name "Unused class \"active\"."
 2:10 2:33 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 2:35 2:58 svelte/max-attributes-per-line "'class:active' should be on a new line."
 2:35 2:58 svelte/sort-attributes "Attribute 'class:active' should go before 'on:click'."
+2:35 2:58 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 2:60 2:81 svelte/sort-attributes "Attribute 'disabled' should go before 'on:click'."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
@@ -10210,7 +10234,7 @@
 1:18 1:27 svelte/max-attributes-per-line "'class' should be on a new line."
 
 === 670 markup_open_tag/svelte_component_this_renders_in_open_tag/156f38a6ee48c4d7.svelte	lint.txt
-1:1 1:54 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:1 1:54 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:25 1:27 svelte/mustache-spacing "Expected no space after '{', but found."
 1:27 1:33 no-undef "'MyComp' is not defined."
 1:33 1:35 svelte/mustache-spacing "Expected no space before '}', but found."
@@ -10318,17 +10342,20 @@
 1:1 1:22 svelte/require-each-key "Each block should have a key"
 1:8 1:13 no-undef "'items' is not defined."
 
-=== 109 markup_patterns/let_directive_shorthand_collapses/1c1844527413cb24.svelte	lint.txt
+=== 280 markup_patterns/let_directive_shorthand_collapses/1c1844527413cb24.svelte	lint.txt
 1:2 1:11 no-undef "'Component' is not defined."
+1:12 1:27 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:22 1:26 no-unused-vars "'item' is defined but never used."
 
-=== 182 markup_patterns/let_directive_value_is_formatted_as_an_expression/ac7edb54ecf01f25.svelte	lint.txt
+=== 353 markup_patterns/let_directive_value_is_formatted_as_an_expression/ac7edb54ecf01f25.svelte	lint.txt
 1:2 1:11 no-undef "'Component' is not defined."
+1:12 1:54 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:28 1:29 no-unused-vars "'b' is assigned a value but never used."
 1:43 1:44 no-unused-vars "'d' is assigned a value but never used."
 
-=== 169 markup_patterns/let_directive_with_destructuring/fff13bc784d99ae2.svelte	lint.txt
+=== 340 markup_patterns/let_directive_with_destructuring/fff13bc784d99ae2.svelte	lint.txt
 1:2 1:11 no-undef "'Component' is not defined."
+1:12 1:33 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:23 1:27 no-unused-vars "'name' is defined but never used."
 1:28 1:31 no-unused-vars "'age' is defined but never used."
 
@@ -10474,8 +10501,9 @@
 1:41 1:73 no-undef "'formatDateInOrganizationTimezone' is not defined."
 1:74 1:78 no-undef "'user' is not defined."
 
-=== 225 markup_wrap/directive_value_stays_inline_when_it_fits/94041761e87ac6f2.svelte	lint.txt
+=== 427 markup_wrap/directive_value_stays_inline_when_it_fits/94041761e87ac6f2.svelte	lint.txt
 1:1 1:103 svelte/no-unused-class-name "Unused class \"active\"."
+1:6 1:102 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 1:20 1:24 no-undef "'user' is not defined."
 1:42 1:74 no-undef "'formatDateInOrganizationTimezone' is not defined."
 1:75 1:79 no-undef "'user' is not defined."
@@ -10567,8 +10595,9 @@
 1:62 1:72 no-undef "'andAnother' is not defined."
 1:74 1:90 no-undef "'andYetAnotherOne' is not defined."
 
-=== 45 markup_wrap/overflowing_single_line_prose_in_component_body_wraps/41cd67f7be09be48.svelte	lint.txt
+=== 262 markup_wrap/overflowing_single_line_prose_in_component_body_wraps/41cd67f7be09be48.svelte	lint.txt
 1:2 1:9 no-undef "'Popover' is not defined."
+2:8 2:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 
 === 71 markup_wrap/pre_child_open_tag_dangles_on_multiline_content/69dfef24cde1118c.svelte	lint.txt
 1:6 1:34 svelte/no-unused-class-name "Unused class \"language-bash\"."
@@ -10619,7 +10648,7 @@
 1:57 1:59 svelte/html-closing-bracket-spacing "Expected space before '>', but not found."
 
 === 817 markup_wrap/wraps_svelte_component_with_this_first/b70419859a680223.svelte	lint.txt
-1:1 1:77 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:1 1:77 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:24 1:26 svelte/mustache-spacing "Expected no space after '{', but found."
 1:26 1:30 no-undef "'Comp' is not defined."
 1:30 1:32 svelte/mustache-spacing "Expected no space before '}', but found."
@@ -10635,9 +10664,10 @@
 1:18 1:26 svelte/max-attributes-per-line "'id' should be on a new line."
 1:18 1:26 svelte/sort-attributes "Attribute 'id' should go before 'class'."
 
-=== 648 options/allow_shorthand_default_collapses/408257c5059594d1.svelte	lint.txt
+=== 849 options/allow_shorthand_default_collapses/408257c5059594d1.svelte	lint.txt
 1:1 1:58 svelte/no-unused-class-name "Unused class \"active\"."
 1:6 1:27 svelte/shorthand-directive "Expected shorthand directive."
+1:6 1:27 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 1:20 1:26 no-undef "'active' is not defined."
 1:28 1:47 svelte/no-inline-styles "Found disallowed style directive."
 1:28 1:47 svelte/max-attributes-per-line "'style:color' should be on a new line."
@@ -10647,9 +10677,10 @@
 1:48 1:57 svelte/shorthand-attribute "Expected shorthand attribute."
 1:53 1:56 no-undef "'foo' is not defined."
 
-=== 579 options/allow_shorthand_false_expands_attribute_and_directives/51bea3f46b537773.svelte	lint.txt
+=== 780 options/allow_shorthand_false_expands_attribute_and_directives/51bea3f46b537773.svelte	lint.txt
 1:1 1:54 svelte/no-unused-class-name "Unused class \"active\"."
 1:6 1:27 svelte/shorthand-directive "Expected shorthand directive."
+1:6 1:27 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 1:20 1:26 no-undef "'active' is not defined."
 1:28 1:47 svelte/no-inline-styles "Found disallowed style directive."
 1:28 1:47 svelte/max-attributes-per-line "'style:color' should be on a new line."
@@ -11677,8 +11708,9 @@
 5:1 5:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 103 tailwind_functions/class_directive_is_not_a_class_attribute/44495374aef3c078.svelte	lint.txt
+=== 304 tailwind_functions/class_directive_is_not_a_class_attribute/44495374aef3c078.svelte	lint.txt
 1:1 1:28 svelte/no-unused-class-name "Unused class \"foo\"."
+1:6 1:27 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 1:17 1:19 no-undef "'cn' is not defined."
 
 === 42 tailwind_functions/class_mustache_sorts_call_arg/ae7652b7e30183df.svelte	lint.txt
@@ -11772,9 +11804,10 @@
 1:29 1:33 no-undef "'Comp' is not defined."
 1:40 1:45 no-undef "'value' is not defined."
 
-=== 469 typescript/const_tag_inline_not_overbroken/0be4271f61c24bac.svelte	lint.txt
+=== 705 typescript/const_tag_inline_not_overbroken/0be4271f61c24bac.svelte	lint.txt
 1:6 1:9 no-undef "'box' is not defined."
 2:3 2:73 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+2:3 2:73 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 2:13 2:17 no-unused-vars "'area' is assigned a value but never used."
 2:19 2:25 no-unused-vars "'volume' is assigned a value but never used."
 2:30 2:39 no-undef "'calculate' is not defined."
@@ -11782,45 +11815,52 @@
 2:51 2:54 no-undef "'box' is not defined."
 2:63 2:71 no-undef "'constant' is not defined."
 
-=== 284 typescript/const_tag_inline_not_overbroken/c7b23568269a5f77.svelte	lint.txt
+=== 520 typescript/const_tag_inline_not_overbroken/c7b23568269a5f77.svelte	lint.txt
 1:1 1:22 svelte/require-each-key "Each block should have a key"
 1:8 1:10 no-undef "'xs' is not defined."
 2:3 2:79 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+2:3 2:79 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 2:11 2:21 no-unused-vars "'show_comma' is assigned a value but never used."
 
-=== 259 typescript/const_tag_typed_annotation_round_trips/40157901cdaee7f9.svelte	lint.txt
+=== 495 typescript/const_tag_typed_annotation_round_trips/40157901cdaee7f9.svelte	lint.txt
 1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:5 3:27 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+3:5 3:27 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 3:13 3:14 no-unused-vars "'n' is assigned a value but never used."
 
-=== 300 typescript/const_tag_typed_annotation_round_trips/83c927bbbf71c868.svelte	lint.txt
+=== 536 typescript/const_tag_typed_annotation_round_trips/83c927bbbf71c868.svelte	lint.txt
 1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:5 3:26 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+3:5 3:26 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 3:13 3:14 no-unused-vars "'_' is assigned a value but never used."
 3:24 3:25 no-undef "'x' is not defined."
 
-=== 351 typescript/const_tag_typed_annotation_round_trips/a9b366f90b9b929a.svelte	lint.txt
+=== 587 typescript/const_tag_typed_annotation_round_trips/a9b366f90b9b929a.svelte	lint.txt
 1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:5 3:32 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+3:5 3:32 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 3:13 3:17 no-unused-vars "'name' is assigned a value but never used."
 3:19 3:23 no-undef "'Type' is not defined."
 3:26 3:31 no-undef "'value' is not defined."
 
-=== 414 typescript/const_tag_typed_destructuring_round_trips/d4af94d5403921ff.svelte	lint.txt
+=== 650 typescript/const_tag_typed_destructuring_round_trips/d4af94d5403921ff.svelte	lint.txt
 1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:5 3:35 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+3:5 3:35 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 3:15 3:16 no-unused-vars "'a' is assigned a value but never used."
 3:18 3:19 no-unused-vars "'b' is assigned a value but never used."
 3:23 3:28 no-undef "'Point' is not defined."
 3:31 3:34 no-undef "'obj' is not defined."
 
-=== 172 typescript/const_tag_untyped_still_normalizes/9d3f9bdda42a9f02.svelte	lint.txt
+=== 408 typescript/const_tag_untyped_still_normalizes/9d3f9bdda42a9f02.svelte	lint.txt
 3:5 3:25 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+3:5 3:25 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 3:13 3:16 no-unused-vars "'foo' is assigned a value but never used."
 
-=== 300 typescript/const_tag_untyped_still_normalizes/a102e715fb6d3738.svelte	lint.txt
+=== 536 typescript/const_tag_untyped_still_normalizes/a102e715fb6d3738.svelte	lint.txt
 1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:5 3:19 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+3:5 3:19 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 3:13 3:14 no-unused-vars "'y' is assigned a value but never used."
 3:17 3:18 no-undef "'x' is not defined."
 
@@ -11835,19 +11875,22 @@
 1:47 1:52 no-undef "'value' is not defined."
 1:47 1:52 svelte/valid-compile "Can only bind to state or props\nhttps://svelte.dev/e/bind_invalid_value(bind_invalid_value)"
 
-=== 269 typescript/directive_shorthand_collapse_still_applies_without_a_cast/e2314c18e02ad9bc.svelte	lint.txt
+=== 471 typescript/directive_shorthand_collapse_still_applies_without_a_cast/e2314c18e02ad9bc.svelte	lint.txt
 1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:28 1:55 svelte/no-unused-class-name "Unused class \"active\"."
 1:33 1:54 svelte/shorthand-directive "Expected shorthand directive."
+1:33 1:54 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 1:47 1:53 no-undef "'active' is not defined."
 
-=== 194 typescript/directive_values_preserve_ts_casts/1892b237ca8902bc.svelte	lint.txt
+=== 396 typescript/directive_values_preserve_ts_casts/1892b237ca8902bc.svelte	lint.txt
 1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:28 1:59 svelte/no-unused-class-name "Unused class \"x\"."
+1:33 1:58 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 1:42 1:47 no-undef "'value' is not defined."
 
-=== 180 typescript/directive_values_preserve_ts_casts/6bf723cc6249dabf.svelte	lint.txt
+=== 347 typescript/directive_values_preserve_ts_casts/6bf723cc6249dabf.svelte	lint.txt
 1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+1:33 1:61 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 1:37 1:43 no-undef "'action' is not defined."
 1:45 1:50 no-undef "'value' is not defined."
 
@@ -11891,8 +11934,8 @@
 1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:33 1:34 no-undef "'x' is not defined."
 
-=== 80 typescript/non_ts_component_does_not_parse_ts_syntax/9bf10663481a3c3d.svelte	lint.txt
-1:10 - - "Parsing error: Expected token }\nhttps://svelte.dev/e/expected_token"
+=== 119 typescript/non_ts_component_does_not_parse_ts_syntax/9bf10663481a3c3d.svelte	lint.txt
+1:10 - - "Parsing error: Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error"
 
 === 379 typescript/plain_script_valid_js_is_untouched_by_fallback/845cfe0efd36ff17.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -11909,18 +11952,18 @@
 3:6 3:7 no-unused-vars "'x' is assigned a value but never used."
 3:6 3:7 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 
-=== 79 typescript/plain_script_with_ts_template_expr_triggers_ts_retry/676842df71c3cf7b.svelte	lint.txt
-2:6 - - "Parsing error: Expected token }\nhttps://svelte.dev/e/expected_token"
+=== 118 typescript/plain_script_with_ts_template_expr_triggers_ts_retry/676842df71c3cf7b.svelte	lint.txt
+2:6 - - "Parsing error: Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error"
 
-=== 304 typescript/plain_script_with_typeof_generic_formats_as_ts/021c26b1a4368b0c.svelte	lint.txt
+=== 343 typescript/plain_script_with_typeof_generic_formats_as_ts/021c26b1a4368b0c.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:15 no-unused-vars "'component' is defined but never used."
-2:15 2:15 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:15 2:15 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:24 2:39 no-undef "'SvelteComponent' is not defined."
 
-=== 223 typescript/plain_script_with_typeof_generic_formats_as_ts/d64ae6148180ecd1.svelte	lint.txt
+=== 262 typescript/plain_script_with_typeof_generic_formats_as_ts/d64ae6148180ecd1.svelte	lint.txt
 2:7 2:16 no-unused-vars "'component' is defined but never used."
-2:16 2:16 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:16 2:16 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:25 2:40 no-undef "'SvelteComponent' is not defined."
 
 === 827 typescript/reflow_does_not_touch_block_comment_with_sibling_as_union/34f277beb33d1857.svelte	lint.txt
@@ -12220,19 +12263,8 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 
-=== 898 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/28b0870e9f3ca7af.svelte	lint.txt
-1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-2:6 2:14 no-unused-vars "'accessor' is defined but never used."
-3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-3:6 3:13 no-unused-vars "'declare' is defined but never used."
-4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-4:6 4:19 no-unassigned-vars "'readonly' is always 'undefined' because it's never assigned."
-5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:6 5:10 no-unused-vars "'type' is defined but never used."
-6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:6 6:11 no-unused-vars "'value' is defined but never used."
-9:1 9:39 svelte/require-each-key "Each block should have a key"
+=== 41 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/28b0870e9f3ca7af.svelte	lint.txt
+10:31 - - "Parsing error: ',' expected."
 
 === 834 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/326b6e7594ad0b0a.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -12275,7 +12307,7 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 
-=== 937 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/7273d81f57781274.svelte	lint.txt
+=== 1173 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/7273d81f57781274.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:14 no-unused-vars "'accessor' is defined but never used."
@@ -12288,6 +12320,7 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 9:8 9:46 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+9:8 9:46 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
 === 1404 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/83ae033e2052e47e.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -12332,7 +12365,7 @@
 9:1 9:51 svelte/valid-compile "Visible, non-interactive element `<p>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type=\"button\">` or `<a>` might be more appropriate\nhttps://svelte.dev/e/a11y_click_events_have_key_events(a11y_click_events_have_key_events)"
 9:1 9:51 svelte/valid-compile "Non-interactive element `<p>` should not be assigned mouse or keyboard event listeners\nhttps://svelte.dev/e/a11y_no_noninteractive_element_interactions(a11y_no_noninteractive_element_interactions)"
 
-=== 937 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/ae23270524c5174e.svelte	lint.txt
+=== 1173 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/ae23270524c5174e.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:19 no-unassigned-vars "'accessor' is always 'undefined' because it's never assigned."
@@ -12345,6 +12378,7 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 9:8 9:46 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+9:8 9:46 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
 === 834 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/baf50c2e6a0343b5.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -12359,21 +12393,10 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 
-=== 898 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/e7a499ef98703348.svelte	lint.txt
-1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-2:6 2:19 no-unassigned-vars "'accessor' is always 'undefined' because it's never assigned."
-3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-3:6 3:13 no-unused-vars "'declare' is defined but never used."
-4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-4:6 4:14 no-unused-vars "'readonly' is defined but never used."
-5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:6 5:10 no-unused-vars "'type' is defined but never used."
-6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:6 6:11 no-unused-vars "'value' is defined but never used."
-9:1 9:39 svelte/require-each-key "Each block should have a key"
+=== 41 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/e7a499ef98703348.svelte	lint.txt
+10:31 - - "Parsing error: ',' expected."
 
-=== 937 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/ef5d86d112d63f01.svelte	lint.txt
+=== 1173 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/ef5d86d112d63f01.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:14 no-unused-vars "'accessor' is defined but never used."
@@ -12386,6 +12409,7 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 9:8 9:45 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+9:8 9:45 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
 === 834 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/f8e38580f28cfc77.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -12400,19 +12424,8 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 
-=== 898 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/f9f986055bb8c660.svelte	lint.txt
-1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-2:6 2:14 no-unused-vars "'accessor' is defined but never used."
-3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-3:6 3:18 no-unassigned-vars "'declare' is always 'undefined' because it's never assigned."
-4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-4:6 4:14 no-unused-vars "'readonly' is defined but never used."
-5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:6 5:10 no-unused-vars "'type' is defined but never used."
-6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:6 6:11 no-unused-vars "'value' is defined but never used."
-9:1 9:38 svelte/require-each-key "Each block should have a key"
+=== 41 wrapper_only_parse_error_fmt_4083/every_host_keeps_a_modifier_named_head_verbatim/f9f986055bb8c660.svelte	lint.txt
+10:30 - - "Parsing error: ',' expected."
 
 === 874 wrapper_only_parse_error_fmt_4083/the_shapes_the_paren_wrapper_already_parsed_are_unmoved/00b9f98ed10382e1.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -12455,7 +12468,7 @@
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 9:1 9:28 svelte/no-at-html-tags "`{@html}` can lead to XSS attack."
 
-=== 909 wrapper_only_parse_error_fmt_4083/the_shapes_the_paren_wrapper_already_parsed_are_unmoved/0ce0b58de04caebd.svelte	lint.txt
+=== 1145 wrapper_only_parse_error_fmt_4083/the_shapes_the_paren_wrapper_already_parsed_are_unmoved/0ce0b58de04caebd.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:14 no-unused-vars "'accessor' is defined but never used."
@@ -12468,6 +12481,7 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 9:8 9:31 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+9:8 9:31 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
 === 834 wrapper_only_parse_error_fmt_4083/the_shapes_the_paren_wrapper_already_parsed_are_unmoved/0f945bdc236517ed.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -12699,7 +12713,7 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 
-=== 937 wrapper_only_parse_error_fmt_4083/the_shapes_the_paren_wrapper_already_parsed_are_unmoved/740695601a522f70.svelte	lint.txt
+=== 1173 wrapper_only_parse_error_fmt_4083/the_shapes_the_paren_wrapper_already_parsed_are_unmoved/740695601a522f70.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:14 no-unused-vars "'accessor' is defined but never used."
@@ -12712,6 +12726,7 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:16 no-unassigned-vars "'value' is always 'undefined' because it's never assigned."
 9:8 9:43 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+9:8 9:43 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
 === 862 wrapper_only_parse_error_fmt_4083/the_shapes_the_paren_wrapper_already_parsed_are_unmoved/7ac370c0f13d4c7f.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -12806,7 +12821,7 @@
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 9:1 9:32 svelte/require-each-key "Each block should have a key"
 
-=== 937 wrapper_only_parse_error_fmt_4083/the_shapes_the_paren_wrapper_already_parsed_are_unmoved/b15f5d8a347d270f.svelte	lint.txt
+=== 1173 wrapper_only_parse_error_fmt_4083/the_shapes_the_paren_wrapper_already_parsed_are_unmoved/b15f5d8a347d270f.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:19 no-unassigned-vars "'accessor' is always 'undefined' because it's never assigned."
@@ -12819,6 +12834,7 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 9:8 9:39 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+9:8 9:39 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
 === 870 wrapper_only_parse_error_fmt_4083/the_shapes_the_paren_wrapper_already_parsed_are_unmoved/b262127b900b19c4.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -12955,7 +12971,7 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 
-=== 937 wrapper_only_parse_error_fmt_4083/the_shapes_the_paren_wrapper_already_parsed_are_unmoved/ef117a652c7ce7a3.svelte	lint.txt
+=== 1173 wrapper_only_parse_error_fmt_4083/the_shapes_the_paren_wrapper_already_parsed_are_unmoved/ef117a652c7ce7a3.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:14 no-unused-vars "'accessor' is defined but never used."
@@ -12968,6 +12984,7 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:6 6:11 no-unused-vars "'value' is defined but never used."
 9:8 9:42 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+9:8 9:42 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
 === 834 wrapper_only_parse_error_fmt_4083/the_shapes_the_paren_wrapper_already_parsed_are_unmoved/f1789b5624436756.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."

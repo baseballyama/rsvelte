@@ -922,8 +922,8 @@ https://svelte.dev/e/js_parse_error
     |                                       ^
 
 === 188 acorn_unchecked_ts_grammar_hosts_4084/a_real_syntax_error_is_still_a_syntax_error/bec813216ad0a9bf.svelte	error.txt
-Expected token )
-https://svelte.dev/e/expected_token
+Unexpected token
+https://svelte.dev/e/js_parse_error
 > 1 | <script lang="ts"></script>{#snippet s(p = (;)}{p}{/snippet}
     |                                                             ^
 
@@ -7511,9 +7511,9 @@ https://svelte.dev/e/expected_pattern
 > 1 | {#await p}w{:then 1}{r}{/await}
     |                  ^
 
-=== 113 block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/0b24bfbbdce0218c.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 150 block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/0b24bfbbdce0218c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 > 1 | {#each arr as v = 1}{v}{/each}
     |                ^
 
@@ -15421,9 +15421,9 @@ interface A {}
 <div><script lang="ts"></script></div>
 <p>{x}</p>
 
-=== 226 compiler/tests/typescript_is_stripped_on_the_parser_decision_not_the_script_lang/9096b19bedcfe51e.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 263 compiler/tests/typescript_is_stripped_on_the_parser_decision_not_the_script_lang/9096b19bedcfe51e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 > 1 | <script>let x = 1; const s = '<script lang="ts">';</script><p>{x as number}</p>
     |                                                                                ^
 

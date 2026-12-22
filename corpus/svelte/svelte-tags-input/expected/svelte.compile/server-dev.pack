@@ -623,6 +623,38 @@ Tags.render = function () {
 };
 
 export default Tags;
+=== 695 src/Tags.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 366,
+			"column": 1,
+			"character": 10192
+		},
+		"end": {
+			"line": 366,
+			"column": 35,
+			"character": 10226
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 421,
+			"column": 5,
+			"character": 11527
+		},
+		"end": {
+			"line": 421,
+			"column": 46,
+			"character": 11568
+		}
+	}
+]
+
 === 1665 tests/TagsWrapper.svelte	js
 TagsWrapper[$.FILENAME] = 'tests/TagsWrapper.svelte';
 

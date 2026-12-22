@@ -656,11 +656,11 @@
 === 334 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/test01-output.svelte	js.map
 {"version":3,"mappings":";;kDACA,CAAC;CACC,GAAG,CAAC,IAAI,GAAG,KAAK,CAAA;CAChB,KAAK,CAAC,SAAS,GAAG,EAAE,CAAA;CACpB,KAAK,CAAC,KAAK,GAAG,EAAE,QAAQ,EAAE,IAAI,EAAE,CAAA;;CAChC,SAAS,KAAK,GAAG,CAAC,CAAC;;;;;;UAUP,IAAI;GACf,SAAS;MACN,KAAK;;;;;;;8CAMR,SAAS,KACN,KAAK;;;;UAyBC,IAAI;GAGN,SAAS;MAGN,KAAK;;;;;;;8CAWR,SAAS,KAGN,KAAK;;AA/DV,CAAC"}
 
-=== 125 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-input.svelte	js.map
-{"version":3,"mappings":";;wEACA,CAAC;CACD,MAAe,GAAG,CAAC,CAAC;EACpB,SAAS,QAAQ,CAAA;EACjB,GAAG,CAKF;;;;CACD,CAAC;AACO,CAAC"}
+=== 104 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-input.svelte	js.map
+{"version":3,"mappings":";;wEACA,CAAC;CACD,MAAe,GAAG,CAAC,CAAC;EAEpB,GAAG,CAKF;;;;CACD,CAAC;AACO,CAAC"}
 
-=== 125 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-output.svelte	js.map
-{"version":3,"mappings":";;yEACA,CAAC;CACC,MAAe,GAAG,CAAC,CAAC;EAClB,SAAS,QAAQ,CAAA;EACjB,GAAG,CAKF;;;;CACH,CAAC;AACK,CAAC"}
+=== 104 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-output.svelte	js.map
+{"version":3,"mappings":";;yEACA,CAAC;CACC,MAAe,GAAG,CAAC,CAAC;EAElB,GAAG,CAKF;;;;CACH,CAAC;AACK,CAAC"}
 
 === 115 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property01-input.svelte	js.map
 {"version":3,"mappings":";;iEACA,CAAC;CACD,MAAM,GAAG,CAAC,CAAC;EACX,QAAQ,CAAA;EACR,GAAG,CACF;CACD,CAAC;AACO,CAAC"}
@@ -962,8 +962,8 @@
 === 98 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/valid/checkbox-bind-checked.svelte	js.map
 {"version":3,"mappings":";;0DAAA,CAAC;CACA,GAAG,CAAC,OAAO,GAAU,IAAI,CAAE;;4GAI3B,OAAO;AAHA,CAAC"}
 
-=== 198 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/valid/checkbox-bind-group.svelte	js.map
-{"version":3,"mappings":";;wDAAA,CAAC;CACA,GAAG,CAAC,QAAQ,GAAU,EAAE,CAAE;;;;wCAGpB,CAAC,mBAAmB,EAAE,gBAAgB,EAAE,kBAAkB,CAAC;;;MAAI,OAAO;;kFAE7B,OAAO,sBAAc,QAAQ,UAA7B,OAAO,uBAEpD,OAAO;;;;AANF,CAAC"}
+=== 199 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/valid/checkbox-bind-group.svelte	js.map
+{"version":3,"mappings":";;wDAAA,CAAC;CACA,GAAG,CAAC,QAAQ,GAAU,EAAE,CAAE;;;;wCAGpB,CAAC,mBAAmB,EAAE,gBAAgB,EAAE,kBAAkB,CAAC;;;MAAI,OAAO;;kFAE7B,OAAO,uBAAc,QAAQ,iBAA7B,OAAO,uBAEpD,OAAO;;;;AANF,CAAC"}
 
 === 146 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/valid/dynamic-type.svelte	js.map
 {"version":3,"mappings":";;iDAAA,CAAC;CACA,GAAG,CAAC,SAAS,GAAU,KAAK,CAAE;CAE9B,GAAG,CAAC,IAAI,GAAU,UAAU,CAAE;;yCAIvB,IAAI,oBAAc,SAAS;AAH3B,CAAC"}

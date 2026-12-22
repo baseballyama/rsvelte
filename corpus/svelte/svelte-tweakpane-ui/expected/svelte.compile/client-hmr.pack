@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 2793 src/examples/docs/SvelteTweakpaneEventExample.svelte	js
+=== 2817 src/examples/docs/SvelteTweakpaneEventExample.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -120,13 +120,43 @@ if (import.meta.hot) {
 	SvelteTweakpaneEventExample = $.hmr(SvelteTweakpaneEventExample);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SvelteTweakpaneEventExample[$.HMR].update(module.default);
 	});
 }
 
 export default SvelteTweakpaneEventExample;
-=== 1070 src/examples/docs/SvelteTweakpaneEventExample.svelte	warnings.json
+=== 1749 src/examples/docs/SvelteTweakpaneEventExample.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 24,
+			"column": 70,
+			"character": 864
+		},
+		"end": {
+			"line": 24,
+			"column": 90,
+			"character": 884
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 30,
+			"column": 1,
+			"character": 1152
+		},
+		"end": {
+			"line": 32,
+			"column": 3,
+			"character": 1186
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`speed` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -171,7 +201,7 @@ export default SvelteTweakpaneEventExample;
 	}
 ]
 
-=== 1294 src/examples/docs/SvelteTweakpaneRange.svelte	js
+=== 1318 src/examples/docs/SvelteTweakpaneRange.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -226,6 +256,8 @@ if (import.meta.hot) {
 	SvelteTweakpaneRange = $.hmr(SvelteTweakpaneRange);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SvelteTweakpaneRange[$.HMR].update(module.default);
 	});
 }
@@ -249,7 +281,7 @@ export default SvelteTweakpaneRange;
 	}
 ]
 
-=== 1037 src/examples/docs/SvelteTweakpaneThemeBasic.svelte	js
+=== 1061 src/examples/docs/SvelteTweakpaneThemeBasic.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -289,12 +321,14 @@ if (import.meta.hot) {
 	SvelteTweakpaneThemeBasic = $.hmr(SvelteTweakpaneThemeBasic);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SvelteTweakpaneThemeBasic[$.HMR].update(module.default);
 	});
 }
 
 export default SvelteTweakpaneThemeBasic;
-=== 2447 src/examples/docs/SvelteTweakpaneThemeCustom.svelte	js
+=== 2471 src/examples/docs/SvelteTweakpaneThemeCustom.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -368,12 +402,14 @@ if (import.meta.hot) {
 	SvelteTweakpaneThemeCustom = $.hmr(SvelteTweakpaneThemeCustom);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SvelteTweakpaneThemeCustom[$.HMR].update(module.default);
 	});
 }
 
 export default SvelteTweakpaneThemeCustom;
-=== 1202 src/examples/docs/SvelteTweakpaneThemeExtend.svelte	js
+=== 1226 src/examples/docs/SvelteTweakpaneThemeExtend.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -419,12 +455,14 @@ if (import.meta.hot) {
 	SvelteTweakpaneThemeExtend = $.hmr(SvelteTweakpaneThemeExtend);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SvelteTweakpaneThemeExtend[$.HMR].update(module.default);
 	});
 }
 
 export default SvelteTweakpaneThemeExtend;
-=== 1033 src/examples/docs/SvelteTweakpaneThemeOverride.svelte	js
+=== 1057 src/examples/docs/SvelteTweakpaneThemeOverride.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -462,12 +500,14 @@ if (import.meta.hot) {
 	SvelteTweakpaneThemeOverride = $.hmr(SvelteTweakpaneThemeOverride);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SvelteTweakpaneThemeOverride[$.HMR].update(module.default);
 	});
 }
 
 export default SvelteTweakpaneThemeOverride;
-=== 1786 src/examples/docs/SvelteTweakpaneThemePicker.svelte	js
+=== 1810 src/examples/docs/SvelteTweakpaneThemePicker.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -542,6 +582,8 @@ if (import.meta.hot) {
 	SvelteTweakpaneThemePicker = $.hmr(SvelteTweakpaneThemePicker);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SvelteTweakpaneThemePicker[$.HMR].update(module.default);
 	});
 }
@@ -565,7 +607,7 @@ export default SvelteTweakpaneThemePicker;
 	}
 ]
 
-=== 3275 src/examples/docs/SvelteTweakpaneWideSlideExample.svelte	js
+=== 3299 src/examples/docs/SvelteTweakpaneWideSlideExample.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -760,6 +802,8 @@ if (import.meta.hot) {
 	SvelteTweakpaneWideSlideExample = $.hmr(SvelteTweakpaneWideSlideExample);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		SvelteTweakpaneWideSlideExample[$.HMR].update(module.default);
 	});
 }
@@ -797,7 +841,7 @@ export default SvelteTweakpaneWideSlideExample;
 	}
 ]
 
-=== 1466 src/examples/docs/VanillaTweakpaneRange.svelte	js
+=== 1490 src/examples/docs/VanillaTweakpaneRange.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -853,6 +897,8 @@ if (import.meta.hot) {
 	VanillaTweakpaneRange = $.hmr(VanillaTweakpaneRange);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		VanillaTweakpaneRange[$.HMR].update(module.default);
 	});
 }
@@ -876,7 +922,7 @@ export default VanillaTweakpaneRange;
 	}
 ]
 
-=== 3657 src/examples/tests/TestAutoObject.svelte	js
+=== 3681 src/examples/tests/TestAutoObject.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1039,13 +1085,43 @@ if (import.meta.hot) {
 	TestAutoObject = $.hmr(TestAutoObject);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestAutoObject[$.HMR].update(module.default);
 	});
 }
 
 export default TestAutoObject;
-=== 1815 src/examples/tests/TestAutoObject.svelte	warnings.json
+=== 2492 src/examples/tests/TestAutoObject.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 43,
+			"column": 1,
+			"character": 703
+		},
+		"end": {
+			"line": 49,
+			"column": 3,
+			"character": 853
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 53,
+			"column": 1,
+			"character": 883
+		},
+		"end": {
+			"line": 59,
+			"column": 3,
+			"character": 1033
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`binding1InternalEventCount` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -1118,7 +1194,7 @@ export default TestAutoObject;
 	}
 ]
 
-=== 1565 src/examples/tests/TestAutoObjectNesting.svelte	js
+=== 1589 src/examples/tests/TestAutoObjectNesting.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1178,6 +1254,8 @@ if (import.meta.hot) {
 	TestAutoObjectNesting = $.hmr(TestAutoObjectNesting);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestAutoObjectNesting[$.HMR].update(module.default);
 	});
 }
@@ -1201,7 +1279,7 @@ export default TestAutoObjectNesting;
 	}
 ]
 
-=== 10778 src/examples/tests/TestAutoValue.svelte	js
+=== 10802 src/examples/tests/TestAutoValue.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1674,13 +1752,127 @@ if (import.meta.hot) {
 	TestAutoValue = $.hmr(TestAutoValue);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestAutoValue[$.HMR].update(module.default);
 	});
 }
 
 export default TestAutoValue;
-=== 7604 src/examples/tests/TestAutoValue.svelte	warnings.json
+=== 10326 src/examples/tests/TestAutoValue.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 1,
+			"character": 799
+		},
+		"end": {
+			"line": 37,
+			"column": 3,
+			"character": 947
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 42,
+			"column": 1,
+			"character": 1002
+		},
+		"end": {
+			"line": 48,
+			"column": 3,
+			"character": 1150
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 54,
+			"column": 1,
+			"character": 1204
+		},
+		"end": {
+			"line": 60,
+			"column": 3,
+			"character": 1350
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 65,
+			"column": 1,
+			"character": 1403
+		},
+		"end": {
+			"line": 71,
+			"column": 3,
+			"character": 1549
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 77,
+			"column": 1,
+			"character": 1603
+		},
+		"end": {
+			"line": 83,
+			"column": 3,
+			"character": 1749
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 88,
+			"column": 1,
+			"character": 1802
+		},
+		"end": {
+			"line": 94,
+			"column": 3,
+			"character": 1948
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 100,
+			"column": 1,
+			"character": 2000
+		},
+		"end": {
+			"line": 106,
+			"column": 3,
+			"character": 2144
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 111,
+			"column": 1,
+			"character": 2195
+		},
+		"end": {
+			"line": 117,
+			"column": 3,
+			"character": 2339
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`number` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -1977,7 +2169,7 @@ export default TestAutoValue;
 	}
 ]
 
-=== 3220 src/examples/tests/TestBinding.svelte	js
+=== 3244 src/examples/tests/TestBinding.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2116,13 +2308,43 @@ if (import.meta.hot) {
 	TestBinding = $.hmr(TestBinding);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestBinding[$.HMR].update(module.default);
 	});
 }
 
 export default TestBinding;
-=== 1820 src/examples/tests/TestBinding.svelte	warnings.json
+=== 2496 src/examples/tests/TestBinding.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 1,
+			"character": 340
+		},
+		"end": {
+			"line": 23,
+			"column": 3,
+			"character": 490
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 29,
+			"column": 1,
+			"character": 545
+		},
+		"end": {
+			"line": 35,
+			"column": 3,
+			"character": 695
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`binding1InternalEventCount` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -2195,7 +2417,7 @@ export default TestBinding;
 	}
 ]
 
-=== 3319 src/examples/tests/TestCheckbox.svelte	js
+=== 3343 src/examples/tests/TestCheckbox.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2340,13 +2562,57 @@ if (import.meta.hot) {
 	TestCheckbox = $.hmr(TestCheckbox);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestCheckbox[$.HMR].update(module.default);
 	});
 }
 
 export default TestCheckbox;
-=== 1815 src/examples/tests/TestCheckbox.svelte	warnings.json
+=== 2830 src/examples/tests/TestCheckbox.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 1,
+			"character": 382
+		},
+		"end": {
+			"line": 19,
+			"column": 21,
+			"character": 402
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 20,
+			"column": 1,
+			"character": 404
+		},
+		"end": {
+			"line": 26,
+			"column": 3,
+			"character": 554
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 1,
+			"character": 600
+		},
+		"end": {
+			"line": 37,
+			"column": 3,
+			"character": 750
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -2419,7 +2685,7 @@ export default TestCheckbox;
 	}
 ]
 
-=== 36102 src/examples/tests/TestCls.svelte	js
+=== 36126 src/examples/tests/TestCls.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4154,6 +4420,8 @@ if (import.meta.hot) {
 	TestCls = $.hmr(TestCls);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestCls[$.HMR].update(module.default);
 	});
 }
@@ -4443,7 +4711,7 @@ export default TestCls;
 	}
 ]
 
-=== 9943 src/examples/tests/TestCollapseExpand.svelte	js
+=== 9967 src/examples/tests/TestCollapseExpand.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -4891,6 +5159,8 @@ if (import.meta.hot) {
 	TestCollapseExpand = $.hmr(TestCollapseExpand);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestCollapseExpand[$.HMR].update(module.default);
 	});
 }
@@ -4914,7 +5184,7 @@ export default TestCollapseExpand;
 	}
 ]
 
-=== 5678 src/examples/tests/TestColor.svelte	js
+=== 5702 src/examples/tests/TestColor.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5162,13 +5432,71 @@ if (import.meta.hot) {
 	TestColor = $.hmr(TestColor);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestColor[$.HMR].update(module.default);
 	});
 }
 
 export default TestColor;
-=== 3642 src/examples/tests/TestColor.svelte	warnings.json
+=== 4997 src/examples/tests/TestColor.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 20,
+			"column": 1,
+			"character": 544
+		},
+		"end": {
+			"line": 26,
+			"column": 3,
+			"character": 694
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 1,
+			"character": 737
+		},
+		"end": {
+			"line": 37,
+			"column": 3,
+			"character": 887
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 42,
+			"column": 1,
+			"character": 939
+		},
+		"end": {
+			"line": 48,
+			"column": 3,
+			"character": 1089
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 53,
+			"column": 1,
+			"character": 1141
+		},
+		"end": {
+			"line": 59,
+			"column": 3,
+			"character": 1291
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -5311,7 +5639,7 @@ export default TestColor;
 	}
 ]
 
-=== 3325 src/examples/tests/TestCubicBezier.svelte	js
+=== 3349 src/examples/tests/TestCubicBezier.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5451,13 +5779,43 @@ if (import.meta.hot) {
 	TestCubicBezier = $.hmr(TestCubicBezier);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestCubicBezier[$.HMR].update(module.default);
 	});
 }
 
 export default TestCubicBezier;
-=== 1816 src/examples/tests/TestCubicBezier.svelte	warnings.json
+=== 2492 src/examples/tests/TestCubicBezier.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 15,
+			"column": 1,
+			"character": 354
+		},
+		"end": {
+			"line": 21,
+			"column": 3,
+			"character": 504
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 26,
+			"column": 1,
+			"character": 553
+		},
+		"end": {
+			"line": 32,
+			"column": 3,
+			"character": 703
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -5530,7 +5888,7 @@ export default TestCubicBezier;
 	}
 ]
 
-=== 3956 src/examples/tests/TestElementIfStatement.svelte	js
+=== 3980 src/examples/tests/TestElementIfStatement.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5697,6 +6055,8 @@ if (import.meta.hot) {
 	TestElementIfStatement = $.hmr(TestElementIfStatement);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestElementIfStatement[$.HMR].update(module.default);
 	});
 }
@@ -5748,7 +6108,7 @@ export default TestElementIfStatement;
 	}
 ]
 
-=== 3095 src/examples/tests/TestFile.svelte	js
+=== 3119 src/examples/tests/TestFile.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5884,13 +6244,43 @@ if (import.meta.hot) {
 	TestFile = $.hmr(TestFile);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestFile[$.HMR].update(module.default);
 	});
 }
 
 export default TestFile;
-=== 1813 src/examples/tests/TestFile.svelte	warnings.json
+=== 2489 src/examples/tests/TestFile.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 15,
+			"column": 1,
+			"character": 284
+		},
+		"end": {
+			"line": 21,
+			"column": 3,
+			"character": 434
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 26,
+			"column": 1,
+			"character": 480
+		},
+		"end": {
+			"line": 32,
+			"column": 3,
+			"character": 630
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`file` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -5963,7 +6353,7 @@ export default TestFile;
 	}
 ]
 
-=== 966 src/examples/tests/TestFormat.svelte	js
+=== 990 src/examples/tests/TestFormat.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6010,6 +6400,8 @@ if (import.meta.hot) {
 	TestFormat = $.hmr(TestFormat);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestFormat[$.HMR].update(module.default);
 	});
 }
@@ -6033,7 +6425,7 @@ export default TestFormat;
 	}
 ]
 
-=== 990 src/examples/tests/TestFpsEvent.svelte	js
+=== 1014 src/examples/tests/TestFpsEvent.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6077,11 +6469,31 @@ if (import.meta.hot) {
 	TestFpsEvent = $.hmr(TestFpsEvent);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestFpsEvent[$.HMR].update(module.default);
 	});
 }
 
 export default TestFpsEvent;
+=== 342 src/examples/tests/TestFpsEvent.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 1,
+			"character": 132
+		},
+		"end": {
+			"line": 11,
+			"column": 42,
+			"character": 173
+		}
+	}
+]
+
 === 363 src/examples/tests/TestGridLayoutPane.svelte	css
 
 	div.layout-wrapper.svelte-yzcc6p > div.tp-rotv_c {
@@ -6102,7 +6514,7 @@ export default TestFpsEvent;
 		width: fit-content;
 	}
 
-=== 2907 src/examples/tests/TestGridLayoutPane.svelte	js
+=== 2931 src/examples/tests/TestGridLayoutPane.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6236,6 +6648,8 @@ if (import.meta.hot) {
 	TestGridLayoutPane = $.hmr(TestGridLayoutPane);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-yzcc6p');
 		TestGridLayoutPane[$.HMR].update(module.default);
 	});
@@ -6314,7 +6728,7 @@ export default TestGridLayoutPane;
 		grid-column: span 2;
 	}
 
-=== 2097 src/examples/tests/TestGridLayoutWrapper.svelte	js
+=== 2121 src/examples/tests/TestGridLayoutWrapper.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6410,6 +6824,8 @@ if (import.meta.hot) {
 	TestGridLayoutWrapper = $.hmr(TestGridLayoutWrapper);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-2vxm84');
 		TestGridLayoutWrapper[$.HMR].update(module.default);
 	});
@@ -6462,7 +6878,7 @@ export default TestGridLayoutWrapper;
 	}
 ]
 
-=== 3709 src/examples/tests/TestImage.svelte	js
+=== 3733 src/examples/tests/TestImage.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6626,13 +7042,57 @@ if (import.meta.hot) {
 	TestImage = $.hmr(TestImage);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestImage[$.HMR].update(module.default);
 	});
 }
 
 export default TestImage;
-=== 1824 src/examples/tests/TestImage.svelte	warnings.json
+=== 2837 src/examples/tests/TestImage.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 22,
+			"column": 1,
+			"character": 451
+		},
+		"end": {
+			"line": 24,
+			"column": 3,
+			"character": 516
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 30,
+			"column": 1,
+			"character": 581
+		},
+		"end": {
+			"line": 36,
+			"column": 3,
+			"character": 731
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 42,
+			"column": 1,
+			"character": 796
+		},
+		"end": {
+			"line": 48,
+			"column": 3,
+			"character": 946
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`source` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -6705,7 +7165,7 @@ export default TestImage;
 	}
 ]
 
-=== 3295 src/examples/tests/TestIntervalSlider.svelte	js
+=== 3319 src/examples/tests/TestIntervalSlider.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -6846,13 +7306,43 @@ if (import.meta.hot) {
 	TestIntervalSlider = $.hmr(TestIntervalSlider);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestIntervalSlider[$.HMR].update(module.default);
 	});
 }
 
 export default TestIntervalSlider;
-=== 1814 src/examples/tests/TestIntervalSlider.svelte	warnings.json
+=== 2490 src/examples/tests/TestIntervalSlider.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 1,
+			"character": 290
+		},
+		"end": {
+			"line": 23,
+			"column": 3,
+			"character": 440
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 30,
+			"column": 1,
+			"character": 504
+		},
+		"end": {
+			"line": 36,
+			"column": 3,
+			"character": 654
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`binding1InternalEventCount` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -6925,7 +7415,7 @@ export default TestIntervalSlider;
 	}
 ]
 
-=== 1747 src/examples/tests/TestIntervalSliderWide.svelte	js
+=== 1771 src/examples/tests/TestIntervalSliderWide.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7004,6 +7494,8 @@ if (import.meta.hot) {
 	TestIntervalSliderWide = $.hmr(TestIntervalSliderWide);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestIntervalSliderWide[$.HMR].update(module.default);
 	});
 }
@@ -7041,7 +7533,7 @@ export default TestIntervalSliderWide;
 	}
 ]
 
-=== 2858 src/examples/tests/TestInvisibleFolder.svelte	js
+=== 2882 src/examples/tests/TestInvisibleFolder.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7171,6 +7663,8 @@ if (import.meta.hot) {
 	TestInvisibleFolder = $.hmr(TestInvisibleFolder);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestInvisibleFolder[$.HMR].update(module.default);
 	});
 }
@@ -7222,7 +7716,7 @@ export default TestInvisibleFolder;
 	}
 ]
 
-=== 3278 src/examples/tests/TestList.svelte	js
+=== 3302 src/examples/tests/TestList.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7367,13 +7861,43 @@ if (import.meta.hot) {
 	TestList = $.hmr(TestList);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestList[$.HMR].update(module.default);
 	});
 }
 
 export default TestList;
-=== 1823 src/examples/tests/TestList.svelte	warnings.json
+=== 2499 src/examples/tests/TestList.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 1,
+			"character": 376
+		},
+		"end": {
+			"line": 23,
+			"column": 3,
+			"character": 526
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 29,
+			"column": 1,
+			"character": 597
+		},
+		"end": {
+			"line": 35,
+			"column": 3,
+			"character": 747
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`selection` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -7446,7 +7970,7 @@ export default TestList;
 	}
 ]
 
-=== 7861 src/examples/tests/TestOrder.svelte	js
+=== 7885 src/examples/tests/TestOrder.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7767,6 +8291,8 @@ if (import.meta.hot) {
 	TestOrder = $.hmr(TestOrder);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestOrder[$.HMR].update(module.default);
 	});
 }
@@ -7818,7 +8344,7 @@ export default TestOrder;
 	}
 ]
 
-=== 1614 src/examples/tests/TestPane.svelte	js
+=== 1638 src/examples/tests/TestPane.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7899,6 +8425,8 @@ if (import.meta.hot) {
 	TestPane = $.hmr(TestPane);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestPane[$.HMR].update(module.default);
 	});
 }
@@ -7936,7 +8464,7 @@ export default TestPane;
 	}
 ]
 
-=== 5265 src/examples/tests/TestPaneAdvanced.svelte	js
+=== 5289 src/examples/tests/TestPaneAdvanced.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8213,6 +8741,8 @@ if (import.meta.hot) {
 	TestPaneAdvanced = $.hmr(TestPaneAdvanced);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestPaneAdvanced[$.HMR].update(module.default);
 	});
 }
@@ -8306,7 +8836,7 @@ export default TestPaneAdvanced;
 	}
 ]
 
-=== 3476 src/examples/tests/TestPoint.svelte	js
+=== 3500 src/examples/tests/TestPoint.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8459,13 +8989,57 @@ if (import.meta.hot) {
 	TestPoint = $.hmr(TestPoint);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestPoint[$.HMR].update(module.default);
 	});
 }
 
 export default TestPoint;
-=== 1818 src/examples/tests/TestPoint.svelte	warnings.json
+=== 2833 src/examples/tests/TestPoint.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 22,
+			"column": 1,
+			"character": 478
+		},
+		"end": {
+			"line": 22,
+			"column": 21,
+			"character": 498
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 23,
+			"column": 1,
+			"character": 500
+		},
+		"end": {
+			"line": 29,
+			"column": 3,
+			"character": 650
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 37,
+			"column": 1,
+			"character": 769
+		},
+		"end": {
+			"line": 43,
+			"column": 3,
+			"character": 919
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`point2d` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -8538,7 +9112,7 @@ export default TestPoint;
 	}
 ]
 
-=== 3251 src/examples/tests/TestRadioGrid.svelte	js
+=== 3275 src/examples/tests/TestRadioGrid.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8676,13 +9250,43 @@ if (import.meta.hot) {
 	TestRadioGrid = $.hmr(TestRadioGrid);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestRadioGrid[$.HMR].update(module.default);
 	});
 }
 
 export default TestRadioGrid;
-=== 1814 src/examples/tests/TestRadioGrid.svelte	warnings.json
+=== 2490 src/examples/tests/TestRadioGrid.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 16,
+			"column": 1,
+			"character": 296
+		},
+		"end": {
+			"line": 22,
+			"column": 3,
+			"character": 446
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 1,
+			"character": 521
+		},
+		"end": {
+			"line": 34,
+			"column": 3,
+			"character": 671
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -8755,7 +9359,7 @@ export default TestRadioGrid;
 	}
 ]
 
-=== 3443 src/examples/tests/TestRing.svelte	js
+=== 3467 src/examples/tests/TestRing.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8904,13 +9508,43 @@ if (import.meta.hot) {
 	TestRing = $.hmr(TestRing);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestRing[$.HMR].update(module.default);
 	});
 }
 
 export default TestRing;
-=== 1827 src/examples/tests/TestRing.svelte	warnings.json
+=== 2503 src/examples/tests/TestRing.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 25,
+			"column": 1,
+			"character": 461
+		},
+		"end": {
+			"line": 31,
+			"column": 3,
+			"character": 611
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 40,
+			"column": 1,
+			"character": 765
+		},
+		"end": {
+			"line": 46,
+			"column": 3,
+			"character": 915
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`angle` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -8983,7 +9617,7 @@ export default TestRing;
 	}
 ]
 
-=== 1558 src/examples/tests/TestRingWide.svelte	js
+=== 1582 src/examples/tests/TestRingWide.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9060,6 +9694,8 @@ if (import.meta.hot) {
 	TestRingWide = $.hmr(TestRingWide);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestRingWide[$.HMR].update(module.default);
 	});
 }
@@ -9097,7 +9733,7 @@ export default TestRingWide;
 	}
 ]
 
-=== 3364 src/examples/tests/TestRotationEuler.svelte	js
+=== 3388 src/examples/tests/TestRotationEuler.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9237,13 +9873,43 @@ if (import.meta.hot) {
 	TestRotationEuler = $.hmr(TestRotationEuler);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestRotationEuler[$.HMR].update(module.default);
 	});
 }
 
 export default TestRotationEuler;
-=== 1816 src/examples/tests/TestRotationEuler.svelte	warnings.json
+=== 2492 src/examples/tests/TestRotationEuler.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 1,
+			"character": 391
+		},
+		"end": {
+			"line": 23,
+			"column": 3,
+			"character": 541
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 30,
+			"column": 1,
+			"character": 631
+		},
+		"end": {
+			"line": 36,
+			"column": 3,
+			"character": 781
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`binding1InternalEventCount` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -9316,7 +9982,7 @@ export default TestRotationEuler;
 	}
 ]
 
-=== 3436 src/examples/tests/TestRotationQuaternion.svelte	js
+=== 3460 src/examples/tests/TestRotationQuaternion.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9456,13 +10122,43 @@ if (import.meta.hot) {
 	TestRotationQuaternion = $.hmr(TestRotationQuaternion);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestRotationQuaternion[$.HMR].update(module.default);
 	});
 }
 
 export default TestRotationQuaternion;
-=== 1817 src/examples/tests/TestRotationQuaternion.svelte	warnings.json
+=== 2493 src/examples/tests/TestRotationQuaternion.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 1,
+			"character": 401
+		},
+		"end": {
+			"line": 23,
+			"column": 3,
+			"character": 551
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 30,
+			"column": 1,
+			"character": 646
+		},
+		"end": {
+			"line": 36,
+			"column": 3,
+			"character": 796
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`binding1InternalEventCount` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -9535,7 +10231,7 @@ export default TestRotationQuaternion;
 	}
 ]
 
-=== 3159 src/examples/tests/TestSlider.svelte	js
+=== 3183 src/examples/tests/TestSlider.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9672,13 +10368,43 @@ if (import.meta.hot) {
 	TestSlider = $.hmr(TestSlider);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestSlider[$.HMR].update(module.default);
 	});
 }
 
 export default TestSlider;
-=== 1814 src/examples/tests/TestSlider.svelte	warnings.json
+=== 2490 src/examples/tests/TestSlider.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 15,
+			"column": 1,
+			"character": 270
+		},
+		"end": {
+			"line": 21,
+			"column": 3,
+			"character": 420
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 26,
+			"column": 1,
+			"character": 464
+		},
+		"end": {
+			"line": 32,
+			"column": 3,
+			"character": 614
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`binding1InternalEventCount` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -9751,7 +10477,7 @@ export default TestSlider;
 	}
 ]
 
-=== 2386 src/examples/tests/TestSliderWide.svelte	js
+=== 2410 src/examples/tests/TestSliderWide.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9879,6 +10605,8 @@ if (import.meta.hot) {
 	TestSliderWide = $.hmr(TestSliderWide);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestSliderWide[$.HMR].update(module.default);
 	});
 }
@@ -9916,7 +10644,7 @@ export default TestSliderWide;
 	}
 ]
 
-=== 3175 src/examples/tests/TestStepper.svelte	js
+=== 3199 src/examples/tests/TestStepper.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10053,13 +10781,43 @@ if (import.meta.hot) {
 	TestStepper = $.hmr(TestStepper);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestStepper[$.HMR].update(module.default);
 	});
 }
 
 export default TestStepper;
-=== 1814 src/examples/tests/TestStepper.svelte	warnings.json
+=== 2490 src/examples/tests/TestStepper.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 15,
+			"column": 1,
+			"character": 272
+		},
+		"end": {
+			"line": 21,
+			"column": 3,
+			"character": 422
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 26,
+			"column": 1,
+			"character": 467
+		},
+		"end": {
+			"line": 32,
+			"column": 3,
+			"character": 617
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`binding1InternalEventCount` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -10132,7 +10890,7 @@ export default TestStepper;
 	}
 ]
 
-=== 1164 src/examples/tests/TestStepperValue.svelte	js
+=== 1188 src/examples/tests/TestStepperValue.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10187,6 +10945,8 @@ if (import.meta.hot) {
 	TestStepperValue = $.hmr(TestStepperValue);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestStepperValue[$.HMR].update(module.default);
 	});
 }
@@ -10210,7 +10970,7 @@ export default TestStepperValue;
 	}
 ]
 
-=== 3489 src/examples/tests/TestStoreInitialization.svelte	js
+=== 3513 src/examples/tests/TestStoreInitialization.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10357,12 +11117,14 @@ if (import.meta.hot) {
 	TestStoreInitialization = $.hmr(TestStoreInitialization);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestStoreInitialization[$.HMR].update(module.default);
 	});
 }
 
 export default TestStoreInitialization;
-=== 7171 src/examples/tests/TestTabIndexBinding.svelte	js
+=== 7195 src/examples/tests/TestTabIndexBinding.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10614,13 +11376,71 @@ if (import.meta.hot) {
 	TestTabIndexBinding = $.hmr(TestTabIndexBinding);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestTabIndexBinding[$.HMR].update(module.default);
 	});
 }
 
 export default TestTabIndexBinding;
-=== 696 src/examples/tests/TestTabIndexBinding.svelte	warnings.json
+=== 2052 src/examples/tests/TestTabIndexBinding.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 20,
+			"column": 31,
+			"character": 483
+		},
+		"end": {
+			"line": 20,
+			"column": 51,
+			"character": 503
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 23,
+			"column": 31,
+			"character": 575
+		},
+		"end": {
+			"line": 23,
+			"column": 51,
+			"character": 595
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 31,
+			"character": 798
+		},
+		"end": {
+			"line": 31,
+			"column": 51,
+			"character": 818
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 34,
+			"column": 31,
+			"character": 890
+		},
+		"end": {
+			"line": 34,
+			"column": 51,
+			"character": 910
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`mode` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -10651,7 +11471,7 @@ export default TestTabIndexBinding;
 	}
 ]
 
-=== 4196 src/examples/tests/TestTabIndexBindingAlt.svelte	js
+=== 4220 src/examples/tests/TestTabIndexBindingAlt.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -10811,13 +11631,43 @@ if (import.meta.hot) {
 	TestTabIndexBindingAlt = $.hmr(TestTabIndexBindingAlt);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestTabIndexBindingAlt[$.HMR].update(module.default);
 	});
 }
 
 export default TestTabIndexBindingAlt;
-=== 702 src/examples/tests/TestTabIndexBindingAlt.svelte	warnings.json
+=== 1380 src/examples/tests/TestTabIndexBindingAlt.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 36,
+			"character": 484
+		},
+		"end": {
+			"line": 19,
+			"column": 62,
+			"character": 510
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 22,
+			"column": 36,
+			"character": 585
+		},
+		"end": {
+			"line": 22,
+			"column": 62,
+			"character": 611
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`draggable` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -10848,7 +11698,7 @@ export default TestTabIndexBindingAlt;
 	}
 ]
 
-=== 11557 src/examples/tests/TestTabsNested.svelte	js
+=== 11581 src/examples/tests/TestTabsNested.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11234,13 +12084,99 @@ if (import.meta.hot) {
 	TestTabsNested = $.hmr(TestTabsNested);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestTabsNested[$.HMR].update(module.default);
 	});
 }
 
 export default TestTabsNested;
-=== 1047 src/examples/tests/TestTabsNested.svelte	warnings.json
+=== 3087 src/examples/tests/TestTabsNested.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 24,
+			"column": 33,
+			"character": 617
+		},
+		"end": {
+			"line": 24,
+			"column": 53,
+			"character": 637
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 27,
+			"column": 33,
+			"character": 715
+		},
+		"end": {
+			"line": 27,
+			"column": 53,
+			"character": 735
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 32,
+			"column": 31,
+			"character": 839
+		},
+		"end": {
+			"line": 32,
+			"column": 51,
+			"character": 859
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 42,
+			"column": 33,
+			"character": 1136
+		},
+		"end": {
+			"line": 42,
+			"column": 53,
+			"character": 1156
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 45,
+			"column": 33,
+			"character": 1234
+		},
+		"end": {
+			"line": 45,
+			"column": 53,
+			"character": 1254
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 50,
+			"column": 31,
+			"character": 1358
+		},
+		"end": {
+			"line": 50,
+			"column": 51,
+			"character": 1378
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`mode` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -11285,7 +12221,7 @@ export default TestTabsNested;
 	}
 ]
 
-=== 3114 src/examples/tests/TestTabsSort.svelte	js
+=== 3138 src/examples/tests/TestTabsSort.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11404,13 +12340,29 @@ if (import.meta.hot) {
 	TestTabsSort = $.hmr(TestTabsSort);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestTabsSort[$.HMR].update(module.default);
 	});
 }
 
 export default TestTabsSort;
-=== 701 src/examples/tests/TestTabsSort.svelte	warnings.json
+=== 1040 src/examples/tests/TestTabsSort.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 30,
+			"character": 467
+		},
+		"end": {
+			"line": 19,
+			"column": 49,
+			"character": 486
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`tabIndex` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -11441,7 +12393,7 @@ export default TestTabsSort;
 	}
 ]
 
-=== 3731 src/examples/tests/TestText.svelte	js
+=== 3755 src/examples/tests/TestText.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11614,13 +12566,43 @@ if (import.meta.hot) {
 	TestText = $.hmr(TestText);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestText[$.HMR].update(module.default);
 	});
 }
 
 export default TestText;
-=== 2157 src/examples/tests/TestText.svelte	warnings.json
+=== 2833 src/examples/tests/TestText.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 1,
+			"character": 362
+		},
+		"end": {
+			"line": 25,
+			"column": 3,
+			"character": 512
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 1,
+			"character": 571
+		},
+		"end": {
+			"line": 37,
+			"column": 3,
+			"character": 721
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`text` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -11707,7 +12689,7 @@ export default TestText;
 	}
 ]
 
-=== 4519 src/examples/tests/TestTextStringDetection.svelte	js
+=== 4543 src/examples/tests/TestTextStringDetection.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -11909,6 +12891,8 @@ if (import.meta.hot) {
 	TestTextStringDetection = $.hmr(TestTextStringDetection);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestTextStringDetection[$.HMR].update(module.default);
 	});
 }
@@ -11932,7 +12916,7 @@ export default TestTextStringDetection;
 	}
 ]
 
-=== 3821 src/examples/tests/TestTextarea.svelte	js
+=== 3845 src/examples/tests/TestTextarea.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12105,13 +13089,43 @@ if (import.meta.hot) {
 	TestTextarea = $.hmr(TestTextarea);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestTextarea[$.HMR].update(module.default);
 	});
 }
 
 export default TestTextarea;
-=== 2158 src/examples/tests/TestTextarea.svelte	warnings.json
+=== 2834 src/examples/tests/TestTextarea.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 20,
+			"column": 1,
+			"character": 380
+		},
+		"end": {
+			"line": 26,
+			"column": 3,
+			"character": 530
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 33,
+			"column": 1,
+			"character": 603
+		},
+		"end": {
+			"line": 39,
+			"column": 3,
+			"character": 753
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`text` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -12198,7 +13212,7 @@ export default TestTextarea;
 	}
 ]
 
-=== 2613 src/examples/tests/TestTitlelessDraggable.svelte	js
+=== 2637 src/examples/tests/TestTitlelessDraggable.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12314,6 +13328,8 @@ if (import.meta.hot) {
 	TestTitlelessDraggable = $.hmr(TestTitlelessDraggable);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestTitlelessDraggable[$.HMR].update(module.default);
 	});
 }
@@ -12351,7 +13367,7 @@ export default TestTitlelessDraggable;
 	}
 ]
 
-=== 3314 src/examples/tests/TestWheel.svelte	js
+=== 3338 src/examples/tests/TestWheel.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12493,13 +13509,43 @@ if (import.meta.hot) {
 	TestWheel = $.hmr(TestWheel);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestWheel[$.HMR].update(module.default);
 	});
 }
 
 export default TestWheel;
-=== 1813 src/examples/tests/TestWheel.svelte	warnings.json
+=== 2489 src/examples/tests/TestWheel.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 18,
+			"column": 1,
+			"character": 355
+		},
+		"end": {
+			"line": 24,
+			"column": 3,
+			"character": 505
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 32,
+			"column": 1,
+			"character": 642
+		},
+		"end": {
+			"line": 38,
+			"column": 3,
+			"character": 792
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`angle` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -12572,7 +13618,7 @@ export default TestWheel;
 	}
 ]
 
-=== 1573 src/examples/tests/TestWheelWide.svelte	js
+=== 1597 src/examples/tests/TestWheelWide.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12649,6 +13695,8 @@ if (import.meta.hot) {
 	TestWheelWide = $.hmr(TestWheelWide);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		TestWheelWide[$.HMR].update(module.default);
 	});
 }

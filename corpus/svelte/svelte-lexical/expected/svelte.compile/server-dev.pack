@@ -3331,6 +3331,24 @@ Sidebar.render = function () {
 };
 
 export default Sidebar;
+=== 346 demos/qalam/src/lib/Sidebar.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 84,
+			"column": 10,
+			"character": 2373
+		},
+		"end": {
+			"line": 84,
+			"column": 60,
+			"character": 2423
+		}
+	}
+]
+
 === 6507 demos/qalam/src/lib/Toolbar.svelte	js
 Toolbar_1[$.FILENAME] = 'demos/qalam/src/lib/Toolbar.svelte';
 
@@ -4308,7 +4326,7 @@ export default ColorPickerDropDown;
     user-select: none;
   }
 
-=== 2171 packages/svelte-lexical/src/lib/components/generic/colorpicker/MoveWrapper.svelte	js
+=== 2197 packages/svelte-lexical/src/lib/components/generic/colorpicker/MoveWrapper.svelte	js
 MoveWrapper[$.FILENAME] = 'packages/svelte-lexical/src/lib/components/generic/colorpicker/MoveWrapper.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -4370,7 +4388,7 @@ function MoveWrapper($$renderer, $$props) {
 
 			$$renderer.push(`<div${$.attr_class($.clsx(className), 'svelte-6d2tvl')}${$.attr_style(style)}>`);
 			$.push_element($$renderer, 'div', 69, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 
@@ -4385,7 +4403,7 @@ MoveWrapper.render = function () {
 };
 
 export default MoveWrapper;
-=== 5040 packages/svelte-lexical/src/lib/components/generic/contextmenu/ContextMenu.svelte	js
+=== 5060 packages/svelte-lexical/src/lib/components/generic/contextmenu/ContextMenu.svelte	js
 ContextMenu[$.FILENAME] = 'packages/svelte-lexical/src/lib/components/generic/contextmenu/ContextMenu.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -4565,7 +4583,7 @@ function ContextMenu($$renderer, $$props) {
 				);
 			});
 
-			menuRenderFn($$renderer, anchorElementRef, { options, selectOptionAndCleanUp, selectedIndex }, resolution.value.match ? resolution.value.match.matchingString : '');
+			$.validate_snippet(menuRenderFn)($$renderer, anchorElementRef, { options, selectOptionAndCleanUp, selectedIndex }, resolution.value.match ? resolution.value.match.matchingString : '');
 			$$renderer.push(`<!---->`);
 		},
 		ContextMenu
@@ -4787,7 +4805,7 @@ export default TypeAheadMenu;
     }
   }
 
-=== 1396 packages/svelte-lexical/src/lib/components/generic/dialog/ModalDialog.svelte	js
+=== 1422 packages/svelte-lexical/src/lib/components/generic/dialog/ModalDialog.svelte	js
 ModalDialog[$.FILENAME] = 'packages/svelte-lexical/src/lib/components/generic/dialog/ModalDialog.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -4823,7 +4841,7 @@ function ModalDialog($$renderer, $$props) {
 				$.push_element($$renderer, 'dialog', 44, 2);
 				$$renderer.push(`<div class="svelte-fampxd">`);
 				$.push_element($$renderer, 'div', 49, 4);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></div>`);
 				$.pop_element();
 				$$renderer.push(`</dialog>`);
@@ -4844,7 +4862,7 @@ ModalDialog.render = function () {
 };
 
 export default ModalDialog;
-=== 3550 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDown.svelte	js
+=== 3576 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDown.svelte	js
 DropDown[$.FILENAME] = 'packages/svelte-lexical/src/lib/components/generic/dropdown/DropDown.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -4949,7 +4967,7 @@ function DropDown($$renderer, $$props) {
 								},
 
 								children: $.prevent_snippet_stringification(($$renderer) => {
-									children?.($$renderer);
+									$.validate_snippet(children, true)?.($$renderer);
 									$$renderer.push(`<!---->`);
 								}),
 								$$slots: { default: true }
@@ -4981,7 +4999,7 @@ DropDown.render = function () {
 };
 
 export default DropDown;
-=== 1230 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItem.svelte	js
+=== 1256 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItem.svelte	js
 DropDownItem[$.FILENAME] = 'packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItem.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -5012,7 +5030,7 @@ function DropDownItem($$renderer, $$props) {
 
 			$$renderer.push(`<button${$.attr_class($.clsx(className))}${$.attr('title', title)} type="button"${$.attr('aria-label', ariaLabel)}>`);
 			$.push_element($$renderer, 'button', 34, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></button>`);
 			$.pop_element();
 		},
@@ -5025,7 +5043,7 @@ DropDownItem.render = function () {
 };
 
 export default DropDownItem;
-=== 1933 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItems.svelte	js
+=== 1959 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItems.svelte	js
 DropDownItems[$.FILENAME] = 'packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItems.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -5083,7 +5101,7 @@ function DropDownItems($$renderer, $$props) {
 
 			$$renderer.push(`<div class="dropdown svelte-lexical">`);
 			$.push_element($$renderer, 'div', 61, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { dropDownRef });
@@ -5214,7 +5232,7 @@ TextInput.render = function () {
 };
 
 export default TextInput;
-=== 1038 packages/svelte-lexical/src/lib/components/generic/portal/Portal.svelte	js
+=== 1064 packages/svelte-lexical/src/lib/components/generic/portal/Portal.svelte	js
 Portal[$.FILENAME] = 'packages/svelte-lexical/src/lib/components/generic/portal/Portal.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -5243,7 +5261,7 @@ function Portal($$renderer, $$props) {
 
 			$$renderer.push(`<div>`);
 			$.push_element($$renderer, 'div', 29, 0);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 			$.bind_props($$props, { portalRef });
@@ -5824,7 +5842,7 @@ ToolbarRichText.render = function () {
 };
 
 export default ToolbarRichText;
-=== 1581 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BlockFormatDropDown.svelte	js
+=== 1607 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BlockFormatDropDown.svelte	js
 BlockFormatDropDown[$.FILENAME] = 'packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BlockFormatDropDown.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -5848,7 +5866,7 @@ function BlockFormatDropDown($$renderer, $$props) {
 				buttonLabel: blockTypeToBlockName[$.store_get($$store_subs ??= {}, '$blockType', blockType)],
 				buttonAriaLabel: 'Formatting options for text style',
 				children: $.prevent_snippet_stringification(($$renderer) => {
-					children?.($$renderer);
+					$.validate_snippet(children, true)?.($$renderer);
 					$$renderer.push(`<!---->`);
 				}),
 				$$slots: { default: true }
@@ -7194,7 +7212,7 @@ InsertColumnLayoutDropDownItem.render = function () {
 };
 
 export default InsertColumnLayoutDropDownItem;
-=== 1256 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertDropDown.svelte	js
+=== 1282 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertDropDown.svelte	js
 InsertDropDown[$.FILENAME] = 'packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertDropDown.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -7215,7 +7233,7 @@ function InsertDropDown($$renderer, $$props) {
 				buttonAriaLabel: 'Insert specialized editor node',
 				buttonIconClassName: 'icon plus',
 				children: $.prevent_snippet_stringification(($$renderer) => {
-					children?.($$renderer);
+					$.validate_snippet(children, true)?.($$renderer);
 					$$renderer.push(`<!---->`);
 				}),
 				$$slots: { default: true }
@@ -7549,7 +7567,7 @@ ClearFormattingDropDownItem.render = function () {
 };
 
 export default ClearFormattingDropDownItem;
-=== 1312 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/MoreStylesDropDown.svelte	js
+=== 1338 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/MoreStylesDropDown.svelte	js
 MoreStylesDropDown[$.FILENAME] = 'packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/MoreStylesDropDown.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -7570,7 +7588,7 @@ function MoreStylesDropDown($$renderer, $$props) {
 				buttonAriaLabel: 'Formatting options for additional text styles',
 				buttonIconClassName: 'icon dropdown-more',
 				children: $.prevent_snippet_stringification(($$renderer) => {
-					children?.($$renderer);
+					$.validate_snippet(children, true)?.($$renderer);
 					$$renderer.push(`<!---->`);
 				}),
 				$$slots: { default: true }
@@ -8200,7 +8218,7 @@ StrikethroughButton.render = function () {
 };
 
 export default StrikethroughButton;
-=== 2203 packages/svelte-lexical/src/lib/components/toolbar/Toolbar.svelte	js
+=== 2229 packages/svelte-lexical/src/lib/components/toolbar/Toolbar.svelte	js
 Toolbar[$.FILENAME] = 'packages/svelte-lexical/src/lib/components/toolbar/Toolbar.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -8243,7 +8261,7 @@ function Toolbar($$renderer, $$props) {
 			$$renderer.push(`<!----> <div class="toolbar">`);
 			$.push_element($$renderer, 'div', 46, 0);
 
-			children?.($$renderer, {
+			$.validate_snippet(children, true)?.($$renderer, {
 				editor,
 				activeEditor: $.store_get($$store_subs ??= {}, '$activeEditor', activeEditor),
 				blockType: $.store_get($$store_subs ??= {}, '$blockType', blockType)
@@ -8546,6 +8564,24 @@ InsertBlueskyDialog.render = function () {
 };
 
 export default InsertBlueskyDialog;
+=== 348 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 128,
+			"column": 10,
+			"character": 3605
+		},
+		"end": {
+			"line": 128,
+			"column": 45,
+			"character": 3640
+		}
+	}
+]
+
 === 47 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertColumnsDialog.svelte	css
 
   .modal.svelte-vihosr {
@@ -9121,6 +9157,24 @@ InsertTableDialog.render = function () {
 };
 
 export default InsertTableDialog;
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 72,
+			"column": 10,
+			"character": 2031
+		},
+		"end": {
+			"line": 72,
+			"column": 45,
+			"character": 2066
+		}
+	}
+]
+
 === 48 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	css
 
   .modal.svelte-15n62ux {
@@ -9249,6 +9303,24 @@ InsertTweetDialog.render = function () {
 };
 
 export default InsertTweetDialog;
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 68,
+			"column": 10,
+			"character": 1941
+		},
+		"end": {
+			"line": 68,
+			"column": 45,
+			"character": 1976
+		}
+	}
+]
+
 === 47 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	css
 
   .modal.svelte-s77q3h {
@@ -9373,7 +9445,25 @@ InsertYoutubeDialog.render = function () {
 };
 
 export default InsertYoutubeDialog;
-=== 2168 packages/svelte-lexical/src/lib/core/Composer.svelte	js
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 66,
+			"column": 10,
+			"character": 1979
+		},
+		"end": {
+			"line": 66,
+			"column": 45,
+			"character": 2014
+		}
+	}
+]
+
+=== 2194 packages/svelte-lexical/src/lib/core/Composer.svelte	js
 Composer[$.FILENAME] = 'packages/svelte-lexical/src/lib/core/Composer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -9441,7 +9531,7 @@ function Composer($$renderer, $$props) {
 				return historyState;
 			}
 
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!---->`);
 
 			if ($$store_subs) $.unsubscribe_stores($$store_subs);
@@ -9611,7 +9701,7 @@ Decorator.render = function () {
 };
 
 export default Decorator;
-=== 1990 packages/svelte-lexical/src/lib/core/NestedComposer.svelte	js
+=== 2016 packages/svelte-lexical/src/lib/core/NestedComposer.svelte	js
 NestedComposer[$.FILENAME] = 'packages/svelte-lexical/src/lib/core/NestedComposer.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -9667,7 +9757,7 @@ function NestedComposer($$renderer, $$props) {
 				});
 			});
 
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!---->`);
 			$.bind_props($$props, { initialEditor });
 		},
@@ -10205,7 +10295,7 @@ AutoLinkPluginCore.render = function () {
 };
 
 export default AutoLinkPluginCore;
-=== 1806 packages/svelte-lexical/src/lib/core/plugins/BlockWithAlignableContents.svelte	js
+=== 1826 packages/svelte-lexical/src/lib/core/plugins/BlockWithAlignableContents.svelte	js
 BlockWithAlignableContents[$.FILENAME] = 'packages/svelte-lexical/src/lib/core/plugins/BlockWithAlignableContents.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -10244,7 +10334,7 @@ function BlockWithAlignableContents($$renderer, $$props) {
 			].filter(Boolean).join(' ')))}${$.attr_style(`text-align: ${format ? format : ''};`)}>`);
 
 			$.push_element($$renderer, 'div', 98, 0);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!----></div>`);
 			$.pop_element();
 
@@ -11858,7 +11948,67 @@ ImageComponent.render = function () {
 };
 
 export default ImageComponent;
-=== 5575 packages/svelte-lexical/src/lib/core/plugins/Image/ImagePlugin.svelte	js
+=== 1457 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 79,
+			"column": 44,
+			"character": 2229
+		},
+		"end": {
+			"line": 79,
+			"column": 50,
+			"character": 2235
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `nodeKey`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 79,
+			"column": 52,
+			"character": 2237
+		},
+		"end": {
+			"line": 79,
+			"column": 59,
+			"character": 2244
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `src`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 274,
+			"column": 27,
+			"character": 7265
+		},
+		"end": {
+			"line": 274,
+			"column": 30,
+			"character": 7268
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 334,
+			"column": 6,
+			"character": 8731
+		},
+		"end": {
+			"line": 334,
+			"column": 31,
+			"character": 8756
+		}
+	}
+]
+
+=== 5601 packages/svelte-lexical/src/lib/core/plugins/Image/ImagePlugin.svelte	js
 ImagePlugin[$.FILENAME] = 'packages/svelte-lexical/src/lib/core/plugins/Image/ImagePlugin.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -12088,7 +12238,7 @@ function ImagePlugin($$renderer, $$props) {
 				return range;
 			}
 
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		ImagePlugin
@@ -12526,7 +12676,7 @@ export default OnChangePlugin;
     }
   }
 
-=== 1729 packages/svelte-lexical/src/lib/core/plugins/PlaceHolder.svelte	js
+=== 1755 packages/svelte-lexical/src/lib/core/plugins/PlaceHolder.svelte	js
 PlaceHolder[$.FILENAME] = 'packages/svelte-lexical/src/lib/core/plugins/PlaceHolder.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -12562,7 +12712,7 @@ function PlaceHolder($$renderer, $$props) {
 			if (canShowPlaceHolder) {
 				$$renderer.push(`<!--[0--><div${$.attr_class($.clsx(className), 'svelte-2g746g')}>`);
 				$.push_element($$renderer, 'div', 41, 2);
-				children?.($$renderer);
+				$.validate_snippet(children, true)?.($$renderer);
 				$$renderer.push(`<!----></div>`);
 				$.pop_element();
 			} else {
@@ -15219,6 +15369,24 @@ BlueskyPostComponent.render = function () {
 };
 
 export default BlueskyPostComponent;
+=== 378 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 28,
+			"column": 6,
+			"character": 798
+		},
+		"end": {
+			"line": 28,
+			"column": 40,
+			"character": 832
+		}
+	}
+]
+
 === 2441 packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte	js
 CollaborationPlugin[$.FILENAME] = 'packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte';
 

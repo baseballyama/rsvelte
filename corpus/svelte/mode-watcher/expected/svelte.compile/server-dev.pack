@@ -171,7 +171,7 @@ Mode_watcher_light.render = function () {
 };
 
 export default Mode_watcher_light;
-=== 1474 docs/src/routes/(docs)/+layout.svelte	js
+=== 1500 docs/src/routes/(docs)/+layout.svelte	js
 _layout[$.FILENAME] = 'docs/src/routes/(docs)/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -203,7 +203,7 @@ function _layout($$renderer, $$props) {
 					navigation,
 					logo,
 					children: $.prevent_snippet_stringification(($$renderer) => {
-						children?.($$renderer);
+						$.validate_snippet(children, true)?.($$renderer);
 						$$renderer.push(`<!---->`);
 					}),
 					$$slots: { logo: true, default: true }
@@ -271,7 +271,7 @@ _page.render = function () {
 };
 
 export default _page;
-=== 691 docs/src/routes/+layout.svelte	js
+=== 717 docs/src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'docs/src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -285,7 +285,7 @@ function _layout($$renderer, $$props) {
 			let { children } = $$props;
 
 			useSiteConfig(() => siteConfig);
-			children?.($$renderer);
+			$.validate_snippet(children, true)?.($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout
@@ -456,7 +456,7 @@ Mode_watcher.render = function () {
 };
 
 export default Mode_watcher;
-=== 5234 packages/mode-watcher/src/lib/components/mode-watcher.svelte	warnings.json
+=== 5290 packages/mode-watcher/src/lib/components/mode-watcher.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
@@ -558,7 +558,7 @@ export default Mode_watcher;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `defaultMode`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `defaultMode`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 88,
 			"column": 2,
@@ -572,7 +572,7 @@ export default Mode_watcher;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `themeColorsProp`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `themeColorsProp`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 89,
 			"column": 15,
@@ -586,7 +586,7 @@ export default Mode_watcher;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `darkClassNamesProp`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `darkClassNamesProp`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 90,
 			"column": 18,
@@ -600,7 +600,7 @@ export default Mode_watcher;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `lightClassNamesProp`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `lightClassNamesProp`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 91,
 			"column": 19,
@@ -614,7 +614,7 @@ export default Mode_watcher;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `defaultTheme`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `defaultTheme`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 92,
 			"column": 2,
@@ -628,7 +628,7 @@ export default Mode_watcher;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `modeStorageKeyProp`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `modeStorageKeyProp`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 93,
 			"column": 18,
@@ -642,7 +642,7 @@ export default Mode_watcher;
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `themeStorageKeyProp`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `themeStorageKeyProp`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 94,
 			"column": 19,
@@ -656,7 +656,7 @@ export default Mode_watcher;
 	}
 ]
 
-=== 792 packages/mode-watcher/src/routes/+layout.svelte	js
+=== 812 packages/mode-watcher/src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'packages/mode-watcher/src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -674,7 +674,7 @@ function _layout($$renderer, $$props) {
 			});
 
 			$$renderer.push(`<!----> `);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout

@@ -1298,10 +1298,11 @@
 16:23 16:40 svelte/max-attributes-per-line "'id' should be on a new line."
 16:23 16:40 svelte/sort-attributes "Attribute 'id' should go before 'onclick'."
 
-=== 649 packages/kit/test/apps/async/src/routes/remote/server-action/+page.svelte	lint.txt
+=== 816 packages/kit/test/apps/async/src/routes/remote/server-action/+page.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 9:21 9:32 svelte/max-attributes-per-line "'use:enhance' should be on a new line."
+9:21 9:32 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 10:23 10:35 svelte/max-attributes-per-line "'name' should be on a new line."
 10:23 10:35 svelte/sort-attributes "Attribute 'name' should go before 'type'."
@@ -1560,10 +1561,11 @@
 1:1 1:9 svelte/valid-compile "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated(slot_element_deprecated)"
 1:7 1:9 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
-=== 412 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/b/+page.svelte	lint.txt
+=== 581 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/b/+page.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 11:21 11:32 svelte/max-attributes-per-line "'use:enhance' should be on a new line."
+11:21 11:32 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 12:1 12:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 12:2 12:22 svelte/button-has-type "Missing an explicit type attribute for button."
 
@@ -1581,10 +1583,11 @@
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 13:24 13:43 svelte/max-attributes-per-line "'onblur' should be on a new line."
 
-=== 412 packages/kit/test/apps/basics/src/routes/accessibility/c/+page.svelte	lint.txt
+=== 581 packages/kit/test/apps/basics/src/routes/accessibility/c/+page.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 11:21 11:32 svelte/max-attributes-per-line "'use:enhance' should be on a new line."
+11:21 11:32 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 12:1 12:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 12:2 12:22 svelte/button-has-type "Missing an explicit type attribute for button."
 
@@ -1595,13 +1598,14 @@
 === 68 packages/kit/test/apps/basics/src/routes/actions/cross-page/redirected/+page.svelte	lint.txt
 1:1 1:24 svelte/no-unused-class-name "Unused class \"redirected\"."
 
-=== 1122 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	lint.txt
+=== 1289 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:20 svelte/no-unused-class-name "Unused class \"source\"."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 9:2 9:51 svelte/sort-attributes "Attribute 'action' should go before 'method'."
 10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:2 13:5 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 11:1 11:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 12:1 12:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 13:1 13:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1614,27 +1618,31 @@
 === 81 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+error.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 1244 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+page.svelte	lint.txt
+=== 1747 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+page.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:21 5:73 svelte/max-attributes-per-line "'action' should be on a new line."
 5:21 5:73 svelte/sort-attributes "Attribute 'action' should go before 'method'."
+5:74 5:85 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:2 6:23 svelte/button-has-type "Missing an explicit type attribute for button."
 6:2 6:23 svelte/no-unused-class-name "Unused class \"json\"."
 9:21 9:83 svelte/max-attributes-per-line "'action' should be on a new line."
 9:21 9:83 svelte/sort-attributes "Attribute 'action' should go before 'method'."
+9:84 9:95 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 10:2 10:23 svelte/button-has-type "Missing an explicit type attribute for button."
 10:2 10:23 svelte/no-unused-class-name "Unused class \"html\"."
 13:21 13:84 svelte/max-attributes-per-line "'action' should be on a new line."
 13:21 13:84 svelte/sort-attributes "Attribute 'action' should go before 'method'."
+13:85 13:96 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 14:2 14:24 svelte/button-has-type "Missing an explicit type attribute for button."
 14:2 14:24 svelte/no-unused-class-name "Unused class \"empty\"."
 
-=== 400 packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte	lint.txt
+=== 567 packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:21 5:32 svelte/max-attributes-per-line "'use:enhance' should be on a new line."
+5:21 5:32 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:21 6:32 svelte/max-attributes-per-line "'type' should be on a new line."
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1643,14 +1651,16 @@
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:6 5:23 svelte/no-inline-styles "Found disallowed style directive."
 
-=== 244 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+page.svelte	lint.txt
+=== 411 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+page.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:21 5:32 svelte/max-attributes-per-line "'use:enhance' should be on a new line."
+5:21 5:32 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 325 packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte	lint.txt
+=== 492 packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:21 5:32 svelte/max-attributes-per-line "'use:enhance' should be on a new line."
+5:21 5:32 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:2 6:10 svelte/button-has-type "Missing an explicit type attribute for button."
 
@@ -1835,7 +1845,7 @@
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 9:4 9:4 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 9:27 10:1 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
-12:1 12:53 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+12:1 12:53 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 12:33 12:53 svelte/html-self-closing "Require self-closing on Svelte special elements."
 
 === 0 packages/kit/test/apps/basics/src/routes/css/dynamic/Dynamic.svelte	lint.txt
@@ -2923,7 +2933,7 @@
 
 === 0 packages/kit/test/apps/basics/src/routes/routing/hashes/focus/+page.svelte	lint.txt
 
-=== 911 packages/kit/test/apps/basics/src/routes/routing/hashes/pagestate/+page.svelte	lint.txt
+=== 1141 packages/kit/test/apps/basics/src/routes/routing/hashes/pagestate/+page.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -2934,6 +2944,7 @@
 11:1 11:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 11:10 11:16 no-undef "'window' is not defined."
 12:1 12:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+15:16 15:40 svelte/valid-compile "Using `on:hashchange` to listen to the hashchange event is deprecated. Use the event attribute `onhashchange` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
 === 547 packages/kit/test/apps/basics/src/routes/routing/hashes/target/+page.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -3005,7 +3016,7 @@
 19:4 19:4 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 19:16 20:1 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
 
-=== 1573 packages/kit/test/apps/basics/src/routes/routing/preloading/hash-route/+page.svelte	lint.txt
+=== 1797 packages/kit/test/apps/basics/src/routes/routing/preloading/hash-route/+page.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -3025,6 +3036,7 @@
 22:1 22:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 23:1 23:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 25:1 25:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+28:16 28:40 svelte/valid-compile "Using `on:popstate` to listen to the popstate event is deprecated. Use the event attribute `onpopstate` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
 === 243 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/+page.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -3145,11 +3157,12 @@
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 497 packages/kit/test/apps/basics/src/routes/serialization-form-enhanced/+page.svelte	lint.txt
+=== 664 packages/kit/test/apps/basics/src/routes/serialization-form-enhanced/+page.svelte	lint.txt
 1:1 5:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:21 7:32 svelte/max-attributes-per-line "'use:enhance' should be on a new line."
+7:21 7:32 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 12:1 12:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
@@ -3701,7 +3714,7 @@
 
 === 0 packages/kit/test/apps/basics/src/routes/use-action/+page.svelte	lint.txt
 
-=== 1368 packages/kit/test/apps/basics/src/routes/use-action/focus-and-scroll/+page.svelte	lint.txt
+=== 1536 packages/kit/test/apps/basics/src/routes/use-action/focus-and-scroll/+page.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -3713,6 +3726,7 @@
 13:28 13:51 svelte/prefer-style-directive "Can use style directives instead."
 14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+15:9 15:27 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 15:28 15:38 svelte/max-attributes-per-line "'id' should be on a new line."
 15:28 15:38 svelte/sort-attributes "Attribute 'id' should go before 'use:focusAndScroll'."
 15:39 15:50 svelte/sort-attributes "Attribute 'type' should go before 'use:focusAndScroll'."

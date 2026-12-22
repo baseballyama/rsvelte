@@ -715,7 +715,7 @@ bf4a9052e51e0aec81778098f6d6cbde70c5a0c453261c9d5e75b57ade3a9208
 67be945d8d729c2811a18de098ec7d1a5f74403cd4468cc9607c1fadc1f1fe96
 
 === 65 lint/derived-has-same-inputs-outputs/18-module-script-import.svelte	ast.sha256
-6b149295b39cbf04619f90a0c58991105548492ab2aed8edbd5a7b230e29ac71
+7729453c5a6c30412f4de194ac29b7550d6c5b410816d8078b063c85ce3688e5
 
 === 65 lint/experimental-require-slot-types/01-basic-report.svelte	ast.sha256
 80994481c6d5eeefd15bd18d9b79688ca5c0588a1d223ae7ce3cd268e8fc51f1
@@ -1180,7 +1180,7 @@ aa9691e3618d0a5e8ed22b7edbae5c481677f7482eacb58f289fea9e26b52ce0
 6648009e487feae183f31199c192fc2066b225917a2eb65ed991bb3b9abd0017
 
 === 65 lint/max-lines-per-block/07-module-instance.svelte	ast.sha256
-0a5b935e75a39032d21038a25894a347a75829d94930e18df8bb4ec699db485b
+73c619ecddf04bc512785668c376f20256820cdf219cce7280b2b884e4886a11
 
 === 65 lint/max-lines-per-block/08-crlf.svelte	ast.sha256
 2b5f1ae5caa3afb7e7de0f7a64ca9751ef6746f8c65341fd8e18e843cdf7c928
@@ -2176,7 +2176,7 @@ e3e58f6032f04737278d808cde9e915695767df0a2ee44e492edba7a41f49f65
 a73cc84a42ce82142e2ba57acd172cf153151133a86a1b626aafaad34846b404
 
 === 65 lint/no-inline-styles/opt-key-allow-transitions-false.svelte	ast.sha256
-96de2ffbc2ba9b7252b6f9112306af9561f37cfc27bc37d19fdebef13fbabad0
+7e1ac7c6eb8e50efb0389294297429cc1c401f5185c82713e52a3bcbfc3090a7
 
 === 65 lint/no-inline-styles/opt-key-allow-transitions-true.svelte	ast.sha256
 b9c57edadc170da39c8d632e21ffafdbf7c3571e3d6136fa919b5605de21aacd
@@ -2861,7 +2861,7 @@ bfe5aa88e924e40b7dfba66fab4d16968676776eb8666f5891058dfd9e25b7f7
 7d5991aeffe6e052fa890bda26084cb7860240eee97562b671e57b9be31fa266
 
 === 65 lint/no-svelte-internal/06-module-type-import.svelte	ast.sha256
-356193d0da8200413c60774da8cbdf1e742935172e0b49937af742a722f28a59
+d27770c315f11f060d8e2775732f114f8b11f8f63a206e62554ff8646cd6144e
 
 === 65 lint/no-svelte-internal/08-template-literal-import.svelte	ast.sha256
 c1a29c31df16a1f9f9b7ceb40edc0ead1f43a8ed16e7dc978a8471eda8adcf09
@@ -3221,7 +3221,7 @@ fa5e45b1c87cd68a3a68d25248dfca0f127f842ab546b1b54b9de86c97c11c1d
 4c5e26d9873d2233e237f31712438787abc589e18b7199f9aff644d7363280ed
 
 === 65 lint/no-unused-svelte-ignore/15-v5-replacement-codes.svelte	ast.sha256
-66d52a6f1c422d5ef7a2fbf59a3d502800da8902eb2d626d6f5a462d145ad2b4
+220b194f2399302185f4bc0fa66ef6f5baf6205af63b3688a88adb2e6673b068
 
 === 65 lint/no-unused-svelte-ignore/16-tabs-and-newlines.svelte	ast.sha256
 1f02c30ff72039aefbf16d6bafe9e995f9454603e53beebee8c08e9d1f61a92e
@@ -3657,7 +3657,7 @@ fd9be0fe516f6b7e14cc973d055538e4eb06303cce90942c7dbf90feb4ff8d55
 d5631c12c71f88a1ae3eca6322834c2e7b0adbacf9ec64e1f2c137a2bc93bec0
 
 === 65 lint/prefer-destructured-store-props/18-script-vs-template.svelte	ast.sha256
-de66a165426cafd4b16e8d1f40e21406645ca4fc444b5e5be70ec8c71e619a14
+935bb7fe59ac029da67eff005b9c7b9a3bd9a35d3a1523825744c17bbdade051
 
 === 65 lint/prefer-destructured-store-props/19-template-literal-key-scopes.svelte	ast.sha256
 7781014667b686ca1fb09a354c6d120ac0ec261f92f636d78f4c424674f57635
@@ -6270,16 +6270,16 @@ b26edb1d677cc7dd42086efe20a5e7a986a29ffcc35ec4945013c802ef32bf9c
 1f71e6b5e5ea4c903392eb837d99c8a391a79111d3303c551839599410ae0855
 
 === 65 pattern/adversarial/text-and-entities/comment-forms-in-markup.svelte	ast.sha256
-c597cd6231d42817e801d4091ad2ee5ee4436bef0f010cd42db015e119398980
+1d4e8c3d3f6cd6ef287f0a5f6b307666a44d3b3cff83b8bbd31583fc9c25ca45
 
 === 65 pattern/adversarial/text-and-entities/comment-only-component.svelte	ast.sha256
 bc9152889aa64b11d9f8fca89856fb39185541ed0cf56fe80dd2239b70da7c00
 
 === 65 pattern/adversarial/text-and-entities/comment-slot-hostile.svelte	ast.sha256
-87e95cdce9b7ed114c2a5e7e1bca1c5eaf015ac1a4ddfbfe2255bb07527565e0
+7c03cddf066747e08d376d4a44242076535157f7f4f9d9abba8322cb51c9fdb7
 
 === 65 pattern/adversarial/text-and-entities/comment-slots.svelte	ast.sha256
-aa80b0783a56f595f5904f4c1e0577a82a5b49fcfc988a530b5fd58def2656c6
+8a56cee51130e14ab8756ce0e6da3564208c9f1aaf8d12ded721391bbb58ed93
 
 === 65 pattern/adversarial/text-and-entities/emoji-zwj-text.svelte	ast.sha256
 c8d9b84c81588fb1e5b78cc8530d600263467f657096a4bc02f420b3b36563ae
@@ -6324,7 +6324,7 @@ e1e021a61702d0d6cd22d636da613f8cc80416511f523d65069374599d83a71d
 f74b6bb70163ad65d612df4f6c992b9c4ad6e935472e9c3ba90813e36f54f94c
 
 === 65 pattern/adversarial/text-and-entities/svelte-ignore-and-doc-comments.svelte	ast.sha256
-3f8aea74ea1d7cb25fd2d6509ea0e0f893a2585746389bea78204ea13750397c
+823341a50a298805e4e4cc12013c647f1b56c19591e334347d82c58f987aa851
 
 === 65 pattern/adversarial/text-and-entities/text-entity-shapes.svelte	ast.sha256
 ac88f09acc6f1daa5b2a0c2f30be1e492852b9efe031914ee70880a6e228b1f4
@@ -6462,8 +6462,8 @@ e76aa0dbf346e285aa354251fb591e6e6f7c3790215d584727ef2f4471a0e1d8
 	}
 }
 
-=== 65 pattern/css/html-comment-in-a-sheet.svelte	ast.sha256
-ec63ecccbe6bcc25dc4da2b5cd121541fca7c1211f6bc28f1783a90aad507c93
+=== 53 pattern/css/html-comment-in-a-sheet.svelte	error.txt
+Cannot read properties of undefined (reading 'name')
 
 === 65 pattern/css/value-ends-outside-strings-and-urls.svelte	ast.sha256
 9074da26d5d74e7b1a30db4f46c55eaaac868936b18418ebbbc93fcb6e75e67f
@@ -7038,7 +7038,7 @@ d3a514392b253a78ff2245cfeeae34f15daf8e02348b6cb6824b6a0dd18c32b5
 }
 
 === 65 pattern/issues/3130-nth-of-in-any-pseudo-class.svelte	ast.sha256
-e5558ac68ee06bd3a22a2b470faee355b22c56a6d806622c524497dab6f0eafc
+4f972898dbabb3319efbb17d7884321c41b110a9c9ec5bb0ab6e778a0e037ee7
 
 === 65 pattern/issues/3130-pseudo-class-argument-comments.svelte	ast.sha256
 be4ea3df0a80559e94d789c1b6447c827514113378c3bd8ef37d7d76a5f9b4b2
@@ -7276,7 +7276,7 @@ b4f5288507ca759112a2b23259ceaef3edffb0241893abe0cbe9006d958baccd
 b4213f92ae8b1fe4dcc652acac2c3a0ccb3f5ef9d2c79a83e16594927dd9d905
 
 === 65 pattern/issues/3181-props-id-module-placement.svelte	ast.sha256
-b55f6f3c95cb91499d356cf2bf625ca05d7eaabc773c0c31355a7261ad2332c7
+6ffd56123d47113dcc2b98efb4cc6ada34925f6d0e6297004a43203f584e86ec
 
 === 65 pattern/issues/3182-export-let-bindable.svelte	ast.sha256
 9c90136f266059bfce69cbc42228149e6c9a6209656d57d43e6973f857e3f31e
@@ -8129,7 +8129,7 @@ e6946c929a310f852bf27b34cc279625664490ddf0482da2cdeb62a780d0583f
 a696e67bc25df6d4fd2a335808283478129b83241e4806939440b38fe45bb67b
 
 === 65 pattern/issues/3337-uppercase-hex-charref.svelte	ast.sha256
-dcea33845182b7c49c0abc1948f626262a1dc6bf76bf3c9f543566639d3755ee
+24c7ec33d5c6d861dbe5564313dfd240e7ff6f770f962c6d23d2e580e32141c9
 
 === 65 pattern/issues/3371-nesting-in-functional-pseudo.svelte	ast.sha256
 0fdf4b820d8734031577679d19bcb6bb499fefb176b6107517492b821d21a863
@@ -8369,7 +8369,7 @@ cc5660e34346a08b6cd39b33dbb2052693e1f07cc1303163f8793aae5393144b
 94a192f2682fd7688186f99529102433602103fe89561aaf52931769ae76d6d7
 
 === 65 pattern/issues/3713-sequence-measure-parity.svelte	ast.sha256
-661e6e55a0e6188f73126bc25486b64471b1aadb304b53345e8de56120f70055
+3ab6c2a153e77c5b7209ecab0b59f60be8b0f4b9a63cb5fe6311fa14c08a54cc
 
 === 65 pattern/issues/3714-template-quoted-property-key.svelte	ast.sha256
 292e6febbfda05a770e6800e03b400cf657e6a43b1c2a51ed85681c4b751677c
@@ -8399,7 +8399,7 @@ c24ffdde31a42fadb5229175cb55f3d7a2361e61dbd184dfe2a0f8398e61afdd
 b56144a455356c651c9f1e1d251581898b51f6f938c09150e2b9ce51e6da542e
 
 === 65 pattern/issues/4046-exported-split-declaration-leading-comment.svelte	ast.sha256
-d6fab8eb89260c02ba0c4786042b0d1e6018305278989a6be5534723f8f85f0f
+c0af25f24502c05bbe9cf77573eb324f7aa8c57e26c79f55db41c3bed4f5abab
 
 === 65 pattern/issues/4046-folded-tag-append-comment.svelte	ast.sha256
 057f3084cb348fa72cf7403da84b0d754d20dcc0b43e323c8c4e99054087a6af
@@ -8456,13 +8456,13 @@ d6fab8eb89260c02ba0c4786042b0d1e6018305278989a6be5534723f8f85f0f
 }
 
 === 65 pattern/issues/4046-single-expression-title-prop-conditional.svelte	ast.sha256
-cdf57b063289ddebb22c02881e5387812ee1f45038ea2cfc43dbd7ed86134263
+d3429cdf7a52bc0cda3b9b1e7a0c665f9737cbca748d6f0393ac0b85a07099cb
 
 === 65 pattern/issues/4046-snippet-parameter-comment.svelte	ast.sha256
 7bfb7459cb3d8fd2755bef53a946a1ad037c5237d3501dd18e71f3f840075d3b
 
 === 65 pattern/issues/4046-split-declaration-leading-comment.svelte	ast.sha256
-91483f1251e2e65149c4e39867623013b95f19c10f748fadb21e51dc9455848d
+3ba4c85bcd494da04d737875cd627a69887ca48219e1137a2da7080dfc3c197b
 
 === 65 pattern/issues/4046-svelte-self-bind-member-dev-assign.svelte	ast.sha256
 9249b5d22a637e55b353fcb0a23a7fe0964d06c38f22c836e58d86cf3bccbc2d
@@ -8816,7 +8816,7 @@ c198ff60f0bb981b6d7e2e472255d4950348f8c4bf84df0cfb3c17bda5a3f040
 96c0666bb1983da43317e9c2e65f87d9cf6d587c0718a0fc2f581ea28d86a8af
 
 === 65 pattern/issues/global-args-is-not-a-global-block.svelte	ast.sha256
-3c1338e7e1391e8d7952742b7d91be0ac61f590d0db59efa6e34daaf95bd2bf2
+08e3a35d77ce6b5769d43eb35bacb8e55c5525e6f3723a04ab48cf85e7c08e8b
 
 === 65 pattern/issues/global-block-body-is-not-pruned.svelte	ast.sha256
 1666185ae87028718f06722cb87ce33a6a654b5f8df6fea5f51e73fe3ec94dc9
@@ -8837,7 +8837,7 @@ c198ff60f0bb981b6d7e2e472255d4950348f8c4bf84df0cfb3c17bda5a3f040
 0bf78c6fe14f2e907635ab9b8bc5fa695a0cf80d1a7a6ae158be0456e5e50b32
 
 === 65 pattern/issues/html-comment-svelte-ignore-before-a-script-tag.svelte	ast.sha256
-02e3bea09e501bbe5d7331786fbe1f712e35f38a3ddaf4208831ee6bf8da4289
+badcd05b0e72cdd3b0e99d01e826353bf7034109bb283858f47a2e8d6a15b17c
 
 === 65 pattern/issues/import-attributes-are-parsed-not-assumed-empty.svelte	ast.sha256
 1c85ada6fdc3670a46b9de1cb76d9ac62be1ca788c918505b9522edf5f726131
@@ -8886,7 +8886,7 @@ c198ff60f0bb981b6d7e2e472255d4950348f8c4bf84df0cfb3c17bda5a3f040
 ef6b4637165c0b00f34283ee1a0ceab493865b802095721c181928749acce671
 
 === 65 pattern/issues/leading-comment-ignore-reaches-a-post-pass-warning.svelte	ast.sha256
-04e6957230866b6c4419257d3359bbcf092d1d2d022f76cea2998e88f112ec30
+a7c0f009ad7d72d59effa98b26bdca83132db154a956197bf484058ea4e17162
 
 === 65 pattern/issues/leading-comment-ignore-stops-at-a-non-comment-sibling.svelte	ast.sha256
 21f75af79418685db8029c9995c0a8a82903066d9ad868724b6f47693b037705
@@ -9140,7 +9140,7 @@ ede82e49928ecf07b10dadb235d847ccfe514ec1f57863177cd4cfddea93457a
 cfc94e815758e9bea2f74e302360ba45f81d30721c28bc6babaf60882d26e935
 
 === 65 pattern/issues/snippet-parameter-default-parentheses.svelte	ast.sha256
-c82182689165a9f4681fc0b786a13bda732f16bf77e7f3ef9a21960d37e5ab5e
+adfdcbb68de2c2e6a8d8517af4d3921b98cffa26e4643c3db27ae23b271f8a98
 
 === 65 pattern/issues/spread-element-comment-flush.svelte	ast.sha256
 bfdc067be234fd45be12f37f5c1c8dc1fea2e18ecbbed7d8ac7d7dbeddee20c6
@@ -9197,19 +9197,19 @@ c44148c66eae4396d6d3f7bd38a26d2c9af8af11987c36991ea5d4a71bcb8422
 3e462c06efb271eca6807e06d063df3bbce9bf0da49a90d2d53e379a1b7d7ae5
 
 === 65 pattern/issues/template-local-no-outer-name.svelte	ast.sha256
-970b848069ef5998e21c74cf1371a556da5730c85380e222730ad1c4a8ebdc95
+2f2d6194a9557abb75e5e2c76f02df2b5ac12cedc005bb24c67adef13c94388c
 
 === 65 pattern/issues/template-local-shadows-derived-let.svelte	ast.sha256
-8091d20ba366b6e823cf20959b853f1d4fa70db03e78ee14f6acce51ad892810
+a1f1c96184e1b520ba0d61fa41318eb454dabfdc5cba20181e47e68724c88c3b
 
 === 65 pattern/issues/template-local-shadows-derived-var-nested-block.svelte	ast.sha256
-7be99f845fffdd664f34bb2c74060cdb0caea9b829e784fcc3aa332a866131cb
+f662382884ae2f5746face9f686d883c2c2bfe97b86359c4be67f3f0c061285c
 
 === 65 pattern/issues/template-local-shadows-derived-var.svelte	ast.sha256
-565b70310bb88ff3d440887c86723fbfcda9cedc4e1974be5ac29e789307bc60
+4ce8736264511c28093c8b58384ac328ade880335ec3621dd6fd8acec3b63374
 
 === 65 pattern/issues/template-local-shadows-state.svelte	ast.sha256
-b1bfc75da0f5d5bb27ce29176b20c36254708794a3fa5a03a5db9e902a090827
+897da3c95975c35ac8f88d4d27e4c797a791fc71e6d0c0313d828ee0b7d7bb3c
 
 === 65 pattern/issues/textarea-bind-moved-content.svelte	ast.sha256
 da1fdc8585ebdc1c58557ad987e1c7f0f98b713d3857c531a1596d5a59981cbc

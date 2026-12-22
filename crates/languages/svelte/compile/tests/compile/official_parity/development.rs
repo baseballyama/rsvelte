@@ -1,4 +1,4 @@
-//! `dev: true` and `hmr: true` builds, pinned to svelte 5.59.1's output with `filename:
+//! `dev: true` and `hmr: true` builds, pinned to svelte 5.62.0's output with `filename:
 //! 'src/App.svelte'`, whitespace removed and quotes made double.
 
 use rsvelte_svelte_compile::{
@@ -51,10 +51,10 @@ fn a_prop_mutated_or_bound_through_a_member_is_validated_as_owned() {
      d_locations($.from_html(`<input/>`),App[$.FILENAME],[[1,66]]);exportdefaultfunctionApp($$ancho\
      r,$$props){$.check_target(new.target);$.push($$props,true,App);var$$ownership_validator=$.crea\
      te_ownership_validator($$props);letp=$.prop($$props,\"p\",7);functionf(){$$ownership_validator\
-     .mutation(\"p\",[\"p\",\"x\",\"y\"],p().x.y=1,1,45);}var$$exports={...$.legacy_api()};varinput\
+     .mutation([\"p\",\"x\",\"y\"],p().x.y=1,1,45);}var$$exports={...$.legacy_api()};varinput\
      =root();$.remove_input_defaults(input);$.validate_binding(\"bind:value={p.v}\",[],p,()=>\"v\",\
      1,73);$.bind_value(input,functionget(){returnp().v;},functionset($$value){$$ownership_validato\
-     r.mutation(\"p\",[\"p\",\"v\"],p().v=$$value,1,85);});root.hydrate_assign_locations(input);$.a\
+     r.mutation([\"p\",\"v\"],p().v=$$value,1,85);});root.hydrate_assign_locations(input);$.a\
      ppend($$anchor,input);return$.pop($$exports);}";
     assert_eq!(
         component(source, Target::Client, Development::DEV),
@@ -77,11 +77,27 @@ fn the_server_renders_in_a_named_context_and_records_each_element() {
 }
 
 #[test]
+fn the_server_checks_a_snippet_a_render_tag_cannot_resolve() {
+    let source = "<script>let { children, a } = $props();</script>\
+        {@render children?.()}{@render a()}";
+    let expected = "App[$.FILENAME]=\"src/App.svelte\";import*as$from\"svelte/internal/server\";fu\
+     nctionApp($$renderer,$$props){$$renderer.component(($$renderer)=>{let{children,a}=$$props;$.v\
+     alidate_snippet(children,true)?.($$renderer);$$renderer.push(`<!---->`);$.validate_snippet(a)\
+     ($$renderer);$$renderer.push(`<!---->`);},App);}App.render=function(){thrownewError(\"Compone\
+     nt.render(...)isnolongervalidinSvelte5.Seehttps://svelte.dev/docs/svelte/v5-migration-guide#C\
+     omponents-are-no-longer-classesformoreinformation\");};exportdefaultApp;";
+    assert_eq!(
+        component(source, Target::Server, Development::DEV),
+        expected
+    );
+}
+
+#[test]
 fn hot_replacement_wraps_the_component_before_it_is_exported() {
     let source = "<script>let a = $state(1);</script><p>{a}</p>";
     let compiled = component(source, Target::Client, Development::HMR);
-    let expected = "if(import.meta.hot){App=$.hmr(App);import.meta.hot.accept((module)=>{App[$.HMR]\
-     .update(module.default);});}exportdefaultApp;";
+    let expected = "if(import.meta.hot){App=$.hmr(App);import.meta.hot.accept((module)=>{if(!module\
+     )return;App[$.HMR].update(module.default);});}exportdefaultApp;";
     assert!(compiled.ends_with(expected), "{compiled}");
 }
 

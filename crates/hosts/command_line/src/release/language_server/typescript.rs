@@ -32,6 +32,7 @@ pub(super) const METHODS: &[&str] = &[
     "textDocument/documentHighlight",
     "textDocument/prepareRename",
     "textDocument/rename",
+    "textDocument/codeAction",
 ];
 
 /// The capabilities that tell the editor the checker answers [`METHODS`].
@@ -45,6 +46,7 @@ pub(super) const CAPABILITIES: &[&str] = &[
     "referencesProvider",
     "documentHighlightProvider",
     "renameProvider",
+    "codeActionProvider",
 ];
 
 /// Whether the checker answers for the document at `uri`: a component, since the editor's own

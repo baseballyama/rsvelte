@@ -36,7 +36,7 @@
 		color: rgb(247, 63, 63);
 	}
 
-=== 984 src/routes/__layout.svelte	js
+=== 1008 src/routes/__layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -69,6 +69,8 @@ if (import.meta.hot) {
 	__layout = $.hmr(__layout);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-1h0pp16');
 		__layout[$.HMR].update(module.default);
 	});
@@ -93,7 +95,7 @@ export default __layout;
 	}
 ]
 
-=== 3409 src/routes/_index.svelte	js
+=== 3433 src/routes/_index.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -261,18 +263,80 @@ if (import.meta.hot) {
 	_index = $.hmr(_index);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		_index[$.HMR].update(module.default);
 	});
 }
 
 export default _index;
+=== 1369 src/routes/_index.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:submit` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 74,
+			"column": 32,
+			"character": 1454
+		},
+		"end": {
+			"line": 74,
+			"column": 52,
+			"character": 1474
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:update` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 74,
+			"column": 53,
+			"character": 1475
+		},
+		"end": {
+			"line": 74,
+			"column": 73,
+			"character": 1495
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:submit` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 82,
+			"column": 4,
+			"character": 1632
+		},
+		"end": {
+			"line": 82,
+			"column": 24,
+			"character": 1652
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:update` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 83,
+			"column": 4,
+			"character": 1657
+		},
+		"end": {
+			"line": 83,
+			"column": 24,
+			"character": 1677
+		}
+	}
+]
+
 === 47 src/routes/index.svelte	css
 
 	form .form-group {
 		margin-bottom: 1rem;
 	}
 
-=== 2251 src/routes/index.svelte	js
+=== 2275 src/routes/index.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -360,9 +424,43 @@ if (import.meta.hot) {
 	Routes = $.hmr(Routes);
 
 	import.meta.hot.accept((module) => {
+		if (!module) return;
+
 		$.cleanup_styles('svelte-u5cdty');
 		Routes[$.HMR].update(module.default);
 	});
 }
 
 export default Routes;
+=== 687 src/routes/index.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:submit` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 62,
+			"column": 32,
+			"character": 1248
+		},
+		"end": {
+			"line": 62,
+			"column": 52,
+			"character": 1268
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:update` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 62,
+			"column": 53,
+			"character": 1269
+		},
+		"end": {
+			"line": 62,
+			"column": 73,
+			"character": 1289
+		}
+	}
+]
+

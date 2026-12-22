@@ -1348,7 +1348,7 @@ export default function Layout($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 5680 packages/kit/src/runtime/components/root.svelte	js
+=== 5652 packages/kit/src/runtime/components/root.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1440,7 +1440,7 @@ export default function Root($$anchor, $$props) {
 										}),
 										$$slots: { default: true }
 									}),
-									($$value) => $$ownership_validator.mutation('components', ['components', depth()], components()[depth()] = $$value, 33, 25),
+									($$value) => $$ownership_validator.mutation(['components', depth()], components()[depth()] = $$value, 33, 25),
 									() => components()?.[depth()]
 								);
 							}),
@@ -1478,7 +1478,7 @@ export default function Root($$anchor, $$props) {
 											return $$props.error;
 										}
 									}),
-									($$value) => $$ownership_validator.mutation('components', ['components', depth()], components()[depth()] = $$value, 38, 25),
+									($$value) => $$ownership_validator.mutation(['components', depth()], components()[depth()] = $$value, 38, 25),
 									() => components()?.[depth()]
 								);
 							}),
@@ -1875,7 +1875,7 @@ export default function _page($$anchor, $$props) {
 		background: #eee;
 	}
 
-=== 3454 packages/kit/test/apps/async/src/routes/remote/form/as-value/Form.svelte	js
+=== 3466 packages/kit/test/apps/async/src/routes/remote/form/as-value/Form.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1884,7 +1884,7 @@ Form[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/as-value
 import * as $ from 'svelte/internal/client';
 import { as_value_form } from './form.remote';
 
-var root = $.add_locations($.from_html(`<form><input/> <input/> <input/> <input/> <input/> <select><option>apple</option><option>banana</option><option>cherry</option></select> <input/> <input/> <label>Checkbox <input/></label> <button>submit</button></form>`), Form[$.FILENAME], [
+var root = $.add_locations($.from_html(`<form><input/> <input/> <input/> <input/> <input/> <select multiple=""><option>apple</option><option>banana</option><option>cherry</option></select> <input/> <input/> <label>Checkbox <input/></label> <button>submit</button></form>`), Form[$.FILENAME], [
 	[
 		8,
 		0,
@@ -2703,7 +2703,7 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1164 packages/kit/test/apps/async/src/routes/remote/form/select-untouched/+page.svelte	js
+=== 1176 packages/kit/test/apps/async/src/routes/remote/form/select-untouched/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2712,7 +2712,7 @@ _page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/select-
 import * as $ from 'svelte/internal/client';
 import { myform } from './form.remote.ts';
 
-var root = $.add_locations($.from_html(`<form><input/> <select><option>one</option><option>two</option><option>three</option></select> <button>submit</button></form>`), _page[$.FILENAME], [
+var root = $.add_locations($.from_html(`<form><input/> <select multiple=""><option>one</option><option>two</option><option>three</option></select> <button>submit</button></form>`), _page[$.FILENAME], [
 	[5, 0, [[6, 1], [8, 1, [[9, 2], [10, 2], [11, 2]]], [14, 1]]]
 ]);
 
@@ -4462,6 +4462,24 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 307 packages/kit/test/apps/async/src/routes/remote/server-action/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 9,
+			"column": 20,
+			"character": 147
+		},
+		"end": {
+			"line": 9,
+			"column": 31,
+			"character": 158
+		}
+	}
+]
+
 === 1280 packages/kit/test/apps/async/src/routes/remote/server-endpoint/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -5232,6 +5250,24 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 309 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/b/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 11,
+			"column": 20,
+			"character": 139
+		},
+		"end": {
+			"line": 11,
+			"column": 31,
+			"character": 150
+		}
+	}
+]
+
 === 664 packages/kit/test/apps/basics/src/routes/accessibility/b/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -5347,6 +5383,24 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 309 packages/kit/test/apps/basics/src/routes/accessibility/c/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 11,
+			"column": 20,
+			"character": 139
+		},
+		"end": {
+			"line": 11,
+			"column": 31,
+			"character": 150
+		}
+	}
+]
+
 === 777 packages/kit/test/apps/basics/src/routes/actions/cross-page/destination/+error.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -5422,6 +5476,24 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 307 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 1,
+			"character": 184
+		},
+		"end": {
+			"line": 13,
+			"column": 4,
+			"character": 273
+		}
+	}
+]
+
 === 913 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+error.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -5487,6 +5559,52 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 917 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 73,
+			"character": 132
+		},
+		"end": {
+			"line": 5,
+			"column": 84,
+			"character": 143
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 9,
+			"column": 83,
+			"character": 275
+		},
+		"end": {
+			"line": 9,
+			"column": 94,
+			"character": 286
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 13,
+			"column": 84,
+			"character": 419
+		},
+		"end": {
+			"line": 13,
+			"column": 95,
+			"character": 430
+		}
+	}
+]
+
 === 781 packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -5511,6 +5629,24 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 305 packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 20,
+			"character": 79
+		},
+		"end": {
+			"line": 5,
+			"column": 31,
+			"character": 90
+		}
+	}
+]
+
 === 793 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+error.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -5563,6 +5699,24 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 305 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 20,
+			"character": 79
+		},
+		"end": {
+			"line": 5,
+			"column": 31,
+			"character": 90
+		}
+	}
+]
+
 === 724 packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -5587,6 +5741,24 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 305 packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 20,
+			"character": 79
+		},
+		"end": {
+			"line": 5,
+			"column": 31,
+			"character": 90
+		}
+	}
+]
+
 === 137 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/+page.svelte	css
 
 	body {
@@ -6189,7 +6361,7 @@ $.delegate(['click']);
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 12,
 			"column": 0,
@@ -12270,8 +12442,22 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 347 packages/kit/test/apps/basics/src/routes/routing/hashes/pagestate/+page.svelte	warnings.json
+=== 714 packages/kit/test/apps/basics/src/routes/routing/hashes/pagestate/+page.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:hashchange` to listen to the hashchange event is deprecated. Use the event attribute `onhashchange` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 15,
+			"column": 15,
+			"character": 220
+		},
+		"end": {
+			"line": 15,
+			"column": 39,
+			"character": 244
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`hash` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -12774,6 +12960,24 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 364 packages/kit/test/apps/basics/src/routes/routing/preloading/hash-route/+page.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:popstate` to listen to the popstate event is deprecated. Use the event attribute `onpopstate` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 15,
+			"character": 532
+		},
+		"end": {
+			"line": 28,
+			"column": 39,
+			"character": 556
+		}
+	}
+]
+
 === 1229 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -13595,6 +13799,24 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 307 packages/kit/test/apps/basics/src/routes/serialization-form-enhanced/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 7,
+			"column": 20,
+			"character": 118
+		},
+		"end": {
+			"line": 7,
+			"column": 31,
+			"character": 129
+		}
+	}
+]
+
 === 930 packages/kit/test/apps/basics/src/routes/serialization-form-non-enhanced/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -15632,6 +15854,24 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 308 packages/kit/test/apps/basics/src/routes/use-action/focus-and-scroll/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 15,
+			"column": 8,
+			"character": 367
+		},
+		"end": {
+			"line": 15,
+			"column": 26,
+			"character": 385
+		}
+	}
+]
+
 === 708 packages/kit/test/apps/basics/src/routes/xss/[path]/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -18240,20 +18480,6 @@ $.delegate(['click']);
 === 665 packages/kit/test/apps/writes/src/routes/double-mount/+page.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 8,
-			"character": 8
-		},
-		"end": {
-			"line": 1,
-			"column": 24,
-			"character": 24
-		}
-	},
-	{
 		"code": "non_reactive_update",
 		"message": "`mounted` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
 		"start": {
@@ -18265,6 +18491,20 @@ $.delegate(['click']);
 			"line": 13,
 			"column": 12,
 			"character": 232
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"column": 24,
+			"character": 24
 		}
 	}
 ]

@@ -1417,11 +1417,11 @@ export default function Team_switcher($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 368 src/lib/components/_extras/navbars/team-switcher.svelte	warnings.json
+=== 376 src/lib/components/_extras/navbars/team-switcher.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `defaultTeam`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `defaultTeam`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 20,
 			"column": 27,
@@ -44699,11 +44699,11 @@ export default function Pagination_06($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1107 src/lib/components/paginations/pagination-06.svelte	warnings.json
+=== 1131 src/lib/components/paginations/pagination-06.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 27,
 			"column": 2,
@@ -44717,7 +44717,7 @@ export default function Pagination_06($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 28,
 			"column": 2,
@@ -44731,7 +44731,7 @@ export default function Pagination_06($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 2,
@@ -45114,11 +45114,11 @@ export default function Pagination_07($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1107 src/lib/components/paginations/pagination-07.svelte	warnings.json
+=== 1131 src/lib/components/paginations/pagination-07.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 2,
@@ -45132,7 +45132,7 @@ export default function Pagination_07($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 30,
 			"column": 2,
@@ -45146,7 +45146,7 @@ export default function Pagination_07($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 31,
 			"column": 2,
@@ -45469,11 +45469,11 @@ export default function Pagination_08($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1107 src/lib/components/paginations/pagination-08.svelte	warnings.json
+=== 1131 src/lib/components/paginations/pagination-08.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 2,
@@ -45487,7 +45487,7 @@ export default function Pagination_08($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 30,
 			"column": 2,
@@ -45501,7 +45501,7 @@ export default function Pagination_08($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 31,
 			"column": 2,
@@ -45942,11 +45942,11 @@ export default function Pagination_09($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1107 src/lib/components/paginations/pagination-09.svelte	warnings.json
+=== 1131 src/lib/components/paginations/pagination-09.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 28,
 			"column": 2,
@@ -45960,7 +45960,7 @@ export default function Pagination_09($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 2,
@@ -45974,7 +45974,7 @@ export default function Pagination_09($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 30,
 			"column": 2,
@@ -46809,11 +46809,11 @@ export default function Pagination_11($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 367 src/lib/components/paginations/pagination-11.svelte	warnings.json
+=== 375 src/lib/components/paginations/pagination-11.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 21,
 			"column": 62,
@@ -47158,11 +47158,11 @@ export default function Pagination_12($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1107 src/lib/components/paginations/pagination-12.svelte	warnings.json
+=== 1131 src/lib/components/paginations/pagination-12.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 2,
@@ -47176,7 +47176,7 @@ export default function Pagination_12($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 30,
 			"column": 2,
@@ -47190,7 +47190,7 @@ export default function Pagination_12($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 31,
 			"column": 2,
@@ -50879,7 +50879,7 @@ import { RadioGroup, RadioGroupItem } from '$lib/components/ui/radio-group/index
 var root = $.add_locations($.from_html(`Label <span class="text-muted-foreground text-xs leading-[inherit] font-normal">(Sublabel)</span>`, 1), Radio_10[$.FILENAME], [[72, 5]]);
 var root_1 = $.add_locations($.from_html(`Label <span class="text-muted-foreground text-xs leading-[inherit] font-normal">(Sublabel)</span>`, 1), Radio_10[$.FILENAME], [[112, 5]]);
 
-var root_2 = $.add_locations($.from_html(`<div class="border-input has-data-[state=checked]:border-ring relative flex w-full items-start gap-2 rounded-lg border p-4 shadow-xs shadow-black/[.04]"><!> <div class="flex grow items-center gap-3"><svg class="shrink-0" xmlns="http://www.w3.org/2000/svg" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#121212"></circle><g clip-path="url(#sb-a)"><path fill="url(#sb-b)" d="M17.63 25.52c-.506.637-1.533.287-1.545-.526l-.178-11.903h8.003c1.45 0 2.259 1.674 1.357 2.81l-7.637 9.618Z"></path><path fill="url(#sb-c)" fill-opacity=".2" d="M17.63 25.52c-.506.637-1.533.287-1.545-.526l-.178-11.903h8.003c1.45 0 2.259 1.674 1.357 2.81l-7.637 9.618Z"></path><path fill="#3ECF8E" d="M14.375 6.367c.506-.638 1.532-.289 1.544.525l.078 11.903H8.094c-1.45 0-2.258-1.674-1.357-2.81l7.638-9.618Z"></path></g><defs><linearGradient id="sb-b" x1="15.907" x2="23.02" y1="15.73" y2="18.713" gradientUnits="userSpaceOnUse"><stop stop-color="#249361"></stop><stop offset="1" stop-color="#3ECF8E"></stop></linearGradient><linearGradient id="sb-c" x1="12.753" x2="15.997" y1="11.412" y2="17.519" gradientUnits="userSpaceOnUse"><stop></stop><stop offset="1" stop-opacity="0"></stop></linearGradient><clip-path><path fill="#fff" d="M6.354 6h19.292v20H6.354z"></path></clip-path></defs></svg> <div class="grid grow gap-2"><!> <p id="radio-10-r1-description" class="text-muted-foreground text-xs">You can use this card with a label and a description.</p></div></div></div> <div class="border-input has-data-[state=checked]:border-ring relative flex items-center gap-2 rounded-lg border p-4 shadow-xs shadow-black/[.04]"><!> <div class="flex grow items-start gap-3"><svg class="shrink-0" xmlns="http://www.w3.org/2000/svg" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#090A15"></circle><path fill="#fff" fill-rule="evenodd" d="M8.004 19.728a.996.996 0 0 1-.008-1.054l7.478-12.199a.996.996 0 0 1 1.753.104l6.832 14.82a.996.996 0 0 1-.618 1.37l-10.627 3.189a.996.996 0 0 1-1.128-.42l-3.682-5.81Zm8.333-9.686a.373.373 0 0 1 .709-.074l4.712 10.904a.374.374 0 0 1-.236.506L14.18 23.57a.373.373 0 0 1-.473-.431l2.63-13.097Z" clip-rule="evenodd"></path></svg> <div class="grid grow gap-2"><!> <p id="radio-10-r2-description" class="text-muted-foreground text-xs">You can use this card with a label and a description.</p></div></div></div>`, 3), Radio_10[$.FILENAME], [
+var root_2 = $.add_locations($.from_html(`<div class="border-input has-data-[state=checked]:border-ring relative flex w-full items-start gap-2 rounded-lg border p-4 shadow-xs shadow-black/[.04]"><!> <div class="flex grow items-center gap-3"><svg class="shrink-0" xmlns="http://www.w3.org/2000/svg" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#121212"></circle><g clip-path="url(#sb-a)"><path fill="url(#sb-b)" d="M17.63 25.52c-.506.637-1.533.287-1.545-.526l-.178-11.903h8.003c1.45 0 2.259 1.674 1.357 2.81l-7.637 9.618Z"></path><path fill="url(#sb-c)" fill-opacity=".2" d="M17.63 25.52c-.506.637-1.533.287-1.545-.526l-.178-11.903h8.003c1.45 0 2.259 1.674 1.357 2.81l-7.637 9.618Z"></path><path fill="#3ECF8E" d="M14.375 6.367c.506-.638 1.532-.289 1.544.525l.078 11.903H8.094c-1.45 0-2.258-1.674-1.357-2.81l7.638-9.618Z"></path></g><defs><linearGradient id="sb-b" x1="15.907" x2="23.02" y1="15.73" y2="18.713" gradientUnits="userSpaceOnUse"><stop stop-color="#249361"></stop><stop offset="1" stop-color="#3ECF8E"></stop></linearGradient><linearGradient id="sb-c" x1="12.753" x2="15.997" y1="11.412" y2="17.519" gradientUnits="userSpaceOnUse"><stop></stop><stop offset="1" stop-opacity="0"></stop></linearGradient><clip-path><path fill="#fff" d="M6.354 6h19.292v20H6.354z"></path></clip-path></defs></svg> <div class="grid grow gap-2"><!> <p id="radio-10-r1-description" class="text-muted-foreground text-xs">You can use this card with a label and a description.</p></div></div></div> <div class="border-input has-data-[state=checked]:border-ring relative flex items-center gap-2 rounded-lg border p-4 shadow-xs shadow-black/[.04]"><!> <div class="flex grow items-start gap-3"><svg class="shrink-0" xmlns="http://www.w3.org/2000/svg" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#090A15"></circle><path fill="#fff" fill-rule="evenodd" d="M8.004 19.728a.996.996 0 0 1-.008-1.054l7.478-12.199a.996.996 0 0 1 1.753.104l6.832 14.82a.996.996 0 0 1-.618 1.37l-10.627 3.189a.996.996 0 0 1-1.128-.42l-3.682-5.81Zm8.333-9.686a.373.373 0 0 1 .709-.074l4.712 10.904a.374.374 0 0 1-.236.506L14.18 23.57a.373.373 0 0 1-.473-.431l2.63-13.097Z" clip-rule="evenodd"></path></svg> <div class="grid grow gap-2"><!> <p id="radio-10-r2-description" class="text-muted-foreground text-xs">You can use this card with a label and a description.</p></div></div></div>`, 1), Radio_10[$.FILENAME], [
 	[
 		8,
 		1,
@@ -60875,6 +60875,24 @@ export default function Select_45($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 382 src/lib/components/selects/select-45.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 105,
+			"column": 6,
+			"character": 2566
+		},
+		"end": {
+			"line": 105,
+			"column": 48,
+			"character": 2608
+		}
+	}
+]
+
 === 2562 src/lib/components/selects/select-48.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -70453,7 +70471,7 @@ export default function Table_11($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 13697 src/lib/components/tables/table-12.svelte	js
+=== 13835 src/lib/components/tables/table-12.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -70808,8 +70826,11 @@ export default function Table_12($$anchor, $$props) {
 										}
 									},
 									($$anchor) => {
+										var fragment_12 = $.comment();
+										var node_8 = $.first_child(fragment_12);
+
 										$.add_svelte_meta(
-											() => TableRow($$anchor, {
+											() => TableRow(node_8, {
 												children: $.wrap_snippet(Table_12, ($$anchor, $$slotProps) => {
 													$.add_svelte_meta(
 														() => TableCell($$anchor, {
@@ -70841,6 +70862,8 @@ export default function Table_12($$anchor, $$props) {
 											4,
 											{ componentTag: 'TableRow' }
 										);
+
+										$.append($$anchor, fragment_12);
 									}
 								),
 								'each',
@@ -70860,10 +70883,10 @@ export default function Table_12($$anchor, $$props) {
 					{ componentTag: 'TableBody' }
 				);
 
-				var node_8 = $.sibling(node_5, 2);
+				var node_9 = $.sibling(node_5, 2);
 
 				$.add_svelte_meta(
-					() => TableFooter(node_8, {
+					() => TableFooter(node_9, {
 						class: 'bg-transparent',
 						children: $.wrap_snippet(Table_12, ($$anchor, $$slotProps) => {
 							$.add_svelte_meta(
@@ -70871,10 +70894,10 @@ export default function Table_12($$anchor, $$props) {
 									class: 'hover:bg-transparent',
 									children: $.wrap_snippet(Table_12, ($$anchor, $$slotProps) => {
 										var fragment_15 = root();
-										var node_9 = $.first_child(fragment_15);
+										var node_10 = $.first_child(fragment_15);
 
 										$.add_svelte_meta(
-											() => TableCell(node_9, {
+											() => TableCell(node_10, {
 												colspan: 5,
 												children: $.wrap_snippet(Table_12, ($$anchor, $$slotProps) => {
 													$.next();
@@ -70892,10 +70915,10 @@ export default function Table_12($$anchor, $$props) {
 											{ componentTag: 'TableCell' }
 										);
 
-										var node_10 = $.sibling(node_9, 2);
+										var node_11 = $.sibling(node_10, 2);
 
 										$.add_svelte_meta(
-											() => TableCell(node_10, {
+											() => TableCell(node_11, {
 												class: 'text-right',
 												children: $.wrap_snippet(Table_12, ($$anchor, $$slotProps) => {
 													$.next();
@@ -70955,7 +70978,7 @@ export default function Table_12($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 34854 src/lib/components/tables/table-13.svelte	js
+=== 34991 src/lib/components/tables/table-13.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -72105,8 +72128,11 @@ export default function Table_13($$anchor, $$props) {
 										}
 									},
 									($$anchor) => {
+										var fragment_23 = $.comment();
+										var node_28 = $.first_child(fragment_23);
+
 										$.add_svelte_meta(
-											() => TableRow($$anchor, {
+											() => TableRow(node_28, {
 												children: $.wrap_snippet(Table_13, ($$anchor, $$slotProps) => {
 													$.add_svelte_meta(
 														() => TableCell($$anchor, {
@@ -72138,6 +72164,8 @@ export default function Table_13($$anchor, $$props) {
 											4,
 											{ componentTag: 'TableRow' }
 										);
+
+										$.append($$anchor, fragment_23);
 									}
 								),
 								'each',
@@ -72177,22 +72205,8 @@ export default function Table_13($$anchor, $$props) {
 }
 
 $.delegate(['click', 'keydown']);
-=== 1357 src/lib/components/tables/table-13.svelte	warnings.json
+=== 2881 src/lib/components/tables/table-13.svelte	warnings.json
 [
-	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 8,
-			"character": 8
-		},
-		"end": {
-			"line": 1,
-			"column": 24,
-			"character": 24
-		}
-	},
 	{
 		"code": "a11y_no_noninteractive_tabindex",
 		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
@@ -72234,10 +72248,80 @@ $.delegate(['click', 'keydown']);
 			"column": 52,
 			"character": 12128
 		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 496,
+			"column": 1,
+			"character": 13270
+		},
+		"end": {
+			"line": 496,
+			"column": 99,
+			"character": 13368
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 497,
+			"column": 1,
+			"character": 13370
+		},
+		"end": {
+			"line": 497,
+			"column": 53,
+			"character": 13422
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 498,
+			"column": 1,
+			"character": 13424
+		},
+		"end": {
+			"line": 498,
+			"column": 68,
+			"character": 13491
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 499,
+			"column": 1,
+			"character": 13493
+		},
+		"end": {
+			"line": 499,
+			"column": 75,
+			"character": 13567
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"column": 24,
+			"character": 24
+		}
 	}
 ]
 
-=== 17957 src/lib/components/tables/table-14.svelte	js
+=== 18097 src/lib/components/tables/table-14.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -72726,8 +72810,11 @@ export default function Table_14($$anchor, $$props) {
 											}
 										},
 										($$anchor) => {
+											var fragment_13 = $.comment();
+											var node_11 = $.first_child(fragment_13);
+
 											$.add_svelte_meta(
-												() => TableRow($$anchor, {
+												() => TableRow(node_11, {
 													children: $.wrap_snippet(Table_14, ($$anchor, $$slotProps) => {
 														$.add_svelte_meta(
 															() => TableCell($$anchor, {
@@ -72759,6 +72846,8 @@ export default function Table_14($$anchor, $$props) {
 												4,
 												{ componentTag: 'TableRow' }
 											);
+
+											$.append($$anchor, fragment_13);
 										}
 									),
 									'each',
@@ -72859,7 +72948,7 @@ $.delegate(['click', 'keydown', 'dblclick', 'mousedown', 'touchstart']);
 	}
 ]
 
-=== 27054 src/lib/components/tables/table-15.svelte	js
+=== 27194 src/lib/components/tables/table-15.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -73540,8 +73629,11 @@ export default function Table_15($$anchor, $$props) {
 											}
 										},
 										($$anchor) => {
+											var fragment_19 = $.comment();
+											var node_17 = $.first_child(fragment_19);
+
 											$.add_svelte_meta(
-												() => TableRow($$anchor, {
+												() => TableRow(node_17, {
 													children: $.wrap_snippet(Table_15, ($$anchor, $$slotProps) => {
 														$.add_svelte_meta(
 															() => TableCell($$anchor, {
@@ -73573,6 +73665,8 @@ export default function Table_15($$anchor, $$props) {
 												4,
 												{ componentTag: 'TableRow' }
 											);
+
+											$.append($$anchor, fragment_19);
 										}
 									),
 									'each',
@@ -73613,8 +73707,50 @@ export default function Table_15($$anchor, $$props) {
 }
 
 $.delegate(['dblclick', 'mousedown', 'touchstart']);
-=== 728 src/lib/components/tables/table-15.svelte	warnings.json
+=== 3002 src/lib/components/tables/table-15.svelte	warnings.json
 [
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 206,
+			"column": 6,
+			"character": 5066
+		},
+		"end": {
+			"line": 206,
+			"column": 53,
+			"character": 5113
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 207,
+			"column": 6,
+			"character": 5120
+		},
+		"end": {
+			"line": 207,
+			"column": 94,
+			"character": 5208
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 208,
+			"column": 6,
+			"character": 5215
+		},
+		"end": {
+			"line": 209,
+			"column": 71,
+			"character": 5315
+		}
+	},
 	{
 		"code": "a11y_no_static_element_interactions",
 		"message": "`<div>` with a dblclick, mousedown or touchstart handler must have an ARIA role\nhttps://svelte.dev/e/a11y_no_static_element_interactions",
@@ -73642,10 +73778,52 @@ $.delegate(['dblclick', 'mousedown', 'touchstart']);
 			"column": 11,
 			"character": 8618
 		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 290,
+			"column": 6,
+			"character": 8910
+		},
+		"end": {
+			"line": 290,
+			"column": 51,
+			"character": 8955
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 291,
+			"column": 6,
+			"character": 8962
+		},
+		"end": {
+			"line": 291,
+			"column": 92,
+			"character": 9048
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 292,
+			"column": 6,
+			"character": 9055
+		},
+		"end": {
+			"line": 293,
+			"column": 69,
+			"character": 9153
+		}
 	}
 ]
 
-=== 21617 src/lib/components/tables/table-16.svelte	js
+=== 21766 src/lib/components/tables/table-16.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -74340,8 +74518,11 @@ export default function Table_16($$anchor, $$props) {
 														}
 													},
 													($$anchor) => {
+														var fragment_22 = $.comment();
+														var node_11 = $.first_child(fragment_22);
+
 														$.add_svelte_meta(
-															() => TableRow($$anchor, {
+															() => TableRow(node_11, {
 																children: $.wrap_snippet(Table_16, ($$anchor, $$slotProps) => {
 																	$.add_svelte_meta(
 																		() => TableCell($$anchor, {
@@ -74373,6 +74554,8 @@ export default function Table_16($$anchor, $$props) {
 															4,
 															{ componentTag: 'TableRow' }
 														);
+
+														$.append($$anchor, fragment_22);
 													}
 												),
 												'each',
@@ -74419,7 +74602,25 @@ export default function Table_16($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 15759 src/lib/components/tables/table-17.svelte	js
+=== 382 src/lib/components/tables/table-16.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 328,
+			"column": 1,
+			"character": 8361
+		},
+		"end": {
+			"line": 328,
+			"column": 81,
+			"character": 8441
+		}
+	}
+]
+
+=== 15896 src/lib/components/tables/table-17.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -74897,8 +75098,11 @@ export default function Table_17($$anchor, $$props) {
 										$.append($$anchor, fragment_8);
 									},
 									($$anchor) => {
+										var fragment_14 = $.comment();
+										var node_11 = $.first_child(fragment_14);
+
 										$.add_svelte_meta(
-											() => TableRow($$anchor, {
+											() => TableRow(node_11, {
 												children: $.wrap_snippet(Table_17, ($$anchor, $$slotProps) => {
 													$.add_svelte_meta(
 														() => TableCell($$anchor, {
@@ -74930,6 +75134,8 @@ export default function Table_17($$anchor, $$props) {
 											4,
 											{ componentTag: 'TableRow' }
 										);
+
+										$.append($$anchor, fragment_14);
 									}
 								),
 								'each',
@@ -74967,7 +75173,7 @@ export default function Table_17($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 28031 src/lib/components/tables/table-18.svelte	js
+=== 28168 src/lib/components/tables/table-18.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -75494,8 +75700,11 @@ export default function Table_18($$anchor, $$props) {
 										}
 									},
 									($$anchor) => {
+										var fragment_14 = $.comment();
+										var node_10 = $.first_child(fragment_14);
+
 										$.add_svelte_meta(
-											() => TableRow($$anchor, {
+											() => TableRow(node_10, {
 												children: $.wrap_snippet(Table_18, ($$anchor, $$slotProps) => {
 													$.add_svelte_meta(
 														() => TableCell($$anchor, {
@@ -75527,6 +75736,8 @@ export default function Table_18($$anchor, $$props) {
 											5,
 											{ componentTag: 'TableRow' }
 										);
+
+										$.append($$anchor, fragment_14);
 									}
 								),
 								'each',
@@ -75561,10 +75772,10 @@ export default function Table_18($$anchor, $$props) {
 
 	var div_3 = $.sibling(div_1, 2);
 	var div_4 = $.child(div_3);
-	var node_10 = $.child(div_4);
+	var node_11 = $.child(div_4);
 
 	$.add_svelte_meta(
-		() => Label(node_10, {
+		() => Label(node_11, {
 			get for() {
 				return id;
 			},
@@ -75585,13 +75796,13 @@ export default function Table_18($$anchor, $$props) {
 		{ componentTag: 'Label' }
 	);
 
-	var node_11 = $.sibling(node_10, 2);
+	var node_12 = $.sibling(node_11, 2);
 
 	{
 		let $0 = $.derived(() => table.getState().pagination.pageSize.toString());
 
 		$.add_svelte_meta(
-			() => Select(node_11, {
+			() => Select(node_12, {
 				type: 'single',
 				get value() {
 					return $.get($0);
@@ -75603,10 +75814,10 @@ export default function Table_18($$anchor, $$props) {
 
 				children: $.wrap_snippet(Table_18, ($$anchor, $$slotProps) => {
 					var fragment_16 = root_2();
-					var node_12 = $.first_child(fragment_16);
+					var node_13 = $.first_child(fragment_16);
 
 					$.add_svelte_meta(
-						() => SelectTrigger(node_12, {
+						() => SelectTrigger(node_13, {
 							placeholder: 'Select number of results',
 							get id() {
 								return id;
@@ -75629,17 +75840,17 @@ export default function Table_18($$anchor, $$props) {
 						{ componentTag: 'SelectTrigger' }
 					);
 
-					var node_13 = $.sibling(node_12, 2);
+					var node_14 = $.sibling(node_13, 2);
 
 					$.add_svelte_meta(
-						() => SelectContent(node_13, {
+						() => SelectContent(node_14, {
 							class: '[&_*[role=option]]:ps-2 [&_*[role=option]]:pe-8 [&_*[role=option]>span]:start-auto [&_*[role=option]>span]:end-2',
 							children: $.wrap_snippet(Table_18, ($$anchor, $$slotProps) => {
 								var fragment_18 = $.comment();
-								var node_14 = $.first_child(fragment_18);
+								var node_15 = $.first_child(fragment_18);
 
 								$.add_svelte_meta(
-									() => $.each(node_14, 16, () => [5, 10, 25, 50], (pageSize) => pageSize, ($$anchor, pageSize) => {
+									() => $.each(node_15, 16, () => [5, 10, 25, 50], (pageSize) => pageSize, ($$anchor, pageSize) => {
 										{
 											let $0 = $.derived(() => pageSize.toString());
 
@@ -75709,19 +75920,19 @@ export default function Table_18($$anchor, $$props) {
 	$.reset(div_5);
 
 	var div_6 = $.sibling(div_5, 2);
-	var node_15 = $.child(div_6);
+	var node_16 = $.child(div_6);
 
 	$.add_svelte_meta(
-		() => Pagination(node_15, {
+		() => Pagination(node_16, {
 			children: $.wrap_snippet(Table_18, ($$anchor, $$slotProps) => {
 				$.add_svelte_meta(
 					() => PaginationContent($$anchor, {
 						children: $.wrap_snippet(Table_18, ($$anchor, $$slotProps) => {
 							var fragment_22 = root_3();
-							var node_16 = $.first_child(fragment_22);
+							var node_17 = $.first_child(fragment_22);
 
 							$.add_svelte_meta(
-								() => PaginationItem(node_16, {
+								() => PaginationItem(node_17, {
 									children: $.wrap_snippet(Table_18, ($$anchor, $$slotProps) => {
 										{
 											let $0 = $.derived(() => !table.getCanPreviousPage());
@@ -75758,10 +75969,10 @@ export default function Table_18($$anchor, $$props) {
 								{ componentTag: 'PaginationItem' }
 							);
 
-							var node_17 = $.sibling(node_16, 2);
+							var node_18 = $.sibling(node_17, 2);
 
 							$.add_svelte_meta(
-								() => PaginationItem(node_17, {
+								() => PaginationItem(node_18, {
 									children: $.wrap_snippet(Table_18, ($$anchor, $$slotProps) => {
 										{
 											let $0 = $.derived(() => !table.getCanPreviousPage());
@@ -75798,10 +76009,10 @@ export default function Table_18($$anchor, $$props) {
 								{ componentTag: 'PaginationItem' }
 							);
 
-							var node_18 = $.sibling(node_17, 2);
+							var node_19 = $.sibling(node_18, 2);
 
 							$.add_svelte_meta(
-								() => PaginationItem(node_18, {
+								() => PaginationItem(node_19, {
 									children: $.wrap_snippet(Table_18, ($$anchor, $$slotProps) => {
 										{
 											let $0 = $.derived(() => !table.getCanNextPage());
@@ -75838,10 +76049,10 @@ export default function Table_18($$anchor, $$props) {
 								{ componentTag: 'PaginationItem' }
 							);
 
-							var node_19 = $.sibling(node_18, 2);
+							var node_20 = $.sibling(node_19, 2);
 
 							$.add_svelte_meta(
-								() => PaginationItem(node_19, {
+								() => PaginationItem(node_20, {
 									children: $.wrap_snippet(Table_18, ($$anchor, $$slotProps) => {
 										{
 											let $0 = $.derived(() => !table.getCanNextPage());
@@ -75943,7 +76154,7 @@ $.delegate(['click', 'keydown']);
 	}
 ]
 
-=== 28529 src/lib/components/tables/table-19.svelte	js
+=== 28666 src/lib/components/tables/table-19.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -76476,8 +76687,11 @@ export default function Table_19($$anchor, $$props) {
 										}
 									},
 									($$anchor) => {
+										var fragment_14 = $.comment();
+										var node_10 = $.first_child(fragment_14);
+
 										$.add_svelte_meta(
-											() => TableRow($$anchor, {
+											() => TableRow(node_10, {
 												children: $.wrap_snippet(Table_19, ($$anchor, $$slotProps) => {
 													$.add_svelte_meta(
 														() => TableCell($$anchor, {
@@ -76509,6 +76723,8 @@ export default function Table_19($$anchor, $$props) {
 											5,
 											{ componentTag: 'TableRow' }
 										);
+
+										$.append($$anchor, fragment_14);
 									}
 								),
 								'each',
@@ -76551,19 +76767,19 @@ export default function Table_19($$anchor, $$props) {
 	$.reset(p);
 
 	var div_4 = $.sibling(p, 2);
-	var node_10 = $.child(div_4);
+	var node_11 = $.child(div_4);
 
 	$.add_svelte_meta(
-		() => Pagination(node_10, {
+		() => Pagination(node_11, {
 			children: $.wrap_snippet(Table_19, ($$anchor, $$slotProps) => {
 				$.add_svelte_meta(
 					() => PaginationContent($$anchor, {
 						children: $.wrap_snippet(Table_19, ($$anchor, $$slotProps) => {
 							var fragment_17 = root_3();
-							var node_11 = $.first_child(fragment_17);
+							var node_12 = $.first_child(fragment_17);
 
 							$.add_svelte_meta(
-								() => PaginationItem(node_11, {
+								() => PaginationItem(node_12, {
 									children: $.wrap_snippet(Table_19, ($$anchor, $$slotProps) => {
 										{
 											let $0 = $.derived(() => !table.getCanPreviousPage());
@@ -76600,7 +76816,7 @@ export default function Table_19($$anchor, $$props) {
 								{ componentTag: 'PaginationItem' }
 							);
 
-							var node_12 = $.sibling(node_11, 2);
+							var node_13 = $.sibling(node_12, 2);
 
 							{
 								var consequent_4 = ($$anchor) => {
@@ -76620,7 +76836,7 @@ export default function Table_19($$anchor, $$props) {
 								};
 
 								$.add_svelte_meta(
-									() => $.if(node_12, ($$render) => {
+									() => $.if(node_13, ($$render) => {
 										if ($.get(paginated).showLeftEllipsis) $$render(consequent_4);
 									}),
 									'if',
@@ -76630,11 +76846,11 @@ export default function Table_19($$anchor, $$props) {
 								);
 							}
 
-							var node_13 = $.sibling(node_12, 2);
+							var node_14 = $.sibling(node_13, 2);
 
 							$.add_svelte_meta(
 								() => $.each(
-									node_13,
+									node_14,
 									16,
 									() => $.get(paginated).pages,
 									(page) => page,
@@ -76701,7 +76917,7 @@ export default function Table_19($$anchor, $$props) {
 								5
 							);
 
-							var node_14 = $.sibling(node_13, 2);
+							var node_15 = $.sibling(node_14, 2);
 
 							{
 								var consequent_5 = ($$anchor) => {
@@ -76721,7 +76937,7 @@ export default function Table_19($$anchor, $$props) {
 								};
 
 								$.add_svelte_meta(
-									() => $.if(node_14, ($$render) => {
+									() => $.if(node_15, ($$render) => {
 										if ($.get(paginated).showRightEllipsis) $$render(consequent_5);
 									}),
 									'if',
@@ -76731,10 +76947,10 @@ export default function Table_19($$anchor, $$props) {
 								);
 							}
 
-							var node_15 = $.sibling(node_14, 2);
+							var node_16 = $.sibling(node_15, 2);
 
 							$.add_svelte_meta(
-								() => PaginationItem(node_15, {
+								() => PaginationItem(node_16, {
 									children: $.wrap_snippet(Table_19, ($$anchor, $$slotProps) => {
 										{
 											let $0 = $.derived(() => !table.getCanNextPage());
@@ -76794,13 +77010,13 @@ export default function Table_19($$anchor, $$props) {
 	$.reset(div_4);
 
 	var div_5 = $.sibling(div_4, 2);
-	var node_16 = $.child(div_5);
+	var node_17 = $.child(div_5);
 
 	{
 		let $0 = $.derived(() => table.getState().pagination.pageSize.toString());
 
 		$.add_svelte_meta(
-			() => Select(node_16, {
+			() => Select(node_17, {
 				type: 'single',
 				get value() {
 					return $.get($0);
@@ -76812,10 +77028,10 @@ export default function Table_19($$anchor, $$props) {
 
 				children: $.wrap_snippet(Table_19, ($$anchor, $$slotProps) => {
 					var fragment_29 = root_4();
-					var node_17 = $.first_child(fragment_29);
+					var node_18 = $.first_child(fragment_29);
 
 					$.add_svelte_meta(
-						() => SelectTrigger(node_17, {
+						() => SelectTrigger(node_18, {
 							id: 'results-per-page',
 							class: 'w-fit whitespace-nowrap',
 							placeholder: 'Select number of results',
@@ -76837,16 +77053,16 @@ export default function Table_19($$anchor, $$props) {
 						{ componentTag: 'SelectTrigger' }
 					);
 
-					var node_18 = $.sibling(node_17, 2);
+					var node_19 = $.sibling(node_18, 2);
 
 					$.add_svelte_meta(
-						() => SelectContent(node_18, {
+						() => SelectContent(node_19, {
 							children: $.wrap_snippet(Table_19, ($$anchor, $$slotProps) => {
 								var fragment_31 = $.comment();
-								var node_19 = $.first_child(fragment_31);
+								var node_20 = $.first_child(fragment_31);
 
 								$.add_svelte_meta(
-									() => $.each(node_19, 16, () => [5, 10, 25, 50], (pageSize) => pageSize, ($$anchor, pageSize, $$index_5, $$array) => {
+									() => $.each(node_20, 16, () => [5, 10, 25, 50], (pageSize) => pageSize, ($$anchor, pageSize, $$index_5, $$array) => {
 										{
 											let $0 = $.derived(() => pageSize.toString());
 
@@ -76926,11 +77142,11 @@ export default function Table_19($$anchor, $$props) {
 }
 
 $.delegate(['click', 'keydown']);
-=== 702 src/lib/components/tables/table-19.svelte	warnings.json
+=== 1089 src/lib/components/tables/table-19.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `pageSize`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `pageSize`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 149,
 			"column": 12,
@@ -76955,10 +77171,24 @@ $.delegate(['click', 'keydown']);
 			"column": 15,
 			"character": 6637
 		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 323,
+			"column": 6,
+			"character": 8591
+		},
+		"end": {
+			"line": 323,
+			"column": 76,
+			"character": 8661
+		}
 	}
 ]
 
-=== 68067 src/lib/components/tables/table-20.svelte	js
+=== 68210 src/lib/components/tables/table-20.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -78781,8 +79011,11 @@ export default function Table_20($$anchor, $$props) {
 												}
 											},
 											($$anchor) => {
+												var fragment_49 = $.comment();
+												var node_69 = $.first_child(fragment_49);
+
 												$.add_svelte_meta(
-													() => TableRow($$anchor, {
+													() => TableRow(node_69, {
 														children: $.wrap_snippet(Table_20, ($$anchor, $$slotProps) => {
 															$.add_svelte_meta(
 																() => TableCell($$anchor, {
@@ -78814,6 +79047,8 @@ export default function Table_20($$anchor, $$props) {
 													6,
 													{ componentTag: 'TableRow' }
 												);
+
+												$.append($$anchor, fragment_49);
 											}
 										),
 										'each',
@@ -78864,10 +79099,10 @@ export default function Table_20($$anchor, $$props) {
 
 	var div_14 = $.sibling(div_12, 2);
 	var div_15 = $.child(div_14);
-	var node_69 = $.child(div_15);
+	var node_70 = $.child(div_15);
 
 	$.add_svelte_meta(
-		() => Label(node_69, {
+		() => Label(node_70, {
 			class: 'max-sm:sr-only',
 			children: $.wrap_snippet(Table_20, ($$anchor, $$slotProps) => {
 				$.next();
@@ -78885,13 +79120,13 @@ export default function Table_20($$anchor, $$props) {
 		{ componentTag: 'Label' }
 	);
 
-	var node_70 = $.sibling(node_69, 2);
+	var node_71 = $.sibling(node_70, 2);
 
 	{
 		let $0 = $.derived(() => table.getState().pagination.pageSize.toString());
 
 		$.add_svelte_meta(
-			() => Select(node_70, {
+			() => Select(node_71, {
 				type: 'single',
 				get value() {
 					return $.get($0);
@@ -78903,10 +79138,10 @@ export default function Table_20($$anchor, $$props) {
 
 				children: $.wrap_snippet(Table_20, ($$anchor, $$slotProps) => {
 					var fragment_51 = root_32();
-					var node_71 = $.first_child(fragment_51);
+					var node_72 = $.first_child(fragment_51);
 
 					$.add_svelte_meta(
-						() => SelectTrigger(node_71, {
+						() => SelectTrigger(node_72, {
 							class: 'w-fit whitespace-nowrap',
 							children: $.wrap_snippet(Table_20, ($$anchor, $$slotProps) => {
 								$.next();
@@ -78928,17 +79163,17 @@ export default function Table_20($$anchor, $$props) {
 						{ componentTag: 'SelectTrigger' }
 					);
 
-					var node_72 = $.sibling(node_71, 2);
+					var node_73 = $.sibling(node_72, 2);
 
 					$.add_svelte_meta(
-						() => SelectContent(node_72, {
+						() => SelectContent(node_73, {
 							class: '[&_*[role=option]]:ps-2 [&_*[role=option]]:pe-8 [&_*[role=option]>span]:start-auto [&_*[role=option]>span]:end-2',
 							children: $.wrap_snippet(Table_20, ($$anchor, $$slotProps) => {
 								var fragment_53 = $.comment();
-								var node_73 = $.first_child(fragment_53);
+								var node_74 = $.first_child(fragment_53);
 
 								$.add_svelte_meta(
-									() => $.each(node_73, 16, () => [5, 10, 25, 50], (pageSize) => pageSize, ($$anchor, pageSize) => {
+									() => $.each(node_74, 16, () => [5, 10, 25, 50], (pageSize) => pageSize, ($$anchor, pageSize) => {
 										{
 											let $0 = $.derived(() => pageSize.toString());
 
@@ -79008,19 +79243,19 @@ export default function Table_20($$anchor, $$props) {
 	$.reset(div_16);
 
 	var div_17 = $.sibling(div_16, 2);
-	var node_74 = $.child(div_17);
+	var node_75 = $.child(div_17);
 
 	$.add_svelte_meta(
-		() => Pagination(node_74, {
+		() => Pagination(node_75, {
 			children: $.wrap_snippet(Table_20, ($$anchor, $$slotProps) => {
 				$.add_svelte_meta(
 					() => PaginationContent($$anchor, {
 						children: $.wrap_snippet(Table_20, ($$anchor, $$slotProps) => {
 							var fragment_57 = root_33();
-							var node_75 = $.first_child(fragment_57);
+							var node_76 = $.first_child(fragment_57);
 
 							$.add_svelte_meta(
-								() => PaginationItem(node_75, {
+								() => PaginationItem(node_76, {
 									children: $.wrap_snippet(Table_20, ($$anchor, $$slotProps) => {
 										{
 											let $0 = $.derived(() => !table.getCanPreviousPage());
@@ -79057,10 +79292,10 @@ export default function Table_20($$anchor, $$props) {
 								{ componentTag: 'PaginationItem' }
 							);
 
-							var node_76 = $.sibling(node_75, 2);
+							var node_77 = $.sibling(node_76, 2);
 
 							$.add_svelte_meta(
-								() => PaginationItem(node_76, {
+								() => PaginationItem(node_77, {
 									children: $.wrap_snippet(Table_20, ($$anchor, $$slotProps) => {
 										{
 											let $0 = $.derived(() => !table.getCanPreviousPage());
@@ -79097,10 +79332,10 @@ export default function Table_20($$anchor, $$props) {
 								{ componentTag: 'PaginationItem' }
 							);
 
-							var node_77 = $.sibling(node_76, 2);
+							var node_78 = $.sibling(node_77, 2);
 
 							$.add_svelte_meta(
-								() => PaginationItem(node_77, {
+								() => PaginationItem(node_78, {
 									children: $.wrap_snippet(Table_20, ($$anchor, $$slotProps) => {
 										{
 											let $0 = $.derived(() => !table.getCanNextPage());
@@ -79137,10 +79372,10 @@ export default function Table_20($$anchor, $$props) {
 								{ componentTag: 'PaginationItem' }
 							);
 
-							var node_78 = $.sibling(node_77, 2);
+							var node_79 = $.sibling(node_78, 2);
 
 							$.add_svelte_meta(
-								() => PaginationItem(node_78, {
+								() => PaginationItem(node_79, {
 									children: $.wrap_snippet(Table_20, ($$anchor, $$slotProps) => {
 										{
 											let $0 = $.derived(() => !table.getCanNextPage());
@@ -87420,8 +87655,22 @@ export default function Timeline_10($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 559 src/lib/components/timelines/timeline-10.svelte	warnings.json
+=== 936 src/lib/components/timelines/timeline-10.svelte	warnings.json
 [
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 92,
+			"column": 3,
+			"character": 2487
+		},
+		"end": {
+			"line": 92,
+			"column": 51,
+			"character": 2535
+		}
+	},
 	{
 		"code": "a11y_invalid_attribute",
 		"message": "'#' is not a valid href attribute\nhttps://svelte.dev/e/a11y_invalid_attribute",
@@ -92047,6 +92296,52 @@ export default function Flex_render($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 1134 src/lib/components/ui/data-table/flex-render.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 33,
+			"column": 1,
+			"character": 1105
+		},
+		"end": {
+			"line": 33,
+			"column": 42,
+			"character": 1146
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 35,
+			"column": 2,
+			"character": 1196
+		},
+		"end": {
+			"line": 35,
+			"column": 51,
+			"character": 1245
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 38,
+			"column": 2,
+			"character": 1325
+		},
+		"end": {
+			"line": 38,
+			"column": 39,
+			"character": 1362
+		}
+	}
+]
+
 === 1518 src/lib/components/ui/datefield-rac/date-field.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -95442,7 +95737,7 @@ export default function Scroll_area($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 2966 src/lib/components/ui/select-native.svelte	js
+=== 2978 src/lib/components/ui/select-native.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -95463,7 +95758,7 @@ var rest_excludes = new Set([
 ]);
 
 var root = $.add_locations($.from_html(`<span class="text-muted-foreground/80 pointer-events-none absolute inset-y-0 end-0 flex h-full w-9 items-center justify-center peer-disabled:opacity-50"><!></span>`), Select_native[$.FILENAME], [[32, 2]]);
-var root_1 = $.add_locations($.from_html(`<div class="relative"><select><!></select> <!></div>`), Select_native[$.FILENAME], [[18, 0, [[19, 1]]]]);
+var root_1 = $.add_locations($.from_html(`<div class="relative"><select multiple=""><!></select> <!></div>`), Select_native[$.FILENAME], [[18, 0, [[19, 1]]]]);
 
 export default function Select_native($$anchor, $$props) {
 	$.check_target(new.target);
@@ -97698,11 +97993,11 @@ export default function Timeline($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 734 src/lib/components/ui/timeline/timeline.svelte	warnings.json
+=== 742 src/lib/components/ui/timeline/timeline.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `defaultValue`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `defaultValue`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 26,
 			"column": 25,
@@ -98741,11 +99036,11 @@ export default function Component_head($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 2181 src/lib/demo/component-head.svelte	warnings.json
+=== 2229 src/lib/demo/component-head.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 12,
 			"column": 18,
@@ -98759,7 +99054,7 @@ export default function Component_head($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 12,
 			"column": 53,
@@ -98773,7 +99068,7 @@ export default function Component_head($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 13,
 			"column": 40,
@@ -98787,7 +99082,7 @@ export default function Component_head($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 13,
 			"column": 77,
@@ -98801,7 +99096,7 @@ export default function Component_head($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 14,
 			"column": 40,
@@ -98815,7 +99110,7 @@ export default function Component_head($$anchor, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 14,
 			"column": 59,
@@ -102939,3 +103234,35 @@ export default function _page($$anchor, $$props) {
 
 	return $$pop;
 }
+=== 757 src/routes/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 77,
+			"column": 4,
+			"character": 2788
+		},
+		"end": {
+			"line": 77,
+			"column": 82,
+			"character": 2866
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 78,
+			"column": 4,
+			"character": 2871
+		},
+		"end": {
+			"line": 78,
+			"column": 62,
+			"character": 2929
+		}
+	}
+]
+

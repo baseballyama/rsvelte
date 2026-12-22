@@ -135,13 +135,16 @@ impl<'o> ScriptRewrite<'_, 'o> {
         Some(b.runtime(method, arguments))
     }
 
-    /// Upstream's development `AwaitExpression`: the client notes which values are read while
-    /// a reactive expression waits, without tracking them.
+    /// Upstream's development `AwaitExpression`: in an async function the client notes which
+    /// values are read while it waits, without tracking them.
     pub(super) fn awaited(&mut self, it: &mut Expression<'o>) -> Option<Expression<'o>> {
         let Expression::AwaitExpression(awaited) = it else {
             return None;
         };
-        if !self.client_dev() || self.ignored(awaited.span, "await_reactivity_loss") {
+        if !self.client_dev()
+            || !self.in_async
+            || self.ignored(awaited.span, "await_reactivity_loss")
+        {
             return None;
         }
         let b = self.b;
@@ -149,6 +152,14 @@ impl<'o> ScriptRewrite<'_, 'o> {
         self.visit_expression(&mut argument);
         awaited.argument = b.runtime("track_reactivity_loss", [argument]);
         Some(b.call(it.take_in(b), []))
+    }
+
+    /// `f` outside any async function, as upstream visits a `$derived`'s argument.
+    pub(super) fn outside_async<T>(&mut self, f: impl FnOnce(&mut Self) -> T) -> T {
+        let in_async = std::mem::replace(&mut self.in_async, false);
+        let out = f(self);
+        self.in_async = in_async;
+        out
     }
 
     /// Upstream's development `console` call: the client logs a value that holds state as a

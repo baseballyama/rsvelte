@@ -4,7 +4,8 @@
 
 ;
 
-import a from './a.js';;
+import a from './a.js';
+;
 
 const a = () => {
   async () => {
@@ -34,7 +35,6 @@ const c = () => {
 function $$render() {
   
 	
-
 ;
 
   async () => {

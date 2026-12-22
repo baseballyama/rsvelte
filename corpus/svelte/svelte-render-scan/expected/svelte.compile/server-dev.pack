@@ -198,11 +198,11 @@ RenderScan.render = function () {
 };
 
 export default RenderScan;
-=== 371 src/lib/components/RenderScan.svelte	warnings.json
+=== 721 src/lib/components/RenderScan.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `initialEnabled`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `initialEnabled`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 22,
 			"column": 22,
@@ -212,6 +212,20 @@ export default RenderScan;
 			"line": 22,
 			"column": 36,
 			"character": 530
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 55,
+			"column": 7,
+			"character": 1388
+		},
+		"end": {
+			"line": 55,
+			"column": 20,
+			"character": 1401
 		}
 	}
 ]
@@ -456,7 +470,7 @@ RenderScanObserver.render = function () {
 };
 
 export default RenderScanObserver;
-=== 2968 src/routes/+layout.svelte	js
+=== 2988 src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -517,7 +531,7 @@ function _layout($$renderer, $$props) {
 				});
 			});
 
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!---->`);
 		},
 		_layout

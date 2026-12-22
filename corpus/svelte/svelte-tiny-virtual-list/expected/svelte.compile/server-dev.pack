@@ -53,7 +53,7 @@ export default VirtualList_test;
 
 	@import '../app.css';
 
-=== 20340 src/routes/+layout.svelte	js
+=== 20360 src/routes/+layout.svelte	js
 _layout[$.FILENAME] = 'src/routes/+layout.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -512,7 +512,7 @@ function _layout($$renderer, $$props) {
 			$.pop_element();
 			$$renderer.push(` <main id="content" class="responsive flex flex-column">`);
 			$.push_element($$renderer, 'main', 234, 0);
-			children($$renderer);
+			$.validate_snippet(children)($$renderer);
 			$$renderer.push(`<!----></main>`);
 			$.pop_element();
 		},
@@ -525,6 +525,220 @@ _layout.render = function () {
 };
 
 export default _layout;
+=== 5156 src/routes/+layout.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 45,
+			"column": 24,
+			"character": 1056
+		},
+		"end": {
+			"line": 45,
+			"column": 60,
+			"character": 1092
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 74,
+			"column": 2,
+			"character": 2803
+		},
+		"end": {
+			"line": 74,
+			"column": 71,
+			"character": 2872
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 81,
+			"column": 2,
+			"character": 3015
+		},
+		"end": {
+			"line": 81,
+			"column": 63,
+			"character": 3076
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 88,
+			"column": 2,
+			"character": 3205
+		},
+		"end": {
+			"line": 88,
+			"column": 62,
+			"character": 3265
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 95,
+			"column": 2,
+			"character": 3394
+		},
+		"end": {
+			"line": 95,
+			"column": 62,
+			"character": 3454
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 102,
+			"column": 2,
+			"character": 3586
+		},
+		"end": {
+			"line": 102,
+			"column": 71,
+			"character": 3655
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 110,
+			"column": 41,
+			"character": 3849
+		},
+		"end": {
+			"line": 110,
+			"column": 94,
+			"character": 3902
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 134,
+			"column": 25,
+			"character": 4656
+		},
+		"end": {
+			"line": 134,
+			"column": 54,
+			"character": 4685
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 151,
+			"column": 3,
+			"character": 5132
+		},
+		"end": {
+			"line": 151,
+			"column": 39,
+			"character": 5168
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 182,
+			"column": 3,
+			"character": 6954
+		},
+		"end": {
+			"line": 182,
+			"column": 72,
+			"character": 7023
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 190,
+			"column": 3,
+			"character": 7217
+		},
+		"end": {
+			"line": 190,
+			"column": 64,
+			"character": 7278
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 198,
+			"column": 3,
+			"character": 7458
+		},
+		"end": {
+			"line": 198,
+			"column": 63,
+			"character": 7518
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 206,
+			"column": 3,
+			"character": 7698
+		},
+		"end": {
+			"line": 206,
+			"column": 63,
+			"character": 7758
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 214,
+			"column": 3,
+			"character": 7941
+		},
+		"end": {
+			"line": 214,
+			"column": 72,
+			"character": 8010
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 225,
+			"column": 3,
+			"character": 8261
+		},
+		"end": {
+			"line": 225,
+			"column": 56,
+			"character": 8314
+		}
+	}
+]
+
 === 2060 src/routes/+page.svelte	css
 
 	.markdown-body.svelte-1uha8ag {
@@ -954,6 +1168,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 349 src/routes/demos/hacker-news/+page.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:infinite` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 131,
+			"column": 22,
+			"character": 4015
+		},
+		"end": {
+			"line": 131,
+			"column": 51,
+			"character": 4044
+		}
+	}
+]
+
 === 2532 src/routes/examples/controlled-scroll-offset/+page.svelte	js
 _page[$.FILENAME] = 'src/routes/examples/controlled-scroll-offset/+page.svelte';
 
@@ -1374,6 +1606,24 @@ _page.render = function () {
 };
 
 export default _page;
+=== 346 src/routes/examples/scroll-to-index/+page.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 70,
+			"column": 42,
+			"character": 1838
+		},
+		"end": {
+			"line": 70,
+			"column": 85,
+			"character": 1881
+		}
+	}
+]
+
 === 2395 src/routes/examples/variable-heights/+page.svelte	js
 _page[$.FILENAME] = 'src/routes/examples/variable-heights/+page.svelte';
 
