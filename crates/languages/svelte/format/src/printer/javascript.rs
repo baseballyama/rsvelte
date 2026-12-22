@@ -1,8 +1,9 @@
-//! The JavaScript and TypeScript in a component, formatted by `oxc_formatter` from its source text,
-//! as the plugin has Prettier format each part from its text.
+//! The JavaScript and TypeScript in a component, formatted by `oxc_formatter` as the plugin has
+//! Prettier format each part from its text: from the component's tree where that is the tree the
+//! text parses to, and else from the text.
 
 use oxc_allocator::ArenaVec;
-use oxc_ast::ast::Program;
+use oxc_ast::ast::{Expression, Program};
 use oxc_formatter::{
     ExpressionLayout, ExpressionRoot, JsEmbeddedIn, JsFormatOptions, JsRoot, ProgramLayout,
     ProgramSemicolons, QuoteStyle,
@@ -62,7 +63,7 @@ pub(super) enum Part {
     Statement,
 }
 
-impl<'x> Printer<'_, '_, 'x> {
+impl<'a, 'x> Printer<'a, '_, 'x> {
     /// The source in `span` formatted as `part`, as the plugin's `embed` adjusts it.
     pub(super) fn embed(
         &mut self,
@@ -70,8 +71,28 @@ impl<'x> Printer<'_, '_, 'x> {
         part: Part,
         adjust: Adjust,
     ) -> R<LayoutInstructionIdentifier> {
+        self.embed_parsed(span, None, part, adjust)
+    }
+
+    /// [`Self::embed`] of a template expression, whose tree in the component is `parsed`.
+    pub(super) fn embed_expression(
+        &mut self,
+        span: Span,
+        parsed: &'a Expression<'a>,
+        adjust: Adjust,
+    ) -> R<LayoutInstructionIdentifier> {
+        self.embed_parsed(span, Some(parsed), Part::Expression, adjust)
+    }
+
+    fn embed_parsed(
+        &mut self,
+        span: Span,
+        parsed: Option<&'a Expression<'a>>,
+        part: Part,
+        adjust: Adjust,
+    ) -> R<LayoutInstructionIdentifier> {
         let text = span.text(self.source_text);
-        let ir = self.format_javascript(text, span, part, adjust.single_quote)?;
+        let ir = self.format_javascript(text, parsed, span, part, adjust.single_quote)?;
         // Prettier's `removeLines` means flat; its expanded states that survive it are a quirk.
         let mut ir = if adjust.single_line {
             let mut ir = ir;
@@ -101,14 +122,17 @@ impl<'x> Printer<'_, '_, 'x> {
         self.embedder.embedding.keep(self.docs, ir)
     }
 
-    /// `text`, the code at `span`, formatted as `part`.
+    /// `text`, the code at `span`, formatted as `part`; from `parsed`, the component's tree of
+    /// the expression it is, where that tree is the one the formatter would parse.
     pub(super) fn format_javascript(
         &mut self,
         text: &str,
+        parsed: Option<&'a Expression<'a>>,
         span: Span,
         part: Part,
         single_quote: bool,
     ) -> R<ArenaVec<'x, FormatElement<'x>>> {
+        let parsed = parsed.filter(|_| self.parse_is_the_formatters(span));
         let embedder = &self.embedder;
         let source_type = if part == Part::Script || embedder.typescript {
             // A script without `lang="ts"` goes to Prettier's `babel-ts`.
@@ -129,43 +153,58 @@ impl<'x> Printer<'_, '_, 'x> {
         if single_quote {
             options.quote_style = QuoteStyle::Single;
         }
+        let expression = ExpressionRoot {
+            layout: ExpressionLayout::Bare,
+            tailwind_classes: false,
+            ends_at_double_brace: false,
+            reads_as_statements: false,
+            in_parens: false,
+            without_parent: true,
+            in_jsx_braces: false,
+            host_suffix: 0,
+        };
         let root = match part {
-            Part::Expression => JsRoot::Expression(ExpressionRoot {
-                layout: ExpressionLayout::Bare,
-                tailwind_classes: false,
-                ends_at_double_brace: false,
-                reads_as_statements: false,
-                in_parens: false,
-                without_parent: true,
-                in_jsx_braces: false,
-                host_suffix: 0,
-            }),
+            Part::Expression => JsRoot::Expression(expression),
             Part::Script | Part::Statement => JsRoot::Program {
                 semicolons: ProgramSemicolons::AsOptions,
                 layout: ProgramLayout::Bare,
             },
         };
+        // The tree decided about U+0085 and U+200B already, as the plugin's parser reads them.
+        let embedded_in = JsEmbeddedIn {
+            keeps_recovered: Some(keeps_recovered),
+            whitespace_beyond_ecmascript: true,
+            ..JsEmbeddedIn::default()
+        };
+        let session = embedder.embedding.session();
         let format = |source_type| {
             oxc_formatter::format_to_ir(
-                embedder.embedding.session(),
+                session,
                 text,
                 source_type,
                 options.clone(),
                 root,
-                // The tree decided about U+0085 and U+200B already, as the plugin's parser reads
-                // them.
-                JsEmbeddedIn {
-                    keeps_recovered: Some(keeps_recovered),
-                    whitespace_beyond_ecmascript: true,
-                    ..JsEmbeddedIn::default()
-                },
+                embedded_in,
                 None,
             )
         };
-        // Both of the plugin's script parsers read JSX where TypeScript alone fails.
-        let ir = match format(source_type) {
-            Err(_) if part == Part::Script => format(source_type.with_jsx(true)),
-            formatted => formatted,
+        let ir = match parsed {
+            Some(parsed) => oxc_formatter::expression_to_ir(
+                session,
+                parsed,
+                self.source_text,
+                &[],
+                span.start_offset as usize..span.end_offset as usize,
+                source_type,
+                options,
+                expression,
+                embedded_in,
+            ),
+            // Both of the plugin's script parsers read JSX where TypeScript alone fails.
+            None => match format(source_type) {
+                Err(_) if part == Part::Script => format(source_type.with_jsx(true)),
+                formatted => formatted,
+            },
         };
         #[expect(
             clippy::map_err_ignore,
@@ -175,6 +214,16 @@ impl<'x> Printer<'_, '_, 'x> {
             ir.map_err(|_| Unsupported::at("code that oxc's formatter does not format", span))?;
         self.embedder.kept.push(span);
         Ok(ir.ir)
+    }
+
+    /// Whether the component's tree of the code at `span` is the one the formatter's parse of
+    /// its text gives: read in the formatter's language and without an error. A comment there
+    /// sends the code to the parse too, since oxc marks a comment by the text around it, which
+    /// can differ between the component and the plugin's `(…\n)`.
+    fn parse_is_the_formatters(&self, span: Span) -> bool {
+        self.c.typescript == self.embedder.typescript
+            && !self.holds_comment(span)
+            && script_errors(self.c, span).next().is_none()
     }
 }
 
@@ -226,7 +275,7 @@ impl Printer<'_, '_, '_> {
     /// the `function ` and the body off.
     pub(super) fn snippet_signature(&mut self, head: Span) -> R<LayoutInstructionIdentifier> {
         let text = format!("function {} {{}}", head.text(self.source_text));
-        let mut ir = self.format_javascript(&text, head, Part::Statement, false)?;
+        let mut ir = self.format_javascript(&text, None, head, Part::Statement, false)?;
         if !strip_function(&mut ir) {
             return Err(Unsupported::at(
                 "a snippet head that oxc prints another way",

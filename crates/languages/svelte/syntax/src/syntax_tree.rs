@@ -382,6 +382,8 @@ impl Component {
 #[derive(Debug)]
 pub struct Component {
     pub javascript: Tree,
+    /// Whether the template's code was read as TypeScript.
+    pub typescript: bool,
     pub nodes: Vec<TemplateNode>,
     pub children: Vec<TemplateNodeIdentifier>,
     pub attributes: Vec<Attribute>,

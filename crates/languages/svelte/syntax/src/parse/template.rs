@@ -57,9 +57,10 @@ impl Template {
         }
     }
 
-    pub(super) fn into_component(mut self, javascript: Tree) -> Component {
+    pub(super) fn into_component(mut self, javascript: Tree, typescript: bool) -> Component {
         Component {
             javascript,
+            typescript,
             nodes: std::mem::take(&mut self.nodes),
             children: std::mem::take(&mut self.children),
             attributes: std::mem::take(&mut self.attributes),

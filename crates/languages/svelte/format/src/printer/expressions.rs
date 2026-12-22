@@ -149,7 +149,7 @@ impl Printer<'_, '_, '_> {
             remove_parentheses: sequence && !keeps_parentheses,
             ..adjust
         };
-        let d = self.embed(span, Part::Expression, adjust)?;
+        let d = self.embed_expression(span, expression, adjust)?;
         // The plugin parses `(a = b\n)`, and Prettier keeps those parentheses; oxc keeps them
         // around a sequence only.
         if !matches!(expression, Expression::AssignmentExpression(_)) {
@@ -275,7 +275,7 @@ impl Printer<'_, '_, '_> {
             ));
         }
         let text = span.text(self.source_text);
-        let mut ir = self.format_javascript(text, span, Part::Statement, false)?;
+        let mut ir = self.format_javascript(text, None, span, Part::Statement, false)?;
         if !plain {
             trim_semicolon(&mut ir);
         }
