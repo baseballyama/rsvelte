@@ -69,12 +69,39 @@ struct ServerCompilationContext<'c, 'o> {
     instance_script: bool,
     /// The component's function, which `<svelte:self>` calls.
     component_name: &'c str,
+    dev: bool,
+    tracker: &'c super::dev::Tracker<'c>,
 }
 
 /// The statements upstream puts around the component's body: `$.props_id` first, the
 /// `$$renderer.component` callback that gives it a context, and `$$slots` outside it. The block
 /// that holds the instance script's statements stands at `instance`: the callback's body, or else
 /// the function's, whose position comes back with the statements.
+impl<'o> ServerCompilationContext<'_, 'o> {
+    /// A development build's `$.push_element($$renderer, tag, line, column)`, which records the
+    /// element for the runtime's messages about invalid nesting.
+    fn push_element(
+        &self,
+        tag: oxc_ast::ast::Expression<'o>,
+        offset: u32,
+    ) -> Option<Statement<'o>> {
+        if !self.dev {
+            return None;
+        }
+        let b = self.b;
+        let (line, column) = self.tracker.locate(offset);
+        let position = [b.number(f64::from(line)), b.number(f64::from(column))];
+        let arguments = [b.id("$$renderer"), tag].into_iter().chain(position);
+        Some(b.statement(b.runtime("push_element", arguments)))
+    }
+
+    /// The `$.pop_element()` that closes [`Self::push_element`].
+    fn pop_element(&self) -> Option<Statement<'o>> {
+        self.dev
+            .then(|| self.b.statement(self.b.runtime("pop_element", [])))
+    }
+}
+
 fn wrap_body<'o>(
     b: &Builder<'o>,
     an: &Analysis,
@@ -82,15 +109,18 @@ fn wrap_body<'o>(
     props_id: Option<&BindingIdentifier<'_>>,
     mut body: Vec<Statement<'o>>,
     instance: Span,
+    owner: Option<&str>,
 ) -> (Vec<Statement<'o>>, Span) {
     let mut function_body = instance;
     if let Some(id) = props_id {
         let init = b.runtime("props_id", [b.id("$$renderer")]);
         body.insert(0, props_id_declaration(b, id, init));
     }
-    if an.needs_context {
+    // A development build always renders in a context, which names the component.
+    if owner.is_some() || an.needs_context {
         let callback = b.arrow_block_at(instance, b.parameters(["$$renderer"]), body, false);
-        let call = b.call(b.member(b.id("$$renderer"), "component"), [callback]);
+        let arguments = std::iter::once(callback).chain(owner.map(|name| b.id(name)));
+        let call = b.call(b.member(b.id("$$renderer"), "component"), arguments);
         body = vec![b.statement(call)];
         function_body = SPAN;
     }
@@ -105,6 +135,7 @@ pub(super) fn lower_prepared<'c, 'o>(
     facts: super::LoweringFacts<'c, 'o>,
     prepared: Prepared<'c, 'o>,
     b: &Builder<'o>,
+    tracker: &'c super::dev::Tracker<'c>,
 ) -> R<Vec<Statement<'o>>> {
     let super::LoweringFacts {
         input,
@@ -143,6 +174,8 @@ pub(super) fn lower_prepared<'c, 'o>(
         hoistable: &facts.validated.hoistable,
         instance_script: input.component.instance.is_some(),
         component_name: &component_name,
+        dev: facts.development.dev,
+        tracker,
     };
     let (mut snippets, template) =
         sx.fragment_parts(input.component.compiler_syntax_tree.root, |_| false)?;
@@ -151,23 +184,14 @@ pub(super) fn lower_prepared<'c, 'o>(
     } else {
         snippets.extend(template);
     }
-    let mut template = snippets;
     let stores = !facts.validated.stores.is_empty();
-    if stores {
-        let unsubscribe = b.statement(b.runtime("unsubscribe_stores", [b.id("$$store_subs")]));
-        template.push(b.if_(b.id("$$store_subs"), unsubscribe, None));
-    }
-
-    let mut body: Vec<Statement<'o>> = Vec::with_capacity(instance.len() + template.len() + 2);
-    if stores {
-        body.push(b.declare(VariableDeclarationKind::Var, "$$store_subs", None));
-    }
-    body.extend(instance);
-    body.extend(template);
+    let mut body = subscribed(b, stores, instance, snippets);
     body.extend(bind_props(b, res, &exports));
     let stylesheet = super::embedded_stylesheet(b, &facts, Target::Server);
     let instance = super::script::instance_span(input.component);
-    let (mut body, body_span) = wrap_body(b, an, res, props_id, body, instance);
+    let dev = facts.development.dev;
+    let owner = dev.then_some(component_name.as_str());
+    let (mut body, body_span) = wrap_body(b, an, res, props_id, body, instance, owner);
     if stylesheet.is_some() {
         let add = b.member(
             b.member(b.member(b.id("$$renderer"), "global"), "css"),
@@ -176,24 +200,56 @@ pub(super) fn lower_prepared<'c, 'o>(
         body.insert(0, b.statement(b.call(add, [b.id("$$css")])));
     }
     let mut parameters = vec!["$$renderer"];
-    if takes_props(
-        an,
-        res,
-        !exports.is_empty(),
-        input.component.compiler_syntax_tree,
-    ) {
+    if dev
+        || takes_props(
+            an,
+            res,
+            !exports.is_empty(),
+            input.component.compiler_syntax_tree,
+        )
+    {
         parameters.push("$$props");
     }
     let parameters = b.parameters(parameters);
     let function = b.function_declaration_at(body_span, &component_name, parameters, body, false);
     let function = super::script::with_prologue(b, function, input.component);
-    let mut program = vec![import(b, Some("$"), Target::Server.runtime())];
+    let mut program = Vec::new();
+    let file = input.component.filename;
+    program.extend(dev.then(|| super::dev::filename(b, &component_name, file)));
+    program.push(import(b, Some("$"), Target::Server.runtime()));
     program.extend(hoisted);
     program.append(&mut sx.hoisted_snippets);
     program.extend(module);
     program.extend(stylesheet);
-    program.push(export_default(b, function));
+    if dev {
+        program.push(function);
+        program.push(super::dev::render_removed(b, &component_name));
+        program.push(b.export_default(b.id(&component_name)));
+    } else {
+        program.push(export_default(b, function));
+    }
     Ok(program)
+}
+
+/// The instance then the template, between the declaration of the store subscriptions and their
+/// release when the component uses any.
+fn subscribed<'o>(
+    b: &Builder<'o>,
+    stores: bool,
+    instance: Vec<Statement<'o>>,
+    template: Vec<Statement<'o>>,
+) -> Vec<Statement<'o>> {
+    let mut body = Vec::with_capacity(instance.len() + template.len() + 3);
+    if stores {
+        body.push(b.declare(VariableDeclarationKind::Var, "$$store_subs", None));
+    }
+    body.extend(instance);
+    body.extend(template);
+    if stores {
+        let unsubscribe = b.statement(b.runtime("unsubscribe_stores", [b.id("$$store_subs")]));
+        body.push(b.if_(b.id("$$store_subs"), unsubscribe, None));
+    }
+    body
 }
 
 /// Upstream's `$.bind_props($$props, …)`: the bindable props, then the instance's exports. In runes

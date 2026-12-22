@@ -1,0 +1,4190 @@
+# rsvelte pack 1
+=== 870 sandboxes/bar/App.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+App[$.FILENAME] = 'sandboxes/bar/App.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Chart from './components/Chart.svelte';
+
+var root = $.add_locations($.from_html(`<main><!></main>`), App[$.FILENAME], [[5, 0]]);
+
+function App($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, App);
+
+	var $$exports = { ...$.legacy_api() };
+	var main = root();
+	var node = $.child(main);
+
+	$.add_svelte_meta(() => Chart(node, {}), 'component', App, 6, 2, { componentTag: 'Chart' });
+	$.reset(main);
+	root.hydrate_assign_locations(main);
+	$.append($$anchor, main);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	App = $.hmr(App);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		App[$.HMR].update(module.default);
+	});
+}
+
+export default App;
+=== 1095 sandboxes/bar/components/Chart.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Chart_1[$.FILENAME] = 'sandboxes/bar/components/Chart.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Bar } from 'svelte-chartjs';
+import { data } from './data.js';
+
+import {
+	Chart,
+	Title,
+	Tooltip,
+	Legend,
+	BarElement,
+	CategoryScale,
+	LinearScale
+} from 'chart.js';
+
+function Chart_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Chart_1);
+	Chart.register(Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Bar(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		Chart_1,
+		25,
+		0,
+		{ componentTag: 'Bar' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Chart_1 = $.hmr(Chart_1);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Chart_1[$.HMR].update(module.default);
+	});
+}
+
+export default Chart_1;
+=== 1077 sandboxes/bubble/components/Chart.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Chart[$.FILENAME] = 'sandboxes/bubble/components/Chart.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Bubble } from 'svelte-chartjs';
+import { data } from './data.js';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	PointElement,
+	LinearScale
+} from 'chart.js';
+
+function Chart($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Chart);
+	ChartJS.register(Title, Tooltip, Legend, PointElement, LinearScale);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Bubble(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		Chart,
+		17,
+		0,
+		{ componentTag: 'Bubble' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Chart = $.hmr(Chart);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Chart[$.HMR].update(module.default);
+	});
+}
+
+export default Chart;
+=== 1085 sandboxes/doughnut/components/Chart.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Chart[$.FILENAME] = 'sandboxes/doughnut/components/Chart.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Doughnut } from 'svelte-chartjs';
+import { data } from './data.js';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	ArcElement,
+	CategoryScale
+} from 'chart.js';
+
+function Chart($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Chart);
+	ChartJS.register(Title, Tooltip, Legend, ArcElement, CategoryScale);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Doughnut(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		Chart,
+		17,
+		0,
+		{ componentTag: 'Doughnut' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Chart = $.hmr(Chart);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Chart[$.HMR].update(module.default);
+	});
+}
+
+export default Chart;
+=== 2277 sandboxes/events/components/Chart.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Chart_1[$.FILENAME] = 'sandboxes/events/components/Chart.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+import {
+	Chart,
+	getDatasetAtEvent,
+	getElementAtEvent,
+	getElementsAtEvent
+} from 'svelte-chartjs';
+
+import { data, options } from './data.js';
+
+import {
+	Chart as ChartJS,
+	Tooltip,
+	Legend,
+	BarElement,
+	PointElement,
+	LineElement,
+	CategoryScale,
+	LinearScale,
+	LineController,
+	BarController
+} from 'chart.js';
+
+function Chart_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Chart_1);
+	ChartJS.register(LinearScale, CategoryScale, BarElement, PointElement, LineElement, Legend, Tooltip, LineController, BarController);
+
+	function printDatasetAtEvent(dataset) {
+		if (!dataset.length) return;
+
+		const datasetIndex = dataset[0].datasetIndex;
+
+		console.log(...$.log_if_contains_state('log', data.datasets[datasetIndex].label));
+	}
+
+	function printElementAtEvent(element) {
+		if (!element.length) return;
+
+		const { datasetIndex, index } = element[0];
+
+		console.log(...$.log_if_contains_state('log', data.labels[index], data.datasets[datasetIndex].data[index]));
+	}
+
+	function printElementsAtEvent(elements) {
+		if (!elements.length) return;
+
+		console.log(...$.log_if_contains_state('log', elements.length));
+	}
+
+	let chart;
+
+	function onClick(event) {
+		if (!chart) {
+			return;
+		}
+
+		printDatasetAtEvent(getDatasetAtEvent(chart, event));
+		printElementAtEvent(getElementAtEvent(chart, event));
+		printElementsAtEvent(getElementsAtEvent(chart, event));
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Chart(node, {
+			type: 'bar',
+			onclick: onClick,
+			get data() {
+				return data;
+			},
+
+			get options() {
+				return options;
+			},
+
+			get chart() {
+				return chart;
+			},
+
+			set chart($$value) {
+				chart = $$value;
+			}
+		}),
+		'component',
+		Chart_1,
+		70,
+		0,
+		{ componentTag: 'Chart' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Chart_1 = $.hmr(Chart_1);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Chart_1[$.HMR].update(module.default);
+	});
+}
+
+export default Chart_1;
+=== 353 sandboxes/events/components/Chart.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`chart` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 57,
+			"column": 6,
+			"character": 1072
+		},
+		"end": {
+			"line": 57,
+			"column": 11,
+			"character": 1077
+		}
+	}
+]
+
+=== 1127 sandboxes/line/components/Chart.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Chart[$.FILENAME] = 'sandboxes/line/components/Chart.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Line } from 'svelte-chartjs';
+import { data } from './data.js';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	LineElement,
+	LinearScale,
+	PointElement,
+	CategoryScale
+} from 'chart.js';
+
+function Chart($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Chart);
+	ChartJS.register(Title, Tooltip, Legend, LineElement, LinearScale, PointElement, CategoryScale);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Line(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		Chart,
+		27,
+		0,
+		{ componentTag: 'Line' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Chart = $.hmr(Chart);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Chart[$.HMR].update(module.default);
+	});
+}
+
+export default Chart;
+=== 1065 sandboxes/pie/components/Chart.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Chart[$.FILENAME] = 'sandboxes/pie/components/Chart.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pie } from 'svelte-chartjs';
+import { data } from './data.js';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	ArcElement,
+	CategoryScale
+} from 'chart.js';
+
+function Chart($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Chart);
+	ChartJS.register(Title, Tooltip, Legend, ArcElement, CategoryScale);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Pie(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		Chart,
+		17,
+		0,
+		{ componentTag: 'Pie' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Chart = $.hmr(Chart);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Chart[$.HMR].update(module.default);
+	});
+}
+
+export default Chart;
+=== 1093 sandboxes/polar/components/Chart.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Chart[$.FILENAME] = 'sandboxes/polar/components/Chart.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { PolarArea } from 'svelte-chartjs';
+import { data } from './data.js';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	ArcElement,
+	RadialLinearScale
+} from 'chart.js';
+
+function Chart($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Chart);
+	ChartJS.register(Title, Tooltip, Legend, ArcElement, RadialLinearScale);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => PolarArea(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		Chart,
+		17,
+		0,
+		{ componentTag: 'PolarArea' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Chart = $.hmr(Chart);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Chart[$.HMR].update(module.default);
+	});
+}
+
+export default Chart;
+=== 1112 sandboxes/radar/components/Chart.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Chart[$.FILENAME] = 'sandboxes/radar/components/Chart.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Radar } from 'svelte-chartjs';
+import { data } from './data.js';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	PointElement,
+	RadialLinearScale,
+	LineElement
+} from 'chart.js';
+
+function Chart($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Chart);
+	ChartJS.register(Title, Tooltip, Legend, PointElement, RadialLinearScale, LineElement);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Radar(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		Chart,
+		25,
+		0,
+		{ componentTag: 'Radar' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Chart = $.hmr(Chart);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Chart[$.HMR].update(module.default);
+	});
+}
+
+export default Chart;
+=== 1920 sandboxes/ref/components/Chart.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Chart_1[$.FILENAME] = 'sandboxes/ref/components/Chart.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+import { Chart } from 'svelte-chartjs';
+import { data, options } from './data.js';
+
+import {
+	Chart as ChartJS,
+	Tooltip,
+	Legend,
+	BarElement,
+	PointElement,
+	LineElement,
+	CategoryScale,
+	LinearScale,
+	LineController,
+	BarController
+} from 'chart.js';
+
+function Chart_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Chart_1);
+	ChartJS.register(LinearScale, CategoryScale, BarElement, PointElement, LineElement, Legend, Tooltip, LineController, BarController);
+
+	function triggerTooltip(chart) {
+		const tooltip = chart && chart.tooltip;
+
+		if (!tooltip) {
+			return;
+		}
+
+		if (tooltip.getActiveElements().length > 0) {
+			tooltip.setActiveElements([], { x: 0, y: 0 });
+		} else {
+			const { chartArea } = chart;
+
+			tooltip.setActiveElements([{ datasetIndex: 0, index: 2 }, { datasetIndex: 1, index: 2 }], {
+				x: (chartArea.left + chartArea.right) / 2,
+				y: (chartArea.top + chartArea.bottom) / 2
+			});
+		}
+
+		chart.update();
+	}
+
+	let chart;
+
+	onMount(() => {
+		triggerTooltip(chart);
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Chart(node, {
+			type: 'bar',
+			get data() {
+				return data;
+			},
+
+			get options() {
+				return options;
+			},
+
+			get chart() {
+				return chart;
+			},
+
+			set chart($$value) {
+				chart = $$value;
+			}
+		}),
+		'component',
+		Chart_1,
+		71,
+		0,
+		{ componentTag: 'Chart' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Chart_1 = $.hmr(Chart_1);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Chart_1[$.HMR].update(module.default);
+	});
+}
+
+export default Chart_1;
+=== 353 sandboxes/ref/components/Chart.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`chart` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 64,
+			"column": 6,
+			"character": 1167
+		},
+		"end": {
+			"line": 64,
+			"column": 11,
+			"character": 1172
+		}
+	}
+]
+
+=== 1139 sandboxes/scatter/components/Chart.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Chart[$.FILENAME] = 'sandboxes/scatter/components/Chart.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Scatter } from 'svelte-chartjs';
+import { data } from './data.js';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	LineElement,
+	CategoryScale,
+	LinearScale,
+	PointElement
+} from 'chart.js';
+
+function Chart($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Chart);
+	ChartJS.register(Title, Tooltip, Legend, LineElement, CategoryScale, LinearScale, PointElement);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Scatter(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		Chart,
+		27,
+		0,
+		{ componentTag: 'Scatter' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Chart = $.hmr(Chart);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Chart[$.HMR].update(module.default);
+	});
+}
+
+export default Chart;
+=== 1422 sites/docs/src/lib/components/Header.svelte	css
+
+  header.svelte-u9ccss {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    z-index: 100;
+  }
+
+  .left.svelte-u9ccss {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .menu-btn.svelte-u9ccss {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-text);
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+  }
+
+  .menu-btn.svelte-u9ccss:hover {
+    background: var(--color-bg-secondary);
+  }
+
+  .logo.svelte-u9ccss {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-text);
+  }
+
+  .logo.svelte-u9ccss:hover {
+    text-decoration: none;
+  }
+
+  nav.svelte-u9ccss {
+    display: flex;
+    gap: 1rem;
+  }
+
+  nav.svelte-u9ccss a:where(.svelte-u9ccss) {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+  }
+
+  nav.svelte-u9ccss a:where(.svelte-u9ccss):hover {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    .menu-btn.svelte-u9ccss {
+      display: flex;
+    }
+
+    .link-label.svelte-u9ccss {
+      display: none;
+    }
+  }
+
+=== 3457 sites/docs/src/lib/components/Header.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Header[$.FILENAME] = 'sites/docs/src/lib/components/Header.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { base } from '$app/paths';
+import ThemeToggle from './ThemeToggle.svelte';
+
+var root = $.add_locations($.from_html(`<header class="svelte-u9ccss"><div class="left svelte-u9ccss"><button class="menu-btn svelte-u9ccss" aria-label="Toggle menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></button> <a class="logo svelte-u9ccss"><img alt="svelte-chartjs" width="28" height="28"/> <span>svelte-chartjs</span></a></div> <nav class="svelte-u9ccss"><a href="https://github.com/SauravKanchan/svelte-chartjs" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="svelte-u9ccss"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg> <span class="link-label svelte-u9ccss">GitHub</span></a> <a href="https://www.npmjs.com/package/svelte-chartjs" target="_blank" rel="noopener noreferrer" aria-label="npm" class="svelte-u9ccss"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M0 0v16h16V0H0zm13.2 13.2H9.6V4.4H6.4v8.8H2.8V2.8h10.4v10.4z"></path></svg> <span class="link-label svelte-u9ccss">npm</span></a> <!></nav></header>`), Header[$.FILENAME], [
+	[
+		7,
+		0,
+		[
+			[
+				8,
+				2,
+				[[9, 4, [[10, 6, [[11, 8]]]]], [19, 4, [[20, 6], [26, 6]]]]
+			],
+
+			[
+				29,
+				2,
+				[
+					[30, 4, [[36, 6, [[37, 8]]], [41, 6]]],
+					[43, 4, [[49, 6, [[50, 8]]], [54, 6]]]
+				]
+			]
+		]
+	]
+]);
+
+function Header($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Header);
+
+	let onToggleSidebar = $.prop($$props, 'onToggleSidebar', 3, () => {});
+	var $$exports = { ...$.legacy_api() };
+	var header = root();
+	var div = $.child(header);
+	var button = $.child(div);
+	var a = $.sibling(button, 2);
+	var img = $.child(a);
+
+	$.next(2);
+	$.reset(a);
+	$.reset(div);
+
+	var nav = $.sibling(div, 2);
+	var node = $.sibling($.child(nav), 4);
+
+	$.add_svelte_meta(() => ThemeToggle(node, {}), 'component', Header, 56, 4, { componentTag: 'ThemeToggle' });
+	$.reset(nav);
+	$.reset(header);
+
+	$.template_effect(() => {
+		$.set_attribute(a, 'href', `${base}/`);
+		$.set_attribute(img, 'src', `${base}/favicon.png`);
+	});
+
+	$.delegated('click', button, function (...$$args) {
+		$.apply(onToggleSidebar, this, $$args, Header, [9, 38]);
+	});
+
+	root.hydrate_assign_locations(header);
+	$.append($$anchor, header);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Header = $.hmr(Header);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-u9ccss');
+		Header[$.HMR].update(module.default);
+	});
+}
+
+export default Header;
+
+$.delegate(['click']);
+=== 1375 sites/docs/src/lib/components/Sidebar.svelte	css
+
+  .overlay.svelte-1b25erl {
+    display: none;
+  }
+
+  aside.svelte-1b25erl {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    border-right: 1px solid var(--color-border);
+    background: var(--color-bg-secondary);
+    overflow-y: auto;
+    padding: 1.25rem 0;
+    z-index: 90;
+  }
+
+  nav.svelte-1b25erl {
+    display: flex;
+    flex-direction: column;
+  }
+
+  h4.svelte-1b25erl {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-secondary);
+    padding: 0.75rem 1.25rem 0.25rem;
+    margin: 0;
+  }
+
+  a.svelte-1b25erl {
+    padding: 0.35rem 1.25rem;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    border-left: 3px solid transparent;
+  }
+
+  a.svelte-1b25erl:hover {
+    background: var(--color-border);
+    text-decoration: none;
+  }
+
+  a.active.svelte-1b25erl {
+    color: var(--color-primary);
+    border-left-color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .overlay.svelte-1b25erl {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 89;
+    }
+
+    aside.svelte-1b25erl {
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+    }
+
+    aside.open.svelte-1b25erl {
+      transform: translateX(0);
+    }
+  }
+
+=== 5978 sites/docs/src/lib/components/Sidebar.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Sidebar[$.FILENAME] = 'sites/docs/src/lib/components/Sidebar.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { page } from '$app/state';
+import { base } from '$app/paths';
+
+var root = $.add_locations($.from_html(`<div class="overlay svelte-1b25erl" role="button" tabindex="-1"></div>`), Sidebar[$.FILENAME], [[35, 2]]);
+var root_1 = $.add_locations($.from_html(`<a> </a>`), Sidebar[$.FILENAME], [[54, 6]]);
+var root_2 = $.add_locations($.from_html(`<a> </a>`), Sidebar[$.FILENAME], [[63, 6]]);
+var root_3 = $.add_locations($.from_html(`<a> </a>`), Sidebar[$.FILENAME], [[72, 6]]);
+
+var root_4 = $.add_locations($.from_html(`<!> <aside><nav class="svelte-1b25erl"><a>Home</a> <h4 class="svelte-1b25erl">Charts</h4> <!> <h4 class="svelte-1b25erl">Examples</h4> <!> <h4 class="svelte-1b25erl">Guides</h4> <!> <h4 class="svelte-1b25erl">Reference</h4> <a>API</a></nav></aside>`, 1), Sidebar[$.FILENAME], [
+	[
+		44,
+		0,
+		[
+			[
+				45,
+				2,
+				[[46, 4], [52, 4], [61, 4], [70, 4], [79, 4], [80, 4]]
+			]
+		]
+	]
+]);
+
+function Sidebar($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Sidebar);
+
+	let open = $.prop($$props, 'open', 15, false);
+
+	const charts = [
+		{ href: '/charts/bar', label: 'Bar' },
+		{ href: '/charts/line', label: 'Line' },
+		{ href: '/charts/pie', label: 'Pie' },
+		{ href: '/charts/doughnut', label: 'Doughnut' },
+		{ href: '/charts/radar', label: 'Radar' },
+		{ href: '/charts/polar', label: 'Polar Area' },
+		{ href: '/charts/bubble', label: 'Bubble' },
+		{ href: '/charts/scatter', label: 'Scatter' }
+	];
+
+	const examples = [
+		{ href: '/examples/ref', label: 'Chart Instance' },
+		{ href: '/examples/events', label: 'Events' },
+		{ href: '/examples/horizontal-bar', label: 'Horizontal Bar' },
+		{ href: '/examples/stacked-bar', label: 'Stacked Bar' },
+		{ href: '/examples/multitype', label: 'Mixed Chart' },
+		{ href: '/examples/gradient', label: 'Gradient' }
+	];
+
+	const guides = [{ href: '/guides/reactivity', label: 'Reactive Data' }];
+
+	function closeOnMobile() {
+		open(false);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_4();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var div = root();
+
+			$.delegated('click', div, closeOnMobile);
+			$.delegated('keydown', div, closeOnMobile);
+			root.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (open()) $$render(consequent);
+			}),
+			'if',
+			Sidebar,
+			34,
+			0
+		);
+	}
+
+	var aside = $.sibling(node, 2);
+	let classes;
+	var nav = $.child(aside);
+	var a = $.child(nav);
+	let classes_1;
+	var node_1 = $.sibling(a, 4);
+
+	$.add_svelte_meta(
+		() => $.each(node_1, 17, () => charts, $.index, ($$anchor, $$item) => {
+			let href = () => $.get($$item).href;
+
+			href();
+
+			let label = () => $.get($$item).label;
+
+			label();
+
+			var a_1 = root_1();
+			let classes_2;
+			var text = $.only_child(a_1, true);
+
+			$.template_effect(() => {
+				$.set_attribute(a_1, 'href', `${base}${href()}`);
+
+				classes_2 = $.set_class(a_1, 1, 'svelte-1b25erl', null, classes_2, {
+					active: $.strict_equals(page.url.pathname, `${base}${href()}`)
+				});
+
+				$.set_text(text, label());
+			});
+
+			$.delegated('click', a_1, closeOnMobile);
+			root_1.hydrate_assign_locations(a_1);
+			$.append($$anchor, a_1);
+		}),
+		'each',
+		Sidebar,
+		53,
+		4
+	);
+
+	var node_2 = $.sibling(node_1, 4);
+
+	$.add_svelte_meta(
+		() => $.each(node_2, 17, () => examples, $.index, ($$anchor, $$item) => {
+			let href = () => $.get($$item).href;
+
+			href();
+
+			let label = () => $.get($$item).label;
+
+			label();
+
+			var a_2 = root_2();
+			let classes_3;
+			var text_1 = $.only_child(a_2, true);
+
+			$.template_effect(() => {
+				$.set_attribute(a_2, 'href', `${base}${href()}`);
+
+				classes_3 = $.set_class(a_2, 1, 'svelte-1b25erl', null, classes_3, {
+					active: $.strict_equals(page.url.pathname, `${base}${href()}`)
+				});
+
+				$.set_text(text_1, label());
+			});
+
+			$.delegated('click', a_2, closeOnMobile);
+			root_2.hydrate_assign_locations(a_2);
+			$.append($$anchor, a_2);
+		}),
+		'each',
+		Sidebar,
+		62,
+		4
+	);
+
+	var node_3 = $.sibling(node_2, 4);
+
+	$.add_svelte_meta(
+		() => $.each(node_3, 17, () => guides, $.index, ($$anchor, $$item) => {
+			let href = () => $.get($$item).href;
+
+			href();
+
+			let label = () => $.get($$item).label;
+
+			label();
+
+			var a_3 = root_3();
+			let classes_4;
+			var text_2 = $.only_child(a_3, true);
+
+			$.template_effect(() => {
+				$.set_attribute(a_3, 'href', `${base}${href()}`);
+
+				classes_4 = $.set_class(a_3, 1, 'svelte-1b25erl', null, classes_4, {
+					active: $.strict_equals(page.url.pathname, `${base}${href()}`)
+				});
+
+				$.set_text(text_2, label());
+			});
+
+			$.delegated('click', a_3, closeOnMobile);
+			root_3.hydrate_assign_locations(a_3);
+			$.append($$anchor, a_3);
+		}),
+		'each',
+		Sidebar,
+		71,
+		4
+	);
+
+	var a_4 = $.sibling(node_3, 4);
+	let classes_5;
+
+	$.reset(nav);
+	$.reset(aside);
+
+	$.template_effect(() => {
+		classes = $.set_class(aside, 1, 'svelte-1b25erl', null, classes, { open: open() });
+		$.set_attribute(a, 'href', `${base}/`);
+		classes_1 = $.set_class(a, 1, 'svelte-1b25erl', null, classes_1, { active: $.strict_equals(page.url.pathname, `${base}/`) });
+		$.set_attribute(a_4, 'href', `${base}/api`);
+		classes_5 = $.set_class(a_4, 1, 'svelte-1b25erl', null, classes_5, { active: $.strict_equals(page.url.pathname, `${base}/api`) });
+	});
+
+	$.delegated('click', a, closeOnMobile);
+	$.delegated('click', a_4, closeOnMobile);
+	root_4.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Sidebar = $.hmr(Sidebar);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-1b25erl');
+		Sidebar[$.HMR].update(module.default);
+	});
+}
+
+export default Sidebar;
+
+$.delegate(['click', 'keydown']);
+=== 2055 sites/docs/src/lib/components/Sidebar.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 44,
+			"column": 7,
+			"character": 1209
+		},
+		"end": {
+			"line": 44,
+			"column": 17,
+			"character": 1219
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 48,
+			"column": 6,
+			"character": 1266
+		},
+		"end": {
+			"line": 48,
+			"column": 53,
+			"character": 1313
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 56,
+			"column": 8,
+			"character": 1466
+		},
+		"end": {
+			"line": 56,
+			"column": 61,
+			"character": 1519
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 65,
+			"column": 8,
+			"character": 1695
+		},
+		"end": {
+			"line": 65,
+			"column": 61,
+			"character": 1748
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 74,
+			"column": 8,
+			"character": 1920
+		},
+		"end": {
+			"line": 74,
+			"column": 61,
+			"character": 1973
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 82,
+			"column": 6,
+			"character": 2101
+		},
+		"end": {
+			"line": 82,
+			"column": 56,
+			"character": 2151
+		}
+	}
+]
+
+=== 1280 sites/docs/src/lib/components/TableOfContents.svelte	css
+
+  .toc.svelte-1240kco {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+    align-self: flex-start;
+    width: var(--toc-width);
+    flex-shrink: 0;
+    max-height: calc(100vh - var(--header-height) - 4rem);
+    overflow-y: auto;
+  }
+
+  .toc-title.svelte-1240kco {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-secondary);
+    margin: 0 0 0.75rem 0;
+  }
+
+  ul.svelte-1240kco {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-left: 1px solid var(--color-border);
+  }
+
+  li.svelte-1240kco {
+    margin: 0;
+  }
+
+  li.indent.svelte-1240kco {
+    padding-left: 0.75rem;
+  }
+
+  a.svelte-1240kco {
+    display: block;
+    padding: 0.25rem 0 0.25rem 0.75rem;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    margin-left: -1px;
+    transition:
+      color 0.15s,
+      border-color 0.15s;
+  }
+
+  a.svelte-1240kco:hover {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  a.active.svelte-1240kco {
+    color: var(--color-primary);
+    border-left-color: var(--color-primary);
+  }
+
+  @media (max-width: 1280px) {
+    .toc.svelte-1240kco {
+      display: none;
+    }
+  }
+
+=== 3227 sites/docs/src/lib/components/TableOfContents.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+TableOfContents[$.FILENAME] = 'sites/docs/src/lib/components/TableOfContents.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+
+var root = $.add_locations($.from_html(`<li><a> </a></li>`), TableOfContents[$.FILENAME], [[49, 8, [[50, 10]]]]);
+var root_1 = $.add_locations($.from_html(`<nav class="toc svelte-1240kco" aria-label="Table of contents"><h4 class="toc-title svelte-1240kco">On this page</h4> <ul class="svelte-1240kco"></ul></nav>`), TableOfContents[$.FILENAME], [[45, 2, [[46, 4], [47, 4]]]]);
+
+function TableOfContents($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, TableOfContents);
+
+	/** @type {{ article: HTMLElement }} */
+	let headings = $.tag($.state($.proxy([])), 'headings');
+
+	let activeId = $.tag($.state(''), 'activeId');
+
+	onMount(() => {
+		if (!$$props.article) return;
+
+		const nodes = $$props.article.querySelectorAll('h2[id], h3[id]');
+
+		$.set(
+			headings,
+			Array.from(nodes).map((el) => ({
+				id: el.id,
+				text: el.textContent ?? '',
+				level: $.strict_equals(el.tagName, 'H3') ? 3 : 2
+			})),
+			true
+		);
+
+		if ($.get(headings).length < 2) {
+			$.set(headings, [], true);
+
+			return;
+		}
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting) {
+						$.set(activeId, entry.target.id, true);
+					}
+				}
+			},
+			{ rootMargin: '-80px 0px -60% 0px' }
+		);
+
+		for (const node of nodes) {
+			observer.observe(node);
+		}
+
+		return () => observer.disconnect();
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node_1 = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var nav = root_1();
+			var ul = $.sibling($.child(nav), 2);
+
+			$.add_svelte_meta(
+				() => $.each(ul, 21, () => $.get(headings), $.index, ($$anchor, heading) => {
+					var li = root();
+					let classes;
+					var a = $.child(li);
+					let classes_1;
+					var text = $.only_child(a, true);
+
+					$.reset(li);
+
+					$.template_effect(() => {
+						classes = $.set_class(li, 1, 'svelte-1240kco', null, classes, { indent: $.strict_equals($.get(heading).level, 3) });
+						$.set_attribute(a, 'href', `#${$.get(heading).id ?? ''}`);
+						classes_1 = $.set_class(a, 1, 'svelte-1240kco', null, classes_1, { active: $.strict_equals($.get(activeId), $.get(heading).id) });
+						$.set_text(text, $.get(heading).text);
+					});
+
+					root.hydrate_assign_locations(li);
+					$.append($$anchor, li);
+				}),
+				'each',
+				TableOfContents,
+				48,
+				6
+			);
+
+			$.reset(ul);
+			$.reset(nav);
+			root_1.hydrate_assign_locations(nav);
+			$.append($$anchor, nav);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if ($.get(headings).length >= 2) $$render(consequent);
+			}),
+			'if',
+			TableOfContents,
+			44,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	TableOfContents = $.hmr(TableOfContents);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-1240kco');
+		TableOfContents[$.HMR].update(module.default);
+	});
+}
+
+export default TableOfContents;
+=== 689 sites/docs/src/lib/components/TableOfContents.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 49,
+			"column": 12,
+			"character": 1075
+		},
+		"end": {
+			"line": 49,
+			"column": 46,
+			"character": 1109
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 50,
+			"column": 34,
+			"character": 1145
+		},
+		"end": {
+			"line": 50,
+			"column": 72,
+			"character": 1183
+		}
+	}
+]
+
+=== 460 sites/docs/src/lib/components/ThemeToggle.svelte	css
+
+  .theme-toggle.svelte-8xukvy {
+    background: none;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    padding: 0.35rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      color 0.15s,
+      background 0.15s;
+  }
+
+  .theme-toggle.svelte-8xukvy:hover {
+    color: var(--color-primary);
+    background: var(--color-bg-secondary);
+  }
+
+=== 3261 sites/docs/src/lib/components/ThemeToggle.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ThemeToggle[$.FILENAME] = 'sites/docs/src/lib/components/ThemeToggle.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_svg(`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`), ThemeToggle[$.FILENAME], [
+	[
+		33,
+		4,
+		[
+			[43, 6],
+			[44, 6],
+			[45, 6],
+			[46, 6],
+			[47, 6],
+			[48, 6],
+			[49, 6],
+			[50, 6],
+			[51, 6]
+		]
+	]
+]);
+
+var root_1 = $.add_locations($.from_svg(`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`), ThemeToggle[$.FILENAME], [[54, 4, [[64, 6]]]]);
+var root_2 = $.add_locations($.from_html(`<button class="theme-toggle svelte-8xukvy" aria-label="Toggle theme"><!></button>`), ThemeToggle[$.FILENAME], [[31, 0]]);
+
+function ThemeToggle($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ThemeToggle);
+
+	let theme = $.tag($.state('light'), 'theme');
+
+	function getSystemTheme() {
+		return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+	}
+
+	function applyTheme(t) {
+		$.set(theme, t, true);
+		document.documentElement.setAttribute('data-theme', t);
+	}
+
+	$.user_effect(() => {
+		const saved = localStorage.getItem('theme');
+
+		if ($.strict_equals(saved, 'light') || $.strict_equals(saved, 'dark')) {
+			$.set(theme, saved, true);
+		} else {
+			$.set(theme, getSystemTheme(), true);
+		}
+	});
+
+	function toggle() {
+		const next = $.strict_equals($.get(theme), 'dark') ? 'light' : 'dark';
+
+		applyTheme(next);
+		localStorage.setItem('theme', next);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var button = root_2();
+	var node = $.child(button);
+
+	{
+		var consequent = ($$anchor) => {
+			var svg = root();
+
+			root.hydrate_assign_locations(svg);
+			$.append($$anchor, svg);
+		};
+
+		var alternate = ($$anchor) => {
+			var svg_1 = root_1();
+
+			root_1.hydrate_assign_locations(svg_1);
+			$.append($$anchor, svg_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.strict_equals($.get(theme), 'dark')) $$render(consequent); else $$render(alternate, -1);
+			}),
+			'if',
+			ThemeToggle,
+			32,
+			2
+		);
+	}
+
+	$.reset(button);
+	$.delegated('click', button, toggle);
+	root_2.hydrate_assign_locations(button);
+	$.append($$anchor, button);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	ThemeToggle = $.hmr(ThemeToggle);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-8xukvy');
+		ThemeToggle[$.HMR].update(module.default);
+	});
+}
+
+export default ThemeToggle;
+
+$.delegate(['click']);
+=== 1698 sites/docs/src/lib/demos/BarDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+BarDemo[$.FILENAME] = 'sites/docs/src/lib/demos/BarDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Bar } from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	BarElement,
+	CategoryScale,
+	LinearScale
+} from 'chart.js';
+
+function BarDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, BarDemo);
+	ChartJS.register(Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale);
+
+	const data = {
+		labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+		datasets: [
+			{
+				label: '% of Votes',
+				data: [12, 19, 3, 5, 2, 3],
+				backgroundColor: [
+					'rgba(255, 134,159,0.4)',
+					'rgba(98,  182, 239,0.4)',
+					'rgba(255, 218, 128,0.4)',
+					'rgba(113, 205, 205,0.4)',
+					'rgba(170, 128, 252,0.4)',
+					'rgba(255, 177, 101,0.4)'
+				],
+				borderWidth: 2,
+				borderColor: [
+					'rgba(255, 134, 159, 1)',
+					'rgba(98,  182, 239, 1)',
+					'rgba(255, 218, 128, 1)',
+					'rgba(113, 205, 205, 1)',
+					'rgba(170, 128, 252, 1)',
+					'rgba(255, 177, 101, 1)'
+				]
+			}
+		]
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Bar(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		BarDemo,
+		50,
+		0,
+		{ componentTag: 'Bar' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	BarDemo = $.hmr(BarDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		BarDemo[$.HMR].update(module.default);
+	});
+}
+
+export default BarDemo;
+=== 1551 sites/docs/src/lib/demos/BubbleDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+BubbleDemo[$.FILENAME] = 'sites/docs/src/lib/demos/BubbleDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Bubble } from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	PointElement,
+	LinearScale
+} from 'chart.js';
+
+function BubbleDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, BubbleDemo);
+	ChartJS.register(Title, Tooltip, Legend, PointElement, LinearScale);
+
+	const data = {
+		labels: 'Bubble',
+		datasets: [
+			{
+				label: 'John',
+				data: [{ x: 3, y: 7, r: 10 }],
+				backgroundColor: '#ff6384',
+				hoverBackgroundColor: '#ff6384'
+			},
+
+			{
+				label: 'Peter',
+				data: [{ x: 3.2, y: 7, r: 10 }],
+				backgroundColor: '#44e4ee',
+				hoverBackgroundColor: '#44e4ee'
+			},
+
+			{
+				label: 'Donald',
+				data: [{ x: 3.4, y: 7, r: 10 }],
+				backgroundColor: '#62088A',
+				hoverBackgroundColor: '#62088A'
+			}
+		]
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Bubble(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		BubbleDemo,
+		39,
+		0,
+		{ componentTag: 'Bubble' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	BubbleDemo = $.hmr(BubbleDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		BubbleDemo[$.HMR].update(module.default);
+	});
+}
+
+export default BubbleDemo;
+=== 1412 sites/docs/src/lib/demos/DoughnutDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+DoughnutDemo[$.FILENAME] = 'sites/docs/src/lib/demos/DoughnutDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Doughnut } from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	ArcElement,
+	CategoryScale
+} from 'chart.js';
+
+function DoughnutDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, DoughnutDemo);
+	ChartJS.register(Title, Tooltip, Legend, ArcElement, CategoryScale);
+
+	const data = {
+		labels: ['Red', 'Green', 'Yellow', 'Grey', 'Dark Grey'],
+		datasets: [
+			{
+				data: [300, 50, 100, 40, 120],
+				backgroundColor: ['#F7464A', '#46BFBD', '#FDB45C', '#949FB1', '#4D5360'],
+				hoverBackgroundColor: ['#FF5A5E', '#5AD3D1', '#FFC870', '#A8B3C5', '#616774']
+			}
+		]
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Doughnut(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		DoughnutDemo,
+		38,
+		0,
+		{ componentTag: 'Doughnut' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	DoughnutDemo = $.hmr(DoughnutDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		DoughnutDemo[$.HMR].update(module.default);
+	});
+}
+
+export default DoughnutDemo;
+=== 255 sites/docs/src/lib/demos/EventsDemo.svelte	css
+
+  .event-output.svelte-rttpc5 {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+
+=== 3072 sites/docs/src/lib/demos/EventsDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+EventsDemo[$.FILENAME] = 'sites/docs/src/lib/demos/EventsDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+import {
+	Chart,
+	getDatasetAtEvent,
+	getElementAtEvent,
+	getElementsAtEvent
+} from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Tooltip,
+	Legend,
+	BarElement,
+	PointElement,
+	LineElement,
+	CategoryScale,
+	LinearScale,
+	LineController,
+	BarController
+} from 'chart.js';
+
+var root = $.add_locations($.from_html(`<!> <p class="event-output svelte-rttpc5"> </p>`, 1), EventsDemo[$.FILENAME], [[97, 0]]);
+
+function EventsDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, EventsDemo);
+	ChartJS.register(LinearScale, CategoryScale, BarElement, PointElement, LineElement, Legend, Tooltip, LineController, BarController);
+
+	const labels = [
+		'January',
+		'February',
+		'March',
+		'April',
+		'May',
+		'June',
+		'July'
+	];
+
+	const data = {
+		labels,
+		datasets: [
+			{
+				type: 'line',
+				label: 'Dataset 1',
+				borderColor: 'rgb(255, 99, 132)',
+				borderWidth: 2,
+				fill: false,
+				data: labels.map(() => Math.random() * 1000)
+			},
+
+			{
+				type: 'bar',
+				label: 'Dataset 2',
+				backgroundColor: 'rgb(75, 192, 192)',
+				data: labels.map(() => Math.random() * 1000),
+				borderColor: 'white',
+				borderWidth: 2
+			},
+
+			{
+				type: 'bar',
+				label: 'Dataset 3',
+				backgroundColor: 'rgb(53, 162, 235)',
+				data: labels.map(() => Math.random() * 1000)
+			}
+		]
+	};
+
+	const options = { scales: { y: { beginAtZero: true } } };
+	let chart = $.tag($.state(null), 'chart');
+	let lastEvent = $.tag($.state('Click the chart to see event data'), 'lastEvent');
+
+	function onClick(event) {
+		if (!$.get(chart)) return;
+
+		const dataset = getDatasetAtEvent($.get(chart), event);
+		const element = getElementAtEvent($.get(chart), event);
+		const elements = getElementsAtEvent($.get(chart), event);
+
+		if (element.length > 0) {
+			const { datasetIndex, index } = element[0];
+
+			$.set(lastEvent, `Clicked: ${data.labels[index]} — ${data.datasets[datasetIndex].label} (${elements.length} element(s) at index)`);
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Chart(node, {
+			type: 'bar',
+			onclick: onClick,
+			get data() {
+				return data;
+			},
+
+			get options() {
+				return options;
+			},
+
+			get chart() {
+				return $.get(chart);
+			},
+
+			set chart($$value) {
+				$.set(chart, $$value, true);
+			}
+		}),
+		'component',
+		EventsDemo,
+		96,
+		0,
+		{ componentTag: 'Chart' }
+	);
+
+	var p = $.sibling(node, 2);
+	var text = $.only_child(p, true);
+
+	$.template_effect(() => $.set_text(text, $.get(lastEvent)));
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	EventsDemo = $.hmr(EventsDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-rttpc5');
+		EventsDemo[$.HMR].update(module.default);
+	});
+}
+
+export default EventsDemo;
+=== 2251 sites/docs/src/lib/demos/GradientDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+GradientDemo[$.FILENAME] = 'sites/docs/src/lib/demos/GradientDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+import { Line } from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	LineElement,
+	LinearScale,
+	PointElement,
+	CategoryScale,
+	Filler
+} from 'chart.js';
+
+function GradientDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, GradientDemo);
+	ChartJS.register(Title, Tooltip, Legend, LineElement, LinearScale, PointElement, CategoryScale, Filler);
+
+	let chart = $.tag($.state(null), 'chart');
+
+	const labels = [
+		'January',
+		'February',
+		'March',
+		'April',
+		'May',
+		'June',
+		'July'
+	];
+
+	let data = $.tag(
+		$.state($.proxy({
+			labels,
+			datasets: [
+				{
+					label: 'Sales',
+					data: [65, 59, 80, 81, 56, 55, 40],
+					fill: true,
+					borderColor: 'rgb(75, 192, 192)',
+					backgroundColor: 'rgba(75, 192, 192, 0.2)',
+					tension: 0.4
+				}
+			]
+		})),
+		'data'
+	);
+
+	onMount(() => {
+		if (!$.get(chart)) return;
+
+		const ctx = $.get(chart).ctx;
+		const gradient = ctx.createLinearGradient(0, 0, 0, $.get(chart).chartArea.bottom);
+
+		gradient.addColorStop(0, 'rgba(75, 192, 192, 0.6)');
+		gradient.addColorStop(1, 'rgba(75, 192, 192, 0.0)');
+
+		$.set(
+			data,
+			{
+				...$.get(data),
+				datasets: [{ ...$.get(data).datasets[0], backgroundColor: gradient }]
+			},
+			true
+		);
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Line(node, {
+			get data() {
+				return $.get(data);
+			},
+
+			options: {
+				responsive: true,
+				plugins: { title: { display: true, text: 'Gradient Fill' } }
+			},
+
+			get chart() {
+				return $.get(chart);
+			},
+
+			set chart($$value) {
+				$.set(chart, $$value, true);
+			}
+		}),
+		'component',
+		GradientDemo,
+		73,
+		0,
+		{ componentTag: 'Line' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	GradientDemo = $.hmr(GradientDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		GradientDemo[$.HMR].update(module.default);
+	});
+}
+
+export default GradientDemo;
+=== 1847 sites/docs/src/lib/demos/HorizontalBarDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+HorizontalBarDemo[$.FILENAME] = 'sites/docs/src/lib/demos/HorizontalBarDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Bar } from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	BarElement,
+	CategoryScale,
+	LinearScale
+} from 'chart.js';
+
+function HorizontalBarDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, HorizontalBarDemo);
+	ChartJS.register(Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale);
+
+	const data = {
+		labels: [
+			'January',
+			'February',
+			'March',
+			'April',
+			'May',
+			'June',
+			'July'
+		],
+		datasets: [
+			{
+				label: 'Dataset 1',
+				data: [65, 59, 80, 81, 56, 55, 40],
+				backgroundColor: 'rgba(255, 99, 132, 0.5)',
+				borderColor: 'rgb(255, 99, 132)',
+				borderWidth: 1
+			},
+
+			{
+				label: 'Dataset 2',
+				data: [28, 48, 40, 19, 86, 27, 90],
+				backgroundColor: 'rgba(53, 162, 235, 0.5)',
+				borderColor: 'rgb(53, 162, 235)',
+				borderWidth: 1
+			}
+		]
+	};
+
+	const options = {
+		indexAxis: 'y',
+		responsive: true,
+		plugins: {
+			legend: { position: 'top' },
+			title: { display: true, text: 'Horizontal Bar Chart' }
+		}
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Bar(node, {
+			get data() {
+				return data;
+			},
+
+			get options() {
+				return options;
+			}
+		}),
+		'component',
+		HorizontalBarDemo,
+		57,
+		0,
+		{ componentTag: 'Bar' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	HorizontalBarDemo = $.hmr(HorizontalBarDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		HorizontalBarDemo[$.HMR].update(module.default);
+	});
+}
+
+export default HorizontalBarDemo;
+=== 2510 sites/docs/src/lib/demos/LineDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+LineDemo[$.FILENAME] = 'sites/docs/src/lib/demos/LineDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Line } from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	LineElement,
+	LinearScale,
+	PointElement,
+	CategoryScale
+} from 'chart.js';
+
+function LineDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, LineDemo);
+	ChartJS.register(Title, Tooltip, Legend, LineElement, LinearScale, PointElement, CategoryScale);
+
+	const data = {
+		labels: [
+			'January',
+			'February',
+			'March',
+			'April',
+			'May',
+			'June',
+			'July'
+		],
+		datasets: [
+			{
+				label: 'My First dataset',
+				fill: true,
+				lineTension: 0.3,
+				backgroundColor: 'rgba(225, 204,230, .3)',
+				borderColor: 'rgb(205, 130, 158)',
+				borderCapStyle: 'butt',
+				borderDash: [],
+				borderDashOffset: 0.0,
+				borderJoinStyle: 'miter',
+				pointBorderColor: 'rgb(205, 130,1 58)',
+				pointBackgroundColor: 'rgb(255, 255, 255)',
+				pointBorderWidth: 10,
+				pointHoverRadius: 5,
+				pointHoverBackgroundColor: 'rgb(0, 0, 0)',
+				pointHoverBorderColor: 'rgba(220, 220, 220,1)',
+				pointHoverBorderWidth: 2,
+				pointRadius: 1,
+				pointHitRadius: 10,
+				data: [65, 59, 80, 81, 56, 55, 40]
+			},
+
+			{
+				label: 'My Second dataset',
+				fill: true,
+				lineTension: 0.3,
+				backgroundColor: 'rgba(184, 185, 210, .3)',
+				borderColor: 'rgb(35, 26, 136)',
+				borderCapStyle: 'butt',
+				borderDash: [],
+				borderDashOffset: 0.0,
+				borderJoinStyle: 'miter',
+				pointBorderColor: 'rgb(35, 26, 136)',
+				pointBackgroundColor: 'rgb(255, 255, 255)',
+				pointBorderWidth: 10,
+				pointHoverRadius: 5,
+				pointHoverBackgroundColor: 'rgb(0, 0, 0)',
+				pointHoverBorderColor: 'rgba(220, 220, 220, 1)',
+				pointHoverBorderWidth: 2,
+				pointRadius: 1,
+				pointHitRadius: 10,
+				data: [28, 48, 40, 19, 86, 27, 90]
+			}
+		]
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Line(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		LineDemo,
+		73,
+		0,
+		{ componentTag: 'Line' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	LineDemo = $.hmr(LineDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		LineDemo[$.HMR].update(module.default);
+	});
+}
+
+export default LineDemo;
+=== 2197 sites/docs/src/lib/demos/MultitypeDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+MultitypeDemo[$.FILENAME] = 'sites/docs/src/lib/demos/MultitypeDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Chart } from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Tooltip,
+	Legend,
+	BarElement,
+	PointElement,
+	LineElement,
+	CategoryScale,
+	LinearScale,
+	LineController,
+	BarController
+} from 'chart.js';
+
+function MultitypeDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, MultitypeDemo);
+	ChartJS.register(Tooltip, Legend, BarElement, PointElement, LineElement, CategoryScale, LinearScale, LineController, BarController);
+
+	const labels = [
+		'January',
+		'February',
+		'March',
+		'April',
+		'May',
+		'June',
+		'July'
+	];
+
+	const data = {
+		labels,
+		datasets: [
+			{
+				type: 'line',
+				label: 'Line Dataset',
+				borderColor: 'rgb(255, 99, 132)',
+				backgroundColor: 'rgba(255, 99, 132, 0.5)',
+				borderWidth: 2,
+				fill: false,
+				data: [65, 59, 80, 81, 56, 55, 40]
+			},
+
+			{
+				type: 'bar',
+				label: 'Bar Dataset 1',
+				backgroundColor: 'rgba(75, 192, 192, 0.5)',
+				borderColor: 'rgb(75, 192, 192)',
+				borderWidth: 1,
+				data: [28, 48, 40, 19, 86, 27, 90]
+			},
+
+			{
+				type: 'bar',
+				label: 'Bar Dataset 2',
+				backgroundColor: 'rgba(53, 162, 235, 0.5)',
+				borderColor: 'rgb(53, 162, 235)',
+				borderWidth: 1,
+				data: [45, 25, 60, 36, 72, 43, 58]
+			}
+		]
+	};
+
+	const options = {
+		responsive: true,
+		plugins: { title: { display: true, text: 'Mixed Chart (Line + Bar)' } },
+		scales: { y: { beginAtZero: true } }
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Chart(node, {
+			type: 'bar',
+			get data() {
+				return data;
+			},
+
+			get options() {
+				return options;
+			}
+		}),
+		'component',
+		MultitypeDemo,
+		85,
+		0,
+		{ componentTag: 'Chart' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	MultitypeDemo = $.hmr(MultitypeDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		MultitypeDemo[$.HMR].update(module.default);
+	});
+}
+
+export default MultitypeDemo;
+=== 1446 sites/docs/src/lib/demos/PieDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+PieDemo[$.FILENAME] = 'sites/docs/src/lib/demos/PieDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Pie } from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	ArcElement,
+	CategoryScale
+} from 'chart.js';
+
+function PieDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, PieDemo);
+	ChartJS.register(Title, Tooltip, Legend, ArcElement, CategoryScale);
+
+	const data = {
+		labels: ['Red', 'Green', 'Yellow', 'Grey', 'Dark Grey'],
+		datasets: [
+			{
+				data: [300, 50, 100, 40, 120],
+				backgroundColor: [
+					'#F7464A',
+					'#46BFBD',
+					'#FDB45C',
+					'#949FB1',
+					'#4D5360',
+					'#AC64AD'
+				],
+				hoverBackgroundColor: [
+					'#FF5A5E',
+					'#5AD3D1',
+					'#FFC870',
+					'#A8B3C5',
+					'#616774',
+					'#DA92DB'
+				]
+			}
+		]
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Pie(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		PieDemo,
+		40,
+		0,
+		{ componentTag: 'Pie' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	PieDemo = $.hmr(PieDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		PieDemo[$.HMR].update(module.default);
+	});
+}
+
+export default PieDemo;
+=== 1447 sites/docs/src/lib/demos/PolarDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+PolarDemo[$.FILENAME] = 'sites/docs/src/lib/demos/PolarDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { PolarArea } from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	ArcElement,
+	RadialLinearScale
+} from 'chart.js';
+
+function PolarDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, PolarDemo);
+	ChartJS.register(Title, Tooltip, Legend, ArcElement, RadialLinearScale);
+
+	const data = {
+		datasets: [
+			{
+				data: [300, 50, 100, 40, 120],
+				backgroundColor: [
+					'rgba(247, 70, 74, 0.5)',
+					'rgba(70, 191, 189, 0.5)',
+					'rgba(253, 180, 92, 0.5)',
+					'rgba(148, 159, 177, 0.5)',
+					'rgba(77, 83, 96, 0.5)'
+				],
+				label: 'My dataset'
+			}
+		],
+		labels: ['Red', 'Green', 'Yellow', 'Grey', 'Dark Grey']
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => PolarArea(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		PolarDemo,
+		32,
+		0,
+		{ componentTag: 'PolarArea' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	PolarDemo = $.hmr(PolarDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		PolarDemo[$.HMR].update(module.default);
+	});
+}
+
+export default PolarDemo;
+=== 1605 sites/docs/src/lib/demos/RadarDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+RadarDemo[$.FILENAME] = 'sites/docs/src/lib/demos/RadarDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Radar } from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	PointElement,
+	RadialLinearScale,
+	LineElement
+} from 'chart.js';
+
+function RadarDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, RadarDemo);
+	ChartJS.register(Title, Tooltip, Legend, PointElement, RadialLinearScale, LineElement);
+
+	const data = {
+		labels: [
+			'Eating',
+			'Drinking',
+			'Sleeping',
+			'Designing',
+			'Coding',
+			'Cycling',
+			'Running'
+		],
+		datasets: [
+			{
+				label: 'My First dataset',
+				backgroundColor: 'rgba(194, 116, 161, 0.5)',
+				borderColor: 'rgb(194, 116, 161)',
+				data: [65, 59, 90, 81, 56, 55, 40]
+			},
+
+			{
+				label: 'My Second dataset',
+				backgroundColor: 'rgba(71, 225, 167, 0.5)',
+				borderColor: 'rgb(71, 225, 167)',
+				data: [28, 48, 40, 19, 96, 27, 100]
+			}
+		]
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Radar(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		RadarDemo,
+		49,
+		0,
+		{ componentTag: 'Radar' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	RadarDemo = $.hmr(RadarDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		RadarDemo[$.HMR].update(module.default);
+	});
+}
+
+export default RadarDemo;
+=== 434 sites/docs/src/lib/demos/ReactiveDemo.svelte	css
+
+  .controls.svelte-13cablb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  button.svelte-13cablb {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-bg-secondary);
+    color: var(--color-text);
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+
+  button.svelte-13cablb:hover {
+    background: var(--color-border);
+  }
+
+=== 4228 sites/docs/src/lib/demos/ReactiveDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ReactiveDemo[$.FILENAME] = 'sites/docs/src/lib/demos/ReactiveDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Line } from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	LineElement,
+	LinearScale,
+	PointElement,
+	CategoryScale
+} from 'chart.js';
+
+var root = $.add_locations($.from_html(`<div class="controls svelte-13cablb"><button class="svelte-13cablb">Add Data</button> <button class="svelte-13cablb">Remove Data</button> <button class="svelte-13cablb">Randomize</button> <button class="svelte-13cablb">Add Dataset</button> <button class="svelte-13cablb">Remove Dataset</button></div> <!>`, 1), ReactiveDemo[$.FILENAME], [[126, 0, [[127, 2], [128, 2], [129, 2], [130, 2], [131, 2]]]]);
+
+function ReactiveDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ReactiveDemo);
+	ChartJS.register(Title, Tooltip, Legend, LineElement, LinearScale, PointElement, CategoryScale);
+
+	const COLORS = [
+		'rgb(255, 99, 132)',
+		'rgb(75, 192, 192)',
+		'rgb(53, 162, 235)',
+		'rgb(255, 205, 86)',
+		'rgb(153, 102, 255)'
+	];
+
+	let nextLabel = $.tag($.state(7), 'nextLabel');
+
+	let data = $.tag(
+		$.state($.proxy({
+			labels: ['1', '2', '3', '4', '5', '6'],
+			datasets: [
+				{
+					label: 'Dataset 1',
+					data: [65, 59, 80, 81, 56, 55],
+					borderColor: COLORS[0],
+					backgroundColor: COLORS[0],
+					tension: 0.3
+				}
+			]
+		})),
+		'data'
+	);
+
+	function randomValue() {
+		return Math.floor(Math.random() * 100);
+	}
+
+	function addDataPoint() {
+		$.set(
+			data,
+			{
+				...$.get(data),
+				labels: [...$.get(data).labels, String($.get(nextLabel))],
+				datasets: $.get(data).datasets.map((ds) => ({ ...ds, data: [...ds.data, randomValue()] }))
+			},
+			true
+		);
+
+		$.update(nextLabel);
+	}
+
+	function removeDataPoint() {
+		if ($.get(data).labels.length <= 1) return;
+
+		$.set(
+			data,
+			{
+				...$.get(data),
+				labels: $.get(data).labels.slice(0, -1),
+				datasets: $.get(data).datasets.map((ds) => ({ ...ds, data: ds.data.slice(0, -1) }))
+			},
+			true
+		);
+	}
+
+	function randomizeData() {
+		$.set(
+			data,
+			{
+				...$.get(data),
+				datasets: $.get(data).datasets.map((ds) => ({ ...ds, data: ds.data.map(() => randomValue()) }))
+			},
+			true
+		);
+	}
+
+	function addDataset() {
+		const colorIndex = $.get(data).datasets.length % COLORS.length;
+
+		$.set(
+			data,
+			{
+				...$.get(data),
+				datasets: [
+					...$.get(data).datasets,
+					{
+						label: `Dataset ${$.get(data).datasets.length + 1}`,
+						data: $.get(data).labels.map(() => randomValue()),
+						borderColor: COLORS[colorIndex],
+						backgroundColor: COLORS[colorIndex],
+						tension: 0.3
+					}
+				]
+			},
+			true
+		);
+	}
+
+	function removeDataset() {
+		if ($.get(data).datasets.length <= 1) return;
+
+		$.set(data, { ...$.get(data), datasets: $.get(data).datasets.slice(0, -1) }, true);
+	}
+
+	const options = {
+		responsive: true,
+		plugins: { title: { display: true, text: 'Reactive Data Demo' } },
+		scales: { y: { beginAtZero: true } }
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var div = $.first_child(fragment);
+	var button = $.child(div);
+	var button_1 = $.sibling(button, 2);
+	var button_2 = $.sibling(button_1, 2);
+	var button_3 = $.sibling(button_2, 2);
+	var button_4 = $.sibling(button_3, 2);
+
+	$.reset(div);
+
+	var node = $.sibling(div, 2);
+
+	$.add_svelte_meta(
+		() => Line(node, {
+			get data() {
+				return $.get(data);
+			},
+
+			get options() {
+				return options;
+			}
+		}),
+		'component',
+		ReactiveDemo,
+		134,
+		0,
+		{ componentTag: 'Line' }
+	);
+
+	$.delegated('click', button, addDataPoint);
+	$.delegated('click', button_1, removeDataPoint);
+	$.delegated('click', button_2, randomizeData);
+	$.delegated('click', button_3, addDataset);
+	$.delegated('click', button_4, removeDataset);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	ReactiveDemo = $.hmr(ReactiveDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-13cablb');
+		ReactiveDemo[$.HMR].update(module.default);
+	});
+}
+
+export default ReactiveDemo;
+
+$.delegate(['click']);
+=== 2648 sites/docs/src/lib/demos/RefDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+RefDemo[$.FILENAME] = 'sites/docs/src/lib/demos/RefDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+import { Chart } from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Tooltip,
+	Legend,
+	BarElement,
+	PointElement,
+	LineElement,
+	CategoryScale,
+	LinearScale,
+	LineController,
+	BarController
+} from 'chart.js';
+
+function RefDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, RefDemo);
+	ChartJS.register(LinearScale, CategoryScale, BarElement, PointElement, LineElement, Legend, Tooltip, LineController, BarController);
+
+	const labels = [
+		'January',
+		'February',
+		'March',
+		'April',
+		'May',
+		'June',
+		'July'
+	];
+
+	const data = {
+		labels,
+		datasets: [
+			{
+				type: 'line',
+				label: 'Dataset 1',
+				borderColor: 'rgb(255, 99, 132)',
+				borderWidth: 2,
+				fill: false,
+				data: labels.map(() => Math.random() * 1000)
+			},
+
+			{
+				type: 'bar',
+				label: 'Dataset 2',
+				backgroundColor: 'rgb(75, 192, 192)',
+				data: labels.map(() => Math.random() * 1000),
+				borderColor: 'white',
+				borderWidth: 2
+			},
+
+			{
+				type: 'bar',
+				label: 'Dataset 3',
+				backgroundColor: 'rgb(53, 162, 235)',
+				data: labels.map(() => Math.random() * 1000)
+			}
+		]
+	};
+
+	const options = { scales: { y: { beginAtZero: true } } };
+
+	function triggerTooltip(chart) {
+		const tooltip = chart && chart.tooltip;
+
+		if (!tooltip) return;
+
+		if (tooltip.getActiveElements().length > 0) {
+			tooltip.setActiveElements([], { x: 0, y: 0 });
+		} else {
+			const { chartArea } = chart;
+
+			tooltip.setActiveElements([{ datasetIndex: 0, index: 2 }, { datasetIndex: 1, index: 2 }], {
+				x: (chartArea.left + chartArea.right) / 2,
+				y: (chartArea.top + chartArea.bottom) / 2
+			});
+		}
+
+		chart.update();
+	}
+
+	let chart = $.tag($.state(null), 'chart');
+
+	onMount(() => {
+		triggerTooltip($.get(chart));
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Chart(node, {
+			type: 'bar',
+			get data() {
+				return data;
+			},
+
+			get options() {
+				return options;
+			},
+
+			get chart() {
+				return $.get(chart);
+			},
+
+			set chart($$value) {
+				$.set(chart, $$value, true);
+			}
+		}),
+		'component',
+		RefDemo,
+		104,
+		0,
+		{ componentTag: 'Chart' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	RefDemo = $.hmr(RefDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		RefDemo[$.HMR].update(module.default);
+	});
+}
+
+export default RefDemo;
+=== 2289 sites/docs/src/lib/demos/ScatterDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ScatterDemo[$.FILENAME] = 'sites/docs/src/lib/demos/ScatterDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Scatter } from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	LineElement,
+	CategoryScale,
+	LinearScale,
+	PointElement
+} from 'chart.js';
+
+function ScatterDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ScatterDemo);
+	ChartJS.register(Title, Tooltip, Legend, LineElement, CategoryScale, LinearScale, PointElement);
+
+	const data = {
+		labels: ['Scatter'],
+		datasets: [
+			{
+				borderColor: 'rgba(99,0,125, .2)',
+				backgroundColor: 'rgba(99,0,125, .5)',
+				label: 'V(node2)',
+				data: [
+					{ x: 1, y: -1.711e-2 },
+					{ x: 1.26, y: -2.708e-2 },
+					{ x: 1.58, y: -4.285e-2 },
+					{ x: 2.0, y: -6.772e-2 },
+					{ x: 2.51, y: -1.068e-1 },
+					{ x: 3.16, y: -1.681e-1 },
+					{ x: 3.98, y: -2.635e-1 },
+					{ x: 5.01, y: -4.106e-1 },
+					{ x: 6.31, y: -6.339e-1 },
+					{ x: 7.94, y: -9.659e-1 },
+					{ x: 10.0, y: -1.445 },
+					{ x: 12.6, y: -2.11 },
+					{ x: 15.8, y: -2.992 },
+					{ x: 20.0, y: -4.102 },
+					{ x: 25.1, y: -5.429 },
+					{ x: 31.6, y: -6.944 },
+					{ x: 39.8, y: -8.607 },
+					{ x: 50.1, y: -1.038e1 },
+					{ x: 63.1, y: -1.223e1 },
+					{ x: 79.4, y: -1.413e1 },
+					{ x: 100.0, y: -1.607e1 },
+					{ x: 126, y: -1.803e1 },
+					{ x: 158, y: -2e1 },
+					{ x: 200, y: -2.199e1 },
+					{ x: 251, y: -2.398e1 },
+					{ x: 316, y: -2.597e1 },
+					{ x: 398, y: -2.797e1 },
+					{ x: 501, y: -2.996e1 },
+					{ x: 631, y: -3.196e1 },
+					{ x: 794, y: -3.396e1 },
+					{ x: 1000, y: -3.596e1 }
+				]
+			}
+		]
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Scatter(node, {
+			get data() {
+				return data;
+			},
+			options: { responsive: true }
+		}),
+		'component',
+		ScatterDemo,
+		69,
+		0,
+		{ componentTag: 'Scatter' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	ScatterDemo = $.hmr(ScatterDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		ScatterDemo[$.HMR].update(module.default);
+	});
+}
+
+export default ScatterDemo;
+=== 1818 sites/docs/src/lib/demos/StackedBarDemo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+StackedBarDemo[$.FILENAME] = 'sites/docs/src/lib/demos/StackedBarDemo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Bar } from 'svelte-chartjs';
+
+import {
+	Chart as ChartJS,
+	Title,
+	Tooltip,
+	Legend,
+	BarElement,
+	CategoryScale,
+	LinearScale
+} from 'chart.js';
+
+function StackedBarDemo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, StackedBarDemo);
+	ChartJS.register(Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale);
+
+	const labels = [
+		'January',
+		'February',
+		'March',
+		'April',
+		'May',
+		'June',
+		'July'
+	];
+
+	const data = {
+		labels,
+		datasets: [
+			{
+				label: 'Dataset 1',
+				data: [65, 59, 80, 81, 56, 55, 40],
+				backgroundColor: 'rgb(255, 99, 132)'
+			},
+
+			{
+				label: 'Dataset 2',
+				data: [28, 48, 40, 19, 86, 27, 90],
+				backgroundColor: 'rgb(75, 192, 192)'
+			},
+
+			{
+				label: 'Dataset 3',
+				data: [45, 25, 60, 36, 72, 43, 58],
+				backgroundColor: 'rgb(53, 162, 235)'
+			}
+		]
+	};
+
+	const options = {
+		responsive: true,
+		plugins: { title: { display: true, text: 'Stacked Bar Chart' } },
+		scales: { x: { stacked: true }, y: { stacked: true } }
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Bar(node, {
+			get data() {
+				return data;
+			},
+
+			get options() {
+				return options;
+			}
+		}),
+		'component',
+		StackedBarDemo,
+		72,
+		0,
+		{ componentTag: 'Bar' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	StackedBarDemo = $.hmr(StackedBarDemo);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		StackedBarDemo[$.HMR].update(module.default);
+	});
+}
+
+export default StackedBarDemo;
+=== 834 sites/docs/src/lib/layouts/DocPage.svelte	css
+
+  .doc-layout.svelte-1wur4sp {
+    display: flex;
+    gap: 2rem;
+    margin: 0 auto;
+    max-width: calc(var(--content-max-width) + var(--toc-width) + 2rem);
+  }
+
+  article.svelte-1wur4sp {
+    flex: 1;
+    min-width: 0;
+    max-width: var(--content-max-width);
+  }
+
+  @media (max-width: 1280px) {
+    .doc-layout.svelte-1wur4sp {
+      max-width: var(--content-max-width);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .doc-layout.svelte-1wur4sp {
+      max-width: 100%;
+    }
+  }
+
+  .edit-link.svelte-1wur4sp {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .edit-link.svelte-1wur4sp a:where(.svelte-1wur4sp) {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+  }
+
+  .edit-link.svelte-1wur4sp a:where(.svelte-1wur4sp):hover {
+    color: var(--color-primary);
+  }
+
+=== 3369 sites/docs/src/lib/layouts/DocPage.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+DocPage[$.FILENAME] = 'sites/docs/src/lib/layouts/DocPage.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { page } from '$app/state';
+import { base } from '$app/paths';
+import TableOfContents from '$lib/components/TableOfContents.svelte';
+
+var root = $.add_locations($.from_html(`<meta name="description"/>`), DocPage[$.FILENAME], [[19, 4]]);
+var root_1 = $.add_locations($.from_html(`<div class="doc-layout svelte-1wur4sp"><article class="svelte-1wur4sp"><!> <footer class="edit-link svelte-1wur4sp"><a target="_blank" rel="noopener noreferrer" class="svelte-1wur4sp">Edit this page on GitHub</a></footer></article> <!></div>`), DocPage[$.FILENAME], [[23, 0, [[24, 2, [[27, 4, [[28, 6]]]]]]]]);
+
+function DocPage($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, DocPage);
+
+	let title = $.prop($$props, 'title', 3, ''),
+		description = $.prop($$props, 'description', 3, '');
+
+	let articleEl = $.tag($.state(null), 'articleEl');
+
+	const editUrl = $.tag(
+		$.derived(() => () => {
+			const pathname = page.url.pathname.replace(base, '') || '/';
+
+			return `https://github.com/SauravKanchan/svelte-chartjs/edit/master/sites/docs/src/routes${pathname}/+page.md`;
+		}),
+		'editUrl'
+	);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_1();
+
+	$.head('1wur4sp', ($$anchor) => {
+		var fragment = $.comment();
+		var node = $.first_child(fragment);
+
+		{
+			var consequent = ($$anchor) => {
+				var meta = root();
+
+				$.template_effect(() => $.set_attribute(meta, 'content', description()));
+				root.hydrate_assign_locations(meta);
+				$.append($$anchor, meta);
+			};
+
+			$.add_svelte_meta(
+				() => $.if(node, ($$render) => {
+					if (description()) $$render(consequent);
+				}),
+				'if',
+				DocPage,
+				18,
+				2
+			);
+		}
+
+		$.deferred_template_effect(() => {
+			$.document.title = title() ? `${title()} | svelte-chartjs` : 'svelte-chartjs';
+		});
+
+		$.append($$anchor, fragment);
+	});
+
+	var article = $.child(div);
+	var node_1 = $.child(article);
+
+	$.add_svelte_meta(() => $.snippet(node_1, () => $$props.children), 'render', DocPage, 25, 4, { snippetName: 'children' });
+
+	var footer = $.sibling(node_1, 2);
+	var a = $.only_child(footer);
+
+	$.reset(article);
+	$.bind_this(article, ($$value) => $.set(articleEl, $$value), () => $.get(articleEl));
+
+	var node_2 = $.sibling(article, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var fragment_1 = $.comment();
+			var node_3 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(
+				() => TableOfContents(node_3, {
+					get article() {
+						return $.get(articleEl);
+					}
+				}),
+				'component',
+				DocPage,
+				35,
+				4,
+				{ componentTag: 'TableOfContents' }
+			);
+
+			$.append($$anchor, fragment_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_2, ($$render) => {
+				if ($.get(articleEl)) $$render(consequent_1);
+			}),
+			'if',
+			DocPage,
+			34,
+			2
+		);
+	}
+
+	$.reset(div);
+	$.template_effect(($0) => $.set_attribute(a, 'href', $0), [() => $.get(editUrl)()]);
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	DocPage = $.hmr(DocPage);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-1wur4sp');
+		DocPage[$.HMR].update(module.default);
+	});
+}
+
+export default DocPage;
+=== 406 sites/docs/src/routes/+layout.svelte	css
+
+  .shell.svelte-12evr8a {
+    display: flex;
+    min-height: calc(100vh - var(--header-height));
+  }
+
+  main.svelte-12evr8a {
+    flex: 1;
+    min-width: 0;
+    padding: 2rem 3rem;
+    margin-top: var(--header-height);
+    margin-left: var(--sidebar-width);
+  }
+
+  @media (max-width: 768px) {
+    main.svelte-12evr8a {
+      padding: 1.5rem 1rem;
+      margin-left: 0;
+      overflow-x: hidden;
+    }
+  }
+
+=== 1821 sites/docs/src/routes/+layout.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_layout[$.FILENAME] = 'sites/docs/src/routes/+layout.svelte';
+
+import * as $ from 'svelte/internal/client';
+import '../app.css';
+import Sidebar from '$lib/components/Sidebar.svelte';
+import Header from '$lib/components/Header.svelte';
+
+var root = $.add_locations($.from_html(`<!> <div class="shell svelte-12evr8a"><!> <main class="svelte-12evr8a"><!></main></div>`, 1), _layout[$.FILENAME], [[15, 0, [[17, 2]]]]);
+
+function _layout($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _layout);
+
+	let sidebarOpen = $.tag($.state(false), 'sidebarOpen');
+
+	function toggleSidebar() {
+		$.set(sidebarOpen, !$.get(sidebarOpen));
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => Header(node, { onToggleSidebar: toggleSidebar }), 'component', _layout, 14, 0, { componentTag: 'Header' });
+
+	var div = $.sibling(node, 2);
+	var node_1 = $.child(div);
+
+	$.add_svelte_meta(
+		() => Sidebar(node_1, {
+			get open() {
+				return $.get(sidebarOpen);
+			},
+
+			set open($$value) {
+				$.set(sidebarOpen, $$value, true);
+			}
+		}),
+		'component',
+		_layout,
+		16,
+		2,
+		{ componentTag: 'Sidebar' }
+	);
+
+	var main = $.sibling(node_1, 2);
+	var node_2 = $.child(main);
+
+	$.add_svelte_meta(() => $.snippet(node_2, () => $$props.children), 'render', _layout, 18, 4, { snippetName: 'children' });
+	$.reset(main);
+	$.reset(div);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_layout = $.hmr(_layout);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-12evr8a');
+		_layout[$.HMR].update(module.default);
+	});
+}
+
+export default _layout;
+=== 1325 src/Bar.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Bar[$.FILENAME] = 'src/Bar.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Chart as ChartJS, BarController } from 'chart.js';
+import Chart from './Chart.svelte';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'chart']);
+
+function Bar($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Bar);
+
+	var $$ownership_validator = $.create_ownership_validator($$props);
+
+	ChartJS.register(BarController);
+
+	let chart = $.prop($$props, 'chart', 15, null),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		$$ownership_validator.binding('chart', Chart, chart);
+
+		$.add_svelte_meta(
+			() => Chart(node, $.spread_props({ type: 'bar' }, () => restProps, {
+				get chart() {
+					return chart();
+				},
+
+				set chart($$value) {
+					chart($$value);
+				}
+			})),
+			'component',
+			Bar,
+			15,
+			0,
+			{ componentTag: 'Chart' }
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Bar = $.hmr(Bar);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Bar[$.HMR].update(module.default);
+	});
+}
+
+export default Bar;
+=== 1361 src/Bubble.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Bubble[$.FILENAME] = 'src/Bubble.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Chart as ChartJS, BubbleController } from 'chart.js';
+import Chart from './Chart.svelte';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'chart']);
+
+function Bubble($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Bubble);
+
+	var $$ownership_validator = $.create_ownership_validator($$props);
+
+	ChartJS.register(BubbleController);
+
+	let chart = $.prop($$props, 'chart', 15, null),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		$$ownership_validator.binding('chart', Chart, chart);
+
+		$.add_svelte_meta(
+			() => Chart(node, $.spread_props({ type: 'bubble' }, () => restProps, {
+				get chart() {
+					return chart();
+				},
+
+				set chart($$value) {
+					chart($$value);
+				}
+			})),
+			'component',
+			Bubble,
+			18,
+			0,
+			{ componentTag: 'Chart' }
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Bubble = $.hmr(Bubble);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Bubble[$.HMR].update(module.default);
+	});
+}
+
+export default Bubble;
+=== 1998 src/Chart.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Chart[$.FILENAME] = 'src/Chart.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount, onDestroy, untrack } from 'svelte';
+import { Chart as ChartJS } from 'chart.js';
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'type',
+	'data',
+	'options',
+	'plugins',
+	'updateMode',
+	'chart'
+]);
+
+var root = $.add_locations($.from_html(`<canvas></canvas>`), Chart[$.FILENAME], [[60, 0]]);
+
+function Chart($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Chart);
+
+	let chart = $.prop($$props, 'chart', 15, null),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	let canvasRef;
+
+	/** Removes svelte deep reactivity from an object */
+	function freeze(value) {
+		return $.snapshot(value);
+	}
+
+	onMount(() => {
+		chart(new ChartJS(canvasRef, freeze({
+			type: $$props.type,
+			data: $$props.data,
+			options: $$props.options,
+			plugins: $$props.plugins
+		})));
+	});
+
+	$.user_effect(() => {
+		const frozenData = freeze($$props.data);
+		const frozenOptions = freeze($$props.options);
+		const frozenUpdateMode = freeze($$props.updateMode);
+		const currentChart = untrack(() => chart());
+
+		if (!currentChart) return;
+
+		currentChart.data = frozenData;
+
+		if (currentChart.options && frozenOptions) {
+			Object.assign(currentChart.options, frozenOptions);
+		}
+
+		currentChart.update(frozenUpdateMode);
+	});
+
+	onDestroy(() => {
+		if (chart()) chart().destroy();
+
+		chart(null);
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var canvas = root();
+
+	$.attribute_effect(canvas, () => ({ ...restProps }));
+	$.bind_this(canvas, ($$value) => canvasRef = $$value, () => canvasRef);
+	root.hydrate_assign_locations(canvas);
+	$.append($$anchor, canvas);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Chart = $.hmr(Chart);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Chart[$.HMR].update(module.default);
+	});
+}
+
+export default Chart;
+=== 1385 src/Doughnut.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Doughnut[$.FILENAME] = 'src/Doughnut.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Chart as ChartJS, DoughnutController } from 'chart.js';
+import Chart from './Chart.svelte';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'chart']);
+
+function Doughnut($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Doughnut);
+
+	var $$ownership_validator = $.create_ownership_validator($$props);
+
+	ChartJS.register(DoughnutController);
+
+	let chart = $.prop($$props, 'chart', 15, null),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		$$ownership_validator.binding('chart', Chart, chart);
+
+		$.add_svelte_meta(
+			() => Chart(node, $.spread_props({ type: 'doughnut' }, () => restProps, {
+				get chart() {
+					return chart();
+				},
+
+				set chart($$value) {
+					chart($$value);
+				}
+			})),
+			'component',
+			Doughnut,
+			18,
+			0,
+			{ componentTag: 'Chart' }
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Doughnut = $.hmr(Doughnut);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Doughnut[$.HMR].update(module.default);
+	});
+}
+
+export default Doughnut;
+=== 1337 src/Line.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Line[$.FILENAME] = 'src/Line.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Chart as ChartJS, LineController } from 'chart.js';
+import Chart from './Chart.svelte';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'chart']);
+
+function Line($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Line);
+
+	var $$ownership_validator = $.create_ownership_validator($$props);
+
+	ChartJS.register(LineController);
+
+	let chart = $.prop($$props, 'chart', 15, null),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		$$ownership_validator.binding('chart', Chart, chart);
+
+		$.add_svelte_meta(
+			() => Chart(node, $.spread_props({ type: 'line' }, () => restProps, {
+				get chart() {
+					return chart();
+				},
+
+				set chart($$value) {
+					chart($$value);
+				}
+			})),
+			'component',
+			Line,
+			15,
+			0,
+			{ componentTag: 'Chart' }
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Line = $.hmr(Line);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Line[$.HMR].update(module.default);
+	});
+}
+
+export default Line;
+=== 1325 src/Pie.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Pie[$.FILENAME] = 'src/Pie.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Chart as ChartJS, PieController } from 'chart.js';
+import Chart from './Chart.svelte';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'chart']);
+
+function Pie($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Pie);
+
+	var $$ownership_validator = $.create_ownership_validator($$props);
+
+	ChartJS.register(PieController);
+
+	let chart = $.prop($$props, 'chart', 15, null),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		$$ownership_validator.binding('chart', Chart, chart);
+
+		$.add_svelte_meta(
+			() => Chart(node, $.spread_props({ type: 'pie' }, () => restProps, {
+				get chart() {
+					return chart();
+				},
+
+				set chart($$value) {
+					chart($$value);
+				}
+			})),
+			'component',
+			Pie,
+			15,
+			0,
+			{ componentTag: 'Chart' }
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Pie = $.hmr(Pie);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Pie[$.HMR].update(module.default);
+	});
+}
+
+export default Pie;
+=== 1397 src/PolarArea.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+PolarArea[$.FILENAME] = 'src/PolarArea.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Chart as ChartJS, PolarAreaController } from 'chart.js';
+import Chart from './Chart.svelte';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'chart']);
+
+function PolarArea($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, PolarArea);
+
+	var $$ownership_validator = $.create_ownership_validator($$props);
+
+	ChartJS.register(PolarAreaController);
+
+	let chart = $.prop($$props, 'chart', 15, null),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		$$ownership_validator.binding('chart', Chart, chart);
+
+		$.add_svelte_meta(
+			() => Chart(node, $.spread_props({ type: 'polarArea' }, () => restProps, {
+				get chart() {
+					return chart();
+				},
+
+				set chart($$value) {
+					chart($$value);
+				}
+			})),
+			'component',
+			PolarArea,
+			18,
+			0,
+			{ componentTag: 'Chart' }
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	PolarArea = $.hmr(PolarArea);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		PolarArea[$.HMR].update(module.default);
+	});
+}
+
+export default PolarArea;
+=== 1349 src/Radar.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Radar[$.FILENAME] = 'src/Radar.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Chart as ChartJS, RadarController } from 'chart.js';
+import Chart from './Chart.svelte';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'chart']);
+
+function Radar($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Radar);
+
+	var $$ownership_validator = $.create_ownership_validator($$props);
+
+	ChartJS.register(RadarController);
+
+	let chart = $.prop($$props, 'chart', 15, null),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		$$ownership_validator.binding('chart', Chart, chart);
+
+		$.add_svelte_meta(
+			() => Chart(node, $.spread_props({ type: 'radar' }, () => restProps, {
+				get chart() {
+					return chart();
+				},
+
+				set chart($$value) {
+					chart($$value);
+				}
+			})),
+			'component',
+			Radar,
+			18,
+			0,
+			{ componentTag: 'Chart' }
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Radar = $.hmr(Radar);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Radar[$.HMR].update(module.default);
+	});
+}
+
+export default Radar;
+=== 1373 src/Scatter.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Scatter[$.FILENAME] = 'src/Scatter.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Chart as ChartJS, ScatterController } from 'chart.js';
+import Chart from './Chart.svelte';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'chart']);
+
+function Scatter($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Scatter);
+
+	var $$ownership_validator = $.create_ownership_validator($$props);
+
+	ChartJS.register(ScatterController);
+
+	let chart = $.prop($$props, 'chart', 15, null),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		$$ownership_validator.binding('chart', Chart, chart);
+
+		$.add_svelte_meta(
+			() => Chart(node, $.spread_props({ type: 'scatter' }, () => restProps, {
+				get chart() {
+					return chart();
+				},
+
+				set chart($$value) {
+					chart($$value);
+				}
+			})),
+			'component',
+			Scatter,
+			18,
+			0,
+			{ componentTag: 'Chart' }
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Scatter = $.hmr(Scatter);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Scatter[$.HMR].update(module.default);
+	});
+}
+
+export default Scatter;

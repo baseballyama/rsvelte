@@ -17,14 +17,14 @@ npm install --save-dev --save-exact @rsvelte/rsvelte "svelte@$(npm view @rsvelte
 `--save-exact` keeps a later install from moving svelte to another version. Update the two
 packages together.
 
-npm installs the addon for the machine as an optional dependency. Where the addon does not load,
-as in a browser, the compiler runs WebAssembly.
+npm installs the addon for the machine, such as `@rsvelte/rsvelte-linux-x64-gnu`, as an optional
+dependency. Where the addon does not load, as in a browser, the compiler runs WebAssembly.
 
 ## With Vite and SvelteKit
 
 Vite's Svelte plugin, [`@sveltejs/vite-plugin-svelte`](https://github.com/sveltejs/vite-plugin-svelte)
-7.4.0 or later, takes a compiler in place of `svelte/compiler`. The rsvelte compiler does not
-compile for the development server yet, so pass it to `vite build` only:
+7.4.0 or later, takes a compiler in place of `svelte/compiler`. These examples pass it to
+`vite build` only:
 
 ```js
 // vite.config.js
@@ -57,7 +57,7 @@ export default defineConfig(({ command }) => ({
 ## The functions
 
 In these examples, `source` is the text of the file. `@rsvelte/rsvelte/compiler` has the API of
-`svelte/compiler`. It throws on an option it does not support, such as `dev: true` or `hmr: true`:
+`svelte/compiler`. It throws on an option it does not support, such as `customElement: true`:
 
 ```js
 import { compile } from '@rsvelte/rsvelte/compiler';

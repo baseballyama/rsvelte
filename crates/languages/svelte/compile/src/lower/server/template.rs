@@ -79,6 +79,13 @@ impl<'b, 'o> Template<'b, 'o> {
         self.statements.push(statement);
     }
 
+    /// [`Self::statement`] when there is one; the text around it stays one push otherwise.
+    pub(super) fn optional(&mut self, statement: Option<Statement<'o>>) {
+        if let Some(statement) = statement {
+            self.statement(statement);
+        }
+    }
+
     pub(super) fn statements(&mut self, statements: impl IntoIterator<Item = Statement<'o>>) {
         self.flush();
         self.statements.extend(statements);

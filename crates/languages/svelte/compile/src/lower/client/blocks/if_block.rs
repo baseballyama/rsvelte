@@ -56,7 +56,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         }
         let f = b.arrow_block(b.parameters(["$$render"]), chain, false);
         // Upstream's third argument marks a nested `{:else if}` block; a chain is one node here.
-        statements.push(b.statement(b.runtime("if", [node.id(b), f])));
+        let start = compiler_syntax_tree.node(identifier).span.start_offset;
+        statements.push(self.svelte_meta(b.runtime("if", [node.id(b), f]), start, "if", None));
         l.initializer.push(b.block(statements));
         Ok(())
     }

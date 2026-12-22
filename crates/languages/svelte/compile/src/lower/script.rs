@@ -5,17 +5,22 @@
 
 mod classes;
 mod declarators;
+mod development;
+pub(in crate::lower) use development::Exempt;
 mod exports;
+mod ownership;
 mod patterns;
 mod program;
 mod prologue;
 pub(super) use prologue::with_prologue;
 mod props;
 mod read;
+mod rest;
 pub(super) use read::Read;
 mod statements;
 pub(super) use statements::outside;
 mod stores;
+mod trace;
 mod writes;
 
 pub(super) use classes::Classes;
@@ -24,8 +29,8 @@ use oxc_allocator::{CloneIn, GetAllocator, TakeIn, Vec as ArenaVec};
 use oxc_ast::ast::{
     Argument, ArrowFunctionExpression, BindingIdentifier, BindingPattern, ClassBody, Expression,
     FormalParameter, Function, IdentifierReference, ImportDeclaration, MemberExpression,
-    MethodDefinition, ObjectProperty, SimpleAssignmentTarget, Statement, SwitchCase,
-    VariableDeclaration, VariableDeclarator, WithClause, WithClauseKeyword,
+    MethodDefinition, ObjectProperty, Statement, SwitchCase, VariableDeclaration,
+    VariableDeclarator, WithClause, WithClauseKeyword,
 };
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_semantic::{ReferenceId, SymbolId};
@@ -34,10 +39,10 @@ use oxc_syntax::scope::ScopeFlags;
 pub use patterns::is_expression_async;
 pub(super) use program::{ScriptContext, lower_declaration_tag, lower_script, props_id};
 use rsvelte_svelte_semantic::resolve::{BindingKind, Resolution};
-use rsvelte_typescript_compile::strip::Strip;
 use rustc_hash::FxHashMap;
 use statements::{Inspect, inspect, inspects_with, removed_on_server};
 pub(super) use writes::mutates_signal;
+pub(in crate::lower) use writes::{Bound, Setter};
 
 use super::Builder;
 use super::builder::Runtime;
@@ -51,6 +56,9 @@ const SANITIZED_PROPS: &str = "$$sanitized_props";
 pub(super) struct ScriptRewrite<'r, 'o> {
     pub b: &'r Builder<'o>,
     pub target: Target,
+    pub dev: bool,
+    /// A component's development build: where its source lines are, and its mutation checks.
+    pub tracker: Option<&'r super::dev::Tracker<'r>>,
     pub accessors: bool,
     pub res: &'r Resolution,
     /// How the client reads the names the template declares, for those in scope (upstream's
@@ -65,8 +73,8 @@ pub(super) struct ScriptRewrite<'r, 'o> {
     /// The `{#each}` items of a store's collection, with the subscription a mutation of each
     /// invalidates.
     pub invalidates: Option<&'r FxHashMap<SymbolId, &'r str>>,
-    /// The value written is an element's, which upstream never proxies.
-    pub primitive: bool,
+    /// The binding setter being rewritten, if any.
+    pub setter: Setter,
     pub classes: Classes,
     /// The names a script takes for what it declares, such as a nested destructured derived's;
     /// a template's rewrite declares none.
@@ -76,6 +84,11 @@ pub(super) struct ScriptRewrite<'r, 'o> {
     pub held: Vec<ReferenceId>,
     /// The statements the server removed, whose comments it removes with them.
     pub removed: Vec<Span>,
+    /// The member writes upstream's development `$.assign` leaves as they are: a statement's own,
+    /// and the body of an element's event handler or a component's callback.
+    pub unchecked: Vec<Span>,
+    /// Whether the rewrite is in an async function, outside any `$derived`'s argument.
+    pub in_async: bool,
 }
 
 impl<'r, 'o> ScriptRewrite<'r, 'o> {
@@ -89,6 +102,8 @@ impl<'r, 'o> ScriptRewrite<'r, 'o> {
         Self {
             b,
             target,
+            dev: false,
+            tracker: None,
             accessors: false,
             res,
             template: None,
@@ -96,11 +111,13 @@ impl<'r, 'o> ScriptRewrite<'r, 'o> {
             stores: &[],
             untracked: None,
             invalidates: None,
-            primitive: false,
+            setter: Setter::NONE,
             classes: Classes::new(unit),
             names: None,
             held: Vec::new(),
             removed: Vec::new(),
+            unchecked: Vec::new(),
+            in_async: false,
         }
     }
 }
@@ -255,6 +272,9 @@ impl<'o> ScriptRewrite<'_, 'o> {
                 });
             }
             (_, "$state.snapshot") => "snapshot",
+            (_, rune @ ("$inspect" | "$inspect().with")) if self.dev => {
+                return Some(self.inspect_call(it, rune == "$inspect"));
+            }
             (Target::Client, "$effect") => "user_effect",
             (Target::Client, "$effect.pre") => "user_pre_effect",
             _ => return None,
@@ -262,11 +282,14 @@ impl<'o> ScriptRewrite<'_, 'o> {
         let Expression::CallExpression(call) = it else {
             unreachable!("a rune is a call")
         };
+        let uncloneable =
+            name == "snapshot" && self.ignored(call.span, "state_snapshot_uncloneable");
         let mut arguments = call.arguments.take_in(b);
         for argument in &mut arguments {
             self.visit_argument(argument);
         }
-        let arguments = arguments_to_expressions(arguments);
+        let arguments =
+            arguments_to_expressions(arguments).chain(uncloneable.then(|| b.boolean(true)));
         // Upstream maps an effect's callee to the rune.
         Some(if name.starts_with("user_") {
             b.runtime_at(name, call.callee.span(), arguments)
@@ -286,61 +309,21 @@ fn arguments_to_expressions<'o>(
 }
 
 impl<'o> ScriptRewrite<'_, 'o> {
-    /// Upstream's client `Identifier` visitor of a rest prop: `rest.key` that no write holds
-    /// reads `$$props.key`.
-    pub(super) fn reads_rest_prop(&self, object: &Expression<'_>, key: &str) -> bool {
-        self.rest_prop(object).is_some_and(|(rest, symbol)| {
-            !self.held.contains(&rest) && !super::rest_reads::excludes(self.res, symbol, key)
-        })
-    }
-
-    /// The reference and the symbol of `object` when it names a rest prop the client reads.
-    fn rest_prop(&self, object: &Expression<'_>) -> Option<(ReferenceId, SymbolId)> {
-        if self.target != Target::Client {
-            return None;
-        }
-        let Expression::Identifier(rest) = object.get_inner_expression() else {
-            return None;
-        };
-        let symbol = self.res.symbol(rest)?;
-        if self.res.binding(symbol).kind != BindingKind::RestProperty {
-            return None;
-        }
-        Some((rest.reference_id.get()?, symbol))
-    }
-
-    /// `f` on `it`, with the members `it` holds directly as an assignment or an update held:
-    /// upstream visits those with `it` as their parent, wherever the transform builds them.
-    pub(super) fn holding<R>(
-        &mut self,
-        it: &mut Expression<'o>,
-        f: impl FnOnce(&mut Self, &mut Expression<'o>) -> R,
-    ) -> R {
-        // Upstream erases types before it reads a write, so the write's target is bare.
-        let mut strip = Strip::new(self.b.allocator());
-        match it {
-            Expression::AssignmentExpression(a) => strip.visit_assignment_target(&mut a.left),
-            Expression::UpdateExpression(u) => {
-                strip.visit_simple_assignment_target(&mut u.argument);
-            }
-            _ => {}
-        }
-        let depth = self.held.len();
-        for member in held_members(it).into_iter().flatten() {
-            if let Some((rest, _)) = self.rest_prop(member.object()) {
-                self.held.push(rest);
-            }
-        }
-        let result = f(self, it);
-        self.held.truncate(depth);
-        result
-    }
-
     fn rewrite_expression(&mut self, it: &mut Expression<'o>) {
         self.holding(it, Self::rewrite_node);
     }
 
     fn rewrite_node(&mut self, it: &mut Expression<'o>) {
+        if let Some(mutation) = self.prop_mutation(it) {
+            self.rewrite_unchecked(it);
+            let write = it.take_in(self.b);
+            *it = self.validated(mutation, write);
+            return;
+        }
+        self.rewrite_unchecked(it);
+    }
+
+    fn rewrite_unchecked(&mut self, it: &mut Expression<'o>) {
         let rewritten = match it {
             Expression::Identifier(identifier) => match self.read(identifier) {
                 Some(e) => e,
@@ -355,6 +338,7 @@ impl<'o> ScriptRewrite<'_, 'o> {
                     .or_else(|| self.store_assign(it))
                     .or_else(|| self.assign(it))
                     .or_else(|| self.pattern_assign(it, false))
+                    .or_else(|| self.checked_assign(it))
                 {
                     Some(e) => e,
                     None => return walk_mut::walk_expression(self, it),
@@ -369,33 +353,21 @@ impl<'o> ScriptRewrite<'_, 'o> {
                     None => return walk_mut::walk_expression(self, it),
                 }
             }
-            Expression::CallExpression(_) => match self.rune(it) {
+            Expression::CallExpression(_) => match self.rune(it).or_else(|| self.logged(it)) {
+                Some(e) => e,
+                None => return walk_mut::walk_expression(self, it),
+            },
+            Expression::BinaryExpression(_) => match self.compared(it) {
+                Some(e) => e,
+                None => return walk_mut::walk_expression(self, it),
+            },
+            Expression::AwaitExpression(_) => match self.awaited(it) {
                 Some(e) => e,
                 None => return walk_mut::walk_expression(self, it),
             },
             _ => return walk_mut::walk_expression(self, it),
         };
         *it = rewritten;
-    }
-}
-
-/// The members a write holds directly as its target or its value, which upstream sees as a
-/// member whose parent is the assignment or the update.
-fn held_members<'e, 'o>(it: &'e Expression<'o>) -> [Option<&'e MemberExpression<'o>>; 2] {
-    let target = SimpleAssignmentTarget::as_member_expression;
-    match it {
-        Expression::AssignmentExpression(assignment) => [
-            assignment
-                .left
-                .as_simple_assignment_target()
-                .and_then(target),
-            assignment
-                .right
-                .get_inner_expression()
-                .as_member_expression(),
-        ],
-        Expression::UpdateExpression(update) => [target(&update.argument), None],
-        _ => [None, None],
     }
 }
 
@@ -489,7 +461,17 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
             *it = Statement::new_empty_statement(span, self.b);
             return;
         }
+        if let Statement::ExpressionStatement(statement) = it
+            && let Expression::AssignmentExpression(assignment) =
+                statement.expression.get_inner_expression()
+        {
+            self.unchecked.push(assignment.span);
+        }
         self.statement_patterns(it);
+    }
+
+    fn visit_class(&mut self, it: &mut oxc_ast::ast::Class<'o>) {
+        self.class(it);
     }
 
     fn visit_class_body(&mut self, it: &mut ClassBody<'o>) {
@@ -501,11 +483,30 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
     }
 
     fn visit_function(&mut self, it: &mut Function<'o>, flags: ScopeFlags) {
+        let name = it.id.as_ref().map(|id| id.name.as_str());
+        let tracing = self.tracing(it.span, name, it.body.as_deref());
+        let in_async = std::mem::replace(&mut self.in_async, it.r#async);
         self.class_function(it, flags);
+        self.in_async = in_async;
+        if let (Some(tracing), Some(body)) = (tracing, it.body.as_deref_mut()) {
+            self.traced(tracing, body, it.r#async);
+        }
     }
 
     fn visit_arrow_function_expression(&mut self, it: &mut ArrowFunctionExpression<'o>) {
+        let body = match &it.body {
+            oxc_ast::ast::ArrowFunctionBody::FunctionBody(body) => Some(&**body),
+            _ => None,
+        };
+        let tracing = self.tracing(it.span, None, body);
+        let in_async = std::mem::replace(&mut self.in_async, it.r#async);
         self.class_arrow(it);
+        self.in_async = in_async;
+        if let (Some(tracing), oxc_ast::ast::ArrowFunctionBody::FunctionBody(body)) =
+            (tracing, &mut it.body)
+        {
+            self.traced(tracing, body, it.r#async);
+        }
     }
 
     fn visit_variable_declaration(&mut self, it: &mut VariableDeclaration<'o>) {
@@ -523,6 +524,14 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
             walk_mut::walk_variable_declarator(self, it);
         }
     }
+}
+
+/// Upstream `should_proxy` on a value it has already visited, where `compared` says an equality
+/// has become a runtime call.
+#[must_use]
+pub(super) fn should_proxy_read(res: &Resolution, e: &Expression<'_>, compared: bool) -> bool {
+    matches!(e, Expression::BinaryExpression(binary) if compared && binary.operator.is_equality())
+        || res.should_proxy(e)
 }
 
 /// Where the instance script stands in the source, or [`SPAN`](oxc_span::SPAN) without one.

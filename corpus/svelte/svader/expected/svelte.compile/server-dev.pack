@@ -1,0 +1,1464 @@
+# rsvelte pack 1
+=== 774 packages/logo/src/routes/+page.svelte	css
+
+    main.svelte-i2fmny {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        width: 1280px;
+        height: 640px;
+    }
+
+    .canvas-container.svelte-i2fmny {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+
+        width: 100%;
+        height: 100%;
+    }
+
+    .text.svelte-i2fmny {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        color: white;
+        font-family: "Kanit";
+    }
+
+    img.svelte-i2fmny {
+        height: 200px;
+        width: 200px;
+
+        margin: -40px -50px;
+    }
+
+    h1.svelte-i2fmny {
+        margin: 0;
+        font-size: 80px;
+        font-style: italic;
+    }
+
+=== 2146 packages/logo/src/routes/+page.svelte	js
+_page[$.FILENAME] = 'packages/logo/src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { WebGlShader } from "svader";
+import shaderCode from "./shader.frag?raw";
+import logo from "./logoDark.png";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.head('i2fmny', $$renderer, ($$renderer) => {
+				$$renderer.push(`<link rel="preconnect" href="https://fonts.googleapis.com"/>`);
+				$.push_element($$renderer, 'link', 11, 4);
+				$.pop_element();
+				$$renderer.push(` <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>`);
+				$.push_element($$renderer, 'link', 12, 4);
+				$.pop_element();
+				$$renderer.push(` <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,400;1,800&amp;display=swap" rel="stylesheet"/>`);
+				$.push_element($$renderer, 'link', 13, 4);
+				$.pop_element();
+			});
+
+			$$renderer.push(`<main class="svelte-i2fmny">`);
+			$.push_element($$renderer, 'main', 19, 0);
+			$$renderer.push(`<div class="canvas-container svelte-i2fmny">`);
+			$.push_element($$renderer, 'div', 20, 4);
+
+			WebGlShader($$renderer, {
+				code: shaderCode,
+				parameters: [
+					{ name: "u_resolution", value: "resolution" },
+					{ name: "u_offset", value: "offset" },
+					{ name: "u_scale", value: "scale" }
+				]
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="text svelte-i2fmny">`);
+			$.push_element($$renderer, 'div', 40, 4);
+			$$renderer.push(`<img${$.attr('src', logo)} alt="S" class="svelte-i2fmny"/>`);
+			$.push_element($$renderer, 'img', 41, 8);
+			$.pop_element();
+			$$renderer.push(` <h1 class="svelte-i2fmny">`);
+			$.push_element($$renderer, 'h1', 42, 8);
+			$$renderer.push(`SVADER</h1>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</main>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 5328 packages/test-site/src/invalid.svelte	js
+Invalid[$.FILENAME] = 'packages/test-site/src/invalid.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { WebGlShader, WebGpuShader } from "svader";
+
+function Invalid($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			WebGlShader($$renderer, {
+				forceAnimation: 'yeah',
+				width: // @ts-expect-error: forceAnimation must be a boolean
+				// @ts-expect-error: width must be a string
+				100,
+
+				height: // @ts-expect-error: height must be a string
+				100,
+
+				code: // @ts-expect-error: code is not a string
+				42,
+
+				parameters: [
+					// @ts-expect-error: missing name property
+					{ type: "float", value: 42 },
+
+					// @ts-expect-error: missing type property
+					{ name: "value1", value: 42 },
+
+					// @ts-expect-error: missing value property
+					{ name: "value2", type: "float" },
+
+					{
+						name: "value3",
+						// @ts-expect-error: type should not be present with built-in value
+						type: "float",
+						value: "resolution"
+					},
+
+					{
+						name: "value4",
+						// @ts-expect-error: misspelled type
+						type: "flote",
+						value: 42
+					},
+
+					{
+						name: "value5",
+						// @ts-expect-error: misspelled built-in value
+						value: "resoltion"
+					},
+
+					{
+						// @ts-expect-error: name must be a string
+						name: 6,
+						type: "float",
+						value: 42
+					},
+
+					{
+						name: "value7",
+						// @ts-expect-error: type must be a string
+						type: 7,
+						value: 42
+					},
+
+					{
+						name: "value8",
+						type: "float",
+						// @ts-expect-error: float corresponds to number
+						value: [0, 0]
+					},
+
+					{
+						name: "value9",
+						type: "int",
+						// @ts-expect-error: int corresponds to number
+						value: [0, 0]
+					},
+
+					{
+						name: "value10",
+						type: "uint",
+						// @ts-expect-error: uint corresponds to number
+						value: [0, 0]
+					},
+
+					// @ts-expect-error: vec2 corresponds to [number, number]
+					{ name: "value11", type: "vec2", value: 0 },
+
+					// @ts-expect-error: ivec2 corresponds to [number, number]
+					{ name: "value12", type: "ivec2", value: 0 },
+
+					// @ts-expect-error: uvec2 corresponds to [number, number]
+					{ name: "value13", type: "uvec2", value: 0 },
+
+					// @ts-expect-error: vec3 corresponds to [number, number, number]
+					{ name: "value14", type: "vec3", value: [0, 0] },
+
+					// @ts-expect-error: ivec3 corresponds to [number, number, number]
+					{ name: "value15", type: "ivec3", value: [0, 0] },
+
+					// @ts-expect-error: uvec3 corresponds to [number, number, number]
+					{ name: "value16", type: "uvec3", value: [0, 0] },
+
+					// @ts-expect-error: vec4 corresponds to [number, number, number, number]
+					{ name: "value17", type: "vec4", value: [0, 0, 0] },
+
+					// @ts-expect-error: ivec4 corresponds to [number, number, number, number]
+					{ name: "value18", type: "ivec4", value: [0, 0, 0] },
+
+					// @ts-expect-error: uvec4 corresponds to [number, number, number, number]
+					{ name: "value19", type: "uvec4", value: [0, 0, 0] },
+
+					// @ts-expect-error: mat2 corresponds to
+					// [number, number,
+					//  number, number]
+					{ name: "value20", type: "mat2", value: [0, 0, 0] },
+
+					// @ts-expect-error: mat3 corresponds to
+					// [number, number, number,
+					//  number, number, number,
+					//  number, number, number]
+					{ name: "value21", type: "mat3", value: [0, 0, 0, 0] },
+
+					// @ts-expect-error: mat4 corresponds to
+					// [number, number, number, number,
+					//  number, number, number, number,
+					//  number, number, number, number,
+					//  number, number, number, number]
+					{
+						name: "value22",
+						type: "mat4",
+						value: [0, 0, 0, 0, 0, 0, 0, 0, 0]
+					}
+				]
+			});
+
+			$$renderer.push(`<!----> `);
+
+			WebGpuShader($$renderer, {
+				forceAnimation: 'yeah',
+				width: // @ts-expect-error: forceAnimation must be a boolean
+				// @ts-expect-error: width must be a string
+				100,
+
+				height: // @ts-expect-error: height must be a string
+				100,
+
+				code: // @ts-expect-error: code is not a string
+				42,
+
+				parameters: [
+					// @ts-expect-error: missing label property
+					{ binding: 0, value: "resolution" },
+
+					// @ts-expect-error: missing binding property
+					{ label: "Value1", value: "resolution" },
+
+					// @ts-expect-error: missing value property
+					{ label: "Value2", binding: 2 },
+
+					{
+						// @ts-expect-error: label must be a string
+						label: 3,
+						binding: 3,
+						value: "resolution"
+					},
+
+					{
+						label: "Value4",
+						// @ts-expect-error: binding must be a number
+						binding: "4",
+						value: "resolution"
+					},
+
+					{
+						label: "Value5",
+						binding: 5,
+						// @ts-expect-error: value must be a buffer
+						value: 42
+					},
+
+					{
+						label: "Value6",
+						binding: 6,
+						// @ts-expect-error: misspelled built-in value
+						value: "resoltion"
+					},
+
+					{
+						label: "Value7",
+						binding: 7,
+						value: new Float32Array([42]),
+						// @ts-expect-error: storage must be a boolean
+						storage: "read-only"
+					}
+				]
+			});
+
+			$$renderer.push(`<!---->`);
+		},
+		Invalid
+	);
+}
+
+Invalid.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Invalid;
+=== 2413 packages/test-site/src/routes/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { resolve } from "$app/paths";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<ol>`);
+			$.push_element($$renderer, 'ol', 5, 0);
+			$$renderer.push(`<li>`);
+			$.push_element($$renderer, 'li', 6, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/hello-world"))}>`);
+			$.push_element($$renderer, 'a', 6, 8);
+			$$renderer.push(`Hello world</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 7, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/remount"))}>`);
+			$.push_element($$renderer, 'a', 7, 8);
+			$$renderer.push(`Remounting canvas</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 8, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/oversized-canvas"))}>`);
+			$.push_element($$renderer, 'a', 8, 8);
+			$$renderer.push(`Oversized canvas</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 9, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/landing-page-bubbles"))}>`);
+			$.push_element($$renderer, 'a', 10, 8);
+			$$renderer.push(`Landing page with bubbles</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 12, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/landing-page-halo"))}>`);
+			$.push_element($$renderer, 'a', 13, 8);
+			$$renderer.push(`Landing page with a halo</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 15, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/slider"))}>`);
+			$.push_element($$renderer, 'a', 15, 8);
+			$$renderer.push(`Slider component</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(`</ol>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1204 packages/test-site/src/routes/hello-world/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/hello-world/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { resolve } from "$app/paths";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<ul>`);
+			$.push_element($$renderer, 'ul', 5, 0);
+			$$renderer.push(`<li>`);
+			$.push_element($$renderer, 'li', 6, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/hello-world/webgl"))}>`);
+			$.push_element($$renderer, 'a', 6, 8);
+			$$renderer.push(`WebGL</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 7, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/hello-world/webgpu"))}>`);
+			$.push_element($$renderer, 'a', 7, 8);
+			$$renderer.push(`WebGPU</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(`</ul>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1065 packages/test-site/src/routes/hello-world/webgl/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/hello-world/webgl/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { WebGlShader } from "svader";
+import shaderCode from "./shader.frag?raw";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			WebGlShader($$renderer, {
+				width: '500px',
+				height: '500px',
+				code: shaderCode,
+				parameters: [
+					{ name: "u_resolution", value: "resolution" },
+					{ name: "u_offset", value: "offset" }
+				],
+
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<div class="fallback">`);
+					$.push_element($$renderer, 'div', 23, 4);
+					$$renderer.push(`WebGL not supported in this environment.</div>`);
+					$.pop_element();
+				}),
+				$$slots: { default: true }
+			});
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1091 packages/test-site/src/routes/hello-world/webgpu/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/hello-world/webgpu/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { WebGpuShader } from "svader";
+import shaderCode from "./shader.wgsl?raw";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			WebGpuShader($$renderer, {
+				width: '500px',
+				height: '500px',
+				code: shaderCode,
+				parameters: [
+					{ label: "Resolution", binding: 0, value: "resolution" },
+					{ label: "Offset", binding: 1, value: "offset" }
+				],
+
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<div class="fallback">`);
+					$.push_element($$renderer, 'div', 25, 4);
+					$$renderer.push(`WebGPU not supported in this environment.</div>`);
+					$.pop_element();
+				}),
+				$$slots: { default: true }
+			});
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1231 packages/test-site/src/routes/landing-page-bubbles/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/landing-page-bubbles/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { resolve } from "$app/paths";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<ul>`);
+			$.push_element($$renderer, 'ul', 5, 0);
+			$$renderer.push(`<li>`);
+			$.push_element($$renderer, 'li', 6, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/landing-page-bubbles/webgl"))}>`);
+			$.push_element($$renderer, 'a', 6, 8);
+			$$renderer.push(`WebGL</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 7, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/landing-page-bubbles/webgpu"))}>`);
+			$.push_element($$renderer, 'a', 7, 8);
+			$$renderer.push(`WebGPU</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(`</ul>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 710 packages/test-site/src/routes/landing-page-bubbles/webgl/+page.svelte	css
+
+    main.svelte-1wbdv87 {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+
+        /* Prevent margin collapsing */
+        overflow: hidden;
+    }
+
+    .canvas-container.svelte-1wbdv87 {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+
+        width: 100%;
+        height: 100%;
+
+        background-color: black;
+    }
+
+    h1.svelte-1wbdv87 {
+        font-family: "SUSE", sans-serif;
+        font-size: 12rem;
+
+        mix-blend-mode: difference;
+        color: var(--color);
+
+        margin: 10rem 0 0 10rem;
+    }
+
+    @media (max-width: 1000px) {
+        h1.svelte-1wbdv87 {
+            font-size: 4rem;
+            margin: 2rem;
+        }
+    }
+
+=== 2214 packages/test-site/src/routes/landing-page-bubbles/webgl/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/landing-page-bubbles/webgl/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { WebGlShader } from "svader";
+import shaderCode from "./shader.frag?raw";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const color = /** @type {const} */ ([0.8, 0.3, 0.0]);
+
+			/**
+			 * @param {number} r
+			 * @param {number} g
+			 * @param {number} b
+			 */
+			function rgbString(r, g, b) {
+				return `rgb(${r * 255}, ${g * 255}, ${b * 255})`;
+			}
+
+			$.head('1wbdv87', $$renderer, ($$renderer) => {
+				$$renderer.push(`<link rel="preconnect" href="https://fonts.googleapis.com"/>`);
+				$.push_element($$renderer, 'link', 21, 5);
+				$.pop_element();
+				$$renderer.push(` <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>`);
+				$.push_element($$renderer, 'link', 22, 4);
+				$.pop_element();
+				$$renderer.push(` <link href="https://fonts.googleapis.com/css2?family=SUSE:wght@800&amp;display=swap" rel="stylesheet"/>`);
+				$.push_element($$renderer, 'link', 23, 4);
+				$.pop_element();
+			});
+
+			$$renderer.push(`<main class="svelte-1wbdv87">`);
+			$.push_element($$renderer, 'main', 29, 0);
+			$$renderer.push(`<div class="canvas-container svelte-1wbdv87">`);
+			$.push_element($$renderer, 'div', 30, 4);
+
+			WebGlShader($$renderer, {
+				code: shaderCode,
+				parameters: [
+					{ name: "u_resolution", value: "resolution" },
+					{ name: "u_offset", value: "offset" },
+					{ name: "u_scale", value: "scale" },
+					{ name: "u_time", value: "time" },
+					{ name: "u_color", type: "vec3", value: color }
+				]
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` <h1 class="svelte-1wbdv87"${$.attr_style('', { '--color': rgbString(...color) })}>`);
+			$.push_element($$renderer, 'h1', 59, 4);
+			$$renderer.push(`SVADER</h1>`);
+			$.pop_element();
+			$$renderer.push(`</main>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 706 packages/test-site/src/routes/landing-page-bubbles/webgpu/+page.svelte	css
+
+    main.svelte-1hz7ps {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+
+        /* Prevent margin collapsing */
+        overflow: hidden;
+    }
+
+    .canvas-container.svelte-1hz7ps {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+
+        width: 100%;
+        height: 100%;
+
+        background-color: black;
+    }
+
+    h1.svelte-1hz7ps {
+        font-family: "SUSE", sans-serif;
+        font-size: 12rem;
+
+        mix-blend-mode: difference;
+        color: var(--color);
+
+        margin: 10rem 0 0 10rem;
+    }
+
+    @media (max-width: 1000px) {
+        h1.svelte-1hz7ps {
+            font-size: 4rem;
+            margin: 2rem;
+        }
+    }
+
+=== 2209 packages/test-site/src/routes/landing-page-bubbles/webgpu/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/landing-page-bubbles/webgpu/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { WebGpuShader } from "svader";
+import shaderCode from "./shader.wgsl?raw";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const color = /** @type {const} */ ([0.8, 0.3, 0.0]);
+
+			/**
+			 * @param {number} r
+			 * @param {number} g
+			 * @param {number} b
+			 */
+			function rgbString(r, g, b) {
+				return `rgb(${r * 255}, ${g * 255}, ${b * 255})`;
+			}
+
+			$.head('1hz7ps', $$renderer, ($$renderer) => {
+				$$renderer.push(`<link rel="preconnect" href="https://fonts.googleapis.com"/>`);
+				$.push_element($$renderer, 'link', 21, 5);
+				$.pop_element();
+				$$renderer.push(` <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>`);
+				$.push_element($$renderer, 'link', 22, 4);
+				$.pop_element();
+				$$renderer.push(` <link href="https://fonts.googleapis.com/css2?family=SUSE:wght@800&amp;display=swap" rel="stylesheet"/>`);
+				$.push_element($$renderer, 'link', 23, 4);
+				$.pop_element();
+			});
+
+			$$renderer.push(`<main class="svelte-1hz7ps">`);
+			$.push_element($$renderer, 'main', 29, 0);
+			$$renderer.push(`<div class="canvas-container svelte-1hz7ps">`);
+			$.push_element($$renderer, 'div', 30, 4);
+
+			WebGpuShader($$renderer, {
+				code: shaderCode,
+				parameters: [
+					{ label: "Offset", binding: 0, value: "offset" },
+					{ label: "Scale", binding: 1, value: "scale" },
+					{ label: "Time", binding: 2, value: "time" },
+					{ label: "Color", binding: 3, value: new Float32Array(color) }
+				]
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` <h1 class="svelte-1hz7ps"${$.attr_style('', { '--color': rgbString(...color) })}>`);
+			$.push_element($$renderer, 'h1', 58, 4);
+			$$renderer.push(`SVADER</h1>`);
+			$.pop_element();
+			$$renderer.push(`</main>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1222 packages/test-site/src/routes/landing-page-halo/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/landing-page-halo/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { resolve } from "$app/paths";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<ul>`);
+			$.push_element($$renderer, 'ul', 5, 0);
+			$$renderer.push(`<li>`);
+			$.push_element($$renderer, 'li', 6, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/landing-page-halo/webgl"))}>`);
+			$.push_element($$renderer, 'a', 6, 8);
+			$$renderer.push(`WebGL</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 7, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/landing-page-halo/webgpu"))}>`);
+			$.push_element($$renderer, 'a', 7, 8);
+			$$renderer.push(`WebGPU</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(`</ul>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 682 packages/test-site/src/routes/landing-page-halo/webgl/+page.svelte	css
+
+    main.svelte-1m16zh0 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+    }
+
+    .canvas-container.svelte-1m16zh0 {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+
+        width: 100%;
+        height: 100%;
+
+        background-color: black;
+    }
+
+    h1.svelte-1m16zh0 {
+        font-family: "Teko", sans-serif;
+        font-size: 8rem;
+
+        color: rgb(250, 250, 250);
+
+        margin: 0;
+    }
+
+    @media (max-width: 700px) or (max-height: 700px) {
+        h1.svelte-1m16zh0 {
+            font-size: 3.5rem;
+        }
+    }
+
+=== 1774 packages/test-site/src/routes/landing-page-halo/webgl/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/landing-page-halo/webgl/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { WebGlShader } from "svader";
+import shaderCode from "./shader.frag?raw";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.head('1m16zh0', $$renderer, ($$renderer) => {
+				$$renderer.push(`<link rel="preconnect" href="https://fonts.googleapis.com"/>`);
+				$.push_element($$renderer, 'link', 10, 4);
+				$.pop_element();
+				$$renderer.push(` <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>`);
+				$.push_element($$renderer, 'link', 11, 4);
+				$.pop_element();
+				$$renderer.push(` <link href="https://fonts.googleapis.com/css2?family=Teko&amp;display=swap" rel="stylesheet"/>`);
+				$.push_element($$renderer, 'link', 12, 4);
+				$.pop_element();
+			});
+
+			$$renderer.push(`<main class="svelte-1m16zh0">`);
+			$.push_element($$renderer, 'main', 18, 0);
+			$$renderer.push(`<div class="canvas-container svelte-1m16zh0">`);
+			$.push_element($$renderer, 'div', 19, 4);
+
+			WebGlShader($$renderer, {
+				code: shaderCode,
+				parameters: [
+					{ name: "u_resolution", value: "resolution" },
+					{ name: "u_offset", value: "offset" }
+				]
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` <h1 class="svelte-1m16zh0">`);
+			$.push_element($$renderer, 'h1', 35, 4);
+			$$renderer.push(`SVADER</h1>`);
+			$.pop_element();
+			$$renderer.push(`</main>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 682 packages/test-site/src/routes/landing-page-halo/webgpu/+page.svelte	css
+
+    main.svelte-1bv6x0d {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+    }
+
+    .canvas-container.svelte-1bv6x0d {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+
+        width: 100%;
+        height: 100%;
+
+        background-color: black;
+    }
+
+    h1.svelte-1bv6x0d {
+        font-family: "Teko", sans-serif;
+        font-size: 8rem;
+
+        color: rgb(250, 250, 250);
+
+        margin: 0;
+    }
+
+    @media (max-width: 700px) or (max-height: 700px) {
+        h1.svelte-1bv6x0d {
+            font-size: 3.5rem;
+        }
+    }
+
+=== 1799 packages/test-site/src/routes/landing-page-halo/webgpu/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/landing-page-halo/webgpu/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { WebGpuShader } from "svader";
+import shaderCode from "./shader.wgsl?raw";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.head('1bv6x0d', $$renderer, ($$renderer) => {
+				$$renderer.push(`<link rel="preconnect" href="https://fonts.googleapis.com"/>`);
+				$.push_element($$renderer, 'link', 10, 4);
+				$.pop_element();
+				$$renderer.push(` <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>`);
+				$.push_element($$renderer, 'link', 11, 4);
+				$.pop_element();
+				$$renderer.push(` <link href="https://fonts.googleapis.com/css2?family=Teko&amp;display=swap" rel="stylesheet"/>`);
+				$.push_element($$renderer, 'link', 12, 4);
+				$.pop_element();
+			});
+
+			$$renderer.push(`<main class="svelte-1bv6x0d">`);
+			$.push_element($$renderer, 'main', 18, 0);
+			$$renderer.push(`<div class="canvas-container svelte-1bv6x0d">`);
+			$.push_element($$renderer, 'div', 19, 4);
+
+			WebGpuShader($$renderer, {
+				code: shaderCode,
+				parameters: [
+					{ label: "Resolution", binding: 0, value: "resolution" },
+					{ label: "Offset", binding: 1, value: "offset" }
+				]
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` <h1 class="svelte-1bv6x0d">`);
+			$.push_element($$renderer, 'h1', 37, 4);
+			$$renderer.push(`SVADER</h1>`);
+			$.pop_element();
+			$$renderer.push(`</main>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1219 packages/test-site/src/routes/oversized-canvas/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/oversized-canvas/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { resolve } from "$app/paths";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<ul>`);
+			$.push_element($$renderer, 'ul', 5, 0);
+			$$renderer.push(`<li>`);
+			$.push_element($$renderer, 'li', 6, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/oversized-canvas/webgl"))}>`);
+			$.push_element($$renderer, 'a', 6, 8);
+			$$renderer.push(`WebGL</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 7, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/oversized-canvas/webgpu"))}>`);
+			$.push_element($$renderer, 'a', 7, 8);
+			$$renderer.push(`WebGPU</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(`</ul>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1074 packages/test-site/src/routes/oversized-canvas/webgl/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/oversized-canvas/webgl/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { WebGlShader } from "svader";
+import shaderCode from "./shader.frag?raw";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			WebGlShader($$renderer, {
+				width: '10000px',
+				height: '10000px',
+				code: shaderCode,
+				parameters: [
+					{ name: "u_resolution", value: "resolution" },
+					{ name: "u_offset", value: "offset" }
+				],
+
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<div class="fallback">`);
+					$.push_element($$renderer, 'div', 23, 4);
+					$$renderer.push(`WebGL not supported in this environment.</div>`);
+					$.pop_element();
+				}),
+				$$slots: { default: true }
+			});
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1100 packages/test-site/src/routes/oversized-canvas/webgpu/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/oversized-canvas/webgpu/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { WebGpuShader } from "svader";
+import shaderCode from "./shader.wgsl?raw";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			WebGpuShader($$renderer, {
+				width: '10000px',
+				height: '10000px',
+				code: shaderCode,
+				parameters: [
+					{ label: "Resolution", binding: 0, value: "resolution" },
+					{ label: "Offset", binding: 1, value: "offset" }
+				],
+
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<div class="fallback">`);
+					$.push_element($$renderer, 'div', 25, 4);
+					$$renderer.push(`WebGPU not supported in this environment.</div>`);
+					$.pop_element();
+				}),
+				$$slots: { default: true }
+			});
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1192 packages/test-site/src/routes/remount/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/remount/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { resolve } from "$app/paths";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<ul>`);
+			$.push_element($$renderer, 'ul', 5, 0);
+			$$renderer.push(`<li>`);
+			$.push_element($$renderer, 'li', 6, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/remount/webgl"))}>`);
+			$.push_element($$renderer, 'a', 6, 8);
+			$$renderer.push(`WebGL</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 7, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/remount/webgpu"))}>`);
+			$.push_element($$renderer, 'a', 7, 8);
+			$$renderer.push(`WebGPU</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(`</ul>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1562 packages/test-site/src/routes/remount/webgl/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/remount/webgl/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { WebGlShader } from "svader";
+import shaderCode from "./shader.frag?raw";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let show = true;
+
+			$$renderer.push(`<label for="show">`);
+			$.push_element($$renderer, 'label', 10, 0);
+			$$renderer.push(`Show</label>`);
+			$.pop_element();
+			$$renderer.push(` <input id="show" type="checkbox"${$.attr('checked', show, true)}/>`);
+			$.push_element($$renderer, 'input', 11, 0);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (show) {
+				$$renderer.push('<!--[0-->');
+
+				WebGlShader($$renderer, {
+					width: '500px',
+					height: '500px',
+					code: shaderCode,
+					parameters: [
+						{ name: "u_resolution", value: "resolution" },
+						{ name: "u_offset", value: "offset" }
+					],
+
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						$$renderer.push(`<div class="fallback">`);
+						$.push_element($$renderer, 'div', 28, 8);
+						$$renderer.push(`WebGL not supported in this environment.</div>`);
+						$.pop_element();
+					}),
+					$$slots: { default: true }
+				});
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1588 packages/test-site/src/routes/remount/webgpu/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/remount/webgpu/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { WebGpuShader } from "svader";
+import shaderCode from "./shader.wgsl?raw";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let show = true;
+
+			$$renderer.push(`<label for="show">`);
+			$.push_element($$renderer, 'label', 10, 0);
+			$$renderer.push(`Show</label>`);
+			$.pop_element();
+			$$renderer.push(` <input id="show" type="checkbox"${$.attr('checked', show, true)}/>`);
+			$.push_element($$renderer, 'input', 11, 0);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (show) {
+				$$renderer.push('<!--[0-->');
+
+				WebGpuShader($$renderer, {
+					width: '500px',
+					height: '500px',
+					code: shaderCode,
+					parameters: [
+						{ label: "Resolution", binding: 0, value: "resolution" },
+						{ label: "Offset", binding: 1, value: "offset" }
+					],
+
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						$$renderer.push(`<div class="fallback">`);
+						$.push_element($$renderer, 'div', 30, 8);
+						$$renderer.push(`WebGPU not supported in this environment.</div>`);
+						$.pop_element();
+					}),
+					$$slots: { default: true }
+				});
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1189 packages/test-site/src/routes/slider/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/slider/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { resolve } from "$app/paths";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<ul>`);
+			$.push_element($$renderer, 'ul', 5, 0);
+			$$renderer.push(`<li>`);
+			$.push_element($$renderer, 'li', 6, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/slider/webgl"))}>`);
+			$.push_element($$renderer, 'a', 6, 8);
+			$$renderer.push(`WebGL</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 7, 4);
+			$$renderer.push(`<a${$.attr('href', resolve("/slider/webgpu"))}>`);
+			$.push_element($$renderer, 'a', 7, 8);
+			$$renderer.push(`WebGPU</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(`</ul>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 694 packages/test-site/src/routes/slider/webgl/+page.svelte	css
+
+    main.svelte-1sp0hbd {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 5rem;
+    }
+
+    h1.svelte-1sp0hbd {
+        font-family: sans-serif;
+        font-style: italic;
+        margin-bottom: 0;
+    }
+
+    span.svelte-1sp0hbd {
+        display: inline-block;
+        position: relative;
+    }
+
+    .canvas-container.svelte-1sp0hbd {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+
+        width: 100%;
+        height: 100%;
+    }
+
+    input.svelte-1sp0hbd {
+        opacity: 0;
+        margin: 0;
+        width: 200px;
+        height: 60px;
+        margin: 0 20px;
+
+        cursor: ew-resize;
+    }
+
+=== 1651 packages/test-site/src/routes/slider/webgl/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/slider/webgl/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { WebGlShader } from "svader";
+import shaderCode from "./shader.frag?raw";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let val = 0.75;
+
+			$$renderer.push(`<main class="svelte-1sp0hbd">`);
+			$.push_element($$renderer, 'main', 10, 0);
+			$$renderer.push(`<h1 class="svelte-1sp0hbd">`);
+			$.push_element($$renderer, 'h1', 11, 4);
+			$$renderer.push(`SLIDE ME</h1>`);
+			$.pop_element();
+			$$renderer.push(` <span class="svelte-1sp0hbd">`);
+			$.push_element($$renderer, 'span', 13, 4);
+			$$renderer.push(`<div class="canvas-container svelte-1sp0hbd">`);
+			$.push_element($$renderer, 'div', 14, 8);
+
+			WebGlShader($$renderer, {
+				code: shaderCode,
+				parameters: [
+					{ name: "u_resolution", value: "resolution" },
+					{ name: "u_offset", value: "offset" },
+					{ name: "u_scale", value: "scale" },
+					{ name: "u_value", type: "float", value: val }
+				]
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` <input type="range" min="0" max="1" step="0.01"${$.attr('value', val)} class="svelte-1sp0hbd"/>`);
+			$.push_element($$renderer, 'input', 38, 8);
+			$.pop_element();
+			$$renderer.push(`</span>`);
+			$.pop_element();
+			$$renderer.push(`</main>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 694 packages/test-site/src/routes/slider/webgpu/+page.svelte	css
+
+    main.svelte-1jcq176 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 5rem;
+    }
+
+    h1.svelte-1jcq176 {
+        font-family: sans-serif;
+        font-style: italic;
+        margin-bottom: 0;
+    }
+
+    span.svelte-1jcq176 {
+        display: inline-block;
+        position: relative;
+    }
+
+    .canvas-container.svelte-1jcq176 {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+
+        width: 100%;
+        height: 100%;
+    }
+
+    input.svelte-1jcq176 {
+        opacity: 0;
+        margin: 0;
+        width: 200px;
+        height: 60px;
+        margin: 0 20px;
+
+        cursor: ew-resize;
+    }
+
+=== 1703 packages/test-site/src/routes/slider/webgpu/+page.svelte	js
+_page[$.FILENAME] = 'packages/test-site/src/routes/slider/webgpu/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { WebGpuShader } from "svader";
+import shaderCode from "./shader.wgsl?raw";
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let val = 0.75;
+
+			$$renderer.push(`<main class="svelte-1jcq176">`);
+			$.push_element($$renderer, 'main', 10, 0);
+			$$renderer.push(`<h1 class="svelte-1jcq176">`);
+			$.push_element($$renderer, 'h1', 11, 4);
+			$$renderer.push(`SLIDE ME</h1>`);
+			$.pop_element();
+			$$renderer.push(` <span class="svelte-1jcq176">`);
+			$.push_element($$renderer, 'span', 13, 4);
+			$$renderer.push(`<div class="canvas-container svelte-1jcq176">`);
+			$.push_element($$renderer, 'div', 14, 8);
+
+			WebGpuShader($$renderer, {
+				code: shaderCode,
+				parameters: [
+					{ label: "Resolution", binding: 0, value: "resolution" },
+					{ label: "Offset", binding: 1, value: "offset" },
+					{ label: "Scale", binding: 2, value: "scale" },
+					{ label: "Value", binding: 3, value: new Float32Array([val]) }
+				]
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` <input type="range" min="0" max="1" step="0.01"${$.attr('value', val)} class="svelte-1jcq176"/>`);
+			$.push_element($$renderer, 'input', 41, 8);
+			$.pop_element();
+			$$renderer.push(`</span>`);
+			$.pop_element();
+			$$renderer.push(`</main>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;

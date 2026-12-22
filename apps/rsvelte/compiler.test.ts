@@ -117,7 +117,10 @@ test('warningFilter drops the warnings it rejects', () => {
 const invalid = (options: object) => options as never;
 
 test('an option this compiler does not take throws, and its default is taken', () => {
-	assert.throws(() => rsvelte.compile('', { dev: true }), /takes `dev` only as false/);
+	assert.throws(
+		() => rsvelte.compile('', { customElement: true }),
+		/takes `customElement` only as false/,
+	);
 	assert.throws(() => rsvelte.compile('', { css: 'injected' }), /takes `css` only as "external"/);
 	assert.throws(
 		() => rsvelte.compile('', { outputFilename: 'App.js' }),
@@ -136,6 +139,17 @@ test('an option this compiler does not take throws, and its default is taken', (
 		runes: undefined,
 	});
 	assert.match(built.js.code, /from_html/);
+});
+
+test('a development build names its file below the working directory, and hmr wraps it', () => {
+	const filename = `${process.cwd()}/src/App.svelte`;
+	const { code } = rsvelte.compile(COMPONENT, { filename, dev: true, hmr: true }).js;
+	assert.match(code, /App\[\$\.FILENAME\] = ['"]src\/App\.svelte['"]/);
+	assert.match(code, /App = \$\.hmr\(App\)/);
+	const server = rsvelte.compile(COMPONENT, { filename, generate: 'server', dev: true }).js.code;
+	assert.match(server, /\$\.push_element\(/);
+	const module = rsvelte.compileModule('export const a = $state({});\n', { dev: true }).js.code;
+	assert.match(module, /\$\.tag_proxy\(/);
 });
 
 test('VERSION names the svelte whose output it reproduces', () => {

@@ -42,9 +42,21 @@ const API = path.join(ROOT, 'apps/rsvelte');
 /** The addon's file, in a build's bindings and in its platform package. */
 export const ADDON = 'rsvelte.node';
 
-/** The platform package of the addon, by the name `apps/rsvelte/binding.js` loads. */
+/** The platform package of the addon, which `apps/rsvelte/binding.js` finds in `platforms.json`. */
 export const bindingName = (platform: (typeof PLATFORMS)[number]) =>
-	`@rsvelte/binding-${platform.os}-${platform.cpu}`;
+	`${API_PACKAGE}-${platform.suffix}`;
+
+/** Where a launcher finds the platform package npm installed for the machine. */
+const PLATFORMS_FILE = 'platforms.json';
+
+/** Writes `platforms.json`: each platform's package by `<os>-<cpu>`, as Node.js names the machine. */
+function writePlatforms(directory: string, name: (platform: (typeof PLATFORMS)[number]) => string) {
+	const platforms = Object.fromEntries(PLATFORMS.map((p) => [`${p.os}-${p.cpu}`, name(p)]));
+	fs.writeFileSync(
+		path.join(directory, PLATFORMS_FILE),
+		`${JSON.stringify(platforms, null, '\t')}\n`,
+	);
+}
 
 /** Where a build writes the WebAssembly module, in `apps/rsvelte` and in its package. */
 const WASM = 'generated/wasm/';
@@ -147,7 +159,7 @@ export function stage(builds: Builds, out: string, version: string): string[] {
 		repository: REPOSITORY,
 		type: 'module',
 		bin: { rsvelte: 'bin/rsvelte.js' },
-		files: ['bin', 'platforms.json', 'CHANGELOG.md'],
+		files: ['bin', PLATFORMS_FILE, 'CHANGELOG.md'],
 		engines: { node: '>=18' },
 		optionalDependencies: Object.fromEntries(PLATFORMS.map((p) => [packageName(p), version])),
 		peerDependencies: { tsrs: TSRS },
@@ -160,11 +172,7 @@ export function stage(builds: Builds, out: string, version: string): string[] {
 	fs.chmodSync(path.join(command, 'bin/rsvelte.js'), 0o755);
 	fs.copyFileSync(path.join(cli, 'README.md'), path.join(command, 'README.md'));
 	fs.copyFileSync(path.join(cli, 'CHANGELOG.md'), path.join(command, 'CHANGELOG.md'));
-	const platforms = Object.fromEntries(PLATFORMS.map((p) => [`${p.os}-${p.cpu}`, packageName(p)]));
-	fs.writeFileSync(
-		path.join(command, 'platforms.json'),
-		`${JSON.stringify(platforms, null, '\t')}\n`,
-	);
+	writePlatforms(command, packageName);
 	order.push(command);
 	order.push(...stageApi(builds, out, version, write));
 	return order;
@@ -187,7 +195,7 @@ function stageApi(
 ): string[] {
 	const order: string[] = [];
 	for (const platform of PLATFORMS) {
-		const directory = path.join(out, `binding-${platform.os}-${platform.cpu}`);
+		const directory = path.join(out, `rsvelte-${platform.suffix}`);
 		// The addon starts the content mapper from its own directory.
 		const mapper = `rsvelte-svelte-content-mapper${platform.os === 'win32' ? '.exe' : ''}`;
 		write(directory, {
@@ -222,7 +230,7 @@ function stageApi(
 		bin: workspace.bin,
 		imports: workspace.imports,
 		exports: workspace.exports,
-		files: [...workspace.files, ...changelog],
+		files: [...workspace.files, PLATFORMS_FILE, ...changelog],
 		engines: workspace.engines,
 		dependencies: workspace.dependencies,
 		optionalDependencies: Object.fromEntries(PLATFORMS.map((p) => [bindingName(p), version])),
@@ -237,6 +245,7 @@ function stageApi(
 		fs.mkdirSync(path.dirname(path.join(directory, file)), { recursive: true });
 		fs.copyFileSync(source, path.join(directory, file));
 	}
+	writePlatforms(directory, bindingName);
 	fs.chmodSync(path.join(directory, workspace.bin.rsvelte), 0o755);
 	order.push(directory);
 	return order;

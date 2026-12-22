@@ -14,10 +14,18 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let b = self.b;
         let read = self.rewriter();
         let mut properties = Vec::with_capacity(exports.len());
+        // A development build reads even a constant through a getter.
+        let constant = |alias, name| {
+            if self.development.dev {
+                b.getter(alias, b.id(name))
+            } else {
+                b.init(alias, b.id(name))
+            }
+        };
         for export in exports {
             let (name, alias) = (export.name, export.alias);
             let Some(symbol) = export.symbol else {
-                properties.push(b.init(alias, b.id(name)));
+                properties.push(constant(alias, name));
                 continue;
             };
             let value = read.read_symbol(symbol, name, SPAN);
@@ -32,11 +40,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 {
                     Some(b.statement(b.assign_name(name, b.id("$$value"))))
                 }
-                None => {
-                    properties.push(b.init(alias, b.id(name)));
+                None if !self.development.dev => {
+                    properties.push(constant(alias, name));
                     continue;
                 }
-                Some(_) => match kind {
+                // A development build goes on to the binding's kind, so that a constant state
+                // gets a setter too.
+                _ => match kind {
                     BindingKind::Property | BindingKind::BindableProperty => {
                         Some(b.statement(b.call(b.id(name), [b.id("$$value")])))
                     }

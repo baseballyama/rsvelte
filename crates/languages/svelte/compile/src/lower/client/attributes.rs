@@ -7,6 +7,7 @@ use oxc_ast::ast::Expression;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{Attribute, AttributeValue};
 
 use super::{ClientCompilationContext, Memo};
+use crate::lower::script::Exempt;
 
 impl<'o> ClientCompilationContext<'_, 'o> {
     /// Upstream `build_attribute_value` (client).
@@ -16,12 +17,25 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         memo: &mut Memo<'o>,
         if_state: bool,
     ) -> (Expression<'o>, bool) {
+        self.value_of(a, memo, if_state, Exempt::NONE)
+    }
+
+    /// [`Self::attribute_value`]; a component's value is a `callback` upstream visits as the
+    /// component's own child.
+    pub(super) fn value_of(
+        &self,
+        a: &Attribute,
+        memo: &mut Memo<'o>,
+        if_state: bool,
+        exempt: Exempt,
+    ) -> (Expression<'o>, bool) {
         match &a.value {
             AttributeValue::Boolean => (self.b.boolean(true), false),
             AttributeValue::Static(v) => (self.b.string(v), false),
             &(AttributeValue::Expression { expression, .. }
             | AttributeValue::Shorthand(expression)) => {
-                let built = self.expression(expression);
+                let e = self.javascript.get_expression(expression);
+                let built = self.callback(e.get_inner_expression(), exempt);
                 let has_state = self.an.meta(expression).has_state;
                 (self.memoize(memo, expression, built, if_state), has_state)
             }

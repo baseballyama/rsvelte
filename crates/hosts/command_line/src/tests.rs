@@ -54,6 +54,9 @@ fn plugin_tasks_and_type_views_select_their_own_documents() {
             vec![
                 "svelte.compile/client",
                 "svelte.compile/server",
+                "svelte.compile/client-dev",
+                "svelte.compile/server-dev",
+                "svelte.compile/client-hmr",
                 "svelte.compile.sourcemap/client",
                 "svelte.compile.sourcemap/server",
                 "svelte.compile.warnings",

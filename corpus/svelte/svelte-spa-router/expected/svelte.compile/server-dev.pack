@@ -1,0 +1,1923 @@
+# rsvelte pack 1
+=== 2123 examples/basic-routing/src/App.svelte	js
+App[$.FILENAME] = 'examples/basic-routing/src/App.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Router from 'svelte-spa-router';
+import routes from './routes';
+
+function App($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<h1>`);
+			$.push_element($$renderer, 'h1', 1, 0);
+			$$renderer.push(`svelte-spa-router sample</h1>`);
+			$.pop_element();
+			$$renderer.push(` <h2>`);
+			$.push_element($$renderer, 'h2', 2, 0);
+			$$renderer.push(`Basic routing</h2>`);
+			$.pop_element();
+			$$renderer.push(` <ul>`);
+			$.push_element($$renderer, 'ul', 5, 0);
+			$$renderer.push(`<li>`);
+			$.push_element($$renderer, 'li', 6, 4);
+			$$renderer.push(`<a href="#/">`);
+			$.push_element($$renderer, 'a', 6, 8);
+			$$renderer.push(`Home</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 7, 4);
+			$$renderer.push(`<a href="#/hello/svelte">`);
+			$.push_element($$renderer, 'a', 7, 8);
+			$$renderer.push(`Say hi!</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 8, 4);
+			$$renderer.push(`<a href="#/wild/card">`);
+			$.push_element($$renderer, 'a', 8, 8);
+			$$renderer.push(`Wildcard route</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 9, 4);
+			$$renderer.push(`<a href="#/does/not/exist">`);
+			$.push_element($$renderer, 'a', 9, 8);
+			$$renderer.push(`Not found</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(`</ul>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			Router($$renderer, { routes });
+			$$renderer.push(`<!---->`);
+			// Import the router component
+			// Import the list of routes
+		},
+		App
+	);
+}
+
+App.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default App;
+=== 1629 examples/basic-routing/src/routes/Home.svelte	js
+Home[$.FILENAME] = 'examples/basic-routing/src/routes/Home.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Home($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<h2>`);
+			$.push_element($$renderer, 'h2', 1, 0);
+			$$renderer.push(`Home component</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 3, 0);
+			$$renderer.push(`This sample shows how to set up the router with minimum functionality. <br/>`);
+			$.push_element($$renderer, 'br', 4, 75);
+			$.pop_element();
+			$$renderer.push(` The route definition object contains a number of routes (including some with parameters and a catch-all at the end).<br/>`);
+			$.push_element($$renderer, 'br', 5, 120);
+			$.pop_element();
+			$$renderer.push(` The links below allow navigating between pages.</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 9, 0);
+			$$renderer.push(`This is the Home component, which contains markup only.</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 11, 0);
+			$$renderer.push(`<em>`);
+			$.push_element($$renderer, 'em', 11, 3);
+			$$renderer.push(`Hint:</em>`);
+			$.pop_element();
+			$$renderer.push(` Try navigating with the links below, then use your browser's back and forward buttons.</p>`);
+			$.pop_element();
+		},
+		Home
+	);
+}
+
+Home.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Home;
+=== 2055 examples/basic-routing/src/routes/Name.svelte	js
+Name[$.FILENAME] = 'examples/basic-routing/src/routes/Name.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Name($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const { params = {} } = $$props;
+
+			$$renderer.push(`<h2>`);
+			$.push_element($$renderer, 'h2', 1, 0);
+			$$renderer.push(`Hi there!</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 3, 0);
+			$$renderer.push(`Your name is: <b>`);
+			$.push_element($$renderer, 'b', 5, 4);
+			$$renderer.push(`${$.escape(params.first)}</b>`);
+			$.pop_element();
+			$$renderer.push(` <b>`);
+			$.push_element($$renderer, 'b', 6, 4);
+
+			if (params.last) {
+				$$renderer.push(`<!--[0-->${$.escape(params.last)}`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></b>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 8, 0);
+			$$renderer.push(`This comes from the URL, matching <code>`);
+			$.push_element($$renderer, 'code', 8, 37);
+			$$renderer.push(`/hello/:first/:last?</code>`);
+			$.pop_element();
+			$$renderer.push(`, where the last name is optional.</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 9, 0);
+			$$renderer.push(`<em>`);
+			$.push_element($$renderer, 'em', 9, 3);
+			$$renderer.push(`Hint:</em>`);
+			$.pop_element();
+			$$renderer.push(` Try changing the URL and add your name, e.g. <code>`);
+			$.push_element($$renderer, 'code', 9, 63);
+			$$renderer.push(`/hello/alex</code>`);
+			$.pop_element();
+			$$renderer.push(` or <code>`);
+			$.push_element($$renderer, 'code', 9, 91);
+			$$renderer.push(`/hello/jane/doe</code>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+		},
+		Name
+	);
+}
+
+Name.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Name;
+=== 750 examples/basic-routing/src/routes/NotFound.svelte	js
+NotFound[$.FILENAME] = 'examples/basic-routing/src/routes/NotFound.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function NotFound($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<h2>`);
+			$.push_element($$renderer, 'h2', 1, 0);
+			$$renderer.push(`NotFound</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 3, 0);
+			$$renderer.push(`Oops, this route doesn't exist!</p>`);
+			$.pop_element();
+		},
+		NotFound
+	);
+}
+
+NotFound.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default NotFound;
+=== 1242 examples/basic-routing/src/routes/Wild.svelte	js
+Wild[$.FILENAME] = 'examples/basic-routing/src/routes/Wild.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Wild($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const { params = {} } = $$props;
+
+			$$renderer.push(`<h2>`);
+			$.push_element($$renderer, 'h2', 1, 0);
+			$$renderer.push(`Wildcard</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 3, 0);
+			$$renderer.push(`Anything in the URL after <code>`);
+			$.push_element($$renderer, 'code', 3, 29);
+			$$renderer.push(`/wild/</code>`);
+			$.pop_element();
+			$$renderer.push(` is shown below as message. That's found in the <code>`);
+			$.push_element($$renderer, 'code', 3, 96);
+			$$renderer.push(`params.wild</code>`);
+			$.pop_element();
+			$$renderer.push(` prop.</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 5, 0);
+			$$renderer.push(`Your message is: ${$.escape(params.wild)}</p>`);
+			$.pop_element();
+		},
+		Wild
+	);
+}
+
+Wild.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Wild;
+=== 2220 examples/dynamic-imports/src/App.svelte	js
+App[$.FILENAME] = 'examples/dynamic-imports/src/App.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Router from 'svelte-spa-router';
+import routes from './routes';
+
+function App($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<h1>`);
+			$.push_element($$renderer, 'h1', 1, 0);
+			$$renderer.push(`svelte-spa-router sample</h1>`);
+			$.pop_element();
+			$$renderer.push(` <h2>`);
+			$.push_element($$renderer, 'h2', 2, 0);
+			$$renderer.push(`Dynamic imports</h2>`);
+			$.pop_element();
+			$$renderer.push(` <ul>`);
+			$.push_element($$renderer, 'ul', 5, 0);
+			$$renderer.push(`<li>`);
+			$.push_element($$renderer, 'li', 6, 4);
+			$$renderer.push(`<a href="#/">`);
+			$.push_element($$renderer, 'a', 6, 8);
+			$$renderer.push(`Home</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 7, 4);
+			$$renderer.push(`<a href="#/hello/svelte">`);
+			$.push_element($$renderer, 'a', 7, 8);
+			$$renderer.push(`Say hi!</a>`);
+			$.pop_element();
+			$$renderer.push(` (dynamically imported route)</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 8, 4);
+			$$renderer.push(`<a href="#/wild/card">`);
+			$.push_element($$renderer, 'a', 8, 8);
+			$$renderer.push(`Wildcard route</a>`);
+			$.pop_element();
+			$$renderer.push(` (dynamically imported route, with a 5 seconds artificial delay)</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 9, 4);
+			$$renderer.push(`<a href="#/does/not/exist">`);
+			$.push_element($$renderer, 'a', 9, 8);
+			$$renderer.push(`Not found</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(`</ul>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			Router($$renderer, { routes });
+			$$renderer.push(`<!---->`);
+			// Import the router component
+			// Import the list of routes
+		},
+		App
+	);
+}
+
+App.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default App;
+=== 2197 examples/dynamic-imports/src/routes/Home.svelte	js
+Home[$.FILENAME] = 'examples/dynamic-imports/src/routes/Home.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Home($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<h2>`);
+			$.push_element($$renderer, 'h2', 1, 0);
+			$$renderer.push(`Home component</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 3, 0);
+			$$renderer.push(`This sample shows how to dynamically import components. These are modules imported on-demand with the <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import">`);
+			$.push_element($$renderer, 'a', 4, 106);
+			$$renderer.push(`<code>`);
+			$.push_element($$renderer, 'code', 4, 200);
+			$$renderer.push(`import()</code>`);
+			$.pop_element();
+			$$renderer.push(` method</a>`);
+			$.pop_element();
+			$$renderer.push(`.<br/>`);
+			$.push_element($$renderer, 'br', 4, 233);
+			$.pop_element();
+			$$renderer.push(` Bundlers like Vite, Rollup and Webpack support automatic code splitting when you use dynamic imports, so after compiling this sample, in the <code>`);
+			$.push_element($$renderer, 'code', 5, 145);
+			$$renderer.push(`dist/</code>`);
+			$.pop_element();
+			$$renderer.push(` folder you'll see a bunch of different JavaScript files. At runtime, the browser requests them only when you first navigate to the route (and then they're cached).</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 8, 0);
+			$$renderer.push(`This is the Home component, which contains markup only.</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 10, 0);
+			$$renderer.push(`<em>`);
+			$.push_element($$renderer, 'em', 10, 3);
+			$$renderer.push(`Hint:</em>`);
+			$.pop_element();
+			$$renderer.push(` Try navigating with the links below, then use your browser's back and forward buttons.</p>`);
+			$.pop_element();
+		},
+		Home
+	);
+}
+
+Home.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Home;
+=== 972 examples/dynamic-imports/src/routes/Loading.svelte	js
+Loading[$.FILENAME] = 'examples/dynamic-imports/src/routes/Loading.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Loading($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const { params } = $$props;
+
+			$$renderer.push(`<h2>`);
+			$.push_element($$renderer, 'h2', 1, 0);
+			$$renderer.push(`Loading…</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 3, 0);
+			$$renderer.push(`We're loading the route! Please wait 5 seconds.</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 4, 0);
+			$$renderer.push(`Here's your message: ${$.escape(params && params.message)}</p>`);
+			$.pop_element();
+		},
+		Loading
+	);
+}
+
+Loading.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Loading;
+=== 1646 examples/dynamic-imports/src/routes/Wild.svelte	js
+Wild[$.FILENAME] = 'examples/dynamic-imports/src/routes/Wild.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Wild($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const { params = {} } = $$props;
+
+			$$renderer.push(`<h2>`);
+			$.push_element($$renderer, 'h2', 1, 0);
+			$$renderer.push(`Wildcard</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 3, 0);
+			$$renderer.push(`Anything in the URL after <code>`);
+			$.push_element($$renderer, 'code', 3, 29);
+			$$renderer.push(`/wild/</code>`);
+			$.pop_element();
+			$$renderer.push(` is shown below as message. That's found in the <code>`);
+			$.push_element($$renderer, 'code', 3, 96);
+			$$renderer.push(`params.wild</code>`);
+			$.pop_element();
+			$$renderer.push(` prop.</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 5, 0);
+			$$renderer.push(`Your message is: ${$.escape(params.wild)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 7, 0);
+			$$renderer.push(`Note that this route was artificially delayed for 5 seconds to let us see the <code>`);
+			$.push_element($$renderer, 'code', 7, 81);
+			$$renderer.push(`Loading</code>`);
+			$.pop_element();
+			$$renderer.push(` component even when the network is fast (such as testing on localhost).</p>`);
+			$.pop_element();
+		},
+		Wild
+	);
+}
+
+Wild.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Wild;
+=== 12407 src/Router.svelte	js
+Router[$.FILENAME] = 'src/Router.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { parse } from 'regexparam';
+import { tick, untrack } from 'svelte';
+
+class RouterStateImpl {
+	/** The current full location (incl. querystring) */
+	_loc = getLocation();
+
+	#_location = $.derived((/** The current location (excluding querystring) */
+	) => this._loc.location);
+
+	get _location() {
+		return this.#_location();
+	}
+
+	set _location($$value) {
+		return this.#_location($$value);
+	}
+
+	#_querystring = $.derived(() => this._loc.querystring);
+
+	get _querystring() {
+		return this.#_querystring();
+	}
+
+	set _querystring($$value) {
+		return this.#_querystring($$value);
+	}
+
+	_params = undefined;
+
+	get loc() {
+		return this._loc;
+	}
+
+	/** The current location (excluding querystring) */
+	get location() {
+		return this._location;
+	}
+
+	/** The current querystring */
+	get querystring() {
+		return this._querystring;
+	}
+
+	get params() {
+		return this._params;
+	}
+
+	constructor() {
+		if (typeof window !== 'undefined') {
+			window.addEventListener('hashchange', () => {
+				this._loc = getLocation();
+			});
+		} else {
+			// eslint-disable-next-line no-console
+			console.warn("[svelte-spa-router] window 'window' is not defined, skipping initiation");
+		}
+	}
+}
+
+/** Router state object, containing the current location, querystring and params. */
+export const router = new RouterStateImpl();
+
+/** Returns the current location from the hash. */
+function getLocation() {
+	const currentHref = typeof window !== 'undefined' ? window.location.href : '';
+	const hashPosition = currentHref.indexOf('#/');
+	let location = hashPosition > -1 ? currentHref.substr(hashPosition + 1) : '/';
+
+	// Check if there's a querystring
+	const qsPosition = location.indexOf('?');
+
+	let querystring = '';
+
+	if (qsPosition > -1) {
+		querystring = location.substr(qsPosition + 1);
+		location = location.substr(0, qsPosition);
+	}
+
+	return { location, querystring };
+}
+
+/**
+ * Navigates to a new page programmatically.
+ *
+ * @param location - Path to navigate to (must start with `/` or `#/`)
+ * @returns Promise that resolves after the page navigation has completed
+ */
+export async function push(location) {
+	if (!location || location.length < 1 || location.charAt(0) != '/' && location.indexOf('#/') !== 0) {
+		throw Error('Invalid parameter location');
+	}
+
+	// Execute this code when the current call stack is complete
+	await tick();
+
+	// Note: this will include scroll state in history even when restoreScrollState is false
+	history.replaceState(
+		{
+			...history.state,
+			__svelte_spa_router_scrollX: window.scrollX,
+			__svelte_spa_router_scrollY: window.scrollY
+		},
+		''
+	);
+
+	window.location.hash = (location.charAt(0) == '#' ? '' : '#') + location;
+}
+
+/**
+ * Navigates back in history (equivalent to pressing the browser's back button).
+ *
+ * @returns Promise that resolves after the page navigation has completed
+ */
+export async function pop() {
+	// Execute this code when the current call stack is complete
+	await tick();
+
+	window.history.back();
+}
+
+/**
+ * Replaces the current page but without modifying the history stack.
+ *
+ * @param location - Path to navigate to (must start with `/` or `#/`)
+ * @returns Promise that resolves after the page navigation has completed
+ */
+export async function replace(location) {
+	if (!location || location.length < 1 || location.charAt(0) != '/' && location.indexOf('#/') !== 0) {
+		throw Error('Invalid parameter location');
+	}
+
+	// Execute this code when the current call stack is complete
+	await tick();
+
+	const dest = (location.charAt(0) == '#' ? '' : '#') + location;
+
+	try {
+		const newState = { ...history.state };
+
+		delete newState['__svelte_spa_router_scrollX'];
+		delete newState['__svelte_spa_router_scrollY'];
+		window.history.replaceState(newState, '', dest);
+	} catch {
+		// eslint-disable-next-line no-console
+		console.warn('Caught exception while replacing the current page. If you\'re running this in the Svelte REPL, please note that the `replace` method might not work in this environment.');
+	}
+
+	// The method above doesn't trigger the hashchange event, so let's do that manually
+	window.dispatchEvent(new Event('hashchange'));
+}
+
+/**
+ * Svelte Action that enables a link element (`<a>`) to use our history management.
+ *
+ * For example:
+ *
+ * ```html
+ * <a href="/books" use:link>View books</a>
+ * ```
+ */
+export function link(node, opts) {
+	let currentOpts = linkOpts(opts);
+
+	// Only apply to <a> tags
+	if (!node || !node.tagName || node.tagName.toLowerCase() != 'a') {
+		throw Error('Action "link" can only be used with <a> tags');
+	}
+
+	// Set initial href
+	updateLinkHref(node, currentOpts);
+
+	// Add click handler once, using currentOpts reference
+	const clickHandler = (event) => {
+		event.preventDefault();
+
+		if (!currentOpts.disabled) {
+			const target = event.currentTarget;
+			const href = target ? target.getAttribute('href') : null;
+
+			if (href) {
+				scrollstateHistoryHandler(href);
+			}
+		}
+	};
+
+	node.addEventListener('click', clickHandler);
+
+	return {
+		update(updated) {
+			currentOpts = linkOpts(updated);
+			updateLinkHref(node, currentOpts);
+		},
+
+		destroy() {
+			node.removeEventListener('click', clickHandler);
+		}
+	};
+}
+
+/** Tries to restore the scroll state from the given history state. */
+export function restoreScroll(state) {
+	// If this exists, then this is a back navigation: restore the scroll position
+	if (state) {
+		window.scrollTo(state.__svelte_spa_router_scrollX || 0, state.__svelte_spa_router_scrollY || 0);
+	} else {
+		// Otherwise this is a forward navigation: scroll to top
+		window.scrollTo(0, 0);
+	}
+}
+
+// Internal function used by the link function to update href attribute
+function updateLinkHref(node, opts) {
+	let href = opts.href || node.getAttribute('href');
+
+	// Destination must start with '/' or '#/'
+	if (href && href.charAt(0) == '/') {
+		// Add # to the href attribute
+		href = '#' + href;
+	} else if (!href || href.length < 2 || href.slice(0, 2) != '#/') {
+		throw Error('Invalid value for "href" attribute: ' + href);
+	}
+
+	node.setAttribute('href', href);
+}
+
+// Internal function that ensures the argument of the link action is always an object
+function linkOpts(val) {
+	if (typeof val == 'string') {
+		return { href: val };
+	}
+
+	return val || {};
+}
+
+/**
+ * The handler attached to an anchor tag responsible for updating the
+ * current history state with the current scroll state.
+ */
+function scrollstateHistoryHandler(href) {
+	// Setting the url (3rd arg) to href will break clicking for reasons, so don't try to do that
+	history.replaceState(
+		{
+			...history.state,
+			__svelte_spa_router_scrollX: window.scrollX,
+			__svelte_spa_router_scrollY: window.scrollY
+		},
+		''
+	);
+
+	// This will force an update as desired, but this time our scroll state will be attached
+	window.location.hash = href;
+}
+
+function Router($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const {
+				routes = {},
+				prefix = '',
+				restoreScrollState = false,
+				onConditionsFailed = () => {},
+				onRouteLoaded = () => {},
+				onRouteLoading = () => {},
+				onRouteEvent = () => {}
+			} = $$props;
+
+			/** Container for a route: path, component */
+			class RouteItem {
+				path;
+				component;
+				conditions;
+				userData;
+				props;
+				_pattern;
+				_keys;
+
+				constructor(path, component) {
+					// The _sveltesparouter marker is set by `wrap()` via Object.defineProperty and is intentionally absent from the public WrappedComponent type
+					const isWrapped = (c) => typeof c == 'object' && c !== null && c._sveltesparouter === true;
+
+					if (!component || typeof component != 'function' && !isWrapped(component)) {
+						throw Error('Invalid component object');
+					}
+
+					// Path must be a regular expression, or a string starting with '/' or '*'
+					if (!path || typeof path == 'string' && (path.length < 1 || path.charAt(0) != '/' && path.charAt(0) != '*') || typeof path == 'object' && !(path instanceof RegExp)) {
+						throw Error('Invalid value for "path" argument - strings must start with / or *');
+					}
+
+					const parsed = typeof path == 'string' ? parse(path) : parse(path);
+
+					this.path = path;
+
+					// Check if the component is wrapped and we have conditions
+					if (isWrapped(component)) {
+						const wrapped = component;
+
+						this.component = wrapped.component;
+						this.conditions = wrapped.conditions || [];
+						this.userData = wrapped.userData;
+						this.props = wrapped.props || {};
+					} else {
+						const sync = component;
+
+						this.component = () => Promise.resolve(sync);
+						this.conditions = [];
+						this.props = {};
+					}
+
+					this._pattern = parsed.pattern;
+					this._keys = parsed.keys;
+				}
+
+				/**
+				 * Checks if `path` matches the current route.
+				 * Returns the list of parameters from the URL, or `null` if no match.
+				 */
+				match(path) {
+					// If there's a prefix, check if it matches the start of the path
+					// If not, bail early, else remove it before we run the matching
+					if (prefix) {
+						if (typeof prefix == 'string') {
+							if (path.startsWith(prefix)) {
+								path = path.substr(prefix.length) || '/';
+							} else {
+								return null;
+							}
+						} else if (prefix instanceof RegExp) {
+							const m = path.match(prefix);
+
+							if (m && m[0]) {
+								path = path.substr(m[0].length) || '/';
+							} else {
+								return null;
+							}
+						}
+					}
+
+					// Check if the pattern matches
+					const matches = this._pattern.exec(path);
+
+					if (matches === null) {
+						return null;
+					}
+
+					// If the input was a regular expression, _keys is false; return matches as is
+					if (this._keys === false) {
+						return matches;
+					}
+
+					const out = {};
+					let i = 0;
+
+					while (i < this._keys.length) {
+						// URL-decode all values
+						try {
+							out[this._keys[i]] = decodeURIComponent(matches[i + 1] || '') || null;
+						} catch {
+							out[this._keys[i]] = null;
+						}
+
+						i++;
+					}
+
+					return out;
+				}
+
+				/** Executes all conditions in order; returns false at the first failure. */
+				async checkConditions(detail) {
+					for (let i = 0; i < this.conditions.length; i++) {
+						if (!await this.conditions[i](detail)) {
+							return false;
+						}
+					}
+
+					return true;
+				}
+			}
+
+			// Set up all routes
+			const routesList = [];
+
+			// svelte-ignore state_referenced_locally
+			// routes are static, initial capture is intended
+			if (routes instanceof Map) {
+				routes.forEach((route, path) => {
+					routesList.push(new RouteItem(path, route));
+				});
+			} else {
+				Object.keys(routes).forEach((path) => {
+					const map = routes;
+
+					routesList.push(new RouteItem(path, map[path]));
+				});
+			}
+
+			// State declarations for the currently-rendered route
+			let component = null;
+
+			let componentParams = null;
+			let routeProps = {};
+			let previousScrollState = null;
+			let componentObj = null;
+
+			// Effects
+			async function dispatchNextTick(event, detail) {
+				// Execute this code when the current call stack is complete
+				await tick();
+
+				event(detail);
+			}
+
+			function matchToParams(match) {
+				// Preserve all keys, including null values for unmatched optional params
+				return match && typeof match == 'object' && Object.keys(match).length ? match : null;
+			}
+
+			if (component) {
+				$$renderer.push('<!--[0-->');
+
+				const Component = component;
+
+				if (componentParams) {
+					$$renderer.push('<!--[0-->');
+
+					if (Component) {
+						$$renderer.push('<!--[-->');
+						Component($$renderer, $.spread_props([{ params: componentParams, onRouteEvent }, routeProps]));
+						$$renderer.push('<!--]-->');
+					} else {
+						$$renderer.push('<!--[!-->');
+						$$renderer.push('<!--]-->');
+					}
+				} else {
+					$$renderer.push('<!--[-1-->');
+
+					if (Component) {
+						$$renderer.push('<!--[-->');
+						Component($$renderer, $.spread_props([{ onRouteEvent }, routeProps]));
+						$$renderer.push('<!--]-->');
+					} else {
+						$$renderer.push('<!--[!-->');
+						$$renderer.push('<!--]-->');
+					}
+				}
+
+				$$renderer.push(`<!--]-->`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Router
+	);
+}
+
+Router.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Router;
+=== 384 src/Router.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 605,
+			"column": 4,
+			"character": 19821
+		},
+		"end": {
+			"line": 605,
+			"column": 34,
+			"character": 19851
+		}
+	}
+]
+
+=== 270 test/app/src/App.svelte	css
+
+/* Style for "active" links; need to mark this :global because the router adds the class directly */
+a.active {
+    color: crimson;
+}
+/* Style for "inactive" links; need to mark this :global because the router adds the class directly */
+a.inactive {
+    color: gray;
+}
+
+=== 9385 test/app/src/App.svelte	js
+App[$.FILENAME] = 'test/app/src/App.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Router, { link, push, pop, replace, router } from 'svelte-spa-router';
+import active from 'svelte-spa-router/active';
+import routes from './routes';
+
+function App($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			// Import the router component, the "link" action, and methods to control history programmatically
+			// Import the "active" action
+			// Import the list of routes
+			// Contains logging information used by tests
+			let logbox = '';
+
+			// Handles the "conditionsFailed" event dispatched by the router when a component can't be loaded because one of its pre-condition failed
+			function onConditionsFailed(detail) {
+				// eslint-disable-next-line no-console
+				console.error('Caught event conditionsFailed', detail);
+
+				logbox += 'conditionsFailed - ' + JSON.stringify(detail) + '\n';
+
+				// Replace the route
+				replace('/wild/conditions-failed');
+			}
+
+			// Handles the "routeLoaded" event dispatched by the router after a route has been successfully loaded
+			function onRouteLoaded(detail) {
+				// eslint-disable-next-line no-console
+				console.info('Caught event routeLoaded', detail);
+
+				logbox += 'routeLoaded - ' + JSON.stringify(detail) + '\n';
+			}
+
+			// Handles the "routeLoading" event dispatched by the router whie a route is being loaded
+			// If the route is dynamically imported, such as with the `import()` syntax, then there might be a delay before the route is loaded
+			function onRouteLoading(detail) {
+				// eslint-disable-next-line no-console
+				console.info('Caught event routeLoading', detail);
+
+				logbox += 'routeLoading - ' + JSON.stringify(detail) + '\n';
+			}
+
+			// Handles event bubbling up from nested routes
+			function onRouteEvent(detail) {
+				// eslint-disable-next-line no-console
+				console.info('Caught event routeEvent', detail);
+
+				logbox += 'routeEvent - ' + JSON.stringify(detail) + '\n';
+			}
+
+			// Enables the restoreScrollState option by checking for the "scroll=1" querystring parameter
+			// We're checking this for the tests, but in your code you will likely want to set this value manually
+			const urlParams = new URLSearchParams(window.location.search);
+
+			const restoreScrollState = !!urlParams.has('scroll');
+
+			// List of dynamic links
+			let dynamicLinks = [
+				{ id: 1, link: '/hello/dynamic-link-1' },
+				{ id: 2, link: '/hello/dynamic-link-2' },
+				{ id: 3, link: '/hello/dynamic-link-3' }
+			];
+
+			// List of links that can be disabled
+			let disableLinks = [
+				{
+					id: 1,
+					opts: {
+						//href: '/hello/disable-link-1',
+						disabled: false
+					}
+				},
+
+				{
+					id: 2,
+					opts: {
+						//href: '/hello/disable-link-2',
+						disabled: false
+					}
+				},
+
+				{
+					id: 3,
+					opts: { href: '/hello/disable-link-3', disabled: false }
+				}
+			];
+
+			disableLinks.map((el) => {
+				el.toggle = () => {
+					el.opts.disabled = !el.opts.disabled;
+				};
+
+				return el;
+			});
+
+			$$renderer.push(`<h1>`);
+			$.push_element($$renderer, 'h1', 2, 0);
+			$$renderer.push(`svelte-spa-router example</h1>`);
+			$.pop_element();
+			$$renderer.push(`  <ul class="navigation-links">`);
+			$.push_element($$renderer, 'ul', 5, 0);
+			$$renderer.push(`<li>`);
+			$.push_element($$renderer, 'li', 6, 4);
+			$$renderer.push(`<a href="/">`);
+			$.push_element($$renderer, 'a', 6, 8);
+			$$renderer.push(`Home</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 7, 4);
+			$$renderer.push(`<a href="/brand">`);
+			$.push_element($$renderer, 'a', 7, 8);
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 34);
+			$$renderer.push(`Brand</b>`);
+			$.pop_element();
+			$$renderer.push(`</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 8, 4);
+			$$renderer.push(`<a href="/hello/svelte">`);
+			$.push_element($$renderer, 'a', 9, 8);
+			$$renderer.push(`Say hi!</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 19, 4);
+			$$renderer.push(`<a href="/does/not/exist">`);
+			$.push_element($$renderer, 'a', 19, 8);
+			$$renderer.push(`Not found</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(`</ul>`);
+			$.pop_element();
+			$$renderer.push(` <p class="navigation-buttons">`);
+			$.push_element($$renderer, 'p', 23, 0);
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 24, 4);
+			$$renderer.push(`Visit /wild/something</button>`);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 25, 4);
+			$$renderer.push(`Go back</button>`);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 26, 4);
+			$$renderer.push(`Replace current page</button>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+			$$renderer.push(` <a href="/hello/svelte?quantity=100">`);
+			$.push_element($$renderer, 'a', 30, 0);
+			$$renderer.push(`Querystring args</a>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 33, 0);
+			$$renderer.push(`Current path: <code id="currentpath">`);
+			$.push_element($$renderer, 'code', 34, 18);
+			$$renderer.push(`${$.escape(router.location)}</code>`);
+			$.pop_element();
+			$$renderer.push(` <br/>`);
+			$.push_element($$renderer, 'br', 35, 4);
+			$.pop_element();
+			$$renderer.push(` Querystring: <code id="currentqs">`);
+			$.push_element($$renderer, 'code', 36, 17);
+			$$renderer.push(`${$.escape(router.querystring)}</code>`);
+			$.pop_element();
+			$$renderer.push(` <br/>`);
+			$.push_element($$renderer, 'br', 37, 4);
+			$.pop_element();
+			$$renderer.push(` Params: <code id="currentparams">`);
+			$.push_element($$renderer, 'code', 38, 12);
+			$$renderer.push(`${$.escape(JSON.stringify(router.params))}</code>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			Router($$renderer, {
+				routes,
+				onConditionsFailed,
+				onRouteLoaded,
+				onRouteLoading,
+				onRouteEvent,
+				restoreScrollState
+			});
+
+			$$renderer.push(`<!----> <h2>`);
+			$.push_element($$renderer, 'h2', 52, 0);
+			$$renderer.push(`Dynamic links</h2>`);
+			$.pop_element();
+			$$renderer.push(` <ul class="navigation-dynamic-links">`);
+			$.push_element($$renderer, 'ul', 53, 0);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(dynamicLinks);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let dl = each_array[$$index];
+
+				$$renderer.push(`<li>`);
+				$.push_element($$renderer, 'li', 55, 8);
+				$$renderer.push(`<a${$.attr('id', `dynamic-link-${$.stringify(dl.id)}`)}${$.attr('href', dl.link)}>`);
+				$.push_element($$renderer, 'a', 56, 12);
+				$$renderer.push(`Dynamic Link ${$.escape(dl.id)}</a>`);
+				$.pop_element();
+				$$renderer.push(` - <i role="button"${$.attr('id', `delete-link-${$.stringify(dl.id)}`)}>`);
+				$.push_element($$renderer, 'i', 58, 12);
+				$$renderer.push(`delete link</i>`);
+				$.pop_element();
+				$$renderer.push(`</li>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></ul>`);
+			$.pop_element();
+			$$renderer.push(` <h2>`);
+			$.push_element($$renderer, 'h2', 69, 0);
+			$$renderer.push(`Dynamic links</h2>`);
+			$.pop_element();
+			$$renderer.push(` <ul class="navigation-disable-links">`);
+			$.push_element($$renderer, 'ul', 70, 0);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array_1 = $.ensure_array_like(disableLinks);
+
+			for (let i = 0, $$length = each_array_1.length; i < $$length; i++) {
+				let dl = each_array_1[i];
+
+				$$renderer.push(`<li>`);
+				$.push_element($$renderer, 'li', 72, 8);
+				$$renderer.push(`<a${$.attr('id', `disable-link-${$.stringify(dl.id)}`)} href="/foo">`);
+				$.push_element($$renderer, 'a', 73, 12);
+				$$renderer.push(`Dynamic Link ${$.escape(dl.id)}</a>`);
+				$.pop_element();
+				$$renderer.push(` - <i role="button"${$.attr('id', `toggle-link-${$.stringify(dl.id)}`)}>`);
+				$.push_element($$renderer, 'i', 77, 12);
+
+				if (dl.opts.disabled) {
+					$$renderer.push(`<!--[0-->enable link`);
+				} else {
+					$$renderer.push(`<!--[-1-->disable link`);
+				}
+
+				$$renderer.push(`<!--]--></i>`);
+				$.pop_element();
+				$$renderer.push(`</li>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></ul>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 89, 0);
+			$$renderer.push(`<a href="#/">`);
+			$.push_element($$renderer, 'a', 90, 4);
+			$$renderer.push(`This link</a>`);
+			$.pop_element();
+			$$renderer.push(` is active when you're matching <code>`);
+			$.push_element($$renderer, 'code', 91, 4);
+			$$renderer.push(`/*/hi</code>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+			$$renderer.push(` <pre id="logbox">`);
+			$.push_element($$renderer, 'pre', 95, 0);
+			$$renderer.push(`${$.escape(logbox)}</pre>`);
+			$.pop_element();
+		},
+		App
+	);
+}
+
+App.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default App;
+=== 5617 test/app/src/App.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 20,
+			"character": 227
+		},
+		"end": {
+			"line": 6,
+			"column": 28,
+			"character": 235
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 6,
+			"column": 29,
+			"character": 236
+		},
+		"end": {
+			"line": 6,
+			"column": 39,
+			"character": 246
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 7,
+			"column": 25,
+			"character": 286
+		},
+		"end": {
+			"line": 7,
+			"column": 33,
+			"character": 294
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 11,
+			"column": 12,
+			"character": 382
+		},
+		"end": {
+			"line": 11,
+			"column": 20,
+			"character": 390
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 12,
+			"column": 12,
+			"character": 403
+		},
+		"end": {
+			"line": 16,
+			"column": 14,
+			"character": 562
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 19,
+			"column": 34,
+			"character": 628
+		},
+		"end": {
+			"line": 19,
+			"column": 42,
+			"character": 636
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 30,
+			"column": 37,
+			"character": 1008
+		},
+		"end": {
+			"line": 30,
+			"column": 45,
+			"character": 1016
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 30,
+			"column": 46,
+			"character": 1017
+		},
+		"end": {
+			"line": 30,
+			"column": 69,
+			"character": 1040
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 56,
+			"column": 56,
+			"character": 1702
+		},
+		"end": {
+			"line": 56,
+			"column": 64,
+			"character": 1710
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 56,
+			"column": 65,
+			"character": 1711
+		},
+		"end": {
+			"line": 56,
+			"column": 75,
+			"character": 1721
+		}
+	},
+	{
+		"code": "a11y_interactive_supports_focus",
+		"message": "Elements with the 'button' interactive role must have a tabindex value\nhttps://svelte.dev/e/a11y_interactive_supports_focus",
+		"start": {
+			"line": 58,
+			"column": 12,
+			"character": 1773
+		},
+		"end": {
+			"line": 63,
+			"column": 13,
+			"character": 1983
+		}
+	},
+	{
+		"code": "a11y_click_events_have_key_events",
+		"message": "Visible, non-interactive element `<i>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type=\"button\">` or `<a>` might be more appropriate\nhttps://svelte.dev/e/a11y_click_events_have_key_events",
+		"start": {
+			"line": 58,
+			"column": 12,
+			"character": 1773
+		},
+		"end": {
+			"line": 63,
+			"column": 13,
+			"character": 1983
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 73,
+			"column": 53,
+			"character": 2230
+		},
+		"end": {
+			"line": 73,
+			"column": 71,
+			"character": 2248
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 73,
+			"column": 72,
+			"character": 2249
+		},
+		"end": {
+			"line": 73,
+			"column": 82,
+			"character": 2259
+		}
+	},
+	{
+		"code": "a11y_interactive_supports_focus",
+		"message": "Elements with the 'button' interactive role must have a tabindex value\nhttps://svelte.dev/e/a11y_interactive_supports_focus",
+		"start": {
+			"line": 77,
+			"column": 12,
+			"character": 2341
+		},
+		"end": {
+			"line": 83,
+			"column": 16,
+			"character": 2570
+		}
+	},
+	{
+		"code": "a11y_click_events_have_key_events",
+		"message": "Visible, non-interactive element `<i>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type=\"button\">` or `<a>` might be more appropriate\nhttps://svelte.dev/e/a11y_click_events_have_key_events",
+		"start": {
+			"line": 77,
+			"column": 12,
+			"character": 2341
+		},
+		"end": {
+			"line": 83,
+			"column": 16,
+			"character": 2570
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 90,
+			"column": 17,
+			"character": 2676
+		},
+		"end": {
+			"line": 90,
+			"column": 39,
+			"character": 2698
+		}
+	}
+]
+
+=== 1062 test/app/src/routes/Catalog.svelte	js
+Catalog[$.FILENAME] = 'test/app/src/routes/Catalog.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { link } from 'svelte-spa-router';
+
+function Catalog($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			// Import the link action
+			let { params } = $$props;
+
+			let id = $.derived(() => params && parseInt(params.id, 10));
+
+			$$renderer.push(`<h1 id="catalog">`);
+			$.push_element($$renderer, 'h1', 1, 0);
+			$$renderer.push(`Item ${$.escape(id())}</h1>`);
+			$.pop_element();
+			$$renderer.push(` <a id="previous" href="">`);
+			$.push_element($$renderer, 'a', 3, 0);
+			$$renderer.push(`Previous</a>`);
+			$.pop_element();
+			$$renderer.push(` <a id="next" href="">`);
+			$.push_element($$renderer, 'a', 4, 0);
+			$$renderer.push(`Next</a>`);
+			$.pop_element();
+		},
+		Catalog
+	);
+}
+
+Catalog.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Catalog;
+=== 609 test/app/src/routes/Catalog.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 3,
+			"column": 22,
+			"character": 55
+		},
+		"end": {
+			"line": 3,
+			"column": 53,
+			"character": 86
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 4,
+			"column": 18,
+			"character": 118
+		},
+		"end": {
+			"line": 4,
+			"column": 49,
+			"character": 149
+		}
+	}
+]
+
+=== 1232 test/app/src/routes/Foo.svelte	js
+Foo[$.FILENAME] = 'test/app/src/routes/Foo.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Foo($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { staticProp = null, onRouteEvent = () => {} } = $$props;
+
+			if (staticProp) {
+				$$renderer.push(`<!--[0--><p>`);
+				$.push_element($$renderer, 'p', 2, 4);
+				$$renderer.push(`We have a static prop: <b id="staticprop">`);
+				$.push_element($$renderer, 'b', 2, 30);
+				$$renderer.push(`${$.escape(staticProp)}</b>`);
+				$.pop_element();
+				$$renderer.push(`</p>`);
+				$.pop_element();
+				$$renderer.push(` <button type="button" id="fooeventtrigger">`);
+				$.push_element($$renderer, 'button', 3, 4);
+				$$renderer.push(`Trigger route event from Foo</button>`);
+				$.pop_element();
+			} else {
+				$$renderer.push(`<!--[-1--><p>`);
+				$.push_element($$renderer, 'p', 7, 4);
+				$$renderer.push(`No static props here!</p>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Foo
+	);
+}
+
+Foo.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Foo;
+=== 1956 test/app/src/routes/Home.svelte	js
+Home[$.FILENAME] = 'test/app/src/routes/Home.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Home($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<h2 class="routetitle">`);
+			$.push_element($$renderer, 'h2', 1, 0);
+			$$renderer.push(`Home!</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 3, 0);
+			$$renderer.push(`Welcome to this sample code!</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 4, 0);
+			$$renderer.push(`Things to try:</p>`);
+			$.pop_element();
+			$$renderer.push(` <ul>`);
+			$.push_element($$renderer, 'ul', 5, 0);
+			$$renderer.push(`<li>`);
+			$.push_element($$renderer, 'li', 6, 4);
+
+			$$renderer.push(`Navigate around with the links and buttons (notice how certain links become active depending
+        on the path</li>`);
+
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 10, 4);
+			$$renderer.push(`Try pressing the browsers' back and forward buttons</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 11, 4);
+
+			$$renderer.push(`The "Replace current page" button will change the page without adding a new item in the
+        history stack (try pressing the back button!)</li>`);
+
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 15, 4);
+			$$renderer.push(`Manually change the URL's fragment/hash</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 16, 4);
+			$$renderer.push(`Try refreshing the page</li>`);
+			$.pop_element();
+			$$renderer.push(`</ul>`);
+			$.pop_element();
+		},
+		Home
+	);
+}
+
+Home.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Home;
+=== 1118 test/app/src/routes/Loading.svelte	js
+Loading[$.FILENAME] = 'test/app/src/routes/Loading.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Loading($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { params = null } = $$props;
+
+			$$renderer.push(`<h2 class="routetitle">`);
+			$.push_element($$renderer, 'h2', 1, 0);
+			$$renderer.push(`Loading</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p id="pleasewait">`);
+			$.push_element($$renderer, 'p', 3, 0);
+			$$renderer.push(`Please wait…</p>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (params && params.message) {
+				$$renderer.push(`<!--[0--><p id="loadingmessage">`);
+				$.push_element($$renderer, 'p', 5, 4);
+				$$renderer.push(`Message is ${$.escape(params.message)}</p>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Loading
+	);
+}
+
+Loading.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Loading;
+=== 856 test/app/src/routes/Lucky.svelte	js
+Lucky[$.FILENAME] = 'test/app/src/routes/Lucky.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Lucky($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<h1 id="lucky">`);
+			$.push_element($$renderer, 'h1', 1, 0);
+			$$renderer.push(`You're in!</h1>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 3, 0);
+
+			$$renderer.push(`This route has a pre-condition that stops it from loading 50% of the time. So, you were lucky
+    you could load this route! Now, try refreshing the page.</p>`);
+
+			$.pop_element();
+		},
+		Lucky
+	);
+}
+
+Lucky.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Lucky;
+=== 1635 test/app/src/routes/Name.svelte	js
+Name[$.FILENAME] = 'test/app/src/routes/Name.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Name($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { params = {}, onRouteEvent = () => {} } = $$props;
+
+			$$renderer.push(`<h2 class="routetitle">`);
+			$.push_element($$renderer, 'h2', 1, 0);
+			$$renderer.push(`Hi there!</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p id="nameparams">`);
+			$.push_element($$renderer, 'p', 3, 0);
+			$$renderer.push(`Your name is: <b>`);
+			$.push_element($$renderer, 'b', 4, 18);
+			$$renderer.push(`${$.escape(params.first ?? 'null')}</b>`);
+			$.pop_element();
+			$$renderer.push(` <b>`);
+			$.push_element($$renderer, 'b', 5, 4);
+
+			if (params.last) {
+				$$renderer.push(`<!--[0-->${$.escape(params.last)}`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></b>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 9, 0);
+			$$renderer.push(`<em>`);
+			$.push_element($$renderer, 'em', 9, 3);
+			$$renderer.push(`Hint:</em>`);
+			$.pop_element();
+			$$renderer.push(` Try changing the URL and add your name, e.g. <code>`);
+			$.push_element($$renderer, 'code', 9, 63);
+			$$renderer.push(`/hello/jane/doe</code>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+		},
+		Name
+	);
+}
+
+Name.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Name;
+=== 843 test/app/src/routes/Name.svelte	warnings.json
+[
+	{
+		"code": "a11y_click_events_have_key_events",
+		"message": "Visible, non-interactive element `<p>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type=\"button\">` or `<a>` might be more appropriate\nhttps://svelte.dev/e/a11y_click_events_have_key_events",
+		"start": {
+			"line": 3,
+			"column": 0,
+			"character": 39
+		},
+		"end": {
+			"line": 8,
+			"column": 4,
+			"character": 227
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_element_interactions",
+		"message": "Non-interactive element `<p>` should not be assigned mouse or keyboard event listeners\nhttps://svelte.dev/e/a11y_no_noninteractive_element_interactions",
+		"start": {
+			"line": 3,
+			"column": 0,
+			"character": 39
+		},
+		"end": {
+			"line": 8,
+			"column": 4,
+			"character": 227
+		}
+	}
+]
+
+=== 1090 test/app/src/routes/Nested.svelte	js
+Nested[$.FILENAME] = 'test/app/src/routes/Nested.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Router from 'svelte-spa-router';
+import Wild from './Wild.svelte';
+import NotFound from './NotFound.svelte';
+
+function Nested($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			// Import the router component
+			// Routes
+			// Nested routes, but note the prefix /nested passed to the router above
+			const routes = {
+				// Wildcard parameter
+				'/wild': Wild,
+				'/wild/*': Wild,
+				// Catch-all, must be last
+				'*': NotFound
+			};
+
+			$$renderer.push(`<h2 class="routetitle">`);
+			$.push_element($$renderer, 'h2', 1, 0);
+			$$renderer.push(`Nested router</h2>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			Router($$renderer, { routes, prefix: '/nested' });
+			$$renderer.push(`<!---->`);
+		},
+		Nested
+	);
+}
+
+Nested.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Nested;
+=== 755 test/app/src/routes/NotFound.svelte	js
+NotFound[$.FILENAME] = 'test/app/src/routes/NotFound.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function NotFound($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<h2 class="routetitle">`);
+			$.push_element($$renderer, 'h2', 1, 0);
+			$$renderer.push(`NotFound</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 3, 0);
+			$$renderer.push(`Oops, this route doesn't exist!</p>`);
+			$.pop_element();
+		},
+		NotFound
+	);
+}
+
+NotFound.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default NotFound;
+=== 932 test/app/src/routes/Regex.svelte	js
+Regex[$.FILENAME] = 'test/app/src/routes/Regex.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Regex($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { params = {} } = $$props;
+
+			$$renderer.push(`<h2 class="routetitle">`);
+			$.push_element($$renderer, 'h2', 1, 0);
+			$$renderer.push(`Regex route</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 3, 0);
+			$$renderer.push(`Match is: <code id="regexmatch">`);
+			$.push_element($$renderer, 'code', 3, 13);
+			$$renderer.push(`${$.escape(JSON.stringify(params))}</code>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+		},
+		Regex
+	);
+}
+
+Regex.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Regex;
+=== 772 test/app/src/routes/Wild.svelte	js
+Wild[$.FILENAME] = 'test/app/src/routes/Wild.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Wild($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { params = {} } = $$props;
+
+			$$renderer.push(`<h2 class="routetitle">`);
+			$.push_element($$renderer, 'h2', 1, 0);
+			$$renderer.push(`Wild</h2>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 3, 0);
+			$$renderer.push(`Your message is: ${$.escape(params.wild)}</p>`);
+			$.pop_element();
+		},
+		Wild
+	);
+}
+
+Wild.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Wild;

@@ -11,7 +11,9 @@
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_kernel::source::positions::LineIndex;
-use rsvelte_svelte_compile::{CompileOptions, CompileResult, ModuleCompileOptions, Target};
+use rsvelte_svelte_compile::{
+    CompileOptions, CompileResult, Development, ModuleCompileOptions, Target,
+};
 use wasm_bindgen::prelude::*;
 
 /// The version of the official compiler whose output this compiler reproduces.
@@ -30,10 +32,16 @@ pub fn compile(
     source: &str,
     filename: Option<String>,
     generate: Option<String>,
+    dev: Option<bool>,
+    hmr: Option<bool>,
     preserve_whitespace: Option<bool>,
 ) -> Result<String, JsError> {
     let options = CompileOptions {
         generate: target(generate.as_deref())?,
+        development: Development {
+            dev: dev.unwrap_or(false),
+            hmr: hmr.unwrap_or(false),
+        },
         filename: filename.unwrap_or_else(|| CompileOptions::default().filename),
         preserve_whitespace: preserve_whitespace.unwrap_or(false),
         css_hash: None,
@@ -53,9 +61,11 @@ pub fn compile_module(
     source: &str,
     filename: Option<String>,
     generate: Option<String>,
+    dev: Option<bool>,
 ) -> Result<String, JsError> {
     let options = ModuleCompileOptions {
         generate: target(generate.as_deref())?,
+        dev: dev.unwrap_or(false),
         filename: filename.unwrap_or_else(|| ModuleCompileOptions::default().filename),
     };
     Ok(outcome(

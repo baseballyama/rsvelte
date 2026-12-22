@@ -1,4 +1,4 @@
-# svelte.lint/default: 40949 match
+# svelte.lint/default: 40957 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	js-equivalent
@@ -132,11 +132,6 @@ svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_wher
 svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/f91c07a7d1ceda77.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/early_errors_3243/typescript_declaration_merging_still_compiles/45de1cc6ff44c062.svelte	mismatch
 svelte/rsvelte-tests-core-2/early_errors_3243/typescript_declaration_merging_still_compiles/489277972efabd1f.svelte	mismatch
-svelte/rsvelte-tests-core-2/inspect_operand_slot_3441/a_plain_inspect_initializer_on_client_dev/aa97fc3659968c06.svelte	mismatch
-svelte/rsvelte-tests-core-2/inspect_operand_slot_3441/a_with_inspect_initializer_on_server_dev/c295403bf92ffd40.svelte	mismatch
-svelte/rsvelte-tests-core-2/inspect_operand_slot_3441/an_inspect_as_an_array_element_on_client_prod/45a2bd7db74e7d85.svelte	mismatch
-svelte/rsvelte-tests-core-2/inspect_value_position_3213/an_instance_script_argument_slot_keeps_an_operand/6e19587c57d0bf02.svelte	mismatch
-svelte/rsvelte-tests-core-2/inspect_value_position_3213/an_instance_script_declarator_keeps_its_initializer/d5272b9e0cb2e154.svelte	mismatch
 svelte/rsvelte-tests-core-2/js_parse_error_position_3700/an_expected_token_error_is_reported_at_the_found_token/15c9097f59015c1d.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/js_parse_error_position_3700/an_expected_token_error_is_reported_at_the_found_token/bd51bde6dd471a63.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/js_parse_error_position_3700/the_assignment_error_keeps_its_start_and_its_message/50cbc2be6787ce86.svelte	js-equivalent
@@ -209,7 +204,6 @@ svelte/rsvelte-tests-core-2/malformed_snippet_header/an_optional_parameter_marke
 svelte/rsvelte-tests-core-2/malformed_snippet_header/an_unclosed_snippet_parameter_list_requires_the_closing_paren/4b3afcfbeea8e458.svelte	mismatch
 svelte/rsvelte-tests-core-2/malformed_snippet_header/type_parameters_are_matched_as_upstream/90bcb294528162d3.svelte	mismatch
 svelte/rsvelte-tests-core-2/malformed_snippet_header/type_parameters_are_matched_as_upstream/bd84f87d4116a0bf.svelte	mismatch
-svelte/rsvelte-tests-core-2/module_inspect_slot_3611/a_component_script_module_never_sees_the_placeholder/8a919f1d8f265066.svelte	mismatch
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/a_member_oxc_already_rejects_does_not_move/1d0f55d0cbab183a.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/a_member_oxc_already_rejects_does_not_move/c17ea09d73673f96.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/a_plain_script_rejects_it_at_the_same_offsets/0a8068d7b1e6249f.svelte	js-equivalent
@@ -844,8 +838,6 @@ svelte/rsvelte/errors/js_parse_error_unassignable_target_with_inner_error.svelte
 svelte/rsvelte/lint/block-lang/05-case-insensitive.svelte	js-equivalent
 svelte/rsvelte/lint/no-dupe-on-directives/16-cr-only-lineno.svelte	unexpected
 svelte/rsvelte/lint/no-dupe-use-directives/11-cr-only-lineno.svelte	unexpected
-svelte/rsvelte/lint/no-inspect/03-template.svelte	mismatch
-svelte/rsvelte/lint/no-inspect/04-template-literal-interp.svelte	mismatch
 svelte/rsvelte/lint/prefer-const/23-redeclared-let.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3194-strict-assign-eval.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3194-strict-bind-eval.svelte	js-equivalent

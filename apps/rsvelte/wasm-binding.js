@@ -4,8 +4,8 @@
 /**
  * @typedef {{
  *   version(): string,
- *   compile(source: string, filename?: unknown, generate?: unknown, preserveWhitespace?: unknown): string,
- *   compileModule(source: string, filename?: unknown, generate?: unknown): string,
+ *   compile(source: string, filename?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown): string,
+ *   compileModule(source: string, filename?: unknown, generate?: unknown, dev?: unknown): string,
  *   parse(source: string, loose: boolean): { ast?: string, error?: string, free(): void },
  * }} Module
  */
@@ -17,10 +17,10 @@
 export function wasmBinding(wasm) {
 	return {
 		VERSION: wasm.version(),
-		compile: (source, { filename, generate, preserveWhitespace }) =>
-			JSON.parse(wasm.compile(source, filename, generate, preserveWhitespace)),
-		compileModule: (source, { filename, generate }) =>
-			JSON.parse(wasm.compileModule(source, filename, generate)),
+		compile: (source, { filename, generate, dev, hmr, preserveWhitespace }) =>
+			JSON.parse(wasm.compile(source, filename, generate, dev, hmr, preserveWhitespace)),
+		compileModule: (source, { filename, generate, dev }) =>
+			JSON.parse(wasm.compileModule(source, filename, generate, dev)),
 		parse(source, loose) {
 			const parsed = wasm.parse(source, loose);
 			try {

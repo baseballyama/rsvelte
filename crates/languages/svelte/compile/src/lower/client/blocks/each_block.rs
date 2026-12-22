@@ -138,8 +138,10 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             let fallback = self.fragment(f)?;
             arguments.push(Some(self.anchor_arrow(fallback)));
         }
+        let start = self.compiler_syntax_tree.node(identifier).span.start_offset;
+        let call = b.runtime_some("each", arguments);
         l.initializer
-            .push(b.statement(b.runtime_some("each", arguments)));
+            .push(self.svelte_meta(call, start, "each", None));
         Ok(())
     }
 
@@ -294,7 +296,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         if let Some(pattern) = destructured {
             self.destructure(pattern, flags & EACH_ITEM_REACTIVE != 0, &mut declarations);
         }
+        let in_store_each = std::mem::replace(&mut self.in_store_each, store.is_some());
         let body = self.fragment(each.body);
+        self.in_store_each = in_store_each;
         self.scope = outer;
         declarations.extend(body?);
         Ok(declarations)

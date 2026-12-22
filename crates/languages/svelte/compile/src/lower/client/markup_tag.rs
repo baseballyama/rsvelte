@@ -32,6 +32,14 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             set(controlled),
             set(namespace == Some(Namespace::Svg)),
             set(namespace == Some(Namespace::Mathml)),
+            set((self.tracker).ignored(
+                self.compiler_syntax_tree.node(identifier).span,
+                "hydration_html_changed",
+            )),
+            self.location(
+                self.compiler_syntax_tree.node(identifier).span.start_offset,
+                true,
+            ),
         ];
         l.initializer
             .push(b.statement(b.runtime_some("html", arguments)));

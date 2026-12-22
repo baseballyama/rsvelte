@@ -1,0 +1,3383 @@
+# rsvelte pack 1
+=== 1151 src/lib/PivotTable.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+PivotTable[$.FILENAME] = 'src/lib/PivotTable.svelte';
+
+import * as $ from 'svelte/internal/client';
+import TableRenderers from "./TableRenderers";
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'renderer']);
+
+function PivotTable($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, PivotTable);
+
+	let Renderer = $.prop($$props, 'renderer', 19, () => TableRenderers.Table),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.component(node, Renderer, ($$anchor, Renderer_1) => {
+			Renderer_1($$anchor, $.spread_props(() => restProps));
+		}),
+		'component',
+		PivotTable,
+		7,
+		0,
+		{ componentTag: 'Renderer' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	PivotTable = $.hmr(PivotTable);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		PivotTable[$.HMR].update(module.default);
+	});
+}
+
+export default PivotTable;
+=== 9833 src/lib/PivotTableUI.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+PivotTableUI[$.FILENAME] = 'src/lib/PivotTableUI.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { setContext } from "svelte";
+import PivotData from "./PivotData";
+import PivotTable from "./PivotTable.svelte";
+import TableRenderers from "./TableRenderers";
+import Aggregators from "./UI/Aggregators.svelte";
+import DnDCell from "./UI/DnDCell.svelte";
+import Dropdown from "./UI/Dropdown.svelte";
+import MainTable from "./UI/MainTable.svelte";
+import { aggregators as defaultAggregators, sortAs } from "./Utilities";
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'rendererName',
+	'renderers',
+	'aggregatorName',
+	'aggregators',
+	'hiddenAttributes',
+	'hiddenFromAggregators',
+	'hiddenFromDragDrop',
+	'unusedOrientationCutoff',
+	'menuLimit',
+	'derivedAttributes',
+	'cols',
+	'rows',
+	'vals',
+	'sorters',
+	'compactRows',
+	'data'
+]);
+
+function PivotTableUI($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, PivotTableUI);
+
+	var $$ownership_validator = $.create_ownership_validator($$props);
+
+	let rendererName = $.prop($$props, 'rendererName', 7, "Table"),
+		renderers = $.prop($$props, 'renderers', 3, TableRenderers),
+		aggregatorName = $.prop($$props, 'aggregatorName', 7, "Count"),
+		aggregators = $.prop($$props, 'aggregators', 3, defaultAggregators),
+		hiddenAttributes = $.prop($$props, 'hiddenAttributes', 19, () => []),
+		hiddenFromAggregators = $.prop($$props, 'hiddenFromAggregators', 19, () => []),
+		hiddenFromDragDrop = $.prop($$props, 'hiddenFromDragDrop', 19, () => []),
+		unusedOrientationCutoff = $.prop($$props, 'unusedOrientationCutoff', 3, 85),
+		menuLimit = $.prop($$props, 'menuLimit', 3, 500),
+		// pivotData props managed by PivotTableUI
+		derivedAttributes = $.prop($$props, 'derivedAttributes', 19, () => PivotData.defaultProps.derivedAttributes),
+		cols = $.prop($$props, 'cols', 23, () => PivotData.defaultProps.cols),
+		rows = $.prop($$props, 'rows', 23, () => PivotData.defaultProps.rows),
+		vals = $.prop($$props, 'vals', 23, () => PivotData.defaultProps.vals),
+		sorters = $.prop($$props, 'sorters', 19, () => PivotData.defaultProps.sorters),
+		compactRows = $.prop($$props, 'compactRows', 3, true),
+		// pivot data
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	let valueFilter = $.tag_proxy($.proxy({}), 'valueFilter');
+
+	setContext("valueFilter", valueFilter);
+
+	let unusedOrder = $.tag($.state([]), 'unusedOrder');
+	const notHidden = (e) => !hiddenAttributes().includes(e) && !hiddenFromDragDrop().includes(e);
+	let colAttrs = $.tag($.derived(() => cols().filter(notHidden)), 'colAttrs');
+	let rowAttrs = $.tag($.derived(() => rows().filter(notHidden)), 'rowAttrs');
+
+	let attrValues = $.tag(
+		$.derived(() => {
+			let attrValues = {};
+			let recordsProcessed = 0;
+
+			PivotData.forEachRecord($$props.data ?? [], derivedAttributes(), function (record) {
+				for (const attr of Object.keys(record)) {
+					if (!(attr in attrValues)) {
+						attrValues[attr] = {};
+
+						if (recordsProcessed > 0) {
+							attrValues[attr].null = recordsProcessed;
+						}
+					}
+				}
+
+				for (const attr in attrValues) {
+					const value = attr in record ? record[attr] : "null";
+
+					if (!(value in attrValues[attr])) {
+						attrValues[attr][value] = 0;
+					}
+
+					attrValues[attr][value]++;
+				}
+
+				recordsProcessed++;
+			});
+
+			return attrValues;
+		}),
+		'attrValues'
+	);
+
+	let unusedAttrs = $.tag($.derived(() => Object.keys($.get(attrValues)).filter((e) => !$.get(colAttrs).includes(e) && !$.get(rowAttrs).includes(e) && notHidden(e)).sort(sortAs($.get(unusedOrder)))), 'unusedAttrs');
+
+	let horizUnused = $.tag(
+		$.derived(() => {
+			const unusedLength = $.get(unusedAttrs).reduce((r, e) => r + e.length, 0);
+
+			return unusedLength < unusedOrientationCutoff();
+		}),
+		'horizUnused'
+	);
+
+	let valAttrs = $.tag($.derived(() => Object.keys($.get(attrValues)).filter((e) => !hiddenAttributes().includes(e) && !hiddenFromAggregators().includes(e))), 'valAttrs');
+	const firstKey = (x) => Object.keys(x)[0];
+	let renderer = $.tag($.derived(() => renderers()[rendererName() in renderers() ? rendererName() : firstKey(renderers())]), 'renderer');
+	let aggregator = $.tag($.derived(() => aggregators()[aggregatorName() in aggregators() ? aggregatorName() : firstKey(aggregators())]), 'aggregator');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		const rendererCell = $.wrap_snippet(PivotTableUI, function ($$anchor) {
+			$.validate_snippet_args(...arguments);
+
+			var fragment_1 = $.comment();
+			var node_1 = $.first_child(fragment_1);
+
+			{
+				let $0 = $.derived(() => Object.keys(renderers()));
+
+				$$ownership_validator.binding('rendererName', Dropdown, rendererName);
+
+				$.add_svelte_meta(
+					() => Dropdown(node_1, {
+						get values() {
+							return $.get($0);
+						},
+
+						get current() {
+							return rendererName();
+						},
+
+						set current($$value) {
+							rendererName($$value);
+						}
+					}),
+					'component',
+					PivotTableUI,
+					110,
+					8,
+					{ componentTag: 'Dropdown' }
+				);
+			}
+
+			$.append($$anchor, fragment_1);
+		});
+
+		const aggregatorCell = $.wrap_snippet(PivotTableUI, function ($$anchor) {
+			$.validate_snippet_args(...arguments);
+
+			var fragment_2 = $.comment();
+			var node_2 = $.first_child(fragment_2);
+
+			$.add_svelte_meta(
+				() => Aggregators(node_2, {
+					get aggregatorName() {
+						return aggregatorName();
+					},
+
+					get aggregators() {
+						return aggregators();
+					},
+
+					get valAttrs() {
+						return $.get(valAttrs);
+					},
+					onChange: (v) => aggregatorName(v),
+					onUpdate: (v) => vals(v),
+					get vals() {
+						return vals();
+					}
+				}),
+				'component',
+				PivotTableUI,
+				114,
+				8,
+				{ componentTag: 'Aggregators' }
+			);
+
+			$.append($$anchor, fragment_2);
+		});
+
+		const unusedAttrsCell = $.wrap_snippet(PivotTableUI, function ($$anchor) {
+			$.validate_snippet_args(...arguments);
+
+			var fragment_3 = $.comment();
+			var node_3 = $.first_child(fragment_3);
+
+			$.add_svelte_meta(
+				() => DnDCell(node_3, {
+					get sorters() {
+						return sorters();
+					},
+
+					get attrValues() {
+						return $.get(attrValues);
+					},
+
+					get items() {
+						return $.get(unusedAttrs);
+					},
+					onChange: (v) => $.set(unusedOrder, v),
+					get menuLimit() {
+						return menuLimit();
+					}
+				}),
+				'component',
+				PivotTableUI,
+				125,
+				8,
+				{ componentTag: 'DnDCell' }
+			);
+
+			$.append($$anchor, fragment_3);
+		});
+
+		const colAttrsCell = $.wrap_snippet(PivotTableUI, function ($$anchor) {
+			$.validate_snippet_args(...arguments);
+
+			var fragment_4 = $.comment();
+			var node_4 = $.first_child(fragment_4);
+
+			$.add_svelte_meta(
+				() => DnDCell(node_4, {
+					get sorters() {
+						return sorters();
+					},
+
+					get attrValues() {
+						return $.get(attrValues);
+					},
+
+					get items() {
+						return $.get(colAttrs);
+					},
+					onChange: (v) => cols(v),
+					get menuLimit() {
+						return menuLimit();
+					}
+				}),
+				'component',
+				PivotTableUI,
+				135,
+				8,
+				{ componentTag: 'DnDCell' }
+			);
+
+			$.append($$anchor, fragment_4);
+		});
+
+		const rowAttrsCell = $.wrap_snippet(PivotTableUI, function ($$anchor) {
+			$.validate_snippet_args(...arguments);
+
+			var fragment_5 = $.comment();
+			var node_5 = $.first_child(fragment_5);
+
+			$.add_svelte_meta(
+				() => DnDCell(node_5, {
+					get sorters() {
+						return sorters();
+					},
+
+					get attrValues() {
+						return $.get(attrValues);
+					},
+
+					get items() {
+						return $.get(rowAttrs);
+					},
+					onChange: (v) => rows(v),
+					get menuLimit() {
+						return menuLimit();
+					}
+				}),
+				'component',
+				PivotTableUI,
+				145,
+				8,
+				{ componentTag: 'DnDCell' }
+			);
+
+			$.append($$anchor, fragment_5);
+		});
+
+		const outputCell = $.wrap_snippet(PivotTableUI, function ($$anchor) {
+			$.validate_snippet_args(...arguments);
+
+			var fragment_6 = $.comment();
+			var node_6 = $.first_child(fragment_6);
+
+			$.add_svelte_meta(
+				() => PivotTable(node_6, $.spread_props(
+					{
+						get renderer() {
+							return $.get(renderer);
+						}
+					},
+					() => restProps,
+					{
+						get cols() {
+							return cols();
+						},
+
+						get rows() {
+							return rows();
+						},
+
+						get vals() {
+							return vals();
+						},
+
+						get derivedAttributes() {
+							return derivedAttributes();
+						},
+
+						get aggregator() {
+							return $.get(aggregator);
+						},
+
+						get data() {
+							return $$props.data;
+						},
+
+						get sorters() {
+							return sorters();
+						},
+
+						get compactRows() {
+							return compactRows();
+						},
+
+						get valueFilter() {
+							return valueFilter;
+						},
+
+						get aggregatorName() {
+							return aggregatorName();
+						},
+
+						get aggregators() {
+							return aggregators();
+						}
+					}
+				)),
+				'component',
+				PivotTableUI,
+				155,
+				8,
+				{ componentTag: 'PivotTable' }
+			);
+
+			$.append($$anchor, fragment_6);
+		});
+
+		$.add_svelte_meta(
+			() => MainTable(node, {
+				get horizUnused() {
+					return $.get(horizUnused);
+				},
+				rendererCell,
+				aggregatorCell,
+				unusedAttrsCell,
+				colAttrsCell,
+				rowAttrsCell,
+				outputCell,
+				$$slots: {
+					rendererCell: true,
+					aggregatorCell: true,
+					unusedAttrsCell: true,
+					colAttrsCell: true,
+					rowAttrsCell: true,
+					outputCell: true
+				}
+			}),
+			'component',
+			PivotTableUI,
+			108,
+			0,
+			{ componentTag: 'MainTable' }
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	PivotTableUI = $.hmr(PivotTableUI);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		PivotTableUI[$.HMR].update(module.default);
+	});
+}
+
+export default PivotTableUI;
+=== 4951 src/lib/PlotlyRenderer.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+PlotlyRenderer[$.FILENAME] = 'src/lib/PlotlyRenderer.svelte';
+
+import * as $ from 'svelte/internal/client';
+import PivotData from "./PivotData";
+import Plotly from "./UI/Plotly.svelte";
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'plotlyOptions',
+	'plotlyConfig',
+	'onRendererUpdate',
+	'traceOptions',
+	'layoutOptions',
+	'transpose',
+	'aggregatorName',
+	'aggregators'
+]);
+
+function PlotlyRenderer($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, PlotlyRenderer);
+
+	let plotlyOptions = $.prop($$props, 'plotlyOptions', 19, () => ({})),
+		plotlyConfig = $.prop($$props, 'plotlyConfig', 19, () => ({})),
+		traceOptions = $.prop($$props, 'traceOptions', 19, () => ({})),
+		layoutOptions = $.prop($$props, 'layoutOptions', 19, () => ({})),
+		transpose = $.prop($$props, 'transpose', 3, false),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	let pivotData;
+	let rowKeys;
+	let colKeys;
+	let traceKeys;
+	let datumKeys;
+	let numInputs;
+	let data = $.tag($.state([]), 'data');
+	let hAxisTitle;
+	let groupByTitle;
+	let layout = $.tag($.state({}), 'layout');
+
+	$.user_effect(() => {
+		pivotData = new PivotData(restProps);
+		rowKeys = pivotData.getRowKeys();
+		colKeys = pivotData.getColKeys();
+		traceKeys = transpose() ? colKeys : rowKeys;
+
+		if ($.strict_equals(traceKeys.length, 0)) {
+			traceKeys.push([]);
+		}
+
+		datumKeys = transpose() ? rowKeys : colKeys;
+
+		if ($.strict_equals(datumKeys.length, 0)) {
+			datumKeys.push([]);
+		}
+
+		let fullAggregatorName = $$props.aggregatorName;
+
+		numInputs = $$props.aggregators[$$props.aggregatorName]([])().numInputs || 0;
+
+		if ($.strict_equals(numInputs, 0, false)) {
+			fullAggregatorName += ` of ${pivotData.props.vals.slice(0, numInputs).join(", ")}`;
+		}
+
+		const dataTemp = traceKeys.map((traceKey) => {
+			const values = [];
+			const labels = [];
+
+			for (const datumKey of datumKeys) {
+				const val = parseFloat(pivotData.getAggregator(transpose() ? datumKey : traceKey, transpose() ? traceKey : datumKey).value());
+
+				values.push(isFinite(val) ? val : null);
+				labels.push(datumKey.join("-") || " ");
+			}
+
+			const trace = { name: traceKey.join("-") || fullAggregatorName };
+
+			if ($.strict_equals(traceOptions().type, "pie")) {
+				trace.values = values;
+				trace.labels = labels.length > 1 ? labels : [fullAggregatorName];
+			} else {
+				trace.x = transpose() ? values : labels;
+				trace.y = transpose() ? labels : values;
+			}
+
+			return Object.assign(trace, traceOptions());
+		});
+
+		let titleText = fullAggregatorName;
+
+		hAxisTitle = transpose()
+			? pivotData.props.rows.join("-")
+			: pivotData.props.cols.join("-");
+
+		groupByTitle = transpose()
+			? pivotData.props.cols.join("-")
+			: pivotData.props.rows.join("-");
+
+		if ($.strict_equals(hAxisTitle, "", false)) {
+			titleText += ` vs ${hAxisTitle}`;
+		}
+
+		if ($.strict_equals(groupByTitle, "", false)) {
+			titleText += ` by ${groupByTitle}`;
+		}
+
+		const layoutTemp = {
+			title: { text: titleText },
+			hovermode: "closest",
+			/* eslint-disable no-magic-numbers */
+			width: window.innerWidth / 1.5,
+			height: window.innerHeight / 1.4 - 50
+
+			/* eslint-enable no-magic-numbers */
+		};
+
+		if ($.strict_equals(traceOptions().type, "pie")) {
+			const columns = Math.ceil(Math.sqrt(dataTemp.length));
+			const rows = Math.ceil(dataTemp.length / columns);
+
+			layoutTemp.grid = { columns, rows };
+
+			dataTemp.forEach((d, i) => {
+				d.domain = {
+					row: Math.floor(i / columns),
+					column: i - columns * Math.floor(i / columns)
+				};
+
+				if (dataTemp.length > 1) {
+					d.title = { text: d.name };
+				}
+			});
+
+			if ($.strict_equals(dataTemp[0].labels?.length, 1)) {
+				layoutTemp.showlegend = false;
+			}
+		} else {
+			layoutTemp.xaxis = {
+				title: transpose() ? { text: $$props.aggregatorName } : undefined,
+				automargin: true
+			};
+
+			layoutTemp.yaxis = {
+				title: transpose() ? undefined : { text: $$props.aggregatorName },
+				automargin: true
+			};
+		}
+
+		$.set(data, dataTemp);
+		$.set(layout, layoutTemp);
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		let $0 = $.derived(() => ({ ...$.get(layout), ...layoutOptions(), ...plotlyOptions() }));
+
+		$.add_svelte_meta(
+			() => Plotly(node, {
+				get layout() {
+					return $.get($0);
+				},
+
+				get data() {
+					return $.get(data);
+				},
+
+				get config() {
+					return plotlyConfig();
+				},
+
+				get onUpdate() {
+					return $$props.onRendererUpdate;
+				}
+			}),
+			'component',
+			PlotlyRenderer,
+			125,
+			0,
+			{ componentTag: 'Plotly' }
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	PlotlyRenderer = $.hmr(PlotlyRenderer);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		PlotlyRenderer[$.HMR].update(module.default);
+	});
+}
+
+export default PlotlyRenderer;
+=== 2846 src/lib/ScatterRenderer.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ScatterRenderer[$.FILENAME] = 'src/lib/ScatterRenderer.svelte';
+
+import * as $ from 'svelte/internal/client';
+import PivotData from "./PivotData";
+import Plotly from "./UI/Plotly.svelte";
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'plotlyOptions',
+	'plotlyConfig',
+	'onRendererUpdate'
+]);
+
+function ScatterRenderer($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ScatterRenderer);
+
+	let plotlyOptions = $.prop($$props, 'plotlyOptions', 19, () => ({})),
+		plotlyConfig = $.prop($$props, 'plotlyConfig', 19, () => ({})),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	let pivotData;
+	let rowKeys;
+	let colKeys;
+	let layout = $.tag($.state({}), 'layout');
+	let data = { type: "scatter", mode: "markers" };
+
+	$.user_effect(() => {
+		pivotData = new PivotData(restProps);
+		rowKeys = pivotData.getRowKeys();
+		colKeys = pivotData.getColKeys();
+
+		if ($.strict_equals(rowKeys.length, 0)) {
+			rowKeys.push([]);
+		}
+
+		if ($.strict_equals(colKeys.length, 0)) {
+			colKeys.push([]);
+		}
+
+		data.x = [];
+		data.y = [];
+		data.text = [];
+
+		for (const rowKey of rowKeys) {
+			for (const colKey of colKeys) {
+				const v = pivotData.getAggregator(rowKey, colKey).value();
+
+				if ($.strict_equals(v, null, false)) {
+					data.x.push(colKey.join("-"));
+					data.y.push(rowKey.join("-"));
+					data.text.push(String(v));
+				}
+			}
+		}
+
+		$.set(layout, {
+			title: {
+				text: pivotData.props.rows.join("-") + " vs " + pivotData.props.cols.join("-")
+			},
+			hovermode: "closest",
+			xaxis: {
+				title: { text: pivotData.props.cols.join("-") },
+				automargin: true
+			},
+			yaxis: {
+				title: { text: pivotData.props.rows.join("-") },
+				automargin: true
+			},
+
+			/* eslint-disable no-magic-numbers */
+			width: window.innerWidth / 1.5,
+			height: window.innerHeight / 1.4 - 50
+
+			/* eslint-enable no-magic-numbers */
+		});
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		let $0 = $.derived(() => [data]);
+		let $1 = $.derived(() => Object.assign($.get(layout) ?? {}, plotlyOptions()));
+
+		$.add_svelte_meta(
+			() => Plotly(node, {
+				get data() {
+					return $.get($0);
+				},
+
+				get layout() {
+					return $.get($1);
+				},
+
+				get config() {
+					return plotlyConfig();
+				},
+
+				get onUpdate() {
+					return $$props.onRendererUpdate;
+				}
+			}),
+			'component',
+			ScatterRenderer,
+			53,
+			0,
+			{ componentTag: 'Plotly' }
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	ScatterRenderer = $.hmr(ScatterRenderer);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		ScatterRenderer[$.HMR].update(module.default);
+	});
+}
+
+export default ScatterRenderer;
+=== 2328 src/lib/TSVExportRenderer.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+TSVExportRenderer[$.FILENAME] = 'src/lib/TSVExportRenderer.svelte';
+
+import * as $ from 'svelte/internal/client';
+import PivotData from "./PivotData";
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy']);
+var root = $.add_locations($.from_html(`<textarea></textarea>`), TSVExportRenderer[$.FILENAME], [[52, 0]]);
+
+function TSVExportRenderer($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, TSVExportRenderer);
+
+	let pivotData;
+	let rowKeys;
+	let colKeys;
+	let headerRow;
+	let value = $.tag($.state(""), 'value');
+	let options = $.rest_props($$props, rest_excludes, 'options');
+
+	$.user_effect(() => {
+		pivotData = new PivotData(options);
+		rowKeys = pivotData.getRowKeys();
+		colKeys = pivotData.getColKeys();
+
+		if ($.strict_equals(rowKeys.length, 0)) {
+			rowKeys.push([]);
+		}
+
+		if ($.strict_equals(colKeys.length, 0)) {
+			colKeys.push([]);
+		}
+
+		headerRow = pivotData.props.rows.map((r) => r);
+
+		if ($.strict_equals(colKeys.length, 1) && $.strict_equals(colKeys[0].length, 0)) {
+			headerRow.push($$props.aggregatorName);
+		} else {
+			colKeys.map((c) => headerRow.push(c.join("-")));
+		}
+
+		const result = rowKeys.map((r) => {
+			const row = r.map((x) => x);
+
+			colKeys.map((c) => {
+				const v = pivotData.getAggregator(r, c).value();
+
+				row.push(v ? v : "");
+			});
+
+			return row;
+		});
+
+		result.unshift(headerRow);
+		$.set(value, result.map((r) => r.join("\t")).join("\n"), true);
+	});
+
+	// style={{ width: window.innerWidth / 2, height: window.innerHeight / 2 }}
+	function resize(node) {
+		node.style.width = node.parentElement?.clientWidth + "px";
+		node.style.height = node.parentElement?.clientHeight + "px";
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var textarea = root();
+
+	$.remove_textarea_child(textarea);
+	textarea.readOnly = true;
+	$.action(textarea, ($$node) => resize?.($$node));
+	$.template_effect(() => $.set_value(textarea, $.get(value)));
+	root.hydrate_assign_locations(textarea);
+	$.append($$anchor, textarea);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	TSVExportRenderer = $.hmr(TSVExportRenderer);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		TSVExportRenderer[$.HMR].update(module.default);
+	});
+}
+
+export default TSVExportRenderer;
+=== 311 src/lib/TSVExportRenderer.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 52,
+			"column": 10,
+			"character": 1508
+		},
+		"end": {
+			"line": 52,
+			"column": 20,
+			"character": 1518
+		}
+	}
+]
+
+=== 22340 src/lib/TableRenderer.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+TableRenderer[$.FILENAME] = 'src/lib/TableRenderer.svelte';
+
+import * as $ from 'svelte/internal/client';
+import "./grouping.css";
+import PivotData from "./PivotData";
+import "./pivottable.css";
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'tableColorScaleGenerator',
+	'tableOptions',
+	'compactRows',
+	'opts'
+]);
+
+var root = $.add_locations($.from_html(`<th></th>`), TableRenderer[$.FILENAME], [[170, 20]]);
+var root_1 = $.add_locations($.from_html(`<th> </th>`), TableRenderer[$.FILENAME], [[182, 24]]);
+var root_2 = $.add_locations($.from_html(`<th class="pvtTotalLabel">Totals</th>`), TableRenderer[$.FILENAME], [[195, 20]]);
+var root_3 = $.add_locations($.from_html(`<tr><!><th> </th><!><!></tr>`), TableRenderer[$.FILENAME], [[168, 12, [[173, 16]]]]);
+var root_4 = $.add_locations($.from_html(`<th> </th>`), TableRenderer[$.FILENAME], [[211, 20]]);
+var root_5 = $.add_locations($.from_html(`<tr><!><th class="pvtTotalLabel"> </th></tr>`), TableRenderer[$.FILENAME], [[206, 12, [[218, 16]]]]);
+var root_6 = $.add_locations($.from_html(`<th> </th>`), TableRenderer[$.FILENAME], [[237, 24]]);
+var root_7 = $.add_locations($.from_html(`<th class="pvtRowLabel"> </th>`), TableRenderer[$.FILENAME], [[256, 20]]);
+var root_8 = $.add_locations($.from_html(`<td> </td>`), TableRenderer[$.FILENAME], [[265, 20]]);
+var root_9 = $.add_locations($.from_html(`<tr><!><!><!><td class="pvtTotal"> </td></tr>`), TableRenderer[$.FILENAME], [[231, 12, [[274, 16]]]]);
+var root_10 = $.add_locations($.from_html(`<td> </td>`), TableRenderer[$.FILENAME], [[295, 16]]);
+
+var root_11 = $.add_locations($.from_html(`<table><thead><!><!></thead><tbody><!><tr><th class="pvtTotalLabel">Totals</th><!><td class="pvtGrandTotal"> </td></tr></tbody></table>`), TableRenderer[$.FILENAME], [
+	[
+		157,
+		0,
+		[[164, 4], [225, 4, [[283, 8, [[284, 12], [304, 12]]]]]]
+	]
+]);
+
+function TableRenderer($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, TableRenderer);
+
+	let tableColorScaleGenerator = $.prop($$props, 'tableColorScaleGenerator', 3, redColorScaleGenerator),
+		tableOptions = $.prop($$props, 'tableOptions', 19, () => ({})),
+		compactRows = $.prop($$props, 'compactRows', 3, true),
+		opts = $.prop($$props, 'opts', 19, () => ({})),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	let pivotData = $.tag($.state(new PivotData(restProps)), 'pivotData');
+
+	$.user_effect(() => {
+		// When this is $derived we experience issues
+		$.set(pivotData, new PivotData(restProps));
+	});
+
+	// helper function for setting row/col-span in pivotTableRenderer
+	const spanSize = function (arr, i, j, no_loop = false) {
+		let x;
+
+		if ($.strict_equals(i, 0, false)) {
+			let asc, end;
+			let noDraw = true;
+
+			for ((x = 0, end = j, asc = end >= 0); asc ? x <= end : x >= end; asc ? x++ : x--) {
+				if ($.strict_equals(arr[i - 1][x], arr[i][x], false)) {
+					noDraw = false;
+				}
+			}
+
+			if (noDraw) {
+				return -1;
+			}
+		}
+
+		let len = 0;
+
+		while (i + len < arr.length) {
+			let asc1, end1;
+			let stop = false;
+
+			for ((x = no_loop ? j : 0, end1 = j, asc1 = end1 >= 0); asc1 ? x <= end1 : x >= end1; asc1 ? x++ : x--) {
+				if ($.strict_equals(arr[i][x], arr[i + len][x], false)) {
+					stop = true;
+				}
+			}
+
+			if (stop) {
+				break;
+			}
+
+			len++;
+		}
+
+		return len;
+	};
+
+	function redColorScaleGenerator(values) {
+		const min = Math.min(...values.map(Number).filter((x) => x));
+		const max = Math.max(...values.map(Number).filter((x) => x));
+
+		return (x) => {
+			// eslint-disable-next-line no-magic-numbers
+			const nonRed = 255 - Math.round(255 * (Number(x) - min) / (max - min));
+
+			return `background-color: rgb(255,${nonRed},${nonRed})`;
+		};
+	}
+
+	const flatKey = (arr) => arr.join(String.fromCharCode(0));
+	const has = (set, arr) => arr.every(set.has, set);
+	const add = (set, arr) => (arr.forEach(set.add, set), set);
+	const remove = (set, arr) => (arr.forEach(set.delete, set), set);
+	const toggle = (set, arr) => (has(set, arr) ? remove : add)(set, arr);
+	let grandTotalAggregator = $.tag($.derived(() => $.get(pivotData).getAggregator([], [])), 'grandTotalAggregator');
+	let grouping = $.tag($.derived(() => $.get(pivotData).props.grouping), 'grouping');
+	let folded = $.tag($.state(new Set()), 'folded');
+	const isFolded = (keys) => has($.get(folded), keys.map(flatKey));
+	const fold = (keys) => $.set(folded, toggle(new Set($.get(folded)), keys.map(flatKey)));
+	let valueCellColors = $.tag($.state((r, c, v) => ""), 'valueCellColors');
+	let rowTotalColors = $.tag($.state((v) => ""), 'rowTotalColors');
+	let colTotalColors = $.tag($.state((v) => ""), 'colTotalColors');
+
+	let $$d = $.derived(() => {
+			let rowKeys = $.get(pivotData).getRowKeys(true);
+			let colKeys = $.get(pivotData).getColKeys(true);
+
+			if ($.get(grouping)) {
+				for (const key of $.get(folded)) {
+					const keyEx = key + String.fromCharCode(0);
+
+					colKeys = colKeys.filter((colKey) => !flatKey(colKey).startsWith(keyEx));
+					rowKeys = rowKeys.filter((rowKey) => !flatKey(rowKey).startsWith(keyEx));
+				}
+			}
+
+			return [rowKeys, colKeys];
+		}),
+		$$array = $.tag($.derived(() => $.to_array($.get($$d), 2)), '[$derived iterable]'),
+		rowKeys = $.tag($.derived(() => $.get($$array)[0]), 'rowKeys'),
+		colKeys = $.tag($.derived(() => $.get($$array)[1]), 'colKeys');
+
+	$.user_effect(() => {
+		if (opts().heatmapMode) {
+			const dataRowKeys = $.get(pivotData).getRowKeys(false);
+			const dataColKeys = $.get(pivotData).getColKeys(false);
+			const colorScaleGenerator = tableColorScaleGenerator();
+			const rowTotalValues = dataColKeys.map((x) => $.get(pivotData).getAggregator([], x).value());
+
+			$.set(rowTotalColors, colorScaleGenerator(rowTotalValues), true);
+
+			const colTotalValues = dataRowKeys.map((x) => $.get(pivotData).getAggregator(x, []).value());
+
+			$.set(colTotalColors, colorScaleGenerator(colTotalValues), true);
+
+			if ($.strict_equals(opts().heatmapMode, "full")) {
+				const allValues = [];
+
+				dataRowKeys.forEach((r) => dataColKeys.forEach((c) => allValues.push($.get(pivotData).getAggregator(r, c).value())));
+
+				const colorScale = colorScaleGenerator(allValues);
+
+				$.set(valueCellColors, (r, c, v) => colorScale(v));
+			} else if ($.strict_equals(opts().heatmapMode, "row")) {
+				const rowColorScales = {};
+
+				dataRowKeys.forEach((r) => {
+					const rowValues = dataColKeys.map((x) => $.get(pivotData).getAggregator(r, x).value());
+
+					rowColorScales[flatKey(r)] = colorScaleGenerator(rowValues);
+				});
+
+				$.set(valueCellColors, (r, c, v) => rowColorScales[flatKey(r)](v));
+			} else if ($.strict_equals(opts().heatmapMode, "col")) {
+				const colColorScales = {};
+
+				dataColKeys.forEach((c) => {
+					const colValues = dataRowKeys.map((x) => $.get(pivotData).getAggregator(x, c).value());
+
+					colColorScales[flatKey(c)] = colorScaleGenerator(colValues);
+				});
+
+				$.set(valueCellColors, (r, c, v) => colColorScales[flatKey(c)](v));
+			}
+		}
+	});
+
+	const clickClass = (pred, closed) => pred ? " pvtClickable" + (closed ? " closed" : "") : "";
+
+	let getClickHandler = $.tag(
+		$.derived(() => {
+			if (tableOptions() && tableOptions().clickCallback) {
+				return (value, rowValues, colValues) => {
+					const filters = {};
+
+					for (const i in $.get(pivotData).props.cols || []) {
+						const attr = $.get(pivotData).props.cols[i];
+
+						if ($.strict_equals(colValues[i], null, false)) {
+							filters[attr] = colValues[i];
+						}
+					}
+
+					for (const i in $.get(pivotData).props.rows || []) {
+						const attr = $.get(pivotData).props.rows[i];
+
+						if ($.strict_equals(rowValues[i], null, false)) {
+							filters[attr] = rowValues[i];
+						}
+					}
+
+					return (e) => tableOptions().clickCallback?.(e, value, filters, $.get(pivotData));
+				};
+			}
+		}),
+		'getClickHandler'
+	);
+
+	var $$exports = { ...$.legacy_api() };
+	var table = root_11();
+	var thead = $.child(table);
+	var node = $.child(thead);
+
+	$.add_svelte_meta(
+		() => $.each(node, 19, () => $.get(pivotData).props.cols, (c, j) => `col-Attr${j}`, ($$anchor, c, j) => {
+			const clickable = $.tag($.derived(() => $.get(grouping) && $.get(pivotData).props.cols.length > $.get(j) + 1), 'clickable');
+
+			$.get(clickable);
+
+			const levelKeys = $.tag($.derived(() => $.get(colKeys).filter((x) => $.strict_equals(x.length, $.get(j) + 1))), 'levelKeys');
+
+			$.get(levelKeys);
+
+			var tr = root_3();
+			var node_1 = $.child(tr);
+
+			{
+				var consequent = ($$anchor) => {
+					var th = root();
+
+					$.template_effect(() => {
+						$.set_attribute(th, 'colspan', $.get(pivotData).props.rows.length);
+						$.set_attribute(th, 'rowspan', $.get(pivotData).props.cols.length);
+					});
+
+					root.hydrate_assign_locations(th);
+					$.append($$anchor, th);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_1, ($$render) => {
+						if ($.strict_equals($.get(j), 0) && $.strict_equals($.get(pivotData).props.rows.length, 0, false)) $$render(consequent);
+					}),
+					'if',
+					TableRenderer,
+					169,
+					16
+				);
+			}
+
+			var th_1 = $.sibling(node_1);
+			var text = $.only_child(th_1, true);
+			var node_2 = $.sibling(th_1);
+
+			$.add_svelte_meta(
+				() => $.each(node_2, 19, () => $.get(colKeys), (colKey, i) => `colKey${i}`, ($$anchor, colKey, i) => {
+					const xx = $.tag($.derived(() => spanSize($.get(colKeys), $.get(i), $.get(j))), 'xx');
+
+					$.get(xx);
+
+					var fragment = $.comment();
+					var node_3 = $.first_child(fragment);
+
+					{
+						var consequent_1 = ($$anchor) => {
+							var th_2 = root_1();
+							var text_1 = $.only_child(th_2, true);
+
+							$.template_effect(
+								($0) => {
+									$.set_class(th_2, 1, $0);
+									$.set_attribute(th_2, 'colspan', $.get(xx));
+									$.set_attribute(th_2, 'rowspan', $.strict_equals($.get(j), $.get(pivotData).props.cols.length - 1) && $.strict_equals($.get(pivotData).props.rows.length, 0, false) ? 2 : 1);
+									$.set_text(text_1, $.get(colKey)[$.get(j)] ?? "");
+								},
+								[
+									() => "pvtColLabel" + clickClass($.get(clickable) && !!$.get(colKey)[$.get(j)], isFolded([$.get(colKey).slice(0, $.get(j) + 1)]))
+								]
+							);
+
+							$.delegated('click', th_2, function (...$$args) {
+								$.apply(
+									() => $.get(clickable) && $.get(colKey)[$.get(j)]
+										? (_) => fold([$.get(colKey).slice(0, $.get(j) + 1)])
+										: null,
+									this,
+									$$args,
+									TableRenderer,
+									[187, 37]
+								);
+							});
+
+							root_1.hydrate_assign_locations(th_2);
+							$.append($$anchor, th_2);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_3, ($$render) => {
+								if ($.strict_equals($.get(xx), -1, false)) $$render(consequent_1);
+							}),
+							'if',
+							TableRenderer,
+							181,
+							20
+						);
+					}
+
+					$.append($$anchor, fragment);
+				}),
+				'each',
+				TableRenderer,
+				179,
+				16
+			);
+
+			var node_4 = $.sibling(node_2);
+
+			{
+				var consequent_2 = ($$anchor) => {
+					var th_3 = root_2();
+
+					$.template_effect(() => $.set_attribute(th_3, 'rowspan', $.get(pivotData).props.cols.length + ($.strict_equals($.get(pivotData).props.rows.length, 0) ? 0 : 1)));
+					root_2.hydrate_assign_locations(th_3);
+					$.append($$anchor, th_3);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_4, ($$render) => {
+						if ($.strict_equals($.get(j), 0)) $$render(consequent_2);
+					}),
+					'if',
+					TableRenderer,
+					194,
+					16
+				);
+			}
+
+			$.reset(tr);
+
+			$.template_effect(
+				($0) => {
+					$.set_class(th_1, 1, $0);
+					$.set_text(text, $.get(c));
+				},
+				[
+					() => "pvtAxisLabel" + clickClass($.get(clickable), isFolded($.get(levelKeys)))
+				]
+			);
+
+			$.delegated('click', th_1, function (...$$args) {
+				$.apply(() => $.get(clickable) ? (_) => fold($.get(levelKeys)) : null, this, $$args, TableRenderer, [175, 29]);
+			});
+
+			root_3.hydrate_assign_locations(tr);
+			$.append($$anchor, tr);
+		}),
+		'each',
+		TableRenderer,
+		165,
+		8
+	);
+
+	var node_5 = $.sibling(node);
+
+	{
+		var consequent_3 = ($$anchor) => {
+			var tr_1 = root_5();
+			var node_6 = $.child(tr_1);
+
+			$.add_svelte_meta(
+				() => $.each(node_6, 19, () => $.get(pivotData).props.rows, (r, i) => `row-Attr${i}`, ($$anchor, r, i) => {
+					const clickable = $.tag($.derived(() => $.get(grouping) && $.get(pivotData).props.rows.length > $.get(i) + 1), 'clickable');
+
+					$.get(clickable);
+
+					const levelKeys = $.tag($.derived(() => $.get(rowKeys).filter((x) => $.strict_equals(x.length, $.get(i) + 1))), 'levelKeys');
+
+					$.get(levelKeys);
+
+					var th_4 = root_4();
+					var text_2 = $.only_child(th_4, true);
+
+					$.template_effect(
+						($0) => {
+							$.set_class(th_4, 1, $0);
+							$.set_text(text_2, $.get(r));
+						},
+						[
+							() => "pvtAxisLabel" + clickClass($.get(clickable), isFolded($.get(levelKeys)))
+						]
+					);
+
+					$.delegated('click', th_4, function (...$$args) {
+						$.apply(() => $.get(clickable) ? (_) => fold($.get(levelKeys)) : null, this, $$args, TableRenderer, [213, 33]);
+					});
+
+					root_4.hydrate_assign_locations(th_4);
+					$.append($$anchor, th_4);
+				}),
+				'each',
+				TableRenderer,
+				207,
+				16
+			);
+
+			var th_5 = $.sibling(node_6);
+			var text_3 = $.only_child(th_5, true);
+
+			$.reset(tr_1);
+			$.template_effect(() => $.set_text(text_3, $.strict_equals($.get(pivotData).props.cols.length, 0) ? "Totals" : ""));
+			root_5.hydrate_assign_locations(tr_1);
+			$.append($$anchor, tr_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_5, ($$render) => {
+				if ($.strict_equals($.get(pivotData).props.rows.length, 0, false)) $$render(consequent_3);
+			}),
+			'if',
+			TableRenderer,
+			205,
+			8
+		);
+	}
+
+	$.reset(thead);
+
+	var tbody = $.sibling(thead);
+	var node_7 = $.child(tbody);
+
+	$.add_svelte_meta(
+		() => $.each(node_7, 19, () => $.get(rowKeys), (rowKey, i) => `rowKeyRow${i}`, ($$anchor, rowKey, i) => {
+			const totalAggregator = $.tag($.derived(() => $.get(pivotData).getAggregator($.get(rowKey), [])), 'totalAggregator');
+
+			$.get(totalAggregator);
+
+			const rowGap = $.tag($.derived(() => $.get(pivotData).props.rows.length - $.get(rowKey).length), 'rowGap');
+
+			$.get(rowGap);
+
+			const useCompactRows = $.tag($.derived(() => $.get(grouping) && compactRows()), 'useCompactRows');
+
+			$.get(useCompactRows);
+
+			var tr_2 = root_9();
+			var node_8 = $.child(tr_2);
+
+			$.add_svelte_meta(
+				() => $.each(node_8, 19, () => $.get(rowKey), (txt, j) => `rowKeyLabel${$.get(i)}-${j}`, ($$anchor, txt, j) => {
+					const clickable = $.tag($.derived(() => $.get(grouping) && $.get(pivotData).props.rows.length > $.get(j) + 1), 'clickable');
+
+					$.get(clickable);
+
+					const specialCase = $.tag($.derived(() => $.get(grouping) && !$.get(pivotData).props.rowGroupBefore), 'specialCase');
+
+					$.get(specialCase);
+
+					const xx = $.tag(
+						$.derived(() => $.get(useCompactRows)
+							? 1
+							: spanSize($.get(rowKeys), $.get(i), $.get(j), $.get(specialCase))),
+						'xx'
+					);
+
+					$.get(xx);
+
+					var fragment_1 = $.comment();
+					var node_9 = $.first_child(fragment_1);
+
+					{
+						var consequent_4 = ($$anchor) => {
+							var th_6 = root_6();
+							let styles;
+							var text_4 = $.only_child(th_6, true);
+
+							$.template_effect(
+								($0) => {
+									$.set_class(th_6, 1, $0);
+									$.set_attribute(th_6, 'rowspan', $.get(xx));
+
+									$.set_attribute(th_6, 'colspan', $.get(useCompactRows)
+										? $.get(pivotData).props.rows.length + 1
+										: $.strict_equals($.get(j), $.get(pivotData).props.rows.length - 1) && $.strict_equals($.get(pivotData).props.cols.length, 0, false) ? 2 : 1);
+
+									styles = $.set_style(th_6, '', styles, {
+										'padding-left': $.get(useCompactRows)
+											? `calc(var(--pvt-row-padding, 5px) + ${$.get(j)} * var(--pvt-row-indent, 20px))`
+											: null
+									});
+
+									$.set_text(text_4, $.get(txt));
+								},
+								[
+									() => "pvtRowLabel" + clickClass($.get(clickable) && !!$.get(rowKey)[$.get(j)], isFolded([$.get(rowKey).slice(0, $.get(j) + 1)]))
+								]
+							);
+
+							$.delegated('click', th_6, function (...$$args) {
+								$.apply(
+									() => $.get(clickable) && $.get(rowKey)[$.get(j)]
+										? (_) => fold([$.get(rowKey).slice(0, $.get(j) + 1)])
+										: null,
+									this,
+									$$args,
+									TableRenderer,
+									[249, 37]
+								);
+							});
+
+							root_6.hydrate_assign_locations(th_6);
+							$.append($$anchor, th_6);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_9, ($$render) => {
+								if (!($.get(useCompactRows) && $.get(j) < $.get(rowKey).length - 1 || $.strict_equals($.get(xx), -1))) $$render(consequent_4);
+							}),
+							'if',
+							TableRenderer,
+							236,
+							20
+						);
+					}
+
+					$.append($$anchor, fragment_1);
+				}),
+				'each',
+				TableRenderer,
+				232,
+				16
+			);
+
+			var node_10 = $.sibling(node_8);
+
+			{
+				var consequent_5 = ($$anchor) => {
+					var th_7 = root_7();
+					var text_5 = $.only_child(th_7, true);
+
+					$.template_effect(() => {
+						$.set_attribute(th_7, 'colspan', $.get(rowGap) + 1);
+						$.set_text(text_5, "Total (" + $.get(rowKey)[$.get(rowKey).length - 1] + ")");
+					});
+
+					root_7.hydrate_assign_locations(th_7);
+					$.append($$anchor, th_7);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_10, ($$render) => {
+						if (!$.get(useCompactRows) && $.get(rowGap)) $$render(consequent_5);
+					}),
+					'if',
+					TableRenderer,
+					255,
+					16
+				);
+			}
+
+			var node_11 = $.sibling(node_10);
+
+			$.add_svelte_meta(
+				() => $.each(node_11, 19, () => $.get(colKeys), (colKey, j) => `pvtVal${$.get(i)}-${j}`, ($$anchor, colKey) => {
+					const aggregator = $.tag($.derived(() => $.get(pivotData).getAggregator($.get(rowKey), $.get(colKey))), 'aggregator');
+
+					$.get(aggregator);
+
+					const colGap = $.tag($.derived(() => $.get(pivotData).props.cols.length - $.get(colKey).length), 'colGap');
+
+					$.get(colGap);
+
+					var td = root_8();
+					var event_handler = $.derived(() => $.get(getClickHandler) && $.get(getClickHandler)($.get(aggregator).value(), $.get(rowKey), $.get(colKey)));
+					var text_6 = $.only_child(td, true);
+
+					$.template_effect(
+						($0, $1) => {
+							$.set_class(td, 1, "pvtVal" + ($.get(colGap) ? " pvtLevel" + $.get(colGap) : ""));
+							$.set_style(td, $0);
+							$.set_text(text_6, $1);
+						},
+						[
+							() => $.get(colGap) || $.get(rowGap)
+								? ""
+								: $.get(valueCellColors)($.get(rowKey), $.get(colKey), $.get(aggregator).value()),
+							() => $.get(aggregator).format($.get(aggregator).value())
+						]
+					);
+
+					$.delegated('click', td, function (...$$args) {
+						$.apply(() => $.get(event_handler), this, $$args, TableRenderer, [267, 33]);
+					});
+
+					root_8.hydrate_assign_locations(td);
+					$.append($$anchor, td);
+				}),
+				'each',
+				TableRenderer,
+				261,
+				16
+			);
+
+			var td_1 = $.sibling(node_11);
+			var event_handler_1 = $.derived(() => $.get(getClickHandler) && $.get(getClickHandler)($.get(totalAggregator).value(), $.get(rowKey), [null]));
+			var text_7 = $.only_child(td_1, true);
+
+			$.reset(tr_2);
+
+			$.template_effect(
+				($0, $1) => {
+					$.set_class(tr_2, 1, $.clsx($.get(rowGap) ? "pvtLevel" + $.get(rowGap) : "pvtData"));
+					$.set_style(td_1, $0);
+					$.set_text(text_7, $1);
+				},
+				[
+					() => $.get(colTotalColors)($.get(totalAggregator).value()),
+					() => $.get(totalAggregator).format($.get(totalAggregator).value())
+				]
+			);
+
+			$.delegated('click', td_1, function (...$$args) {
+				$.apply(() => $.get(event_handler_1), this, $$args, TableRenderer, [276, 29]);
+			});
+
+			root_9.hydrate_assign_locations(tr_2);
+			$.append($$anchor, tr_2);
+		}),
+		'each',
+		TableRenderer,
+		226,
+		8
+	);
+
+	var tr_3 = $.sibling(node_7);
+	var th_8 = $.child(tr_3);
+	var node_12 = $.sibling(th_8);
+
+	$.add_svelte_meta(
+		() => $.each(node_12, 19, () => $.get(colKeys), (colKey, i) => `total${i}`, ($$anchor, colKey) => {
+			const totalAggregator = $.tag($.derived(() => $.get(pivotData).getAggregator([], $.get(colKey))), 'totalAggregator');
+
+			$.get(totalAggregator);
+
+			const colGap = $.tag($.derived(() => $.get(pivotData).props.cols.length - $.get(colKey).length), 'colGap');
+
+			$.get(colGap);
+
+			var td_2 = root_10();
+			var event_handler_2 = $.derived(() => $.get(getClickHandler) && $.get(getClickHandler)($.get(totalAggregator).value(), [null], $.get(colKey)));
+			var text_8 = $.only_child(td_2, true);
+
+			$.template_effect(
+				($0, $1) => {
+					$.set_class(td_2, 1, "pvtTotal" + ($.get(colGap) ? " pvtLevel" + $.get(colGap) : ""));
+					$.set_style(td_2, $0);
+					$.set_text(text_8, $1);
+				},
+				[
+					() => $.get(rowTotalColors)($.get(totalAggregator).value()),
+					() => $.get(totalAggregator).format($.get(totalAggregator).value())
+				]
+			);
+
+			$.delegated('click', td_2, function (...$$args) {
+				$.apply(() => $.get(event_handler_2), this, $$args, TableRenderer, [297, 29]);
+			});
+
+			root_10.hydrate_assign_locations(td_2);
+			$.append($$anchor, td_2);
+		}),
+		'each',
+		TableRenderer,
+		291,
+		12
+	);
+
+	var td_3 = $.sibling(node_12);
+	var event_handler_3 = $.derived(() => $.get(getClickHandler) && $.get(getClickHandler)($.get(grandTotalAggregator).value(), [null], [null]));
+	var text_9 = $.only_child(td_3, true);
+
+	$.reset(tr_3);
+	$.reset(tbody);
+	$.reset(table);
+
+	$.template_effect(
+		($0) => {
+			$.set_class(table, 1, $.clsx([
+				"pvtTable",
+				$.get(grouping) && ($.get(pivotData).props.rowGroupBefore ? "rowGroupBefore" : "rowGroupAfter"),
+				$.get(grouping) && ($.get(pivotData).props.colGroupBefore ? "colGroupBefore" : "colGroupAfter")
+			]));
+
+			$.set_attribute(th_8, 'colspan', $.get(pivotData).props.rows.length + ($.strict_equals($.get(pivotData).props.cols.length, 0) ? 0 : 1));
+			$.set_text(text_9, $0);
+		},
+		[
+			() => $.get(grandTotalAggregator).format($.get(grandTotalAggregator).value())
+		]
+	);
+
+	$.delegated('click', td_3, function (...$$args) {
+		$.apply(() => $.get(event_handler_3), this, $$args, TableRenderer, [305, 25]);
+	});
+
+	root_11.hydrate_assign_locations(table);
+	$.append($$anchor, table);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	TableRenderer = $.hmr(TableRenderer);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		TableRenderer[$.HMR].update(module.default);
+	});
+}
+
+export default TableRenderer;
+
+$.delegate(['click']);
+=== 6082 src/lib/TableRenderer.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 16,
+			"column": 45,
+			"character": 438
+		},
+		"end": {
+			"line": 16,
+			"column": 54,
+			"character": 447
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 166,
+			"column": 12,
+			"character": 6781
+		},
+		"end": {
+			"line": 166,
+			"column": 80,
+			"character": 6849
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 167,
+			"column": 12,
+			"character": 6862
+		},
+		"end": {
+			"line": 167,
+			"column": 74,
+			"character": 6924
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 180,
+			"column": 20,
+			"character": 7462
+		},
+		"end": {
+			"line": 180,
+			"column": 57,
+			"character": 7499
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 208,
+			"column": 20,
+			"character": 8643
+		},
+		"end": {
+			"line": 208,
+			"column": 88,
+			"character": 8711
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 209,
+			"column": 20,
+			"character": 8732
+		},
+		"end": {
+			"line": 209,
+			"column": 82,
+			"character": 8794
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 227,
+			"column": 12,
+			"character": 9350
+		},
+		"end": {
+			"line": 227,
+			"column": 74,
+			"character": 9412
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 228,
+			"column": 12,
+			"character": 9425
+		},
+		"end": {
+			"line": 228,
+			"column": 73,
+			"character": 9486
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 229,
+			"column": 12,
+			"character": 9499
+		},
+		"end": {
+			"line": 229,
+			"column": 61,
+			"character": 9548
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 233,
+			"column": 20,
+			"character": 9702
+		},
+		"end": {
+			"line": 233,
+			"column": 88,
+			"character": 9770
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 234,
+			"column": 20,
+			"character": 9791
+		},
+		"end": {
+			"line": 234,
+			"column": 86,
+			"character": 9857
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 235,
+			"column": 20,
+			"character": 9878
+		},
+		"end": {
+			"line": 235,
+			"column": 91,
+			"character": 9949
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 262,
+			"column": 20,
+			"character": 11340
+		},
+		"end": {
+			"line": 262,
+			"column": 81,
+			"character": 11401
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 263,
+			"column": 20,
+			"character": 11422
+		},
+		"end": {
+			"line": 263,
+			"column": 81,
+			"character": 11483
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 292,
+			"column": 16,
+			"character": 12756
+		},
+		"end": {
+			"line": 292,
+			"column": 78,
+			"character": 12818
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 293,
+			"column": 16,
+			"character": 12835
+		},
+		"end": {
+			"line": 293,
+			"column": 77,
+			"character": 12896
+		}
+	}
+]
+
+=== 3268 src/lib/UI/Aggregators.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Aggregators[$.FILENAME] = 'src/lib/UI/Aggregators.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Dropdown from "./Dropdown.svelte";
+
+var root = $.add_locations($.from_html(`<br/>`), Aggregators[$.FILENAME], [[51, 4]]);
+var root_1 = $.add_locations($.from_html(`<br/>`), Aggregators[$.FILENAME], [[57, 8]]);
+var root_2 = $.from_html(`<!> <!>`, 1);
+var root_3 = $.from_html(`<!>   <!> <!>`, 1);
+
+function Aggregators($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Aggregators);
+
+	let numValsAllowed = $.tag($.derived(() => $$props.aggregators[$$props.aggregatorName]([])().numInputs || 0), 'numValsAllowed');
+
+	const sortIcons = {
+		key_a_to_z: { rowSymbol: "↕", colSymbol: "↔", next: "value_a_to_z" },
+		value_a_to_z: { rowSymbol: "↓", colSymbol: "→", next: "value_z_to_a" },
+		value_z_to_a: { rowSymbol: "↑", colSymbol: "←", next: "key_a_to_z" }
+	};
+
+	// is it a time to use array.toSpliced(index, 1, value); ?
+	const setAt = (array, index, value) => Object.assign([], array, { [index]: value });
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_3();
+	var node = $.first_child(fragment);
+
+	{
+		let $0 = $.derived(() => Object.keys($$props.aggregators));
+
+		$.add_svelte_meta(
+			() => Dropdown(node, {
+				get current() {
+					return $$props.aggregatorName;
+				},
+
+				get values() {
+					return $.get($0);
+				},
+
+				get onchange() {
+					return $$props.onChange;
+				}
+			}),
+			'component',
+			Aggregators,
+			26,
+			0,
+			{ componentTag: 'Dropdown' }
+		);
+	}
+
+	var node_1 = $.sibling(node, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var br = root();
+
+			root.hydrate_assign_locations(br);
+			$.append($$anchor, br);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if ($.get(numValsAllowed) > 0) $$render(consequent);
+			}),
+			'if',
+			Aggregators,
+			50,
+			0
+		);
+	}
+
+	var node_2 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(
+		() => $.each(node_2, 17, () => new Array($.get(numValsAllowed)), $.index, ($$anchor, n, i) => {
+			var fragment_1 = root_2();
+			var node_3 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(
+				() => Dropdown(node_3, {
+					get current() {
+						return $$props.vals[i];
+					},
+
+					get values() {
+						return $$props.valAttrs;
+					},
+					onchange: (v) => $$props.onUpdate(setAt($$props.vals, i, v))
+				}),
+				'component',
+				Aggregators,
+				55,
+				4,
+				{ componentTag: 'Dropdown' }
+			);
+
+			var node_4 = $.sibling(node_3, 2);
+
+			{
+				var consequent_1 = ($$anchor) => {
+					var br_1 = root_1();
+
+					root_1.hydrate_assign_locations(br_1);
+					$.append($$anchor, br_1);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_4, ($$render) => {
+						if ($.strict_equals(i + 1, $.get(numValsAllowed), false)) $$render(consequent_1);
+					}),
+					'if',
+					Aggregators,
+					56,
+					4
+				);
+			}
+
+			$.append($$anchor, fragment_1);
+		}),
+		'each',
+		Aggregators,
+		54,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Aggregators = $.hmr(Aggregators);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Aggregators[$.HMR].update(module.default);
+	});
+}
+
+export default Aggregators;
+=== 2546 src/lib/UI/DnDCell.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+DnDCell[$.FILENAME] = 'src/lib/UI/DnDCell.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from "svelte";
+import { getSort } from "../Utilities";
+import DraggableAttribute from "./DraggableAttribute.svelte";
+import sortableAttachment from "./SortableAttachment";
+
+var root = $.add_locations($.from_html(`<div></div>`), DnDCell[$.FILENAME], [[33, 4]]);
+var root_1 = $.from_html(`<!> <!>`, 1);
+
+function DnDCell($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, DnDCell);
+
+	const options = {
+		group: "shared",
+		ghostClass: "pvtPlaceholder",
+		filter: ".pvtFilterBox",
+		preventOnFilter: false,
+		revertOnSpill: true, // Enable plugin
+		removeOnSpill: false // Disable plugin
+	};
+
+	function getAttrValues(x) {
+		const values = $$props.attrValues[x] ?? {},
+			sorter = getSort($$props.sorters, x);
+
+		return Object.keys(values).sort(sorter);
+	}
+
+	let initialized = $.tag($.state(false), 'initialized');
+
+	onMount(() => {
+		// onMount is afer the attachments
+		$.set(initialized, true);
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var div = root();
+
+			$.attach(div, () => sortableAttachment(options, $$props.onChange));
+			root.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (!$.get(initialized)) $$render(consequent);
+			}),
+			'if',
+			DnDCell,
+			32,
+			0
+		);
+	}
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => $.each(node_1, 17, () => $$props.items, $.index, ($$anchor, name) => {
+			var fragment_1 = $.comment();
+			var node_2 = $.first_child(fragment_1);
+
+			{
+				let $0 = $.derived(() => getAttrValues($.get(name)));
+
+				$.add_svelte_meta(
+					() => DraggableAttribute(node_2, {
+						get attrValues() {
+							return $.get($0);
+						},
+
+						get name() {
+							return $.get(name);
+						},
+
+						get menuLimit() {
+							return $$props.menuLimit;
+						}
+					}),
+					'component',
+					DnDCell,
+					37,
+					4,
+					{ componentTag: 'DraggableAttribute' }
+				);
+			}
+
+			$.append($$anchor, fragment_1);
+		}),
+		'each',
+		DnDCell,
+		36,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	DnDCell = $.hmr(DnDCell);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		DnDCell[$.HMR].update(module.default);
+	});
+}
+
+export default DnDCell;
+=== 115 src/lib/UI/Draggable.svelte	css
+
+    .draggable.svelte-4amd0x {
+        user-select: none;
+        cursor: auto;
+        position: relative;
+    }
+
+=== 2041 src/lib/UI/Draggable.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Draggable[$.FILENAME] = 'src/lib/UI/Draggable.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<section role="presentation"><!></section>`), Draggable[$.FILENAME], [[43, 0]]);
+
+function Draggable($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Draggable);
+
+	// query
+	let left = $.tag($.state(0), 'left');
+
+	let top = $.tag($.state(0), 'top');
+	let moving = false;
+
+	function onMouseDown() {
+		moving = true;
+	}
+
+	function onMouseMove(e) {
+		if (moving) {
+			$.set(left, $.get(left) + e.movementX);
+			$.set(top, $.get(top) + e.movementY);
+		}
+	}
+
+	function onMouseUp() {
+		moving = false;
+	}
+
+	function init(node) {
+		const handleElem = node.querySelector($$props.handle) ?? node;
+
+		handleElem.addEventListener("mousedown", onMouseDown, true);
+
+		const closeElem = node.querySelector($$props.close);
+
+		closeElem?.addEventListener("click", $$props.onclose, true);
+
+		return () => {
+			handleElem.removeEventListener("mousedown", onMouseDown, true);
+			closeElem?.removeEventListener("click", $$props.onclose, true);
+		};
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var section = root();
+
+	$.event('mouseup', $.window, onMouseUp);
+	$.event('mousemove', $.window, onMouseMove);
+	$.set_class(section, 1, 'draggable svelte-4amd0x');
+
+	var node_1 = $.child(section);
+
+	$.add_svelte_meta(() => $.snippet(node_1, () => $$props.children), 'render', Draggable, 44, 4, { snippetName: 'children' });
+	$.reset(section);
+	$.attach(section, () => init);
+	$.template_effect(() => $.set_style(section, `left: ${$.get(left) ?? ''}px; top: ${$.get(top) ?? ''}px;`));
+	root.hydrate_assign_locations(section);
+	$.append($$anchor, section);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Draggable = $.hmr(Draggable);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-4amd0x');
+		Draggable[$.HMR].update(module.default);
+	});
+}
+
+export default Draggable;
+=== 3043 src/lib/UI/DraggableAttribute.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+DraggableAttribute[$.FILENAME] = 'src/lib/UI/DraggableAttribute.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { getContext } from "svelte";
+import Draggable from "./Draggable.svelte";
+import FilterBox from "./FilterBox.svelte";
+
+var root = $.add_locations($.from_html(`<li class="handle"><span> <span class="pvtTriangle" role="presentation"></span></span> <!></li>`), DraggableAttribute[$.FILENAME], [[16, 0, [[17, 4, [[19, 8]]]]]]);
+
+function DraggableAttribute($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, DraggableAttribute);
+
+	let open = $.tag($.state(false), 'open');
+	let valueFilter = getContext("valueFilter");
+
+	let is_empty = $.tag(
+		$.derived(() => valueFilter[$$props.name]
+			? $.strict_equals(Object.keys(valueFilter[$$props.name]).length, 0)
+			: true),
+		'is_empty'
+	);
+
+	const toggleOpen = () => $.set(open, !$.get(open));
+	var $$exports = { ...$.legacy_api() };
+	var li = root();
+	var span = $.child(li);
+	var text = $.child(span);
+	var span_1 = $.sibling(text);
+
+	span_1.textContent = ' \n            ▾';
+	$.reset(span);
+
+	var node = $.sibling(span, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var fragment = $.comment();
+			var node_1 = $.first_child(fragment);
+
+			$.add_svelte_meta(
+				() => Draggable(node_1, {
+					handle: '.pvtDragHandle',
+					close: '.pvtCloseX',
+					onclose: toggleOpen,
+					children: $.wrap_snippet(DraggableAttribute, ($$anchor, $$slotProps) => {
+						var fragment_1 = $.comment();
+						var node_2 = $.first_child(fragment_1);
+
+						$.add_svelte_meta(
+							() => FilterBox(node_2, {
+								get name() {
+									return $$props.name;
+								},
+
+								get values() {
+									return $$props.attrValues;
+								},
+
+								get menuLimit() {
+									return $$props.menuLimit;
+								}
+							}),
+							'component',
+							DraggableAttribute,
+							27,
+							12,
+							{ componentTag: 'FilterBox' }
+						);
+
+						$.append($$anchor, fragment_1);
+					}),
+					$$slots: { default: true }
+				}),
+				'component',
+				DraggableAttribute,
+				26,
+				8,
+				{ componentTag: 'Draggable' }
+			);
+
+			$.append($$anchor, fragment);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(open)) $$render(consequent);
+			}),
+			'if',
+			DraggableAttribute,
+			25,
+			4
+		);
+	}
+
+	$.reset(li);
+
+	$.template_effect(() => {
+		$.set_attribute(li, 'data-id', $$props.name);
+		$.set_class(span, 1, `pvtAttr ${$.get(is_empty) ? "" : "pvtFilteredAttribute"}`);
+		$.set_text(text, `${$$props.name ?? ''} `);
+	});
+
+	$.delegated('click', span_1, toggleOpen);
+	$.event('keypress', span_1, toggleOpen);
+	root.hydrate_assign_locations(li);
+	$.append($$anchor, li);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	DraggableAttribute = $.hmr(DraggableAttribute);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		DraggableAttribute[$.HMR].update(module.default);
+	});
+}
+
+export default DraggableAttribute;
+
+$.delegate(['click']);
+=== 3557 src/lib/UI/Dropdown.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Dropdown[$.FILENAME] = 'src/lib/UI/Dropdown.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { clickOutside } from "./utils";
+
+var root = $.add_locations($.from_html(`<span>&nbsp;</span>`), Dropdown[$.FILENAME], [[16, 12]]);
+var root_1 = $.add_locations($.from_html(`<div role="button" tabindex="0"> </div>`), Dropdown[$.FILENAME], [[24, 16]]);
+var root_2 = $.add_locations($.from_html(`<div class="pvtDropdownMenu" style="z-index: 100;"></div>`), Dropdown[$.FILENAME], [[21, 8]]);
+var root_3 = $.add_locations($.from_html(`<div class="pvtDropdown"><button><div class="pvtDropdownIcon"> </div> <!></button> <!></div>`), Dropdown[$.FILENAME], [[10, 0, [[11, 4, [[12, 8]]]]]]);
+
+function Dropdown($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Dropdown);
+
+	let current = $.prop($$props, 'current', 15),
+		values = $.prop($$props, 'values', 19, () => []),
+		onchange = $.prop($$props, 'onchange', 3, undefined);
+
+	let open = $.tag($.state(false), 'open');
+	const toggle = () => $.set(open, !$.get(open));
+	var $$exports = { ...$.legacy_api() };
+	var div = root_3();
+	var button = $.child(div);
+	var div_1 = $.child(button);
+	var text = $.only_child(div_1, true);
+	var node = $.sibling(div_1, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var text_1 = $.text();
+
+			$.template_effect(() => $.set_text(text_1, current()));
+			$.append($$anchor, text_1);
+		};
+
+		var alternate = ($$anchor) => {
+			var span = root();
+
+			root.hydrate_assign_locations(span);
+			$.append($$anchor, span);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (current()) $$render(consequent); else $$render(alternate, -1);
+			}),
+			'if',
+			Dropdown,
+			13,
+			8
+		);
+	}
+
+	$.reset(button);
+
+	var node_1 = $.sibling(button, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var div_2 = root_2();
+
+			$.add_svelte_meta(
+				() => $.each(div_2, 20, values, (r) => r, ($$anchor, r) => {
+					var div_3 = root_1();
+					let classes;
+					var text_2 = $.only_child(div_3, true);
+
+					$.template_effect(() => {
+						classes = $.set_class(div_3, 1, 'pvtDropdownValue', null, classes, { pvtDropdownActiveValue: $.strict_equals(r, current()) });
+						$.set_text(text_2, r);
+					});
+
+					$.delegated('click', div_3, function click() {
+						if ($.strict_equals(current(), r, false)) {
+							current(r);
+							onchange()?.(current());
+						}
+
+						toggle();
+					});
+
+					root_1.hydrate_assign_locations(div_3);
+					$.append($$anchor, div_3);
+				}),
+				'each',
+				Dropdown,
+				22,
+				12
+			);
+
+			$.reset(div_2);
+			root_2.hydrate_assign_locations(div_2);
+			$.append($$anchor, div_2);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if ($.get(open)) $$render(consequent_1);
+			}),
+			'if',
+			Dropdown,
+			20,
+			4
+		);
+	}
+
+	$.reset(div);
+	$.action(div, ($$node) => clickOutside?.($$node));
+
+	$.template_effect(() => {
+		$.set_class(button, 1, "pvtDropdownValue pvtDropdownCurrent " + ($.get(open) ? "pvtDropdownCurrentOpen" : ""));
+		$.set_text(text, $.get(open) ? "×" : "▾");
+	});
+
+	$.event('outside', div, function outside() {
+		return $.set(open, false);
+	});
+
+	$.delegated('click', button, toggle);
+	root_3.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Dropdown = $.hmr(Dropdown);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Dropdown[$.HMR].update(module.default);
+	});
+}
+
+export default Dropdown;
+
+$.delegate(['click']);
+=== 652 src/lib/UI/Dropdown.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 25,
+			"character": 243
+		},
+		"end": {
+			"line": 10,
+			"column": 41,
+			"character": 259
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 34,
+			"column": 20,
+			"character": 1154
+		},
+		"end": {
+			"line": 34,
+			"column": 64,
+			"character": 1198
+		}
+	}
+]
+
+=== 6476 src/lib/UI/FilterBox.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+FilterBox[$.FILENAME] = 'src/lib/UI/FilterBox.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { getContext } from "svelte";
+
+let zIndexGlobal = 1000;
+var root = $.add_locations($.from_html(`<em>null</em>`), FilterBox[$.FILENAME], [[88, 34]]);
+var root_1 = $.add_locations($.from_html(`<p><a class="pvtOnly" role="presentation">only</a> <span class="pvtOnlySpacer">&nbsp;</span> <!></p>`), FilterBox[$.FILENAME], [[82, 16, [[85, 20], [86, 20]]]]);
+var root_2 = $.add_locations($.from_html(`<p><input type="text" placeholder="Filter values" class="pvtSearch"/> <br/> <button class="pvtButton"> </button> <button class="pvtButton"> </button></p> <div class="pvtCheckContainer"></div>`, 1), FilterBox[$.FILENAME], [[67, 8, [[68, 12], [69, 12], [70, 12], [73, 12]]], [78, 8]]);
+var root_3 = $.add_locations($.from_html(`<p>(too many values to show)</p>`), FilterBox[$.FILENAME], [[93, 8]]);
+var root_4 = $.add_locations($.from_html(`<div class="pvtFilterBox"><span class="pvtCloseX">×</span> <span class="pvtDragHandle">☰</span> <h4> </h4> <!></div>`), FilterBox[$.FILENAME], [[61, 0, [[62, 4], [63, 4], [64, 4]]]]);
+
+function FilterBox($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, FilterBox);
+
+	let menuLimit = $.prop($$props, 'menuLimit', 3, 500);
+	let globalFilter = getContext("valueFilter");
+	let valueFilter = $.tag_proxy($.proxy(globalFilter[$$props.name] ?? {}), 'valueFilter');
+	let filterText = $.tag($.state(""), 'filterText');
+
+	let shown = $.tag(
+		$.derived(() => $$props.values.filter(
+			matchesFilter, // filterText only to trigger reactivity
+			$.get(filterText)
+		)),
+		'shown'
+	);
+
+	function toggleValue(value) {
+		value in valueFilter
+			? removeValuesFromFilter([value])
+			: addValuesToFilter([value]);
+	}
+
+	function setValuesInFilter(values) {
+		Object.keys(valueFilter).forEach((key) => delete valueFilter[key]);
+		addValuesToFilter(values);
+
+		// values.forEach((v) => (valueFilter[v] = true));
+	}
+
+	function addValuesToFilter(values) {
+		values.forEach((v) => valueFilter[v] = true);
+		globalFilter[$$props.name] = valueFilter;
+	}
+
+	function removeValuesFromFilter(values) {
+		values.forEach((v) => delete valueFilter[v]);
+		globalFilter[$$props.name] = valueFilter;
+	}
+
+	function matchesFilter(x) {
+		return x.toLowerCase().trim().includes($.get(filterText).toLowerCase().trim());
+	}
+
+	function selectOnly(ev, value) {
+		ev.preventDefault();
+		ev.stopPropagation();
+		setValuesInFilter($$props.values.filter((y) => $.strict_equals(y, value, false)));
+	}
+
+	function select(all) {
+		const func = all ? removeValuesFromFilter : addValuesToFilter;
+
+		return function (ev) {
+			ev.stopPropagation();
+			func($$props.values.filter(matchesFilter));
+		};
+	}
+
+	function init(node) {
+		node.style.zIndex = "" + zIndexGlobal++;
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_4();
+
+	$.set_style(div, '', {}, { display: 'block', cursor: 'initial' });
+
+	var h4 = $.sibling($.child(div), 4);
+	var text = $.only_child(h4, true);
+	var node_1 = $.sibling(h4, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var fragment = root_2();
+			var p = $.first_child(fragment);
+			var input = $.child(p);
+
+			$.remove_input_defaults(input);
+
+			var button = $.sibling(input, 4);
+			var event_handler = $.derived(() => select(true));
+			var text_1 = $.only_child(button);
+			var text_2 = $.sibling(button);
+
+			text_2.nodeValue = '  ';
+
+			var button_1 = $.sibling(text_2);
+			var event_handler_1 = $.derived(() => select(false));
+			var text_3 = $.only_child(button_1);
+
+			$.reset(p);
+
+			var div_1 = $.sibling(p, 2);
+
+			$.add_svelte_meta(
+				() => $.each(div_1, 20, () => $.get(shown), (x) => x, ($$anchor, x) => {
+					var p_1 = root_1();
+					var a = $.child(p_1);
+					var node_2 = $.sibling(a, 4);
+
+					{
+						var consequent = ($$anchor) => {
+							var em = root();
+
+							root.hydrate_assign_locations(em);
+							$.append($$anchor, em);
+						};
+
+						var alternate = ($$anchor) => {
+							var text_4 = $.text();
+
+							$.template_effect(() => $.set_text(text_4, x));
+							$.append($$anchor, text_4);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_2, ($$render) => {
+								if ($.strict_equals(x, "")) $$render(consequent); else $$render(alternate, -1);
+							}),
+							'if',
+							FilterBox,
+							88,
+							20
+						);
+					}
+
+					$.reset(p_1);
+					$.template_effect(() => $.set_class(p_1, 1, $.clsx(x in valueFilter ? "" : "selected")));
+
+					$.delegated('click', p_1, function click() {
+						return toggleValue(x);
+					});
+
+					$.delegated('click', a, function click_1(ev) {
+						return selectOnly(ev, x);
+					});
+
+					root_1.hydrate_assign_locations(p_1);
+					$.append($$anchor, p_1);
+				}),
+				'each',
+				FilterBox,
+				79,
+				12
+			);
+
+			$.reset(div_1);
+
+			$.template_effect(() => {
+				$.set_text(text_1, `Select ${($.strict_equals($$props.values.length, $.get(shown).length) ? "All" : $.get(shown).length) ?? ''}`);
+				$.set_text(text_3, `Deselect ${($.strict_equals($$props.values.length, $.get(shown).length) ? "All" : $.get(shown).length) ?? ''}`);
+			});
+
+			$.bind_value(
+				input,
+				function get() {
+					return $.get(filterText);
+				},
+				function set($$value) {
+					$.set(filterText, $$value);
+				}
+			);
+
+			$.delegated('click', button, function (...$$args) {
+				$.apply(() => $.get(event_handler), this, $$args, FilterBox, [70, 47], true);
+			});
+
+			$.delegated('click', button_1, function (...$$args) {
+				$.apply(() => $.get(event_handler_1), this, $$args, FilterBox, [73, 47], true);
+			});
+
+			root_2.hydrate_assign_locations(fragment);
+			$.append($$anchor, fragment);
+		};
+
+		var alternate_1 = ($$anchor) => {
+			var p_2 = root_3();
+
+			root_3.hydrate_assign_locations(p_2);
+			$.append($$anchor, p_2);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if ($$props.values.length < menuLimit()) $$render(consequent_1); else $$render(alternate_1, -1);
+			}),
+			'if',
+			FilterBox,
+			66,
+			4
+		);
+	}
+
+	$.reset(div);
+	$.action(div, ($$node) => init?.($$node));
+	$.template_effect(() => $.set_text(text, $$props.name));
+	root_4.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	FilterBox = $.hmr(FilterBox);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		FilterBox[$.HMR].update(module.default);
+	});
+}
+
+export default FilterBox;
+
+$.delegate(['click']);
+=== 677 src/lib/UI/FilterBox.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `name`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 13,
+			"column": 42,
+			"character": 325
+		},
+		"end": {
+			"line": 13,
+			"column": 46,
+			"character": 329
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 61,
+			"column": 71,
+			"character": 1915
+		},
+		"end": {
+			"line": 61,
+			"column": 79,
+			"character": 1923
+		}
+	}
+]
+
+=== 5278 src/lib/UI/MainTable.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+MainTable[$.FILENAME] = 'src/lib/UI/MainTable.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<table class="pvtUi"><tbody><tr><td class="pvtRenderers"><!></td><td class="pvtAxisContainer pvtUnused pvtHorizList"><!></td></tr><tr><td class="pvtVals"><!></td><td class="pvtAxisContainer pvtHorizList pvtCols"><!></td></tr><tr><td class="pvtAxisContainer pvtVertList pvtRows"><!></td><td class="pvtOutput"><!></td></tr></tbody></table>`), MainTable[$.FILENAME], [
+	[
+		7,
+		4,
+		[
+			[
+				8,
+				8,
+				[
+					[9, 12, [[10, 16], [11, 16]]],
+					[13, 12, [[14, 16], [15, 16]]],
+					[17, 12, [[18, 16], [19, 16]]]
+				]
+			]
+		]
+	]
+]);
+
+var root_1 = $.add_locations($.from_html(`<table class="pvtUi"><tbody><tr><td class="pvtRenderers"><!></td><td class="pvtVals"><!></td><td class="pvtAxisContainer pvtHorizList pvtCols"><!></td></tr><tr><td class="pvtAxisContainer pvtUnused pvtVertList"><!></td><td class="pvtAxisContainer pvtVertList pvtRows"><!></td><td class="pvtOutput"><!></td></tr></tbody></table>`), MainTable[$.FILENAME], [
+	[
+		24,
+		4,
+		[
+			[
+				25,
+				8,
+				[
+					[26, 12, [[27, 16], [28, 16], [29, 16]]],
+					[31, 12, [[32, 16], [33, 16], [34, 16]]]
+				]
+			]
+		]
+	]
+]);
+
+function MainTable($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, MainTable);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var table = root();
+			var tbody = $.child(table);
+			var tr = $.child(tbody);
+			var td = $.child(tr);
+			var node_1 = $.child(td);
+
+			$.add_svelte_meta(() => $.snippet(node_1, () => $$props.rendererCell), 'render', MainTable, 10, 41, { snippetName: 'rendererCell' });
+			$.reset(td);
+
+			var td_1 = $.sibling(td);
+			var node_2 = $.child(td_1);
+
+			$.add_svelte_meta(() => $.snippet(node_2, () => $$props.unusedAttrsCell), 'render', MainTable, 11, 68, { snippetName: 'unusedAttrsCell' });
+			$.reset(td_1);
+			$.reset(tr);
+
+			var tr_1 = $.sibling(tr);
+			var td_2 = $.child(tr_1);
+			var node_3 = $.child(td_2);
+
+			$.add_svelte_meta(() => $.snippet(node_3, () => $$props.aggregatorCell), 'render', MainTable, 14, 36, { snippetName: 'aggregatorCell' });
+			$.reset(td_2);
+
+			var td_3 = $.sibling(td_2);
+			var node_4 = $.child(td_3);
+
+			$.add_svelte_meta(() => $.snippet(node_4, () => $$props.colAttrsCell), 'render', MainTable, 15, 66, { snippetName: 'colAttrsCell' });
+			$.reset(td_3);
+			$.reset(tr_1);
+
+			var tr_2 = $.sibling(tr_1);
+			var td_4 = $.child(tr_2);
+			var node_5 = $.child(td_4);
+
+			$.add_svelte_meta(() => $.snippet(node_5, () => $$props.rowAttrsCell), 'render', MainTable, 18, 65, { snippetName: 'rowAttrsCell' });
+			$.reset(td_4);
+
+			var td_5 = $.sibling(td_4);
+			var node_6 = $.child(td_5);
+
+			$.add_svelte_meta(() => $.snippet(node_6, () => $$props.outputCell), 'render', MainTable, 19, 38, { snippetName: 'outputCell' });
+			$.reset(td_5);
+			$.reset(tr_2);
+			$.reset(tbody);
+			$.reset(table);
+			root.hydrate_assign_locations(table);
+			$.append($$anchor, table);
+		};
+
+		var alternate = ($$anchor) => {
+			var table_1 = root_1();
+			var tbody_1 = $.child(table_1);
+			var tr_3 = $.child(tbody_1);
+			var td_6 = $.child(tr_3);
+			var node_7 = $.child(td_6);
+
+			$.add_svelte_meta(() => $.snippet(node_7, () => $$props.rendererCell), 'render', MainTable, 27, 41, { snippetName: 'rendererCell' });
+			$.reset(td_6);
+
+			var td_7 = $.sibling(td_6);
+			var node_8 = $.child(td_7);
+
+			$.add_svelte_meta(() => $.snippet(node_8, () => $$props.aggregatorCell), 'render', MainTable, 28, 36, { snippetName: 'aggregatorCell' });
+			$.reset(td_7);
+
+			var td_8 = $.sibling(td_7);
+			var node_9 = $.child(td_8);
+
+			$.add_svelte_meta(() => $.snippet(node_9, () => $$props.colAttrsCell), 'render', MainTable, 29, 66, { snippetName: 'colAttrsCell' });
+			$.reset(td_8);
+			$.reset(tr_3);
+
+			var tr_4 = $.sibling(tr_3);
+			var td_9 = $.child(tr_4);
+			var node_10 = $.child(td_9);
+
+			$.add_svelte_meta(() => $.snippet(node_10, () => $$props.unusedAttrsCell), 'render', MainTable, 32, 67, { snippetName: 'unusedAttrsCell' });
+			$.reset(td_9);
+
+			var td_10 = $.sibling(td_9);
+			var node_11 = $.child(td_10);
+
+			$.add_svelte_meta(() => $.snippet(node_11, () => $$props.rowAttrsCell), 'render', MainTable, 33, 65, { snippetName: 'rowAttrsCell' });
+			$.reset(td_10);
+
+			var td_11 = $.sibling(td_10);
+			var node_12 = $.child(td_11);
+
+			$.add_svelte_meta(() => $.snippet(node_12, () => $$props.outputCell), 'render', MainTable, 34, 38, { snippetName: 'outputCell' });
+			$.reset(td_11);
+			$.reset(tr_4);
+			$.reset(tbody_1);
+			$.reset(table_1);
+			root_1.hydrate_assign_locations(table_1);
+			$.append($$anchor, table_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($$props.horizUnused) $$render(consequent); else $$render(alternate, -1);
+			}),
+			'if',
+			MainTable,
+			6,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	MainTable = $.hmr(MainTable);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		MainTable[$.HMR].update(module.default);
+	});
+}
+
+export default MainTable;
+=== 1767 src/lib/UI/Plotly.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Plotly_1[$.FILENAME] = 'src/lib/UI/Plotly.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+let Plotly = $.tag($.state(void 0), 'Plotly');
+
+export function initPlotly(module) {
+	$.set(Plotly, module, true);
+}
+
+var root = $.add_locations($.from_html(`<div></div>`), Plotly_1[$.FILENAME], [[22, 4]]);
+var root_1 = $.add_locations($.from_html(`Add commentMore actions <p>Error! Plotly.js not initialized.</p>`, 1), Plotly_1[$.FILENAME], [[24, 4]]);
+
+function Plotly_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Plotly_1);
+
+	// export const onUpdate = () => {}; // TODO: connect to plotly events
+	function create(node) {
+		if ($.get(Plotly)) {
+			$.get(Plotly).newPlot(node, $$props.data, $$props.layout, $$props.config);
+
+			return () => $.get(Plotly).purge(node);
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node_1 = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var div = root();
+
+			$.attach(div, () => create);
+			root.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		};
+
+		var alternate = ($$anchor) => {
+			var fragment_1 = root_1();
+
+			$.next();
+			root_1.hydrate_assign_locations(fragment_1);
+			$.append($$anchor, fragment_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if ($.get(Plotly)) $$render(consequent); else $$render(alternate, -1);
+			}),
+			'if',
+			Plotly_1,
+			21,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Plotly_1 = $.hmr(Plotly_1);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Plotly_1[$.HMR].update(module.default);
+	});
+}
+
+export default Plotly_1;
+=== 1508 src/routes/+page.svelte	css
+
+    body {
+        min-height: 1400px;
+        padding-bottom: 20px;
+    }
+    .pvtUi {
+        width: 100%;
+    }
+    p.svelte-1uha8ag,
+    .navbar.svelte-1uha8ag {
+        font-family: "Open Sans", sans-serif;
+        font-size: 16px;
+        line-height: 26px;
+    }
+
+    .navbar.svelte-1uha8ag {
+        margin-bottom: 0;
+    }
+    .jumbotron.svelte-1uha8ag {
+        color: white;
+        background: linear-gradient(27deg, #1e427d 0%, #1d9cfc 100%);
+        text-align: center;
+    }
+
+    .jumbotron.svelte-1uha8ag h1:where(.svelte-1uha8ag) {
+        font-size: 58px;
+        line-height: 60px;
+        font-family: "Dosis", sans-serif;
+    }
+
+    .jumbotron.svelte-1uha8ag p:where(.svelte-1uha8ag) {
+        font-size: 22px;
+        line-height: 36px;
+    }
+
+    /* h2 {
+        font-size: 34px;
+        line-height: 44px;
+        font-family: "Dosis", sans-serif;
+    } */
+
+    .btn-primary.svelte-1uha8ag {
+        background: #119dff;
+        border: 1px solid #119dff;
+    }
+    /* .btn-default {
+        background: #f2f5fa;
+        border: 1px solid #c8d4e3;
+    }
+    .pvtUi {
+        width: 100%;
+    }
+    .pvtVertList {
+        width: 15%;
+    }
+
+    textarea {
+        width: 100%;
+        height: 100px;
+    }
+
+    .dropzone {
+        width: 100%;
+        height: 100px;
+        padding: 10px;
+        border: 2px dashed lightgrey;
+        cursor: pointer;
+    }
+    .dropzoneActive {
+        border: 2px dashed green;
+    }
+    .dropzoneReject {
+        border: 2px dashed red;
+    } */
+
+=== 6878 src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import PivotTableUI from "$lib/PivotTableUI.svelte";
+import PlotlyRenderers from "$lib/PlotlyRenderers";
+import TableRenderers from "$lib/TableRenderers";
+import { derivers } from "$lib/Utilities";
+import { onMount } from "svelte";
+import data from "./_montreal.json";
+
+var root = $.add_locations($.with_script($.from_html(`<link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet"/> <link href="https://fonts.googleapis.com/css?family=Dosis|Open+Sans" rel="stylesheet"/> <script src="https://cdn.plot.ly/plotly-basic-latest.min.js"></script>`, 1)), _page[$.FILENAME], [[47, 4], [48, 4], [49, 4]]);
+
+var root_1 = $.add_locations($.from_html(`<nav class="navbar navbar-inverse navbar-static-top svelte-1uha8ag"><div class="container"><div class="navbar-header"><button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar"><span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span></button> <a class="navbar-brand" href="#">svelte-pivottable</a></div> <div id="navbar" class="navbar-collapse collapse"></div></div></nav> <div class="jumbotron svelte-1uha8ag"><div class="container"><h1 class="svelte-1uha8ag">svelte-pivottable</h1> <p class="svelte-1uha8ag">Svelte-based drag'n'drop pivot table with grouping and Plotly.js charts.</p> <p class="svelte-1uha8ag"><a class="btn btn-primary btn-lg svelte-1uha8ag" href="https://github.com/plotly/svelte-pivottable#readme" role="button">Get started &raquo;</a></p></div></div> <div class="container"><div class="row text-center"><div class="col-md-2 col-md-offset-3"><label class=" checkbox-inline" style="text-transform: capitalize;"><input type="checkbox"/> Grouping</label></div> <fieldset class="col-md-6"><label class=" checkbox-inline" style="text-transform: capitalize;"><input type="checkbox"/> Compact Rows</label> <label class=" checkbox-inline" style="text-transform: capitalize;"><input type="checkbox"/> Rows totals above</label> <label class=" checkbox-inline" style="text-transform: capitalize;"><input type="checkbox"/> Cols totals before</label></fieldset> <br/><br/></div> <!> <hr/> <footer style="text-align: center"><p class="svelte-1uha8ag">&copy; 2022 Jakub Jagielka</p></footer></div>`, 1), _page[$.FILENAME], [
+	[
+		54,
+		0,
+		[
+			[
+				55,
+				4,
+				[
+					[
+						56,
+						8,
+						[[57, 12, [[65, 16], [66, 16], [67, 16], [68, 16]]], [71, 12]]
+					],
+					[73, 8]
+				]
+			]
+		]
+	],
+	[79, 0, [[80, 4, [[81, 8], [82, 8], [83, 8, [[84, 12]]]]]]],
+	[
+		91,
+		0,
+		[
+			[
+				92,
+				4,
+				[
+					[93, 8, [[94, 12, [[95, 16]]]]],
+					[
+						98,
+						8,
+						[
+							[99, 12, [[100, 16]]],
+							[103, 12, [[104, 16]]],
+							[106, 12, [[107, 16]]]
+						]
+					],
+					[110, 8],
+					[110, 14]
+				]
+			],
+			[123, 4],
+			[124, 4, [[125, 8]]]
+		]
+	]
+]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let plotlyRenderers = {};
+	let renderers = $.tag($.state($.proxy({})), 'renderers');
+
+	onMount(async () => {
+		// plotly.js requires an access to window object
+		// static import in sveltekit causes a problem
+		// const Plotly = await import("plotly.js/dist/plotly");
+		const Plotly = window.Plotly;
+
+		// create Plotly renderers via dependency injection
+		plotlyRenderers = PlotlyRenderers(Plotly);
+
+		// plotlyRenderers = {};
+		$.set(renderers, { ...TableRenderers, ...plotlyRenderers }, true);
+	});
+
+	let grouping = $.tag($.state(true), 'grouping');
+	let compactRows = $.tag($.state(true), 'compactRows');
+	let rowGroupBefore = $.tag($.state(true), 'rowGroupBefore');
+	let colGroupBefore = $.tag($.state(false), 'colGroupBefore');
+
+	const derivedAttributes = {
+		"Age Bin": derivers.bin("Age", 10),
+		"Gender Imbalance": function (mp) {
+			return $.equals(mp["Gender"], "Male") ? 1 : -1;
+		}
+	};
+
+	let options = {
+		rows: ["Province", "Party"],
+		cols: ["Gender", "Age Bin"],
+		data,
+		derivedAttributes,
+		hiddenFromAggregators: ["Province", "Party"]
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment_1 = root_1();
+
+	$.head('1uha8ag', ($$anchor) => {
+		var fragment = root();
+
+		$.next(4);
+
+		$.effect(() => {
+			$.document.title = 'Svelte pivottable';
+		});
+
+		root.hydrate_assign_locations(fragment);
+		$.append($$anchor, fragment);
+	});
+
+	var div = $.sibling($.first_child(fragment_1), 4);
+	var div_1 = $.child(div);
+	var div_2 = $.child(div_1);
+	var label = $.child(div_2);
+	var input = $.child(label);
+
+	$.remove_input_defaults(input);
+	$.next();
+	$.reset(label);
+	$.reset(div_2);
+
+	var fieldset = $.sibling(div_2, 2);
+	var label_1 = $.child(fieldset);
+	var input_1 = $.child(label_1);
+
+	$.remove_input_defaults(input_1);
+	$.next();
+	$.reset(label_1);
+
+	var label_2 = $.sibling(label_1, 2);
+	var input_2 = $.child(label_2);
+
+	$.remove_input_defaults(input_2);
+	$.next();
+	$.reset(label_2);
+
+	var label_3 = $.sibling(label_2, 2);
+	var input_3 = $.child(label_3);
+
+	$.remove_input_defaults(input_3);
+	$.next();
+	$.reset(label_3);
+	$.reset(fieldset);
+	$.next(3);
+	$.reset(div_1);
+
+	var node = $.sibling(div_1, 2);
+
+	$.add_svelte_meta(
+		() => PivotTableUI(node, $.spread_props(() => options, {
+			get renderers() {
+				return $.get(renderers);
+			},
+
+			get grouping() {
+				return $.get(grouping);
+			},
+
+			get compactRows() {
+				return $.get(compactRows);
+			},
+
+			get rowGroupBefore() {
+				return $.get(rowGroupBefore);
+			},
+
+			get colGroupBefore() {
+				return $.get(colGroupBefore);
+			},
+			tableOptions: { clickCallback: console.log }
+		})),
+		'component',
+		_page,
+		113,
+		4,
+		{ componentTag: 'PivotTableUI' }
+	);
+
+	$.next(4);
+	$.reset(div);
+	$.template_effect(() => fieldset.disabled = !$.get(grouping));
+
+	$.bind_checked(
+		input,
+		function get() {
+			return $.get(grouping);
+		},
+		function set($$value) {
+			$.set(grouping, $$value);
+		}
+	);
+
+	$.bind_checked(
+		input_1,
+		function get() {
+			return $.get(compactRows);
+		},
+		function set($$value) {
+			$.set(compactRows, $$value);
+		}
+	);
+
+	$.bind_checked(
+		input_2,
+		function get() {
+			return $.get(rowGroupBefore);
+		},
+		function set($$value) {
+			$.set(rowGroupBefore, $$value);
+		}
+	);
+
+	$.bind_checked(
+		input_3,
+		function get() {
+			return $.get(colGroupBefore);
+		},
+		function set($$value) {
+			$.set(colGroupBefore, $$value);
+		}
+	);
+
+	root_1.hydrate_assign_locations(fragment_1);
+	$.append($$anchor, fragment_1);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-1uha8ag');
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;

@@ -7,12 +7,12 @@ use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_span::SPAN;
 use rsvelte_svelte_semantic::resolve::BindingKind;
 
-use super::ScriptRewrite;
 use super::writes::is_prop_source;
+use super::{ScriptRewrite, should_proxy_read};
 use crate::lower::builder::Runtime;
 use crate::lower::javascript::{is_simple_expression, prop_key};
 use crate::lower::names::Names;
-use crate::lower::uses_slots;
+use crate::lower::{Builder, uses_slots};
 
 /// Upstream server `$props` declaration: `$$slots` and `$$events` go beside the rest, and
 /// `x = $bindable(d)` becomes `x = d`.
@@ -71,6 +71,27 @@ impl<'o> VisitMut<'o> for UnwrapBindable<'_, '_, 'o> {
     }
 }
 
+/// The fallback `$.prop` takes: a simple one as it is, any other as a function it calls lazily,
+/// which `flags` then says.
+fn prop_initial<'o>(
+    b: &Builder<'o>,
+    initializer: Expression<'o>,
+    flags: &mut u32,
+) -> Expression<'o> {
+    if is_simple_expression(&initializer) {
+        return initializer;
+    }
+    *flags |= 16; // PROPS_IS_LAZY_INITIAL
+    match initializer {
+        Expression::CallExpression(call)
+            if call.arguments.is_empty() && matches!(call.callee, Expression::Identifier(_)) =>
+        {
+            call.unbox().callee
+        }
+        initializer => b.arrow(b.parameters([]), initializer),
+    }
+}
+
 /// Upstream client `VariableDeclaration`, `$props` branch: only props that need a source get a
 /// declaration (`$.prop(…)`); the rest are read as `$$props.x`, and a rest pattern is
 /// `$.rest_props` without the names declared before it.
@@ -82,6 +103,7 @@ pub(super) fn lower_client_props<'o>(
     names: &Names<'_>,
 ) {
     let (b, res) = (rw.b, rw.res);
+    let dev = rw.dev;
     // Upstream's `seen`: each key as its literal value, so a number key stays a number.
     let mut seen: Vec<Expression<'o>> = ["$$slots", "$$events", "$$legacy"]
         .map(|name| b.string(name))
@@ -97,7 +119,12 @@ pub(super) fn lower_client_props<'o>(
             [b.array(seen.iter().map(|key| key.clone_in(b.allocator())))],
         );
         hoisted.push(b.var(&exclude, set));
-        let call = b.runtime("rest_props", [b.id("$$props"), b.id(&exclude)]);
+        let mut arguments = vec![b.id("$$props"), b.id(&exclude)];
+        // A development build names the rest in its messages.
+        if dev {
+            arguments.push(b.string(&target.name));
+        }
+        let call = b.runtime("rest_props", arguments);
         b.declarator(b.binding_at(&target.name, target.span), Some(call))
     };
     let BindingPattern::ObjectPattern(object) = pattern else {
@@ -136,27 +163,20 @@ pub(super) fn lower_client_props<'o>(
         }
         let initial = info.initial.map(|i| {
             let initializer = rw.expression(i);
-            if info.kind == BindingKind::BindableProperty && res.should_proxy(i) {
-                b.runtime("proxy", [initializer])
+            if info.kind == BindingKind::BindableProperty
+                && should_proxy_read(res, i, rw.client_dev())
+            {
+                let proxy = b.runtime("proxy", [initializer]);
+                if dev {
+                    b.runtime("tag_proxy", [proxy, b.string(&local.name)])
+                } else {
+                    proxy
+                }
             } else {
                 initializer
             }
         });
-        let argument = initial.map(|initializer| {
-            if is_simple_expression(&initializer) {
-                return initializer;
-            }
-            flags |= 16; // PROPS_IS_LAZY_INITIAL
-            match initializer {
-                Expression::CallExpression(call)
-                    if call.arguments.is_empty()
-                        && matches!(call.callee, Expression::Identifier(_)) =>
-                {
-                    call.unbox().callee
-                }
-                initializer => b.arrow(b.parameters([]), initializer),
-            }
-        });
+        let argument = initial.map(|initializer| prop_initial(b, initializer, &mut flags));
         let mut arguments = vec![b.id("$$props"), key, b.number(f64::from(flags))];
         arguments.extend(argument);
         let mut declarator = b.declarator(

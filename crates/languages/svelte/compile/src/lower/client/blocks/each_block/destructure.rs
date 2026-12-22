@@ -51,6 +51,16 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 value = b.runtime("derived_safe_equal", [value]);
             }
             declarations.push(b.let_at(&path.binding.name, path.binding.span, Some(value)));
+            // A development build reads each name at once, to throw where it is used too early.
+            if self.development.dev {
+                let name = b.id(&path.binding.name);
+                let read = if path.default {
+                    b.runtime("get", [name])
+                } else {
+                    b.call(name, [])
+                };
+                declarations.push(b.statement(read));
+            }
         }
     }
 }

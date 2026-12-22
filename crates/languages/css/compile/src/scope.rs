@@ -2,14 +2,19 @@ use rsvelte_kernel::output::edits::BorrowedEdits as Edits;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_stylesheet_semantic::matcher::{is_explicitly_global, is_global};
 use rsvelte_stylesheet_syntax::properties::names_keyframes;
-use rsvelte_stylesheet_syntax::syntax_tree::{ComplexSelector, Rule, RuleKind, Simple, StyleSheet};
+use rsvelte_stylesheet_syntax::syntax_tree::{
+    Combinator, ComplexSelector, Rule, RuleKind, Simple, StyleSheet,
+};
 
 mod keyframes;
+mod map;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RenderMode {
     Preserve,
     Minify,
+    /// Preserved, and an empty rule is kept, as a development build shows it in devtools.
+    Development,
 }
 
 #[must_use]
@@ -21,6 +26,41 @@ pub fn render(
     hash: &str,
     mode: RenderMode,
 ) -> String {
+    rendered(source, sheet, used, scoped, hash, mode, None).0
+}
+
+/// The development rendering and the `sourceMappingURL` of its source map, which Svelte appends
+/// to a stylesheet it injects.
+#[must_use]
+pub fn render_mapped(
+    source: &str,
+    sheet: &StyleSheet,
+    used: &[bool],
+    scoped: &[bool],
+    hash: &str,
+    filename: &str,
+) -> (String, String) {
+    let (code, url) = rendered(
+        source,
+        sheet,
+        used,
+        scoped,
+        hash,
+        RenderMode::Development,
+        Some(filename),
+    );
+    (code, url.unwrap_or_default())
+}
+
+fn rendered(
+    source: &str,
+    sheet: &StyleSheet,
+    used: &[bool],
+    scoped: &[bool],
+    hash: &str,
+    mode: RenderMode,
+    mapped: Option<&str>,
+) -> (String, Option<String>) {
     let modifier_end = hash.len() + ".".len();
     let repeated_end = modifier_end + hash.len() + ":where(.)".len();
     let mut modifiers = String::with_capacity(repeated_end + hash.len() + "-".len());
@@ -44,14 +84,26 @@ pub fn render(
         repeated,
         keyframes: keyframes::Names::new(source, sheet, prefix),
         edits: Edits::default(),
+        locations: mapped.map(|_| Vec::new()),
     };
+    // Svelte's walk visits the stylesheet's comments as nodes too.
+    for &comment in &sheet.comments {
+        renderer.mark(comment);
+    }
     for rule in &sheet.rules {
         renderer.rule(rule, false, false);
     }
     if mode == RenderMode::Minify {
         renderer.trim_before(sheet.content.end_offset);
     }
-    renderer.edits.apply_in(source, sheet.content)
+    let url = mapped.map(|filename| {
+        let mut locations = renderer.locations.take().unwrap_or_default();
+        locations.sort_unstable();
+        locations.dedup();
+        let edits = renderer.edits.sorted();
+        map::url(source, filename, edits, sheet.content, &locations)
+    });
+    (renderer.edits.apply_in(source, sheet.content), url)
 }
 
 struct Renderer<'a> {
@@ -64,6 +116,8 @@ struct Renderer<'a> {
     repeated: &'a str,
     keyframes: keyframes::Names<'a>,
     edits: Edits<'a>,
+    /// Where Svelte's walk marks `magic-string` locations: each node it visits starts and ends.
+    locations: Option<Vec<u32>>,
 }
 
 impl Renderer<'_> {
@@ -163,9 +217,77 @@ impl Renderer<'_> {
         }
     }
 
+    fn mark(&mut self, span: Span) {
+        if let Some(locations) = &mut self.locations {
+            locations.extend([span.start_offset, span.end_offset]);
+        }
+    }
+
+    /// A selector list as Svelte's walk visits it: the list, each selector, each compound, its
+    /// combinator and its simple selectors, and the lists of the pseudo-classes it scopes.
+    fn mark_selectors(&mut self, selectors: &[ComplexSelector]) {
+        let (Some(first), Some(last)) = (selectors.first(), selectors.last()) else {
+            return;
+        };
+        if self.locations.is_none() {
+            return;
+        }
+        self.mark(Span::new(first.span.start_offset, last.span.end_offset));
+        for selector in selectors {
+            self.mark(selector.span);
+            for relative in &selector.parts {
+                self.mark(relative.span);
+                if let Some(combinator) = relative.combinator {
+                    let start = relative.span.start_offset;
+                    let end = match combinator {
+                        Combinator::Descendant => relative.simple.first().span().start_offset,
+                        Combinator::Column => start + 2,
+                        _ => start + 1,
+                    };
+                    self.mark(Span::new(start, end));
+                }
+                for simple in &relative.simple {
+                    self.mark(simple.span());
+                    if let Simple::PseudoClass {
+                        name, selectors, ..
+                    } = simple
+                        && matches!(name.text(self.source), "is" | "where" | "has" | "not")
+                    {
+                        self.mark_selectors(selectors);
+                    }
+                }
+            }
+        }
+    }
+
+    /// A declaration as Svelte's parser ends it: at the `;` or `}` after its value.
+    fn mark_declaration(
+        &mut self,
+        declaration: &rsvelte_stylesheet_syntax::syntax_tree::Declaration,
+    ) {
+        if self.locations.is_none() {
+            return;
+        }
+        let bytes = self.source.as_bytes();
+        let mut end = declaration.span.end_offset as usize;
+        while end < bytes.len() {
+            if bytes[end].is_ascii_whitespace() {
+                end += 1;
+            } else if bytes[end..].starts_with(b"/*") {
+                end = self.source[end + 2..]
+                    .find("*/")
+                    .map_or(bytes.len(), |close| end + 2 + close + 2);
+            } else {
+                break;
+            }
+        }
+        self.mark(Span::new(declaration.span.start_offset, end as u32));
+    }
+
     fn rule(&mut self, rule: &Rule, global: bool, inherited_bump: bool) {
         let mut child_global = global;
         let mut child_bump = inherited_bump;
+        self.mark(rule.span);
         match &rule.kind {
             RuleKind::Style { selectors, block } => {
                 if self.mode == RenderMode::Minify {
@@ -173,7 +295,7 @@ impl Renderer<'_> {
                 }
                 let global_block = self.global_block(selectors);
                 child_global |= global_block;
-                if self.empty(rule, child_global) {
+                if self.mode != RenderMode::Development && self.empty(rule, child_global) {
                     if self.mode == RenderMode::Minify {
                         self.edits.replace(rule.span, "");
                     } else {
@@ -196,9 +318,14 @@ impl Renderer<'_> {
                     && selectors.len() == 1
                     && selectors[0].parts.len() == 1
                     && selectors[0].parts[0].simple.len() == 1;
+                // Svelte's walk leaves a bare `:global` block's selector unvisited.
+                if !bare_global {
+                    self.mark_selectors(selectors);
+                }
+                self.mark(*block);
                 if !bare_global {
                     for selector in selectors {
-                        if self.mode == RenderMode::Preserve || global || self.used(selector) {
+                        if self.mode != RenderMode::Minify || global || self.used(selector) {
                             self.strip_globals(selector);
                         }
                     }
@@ -238,9 +365,15 @@ impl Renderer<'_> {
                 self.keyframes.rename(*prelude, global, &mut self.edits);
                 return;
             }
-            RuleKind::At { .. } | RuleKind::Keyframe { .. } => {}
+            RuleKind::At { block, .. } => {
+                if let Some(block) = block {
+                    self.mark(*block);
+                }
+            }
+            RuleKind::Keyframe { .. } => {}
         }
         for declaration in &rule.declarations {
+            self.mark_declaration(declaration);
             self.keyframes.declaration(declaration, &mut self.edits);
             if self.mode == RenderMode::Minify {
                 self.minify_declaration(declaration);
@@ -273,12 +406,15 @@ impl Renderer<'_> {
                             "",
                         );
                     } else {
-                        let replacement = if relative.parent_rule.is_some() {
-                            "&"
+                        let nested = relative.parent_rule.is_some();
+                        // Svelte removes `:global` and writes the `&` before it, two edits its
+                        // source map tells apart.
+                        if nested && self.locations.is_some() {
+                            self.edits.insert(span.start_offset, "&");
+                            self.edits.replace(*span, "");
                         } else {
-                            ""
-                        };
-                        self.edits.replace(*span, replacement);
+                            self.edits.replace(*span, if nested { "&" } else { "" });
+                        }
                     }
                 }
             }

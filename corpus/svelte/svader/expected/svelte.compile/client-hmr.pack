@@ -1,0 +1,1951 @@
+# rsvelte pack 1
+=== 774 packages/logo/src/routes/+page.svelte	css
+
+    main.svelte-i2fmny {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        width: 1280px;
+        height: 640px;
+    }
+
+    .canvas-container.svelte-i2fmny {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+
+        width: 100%;
+        height: 100%;
+    }
+
+    .text.svelte-i2fmny {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        color: white;
+        font-family: "Kanit";
+    }
+
+    img.svelte-i2fmny {
+        height: 200px;
+        width: 200px;
+
+        margin: -40px -50px;
+    }
+
+    h1.svelte-i2fmny {
+        margin: 0;
+        font-size: 80px;
+        font-style: italic;
+    }
+
+=== 2173 packages/logo/src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/logo/src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { WebGlShader } from "svader";
+import shaderCode from "./shader.frag?raw";
+import logo from "./logoDark.png";
+
+var root = $.add_locations($.from_html(`<link rel="preconnect" href="https://fonts.googleapis.com"/> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/> <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,400;1,800&amp;display=swap" rel="stylesheet"/>`, 1), _page[$.FILENAME], [[11, 4], [12, 4], [13, 4]]);
+var root_1 = $.add_locations($.from_html(`<main class="svelte-i2fmny"><div class="canvas-container svelte-i2fmny"><!></div> <div class="text svelte-i2fmny"><img alt="S" class="svelte-i2fmny"/> <h1 class="svelte-i2fmny">SVADER</h1></div></main>`), _page[$.FILENAME], [[19, 0, [[20, 4], [40, 4, [[41, 8], [42, 8]]]]]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var main = root_1();
+
+	$.head('i2fmny', ($$anchor) => {
+		var fragment = root();
+
+		$.next(4);
+		root.hydrate_assign_locations(fragment);
+		$.append($$anchor, fragment);
+	});
+
+	var div = $.child(main);
+	var node = $.child(div);
+
+	$.add_svelte_meta(
+		() => WebGlShader(node, {
+			get code() {
+				return shaderCode;
+			},
+
+			parameters: [
+				{ name: "u_resolution", value: "resolution" },
+				{ name: "u_offset", value: "offset" },
+				{ name: "u_scale", value: "scale" }
+			]
+		}),
+		'component',
+		_page,
+		21,
+		8,
+		{ componentTag: 'WebGlShader' }
+	);
+
+	$.reset(div);
+
+	var div_1 = $.sibling(div, 2);
+	var img = $.child(div_1);
+
+	$.next(2);
+	$.reset(div_1);
+	$.reset(main);
+	$.template_effect(() => $.set_attribute(img, 'src', logo));
+	root_1.hydrate_assign_locations(main);
+	$.append($$anchor, main);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-i2fmny');
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 5569 packages/test-site/src/invalid.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Invalid[$.FILENAME] = 'packages/test-site/src/invalid.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { WebGlShader, WebGpuShader } from "svader";
+
+var root = $.from_html(`<!> <!>`, 1);
+
+function Invalid($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Invalid);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => WebGlShader(node, {
+			forceAnimation: 'yeah',
+			width: // @ts-expect-error: forceAnimation must be a boolean
+			// @ts-expect-error: width must be a string
+			100,
+
+			height: // @ts-expect-error: height must be a string
+			100,
+
+			code: // @ts-expect-error: code is not a string
+			42,
+
+			parameters: [
+				// @ts-expect-error: missing name property
+				{ type: "float", value: 42 },
+
+				// @ts-expect-error: missing type property
+				{ name: "value1", value: 42 },
+
+				// @ts-expect-error: missing value property
+				{ name: "value2", type: "float" },
+
+				{
+					name: "value3",
+					// @ts-expect-error: type should not be present with built-in value
+					type: "float",
+					value: "resolution"
+				},
+
+				{
+					name: "value4",
+					// @ts-expect-error: misspelled type
+					type: "flote",
+					value: 42
+				},
+
+				{
+					name: "value5",
+					// @ts-expect-error: misspelled built-in value
+					value: "resoltion"
+				},
+
+				{
+					// @ts-expect-error: name must be a string
+					name: 6,
+					type: "float",
+					value: 42
+				},
+
+				{
+					name: "value7",
+					// @ts-expect-error: type must be a string
+					type: 7,
+					value: 42
+				},
+
+				{
+					name: "value8",
+					type: "float",
+					// @ts-expect-error: float corresponds to number
+					value: [0, 0]
+				},
+
+				{
+					name: "value9",
+					type: "int",
+					// @ts-expect-error: int corresponds to number
+					value: [0, 0]
+				},
+
+				{
+					name: "value10",
+					type: "uint",
+					// @ts-expect-error: uint corresponds to number
+					value: [0, 0]
+				},
+
+				// @ts-expect-error: vec2 corresponds to [number, number]
+				{ name: "value11", type: "vec2", value: 0 },
+
+				// @ts-expect-error: ivec2 corresponds to [number, number]
+				{ name: "value12", type: "ivec2", value: 0 },
+
+				// @ts-expect-error: uvec2 corresponds to [number, number]
+				{ name: "value13", type: "uvec2", value: 0 },
+
+				// @ts-expect-error: vec3 corresponds to [number, number, number]
+				{ name: "value14", type: "vec3", value: [0, 0] },
+
+				// @ts-expect-error: ivec3 corresponds to [number, number, number]
+				{ name: "value15", type: "ivec3", value: [0, 0] },
+
+				// @ts-expect-error: uvec3 corresponds to [number, number, number]
+				{ name: "value16", type: "uvec3", value: [0, 0] },
+
+				// @ts-expect-error: vec4 corresponds to [number, number, number, number]
+				{ name: "value17", type: "vec4", value: [0, 0, 0] },
+
+				// @ts-expect-error: ivec4 corresponds to [number, number, number, number]
+				{ name: "value18", type: "ivec4", value: [0, 0, 0] },
+
+				// @ts-expect-error: uvec4 corresponds to [number, number, number, number]
+				{ name: "value19", type: "uvec4", value: [0, 0, 0] },
+
+				// @ts-expect-error: mat2 corresponds to
+				// [number, number,
+				//  number, number]
+				{ name: "value20", type: "mat2", value: [0, 0, 0] },
+
+				// @ts-expect-error: mat3 corresponds to
+				// [number, number, number,
+				//  number, number, number,
+				//  number, number, number]
+				{ name: "value21", type: "mat3", value: [0, 0, 0, 0] },
+
+				// @ts-expect-error: mat4 corresponds to
+				// [number, number, number, number,
+				//  number, number, number, number,
+				//  number, number, number, number,
+				//  number, number, number, number]
+				{
+					name: "value22",
+					type: "mat4",
+					value: [0, 0, 0, 0, 0, 0, 0, 0, 0]
+				}
+			]
+		}),
+		'component',
+		Invalid,
+		8,
+		0,
+		{ componentTag: 'WebGlShader' }
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => WebGpuShader(node_1, {
+			forceAnimation: 'yeah',
+			width: // @ts-expect-error: forceAnimation must be a boolean
+			// @ts-expect-error: width must be a string
+			100,
+
+			height: // @ts-expect-error: height must be a string
+			100,
+
+			code: // @ts-expect-error: code is not a string
+			42,
+
+			parameters: [
+				// @ts-expect-error: missing label property
+				{ binding: 0, value: "resolution" },
+
+				// @ts-expect-error: missing binding property
+				{ label: "Value1", value: "resolution" },
+
+				// @ts-expect-error: missing value property
+				{ label: "Value2", binding: 2 },
+
+				{
+					// @ts-expect-error: label must be a string
+					label: 3,
+					binding: 3,
+					value: "resolution"
+				},
+
+				{
+					label: "Value4",
+					// @ts-expect-error: binding must be a number
+					binding: "4",
+					value: "resolution"
+				},
+
+				{
+					label: "Value5",
+					binding: 5,
+					// @ts-expect-error: value must be a buffer
+					value: 42
+				},
+
+				{
+					label: "Value6",
+					binding: 6,
+					// @ts-expect-error: misspelled built-in value
+					value: "resoltion"
+				},
+
+				{
+					label: "Value7",
+					binding: 7,
+					value: new Float32Array([42]),
+					// @ts-expect-error: storage must be a boolean
+					storage: "read-only"
+				}
+			]
+		}),
+		'component',
+		Invalid,
+		164,
+		0,
+		{ componentTag: 'WebGpuShader' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Invalid = $.hmr(Invalid);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Invalid[$.HMR].update(module.default);
+	});
+}
+
+export default Invalid;
+=== 1986 packages/test-site/src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { resolve } from "$app/paths";
+
+var root = $.add_locations($.from_html(`<ol><li><a>Hello world</a></li> <li><a>Remounting canvas</a></li> <li><a>Oversized canvas</a></li> <li><a>Landing page with bubbles</a></li> <li><a>Landing page with a halo</a></li> <li><a>Slider component</a></li></ol>`), _page[$.FILENAME], [
+	[
+		5,
+		0,
+		[
+			[6, 4, [[6, 8]]],
+			[7, 4, [[7, 8]]],
+			[8, 4, [[8, 8]]],
+			[9, 4, [[10, 8]]],
+			[12, 4, [[13, 8]]],
+			[15, 4, [[15, 8]]]
+		]
+	]
+]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var ol = root();
+	var li = $.child(ol);
+	var a = $.only_child(li);
+	var li_1 = $.sibling(li, 2);
+	var a_1 = $.only_child(li_1);
+	var li_2 = $.sibling(li_1, 2);
+	var a_2 = $.only_child(li_2);
+	var li_3 = $.sibling(li_2, 2);
+	var a_3 = $.only_child(li_3);
+	var li_4 = $.sibling(li_3, 2);
+	var a_4 = $.only_child(li_4);
+	var li_5 = $.sibling(li_4, 2);
+	var a_5 = $.only_child(li_5);
+
+	$.reset(ol);
+
+	$.template_effect(
+		($0, $1, $2, $3, $4, $5) => {
+			$.set_attribute(a, 'href', $0);
+			$.set_attribute(a_1, 'href', $1);
+			$.set_attribute(a_2, 'href', $2);
+			$.set_attribute(a_3, 'href', $3);
+			$.set_attribute(a_4, 'href', $4);
+			$.set_attribute(a_5, 'href', $5);
+		},
+		[
+			() => resolve("/hello-world"),
+			() => resolve("/remount"),
+			() => resolve("/oversized-canvas"),
+			() => resolve("/landing-page-bubbles"),
+			() => resolve("/landing-page-halo"),
+			() => resolve("/slider")
+		]
+	);
+
+	root.hydrate_assign_locations(ol);
+	$.append($$anchor, ol);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 1171 packages/test-site/src/routes/hello-world/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/hello-world/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { resolve } from "$app/paths";
+
+var root = $.add_locations($.from_html(`<ul><li><a>WebGL</a></li> <li><a>WebGPU</a></li></ul>`), _page[$.FILENAME], [[5, 0, [[6, 4, [[6, 8]]], [7, 4, [[7, 8]]]]]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var ul = root();
+	var li = $.child(ul);
+	var a = $.only_child(li);
+	var li_1 = $.sibling(li, 2);
+	var a_1 = $.only_child(li_1);
+
+	$.reset(ul);
+
+	$.template_effect(
+		($0, $1) => {
+			$.set_attribute(a, 'href', $0);
+			$.set_attribute(a_1, 'href', $1);
+		},
+		[
+			() => resolve("/hello-world/webgl"),
+			() => resolve("/hello-world/webgpu")
+		]
+	);
+
+	root.hydrate_assign_locations(ul);
+	$.append($$anchor, ul);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 1407 packages/test-site/src/routes/hello-world/webgl/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/hello-world/webgl/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { WebGlShader } from "svader";
+import shaderCode from "./shader.frag?raw";
+
+var root = $.add_locations($.from_html(`<div class="fallback">WebGL not supported in this environment.</div>`), _page[$.FILENAME], [[23, 4]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => WebGlShader(node, {
+			width: '500px',
+			height: '500px',
+			get code() {
+				return shaderCode;
+			},
+
+			parameters: [
+				{ name: "u_resolution", value: "resolution" },
+				{ name: "u_offset", value: "offset" }
+			],
+
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var div = root();
+
+				root.hydrate_assign_locations(div);
+				$.append($$anchor, div);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		_page,
+		8,
+		0,
+		{ componentTag: 'WebGlShader' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 1434 packages/test-site/src/routes/hello-world/webgpu/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/hello-world/webgpu/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { WebGpuShader } from "svader";
+import shaderCode from "./shader.wgsl?raw";
+
+var root = $.add_locations($.from_html(`<div class="fallback">WebGPU not supported in this environment.</div>`), _page[$.FILENAME], [[25, 4]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => WebGpuShader(node, {
+			width: '500px',
+			height: '500px',
+			get code() {
+				return shaderCode;
+			},
+
+			parameters: [
+				{ label: "Resolution", binding: 0, value: "resolution" },
+				{ label: "Offset", binding: 1, value: "offset" }
+			],
+
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var div = root();
+
+				root.hydrate_assign_locations(div);
+				$.append($$anchor, div);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		_page,
+		8,
+		0,
+		{ componentTag: 'WebGpuShader' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 1198 packages/test-site/src/routes/landing-page-bubbles/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/landing-page-bubbles/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { resolve } from "$app/paths";
+
+var root = $.add_locations($.from_html(`<ul><li><a>WebGL</a></li> <li><a>WebGPU</a></li></ul>`), _page[$.FILENAME], [[5, 0, [[6, 4, [[6, 8]]], [7, 4, [[7, 8]]]]]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var ul = root();
+	var li = $.child(ul);
+	var a = $.only_child(li);
+	var li_1 = $.sibling(li, 2);
+	var a_1 = $.only_child(li_1);
+
+	$.reset(ul);
+
+	$.template_effect(
+		($0, $1) => {
+			$.set_attribute(a, 'href', $0);
+			$.set_attribute(a_1, 'href', $1);
+		},
+		[
+			() => resolve("/landing-page-bubbles/webgl"),
+			() => resolve("/landing-page-bubbles/webgpu")
+		]
+	);
+
+	root.hydrate_assign_locations(ul);
+	$.append($$anchor, ul);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 710 packages/test-site/src/routes/landing-page-bubbles/webgl/+page.svelte	css
+
+    main.svelte-1wbdv87 {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+
+        /* Prevent margin collapsing */
+        overflow: hidden;
+    }
+
+    .canvas-container.svelte-1wbdv87 {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+
+        width: 100%;
+        height: 100%;
+
+        background-color: black;
+    }
+
+    h1.svelte-1wbdv87 {
+        font-family: "SUSE", sans-serif;
+        font-size: 12rem;
+
+        mix-blend-mode: difference;
+        color: var(--color);
+
+        margin: 10rem 0 0 10rem;
+    }
+
+    @media (max-width: 1000px) {
+        h1.svelte-1wbdv87 {
+            font-size: 4rem;
+            margin: 2rem;
+        }
+    }
+
+=== 2457 packages/test-site/src/routes/landing-page-bubbles/webgl/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/landing-page-bubbles/webgl/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { WebGlShader } from "svader";
+import shaderCode from "./shader.frag?raw";
+
+var root = $.add_locations($.from_html(`<link rel="preconnect" href="https://fonts.googleapis.com"/> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/> <link href="https://fonts.googleapis.com/css2?family=SUSE:wght@800&amp;display=swap" rel="stylesheet"/>`, 1), _page[$.FILENAME], [[21, 5], [22, 4], [23, 4]]);
+var root_1 = $.add_locations($.from_html(`<main class="svelte-1wbdv87"><div class="canvas-container svelte-1wbdv87"><!></div> <h1 class="svelte-1wbdv87">SVADER</h1></main>`), _page[$.FILENAME], [[29, 0, [[30, 4], [59, 4]]]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const color = /** @type {const} */ ([0.8, 0.3, 0.0]);
+
+	/**
+	 * @param {number} r
+	 * @param {number} g
+	 * @param {number} b
+	 */
+	function rgbString(r, g, b) {
+		return `rgb(${r * 255}, ${g * 255}, ${b * 255})`;
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var main = root_1();
+
+	$.head('1wbdv87', ($$anchor) => {
+		var fragment = root();
+
+		$.next(4);
+		root.hydrate_assign_locations(fragment);
+		$.append($$anchor, fragment);
+	});
+
+	var div = $.child(main);
+	var node = $.child(div);
+
+	{
+		let $0 = $.derived(() => [
+			{ name: "u_resolution", value: "resolution" },
+			{ name: "u_offset", value: "offset" },
+			{ name: "u_scale", value: "scale" },
+			{ name: "u_time", value: "time" },
+			{ name: "u_color", type: "vec3", value: color }
+		]);
+
+		$.add_svelte_meta(
+			() => WebGlShader(node, {
+				get code() {
+					return shaderCode;
+				},
+
+				get parameters() {
+					return $.get($0);
+				}
+			}),
+			'component',
+			_page,
+			31,
+			8,
+			{ componentTag: 'WebGlShader' }
+		);
+	}
+
+	$.reset(div);
+
+	var h1 = $.sibling(div, 2);
+	let styles;
+
+	$.reset(main);
+	$.template_effect(($0) => styles = $.set_style(h1, '', styles, { '--color': $0 }), [() => rgbString(...color)]);
+	root_1.hydrate_assign_locations(main);
+	$.append($$anchor, main);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-1wbdv87');
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 706 packages/test-site/src/routes/landing-page-bubbles/webgpu/+page.svelte	css
+
+    main.svelte-1hz7ps {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+
+        /* Prevent margin collapsing */
+        overflow: hidden;
+    }
+
+    .canvas-container.svelte-1hz7ps {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+
+        width: 100%;
+        height: 100%;
+
+        background-color: black;
+    }
+
+    h1.svelte-1hz7ps {
+        font-family: "SUSE", sans-serif;
+        font-size: 12rem;
+
+        mix-blend-mode: difference;
+        color: var(--color);
+
+        margin: 10rem 0 0 10rem;
+    }
+
+    @media (max-width: 1000px) {
+        h1.svelte-1hz7ps {
+            font-size: 4rem;
+            margin: 2rem;
+        }
+    }
+
+=== 2454 packages/test-site/src/routes/landing-page-bubbles/webgpu/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/landing-page-bubbles/webgpu/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { WebGpuShader } from "svader";
+import shaderCode from "./shader.wgsl?raw";
+
+var root = $.add_locations($.from_html(`<link rel="preconnect" href="https://fonts.googleapis.com"/> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/> <link href="https://fonts.googleapis.com/css2?family=SUSE:wght@800&amp;display=swap" rel="stylesheet"/>`, 1), _page[$.FILENAME], [[21, 5], [22, 4], [23, 4]]);
+var root_1 = $.add_locations($.from_html(`<main class="svelte-1hz7ps"><div class="canvas-container svelte-1hz7ps"><!></div> <h1 class="svelte-1hz7ps">SVADER</h1></main>`), _page[$.FILENAME], [[29, 0, [[30, 4], [58, 4]]]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const color = /** @type {const} */ ([0.8, 0.3, 0.0]);
+
+	/**
+	 * @param {number} r
+	 * @param {number} g
+	 * @param {number} b
+	 */
+	function rgbString(r, g, b) {
+		return `rgb(${r * 255}, ${g * 255}, ${b * 255})`;
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var main = root_1();
+
+	$.head('1hz7ps', ($$anchor) => {
+		var fragment = root();
+
+		$.next(4);
+		root.hydrate_assign_locations(fragment);
+		$.append($$anchor, fragment);
+	});
+
+	var div = $.child(main);
+	var node = $.child(div);
+
+	{
+		let $0 = $.derived(() => [
+			{ label: "Offset", binding: 0, value: "offset" },
+			{ label: "Scale", binding: 1, value: "scale" },
+			{ label: "Time", binding: 2, value: "time" },
+			{ label: "Color", binding: 3, value: new Float32Array(color) }
+		]);
+
+		$.add_svelte_meta(
+			() => WebGpuShader(node, {
+				get code() {
+					return shaderCode;
+				},
+
+				get parameters() {
+					return $.get($0);
+				}
+			}),
+			'component',
+			_page,
+			31,
+			8,
+			{ componentTag: 'WebGpuShader' }
+		);
+	}
+
+	$.reset(div);
+
+	var h1 = $.sibling(div, 2);
+	let styles;
+
+	$.reset(main);
+	$.template_effect(($0) => styles = $.set_style(h1, '', styles, { '--color': $0 }), [() => rgbString(...color)]);
+	root_1.hydrate_assign_locations(main);
+	$.append($$anchor, main);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-1hz7ps');
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 1189 packages/test-site/src/routes/landing-page-halo/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/landing-page-halo/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { resolve } from "$app/paths";
+
+var root = $.add_locations($.from_html(`<ul><li><a>WebGL</a></li> <li><a>WebGPU</a></li></ul>`), _page[$.FILENAME], [[5, 0, [[6, 4, [[6, 8]]], [7, 4, [[7, 8]]]]]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var ul = root();
+	var li = $.child(ul);
+	var a = $.only_child(li);
+	var li_1 = $.sibling(li, 2);
+	var a_1 = $.only_child(li_1);
+
+	$.reset(ul);
+
+	$.template_effect(
+		($0, $1) => {
+			$.set_attribute(a, 'href', $0);
+			$.set_attribute(a_1, 'href', $1);
+		},
+		[
+			() => resolve("/landing-page-halo/webgl"),
+			() => resolve("/landing-page-halo/webgpu")
+		]
+	);
+
+	root.hydrate_assign_locations(ul);
+	$.append($$anchor, ul);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 682 packages/test-site/src/routes/landing-page-halo/webgl/+page.svelte	css
+
+    main.svelte-1m16zh0 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+    }
+
+    .canvas-container.svelte-1m16zh0 {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+
+        width: 100%;
+        height: 100%;
+
+        background-color: black;
+    }
+
+    h1.svelte-1m16zh0 {
+        font-family: "Teko", sans-serif;
+        font-size: 8rem;
+
+        color: rgb(250, 250, 250);
+
+        margin: 0;
+    }
+
+    @media (max-width: 700px) or (max-height: 700px) {
+        h1.svelte-1m16zh0 {
+            font-size: 3.5rem;
+        }
+    }
+
+=== 1868 packages/test-site/src/routes/landing-page-halo/webgl/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/landing-page-halo/webgl/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { WebGlShader } from "svader";
+import shaderCode from "./shader.frag?raw";
+
+var root = $.add_locations($.from_html(`<link rel="preconnect" href="https://fonts.googleapis.com"/> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/> <link href="https://fonts.googleapis.com/css2?family=Teko&amp;display=swap" rel="stylesheet"/>`, 1), _page[$.FILENAME], [[10, 4], [11, 4], [12, 4]]);
+var root_1 = $.add_locations($.from_html(`<main class="svelte-1m16zh0"><div class="canvas-container svelte-1m16zh0"><!></div> <h1 class="svelte-1m16zh0">SVADER</h1></main>`), _page[$.FILENAME], [[18, 0, [[19, 4], [35, 4]]]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var main = root_1();
+
+	$.head('1m16zh0', ($$anchor) => {
+		var fragment = root();
+
+		$.next(4);
+		root.hydrate_assign_locations(fragment);
+		$.append($$anchor, fragment);
+	});
+
+	var div = $.child(main);
+	var node = $.child(div);
+
+	$.add_svelte_meta(
+		() => WebGlShader(node, {
+			get code() {
+				return shaderCode;
+			},
+
+			parameters: [
+				{ name: "u_resolution", value: "resolution" },
+				{ name: "u_offset", value: "offset" }
+			]
+		}),
+		'component',
+		_page,
+		20,
+		8,
+		{ componentTag: 'WebGlShader' }
+	);
+
+	$.reset(div);
+	$.next(2);
+	$.reset(main);
+	root_1.hydrate_assign_locations(main);
+	$.append($$anchor, main);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-1m16zh0');
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 682 packages/test-site/src/routes/landing-page-halo/webgpu/+page.svelte	css
+
+    main.svelte-1bv6x0d {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+    }
+
+    .canvas-container.svelte-1bv6x0d {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+
+        width: 100%;
+        height: 100%;
+
+        background-color: black;
+    }
+
+    h1.svelte-1bv6x0d {
+        font-family: "Teko", sans-serif;
+        font-size: 8rem;
+
+        color: rgb(250, 250, 250);
+
+        margin: 0;
+    }
+
+    @media (max-width: 700px) or (max-height: 700px) {
+        h1.svelte-1bv6x0d {
+            font-size: 3.5rem;
+        }
+    }
+
+=== 1894 packages/test-site/src/routes/landing-page-halo/webgpu/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/landing-page-halo/webgpu/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { WebGpuShader } from "svader";
+import shaderCode from "./shader.wgsl?raw";
+
+var root = $.add_locations($.from_html(`<link rel="preconnect" href="https://fonts.googleapis.com"/> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/> <link href="https://fonts.googleapis.com/css2?family=Teko&amp;display=swap" rel="stylesheet"/>`, 1), _page[$.FILENAME], [[10, 4], [11, 4], [12, 4]]);
+var root_1 = $.add_locations($.from_html(`<main class="svelte-1bv6x0d"><div class="canvas-container svelte-1bv6x0d"><!></div> <h1 class="svelte-1bv6x0d">SVADER</h1></main>`), _page[$.FILENAME], [[18, 0, [[19, 4], [37, 4]]]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var main = root_1();
+
+	$.head('1bv6x0d', ($$anchor) => {
+		var fragment = root();
+
+		$.next(4);
+		root.hydrate_assign_locations(fragment);
+		$.append($$anchor, fragment);
+	});
+
+	var div = $.child(main);
+	var node = $.child(div);
+
+	$.add_svelte_meta(
+		() => WebGpuShader(node, {
+			get code() {
+				return shaderCode;
+			},
+
+			parameters: [
+				{ label: "Resolution", binding: 0, value: "resolution" },
+				{ label: "Offset", binding: 1, value: "offset" }
+			]
+		}),
+		'component',
+		_page,
+		20,
+		8,
+		{ componentTag: 'WebGpuShader' }
+	);
+
+	$.reset(div);
+	$.next(2);
+	$.reset(main);
+	root_1.hydrate_assign_locations(main);
+	$.append($$anchor, main);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-1bv6x0d');
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 1186 packages/test-site/src/routes/oversized-canvas/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/oversized-canvas/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { resolve } from "$app/paths";
+
+var root = $.add_locations($.from_html(`<ul><li><a>WebGL</a></li> <li><a>WebGPU</a></li></ul>`), _page[$.FILENAME], [[5, 0, [[6, 4, [[6, 8]]], [7, 4, [[7, 8]]]]]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var ul = root();
+	var li = $.child(ul);
+	var a = $.only_child(li);
+	var li_1 = $.sibling(li, 2);
+	var a_1 = $.only_child(li_1);
+
+	$.reset(ul);
+
+	$.template_effect(
+		($0, $1) => {
+			$.set_attribute(a, 'href', $0);
+			$.set_attribute(a_1, 'href', $1);
+		},
+		[
+			() => resolve("/oversized-canvas/webgl"),
+			() => resolve("/oversized-canvas/webgpu")
+		]
+	);
+
+	root.hydrate_assign_locations(ul);
+	$.append($$anchor, ul);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 1416 packages/test-site/src/routes/oversized-canvas/webgl/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/oversized-canvas/webgl/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { WebGlShader } from "svader";
+import shaderCode from "./shader.frag?raw";
+
+var root = $.add_locations($.from_html(`<div class="fallback">WebGL not supported in this environment.</div>`), _page[$.FILENAME], [[23, 4]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => WebGlShader(node, {
+			width: '10000px',
+			height: '10000px',
+			get code() {
+				return shaderCode;
+			},
+
+			parameters: [
+				{ name: "u_resolution", value: "resolution" },
+				{ name: "u_offset", value: "offset" }
+			],
+
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var div = root();
+
+				root.hydrate_assign_locations(div);
+				$.append($$anchor, div);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		_page,
+		8,
+		0,
+		{ componentTag: 'WebGlShader' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 1443 packages/test-site/src/routes/oversized-canvas/webgpu/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/oversized-canvas/webgpu/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { WebGpuShader } from "svader";
+import shaderCode from "./shader.wgsl?raw";
+
+var root = $.add_locations($.from_html(`<div class="fallback">WebGPU not supported in this environment.</div>`), _page[$.FILENAME], [[25, 4]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => WebGpuShader(node, {
+			width: '10000px',
+			height: '10000px',
+			get code() {
+				return shaderCode;
+			},
+
+			parameters: [
+				{ label: "Resolution", binding: 0, value: "resolution" },
+				{ label: "Offset", binding: 1, value: "offset" }
+			],
+
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var div = root();
+
+				root.hydrate_assign_locations(div);
+				$.append($$anchor, div);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		_page,
+		8,
+		0,
+		{ componentTag: 'WebGpuShader' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 1159 packages/test-site/src/routes/remount/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/remount/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { resolve } from "$app/paths";
+
+var root = $.add_locations($.from_html(`<ul><li><a>WebGL</a></li> <li><a>WebGPU</a></li></ul>`), _page[$.FILENAME], [[5, 0, [[6, 4, [[6, 8]]], [7, 4, [[7, 8]]]]]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var ul = root();
+	var li = $.child(ul);
+	var a = $.only_child(li);
+	var li_1 = $.sibling(li, 2);
+	var a_1 = $.only_child(li_1);
+
+	$.reset(ul);
+
+	$.template_effect(
+		($0, $1) => {
+			$.set_attribute(a, 'href', $0);
+			$.set_attribute(a_1, 'href', $1);
+		},
+		[
+			() => resolve("/remount/webgl"),
+			() => resolve("/remount/webgpu")
+		]
+	);
+
+	root.hydrate_assign_locations(ul);
+	$.append($$anchor, ul);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 2214 packages/test-site/src/routes/remount/webgl/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/remount/webgl/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { WebGlShader } from "svader";
+import shaderCode from "./shader.frag?raw";
+
+var root = $.add_locations($.from_html(`<div class="fallback">WebGL not supported in this environment.</div>`), _page[$.FILENAME], [[28, 8]]);
+var root_1 = $.add_locations($.from_html(`<label for="show">Show</label> <input id="show" type="checkbox"/> <!>`, 1), _page[$.FILENAME], [[10, 0], [11, 0]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let show = $.tag($.state(true), 'show');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var input = $.sibling($.first_child(fragment), 2);
+
+	$.remove_input_defaults(input);
+
+	var node = $.sibling(input, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var fragment_1 = $.comment();
+			var node_1 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(
+				() => WebGlShader(node_1, {
+					width: '500px',
+					height: '500px',
+					get code() {
+						return shaderCode;
+					},
+
+					parameters: [
+						{ name: "u_resolution", value: "resolution" },
+						{ name: "u_offset", value: "offset" }
+					],
+
+					children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+						var div = root();
+
+						root.hydrate_assign_locations(div);
+						$.append($$anchor, div);
+					}),
+					$$slots: { default: true }
+				}),
+				'component',
+				_page,
+				13,
+				4,
+				{ componentTag: 'WebGlShader' }
+			);
+
+			$.append($$anchor, fragment_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(show)) $$render(consequent);
+			}),
+			'if',
+			_page,
+			12,
+			0
+		);
+	}
+
+	$.bind_checked(
+		input,
+		function get() {
+			return $.get(show);
+		},
+		function set($$value) {
+			$.set(show, $$value);
+		}
+	);
+
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 2241 packages/test-site/src/routes/remount/webgpu/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/remount/webgpu/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { WebGpuShader } from "svader";
+import shaderCode from "./shader.wgsl?raw";
+
+var root = $.add_locations($.from_html(`<div class="fallback">WebGPU not supported in this environment.</div>`), _page[$.FILENAME], [[30, 8]]);
+var root_1 = $.add_locations($.from_html(`<label for="show">Show</label> <input id="show" type="checkbox"/> <!>`, 1), _page[$.FILENAME], [[10, 0], [11, 0]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let show = $.tag($.state(true), 'show');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var input = $.sibling($.first_child(fragment), 2);
+
+	$.remove_input_defaults(input);
+
+	var node = $.sibling(input, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var fragment_1 = $.comment();
+			var node_1 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(
+				() => WebGpuShader(node_1, {
+					width: '500px',
+					height: '500px',
+					get code() {
+						return shaderCode;
+					},
+
+					parameters: [
+						{ label: "Resolution", binding: 0, value: "resolution" },
+						{ label: "Offset", binding: 1, value: "offset" }
+					],
+
+					children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+						var div = root();
+
+						root.hydrate_assign_locations(div);
+						$.append($$anchor, div);
+					}),
+					$$slots: { default: true }
+				}),
+				'component',
+				_page,
+				13,
+				4,
+				{ componentTag: 'WebGpuShader' }
+			);
+
+			$.append($$anchor, fragment_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(show)) $$render(consequent);
+			}),
+			'if',
+			_page,
+			12,
+			0
+		);
+	}
+
+	$.bind_checked(
+		input,
+		function get() {
+			return $.get(show);
+		},
+		function set($$value) {
+			$.set(show, $$value);
+		}
+	);
+
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 1156 packages/test-site/src/routes/slider/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/slider/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { resolve } from "$app/paths";
+
+var root = $.add_locations($.from_html(`<ul><li><a>WebGL</a></li> <li><a>WebGPU</a></li></ul>`), _page[$.FILENAME], [[5, 0, [[6, 4, [[6, 8]]], [7, 4, [[7, 8]]]]]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var ul = root();
+	var li = $.child(ul);
+	var a = $.only_child(li);
+	var li_1 = $.sibling(li, 2);
+	var a_1 = $.only_child(li_1);
+
+	$.reset(ul);
+
+	$.template_effect(
+		($0, $1) => {
+			$.set_attribute(a, 'href', $0);
+			$.set_attribute(a_1, 'href', $1);
+		},
+		[
+			() => resolve("/slider/webgl"),
+			() => resolve("/slider/webgpu")
+		]
+	);
+
+	root.hydrate_assign_locations(ul);
+	$.append($$anchor, ul);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 694 packages/test-site/src/routes/slider/webgl/+page.svelte	css
+
+    main.svelte-1sp0hbd {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 5rem;
+    }
+
+    h1.svelte-1sp0hbd {
+        font-family: sans-serif;
+        font-style: italic;
+        margin-bottom: 0;
+    }
+
+    span.svelte-1sp0hbd {
+        display: inline-block;
+        position: relative;
+    }
+
+    .canvas-container.svelte-1sp0hbd {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+
+        width: 100%;
+        height: 100%;
+    }
+
+    input.svelte-1sp0hbd {
+        opacity: 0;
+        margin: 0;
+        width: 200px;
+        height: 60px;
+        margin: 0 20px;
+
+        cursor: ew-resize;
+    }
+
+=== 1965 packages/test-site/src/routes/slider/webgl/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/slider/webgl/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { WebGlShader } from "svader";
+import shaderCode from "./shader.frag?raw";
+
+var root = $.add_locations($.from_html(`<main class="svelte-1sp0hbd"><h1 class="svelte-1sp0hbd">SLIDE ME</h1> <span class="svelte-1sp0hbd"><div class="canvas-container svelte-1sp0hbd"><!></div> <input type="range" min="0" max="1" step="0.01" class="svelte-1sp0hbd"/></span></main>`), _page[$.FILENAME], [[10, 0, [[11, 4], [13, 4, [[14, 8], [38, 8]]]]]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let val = $.tag($.state(0.75), 'val');
+	var $$exports = { ...$.legacy_api() };
+	var main = root();
+	var span = $.sibling($.child(main), 2);
+	var div = $.child(span);
+	var node = $.child(div);
+
+	{
+		let $0 = $.derived(() => [
+			{ name: "u_resolution", value: "resolution" },
+			{ name: "u_offset", value: "offset" },
+			{ name: "u_scale", value: "scale" },
+			{ name: "u_value", type: "float", value: $.get(val) }
+		]);
+
+		$.add_svelte_meta(
+			() => WebGlShader(node, {
+				get code() {
+					return shaderCode;
+				},
+
+				get parameters() {
+					return $.get($0);
+				}
+			}),
+			'component',
+			_page,
+			15,
+			12,
+			{ componentTag: 'WebGlShader' }
+		);
+	}
+
+	$.reset(div);
+
+	var input = $.sibling(div, 2);
+
+	$.remove_input_defaults(input);
+	$.reset(span);
+	$.reset(main);
+
+	$.bind_value(
+		input,
+		function get() {
+			return $.get(val);
+		},
+		function set($$value) {
+			$.set(val, $$value);
+		}
+	);
+
+	root.hydrate_assign_locations(main);
+	$.append($$anchor, main);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-1sp0hbd');
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 694 packages/test-site/src/routes/slider/webgpu/+page.svelte	css
+
+    main.svelte-1jcq176 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 5rem;
+    }
+
+    h1.svelte-1jcq176 {
+        font-family: sans-serif;
+        font-style: italic;
+        margin-bottom: 0;
+    }
+
+    span.svelte-1jcq176 {
+        display: inline-block;
+        position: relative;
+    }
+
+    .canvas-container.svelte-1jcq176 {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+
+        width: 100%;
+        height: 100%;
+    }
+
+    input.svelte-1jcq176 {
+        opacity: 0;
+        margin: 0;
+        width: 200px;
+        height: 60px;
+        margin: 0 20px;
+
+        cursor: ew-resize;
+    }
+
+=== 2033 packages/test-site/src/routes/slider/webgpu/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'packages/test-site/src/routes/slider/webgpu/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { WebGpuShader } from "svader";
+import shaderCode from "./shader.wgsl?raw";
+
+var root = $.add_locations($.from_html(`<main class="svelte-1jcq176"><h1 class="svelte-1jcq176">SLIDE ME</h1> <span class="svelte-1jcq176"><div class="canvas-container svelte-1jcq176"><!></div> <input type="range" min="0" max="1" step="0.01" class="svelte-1jcq176"/></span></main>`), _page[$.FILENAME], [[10, 0, [[11, 4], [13, 4, [[14, 8], [41, 8]]]]]]);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let val = $.tag($.state(0.75), 'val');
+	var $$exports = { ...$.legacy_api() };
+	var main = root();
+	var span = $.sibling($.child(main), 2);
+	var div = $.child(span);
+	var node = $.child(div);
+
+	{
+		let $0 = $.derived(() => [
+			{ label: "Resolution", binding: 0, value: "resolution" },
+			{ label: "Offset", binding: 1, value: "offset" },
+			{ label: "Scale", binding: 2, value: "scale" },
+			{
+				label: "Value",
+				binding: 3,
+				value: new Float32Array([$.get(val)])
+			}
+		]);
+
+		$.add_svelte_meta(
+			() => WebGpuShader(node, {
+				get code() {
+					return shaderCode;
+				},
+
+				get parameters() {
+					return $.get($0);
+				}
+			}),
+			'component',
+			_page,
+			15,
+			12,
+			{ componentTag: 'WebGpuShader' }
+		);
+	}
+
+	$.reset(div);
+
+	var input = $.sibling(div, 2);
+
+	$.remove_input_defaults(input);
+	$.reset(span);
+	$.reset(main);
+
+	$.bind_value(
+		input,
+		function get() {
+			return $.get(val);
+		},
+		function set($$value) {
+			$.set(val, $$value);
+		}
+	);
+
+	root.hydrate_assign_locations(main);
+	$.append($$anchor, main);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-1jcq176');
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;

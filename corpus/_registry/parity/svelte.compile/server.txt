@@ -1,4 +1,4 @@
-# svelte.compile/server: 34865 match
+# svelte.compile/server: 34867 match
 svelte/appwrite-console/src/lib/components/filters/parsedTagList.svelte	mismatch
 svelte/appwrite-console/src/lib/components/viewSelector.svelte	mismatch
 svelte/bits-ui/packages/bits-ui/src/lib/bits/utilities/portal/portal.svelte	mismatch
@@ -219,7 +219,6 @@ svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_wher
 svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/f91c07a7d1ceda77.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/early_errors_3243/typescript_declaration_merging_still_compiles/45de1cc6ff44c062.svelte	refused
 svelte/rsvelte-tests-core-2/early_errors_3243/typescript_declaration_merging_still_compiles/489277972efabd1f.svelte	refused
-svelte/rsvelte-tests-core-2/inspect_operand_slot_3441/a_with_inspect_initializer_on_server_dev/c295403bf92ffd40.svelte	unexpected
 svelte/rsvelte-tests-core-2/js_parse_error_position_3700/an_expected_token_error_is_reported_at_the_found_token/15c9097f59015c1d.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/js_parse_error_position_3700/an_expected_token_error_is_reported_at_the_found_token/bd51bde6dd471a63.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/js_parse_error_position_3700/the_assignment_error_keeps_its_start_and_its_message/50cbc2be6787ce86.svelte	js-equivalent
@@ -952,7 +951,6 @@ svelte/rsvelte/errors/js_parse_error_return_outside_function_typescript.svelte	j
 svelte/rsvelte/errors/js_parse_error_unassignable_target_with_inner_error.svelte	js-equivalent
 svelte/rsvelte/lint/block-lang/05-case-insensitive.svelte	js-equivalent
 svelte/rsvelte/lint/no-at-debug-tags/11-each-else.svelte	mismatch
-svelte/rsvelte/lint/no-inspect/03-template.svelte	unexpected
 svelte/rsvelte/lint/no-raw-special-elements/03-decoys.svelte	mismatch
 svelte/rsvelte/lint/prefer-const/23-redeclared-let.svelte	js-equivalent
 svelte/rsvelte/pattern/adversarial/bindings/bind-group-and-select.svelte	mismatch

@@ -179,10 +179,14 @@ test('the staged @rsvelte/rsvelte loads the addon package npm installed for the 
 			manifest.optionalDependencies,
 			Object.fromEntries(PLATFORMS.map((p) => [bindingName(p), '1.2.3'])),
 		);
+		assert.deepEqual(
+			JSON.parse(fs.readFileSync(path.join(directory, 'platforms.json'), 'utf8')),
+			Object.fromEntries(PLATFORMS.map((p) => [`${p.os}-${p.cpu}`, bindingName(p)])),
+		);
 		for (const file of [...manifest.files, 'README.md'])
 			assert.ok(fs.existsSync(path.join(directory, file)), `${file} is staged`);
 		for (const platform of PLATFORMS) {
-			const binding = path.join(root, 'out', `binding-${platform.os}-${platform.cpu}`);
+			const binding = path.join(root, 'out', `rsvelte-${platform.suffix}`);
 			assert.ok(order.indexOf(binding) < order.indexOf(directory), `${binding} is published first`);
 			const {
 				name,
@@ -215,7 +219,7 @@ test('the staged @rsvelte/rsvelte loads the addon package npm installed for the 
 		};
 		assert.equal(load(), 'MODULE_NOT_FOUND');
 		fs.cpSync(
-			path.join(root, 'out', `binding-${here.os}-${here.cpu}`),
+			path.join(root, 'out', `rsvelte-${here.suffix}`),
 			path.join(modules, bindingName(here)),
 			{ recursive: true },
 		);
