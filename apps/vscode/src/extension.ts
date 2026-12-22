@@ -4,6 +4,7 @@ import path from 'node:path';
 import * as vscode from 'vscode';
 import { LanguageClient } from 'vscode-languageclient/node';
 import { outermost } from './folders.ts';
+import { SHOW_LOCATIONS, showLocations } from './locations.ts';
 import { findProgram } from './program.ts';
 import { closeTags } from './tags.ts';
 import { typescriptArguments, type Setting } from './typescript.ts';
@@ -22,6 +23,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 		output,
 		vscode.commands.registerCommand('rsvelte.restartServer', restart),
 		vscode.commands.registerCommand('rsvelte.showOutputChannel', () => output.show()),
+		vscode.commands.registerCommand(SHOW_LOCATIONS, showLocations),
 		// The Svelte extension closes tags itself, and both would write the end tag.
 		...(vscode.extensions.getExtension('svelte.svelte-vscode') === undefined
 			? [closeTags(clientOf)]
@@ -108,6 +110,7 @@ async function serve({
 			})),
 			workspaceFolder: folder,
 			outputChannel: output,
+			initializationOptions: { codeLensShowLocationsCommandName: SHOW_LOCATIONS },
 		},
 	);
 	try {
