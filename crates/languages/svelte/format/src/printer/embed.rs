@@ -4,8 +4,8 @@ use super::children::Child;
 use super::whitespace::only_ws;
 use super::{
     Attribute, AttributeKind, AttributeValue, Component, Cow, ElementKind,
-    LayoutInstructionIdentifier, LayoutInstructions, Part, Printer, R, Span, TagAttributes,
-    TemplateNode, TemplateNodeIdentifier, Unsupported,
+    LayoutInstructionIdentifier, LayoutInstructions, Part, Printer, R, ScriptParser, Span,
+    TagAttributes, TemplateNode, TemplateNodeIdentifier, Unsupported, script_parser,
 };
 use crate::options::Part as SortPart;
 
@@ -24,17 +24,20 @@ impl Printer<'_, '_, '_> {
             let comments = self.leading_comments(&mut root, script.span.start_offset);
             let body = if self.ignores(&comments)
                 || self.unsupported(&script.attributes)
-                || self.unparsed_scripts.contains(&script.content)
+                || self.readings.kept.contains(&script.content)
             {
                 self.preformatted(script.content)
             } else {
                 self.refuse_script_language(&script.attributes, script.content, true)?;
-                {
+                if script_parser(&script.attributes, self.source_text) == ScriptParser::Json {
+                    self.json_body(script.content)
+                } else {
                     // The plugin's parser reads the script as TypeScript, so the component's
                     // program serves only where it was read as TypeScript too.
                     let program = (self.c.javascript.get_program(script.program).source_type)
                         .is_typescript()
-                        .then_some(script.program);
+                        .then_some(script.program)
+                        .filter(|_| !self.readings.jsx.contains(&script.content));
                     self.script_body(script.content, program)?
                 }
             };

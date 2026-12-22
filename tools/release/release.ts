@@ -1,7 +1,7 @@
 // release <command> [options]
 //
-//   stage --artifacts <dir> --out <dir>                    write the npm packages from each platform's
-//                                                          build, and list them in publish order
+//   stage --programs <dir> --bindings <dir> --wasm <dir>   write the npm packages from each platform's
+//         --out <dir>                                      build, and list them in publish order
 //   version                                                copy the version Changesets wrote into Cargo.toml
 //   notes                                                  print the changelog entry of that version
 //   gate --base <ref>                                      fail when a change that ships has no changeset

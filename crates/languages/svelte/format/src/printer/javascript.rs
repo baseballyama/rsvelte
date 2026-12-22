@@ -145,25 +145,34 @@ impl<'x> Printer<'_, '_, 'x> {
                 layout: ProgramLayout::Bare,
             },
         };
+        let format = |source_type| {
+            oxc_formatter::format_to_ir(
+                embedder.embedding.session(),
+                text,
+                source_type,
+                options.clone(),
+                root,
+                // The tree decided about U+0085 and U+200B already, as the plugin's parser reads
+                // them.
+                JsEmbeddedIn {
+                    keeps_recovered: Some(keeps_recovered),
+                    whitespace_beyond_ecmascript: true,
+                    ..JsEmbeddedIn::default()
+                },
+                None,
+            )
+        };
+        // Both of the plugin's script parsers read JSX where TypeScript alone fails.
+        let ir = match format(source_type) {
+            Err(_) if part == Part::Script => format(source_type.with_jsx(true)),
+            formatted => formatted,
+        };
         #[expect(
             clippy::map_err_ignore,
             reason = "oxc's diagnostic points into the text it wraps, not the component"
         )]
-        let ir = oxc_formatter::format_to_ir(
-            embedder.embedding.session(),
-            text,
-            source_type,
-            options,
-            root,
-            // The tree decided about U+0085 and U+200B already, as the plugin's parser reads them.
-            JsEmbeddedIn {
-                keeps_recovered: Some(keeps_recovered),
-                whitespace_beyond_ecmascript: true,
-                ..JsEmbeddedIn::default()
-            },
-            None,
-        )
-        .map_err(|_| Unsupported::at("code that oxc's formatter does not format", span))?;
+        let ir =
+            ir.map_err(|_| Unsupported::at("code that oxc's formatter does not format", span))?;
         self.embedder.kept.push(span);
         Ok(ir.ir)
     }
@@ -237,10 +246,14 @@ const RECOVERED_WHOLE: [u32; 22] = [
 ];
 
 /// Whether oxc's `program` recovered from an error of tsc's `code` at `at` holds all of the code.
-/// A function declared as a statement's body, which oxc reports without a code, stays in it.
+/// A function declared as a statement's body and a regular expression's pattern, which oxc reports
+/// without a code, stay in it.
 fn recovered_whole(code: Option<u32>, at: u32, program: &Program<'_>) -> bool {
     code.map_or_else(
-        || rsvelte_typescript_tree::function_as_body(program, at).is_some(),
+        || {
+            rsvelte_typescript_tree::function_as_body(program, at).is_some()
+                || rsvelte_typescript_tree::in_pattern(program, at)
+        },
         |code| RECOVERED_WHOLE.contains(&code),
     )
 }
@@ -396,6 +409,22 @@ fn is_token(element: &FormatElement<'_>, token: &str) -> bool {
 fn last_content(ir: &[FormatElement<'_>]) -> Option<usize> {
     ir.iter()
         .rposition(|e| !matches!(e, FormatElement::Tag(t) if t.is_end()))
+}
+
+/// Whether `text`, a script whose TypeScript has errors, parses as TypeScript with JSX, which
+/// both of the plugin's script parsers try.
+pub(super) fn reads_as_jsx(text: &str) -> bool {
+    let allocator = oxc_allocator::Allocator::default();
+    // U+0085 and U+200B are whitespace here; whether the plugin's parser throws on them is decided
+    // apart.
+    let options = oxc_parser::ParseOptions {
+        whitespace_beyond_ecmascript: true,
+        ..oxc_parser::ParseOptions::default()
+    };
+    let parsed = oxc_parser::Parser::new(&allocator, text, SourceType::tsx().with_module(true))
+        .with_options(options)
+        .parse();
+    parsed.diagnostics.is_empty() && !parsed.fatal_error
 }
 
 /// The errors inside a script's `body`: the TypeScript errors oxc reported for the scripts, and the
