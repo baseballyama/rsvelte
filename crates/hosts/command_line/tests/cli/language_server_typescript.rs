@@ -459,3 +459,71 @@ fn a_code_lens_counts_the_references_and_runs_the_editors_command() {
     );
     assert_eq!(client.exit(), Some(0));
 }
+
+#[test]
+fn a_component_lists_its_imports_and_their_uses_but_no_end_tag() {
+    let tsconfig = r#"{"compilerOptions":{"module":"esnext","moduleResolution":"bundler",
+"strict":true,"skipLibCheck":true,"noEmit":true,"types":[],"paths":{"$lib/*":["./src/lib/*"]}},
+"include":["src/**/*.ts","src/**/*.svelte"]}"#;
+    let app = "<script lang=\"ts\">\n\
+               \timport Button from './lib/Button.svelte';\n\
+               \timport { double } from './math';\n\
+               </script>\n\
+               \n\
+               <Button />\n\
+               <Button></Button>\n\
+               {#if Button}<p>{double(1)}</p>{/if}\n";
+    let aliased = "<script>\n\timport Button from '$lib/Button.svelte';\n</script>\n\n<Button />\n";
+    let main = "import Button from './lib/Button.svelte';\nexport const b = Button;\n";
+    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let root = Scratch::new(&[
+        ("rsvelte.config.json", &config),
+        ("tsconfig.json", tsconfig),
+        ("node_modules/.keep", ""),
+        ("src/App.svelte", app),
+        ("src/Aliased.svelte", aliased),
+        ("src/lib/Button.svelte", "<button>x</button>\n"),
+        ("src/main.ts", main),
+        (
+            "src/math.ts",
+            "export function double(n: number): number {\n\treturn n * 2;\n}\n",
+        ),
+    ]);
+    let (mut client, _) = Client::start(&root, false);
+    let file = root.join("src/App.svelte");
+    client.open(&file, app);
+    let button = root.join("src/lib/Button.svelte");
+    let references = client.request("$/getComponentReferences", &json!(uri(&button)));
+    let mut found: Vec<(String, u64, u64, u64)> = (references.as_array().into_iter().flatten())
+        .map(|reference| {
+            let file = reference["uri"].as_str().unwrap_or_default();
+            let file = file.rsplit('/').next().unwrap_or_default().to_owned();
+            let (start, end) = (&reference["range"]["start"], &reference["range"]["end"]);
+            let number = |value: &Value| value.as_u64().unwrap_or_default();
+            let line = number(&start["line"]);
+            (
+                file,
+                line,
+                number(&start["character"]),
+                number(&end["character"]),
+            )
+        })
+        .collect();
+    found.sort();
+    let at = |file: &str, line, start, end| (file.to_owned(), line, start, end);
+    // As the official server answers, in the order of its files.
+    assert_eq!(
+        found,
+        [
+            at("Aliased.svelte", 1, 8, 14),
+            at("Aliased.svelte", 4, 1, 7),
+            at("App.svelte", 1, 8, 14),
+            at("App.svelte", 5, 1, 7),
+            at("App.svelte", 6, 1, 7),
+            at("App.svelte", 7, 5, 11),
+            at("main.ts", 0, 7, 13),
+            at("main.ts", 1, 17, 23),
+        ]
+    );
+    assert_eq!(client.exit(), Some(0));
+}

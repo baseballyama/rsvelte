@@ -15,11 +15,13 @@ use tokio::io::{AsyncRead, AsyncWrite, BufReader};
 use tokio::sync::mpsc;
 use tower_lsp_server::gen_lsp_types::InitializeParams;
 
+use self::component_references::References;
 use self::settings::{Route, Settings};
 use super::folders::{Folder, folders};
 use super::rpc::{self, Message};
 use crate::configuration;
 
+mod component_references;
 mod settings;
 
 /// The requests the checker answers for the editor.
@@ -44,6 +46,7 @@ pub(super) const METHODS: &[&str] = &[
     "callHierarchy/outgoingCalls",
     "textDocument/codeLens",
     "codeLens/resolve",
+    component_references::METHOD,
 ];
 
 /// The capabilities that tell the editor the checker answers [`METHODS`].
@@ -106,6 +109,7 @@ pub(super) async fn serve(
                 .as_ref(),
         )
     });
+    let given: Vec<PathBuf> = folders.iter().map(|folder| folder.given.clone()).collect();
     let prepared = tokio::task::spawn_blocking(move || prepare(&folders)).await;
     let Ok(prepared) = prepared else {
         return;
@@ -135,17 +139,16 @@ pub(super) async fn serve(
                 return;
             };
             let (checker, writing) = rpc::writer(stdin);
-            let settings = Arc::new(Settings::new(editor_answers));
-            let answering = from_checker(
-                stdout,
-                checker.clone(),
-                router.clone(),
-                Arc::clone(&settings),
-            );
+            let proxy = Arc::new(Proxy {
+                settings: Settings::new(editor_answers),
+                references: Arc::new(References::new(given)),
+            });
+            let answering =
+                from_checker(stdout, checker.clone(), router.clone(), Arc::clone(&proxy));
             let ends = (&checker, &router);
             // Either side's end is this server's: the editor's `exit`, or the checker's.
             tokio::select! {
-                () = to_checker(&mut input, initialize, ends, &prepared.configs, &settings) => {}
+                () = to_checker(&mut input, initialize, ends, &prepared.configs, &proxy) => {}
                 () = answering => {}
             }
             drop(checker);
@@ -189,8 +192,15 @@ async fn idle(
     }
 }
 
+/// What the server keeps between the editor's messages and the checker's.
+struct Proxy {
+    settings: Settings,
+    references: Arc<References>,
+}
+
 /// Hands the router's messages to the checker: `initialize` as the checker needs it, after
 /// `initialized` the tsconfig of each folder, and the editor's settings as [`Settings`] reads them.
+/// The server answers the official server's component references itself, with the checker's help.
 async fn to_checker(
     input: &mut BufReader<impl AsyncRead + Unpin>,
     mut initialize: Message,
@@ -199,8 +209,9 @@ async fn to_checker(
         &mpsc::UnboundedSender<Message>,
     ),
     configs: &[Opened],
-    settings: &Settings,
+    proxy: &Proxy,
 ) {
+    let settings = &proxy.settings;
     initialize.parameters = (initialize.parameters.as_deref())
         .and_then(for_checker)
         .or(initialize.parameters);
@@ -216,6 +227,12 @@ async fn to_checker(
         }
         if message.is_response() {
             message = settings.answered(message);
+        } else if message.method.as_deref() == Some(component_references::METHOD) {
+            if let Some(id) = message.id.take() {
+                let parameters = message.parameters.as_deref();
+                proxy.references.find(id, parameters, checker, router);
+            }
+            continue;
         } else if message.method.as_deref() == Some("workspace/didChangeConfiguration") {
             match settings.changed(&message) {
                 Route::Editor(request) => drop(router.send(request)),
@@ -223,6 +240,7 @@ async fn to_checker(
             }
             continue;
         }
+        proxy.references.read(&message);
         let method = message.method.clone();
         drop(checker.send(message));
         if method.as_deref() == Some("exit") {
@@ -242,12 +260,17 @@ async fn from_checker(
     output: impl AsyncRead + Unpin,
     checker: mpsc::UnboundedSender<Message>,
     router: mpsc::UnboundedSender<Message>,
-    settings: Arc<Settings>,
+    proxy: Arc<Proxy>,
 ) {
+    let settings = &proxy.settings;
     let mut output = BufReader::new(output);
     while let Some(message) = next(&mut output).await {
         match (&message.id, message.method.as_deref()) {
-            (Some(_), None) => drop(router.send(message)),
+            (Some(_), None) => {
+                if let Some(answer) = proxy.references.answered(message) {
+                    drop(router.send(answer));
+                }
+            }
             (Some(id), Some("workspace/configuration")) => {
                 match settings.requested(id.clone(), message) {
                     Route::Editor(request) => drop(router.send(request)),
