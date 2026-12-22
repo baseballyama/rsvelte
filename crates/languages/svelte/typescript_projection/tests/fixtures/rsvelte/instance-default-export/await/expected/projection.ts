@@ -1,11 +1,11 @@
 ;
-import x from 'y';;
+import x from 'y';
+;
 
 ;
 
 async function $$render() {
   
-
 export default await (f());
 
 ;

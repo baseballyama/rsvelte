@@ -21,8 +21,10 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let key = b.thunk(self.expression(expression));
         let body = self.fragment(body)?;
         let render = self.anchor_arrow(body);
+        let start = self.compiler_syntax_tree.node(identifier).span.start_offset;
+        let call = b.runtime("key", [node.id(b), key, render]);
         l.initializer
-            .push(b.statement(b.runtime("key", [node.id(b), key, render])));
+            .push(self.svelte_meta(call, start, "key", None));
         Ok(())
     }
 }

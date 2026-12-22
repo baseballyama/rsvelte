@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 647 src/lib/AttributionControl.svelte	js
+=== 655 src/lib/AttributionControl.svelte	js
 import * as $ from 'svelte/internal/server';
 import { getMapContext } from './context.svelte.js';
 import * as maplibregl from 'maplibre-gl';
@@ -7,7 +7,7 @@ import { onDestroy } from 'svelte';
 
 export default function AttributionControl($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			loaded = $.derived(() => $$d().loaded);
 
@@ -197,7 +197,7 @@ export default function CircleLayer($$renderer, $$props) {
 		$.bind_props($$props, { hovered });
 	});
 }
-=== 807 src/lib/Control.svelte	js
+=== 815 src/lib/Control.svelte	js
 import * as $ from 'svelte/internal/server';
 import { onDestroy } from 'svelte';
 import { getMapContext } from './context.svelte.js';
@@ -211,7 +211,7 @@ export default function Control($$renderer, $$props) {
 			children
 		} = $$props;
 
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map);
 
 		let el = void 0;
@@ -235,6 +235,24 @@ export default function Control($$renderer, $$props) {
 		$$renderer.push(`<!----></div>`);
 	});
 }
+=== 344 src/lib/Control.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 42,
+			"column": 39,
+			"character": 889
+		},
+		"end": {
+			"line": 42,
+			"column": 77,
+			"character": 927
+		}
+	}
+]
+
 === 131 src/lib/ControlButton.svelte	css
 
   .ctrl-btn-center.svelte-1tv6if0 {
@@ -264,6 +282,24 @@ export default function ControlButton($$renderer, $$props) {
 	children?.($$renderer);
 	$$renderer.push(`<!----></div></button>`);
 }
+=== 343 src/lib/ControlButton.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 7,
+			"character": 654
+		},
+		"end": {
+			"line": 28,
+			"column": 40,
+			"character": 687
+		}
+	}
+]
+
 === 315 src/lib/ControlGroup.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -417,7 +453,7 @@ export default function DeckGlLayer($$renderer, $$props) {
 	}
 ]
 
-=== 2877 src/lib/DefaultMarker.svelte	js
+=== 2885 src/lib/DefaultMarker.svelte	js
 import * as $ from 'svelte/internal/server';
 import * as maplibregl from 'maplibre-gl';
 import { onDestroy } from 'svelte';
@@ -449,7 +485,7 @@ export default function DefaultMarker($$renderer, $$props) {
 			ondragend = undefined
 		} = $$props;
 
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map);
 
 		const { layerEvent, marker } = updatedMarkerContext();
@@ -699,7 +735,7 @@ export default function FillLayer($$renderer, $$props) {
 		$.bind_props($$props, { hovered });
 	});
 }
-=== 780 src/lib/FullscreenControl.svelte	js
+=== 788 src/lib/FullscreenControl.svelte	js
 import * as $ from 'svelte/internal/server';
 import { getMapContext } from './context.svelte.js';
 import * as maplibregl from 'maplibre-gl';
@@ -707,7 +743,7 @@ import { onDestroy } from 'svelte';
 
 export default function FullscreenControl($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			loaded = $.derived(() => $$d().loaded);
 
@@ -729,7 +765,7 @@ export default function FullscreenControl($$renderer, $$props) {
 		});
 	});
 }
-=== 1930 src/lib/GeoJSON.svelte	js
+=== 1938 src/lib/GeoJSON.svelte	js
 import * as $ from 'svelte/internal/server';
 import { onDestroy } from 'svelte';
 import { getId, getMapContext, updatedSourceContext } from './context.svelte.js';
@@ -757,7 +793,7 @@ export default function GeoJSON($$renderer, $$props) {
 			children
 		} = $$props;
 
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			loaded = $.derived(() => $$d().loaded);
 
@@ -798,7 +834,7 @@ export default function GeoJSON($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
-=== 767 src/lib/GeolocateControl.svelte	js
+=== 775 src/lib/GeolocateControl.svelte	js
 import * as $ from 'svelte/internal/server';
 import { getMapContext } from './context.svelte.js';
 import * as maplibregl from 'maplibre-gl';
@@ -806,7 +842,7 @@ import { onDestroy } from 'svelte';
 
 export default function GeolocateControl($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			loaded = $.derived(() => $$d().loaded);
 
@@ -963,7 +999,7 @@ export default function HillshadeLayer($$renderer, $$props) {
 		});
 	});
 }
-=== 1408 src/lib/ImageSource.svelte	js
+=== 1416 src/lib/ImageSource.svelte	js
 import * as $ from 'svelte/internal/server';
 import { onDestroy } from 'svelte';
 import { getId, getMapContext, updatedSourceContext } from './context.svelte.js';
@@ -974,7 +1010,7 @@ export default function ImageSource($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
 		let { id = getId('image'), url, coordinates, children } = $$props;
 
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			loaded = $.derived(() => $$d().loaded);
 
@@ -1015,7 +1051,7 @@ export default function ImageSource($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
-=== 412 src/lib/JoinedData.svelte	js
+=== 420 src/lib/JoinedData.svelte	js
 import * as $ from 'svelte/internal/server';
 import { getSource, getMapContext } from './context.svelte.js';
 
@@ -1024,13 +1060,13 @@ export default function JoinedData($$renderer, $$props) {
 		let { data, idCol, sourceLayer = undefined } = $$props;
 		let lastSeenIds = new Set();
 
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map);
 
 		const source = getSource();
 	});
 }
-=== 6490 src/lib/Layer.svelte	js
+=== 6506 src/lib/Layer.svelte	js
 import * as $ from 'svelte/internal/server';
 import { flush } from '$lib/flush.js';
 import { onDestroy } from 'svelte';
@@ -1070,12 +1106,12 @@ export default function Layer($$renderer, $$props) {
 
 		const sourceName = getSource();
 
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			loaded = $.derived(() => $$d().loaded);
 
 		const { layer } = updatedLayerContext();
 
-		const $$d_1 = $.derived(getMapContext),
+		const $$d_1 = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d_1().map),
 			eventTopMost = $.derived(() => $$d_1().eventTopMost),
 			layerInfo = $.derived(() => $$d_1().layerInfo),
@@ -1379,7 +1415,7 @@ export default function LineLayer($$renderer, $$props) {
 		$.bind_props($$props, { hovered });
 	});
 }
-=== 1419 src/lib/MapEvents.svelte	js
+=== 1427 src/lib/MapEvents.svelte	js
 import * as $ from 'svelte/internal/server';
 import { onDestroy } from 'svelte';
 import { getMapContext } from './context.svelte.js';
@@ -1390,7 +1426,7 @@ export default function MapEvents($$renderer, $$props) {
 		/** Limit the event handlers to a certain layer. */
 		let { layer = undefined, $$slots, $$events, ...eventCbs } = $$props;
 
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map);
 
 		function getHandler(event) {
@@ -1891,11 +1927,11 @@ export default function MapLibre($$renderer, $$props) {
 		});
 	});
 }
-=== 368 src/lib/MapLibre.svelte	warnings.json
+=== 1033 src/lib/MapLibre.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `style`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `style`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 430,
 			"column": 25,
@@ -1906,10 +1942,38 @@ export default function MapLibre($$renderer, $$props) {
 			"column": 30,
 			"character": 13721
 		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 531,
+			"column": 2,
+			"character": 16522
+		},
+		"end": {
+			"line": 531,
+			"column": 32,
+			"character": 16552
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 532,
+			"column": 2,
+			"character": 16555
+		},
+		"end": {
+			"line": 532,
+			"column": 15,
+			"character": 16568
+		}
 	}
 ]
 
-=== 3688 src/lib/Marker.svelte	js
+=== 3696 src/lib/Marker.svelte	js
 import * as $ from 'svelte/internal/server';
 import * as maplibregl from 'maplibre-gl';
 import { Box, getMapContext, setLngLatContext, updatedMarkerContext } from './context.svelte.js';
@@ -1944,7 +2008,7 @@ export default function Marker($$renderer, $$props) {
 			...eventCbs
 		} = $$props;
 
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			markerClickManager = $.derived(() => $$d().markerClickManager);
 
@@ -2053,7 +2117,39 @@ export default function Marker($$renderer, $$props) {
 		$.bind_props($$props, { marker: markerProp, lngLat });
 	});
 }
-=== 6472 src/lib/MarkerLayer.svelte	js
+=== 621 src/lib/Marker.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 245,
+			"column": 2,
+			"character": 7000
+		},
+		"end": {
+			"line": 245,
+			"column": 15,
+			"character": 7013
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 246,
+			"column": 2,
+			"character": 7016
+		},
+		"end": {
+			"line": 246,
+			"column": 19,
+			"character": 7033
+		}
+	}
+]
+
+=== 6480 src/lib/MarkerLayer.svelte	js
 import * as $ from 'svelte/internal/server';
 import { onDestroy } from 'svelte';
 import { getId, getSource, getZoomLimits, getMapContext } from './context.svelte.js';
@@ -2065,7 +2161,7 @@ import { dequal } from 'dequal/lite';
 
 export default function MarkerLayer($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			loaded = $.derived(() => $$d().loaded);
 
@@ -2284,7 +2380,39 @@ export default function MarkerLayer($$renderer, $$props) {
 		$.bind_props($$props, { hovered });
 	});
 }
-=== 650 src/lib/NavigationControl.svelte	js
+=== 761 src/lib/MarkerLayer.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 238,
+			"column": 4,
+			"character": 7425
+		},
+		"end": {
+			"line": 238,
+			"column": 38,
+			"character": 7459
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 239,
+			"column": 4,
+			"character": 7464
+		},
+		"end": {
+			"line": 239,
+			"column": 72,
+			"character": 7532
+		}
+	}
+]
+
+=== 658 src/lib/NavigationControl.svelte	js
 import * as $ from 'svelte/internal/server';
 import { getMapContext } from './context.svelte.js';
 import * as maplibregl from 'maplibre-gl';
@@ -2292,7 +2420,7 @@ import { onDestroy } from 'svelte';
 
 export default function NavigationControl($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			loaded = $.derived(() => $$d().loaded);
 
@@ -2318,7 +2446,7 @@ export default function NavigationControl($$renderer, $$props) {
     z-index: 200;
   }
 
-=== 7981 src/lib/Popup.svelte	js
+=== 7989 src/lib/Popup.svelte	js
 import * as $ from 'svelte/internal/server';
 import * as maplibregl from 'maplibre-gl';
 import { onDestroy, onMount } from 'svelte';
@@ -2372,7 +2500,7 @@ export default function Popup($$renderer, $$props) {
 
 		let inheritedLngLat = getLngLatContext();
 
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			eventTopMost = $.derived(() => $$d().eventTopMost),
 			markerClickManager = $.derived(() => $$d().markerClickManager),
@@ -2622,7 +2750,7 @@ export default function Popup($$renderer, $$props) {
 		$.bind_props($$props, { lngLat, open });
 	});
 }
-=== 1712 src/lib/RasterDEMTileSource.svelte	js
+=== 1720 src/lib/RasterDEMTileSource.svelte	js
 import * as $ from 'svelte/internal/server';
 import { onDestroy } from 'svelte';
 import { getId, getMapContext, updatedSourceContext } from './context.svelte.js';
@@ -2648,7 +2776,7 @@ export default function RasterDEMTileSource($$renderer, $$props) {
 			children
 		} = $$props;
 
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			loaded = $.derived(() => $$d().loaded);
 
@@ -2738,7 +2866,7 @@ export default function RasterLayer($$renderer, $$props) {
 		});
 	});
 }
-=== 2169 src/lib/RasterTileSource.svelte	js
+=== 2177 src/lib/RasterTileSource.svelte	js
 import * as $ from 'svelte/internal/server';
 import { onDestroy } from 'svelte';
 import { getId, getMapContext, updatedSourceContext } from './context.svelte.js';
@@ -2774,7 +2902,7 @@ export default function RasterTileSource($$renderer, $$props) {
 			}
 		}
 
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			loaded = $.derived(() => $$d().loaded);
 
@@ -2847,7 +2975,7 @@ export default function RasterTileSource($$renderer, $$props) {
 	}
 ]
 
-=== 623 src/lib/ScaleControl.svelte	js
+=== 631 src/lib/ScaleControl.svelte	js
 import * as $ from 'svelte/internal/server';
 import { getMapContext } from './context.svelte.js';
 import * as maplibregl from 'maplibre-gl';
@@ -2855,7 +2983,7 @@ import { onDestroy } from 'svelte';
 
 export default function ScaleControl($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			loaded = $.derived(() => $$d().loaded);
 
@@ -2961,14 +3089,14 @@ export default function SymbolLayer($$renderer, $$props) {
 		$.bind_props($$props, { hovered });
 	});
 }
-=== 521 src/lib/Terrain.svelte	js
+=== 529 src/lib/Terrain.svelte	js
 import * as $ from 'svelte/internal/server';
 import { getMapContext } from './context.svelte.js';
 import { onDestroy } from 'svelte';
 
 export default function Terrain($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			loaded = $.derived(() => $$d().loaded);
 
@@ -2981,7 +3109,7 @@ export default function Terrain($$renderer, $$props) {
 		});
 	});
 }
-=== 601 src/lib/TerrainControl.svelte	js
+=== 609 src/lib/TerrainControl.svelte	js
 import * as $ from 'svelte/internal/server';
 import { getMapContext } from './context.svelte.js';
 import * as maplibregl from 'maplibre-gl';
@@ -2989,7 +3117,7 @@ import { onDestroy } from 'svelte';
 
 export default function TerrainControl($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			loaded = $.derived(() => $$d().loaded);
 
@@ -3099,7 +3227,7 @@ export default function TopoJSON($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
-=== 1890 src/lib/VectorTileSource.svelte	js
+=== 1898 src/lib/VectorTileSource.svelte	js
 import * as $ from 'svelte/internal/server';
 import { onDestroy } from 'svelte';
 import { getId, getMapContext, updatedSourceContext } from './context.svelte.js';
@@ -3132,7 +3260,7 @@ export default function VectorTileSource($$renderer, $$props) {
 			}
 		}
 
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			loaded = $.derived(() => $$d().loaded);
 
@@ -3205,7 +3333,7 @@ export default function VectorTileSource($$renderer, $$props) {
 	}
 ]
 
-=== 1250 src/lib/ZoomRange.svelte	js
+=== 1258 src/lib/ZoomRange.svelte	js
 import * as $ from 'svelte/internal/server';
 import { onDestroy } from 'svelte';
 import { getMapContext, setZoomLimits } from './context.svelte.js';
@@ -3221,7 +3349,7 @@ export default function ZoomRange($$renderer, $$props) {
 			children
 		} = $$props;
 
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map),
 			loaded = $.derived(() => $$d().loaded);
 
@@ -3255,11 +3383,11 @@ export default function ZoomRange($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
-=== 725 src/lib/ZoomRange.svelte	warnings.json
+=== 741 src/lib/ZoomRange.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `minzoom`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `minzoom`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 19,
 			"column": 33,
@@ -3273,7 +3401,7 @@ export default function ZoomRange($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `maxzoom`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `maxzoom`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 19,
 			"column": 42,
@@ -3838,13 +3966,13 @@ export default function _page($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
-=== 1247 src/routes/examples/ClusterPopup.svelte	js
+=== 1255 src/routes/examples/ClusterPopup.svelte	js
 import * as $ from 'svelte/internal/server';
 import { getSource, getMapContext } from '$lib/context.svelte.js';
 
 export default function ClusterPopup($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		const $$d = $.derived(getMapContext),
+		const $$d = $.derived(() => getMapContext()),
 			map = $.derived(() => $$d().map);
 
 		const source = getSource();
@@ -4326,6 +4454,24 @@ export default function _page($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
+=== 383 src/routes/examples/clusters/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 133,
+			"column": 10,
+			"character": 4608
+		},
+		"end": {
+			"line": 133,
+			"column": 43,
+			"character": 4641
+		}
+	}
+]
+
 === 3551 src/routes/examples/controls/+page.svelte	js
 import * as $ from 'svelte/internal/server';
 import * as maplibregl from 'maplibre-gl';
@@ -4740,6 +4886,24 @@ export default function _page($$renderer, $$props) {
 		$$renderer.push(`<!----> <footer class="self-start"><p><a class="text-sm" href="https://www.flaticon.com/free-icons/earthquake" title="earthquake icons">Earthquake icons created by Freepik - Flaticon</a></p> <p><a class="text-sm" href="https://www.flaticon.com/free-icons/tsunami" title="tsunami icons">Tsunami icons created by surang - Flaticon</a></p></footer>`);
 	});
 }
+=== 381 src/routes/examples/custom_marker_clusters/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 96,
+			"column": 10,
+			"character": 3495
+		},
+		"end": {
+			"line": 96,
+			"column": 45,
+			"character": 3530
+		}
+	}
+]
+
 === 2893 src/routes/examples/data_join/+page.svelte	js
 import * as $ from 'svelte/internal/server';
 import * as maplibregl from 'maplibre-gl';
@@ -5246,6 +5410,24 @@ export default function _page($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
+=== 381 src/routes/examples/geojson_extrusion/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 50,
+			"column": 10,
+			"character": 1589
+		},
+		"end": {
+			"line": 50,
+			"column": 43,
+			"character": 1622
+		}
+	}
+]
+
 === 2749 src/routes/examples/geojson_line_layer/+page.svelte	js
 import * as $ from 'svelte/internal/server';
 import * as maplibregl from 'maplibre-gl';
@@ -6349,6 +6531,24 @@ export default function _page($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
+=== 381 src/routes/examples/popup_remote/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 78,
+			"column": 10,
+			"character": 2080
+		},
+		"end": {
+			"line": 78,
+			"column": 39,
+			"character": 2109
+		}
+	}
+]
+
 === 2137 src/routes/examples/raster_source/+page.svelte	js
 import * as $ from 'svelte/internal/server';
 import * as maplibregl from 'maplibre-gl';
@@ -6616,6 +6816,66 @@ export default function _page($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
+=== 1515 src/routes/examples/zoom_transition/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 69,
+			"column": 4,
+			"character": 2300
+		},
+		"end": {
+			"line": 69,
+			"column": 88,
+			"character": 2384
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 70,
+			"column": 4,
+			"character": 2389
+		},
+		"end": {
+			"line": 70,
+			"column": 86,
+			"character": 2471
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 108,
+			"column": 4,
+			"character": 3452
+		},
+		"end": {
+			"line": 108,
+			"column": 92,
+			"character": 3540
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 109,
+			"column": 4,
+			"character": 3545
+		},
+		"end": {
+			"line": 109,
+			"column": 90,
+			"character": 3631
+		}
+	}
+]
+
 === 2507 src/routes/tests/change_center_zoom/+page.svelte	js
 import * as $ from 'svelte/internal/server';
 import MapLibre from '$lib/MapLibre.svelte';

@@ -3905,6 +3905,24 @@ export default function Sidebar($$anchor, $$props) {
 }
 
 $.delegate(['click', 'keydown', 'dblclick']);
+=== 346 demos/qalam/src/lib/Sidebar.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 84,
+			"column": 10,
+			"character": 2373
+		},
+		"end": {
+			"line": 84,
+			"column": 60,
+			"character": 2423
+		}
+	}
+]
+
 === 7441 demos/qalam/src/lib/Toolbar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -9327,6 +9345,24 @@ export default function InsertBlueskyDialog($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 348 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 128,
+			"column": 10,
+			"character": 3605
+		},
+		"end": {
+			"line": 128,
+			"column": 45,
+			"character": 3640
+		}
+	}
+]
+
 === 47 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertColumnsDialog.svelte	css
 
   .modal.svelte-vihosr {
@@ -9837,6 +9873,24 @@ export default function InsertTableDialog($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 72,
+			"column": 10,
+			"character": 2031
+		},
+		"end": {
+			"line": 72,
+			"column": 45,
+			"character": 2066
+		}
+	}
+]
+
 === 48 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	css
 
   .modal.svelte-15n62ux {
@@ -9950,6 +10004,24 @@ export default function InsertTweetDialog($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 68,
+			"column": 10,
+			"character": 1941
+		},
+		"end": {
+			"line": 68,
+			"column": 45,
+			"character": 1976
+		}
+	}
+]
+
 === 47 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	css
 
   .modal.svelte-s77q3h {
@@ -10059,6 +10131,24 @@ export default function InsertYoutubeDialog($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 66,
+			"column": 10,
+			"character": 1979
+		},
+		"end": {
+			"line": 66,
+			"column": 45,
+			"character": 2014
+		}
+	}
+]
+
 === 1935 packages/svelte-lexical/src/lib/core/Composer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -12675,6 +12765,66 @@ export default function ImageComponent($$anchor, $$props) {
 	$.pop();
 	$$cleanup();
 }
+=== 1457 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 79,
+			"column": 44,
+			"character": 2229
+		},
+		"end": {
+			"line": 79,
+			"column": 50,
+			"character": 2235
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `nodeKey`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 79,
+			"column": 52,
+			"character": 2237
+		},
+		"end": {
+			"line": 79,
+			"column": 59,
+			"character": 2244
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `src`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 274,
+			"column": 27,
+			"character": 7265
+		},
+		"end": {
+			"line": 274,
+			"column": 30,
+			"character": 7268
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 334,
+			"column": 6,
+			"character": 8731
+		},
+		"end": {
+			"line": 334,
+			"column": 31,
+			"character": 8756
+		}
+	}
+]
+
 === 5120 packages/svelte-lexical/src/lib/core/plugins/Image/ImagePlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -16235,14 +16385,14 @@ export default function BlueskyPlugin($$anchor, $$props) {
     @import 'bluesky-post-embed/themes/dim.css' (prefers-color-scheme: dark);
   /*}*/
 
-=== 1923 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	js
+=== 1920 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 import { renderPost, fetchPost } from 'bluesky-post-embed/core';
 import BlockWithAlignableContents from '../BlockWithAlignableContents.svelte';
 
-var root = $.from_html(`<bluesky-post></bluesky-post>`, 2);
+var root = $.from_html(`<bluesky-post></bluesky-post>`);
 var root_1 = $.from_html(`<p>...rendering</p>`);
 var root_2 = $.from_html(`<p>...loading</p>`);
 var root_3 = $.from_html(`<div style="display: inline-block; width: 550px"><!></div>`);
@@ -16314,6 +16464,24 @@ export default function BlueskyPostComponent($$anchor, $$props) {
 
 	$.pop();
 }
+=== 378 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 28,
+			"column": 6,
+			"character": 798
+		},
+		"end": {
+			"line": 28,
+			"column": 40,
+			"character": 832
+		}
+	}
+]
+
 === 3067 packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

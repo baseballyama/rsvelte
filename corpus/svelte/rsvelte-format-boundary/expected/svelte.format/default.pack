@@ -14319,8 +14319,8 @@ https://svelte.dev/e/js_parse_error
   })()}
 </p>
 
-=== 165 shapes/class-and-namespace/template.svelte	error.txt
-Unexpected token
+=== 202 shapes/class-and-namespace/template.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
   3 | </script>
   4 |
@@ -14387,8 +14387,8 @@ https://svelte.dev/e/js_parse_error
   })()}
 </p>
 
-=== 172 shapes/declare-and-let/template.svelte	error.txt
-Unexpected token
+=== 209 shapes/declare-and-let/template.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
   2 | let   loose =  1
   3 | </script>
@@ -14590,8 +14590,8 @@ https://svelte.dev/e/js_parse_error
   })()}
 </p>
 
-=== 174 shapes/enum/template.svelte	error.txt
-The keyword 'enum' is reserved
+=== 211 shapes/enum/template.svelte	error.txt
+The keyword 'enum' is reserved (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
   2 | let   loose =  1
   3 | </script>
@@ -14721,8 +14721,8 @@ https://svelte.dev/e/js_parse_error
   })()}
 </p>
 
-=== 170 shapes/function-and-namespace/template.svelte	error.txt
-Unexpected token
+=== 207 shapes/function-and-namespace/template.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
   3 | </script>
   4 |
@@ -14814,8 +14814,8 @@ https://svelte.dev/e/js_parse_error
   })()}
 </p>
 
-=== 172 shapes/generic-arrow/template.svelte	error.txt
-Unexpected token
+=== 209 shapes/generic-arrow/template.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
   2 | let   loose =  1
   3 | </script>
@@ -15126,8 +15126,8 @@ https://svelte.dev/e/js_parse_error
   })()}
 </p>
 
-=== 162 shapes/namespace/template.svelte	error.txt
-Unexpected token
+=== 199 shapes/namespace/template.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
   2 | let   loose =  1
   3 | </script>
@@ -15250,8 +15250,8 @@ https://svelte.dev/e/js_parse_error
   })()}
 </p>
 
-=== 159 shapes/non-null/template.svelte	error.txt
-Unexpected token
+=== 196 shapes/non-null/template.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
   2 | let   loose =  1
   3 | </script>
@@ -15627,8 +15627,8 @@ https://svelte.dev/e/js_parse_error
   })()}
 </p>
 
-=== 170 shapes/satisfies/template.svelte	error.txt
-Unexpected token
+=== 207 shapes/satisfies/template.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
   2 | let   loose =  1
   3 | </script>
@@ -15815,8 +15815,8 @@ https://svelte.dev/e/js_parse_error
   })()}
 </p>
 
-=== 166 shapes/type-assertion/template.svelte	error.txt
-Unexpected token
+=== 203 shapes/type-assertion/template.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
   2 | let   loose =  1
   3 | </script>

@@ -383,20 +383,6 @@ export default function Layout_no_head($$renderer, $$props) {
 === 644 docs/src/mdsvex/layout-no-head.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 8,
-			"character": 8
-		},
-		"end": {
-			"line": 1,
-			"column": 24,
-			"character": 24
-		}
-	},
-	{
 		"code": "slot_element_deprecated",
 		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
 		"start": {
@@ -408,6 +394,20 @@ export default function Layout_no_head($$renderer, $$props) {
 			"line": 29,
 			"column": 8,
 			"character": 809
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"column": 24,
+			"character": 24
 		}
 	}
 ]

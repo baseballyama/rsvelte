@@ -1,0 +1,5507 @@
+# rsvelte pack 1
+=== 561 src/components/Util/Spacer.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Spacer[$.FILENAME] = 'src/components/Util/Spacer.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div class="flex-grow"></div>`), Spacer[$.FILENAME], [[1, 0]]);
+
+export default function Spacer($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Spacer);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 369 src/components/Util/Spacer.svelte	warnings.json
+[
+	{
+		"code": "element_invalid_self_closing_tag",
+		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 25,
+			"character": 25
+		}
+	}
+]
+
+=== 1897 src/routes/breakpoints.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Breakpoints[$.FILENAME] = 'src/routes/breakpoints.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Code from "docs/Code.svelte";
+
+var root = $.add_locations(
+	$.from_html(`<div><h4 class="pb-8">Breakpoints helper store</h4> <p>Sometimes it's useful to know about your current window breakpoint size to
+    order to make any adjustments when browser window gets resized. Smelte comes
+    with a helper store just for that.</p> <p>For instance, navigation drawer on this page should hide programmatically
+    after hitting small window size breakpoint.</p> <!> <p><span class="code-inline">breakpoints</span> accepts one function argument which returns breakpoint name. <!></p></div>`),
+	Breakpoints[$.FILENAME],
+	[[5, 0, [[6, 2], [8, 2], [14, 2], [31, 2, [[32, 4]]]]]]
+);
+
+export default function Breakpoints($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Breakpoints);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	var node = $.sibling($.child(div), 6);
+
+	$.add_svelte_meta(
+		() => Code(node, {
+			code: `
+    import breakpoints from "smelte/breakpoints";
+
+    const bp = breakpoints();
+    $: show = $bp !== "sm";
+
+    {#if show}
+      ...
+    {/if}
+  `
+		}),
+		'component',
+		Breakpoints,
+		19,
+		2,
+		{ componentTag: 'Code' }
+	);
+
+	var p = $.sibling(node, 2);
+	var node_1 = $.sibling($.child(p), 2);
+
+	$.add_svelte_meta(
+		() => Code(node_1, {
+			code: `
+  function defaultCalc(width) {
+    if (width > 1279) {
+      return "xl";
+    }
+    if (width > 1023) {
+      return "lg";
+    }
+    if (width > 767) {
+      return "md";
+    }
+    return "sm";
+  }`
+		}),
+		'component',
+		Breakpoints,
+		34,
+		4,
+		{ componentTag: 'Code' }
+	);
+
+	$.reset(p);
+	$.reset(div);
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 3125 src/routes/color.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Color[$.FILENAME] = 'src/routes/color.svelte';
+
+import * as $ from 'svelte/internal/client';
+import TextField from "components/TextField";
+import Code from "docs/Code.svelte";
+
+var root = $.add_locations(
+	$.from_html(
+		`<h4 class="pb-8">Color helper classes</h4> <p>Right now Smelte adds very little to what Tailwind <a class="a" href="https://tailwindcss.com/docs/background-color/">has</a> <a class="a" href="https://tailwindcss.com/docs/text-color/">to offer</a> dealing with color except for porting the Material design color <a class="a" href="https://material.io/design/color/#tools-for-picking-colors">palette</a> and adding a few extra utilities like caret color on inputs or colored ripple
+  animation effect. Colors themselves are configured in <a class="a" href="https://github.com/matyunya/smelte/blob/master/tailwind.config.js">tailwind.config.js</a> .</p> <h5 class="mt-6 mb-2">Background</h5> <span class="code-inline"></span> gives element appropriate background color: <!> <div class="bg-deep-purple-500 text-white p-4">This div is deep purple.</div> <h5 class="mt-6 mb-2">Text</h5> <span class="code-inline"></span> changes text color accordingly: <!> <h4 class="text-error-500">This header is error color</h4> <h5 class="mt-6 mb-2">Border</h5> Same principle applies to border, but there are also border width <span class="code-inline"></span> and type <span class="code-inline"></span> helpers. <!> <div class="border-2 border-secondary-600 p-4">This div has secondary color border</div>`,
+		1
+	),
+	Color[$.FILENAME],
+	[
+		[6, 0],
+		[7, 0, [[9, 2], [10, 2], [12, 2], [19, 2]]],
+		[27, 0],
+		[29, 0],
+		[33, 0],
+		[35, 0],
+		[37, 0],
+		[40, 0],
+		[42, 0],
+		[44, 0],
+		[46, 0],
+		[51, 0]
+	]
+);
+
+export default function Color($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Color);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var span = $.sibling($.first_child(fragment), 6);
+
+	span.textContent = '.bg-{color}-{variant}';
+
+	var node = $.sibling(span, 2);
+
+	$.add_svelte_meta(
+		() => Code(node, {
+			code: '<div class="bg-deep-purple-500 text-white p-4">This div is deep purple.</div>'
+		}),
+		'component',
+		Color,
+		31,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	var span_1 = $.sibling(node, 6);
+
+	span_1.textContent = '.text-{color}-{variant}';
+
+	var node_1 = $.sibling(span_1, 2);
+
+	$.add_svelte_meta(() => Code(node_1, { code: '<h4 class="text-error-500">This header is error</h4>' }), 'component', Color, 39, 0, { componentTag: 'Code' });
+
+	var span_2 = $.sibling(node_1, 6);
+
+	span_2.textContent = 'border-{n}';
+
+	var span_3 = $.sibling(span_2, 2);
+
+	span_3.textContent = 'border-{solid|dashed|dotted|none}';
+
+	var node_2 = $.sibling(span_3, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_2, {
+			code: '<div class="border-2 border-secondary-600 p-4">This div has secondary border</div>'
+		}),
+		'component',
+		Color,
+		48,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	$.next(2);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 8302 src/routes/components/buttons.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Buttons[$.FILENAME] = 'src/routes/components/buttons.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Button from "components/Button";
+import Icon from "components/Icon";
+import Code from "docs/Code.svelte";
+import PropsTable from "docs/PropsTable.svelte";
+import buttons from "examples/buttons.txt";
+
+var root = $.add_locations($.from_html(`<blockquote class="pl-8 mt-2 mb-10 border-l-8 border-primary-300 text-lg" cite="https://material.io/components/buttons/"><p>Buttons allow users to take actions, and make choices, with a single tap.</p></blockquote> <h6 class="mb-3 mt-6">Basic</h6> <div class="py-2"><!></div> <h6 class="mb-3 mt-6">Light</h6> <div class="py-2"><!></div> <h6 class="mb-3 mt-6">Dark</h6> <div class="py-2"><!></div> <h6 class="mb-3 mt-6">Block</h6> <div class="py-2"><!></div> <!> <h6 class="mb-3 mt-6">Outlined</h6> <div class="py-2"><!></div> <h6 class="mb-3 mt-6">As anchor</h6> <div class="py-2"><!></div> <h6 class="mb-3 mt-6">Text</h6> <div class="py-2"><!></div> <h6 class="mb-3 mt-6">Disabled</h6> <div class="py-2"><!></div> <h6 class="mb-3 mt-6">FAB <a class="a" href="https://material.io/components/buttons-floating-action-button/">(Floating action button)</a></h6> <div class="py-2"><!></div> <h6 class="mb-3 mt-6">Fab flat</h6> <div class="py-2"><!></div> <!>`, 1), Buttons[$.FILENAME], [
+	[10, 0, [[13, 2]]],
+	[16, 0],
+	[17, 0],
+	[21, 0],
+	[22, 0],
+	[28, 0],
+	[29, 0],
+	[33, 0],
+	[34, 0],
+	[59, 0],
+	[60, 0],
+	[64, 0],
+	[65, 0],
+	[74, 0],
+	[75, 0],
+	[79, 0],
+	[80, 0],
+	[84, 0, [[84, 26]]],
+	[85, 0],
+	[89, 0],
+	[90, 0]
+]);
+
+export default function Buttons($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Buttons);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var div = $.sibling($.first_child(fragment), 4);
+	var node = $.child(div);
+
+	$.add_svelte_meta(
+		() => Button(node, {
+			children: $.wrap_snippet(Buttons, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text = $.text('Button');
+
+				$.append($$anchor, text);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Buttons,
+		18,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div);
+
+	var div_1 = $.sibling(div, 4);
+	var node_1 = $.child(div_1);
+
+	$.add_svelte_meta(
+		() => Button(node_1, {
+			light: true,
+			children: $.wrap_snippet(Buttons, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_1 = $.text('Button');
+
+				$.append($$anchor, text_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Buttons,
+		23,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_1);
+
+	var div_2 = $.sibling(div_1, 4);
+	var node_2 = $.child(div_2);
+
+	$.add_svelte_meta(
+		() => Button(node_2, {
+			dark: true,
+			children: $.wrap_snippet(Buttons, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_2 = $.text('Button');
+
+				$.append($$anchor, text_2);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Buttons,
+		30,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_2);
+
+	var div_3 = $.sibling(div_2, 4);
+	var node_3 = $.child(div_3);
+
+	$.add_svelte_meta(
+		() => Button(node_3, {
+			color: 'alert',
+			dark: true,
+			block: true,
+			children: $.wrap_snippet(Buttons, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_3 = $.text('Button');
+
+				$.append($$anchor, text_3);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Buttons,
+		35,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_3);
+
+	var node_4 = $.sibling(div_3, 2);
+
+	$.add_svelte_meta(
+		() => PropsTable(node_4, {
+			data: [
+				{
+					prop: "value",
+					description: "Bound boolean value",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "color",
+					description: "Color variant, accepts any of the main colors described in Tailwind config",
+					type: "String",
+					default: "primary"
+				},
+
+				{
+					prop: "outlined",
+					description: "Outlined variant",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "text",
+					description: "Text button variant (transparent background)",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "block",
+					description: "Full block width button",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "disabled",
+					description: "Disabled state",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "icon",
+					description: "Icon button variant",
+					type: "String",
+					default: "null"
+				},
+
+				{
+					prop: "small",
+					description: "Smaller size",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "light",
+					description: "Lighter variant",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "dark",
+					description: "Darker variant",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "flat",
+					description: "Flat variant",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "iconClass",
+					description: "List of classes to pass down to icon",
+					type: "String",
+					default: "empty string"
+				},
+
+				{
+					prop: "href",
+					description: "Link URL",
+					type: "String",
+					default: "null"
+				},
+
+				{
+					prop: "add",
+					description: "List of classes to add to the component",
+					type: "String",
+					default: "empty string"
+				},
+
+				{
+					prop: "remove",
+					description: "List of classes to remove from the component",
+					type: "String",
+					default: "empty string"
+				},
+
+				{
+					prop: "replace",
+					description: "List of classes to replace in the component",
+					type: "Object",
+					default: "{}"
+				}
+			]
+		}),
+		'component',
+		Buttons,
+		38,
+		0,
+		{ componentTag: 'PropsTable' }
+	);
+
+	var div_4 = $.sibling(node_4, 4);
+	var node_5 = $.child(div_4);
+
+	$.add_svelte_meta(
+		() => Button(node_5, {
+			color: 'secondary',
+			light: true,
+			block: true,
+			outlined: true,
+			children: $.wrap_snippet(Buttons, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_4 = $.text('Button');
+
+				$.append($$anchor, text_4);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Buttons,
+		61,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_4);
+
+	var div_5 = $.sibling(div_4, 4);
+	var node_6 = $.child(div_5);
+
+	$.add_svelte_meta(
+		() => Button(node_6, {
+			color: 'secondary',
+			light: true,
+			block: true,
+			outlined: true,
+			children: $.wrap_snippet(Buttons, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_5 = $.text('Button');
+
+				$.append($$anchor, text_5);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Buttons,
+		66,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_5);
+
+	var div_6 = $.sibling(div_5, 4);
+	var node_7 = $.child(div_6);
+
+	$.add_svelte_meta(
+		() => Button(node_7, {
+			text: true,
+			children: $.wrap_snippet(Buttons, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_6 = $.text('Button');
+
+				$.append($$anchor, text_6);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Buttons,
+		76,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_6);
+
+	var div_7 = $.sibling(div_6, 4);
+	var node_8 = $.child(div_7);
+
+	$.add_svelte_meta(
+		() => Button(node_8, {
+			block: true,
+			disabled: true,
+			children: $.wrap_snippet(Buttons, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_7 = $.text('Button');
+
+				$.append($$anchor, text_7);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Buttons,
+		81,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_7);
+
+	var div_8 = $.sibling(div_7, 4);
+	var node_9 = $.child(div_8);
+
+	$.add_svelte_meta(() => Button(node_9, { color: 'alert', icon: 'change_history' }), 'component', Buttons, 86, 2, { componentTag: 'Button' });
+	$.reset(div_8);
+
+	var div_9 = $.sibling(div_8, 4);
+	var node_10 = $.child(div_9);
+
+	$.add_svelte_meta(
+		() => Button(node_10, {
+			color: 'error',
+			icon: 'change_history',
+			text: true,
+			light: true,
+			flat: true
+		}),
+		'component',
+		Buttons,
+		91,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_9);
+
+	var node_11 = $.sibling(div_9, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_11, {
+			get code() {
+				return buttons;
+			}
+		}),
+		'component',
+		Buttons,
+		94,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 4981 src/routes/components/cards.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Cards[$.FILENAME] = 'src/routes/components/cards.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Card from "../../components/Card";
+import Button from "../../components/Button";
+import Image from "../../components/Image";
+import Code from "docs/Code.svelte";
+import PropsTable from "docs/PropsTable.svelte";
+import card from "examples/card.txt";
+
+var root = $.add_locations($.from_html(`<div slot="title"><!></div>`), Cards[$.FILENAME], [[13, 2]]);
+var root_1 = $.add_locations($.from_html(`<div slot="media"><!></div>`), Cards[$.FILENAME], [[20, 2]]);
+var root_2 = $.add_locations($.from_html(`<div slot="text" class="p-5 pb-0 pt-3 text-gray-700 body-2">The three little kittens, they lost their mittens, <br/> And they began to cry, <br/> "Oh, mother dear, we sadly fear, <br/> That we have lost our mittens."</div>`), Cards[$.FILENAME], [[23, 2, [[25, 4], [27, 4], [29, 4]]]]);
+var root_3 = $.add_locations($.from_html(`<div slot="actions"><div class="p-2"><!> <!></div></div>`), Cards[$.FILENAME], [[32, 2, [[33, 4]]]]);
+var root_4 = $.from_html(`<!> <!> <!>`, 1);
+
+export default function Cards($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Cards);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_4();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.component(node, () => Card.Card, ($$anchor, Card_Card) => {
+			Card_Card($$anchor, {
+				class: 'dark:bg-gray-200',
+				$$slots: {
+					title: ($$anchor, $$slotProps) => {
+						var div = root();
+						var node_1 = $.child(div);
+
+						$.add_svelte_meta(
+							() => $.component(node_1, () => Card.Title, ($$anchor, Card_Title) => {
+								Card_Title($$anchor, {
+									class: 'dark:text-black',
+									title: 'The three little kittens',
+									subheader: 'A kitten poem',
+									avatar: 'https://placekitten.com/64/64'
+								});
+							}),
+							'component',
+							Cards,
+							14,
+							4,
+							{ componentTag: 'Card.Title' }
+						);
+
+						$.reset(div);
+						root.hydrate_assign_locations(div);
+						$.append($$anchor, div);
+					},
+
+					media: ($$anchor, $$slotProps) => {
+						var div_1 = root_1();
+						var node_2 = $.child(div_1);
+
+						$.add_svelte_meta(
+							() => Image(node_2, {
+								class: 'w-full',
+								src: 'https://placekitten.com/300/200',
+								alt: 'kitty'
+							}),
+							'component',
+							Cards,
+							21,
+							4,
+							{ componentTag: 'Image' }
+						);
+
+						$.reset(div_1);
+						root_1.hydrate_assign_locations(div_1);
+						$.append($$anchor, div_1);
+					},
+
+					text: ($$anchor, $$slotProps) => {
+						var div_2 = root_2();
+
+						root_2.hydrate_assign_locations(div_2);
+						$.append($$anchor, div_2);
+					},
+
+					actions: ($$anchor, $$slotProps) => {
+						var div_3 = root_3();
+						var div_4 = $.child(div_3);
+						var node_3 = $.child(div_4);
+
+						$.add_svelte_meta(
+							() => Button(node_3, {
+								text: true,
+								children: $.wrap_snippet(Cards, ($$anchor, $$slotProps) => {
+									$.next();
+
+									var text = $.text('OK');
+
+									$.append($$anchor, text);
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							Cards,
+							34,
+							6,
+							{ componentTag: 'Button' }
+						);
+
+						var node_4 = $.sibling(node_3, 2);
+
+						$.add_svelte_meta(
+							() => Button(node_4, {
+								text: true,
+								children: $.wrap_snippet(Cards, ($$anchor, $$slotProps) => {
+									$.next();
+
+									var text_1 = $.text('Meow');
+
+									$.append($$anchor, text_1);
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							Cards,
+							35,
+							6,
+							{ componentTag: 'Button' }
+						);
+
+						$.reset(div_4);
+						$.reset(div_3);
+						root_3.hydrate_assign_locations(div_3);
+						$.append($$anchor, div_3);
+					}
+				}
+			});
+		}),
+		'component',
+		Cards,
+		12,
+		0,
+		{ componentTag: 'Card.Card' }
+	);
+
+	var node_5 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => PropsTable(node_5, {
+			data: [
+				{
+					prop: "hover",
+					default: "true",
+					description: "Enable hover elevation",
+					type: "Boolean"
+				},
+
+				{
+					prop: "elevation",
+					default: "1",
+					description: "Default elevation value",
+					type: "Number"
+				},
+
+				{
+					prop: "hoverElevation",
+					default: "8",
+					description: "Hover elevation value",
+					type: "Number"
+				},
+
+				{
+					prop: "classes",
+					default: `rounded inline-flex flex-col overflow-hidden duration-200 ease-in`,
+					description: "String of root element classes",
+					type: "String"
+				}
+			]
+		}),
+		'component',
+		Cards,
+		40,
+		0,
+		{ componentTag: 'PropsTable' }
+	);
+
+	var node_6 = $.sibling(node_5, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_6, {
+			get code() {
+				return card;
+			}
+		}),
+		'component',
+		Cards,
+		49,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1427 src/routes/components/cards.svelte	warnings.json
+[
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 13,
+			"column": 7,
+			"character": 334
+		},
+		"end": {
+			"line": 13,
+			"column": 19,
+			"character": 346
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 20,
+			"column": 7,
+			"character": 529
+		},
+		"end": {
+			"line": 20,
+			"column": 19,
+			"character": 541
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 23,
+			"column": 7,
+			"character": 638
+		},
+		"end": {
+			"line": 23,
+			"column": 18,
+			"character": 649
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 32,
+			"column": 7,
+			"character": 898
+		},
+		"end": {
+			"line": 32,
+			"column": 21,
+			"character": 912
+		}
+	}
+]
+
+=== 6433 src/routes/components/chips.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Chips[$.FILENAME] = 'src/routes/components/chips.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Chip from "components/Chip";
+import Button from "components/Button";
+import Snackbar from "components/Snackbar";
+import Code from "docs/Code.svelte";
+import chip from "examples/chip.txt";
+import chipOutlined from "examples/chip-outlined.txt";
+
+var root = $.add_locations($.from_html(`<div slot="action"><!></div>`), Chips[$.FILENAME], [[74, 2]]);
+var root_1 = $.add_locations($.from_html(`<div slot="action"><!></div>`), Chips[$.FILENAME], [[81, 2]]);
+var root_2 = $.add_locations($.from_html(`<h5 class="mt-6 mb-2">Basic</h5> <!> <div class="my-4"><!></div> <h5 class="mt-6 mb-2">Outlined</h5> <!> <!> <!> <!> <div class="my-4"><!></div> <!> <!>`, 1), Chips[$.FILENAME], [[14, 0], [23, 0], [27, 0], [68, 0]]);
+
+export default function Chips($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Chips);
+
+	let closed = false;
+	let clicked = false;
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_2();
+	var node = $.sibling($.first_child(fragment), 2);
+
+	$.add_svelte_meta(
+		() => Chip(node, {
+			icon: 'face',
+			selectable: true,
+			$$events: { close: () => closed = true, click: () => clicked = true },
+			children: $.wrap_snippet(Chips, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text = $.text('test');
+
+				$.append($$anchor, text);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Chips,
+		15,
+		0,
+		{ componentTag: 'Chip' }
+	);
+
+	var div = $.sibling(node, 2);
+	var node_1 = $.child(div);
+
+	$.add_svelte_meta(
+		() => Code(node_1, {
+			get code() {
+				return chip;
+			}
+		}),
+		'component',
+		Chips,
+		24,
+		2,
+		{ componentTag: 'Code' }
+	);
+
+	$.reset(div);
+
+	var node_2 = $.sibling(div, 4);
+
+	$.add_svelte_meta(
+		() => Chip(node_2, {
+			icon: 'pan_tool',
+			outlined: true,
+			removable: true,
+			selectable: true,
+			$$events: { close: () => closed = true, click: () => clicked = true },
+			children: $.wrap_snippet(Chips, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_1 = $.text('Cats');
+
+				$.append($$anchor, text_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Chips,
+		28,
+		0,
+		{ componentTag: 'Chip' }
+	);
+
+	var node_3 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(
+		() => Chip(node_3, {
+			icon: 'print',
+			outlined: true,
+			removable: true,
+			selectable: true,
+			color: 'blue',
+			$$events: { close: () => closed = true, click: () => clicked = true },
+			children: $.wrap_snippet(Chips, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_2 = $.text('Dogs');
+
+				$.append($$anchor, text_2);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Chips,
+		37,
+		0,
+		{ componentTag: 'Chip' }
+	);
+
+	var node_4 = $.sibling(node_3, 2);
+
+	$.add_svelte_meta(
+		() => Chip(node_4, {
+			icon: 'pageview',
+			outlined: true,
+			removable: true,
+			selectable: true,
+			color: 'alert',
+			$$events: { close: () => closed = true, click: () => clicked = true },
+			children: $.wrap_snippet(Chips, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_3 = $.text('Plants');
+
+				$.append($$anchor, text_3);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Chips,
+		47,
+		0,
+		{ componentTag: 'Chip' }
+	);
+
+	var node_5 = $.sibling(node_4, 2);
+
+	$.add_svelte_meta(
+		() => Chip(node_5, {
+			icon: 'pets',
+			outlined: true,
+			removable: true,
+			selectable: true,
+			color: 'secondary',
+			$$events: { close: () => closed = true, click: () => clicked = true },
+			children: $.wrap_snippet(Chips, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_4 = $.text('Parents');
+
+				$.append($$anchor, text_4);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Chips,
+		57,
+		0,
+		{ componentTag: 'Chip' }
+	);
+
+	var div_1 = $.sibling(node_5, 2);
+	var node_6 = $.child(div_1);
+
+	$.add_svelte_meta(
+		() => Code(node_6, {
+			lang: 'javascript',
+			get code() {
+				return chipOutlined;
+			}
+		}),
+		'component',
+		Chips,
+		69,
+		2,
+		{ componentTag: 'Code' }
+	);
+
+	$.reset(div_1);
+
+	var node_7 = $.sibling(div_1, 2);
+
+	$.add_svelte_meta(
+		() => Snackbar(node_7, {
+			get value() {
+				return closed;
+			},
+
+			set value($$value) {
+				closed = $$value;
+			},
+
+			children: $.wrap_snippet(Chips, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_5 = $.text('Chip was removed successfully.');
+
+				$.append($$anchor, text_5);
+			}),
+
+			$$slots: {
+				default: true,
+				action: ($$anchor, $$slotProps) => {
+					var div_2 = root();
+					var node_8 = $.child(div_2);
+
+					$.add_svelte_meta(
+						() => Button(node_8, {
+							text: true,
+							$$events: { click: () => closed = false },
+							children: $.wrap_snippet(Chips, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_6 = $.text('Dismiss');
+
+								$.append($$anchor, text_6);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Chips,
+						75,
+						4,
+						{ componentTag: 'Button' }
+					);
+
+					$.reset(div_2);
+					root.hydrate_assign_locations(div_2);
+					$.append($$anchor, div_2);
+				}
+			}
+		}),
+		'component',
+		Chips,
+		72,
+		0,
+		{ componentTag: 'Snackbar' }
+	);
+
+	var node_9 = $.sibling(node_7, 2);
+
+	$.add_svelte_meta(
+		() => Snackbar(node_9, {
+			get value() {
+				return clicked;
+			},
+
+			set value($$value) {
+				clicked = $$value;
+			},
+
+			children: $.wrap_snippet(Chips, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_7 = $.text('Chip was clicked successfully.');
+
+				$.append($$anchor, text_7);
+			}),
+
+			$$slots: {
+				default: true,
+				action: ($$anchor, $$slotProps) => {
+					var div_3 = root_1();
+					var node_10 = $.child(div_3);
+
+					$.add_svelte_meta(
+						() => Button(node_10, {
+							text: true,
+							$$events: { click: () => clicked = false },
+							children: $.wrap_snippet(Chips, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_8 = $.text('Dismiss');
+
+								$.append($$anchor, text_8);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Chips,
+						82,
+						4,
+						{ componentTag: 'Button' }
+					);
+
+					$.reset(div_3);
+					root_1.hydrate_assign_locations(div_3);
+					$.append($$anchor, div_3);
+				}
+			}
+		}),
+		'component',
+		Chips,
+		79,
+		0,
+		{ componentTag: 'Snackbar' }
+	);
+
+	root_2.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 5485 src/routes/components/chips.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 18,
+			"column": 2,
+			"character": 397
+		},
+		"end": {
+			"line": 18,
+			"column": 34,
+			"character": 429
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 2,
+			"character": 432
+		},
+		"end": {
+			"line": 19,
+			"column": 35,
+			"character": 465
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 33,
+			"column": 2,
+			"character": 631
+		},
+		"end": {
+			"line": 33,
+			"column": 34,
+			"character": 663
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 34,
+			"column": 2,
+			"character": 666
+		},
+		"end": {
+			"line": 34,
+			"column": 35,
+			"character": 699
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 43,
+			"column": 2,
+			"character": 790
+		},
+		"end": {
+			"line": 43,
+			"column": 34,
+			"character": 822
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 44,
+			"column": 2,
+			"character": 825
+		},
+		"end": {
+			"line": 44,
+			"column": 35,
+			"character": 858
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 53,
+			"column": 2,
+			"character": 953
+		},
+		"end": {
+			"line": 53,
+			"column": 34,
+			"character": 985
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 54,
+			"column": 2,
+			"character": 988
+		},
+		"end": {
+			"line": 54,
+			"column": 35,
+			"character": 1021
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 63,
+			"column": 2,
+			"character": 1118
+		},
+		"end": {
+			"line": 63,
+			"column": 34,
+			"character": 1150
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 64,
+			"column": 2,
+			"character": 1153
+		},
+		"end": {
+			"line": 64,
+			"column": 35,
+			"character": 1186
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 74,
+			"column": 7,
+			"character": 1354
+		},
+		"end": {
+			"line": 74,
+			"column": 20,
+			"character": 1367
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 75,
+			"column": 17,
+			"character": 1386
+		},
+		"end": {
+			"line": 75,
+			"column": 50,
+			"character": 1419
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 81,
+			"column": 7,
+			"character": 1531
+		},
+		"end": {
+			"line": 81,
+			"column": 20,
+			"character": 1544
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 82,
+			"column": 17,
+			"character": 1563
+		},
+		"end": {
+			"line": 82,
+			"column": 51,
+			"character": 1597
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`closed` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 10,
+			"column": 6,
+			"character": 279
+		},
+		"end": {
+			"line": 10,
+			"column": 12,
+			"character": 285
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`clicked` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 11,
+			"column": 6,
+			"character": 301
+		},
+		"end": {
+			"line": 11,
+			"column": 13,
+			"character": 308
+		}
+	}
+]
+
+=== 2699 src/routes/components/data-tables.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Data_tables[$.FILENAME] = 'src/routes/components/data-tables.svelte';
+
+import * as $ from 'svelte/internal/client';
+import DataTable from "components/DataTable";
+import Image from "components/Image";
+import Code from "docs/Code.svelte";
+import table from "examples/table.txt";
+
+var root = $.add_locations($.from_html(`<div class="overflow-auto p-1"><!> <!></div>`), Data_tables[$.FILENAME], [[25, 0]]);
+
+export default function Data_tables($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Data_tables);
+
+	let data = [];
+	let loading = true;
+
+	async function getData() {
+		if ($.strict_equals(typeof window, "undefined")) return;
+
+		loading = true;
+
+		const res = (await $.track_reactivity_loss(fetch("data.json")))();
+		const body = (await $.track_reactivity_loss(res.json()))();
+
+		data = body._embedded.episodes;
+		setTimeout(() => loading = false, 500);
+	}
+
+	getData();
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	var node = $.child(div);
+
+	{
+		let $0 = $.derived(() => [
+			{ label: "ID", field: "id", class: "md:w-10" },
+			{
+				label: "Ep.",
+				value: (v) => `S${v.season}E${v.number}`,
+				class: "md:w-10",
+				editable: false
+			},
+			{ field: "name", class: "md:w-10" },
+			{
+				field: "summary",
+				textarea: true,
+				value: (v) => v && v.summary ? v.summary : "",
+				add: "text-sm text-gray-700 caption md:w-full sm:w-64",
+				remove: "text-right",
+				headerRemove: "justify-end",
+				iconAfter: true
+			},
+
+			{
+				field: "thumbnail",
+				component: Image,
+				componentProps: (v) => v && v.image
+					? {
+						src: v.image.medium.replace("http", "https"),
+						class: 'h-full',
+						height: 100,
+						alt: v.name
+					}
+					: {},
+				class: "w-48",
+				sortable: false,
+				editable: false,
+				headerRemove: "justify-end"
+			}
+		]);
+
+		$.add_svelte_meta(
+			() => DataTable(node, {
+				get data() {
+					return data;
+				},
+
+				get loading() {
+					return loading;
+				},
+
+				get columns() {
+					return $.get($0);
+				},
+
+				$$events: {
+					update: ({ detail }) => {
+						const { column, item, value } = detail;
+						const index = data.findIndex((i) => $.strict_equals(i.id, item.id));
+
+						data[index][column.field] = value;
+					}
+				}
+			}),
+			'component',
+			Data_tables,
+			26,
+			2,
+			{ componentTag: 'DataTable' }
+		);
+	}
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_1, {
+			get code() {
+				return table;
+			}
+		}),
+		'component',
+		Data_tables,
+		68,
+		2,
+		{ componentTag: 'Code' }
+	);
+
+	$.reset(div);
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 1034 src/routes/components/data-tables.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:update` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 29,
+			"column": 4,
+			"character": 578
+		},
+		"end": {
+			"line": 35,
+			"column": 6,
+			"character": 761
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`data` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 7,
+			"column": 6,
+			"character": 185
+		},
+		"end": {
+			"line": 7,
+			"column": 10,
+			"character": 189
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`loading` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 8,
+			"column": 6,
+			"character": 202
+		},
+		"end": {
+			"line": 8,
+			"column": 13,
+			"character": 209
+		}
+	}
+]
+
+=== 1427 src/routes/components/date-pickers.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Date_pickers[$.FILENAME] = 'src/routes/components/date-pickers.svelte';
+
+import * as $ from 'svelte/internal/client';
+import DatePicker from "components/DatePicker";
+import Code from "docs/Code.svelte";
+import datepickers from "examples/date-pickers.txt";
+
+var root = $.add_locations($.from_html(`<div><small> </small></div> <!> <!>`, 1), Date_pickers[$.FILENAME], [[9, 0, [[10, 0]]]]);
+
+export default function Date_pickers($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Date_pickers);
+
+	let selected;
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var div = $.first_child(fragment);
+	var small = $.child(div);
+	var text = $.only_child(small);
+
+	$.reset(div);
+
+	var node = $.sibling(div, 2);
+
+	$.add_svelte_meta(() => DatePicker(node, { $$events: { change: (i) => selected = i.detail } }), 'component', Date_pickers, 12, 0, { componentTag: 'DatePicker' });
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_1, {
+			get code() {
+				return datepickers;
+			}
+		}),
+		'component',
+		Date_pickers,
+		14,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	$.template_effect(($0) => $.set_text(text, `I selected ${$0 ?? ''}`), [() => selected ? selected.toLocaleDateString() : "nothing"]);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 692 src/routes/components/date-pickers.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 12,
+			"column": 12,
+			"character": 287
+		},
+		"end": {
+			"line": 12,
+			"column": 49,
+			"character": 324
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`selected` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 6,
+			"column": 6,
+			"character": 160
+		},
+		"end": {
+			"line": 6,
+			"column": 14,
+			"character": 168
+		}
+	}
+]
+
+=== 6279 src/routes/components/dialogs.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Dialogs[$.FILENAME] = 'src/routes/components/dialogs.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Button from "components/Button";
+import Dialog from "components/Dialog";
+import Code from "docs/Code.svelte";
+import dialog from "examples/dialog.txt";
+
+var root = $.add_locations($.from_html(`<div class="text-gray-700 dark:text-gray-100">I'm not sure about today's weather.</div>`), Dialogs[$.FILENAME], [[13, 2]]);
+var root_1 = $.add_locations($.from_html(`<h5 slot="title">What do you think?</h5>`), Dialogs[$.FILENAME], [[12, 2]]);
+var root_2 = $.add_locations($.from_html(`<div slot="actions"><!> <!></div>`), Dialogs[$.FILENAME], [[14, 2]]);
+var root_3 = $.add_locations($.from_html(`<div class="text-gray-700 dark:text-gray-100">Doubt it.</div>`), Dialogs[$.FILENAME], [[22, 2]]);
+var root_4 = $.add_locations($.from_html(`<h5 slot="title">Do you think you can close me by clicking outside?</h5>`), Dialogs[$.FILENAME], [[21, 2]]);
+var root_5 = $.add_locations($.from_html(`<div slot="actions"><!> <!></div>`), Dialogs[$.FILENAME], [[23, 2]]);
+var root_6 = $.add_locations($.from_html(`<!> <!> <div class="py-2"><!></div> <div class="py-2"><!></div> <!>`, 1), Dialogs[$.FILENAME], [[29, 0], [33, 0]]);
+
+export default function Dialogs($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Dialogs);
+
+	let showDialog = false;
+	let showDialog2 = false;
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_6();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Dialog(node, {
+			get value() {
+				return showDialog;
+			},
+
+			set value($$value) {
+				showDialog = $$value;
+			},
+
+			children: $.wrap_snippet(Dialogs, ($$anchor, $$slotProps) => {
+				var div = root();
+
+				root.hydrate_assign_locations(div);
+				$.append($$anchor, div);
+			}),
+
+			$$slots: {
+				default: true,
+				title: ($$anchor, $$slotProps) => {
+					var h5 = root_1();
+
+					root_1.hydrate_assign_locations(h5);
+					$.append($$anchor, h5);
+				},
+
+				actions: ($$anchor, $$slotProps) => {
+					var div_1 = root_2();
+					var node_1 = $.child(div_1);
+
+					$.add_svelte_meta(
+						() => Button(node_1, {
+							text: true,
+							$$events: { click: () => showDialog = false },
+							children: $.wrap_snippet(Dialogs, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text = $.text('Disagree');
+
+								$.append($$anchor, text);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Dialogs,
+						15,
+						4,
+						{ componentTag: 'Button' }
+					);
+
+					var node_2 = $.sibling(node_1, 2);
+
+					$.add_svelte_meta(
+						() => Button(node_2, {
+							text: true,
+							$$events: { click: () => showDialog = false },
+							children: $.wrap_snippet(Dialogs, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_1 = $.text('Agree');
+
+								$.append($$anchor, text_1);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Dialogs,
+						16,
+						4,
+						{ componentTag: 'Button' }
+					);
+
+					$.reset(div_1);
+					root_2.hydrate_assign_locations(div_1);
+					$.append($$anchor, div_1);
+				}
+			}
+		}),
+		'component',
+		Dialogs,
+		11,
+		0,
+		{ componentTag: 'Dialog' }
+	);
+
+	var node_3 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Dialog(node_3, {
+			persistent: true,
+			get value() {
+				return showDialog2;
+			},
+
+			set value($$value) {
+				showDialog2 = $$value;
+			},
+
+			children: $.wrap_snippet(Dialogs, ($$anchor, $$slotProps) => {
+				var div_2 = root_3();
+
+				root_3.hydrate_assign_locations(div_2);
+				$.append($$anchor, div_2);
+			}),
+
+			$$slots: {
+				default: true,
+				title: ($$anchor, $$slotProps) => {
+					var h5_1 = root_4();
+
+					root_4.hydrate_assign_locations(h5_1);
+					$.append($$anchor, h5_1);
+				},
+
+				actions: ($$anchor, $$slotProps) => {
+					var div_3 = root_5();
+					var node_4 = $.child(div_3);
+
+					$.add_svelte_meta(
+						() => Button(node_4, {
+							text: true,
+							$$events: { click: () => showDialog2 = false },
+							children: $.wrap_snippet(Dialogs, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_2 = $.text('Yes');
+
+								$.append($$anchor, text_2);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Dialogs,
+						24,
+						4,
+						{ componentTag: 'Button' }
+					);
+
+					var node_5 = $.sibling(node_4, 2);
+
+					$.add_svelte_meta(
+						() => Button(node_5, {
+							text: true,
+							$$events: { click: () => showDialog2 = false },
+							children: $.wrap_snippet(Dialogs, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_3 = $.text('No');
+
+								$.append($$anchor, text_3);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Dialogs,
+						25,
+						4,
+						{ componentTag: 'Button' }
+					);
+
+					$.reset(div_3);
+					root_5.hydrate_assign_locations(div_3);
+					$.append($$anchor, div_3);
+				}
+			}
+		}),
+		'component',
+		Dialogs,
+		20,
+		0,
+		{ componentTag: 'Dialog' }
+	);
+
+	var div_4 = $.sibling(node_3, 2);
+	var node_6 = $.child(div_4);
+
+	$.add_svelte_meta(
+		() => Button(node_6, {
+			$$events: { click: () => showDialog = true },
+			children: $.wrap_snippet(Dialogs, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_4 = $.text('Show dialog');
+
+				$.append($$anchor, text_4);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Dialogs,
+		30,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_4);
+
+	var div_5 = $.sibling(div_4, 2);
+	var node_7 = $.child(div_5);
+
+	$.add_svelte_meta(
+		() => Button(node_7, {
+			color: 'secondary',
+			$$events: { click: () => showDialog2 = true },
+			children: $.wrap_snippet(Dialogs, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_5 = $.text('Show persistent dialog');
+
+				$.append($$anchor, text_5);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Dialogs,
+		34,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_5);
+
+	var node_8 = $.sibling(div_5, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_8, {
+			get code() {
+				return dialog;
+			}
+		}),
+		'component',
+		Dialogs,
+		37,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	root_6.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 4167 src/routes/components/dialogs.svelte	warnings.json
+[
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 12,
+			"column": 6,
+			"character": 280
+		},
+		"end": {
+			"line": 12,
+			"column": 18,
+			"character": 292
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 14,
+			"column": 7,
+			"character": 414
+		},
+		"end": {
+			"line": 14,
+			"column": 21,
+			"character": 428
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 15,
+			"column": 17,
+			"character": 447
+		},
+		"end": {
+			"line": 15,
+			"column": 54,
+			"character": 484
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 16,
+			"column": 17,
+			"character": 520
+		},
+		"end": {
+			"line": 16,
+			"column": 54,
+			"character": 557
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 21,
+			"column": 6,
+			"character": 644
+		},
+		"end": {
+			"line": 21,
+			"column": 18,
+			"character": 656
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 23,
+			"column": 7,
+			"character": 784
+		},
+		"end": {
+			"line": 23,
+			"column": 21,
+			"character": 798
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 24,
+			"column": 17,
+			"character": 817
+		},
+		"end": {
+			"line": 24,
+			"column": 55,
+			"character": 855
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 25,
+			"column": 17,
+			"character": 886
+		},
+		"end": {
+			"line": 25,
+			"column": 55,
+			"character": 924
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 30,
+			"column": 10,
+			"character": 986
+		},
+		"end": {
+			"line": 30,
+			"column": 46,
+			"character": 1022
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 34,
+			"column": 28,
+			"character": 1099
+		},
+		"end": {
+			"line": 34,
+			"column": 65,
+			"character": 1136
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`showDialog` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 7,
+			"column": 6,
+			"character": 183
+		},
+		"end": {
+			"line": 7,
+			"column": 16,
+			"character": 193
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`showDialog2` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 8,
+			"column": 6,
+			"character": 209
+		},
+		"end": {
+			"line": 8,
+			"column": 17,
+			"character": 220
+		}
+	}
+]
+
+=== 1819 src/routes/components/images.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Images[$.FILENAME] = 'src/routes/components/images.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Image from "components/Image";
+import Code from "docs/Code.svelte";
+import images from "examples/images.txt";
+
+var root = $.add_locations($.from_html(`<div class="my-8"><!></div>`), Images[$.FILENAME], [[18, 2]]);
+
+var root_1 = $.add_locations(
+	$.from_html(
+		`<p>Smelte includes convenience image component which is useful for lazyloading, but generally we recommend
+  using <a class="a" href="https://github.com/matyunya/svelte-image">Svelte Image</a>.</p> <!> <!>`,
+		1
+	),
+	Images[$.FILENAME],
+	[[10, 0, [[12, 8]]]]
+);
+
+export default function Images($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Images);
+
+	const range = [...new Array(50)];
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var node = $.sibling($.first_child(fragment), 2);
+
+	$.add_svelte_meta(
+		() => Code(node, {
+			get code() {
+				return images;
+			}
+		}),
+		'component',
+		Images,
+		15,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => $.each(node_1, 17, () => range, $.index, ($$anchor, _, i) => {
+			var div = root();
+			var node_2 = $.child(div);
+
+			$.add_svelte_meta(
+				() => Image(node_2, {
+					src: `https://placeimg.com/${400 + i}/${300 + i}/animals`,
+					alt: `Kitty ${i}`,
+					height: 400 + 1,
+					width: 300 + 1
+				}),
+				'component',
+				Images,
+				19,
+				4,
+				{ componentTag: 'Image' }
+			);
+
+			$.reset(div);
+			root.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		}),
+		'each',
+		Images,
+		17,
+		0
+	);
+
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 4722 src/routes/components/index.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Components[$.FILENAME] = 'src/routes/components/index.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Button from "components/Button";
+import Code from "docs/Code.svelte";
+
+var root = $.add_locations(
+	$.from_html(
+		`<h4 class="pb-8">Smelte components</h4> <p>Smelte components are built almost exclusively using Tailwind's utility classes
+  keeping CSS bundle size as minimal as possible. UI frameworks are notorious for
+  being hard to customize and we're still looking for appropriate solution given
+  utility-first nature of Tailwind. So for the most part components expose all of
+  their elements' classes as strings like, for instance, Button component has
+  "disabledClasses" prop defaulting to<br/> <span class="code-inline">bg-gray-300 text-gray-500 dark:bg-dark-400 pointer-events-none hover:bg-gray-300 cursor-default</span></p> <!> <div class="pt-8 pb-16"><!></div> <p>Say you need to adjust that background color, you may the "disabledClasses" prop<br/> <span class="code-inline">bg-gray-100 text-gray-700 dark:bg-dark-100 pointer-events-none hover:bg-gray-300 cursor-default</span></p> <!> <div class="pt-8 pb-16"><!></div> <p>This feels bulky to say the least but may still be the case if you need to modify those classes heavily.
+  Same prop also allows you to pass a function which accepts the same string as argument and returns your modified classes string:</p> <!> <div class="pt-8 pb-16"><!></div> <p>Using this approach Smelte is also able to imply which classes are actually being used
+  even dynamically which helps Purge CSS to get rid of unused classes at build time automatically.
+  Still it feels like this is a rather naive way of customizing components so please create an <a href="https://github.com/matyunya/smelte/issues/new">issue</a> on Github or <a href="mailto:matyunya@gmail.com">contact me directly</a> if you have an idea how to improve on this.</p>`,
+		1
+	),
+	Components[$.FILENAME],
+	[
+		[6, 0],
+		[8, 0, [[14, 38], [15, 2]]],
+		[20, 0],
+		[24, 0, [[25, 82], [26, 2]]],
+		[34, 0],
+		[41, 0],
+		[51, 0],
+		[58, 0, [[62, 2], [62, 81]]]
+	]
+);
+
+export default function Components($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Components);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 4);
+
+	$.add_svelte_meta(() => Code(node, { code: '<Button disabled>Disabled button</Button>' }), 'component', Components, 18, 0, { componentTag: 'Code' });
+
+	var div = $.sibling(node, 2);
+	var node_1 = $.child(div);
+
+	$.add_svelte_meta(
+		() => Button(node_1, {
+			disabled: true,
+			children: $.wrap_snippet(Components, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text = $.text('Disabled button');
+
+				$.append($$anchor, text);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Components,
+		21,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div);
+
+	var node_2 = $.sibling(div, 4);
+
+	$.add_svelte_meta(
+		() => Code(node_2, {
+			code: `<Button
+  disabledClasses="bg-gray-100 text-gray-500 dark:bg-dark-100 pointer-events-none hover:bg-gray-300 cursor-default"
+  disabled>Disabled button
+</Button>`
+		}),
+		'component',
+		Components,
+		29,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	var div_1 = $.sibling(node_2, 2);
+	var node_3 = $.child(div_1);
+
+	$.add_svelte_meta(
+		() => Button(node_3, {
+			disabledClasses: 'bg-gray-100 text-gray-500 dark:bg-dark-100 pointer-events-none hover:bg-gray-300 cursor-default',
+			disabled: true,
+			children: $.wrap_snippet(Components, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_1 = $.text('Disabled button');
+
+				$.append($$anchor, text_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Components,
+		35,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_1);
+
+	var node_4 = $.sibling(div_1, 4);
+
+	$.add_svelte_meta(
+		() => Code(node_4, {
+			code: `<Button
+  disabledClasses={i => i.replace(/(3|4)00/g, "100")}
+  disabled>Disabled button
+</Button>`
+		}),
+		'component',
+		Components,
+		46,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	var div_2 = $.sibling(node_4, 2);
+	var node_5 = $.child(div_2);
+
+	$.add_svelte_meta(
+		() => Button(node_5, {
+			disabledClasses: (i) => i.replace(/(3|4)00/g, "100"),
+			disabled: true,
+			children: $.wrap_snippet(Components, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_2 = $.text('Disabled button');
+
+				$.append($$anchor, text_2);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Components,
+		52,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_2);
+	$.next(2);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 9567 src/routes/components/lists.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Lists[$.FILENAME] = 'src/routes/components/lists.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Code from "docs/Code.svelte";
+import List from "components/List";
+import Icon from "components/Icon";
+import Tabs, { Tab } from "components/Tabs";
+import { darkMode } from "../../dark";
+import lists from "examples/lists.txt";
+import customLists from "examples/custom-lists.txt";
+import PropsTable from "docs/PropsTable.svelte";
+
+var root = $.add_locations($.from_html(`<div slot="content" class="flex items-center content-center overflow-hidden w-full bg-white h-full shadow-sm"><!> <!></div>`), Lists[$.FILENAME], [[72, 2]]);
+var root_1 = $.add_locations($.from_html(`<li slot="item"><div> </div></li>`), Lists[$.FILENAME], [[127, 2, [[128, 4]]]]);
+var root_2 = $.add_locations($.from_html(`<!> <h6 class="mb-3 mt-6">One-line</h6> <!> <h6 class="mb-3 mt-6">Two-line</h6> <!> <h6 class="mb-3 mt-6">Dense</h6> <!> <!> <h6 class="mb-3 mt-6">Custom list element using let:slots</h6> <small> </small> <!> <!>`, 1), Lists[$.FILENAME], [[111, 0], [113, 0], [116, 0], [122, 0], [124, 0]]);
+
+export default function Lists($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Lists);
+
+	let selected;
+
+	const listOneLine = [
+		{ text: "Item 1", icon: "favorite" },
+		{ text: "Item 2", icon: "favorite" },
+		{ text: "Item 3", icon: "favorite" }
+	];
+
+	const listTwoLines = [
+		{ text: "Item 1", icon: "favorite", subheading: "Subheading 1" },
+		{ text: "Item 2", icon: "favorite", subheading: "Subheading 2" },
+		{ text: "Item 3", icon: "favorite", subheading: "Subheading 3" }
+	];
+
+	let selectedItem = false;
+
+	const menu = [
+		{ to: "/components/text-fields", text: "Text fields" },
+		{ to: "/components/buttons", text: "Buttons" },
+		{
+			to: "/components/selection-controls#checkboxes",
+			text: "Checkboxes"
+		},
+
+		{
+			to: "/components/selection-controls#radio-buttons",
+			text: "Radio buttons"
+		},
+
+		{
+			to: "/components/selection-controls#switches",
+			text: "Switches"
+		},
+		{ to: "/components/lists", text: "Lists" }
+	];
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_2();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Tabs(node, {
+			selected: '1',
+			class: 'shadow mt-6 rounded-t-lg bg-dark-600',
+			notSelectedColor: 'white',
+			color: 'primary',
+			items: [
+				{ id: '1', text: 'List props', icon: 'list' },
+				{ id: '2', text: 'List item props', icon: 'code' }
+			],
+			$$slots: {
+				content: ($$anchor, $$slotProps) => {
+					var div = root();
+					var node_1 = $.child(div);
+
+					$.add_svelte_meta(
+						() => Tab(node_1, {
+							id: '1',
+							get selected() {
+								return selected;
+							},
+
+							children: $.wrap_snippet(Lists, ($$anchor, $$slotProps) => {
+								$.add_svelte_meta(
+									() => PropsTable($$anchor, {
+										class: 'my-0 w-full',
+										data: [
+											{
+												prop: "value",
+												description: "Selected item value",
+												type: "String",
+												default: "empty string"
+											},
+
+											{
+												prop: "items",
+												description: "List items (item has id, value, to and text props)",
+												type: "Array",
+												default: "[]"
+											},
+
+											{
+												prop: "dense",
+												description: "Dense variant",
+												type: "Boolean",
+												default: "false"
+											},
+
+											{
+												prop: "navigation",
+												description: "Is navigation drawer list",
+												default: "false",
+												type: "Boolean"
+											},
+
+											{
+												prop: "select",
+												description: "Is dropdown selet",
+												default: "false",
+												type: "Boolean"
+											}
+										]
+									}),
+									'component',
+									Lists,
+									77,
+									6,
+									{ componentTag: 'PropsTable' }
+								);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Lists,
+						76,
+						4,
+						{ componentTag: 'Tab' }
+					);
+
+					var node_2 = $.sibling(node_1, 2);
+
+					$.add_svelte_meta(
+						() => Tab(node_2, {
+							id: '2',
+							get selected() {
+								return selected;
+							},
+
+							children: $.wrap_snippet(Lists, ($$anchor, $$slotProps) => {
+								$.add_svelte_meta(
+									() => PropsTable($$anchor, {
+										class: 'my-0 w-full',
+										data: [
+											{
+												prop: "icon",
+												description: "Prepend item with icon",
+												type: "String",
+												default: "empty string"
+											},
+
+											{
+												prop: "id",
+												description: "Item id",
+												type: "String",
+												default: "empty string"
+											},
+
+											{
+												prop: "value",
+												description: "Selected item value",
+												type: "String",
+												default: "empty string"
+											},
+
+											{
+												prop: "text",
+												description: "Item text",
+												type: "String",
+												default: "empty string"
+											},
+
+											{
+												prop: "subheading",
+												description: "Item subheading",
+												type: "String",
+												default: "empty string"
+											},
+
+											{
+												prop: "disabled",
+												description: "Disabled state",
+												type: "Boolean",
+												default: false
+											},
+
+											{
+												prop: "dense",
+												description: "Dense variant",
+												type: "Boolean",
+												default: false
+											},
+
+											{
+												prop: "navigation",
+												description: "Is navigation item",
+												type: "Boolean",
+												default: false
+											},
+
+											{
+												prop: "selected",
+												description: "Is selected",
+												type: "Boolean",
+												default: false
+											},
+
+											{
+												prop: "tabindex",
+												description: "Tab index",
+												type: "Number",
+												default: null
+											},
+
+											{
+												prop: "classes",
+												description: "Item wrapper classes",
+												type: "String",
+												default: "hover:bg-gray-transDark relative overflow-hidden duration-200 ease-in p-4 cursor-pointer text-gray-700 flex items-center z-10"
+											},
+
+											{
+												prop: "itemClasses",
+												description: "Additional item classes",
+												type: "String",
+												default: "empty string"
+											},
+
+											{
+												prop: "selectedClasses",
+												description: "Selected item classes",
+												type: "String",
+												default: "bg-gray-200 hover:bg-primary-transDark"
+											}
+										]
+									}),
+									'component',
+									Lists,
+									89,
+									6,
+									{ componentTag: 'PropsTable' }
+								);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Lists,
+						88,
+						4,
+						{ componentTag: 'Tab' }
+					);
+
+					$.reset(div);
+					root.hydrate_assign_locations(div);
+					$.append($$anchor, div);
+				}
+			}
+		}),
+		'component',
+		Lists,
+		62,
+		0,
+		{ componentTag: 'Tabs' }
+	);
+
+	var node_3 = $.sibling(node, 4);
+
+	$.add_svelte_meta(
+		() => List(node_3, {
+			get items() {
+				return listOneLine;
+			}
+		}),
+		'component',
+		Lists,
+		112,
+		0,
+		{ componentTag: 'List' }
+	);
+
+	var node_4 = $.sibling(node_3, 4);
+
+	$.add_svelte_meta(
+		() => List(node_4, {
+			get items() {
+				return listTwoLines;
+			}
+		}),
+		'component',
+		Lists,
+		114,
+		0,
+		{ componentTag: 'List' }
+	);
+
+	var node_5 = $.sibling(node_4, 4);
+
+	$.add_svelte_meta(
+		() => List(node_5, {
+			dense: true,
+			get items() {
+				return listTwoLines;
+			}
+		}),
+		'component',
+		Lists,
+		117,
+		0,
+		{ componentTag: 'List' }
+	);
+
+	var node_6 = $.sibling(node_5, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_6, {
+			get code() {
+				return lists;
+			}
+		}),
+		'component',
+		Lists,
+		120,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	var small = $.sibling(node_6, 4);
+	var text = $.only_child(small);
+	var node_7 = $.sibling(small, 2);
+
+	$.add_svelte_meta(
+		() => List(node_7, {
+			get items() {
+				return menu;
+			},
+			dense: true,
+			navigation: true,
+			get value() {
+				return selectedItem;
+			},
+
+			set value($$value) {
+				selectedItem = $$value;
+			},
+
+			$$slots: {
+				item: ($$anchor, $$slotProps) => {
+					const item = $.derived(() => $$slotProps.item);
+					var li = root_1();
+					var div_1 = $.child(li);
+					let classes;
+					var text_1 = $.only_child(div_1);
+
+					$.reset(li);
+
+					$.template_effect(() => {
+						classes = $.set_class(div_1, 1, 'cursor-pointer p-4 border-secondary-50 border my-2 border-solid duration-200 ease-in', null, classes, {
+							'bg-secondary-50': $.strict_equals(selectedItem, $.get(item).text)
+						});
+
+						$.set_text(text_1, `${$.strict_equals(selectedItem, $.get(item).text) ? '👌' : '🙅‍'} ${$.get(item).text ?? ''}`);
+					});
+
+					$.event('click', div_1, function click() {
+						return selectedItem = $.get(item).text;
+					});
+
+					root_1.hydrate_assign_locations(li);
+					$.append($$anchor, li);
+				}
+			}
+		}),
+		'component',
+		Lists,
+		126,
+		0,
+		{ componentTag: 'List' }
+	);
+
+	var node_8 = $.sibling(node_7, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_8, {
+			get code() {
+				return customLists;
+			}
+		}),
+		'component',
+		Lists,
+		137,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	$.template_effect(() => $.set_text(text, `I selected ${(selectedItem || "nothing") ?? ''}.`));
+	root_2.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2847 src/routes/components/lists.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 67,
+			"column": 2,
+			"character": 1473
+		},
+		"end": {
+			"line": 67,
+			"column": 14,
+			"character": 1485
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 73,
+			"column": 4,
+			"character": 1621
+		},
+		"end": {
+			"line": 73,
+			"column": 18,
+			"character": 1635
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 127,
+			"column": 18,
+			"character": 4418
+		},
+		"end": {
+			"line": 127,
+			"column": 26,
+			"character": 4426
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 131,
+			"column": 6,
+			"character": 4592
+		},
+		"end": {
+			"line": 131,
+			"column": 56,
+			"character": 4642
+		}
+	},
+	{
+		"code": "a11y_click_events_have_key_events",
+		"message": "Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type=\"button\">` or `<a>` might be more appropriate\nhttps://svelte.dev/e/a11y_click_events_have_key_events",
+		"start": {
+			"line": 128,
+			"column": 4,
+			"character": 4432
+		},
+		"end": {
+			"line": 133,
+			"column": 10,
+			"character": 4716
+		}
+	},
+	{
+		"code": "a11y_no_static_element_interactions",
+		"message": "`<div>` with a click handler must have an ARIA role\nhttps://svelte.dev/e/a11y_no_static_element_interactions",
+		"start": {
+			"line": 128,
+			"column": 4,
+			"character": 4432
+		},
+		"end": {
+			"line": 133,
+			"column": 10,
+			"character": 4716
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 130,
+			"column": 6,
+			"character": 4542
+		},
+		"end": {
+			"line": 130,
+			"column": 49,
+			"character": 4585
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`selectedItem` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 47,
+			"column": 6,
+			"character": 894
+		},
+		"end": {
+			"line": 47,
+			"column": 18,
+			"character": 906
+		}
+	}
+]
+
+=== 2637 src/routes/components/menus.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Menus[$.FILENAME] = 'src/routes/components/menus.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Button from "components/Button";
+import Menu from "components/Menu";
+import List from "components/List";
+import Select from "components/Select";
+import Icon from "components/Icon";
+import TextField from "components/TextField";
+import Slider from "components/Slider";
+import Code from "docs/Code.svelte";
+import menus from "examples/menus.txt";
+
+var root = $.add_locations($.from_html(`<div slot="activator"><!></div>`), Menus[$.FILENAME], [[29, 2]]);
+var root_1 = $.add_locations($.from_html(`<small> </small><br/> <!> <!>`, 1), Menus[$.FILENAME], [[26, 0], [26, 48]]);
+
+export default function Menus($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Menus);
+
+	let open = false;
+	let open2 = false;
+	let selected = "";
+
+	const items = [
+		{ value: 1, text: "One" },
+		{ value: 2, text: "Two" },
+		{ value: 3, text: "Three" },
+		{ value: 4, text: "Four" },
+		{ value: 5, text: "Five" }
+	];
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var small = $.first_child(fragment);
+	var text = $.only_child(small);
+	var node = $.sibling(small, 3);
+
+	$.add_svelte_meta(
+		() => Menu(node, {
+			get items() {
+				return items;
+			},
+
+			get open() {
+				return open;
+			},
+
+			set open($$value) {
+				open = $$value;
+			},
+
+			get value() {
+				return selected;
+			},
+
+			set value($$value) {
+				selected = $$value;
+			},
+
+			$$slots: {
+				activator: ($$anchor, $$slotProps) => {
+					var div = root();
+					var node_1 = $.child(div);
+
+					$.add_svelte_meta(
+						() => Button(node_1, {
+							$$events: { click: () => open = !open },
+							children: $.wrap_snippet(Menus, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_1 = $.text('A menu');
+
+								$.append($$anchor, text_1);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Menus,
+						30,
+						4,
+						{ componentTag: 'Button' }
+					);
+
+					$.reset(div);
+					root.hydrate_assign_locations(div);
+					$.append($$anchor, div);
+				}
+			}
+		}),
+		'component',
+		Menus,
+		28,
+		0,
+		{ componentTag: 'Menu' }
+	);
+
+	var node_2 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_2, {
+			get code() {
+				return menus;
+			}
+		}),
+		'component',
+		Menus,
+		34,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	$.template_effect(() => $.set_text(text, `Selected: ${(selected || 'nothing') ?? ''}`));
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1396 src/routes/components/menus.svelte	warnings.json
+[
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 29,
+			"column": 7,
+			"character": 743
+		},
+		"end": {
+			"line": 29,
+			"column": 23,
+			"character": 759
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 30,
+			"column": 12,
+			"character": 773
+		},
+		"end": {
+			"line": 30,
+			"column": 43,
+			"character": 804
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`open` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 13,
+			"column": 6,
+			"character": 386
+		},
+		"end": {
+			"line": 13,
+			"column": 10,
+			"character": 390
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`selected` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 15,
+			"column": 6,
+			"character": 427
+		},
+		"end": {
+			"line": 15,
+			"column": 14,
+			"character": 435
+		}
+	}
+]
+
+=== 2888 src/routes/components/navigation-drawers.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Navigation_drawers[$.FILENAME] = 'src/routes/components/navigation-drawers.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Checkbox from "components/Checkbox";
+import Code from "docs/Code.svelte";
+import { right, elevation, persistent, showNav } from "stores.js";
+import drawers from "examples/navigation-drawers.txt";
+
+var root = $.from_html(`<!> <!> <!> <!> <!>`, 1);
+
+export default function Navigation_drawers($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Navigation_drawers);
+
+	const $showNav = () => (
+		$.validate_store(showNav, 'showNav'),
+		$.store_get(showNav, '$showNav', $$stores)
+	);
+
+	const $elevation = () => (
+		$.validate_store(elevation, 'elevation'),
+		$.store_get(elevation, '$elevation', $$stores)
+	);
+
+	const $right = () => (
+		$.validate_store(right, 'right'),
+		$.store_get(right, '$right', $$stores)
+	);
+
+	const $persistent = () => (
+		$.validate_store(persistent, 'persistent'),
+		$.store_get(persistent, '$persistent', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Checkbox(node, {
+			label: 'Show drawer',
+			get checked() {
+				$.mark_store_binding();
+
+				return $showNav();
+			},
+
+			set checked($$value) {
+				$.store_set(showNav, $$value);
+			}
+		}),
+		'component',
+		Navigation_drawers,
+		10,
+		0,
+		{ componentTag: 'Checkbox' }
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Checkbox(node_1, {
+			label: 'With elevation',
+			get checked() {
+				$.mark_store_binding();
+
+				return $elevation();
+			},
+
+			set checked($$value) {
+				$.store_set(elevation, $$value);
+			}
+		}),
+		'component',
+		Navigation_drawers,
+		14,
+		0,
+		{ componentTag: 'Checkbox' }
+	);
+
+	var node_2 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(
+		() => Checkbox(node_2, {
+			label: 'Placed on the right',
+			get checked() {
+				$.mark_store_binding();
+
+				return $right();
+			},
+
+			set checked($$value) {
+				$.store_set(right, $$value);
+			}
+		}),
+		'component',
+		Navigation_drawers,
+		18,
+		0,
+		{ componentTag: 'Checkbox' }
+	);
+
+	var node_3 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(
+		() => Checkbox(node_3, {
+			label: 'Persistent',
+			get checked() {
+				$.mark_store_binding();
+
+				return $persistent();
+			},
+
+			set checked($$value) {
+				$.store_set(persistent, $$value);
+			}
+		}),
+		'component',
+		Navigation_drawers,
+		22,
+		0,
+		{ componentTag: 'Checkbox' }
+	);
+
+	var node_4 = $.sibling(node_3, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_4, {
+			get code() {
+				return drawers;
+			}
+		}),
+		'component',
+		Navigation_drawers,
+		27,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	$.append($$anchor, fragment);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 2694 src/routes/components/progress-indicators.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Progress_indicators[$.FILENAME] = 'src/routes/components/progress-indicators.svelte';
+
+import * as $ from 'svelte/internal/client';
+import ProgressLinear from "components/ProgressLinear";
+import ProgressCircular from "components/ProgressCircular";
+import Code from "docs/Code.svelte";
+import indicators from "examples/progress-indicators.txt";
+
+var root = $.add_locations($.from_html(`<h5 class="pb-4">Indefinite linear progress indicator</h5> <!> <h5 class="pt-6 pb-4">Definite linear progress indicator</h5> <small class="mb-3"> </small> <!> <h5 class="pt-6 pb-4">Indefinite circular progress indicator</h5> <!> <h5 class="pt-6 pb-4">Definite circular progress indicator</h5> <small class="mb-3"> </small> <!> <!>`, 1), Progress_indicators[$.FILENAME], [[24, 0], [27, 0], [29, 0], [32, 0], [35, 0], [37, 0]]);
+
+export default function Progress_indicators($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Progress_indicators);
+
+	let progress = 0;
+
+	function next() {
+		setTimeout(
+			() => {
+				if ($.strict_equals(progress, 100)) {
+					progress = 0;
+				}
+
+				progress += 1;
+				next();
+			},
+			100
+		);
+	}
+
+	next();
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 2);
+
+	$.add_svelte_meta(() => ProgressLinear(node, {}), 'component', Progress_indicators, 25, 0, { componentTag: 'ProgressLinear' });
+
+	var small = $.sibling(node, 4);
+	var text = $.only_child(small);
+	var node_1 = $.sibling(small, 2);
+
+	$.add_svelte_meta(
+		() => ProgressLinear(node_1, {
+			get progress() {
+				return progress;
+			}
+		}),
+		'component',
+		Progress_indicators,
+		30,
+		0,
+		{ componentTag: 'ProgressLinear' }
+	);
+
+	var node_2 = $.sibling(node_1, 4);
+
+	$.add_svelte_meta(() => ProgressCircular(node_2, {}), 'component', Progress_indicators, 33, 0, { componentTag: 'ProgressCircular' });
+
+	var small_1 = $.sibling(node_2, 4);
+	var text_1 = $.only_child(small_1);
+	var node_3 = $.sibling(small_1, 2);
+
+	$.add_svelte_meta(
+		() => ProgressCircular(node_3, {
+			get progress() {
+				return progress;
+			}
+		}),
+		'component',
+		Progress_indicators,
+		38,
+		0,
+		{ componentTag: 'ProgressCircular' }
+	);
+
+	var node_4 = $.sibling(node_3, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_4, {
+			get code() {
+				return indicators;
+			}
+		}),
+		'component',
+		Progress_indicators,
+		40,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	$.template_effect(() => {
+		$.set_text(text, `${progress ?? ''}%`);
+		$.set_text(text_1, `${progress ?? ''}%`);
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 352 src/routes/components/progress-indicators.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`progress` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 8,
+			"column": 6,
+			"character": 237
+		},
+		"end": {
+			"line": 8,
+			"column": 14,
+			"character": 245
+		}
+	}
+]
+
+=== 6818 src/routes/components/selection-controls.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Selection_controls[$.FILENAME] = 'src/routes/components/selection-controls.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Checkbox from "components/Checkbox";
+import { RadioButtonGroup } from "components/RadioButton";
+import Switch from "components/Switch";
+import Icon from "components/Icon";
+import Code from "docs/Code.svelte";
+import code from "examples/checkboxes.txt";
+import PropsTable from "docs/PropsTable.svelte";
+
+var root = $.add_locations($.from_html(`<blockquote class="pl-8 mt-2 mb-10 border-l-8 border-primary-300 text-lg" cite="https://material.io/components/selection-controls/"><p>Selection controls allow the user to select options.</p></blockquote> <h5 class="pb-8 pt-10" id="checkboxes">Checkboxes</h5> <!> <!> <!> <!> <h5 class="pb-8 pt-10" id="radio-buttons">Radio buttons</h5> <!> <!> <!> <!> <h5 class="pb-8 pt-10" id="switches">Switches</h5> <!> <!> <!> <!>`, 1), Selection_controls[$.FILENAME], [[12, 0, [[15, 2]]], [18, 0], [34, 0], [60, 0]]);
+
+export default function Selection_controls($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Selection_controls);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 4);
+
+	$.add_svelte_meta(() => Checkbox(node, { label: 'A checkbox' }), 'component', Selection_controls, 20, 0, { componentTag: 'Checkbox' });
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(() => Checkbox(node_1, { color: 'secondary', label: 'A colored checkbox' }), 'component', Selection_controls, 21, 0, { componentTag: 'Checkbox' });
+
+	var node_2 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(() => Checkbox(node_2, { disabled: true, label: 'A disabled checkbox' }), 'component', Selection_controls, 22, 0, { componentTag: 'Checkbox' });
+
+	var node_3 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(
+		() => PropsTable(node_3, {
+			data: [
+				{
+					prop: "value",
+					description: "Input value",
+					type: "Boolean",
+					default: "null"
+				},
+
+				{
+					prop: "color",
+					description: "Color variant, accepts any of the main colors described in Tailwind config",
+					type: "String",
+					default: "primary"
+				},
+
+				{
+					prop: "label",
+					description: "Input label",
+					type: "String",
+					default: "Empty&nbsp;string"
+				},
+
+				{
+					prop: "checked",
+					description: "Checked state",
+					default: false,
+					type: "Boolean"
+				},
+
+				{
+					prop: "disabled",
+					description: "Disabled state",
+					default: false,
+					type: "Boolean"
+				},
+
+				{
+					prop: "classes",
+					description: "Classes to pass down to checkbox wrapper",
+					default: "inline-flex items-center mb-2 cursor-pointer z-10",
+					type: "String"
+				}
+			]
+		}),
+		'component',
+		Selection_controls,
+		24,
+		0,
+		{ componentTag: 'PropsTable' }
+	);
+
+	var node_4 = $.sibling(node_3, 4);
+
+	$.add_svelte_meta(
+		() => RadioButtonGroup(node_4, {
+			name: 'test',
+			items: [{ value: 1, label: 'One' }, { value: 2, label: 'Two' }]
+		}),
+		'component',
+		Selection_controls,
+		36,
+		0,
+		{ componentTag: 'RadioButtonGroup' }
+	);
+
+	var node_5 = $.sibling(node_4, 2);
+
+	$.add_svelte_meta(
+		() => RadioButtonGroup(node_5, {
+			name: 'Colored test',
+			color: 'blue',
+			items: [{ value: 1, label: 'One' }, { value: 2, label: 'Two' }]
+		}),
+		'component',
+		Selection_controls,
+		40,
+		0,
+		{ componentTag: 'RadioButtonGroup' }
+	);
+
+	var node_6 = $.sibling(node_5, 2);
+
+	$.add_svelte_meta(
+		() => RadioButtonGroup(node_6, {
+			name: 'test-disabled',
+			disabled: true,
+			items: [{ value: 1, label: 'One' }, { value: 2, label: 'Two' }]
+		}),
+		'component',
+		Selection_controls,
+		45,
+		0,
+		{ componentTag: 'RadioButtonGroup' }
+	);
+
+	var node_7 = $.sibling(node_6, 2);
+
+	$.add_svelte_meta(
+		() => PropsTable(node_7, {
+			data: [
+				{
+					prop: "value",
+					description: "Input value",
+					type: "Boolean",
+					default: "null"
+				},
+
+				{
+					prop: "color",
+					description: "Color variant, accepts any of the main colors described in Tailwind config",
+					type: "String",
+					default: "primary"
+				},
+
+				{
+					prop: "label",
+					description: "Input label",
+					type: "String",
+					default: "Empty&nbsp;string"
+				},
+
+				{
+					prop: "selected",
+					description: "Selected state",
+					default: false,
+					type: "Boolean"
+				},
+
+				{
+					prop: "disabled",
+					description: "Disabled state",
+					default: false,
+					type: "Boolean"
+				},
+
+				{
+					prop: "classes",
+					description: "Classes to pass down to radio button wrapper",
+					default: "inline-flex block items-center mb-2 cursor-pointer z-0",
+					type: "String"
+				}
+			]
+		}),
+		'component',
+		Selection_controls,
+		50,
+		0,
+		{ componentTag: 'PropsTable' }
+	);
+
+	var node_8 = $.sibling(node_7, 4);
+
+	$.add_svelte_meta(() => Switch(node_8, {}), 'component', Selection_controls, 62, 0, { componentTag: 'Switch' });
+
+	var node_9 = $.sibling(node_8, 2);
+
+	$.add_svelte_meta(() => Switch(node_9, { color: 'error' }), 'component', Selection_controls, 64, 0, { componentTag: 'Switch' });
+
+	var node_10 = $.sibling(node_9, 2);
+
+	$.add_svelte_meta(
+		() => PropsTable(node_10, {
+			data: [
+				{
+					prop: "value",
+					description: "Input value",
+					type: "Boolean",
+					default: "null"
+				},
+
+				{
+					prop: "color",
+					description: "Color variant, accepts any of the main colors described in Tailwind config",
+					type: "String",
+					default: "primary"
+				},
+
+				{
+					prop: "label",
+					description: "Input label",
+					type: "String",
+					default: "Empty&nbsp;string"
+				},
+
+				{
+					prop: "disabled",
+					description: "Disabled state",
+					default: false,
+					type: "Boolean"
+				},
+
+				{
+					prop: "classes",
+					description: "Classes to pass down to checkbox wrapper",
+					default: "inline-flex block items-center mb-2 cursor-pointer z-0",
+					type: "String"
+				},
+
+				{
+					prop: "trackClasses",
+					description: "Track classes",
+					default: "relative w-10 h-auto z-0 rounded-full overflow-visible flex items-center justify-center",
+					type: "String"
+				},
+
+				{
+					prop: "thumbClasses",
+					description: "Thumb classes",
+					default: "rounded-full p-2 w-5 h-5 absolute shadow duration-100",
+					type: "String"
+				},
+
+				{
+					prop: "labelClasses",
+					description: "Tabel classes",
+					default: "pl-2 cursor-pointer",
+					type: "String"
+				}
+			]
+		}),
+		'component',
+		Selection_controls,
+		66,
+		0,
+		{ componentTag: 'PropsTable' }
+	);
+
+	var node_11 = $.sibling(node_10, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_11, {
+			get code() {
+				return code;
+			}
+		}),
+		'component',
+		Selection_controls,
+		78,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2972 src/routes/components/sliders.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Sliders[$.FILENAME] = 'src/routes/components/sliders.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Slider from "components/Slider";
+import Checkbox from "components/Checkbox";
+import Code from "docs/Code.svelte";
+import sliders from "examples/sliders.txt";
+
+var root = $.add_locations($.from_html(`<div class="my-4"><!></div> <h6>Basic</h6> <small> </small> <!> <h6 class="mt-8">With color prop</h6> <small> </small> <!> <h6 class="mt-8">With steps</h6> <small> </small> <!> <!>`, 1), Sliders[$.FILENAME], [
+	[13, 0],
+	[17, 0],
+	[19, 0],
+	[23, 0],
+	[25, 0],
+	[29, 0],
+	[31, 0]
+]);
+
+export default function Sliders($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Sliders);
+
+	let value = 0;
+	let value2 = 0;
+	let value3 = 0;
+	let disabled = false;
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var div = $.first_child(fragment);
+	var node = $.child(div);
+
+	$.add_svelte_meta(
+		() => Checkbox(node, {
+			label: 'Disabled',
+			get checked() {
+				return disabled;
+			},
+
+			set checked($$value) {
+				disabled = $$value;
+			}
+		}),
+		'component',
+		Sliders,
+		14,
+		2,
+		{ componentTag: 'Checkbox' }
+	);
+
+	$.reset(div);
+
+	var small = $.sibling(div, 4);
+	var text = $.only_child(small);
+	var node_1 = $.sibling(small, 2);
+
+	$.add_svelte_meta(
+		() => Slider(node_1, {
+			min: '0',
+			max: '100',
+			get disabled() {
+				return disabled;
+			},
+
+			get value() {
+				return value;
+			},
+
+			set value($$value) {
+				value = $$value;
+			}
+		}),
+		'component',
+		Sliders,
+		21,
+		0,
+		{ componentTag: 'Slider' }
+	);
+
+	var small_1 = $.sibling(node_1, 4);
+	var text_1 = $.only_child(small_1);
+	var node_2 = $.sibling(small_1, 2);
+
+	$.add_svelte_meta(
+		() => Slider(node_2, {
+			color: 'secondary',
+			min: '0',
+			max: '100',
+			get disabled() {
+				return disabled;
+			},
+
+			get value() {
+				return value3;
+			},
+
+			set value($$value) {
+				value3 = $$value;
+			}
+		}),
+		'component',
+		Sliders,
+		27,
+		0,
+		{ componentTag: 'Slider' }
+	);
+
+	var small_2 = $.sibling(node_2, 4);
+	var text_2 = $.only_child(small_2);
+	var node_3 = $.sibling(small_2, 2);
+
+	$.add_svelte_meta(
+		() => Slider(node_3, {
+			min: '0',
+			step: '20',
+			max: '100',
+			get disabled() {
+				return disabled;
+			},
+
+			get value() {
+				return value2;
+			},
+
+			set value($$value) {
+				value2 = $$value;
+			}
+		}),
+		'component',
+		Sliders,
+		33,
+		0,
+		{ componentTag: 'Slider' }
+	);
+
+	var node_4 = $.sibling(node_3, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_4, {
+			get code() {
+				return sliders;
+			}
+		}),
+		'component',
+		Sliders,
+		35,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	$.template_effect(() => {
+		$.set_text(text, `Value: ${value ?? ''}`);
+		$.set_text(text_1, `Value: ${value3 ?? ''}`);
+		$.set_text(text_2, `Value: ${value2 ?? ''}`);
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1394 src/routes/components/sliders.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 7,
+			"column": 6,
+			"character": 189
+		},
+		"end": {
+			"line": 7,
+			"column": 11,
+			"character": 194
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`value2` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 8,
+			"column": 6,
+			"character": 206
+		},
+		"end": {
+			"line": 8,
+			"column": 12,
+			"character": 212
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`value3` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 9,
+			"column": 6,
+			"character": 224
+		},
+		"end": {
+			"line": 9,
+			"column": 12,
+			"character": 230
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`disabled` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 10,
+			"column": 6,
+			"character": 242
+		},
+		"end": {
+			"line": 10,
+			"column": 14,
+			"character": 250
+		}
+	}
+]
+
+=== 8656 src/routes/components/snackbars.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Snackbars[$.FILENAME] = 'src/routes/components/snackbars.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Snackbar, { notifier, Notifications } from "components/Snackbar";
+import Button from "components/Button";
+import TextField from "components/TextField";
+import Code from "docs/Code.svelte";
+import snackbars from "examples/snackbars.txt";
+
+var root = $.add_locations($.from_html(`<div>Have a nice day.</div>`), Snackbars[$.FILENAME], [[45, 2]]);
+var root_1 = $.add_locations($.from_html(`<div slot="action"><!></div>`), Snackbars[$.FILENAME], [[46, 2]]);
+var root_2 = $.add_locations($.from_html(`<div>Have a nice day.</div>`), Snackbars[$.FILENAME], [[52, 2]]);
+var root_3 = $.add_locations($.from_html(`<div>Something happened!</div>`), Snackbars[$.FILENAME], [[60, 2]]);
+var root_4 = $.add_locations($.from_html(`<div slot="action"></div>`), Snackbars[$.FILENAME], [[61, 2]]);
+
+var root_5 = $.add_locations($.from_html(`<blockquote class="pl-8 mt-2 mb-10 border-l-8 border-primary-300 text-lg" cite="https://material.io/components/snackbars/#usage"><p>Snackbars inform users of a process that an app has performed or will perform. They appear temporarily, towards the bottom of the screen. They shouldn’t interrupt the user experience, and they don’t require user input to disappear.</p> <h6 class="mt-8">Frequency</h6> <p>Only one snackbar may be displayed at a time.</p> <h6 class="mt-8">Actions</h6> <p>A snackbar can contain a single action. Because they disappear automatically, the action shouldn’t be “Dismiss” or “Cancel.”</p></blockquote> <!> <!> <!> <div class="py-2"><!></div> <div class="py-2"><!></div> <div class="py-2"><!></div> <p class="mt-10">Also Smelte comes with a simple notification queue implementation.</p> <!> <!> <!> <!> <!> <!>`, 1), Snackbars[$.FILENAME], [
+	[31, 0, [[34, 2], [36, 2], [37, 2], [39, 2], [40, 2]]],
+	[64, 0],
+	[69, 0],
+	[75, 0],
+	[81, 0]
+]);
+
+export default function Snackbars($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Snackbars);
+
+	let showSnackbar = false;
+	let showSnackbarTop = false;
+	let showSnackbarBottomLeft = false;
+
+	function notify() {
+		notifier.notify(message);
+		message = "";
+	}
+
+	function alert() {
+		notifier.alert(message);
+		message = "";
+	}
+
+	function error() {
+		notifier.error(message);
+		message = "";
+	}
+
+	let message = "";
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_5();
+	var node = $.sibling($.first_child(fragment), 2);
+
+	$.add_svelte_meta(
+		() => Snackbar(node, {
+			get value() {
+				return showSnackbar;
+			},
+
+			set value($$value) {
+				showSnackbar = $$value;
+			},
+
+			children: $.wrap_snippet(Snackbars, ($$anchor, $$slotProps) => {
+				var div = root();
+
+				root.hydrate_assign_locations(div);
+				$.append($$anchor, div);
+			}),
+
+			$$slots: {
+				default: true,
+				action: ($$anchor, $$slotProps) => {
+					var div_1 = root_1();
+					var node_1 = $.child(div_1);
+
+					$.add_svelte_meta(
+						() => Button(node_1, {
+							text: true,
+							$$events: { click: () => showSnackbar = false },
+							children: $.wrap_snippet(Snackbars, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text = $.text('Do something');
+
+								$.append($$anchor, text);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Snackbars,
+						47,
+						4,
+						{ componentTag: 'Button' }
+					);
+
+					$.reset(div_1);
+					root_1.hydrate_assign_locations(div_1);
+					$.append($$anchor, div_1);
+				}
+			}
+		}),
+		'component',
+		Snackbars,
+		44,
+		0,
+		{ componentTag: 'Snackbar' }
+	);
+
+	var node_2 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Snackbar(node_2, {
+			color: 'alert',
+			top: true,
+			get value() {
+				return showSnackbarTop;
+			},
+
+			set value($$value) {
+				showSnackbarTop = $$value;
+			},
+
+			children: $.wrap_snippet(Snackbars, ($$anchor, $$slotProps) => {
+				var div_2 = root_2();
+
+				root_2.hydrate_assign_locations(div_2);
+				$.append($$anchor, div_2);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Snackbars,
+		51,
+		0,
+		{ componentTag: 'Snackbar' }
+	);
+
+	var node_3 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(
+		() => Snackbar(node_3, {
+			noAction: true,
+			color: 'error',
+			timeout: 2000,
+			left: true,
+			get value() {
+				return showSnackbarBottomLeft;
+			},
+
+			set value($$value) {
+				showSnackbarBottomLeft = $$value;
+			},
+
+			children: $.wrap_snippet(Snackbars, ($$anchor, $$slotProps) => {
+				var div_3 = root_3();
+
+				root_3.hydrate_assign_locations(div_3);
+				$.append($$anchor, div_3);
+			}),
+
+			$$slots: {
+				default: true,
+				action: ($$anchor, $$slotProps) => {
+					var div_4 = root_4();
+
+					root_4.hydrate_assign_locations(div_4);
+					$.append($$anchor, div_4);
+				}
+			}
+		}),
+		'component',
+		Snackbars,
+		54,
+		0,
+		{ componentTag: 'Snackbar' }
+	);
+
+	var div_5 = $.sibling(node_3, 2);
+	var node_4 = $.child(div_5);
+
+	$.add_svelte_meta(
+		() => Button(node_4, {
+			$$events: { click: () => showSnackbar = true },
+			children: $.wrap_snippet(Snackbars, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_1 = $.text('Show snackbar');
+
+				$.append($$anchor, text_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Snackbars,
+		65,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_5);
+
+	var div_6 = $.sibling(div_5, 2);
+	var node_5 = $.child(div_6);
+
+	$.add_svelte_meta(
+		() => Button(node_5, {
+			color: 'secondary',
+			$$events: { click: () => showSnackbarTop = true },
+			children: $.wrap_snippet(Snackbars, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_2 = $.text('Show snackbar on top');
+
+				$.append($$anchor, text_2);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Snackbars,
+		70,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_6);
+
+	var div_7 = $.sibling(div_6, 2);
+	var node_6 = $.child(div_7);
+
+	$.add_svelte_meta(
+		() => Button(node_6, {
+			color: 'alert',
+			$$events: { click: () => showSnackbarBottomLeft = true },
+			children: $.wrap_snippet(Snackbars, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_3 = $.text('Show snackbar on the bottom left');
+
+				$.append($$anchor, text_3);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Snackbars,
+		76,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_7);
+
+	var node_7 = $.sibling(div_7, 4);
+
+	$.add_svelte_meta(
+		() => TextField(node_7, {
+			label: 'Message text',
+			get value() {
+				return message;
+			},
+
+			set value($$value) {
+				message = $$value;
+			}
+		}),
+		'component',
+		Snackbars,
+		83,
+		0,
+		{ componentTag: 'TextField' }
+	);
+
+	var node_8 = $.sibling(node_7, 2);
+
+	{
+		let $0 = $.derived(() => !message);
+
+		$.add_svelte_meta(
+			() => Button(node_8, {
+				get disabled() {
+					return $.get($0);
+				},
+				$$events: { click: notify },
+				children: $.wrap_snippet(Snackbars, ($$anchor, $$slotProps) => {
+					$.next();
+
+					var text_4 = $.text('Add Notification to queue');
+
+					$.append($$anchor, text_4);
+				}),
+				$$slots: { default: true }
+			}),
+			'component',
+			Snackbars,
+			84,
+			0,
+			{ componentTag: 'Button' }
+		);
+	}
+
+	var node_9 = $.sibling(node_8, 2);
+
+	{
+		let $0 = $.derived(() => !message);
+
+		$.add_svelte_meta(
+			() => Button(node_9, {
+				get disabled() {
+					return $.get($0);
+				},
+				color: 'alert',
+				$$events: { click: alert },
+				children: $.wrap_snippet(Snackbars, ($$anchor, $$slotProps) => {
+					$.next();
+
+					var text_5 = $.text('Alert message');
+
+					$.append($$anchor, text_5);
+				}),
+				$$slots: { default: true }
+			}),
+			'component',
+			Snackbars,
+			88,
+			0,
+			{ componentTag: 'Button' }
+		);
+	}
+
+	var node_10 = $.sibling(node_9, 2);
+
+	{
+		let $0 = $.derived(() => !message);
+
+		$.add_svelte_meta(
+			() => Button(node_10, {
+				get disabled() {
+					return $.get($0);
+				},
+				color: 'error',
+				$$events: { click: error },
+				children: $.wrap_snippet(Snackbars, ($$anchor, $$slotProps) => {
+					$.next();
+
+					var text_6 = $.text('Error message');
+
+					$.append($$anchor, text_6);
+				}),
+				$$slots: { default: true }
+			}),
+			'component',
+			Snackbars,
+			93,
+			0,
+			{ componentTag: 'Button' }
+		);
+	}
+
+	var node_11 = $.sibling(node_10, 2);
+
+	$.add_svelte_meta(() => Notifications(node_11, {}), 'component', Snackbars, 98, 0, { componentTag: 'Notifications' });
+
+	var node_12 = $.sibling(node_11, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_12, {
+			get code() {
+				return snackbars;
+			}
+		}),
+		'component',
+		Snackbars,
+		100,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	root_5.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 4899 src/routes/components/snackbars.svelte	warnings.json
+[
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 46,
+			"column": 7,
+			"character": 1341
+		},
+		"end": {
+			"line": 46,
+			"column": 20,
+			"character": 1354
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 47,
+			"column": 17,
+			"character": 1373
+		},
+		"end": {
+			"line": 47,
+			"column": 56,
+			"character": 1412
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 61,
+			"column": 7,
+			"character": 1697
+		},
+		"end": {
+			"line": 61,
+			"column": 20,
+			"character": 1710
+		}
+	},
+	{
+		"code": "element_invalid_self_closing_tag",
+		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
+		"start": {
+			"line": 61,
+			"column": 2,
+			"character": 1692
+		},
+		"end": {
+			"line": 61,
+			"column": 23,
+			"character": 1713
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 66,
+			"column": 4,
+			"character": 1760
+		},
+		"end": {
+			"line": 66,
+			"column": 42,
+			"character": 1798
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 72,
+			"column": 4,
+			"character": 1887
+		},
+		"end": {
+			"line": 72,
+			"column": 45,
+			"character": 1928
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 78,
+			"column": 4,
+			"character": 2020
+		},
+		"end": {
+			"line": 78,
+			"column": 52,
+			"character": 2068
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 86,
+			"column": 2,
+			"character": 2296
+		},
+		"end": {
+			"line": 86,
+			"column": 19,
+			"character": 2313
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 91,
+			"column": 2,
+			"character": 2398
+		},
+		"end": {
+			"line": 91,
+			"column": 18,
+			"character": 2414
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 96,
+			"column": 2,
+			"character": 2487
+		},
+		"end": {
+			"line": 96,
+			"column": 18,
+			"character": 2503
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`showSnackbar` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 9,
+			"column": 6,
+			"character": 271
+		},
+		"end": {
+			"line": 9,
+			"column": 18,
+			"character": 283
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`showSnackbarTop` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 10,
+			"column": 6,
+			"character": 299
+		},
+		"end": {
+			"line": 10,
+			"column": 21,
+			"character": 314
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`showSnackbarBottomLeft` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 11,
+			"column": 6,
+			"character": 330
+		},
+		"end": {
+			"line": 11,
+			"column": 28,
+			"character": 352
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`message` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 28,
+			"column": 6,
+			"character": 594
+		},
+		"end": {
+			"line": 28,
+			"column": 13,
+			"character": 601
+		}
+	}
+]
+
+=== 4617 src/routes/components/tabs.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Tabs_1[$.FILENAME] = 'src/routes/components/tabs.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Tab, Tabs } from "components/Tabs";
+import Image from "components/Image";
+import Code from "docs/Code.svelte";
+import tabs from "examples/tabs.txt";
+import tabsWithContent from "examples/tabs-with-content.txt";
+
+var root = $.add_locations($.from_html(`<div slot="content" class="flex items-center content-center overflow-hidden w-full bg-gray-900 shadow h-full" style="height: 250px"><!> <!> <!></div>`), Tabs_1[$.FILENAME], [[39, 4]]);
+
+var root_1 = $.add_locations(
+	$.from_html(
+		`<p>Tabs can be used as navigation elements like the ones you see on the top
+  right. You need to bind current pathname as value prop for active indicator to
+  work correctly.</p> <!> <blockquote class="pl-8 mt-16 mb-10 border-l-8 border-primary-300 text-lg" cite="https://material.io/design/components/tabs.html#usage">Tabs organize and allow navigation between groups of content that are related
+  and at the same level of hierarchy.</blockquote> <div style="max-width: 400px"><!></div> <!>`,
+		1
+	),
+	Tabs_1[$.FILENAME],
+	[[12, 0], [20, 0], [27, 0]]
+);
+
+export default function Tabs_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Tabs_1);
+
+	let loading = false;
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var node = $.sibling($.first_child(fragment), 2);
+
+	$.add_svelte_meta(
+		() => Code(node, {
+			get code() {
+				return tabs;
+			}
+		}),
+		'component',
+		Tabs_1,
+		18,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	var div = $.sibling(node, 4);
+	var node_1 = $.child(div);
+
+	$.add_svelte_meta(
+		() => Tabs(node_1, {
+			selected: '1',
+			class: 'bg-black shadow-sm mt-6 text-white',
+			color: 'secondary',
+			loading,
+			items: [
+				{ id: '1', text: 'Cats', icon: 'alarm_on' },
+				{ id: '2', text: 'Kittens', icon: 'bug_report' },
+				{ id: '3', text: 'Kitties', icon: 'eject' }
+			],
+			$$slots: {
+				content: ($$anchor, $$slotProps) => {
+					var div_1 = root();
+					var node_2 = $.child(div_1);
+
+					$.add_svelte_meta(
+						() => Tab(node_2, {
+							id: '1',
+							selected,
+							children: $.wrap_snippet(Tabs_1, ($$anchor, $$slotProps) => {
+								$.add_svelte_meta(
+									() => Image($$anchor, {
+										alt: 'kitten 1',
+										class: 'w-full',
+										src: 'https://placekitten.com/400/250',
+										width: '400',
+										height: '250'
+									}),
+									'component',
+									Tabs_1,
+									44,
+									8,
+									{ componentTag: 'Image' }
+								);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Tabs_1,
+						43,
+						6,
+						{ componentTag: 'Tab' }
+					);
+
+					var node_3 = $.sibling(node_2, 2);
+
+					$.add_svelte_meta(
+						() => Tab(node_3, {
+							id: '2',
+							selected,
+							children: $.wrap_snippet(Tabs_1, ($$anchor, $$slotProps) => {
+								$.add_svelte_meta(
+									() => Image($$anchor, {
+										alt: 'kitten 1',
+										class: 'w-full',
+										src: 'https://placekitten.com/400/251',
+										width: '400',
+										height: '250'
+									}),
+									'component',
+									Tabs_1,
+									52,
+									8,
+									{ componentTag: 'Image' }
+								);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Tabs_1,
+						51,
+						6,
+						{ componentTag: 'Tab' }
+					);
+
+					var node_4 = $.sibling(node_3, 2);
+
+					$.add_svelte_meta(
+						() => Tab(node_4, {
+							id: '3',
+							selected,
+							children: $.wrap_snippet(Tabs_1, ($$anchor, $$slotProps) => {
+								$.add_svelte_meta(
+									() => Image($$anchor, {
+										alt: 'kitten 3',
+										class: 'w-full',
+										src: 'https://placekitten.com/400/253',
+										width: '400',
+										height: '250'
+									}),
+									'component',
+									Tabs_1,
+									60,
+									8,
+									{ componentTag: 'Image' }
+								);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Tabs_1,
+						59,
+						6,
+						{ componentTag: 'Tab' }
+					);
+
+					$.reset(div_1);
+					root.hydrate_assign_locations(div_1);
+					$.append($$anchor, div_1);
+				}
+			}
+		}),
+		'component',
+		Tabs_1,
+		28,
+		2,
+		{ componentTag: 'Tabs' }
+	);
+
+	$.reset(div);
+
+	var node_5 = $.sibling(div, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_5, {
+			get code() {
+				return tabsWithContent;
+			}
+		}),
+		'component',
+		Tabs_1,
+		71,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 670 src/routes/components/tabs.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 32,
+			"column": 4,
+			"character": 884
+		},
+		"end": {
+			"line": 32,
+			"column": 16,
+			"character": 896
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 40,
+			"column": 6,
+			"character": 1104
+		},
+		"end": {
+			"line": 40,
+			"column": 20,
+			"character": 1118
+		}
+	}
+]
+
+=== 7710 src/routes/components/text-fields.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Text_fields[$.FILENAME] = 'src/routes/components/text-fields.svelte';
+
+import * as $ from 'svelte/internal/client';
+import TextField, { Label } from "components/TextField";
+import DataTable from "components/DataTable";
+import Code from "docs/Code.svelte";
+import PropsTable from "docs/PropsTable.svelte";
+import textFields from "examples/text-fields.txt";
+
+var root = $.add_locations(
+	$.from_html(
+		`<blockquote class="pl-8 mt-2 mb-10 border-l-8 border-primary-300 text-lg" cite="https://material.io/components/text-fields/#"><p>Text fields let users enter and edit text.</p></blockquote> <h6 class="mb-3 mt-6">Basic</h6> <!> <h6>Props</h6> <p class="mb-5 mt-3">Inputs accept any props that a normal input element can take,
+like <span class="code-inline">max-length</span> or <span class="code-inline">type</span>.</p> <!> <h6 class="mb-3 mt-6">With hint</h6> <!> <h6 class="mb-3 mt-6">With hint (dense)</h6> <!> <h6 class="mb-3 mt-6">With error</h6> <!> <h6 class="mb-3 mt-6">Outlined</h6> <!> <h6 class="mb-3 mt-6">Outlined with hint</h6> <!> <h6 class="mb-3 mt-6">Outlined with error</h6> <!> <h6 class="mb-3 mt-6">Outlined textarea</h6> <!> <h6 class="mb-3 mt-6">With basic validation (type="number" min="10" max="100")</h6> <!> <h6 class="mb-3 mt-6">With icon</h6> <!> <!> <h6 class="mb-3 mt-6">Disabled</h6> <!> <!> <!>`,
+		1
+	),
+	Text_fields[$.FILENAME],
+	[
+		[9, 0, [[12, 2]]],
+		[15, 0],
+		[18, 0],
+		[19, 0, [[20, 5], [20, 52]]],
+		[45, 0],
+		[47, 0],
+		[49, 0],
+		[51, 0],
+		[53, 0],
+		[55, 0],
+		[57, 0],
+		[59, 0],
+		[61, 0],
+		[64, 0]
+	]
+);
+
+export default function Text_fields($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Text_fields);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 4);
+
+	$.add_svelte_meta(() => TextField(node, { label: 'Test label' }), 'component', Text_fields, 16, 0, { componentTag: 'TextField' });
+
+	var node_1 = $.sibling(node, 6);
+
+	$.add_svelte_meta(
+		() => PropsTable(node_1, {
+			data: [
+				{
+					prop: "value",
+					description: "Input value",
+					type: "Boolean",
+					default: "null"
+				},
+
+				{
+					prop: "color",
+					description: "Color variant, accepts any of the main colors described in Tailwind config",
+					type: "String",
+					default: "primary"
+				},
+
+				{
+					prop: "label",
+					description: "Input label",
+					type: "String",
+					default: "Empty&nbsp;string"
+				},
+
+				{
+					prop: "placeholder",
+					description: "Input placeholder",
+					type: "String",
+					default: "Empty&nbsp;string"
+				},
+
+				{
+					prop: "outlined",
+					description: "Outlined variant",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "hint",
+					description: "Hint text appearing under the input",
+					type: "String",
+					default: "Empty&nbsp;string"
+				},
+
+				{
+					prop: "error",
+					description: "Error text under the input",
+					type: "String | Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "append",
+					description: "Append icon name",
+					type: "String",
+					default: "Empty&nbsp;string"
+				},
+
+				{
+					prop: "prepend",
+					description: "Prepend icon name",
+					type: "String",
+					default: "Empty&nbsp;string"
+				},
+
+				{
+					prop: "persistentHint",
+					description: "Always show hint, not only on focus",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "textarea",
+					description: "Whether text field is textarea",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "rows",
+					description: "Rows count for textarea",
+					type: "Integer",
+					default: 5
+				},
+
+				{
+					prop: "select",
+					description: "Whether text field is select",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "autocomplete",
+					description: "Whether select field is autocomplete",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "noUnderline",
+					description: "Hide focus underline element",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "appendReverse",
+					description: "Reverse appended icon",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "prependReverse",
+					description: "Reverse prepended icon",
+					type: "Boolean",
+					default: "false"
+				},
+
+				{
+					prop: "bgColor",
+					description: "Background color to match for outlined elevated label",
+					type: "String",
+					default: "white"
+				},
+
+				{
+					prop: "iconClasses",
+					description: "Classes to pass down to icon component",
+					type: "String",
+					default: "Empty&nbsp;string"
+				}
+			]
+		}),
+		'component',
+		Text_fields,
+		22,
+		0,
+		{ componentTag: 'PropsTable' }
+	);
+
+	var node_2 = $.sibling(node_1, 4);
+
+	$.add_svelte_meta(
+		() => TextField(node_2, {
+			label: 'Test label',
+			hint: 'Test hint',
+			persistentHint: true,
+			color: 'blue'
+		}),
+		'component',
+		Text_fields,
+		46,
+		0,
+		{ componentTag: 'TextField' }
+	);
+
+	var node_3 = $.sibling(node_2, 4);
+
+	$.add_svelte_meta(
+		() => TextField(node_3, {
+			label: 'Test label',
+			hint: 'Test hint',
+			persistentHint: true,
+			color: 'blue',
+			dense: true
+		}),
+		'component',
+		Text_fields,
+		48,
+		0,
+		{ componentTag: 'TextField' }
+	);
+
+	var node_4 = $.sibling(node_3, 4);
+
+	$.add_svelte_meta(() => TextField(node_4, { label: 'Test label', error: 'Test error' }), 'component', Text_fields, 50, 0, { componentTag: 'TextField' });
+
+	var node_5 = $.sibling(node_4, 4);
+
+	$.add_svelte_meta(() => TextField(node_5, { label: 'Test label', outlined: true }), 'component', Text_fields, 52, 0, { componentTag: 'TextField' });
+
+	var node_6 = $.sibling(node_5, 4);
+
+	$.add_svelte_meta(() => TextField(node_6, { label: 'Test label', outlined: true, hint: 'Test hint' }), 'component', Text_fields, 54, 0, { componentTag: 'TextField' });
+
+	var node_7 = $.sibling(node_6, 4);
+
+	$.add_svelte_meta(() => TextField(node_7, { label: 'Test label', outlined: true, error: 'Test error' }), 'component', Text_fields, 56, 0, { componentTag: 'TextField' });
+
+	var node_8 = $.sibling(node_7, 4);
+
+	$.add_svelte_meta(
+		() => TextField(node_8, {
+			label: 'Test label',
+			textarea: true,
+			rows: '5',
+			outlined: true
+		}),
+		'component',
+		Text_fields,
+		58,
+		0,
+		{ componentTag: 'TextField' }
+	);
+
+	var node_9 = $.sibling(node_8, 4);
+
+	$.add_svelte_meta(
+		() => TextField(node_9, {
+			label: 'Test label',
+			outlined: true,
+			type: 'number',
+			min: '10',
+			max: '100'
+		}),
+		'component',
+		Text_fields,
+		60,
+		0,
+		{ componentTag: 'TextField' }
+	);
+
+	var node_10 = $.sibling(node_9, 4);
+
+	$.add_svelte_meta(() => TextField(node_10, { prepend: 'search', label: 'Icon before' }), 'component', Text_fields, 62, 0, { componentTag: 'TextField' });
+
+	var node_11 = $.sibling(node_10, 2);
+
+	$.add_svelte_meta(() => TextField(node_11, { append: 'search', label: 'Icon after' }), 'component', Text_fields, 63, 0, { componentTag: 'TextField' });
+
+	var node_12 = $.sibling(node_11, 4);
+
+	$.add_svelte_meta(() => TextField(node_12, { disabled: true, prepend: 'search', label: 'Icon before' }), 'component', Text_fields, 65, 0, { componentTag: 'TextField' });
+
+	var node_13 = $.sibling(node_12, 2);
+
+	$.add_svelte_meta(() => TextField(node_13, { disabled: true, append: 'search', label: 'Icon after' }), 'component', Text_fields, 66, 0, { componentTag: 'TextField' });
+
+	var node_14 = $.sibling(node_13, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_14, {
+			get code() {
+				return textFields;
+			}
+		}),
+		'component',
+		Text_fields,
+		68,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1879 src/routes/components/tooltips.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Tooltips[$.FILENAME] = 'src/routes/components/tooltips.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Tooltip from "components/Tooltip";
+import Button from "components/Button";
+import Code from "docs/Code.svelte";
+import tooltip from "examples/tooltip.txt";
+
+var root = $.add_locations($.from_html(`<div slot="activator"><!></div>`), Tooltips[$.FILENAME], [[9, 2]]);
+var root_1 = $.from_html(`<!> <!>`, 1);
+
+export default function Tooltips($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Tooltips);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Tooltip(node, {
+			children: $.wrap_snippet(Tooltips, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text = $.text('How are you doing?');
+
+				$.append($$anchor, text);
+			}),
+
+			$$slots: {
+				default: true,
+				activator: ($$anchor, $$slotProps) => {
+					var div = root();
+					var node_1 = $.child(div);
+
+					$.add_svelte_meta(
+						() => Button(node_1, {
+							children: $.wrap_snippet(Tooltips, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_1 = $.text('Hover me');
+
+								$.append($$anchor, text_1);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Tooltips,
+						10,
+						4,
+						{ componentTag: 'Button' }
+					);
+
+					$.reset(div);
+					root.hydrate_assign_locations(div);
+					$.append($$anchor, div);
+				}
+			}
+		}),
+		'component',
+		Tooltips,
+		8,
+		0,
+		{ componentTag: 'Tooltip' }
+	);
+
+	var node_2 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_2, {
+			get code() {
+				return tooltip;
+			}
+		}),
+		'component',
+		Tooltips,
+		15,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 357 src/routes/components/tooltips.svelte	warnings.json
+[
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 9,
+			"column": 7,
+			"character": 208
+		},
+		"end": {
+			"line": 9,
+			"column": 23,
+			"character": 224
+		}
+	}
+]
+
+=== 1972 src/routes/components/treeviews.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Treeviews[$.FILENAME] = 'src/routes/components/treeviews.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Treeview from "components/Treeview";
+import Code from "docs/Code.svelte";
+import treeview from "examples/treeview.txt";
+
+var root = $.add_locations($.from_html(`<small> </small> <!> <!>`, 1), Treeviews[$.FILENAME], [[9, 0]]);
+
+export default function Treeviews($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Treeviews);
+
+	let selected = 'nothing';
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var small = $.first_child(fragment);
+	var text = $.only_child(small);
+	var node = $.sibling(small, 2);
+
+	$.add_svelte_meta(
+		() => Treeview(node, {
+			items: [
+				{
+					text: "test",
+					items: [
+						{ text: "subtest" },
+						{ text: "subtest2" },
+						{ text: "subtest3" },
+						{
+							text: "subtest4",
+							items: [
+								{ text: "subtest" },
+								{ text: "subtest2" },
+								{ text: "subtest3" },
+								{ text: "subtest4" }
+							]
+						}
+					]
+				},
+
+				{
+					text: "test2",
+					items: [
+						{ text: "subtest" },
+						{ text: "subtest2" },
+						{ text: "subtest3" },
+						{ text: "subtest4" }
+					]
+				},
+
+				{
+					text: "test3",
+					items: [
+						{ text: "subtest" },
+						{ text: "subtest2" },
+						{ text: "subtest3" },
+						{ text: "subtest4" }
+					]
+				}
+			],
+			$$events: { select: (i) => selected = i.detail.text }
+		}),
+		'component',
+		Treeviews,
+		10,
+		0,
+		{ componentTag: 'Treeview' }
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_1, {
+			get code() {
+				return treeview;
+			}
+		}),
+		'component',
+		Treeviews,
+		49,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	$.template_effect(() => $.set_text(text, `I selected ${selected ?? ''}`));
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 691 src/routes/components/treeviews.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:select` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 2,
+			"character": 231
+		},
+		"end": {
+			"line": 11,
+			"column": 43,
+			"character": 272
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`selected` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 6,
+			"column": 6,
+			"character": 149
+		},
+		"end": {
+			"line": 6,
+			"column": 14,
+			"character": 157
+		}
+	}
+]
+
+=== 2846 src/routes/dark-mode.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Dark_mode[$.FILENAME] = 'src/routes/dark-mode.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Code from "docs/Code.svelte";
+import { darkMode } from "dark";
+
+var root = $.add_locations(
+	$.from_html(
+		`<h4 class="pb-8">Dark mode</h4> <p>Smelte uses css pseudo-class variant <a class="a" href="https://tailwindcss.com/docs/configuring-variants/">feature</a> of Tailwind to enable dark mode. Basic dark mode switch looks like this:</p> <!> <p>This will append <span class="code-inline">mode-dark</span> class to the document body which will enable all generated classes preceded by
+  pseudo-class "dark:". By default smelte generates following variants:</p> <!> <p>Now you can use dark theme classes like <span class="code-inline">dark:bg-white</span> (try using the theme toggle on the top right).</p> <div class="duration-200 ease-in p-10 my-10 bg-black dark:bg-white text-white
+  dark:text-black"> </div> <!> <p>If you don't need dark mode at all, you can pass <span class="code-inline">darkMode: false</span> to the smelte-rollup-plugin and it will generate no extra CSS.</p>`,
+		1
+	),
+	Dark_mode[$.FILENAME],
+	[
+		[6, 0],
+		[7, 0, [[9, 2]]],
+		[17, 0, [[19, 2]]],
+		[31, 0, [[33, 2]]],
+		[37, 0],
+		[50, 0, [[52, 2]]]
+	]
+);
+
+export default function Dark_mode($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Dark_mode);
+
+	const $darkMode = () => (
+		$.validate_store(darkMode, 'darkMode'),
+		$.store_get(darkMode, '$darkMode', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 4);
+
+	$.add_svelte_meta(
+		() => Code(node, {
+			code: `<button bind:value={$darkMode}>Toggle dark mode</button>`
+		}),
+		'component',
+		Dark_mode,
+		15,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	var node_1 = $.sibling(node, 4);
+
+	$.add_svelte_meta(
+		() => Code(node_1, {
+			code: `
+backgroundColor: ["dark", "dark-hover", "hover"],
+borderColor: ["dark", "dark-focus"],
+textColor: ["dark", "dark-hover", "dark-active"]
+`
+		}),
+		'component',
+		Dark_mode,
+		24,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	var div = $.sibling(node_1, 4);
+	var text = $.only_child(div);
+	var node_2 = $.sibling(div, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_2, {
+			code: `
+<div class="duration-200 ease-in p-10 my-10 bg-black dark:bg-white text-white dark:text-black">
+  I am a {$darkMode ? "dark" : "light"} div.
+</div>
+`
+		}),
+		'component',
+		Dark_mode,
+		43,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	$.next(2);
+	$.template_effect(() => $.set_text(text, `I am a ${$darkMode() ? 'dark' : 'light'} div.`));
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 4742 src/routes/index.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Routes[$.FILENAME] = 'src/routes/index.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Code from "docs/Code.svelte";
+
+var root = $.add_locations(
+	$.from_html(
+		`<h2>Hi</h2> <p class="pb-4">Smelte is a UI framework built on top of Svelte and <a class="a" href="https://tailwindcss.com">Tailwind CSS</a> using Material Design spec. It comes with many components and utility
+  functions making it easy to build beautiful responsive layouts while keeping
+  bundle size and performance at check all thanks to Svelte. The project was
+  initially inspired by <a class="a" href="https://vuetifyjs.com">Vuetify,</a> but comes at much lower price. The website you're viewing is only a fraction
+  of both JS (670 vs 40 Kb) and CSS (110 vs 10 Kb) payloads of even the most <a class="a" href="https://vuetifyjs.com/en/examples/layouts/baseline">basic Vuetify example layout)</a> , and of course has <a class="a" href="dark-mode">dark mode.</a></p> <p class="pb-4">Tailwind resets much of CSS whereas Smelte tries to bring sensible Material
+  design defaults in <a class="a" href="/typography">typography</a> and <a class="a" href="/color">color.</a></p> <p>Hit up the components <a class="a" href="/components">introduction</a> or please join our <a class="a" href="https://discord.com/invite/nZc64MMdkU">Discord chat</a> for a lovely chat!</p> <h4 id="installation" class="mt-8 pb-4">Installation</h4> To get you started you need to add Smelte to your dependencies with your
+favorite package manager. <!> Then add the Smelte Rollup plugin (after svelte but before css). Webpack support
+coming soon. <!> Then you should add Tailwind utilites CSS in your app component. <!> You might also need to include material icons in your template's if you use any: <!> Or ship them along with Roboto if you would like to use default material font: <!> And you're good to go and have all the Tailwind CSS power all to yourself! For
+treeshaking to work it is recommended to import each component on its own like
+this: <!>`,
+		1
+	),
+	Routes[$.FILENAME],
+	[
+		[5, 0],
+		[6, 0, [[8, 2], [13, 2], [16, 2], [20, 2]]],
+		[23, 0, [[26, 2], [28, 2]]],
+		[31, 0, [[33, 2], [35, 2]]],
+		[39, 0]
+	]
+);
+
+export default function Routes($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Routes);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.sibling($.first_child(fragment), 10);
+
+	$.add_svelte_meta(() => Code(node, { code: '$ npm install smelte or yarn add smelte' }), 'component', Routes, 42, 0, { componentTag: 'Code' });
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_1, {
+			code: `const smelte=require("smelte/rollup-plugin-smelte");
+
+plugins=[ 
+  ...your plugins, 
+  smelte({ 
+    purge: production,
+    output: "public/global.css", // it defaults to static/global.css which is probably what you expect in Sapper 
+    postcss: [], // Your PostCSS plugins
+    whitelist: [], // Array of classnames whitelisted from purging
+    whitelistPatterns: [], // Same as above, but list of regexes
+    tailwind: { 
+      colors: { 
+        primary: "#b027b0",
+        secondary: "#009688",
+        error: "#f44336",
+        success: "#4caf50",
+        alert: "#ff9800",
+        blue: "#2196f3",
+        dark: "#212121" 
+      }, // Object of colors to generate a palette from, and then all the utility classes
+      darkMode: true, 
+    }, 
+    // Any other props will be applied on top of default Smelte tailwind.config.js
+  }),
+]`
+		}),
+		'component',
+		Routes,
+		45,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	var node_2 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(() => Code(node_2, { code: `import "smelte/src/tailwind.css" ;` }), 'component', Routes, 72, 0, { componentTag: 'Code' });
+
+	var node_3 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_3, {
+			code: `<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">`
+		}),
+		'component',
+		Routes,
+		74,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	var node_4 = $.sibling(node_3, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_4, {
+			code: `<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500|Material+Icons&display=swap"
+    rel="stylesheet" />`
+		}),
+		'component',
+		Routes,
+		77,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	var node_5 = $.sibling(node_4, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_5, {
+			code: `import Button from "smelte/src/components/Button";
+import Treeview from "smelte/src/components/Treeview";`
+		}),
+		'component',
+		Routes,
+		83,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1488 src/routes/typography.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Typography[$.FILENAME] = 'src/routes/typography.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations(
+	$.from_html(`<div><h4 class="pb-8">Typography defaults and helper classes</h4> <p>H1-h6, subtitle, body and caption as well as their respected classes (.h1,
+    .h2...) use Material design <a class="a" href="https://material.io/design/typography/the-type-system.html#type-scale">type scale</a></p> <div class="bg-gray-200 dark:bg-dark-700 p-4 my-4"><h1>.h1 header 1</h1> <h2>.h2 header 2</h2> <h3>.h3 header 3</h3> <h4>.h4 header 4</h4> <h5>.h5 header 5</h5> <h6 class="mb-3 mt-6">.h6 header 6</h6> <div class="subtitle-1">.subtitle-1</div> <div class="subtitle-2">.subtitle-2</div> <div class="body-1">.body-1</div> <div class="body-2">.body-2</div> <small>.caption</small></div></div>`),
+	Typography[$.FILENAME],
+	[
+		[
+			1,
+			0,
+			[
+				[2, 2],
+				[3, 2, [[6, 4]]],
+				[
+					12,
+					2,
+					[
+						[13, 4],
+						[14, 4],
+						[15, 4],
+						[16, 4],
+						[17, 4],
+						[18, 4],
+						[19, 4],
+						[20, 4],
+						[21, 4],
+						[22, 4],
+						[23, 4]
+					]
+				]
+			]
+		]
+	]
+);
+
+export default function Typography($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Typography);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}

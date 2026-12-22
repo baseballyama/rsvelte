@@ -27,7 +27,7 @@ fn output(path: &str, source: &str, target: Target) -> TaskOutput {
     let mut registry = Registry::new();
     crate::register(&mut registry);
     let document = Document::new(path, source).expect("small");
-    let task = CompileModule { target };
+    let task = CompileModule { target, dev: false };
     let result = run(
         &registry,
         &[document],
@@ -234,6 +234,7 @@ fn a_declaration_file_is_no_module_to_compile() {
     crate::register(&mut registry);
     let task = CompileModule {
         target: Target::Client,
+        dev: false,
     };
     let applies = |path| task.applies(&Document::new(path, "export {};\n").expect("small"));
     assert!(applies("a.svelte.ts"));

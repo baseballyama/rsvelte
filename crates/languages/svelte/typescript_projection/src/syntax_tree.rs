@@ -88,6 +88,9 @@ pub(crate) enum Node {
     /// function or class there as a declaration and reports what it lacks.
     Bare(SourceExpression),
     Statement(NodeIdentifier),
+    /// A statement moved before the render function, whose end maps as a point: TypeScript inserts
+    /// there, as when it adds an import after the last one.
+    Moved(Span),
     Identifier(&'static str),
     /// The component `<svelte:self>` renders, whose props svelte2tsx does not check.
     AnyComponent,

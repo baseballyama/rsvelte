@@ -1,12 +1,12 @@
 ;
-import C from './C.svelte';;
+import C from './C.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	let /** @typedef {{ color?: string, Dyn: any }} $$ComponentProps *//** @type {$$ComponentProps} */ { color = 'red', Dyn } = $props();
+		let /** @typedef {{ color?: string, Dyn: any }} $$ComponentProps *//** @type {$$ComponentProps} */ { color = 'red', Dyn } = $props();
 	let n = $state(1);
 
 ;

@@ -215,8 +215,22 @@ export default function AppInfo($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div>`);
 	});
 }
-=== 2132 src/lib/components/AppInfo.svelte	warnings.json
+=== 2817 src/lib/components/AppInfo.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 63,
+			"column": 4,
+			"character": 1761
+		},
+		"end": {
+			"line": 63,
+			"column": 28,
+			"character": 1785
+		}
+	},
 	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
@@ -229,6 +243,20 @@ export default function AppInfo($$renderer, $$props) {
 			"line": 65,
 			"column": 43,
 			"character": 1862
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 68,
+			"column": 23,
+			"character": 1923
+		},
+		"end": {
+			"line": 68,
+			"column": 57,
+			"character": 1957
 		}
 	},
 	{

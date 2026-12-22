@@ -10,8 +10,12 @@ use crate::lower::script::ScriptRewrite;
 use crate::lower::validation::Unit;
 
 impl<'o> ServerCompilationContext<'_, 'o> {
-    pub(super) const fn rewrite(&self) -> ScriptRewrite<'_, 'o> {
-        ScriptRewrite::new(self.b, Target::Server, self.res, Unit::Component)
+    pub(super) fn rewrite(&self) -> ScriptRewrite<'_, 'o> {
+        ScriptRewrite {
+            dev: self.dev,
+            tracker: Some(self.tracker),
+            ..ScriptRewrite::new(self.b, Target::Server, self.res, Unit::Component)
+        }
     }
 
     /// A template expression, lowered into the output.

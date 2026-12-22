@@ -724,17 +724,17 @@ b100172d2e97fe8efd4ac90409047ed27ae4a87595630b57469e9c62e165aeec
 
 === 223 acorn_unchecked_ts_grammar_hosts_4084/a_real_syntax_error_is_still_a_syntax_error/bec813216ad0a9bf.svelte	error.json
 {
-	"code": "expected_token",
-	"message": "Expected token )\nhttps://svelte.dev/e/expected_token",
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
-		"column": 60,
-		"character": 60
+		"column": 44,
+		"character": 44
 	},
 	"end": {
 		"line": 1,
-		"column": 60,
-		"character": 60
+		"column": 44,
+		"character": 44
 	}
 }
 
@@ -4490,7 +4490,7 @@ bafe4e320f82cbd748825ffcdd9d5cbc2d43d4903abbb906f468eb05301396e8
 6277be67724ce86e62bd23a1f69f827dd0e372ba3bea20e03181dca202ee56c2
 
 === 65 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/23199b2e15d2cf1f.svelte	ast.sha256
-652321e8f63d48be0807772064b1fd951bb3e50927982f74f6e462fb7f46f98f
+ea3da7cf6604d1cd7c42b8957bd289f837d98893e23e6c3ae19f03d8f977daa4
 
 === 65 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/2327f2a0bba9003a.svelte	ast.sha256
 8d16bedbda105e6fe0f8f7f56d015cca7aa38ca482f279e6dc637fff054826a0
@@ -4499,28 +4499,28 @@ bafe4e320f82cbd748825ffcdd9d5cbc2d43d4903abbb906f468eb05301396e8
 d3e2b72e4301d53cf9457240b2590577093ddbf9ea511fdfa082a2b973680029
 
 === 65 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/351625e4773e0812.svelte	ast.sha256
-f4a1319a9351d57b12cee47ca8d9056771927097a0e66530e7e5db5ecb0ef6e3
+9e8116d3c9a0ec5a10d1eb29083bb21e90f936537024c16f94930a0c7634b0e4
 
 === 65 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/35b372526b0d2737.svelte	ast.sha256
-ba5766fada63dff4d1cefd9552ca09011bce8bc502a299fcccf58c0f5ed25e05
+ca9b8e914e9e1ab3ff83190528e7e5f0796cc06d1b1071af8f0080bab2e172a9
 
 === 65 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/641fad349673531c.svelte	ast.sha256
-7a2dfb87e09a5e1a752df69feff2d4fbb11ab33e6cca640f28a096f7ddbbd5f2
+d2a1ba6076e166a2e042ba46c234bda3318d26dfd6c57f95b891ae24c9688d11
 
 === 65 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/8bd60082be9d6996.svelte	ast.sha256
-b3f3af465c2efee18acf51c28cde0d46aa942df6f9d09db47dd7e041cc02a387
+825d26f2a0ee86dd365c96cfd356bf62f6b5557746fcc7d2d7a449addb8e6a62
 
 === 65 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/94e31ed4912272be.svelte	ast.sha256
-bd90e82fbdf57d6bb8287bdc0bf51a5044113a1b0cb01426094dbcc39d453178
+7717e3c56f3933284b46d4d171e9acf0f3ab49d0d97d4bdbe58ce69a5db5ad78
 
 === 65 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/bc64de4b4dd00823.svelte	ast.sha256
 a8ff3003aa76446446fc08aef6859e169739606ea8f2b627641efc9ee2a329ed
 
 === 65 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/e8a2c4adb6ccbe84.svelte	ast.sha256
-eb3a5f25e31830ea3aca2e80dee4ea9c617e60a004011c5dbaf8d31464cb2480
+dd7f57cd1a3de0da5127d02edfd9362607e682dd39a9e385c5fbbfa431750da6
 
 === 65 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/e970dd3fd5a78f1f.svelte	ast.sha256
-07b04b6284206addcf0b1ae52043909eb07d9c02791f0bd2cfacf67960692dab
+22643d60e4d941de8782948086efb8b5c53c71986092581aeb4e99d91af561c2
 
 === 65 character_reference_decoding_3337/uppercase_hex_marker_decodes_like_the_lowercase_one/6ba3cb60819e37af.svelte	ast.sha256
 a727a21dd903bf6d752e994f10f70c87502dfd0caa770599b15be3520e676303
@@ -4538,7 +4538,7 @@ d014b6e5bb60f0a2c15269354c5f7c3e45b81f7addfd22d318110799a8bbf517
 5593aa9f31b629b17aefc5581f733a74db0c77d594125f45f2cf89ccf6376124
 
 === 65 character_references_3337/an_overlong_digit_run_is_consumed_whole/f7d34b077a2852e7.svelte	ast.sha256
-31bdc6310febc8524d544fdb08a7700220fc0acb5c87d97f552ee1ee361c098f
+589cd78eab7910401434a3aebec73dc3b4766125b32d00806337140db3c529f9
 
 === 65 character_references_3337/lowercase_hex_marker_is_the_control/70096b390b9ec579.svelte	ast.sha256
 defbaa32a88c1b50e01a42eae33988c242e77a42ff712fa81d603dce4e9c6591
@@ -4559,7 +4559,7 @@ defbaa32a88c1b50e01a42eae33988c242e77a42ff712fa81d603dce4e9c6591
 d6175d8905daf4a419ee953cbe9906cefc663c3b003d6a3c3246b537bed1faf0
 
 === 65 character_references_3337/numeric_controls_are_unchanged/68eea0670db877d1.svelte	ast.sha256
-aeb3281f7de4e0dea75b9cc232e3eb3f3aba6aa1935309a7a4f69ef5c06ec6e3
+bfcdc1c7e28eb9864e7cacff9c9dcbc9645dc3ba4b6f6dcec7a89a859a8a38cd
 
 === 65 character_references_3337/numeric_controls_are_unchanged/9acaac632df049d2.svelte	ast.sha256
 7c43fb811144ddc81d6cb6191d4ab3d0b4cfc75c553a5e9816c2af2c82dd6ad3
@@ -4577,16 +4577,16 @@ aeb3281f7de4e0dea75b9cc232e3eb3f3aba6aa1935309a7a4f69ef5c06ec6e3
 59b6cf7a062692e723b1d5735f879e060332f1f3c168a3d0748f2c04ed318e3d
 
 === 65 character_references_3337/surrogates_and_out_of_range_become_nul/2385270dfff8a393.svelte	ast.sha256
-cbd5cb1435f46c167a4988cfc28f926c778b0117b1db215ba698df36b97be2de
+9e0eefa008770a9b900e64ead75c84d8fef8f3231426829633bc0be646d9a99c
 
 === 65 character_references_3337/surrogates_and_out_of_range_become_nul/368487c447382949.svelte	ast.sha256
-501db7b26a806753ca7f93287f05e0b312249219ec1f9b5d06e72cd623da9ec5
+d3fe6a61f81ac54877b458bd594063bed37fdce0d64cf005395082a63e61f238
 
 === 65 character_references_3337/surrogates_and_out_of_range_become_nul/9e340d837809712a.svelte	ast.sha256
-c61c42800c98be0c4d4794042f514d69595596f5ce85bc2945f4271667e90218
+55bfcf020c81b6607c3a8990e0d2b49254bdae1271cf15759ee1b2891153cec6
 
 === 65 character_references_3337/surrogates_and_out_of_range_become_nul/eea53b16a9cc1031.svelte	ast.sha256
-b371fc59ec477635ce7854b82db1136527847d9ec44cfe73c398bc2f915d636d
+fbd96cbefefa0b20b1243ea548b460800fd427b05a715a13a23e2f0ac5c2d64a
 
 === 65 character_references_3337/textarea_does_not_apply_the_semicolonless_legacy_set/2c6c8f2d4ba57e0a.svelte	ast.sha256
 2bd5878020cc1206d822d0d5076890e136c5586b5c666ec54dd16184206517cb
@@ -4965,7 +4965,7 @@ ffef2fae4d9b63febe5faadd08a4a323d9a7b8ebfffde4d9ce421362d2fc07dd
 a2283c34b946e7bfa4279aef6a0a405de3798ad176e9bc9165f49672118f2f81
 
 === 65 client_script_comments_pin/module_and_instance_script_comments/584522c43b93bda2.svelte	ast.sha256
-2e163c9cd5b7bd6c9140ba960a453b81ca8acb12de6df107266eab43a68e1516
+8b236092e68885cfc83fc1ee5506c4543054da1088664ee300c435812e961e3d
 
 === 65 client_script_comments_pin/trailing_script_comment_flushes_at_the_next_located_node/0e3254c7eb210965.svelte	ast.sha256
 6f15576700d5c03f86393bc87b049cb34412a1238f41b0106b5391c73a6713d2
@@ -5631,7 +5631,7 @@ e1f06aca51438372635ac1bab67a04664498fe6c3175114ad661f3066faef08d
 56e05cfdedcfac04ae9eddc3a939c27e3d22be0580d802b8dfb5113dc39d8165
 
 === 65 compiler/phases/phase3_transform/client/tests/module_interface_comments_after_a_class_do_not_reach_component_parameters/3731b5266b15670a.svelte	ast.sha256
-9a65338ecb62a9c0c65d2fc7e1ba11cb1d80bf32c3bd191033f990e118cb58e4
+36bc634a0a72287416e6b327eed29ec64a1d0877ba4ce2981a9e3dc3de3664ab
 
 === 65 compiler/phases/phase3_transform/client/tests/nesting_compound_preserves_comma_separated_parent_alternatives/851f73a1fa5693ab.svelte	ast.sha256
 3f60c9cc0d0b8a28740fcc4e64afc452b62b0f1bf7638ed0adc31eda03864656
@@ -5838,7 +5838,7 @@ a21cdd1d9595bb4fece2a67373e92abc09cc060952c8307fa6abb7058b6515fb
 5e51b8de5bd54283de6185b74f651fab5d64de940b92bf0aed9a956878f895c0
 
 === 65 compiler/phases/phase3_transform/client/tests/snippet_defaults_preserve_parenthesized_expression_nodes/8ec93c90f7a277c5.svelte	ast.sha256
-2a0a30b9b2551e7cde532beef7d66e33af45e6851800111dfe5ffed0be9f9b4e
+e1dacaa831aa89fb902c17a0dd30aa9f379db25a12fbc222f4b592424f446306
 
 === 65 compiler/phases/phase3_transform/client/tests/store_getter_uses_the_state_bindings_actual_read_transform/b56224b22b71b4d5.svelte	ast.sha256
 f2c37ac106357459eecd6b4d09be43207cb42425db68ddeb4e2666420775c0c3
@@ -6120,7 +6120,7 @@ bcd51696258f57222530ce874f42b188c158d4b216303de9c99c83a64ed99252
 f1952712ac7712e77ed4253872a45e18d416d35fe2afa1a4f13ea5b93598faaa
 
 === 65 compiler/phases/phase3_transform/client/visitors/snippet_block/tests/test_snippet_params_with_defaults/626a9770498d0402.svelte	ast.sha256
-632773e78b735e07a271532f13dcc51ec438ed10f9dbfe46eb9246a4f47d18eb
+e9cd94fcab5f90d97fb3ca4b6c8b9798fefe41a91ec81679c1bec460a1ed5437
 
 === 65 compiler/phases/phase3_transform/server/ast/tests/array_counter_is_shared_across_declarations/1414e5f08dacf868.svelte	ast.sha256
 5ad6110063e96fb1d7f0b1d0cca64b40fb198f6c938b2cad04dcf9e9c1b7e70e
@@ -7125,7 +7125,7 @@ f98ea7220edbd4ce9a851ac75e4778fbfba62119d5e3b5561ed76b561ebcc5d5
 964e00fd16771c50edfe697a1526709c77e8f70f53bc4c4dc5f65080981334d5
 
 === 65 compiler/phases/phase3_transform/server/ast/tests/server_ast_keeps_interior_script_comments/1d19c0a136ce10a9.svelte	ast.sha256
-ded28d3075471f2b0dd506f7010f663bd5ab0a80f9636a6e8b77e1d3b6fb6e0f
+121efc7b394fe321216add5044cb91a6e852745240eea63e9a73e042b90dcd80
 
 === 65 compiler/phases/phase3_transform/server/ast/tests/server_ast_keeps_interior_script_comments/1f8915c7a49728c7.svelte	ast.sha256
 696193d2ec3159025931cb0897c949bdf0390e262fb68d96ad7e5d7f21160bc2
@@ -9398,7 +9398,7 @@ b2346614eb277e3ba56dfa8324302b28d45c6cd0eb252ac85314ea50db27aabe
 26c05e5e657e0311445ff7d5f8d0a62cdefa9342022963f01520d43910790839
 
 === 65 css_pseudo_class_args/an_plus_b_near_miss_falls_back_to_a_type_selector/191cf65ee8e39d3b.svelte	ast.sha256
-fe955ea617f140e1ec4db45cdd42ff085074e54eb8e0c4388b85ea46c745a0ad
+44b6554000fa028e997011ad45375e9b2d24912e0e79bd9c706cb9fa8d2b5d13
 
 === 65 css_pseudo_class_args/an_plus_b_of_selector_is_accepted_in_any_pseudo_class/f72df5d61d412210.svelte	ast.sha256
 8465cba617c2379080f3cc512a6d4519b9aa77186a4f3ebf8819589ab3e59b82
@@ -9467,37 +9467,11 @@ bd783ee6aac2cfeaa67893ce89f34b4da230835474e180727c34cc3612808ede
 === 65 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/d194f58883e60cf4.svelte	ast.sha256
 9d3359283734f3dfd4f20edf7bcf864ea215ad4b9a3291ae95bb7b46a85c8508
 
-=== 256 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/12c6b8beaa21d52d.svelte	error.json
-{
-	"code": "css_expected_identifier",
-	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
-	"start": {
-		"line": 3,
-		"column": 14,
-		"character": 44
-	},
-	"end": {
-		"line": 3,
-		"column": 14,
-		"character": 44
-	}
-}
+=== 65 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/12c6b8beaa21d52d.svelte	ast.sha256
+6db6f91df407216dca2f4379e7ac9506a57b12e42886db12060e2c680f4952c4
 
-=== 256 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/1d52c2bf6295517c.svelte	error.json
-{
-	"code": "css_expected_identifier",
-	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
-	"start": {
-		"line": 3,
-		"column": 14,
-		"character": 44
-	},
-	"end": {
-		"line": 3,
-		"column": 14,
-		"character": 44
-	}
-}
+=== 65 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/1d52c2bf6295517c.svelte	ast.sha256
+1b1f3dadfc76a7e6c87b513b7cf8311f941793eddaee3524eaa97f51de9850a2
 
 === 256 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/7733d0ce2f3be523.svelte	error.json
 {
@@ -9563,21 +9537,8 @@ bd783ee6aac2cfeaa67893ce89f34b4da230835474e180727c34cc3612808ede
 	}
 }
 
-=== 256 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/d19e82e3c15ba56b.svelte	error.json
-{
-	"code": "css_expected_identifier",
-	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
-	"start": {
-		"line": 3,
-		"column": 14,
-		"character": 44
-	},
-	"end": {
-		"line": 3,
-		"column": 14,
-		"character": 44
-	}
-}
+=== 65 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/d19e82e3c15ba56b.svelte	ast.sha256
+537ff78584f749410ce342f75d8c04aeb37d50056dbea02a03383877b72b636a
 
 === 256 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/e2a71600612d7577.svelte	error.json
 {

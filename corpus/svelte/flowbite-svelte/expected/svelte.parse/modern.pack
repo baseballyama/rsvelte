@@ -2523,13 +2523,13 @@ f8c53d226f02bfb52441d494a2233dc407527c2ccc011643dda0e0a280f074f2
 9edf3750c4e87fb0d62a74d706a09a639d4dc570221fc4c44898cd69ce077a4b
 
 === 65 src/routes/docs-examples/extend/tour/+page.svelte	ast.sha256
-fa39e520b46242ba5badd1ad4f4bd975968b6cf698a2049dd7cd3f5187dc66d2
+d8d00eae03a830fdc1627ad1f625613cbcb5938214bc3946bf8d6f5e542c0f74
 
 === 65 src/routes/docs-examples/extend/virtual-list/ClassOverride.svelte	ast.sha256
 0895ed2de1268d0945aa3050d34284f97a4b20168b9d88c93d9ba76f372b9043
 
 === 65 src/routes/docs-examples/extend/virtual-list/CustomStyling.svelte	ast.sha256
-467916a07ce5ddd40243b559221766ab70279671f3d8f7e7e89c012b0bbea459
+1696632bc12d6e184c67f71bc274162f8b71895227c41b27ca565fe297dd4dcf
 
 === 65 src/routes/docs-examples/extend/virtual-list/Default.svelte	ast.sha256
 a5c3a6d925d5beb749a1ce88665dec57c2179dc0fd5a40baa81e9118d5ecd6e4
@@ -2541,7 +2541,7 @@ a5c3a6d925d5beb749a1ce88665dec57c2179dc0fd5a40baa81e9118d5ecd6e4
 9c19969ed27ec63a35e295756b6113384d0e2471795e4953233157479f0de672
 
 === 65 src/routes/docs-examples/extend/virtual-list/LargeDataset.svelte	ast.sha256
-3324d61d5c6df743552def987f91f23ff7c18f8eb745ad93ae058ff6867ba6e6
+d23cd76cb9b6fb845689c04d72846d3120ccc2643c9bc140aff57e7a7af5ad20
 
 === 65 src/routes/docs-examples/extend/virtual-list/LoadingState.svelte	ast.sha256
 fd8e903f17b5d45c6fd5ca25968edd02f4d8f2ad6c4e9b4595d4f1b0541a2624
@@ -2553,7 +2553,7 @@ fd8e903f17b5d45c6fd5ca25968edd02f4d8f2ad6c4e9b4595d4f1b0541a2624
 6d92cad4ddca8f840d1ac37b262b6d36e799e8b18812b3e559c97604f361bf54
 
 === 65 src/routes/docs-examples/extend/virtual-list/VariableHeights.svelte	ast.sha256
-992c552706de97c2f3559119041a3129fdc033c16c6132688e17a9c9b2a57b85
+47b375a6e7177d8571c1d8536ae4a755cddb2b444bd2a8c7cdaa66337090d0f0
 
 === 65 src/routes/docs-examples/extend/virtual-masonry/+page.svelte	ast.sha256
 a82a3d78719f965d9a0bedfb2a4f3e2d009d61388acb7cd6483ffb90f147dcef

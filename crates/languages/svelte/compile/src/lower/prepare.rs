@@ -17,6 +17,7 @@ pub(super) fn prepare<'c, 'o>(
     facts: super::LoweringFacts<'c, 'o>,
     target: Target,
     b: &Builder<'o>,
+    tracker: &super::dev::Tracker<'_>,
 ) -> Result<(Prepared<'c, 'o>, Vec<oxc_span::Span>), Diagnostic> {
     let input = facts.input;
     let res = facts.res;
@@ -26,7 +27,7 @@ pub(super) fn prepare<'c, 'o>(
         input,
         res,
         Unit::Component,
-        target,
+        (target, facts.development.dev),
         custom_element.is_some(),
     )?;
     super::unsupported_syntax::refuse_for_target(input, target)?;
@@ -46,6 +47,8 @@ pub(super) fn prepare<'c, 'o>(
         accessors: custom_element.is_some(),
         stores: &facts.validated.stores,
         names: Some(&names),
+        dev: facts.development.dev,
+        tracker: Some(tracker),
         ..script::ScriptRewrite::new(b, target, res, Unit::Component)
     };
     if let Some(program) = input.component.module {

@@ -106,8 +106,8 @@
 
 === 0 rsvelte_capi/envelope/css_block_yields_css_object_with_documented_fields/ac5f7fe4cd275a44.svelte	lint.txt
 
-=== 80 rsvelte_capi/envelope/parse_error_returns_ok_false_envelope/8e1bcd9b9718852e.svelte	lint.txt
-1:17 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
+=== 87 rsvelte_capi/envelope/parse_error_returns_ok_false_envelope/8e1bcd9b9718852e.svelte	lint.txt
+1:17 - - "Parsing error: Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof"
 
 === 227 rsvelte_capi/envelope/warning_objects_have_documented_keys/d4d4b04065a9b9b5.svelte	lint.txt
 2:8 2:15 svelte/consistent-selector-style "Selector should select by element type instead of class"
@@ -533,13 +533,13 @@
 2:5 2:10 svelte/valid-compile "`<img>` element should have an alt attribute\nhttps://svelte.dev/e/a11y_missing_attribute(a11y_missing_attribute)"
 2:9 2:10 svelte/html-self-closing "Require self-closing on HTML void elements."
 
-=== 604 rsvelte_language_server/code_actions/tests/applying_the_fix_silences_the_warning/70b9732378057913.svelte	lint.txt
+=== 612 rsvelte_language_server/code_actions/tests/applying_the_fix_silences_the_warning/70b9732378057913.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 svelte/prefer-const "'value' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:6 3:7 no-unused-vars "'x' is assigned a value but never used."
 3:6 3:7 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
-3:10 3:15 svelte/valid-compile "This reference only captures the initial value of `value`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+3:10 3:15 svelte/valid-compile "This reference only captures the initial value of `value`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
 === 234 rsvelte_language_server/code_actions/tests/applying_the_fix_silences_the_warning/d738f2941a480542.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
@@ -564,8 +564,9 @@
 1:6 1:11 no-undef "'value' is not defined."
 1:11 1:13 svelte/mustache-spacing "Expected no space before '}', but found."
 
-=== 103 rsvelte_language_server/code_actions/tests/lint_suggestions_are_editor_actions_not_fix_all_edits/64e2a38da7d2b6e6.svelte	lint.txt
+=== 274 rsvelte_language_server/code_actions/tests/lint_suggestions_are_editor_actions_not_fix_all_edits/64e2a38da7d2b6e6.svelte	lint.txt
 1:4 1:18 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+1:4 1:18 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 1:12 1:17 no-undef "'value' is not defined."
 
 === 87 rsvelte_language_server/code_lens/tests/keeps_an_empty_lens_after_a_compile_error/4a2e615f6130cc8d.svelte	lint.txt
@@ -1061,8 +1062,8 @@
 === 87 rsvelte_language_server/folding/tests/no_input_panics/15c7d6c22be625fb.svelte	lint.txt
 1:9 - - "Parsing error: Expected whitespace\nhttps://svelte.dev/e/expected_whitespace"
 
-=== 79 rsvelte_language_server/folding/tests/no_input_panics/2a41f21ad90803ef.svelte	lint.txt
-1:1 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
+=== 86 rsvelte_language_server/folding/tests/no_input_panics/2a41f21ad90803ef.svelte	lint.txt
+1:1 - - "Parsing error: Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof"
 
 === 292 rsvelte_language_server/folding/tests/no_input_panics/2b0703d4990b9223.svelte	lint.txt
 1:1 1:19 svelte/valid-style-parse "Error parsing style element. Error message: \"rsvelte_language_server/folding/tests/no_input_panics/2b0703d4990b9223.svelte:1:1: Unclosed block\""
@@ -1165,11 +1166,11 @@
 2:15 2:15 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:17 2:18 no-unused-vars "'A' is defined but never used."
 
-=== 1042 rsvelte_language_server/hover/tests/a_plain_event_directive_has_no_modifier_hover/c118e9aedb44d5e3.svelte	lint.txt
+=== 1050 rsvelte_language_server/hover/tests/a_plain_event_directive_has_no_modifier_hover/c118e9aedb44d5e3.svelte	lint.txt
 1:1 1:17 svelte/valid-compile "Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type=\"button\">` or `<a>` might be more appropriate\nhttps://svelte.dev/e/a11y_click_events_have_key_events(a11y_click_events_have_key_events)"
 1:1 1:17 svelte/valid-compile "`<div>` with a click handler must have an ARIA role\nhttps://svelte.dev/e/a11y_no_static_element_interactions(a11y_no_static_element_interactions)"
 1:1 1:17 svelte/valid-compile "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag(element_invalid_self_closing_tag)"
-1:6 1:14 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+1:6 1:14 svelte/valid-compile "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 1:15 1:17 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
 === 172 rsvelte_language_server/hover/tests/a_sass_or_stylus_block_gets_no_css_hover/88bb11a823b81892.svelte	lint.txt
@@ -1188,11 +1189,11 @@
 1:1 3:9 svelte/valid-style-parse "Found unsupported style element language \"stylus\""
 1:1 3:9 svelte/block-lang "The lang attribute of the <style> block should be omitted."
 
-=== 1042 rsvelte_language_server/hover/tests/a_second_modifier_hovers_too/373c790499ac786e.svelte	lint.txt
+=== 1050 rsvelte_language_server/hover/tests/a_second_modifier_hovers_too/373c790499ac786e.svelte	lint.txt
 1:1 1:37 svelte/valid-compile "Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type=\"button\">` or `<a>` might be more appropriate\nhttps://svelte.dev/e/a11y_click_events_have_key_events(a11y_click_events_have_key_events)"
 1:1 1:37 svelte/valid-compile "`<div>` with a click handler must have an ARIA role\nhttps://svelte.dev/e/a11y_no_static_element_interactions(a11y_no_static_element_interactions)"
 1:1 1:37 svelte/valid-compile "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag(element_invalid_self_closing_tag)"
-1:6 1:34 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+1:6 1:34 svelte/valid-compile "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 1:35 1:37 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
 === 122 rsvelte_language_server/hover/tests/a_selector_follows_the_client_hover_format/c77ffb7abc6354be.svelte	lint.txt
@@ -1201,11 +1202,11 @@
 === 121 rsvelte_language_server/hover/tests/a_style_body_is_still_answered_from_css/b4ffde087fb04fcb.svelte	lint.txt
 2:3 2:5 svelte/valid-compile "Unused CSS selector \"h1\"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)"
 
-=== 1042 rsvelte_language_server/hover/tests/a_tag_hover_is_a_string_and_a_modifier_hover_is_markup/2560c38c7b7255d6.svelte	lint.txt
+=== 1050 rsvelte_language_server/hover/tests/a_tag_hover_is_a_string_and_a_modifier_hover_is_markup/2560c38c7b7255d6.svelte	lint.txt
 1:1 1:32 svelte/valid-compile "Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type=\"button\">` or `<a>` might be more appropriate\nhttps://svelte.dev/e/a11y_click_events_have_key_events(a11y_click_events_have_key_events)"
 1:1 1:32 svelte/valid-compile "`<div>` with a click handler must have an ARIA role\nhttps://svelte.dev/e/a11y_no_static_element_interactions(a11y_no_static_element_interactions)"
 1:1 1:32 svelte/valid-compile "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag(element_invalid_self_closing_tag)"
-1:6 1:29 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+1:6 1:29 svelte/valid-compile "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 1:30 1:32 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
 === 66 rsvelte_language_server/hover/tests/a_tag_inside_a_script_body_is_left_alone/a35cd9bdd335cae6.svelte	lint.txt
@@ -1213,8 +1214,8 @@
 
 === 0 rsvelte_language_server/hover/tests/an_attribute_hover_carries_its_range/c0d262fbc96b450d.svelte	lint.txt
 
-=== 79 rsvelte_language_server/hover/tests/at_tags_hover/1dbb24bfa4df915d.svelte	lint.txt
-1:7 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
+=== 86 rsvelte_language_server/hover/tests/at_tags_hover/1dbb24bfa4df915d.svelte	lint.txt
+1:7 - - "Parsing error: Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof"
 
 === 117 rsvelte_language_server/hover/tests/at_tags_hover/5c7977de916e1eae.svelte	lint.txt
 1:2 - - "Parsing error: Expected 'html', 'render', 'attach', 'const', or 'debug'\nhttps://svelte.dev/e/expected_tag"
@@ -4193,16 +4194,18 @@
 1:62 1:66 no-undef "'Comp' is not defined."
 1:72 1:76 no-undef "'Comp' is not defined."
 
-=== 42 rsvelte_language_server/tsgo_component_info/tests/manual_items_include_type_docs_prefix_and_current_word_edit/1e865de6a176f915.svelte	lint.txt
+=== 256 rsvelte_language_server/tsgo_component_info/tests/manual_items_include_type_docs_prefix_and_current_word_edit/1e865de6a176f915.svelte	lint.txt
 1:2 1:6 no-undef "'Comp' is not defined."
+1:7 1:12 svelte/valid-compile "Using `on:ol` to forward events is deprecated. Accept and forward a callback prop such as `onol` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
 === 86 rsvelte_language_server/tsgo_component_info/tests/namespace_component_and_current_directive_word_are_located/360761ca67cb8b8d.svelte	lint.txt
 2:1 - - "Parsing error: Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof"
 
-=== 196 rsvelte_language_server/tsgo_component_info/tests/namespace_component_and_current_directive_word_are_located/4f77646ec5fe5d93.svelte	lint.txt
+=== 413 rsvelte_language_server/tsgo_component_info/tests/namespace_component_and_current_directive_word_are_located/4f77646ec5fe5d93.svelte	lint.txt
 1:13 1:15 no-unused-vars "'no' is assigned a value but never used."
 1:13 1:15 svelte/prefer-const "'no' is never reassigned. Use 'const' instead."
 2:2 2:12 no-undef "'Components' is not defined."
+2:20 2:26 svelte/valid-compile "Using `on:cli` to forward events is deprecated. Accept and forward a callback prop such as `oncli` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
 === 48 rsvelte_language_server/tsgo_component_info/tests/projection_selects_only_exact_component_name_segments/010ab901b9c263b9.svelte	lint.txt
 1:2 1:11 no-undef "'Component' is not defined."
@@ -4336,9 +4339,10 @@
 1:2 1:6 no-undef "'Comp' is not defined."
 2:13 2:18 no-unused-vars "'props' is defined but never used."
 
-=== 164 rsvelte_language_server/tsgo_response/tests/a_property_on_an_attribute_is_not_a_symbol_of_its_own/9ffb323ef9a6c4db.svelte	lint.txt
+=== 364 rsvelte_language_server/tsgo_response/tests/a_property_on_an_attribute_is_not_a_symbol_of_its_own/9ffb323ef9a6c4db.svelte	lint.txt
 1:2 1:6 no-undef "'Comp' is not defined."
 1:13 1:35 svelte/max-attributes-per-line "'on:click' should be on a new line."
+1:13 1:35 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 1:29 1:32 no-undef "'run' is not defined."
 
 === 58 rsvelte_language_server/tsgo_response/tests/a_svelte2tsx_local_survives_only_as_the_event_handler_it_wraps/069842fd18f542d9.svelte	lint.txt
@@ -4385,8 +4389,8 @@
 
 === 0 rsvelte_language_server/tsgo_symbols/tests/a_module_script_end_is_not_the_instance_script_end/7e4e8cbc41a0cbbb.svelte	lint.txt
 
-=== 79 rsvelte_language_server/tsgo_symbols/tests/a_result_without_anonymous_functions_is_left_alone/477348a05994e72e.svelte	lint.txt
-1:4 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
+=== 86 rsvelte_language_server/tsgo_symbols/tests/a_result_without_anonymous_functions_is_left_alone/477348a05994e72e.svelte	lint.txt
+1:4 - - "Parsing error: Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof"
 
 === 86 rsvelte_language_server/tsgo_symbols/tests/a_script_function_is_named_after_its_text_and_the_generated_callback_is_dropped/30bff2a27eae1af2.svelte	lint.txt
 6:7 6:16 svelte/html-self-closing "Require self-closing on Svelte custom components."
@@ -4394,13 +4398,14 @@
 === 86 rsvelte_language_server/tsgo_symbols/tests/a_script_function_is_named_after_its_text_and_the_generated_callback_is_dropped/5a9bf1d9b68d8c8f.svelte	lint.txt
 6:7 6:16 svelte/html-self-closing "Require self-closing on Svelte custom components."
 
-=== 1231 rsvelte_language_server/tsgo_symbols/tests/generated_snippet_functions_go_and_template_functions_the_user_wrote_stay/297bbd8238f2200b.svelte	lint.txt
+=== 1467 rsvelte_language_server/tsgo_symbols/tests/generated_snippet_functions_go_and_template_functions_the_user_wrote_stay/297bbd8238f2200b.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 5:1 5:22 svelte/require-each-key "Each block should have a key"
 5:8 5:13 no-undef "'items' is not defined."
 6:1 6:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 6:5 6:33 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+6:5 6:33 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 6:13 6:19 no-unused-vars "'getter' is assigned a value but never used."
 7:1 7:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 7:5 7:47 svelte/button-has-type "Missing an explicit type attribute for button."
@@ -4481,9 +4486,10 @@
 
 === 0 rsvelte_lint/comment_directive/dont_report_used_eslint_disable/4f4abdd491aba83d.svelte	lint.txt
 
-=== 228 rsvelte_lint/comment_directive/dont_report_used_eslint_disable_next_line_two_rules/9c70e1d90fc1ce41.svelte	lint.txt
+=== 400 rsvelte_lint/comment_directive/dont_report_used_eslint_disable_next_line_two_rules/9c70e1d90fc1ce41.svelte	lint.txt
 3:1 3:9 svelte/indent "Expected indentation of 0 spaces but found 8 spaces."
 3:21 3:24 no-undef "'foo' is not defined."
+3:25 3:37 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 3:33 3:36 no-undef "'foo' is not defined."
 4:1 4:7 svelte/no-trailing-spaces "Trailing spaces not allowed."
 
@@ -4491,12 +4497,13 @@
 
 === 0 rsvelte_lint/comment_directive/report_unused_eslint_disable/2c0084efffd2b5ef.svelte	lint.txt
 
-=== 433 rsvelte_lint/comment_directive/report_unused_eslint_disable_next_line_two_rules/27a152748ac7465d.svelte	lint.txt
+=== 605 rsvelte_lint/comment_directive/report_unused_eslint_disable_next_line_two_rules/27a152748ac7465d.svelte	lint.txt
 3:1 3:9 svelte/indent "Expected indentation of 0 spaces but found 8 spaces."
 4:1 4:9 svelte/indent "Expected indentation of 0 spaces but found 8 spaces."
 4:14 4:25 svelte/no-at-html-tags "`{@html}` can lead to XSS attack."
 4:21 4:24 no-undef "'foo' is not defined."
 4:25 4:37 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+4:25 4:37 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 4:33 4:36 no-undef "'foo' is not defined."
 5:1 5:7 svelte/no-trailing-spaces "Trailing spaces not allowed."
 
@@ -5216,7 +5223,8 @@
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:2 4:11 svelte/valid-compile "`$:` is not allowed in runes mode, use `$derived` or `$effect` instead\nhttps://svelte.dev/e/legacy_reactive_statement_invalid(legacy_reactive_statement_invalid)"
 
-=== 203 rsvelte_lint/runes_mode/tests/svelte_options_overrides_in_both_directions/dbff959d7828964d.svelte	lint.txt
+=== 379 rsvelte_lint/runes_mode/tests/svelte_options_overrides_in_both_directions/dbff959d7828964d.svelte	lint.txt
+1:17 1:30 svelte/valid-compile "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated(legacy_mode_deprecated)"
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:6 3:7 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 3:10 3:16 no-undef "'$state' is not defined."
@@ -5252,21 +5260,23 @@
 
 === 0 rsvelte_lint/runner/tests/fix_skips_suppressed_findings/4c005afba6fc0e56.svelte	lint.txt
 
-=== 101 rsvelte_lint/runner/tests/messages_carry_suggestions/e3ae888213d064df.svelte	lint.txt
+=== 272 rsvelte_lint/runner/tests/messages_carry_suggestions/e3ae888213d064df.svelte	lint.txt
 1:4 1:16 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+1:4 1:16 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 1:12 1:15 no-undef "'foo' is not defined."
 
 === 248 rsvelte_lint/runner/tests/messages_pair_the_validator_wrap_with_rule_fixes_in_one_pass/30b685207879a6f2.svelte	lint.txt
 1:1 1:20 svelte/valid-compile "`<img>` element should have an alt attribute\nhttps://svelte.dev/e/a11y_missing_attribute(a11y_missing_attribute)"
 2:4 2:11 svelte/no-useless-mustaches "Unexpected mustache interpolation with a string literal value."
 
-=== 620 rsvelte_lint/runner/tests/messages_reproduce_lint_source_output_verbatim/5271862a98c829c4.svelte	lint.txt
+=== 793 rsvelte_lint/runner/tests/messages_reproduce_lint_source_output_verbatim/5271862a98c829c4.svelte	lint.txt
 2:7 2:8 svelte/valid-compile "`a` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 7:1 7:20 svelte/valid-compile "`<img>` element should have an alt attribute\nhttps://svelte.dev/e/a11y_missing_attribute(a11y_missing_attribute)"
 8:1 8:22 svelte/require-each-key "Each block should have a key"
 8:8 8:13 no-undef "'items' is not defined."
 9:4 9:11 svelte/no-useless-mustaches "Unexpected mustache interpolation with a string literal value."
 10:1 10:11 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+10:1 10:11 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
 === 117 rsvelte_lint/runner/tests/native_no_at_html_tags_fires/40dfb043861d987d.svelte	lint.txt
 1:6 1:23 svelte/no-at-html-tags "`{@html}` can lead to XSS attack."
@@ -5279,8 +5289,9 @@
 1:1 1:22 svelte/require-each-key "Each block should have a key"
 1:8 1:13 no-undef "'items' is not defined."
 
-=== 100 rsvelte_lint/runner/tests/no_at_debug_tags_fires/0b0dbd503bbcd874.svelte	lint.txt
+=== 271 rsvelte_lint/runner/tests/no_at_debug_tags_fires/0b0dbd503bbcd874.svelte	lint.txt
 1:1 1:13 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+1:1 1:13 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 1:9 1:12 no-undef "'foo' is not defined."
 
 === 253 rsvelte_lint/runner/tests/no_dupe_else_if_blocks_covers_subset_conditions/0e848656b3f95b87.svelte	lint.txt
@@ -5401,11 +5412,11 @@
 5:1 5:10 svelte/no-at-html-tags "`{@html}` can lead to XSS attack."
 
 === 235 rsvelte_lint/svelte_ignore_id_vocabulary/control_compiler_warning_reports_when_nothing_suppresses_it/43202452af959206.svelte	lint.txt
-1:1 1:41 svelte/valid-compile "Screenreaders already announce `<img>` elements as an image\nhttps://svelte.dev/e/a11y_img_redundant_alt(a11y_img_redundant_alt)"
+1:6 1:26 svelte/valid-compile "Screenreaders already announce `<img>` elements as an image\nhttps://svelte.dev/e/a11y_img_redundant_alt(a11y_img_redundant_alt)"
 1:27 1:38 svelte/max-attributes-per-line "'src' should be on a new line."
 
 === 235 rsvelte_lint/svelte_ignore_id_vocabulary/eslint_disable_does_not_suppress_a_compiler_warning_code/91829c961b69e71c.svelte	lint.txt
-2:1 2:41 svelte/valid-compile "Screenreaders already announce `<img>` elements as an image\nhttps://svelte.dev/e/a11y_img_redundant_alt(a11y_img_redundant_alt)"
+2:6 2:26 svelte/valid-compile "Screenreaders already announce `<img>` elements as an image\nhttps://svelte.dev/e/a11y_img_redundant_alt(a11y_img_redundant_alt)"
 2:27 2:38 svelte/max-attributes-per-line "'src' should be on a new line."
 
 === 157 rsvelte_lint/svelte_ignore_id_vocabulary/eslint_disable_suppresses_a_plugin_rule/1c940e853269702f.svelte	lint.txt
@@ -5634,7 +5645,7 @@
 14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 17:1 17:32 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 1258 rsvelte_projection/comment_blind_scans/store_after_plain_call_in_const_tag/28cd92c6de555f5d.svelte	lint.txt
+=== 1496 rsvelte_projection/comment_blind_scans/store_after_plain_call_in_const_tag/28cd92c6de555f5d.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5646,13 +5657,14 @@
 11:1 11:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 15:2 15:28 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+15:2 15:28 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 15:10 15:11 no-unused-vars "'m' is assigned a value but never used."
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 16:20 16:62 svelte/max-attributes-per-line "'sandbox' should be on a new line."
 16:20 16:62 svelte/sort-attributes "Attribute 'sandbox' should go before 'title'."
 18:5 18:6 no-undef "'m' is not defined."
 
-=== 1258 rsvelte_projection/comment_blind_scans/store_after_regex_with_quotes_in_const_tag/cbd57ebfb4e1e866.svelte	lint.txt
+=== 1496 rsvelte_projection/comment_blind_scans/store_after_regex_with_quotes_in_const_tag/cbd57ebfb4e1e866.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5664,6 +5676,7 @@
 11:1 11:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 15:2 15:68 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+15:2 15:68 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 15:10 15:11 no-unused-vars "'m' is assigned a value but never used."
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 16:20 16:62 svelte/max-attributes-per-line "'sandbox' should be on a new line."
@@ -6609,11 +6622,12 @@
 9:32 9:40 svelte/no-inspect "Do not use $inspect directive"
 10:1 10:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
-=== 292 rsvelte_projection/svelte2tsx/script/runes/tests/test_runes_effect_in_function_body/ae5d1cc8f4e4c3f9.svelte	lint.txt
+=== 458 rsvelte_projection/svelte2tsx/script/runes/tests/test_runes_effect_in_function_body/ae5d1cc8f4e4c3f9.svelte	lint.txt
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 2:19 2:23 no-unused-vars "'node' is defined but never used."
 4:1 4:9 svelte/indent "Expected indentation of 6 spaces but found 8 spaces."
 6:1 6:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
+8:6 8:18 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
 === 301 rsvelte_projection/svelte2tsx/script/stores/tests/genuine_store_next_to_props_id_rune_still_subscribes/e51234fa71db297d.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
@@ -6636,10 +6650,10 @@
 2:9 2:14 no-unused-vars "'props' is assigned a value but never used."
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
-=== 374 rsvelte_projection/svelte2tsx/script/stores/tests/props_id_rune_next_to_props_declaration_is_not_a_store/c1144c764992de79.svelte	lint.txt
+=== 413 rsvelte_projection/svelte2tsx/script/stores/tests/props_id_rune_next_to_props_declaration_is_not_a_store/c1144c764992de79.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 2:9 2:14 no-unused-vars "'props' is assigned a value but never used."
-2:14 2:14 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:14 2:14 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:16 2:23 no-undef "'MyProps' is not defined."
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
@@ -6724,53 +6738,53 @@
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:5 3:10 no-unused-vars "'state' is defined but never used."
 
-=== 332 rsvelte_projection/svelte2tsx/script/tests/module_script_exported_interface_dollar_props_throws/6f1a3ee68490bdbe.svelte	lint.txt
+=== 371 rsvelte_projection/svelte2tsx/script/tests/module_script_exported_interface_dollar_props_throws/6f1a3ee68490bdbe.svelte	lint.txt
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
-2:8 2:8 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:8 2:8 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 spaces."
 4:1 4:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
-=== 467 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_events_throws/7912b9ac275589fe.svelte	lint.txt
+=== 506 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_events_throws/7912b9ac275589fe.svelte	lint.txt
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
-2:1 2:1 svelte/valid-compile "The keyword 'interface' is reserved\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:1 2:1 svelte/valid-compile "The keyword 'interface' is reserved (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:11 2:19 no-unused-vars "'$$Events' is defined but never used."
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 spaces."
 3:11 3:22 no-undef "'CustomEvent' is not defined."
 4:1 4:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
-=== 415 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_props_throws/352fcc03b20230c6.svelte	lint.txt
+=== 454 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_props_throws/352fcc03b20230c6.svelte	lint.txt
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
-2:1 2:1 svelte/valid-compile "The keyword 'interface' is reserved\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:1 2:1 svelte/valid-compile "The keyword 'interface' is reserved (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:11 2:18 no-unused-vars "'$$Props' is defined but never used."
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 spaces."
 4:1 4:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
-=== 415 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_slots_throws/509b97563cda3059.svelte	lint.txt
+=== 454 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_slots_throws/509b97563cda3059.svelte	lint.txt
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
-2:1 2:1 svelte/valid-compile "The keyword 'interface' is reserved\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:1 2:1 svelte/valid-compile "The keyword 'interface' is reserved (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:11 2:18 no-unused-vars "'$$Slots' is defined but never used."
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 spaces."
 4:1 4:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
-=== 447 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_events_throws/1b161dfe8e55cab0.svelte	lint.txt
+=== 486 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_events_throws/1b161dfe8e55cab0.svelte	lint.txt
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 2:6 2:14 no-unused-vars "'$$Events' is defined but never used."
-2:6 2:6 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:6 2:6 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 spaces."
 3:11 3:22 no-undef "'CustomEvent' is not defined."
 4:1 4:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
-=== 395 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_props_throws/eaa03a9c78c87a89.svelte	lint.txt
+=== 434 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_props_throws/eaa03a9c78c87a89.svelte	lint.txt
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 2:6 2:13 no-unused-vars "'$$Props' is defined but never used."
-2:6 2:6 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:6 2:6 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 spaces."
 4:1 4:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
-=== 395 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_slots_throws/fa4fcf48fd739f6d.svelte	lint.txt
+=== 434 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_slots_throws/fa4fcf48fd739f6d.svelte	lint.txt
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 2:6 2:13 no-unused-vars "'$$Slots' is defined but never used."
-2:6 2:6 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:6 2:6 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 spaces."
 4:1 4:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
@@ -6959,9 +6973,10 @@
 === 49 rsvelte_projection/svelte2tsx/template/tests/negative_gate_matches_collection_for_empty_template_info/537ea0fba8aaede2.svelte	lint.txt
 1:23 1:32 no-undef "'Component' is not defined."
 
-=== 0 rsvelte_projection/svelte2tsx/template/tests/negative_gate_matches_collection_for_empty_template_info/6aeabf2212f05171.svelte	lint.txt
+=== 181 rsvelte_projection/svelte2tsx/template/tests/negative_gate_matches_collection_for_empty_template_info/6aeabf2212f05171.svelte	lint.txt
+1:14 1:21 svelte/valid-compile "`$$slots` is deprecated. Check whether the corresponding snippet prop was provided instead\nhttps://svelte.dev/e/slots_deprecated(slots_deprecated)"
 
-=== 1795 rsvelte_projection/svelte2tsx/template/tests/positive_gate_collects_slots_and_forwarded_events/82066b3e9a6364a2.svelte	lint.txt
+=== 2026 rsvelte_projection/svelte2tsx/template/tests/positive_gate_collects_slots_and_forwarded_events/82066b3e9a6364a2.svelte	lint.txt
 1:6 1:13 no-undef "'visible' is not defined."
 2:1 2:17 svelte/indent "Expected indentation of 2 spaces but found 16 spaces."
 3:1 3:21 svelte/indent "Expected indentation of 4 spaces but found 20 spaces."
@@ -6973,12 +6988,13 @@
 4:21 4:40 svelte/button-has-type "Missing an explicit type attribute for button."
 4:21 4:40 svelte/valid-compile "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label(a11y_consider_explicit_label)"
 4:21 4:40 svelte/valid-compile "Self-closing HTML tags for non-void elements are ambiguous — use `<button ...></button>` rather than `<button ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag(element_invalid_self_closing_tag)"
-4:29 4:37 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+4:29 4:37 svelte/valid-compile "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 4:38 4:40 svelte/html-self-closing "Disallow self-closing on HTML elements."
 5:1 5:17 svelte/indent "Expected indentation of 2 spaces but found 16 spaces."
 6:1 6:13 svelte/indent "Expected indentation of 0 spaces but found 12 spaces."
 7:1 7:13 svelte/indent "Expected indentation of 0 spaces but found 12 spaces."
 7:14 7:23 no-undef "'Component' is not defined."
+7:24 7:33 svelte/valid-compile "Using `on:change` to forward events is deprecated. Accept and forward a callback prop such as `onchange` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
 === 388 rsvelte_projection/svelte2tsx/template/tests/positive_gate_collects_slots_and_forwarded_events/8fb6f8ea185c71a3.svelte	lint.txt
 1:1 1:35 svelte/valid-compile "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated(slot_element_deprecated)"
@@ -6986,14 +7002,15 @@
 1:27 1:31 no-undef "'item' is not defined."
 1:33 1:35 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
-=== 48 rsvelte_projection/svelte2tsx/template/tests/positive_gate_collects_slots_and_forwarded_events/af248414e2c2f3f6.svelte	lint.txt
+=== 271 rsvelte_projection/svelte2tsx/template/tests/positive_gate_collects_slots_and_forwarded_events/af248414e2c2f3f6.svelte	lint.txt
 1:2 1:11 no-undef "'Component' is not defined."
+1:12 1:21 svelte/valid-compile "Using `on:change` to forward events is deprecated. Accept and forward a callback prop such as `onchange` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
-=== 833 rsvelte_projection/svelte2tsx/template/tests/positive_gate_collects_slots_and_forwarded_events/bf88f4806228e010.svelte	lint.txt
+=== 841 rsvelte_projection/svelte2tsx/template/tests/positive_gate_collects_slots_and_forwarded_events/bf88f4806228e010.svelte	lint.txt
 1:1 1:20 svelte/button-has-type "Missing an explicit type attribute for button."
 1:1 1:20 svelte/valid-compile "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label(a11y_consider_explicit_label)"
 1:1 1:20 svelte/valid-compile "Self-closing HTML tags for non-void elements are ambiguous — use `<button ...></button>` rather than `<button ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag(element_invalid_self_closing_tag)"
-1:9 1:17 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+1:9 1:17 svelte/valid-compile "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 1:18 1:20 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
 === 451 rsvelte_projection/svelte2tsx/template/tests/slot_summary_ignores_script_and_raw_html_text/48028a29516f18ed.svelte	lint.txt
@@ -7544,7 +7561,7 @@
 1:53 1:71 svelte/html-self-closing "Require self-closing on Svelte special elements."
 
 === 416 rsvelte_projection/svelte2tsx/template/utils/source/tests/filtered_this_attribute_remains_in_the_scanned_suffix/23f0935906b40892.svelte	lint.txt
-1:1 1:71 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:1 1:71 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:25 1:35 no-undef "'Components' is not defined."
 1:36 1:37 no-undef "'a' is not defined."
 1:40 1:41 no-undef "'b' is not defined."
@@ -7558,7 +7575,7 @@
 1:53 1:71 svelte/html-self-closing "Require self-closing on Svelte special elements."
 
 === 490 rsvelte_projection/svelte2tsx/template/utils/source/tests/filtered_this_attribute_remains_in_the_scanned_suffix/52d77376efc91eaa.svelte	lint.txt
-1:1 1:75 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:1 1:75 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:25 1:35 no-undef "'Components' is not defined."
 1:36 1:37 no-undef "'a' is not defined."
 1:40 1:41 no-undef "'b' is not defined."
@@ -7566,7 +7583,7 @@
 1:55 1:75 svelte/html-self-closing "Require self-closing on Svelte special elements."
 
 === 567 rsvelte_projection/svelte2tsx/template/utils/source/tests/filtered_this_attribute_remains_in_the_scanned_suffix/c3d4c8e7e9647279.svelte	lint.txt
-1:1 1:75 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:1 1:75 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:23 1:55 svelte/max-attributes-per-line "'this' should be on a new line."
 1:23 1:55 svelte/sort-attributes "Attribute 'this' should go before 'foo'."
 1:29 1:39 no-undef "'Components' is not defined."
@@ -7652,8 +7669,9 @@
 1:31 1:32 no-undef "'a' is not defined."
 1:35 1:36 no-undef "'b' is not defined."
 
-=== 146 rsvelte_projection/svelte2tsx/template/utils/source/tests/starts_after_every_retained_attribute_kind/826c2ac83f250639.svelte	lint.txt
+=== 347 rsvelte_projection/svelte2tsx/template/utils/source/tests/starts_after_every_retained_attribute_kind/826c2ac83f250639.svelte	lint.txt
 1:1 1:27 svelte/no-unused-class-name "Unused class \"active\"."
+1:6 1:26 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 1:20 1:21 no-undef "'a' is not defined."
 1:24 1:25 no-undef "'b' is not defined."
 
@@ -7717,7 +7735,7 @@
 1:26 1:39 svelte/html-self-closing "Require self-closing on Svelte custom components."
 
 === 414 rsvelte_projection/svelte2tsx/template/utils/source/tests/supports_each_element_handler_shape/8eb246f21153df79.svelte	lint.txt
-1:1 1:70 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:1 1:70 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:25 1:34 no-undef "'Component' is not defined."
 1:36 1:50 svelte/max-attributes-per-line "'data-value' should be on a new line."
 1:50 1:70 svelte/html-self-closing "Require self-closing on Svelte special elements."
@@ -7744,15 +7762,16 @@
 
 === 0 rsvelte_projection/svelte2tsx/utils/htmlxparser/tests/orphan_script_fast_path_defers_raw_html_and_comments/6a004e38f79e6380.svelte	lint.txt
 
-=== 415 rsvelte_projection/svelte2tsx_action_prefix_map_4693/an_action_before_the_other_attributes_keeps_both_sides/9ab48b70ffcdd03f.svelte	lint.txt
+=== 581 rsvelte_projection/svelte2tsx_action_prefix_map_4693/an_action_before_the_other_attributes_keeps_both_sides/9ab48b70ffcdd03f.svelte	lint.txt
 1:1 4:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:16 2:20 no-unused-vars "'node' is defined but never used."
 2:22 2:29 no-undef "'Element' is not defined."
 2:31 2:35 no-unused-vars "'text' is defined but never used."
+6:6 6:20 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:21 6:32 svelte/max-attributes-per-line "'class' should be on a new line."
 6:21 6:32 svelte/sort-attributes "Attribute 'class' should go before 'use:tip'."
 
-=== 527 rsvelte_projection/svelte2tsx_action_prefix_map_4693/an_action_name_and_its_parameters_carry_a_mapping/bdf89b7a13c51746.svelte	lint.txt
+=== 861 rsvelte_projection/svelte2tsx_action_prefix_map_4693/an_action_name_and_its_parameters_carry_a_mapping/bdf89b7a13c51746.svelte	lint.txt
 1:1 5:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:16 2:20 no-unused-vars "'node' is defined but never used."
 2:22 2:29 no-undef "'Element' is not defined."
@@ -7760,16 +7779,22 @@
 3:16 3:20 no-unused-vars "'node' is defined but never used."
 3:22 3:29 no-undef "'Element' is not defined."
 7:18 7:32 svelte/max-attributes-per-line "'use:tip' should be on a new line."
+7:18 7:32 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 7:33 7:40 svelte/sort-attributes "Attribute 'use:log' should go before 'use:tip'."
+7:33 7:40 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 158 rsvelte_projection/svelte2tsx_action_prefix_map_4693/an_element_one_byte_in_relocates_and_keeps_the_order/3ee8f08c7ce6c669.svelte	lint.txt
+=== 491 rsvelte_projection/svelte2tsx_action_prefix_map_4693/an_element_one_byte_in_relocates_and_keeps_the_order/3ee8f08c7ce6c669.svelte	lint.txt
+2:6 2:11 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 2:10 2:11 no-undef "'a' is not defined."
 2:12 2:17 svelte/max-attributes-per-line "'use:b' should be on a new line."
+2:12 2:17 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 2:16 2:17 no-undef "'b' is not defined."
 
-=== 158 rsvelte_projection/svelte2tsx_action_prefix_map_4693/an_element_that_starts_the_file_still_emits_its_actions_in_order/156a4d752312a9d6.svelte	lint.txt
+=== 491 rsvelte_projection/svelte2tsx_action_prefix_map_4693/an_element_that_starts_the_file_still_emits_its_actions_in_order/156a4d752312a9d6.svelte	lint.txt
+1:6 1:11 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 1:10 1:11 no-undef "'a' is not defined."
 1:12 1:17 svelte/max-attributes-per-line "'use:b' should be on a new line."
+1:12 1:17 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 1:16 1:17 no-undef "'b' is not defined."
 
 === 170 rsvelte_projection/svelte2tsx_attribute_key_quote_map_4104/a_quote_the_user_wrote_is_untouched/deb12470daeb89e8.svelte	lint.txt
@@ -8813,25 +8838,28 @@
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 2:12 2:13 no-unused-vars "'p' is assigned a value but never used."
 
-=== 556 rsvelte_projection/svelte2tsx_class_style_directive/class_and_style_directives_are_not_props_keys/eb7e21963dace6ca.svelte	lint.txt
+=== 757 rsvelte_projection/svelte2tsx_class_style_directive/class_and_style_directives_are_not_props_keys/eb7e21963dace6ca.svelte	lint.txt
 1:1 4:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:7 2:9 svelte/prefer-const "'on' is never reassigned. Use 'const' instead."
 3:7 3:8 svelte/prefer-const "'z' is never reassigned. Use 'const' instead."
 5:1 5:43 svelte/no-unused-class-name "Unused class \"checked\"."
+5:6 5:24 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 5:25 5:42 svelte/no-inline-styles "Found disallowed style directive."
 5:25 5:42 svelte/max-attributes-per-line "'style:z-index' should be on a new line."
 5:25 5:42 svelte/sort-attributes "Attribute 'style:z-index' should go before 'class:checked'."
 
-=== 235 rsvelte_projection/svelte2tsx_class_style_directive/class_shorthand_directive_is_not_props_key/4df974122b3f383a.svelte	lint.txt
+=== 436 rsvelte_projection/svelte2tsx_class_style_directive/class_shorthand_directive_is_not_props_key/4df974122b3f383a.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:7 2:13 svelte/prefer-const "'active' is never reassigned. Use 'const' instead."
 4:1 4:19 svelte/no-unused-class-name "Unused class \"active\"."
+4:6 4:18 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 315 rsvelte_projection/svelte2tsx_class_style_directive/class_style_alongside_real_attributes/098e7a1446d68377.svelte	lint.txt
+=== 517 rsvelte_projection/svelte2tsx_class_style_directive/class_style_alongside_real_attributes/098e7a1446d68377.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:7 2:9 svelte/prefer-const "'on' is never reassigned. Use 'const' instead."
 4:1 4:32 svelte/no-unused-class-name "Unused class \"checked\"."
 4:13 4:31 svelte/max-attributes-per-line "'class:checked' should be on a new line."
+4:13 4:31 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
 === 239 rsvelte_projection/svelte2tsx_class_style_directive/style_shorthand_directive_uses_ensure_type/1737884972b21152.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -8904,14 +8932,15 @@
 3:1 4:8 svelte/valid-compile "Cannot use `export let` in runes mode — use `$props()` instead\nhttps://svelte.dev/e/legacy_export_invalid(legacy_export_invalid)"
 4:1 4:2 svelte/indent "Expected indentation of 4 spaces but found 1 whitespace."
 
-=== 386 rsvelte_projection/svelte2tsx_directive_shorthand_comma/class_directive_then_expr_attr_keeps_value/229c2bbe54628a44.svelte	lint.txt
+=== 587 rsvelte_projection/svelte2tsx_directive_shorthand_comma/class_directive_then_expr_attr_keeps_value/229c2bbe54628a44.svelte	lint.txt
 1:1 1:56 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:23 1:24 svelte/prefer-const "'d' is never reassigned. Use 'const' instead."
 2:1 2:42 svelte/button-has-type "Missing an explicit type attribute for button."
 2:1 2:42 svelte/no-unused-class-name "Unused class \"on\"."
+2:9 2:21 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 2:22 2:41 svelte/max-attributes-per-line "'onclick' should be on a new line."
 
-=== 905 rsvelte_projection/svelte2tsx_directive_shorthand_comma/class_directive_then_shorthand_no_double_comma/446d2145fbf0480a.svelte	lint.txt
+=== 1107 rsvelte_projection/svelte2tsx_directive_shorthand_comma/class_directive_then_shorthand_no_double_comma/446d2145fbf0480a.svelte	lint.txt
 1:1 1:69 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:45 1:53 svelte/prefer-const "'disabled' is never reassigned. Use 'const' instead."
 2:1 2:41 svelte/no-unused-class-name "Unused class \"c\"."
@@ -8919,6 +8948,7 @@
 2:1 2:48 svelte/valid-compile "Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type=\"button\">` or `<a>` might be more appropriate\nhttps://svelte.dev/e/a11y_click_events_have_key_events(a11y_click_events_have_key_events)"
 2:1 2:48 svelte/valid-compile "`<div>` with a click handler must have an ARIA role\nhttps://svelte.dev/e/a11y_no_static_element_interactions(a11y_no_static_element_interactions)"
 2:16 2:30 svelte/max-attributes-per-line "'class:disabled' should be on a new line."
+2:16 2:30 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
 === 395 rsvelte_projection/svelte2tsx_directive_shorthand_comma/directive_then_expr_attr_overlay_brace_balanced/6b8e52610e18b944.svelte	lint.txt
 1:1 1:56 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -8940,7 +8970,7 @@
 2:16 2:25 svelte/max-attributes-per-line "'onclick' should be on a new line."
 2:26 2:36 svelte/sort-attributes "Attribute 'disabled' should go before 'onclick'."
 
-=== 697 rsvelte_projection/svelte2tsx_directive_shorthand_comma/real_world_button_mixed_directives_and_shorthands/447f5810f64a87e6.svelte	lint.txt
+=== 899 rsvelte_projection/svelte2tsx_directive_shorthand_comma/real_world_button_mixed_directives_and_shorthands/447f5810f64a87e6.svelte	lint.txt
 1:1 1:83 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:23 1:24 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 1:37 1:45 svelte/prefer-const "'disabled' is never reassigned. Use 'const' instead."
@@ -8948,6 +8978,7 @@
 2:1 2:70 svelte/no-unused-class-name "Unused class \"c\"."
 2:1 2:70 svelte/no-unused-class-name "Unused class \"disabled\"."
 2:19 2:33 svelte/max-attributes-per-line "'class:disabled' should be on a new line."
+2:19 2:33 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 2:34 2:48 svelte/no-inline-styles "Found disallowed style directive."
 2:34 2:48 svelte/sort-attributes "Attribute 'style:--bg' should go before 'class'."
 
@@ -9314,25 +9345,30 @@
 9:1 9:79 svelte/valid-compile "`<svelte:element>` with a click handler must have an ARIA role\nhttps://svelte.dev/e/a11y_no_static_element_interactions(a11y_no_static_element_interactions)"
 9:28 9:60 svelte/max-attributes-per-line "'onclick' should be on a new line."
 
-=== 99 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/471259e36f626d45.svelte	lint.txt
+=== 269 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/471259e36f626d45.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:6 1:15 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:13 1:14 no-unused-vars "'a' is defined but never used."
 
-=== 99 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/5633d892dce159a8.svelte	lint.txt
+=== 269 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/5633d892dce159a8.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:6 1:11 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:10 1:11 no-unused-vars "'x' is defined but never used."
 
-=== 83 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/633d2de9fcfbcb37.svelte	lint.txt
+=== 301 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/633d2de9fcfbcb37.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
 1:7 1:10 no-undef "'Bar' is not defined."
+1:11 1:19 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 
-=== 175 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/66e35be2af0fe41e.svelte	lint.txt
+=== 346 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/66e35be2af0fe41e.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
 1:15 1:20 svelte/max-attributes-per-line "'let:x' should be on a new line."
+1:15 1:20 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:19 1:20 no-unused-vars "'x' is defined but never used."
 
-=== 233 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/708db28d7c3d198c.svelte	lint.txt
+=== 403 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/708db28d7c3d198c.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:6 1:11 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:10 1:11 no-unused-vars "'x' is defined but never used."
 1:12 1:17 svelte/max-attributes-per-line "'let:y' should be on a new line."
 1:16 1:17 no-unused-vars "'y' is defined but never used."
@@ -9340,8 +9376,9 @@
 === 89 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/83aa89e3f216f52c.svelte	lint.txt
 1:11 1:15 svelte/html-closing-bracket-spacing "Expected no space before '>', but found."
 
-=== 275 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/98d84980e1dffdd9.svelte	lint.txt
+=== 445 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/98d84980e1dffdd9.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:6 1:11 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:10 1:11 no-unused-vars "'x' is defined but never used."
 1:11 1:20 svelte/html-self-closing "Require self-closing on Svelte custom components."
 1:17 1:20 svelte/html-closing-bracket-spacing "Expected no space before '>', but found."
@@ -9355,13 +9392,15 @@
 1:2 1:5 no-undef "'Foo' is not defined."
 1:5 1:12 svelte/html-self-closing "Require self-closing on Svelte custom components."
 
-=== 186 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/cdd3f68189165b1f.svelte	lint.txt
+=== 356 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/cdd3f68189165b1f.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:6 1:11 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:10 1:11 no-unused-vars "'x' is defined but never used."
 1:11 1:18 svelte/html-self-closing "Require self-closing on Svelte custom components."
 
-=== 99 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/e5652919843a51dd.svelte	lint.txt
+=== 269 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/e5652919843a51dd.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:6 1:11 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:10 1:11 no-unused-vars "'x' is defined but never used."
 
 === 216 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/e691900c935fb1c5.svelte	lint.txt
@@ -9370,7 +9409,7 @@
 1:11 1:14 svelte/html-closing-bracket-spacing "Expected no space before '>', but found."
 
 === 325 rsvelte_projection/svelte2tsx_entry/closing_tag_whitespace_matches_the_official_gap_collapsing/e781e0c33138e39c.svelte	lint.txt
-1:1 1:47 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:1 1:47 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:25 1:26 no-undef "'C' is not defined."
 1:27 1:47 svelte/html-self-closing "Require self-closing on Svelte special elements."
 
@@ -9378,30 +9417,38 @@
 1:1 1:28 svelte/valid-compile "`<svelte:self>` components can only exist inside `{#if}` blocks, `{#each}` blocks, `{#snippet}` blocks or slots passed to components\nhttps://svelte.dev/e/svelte_self_invalid_placement(svelte_self_invalid_placement)"
 1:13 1:28 svelte/html-self-closing "Require self-closing on Svelte special elements."
 
-=== 41 rsvelte_projection/svelte2tsx_entry/default_slot_let_forwarding_matches_the_official_gap_collapsing/0c0cde6b6f71cfc4.svelte	lint.txt
+=== 212 rsvelte_projection/svelte2tsx_entry/default_slot_let_forwarding_matches_the_official_gap_collapsing/0c0cde6b6f71cfc4.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:12 1:17 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
-=== 117 rsvelte_projection/svelte2tsx_entry/default_slot_let_forwarding_matches_the_official_gap_collapsing/7a7963a5bbe75605.svelte	lint.txt
+=== 288 rsvelte_projection/svelte2tsx_entry/default_slot_let_forwarding_matches_the_official_gap_collapsing/7a7963a5bbe75605.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:11 1:16 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:17 1:22 svelte/max-attributes-per-line "'let:b' should be on a new line."
 
-=== 83 rsvelte_projection/svelte2tsx_entry/default_slot_let_forwarding_matches_the_official_gap_collapsing/969f8967bc4acf51.svelte	lint.txt
+=== 254 rsvelte_projection/svelte2tsx_entry/default_slot_let_forwarding_matches_the_official_gap_collapsing/969f8967bc4acf51.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
 1:7 1:10 no-undef "'Bar' is not defined."
+1:16 1:21 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
-=== 99 rsvelte_projection/svelte2tsx_entry/default_slot_let_forwarding_matches_the_official_gap_collapsing/9b378869a19bfe8d.svelte	lint.txt
+=== 440 rsvelte_projection/svelte2tsx_entry/default_slot_let_forwarding_matches_the_official_gap_collapsing/9b378869a19bfe8d.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:6 1:11 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:10 1:11 no-unused-vars "'y' is defined but never used."
+1:17 1:22 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
-=== 41 rsvelte_projection/svelte2tsx_entry/default_slot_let_forwarding_matches_the_official_gap_collapsing/aa642a1a2dae9cb0.svelte	lint.txt
+=== 222 rsvelte_projection/svelte2tsx_entry/default_slot_let_forwarding_matches_the_official_gap_collapsing/aa642a1a2dae9cb0.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:6 1:50 svelte/valid-compile "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated(svelte_fragment_deprecated)"
 
-=== 41 rsvelte_projection/svelte2tsx_entry/default_slot_let_forwarding_matches_the_official_gap_collapsing/cfbc60ac0f735df0.svelte	lint.txt
+=== 212 rsvelte_projection/svelte2tsx_entry/default_slot_let_forwarding_matches_the_official_gap_collapsing/cfbc60ac0f735df0.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:11 1:16 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
-=== 408 rsvelte_projection/svelte2tsx_entry/default_slot_let_forwarding_matches_the_official_gap_collapsing/ea5f83e9b9494fd1.svelte	lint.txt
+=== 579 rsvelte_projection/svelte2tsx_entry/default_slot_let_forwarding_matches_the_official_gap_collapsing/ea5f83e9b9494fd1.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
 1:6 1:19 svelte/valid-compile "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag(element_invalid_self_closing_tag)"
+1:11 1:16 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:15 1:16 no-unused-vars "'x' is defined but never used."
 1:17 1:19 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
@@ -9416,8 +9463,9 @@
 1:16 1:31 svelte/max-attributes-per-line "'{...attributes}' should be on a new line."
 1:20 1:30 no-undef "'attributes' is not defined."
 
-=== 127 rsvelte_projection/svelte2tsx_entry/opener_whitespace_matches_the_official_gap_collapsing/1d38e54ca12af274.svelte	lint.txt
+=== 294 rsvelte_projection/svelte2tsx_entry/opener_whitespace_matches_the_official_gap_collapsing/1d38e54ca12af274.svelte	lint.txt
 1:30 1:40 svelte/max-attributes-per-line "'use:action' should be on a new line."
+1:30 1:40 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 1:34 1:40 no-undef "'action' is not defined."
 
 === 91 rsvelte_projection/svelte2tsx_entry/opener_whitespace_matches_the_official_gap_collapsing/2f0505c279133c9b.svelte	lint.txt
@@ -9442,9 +9490,10 @@
 
 === 0 rsvelte_projection/svelte2tsx_entry/opener_whitespace_matches_the_official_gap_collapsing/5191f7795a442a51.svelte	lint.txt
 
-=== 117 rsvelte_projection/svelte2tsx_entry/opener_whitespace_matches_the_official_gap_collapsing/57410dad3df38b91.svelte	lint.txt
+=== 288 rsvelte_projection/svelte2tsx_entry/opener_whitespace_matches_the_official_gap_collapsing/57410dad3df38b91.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
 1:20 1:25 svelte/max-attributes-per-line "'let:v' should be on a new line."
+1:20 1:25 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
 === 179 rsvelte_projection/svelte2tsx_entry/opener_whitespace_matches_the_official_gap_collapsing/5dfa68b650b5a392.svelte	lint.txt
 1:23 1:26 no-undef "'tag' is not defined."
@@ -9471,8 +9520,9 @@
 1:1 1:15 svelte/valid-compile "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated(slot_element_deprecated)"
 1:13 1:15 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
-=== 41 rsvelte_projection/svelte2tsx_entry/opener_whitespace_matches_the_official_gap_collapsing/b08e128c01eb4f90.svelte	lint.txt
+=== 259 rsvelte_projection/svelte2tsx_entry/opener_whitespace_matches_the_official_gap_collapsing/b08e128c01eb4f90.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:12 1:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 
 === 154 rsvelte_projection/svelte2tsx_entry/opener_whitespace_matches_the_official_gap_collapsing/b4d46ca463c53369.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
@@ -9492,8 +9542,9 @@
 
 === 0 rsvelte_projection/svelte2tsx_entry/opener_whitespace_matches_the_official_gap_collapsing/ed4ee2729a5f9d7d.svelte	lint.txt
 
-=== 82 rsvelte_projection/svelte2tsx_entry/opener_whitespace_matches_the_official_gap_collapsing/fe44ab63b4ed5dbd.svelte	lint.txt
+=== 281 rsvelte_projection/svelte2tsx_entry/opener_whitespace_matches_the_official_gap_collapsing/fe44ab63b4ed5dbd.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:6 1:18 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 1:16 1:17 no-undef "'h' is not defined."
 
 === 120 rsvelte_projection/svelte2tsx_entry/plain_else_rewrites_without_inserted_spaces/b12e4860e45b3341.svelte	lint.txt
@@ -9578,11 +9629,14 @@
 === 43 rsvelte_projection/svelte2tsx_entry/test_svelte2tsx_if_block/6b4618f3bad23f22.svelte	lint.txt
 1:6 1:10 no-undef "'show' is not defined."
 
-=== 521 rsvelte_projection/svelte2tsx_entry/test_svelte2tsx_mixed_forwarded_event_sources/29e448a23a2c6491.svelte	lint.txt
-1:6 1:12 svelte/valid-compile "Using `on:mix` to listen to the mix event is deprecated. Use the event attribute `onmix` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+=== 1192 rsvelte_projection/svelte2tsx_entry/test_svelte2tsx_mixed_forwarded_event_sources/29e448a23a2c6491.svelte	lint.txt
+1:6 1:12 svelte/valid-compile "Using `on:mix` to forward events is deprecated. Accept and forward a callback prop such as `onmix` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 1:20 1:25 no-undef "'Inner' is not defined."
+1:26 1:32 svelte/valid-compile "Using `on:mix` to forward events is deprecated. Accept and forward a callback prop such as `onmix` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 1:32 1:34 svelte/html-closing-bracket-spacing "Expected space before '>', but not found."
+1:49 1:58 svelte/valid-compile "Using `on:resize` to forward events is deprecated. Accept and forward a callback prop such as `onresize` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 1:58 1:60 svelte/html-closing-bracket-spacing "Expected space before '>', but not found."
+1:73 1:81 svelte/valid-compile "Using `on:focus` to forward events is deprecated. Accept and forward a callback prop such as `onfocus` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 1:81 1:83 svelte/html-closing-bracket-spacing "Expected space before '>', but not found."
 
 === 311 rsvelte_projection/svelte2tsx_entry/test_svelte2tsx_module_and_script_inline/93ca71176617557d.svelte	lint.txt
@@ -9618,14 +9672,14 @@
 7:1 7:49 svelte/valid-compile "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label(a11y_consider_explicit_label)"
 7:9 7:39 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
-=== 103 rsvelte_projection/svelte2tsx_event_dispatcher_2157/a_typed_dispatchers_own_dispatch_calls_are_not_scanned/2d878381cb5c90fb.svelte	lint.txt
-3:54 3:54 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+=== 142 rsvelte_projection/svelte2tsx_event_dispatcher_2157/a_typed_dispatchers_own_dispatch_calls_are_not_scanned/2d878381cb5c90fb.svelte	lint.txt
+3:54 3:54 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 
 === 0 rsvelte_projection/svelte2tsx_event_dispatcher_2157/aliased_create_event_dispatcher_import_is_recognised/c6d3aea8a6a844f1.svelte	lint.txt
 
-=== 251 rsvelte_projection/svelte2tsx_event_dispatcher_2157/an_event_declared_by_two_typed_dispatchers_also_becomes_a_custom_event/b01fa1aa066f852e.svelte	lint.txt
+=== 290 rsvelte_projection/svelte2tsx_event_dispatcher_2157/an_event_declared_by_two_typed_dispatchers_also_becomes_a_custom_event/b01fa1aa066f852e.svelte	lint.txt
 3:9 3:18 no-unused-vars "'dispatch1' is assigned a value but never used."
-3:55 3:55 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+3:55 3:55 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 4:9 4:18 no-unused-vars "'dispatch2' is assigned a value but never used."
 
 === 60 rsvelte_projection/svelte2tsx_event_dispatcher_2157/dispatch_resolves_a_traced_string_constant/e70922df1a7e800f.svelte	lint.txt
@@ -9636,9 +9690,9 @@
 
 === 0 rsvelte_projection/svelte2tsx_event_dispatcher_2157/dispatcher_factory_must_come_from_the_svelte_import/f2850978a27bb0d5.svelte	lint.txt
 
-=== 251 rsvelte_projection/svelte2tsx_event_dispatcher_2157/every_typed_dispatcher_contributes_its_own_event_typings/8d81e5b3fe2e0e7c.svelte	lint.txt
+=== 290 rsvelte_projection/svelte2tsx_event_dispatcher_2157/every_typed_dispatcher_contributes_its_own_event_typings/8d81e5b3fe2e0e7c.svelte	lint.txt
 3:9 3:18 no-unused-vars "'dispatch1' is assigned a value but never used."
-3:55 3:55 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+3:55 3:55 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 4:9 4:18 no-unused-vars "'dispatch2' is assigned a value but never used."
 
 === 99 rsvelte_projection/svelte2tsx_event_dispatcher_2157/traced_constant_is_only_visible_after_its_declaration/b596110aa4fe6274.svelte	lint.txt
@@ -10003,7 +10057,7 @@
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:6 5:10 no-unused-vars "'rest' is assigned a value but never used."
 5:6 5:10 svelte/prefer-const "'rest' is never reassigned. Use 'const' instead."
-7:1 7:45 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+7:1 7:45 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 7:31 7:42 svelte/max-attributes-per-line "'title' should be on a new line."
 
 === 1139 rsvelte_projection/svelte2tsx_hoisted_this_expression_map_4649/a_component_this_expression_written_after_an_attribute_still_maps/51aac0f3351a0ccc.svelte	lint.txt
@@ -10017,7 +10071,7 @@
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:6 5:10 no-unused-vars "'rest' is assigned a value but never used."
 5:6 5:10 svelte/prefer-const "'rest' is never reassigned. Use 'const' instead."
-7:1 7:45 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+7:1 7:45 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 7:31 7:42 svelte/max-attributes-per-line "'this' should be on a new line."
 7:31 7:42 svelte/sort-attributes "Attribute 'this' should go before 'title'."
 
@@ -10045,7 +10099,7 @@
 4:6 4:15 svelte/prefer-const "'Comp' is never reassigned. Use 'const' instead."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:6 5:10 svelte/prefer-const "'rest' is never reassigned. Use 'const' instead."
-7:1 7:55 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+7:1 7:55 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 7:31 7:42 svelte/max-attributes-per-line "'this' should be on a new line."
 7:31 7:42 svelte/sort-attributes "Attribute 'this' should go before 'title'."
 
@@ -10196,10 +10250,11 @@
 3:12 3:13 no-unused-vars "'f' is defined but never used."
 4:3 4:13 svelte/valid-compile "`$:` is not allowed in runes mode, use `$derived` or `$effect` instead\nhttps://svelte.dev/e/legacy_reactive_statement_invalid(legacy_reactive_statement_invalid)"
 
-=== 530 rsvelte_projection/svelte2tsx_is_attribute_custom_element/an_is_attribute_makes_an_element_custom_and_keeps_its_attribute_case/01ff59844505201c.svelte	lint.txt
+=== 747 rsvelte_projection/svelte2tsx_is_attribute_custom_element/an_is_attribute_makes_an_element_custom_and_keeps_its_attribute_case/01ff59844505201c.svelte	lint.txt
 1:1 1:80 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:51 1:53 no-unused-vars "'tt' is defined but never used."
 1:64 1:65 no-unused-vars "'v' is defined but never used."
+2:9 2:17 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:18 2:23 svelte/max-attributes-per-line "'is' should be on a new line."
 2:18 2:23 svelte/valid-compile "The \"is\" attribute is not supported cross-browser and should be avoided\nhttps://svelte.dev/e/attribute_avoid_is(attribute_avoid_is)"
 2:24 2:40 svelte/sort-attributes "Attribute 'defaultValue' should go before 'is'."
@@ -10306,18 +10361,20 @@
 2:11 2:27 svelte/max-attributes-per-line "'defaultValue' should be on a new line."
 2:11 2:27 svelte/sort-attributes "Attribute 'defaultValue' should go before 'is'."
 
-=== 530 rsvelte_projection/svelte2tsx_is_attribute_custom_element/an_is_attribute_makes_an_element_custom_and_keeps_its_attribute_case/40baa0e62c0278d3.svelte	lint.txt
+=== 747 rsvelte_projection/svelte2tsx_is_attribute_custom_element/an_is_attribute_makes_an_element_custom_and_keeps_its_attribute_case/40baa0e62c0278d3.svelte	lint.txt
 1:1 1:80 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:51 1:53 no-unused-vars "'tt' is defined but never used."
 1:64 1:65 no-unused-vars "'v' is defined but never used."
+2:9 2:17 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:18 2:26 svelte/max-attributes-per-line "'is' should be on a new line."
 2:18 2:26 svelte/valid-compile "The \"is\" attribute is not supported cross-browser and should be avoided\nhttps://svelte.dev/e/attribute_avoid_is(attribute_avoid_is)"
 2:27 2:43 svelte/sort-attributes "Attribute 'defaultValue' should go before 'is'."
 
-=== 289 rsvelte_projection/svelte2tsx_is_attribute_custom_element/an_is_attribute_makes_an_element_custom_and_keeps_its_attribute_case/41e422027ed8dfcb.svelte	lint.txt
+=== 506 rsvelte_projection/svelte2tsx_is_attribute_custom_element/an_is_attribute_makes_an_element_custom_and_keeps_its_attribute_case/41e422027ed8dfcb.svelte	lint.txt
 1:1 1:80 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:51 1:53 no-unused-vars "'tt' is defined but never used."
 1:64 1:65 no-unused-vars "'v' is defined but never used."
+2:9 2:17 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:19 2:35 svelte/max-attributes-per-line "'defaultValue' should be on a new line."
 
 === 702 rsvelte_projection/svelte2tsx_is_attribute_custom_element/an_is_attribute_makes_an_element_custom_and_keeps_its_attribute_case/45e4e7568857feed.svelte	lint.txt
@@ -10355,10 +10412,11 @@
 2:15 2:24 svelte/max-attributes-per-line "'onFoo' should be on a new line."
 2:15 2:24 svelte/valid-compile "Event attribute must be a JavaScript expression, not a string\nhttps://svelte.dev/e/attribute_invalid_event_handler(attribute_invalid_event_handler)"
 
-=== 530 rsvelte_projection/svelte2tsx_is_attribute_custom_element/an_is_attribute_makes_an_element_custom_and_keeps_its_attribute_case/5fd9087d17292c8b.svelte	lint.txt
+=== 747 rsvelte_projection/svelte2tsx_is_attribute_custom_element/an_is_attribute_makes_an_element_custom_and_keeps_its_attribute_case/5fd9087d17292c8b.svelte	lint.txt
 1:1 1:80 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:51 1:53 no-unused-vars "'tt' is defined but never used."
 1:64 1:65 no-unused-vars "'v' is defined but never used."
+2:9 2:17 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:18 2:20 svelte/max-attributes-per-line "'is' should be on a new line."
 2:18 2:20 svelte/valid-compile "The \"is\" attribute is not supported cross-browser and should be avoided\nhttps://svelte.dev/e/attribute_avoid_is(attribute_avoid_is)"
 2:21 2:37 svelte/sort-attributes "Attribute 'defaultValue' should go before 'is'."
@@ -10381,10 +10439,11 @@
 2:19 2:35 svelte/max-attributes-per-line "'defaultValue' should be on a new line."
 2:19 2:35 svelte/sort-attributes "Attribute 'defaultValue' should go before 'is'."
 
-=== 530 rsvelte_projection/svelte2tsx_is_attribute_custom_element/an_is_attribute_makes_an_element_custom_and_keeps_its_attribute_case/7777f8c529c53bf4.svelte	lint.txt
+=== 747 rsvelte_projection/svelte2tsx_is_attribute_custom_element/an_is_attribute_makes_an_element_custom_and_keeps_its_attribute_case/7777f8c529c53bf4.svelte	lint.txt
 1:1 1:80 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:51 1:53 no-unused-vars "'tt' is defined but never used."
 1:64 1:65 no-unused-vars "'v' is defined but never used."
+2:9 2:17 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:18 2:28 svelte/max-attributes-per-line "'is' should be on a new line."
 2:18 2:28 svelte/valid-compile "The \"is\" attribute is not supported cross-browser and should be avoided\nhttps://svelte.dev/e/attribute_avoid_is(attribute_avoid_is)"
 2:29 2:45 svelte/sort-attributes "Attribute 'defaultValue' should go before 'is'."
@@ -10545,12 +10604,14 @@
 === 164 rsvelte_projection/svelte2tsx_kit_type_respects_jsdoc/untyped_kit_prop_still_gets_the_injection/4eada8c0f2bd30c4/+page.svelte	lint.txt
 2:3 2:19 svelte/valid-compile "Cannot use `export let` in runes mode — use `$props()` instead\nhttps://svelte.dev/e/legacy_export_invalid(legacy_export_invalid)"
 
-=== 129 rsvelte_projection/svelte2tsx_let_directive_stream/let_destructure_preserves_source_order_and_expressions/f368500bcb9c4771.svelte	lint.txt
+=== 300 rsvelte_projection/svelte2tsx_let_directive_stream/let_destructure_preserves_source_order_and_expressions/f368500bcb9c4771.svelte	lint.txt
 1:2 1:11 no-undef "'Component' is not defined."
+1:12 1:21 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:22 1:42 svelte/max-attributes-per-line "'let:second' should be on a new line."
 
-=== 17268 rsvelte_projection/svelte2tsx_let_directive_stream/many_let_directives_stream_into_one_destructure/a191c39af66712d9.svelte	lint.txt
+=== 17439 rsvelte_projection/svelte2tsx_let_directive_stream/many_let_directives_stream_into_one_destructure/a191c39af66712d9.svelte	lint.txt
 1:2 1:11 no-undef "'Component' is not defined."
+1:12 1:18 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:16 1:18 no-unused-vars "'p0' is defined but never used."
 1:19 1:25 svelte/max-attributes-per-line "'let:p1' should be on a new line."
 1:23 1:25 no-unused-vars "'p1' is defined but never used."
@@ -10915,22 +10976,24 @@
 3:2 4:2 svelte/mustache-spacing "Expected no space before '}', but found."
 4:3 4:3 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 
-=== 595 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/41557150cdb3d121.svelte	lint.txt
+=== 813 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/41557150cdb3d121.svelte	lint.txt
 1:1 1:70 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:50 1:56 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 2:4 2:39 svelte/button-has-type "Missing an explicit type attribute for button."
 2:4 2:39 svelte/no-unused-class-name "Unused class \"x\"."
 2:4 2:39 svelte/no-unused-class-name "Unused class \"z\"."
+2:12 2:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:21 2:38 svelte/max-attributes-per-line "'class' should be on a new line."
 2:30 2:32 svelte/mustache-spacing "Expected no space after '{', but found."
 2:33 2:35 svelte/mustache-spacing "Expected no space before '}', but found."
 
-=== 442 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/4451d4802cf06be9.svelte	lint.txt
+=== 660 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/4451d4802cf06be9.svelte	lint.txt
 1:1 1:70 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:50 1:56 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 2:4 2:47 svelte/button-has-type "Missing an explicit type attribute for button."
 2:4 2:47 svelte/no-unused-class-name "Unused class \"x\"."
 2:4 2:47 svelte/no-unused-class-name "Unused class \"z\"."
+2:12 2:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:21 2:46 svelte/max-attributes-per-line "'class' should be on a new line."
 
 === 738 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/4b7a2413522da93b.svelte	lint.txt
@@ -11086,12 +11149,13 @@
 3:6 3:7 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 3:7 3:9 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
-=== 442 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/a424b8530654f200.svelte	lint.txt
+=== 660 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/a424b8530654f200.svelte	lint.txt
 1:1 1:70 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:50 1:56 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 2:4 2:37 svelte/button-has-type "Missing an explicit type attribute for button."
 2:4 2:37 svelte/no-unused-class-name "Unused class \"x\"."
 2:4 2:37 svelte/no-unused-class-name "Unused class \"z\"."
+2:12 2:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:21 2:36 svelte/max-attributes-per-line "'class' should be on a new line."
 
 === 451 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/b05292e63a8249a1.svelte	lint.txt
@@ -11113,25 +11177,27 @@
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:6 3:6 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 
-=== 873 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/b86da3df3c2f1b51.svelte	lint.txt
+=== 1091 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/b86da3df3c2f1b51.svelte	lint.txt
 1:1 1:70 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:50 1:56 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 2:4 4:6 svelte/button-has-type "Missing an explicit type attribute for button."
 2:4 4:6 svelte/no-unused-class-name "Unused class \"x\"."
 2:4 4:6 svelte/no-unused-class-name "Unused class \"z\"."
 2:12 2:20 svelte/first-attribute-linebreak "Expected a linebreak before this attribute."
+2:12 2:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:21 4:5 svelte/max-attributes-per-line "'class' should be on a new line."
 2:30 3:1 svelte/mustache-spacing "Expected no space after '{', but found."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:2 4:2 svelte/mustache-spacing "Expected no space before '}', but found."
 4:5 4:5 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 
-=== 442 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/c3bb76f94f2a54ad.svelte	lint.txt
+=== 660 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/c3bb76f94f2a54ad.svelte	lint.txt
 1:1 1:70 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:50 1:56 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 2:4 2:47 svelte/button-has-type "Missing an explicit type attribute for button."
 2:4 2:47 svelte/no-unused-class-name "Unused class \"x\"."
 2:4 2:47 svelte/no-unused-class-name "Unused class \"z\"."
+2:12 2:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:21 2:46 svelte/max-attributes-per-line "'class' should be on a new line."
 
 === 704 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/c5cdbe1b57902e39.svelte	lint.txt
@@ -11145,13 +11211,14 @@
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:6 3:6 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 
-=== 723 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/c782b779ab1457fb.svelte	lint.txt
+=== 941 rsvelte_projection/svelte2tsx_mustache_interior/a_mustache_carries_its_interior_not_its_expression_span/c782b779ab1457fb.svelte	lint.txt
 1:1 1:70 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:50 1:56 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 2:4 3:7 svelte/button-has-type "Missing an explicit type attribute for button."
 2:4 3:7 svelte/no-unused-class-name "Unused class \"x\"."
 2:4 3:7 svelte/no-unused-class-name "Unused class \"z\"."
 2:12 2:20 svelte/first-attribute-linebreak "Expected a linebreak before this attribute."
+2:12 2:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:21 3:6 svelte/max-attributes-per-line "'class' should be on a new line."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:6 3:6 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
@@ -11244,36 +11311,42 @@
 1:59 1:76 no-undef "'HTMLButtonElement' is not defined."
 2:4 2:32 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 387 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/20382fa1f8eeb6b0.svelte	lint.txt
+=== 772 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/20382fa1f8eeb6b0.svelte	lint.txt
 1:1 1:110 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:83 1:100 no-undef "'HTMLButtonElement' is not defined."
 2:4 2:47 svelte/button-has-type "Missing an explicit type attribute for button."
+2:12 2:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:21 2:26 svelte/max-attributes-per-line "'use:a' should be on a new line."
+2:21 2:26 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 2:27 2:46 svelte/sort-attributes "Attribute 'bind:this' should go before 'slot'."
 
-=== 370 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/37c41f6e337e80e2.svelte	lint.txt
+=== 588 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/37c41f6e337e80e2.svelte	lint.txt
 1:1 1:76 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:50 1:61 svelte/valid-compile "`g` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
+2:11 2:19 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:20 2:35 svelte/max-attributes-per-line "'type' should be on a new line."
 
-=== 398 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/40ed3f2fb176ee4a.svelte	lint.txt
+=== 615 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/40ed3f2fb176ee4a.svelte	lint.txt
 1:1 1:55 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:4 2:20 svelte/valid-compile "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag(element_invalid_self_closing_tag)"
+2:9 2:17 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:18 2:20 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
-=== 89 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/4535d6e853857d07.svelte	lint.txt
+=== 307 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/4535d6e853857d07.svelte	lint.txt
 1:1 1:55 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:11 2:19 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 
 === 227 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/5508f42433ace285.svelte	lint.txt
 1:1 1:59 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:32 1:49 no-undef "'HTMLButtonElement' is not defined."
 2:1 2:29 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 302 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/582a37305a848272.svelte	lint.txt
+=== 520 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/582a37305a848272.svelte	lint.txt
 1:1 1:86 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:59 1:76 no-undef "'HTMLButtonElement' is not defined."
 2:4 2:47 svelte/button-has-type "Missing an explicit type attribute for button."
 2:32 2:46 svelte/max-attributes-per-line "'slot' should be on a new line."
+2:32 2:46 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 
 === 613 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/593b7718dea65b02.svelte	lint.txt
 1:1 1:59 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -11283,9 +11356,10 @@
 2:24 2:43 svelte/max-attributes-per-line "'bind:this' should be on a new line."
 2:24 2:43 svelte/sort-attributes "Attribute 'bind:this' should go before 'slot'."
 
-=== 228 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/64cbc7aee3b3164a.svelte	lint.txt
+=== 409 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/64cbc7aee3b3164a.svelte	lint.txt
 1:1 1:86 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:59 1:76 no-undef "'HTMLButtonElement' is not defined."
+2:4 2:92 svelte/valid-compile "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated(svelte_fragment_deprecated)"
 2:36 2:64 svelte/button-has-type "Missing an explicit type attribute for button."
 
 === 504 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/6dda93e30ae184eb.svelte	lint.txt
@@ -11295,57 +11369,68 @@
 2:1 2:17 svelte/require-each-key "Each block should have a key"
 2:17 2:45 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 389 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/7175727db6f0b9a4.svelte	lint.txt
+=== 607 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/7175727db6f0b9a4.svelte	lint.txt
 1:1 1:86 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:59 1:76 no-undef "'HTMLButtonElement' is not defined."
 2:4 2:47 svelte/button-has-type "Missing an explicit type attribute for button."
+2:12 2:26 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:27 2:46 svelte/max-attributes-per-line "'bind:this' should be on a new line."
 2:27 2:46 svelte/sort-attributes "Attribute 'bind:this' should go before 'slot'."
 
-=== 256 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/7d941785a2093537.svelte	lint.txt
+=== 474 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/7d941785a2093537.svelte	lint.txt
 1:1 1:96 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:4 2:37 svelte/button-has-type "Missing an explicit type attribute for button."
+2:12 2:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:21 2:36 svelte/max-attributes-per-line "'transition:fade' should be on a new line."
 
-=== 382 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/7dcfab537894b4b6.svelte	lint.txt
+=== 599 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/7dcfab537894b4b6.svelte	lint.txt
 1:1 1:65 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:50 1:51 svelte/valid-compile "`v` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
+2:9 2:17 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:18 2:38 svelte/max-attributes-per-line "'bind:clientWidth' should be on a new line."
 
-=== 376 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/92bda9717ef1571d.svelte	lint.txt
+=== 594 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/92bda9717ef1571d.svelte	lint.txt
 1:1 1:66 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:50 1:51 svelte/valid-compile "`v` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
+2:11 2:25 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:26 2:40 svelte/max-attributes-per-line "'bind:value' should be on a new line."
 
-=== 386 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/a492fd0db50ce934.svelte	lint.txt
+=== 806 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/a492fd0db50ce934.svelte	lint.txt
 1:1 1:69 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:50 1:52 svelte/prefer-const "'on' is never reassigned. Use 'const' instead."
 2:4 2:34 svelte/button-has-type "Missing an explicit type attribute for button."
 2:4 2:34 svelte/no-unused-class-name "Unused class \"a\"."
+2:12 2:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:21 2:33 svelte/max-attributes-per-line "'class:a' should be on a new line."
+2:21 2:33 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 540 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/b4e8f30ebdc71bc6.svelte	lint.txt
+=== 758 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/b4e8f30ebdc71bc6.svelte	lint.txt
 1:1 1:72 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:50 1:51 svelte/prefer-const "'f' is never reassigned. Use 'const' instead."
 2:4 2:40 svelte/button-has-type "Missing an explicit type attribute for button."
+2:12 2:26 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:27 2:39 svelte/max-attributes-per-line "'on:click' should be on a new line."
 2:27 2:39 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
-=== 297 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/bb5f544a7656406c.svelte	lint.txt
+=== 515 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/bb5f544a7656406c.svelte	lint.txt
 1:1 1:80 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:59 1:70 no-undef "'HTMLElement' is not defined."
 2:33 2:41 svelte/max-attributes-per-line "'slot' should be on a new line."
+2:33 2:41 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:42 2:61 svelte/sort-attributes "Attribute 'bind:this' should go before 'slot'."
 
-=== 246 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/da4346ffce4643fb.svelte	lint.txt
+=== 631 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/da4346ffce4643fb.svelte	lint.txt
 1:1 1:79 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:4 2:27 svelte/button-has-type "Missing an explicit type attribute for button."
+2:12 2:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:21 2:26 svelte/max-attributes-per-line "'use:a' should be on a new line."
+2:21 2:26 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 691 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/f755bb89dadf02f1.svelte	lint.txt
+=== 908 rsvelte_projection/svelte2tsx_named_slot_element_bindings/a_named_slot_element_lowers_its_bindings_like_any_other/f755bb89dadf02f1.svelte	lint.txt
 1:1 1:65 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:50 1:51 svelte/valid-compile "`v` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 2:4 2:41 svelte/valid-compile "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag(element_invalid_self_closing_tag)"
+2:9 2:17 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 2:18 2:38 svelte/max-attributes-per-line "'bind:clientWidth' should be on a new line."
 2:39 2:41 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
@@ -12695,12 +12780,14 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:5 2:51 svelte/valid-compile "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated(slot_element_deprecated)"
 2:49 2:51 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
-=== 223 rsvelte_projection/svelte2tsx_slot_let_1232/component_child_let_binds_from_own_slot_def/e52b7da704dc19a8.svelte	lint.txt
+=== 394 rsvelte_projection/svelte2tsx_slot_let_1232/component_child_let_binds_from_own_slot_def/e52b7da704dc19a8.svelte	lint.txt
+7:10 7:29 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 7:30 7:37 svelte/max-attributes-per-line "'let:set' should be on a new line."
 7:30 7:37 svelte/sort-attributes "Attribute 'let:set' should go before 'let:value'."
 7:34 7:37 no-unused-vars "'set' is defined but never used."
 
-=== 223 rsvelte_projection/svelte2tsx_slot_let_1232/element_child_let_still_forwards_to_parent/a1108a2abb7c281b.svelte	lint.txt
+=== 393 rsvelte_projection/svelte2tsx_slot_let_1232/element_child_let_still_forwards_to_parent/a1108a2abb7c281b.svelte	lint.txt
+6:8 6:21 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 6:22 6:29 svelte/max-attributes-per-line "'let:set' should be on a new line."
 6:22 6:29 svelte/sort-attributes "Attribute 'let:set' should go before 'let:value'."
 6:26 6:29 no-unused-vars "'set' is defined but never used."
@@ -12721,27 +12808,31 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:19 2:24 svelte/valid-compile "Valid attributes on `<svelte:boundary>` are `onerror` and `failed`\nhttps://svelte.dev/e/svelte_boundary_invalid_attribute(svelte_boundary_invalid_attribute)"
 
-=== 454 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/each_wrapped_element_forwards/0ed48acba11e9489.svelte	lint.txt
+=== 624 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/each_wrapped_element_forwards/0ed48acba11e9489.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:2 2:23 svelte/require-each-key "Each block should have a key"
 2:9 2:14 no-undef "'items' is not defined."
 2:18 2:22 no-unused-vars "'item' is defined but never used."
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+3:8 3:13 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 487 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/if_else_wrapped_elements_forward/3ee4a127c8fd1322.svelte	lint.txt
+=== 827 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/if_else_wrapped_elements_forward/3ee4a127c8fd1322.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:7 2:8 no-undef "'c' is not defined."
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+3:8 3:13 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+5:9 5:14 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 0 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/let_outside_a_component_stays_an_attribute/323fa7d3e8abccbe.svelte	lint.txt
+=== 170 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/let_outside_a_component_stays_an_attribute/323fa7d3e8abccbe.svelte	lint.txt
+1:6 1:11 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
-=== 770 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/nested_blocks_forward/8399e832669c9049.svelte	lint.txt
+=== 941 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/nested_blocks_forward/8399e832669c9049.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:2 2:16 svelte/require-each-key "Each block should have a key"
@@ -12752,55 +12843,66 @@ Rule: "@typescript-eslint/no-unused-vars"
 4:1 4:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 4:26 4:29 no-undef "'tag' is not defined."
 4:31 4:36 svelte/max-attributes-per-line "'let:x' should be on a new line."
+4:31 4:36 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 5:1 5:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 285 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/nested_element_owns_its_scope/e6b46e6ffbb51aff.svelte	lint.txt
+=== 636 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/nested_element_owns_its_scope/e6b46e6ffbb51aff.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+2:2 4:20 svelte/valid-compile "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated(svelte_fragment_deprecated)"
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+3:8 3:13 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 313 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/slot_element_child_forwards/716ffcd2898b8796.svelte	lint.txt
+=== 483 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/slot_element_child_forwards/716ffcd2898b8796.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:2 2:24 svelte/valid-compile "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated(slot_element_deprecated)"
+2:8 2:13 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
-=== 343 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/snippet_body_is_not_forwarded/1a66c8cbd309f366.svelte	lint.txt
+=== 683 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/snippet_body_is_not_forwarded/1a66c8cbd309f366.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:6 1:11 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 1:10 1:11 no-unused-vars "'z' is defined but never used."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+3:8 3:13 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 389 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/style_child_does_not_steal_sibling_gap/9f525052e6d58850.svelte	lint.txt
+=== 729 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/style_child_does_not_steal_sibling_gap/9f525052e6d58850.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:2 2:23 svelte/no-nested-style-tag "Nested `<style>` elements are not scoped and may lead to unintended styles being applied."
+2:9 2:14 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 2:13 2:14 no-unused-vars "'x' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:7 3:12 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
-=== 308 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/style_child_gets_no_block/4b12352eb8e9bffa.svelte	lint.txt
+=== 478 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/style_child_gets_no_block/4b12352eb8e9bffa.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:2 2:23 svelte/no-nested-style-tag "Nested `<style>` elements are not scoped and may lead to unintended styles being applied."
+2:9 2:14 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 2:13 2:14 no-unused-vars "'x' is defined but never used."
 
-=== 647 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/svelte_component_each_wrapped_forwards/219c1e6d3dd17ff0.svelte	lint.txt
-1:1 5:20 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+=== 817 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/svelte_component_each_wrapped_forwards/219c1e6d3dd17ff0.svelte	lint.txt
+1:1 5:20 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:25 1:28 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:2 2:16 svelte/require-each-key "Each block should have a key"
 2:9 2:10 no-undef "'a' is not defined."
 2:14 2:15 no-unused-vars "'b' is defined but never used."
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+3:8 3:13 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 241 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/svelte_element_child_forwards/6a5898a633eeef9e.svelte	lint.txt
+=== 412 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/svelte_element_child_forwards/6a5898a633eeef9e.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:24 2:27 no-undef "'tag' is not defined."
 2:29 2:34 svelte/max-attributes-per-line "'let:x' should be on a new line."
+2:29 2:34 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
 === 358 rsvelte_projection/svelte2tsx_slot_name_escape/plain_slot_name_is_unchanged/f7480f4aaa3f7cc6.svelte	lint.txt
 1:1 1:19 svelte/valid-compile "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated(slot_element_deprecated)"
@@ -12859,10 +12961,11 @@ Rule: "@typescript-eslint/no-unused-vars"
 8:22 8:24 svelte/html-self-closing "Disallow self-closing on HTML elements."
 9:31 9:33 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
-=== 604 rsvelte_projection/svelte2tsx_slot_summary/dollar_slots_without_real_slots_uses_an_empty_summary/225af317922db1df.svelte	lint.txt
+=== 785 rsvelte_projection/svelte2tsx_slot_summary/dollar_slots_without_real_slots_uses_an_empty_summary/225af317922db1df.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 2:11 2:17 no-unused-vars "'marker' is assigned a value but never used."
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+3:10 3:17 svelte/valid-compile "`$$slots` is deprecated. Check whether the corresponding snippet prop was provided instead\nhttps://svelte.dev/e/slots_deprecated(slots_deprecated)"
 6:1 6:17 svelte/no-at-html-tags "`{@html}` can lead to XSS attack."
 6:17 6:24 svelte/valid-compile "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag(element_invalid_self_closing_tag)"
 6:22 6:24 svelte/html-self-closing "Disallow self-closing on HTML elements."
@@ -12872,8 +12975,9 @@ Rule: "@typescript-eslint/no-unused-vars"
 1:23 1:45 svelte/valid-compile "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated(slot_element_deprecated)"
 1:43 1:45 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
-=== 345 rsvelte_projection/svelte2tsx_slot_summary/slot_summary_reuse_preserves_script_mappings/7f93c22d00eef2ee.svelte	lint.txt
+=== 526 rsvelte_projection/svelte2tsx_slot_summary/slot_summary_reuse_preserves_script_mappings/7f93c22d00eef2ee.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+2:10 2:17 svelte/valid-compile "`$$slots` is deprecated. Check whether the corresponding snippet prop was provided instead\nhttps://svelte.dev/e/slots_deprecated(slots_deprecated)"
 4:1 4:22 svelte/valid-compile "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated(slot_element_deprecated)"
 4:20 4:22 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
@@ -12902,7 +13006,8 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:7 2:24 svelte/valid-compile "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated(slot_element_deprecated)"
 2:22 2:24 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
-=== 0 rsvelte_projection/svelte2tsx_slot_value0_rule/empty_slot_attribute_is_still_a_named_slot/ebfe5a6374584c85.svelte	lint.txt
+=== 218 rsvelte_projection/svelte2tsx_slot_value0_rule/empty_slot_attribute_is_still_a_named_slot/ebfe5a6374584c85.svelte	lint.txt
+2:12 2:19 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 
 === 218 rsvelte_projection/svelte2tsx_slot_value0_rule/interpolated_slot_attribute_is_a_plain_attribute_not_a_named_slot/944c80ecf519c3ce.svelte	lint.txt
 1:44 1:45 svelte/prefer-const "'b' is never reassigned. Use 'const' instead."
@@ -13012,15 +13117,17 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:5 2:43 svelte/valid-compile "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated(slot_element_deprecated)"
 2:25 2:30 svelte/max-attributes-per-line "'a' should be on a new line."
 
-=== 465 rsvelte_projection/svelte2tsx_slots_reflection_2161/let_array_destructure_resolves_every_leaf/972f2a0a24ee6b13.svelte	lint.txt
+=== 636 rsvelte_projection/svelte2tsx_slots_reflection_2161/let_array_destructure_resolves_every_leaf/972f2a0a24ee6b13.svelte	lint.txt
 1:2 1:11 no-undef "'Component' is not defined."
+1:12 1:38 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 2:5 2:34 svelte/valid-compile "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated(slot_element_deprecated)"
 2:21 2:31 svelte/max-attributes-per-line "'b' should be on a new line."
 2:32 2:34 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
-=== 393 rsvelte_projection/svelte2tsx_slots_reflection_2161/let_renamed_key_destructure_binds_the_value/2892fc9b9e4c037b.svelte	lint.txt
+=== 564 rsvelte_projection/svelte2tsx_slots_reflection_2161/let_renamed_key_destructure_binds_the_value/2892fc9b9e4c037b.svelte	lint.txt
 1:2 1:11 no-undef "'Component' is not defined."
+1:12 1:36 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 2:5 2:25 svelte/valid-compile "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated(slot_element_deprecated)"
 2:23 2:25 svelte/html-self-closing "Disallow self-closing on HTML elements."
@@ -13291,7 +13398,7 @@ Rule: "@typescript-eslint/no-unused-vars"
 === 484 rsvelte_projection/svelte2tsx_start_tag_opener_segments_4385/cell4_svelte_component_opener_keeps_its_expression/77a9a828c4d5f156.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:1 5:43 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+5:1 5:43 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 5:25 5:29 no-undef "'Comp' is not defined."
 5:31 5:40 svelte/max-attributes-per-line "'a' should be on a new line."
 
@@ -13310,10 +13417,11 @@ Rule: "@typescript-eslint/no-unused-vars"
 5:1 5:23 svelte/valid-compile "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated(slot_element_deprecated)"
 5:21 5:23 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
-=== 288 rsvelte_projection/svelte2tsx_start_tag_opener_segments_4385/cell8_component_slot_opener_keeps_its_expression/41ed549cc4691506.svelte	lint.txt
+=== 506 rsvelte_projection/svelte2tsx_start_tag_opener_segments_4385/cell8_component_slot_opener_keeps_its_expression/41ed549cc4691506.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:2 5:6 no-undef "'Comp' is not defined."
+5:12 5:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 5:21 5:34 svelte/max-attributes-per-line "'title' should be on a new line."
 
 === 322 rsvelte_projection/svelte2tsx_start_tag_opener_segments_4385/cell9_svelte_head_title_opener_keeps_its_expression/cceaf6b1de66c2e7.svelte	lint.txt
@@ -13321,14 +13429,16 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:21 5:35 svelte/valid-compile "`<title>` cannot have attributes nor directives\nhttps://svelte.dev/e/title_illegal_attribute(title_illegal_attribute)"
 
-=== 282 rsvelte_projection/svelte2tsx_store_directive_name/a_member_access_in_a_directive_name_does_not_subscribe/30abe46d162e8410.svelte	lint.txt
+=== 448 rsvelte_projection/svelte2tsx_store_directive_name/a_member_access_in_a_directive_name_does_not_subscribe/30abe46d162e8410.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:6 6:20 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:10 6:18 svelte/prefer-destructured-store-props "Destructure a from $store for better change tracking & fewer redraws"
 
-=== 287 rsvelte_projection/svelte2tsx_store_directive_name/a_member_access_in_a_directive_name_does_not_subscribe/bc0ec92e33662b80.svelte	lint.txt
+=== 453 rsvelte_projection/svelte2tsx_store_directive_name/a_member_access_in_a_directive_name_does_not_subscribe/bc0ec92e33662b80.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:6 6:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:10 6:23 svelte/prefer-destructured-store-props "Destructure action from $store for better change tracking & fewer redraws"
 
 === 281 rsvelte_projection/svelte2tsx_store_directive_name/a_member_access_outside_a_directive_name_still_subscribes/e13912313864106a.svelte	lint.txt
@@ -13374,20 +13484,22 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 162 rsvelte_projection/svelte2tsx_store_directive_name/directive_name_store_subscribes_for_every_kind_but_style_and_on/82af69179f77225d.svelte	lint.txt
+=== 328 rsvelte_projection/svelte2tsx_store_directive_name/directive_name_store_subscribes_for_every_kind_but_style_and_on/82af69179f77225d.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:6 6:16 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 226 rsvelte_projection/svelte2tsx_store_directive_name/directive_name_store_subscribes_for_every_kind_but_style_and_on/923e13ca6d08dc3c.svelte	lint.txt
+=== 427 rsvelte_projection/svelte2tsx_store_directive_name/directive_name_store_subscribes_for_every_kind_but_style_and_on/923e13ca6d08dc3c.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:19 svelte/no-unused-class-name "Unused class \"$store\"."
+6:6 6:18 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 447 rsvelte_projection/svelte2tsx_store_directive_name/directive_name_store_subscribes_for_every_kind_but_style_and_on/aed0fa5fd4daa019.svelte	lint.txt
+=== 454 rsvelte_projection/svelte2tsx_store_directive_name/directive_name_store_subscribes_for_every_kind_but_style_and_on/aed0fa5fd4daa019.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:13 no-unused-vars "'store' is assigned a value but never used."
-6:6 6:15 svelte/valid-compile "Using `on:$store` to listen to the $store event is deprecated. Use the event attribute `on$store` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+6:6 6:15 svelte/valid-compile "Using `on:$store` to forward events is deprecated. Accept and forward a callback prop such as `on$store` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
 === 501 rsvelte_projection/svelte2tsx_store_region_per_script/each_script_gets_its_own_store_subscription_region/0747857e339aa28c.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -13675,107 +13787,121 @@ Rule: "@typescript-eslint/no-unused-vars"
 
 === 286 rsvelte_projection/svelte2tsx_svelte_component_named_slot_2136/plain_children_get_no_slot_block/f0d52630ddb99ada.svelte	lint.txt
 1:2 1:7 no-undef "'Outer' is not defined."
-1:8 1:41 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:8 1:41 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:32 1:37 no-undef "'Inner' is not defined."
 
-=== 361 rsvelte_projection/svelte2tsx_svelte_component_named_slot_2136/svelte_component_named_slot_child_is_wrapped/139955ded129c492.svelte	lint.txt
+=== 579 rsvelte_projection/svelte2tsx_svelte_component_named_slot_2136/svelte_component_named_slot_child_is_wrapped/139955ded129c492.svelte	lint.txt
 1:2 1:7 no-undef "'Outer' is not defined."
-1:8 1:50 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:8 1:50 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:32 1:37 no-undef "'Inner' is not defined."
 1:39 1:47 svelte/max-attributes-per-line "'slot' should be on a new line."
+1:39 1:47 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 
 === 362 rsvelte_projection/svelte2tsx_svelte_component_named_slot_2136/svelte_component_named_slot_child_nested_in_if_block/ef3beb53b527f490.svelte	lint.txt
 1:2 1:7 no-undef "'Outer' is not defined."
-1:18 1:60 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:18 1:60 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:42 1:47 no-undef "'Inner' is not defined."
 1:49 1:57 svelte/max-attributes-per-line "'slot' should be on a new line."
 
-=== 361 rsvelte_projection/svelte2tsx_svelte_component_named_slot_2136/svelte_component_named_slot_child_with_let/fdd7c270a2a1fe73.svelte	lint.txt
+=== 532 rsvelte_projection/svelte2tsx_svelte_component_named_slot_2136/svelte_component_named_slot_child_with_let/fdd7c270a2a1fe73.svelte	lint.txt
 1:2 1:7 no-undef "'Outer' is not defined."
-1:8 1:76 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:8 1:76 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:32 1:37 no-undef "'Inner' is not defined."
 1:39 1:47 svelte/max-attributes-per-line "'slot' should be on a new line."
+1:48 1:53 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
 === 318 rsvelte_projection/svelte2tsx_svelte_component_named_slot_2136/svelte_component_slot_attr_outside_component_stays_a_prop/b39a4763375290b0.svelte	lint.txt
-1:6 1:48 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:6 1:48 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:30 1:35 no-undef "'Inner' is not defined."
 1:37 1:45 svelte/max-attributes-per-line "'slot' should be on a new line."
 
-=== 278 rsvelte_projection/svelte2tsx_svelte_component_named_slot_2136/svelte_self_named_slot_child_is_wrapped/55358123b9b67cec.svelte	lint.txt
+=== 496 rsvelte_projection/svelte2tsx_svelte_component_named_slot_2136/svelte_self_named_slot_child_is_wrapped/55358123b9b67cec.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 space."
 4:8 4:32 svelte/valid-compile "`<svelte:self>` is deprecated — use self-imports (e.g. `import Self from './Self.svelte'`) instead\nhttps://svelte.dev/e/svelte_self_deprecated(svelte_self_deprecated)"
+4:21 4:29 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 
-=== 354 rsvelte_projection/svelte2tsx_svelte_component_named_slot_2136/svelte_self_named_slot_child_with_let/e8edd78acad22361.svelte	lint.txt
+=== 525 rsvelte_projection/svelte2tsx_svelte_component_named_slot_2136/svelte_self_named_slot_child_with_let/e8edd78acad22361.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 space."
 4:8 4:53 svelte/valid-compile "`<svelte:self>` is deprecated — use self-imports (e.g. `import Self from './Self.svelte'`) instead\nhttps://svelte.dev/e/svelte_self_deprecated(svelte_self_deprecated)"
 4:30 4:35 svelte/max-attributes-per-line "'let:x' should be on a new line."
+4:30 4:35 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
-=== 363 rsvelte_projection/svelte2tsx_svelte_component_slot_2103/component_child_let_still_binds_from_its_own_slot_def/0b9d87939193e105.svelte	lint.txt
-1:1 3:20 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+=== 533 rsvelte_projection/svelte2tsx_svelte_component_slot_2103/component_child_let_still_binds_from_its_own_slot_def/0b9d87939193e105.svelte	lint.txt
+1:1 3:20 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:25 1:28 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:3 2:6 no-undef "'Bar' is not defined."
+2:7 2:12 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
-=== 398 rsvelte_projection/svelte2tsx_svelte_component_slot_2103/component_let_and_child_let_nest/afc1fb9a0c986476.svelte	lint.txt
-1:1 3:20 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+=== 739 rsvelte_projection/svelte2tsx_svelte_component_slot_2103/component_let_and_child_let_nest/afc1fb9a0c986476.svelte	lint.txt
+1:1 3:20 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:25 1:28 no-undef "'Foo' is not defined."
 1:30 1:35 svelte/max-attributes-per-line "'let:y' should be on a new line."
+1:30 1:35 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+2:7 2:12 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
-=== 241 rsvelte_projection/svelte2tsx_svelte_component_slot_2103/default_slot_let_element_child_forwards/24000bfd8f2aa1da.svelte	lint.txt
-1:1 1:69 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+=== 412 rsvelte_projection/svelte2tsx_svelte_component_slot_2103/default_slot_let_element_child_forwards/24000bfd8f2aa1da.svelte	lint.txt
+1:1 1:69 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:25 1:28 no-undef "'Foo' is not defined."
+1:35 1:40 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
-=== 322 rsvelte_projection/svelte2tsx_svelte_component_slot_2103/default_slot_let_fragment_child_forwards/06eaa4931453bc3c.svelte	lint.txt
-1:1 3:20 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+=== 503 rsvelte_projection/svelte2tsx_svelte_component_slot_2103/default_slot_let_fragment_child_forwards/06eaa4931453bc3c.svelte	lint.txt
+1:1 3:20 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:25 1:28 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+2:2 2:46 svelte/valid-compile "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated(svelte_fragment_deprecated)"
 
-=== 479 rsvelte_projection/svelte2tsx_svelte_component_slot_2103/named_and_default_slot_siblings/cae49e6a95cce4b9.svelte	lint.txt
-1:1 4:20 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+=== 820 rsvelte_projection/svelte2tsx_svelte_component_slot_2103/named_and_default_slot_siblings/cae49e6a95cce4b9.svelte	lint.txt
+1:1 4:20 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:25 1:28 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:16 2:21 svelte/max-attributes-per-line "'let:x' should be on a new line."
+2:16 2:21 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:8 3:13 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
-=== 398 rsvelte_projection/svelte2tsx_svelte_component_slot_2103/named_slot_fragment_child_is_wrapped/d4d00d374a475716.svelte	lint.txt
-1:1 3:20 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+=== 579 rsvelte_projection/svelte2tsx_svelte_component_slot_2103/named_slot_fragment_child_is_wrapped/d4d00d374a475716.svelte	lint.txt
+1:1 3:20 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:25 1:28 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+2:2 2:55 svelte/valid-compile "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated(svelte_fragment_deprecated)"
 2:28 2:33 svelte/max-attributes-per-line "'let:x' should be on a new line."
 
 === 322 rsvelte_projection/svelte2tsx_svelte_component_slot_2103/plain_children_get_no_slot_block/8f1547c023aa18c8.svelte	lint.txt
-1:1 3:20 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:1 3:20 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:25 1:28 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 591 rsvelte_projection/svelte2tsx_svelte_component_snippet_props_2228/svelte_component_let_snippet_is_still_demoted_to_a_prop/80ca3e6285d8379d.svelte	lint.txt
+=== 762 rsvelte_projection/svelte2tsx_svelte_component_snippet_props_2228/svelte_component_let_snippet_is_still_demoted_to_a_prop/80ca3e6285d8379d.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 space."
 2:6 2:7 no-unassigned-vars "'C' is always 'undefined' because it's never assigned."
-4:1 7:20 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+4:1 7:20 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 4:28 4:36 svelte/max-attributes-per-line "'let:item' should be on a new line."
+4:28 4:36 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 5:1 5:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 6:1 6:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
 === 512 rsvelte_projection/svelte2tsx_svelte_component_snippet_props_2228/svelte_component_multiple_snippet_children_become_props/8c2f62982e634667.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 space."
 2:6 2:7 no-unassigned-vars "'C' is always 'undefined' because it's never assigned."
-4:1 7:20 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+4:1 7:20 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 5:1 5:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 6:1 6:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
-=== 591 rsvelte_projection/svelte2tsx_svelte_component_snippet_props_2228/svelte_component_named_slot_children_still_demote_snippets/df5508fdf552c77d.svelte	lint.txt
+=== 762 rsvelte_projection/svelte2tsx_svelte_component_snippet_props_2228/svelte_component_named_slot_children_still_demote_snippets/df5508fdf552c77d.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 space."
 2:6 2:7 no-unassigned-vars "'C' is always 'undefined' because it's never assigned."
-4:1 7:20 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+4:1 7:20 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 5:1 5:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 5:15 5:23 svelte/max-attributes-per-line "'let:item' should be on a new line."
+5:15 5:23 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 6:1 6:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
 === 435 rsvelte_projection/svelte2tsx_svelte_component_snippet_props_2228/svelte_component_snippet_children_become_props/7014ec3aabb2de1a.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 space."
 2:6 2:7 no-unassigned-vars "'C' is always 'undefined' because it's never assigned."
-4:1 6:20 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+4:1 6:20 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 5:1 5:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
 === 0 rsvelte_projection/svelte2tsx_svelte_options_opener_gap_2191/bare_boolean_attribute_keeps_the_full_opener_gap/9242296296e6fcd9.svelte	lint.txt
@@ -13790,8 +13916,9 @@ Rule: "@typescript-eslint/no-unused-vars"
 
 === 0 rsvelte_projection/svelte2tsx_svelte_options_opener_gap_2191/string_attribute_moves_the_gap_into_the_attribute_object/42477e86f061afd0.svelte	lint.txt
 
-=== 195 rsvelte_projection/svelte2tsx_svelte_self_bindings_2171/named_component_let_snippet_is_demoted_to_a_prop/27241b4987182669.svelte	lint.txt
+=== 365 rsvelte_projection/svelte2tsx_svelte_self_bindings_2171/named_component_let_snippet_is_demoted_to_a_prop/27241b4987182669.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
+1:6 1:14 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
@@ -13885,11 +14012,13 @@ Rule: "@typescript-eslint/no-unused-vars"
 1:1 3:15 svelte/valid-compile "`<svelte:self>` components can only exist inside `{#if}` blocks, `{#each}` blocks, `{#snippet}` blocks or slots passed to components\nhttps://svelte.dev/e/svelte_self_invalid_placement(svelte_self_invalid_placement)"
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 487 rsvelte_projection/svelte2tsx_svelte_self_slot_parent_2160/svelte_self_is_both_slot_child_and_slot_parent/56b297b485af8778.svelte	lint.txt
+=== 922 rsvelte_projection/svelte2tsx_svelte_self_slot_parent_2160/svelte_self_is_both_slot_child_and_slot_parent/56b297b485af8778.svelte	lint.txt
 1:2 1:5 no-undef "'Foo' is not defined."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:2 4:16 svelte/valid-compile "`<svelte:self>` is deprecated — use self-imports (e.g. `import Self from './Self.svelte'`) instead\nhttps://svelte.dev/e/svelte_self_deprecated(svelte_self_deprecated)"
+2:15 2:23 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+3:8 3:16 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
 === 410 rsvelte_projection/svelte2tsx_svelte_self_slot_parent_2160/two_named_slot_children/4b8544f9bb3df2a5.svelte	lint.txt
@@ -14200,9 +14329,10 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:22 2:31 svelte/valid-compile "Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`\nhttps://svelte.dev/e/experimental_async(experimental_async)"
 2:28 2:29 no-undef "'g' is not defined."
 
-=== 318 rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/60997a38b3c5b08f.svelte	lint.txt
+=== 562 rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/60997a38b3c5b08f.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
+2:1 2:28 svelte/valid-compile "Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`\nhttps://svelte.dev/e/experimental_async(experimental_async)"
 2:18 2:19 no-unused-vars "'x' is assigned a value but never used."
 2:23 2:24 no-undef "'y' is not defined."
 2:26 2:28 no-empty "Empty block statement."
@@ -14575,12 +14705,12 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:18 2:19 no-undef "'q' is not defined."
 2:31 2:32 no-undef "'T' is not defined."
 
-=== 534 rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/d6a5f31f137be6f0.svelte	lint.txt
+=== 533 rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/d6a5f31f137be6f0.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
+2:1 2:40 svelte/valid-compile "Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`\nhttps://svelte.dev/e/experimental_async(experimental_async)"
 2:23 2:24 no-undef "'y' is not defined."
 2:26 2:27 no-undef "'g' is not defined."
-2:28 2:38 svelte/valid-compile "Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`\nhttps://svelte.dev/e/experimental_async(experimental_async)"
 2:34 2:35 no-undef "'f' is not defined."
 
 === 476 rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/d7223f7a6abfe5fe.svelte	lint.txt

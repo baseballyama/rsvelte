@@ -61,6 +61,9 @@ pub fn is_reserved(word: &str) -> bool {
     )
 }
 
+/// Svelte's passive events: a listener for them cannot prevent the default.
+pub const PASSIVE_EVENTS: &[&str] = &["touchstart", "touchmove"];
+
 /// Upstream `regex_valid_component_name`, split at its alternation (ZWNJ and ZWJ escaped):
 ///
 /// ```text

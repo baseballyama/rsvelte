@@ -1,2 +1,16 @@
+warning slot_attribute_deprecated 6:7-6:15 Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead
+    https://svelte.dev/e/slot_attribute_deprecated
+warning slot_attribute_deprecated 8:5-8:13 Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead
+    https://svelte.dev/e/slot_attribute_deprecated
+warning slot_attribute_deprecated 9:8-9:16 Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead
+    https://svelte.dev/e/slot_attribute_deprecated
+warning class_directive_deprecated 9:17-9:24 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+    https://svelte.dev/e/class_directive_deprecated
+warning svelte_fragment_deprecated 13:2-15:20 `<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead
+    https://svelte.dev/e/svelte_fragment_deprecated
+warning svelte_fragment_deprecated 16:2-16:65 `<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead
+    https://svelte.dev/e/svelte_fragment_deprecated
+warning svelte_fragment_deprecated 18:4-18:48 `<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead
+    https://svelte.dev/e/svelte_fragment_deprecated
 warning a11y_consider_explicit_label 19:1-19:38 Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute
     https://svelte.dev/e/a11y_consider_explicit_label

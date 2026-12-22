@@ -1,12 +1,12 @@
 ;
-import { writable } from 'svelte/store';;
+import { writable } from 'svelte/store';
+;
 
 ;
 
 function $$render() {
   
 	
-
 	const store = writable('v');;let $store = __sveltets_2_store_get(store);
 
 	const color = 'red';

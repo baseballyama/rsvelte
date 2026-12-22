@@ -1,12 +1,12 @@
 ;
-import C from './C.svelte';;
+import C from './C.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	let n = $state(1);
+		let n = $state(1);
 	let d = $derived(n * 2);
 	let e = $derived.by(() => n);
 	let o = $derived({ a: n });

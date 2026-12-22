@@ -51,20 +51,22 @@
 64:3 64:16 svelte/sort-attributes "Attribute 'onmousemove' should go before 'type'."
 65:3 65:17 svelte/sort-attributes "Attribute 'onmouseleave' should go before 'type'."
 
-=== 384 src/lib/Control.svelte	lint.txt
+=== 588 src/lib/Control.svelte	lint.txt
 1:1 40:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 23:11 23:25 no-undef "'HTMLDivElement' is not defined."
 24:7 24:14 svelte/prefer-const "'control' is never reassigned. Use 'const' instead."
 42:1 42:79 svelte/no-unused-class-name "Unused class \"maplibregl-ctrl\"."
 42:21 42:39 svelte/max-attributes-per-line "'class' should be on a new line."
+42:40 42:78 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 776 src/lib/ControlButton.svelte	lint.txt
+=== 979 src/lib/ControlButton.svelte	lint.txt
 1:1 25:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:19 14:29 no-undef "'MouseEvent' is not defined."
 27:23 27:30 svelte/max-attributes-per-line "'title' should be on a new line."
 27:23 27:30 svelte/sort-attributes "Attribute 'title' should go before 'type'."
 27:31 27:40 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 28:3 28:92 svelte/no-unused-class-name "Unused class \"maplibregl-ctrl-icon\"."
+28:8 28:41 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 28:42 28:72 svelte/max-attributes-per-line "'class:ctrl-btn-center' should be on a new line."
 28:42 28:72 svelte/sort-attributes "Attribute 'class:ctrl-btn-center' should go before 'class:maplibregl-ctrl-icon'."
 28:73 28:91 svelte/sort-attributes "Attribute 'class' should go before 'class:maplibregl-ctrl-icon'."
@@ -259,7 +261,7 @@
 === 91 src/lib/MapEvents.svelte	lint.txt
 1:1 110:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 1855 src/lib/MapLibre.svelte	lint.txt
+=== 2238 src/lib/MapLibre.svelte	lint.txt
 1:1 524:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 33:20 33:34 no-undef "'HTMLDivElement' is not defined."
 62:24 62:27 no-undef "'URL' is not defined."
@@ -276,16 +278,18 @@
 326:28 326:31 no-undef "'URL' is not defined."
 326:32 326:38 no-undef "'window' is not defined."
 410:20 410:25 svelte/prefer-const "'layer' is never reassigned. Use 'const' instead."
-430:26 430:31 svelte/valid-compile "This reference only captures the initial value of `style`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+430:26 430:31 svelte/valid-compile "This reference only captures the initial value of `style`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 464:23 464:32 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Set class. Use SvelteSet instead."
 470:11 470:58 svelte/prefer-const "'options' is never reassigned. Use 'const' instead."
 513:11 513:16 svelte/prefer-const "'parts' is never reassigned. Use 'const' instead."
 513:37 513:43 no-undef "'window' is not defined."
 530:3 530:27 svelte/sort-attributes "Attribute 'bind:this' should go before 'class'."
+531:3 531:33 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
+532:3 532:16 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 533:3 533:30 svelte/sort-attributes "Attribute 'data-testid' should go before 'use:createMap'."
 540:9 540:64 svelte/sort-attributes "Attribute 'fitBoundsOptions' should go before 'position'."
 
-=== 1819 src/lib/Marker.svelte	lint.txt
+=== 2159 src/lib/Marker.svelte	lint.txt
 1:1 241:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:63 svelte/max-attributes-per-line "'generics=\"FEATURE extends Feature = Feature\"' should be on a new line."
 1:19 1:63 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -296,6 +300,8 @@
 181:29 181:42 no-undef "'KeyboardEvent' is not defined."
 205:9 205:12 svelte/prefer-const "'loc' is never reassigned. Use 'const' instead."
 211:9 211:69 svelte/prefer-const "'data' is never reassigned. Use 'const' instead."
+245:3 245:16 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
+246:3 246:20 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 247:3 247:25 svelte/no-inline-styles "Found disallowed style directive."
 247:3 247:25 svelte/sort-attributes "Attribute 'style:z-index' should go before 'use:addMarker'."
 248:3 248:38 svelte/sort-attributes "Attribute 'tabindex' should go before 'use:addMarker'."
@@ -308,7 +314,7 @@
 269:3 269:45 svelte/sort-attributes "Attribute 'onmousemove' should go before 'use:addMarker'."
 270:3 270:28 svelte/sort-attributes "Attribute 'onkeydown' should go before 'use:addMarker'."
 
-=== 2290 src/lib/MarkerLayer.svelte	lint.txt
+=== 2770 src/lib/MarkerLayer.svelte	lint.txt
 1:1 222:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:63 svelte/max-attributes-per-line "'generics=\"FEATURE extends Feature = Feature\"' should be on a new line."
 1:19 1:63 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -320,7 +326,9 @@
 234:22 234:31 svelte/sort-attributes "Attribute 'maxzoom' should go before 'minzoom'."
 234:62 234:86 svelte/sort-attributes "Attribute 'beforeLayerType' should go before 'minzoom'."
 238:5 238:39 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+238:5 238:39 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 239:5 239:73 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+239:5 239:73 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 243:7 243:17 svelte/sort-attributes "Attribute 'asButton' should go before 'offset'."
 244:7 244:20 svelte/sort-attributes "Attribute 'interactive' should go before 'offset'."
 245:7 245:18 svelte/sort-attributes "Attribute 'draggable' should go before 'offset'."
@@ -444,11 +452,11 @@
 40:14 40:17 svelte/valid-compile "This reference only captures the initial value of `url`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 42:11 42:19 svelte/prefer-const "'protocol' is never reassigned. Use 'const' instead."
 
-=== 626 src/lib/ZoomRange.svelte	lint.txt
+=== 642 src/lib/ZoomRange.svelte	lint.txt
 1:1 43:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 19:7 19:17 svelte/prefer-const "'zoomLimits' is never reassigned. Use 'const' instead."
-19:34 19:41 svelte/valid-compile "This reference only captures the initial value of `minzoom`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-19:43 19:50 svelte/valid-compile "This reference only captures the initial value of `maxzoom`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+19:34 19:41 svelte/valid-compile "This reference only captures the initial value of `minzoom`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+19:43 19:50 svelte/valid-compile "This reference only captures the initial value of `maxzoom`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
 === 508 src/lib/context.svelte.ts	lint.txt
 37:15 37:43 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Map class. Use SvelteMap instead."
@@ -646,7 +654,7 @@
 128:3 128:12 svelte/consistent-selector-style "Selector should select by element type instead of class"
 135:3 135:19 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
-=== 4476 src/routes/examples/clusters/+page.svelte	lint.txt
+=== 4717 src/routes/examples/clusters/+page.svelte	lint.txt
 1:1 30:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 34:5 34:69 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
 34:69 34:69 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
@@ -682,6 +690,7 @@
 131:23 131:41 svelte/max-attributes-per-line "'closeOnClickInside' should be on a new line."
 131:23 131:41 svelte/sort-attributes "Attribute 'closeOnClickInside' should go before 'openOn'."
 133:11 133:44 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+133:11 133:44 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 136:21 137:18 svelte/no-unused-class-name "Unused class \"font-medium\"."
 136:21 137:18 svelte/no-unused-class-name "Unused class \"text-gray-800\"."
 136:60 137:17 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
@@ -740,7 +749,7 @@
 99:9 99:40 svelte/no-unused-class-name "Unused class \"text-lg\"."
 99:9 99:40 svelte/no-unused-class-name "Unused class \"font-bold\"."
 
-=== 6322 src/routes/examples/custom_marker_clusters/+page.svelte	lint.txt
+=== 6561 src/routes/examples/custom_marker_clusters/+page.svelte	lint.txt
 1:1 27:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 31:5 31:69 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
 31:69 31:69 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
@@ -788,6 +797,7 @@
 95:25 95:43 svelte/max-attributes-per-line "'closeOnClickInside' should be on a new line."
 95:25 95:43 svelte/sort-attributes "Attribute 'closeOnClickInside' should go before 'openOn'."
 96:11 96:46 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+96:11 96:46 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 98:19 99:16 svelte/no-unused-class-name "Unused class \"font-medium\"."
 98:19 99:16 svelte/no-unused-class-name "Unused class \"text-gray-800\"."
 98:58 99:15 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
@@ -916,13 +926,14 @@
 55:43 55:68 svelte/sort-attributes "Attribute 'endBoundary' should go before 'startBoundary'."
 55:69 55:84 svelte/sort-attributes "Attribute 'omitEndBoundary' should go before 'startBoundary'."
 
-=== 884 src/routes/examples/geojson_extrusion/+page.svelte	lint.txt
+=== 1123 src/routes/examples/geojson_extrusion/+page.svelte	lint.txt
 1:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 25:3 25:13 svelte/sort-attributes "Attribute 'pitch' should go before 'standardControls'."
 26:3 26:29 svelte/sort-attributes "Attribute 'center' should go before 'standardControls'."
 29:22 29:65 svelte/max-attributes-per-line "'data' should be on a new line."
 46:7 46:31 svelte/sort-attributes "Attribute 'beforeLayerType' should go before 'paint'."
 50:11 50:44 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+50:11 50:44 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 52:13 52:46 svelte/no-unused-class-name "Unused class \"flex\"."
 52:13 52:46 svelte/no-unused-class-name "Unused class \"flex-col\"."
 52:13 52:46 svelte/no-unused-class-name "Unused class \"gap-2\"."
@@ -1135,7 +1146,7 @@
 27:9 27:112 svelte/no-useless-mustaches "Unexpected mustache interpolation with a string literal value."
 35:19 35:27 svelte/no-useless-mustaches "Unexpected mustache interpolation with a string literal value."
 
-=== 1145 src/routes/examples/popup_remote/+page.svelte	lint.txt
+=== 1384 src/routes/examples/popup_remote/+page.svelte	lint.txt
 1:1 54:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 53:7 53:41 svelte/prefer-const "'cache' is never reassigned. Use 'const' instead."
 61:3 61:20 svelte/sort-attributes "Attribute 'center' should go before 'standardControls'."
@@ -1144,6 +1155,7 @@
 66:29 66:38 svelte/sort-attributes "Attribute 'draggable' should go before 'lngLat'."
 71:32 71:37 no-undef "'fetch' is not defined."
 78:11 78:40 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+78:11 78:40 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 79:11 79:42 svelte/no-unused-class-name "Unused class \"text-lg\"."
 79:11 79:42 svelte/no-unused-class-name "Unused class \"font-bold\"."
 80:26 80:87 svelte/max-attributes-per-line "'src' should be on a new line."
@@ -1174,7 +1186,7 @@
 20:3 20:35 svelte/sort-attributes "Attribute 'center' should go before 'standardControls'."
 34:19 34:31 svelte/no-useless-mustaches "Unexpected mustache interpolation with a string literal value."
 
-=== 2139 src/routes/examples/zoom_transition/+page.svelte	lint.txt
+=== 3095 src/routes/examples/zoom_transition/+page.svelte	lint.txt
 1:1 44:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 23:9 23:34 svelte/prefer-const "'centers' is never reassigned. Use 'const' instead."
 51:1 51:32 svelte/no-unused-class-name "Unused class \"w-full\"."
@@ -1192,12 +1204,16 @@
 65:3 65:65 svelte/sort-attributes "Attribute 'onzoomend' should go before 'standardControls'."
 66:3 66:49 svelte/sort-attributes "Attribute 'filterLayers' should go before 'standardControls'."
 69:5 69:89 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+69:5 69:89 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 70:5 70:87 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+70:5 70:87 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 71:26 71:71 svelte/max-attributes-per-line "'data' should be on a new line."
 88:33 88:52 svelte/max-attributes-per-line "'data' should be on a new line."
 98:9 102:11 svelte/sort-attributes "Attribute 'layout' should go before 'paint'."
 108:5 108:93 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+108:5 108:93 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 109:5 109:91 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+109:5 109:91 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 110:28 110:75 svelte/max-attributes-per-line "'data' should be on a new line."
 127:34 127:54 svelte/max-attributes-per-line "'data' should be on a new line."
 133:9 136:11 svelte/sort-attributes "Attribute 'layout' should go before 'paint'."

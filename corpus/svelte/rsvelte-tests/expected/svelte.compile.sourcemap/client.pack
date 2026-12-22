@@ -3563,8 +3563,8 @@
 === 80 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/let_outside_a_component_stays_an_attribute/323fa7d3e8abccbe.svelte	js.map
 {"version":3,"mappings":";;;;;;;;KAAC,GAAG;yBAAH,GAAG;;gDAAQ,CAAC;oBAAZ,GAAG;"}
 
-=== 30 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/nested_blocks_forward/8399e832669c9049.svelte	error.txt
-Not implemented: LetDirective
+=== 125 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/nested_blocks_forward/8399e832669c9049.svelte	js.map
+{"version":3,"mappings":";;;;;CAAC,GAAG;;;;;0BACI,CAAC,sBAAI,CAAC;;;;wBACN,CAAC;;;;;6BACgB,GAAG;;;qDAAS,CAAC;;;;;;;;;;;;;;"}
 
 === 108 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/nested_element_owns_its_scope/e6b46e6ffbb51aff.svelte	js.map
 {"version":3,"mappings":";;;;;;;CAAC,GAAG;;;;;;QAED,GAAG;4BAAH,GAAG;;sDAAQ,CAAC,gBAAE,CAAC;uBAAf,GAAG;;;;"}
@@ -3584,8 +3584,8 @@ Not implemented: LetDirective
 === 132 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/svelte_component_each_wrapped_forwards/219c1e6d3dd17ff0.svelte	js.map
 {"version":3,"mappings":";;;;;;;;;;yBAAwB,GAAG;;;;;;6BACnB,CAAC,sBAAI,CAAC;;SACX,GAAG;6BAAH,GAAG;;oDAAQ,CAAC;wBAAZ,GAAG;;;;;;;;;;"}
 
-=== 30 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/svelte_element_child_forwards/6a5898a633eeef9e.svelte	error.txt
-Not implemented: LetDirective
+=== 80 rsvelte_projection/svelte2tsx_slot_let_forwarding_2105/svelte_element_child_forwards/6a5898a633eeef9e.svelte	js.map
+{"version":3,"mappings":";;;;;CAAC,GAAG;;;;;;yBACmB,GAAG;;;mDAAS,CAAC;;;;;;;;"}
 
 === 38 rsvelte_projection/svelte2tsx_slot_name_escape/plain_slot_name_is_unchanged/f7480f4aaa3f7cc6.svelte	js.map
 {"version":3,"mappings":";;;;;;;;;;"}
@@ -4093,9 +4093,6 @@ Not implemented: LetDirective
 
 === 147 rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/28a6d07dd145067a.svelte	js.map
 {"version":3,"mappings":";;;;;;mDAAA,CAAC;CACD,KAAK,CAAC,CAAC,GAAG,YAAa,KAAK,CAAC,KAAK,CAAC,IAAI,CAAC,AAAa,CAAC;KAErD,CAAC;;oBAAD,CAAC;AADM,CAAC"}
-
-=== 133 rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/60997a38b3c5b08f.svelte	js.map
-{"version":3,"mappings":";;;;;;mDAAA,CAAC;CACD,GAAG,QAAQ,KAAK,CAAC,CAAC,IAAI,CAAC,EAAE,CAAC,CAAC;;KAE1B,CAAC;;oBAAD,CAAC;AADM,CAAC"}
 
 === 91 rsvelte_projection/svelte2tsx_ts_props_ignores_jsdoc/a_js_script_still_honours_the_jsdoc/bf13ec085506f873.svelte	js.map
 {"version":3,"mappings":";;;;4DAAA,CAAC;;CAEA,GAAG,CAAS,MAAM,gCAAG,KAAK,EAAsB;AACzC,CAAC"}

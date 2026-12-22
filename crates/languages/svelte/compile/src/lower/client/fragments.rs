@@ -1,4 +1,6 @@
+use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::{Expression, Statement};
+use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
     Children, CompilerNodeIdentifier, ElementKind, MetadataTag, NodeKind,
 };
@@ -11,8 +13,6 @@ use crate::lower::unsupported;
 use crate::render_plan::{Item, Region};
 
 pub(super) const TEMPLATE_FRAGMENT: u32 = 1;
-
-const TEMPLATE_USE_IMPORT_NODE: u32 = 2;
 
 impl<'o> ClientCompilationContext<'_, 'o> {
     /// Upstream `Fragment` visitor: the statements of one block.
@@ -70,28 +70,16 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             return Ok(l.lets);
         }
         let lone_fragment = self.lone_fragment(items)?;
-        let single_element = match items.as_ref() {
-            [Item::Node(identifier)] => match &self.compiler_syntax_tree.node(*identifier).kind {
-                NodeKind::Element(e) if e.kind == ElementKind::Regular => {
-                    Some((*identifier, e.name))
-                }
-                _ => None,
-            },
-            _ => None,
-        };
+        let mut hydrate_locations = None;
         let root = if let Some(identifier) = lone_fragment {
             self.special_element(identifier, &NodeVar::bare(""), &mut frag, &mut l)?;
             None
-        } else if let Some((el, name)) = single_element {
+        } else if let Some((el, name)) = self.single_element(items) {
             let (name, location) = self.element_name(name);
             let identifier = NodeVar::new(self.names.generate(name), location);
             self.element(el, &identifier, &mut frag, &mut l)?;
-            let flags = if frag.tpl.needs_import_node {
-                TEMPLATE_USE_IMPORT_NODE
-            } else {
-                0
-            };
-            let callee = self.transform_template(&frag.tpl, cleaned.namespace, "root", flags);
+            let callee = self.transform_template(&frag.tpl, cleaned.namespace, "root", 0);
+            hydrate_locations = self.hydrate_locations(&frag.tpl, &callee, &identifier);
             Some((identifier, b.call(callee, [])))
         } else if let [Item::Text { data, .. }] = items.as_ref() {
             let identifier = NodeVar::bare(self.names.generate("text"));
@@ -114,6 +102,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 self.res,
                 self.source_text,
                 items,
+                self.development.hmr,
             ) {
                 // A lone static component or render tag has no markup to clone, so it mounts at
                 // the anchor.
@@ -132,11 +121,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                     content: false,
                 };
                 self.process_children(items, initial, false, &mut frag, &mut l)?;
-                let mut flags = TEMPLATE_FRAGMENT;
-                if frag.tpl.needs_import_node {
-                    flags |= TEMPLATE_USE_IMPORT_NODE;
-                }
-                let callee = self.transform_template(&frag.tpl, cleaned.namespace, "root", flags);
+                let callee = self.transform_template(
+                    &frag.tpl,
+                    cleaned.namespace,
+                    "root",
+                    TEMPLATE_FRAGMENT,
+                );
+                hydrate_locations = self.hydrate_locations(&frag.tpl, &callee, &identifier);
                 Some((identifier, b.call(callee, [])))
             }
         };
@@ -156,8 +147,22 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             body.push(effect);
         }
         body.append(&mut l.after);
+        body.extend(hydrate_locations);
         body.extend(close);
         Ok(body)
+    }
+
+    /// The fragment's only node, when it is a regular element, with its name.
+    fn single_element(&self, items: &[Item]) -> Option<(CompilerNodeIdentifier, Span)> {
+        match items {
+            [Item::Node(identifier)] => match &self.compiler_syntax_tree.node(*identifier).kind {
+                NodeKind::Element(e) if e.kind == ElementKind::Regular => {
+                    Some((*identifier, e.name))
+                }
+                _ => None,
+            },
+            _ => None,
+        }
     }
 
     /// Upstream's `is_single_child_not_needing_template` for a `<svelte:fragment>`, which renders
@@ -201,6 +206,22 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         Ok(())
     }
 
+    /// Upstream `build_hydration_locations_statement`: once hydrated, a development build
+    /// gives the template's elements their source locations.
+    pub(super) fn hydrate_locations(
+        &self,
+        tpl: &Template,
+        template: &Expression<'o>,
+        node: &NodeVar,
+    ) -> Option<Statement<'o>> {
+        let b = self.b;
+        (self.development.dev && tpl.has_root_element()).then(|| {
+            let template = template.clone_in(b.allocator());
+            let call = b.call(b.member(template, "hydrate_assign_locations"), [node.id(b)]);
+            b.statement(call)
+        })
+    }
+
     fn append(&self, node: &NodeVar) -> Statement<'o> {
         let b = self.b;
         b.statement(b.runtime("append", [b.id("$$anchor"), node.id(b)]))
@@ -241,7 +262,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         }
         let markup = tpl.markup();
         let key = (namespace, flags, markup);
-        if let Some(existing) = self.templates.get(&key) {
+        // A development build locates each template's elements, so no two share one.
+        let dev = self.development.dev;
+        if let Some(existing) = self.templates.get(&key).filter(|_| !dev) {
             return b.id(existing);
         }
         let t = b.template([key.2.as_str()], []);
@@ -256,6 +279,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         );
         let call = if tpl.contains_script {
             b.runtime("with_script", [call])
+        } else {
+            call
+        };
+        let call = if dev && tpl.has_root_element() {
+            let locations = tpl.locations(b, &|offset| self.locate(offset));
+            let file = crate::lower::dev::file_of(b, &self.component_name);
+            b.runtime("add_locations", [call, file, locations])
         } else {
             call
         };

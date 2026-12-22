@@ -1,12 +1,12 @@
 ;
-import { vmodel, vModelSelect, looseEqual } from './runtime.js';;
+import { vmodel, vModelSelect, looseEqual } from './runtime.js';
+;
 
 ;
 
 function $$render() {
   
 	
-
 	let model = $state('b');
 
 ;

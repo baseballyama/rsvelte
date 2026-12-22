@@ -1,12 +1,12 @@
 ;
-import Flaky from './Flaky.svelte';;
+import Flaky from './Flaky.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	let test = $state(1);
+		let test = $state(1);
 	let o = $state({ a: 1, b: [2] });
 
 ;

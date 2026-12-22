@@ -24,6 +24,7 @@ const MULTIPLE_DEFAULT_EXPORTS: u32 = 2528;
 const CANNOT_FIND_MODULE: u32 = 2307;
 const NAMESPACE_HAS_NO_MEMBER: u32 = 2694;
 const MUST_RETURN_A_VALUE: u32 = 2355;
+const MAPPED_FORMAT_NOT_DECLARATION_FORMAT: u32 = 18125;
 
 /// A finding located in its document, with what orders it.
 struct Finding {
@@ -47,6 +48,10 @@ pub(super) fn write_findings(docs: &[Prepared], outs: Vec<&mut TaskOutput>, repo
     let mut unmapped: Vec<Vec<String>> = vec![Vec::new(); docs.len()];
     let mut generated_lines = HashMap::new();
     for mut f in found {
+        // The check runs with `noEmit`, so the declaration output this compares is never written.
+        if f.code == MAPPED_FORMAT_NOT_DECLARATION_FORMAT {
+            continue;
+        }
         let (source_text, d) = (&docs[f.file].source_text, &*docs[f.file].document);
         let Some(span) = f.span else {
             let at = f.synthesized.and_then(|at| {

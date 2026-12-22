@@ -1,0 +1,382 @@
+# rsvelte pack 1
+=== 806 src/routes/__layout.svelte	css
+
+	/* the props */
+	/* @import 'open-props/style'; */
+
+	/* optional imports that use the props */
+	/* @import 'open-props/normalize';
+	@import 'open-props/buttons'; */
+
+	/* individual imports */
+	/* @import 'open-props/indigo';
+	@import 'open-props/easings';
+	@import 'open-props/animations';
+	@import 'open-props/sizes';
+	@import 'open-props/gradients'; */
+	/* see PropPacks for the full list */
+
+	/* :global(article) {
+		display: flex;
+		flex-flow: row wrap;
+		align-items: flex-start;
+		justify-content: space-around;
+		max-inline-size: calc(var(--size-content-1) * 6);
+		gap: var(--size-2);
+		padding: var(--size-2);
+	}
+	:global(article .col) {
+		background-color: var(--blue-0);
+		padding: var(--size-2);
+	} */
+
+	form .error {
+		margin-bottom: 1rem;
+		font-size: 0.75rem;
+		color: rgb(247, 63, 63);
+	}
+
+=== 797 src/routes/__layout.svelte	js
+__layout[$.FILENAME] = 'src/routes/__layout.svelte';
+
+import * as $ from 'svelte/internal/server';
+import '@picocss/pico/css/pico.css';
+import '@picocss/pico/docs/css/pico.docs.css';
+import '../_variables.scss';
+
+function __layout($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<div class="container">`);
+			$.push_element($$renderer, 'div', 7, 0);
+			$$renderer.push(`<!--[-->`);
+			$.slot($$renderer, $$props, 'default', {}, null);
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+		},
+		__layout
+	);
+}
+
+__layout.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default __layout;
+=== 330 src/routes/__layout.svelte	warnings.json
+[
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 8,
+			"column": 1,
+			"character": 161
+		},
+		"end": {
+			"line": 8,
+			"column": 9,
+			"character": 169
+		}
+	}
+]
+
+=== 3083 src/routes/_index.svelte	js
+_index[$.FILENAME] = 'src/routes/_index.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { Formly } from 'svelte-formly-light';
+
+function _index($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let loading = false;
+			const form_name = 'my_form_a';
+
+			const fields = [
+				{
+					type: 'file', // required
+					name: 'name-file', // require
+					attributes: {
+						id: 'id-field', // optional
+						classes: ['form-control'], // optional
+						label: 'Image' // optional
+					},
+					extra: { multiple: true, // optional
+					 showPreview: true // optional
+					 },
+					rules: ['file'],
+					file: {
+						// need to add this attribute object if you need a file rule
+						types: 'jpg,gif',
+						maxsize: 5
+					}
+				}
+			];
+
+			const form_name_b = 'my_form_b';
+
+			const fields_b = [
+				{
+					type: 'input',
+					name: 'country',
+					attributes: {
+						type: 'text',
+						id: 'country',
+						classes: ['form-control'],
+						placeholder: 'Tap your country'
+					},
+					rules: ['required'],
+					messages: { required: 'The country is required' }
+				}
+			];
+
+			let data = {};
+
+			const onSubmit = ({ detail }) => {
+				console.log('detail onSubmit', detail);
+				data = detail;
+			};
+
+			const onUpdate = ({ detail }) => {
+				console.log('detail onUpdate', detail);
+				data = detail;
+			};
+
+			$$renderer.push(`<div class="grid">`);
+			$.push_element($$renderer, 'div', 60, 0);
+			$$renderer.push(`<div class="col">`);
+			$.push_element($$renderer, 'div', 61, 1);
+			$$renderer.push(`<article>`);
+			$.push_element($$renderer, 'article', 62, 2);
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 63, 3);
+			$$renderer.push(`<code>`);
+			$.push_element($$renderer, 'code', 64, 4);
+			$$renderer.push(`<i>`);
+			$.push_element($$renderer, 'i', 65, 6);
+			$$renderer.push(`fetch:</i>`);
+			$.pop_element();
+			$$renderer.push(`<u>`);
+			$.push_element($$renderer, 'u', 65, 20);
+
+			if (loading) {
+				$$renderer.push(`<!--[0-->loading...`);
+			} else {
+				$$renderer.push(`<!--[-1-->done`);
+			}
+
+			$$renderer.push(`<!--]--></u>`);
+			$.pop_element();
+			$$renderer.push(`</code>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			Formly($$renderer, { fields, form_name, realtime: true });
+			$$renderer.push(`<!----></article>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="col">`);
+			$.push_element($$renderer, 'div', 77, 1);
+			$$renderer.push(`<article>`);
+			$.push_element($$renderer, 'article', 78, 2);
+			Formly($$renderer, { fields: fields_b, form_name: form_name_b, realtime: true });
+			$$renderer.push(`<!----></article>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		_index
+	);
+}
+
+_index.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _index;
+=== 1369 src/routes/_index.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:submit` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 74,
+			"column": 32,
+			"character": 1454
+		},
+		"end": {
+			"line": 74,
+			"column": 52,
+			"character": 1474
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:update` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 74,
+			"column": 53,
+			"character": 1475
+		},
+		"end": {
+			"line": 74,
+			"column": 73,
+			"character": 1495
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:submit` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 82,
+			"column": 4,
+			"character": 1632
+		},
+		"end": {
+			"line": 82,
+			"column": 24,
+			"character": 1652
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:update` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 83,
+			"column": 4,
+			"character": 1657
+		},
+		"end": {
+			"line": 83,
+			"column": 24,
+			"character": 1677
+		}
+	}
+]
+
+=== 47 src/routes/index.svelte	css
+
+	form .form-group {
+		margin-bottom: 1rem;
+	}
+
+=== 2300 src/routes/index.svelte	js
+Routes[$.FILENAME] = 'src/routes/index.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { Formly } from '$lib';
+
+function Routes($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			// import { Formly, type IField } from 'svelte-formly-light';
+			const form_name = 'my_form_a';
+
+			const fields = [
+				{
+					type: 'autocomplete', // required
+					name: 'name-field-autocomplete', // required
+					attributes: {
+						id: 'id-field-autocomplete',
+						classes: ['class1', 'class2'],
+						placeholder: 'Tap keyword...',
+						autocomplete: 'off'
+					},
+					extra: {
+						filter_length: 2,
+						loadItemes: [
+							// list items with id and title attributes.
+							{ value: 1, title: 'item 1' },
+							{ value: 2, title: 'item 2' },
+							{ value: 3, title: 'item 3' },
+							{ value: 4, title: 'item 4' }
+						]
+					}
+				}
+			];
+
+			let data = {};
+
+			const onSubmit = ({ detail }) => {
+				console.log('detail onSubmit', detail);
+				data = detail;
+			};
+
+			const onUpdate = ({ detail }) => {
+				console.log('detail onUpdate', detail);
+				data = detail;
+			};
+
+			$$renderer.push(`<div class="grid">`);
+			$.push_element($$renderer, 'div', 55, 0);
+			$$renderer.push(`<div class="col">`);
+			$.push_element($$renderer, 'div', 56, 1);
+			$$renderer.push(`<article>`);
+			$.push_element($$renderer, 'article', 57, 2);
+			$$renderer.push(`<hgroup>`);
+			$.push_element($$renderer, 'hgroup', 58, 3);
+			$$renderer.push(`<h1>`);
+			$.push_element($$renderer, 'h1', 59, 4);
+			$$renderer.push(`Sign in</h1>`);
+			$.pop_element();
+			$$renderer.push(` <h2>`);
+			$.push_element($$renderer, 'h2', 60, 4);
+			$$renderer.push(`Nibh risus velit metus euismod vitae eu urna.</h2>`);
+			$.pop_element();
+			$$renderer.push(`</hgroup>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			Formly($$renderer, { fields, form_name, realtime: false });
+			$$renderer.push(`<!----></article>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		Routes
+	);
+}
+
+Routes.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Routes;
+=== 687 src/routes/index.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:submit` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 62,
+			"column": 32,
+			"character": 1248
+		},
+		"end": {
+			"line": 62,
+			"column": 52,
+			"character": 1268
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:update` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 62,
+			"column": 53,
+			"character": 1269
+		},
+		"end": {
+			"line": 62,
+			"column": 73,
+			"character": 1289
+		}
+	}
+]
+

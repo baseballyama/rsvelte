@@ -711,7 +711,7 @@ aac51dcf3b02c064579667aaec2d48dc8a093a4baef68da5b4765bb2f03a772f
 a9c5333693186abe47da31ae854c63b9480cb62375b82776404a500530a02cad
 
 === 65 repeated_type_head_comment_runs_4373/a_speculated_comment_run_prints_once_in_order_on_both_targets/eb3b7620cf630aae.svelte	ast.sha256
-ec050e170926b333b89b065f7ab7015e8bb82a24f5e7e01d430bd9d5346eeddd
+282fc9733318debccf4adc41dfcedb78177dd3cee079c152f2e0d4295aa691f9
 
 === 65 repeated_type_head_comment_runs_4373/a_speculated_comment_run_prints_once_in_order_on_both_targets/f363e4b54ae1114c.svelte	ast.sha256
 4800493f04b5adfe95d0187744479399f2a1352dca139a7a350fd56b84afcf81
@@ -2730,19 +2730,19 @@ fac6ab907bb7eada942e55e37217e261ea1920a91d1a7adfad2be6b2d13a79f0
 	}
 }
 
-=== 230 snippet_header_typescript_guard/an_unterminated_type_parameter_list_is_unexpected_eof/691e470a6e4c4d4e.svelte	error.json
+=== 223 snippet_header_typescript_guard/an_unterminated_type_parameter_list_is_unexpected_eof/691e470a6e4c4d4e.svelte	error.json
 {
-	"code": "unexpected_eof",
-	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
-		"column": 24,
-		"character": 52
+		"column": 12,
+		"character": 40
 	},
 	"end": {
 		"line": 2,
-		"column": 24,
-		"character": 52
+		"column": 12,
+		"character": 40
 	}
 }
 
@@ -2969,25 +2969,25 @@ d9711dd9f7cd41b3f6be91c51a095254563e682031cd29ac306d5775df8e2cb9
 52afb1cecefbde17fb063671c9501bb05eebee2ec3b15d9fd246589ae3fb97b7
 
 === 65 snippet_param_default_parens_4384/nesting_is_counted_rather_than_flagged/88fcd5d49d45ca94.svelte	ast.sha256
-70db5ecd07db4e145508292f70a9c62e198b8cd76e60e10f5f10c0c6e0e75283
+adf289ffdab9e85b48e45608375ea8767cf7855b73d721316796e03810b1fe66
 
 === 65 snippet_param_default_parens_4384/nesting_is_counted_rather_than_flagged/a1fe4f59ac590a66.svelte	ast.sha256
-f7839c24524b78cecf93b117eb97c3f721970c26edbc12928326a498acf25bca
+ecf2eb82ca55a77c04ac11af7e033335bb182973cf4b9ec242e930ffcfed3243
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/19a80b4de2b98373.svelte	ast.sha256
-71d77706b77f5f5de66385c3624b8848b6edfb46af9415539b42bf703fbc32a0
+7ca1f6b70ce6b0b52a94ffdba2615d8c0e61d0303869892aabdc427c4b2fbb1c
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/3299763396aae038.svelte	ast.sha256
 97062dee0933869126137fe8a4382fb04ec11916cab8f0f383e3b8549da027a7
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/32dcb7f101012f50.svelte	ast.sha256
-156f64f4b999228ee0a8d0300eb11afeaf3690047fd3faf5dac144c4eb822677
+c2df8599c3aa7666890b1caf264ad4842b70eef02516b1b4badbe1e9c6a85952
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/3a93cecd0abac647.svelte	ast.sha256
-37939408649a813ded40bb4f1f693e71b2934a0854bfd1f4938bf76147f1eef7
+a32524e3466eddf49fefd0315a1e6d8525e83c2a59645174aa91209c8f47dbe7
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/45ccf6e8fa6a9582.svelte	ast.sha256
-443c32ed126ea5ac5da9c5659b8ea3209aea987c39cb89a3c8ad75d4e7a3524a
+2895408515047173b9e7a89054837613071cef768dfda8cdf5ef134933712eb9
 
 === 249 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/4a893afa07686248.svelte	error.json
 {
@@ -3009,16 +3009,16 @@ f7839c24524b78cecf93b117eb97c3f721970c26edbc12928326a498acf25bca
 2c77ff4cb16d53b4ed740be37831d0989ee9b0c8750825fc8154cfa43522f52e
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/8e5881064db92380.svelte	ast.sha256
-f72bc8ac8a308542b83c8dc1f20ff6b69ad2d77e1e5557010c7c97dc463c8318
+99d8d87610dc1730a8f4770f8951a74bcbdd3fa754e6a7471eeb7ec85d466547
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/9ababadf98ca516b.svelte	ast.sha256
-ac70f2c6a3d27a4b764ead29006b9a7e19434445bbce9cdfcb0f9f55b03ef36d
+7ceaf97866d1572a6d4a80494cad4bf483be9c6d136329696d9f9d5d99394e95
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/a5e191d50b474dea.svelte	ast.sha256
-f9898f345f02fffb837c1b91a7d0dd97405f63c42f672c5c93df777ed7469c08
+bef8ff41650b5ebb6c2b020aaede893164991eb064c781d5158540eb4bb5c428
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/a6fdfb3571a04ec8.svelte	ast.sha256
-4c4f532dfa4a26fc01dea091c94787254c68d45f8afe0b7d8489ed577a5c6c2b
+06e95f0f424694bb22638adae9f2ffe07cf3f3084df980d867bd89847278d2a9
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/bb840974b3105218.svelte	ast.sha256
 0fe3b0587fbe0912be09eb3578660760902fb5cf73e2698cbcc51778d02d1655
@@ -3027,19 +3027,19 @@ f9898f345f02fffb837c1b91a7d0dd97405f63c42f672c5c93df777ed7469c08
 acd0afa4af376e4c27979e3ed64db9345b42e54559593d09ea4714b609c73c6e
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/c0b0e24039bdd26b.svelte	ast.sha256
-b9daa72a75f8dbe3fae28077f8ccf0d0d3228e788bb6d5d362140da598a9d45c
+1096b4e43117483b6e1243ebb711f905d7a2c0ce1cae231d6b6ea592ad2bc840
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/c24a069de8126c33.svelte	ast.sha256
-03b3ff8cae3dfb88c5398f586c1321508351e5d83af2849e63cb80ef1cb2c006
+5fe0599395cd415649bdc8b9ec02544031d9479ba9a8e93c9dbba23a05bcccbb
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/c48b39093af3f6ad.svelte	ast.sha256
-163a2c5b46920ad2f9addd8746d35ebe85687dc939fc32130ca27586609f2d38
+7c606e292d479636720e0905bff2c50e02ba99c3a24c46f59cad52d077e9be97
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/e7bde9aa4c48e264.svelte	ast.sha256
-b37883a095f8052bd9c153c4bf22d082d883cd4045961d2981f3874ce2a9e380
+101198498e61e732b88226a380941910cdcb8c04523c22f1f811042b28792d75
 
 === 65 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/ee6e11939e921a80.svelte	ast.sha256
-5eab5aebe472d868da80a0c618bc7e2cd9ffe1b18e5e42bc770a211f5cd25086
+c96cb077cdbd292bfc1f6d50ecb5fee20207ff6b5e7730361cb6e9b0e73de7d8
 
 === 65 snippet_param_destructuring/array_pattern_default_and_index/3c4c97a9b5cd6285.svelte	ast.sha256
 8af104d78e090b357d3946148f15802498538102e401e27b7053bafaee87c1b0
@@ -3105,7 +3105,7 @@ b6b0ca45e5c2d6cc5e552e3bfc7a0021cbc4c33aec70bd5204b796be38195e59
 6f9fe1b6e0091d18492fab2f739c7a2ba05edc8f535b6ebf1d243d8a303bac5d
 
 === 65 snippet_param_ts_default_4383/the_shapes_that_already_worked_are_unmoved/8c068ffb4a63fc91.svelte	ast.sha256
-4a86c0b3861e0803f83a22a209f2f63b7867cfec4024e0a159546d47f122215e
+cfb7a109e579b65b20d3cd66fe945f0573e6b1f5c8b1f9d3284da8c37e35c547
 
 === 65 snippet_param_ts_default_4383/the_shapes_that_already_worked_are_unmoved/8f27fc7c3b8af17f.svelte	ast.sha256
 96915d042c73840d23b0663187364000f999488353e80052c202427eb6b6f01a
@@ -3123,7 +3123,7 @@ cf2a9e57e9a8234b3b2c3838aec1c65da1460a14851534be3323a7434556ed45
 20c0e492fb2865619be974acf44357d5a930cc6ee442aa3845f5173377185751
 
 === 65 snippet_param_ts_default_4383/the_shapes_that_already_worked_are_unmoved/afaac46756026237.svelte	ast.sha256
-b44b98af0a46966a6aefc5b16e3ec601db0922c262465b8d6f8f368961ed9b64
+8355ea474e71fe0685b84e72348c0d2aeba68090aa494b09c26dfd12d89dfb4b
 
 === 65 snippet_param_ts_default_4383/the_shapes_that_already_worked_are_unmoved/b91f3c9066f27d07.svelte	ast.sha256
 e117dc76588e926104247917788e4fd1885aff21b55e47b0d2cff7c908941564
@@ -3253,7 +3253,7 @@ d5e226079131fab8fe9e5db51003b3f8cb7d5e3ac64f91893d2b5c57d553301a
 }
 
 === 65 special_tag_bracket_scan/const_tag_comment_with_brace/ddfdc4445d644eab.svelte	ast.sha256
-d58b25f00668769ffa9f47b86c843835b894939719e73c8e9a0149a23eb66e0d
+f77af06431f5f0995bf725d0783966e4eb4b336e433643c5995fa7c744cc92a9
 
 === 65 special_tag_bracket_scan/const_tag_parenthesized_sequence_is_allowed/037fe7256f948e1d.svelte	ast.sha256
 3d7b28d6180c5bf7df75b2cf28cd31ff00ffe5c9f3f9bdb317c2e3d143696130
@@ -4069,8 +4069,21 @@ d9aadf2d5ebec519bce941036c6867ce70e40a2b64cb1468a84d67f7493ab8d0
 === 65 style_close_tag_scan_3281/a_closing_tag_inside_an_attribute_selector_value_is_content/e1d926c94d7529d3.svelte	ast.sha256
 de204395bcab846520a12349558bb24ec11c943b23f2bef636c99d0c3ba413f5
 
-=== 65 style_close_tag_scan_3281/a_closing_tag_inside_an_html_comment_is_content/37e835c52cab486b.svelte	ast.sha256
-74f956b63e684171c5f3dd52934a31eddd5cd85e107ef0f2b4a71181feca10f6
+=== 223 style_close_tag_scan_3281/a_closing_tag_inside_an_html_comment_is_content/37e835c52cab486b.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 2,
+		"column": 35,
+		"character": 54
+	},
+	"end": {
+		"line": 2,
+		"column": 35,
+		"character": 54
+	}
+}
 
 === 65 style_close_tag_scan_3281/a_closing_tag_inside_an_unquoted_url_is_content/e40e97f4d6a6be6c.svelte	ast.sha256
 df88ced2e14c1458f73a6ec288ec0e2421fe963d1e17d9bbd20ee2b9646f75e6
@@ -9519,10 +9532,10 @@ c4e4ece39ed54a87e1bef1907333b4a988484d7ec5ec9811a1d043529db3af19
 	}
 }
 
-=== 223 tag_directive_parse_errors/unterminated_expression_is_blamed_on_the_expression/8f4c20f231400449.svelte	error.json
+=== 230 tag_directive_parse_errors/unterminated_expression_is_blamed_on_the_expression/8f4c20f231400449.svelte	error.json
 {
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
 	"start": {
 		"line": 1,
 		"column": 26,
@@ -12466,10 +12479,10 @@ e4a6dab8058a6f99dd38c78515b7afdc20b6d084bea5345f811bc7dd72f56cc4
 08640cc3067d3561dd11bfb6f15870627bea93e3132bdca2aab7bd948c7357bb
 
 === 65 template_expr_trailing_line_comment_3287/trailing_line_comment_before_expression_terminator/e36998062761fd6b.svelte	ast.sha256
-b0e95843191c50335735a22090cf82de325b5b8b5b2dfab103614b362c90a056
+e5c5bbe8be21eda77428c7024a960bf7d3aa27149cc227677f3ed3e773f57a4c
 
 === 65 template_expression_comment_3112/a_comment_written_before_the_script_is_skipped/bcfd111e5a2fa7a7.svelte	ast.sha256
-832c4b6fd84eaae10075dc2917b7e32e80094a708ca7866ab2e6963d1d5b4717
+27e5d073e9e734561f57ffee7bcb9999f4bf1281d3a152ba7328699fc5097884
 
 === 65 template_expression_comment_3112/a_component_without_a_script_carries_no_comment/c8e54ae1fe370029.svelte	ast.sha256
 93cce6ca0b5d5b710e3f0e4b8b640b24114d40d076f1874627408f220839a8a8
@@ -19150,10 +19163,10 @@ aea4a9573ce94c60b9ede6765c5192df1fbdccd6f79709d2df915346800bfbcb
 2e5238d6baab9e771daebdb3bc62b720bca616b9ee5aa0cf56cc6ab109eafd77
 
 === 65 trailing_line_comment_3602/const_tag_destructuring_initializer_survives/1bbc1da7f91ecf2f.svelte	ast.sha256
-2afb45845b4af10c9d7d92550d63bbf31c530f60c50f17c3a27dedb1086eae40
+9b439a969bd7f02e9df956be43383dcccc7fd0f3967cb6e5d496154cf4c60a8d
 
 === 65 trailing_line_comment_3602/const_tag_initializer_survives/7c1cca8553798b5f.svelte	ast.sha256
-7293cb7ed07c6301127b280e360499b29801a3409535e0fb922ae8537431bb78
+c7f6c2785e7d52d63c38fe932e2c2e9e74c369593cef48f6db510cd560bc2d4f
 
 === 65 trailing_line_comment_3602/every_rejecting_host_compiles/2954fb9e5fcf630f.svelte	ast.sha256
 dff98e1fd41bab127516d3574e210747e0075b6082c63790c2b9e67973f419dd

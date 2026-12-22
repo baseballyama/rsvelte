@@ -49,6 +49,7 @@ pub fn code_for_v5(code: &str) -> String {
 }
 
 /// A node and the codes the `svelte-ignore` comments before it name.
+#[derive(Debug)]
 pub(super) struct Region {
     pub(super) span: Span,
     pub(super) codes: Vec<String>,
@@ -143,13 +144,15 @@ pub(super) fn regions(
     found: &mut Found,
 ) -> Vec<Region> {
     let mut out = Vec::new();
-    // The parser gives a script the comment before its tag as the program's leading comment.
+    // The parser gives a script the comments before its tag as the program's leading comments,
+    // which also cover the tag's `context` attribute.
     for script in component.scripts() {
-        if let Some(data) = preceding_comment(component, source, script.span.start_offset) {
-            let codes = extract(data.start_offset, data.text(source), runes, |_| {});
-            let program = component.javascript.get_program(script.program);
+        let codes: Vec<String> = preceding_comments(component, source, script.span.start_offset)
+            .flat_map(|data| extract(data.start_offset, data.text(source), runes, |_| {}))
+            .collect();
+        if !codes.is_empty() {
             out.push(Region {
-                span: document_span(program.span),
+                span: script.span,
                 codes,
             });
         }
@@ -174,23 +177,34 @@ pub(super) fn regions(
     out
 }
 
-/// The text of the comment right before the `<script>` or `<style>` tag at `start`, with only
-/// whitespace between them: the parser's `prev_comment`.
-pub(super) fn preceding_comment(component: &Component, source: &str, start: u32) -> Option<Span> {
+/// The text of each comment before the `<script>` or `<style>` tag at `start`, nearest first,
+/// with only whitespace between: the parser's leading comments. A gap is a removed tag, which
+/// they do not cross.
+pub(super) fn preceding_comments<'c>(
+    component: &'c Component,
+    source: &'c str,
+    start: u32,
+) -> impl Iterator<Item = Span> + 'c {
     let children = component.children(component.root);
     let before = children.partition_point(|&c| component.node(c).span().end_offset <= start);
-    let mut nodes = children[..before].iter().rev().map(|&c| component.node(c));
-    let last = nodes.next()?;
-    if last.span().end_offset != start {
-        return None;
-    }
-    std::iter::once(last)
-        .chain(nodes)
-        .find_map(|node| match *node {
-            TemplateNode::Comment { data, .. } => Some(Some(data)),
-            TemplateNode::Text { span } if span.text(source).trim().is_empty() => None,
-            _ => Some(None),
-        })?
+    let mut next_start = start;
+    children[..before]
+        .iter()
+        .rev()
+        .map(|&c| component.node(c))
+        .map_while(move |node| {
+            let span = node.span();
+            if span.end_offset != next_start {
+                return None;
+            }
+            next_start = span.start_offset;
+            match *node {
+                TemplateNode::Comment { data, .. } => Some(Some(data)),
+                TemplateNode::Text { span } if span.text(source).trim().is_empty() => Some(None),
+                _ => None,
+            }
+        })
+        .flatten()
 }
 
 /// The child lists of a template node.

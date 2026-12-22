@@ -2283,11 +2283,11 @@ export default function Toast($$anchor, $$props) {
 }
 
 $.delegate(['pointermove', 'pointerup', 'pointerdown', 'click']);
-=== 743 src/lib/Toast.svelte	warnings.json
+=== 1902 src/lib/Toast.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `toast`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `toast`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 113,
 			"column": 21,
@@ -2301,7 +2301,7 @@ $.delegate(['pointermove', 'pointerup', 'pointerdown', 'click']);
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `durationFromToaster`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `durationFromToaster`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 113,
 			"column": 39,
@@ -2311,6 +2311,48 @@ $.delegate(['pointermove', 'pointerup', 'pointerdown', 'click']);
 			"line": 113,
 			"column": 58,
 			"character": 2415
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 581,
+			"column": 2,
+			"character": 15947
+		},
+		"end": {
+			"line": 581,
+			"column": 38,
+			"character": 15983
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 621,
+			"column": 6,
+			"character": 17165
+		},
+		"end": {
+			"line": 621,
+			"column": 34,
+			"character": 17193
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 639,
+			"column": 6,
+			"character": 17560
+		},
+		"end": {
+			"line": 639,
+			"column": 46,
+			"character": 17600
 		}
 	}
 ]
@@ -3102,7 +3144,7 @@ $.delegate(['pointermove', 'pointerup', 'pointerdown', 'click']);
 		}
 	/*}*/
 
-=== 18666 src/lib/Toaster.svelte	js
+=== 18672 src/lib/Toaster.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -3334,7 +3376,7 @@ export default function Toaster($$anchor, $$props) {
 
 	$.user_effect(() => {
 		if (theme() !== 'system') {
-			$.set(actualTheme, theme());
+			$.set(actualTheme, theme(), true);
 		}
 
 		if (typeof window !== 'undefined') {
@@ -3763,11 +3805,11 @@ export default function Toaster($$anchor, $$props) {
 	$.append($$anchor, section);
 	$.pop();
 }
-=== 366 src/lib/Toaster.svelte	warnings.json
+=== 1517 src/lib/Toaster.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `theme`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `theme`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 196,
 			"column": 42,
@@ -3777,6 +3819,48 @@ export default function Toaster($$anchor, $$props) {
 			"line": 196,
 			"column": 47,
 			"character": 5055
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 397,
+			"column": 3,
+			"character": 10285
+		},
+		"end": {
+			"line": 397,
+			"column": 40,
+			"character": 10322
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 398,
+			"column": 3,
+			"character": 10326
+		},
+		"end": {
+			"line": 398,
+			"column": 64,
+			"character": 10387
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 399,
+			"column": 3,
+			"character": 10391
+		},
+		"end": {
+			"line": 403,
+			"column": 19,
+			"character": 10540
 		}
 	}
 ]

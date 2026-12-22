@@ -117,7 +117,7 @@ f9e6bb3fe3ca173de068c7471153a2b371419b74435e579fa60b022d74c85eda
 34baad485982a7ca35e50ed19ebe22d434e073a402c4535ab84de75bb4592b1c
 
 === 65 apps/docs/src/components/Hero/materials/DissolveMaterial.svelte	ast.sha256
-03bddeed485c7cb131cea6d6be729be5d40f4f709803439c6146bd3849787386
+1b17105f719122b06821c9e1c267213d043ec9e7f581652e86741a2b9398c924
 
 === 65 apps/docs/src/components/Icons/inline/Discord.svelte	ast.sha256
 bd5bde4b305e67dad2a6eeafd11b6e25fe4966437b60a9c835e89e34ef3a9a8a
@@ -468,7 +468,7 @@ ea0fc13cdf7e0e21fffeefed94c76e239aa0cae095a0bc5c0f6abda7e0bd1e9f
 6e7f63d32f999530ede62109bad1d85f04c5545984688f84152c7aac6e8368af
 
 === 65 apps/docs/src/examples/extras/image-material/Scene.svelte	ast.sha256
-c992c2b7d01a697f3877589c34a02f520ed6587d1957a8256b51ab8126c0ffb7
+1b6aa5ec6acf6e9da2b7a5f95f1e96359a5643e068466e1cc4be8484a5df0f7a
 
 === 65 apps/docs/src/examples/extras/instanced-mesh/colors/App.svelte	ast.sha256
 95819684017e70897a77f1003a476e11a092fe496adfa7e6448856911403fe7d
@@ -489,7 +489,7 @@ df50925dde08f0313a4003d4b26f14289882fdad2aed98a789958f73981ffcf7
 083b6509dd863f7d8eb0f2a9800b2edcb8ef6b4008b9f202668767e2c690bc9e
 
 === 65 apps/docs/src/examples/extras/instanced-sprite/DudeSprites.svelte	ast.sha256
-7a27d1d8eabc0842c24c0a7c593f3ca8f4c5a0be648982780f45afc0783a909f
+03ffdfca9c2dda8b8b14605da37403bca1807b8f534447dbb29887285f7a8589
 
 === 65 apps/docs/src/examples/extras/instanced-sprite/Scene.svelte	ast.sha256
 f59112440871a5552fd81ee572636c8b7f9d38eb020a416e3af5d1b66956ad8f
@@ -498,7 +498,7 @@ f59112440871a5552fd81ee572636c8b7f9d38eb020a416e3af5d1b66956ad8f
 4e90ca0f648c16a9225f18112572a40c9c6f713558d3ef7fdbf2150c07e7d103
 
 === 65 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	ast.sha256
-6e8e19d7616a0fc54b269e830dc30b2d437f4cbdeb6841cae5758048f90de24b
+41113953a6a7063c27747b14b1484c184552f8e579d6bfcd7067e6c9d436f937
 
 === 65 apps/docs/src/examples/extras/instanced-sprite/WalkingBehaviour.svelte	ast.sha256
 e1acc0ba3220be7e169c63047b30fe20dfe75a93d51da5e98bbf8ce4a69d52bc
@@ -624,7 +624,7 @@ d2bcc6c5eb3705c10a3f28eb9f542cbc4ae333f3303294c737cf16878c31ba8b
 9671864ca26c652ebd8fc0c4d419be268f3d4a93c4637f983d4444dd2557e265
 
 === 65 apps/docs/src/examples/extras/soft-shadows/Suzanne.svelte	ast.sha256
-5d72b972013f7fa966803ae86ac40bcccc92b0e38859c83ee578657faf65d0be
+23e5aa2c5d460cd59c84782c0779272b905e9f65326291618a857014daad8b45
 
 === 65 apps/docs/src/examples/extras/sparkles/Scene.svelte	ast.sha256
 cef5d4f42c3a197a4f25b68b185fb08f8ade6099bed614d988107a5690a7b25b
@@ -1011,7 +1011,7 @@ b544a2e4f5ee9602ae03ade0da27b5a9ec31f492002ec3220ee03310cc0c4234
 83c45ded1aa23772f97e62d436d53470a40352068376c480288d74453cda02aa
 
 === 65 apps/docs/src/examples/gltf/skinned-meshes/Robot.svelte	ast.sha256
-4fc979d3ebf57b5636818dc0c81574843da6e050e6acb66f7dff54c1a2b29524
+e2e93bc4d74a0ef8218db995f81b0a1a5272de62d450c18a7b7fd2ef347379ba
 
 === 65 apps/docs/src/examples/gltf/skinned-meshes/Scene.svelte	ast.sha256
 0c56e665204e35c5878a41a22e0dc19db2c71060e3067032674b2f57caa5888b
@@ -1032,25 +1032,25 @@ e593cc7e929ad909ba127dd03f211399b4b85a442ae232ebe77731a0386f8617
 28bc6ce1d92831101e9ff10d8cf9a75e309227ad7025ab51f70f9068b9878676
 
 === 65 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/DudeSprites.svelte	ast.sha256
-5778c3fb16fca0bb979f82994b22a4ae69afa6598f7127ff8eeb4d38430c58fe
+8894dd79eff8c863cf89f348df33360dc7c37775785142f4cf9e950ea7536f9f
 
 === 65 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSprites.svelte	ast.sha256
-30c6f03e43604af7fd261ee34a7cab3a2ddb4a3fdee42ecafdf9df1de360f61e
+d24792ae901ecb8f30eea780fcf17f756624fbe4d8ebc26d53a6222714b087ab
 
 === 65 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSpritesTyped.svelte	ast.sha256
-e5e9602f0a85cb7ed21f0052c39211ddf890f978916630e98de692cfc0cbd5b8
+b125cfe67651c784be73ad313d73be13a7335bca2c0ef2499edc189379c4b9a9
 
 === 65 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/GoblinSprites.svelte	ast.sha256
-519b671bad2c10fd2d366bcfb3c59f6596504f21ae9eef76f27ef0cdf68ee12a
+5245fa6637850ec138c014e947e09551dda9dda2f279465571a281660a851010
 
 === 65 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	ast.sha256
-7c3cc439349cb8363f3706ee3aa49daf8b5e1a59c0287d898d434bcec690af14
+e90aa141b8413332be3a832e6617b6ec7790857d4c47c5697a51a1e7690b34ad
 
 === 65 apps/docs/src/examples/marching-cubes/lava-lamp/App.svelte	ast.sha256
 a28ec3bbc4e71eda57f02f6451a1fe8a56c9532eccc44f004fd1ef6809a66372
 
 === 65 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingCubes.svelte	ast.sha256
-8e7956223f980962f9772cd6d599eb033a57f2238a64c173f9559da36214a2cd
+cebe8f4989477d2d77d73a423f88108f3e14fc6a442c5531baad81e69d25618b
 
 === 65 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingPlane.svelte	ast.sha256
 407670a85f08ab0e21dec459568a1618e78e0fb31b41b5bf0a926fcb74a067e1
@@ -1359,10 +1359,10 @@ a72fef5ac61d1ff4f80fd980b0c5cd634546e0b007ce13b9b15b37ac73db26a7
 889aea61c79ea889b43e62fd7d212fc40b418c12edfe4b52c60ee640185fcaad
 
 === 65 apps/docs/src/examples/shaders/useFboScope/scope/Scope.svelte	ast.sha256
-266297e22d6b00b818f800f357f5b01668fa2b7bd6b7c01bb4ad20e9206b7f05
+f71c72a449ea760e5c292f11224f8b7d0c6ae12acd19f9ab2a36fad2bb217def
 
 === 65 apps/docs/src/examples/shaders/useFboScope/world/Ducks.svelte	ast.sha256
-89ecf1e1ffcc37069db7288f1d07afd7f0b416c4954365df1ee6cbd4e7ab77ab
+5e4e09525ccda6ea2f6ed1ef8a3104a3a708f0af37316178fee9509d7c98572a
 
 === 65 apps/docs/src/examples/shaders/useFboScope/world/Water.svelte	ast.sha256
 d6fc0ac54b8b3645572701af411ea5f17c23555de010c684836a5e2eb55b9830
@@ -1476,7 +1476,7 @@ e02ee457a0b738ee7ecb02d6d8c5da6060cb65289782a4c9c17b9800a80413cf
 e63da471793528a19446da7a4d093281204cf1a097ebc76d4a06d2aa5dab3eb2
 
 === 65 apps/docs/src/examples/tutorials/animating-a-spaceship/models/spaceship.svelte	ast.sha256
-8b9ca61738f063cd67a8e3a3abd917d77978b7ebd768b085fc0b876cc8e56587
+e5e5b173a8030663b2a09e84519d3e97649c8227f867a7eb83d1bf746b50caaf
 
 === 65 apps/docs/src/examples/xr/ar-button/App.svelte	ast.sha256
 5666f7e725dd7e5d615dbc2e38b6f9ecabf6580480fe274ba3fe11029713822a
@@ -1548,7 +1548,7 @@ eb93c5387cb9b50376fcc8b0550791b1dc475077a3987f50c41e358ccfef8b44
 6954b282e385a82e24b7288a3394c4b6ecc5f9cadbed54aa3f494dcdee553036
 
 === 65 apps/docs/src/examples/xr/touch-controls/TouchDebug.svelte	ast.sha256
-38b8762642793540964be46c4189389c7a7a7b7fccff41dc53ef6d2619fc307d
+91fd035ba9c7b9d6610b14b79c7fbf72bb73655dff1298fce1d373353bd7217e
 
 === 65 apps/docs/src/examples/xr/use-hand-joint/Cube.svelte	ast.sha256
 28fd2c6ab6b3d941a791ec1f568a6a2274ae417469b2bd07e3678dffa4db4066
@@ -1719,7 +1719,7 @@ d093bdc3eff962eb25b2b1807692b7c14374c0d60695343d8a8bbe8abcd346e8
 80e57d9df4bc130c7424ad3331a7f3385e1ba820a69c6eb2e5032491ce2d10d7
 
 === 65 packages/extras/src/lib/components/Grid/Grid.svelte	ast.sha256
-bc92beb69a074a6233b5da7220888d0f531288cabfc6497383f7e708c06dc6d2
+cc37cca9de904e79ed31e82b537e83e1d5723921348fd04d4a8c42bf62460ed5
 
 === 65 packages/extras/src/lib/components/HTML/HTML.svelte	ast.sha256
 ebe387468aa9558024fa200d0eeb61539374ee262cb251e84c80a3284ee88a78
@@ -1731,7 +1731,7 @@ ebe387468aa9558024fa200d0eeb61539374ee262cb251e84c80a3284ee88a78
 967fe2e4900d9d2acc2445a7dc02d5f1cd7282c008ceed403ae8dc1606e7af0d
 
 === 65 packages/extras/src/lib/components/InjectPlugin/InjectPlugin.svelte	ast.sha256
-8362442b595f5c1e9bd1b747f517862629bfccbfc2a636566040de6042851694
+0579e3b070f58e0ffcc2416311a17f7d8bf9cd566dea5a2977ea9cab401334dd
 
 === 65 packages/extras/src/lib/components/InstancedSprite/InstancedSprite.svelte	ast.sha256
 925c4f95e26814e405edc068793407053f9a472256f560707f2f3fbe2bb96a35
@@ -1761,7 +1761,7 @@ dc167329b6a8888fbba28e3ae4dafb681a5c2197ed9676ab6061d08e1ba4921c
 57d243c8aed7b5468d0d41804d5658c1d2ca36acaf8bd0796aa647d9a3da2392
 
 === 65 packages/extras/src/lib/components/MeshLine/MeshLineGeometry.svelte	ast.sha256
-daa084c8c4d916d630e5461d73b54ee969dff7ce3fc12cb4bda55a3a94d20b46
+9719fb7fb1eb15798ae49cf1b19fcefd850eb8199660889f918d7299bc95941c
 
 === 65 packages/extras/src/lib/components/MeshLine/MeshLineMaterial.svelte	ast.sha256
 1300acf780a0c47219c15a39593391f92fcc3dd8d0f5eb8cdc87c8be2e32c2c9
@@ -1776,16 +1776,16 @@ daa084c8c4d916d630e5461d73b54ee969dff7ce3fc12cb4bda55a3a94d20b46
 cb0314bf6fdd26b08bbb7f43eb953bf8d1fe10b96622584023ffba26819d8dbc
 
 === 65 packages/extras/src/lib/components/PointsMaterial/PointsMaterial.svelte	ast.sha256
-b41b5ba6a53773bed23a245a9e7f40683b37b057b029647e89d028aad815bcc7
+2f5c993aa657dd3d2518b8ee8ccf0af4475e56cae0d20245673c6327c3ddc68c
 
 === 65 packages/extras/src/lib/components/Resize/Resize.svelte	ast.sha256
-64c95217dbe605f87a3c75a824f893cd32a0f40f000fae0fe64911d8d118170f
+33354cfff23f6e445135c436fd4ab086c9c5466f5a896b8fdd8a294318c46f24
 
 === 65 packages/extras/src/lib/components/RoundedBoxGeometry/RoundedBoxGeometry.svelte	ast.sha256
 f137c83476a4bc516fbdcd726f30c6d58b603f33ab47e06b6520179803a124a6
 
 === 65 packages/extras/src/lib/components/ShadowAlpha/ShadowAlpha.svelte	ast.sha256
-440d234ad635d5db503a7a50372e54d8e64cdf219ca684e277f3561a5e87fdd0
+20dbb3d00585f62d06f7cf0582209bc2484fe9de7ffad29b2fe318774b20885b
 
 === 65 packages/extras/src/lib/components/ShadowMaterial/ShadowMaterial.svelte	ast.sha256
 bd1e37d78587b9a68cdddd5edc9a5e4ddeb53fc0f94211c3f1b0a06e77e77b2e
@@ -1794,7 +1794,7 @@ bd1e37d78587b9a68cdddd5edc9a5e4ddeb53fc0f94211c3f1b0a06e77e77b2e
 61a9ae98f4699e2c1d69d5ddf5ba9eba270793c10082df8c502c1e78d8c150a4
 
 === 65 packages/extras/src/lib/components/SoftShadows/SoftShadows.svelte	ast.sha256
-f1a90bd6d39089553f23906f68b8cad38e5095cc0f09d10c1cc5478189de984b
+a717448dcad582f64a7026c66bdd4f783354fa12be1f9a3a2b26e8a995c7a582
 
 === 65 packages/extras/src/lib/components/Sparkles/Sparkles.svelte	ast.sha256
 e1b4407249c81f4a27bb582d71f9dabb67cc1bb6f1579b39202ccc7afe61f7aa
@@ -1824,13 +1824,13 @@ f567bb60a9205255ac5e34c3569b3e22f1263f1822dc6cf1984d6b0d1bb4e414
 ab60d0a6b934b9716d84ecd1577a32cdc44133f72725e1306c47e48f01da77e2
 
 === 65 packages/extras/src/lib/components/Wobble/Wobble.svelte	ast.sha256
-a15bc20ebdc5ef302790303ac05680812803e36a12b53e842909ca9eb25f8e58
+5e874198dcbc187ad365f6f9bb1cf8c52e078e80296f81b3f7e621b72cc3adbe
 
 === 65 packages/extras/src/lib/components/controls/OrbitControls/OrbitControls.svelte	ast.sha256
 c103de81663a466a74f265a1d4bf84ae43b6d8145f8d1a291908d4c19f16820a
 
 === 65 packages/extras/src/lib/components/controls/TrackballControls/TrackballControls.svelte	ast.sha256
-f17bb9ad6676eab9d33e8df9b9a22576484d0757ada34f47bacf3cbd9b887a55
+70f81c9b9b5d8f753c21d049a3a01725bfdccbcc1b091ab0b982e214c235e493
 
 === 65 packages/extras/src/lib/components/controls/TransformControls/TransformControls.svelte	ast.sha256
 28156892bf37982cc7dca8a7b5197d1c3e28cd281b7d2e5c211869fac0979744
@@ -1998,7 +1998,7 @@ c7300a352874552a3c5c356a1351bb583049132a73ae2c94a202794f3ebed0a5
 ed54ad66cc24a1d436c6941e5c93f7098d139f56118933e27306b96d14e3597d
 
 === 65 packages/studio/src/lib/components/Portal.svelte	ast.sha256
-9da179d66f9ec0e433c5be32c6d188cef52bbbca083fbfda8e5df9380347a0dd
+94ba42900eb11d808c9453153955728c9beca72c53eb84cccf85475f06669205
 
 === 65 packages/studio/src/lib/components/Studio.svelte	ast.sha256
 146f046595af2e1a47cccfaeb1031a9818d39b6968d472ff0fef580b6b48e496
@@ -2031,7 +2031,7 @@ e4ccf00e865f510e8dd4d7b29faefb8529cab13adc63db557a4f0c4bf6bcb0aa
 f8b930f7b7cfbf55a8f2f3621d8cd96882273d1648d96d8d588a7f3c50c787ed
 
 === 65 packages/studio/src/lib/extensions/helpers/GroupHelper.svelte	ast.sha256
-eb423ca0c3283735b3393b45855b97f9e0692c6491fec5abe90d79162958408d
+21eb916b06fbb8d0f73318f2c09c3ca9a1a1d6060427cc05b7adb634a947dbc8
 
 === 65 packages/studio/src/lib/extensions/helpers/Helpers.svelte	ast.sha256
 4b347adac19c90efd18e16bb52f63145e167b5d1553f41c4bf9148e6a76529b6
@@ -2061,7 +2061,7 @@ b602a3a3b4fe1de39cabedebee7c8dd8edf03ddd53adba0a6e8b8e0bc05922bb
 b62db9c3953e867fd137f02e848c881ea307d55c5cf9c8e6f8cfa83a5f240b0d
 
 === 65 packages/studio/src/lib/extensions/inspector/bindings/TransactionalBinding.svelte	ast.sha256
-cf0200ffdb5306d6385dc9af0473e25c07744b91b57861dfd9f79a3cb7e79419
+facb924d327346d0e358521d068647e788adccae4a221b1ffdb77c1564bfa9fd
 
 === 65 packages/studio/src/lib/extensions/inspector/bindings/TransactionalList.svelte	ast.sha256
 e3c09317157cb89c3946841f8b4556fd432c20c069ae71ed5d11d75895abb3b4
@@ -2130,7 +2130,7 @@ ba737eae4bf58689205fe04c6e4c24820a4274b9e3f6edac7086e6aac7cdf586
 48a4548608a5213481e67c048612589776cf621df3d7b7ebe0cce89334c095e7
 
 === 65 packages/theatre/src/lib/sheetObject/SheetObject.svelte	ast.sha256
-51d6f4dfa0ae9cd906da743b362640750d391778f7b6731bff35d7934299b5dc
+e82f9c7a98e5298203846aeb20bf29d18014569ade6e5bfece471ba7b0ba4ff1
 
 === 65 packages/theatre/src/lib/sheetObject/declare/Declare.svelte	ast.sha256
 ad2aa2f44aff80dab4c99a654f3d3d86b0035d3e407223180fd75a2a526b01a9
@@ -2157,10 +2157,10 @@ ad2aa2f44aff80dab4c99a654f3d3d86b0035d3e407223180fd75a2a526b01a9
 a3872daaa81c0ce93842a549c4850aa507e0f1e114de355fb3fa6ad6314f077f
 
 === 65 packages/xr/src/lib/components/ARButton.svelte	ast.sha256
-eb4bac52664fbfe35bb198e09a33033bbcaf2d6eb7afcf0430ab5e63c3880139
+d8382072aa3740f8d185274976a744497fa6950d91e3ef1f70dbe99b0f6437b0
 
 === 65 packages/xr/src/lib/components/Controller.svelte	ast.sha256
-8144396ac70a57f11fb7fbd3d23bc5bacb5bcb0974d87d4b0cb32fce9d939528
+b7c93db40e18ac714cc80df643b82dba2174cdec17d6b968fe110fad90868ee2
 
 === 65 packages/xr/src/lib/components/Hand.svelte	ast.sha256
 f31037301d2fea8722ac3145ec7cd65cc31761fdd762ea183ac7be2f5cd75c1a
@@ -2169,16 +2169,16 @@ f31037301d2fea8722ac3145ec7cd65cc31761fdd762ea183ac7be2f5cd75c1a
 0828787f646cb6763420e10631c3d9a03ce8585f38d98dd19615b3b93e156d69
 
 === 65 packages/xr/src/lib/components/VRButton.svelte	ast.sha256
-febf2c08d9df2fcf4c3a2a286872a3f705c0340fcc0d011f4082b4eb1a6e133e
+afc8a0a4e7603f764ec39710bb70de8fa4f88eac352aa8d1ca88e81bac9c345c
 
 === 65 packages/xr/src/lib/components/XR.svelte	ast.sha256
-19072a4d459d00fd65f7733e846ad1d6afed8251df112fe71e670719606d1dcb
+3c55e3d150d2aaffd352cb56b47e04bf615740b848c68f00f0ea3131fa28d36e
 
 === 65 packages/xr/src/lib/components/XRButton.svelte	ast.sha256
-20c7e78e4f1034b92af3cb4e7b1c4ec7ef864d3d93f1e1210d11dfd37ed86ce5
+6ab400e8030390ba8fdbcdde467ac8889ff01c47e2db292e0ead78e73cd43d5c
 
 === 65 packages/xr/src/lib/components/XROrigin.svelte	ast.sha256
-953f2265a008db0ef1062ed75f3a88da521ac3e38bb6483a3e2e013f7c8763bc
+07c45d832b4a4bf2c00da44558fa4574dc6ddc8800d38e7935bc7a962b77e342
 
 === 65 packages/xr/src/lib/components/internal/Cursor.svelte	ast.sha256
 9c2fec635c5be07b31f9802ee5ed20f24fef2ecc64aa0001b2fd0fd8bdf629fc

@@ -12,7 +12,7 @@ stdout. Type checking and typed lint ask one snapshot, so the checker builds eac
 
 Each message is the `MessagePack` array `[type, method, payload]`; payloads are JSON. The
 protocol has no version, so the client and the checker must come from the same release; the
-tests pin `7.1.0-dev.20261102.1`. Diagnostics of content-mapped files are in original
+tests pin `7.1.2`. Diagnostics of content-mapped files are in original
 coordinates: `pos` and `end` count UTF-16 units, and `startPosition` gives the line and UTF-16
 character.
 

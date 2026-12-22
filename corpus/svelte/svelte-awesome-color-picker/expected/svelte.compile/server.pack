@@ -73,7 +73,7 @@
 		border-width: 0;
 	}
 
-=== 14821 src/lib/components/ColorPicker.svelte	js
+=== 14829 src/lib/components/ColorPicker.svelte	js
 import * as $ from 'svelte/internal/server';
 import { defaultTexts } from '$lib/utils/texts.js';
 import { trapFocus } from '$lib/utils/trapFocus.js';
@@ -363,7 +363,7 @@ export default function ColorPicker($$renderer, $$props) {
 			}
 		}
 
-		const CPComponents = $.derived(getComponents);
+		const CPComponents = $.derived(() => getComponents());
 		let $$settled = true;
 		let $$inner_renderer;
 
@@ -800,6 +800,24 @@ export default function A11yHorizontalWrapper($$renderer, $$props) {
 		$.bind_props($$props, { wrapper });
 	});
 }
+=== 343 src/lib/components/variant/accessibility/A11yHorizontalWrapper.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 1,
+			"character": 507
+		},
+		"end": {
+			"line": 19,
+			"column": 23,
+			"character": 529
+		}
+	}
+]
+
 === 726 src/lib/components/variant/accessibility/A11yNotice.svelte	css
 
 	.a11y-notice.svelte-1j34xld {
@@ -979,6 +997,52 @@ export default function A11ySingleNotice($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div>`);
 	});
 }
+=== 1029 src/lib/components/variant/accessibility/A11ySingleNotice.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 32,
+			"column": 17,
+			"character": 770
+		},
+		"end": {
+			"line": 32,
+			"column": 47,
+			"character": 800
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 37,
+			"column": 21,
+			"character": 996
+		},
+		"end": {
+			"line": 37,
+			"column": 75,
+			"character": 1050
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 39,
+			"column": 22,
+			"character": 1110
+		},
+		"end": {
+			"line": 39,
+			"column": 77,
+			"character": 1165
+		}
+	}
+]
+
 === 601 src/lib/components/variant/chrome-picker/Wrapper.svelte	css
 
 	div.svelte-1q15mvd {
@@ -1024,6 +1088,24 @@ export default function Wrapper($$renderer, $$props) {
 		$.bind_props($$props, { wrapper });
 	});
 }
+=== 343 src/lib/components/variant/chrome-picker/Wrapper.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 1,
+			"character": 508
+		},
+		"end": {
+			"line": 19,
+			"column": 23,
+			"character": 530
+		}
+	}
+]
+
 === 1048 src/lib/components/variant/default/Input.svelte	css
 
 	label.svelte-159r51c {
@@ -1437,6 +1519,24 @@ export default function Wrapper($$renderer, $$props) {
 		$.bind_props($$props, { wrapper });
 	});
 }
+=== 343 src/lib/components/variant/default/Wrapper.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 1,
+			"character": 501
+		},
+		"end": {
+			"line": 19,
+			"column": 23,
+			"character": 523
+		}
+	}
+]
+
 === 523 src/routes/+layout.svelte	js
 import * as $ from 'svelte/internal/server';
 import { bgColor } from './store.js';

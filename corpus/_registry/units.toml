@@ -40,6 +40,8 @@
 
 ["svelte/svelte/packages/svelte/tests/compiler-errors/samples/const-tag-snippet-invalid-reference-1/main.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits invalid JS here (duplicate declaration of `foo`); the sample expects a compile error"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Identifier 'foo' has already been declared (37:9)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Identifier 'foo' has already been declared (37:9)"
 
 ["svelte/svelte/packages/svelte/tests/compiler-errors/samples/const-tag-snippet-invalid-reference-2/main.svelte".skip]
 "svelte.compile" = "upstream bug: without experimental.async, svelte 5.57.3 hoists a component's snippet out of the content whose `{@const}` it reads, which works here only because the value is a literal it inlines"
@@ -187,6 +189,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
 ["svelte/edra/src/lib/edra/shadcn/components/menu/AI.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
 "svelte.compile" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
 
 ["svelte/networking-toolbox/src/lib/components/tools/CDSCDNSKEYBuilder.svelte".skip]
@@ -223,6 +226,8 @@
 
 ["svelte/language-tools/packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block-shadowed/input.svelte".skip]
 "svelte.compile/client" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
+"svelte.compile/client-dev" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
+"svelte.compile/client-hmr" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
 
 ["svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/onboard.svelte".skip]
 "svelte.compile" = "upstream bug: a rule nested in a `:global(...)` rule gives the scoping class to every ancestor of the elements it matches, although no selector needs it"
@@ -258,10 +263,14 @@
 
 ["svelte/runed/sites/docs/src/lib/components/demos/scroll-state.svelte".skip]
 "svelte.compile/client" = "upstream bug: an element that holds a {#snippet} shares its parent's memoizer, so the parent's template_effect also takes the values the element's own effect memoized, as parameters it never reads"
+"svelte.compile/client-dev" = "upstream bug: an element that holds a {#snippet} shares its parent's memoizer, so the parent's template_effect also takes the values the element's own effect memoized, as parameters it never reads"
+"svelte.compile/client-hmr" = "upstream bug: an element that holds a {#snippet} shares its parent's memoizer, so the parent's template_effect also takes the values the element's own effect memoized, as parameters it never reads"
 
 ["svelte/networking-toolbox/src/lib/components/tools/ReversePTRGenerator.svelte".skip]
 "svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
 "svelte.compile/client" = "upstream bug: an element that holds a {#snippet} shares its parent's memoizer, so the parent's template_effect also takes the values the element's own effect memoized, as parameters it never reads"
+"svelte.compile/client-dev" = "upstream bug: an element that holds a {#snippet} shares its parent's memoizer, so the parent's template_effect also takes the values the element's own effect memoized, as parameters it never reads"
+"svelte.compile/client-hmr" = "upstream bug: an element that holds a {#snippet} shares its parent's memoizer, so the parent's template_effect also takes the values the element's own effect memoized, as parameters it never reads"
 
 ["svelte/language-tools/packages/svelte2tsx/test/htmlx2jsx/samples/component-named-slot/input.svelte".skip]
 "svelte.lint" = "upstream bug: svelte-eslint-parser gives a component's `let:` names to its children with a static `slot`, which Svelte's compiler resolves outside them, so no-unused-vars reads the wrong binding"
@@ -302,14 +311,21 @@
 
 ["svelte/rsvelte-tests-core-1/await_catch_transform_conformance_4111/a_write_past_a_catch_block_keeps_the_outer_setter/d1af8001057a8bf0.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (25:2)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (39:2)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (39:2)"
 
 ["svelte/rsvelte-tests-core-1/bind_host_axis_3264/legal_bindings_still_compile_on_every_host/e2b7a8af8920172b.svelte".skip]
 "svelte.compile/client" = "upstream bug: svelte 5.57.3 turns a `bind:this` shorthand on `<svelte:element>` into an assignment to `this`, which does not parse"
 "svelte.lint" = "upstream bug: svelte-eslint-parser fails on a directive name Svelte compiles, such as `use:a.b`, `transition:a.b`, `animate:a.b`, `class:A.B`, `bind:this` or `style:max-width`"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (31:40)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (31:40)"
 
 ["svelte/rsvelte-tests-core-1/abstract_property_erasure_3082/an_abstract_member_is_erased_on_every_target/2433da24234ea06f.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (10:11)"
 "svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:12)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:11)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (9:13)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:11)"
 
 ["svelte/rsvelte/lint/no-inspect/03-template.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (16:36)"
@@ -321,6 +337,9 @@
 ["svelte/rsvelte-tests-core-2/early_errors_3243/typescript_declaration_merging_still_compiles/af3f36b95d8ac098.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:16)"
 "svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (5:16)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:16)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (9:18)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:16)"
 
 ["svelte/rsvelte-tests-core-2/inspect_operand_slot_3441/a_plain_inspect_initializer_on_client_dev/aa97fc3659968c06.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:11)"
@@ -341,6 +360,9 @@
 ["svelte/rsvelte-tests-core-2/parse_abstract_class_member/an_abstract_property_is_still_dropped/331e2a10f431a57e.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:11)"
 "svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:12)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (13:11)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (9:13)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (13:11)"
 
 ["svelte/rsvelte/lint/runes-mode/07-template-only-rune-rule-in-runes.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (11:56)"
@@ -353,68 +375,113 @@
 ["svelte/rsvelte-tests-core-3/root_fragment_scope_3375/a_top_level_snippet_may_shadow_a_module_script_const/8f79cd7fce7f75de.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (10:13)"
 "svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (7:13)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (17:13)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (15:13)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (17:13)"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/abstract_and_override_are_legal_where_acorn_typescript_allows_them/69496c69510a0f6c.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:11)"
 "svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (5:11)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:11)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (9:13)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:11)"
 
 ["svelte/rsvelte-tests-core-3/ts_export_type_only_declaration/an_exported_import_equals_adds_no_props_parameter/5d0ce2b793c1ccd6.svelte".skip]
 "svelte.compile/client" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the import equals as TypeScript, so its output does not parse)"
 "svelte.compile/server" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the import equals as TypeScript, so its output does not parse)"
 "svelte.check" = "upstream bug: svelte2tsx moves the instance script into a function, so a statement allowed only at the top level (`export default`, `export import`) reports TS's error for its new place"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (12:1)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (8:3)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (12:1)"
 
 ["svelte/rsvelte-tests-core-3/ts_only_nodes_in_parse_ast_4195/a_namespace_export_declaration_reaches_the_program_body/9125c12e26a89289.svelte".skip]
 "svelte.lint" = "upstream bug: typescript-eslint's scope manager makes the name `export as namespace` declares into a reference, so no-undef reports it as undefined"
 "svelte.compile/client" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the namespace export as TypeScript, so its output does not parse, and rsvelte erases it)"
 "svelte.compile/server" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the namespace export as TypeScript, so its output does not parse, and rsvelte erases it)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (14:1)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (10:3)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (14:1)"
 
 ["svelte/rsvelte-tests-core-3/ts_only_nodes_in_parse_ast_4195/an_export_assignment_reaches_the_program_body/a160f5217fd6c8bf.svelte".skip]
 "svelte.compile/client" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the export assignment as TypeScript, so its output does not parse)"
 "svelte.compile/server" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the export assignment as TypeScript, so its output does not parse)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (14:1)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (10:3)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (14:1)"
 
 ["svelte/rsvelte-tests-core-3/ts_only_nodes_in_parse_ast_4195/an_external_module_reference_carries_its_literal/766434abf47b9e47.svelte".skip]
 "svelte.compile/client" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the import equals as TypeScript, so its output does not parse)"
 "svelte.compile/server" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the import equals as TypeScript, so its output does not parse)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (14:1)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (10:3)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (14:1)"
 
 ["svelte/rsvelte-tests-core-3/ts_only_statements_4196/a_typescript_only_statement_compiles_on_both_targets/41c07e7c21de09d3.svelte".skip]
 "svelte.compile/client" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the export assignment as TypeScript, so its output does not parse)"
 "svelte.compile/server" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the export assignment as TypeScript, so its output does not parse)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (14:1)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (10:3)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (14:1)"
 
 ["svelte/rsvelte-tests-core-3/ts_only_statements_4196/a_typescript_only_statement_compiles_on_both_targets/6106b9e4c198dc24.svelte".skip]
 "svelte.lint" = "upstream bug: typescript-eslint's scope manager makes the name `export as namespace` declares into a reference, so no-undef reports it as undefined"
 "svelte.compile/client" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the namespace export as TypeScript, so its output does not parse, and rsvelte erases it)"
 "svelte.compile/server" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the namespace export as TypeScript, so its output does not parse, and rsvelte erases it)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (14:1)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (10:3)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (14:1)"
 
 ["svelte/rsvelte-tests-core-3/ts_only_statements_4196/a_typescript_only_statement_compiles_on_both_targets/d62b10769928e1c3.svelte".skip]
 "svelte.compile/client" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the import equals as TypeScript, so its output does not parse)"
 "svelte.compile/server" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the import equals as TypeScript, so its output does not parse)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (14:1)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (10:3)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (14:1)"
 
 ["svelte/rsvelte-tests-core-3/ts_overload_signature_3421/a_bodiless_class_member_is_erased_on_every_target/21e4b23cf8260a77.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (10:16)"
 "svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:17)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:16)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (9:18)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:16)"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_export_modifier_kinds_3257/a_declaration_outside_the_allow_list_keeps_its_export/a7c2da5fe5fdef8f.svelte".skip]
 "svelte.compile/client" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the import equals as TypeScript, so its output does not parse)"
 "svelte.compile/server" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the import equals as TypeScript, so its output does not parse)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:10)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (5:10)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:10)"
 
 ["svelte/rsvelte-tests-core-3/upstream_unparseable_3306/a_write_past_a_catch_parameter_of_the_same_name_uses_the_setter/23ad7418aa0f36cd.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (31:2)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (45:2)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (45:2)"
 
 ["svelte/rsvelte-tests-core-3/upstream_unparseable_3306/a_write_past_a_catch_parameter_of_the_same_name_uses_the_setter/6e483153331698b2.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (30:2)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (44:2)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (44:2)"
 
 ["svelte/rsvelte-tests-core-3/upstream_unparseable_3306/a_write_past_a_catch_parameter_of_the_same_name_uses_the_setter/a39cef6c28fe2987.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (30:2)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (44:2)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (44:2)"
 
 ["svelte/rsvelte-tests-core-3/upstream_unparseable_3306/a_write_past_a_catch_parameter_of_the_same_name_uses_the_setter/c32a03c10d0346fb.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (31:2)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (45:2)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (45:2)"
 
 ["svelte/rsvelte-tests-core-3/render_tag_block_local_snippet_2031/alternate_scope_survives_a_zero_gap_sibling/44dcbd5771d4ec41.svelte".skip]
 "svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (7:10)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (13:12)"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/60997a38b3c5b08f.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (7:5)"
 "svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (4:5)"
+"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:7)"
+"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (14:5)"
+"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (14:5)"
 
 ["svelte/rsvelte-tests-core-2/inspect_value_position_3213/a_module_declarator_keeps_its_initializer_on_both_targets/244862b5c315026b.svelte.js".skip]
 "svelte.compileModule/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (4:17)"
@@ -426,10 +493,13 @@
 
 ["svelte/rsvelte-tests-core-2/module_inspect_slot_3611/an_inspect_with_declarator_keeps_its_binding_and_value/5ec595030be1bb54.svelte.js".skip]
 "svelte.compileModule/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (7:7)"
+"svelte.compileModule/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (7:7)"
 
 ["svelte/rsvelte-tests-core-2/module_inspect_slot_3611/the_other_server_rune_lowerings_are_unchanged/dc1e292e8acf5fe8.svelte.js".skip]
 "svelte.compileModule/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:7)"
 "svelte.compileModule/server" = "upstream bug: the server lowers a declarator's `$effect.pending()` to `void 0`, not the `0` it gives every other call"
+"svelte.compileModule/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:7)"
+"svelte.compileModule/server-dev" = "upstream bug: the server lowers a declarator's `$effect.pending()` to `void 0`, not the `0` it gives every other call"
 
 ["svelte/rsvelte-tests-core-2/module_inspect_slot_3611/the_server_lowers_a_module_inspect_in_dev/0faaa1e66aed13bb.svelte.js".skip]
 "svelte.compileModule/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:11)"
@@ -453,828 +523,1103 @@
 
 ["svelte/rsvelte-tests-core-2/nonthis_private_state_receiver_2467/logical_and_shift_compounds_are_rewritten_not_left_as_assignment_targets/bad348b4df04e3f2.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (16:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (16:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/a_derived_field_written_at_a_constructor_root_matches_official/17f4a70e1be9dbca.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (9:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (9:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/a_derived_field_written_at_a_constructor_root_matches_official/bd419735ef96863a.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (9:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (9:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/04641f829cd281b3.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/09cc9f861f20279c.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/0ae43f48137017df.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/0e3cf91dfd823843.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/0e9b28d07934f43a.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/0fe9d887c8d20e2e.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/2e44f741d9ff88cd.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/2e7f76f622dcf2af.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/39c9a1318b37ef5d.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/3b04b3d8fb305389.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/3cd0ec38220492cb.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/43a99a2bd9c0b178.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/44674f311c0658a3.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/449f50e1ff7ee5a7.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/4862bc2d8aa0ad86.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/4b017f1349068aa8.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/4edf8396a0b10e45.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/5326cf05638b17ef.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/549325c93bac65fd.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/549379c3ae8a27c1.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/557f8505c014ff21.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/58df42e369fe395f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/65d37d8498379739.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/66b3b650c7c494bb.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/66e12c5e2834e6af.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/6a106cd362b80d65.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/76bad677b4d6dbde.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/781d50985d02dd15.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/829ecfb8c665db08.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/8388da4aa8c9693b.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/9343b84e88dd403f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/93a3210fcaf0b873.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/944a952d1bb725e3.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/950816c9b6d462df.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/982aa2b5cfa6593a.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/9bd50a84fd207526.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/9c32ffc96409ca56.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/a01f895cbc0b98e7.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/a457d97464b6fcb7.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/a58d6ab272aa97a0.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/a95057ce340dca87.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/a9ee18984906f061.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/ae9a8364f3db9748.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/b152e68c9eac75bf.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/b4a2ea1f32e76c07.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/bef348900121930b.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/bf476b0af1e193dd.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/c0c16c9d2cb344ff.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/c81c5c71e1f31e00.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/d03d350bfd2456d4.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/d124c5a1a37ac54d.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/d261a3de50bced2e.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/d6c0664e9e22fd8c.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/dbd09405a565026f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/dfed79908d2f2ba4.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/e0cdc3431446acf8.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/e8dc265d99ea4241.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/e8fb652bddb3bd9a.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/eebf33811f2d073f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/f1ae55a7cfc98852.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/f26809968946f132.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/fb209491398283b9.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/fb3dc2e3e8126c0b.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/an_update_through_a_non_this_receiver_uses_the_helper/fcd579653dc73cac.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/0079ecb80e27f51b.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/03be472d09560e88.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/04de392aa2ffacc4.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/090ce3a8426aa29e.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/0b595f53df034ff2.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/0c97fea6224a0f09.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/0fc7c2908550c71c.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/10161fa16d0f8b09.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/106e0df7498bbb85.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/113d977313d29ece.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/1313140a1d7581ec.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/13aec8a0a936589d.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/14b23d9c7ad5c510.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/1736eab4554f5c72.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/1c6b2c9994c9a0b9.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/1d280313914bcd53.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/1d3fac31d8a55b07.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/1e8838147615c722.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/20ce9a4c86e874f3.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/2333fcdde86f6988.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/2418061a52ec7c59.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/ac7dc5d088b5b5af.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/ad996f5713d96072.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/ae3654e6abea9c0f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/ae9863116251d12e.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/af1e791b7b0a869f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/b23994df08319f0d.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/b33e99157df3534f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/b34c1de678c87764.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/b5b9addd0453fdb8.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/b62240bbe4d02658.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/b6892bfda4244dc1.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/b8b76114ae468120.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/ba3b2d65e0366258.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/bb8913cf666dbd0f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/bbfe988724c2b4f6.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/bc0559ab0632122c.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/bc43f0b03c9c6ca0.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/c022b8fce453d19f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/c18ca90a64b1a55e.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/c1f428c57ca2580e.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/c57f57b9dc65d4dd.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/c5bcb0aaf6bd1afb.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/c9b616c2adee3f05.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/ccf6dde5d33f2ecb.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/cda30e4560803899.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/ce45ab7b4a72f568.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/ceab5acb2040b3b3.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/cf39b51ae1df5ef3.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/cf7b90098fb199b9.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/d04b85a1a6ca23f1.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/d4af9f5f14242a28.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/d525c50688e6db12.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/d78e011c094584f9.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/d85052997e076c51.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/d89c84e8bd577d22.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/d9d5c4a3dc72be95.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/dc6730a812d316b2.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/dcc49bd562bb2b8b.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/dcfef6c8fc7be8a9.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/dd485203773d8094.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/dea246584c8f887a.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/df83a64a79516b45.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/e009114d9700bb8d.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/e10a48764689f14d.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/e131ed24c96a1fab.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/e204419a1dd0ebf4.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/e514380296dc4c0d.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/e904cfd84a952ae7.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/eaf5e6a1715fad88.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/eb8182a6802090e8.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/ec1e7ba0a2a6d437.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/ecb518e4435d81ab.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/ed84ce3fcbd103eb.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/ee0727e2919e7bc3.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/ef7083e9ee617d8f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/f182ad0c2c7fb99d.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/f1f35b986718f11d.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/f2f94d2f239d2502.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/f40d9a6c1596c4c5.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/f43ae5d20f009383.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/f48a33c9d3958ce7.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/f48ae9ca86ce07a8.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/f6b6fd10f05cbdb7.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/f83b68e6b3a8ddb7.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/f934b66f49279425.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/f9ae084dd96cb1aa.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/faf69fc0a1ec885f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/fb02061c772f7b39.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/fb53ef52b553dfd9.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/fe49a52409103db7.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/ff7f915f77508df1.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/243a19aefa3ecf3d.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/28419b48d0496ecc.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/29145070d59f5872.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/2963b08750712faf.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/29a31ad1e12bc285.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/2ae18cb1b085e7ea.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/2cd5adcb21322794.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/2d5019eb95463d26.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/2d7b4ce4715a24f2.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/2d94cc1de1c96eae.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/2dee23ab94a51ac8.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/2e8d32363e35bd66.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/2f22e6849cc07ee3.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/2f6589261c9d2773.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/304d901480913472.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/305a338593e26716.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/31521d8256c24b4f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/33e3b0e946140f4d.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/34d7cb19b202a144.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/3640111dd0d7baff.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/36e8298565e17b03.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/37ca282e0747d8d5.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/386f910f64f80bb2.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/39becc7fa135e6a1.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/3afadd657a9497f9.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/3dca668dadbe262e.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/3f387303a6da423f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/405f4f5bf2387a80.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/415921f8b5272f8c.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/41741129fcc1e1a4.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/44d2cec1123ee663.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/4589ae137a78f39c.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/47cb59ab2207511e.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/48679fdbf538ed12.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/49b58060b5cb6340.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/4a88863f01f126a6.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/4b3c0b8b9d03b83e.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/4f45ecfe93e8012a.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/4fde96d6514b87b3.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/50974a74d57f20d7.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/538a81fa05c8bb32.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/55e02ad196185742.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/59147933db9f12b8.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/5968b5be32450f11.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/59bcae802ca7a82c.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/5c2e94093bae5ec7.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/5d65ded076298a69.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/5f5ecfda1a3c09da.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:5)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/6031b265f8fd94d9.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/6172603dfd9662da.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/61dd2896c1623133.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/636cbc84e3798fb2.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/65a4175dd85b86b0.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/67d617ad0b683f79.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/681e2da22963b6f9.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/6b7c63ff9d56496f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/6bdcb4ff863d7897.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/6f0a4afbbe20219c.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/6ff9e9f4cb3d55fb.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/706654e3370ba518.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/721606fc247f008e.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/72318539cbd47e88.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/72c7f625ddccd7e2.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/73973aa82303a5f3.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/76328c7ad95c51d6.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/763d8d57f65e9dcb.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/76573247aa6dc43d.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/77108bc50bf961ae.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/7798a68b9d9a13fc.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/7860be564df53f27.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/78c16a9be689ba34.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/7b89e1310376bff7.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/7c7272b814fdea88.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/7e2f7b3e152ba53a.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/807e060266451d03.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/8080058cf2b07227.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/80edd72d23a56bc4.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/82212fc22850d253.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/82b9938bd265c434.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/82e79b622fa27175.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/83549b122f8f80d5.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/8441c0e1b60d187f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/84f693fdd300cb84.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/850db010b4983eec.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/85f7ebedcd4e37d0.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/86ac43b8ee079947.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/8a704de76e16307a.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/8d0f75144bd4d01c.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/8d27ca1076cb6512.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/8dc3dbcff707a2fe.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/9152a7185c61fdc4.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/91f0b2c600d8ecf2.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/9254dc1d531cac08.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/93c266ff67b2b208.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/93e464b407ec24c8.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/9501fc778231a471.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/95489300da1b0877.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/96940e53f5ff7db9.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/97fcf46bc59b331b.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/988a8fa4449c6100.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/99094a2b83eaed41.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/9b09a7d43b43d289.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/9effe8965c40e478.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/9fdb2c1a3b2b7a10.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/a0b360f22744a4fb.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/a17abef59c661a8d.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/a21b1006fe678fcc.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/a37491779f6c175b.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/a44124ffa1151198.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/a47cb58d746075e5.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/a6523a17cf64affc.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/a6da238dd4efcffc.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/a842b8ff73f715c3.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:4)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/a9a0c56c58d703fc.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/a9a7cb88c72e77ce.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (11:2)"
 
 ["svelte/rsvelte-tests-core-2/private_field_constructor_grid_2573/every_cell_emits_javascript/aaebb1b3df69360f.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (12:3)"
 
 ["svelte/svelte-material-ui/packages/autocomplete/src/Autocomplete.svelte".skip]
 "svelte.lint" = "upstream bug: svelte/indent throws `Cannot read properties of null (reading 'range')` on this component, so ESLint reports nothing"
@@ -1297,6 +1642,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
 ["svelte/svelte-material-ui/packages/data-table/src/DataTable.svelte".skip]
+"svelte.check" = "checker: TS 7 reports an argument its parameter rejects with the inner reason's code, such as 2740, where TS 6 reports 2345 with that reason under it"
 "svelte.lint" = "upstream bug: svelte/indent throws `Cannot read properties of null (reading 'range')` on this component, so ESLint reports nothing"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `<` in a `{...}`, or a `>` in one inside a tag such as `=>`, as markup, so it offers other completions or none after it"
 
@@ -1442,24 +1788,31 @@
 ["svelte/svelte-tiny-virtual-list/src/lib/VirtualList.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `<` in a `{...}`, or a `>` in one inside a tag such as `=>`, as markup, so it offers other completions or none after it"
+"svelte.compile/server-dev" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
 
 ["svelte/svelte/packages/svelte/tests/runtime-runes/samples/state-snapshot/main.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
+"svelte.compile/server-dev" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
 
 ["svelte/svelte/packages/svelte/tests/runtime-runes/samples/state-snapshot-date/main.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
+"svelte.compile/server-dev" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
 
 ["svelte/originui-svelte/src/lib/components/tables/table-16.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
+"svelte.compile/server-dev" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
 
 ["svelte/melt-ui/packages/melt/src/lib/builders/Popover.svelte.ts".skip]
 "svelte.compileModule/server" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
+"svelte.compileModule/server-dev" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
 
 ["svelte/melt-ui/packages/melt/src/lib/builders/Tooltip.svelte.ts".skip]
 "svelte.compileModule/server" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
+"svelte.compileModule/server-dev" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
 
 ["svelte/melt-ui/packages/melt/src/lib/utils/selection-state.svelte.ts".skip]
 "svelte.compileModule/server" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
+"svelte.compileModule/server-dev" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
 
 ["svelte/svelte/packages/svelte/tests/validator/samples/anonymous-declarations/class.svelte.js".skip]
 "svelte.compileModule" = "upstream bug: esrap prints an anonymous `export default class {}` with a trailing `;`, an extra empty statement"
@@ -1469,6 +1822,7 @@
 
 ["svelte/threlte/packages/extras/src/lib/hooks/useViewport.svelte.ts".skip]
 "svelte.compileModule/server" = "upstream bug: the server treats a member assignment to a `$viewport` parameter as a mutation of store `viewport`, and emits `$.store_mutate($$store_subs ??= {}, ...)` with `$$store_subs` declared nowhere"
+"svelte.compileModule/server-dev" = "upstream bug: the server treats a member assignment to a `$viewport` parameter as a mutation of store `viewport`, and emits `$.store_mutate($$store_subs ??= {}, ...)` with `$$store_subs` declared nowhere"
 
 ["svelte/svelte-eslint-parser/tests/fixtures/parser/error/shorthand02-input.svelte".skip]
 "svelte.compile" = "upstream bug: a `style:` shorthand whose name is no identifier is read as an expression (`style:max-width` sets `max - width`), and the server lowercases the key the client keeps"
@@ -1493,9 +1847,11 @@
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_slot_value0_rule/dynamic_slot_attribute_on_a_slot_element_keeps_the_slot_prop/36e13c4f5dd374c9.svelte".skip]
 "svelte.compile/server" = "upstream bug: svelte 5.57.3's server reads the first text of a `<slot>` element's `slot={n}`, and crashes as it has none, while its client fills the default slot"
+"svelte.compile/server-dev" = "upstream bug: svelte 5.57.3's server reads the first text of a `<slot>` element's `slot={n}`, and crashes as it has none, while its client fills the default slot"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_slot_value0_rule/interpolated_slot_attribute_on_a_slot_element_keeps_the_slot_prop/8562adffe2dd3415.svelte".skip]
 "svelte.compile/server" = "upstream bug: svelte 5.57.3's server fills the slot `a`, the first text of a `<slot>` element's `slot=\"a{b}c\"`, while its client fills the default slot"
+"svelte.compile/server-dev" = "upstream bug: svelte 5.57.3's server fills the slot `a`, the first text of a `<slot>` element's `slot=\"a{b}c\"`, while its client fills the default slot"
 
 ["svelte/rsvelte-tests-core-3/server_effect_pending_declarator_3213/a_declarator_initializer_is_void_0/2332f60b2ae47c8f.svelte".skip]
 "svelte.compile" = "upstream bug: svelte 5.57.3's client drops a declarator of `$effect.pending()`, so a read of its name throws a ReferenceError, and its server declares it `void 0` where the same rune in an expression is `0`"
@@ -1812,27 +2168,41 @@
 
 ["svelte/rsvelte-tests-core-1/await_catch_transform_conformance_4111/a_catch_binding_leaks_its_transform_past_the_block/532d9524ed8007d8.svelte".skip]
 "svelte.compile/client" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
+"svelte.compile/client-dev" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
+"svelte.compile/client-hmr" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
 
 ["svelte/rsvelte-tests-core-1/await_catch_transform_conformance_4111/a_destructured_catch_binding_leaks_too/37e8d7f376ff461d.svelte".skip]
 "svelte.compile/client" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
+"svelte.compile/client-dev" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
+"svelte.compile/client-hmr" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
 
 ["svelte/rsvelte-tests-core-2/for_head_rune_reads_3300/derived_declared_in_a_for_head_keeps_every_read_transform/44abeca9c53d077e.svelte".skip]
 "svelte.compile/client" = "upstream bug: svelte 5.57.3 does not transform the reads and writes of a `$state` or `$derived` declared in a `for` head, so the loop compares and updates the signal itself"
+"svelte.compile/client-dev" = "upstream bug: svelte 5.57.3 does not transform the reads and writes of a `$state` or `$derived` declared in a `for` head, so the loop compares and updates the signal itself"
+"svelte.compile/client-hmr" = "upstream bug: svelte 5.57.3 does not transform the reads and writes of a `$state` or `$derived` declared in a `for` head, so the loop compares and updates the signal itself"
 
 ["svelte/rsvelte-tests-core-2/for_head_rune_reads_3300/state_declared_in_a_for_head_keeps_every_reference_transform/bfcd6f317efed0e6.svelte".skip]
 "svelte.compile/client" = "upstream bug: svelte 5.57.3 does not transform the reads and writes of a `$state` or `$derived` declared in a `for` head, so the loop compares and updates the signal itself"
+"svelte.compile/client-dev" = "upstream bug: svelte 5.57.3 does not transform the reads and writes of a `$state` or `$derived` declared in a `for` head, so the loop compares and updates the signal itself"
+"svelte.compile/client-hmr" = "upstream bug: svelte 5.57.3 does not transform the reads and writes of a `$state` or `$derived` declared in a `for` head, so the loop compares and updates the signal itself"
 
 ["svelte/rsvelte-tests-core-1/case_clause_state_3420/a_bare_case_clause_declaration_stays_reactive/4fafa621e682e581.svelte".skip]
 "svelte.compile/client" = "upstream bug: svelte 5.57.3 does not transform the reads and writes of a `$state` declared in a bare `case` clause, so it updates and returns the signal itself"
+"svelte.compile/client-dev" = "upstream bug: svelte 5.57.3 does not transform the reads and writes of a `$state` declared in a bare `case` clause, so it updates and returns the signal itself"
+"svelte.compile/client-hmr" = "upstream bug: svelte 5.57.3 does not transform the reads and writes of a `$state` declared in a bare `case` clause, so it updates and returns the signal itself"
 
 ["svelte/rsvelte-tests-core-3/snippet_param_destructuring/array_temporaries_precede_every_leaf_binding/c78ff7dc64c102c9.svelte".skip]
 "svelte.compile/client" = "upstream bug: svelte 5.57.3 reads a snippet parameter's nested array temporary without `$.get`, so it indexes the derived signal itself"
+"svelte.compile/client-dev" = "upstream bug: svelte 5.57.3 reads a snippet parameter's nested array temporary without `$.get`, so it indexes the derived signal itself"
+"svelte.compile/client-hmr" = "upstream bug: svelte 5.57.3 reads a snippet parameter's nested array temporary without `$.get`, so it indexes the derived signal itself"
 
 ["svelte/rsvelte-tests-core-2/effect_rune_pin/h121_effect_pending_lowers_in_component_scope/e5b94d7d6021b531.svelte".skip]
 "svelte.compile" = "upstream bug: svelte 5.57.3's client drops a declarator of `$effect.pending()`, so a read of its name throws a ReferenceError, and its server declares it `void 0` where the same rune in an expression is `0`"
 
 ["svelte/rsvelte/pattern/issues/3256-class-case-clsx.svelte".skip]
 "svelte.compile/client" = "upstream bug: svelte 5.57.3 skips `$.clsx` for an upper-case `CLASS` attribute, so an array or object value is set as its string"
+"svelte.compile/client-dev" = "upstream bug: svelte 5.57.3 skips `$.clsx` for an upper-case `CLASS` attribute, so an array or object value is set as its string"
+"svelte.compile/client-hmr" = "upstream bug: svelte 5.57.3 skips `$.clsx` for an upper-case `CLASS` attribute, so an array or object value is set as its string"
 
 ["svelte/rsvelte-tests-core-2/deferred_error_order/a_deferred_script_error_precedes_a_later_unclosed_block/5a4557902338d7e3.svelte".skip]
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
@@ -3486,6 +3856,8 @@
 
 ["svelte/rsvelte-tests-formatter/markup_patterns/let_directive_value_is_formatted_as_an_expression/ac7edb54ecf01f25.svelte".skip]
 "svelte.compile/client" = "upstream bug: svelte 5.57.3 destructures a `let:` pattern with defaults and returns `{}`, so the slot binds none of its names"
+"svelte.compile/client-dev" = "upstream bug: svelte 5.57.3 destructures a `let:` pattern with defaults and returns `{}`, so the slot binds none of its names"
+"svelte.compile/client-hmr" = "upstream bug: svelte 5.57.3 destructures a `let:` pattern with defaults and returns `{}`, so the slot binds none of its names"
 
 ["svelte/rsvelte-tests-core-2/parse_ts_module_declaration/declare_and_global_are_present_only_when_true/0fa7602557ab055a.svelte".skip]
 "svelte.compile" = "upstream bug: svelte 5.57.3 checks the body of a `declare` namespace, module or global for values, and refuses a `const` there, though erasing the types leaves nothing"
@@ -3982,6 +4354,7 @@
 "svelte.lint" = "upstream bug: svelte/prefer-const reads an export of `<script module>` as a prop and never reports it (svelte-eslint-parser #992)"
 
 ["svelte/layerchart/docs/src/examples/components/TransformContext/scroll-activation-key.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
 "svelte.lint" = "upstream bug: svelte/prefer-const reads an export of `<script module>` as a prop and never reports it (svelte-eslint-parser #992)"
 
 ["svelte/rsvelte-tests-core-2/parenthesised_rune_positions_3315/parentheses_around_a_rune_do_not_change_a_module_script/39d68bb877c065d1.svelte".skip]
@@ -4988,27 +5361,35 @@
 
 ["svelte/rsvelte/pattern/adversarial/runes/inspect-with-and-snapshot-nesting.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
+"svelte.compile/server-dev" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
 
 ["svelte/rsvelte/pattern/issues/3177-module-multi-declarator.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
+"svelte.compile/server-dev" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
 
 ["svelte/rsvelte/pattern/issues/3180-snapshot-position.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
+"svelte.compile/server-dev" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx/script/stores/tests/state_snapshot_member_access_still_subscribes/94c15692a417ad7d.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
+"svelte.compile/server-dev" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
 
 ["svelte/rsvelte/pattern/issues/dollar-function-parameter.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server treats a member assignment to a `$viewport` parameter as a mutation of store `viewport`, and emits `$.store_mutate($$store_subs ??= {}, ...)` with `$$store_subs` declared nowhere"
+"svelte.compile/server-dev" = "upstream bug: the server treats a member assignment to a `$viewport` parameter as a mutation of store `viewport`, and emits `$.store_mutate($$store_subs ??= {}, ...)` with `$$store_subs` declared nowhere"
 
 ["svelte/rsvelte-tests-core-1/compiler/phases/phase2_analyze/store_subscriptions/tests/dollar_named_parameters_are_not_outer_store_subscriptions/620841e8ef148b9f.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server treats a member assignment to a `$viewport` parameter as a mutation of store `viewport`, and emits `$.store_mutate($$store_subs ??= {}, ...)` with `$$store_subs` declared nowhere"
+"svelte.compile/server-dev" = "upstream bug: the server treats a member assignment to a `$viewport` parameter as a mutation of store `viewport`, and emits `$.store_mutate($$store_subs ??= {}, ...)` with `$$store_subs` declared nowhere"
 
 ["svelte/rsvelte-tests-core-2/dollar_parameter_is_not_a_store/a_dollar_local_is_assigned_directly_on_the_server/05162353f0734d2f.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server treats a member assignment to a `$viewport` parameter as a mutation of store `viewport`, and emits `$.store_mutate($$store_subs ??= {}, ...)` with `$$store_subs` declared nowhere"
+"svelte.compile/server-dev" = "upstream bug: the server treats a member assignment to a `$viewport` parameter as a mutation of store `viewport`, and emits `$.store_mutate($$store_subs ??= {}, ...)` with `$$store_subs` declared nowhere"
 
 ["svelte/rsvelte-tests-core-2/dollar_parameter_is_not_a_store/a_dollar_local_is_assigned_directly_on_the_server/e20ca243f0bb5ea1.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server treats a member assignment to a `$viewport` parameter as a mutation of store `viewport`, and emits `$.store_mutate($$store_subs ??= {}, ...)` with `$$store_subs` declared nowhere"
+"svelte.compile/server-dev" = "upstream bug: the server treats a member assignment to a `$viewport` parameter as a mutation of store `viewport`, and emits `$.store_mutate($$store_subs ??= {}, ...)` with `$$store_subs` declared nowhere"
 
 ["svelte/rsvelte-tests-core-2/plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/20d491fc9d358155.svelte".skip]
 "svelte.lint" = "upstream bug: eslint-plugin-svelte's svelte/indent throws `Cannot read properties of null (reading 'range')` on a plain script's `enum`, so ESLint reports the crash instead of the findings"
@@ -5057,12 +5438,16 @@
 
 ["svelte/rsvelte/lint/require-store-reactive-access/16-await-shadow.svelte".skip]
 "svelte.compile/client" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
+"svelte.compile/client-dev" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
+"svelte.compile/client-hmr" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
 
 ["svelte/rsvelte-tests-core-2/module_destructure_state_assign/same_named_plain_values_are_not_signals/2f896a111888b079.svelte.js".skip]
 "svelte.compileModule/server" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
+"svelte.compileModule/server-dev" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
 
 ["svelte/rsvelte/pattern/issues/3180-snapshot-position.svelte.js".skip]
 "svelte.compileModule/server" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
+"svelte.compileModule/server-dev" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
 
 ["svelte/rsvelte-tests-core-2/parser_hardening/declaration_tag_multibyte_type_annotation_does_not_panic/47244ebc480a595e.svelte".skip]
 "svelte.compile" = "upstream bug: without `lang=\"ts\"` svelte 5.57.3 reads a `{@const}` type annotation as `_ as T` spliced 5 bytes before the colon and takes acorn's end of `_` as its position, so `expected_token` lands inside the name"
@@ -5234,18 +5619,23 @@
 
 ["svelte/rsvelte-tests-core-1/bindable_rune_default_3615/rune_identifier_defaults_are_proxied_lazily/0a4afed7c6de59de.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server visits a `$bindable()` default twice, so a derived default is called twice (`s()()`) and throws"
+"svelte.compile/server-dev" = "upstream bug: the server visits a `$bindable()` default twice, so a derived default is called twice (`s()()`) and throws"
 
 ["svelte/rsvelte-tests-core-1/bindable_rune_default_3615/rune_identifier_defaults_are_proxied_lazily/dedb2969507c2d84.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server visits a `$bindable()` default twice, so a derived default is called twice (`s()()`) and throws"
+"svelte.compile/server-dev" = "upstream bug: the server visits a `$bindable()` default twice, so a derived default is called twice (`s()()`) and throws"
 
 ["svelte/rsvelte-tests-core-3/state_destructure_default_2002/a_default_is_visited_after_every_array_is_named/7fffa763303d97fe.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server leaves a rune call unlowered inside a function in a destructuring default"
+"svelte.compile/server-dev" = "upstream bug: the server leaves a rune call unlowered inside a function in a destructuring default"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_style_directive_blanking/the_blanked_run_is_the_decoded_value_not_the_raw_source/df8e0908e878150f.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server passes a `style:` value's raw text, so an entity in it is escaped twice (`a&amp;amp;b`), unlike the client"
+"svelte.compile/server-dev" = "upstream bug: the server passes a `style:` value's raw text, so an entity in it is escaped twice (`a&amp;amp;b`), unlike the client"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_style_directive_blanking/the_quote_comes_from_the_source/d4bb55ff2d386e22.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server passes a `style:` value's raw text, so an entity in it is escaped twice (`a&amp;amp;b`), unlike the client"
+"svelte.compile/server-dev" = "upstream bug: the server passes a `style:` value's raw text, so an entity in it is escaped twice (`a&amp;amp;b`), unlike the client"
 "svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
 
 ["svelte/rsvelte/pattern/css/attribute-selector-value-escapes.svelte".skip]
@@ -5255,6 +5645,7 @@
 
 ["svelte/rsvelte/pattern/snippet-parameter-defaults-on-the-server.svelte".skip]
 "svelte.compile/server" = "upstream bug: svelte 5.57.3 leaves a snippet's parameters unvisited on the server, so a `$store` default is undeclared and throws, and a derived default renders the source of its getter function"
+"svelte.compile/server-dev" = "upstream bug: svelte 5.57.3 leaves a snippet's parameters unvisited on the server, so a `$store` default is undeclared and throws, and a derived default renders the source of its getter function"
 
 ["svelte/rsvelte-tests-core-2/module_server_comment_ownership_2307/a_default_parameter_initializer_comment_is_dropped/5bd0d879f6bac971.svelte.js".skip]
 "svelte.compileModule" = "upstream bug: svelte 5.57.3 drops a comment in a default parameter's initializer"
@@ -7467,6 +7858,8 @@
 ["svelte/typescript/parser/ecmascript6/Iterators/parserForOfStatement24.svelte.ts".skip]
 "svelte.compileModule/client" = "upstream bug: esrap 2.4.2 drops the parentheses of `for ((async) of [1, 2]);`, which no parser reads"
 "svelte.compileModule/server" = "upstream bug: esrap 2.4.2 drops the parentheses of `for ((async) of [1, 2]);`, which no parser reads"
+"svelte.compileModule/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:14)"
+"svelte.compileModule/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:14)"
 
 ["svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/ignore-generated-code/input.svelte".skip]
 "svelte.check" = "upstream bug: svelte-check adds the script of a component that does not parse to the project as a global script, so this unit reads a name its broken neighbors declare and its expected output depends on the units beside it"
@@ -8429,10 +8822,12 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
 ["svelte/headscale-ui/src/routes/devices.html/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it shows no hover past it"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
 ["svelte/headscale-ui/src/routes/users.html/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it shows no hover past it"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
@@ -8745,6 +9140,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
 ["svelte/networking-toolbox/src/lib/components/tools/CIDRDeaggregate.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it shows no hover past it"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
@@ -10493,6 +10889,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
 ["svelte/svelte-commerce/src/lib/components/nav/mega-menu.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/FORMATTER_POLICY.md#text-width"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it shows no hover past it"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
@@ -10685,6 +11082,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
 ["svelte/svelte-material-ui/packages/top-app-bar/src/TopAppBar.svelte".skip]
+"svelte.check" = "checker: TS 7 orders the members of a union in its own way where TS 6 keeps the order it built them in, so the message lists them differently"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it shows no hover past it"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
@@ -11181,6 +11579,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `<` in a `{...}`, or a `>` in one inside a tag such as `=>`, as markup, so it offers other completions or none after it"
 
 ["svelte/networking-toolbox/src/lib/components/tools/CIDRAllocator.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `<` in a `{...}`, or a `>` in one inside a tag such as `=>`, as markup, so it offers other completions or none after it"
 
 ["svelte/networking-toolbox/src/lib/components/tools/CIDRSplitter.svelte".skip]
@@ -11650,6 +12049,205 @@
 "svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-highlight" = "oracle limit: the oracle picks highlight places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-selection" = "oracle limit: the oracle picks selection places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/threlte/packages/extras/src/lib/hooks/useGamepad/useGamepad.svelte.ts".skip]
+"svelte.compileModule/client-dev" = "the oracle strips types with `ts.transpileModule`, which drops the lines of type-only declarations, so the lines of a development location count a text rsvelte does not compile"
+
+["svelte/typescript/parser/ecmascript5/Statements/parserForStatement2.svelte.ts".skip]
+"svelte.compileModule/client-dev" = "the oracle strips types with `ts.transpileModule`, which drops the lines of type-only declarations, so the lines of a development location count a text rsvelte does not compile"
+
+["svelte/appwrite-console/src/lib/components/billing/alerts/paymentProcessing.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/appwrite-console/src/lib/components/billing/planComparisonBox.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/appwrite-console/src/lib/components/logs/logsRequest.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/appwrite-console/src/lib/components/logs/logsResponse.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/settings/+page.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/createWeb.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/cmsaasstarter/src/routes/(marketing)/pricing/+page.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/cnblocks/src/lib/components/mist/mfeature/eleven.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/cnblocks/src/lib/components/mist/mfeature/ten.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/flare/src/lib/components/QuicklinkForm.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/kener/src/routes/(manage)/manage/app/incidents/+page.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/kener/src/routes/(manage)/manage/app/maintenances/[id]/+page.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/lib/components/furniture/ShortcutsDialog.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/lib/components/page-specific/about/BuildingSection.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/originui-svelte/src/lib/components/inputs/input-35.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/rsvelte-tests-formatter/broken_mustache_in_place_4310/every_cell_formats_to_the_oracle_output/5610aef733fc5f5f.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/rsvelte-tests-formatter/broken_mustache_in_place_4310/the_oracle_output_is_a_fixed_point/3dc5b17ab991f172.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelte-calendar/src/routes/docs/quick-start.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelte-command-palette/src/routes/docs/installation/+page.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelte-commerce/src/routes/(www)/checkout/payment/review.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelte-put/sites/docs/src/packages/async-stack/_page/examples/await.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelte-put/sites/docs/src/routes/(site)/+layout.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelteui/packages/svelteui-demos/src/demos/core/Timeline/Timeline.demo.usage.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/edra/src/lib/edra/headless/components/menu/AI.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/kite-public/src/lib/components/DataLoader.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/layerchart/packages/layerchart/src/lib/components/Marker.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/layerchart/packages/layerchart/src/lib/components/MarkerWrapper.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/layerchart/packages/layerchart/src/lib/components/graph/Sankey.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/layerchart/packages/layerchart/src/lib/components/hierarchy/Treemap.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/svelte-bits/src/lib/components/library/Components/ModelViewer/ModelViewer.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/melt-ui/docs/src/previews/slider.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/FORMATTER_POLICY.md#text-width"
+
+["svelte/svelte-commerce/src/routes/(www)/messages/+page.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/FORMATTER_POLICY.md#text-width"
+
+["svelte/rsvelte-tests-core-1/css_custom_property_block_3052/strings_comments_and_escapes_do_not_close_a_custom_property_block/6321983ad0d9ef4f.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#custom-property-raw-verbatim"
+
+["svelte/networking-toolbox/src/routes/diagnostics/dns/ns-soa-check/+page.svelte".skip]
+"svelte.format/project" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a block header through removeLines to keep it on one line, which keeps hard line breaks and turns the other line breaks into spaces, so a member chain in the header breaks across lines and a call whose arguments broke gets a space inside each parenthesis"
+"svelte.format/default" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a block header through removeLines to keep it on one line, which keeps hard line breaks and turns the other line breaks into spaces, so a member chain in the header breaks across lines and a call whose arguments broke gets a space inside each parenthesis; oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/babel/babel-function-bind01-input.svelte".skip]
+"svelte.format" = "oxc parser: oxc does not read the function-bind proposal (`obj::func`), which Prettier's babel parser reads, so the script prints as written"
+
+["svelte/networking-toolbox/src/lib/components/tools/EDNSSizeEstimator.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/lib/components/tools/PTRGenerator.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/dns/blacklist-checker/+page.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/dns/caa-effective/+page.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/email/greylist-tester/+page.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelte-put/sites/docs/src/packages/dragscroll/docs.md.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelte-put/sites/docs/src/packages/intersect/docs.md.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/editor/view.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry; upstream bug: prettier-plugin-svelte 4.1.1 prints a block header through removeLines to keep it on one line, which keeps hard line breaks and turns the other line breaks into spaces, so a member chain in the header breaks across lines and a call whose arguments broke gets a space inside each parenthesis"
+
+["svelte/networking-toolbox/src/routes/diagnostics/dns/dmarc-check/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/dns/propagation/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/dns/reverse-lookup/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/dns/spf-evaluator/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/http/cors-check/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/http/security/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/appwrite-console/src/lib/components/account/sendVerificationEmailModal.svelte".skip]
+"svelte.check" = "checker: TS 7 reports only the last overload of a call that no overload matches where TS 6 reports each overload"
+
+["svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/messaging/create.svelte".skip]
+"svelte.check" = "checker: TS 7 orders the members of a union in its own way where TS 6 keeps the order it built them in, so the message lists them differently"
+
+["svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/messaging/wizard/step1.svelte".skip]
+"svelte.check" = "checker: TS 7 orders the members of a union in its own way where TS 6 keeps the order it built them in, so the message lists them differently"
+
+["svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/each/input.svelte".skip]
+"svelte.check" = "checker: TS 7 orders the members of a union in its own way where TS 6 keeps the order it built them in, so the message lists them differently"
+
+["svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/completions/namespaced.svelte".skip]
+"svelte.check" = "checker: TS 7 reports only the last overload of a call that no overload matches where TS 6 reports each overload, and so puts the error at the property the last overload rejects instead of at the call"
+
+["svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/definitions.svelte".skip]
+"svelte.check" = "checker: for a call that no overload matches, TS 7 explains only the last overload where TS 6 explains each, here in svelte-check's message for a value used as a store"
+
+["svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-1.v5/input.svelte".skip]
+"svelte.check" = "checker: TS gives at most 10 spelling suggestions per checker; svelte-check checks the whole source with one TS 6 checker, whose other files use them up, so it reports 2304 where TS 7 reports 2552 with a suggestion, as svelte-check does for the component alone"
+
+["svelte/shadcn-svelte-extras/src/lib/components/docs-sidebar.svelte".skip]
+"svelte.check" = "checker: TS 7 orders the members of a union in its own way where TS 6 keeps the order it built them in, so the message lists them differently"
+
+["svelte/shadcn-svelte-extras/src/lib/components/docs/command/command.svelte".skip]
+"svelte.check" = "checker: TS 7 orders the members of a union in its own way where TS 6 keeps the order it built them in, so the message lists them differently"
+
+["svelte/shadcn-svelte-extras/src/lib/components/mobile-sheet.svelte".skip]
+"svelte.check" = "checker: TS 7 orders the members of a union in its own way where TS 6 keeps the order it built them in, so the message lists them differently"
+
+["svelte/svelte-material-ui/packages/common/src/CommonIcon.svelte".skip]
+"svelte.check" = "checker: TS reports 2590 only where it first builds the too-complex union, and CommonIcon and CommonLabel spread the same props into MyComponent, so the file that gets it follows the order TS 7 and TS 6 check the files in"
+
+["svelte/svelte-material-ui/packages/common/src/CommonLabel.svelte".skip]
+"svelte.check" = "checker: TS reports 2590 only where it first builds the too-complex union, and CommonIcon and CommonLabel spread the same props into MyComponent, so the file that gets it follows the order TS 7 and TS 6 check the files in"
+
+["svelte/svelte-sites/sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte".skip]
+"svelte.check" = "checker: TS gives at most 10 spelling suggestions per checker; svelte-check checks the whole source with one TS 6 checker, whose other files use them up, so it reports 2304 where TS 7 reports 2552 with a suggestion, as svelte-check does for the component alone"
+
+["svelte/svelte/packages/svelte/tests/sourcemaps/samples/effects/input.svelte".skip]
+"svelte.check" = "upstream bug (#4939 item 54): svelte-check 4.7.8 gives a component that does not parse its script text as is, which has no import or export, so TS reads it as a global script, and the `let foo;` of validator/samples/script-invalid-context and two others becomes a global that this file then finds"
 
 ["svelte/rsvelte-format-boundary/characters/bom/expression-tag-comment.svelte".skip]
 "svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"

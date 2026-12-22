@@ -6,7 +6,7 @@
 ec7dd3a664717ee46136f4ccaa81daa300c0ccedeac6cf58bceef49ee536fc01
 
 === 65 apps/docs/src/components/global-opts/GlobalOptionsList.svelte	ast.sha256
-abe2149d683f55acdfc3fdd701d86a11cf6b75837c468ac1ff0046dce11d1fb2
+31504561f9c83525acd2d3e89250c5c29210efd096d38b5a05e52fd68fbd6475
 
 === 65 apps/docs/src/components/global-opts/OptionToggleCheck.svelte	ast.sha256
 e769a9b37369e7c4af4933f6e3f022225004b7e695256101f33726d80ba4bb71
@@ -15,7 +15,7 @@ e769a9b37369e7c4af4933f6e3f022225004b7e695256101f33726d80ba4bb71
 9a2e576899a00a1007bb237303cb3ee8088ffefe0e8e6d9764340fe227f8197e
 
 === 65 apps/docs/src/components/theming/DefineTheme.svelte	ast.sha256
-e3c41f9cc76691e60c6c73465870b55263688d4431718e2b8e0b3627faafa102
+84fdf3895cf4bd08580b74d3cf023337f9d35928b4f3b52c4ac9512c9f2c2015
 
 === 65 apps/docs/src/components/theming/HexString.svelte	ast.sha256
 cfd0b0d185e2fbd66299e6d719b7f57377fa78ea7e6493a1d3c8ecf9f27d0cf8
@@ -93,7 +93,7 @@ c394f36101dbffffacafcbfdc7deb474fbe34d497fd1c6952053c32143f137c7
 e5741c62f7abca5020f7acd8f1cc62a5076fbfdab7e45ebbf2ed421e247dce05
 
 === 65 apps/docs/src/examples/custom/ErrorOnHover.svelte	ast.sha256
-b7aa605a7f44be0f98dd4ba602e3970497aa398a2b2d8a33f17314d4d23c9fe9
+0170b9c1790df3b228222b427a3ba633496c92a93f16677ae6c76f5864e02af9
 
 === 65 apps/docs/src/examples/custom/ExpandableNumber.svelte	ast.sha256
 cb8781a5a6c75dedfe71c2ee4ca8d279b12ed19db871f80270f5c13e5ccbf4e5
@@ -195,7 +195,7 @@ bf3e8d9e298fca5a9b78276c9a1926abfa9b7f7f0a579d837cdf4b9683e81853
 17ee2430b1fb5b8974ab1c8100b01cf69ccdb12d78a87044bc481a7cb0a5e489
 
 === 65 packages/svelte/src/lib/CollapseStateProvider.svelte	ast.sha256
-197b95a2956c08cb58f6d77f7746447591616a1db038fc832e9f0193577fe156
+17936354abbf319f60b7e837ca61ead0aaa08db417fca66ebbdc6721987e7320
 
 === 65 packages/svelte/src/lib/CustomExpandable.svelte	ast.sha256
 aaccaaf9eb9ff29ebcca6b6545eb89e9c45a516c728eece8bea3c1ce4dbd8473
@@ -207,7 +207,7 @@ cf0fc0d8c7b5ddd85f3f84cc9f961da8e1a509671dca0331691ec096d73882b5
 7e8d92fe38d179d0f93126f33c897710ea7bff179c50ffbc755261bf1bd06061
 
 === 65 packages/svelte/src/lib/InspectOptionsProvider.svelte	ast.sha256
-48faff876f1884dc28ab832df5def91ea4571bcd553c31fa29869d89cecf7f60
+b5c53d54931d04092d0b0f17285ddc39371fe397b1fe580a4c06d412d58aed48
 
 === 65 packages/svelte/src/lib/InspectValues.svelte	ast.sha256
 67eda34c3646162b1e11fa7be5d8271c38ef23a042b7755221981d05b92956cc
@@ -225,7 +225,7 @@ df407191d1622994e8ee3c306b606c2a79b969e293f33a6ef50de2a41101e235
 1c4ab4d6c207af85f6e7bfa588eb1f7fee5d197ee773499c468dbe28e8ae98e7
 
 === 65 packages/svelte/src/lib/Wrapper.svelte	ast.sha256
-644a2cd69b7a4a6452e1d566be82d9c7c42f85823080956d66f60031e162d4f6
+60ddc5edbcb0c532b0a4541e3fe0b2dacdba11ed4d4355f2218b1557d7d279a6
 
 === 65 packages/svelte/src/lib/components/ArrayView.svelte	ast.sha256
 7f64cefba8eb6a5d2d8b8b3c6b810bfd41bd44f23be44087140490fb12d9efb8
@@ -339,7 +339,7 @@ b07c7bc8cbb7a1ca59dcc9d3050f41d98954c60c005c1036631458972c4a22b4
 65fadc93042bb1620409080b36249b62945f191139baa4715fb515c45f3584f6
 
 === 65 packages/svelte/src/lib/components/Row.svelte	ast.sha256
-f3df92726c05a25a0fdef8e26ac827cd0b60e0860cc2a28fa1ba49e5c8189fc7
+5e666e369ff4ca277d1add6d840e7f0f02f0381317f421717279112e351fc247
 
 === 65 packages/svelte/src/lib/components/Search.svelte	ast.sha256
 0df3caf27334d2b095512454531a5d9d5928b23345fba90bcca6b6c778adb61b
@@ -351,7 +351,7 @@ f3df92726c05a25a0fdef8e26ac827cd0b60e0860cc2a28fa1ba49e5c8189fc7
 1f156dab8736fa8af5a8b1b362ea3bc0b2e557eec20315e9617666f2532b3b36
 
 === 65 packages/svelte/src/lib/components/StringValue.svelte	ast.sha256
-41d760266d36f2fcece3ccb7186f5ab18dcdf24e56ea2be2a925914d9f552e9b
+029584ba6e743c30b62cc54df5a132c4722f7a395eb6eb7e8fc0464c47212939
 
 === 65 packages/svelte/src/lib/components/StringView.svelte	ast.sha256
 264c015d9d410faf6e5f80e0df75d40d786c15f68b01c15880506135821d3d50
@@ -384,7 +384,7 @@ db79e55778da445567ca4fb53240dd251aebf89d8533dd67d0d4f8938bb6fb37
 22d1a81f1982d7f3392ebb9302db9ca140418e7bd3df063ccc2d4dadf397af77
 
 === 65 packages/svelte/src/lib/components/icons/ClipBoardIcon.svelte	ast.sha256
-f19a301ee71d0447c8ba7b863d410b6a4a264a6b967dc0fdc101911c4be1e61d
+2f458017d7cc8bd4dd587780e3a991683a1012719afa06b8f5103a066c4c0ef7
 
 === 65 packages/svelte/src/lib/components/icons/CloseIcon.svelte	ast.sha256
 33001a516cb4c82cc86c90a4887ec4fdd579f8bc880c42fd243621ef030195ed
@@ -408,10 +408,10 @@ ef10ddfc9dc063a7f5479194f15cfbeb8907fb6b22872efae5fa0a053923913d
 f7f24d6f95d3e8e72e507bd2a714cf34e873973944f765cd975b15907fef05ed
 
 === 65 packages/svelte/src/lib/components/icons/PanelValueIcon.svelte	ast.sha256
-7e9da9cb1b9900a432678a979c6838d2e08736dc53c9091aeae275c5d8fecda4
+20c7cbea280eec42e920efa7871ca33505202a7b9c858f2dca4f67b347fa4701
 
 === 65 packages/svelte/src/lib/components/icons/ResetResizeIcon.svelte	ast.sha256
-c2c9af15d7ba6fff1a6bbdfc4eebacf216032d2803c348b93d55c604c391aeb1
+c6fbe3a871de0c00e473af35886c32a88f55fa8e25b1f6b212edb7675e7b5e34
 
 === 65 packages/svelte/src/lib/components/icons/SearchIcon.svelte	ast.sha256
 e844a27f474cb8047769ad184c286fc0f9d7f6f05df731a55a9d73d28dacdb46
@@ -471,7 +471,7 @@ daf4bddeb919c91959a4a3b7d7757fb9254f63343b2fa0c68a7e1908ebb91a58
 c64d55b5845e9f3eb59e7980fd2f2949d6d1909e2d0764b7ecee7f26a4d9def3
 
 === 65 packages/svelte/src/routes/(app)/reference/custom/ErrorOnHover.svelte	ast.sha256
-6ad1a7ff1614b1b27f9f214b509b5ca0847ed460222c7b1927b08cfab61419b2
+c9619ff51a66f8380e2bff4f4142b0d465c17c5a896f986448cf8c6371fb5471
 
 === 65 packages/svelte/src/routes/(app)/reference/custom/ExpandableNumber.svelte	ast.sha256
 7cc922ef3b1af3de9194836b39cd2e10ac63235a511ea52bd4fd5ce823becb8c

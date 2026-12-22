@@ -38,6 +38,7 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_svelte_semantic::analyze::Analysis;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, CompilerSyntaxTree};
 use rsvelte_svelte_semantic::resolve::Resolution;
+pub use rsvelte_svelte_syntax::names::PASSIVE_EVENTS;
 use rsvelte_typescript_tree::{ExpressionIdentifier, Tree};
 use rustc_hash::{FxHashMap, FxHashSet};
 
@@ -48,9 +49,6 @@ use super::script::Read;
 use super::{Builder, Prepared, props_id_declaration, takes_props, uses_slots};
 use crate::input::{Renderer, Target};
 use crate::render_plan::RenderPlan;
-
-/// Svelte's passive events: a listener for them cannot prevent the default.
-pub const PASSIVE_EVENTS: &[&str] = &["touchstart", "touchmove"];
 
 type R<T> = Result<T, Diagnostic>;
 
@@ -213,12 +211,17 @@ struct ClientCompilationContext<'c, 'o> {
     /// The `{#each}` items of a store's collection, with the subscription a mutation of each
     /// invalidates.
     invalidates: FxHashMap<SymbolId, &'o str>,
+    /// Whether the nearest each block iterates a store, which a binding inside it marks.
+    in_store_each: bool,
+    development: crate::Development,
+    tracker: &'c super::dev::Tracker<'c>,
 }
 
 pub(super) fn lower_prepared<'c, 'o>(
     facts: super::LoweringFacts<'c, 'o>,
     prepared: Prepared<'c, 'o>,
     b: &Builder<'o>,
+    tracker: &super::dev::Tracker<'_>,
 ) -> R<Vec<Statement<'o>>> {
     let super::LoweringFacts {
         input,
@@ -268,6 +271,9 @@ pub(super) fn lower_prepared<'c, 'o>(
         shadows: super::snippets::component_child_shadows(input, res),
         stores: &facts.validated.stores,
         invalidates: FxHashMap::default(),
+        in_store_each: false,
+        development: facts.development,
+        tracker,
     };
     let template = context.fragment(input.component.compiler_syntax_tree.root)?;
 
@@ -284,30 +290,71 @@ pub(super) fn lower_prepared<'c, 'o>(
     );
     let func = super::script::with_prologue(b, func, input.component);
     let registration = context.custom_element_registration(&exports);
+    let development = facts.development;
+    let hot = development.hmr.then(|| context.hot_replacement());
 
-    let mut program = Vec::new();
-    match input.renderer {
-        Renderer::Dom => program.push(import(b, None, "svelte/internal/init-operations")),
+    let mut program = side_effect_imports(b, input.renderer, tracker.tracing.get());
+    if development.dev {
+        program.push(super::dev::filename(
+            b,
+            &context.component_name,
+            input.component.filename,
+        ));
     }
-    program.push(import(b, None, "svelte/internal/disclose-version"));
     let runtime = import(b, Some("$"), Target::Client.runtime());
     // Upstream lists `[...module, $, ...hoisted]` and moves every import to the top in that order.
     let (imports, rest): (Vec<_>, Vec<_>) = module
         .into_iter()
         .chain([runtime])
-        .chain(context.hoisted)
+        .chain(std::mem::take(&mut context.hoisted))
         .partition(|statement| matches!(statement, Statement::ImportDeclaration(_)));
     program.extend(imports);
     program.append(&mut context.module_snippets);
     program.extend(rest);
     program.extend(stylesheet);
-    program.push(export_default(b, func));
+    if development.hmr {
+        program.push(func);
+        program.extend(hot);
+        program.push(b.export_default(b.id(&context.component_name)));
+    } else {
+        program.push(export_default(b, func));
+    }
     if !context.events.is_empty() {
         let names = b.array(context.events.iter().map(|e| b.string(e)));
         program.push(b.statement(b.runtime("delegate", [names])));
     }
     program.extend(registration);
     Ok(program)
+}
+
+/// The modules a client component imports for what they set up: the DOM's operations, the
+/// version it discloses, and tracing where `$inspect.trace` asks for it.
+fn side_effect_imports<'o>(
+    b: &Builder<'o>,
+    renderer: Renderer,
+    tracing: bool,
+) -> Vec<Statement<'o>> {
+    let mut imports = Vec::new();
+    match renderer {
+        Renderer::Dom => imports.push(import(b, None, "svelte/internal/init-operations")),
+    }
+    imports.push(import(b, None, "svelte/internal/disclose-version"));
+    if tracing {
+        imports.push(import(b, None, "svelte/internal/flags/tracing"));
+    }
+    imports
+}
+
+/// One statement, or a block of several, as upstream pushes `statements` to an initializer.
+pub(super) fn single_or_block<'o>(
+    b: &Builder<'o>,
+    mut statements: Vec<Statement<'o>>,
+) -> Statement<'o> {
+    if statements.len() == 1 {
+        statements.pop().expect("one statement")
+    } else {
+        b.block(statements)
+    }
 }
 
 struct Walk {
@@ -326,6 +373,78 @@ impl Walk {
 }
 
 impl<'o> ClientCompilationContext<'_, 'o> {
+    /// Upstream `locator`: the line, from 1, and the column, in UTF-16 code units, of `offset`.
+    fn locate(&self, offset: u32) -> (u32, u32) {
+        self.tracker.locate(offset)
+    }
+
+    /// A development build's `[line, column]` of `offset`, after the component's file when
+    /// `with_file`, which the runtime reports a node by.
+    fn location(&self, offset: u32, with_file: bool) -> Option<Expression<'o>> {
+        if !self.development.dev {
+            return None;
+        }
+        let b = self.b;
+        let (line, column) = self.locate(offset);
+        let file = with_file.then(|| super::dev::file_of(b, &self.component_name));
+        let position = [b.number(f64::from(line)), b.number(f64::from(column))];
+        Some(b.array(file.into_iter().chain(position)))
+    }
+
+    /// Upstream `add_svelte_meta`: a development build runs a block, render tag or component
+    /// through `$.add_svelte_meta`, which records where it is in the source for the runtime's
+    /// component stack.
+    fn svelte_meta(
+        &self,
+        call: Expression<'o>,
+        start: u32,
+        kind: &str,
+        detail: Option<(&str, &str)>,
+    ) -> Statement<'o> {
+        let b = self.b;
+        if !self.development.dev {
+            return b.statement(call);
+        }
+        let (line, column) = self.locate(start);
+        let mut arguments = vec![
+            b.arrow(b.parameters([]), call),
+            b.string(kind),
+            b.id(&self.component_name),
+            b.number(f64::from(line)),
+            b.number(f64::from(column)),
+        ];
+        if let Some((key, value)) = detail {
+            arguments.push(b.object([b.init(key, b.string(value))]));
+        }
+        b.statement(b.runtime("add_svelte_meta", arguments))
+    }
+
+    /// `if (import.meta.hot) { … }`: the component is wrapped so that the next version of its
+    /// module replaces it in place, and that version's styles replace its own.
+    fn hot_replacement(&self) -> Statement<'o> {
+        let b = self.b;
+        let name = self.component_name.as_str();
+        let hot = || b.member(Expression::new_import_meta(SPAN, b), "hot");
+        // Vite passes no module when the updated one fails to load.
+        let missing = b.unary(oxc_ast::ast::UnaryOperator::LogicalNot, b.id("module"));
+        let mut accept = vec![b.if_(missing, b.return_(None), None)];
+        if let Some(hash) = &self.identity.stylesheet_hash {
+            accept.push(b.statement(b.runtime("cleanup_styles", [b.string(hash)])));
+        }
+        let replacement = b.computed(b.id(name), b.member(b.id("$"), "HMR"));
+        let update = b.call(
+            b.member(replacement, "update"),
+            [b.member(b.id("module"), "default")],
+        );
+        accept.push(b.statement(update));
+        let accept = b.arrow_block(b.parameters(["module"]), accept, false);
+        let body = b.block([
+            b.statement(b.assign_name(name, b.runtime("hmr", [b.id(name)]))),
+            b.statement(b.call(b.member(hot(), "accept"), [accept])),
+        ]);
+        b.if_(hot(), body, None)
+    }
+
     /// What upstream names a regular element's variable after, and where it reads it:
     /// `element.name` and `element.name_loc`.
     fn element_name(&self, tag: rsvelte_kernel::source::positions::Span) -> (&str, Span) {
@@ -345,14 +464,27 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         props_id: Option<&BindingIdentifier<'_>>,
     ) -> Statement<'o> {
         let b = self.b;
+        let dev = self.development.dev;
+        let mut exports = exports;
+        if dev {
+            exports.insert(0, b.spread_property(b.runtime("legacy_api", [])));
+        }
         let has_exports = !exports.is_empty();
-        let needs_context = self.an.needs_context || has_exports;
+        let needs_context = dev || self.an.needs_context || has_exports;
         let mut body = Vec::new();
         if needs_context {
-            body.push(b.statement(b.runtime("push", [b.id("$$props"), b.boolean(true)])));
+            let mut arguments = vec![b.id("$$props"), b.boolean(true)];
+            if dev {
+                arguments.push(b.id(&self.component_name));
+            }
+            body.push(b.statement(b.runtime("push", arguments)));
         }
         if stylesheet {
             body.push(b.statement(b.runtime("append_styles", [b.id("$$anchor"), b.id("$$css")])));
+        }
+        if self.tracker.mutation_validation.get() {
+            let validator = b.runtime("create_ownership_validator", [b.id("$$props")]);
+            body.push(b.var("$$ownership_validator", validator));
         }
         let stores = self.store_setup();
         let cleanup = !stores.is_empty();
@@ -385,11 +517,16 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             let slots = b.runtime("sanitize_slots", [b.id("$$props")]);
             body.insert(0, b.const_("$$slots", slots));
         }
+        if dev {
+            let target = Expression::new_new_target(SPAN, b);
+            body.insert(0, b.statement(b.runtime("check_target", [target])));
+        }
         if let Some(id) = props_id {
             body.insert(0, props_id_declaration(b, id, b.runtime("props_id", [])));
         }
         let mut parameters = vec!["$$anchor"];
-        if takes_props(self.an, self.res, has_exports, self.compiler_syntax_tree)
+        if needs_context
+            || takes_props(self.an, self.res, has_exports, self.compiler_syntax_tree)
             || self.host_or_bubbled_event
         {
             parameters.push("$$props");

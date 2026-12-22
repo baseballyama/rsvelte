@@ -693,8 +693,22 @@ export default function Nav($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
-=== 1089 src/lib/common/nav.svelte	warnings.json
+=== 1433 src/lib/common/nav.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 34,
+			"column": 68,
+			"character": 1093
+		},
+		"end": {
+			"line": 34,
+			"column": 116,
+			"character": 1141
+		}
+	},
 	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
@@ -997,11 +1011,11 @@ export default function SortDevices($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
-=== 1779 src/lib/devices/SortDevices.svelte	warnings.json
+=== 2813 src/lib/devices/SortDevices.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
-		"message": "Using `on:keypress` to listen to the keypress event is deprecated. Use the event attribute `onkeypress` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"message": "Using `on:keypress` to forward events is deprecated. Accept and forward a callback prop such as `onkeypress` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
 			"line": 17,
 			"column": 2,
@@ -1028,6 +1042,20 @@ export default function SortDevices($$renderer, $$props) {
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 37,
+			"column": 10,
+			"character": 1158
+		},
+		"end": {
+			"line": 37,
+			"column": 55,
+			"character": 1203
+		}
+	},
+	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
@@ -1042,6 +1070,20 @@ export default function SortDevices($$renderer, $$props) {
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 38,
+			"column": 10,
+			"character": 1304
+		},
+		"end": {
+			"line": 38,
+			"column": 62,
+			"character": 1356
+		}
+	},
+	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
@@ -1053,6 +1095,20 @@ export default function SortDevices($$renderer, $$props) {
 			"line": 38,
 			"column": 128,
 			"character": 1422
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 39,
+			"column": 10,
+			"character": 1484
+		},
+		"end": {
+			"line": 39,
+			"column": 61,
+			"character": 1535
 		}
 	},
 	{
@@ -1369,8 +1425,22 @@ export default function APIKeyTimeLeft($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
-=== 711 src/lib/settings/ServerSettings/APIKeyTimeLeft.svelte	warnings.json
+=== 1054 src/lib/settings/ServerSettings/APIKeyTimeLeft.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 45,
+			"column": 41,
+			"character": 1354
+		},
+		"end": {
+			"line": 45,
+			"column": 79,
+			"character": 1392
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`timeLeftWarning` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -1505,7 +1575,7 @@ export default function SortUsers($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
-=== 1418 src/lib/users/SortUsers.svelte	warnings.json
+=== 2447 src/lib/users/SortUsers.svelte	warnings.json
 [
 	{
 		"code": "event_directive_deprecated",
@@ -1519,6 +1589,20 @@ export default function SortUsers($$renderer, $$props) {
 			"line": 19,
 			"column": 4,
 			"character": 416
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 37,
+			"column": 10,
+			"character": 1110
+		},
+		"end": {
+			"line": 37,
+			"column": 53,
+			"character": 1153
 		}
 	},
 	{
@@ -1536,6 +1620,20 @@ export default function SortUsers($$renderer, $$props) {
 		}
 	},
 	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 38,
+			"column": 10,
+			"character": 1250
+		},
+		"end": {
+			"line": 38,
+			"column": 55,
+			"character": 1295
+		}
+	},
+	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
@@ -1547,6 +1645,20 @@ export default function SortUsers($$renderer, $$props) {
 			"line": 38,
 			"column": 112,
 			"character": 1352
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 39,
+			"column": 10,
+			"character": 1412
+		},
+		"end": {
+			"line": 39,
+			"column": 60,
+			"character": 1462
 		}
 	},
 	{

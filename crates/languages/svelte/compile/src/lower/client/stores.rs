@@ -1,3 +1,4 @@
+use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::{BindingPattern, Statement, VariableDeclarationKind};
 use oxc_span::SPAN;
 
@@ -16,7 +17,15 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let mut setup: Vec<_> = (self.stores.iter())
             .map(|name| {
                 let store = rewrite.store_of(name);
+                let validate = self.development.dev.then(|| {
+                    let store = store.clone_in(b.allocator());
+                    b.runtime("validate_store", [store, b.string(&name[1..])])
+                });
                 let get = b.runtime("store_get", [store, b.string(name), b.id("$$stores")]);
+                let get = match validate {
+                    Some(validate) => b.sequence([validate, get]),
+                    None => get,
+                };
                 b.const_(name, b.thunk(get))
             })
             .collect();

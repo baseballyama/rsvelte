@@ -99,18 +99,42 @@ fn expected() -> Vec<String> {
             "  Type 'never' has no construct signatures.".to_owned(),
         ]
     };
+    let dynamic = |name: &str, lines: Vec<String>| {
+        let mut deprecated = vec![
+            format!(
+                "src/{name}.svelte(5,1): warning svelte_component_deprecated: \
+                 `<svelte:component>` is deprecated — components are dynamic by default in runes \
+                 mode"
+            ),
+            "https://svelte.dev/e/svelte_component_deprecated".to_owned(),
+        ];
+        deprecated.extend(lines);
+        deprecated
+    };
     let mut expected = Vec::new();
     for suffix in ["JS", "TS"] {
         expected.extend([
-            not_a_component(&format!("Dynamic{suffix}.svelte(5,25)"), "5"),
-            not_a_component(&format!("DynamicNumber{suffix}.svelte(5,25)"), "number"),
+            dynamic(
+                &format!("Dynamic{suffix}"),
+                not_a_component(&format!("Dynamic{suffix}.svelte(5,25)"), "5"),
+            ),
+            dynamic(
+                &format!("DynamicNumber{suffix}"),
+                not_a_component(&format!("DynamicNumber{suffix}.svelte(5,25)"), "number"),
+            ),
             not_a_component(&format!("Five{suffix}.svelte(5,2)"), "5"),
             not_a_component(&format!("Number{suffix}.svelte(5,2)"), "number"),
             never(&format!("Null{suffix}.svelte(5,2)")),
             never(&format!("Undefined{suffix}.svelte(5,2)")),
-            never(&format!("DynamicNull{suffix}.svelte(5,26)")),
+            dynamic(
+                &format!("DynamicNull{suffix}"),
+                never(&format!("DynamicNull{suffix}.svelte(5,26)")),
+            ),
             never(&format!("Function{suffix}.svelte(5,2)")),
-            never(&format!("DynamicFunction{suffix}.svelte(5,26)")),
+            dynamic(
+                &format!("DynamicFunction{suffix}"),
+                never(&format!("DynamicFunction{suffix}.svelte(5,26)")),
+            ),
             never(&format!("Member{suffix}.svelte(5,4)")),
         ]);
     }

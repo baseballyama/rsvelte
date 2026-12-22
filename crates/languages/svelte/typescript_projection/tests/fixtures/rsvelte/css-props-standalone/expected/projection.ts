@@ -1,12 +1,12 @@
 ;
-import C from './C.svelte';;
+import C from './C.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	let /** @typedef {{ show?: boolean, w?: number }} $$ComponentProps *//** @type {$$ComponentProps} */ { show = true, w = 1 } = $props();
+		let /** @typedef {{ show?: boolean, w?: number }} $$ComponentProps *//** @type {$$ComponentProps} */ { show = true, w = 1 } = $props();
 	let items = $state([1]);
 
 ;

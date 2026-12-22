@@ -8,7 +8,7 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_syntax::svelte_diagnostics::{error, warning};
 use rsvelte_svelte_syntax::syntax_tree::{Component, Script};
-use rsvelte_typescript_tree::{ProgramIdentifier, Tree};
+use rsvelte_typescript_tree::{ProgramIdentifier, Tree, document_span};
 
 use crate::analyze::Analysis;
 use crate::compiler_syntax_tree::CompilerSyntaxTree;
@@ -103,6 +103,7 @@ impl CompileWarnings {
         "a11y_role_supports_aria_props_implicit",
         "a11y_unknown_aria_attribute",
         "a11y_unknown_role",
+        "action_deprecated",
         "attribute_avoid_is",
         "attribute_global_event_reference",
         "attribute_illegal_colon",
@@ -111,15 +112,19 @@ impl CompileWarnings {
         "bidirectional_control_characters",
         "bind_invalid_each_rest",
         "block_empty",
+        "class_directive_deprecated",
         "component_name_lowercase",
+        "const_tag_deprecated",
         "css_unused_selector",
         "custom_element_props_identifier",
+        "debug_tag_deprecated",
         "element_implicitly_closed",
         "element_invalid_self_closing_tag",
         "event_directive_deprecated",
         "export_let_unused",
         "legacy_code",
         "legacy_component_creation",
+        "let_directive_deprecated",
         "node_invalid_placement_ssr",
         "non_reactive_update",
         "options_deprecated_accessors",
@@ -130,11 +135,14 @@ impl CompileWarnings {
         "reactive_declaration_invalid_placement",
         "script_context_deprecated",
         "script_unknown_attribute",
+        "slot_attribute_deprecated",
         "slot_element_deprecated",
+        "slots_deprecated",
         "state_referenced_locally",
         "store_rune_conflict",
         "svelte_component_deprecated",
         "svelte_element_invalid_this",
+        "svelte_fragment_deprecated",
         "svelte_self_deprecated",
         "unknown_code",
     ];
@@ -222,14 +230,15 @@ pub fn warnings(
     ));
     declaration_errors(component, resolution, runes, &mut out.errors);
     let mut found = Found::default();
-    let custom_options = component.svelte_option(source, "customElement").is_some();
+    let is_custom_element =
+        component.svelte_option(source, "customElement").is_some() || options.custom_element;
     let none = rustc_hash::FxHashMap::default();
     let exported = if runes {
         resolution.exported_by_specifier()
     } else {
         &none
     };
-    setup::warnings(component, source, runes, options, &mut found);
+    setup::warnings(component, source, options, &mut found);
     script::walk(
         &Scripts::of(component),
         Some(compiler_syntax_tree),
@@ -254,7 +263,7 @@ pub fn warnings(
             source,
             resolution,
             runes,
-            custom_element: custom_options || options.custom_element,
+            custom_element: is_custom_element,
             name: &name,
             basename,
         },
@@ -272,7 +281,7 @@ pub fn warnings(
             .event_directive
             .filter(|_| template.event_attributes),
         first_slot,
-        custom_options || options.custom_element,
+        is_custom_element,
         &mut out.errors,
     );
     if runes {
@@ -281,6 +290,7 @@ pub fn warnings(
         unused_exports(component, resolution, source, &mut found);
         state_exports(component, resolution, &mut out.errors);
     }
+    late_deprecations(component, resolution, source, is_custom_element, &mut found);
     if let Some(Ok(sheet)) = component.style.as_ref().map(|s| &s.sheet)
         && let Some(found) = stylesheet_analysis::first_error(&sheet.rules, source)
     {
@@ -302,6 +312,35 @@ pub fn warnings(
     }
     out.warnings = found.into_iter().map(|(_, warning)| warning).collect();
     out
+}
+
+/// The deprecations upstream warns about once the walks end: `context="module"`, then each read
+/// of `$$slots` outside a custom element.
+fn late_deprecations(
+    component: &Component,
+    resolution: &Resolution,
+    source: &str,
+    custom_element: bool,
+    found: &mut Found,
+) {
+    setup::script_context(component, source, found);
+    if custom_element {
+        return;
+    }
+    for (_, references) in resolution.unbound(|name| name == "$$slots") {
+        for reference in references {
+            found.push(
+                found::Stage::Bindings,
+                0,
+                warning(
+                    "slots_deprecated",
+                    "`$$slots` is deprecated. Check whether the corresponding snippet prop was \
+                        provided instead",
+                    document_span(resolution.reference_span(reference)),
+                ),
+            );
+        }
+    }
 }
 
 /// `css_unused_selector`, kept and marked ignored when the comment before `<style>` ignores it.
@@ -401,5 +440,62 @@ impl<'a> Scripts<'a> {
         ]
         .into_iter()
         .filter_map(|(section, script)| Some((section, script?)))
+    }
+}
+
+/// The nodes `svelte-ignore` comments cover, which also turn off the runtime checks a development
+/// build adds for the codes they name.
+#[derive(Debug, Default)]
+pub struct Ignores(Vec<ignore::Region>);
+
+impl Ignores {
+    /// The regions of a component compiled in runes mode or not.
+    #[must_use]
+    pub fn of_component(
+        component: &Component,
+        compiler_syntax_tree: &CompilerSyntaxTree,
+        source: &str,
+        runes: bool,
+    ) -> Self {
+        if !source.contains("svelte-ignore") {
+            return Self::default();
+        }
+        let mut found = Found::default();
+        Self(ignore::regions(
+            component,
+            compiler_syntax_tree,
+            source,
+            runes,
+            &mut found,
+        ))
+    }
+
+    /// The regions of a `.svelte.js` or `.svelte.ts` module.
+    #[must_use]
+    pub fn of_module(javascript: &Tree, program: ProgramIdentifier, source: &str) -> Self {
+        if !source.contains("svelte-ignore") {
+            return Self::default();
+        }
+        let scripts = Scripts {
+            javascript,
+            module: Some(ScriptPart {
+                program,
+                content: Span::new(0, source.len() as u32),
+            }),
+            instance: None,
+            file: true,
+        };
+        let mut found = Found::default();
+        Self(ignore::module_regions(&scripts, source, &mut found))
+    }
+
+    /// Whether a comment naming `code` covers the node at `span`.
+    #[must_use]
+    pub fn covers(&self, span: Span, code: &str) -> bool {
+        self.0.iter().any(|r| {
+            r.span.start_offset <= span.start_offset
+                && span.end_offset <= r.span.end_offset
+                && r.codes.iter().any(|c| c == code)
+        })
     }
 }

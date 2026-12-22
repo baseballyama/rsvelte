@@ -7,6 +7,7 @@ use oxc_ast::ast::{
 };
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_semantic::SymbolId;
+use oxc_span::GetSpan;
 use rsvelte_svelte_semantic::resolve::{BindingKind, Resolution};
 
 use super::ScriptRewrite;
@@ -15,14 +16,49 @@ use crate::lower::Builder;
 use crate::lower::builder::Runtime;
 use crate::lower::javascript::member_root;
 
+/// Whose binding a setter writes, which decides what upstream gives the assignment it builds.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(in crate::lower) enum Bound {
+    /// An element's `bind:`, whose `svelte-ignore`s the assignment inherits.
+    Directive,
+    /// A component's or a `bind:this`'s, which upstream builds apart from the binding, so it
+    /// inherits none of its `svelte-ignore`s; the path to it leaves the write without `$.assign`.
+    Built,
+    /// `<svelte:self>`'s, whose write upstream checks.
+    SelfReference,
+}
+
+/// What the `$$value` a binding's setter writes carries over from the binding.
+#[derive(Clone, Copy)]
+pub(in crate::lower) struct Setter {
+    /// The value is an element's, which upstream never proxies.
+    pub primitive: bool,
+    /// The binding sits where `svelte-ignore ownership_invalid_mutation` reaches, which upstream
+    /// copies onto the assignment it builds.
+    pub mutation_ignored: bool,
+}
+
+impl Setter {
+    pub(in crate::lower) const NONE: Self = Self {
+        primitive: false,
+        mutation_ignored: false,
+    };
+}
+
 impl<'o> ScriptRewrite<'_, 'o> {
     /// `target = $$value`, rewritten: the setter of a binding to `target`.
     pub(in crate::lower) fn binding_assignment(
         &mut self,
         target: &Expression<'_>,
         primitive: bool,
+        bound: Bound,
     ) -> Expression<'o> {
         let b = self.b;
+        let setter = Setter {
+            primitive,
+            mutation_ignored: bound == Bound::Directive
+                && self.ignored(target.span(), "ownership_invalid_mutation"),
+        };
         let target = match target
             .get_inner_expression()
             .clone_in_with_semantic_ids(b.allocator())
@@ -33,9 +69,12 @@ impl<'o> ScriptRewrite<'_, 'o> {
             member => SimpleAssignmentTarget::from(member.into_member_expression()),
         };
         let mut assignment = b.assign(AssignmentOperator::Assign, target.into(), b.id("$$value"));
-        self.primitive = primitive;
+        if bound != Bound::SelfReference {
+            self.unchecked.push(GetSpan::span(&assignment));
+        }
+        self.setter = setter;
         self.visit_expression(&mut assignment);
-        self.primitive = false;
+        self.setter = Setter::NONE;
         assignment
     }
 
@@ -70,7 +109,7 @@ impl<'o> ScriptRewrite<'_, 'o> {
             return None;
         }
         let operator = assignment.operator;
-        let proxy = !self.primitive
+        let proxy = !self.setter.primitive
             && info.kind == BindingKind::State
             && matches!(
                 operator,

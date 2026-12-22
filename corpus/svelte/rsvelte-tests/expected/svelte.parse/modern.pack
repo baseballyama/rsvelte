@@ -24,7 +24,7 @@ c0415b6ec3f01c607804c0012ab928f86a535e62d4e9dd5bc17b4b2807488727
 c8a9433ed05b3100abef16655823c2499c91a7ec26486935d39b4ae9bf7fb3a5
 
 === 65 js/apps/npm/vite-plugin-svelte/__tests__/compile.spec.js/1bea45ab09420e16.svelte	ast.sha256
-e35ac4b3ed41c8f446e8f7ba4b21d9b7f389ba29d23a8297be917507465b63c5
+c7c5d81816d18e94a4612b3b9ccf4d79094aeb77c993da509e1481b6f52a5b77
 
 === 65 js/apps/npm/vite-plugin-svelte/__tests__/compile.spec.js/aaf89749a9f10b5c.svelte	ast.sha256
 feb71c6b4768a0726d8981700c847c611c72fbe9cec84c5a8549546e35da8f04
@@ -77,10 +77,10 @@ f9981eac2f44817020f2ac506945873ef9f5d1bc7a0169f771317a11d8366242
 === 65 rsvelte_capi/envelope/css_block_yields_css_object_with_documented_fields/ac5f7fe4cd275a44.svelte	ast.sha256
 78a5602e3a4d31671957304afe3e4e50b95ff219b672de350b661e5f3bae3a55
 
-=== 223 rsvelte_capi/envelope/parse_error_returns_ok_false_envelope/8e1bcd9b9718852e.svelte	error.json
+=== 230 rsvelte_capi/envelope/parse_error_returns_ok_false_envelope/8e1bcd9b9718852e.svelte	error.json
 {
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
 	"start": {
 		"line": 1,
 		"column": 17,
@@ -1813,10 +1813,10 @@ f9badea979f5537501b8d81bc4c9012ac7b3d5e24a1be599ef3e3bc51a499219
 	}
 }
 
-=== 219 rsvelte_language_server/folding/tests/no_input_panics/2a41f21ad90803ef.svelte	error.json
+=== 226 rsvelte_language_server/folding/tests/no_input_panics/2a41f21ad90803ef.svelte	error.json
 {
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
 	"start": {
 		"line": 1,
 		"column": 1,
@@ -2170,10 +2170,10 @@ d6c562083b76fd00ca8f5c35606e30c721640eae39d74e4144d6458141555a7f
 === 65 rsvelte_language_server/hover/tests/an_attribute_hover_carries_its_range/c0d262fbc96b450d.svelte	ast.sha256
 1e4b6399a8ed2899a26f5513f13e7c5cbadf94c339e80ca4236e1f1c1ec7ad5a
 
-=== 219 rsvelte_language_server/hover/tests/at_tags_hover/1dbb24bfa4df915d.svelte	error.json
+=== 226 rsvelte_language_server/hover/tests/at_tags_hover/1dbb24bfa4df915d.svelte	error.json
 {
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
 	"start": {
 		"line": 1,
 		"column": 7,
@@ -3270,7 +3270,7 @@ bf404b9f2036e5092a79ad08d4ce59221dcc5a068b887443a57fa241aa9f144e
 ffb7dc2a0084ab98bdcd9ae98e1f4c2fcf73da72376e61762d72093112dca1e1
 
 === 65 rsvelte_language_server/tsgo_overlay/tests/preprocessing_composes_original_preprocessed_and_tsx_positions/4373c10cdb5ed3d0.svelte	ast.sha256
-faa1a80c1ef00e1b7162d24b059c358cb529916005dfe20d26253285db73edd6
+310c07a992989a7a360b0edf5a8261f092510ff95f84d25249ee70017c353420
 
 === 65 rsvelte_language_server/tsgo_overlay/tests/preprocessing_composes_original_preprocessed_and_tsx_positions/9f9d2f54471fdf17.svelte	ast.sha256
 693a1d24b5bc6e0a839fcbe7dcfc12d2fec71bf1dfc9241406e2341baa4661d6
@@ -3376,10 +3376,10 @@ aa878cc9feaa2efea8da029e0ac7974579d347107e14e4740701cbbdb203de1a
 === 65 rsvelte_language_server/tsgo_symbols/tests/a_module_script_end_is_not_the_instance_script_end/7e4e8cbc41a0cbbb.svelte	ast.sha256
 3ca1f3f59d079dbb93f7a76c3db0244eabb8871fd79a5a8c5325e5e876c89b1c
 
-=== 219 rsvelte_language_server/tsgo_symbols/tests/a_result_without_anonymous_functions_is_left_alone/477348a05994e72e.svelte	error.json
+=== 226 rsvelte_language_server/tsgo_symbols/tests/a_result_without_anonymous_functions_is_left_alone/477348a05994e72e.svelte	error.json
 {
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
 	"start": {
 		"line": 1,
 		"column": 4,
@@ -4189,7 +4189,7 @@ e17eb74ec1f8c25d091ba3dc1625981f6fa19df58604cb71547670963888de51
 a94b51ac4bed4f8799043aee72a6bfb0b47a6a06ac2fe5c3673991ce3514bfe1
 
 === 65 rsvelte_projection/script_kind/tests/matches_upstream_where_the_substring_scan_did_not/a20a180f5ca26356.svelte	ast.sha256
-43ab542f62c10425a2d4f49e3c0179306d10bb42bb4366c4de5db4804a98cbd0
+77b1b7bd757bda11a39809d79b29edbaedaad8e63f35040b6e6c7ebdf3ad5359
 
 === 65 rsvelte_projection/script_kind/tests/matches_upstream_where_the_substring_scan_did_not/cce8edd6ae9360e3.svelte	ast.sha256
 40108ee20544805731c09015042365e1ed1a3478de1b6b7cfbae638f75916015
@@ -4392,10 +4392,10 @@ dea1df2d9a9938d68c3c5a5ceff00d5fa4ce611d4c03c64a2e96dd8a0638d0b7
 === 65 rsvelte_projection/svelte2tsx/script/stores/tests/props_id_rune_next_to_props_declaration_is_not_a_store/7d8614a62c3f9ead.svelte	ast.sha256
 d63015dadf3f48b68f3e0027b302612c4428d893a6128ca756f46bca60dfa827
 
-=== 223 rsvelte_projection/svelte2tsx/script/stores/tests/props_id_rune_next_to_props_declaration_is_not_a_store/c1144c764992de79.svelte	error.json
+=== 262 rsvelte_projection/svelte2tsx/script/stores/tests/props_id_rune_next_to_props_declaration_is_not_a_store/c1144c764992de79.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 13,
@@ -4444,10 +4444,10 @@ ba94f7aa8cda7e617ea08b82e0d8bbbafee7908a89a482f476cc0d32dd532d8a
 === 65 rsvelte_projection/svelte2tsx/script/tests/late_same_name_binding_keeps_earlier_dollar_call_out_of_runes_mode/db69c2b4886b6d43.svelte	ast.sha256
 ab646297a93b66fee7f1ce18d0f072e8a8876abc87f8e85acef95789cab1ea93
 
-=== 221 rsvelte_projection/svelte2tsx/script/tests/module_script_exported_interface_dollar_props_throws/6f1a3ee68490bdbe.svelte	error.json
+=== 260 rsvelte_projection/svelte2tsx/script/tests/module_script_exported_interface_dollar_props_throws/6f1a3ee68490bdbe.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 7,
@@ -4460,10 +4460,10 @@ ab646297a93b66fee7f1ce18d0f072e8a8876abc87f8e85acef95789cab1ea93
 	}
 }
 
-=== 240 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_events_throws/7912b9ac275589fe.svelte	error.json
+=== 279 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_events_throws/7912b9ac275589fe.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "The keyword 'interface' is reserved\nhttps://svelte.dev/e/js_parse_error",
+	"message": "The keyword 'interface' is reserved (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 0,
@@ -4476,10 +4476,10 @@ ab646297a93b66fee7f1ce18d0f072e8a8876abc87f8e85acef95789cab1ea93
 	}
 }
 
-=== 240 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_props_throws/352fcc03b20230c6.svelte	error.json
+=== 279 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_props_throws/352fcc03b20230c6.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "The keyword 'interface' is reserved\nhttps://svelte.dev/e/js_parse_error",
+	"message": "The keyword 'interface' is reserved (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 0,
@@ -4492,10 +4492,10 @@ ab646297a93b66fee7f1ce18d0f072e8a8876abc87f8e85acef95789cab1ea93
 	}
 }
 
-=== 240 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_slots_throws/509b97563cda3059.svelte	error.json
+=== 279 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_slots_throws/509b97563cda3059.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "The keyword 'interface' is reserved\nhttps://svelte.dev/e/js_parse_error",
+	"message": "The keyword 'interface' is reserved (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 0,
@@ -4508,26 +4508,10 @@ ab646297a93b66fee7f1ce18d0f072e8a8876abc87f8e85acef95789cab1ea93
 	}
 }
 
-=== 221 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_events_throws/1b161dfe8e55cab0.svelte	error.json
+=== 260 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_events_throws/1b161dfe8e55cab0.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 2,
-		"column": 5,
-		"character": 31
-	},
-	"end": {
-		"line": 2,
-		"column": 5,
-		"character": 31
-	}
-}
-
-=== 221 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_props_throws/eaa03a9c78c87a89.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 5,
@@ -4540,10 +4524,26 @@ ab646297a93b66fee7f1ce18d0f072e8a8876abc87f8e85acef95789cab1ea93
 	}
 }
 
-=== 221 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_slots_throws/fa4fcf48fd739f6d.svelte	error.json
+=== 260 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_props_throws/eaa03a9c78c87a89.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 5,
+		"character": 31
+	},
+	"end": {
+		"line": 2,
+		"column": 5,
+		"character": 31
+	}
+}
+
+=== 260 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_slots_throws/fa4fcf48fd739f6d.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 5,
@@ -6072,10 +6072,10 @@ e42007d830126aee3d94fe0e0d6355658501f5e1c54bbb23d3bad58cac305bed
 === 65 rsvelte_projection/svelte2tsx_event_dispatcher_2157/a_template_dispatch_never_resolves_an_identifier/6d3579c75616de68.svelte	ast.sha256
 7bb42084537043c6cbd4764d38234432f79bad6df5aeacfbc6d291f291370db9
 
-=== 225 rsvelte_projection/svelte2tsx_event_dispatcher_2157/a_typed_dispatchers_own_dispatch_calls_are_not_scanned/2d878381cb5c90fb.svelte	error.json
+=== 264 rsvelte_projection/svelte2tsx_event_dispatcher_2157/a_typed_dispatchers_own_dispatch_calls_are_not_scanned/2d878381cb5c90fb.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 3,
 		"column": 53,
@@ -6091,10 +6091,10 @@ e42007d830126aee3d94fe0e0d6355658501f5e1c54bbb23d3bad58cac305bed
 === 65 rsvelte_projection/svelte2tsx_event_dispatcher_2157/aliased_create_event_dispatcher_import_is_recognised/c6d3aea8a6a844f1.svelte	ast.sha256
 e3f4d5e3767147abc4ad78be156e3996da5aad421b055d51dc1265fd6203ebfb
 
-=== 225 rsvelte_projection/svelte2tsx_event_dispatcher_2157/an_event_declared_by_two_typed_dispatchers_also_becomes_a_custom_event/b01fa1aa066f852e.svelte	error.json
+=== 264 rsvelte_projection/svelte2tsx_event_dispatcher_2157/an_event_declared_by_two_typed_dispatchers_also_becomes_a_custom_event/b01fa1aa066f852e.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 3,
 		"column": 54,
@@ -6116,10 +6116,10 @@ cf2f311460894ff2599c81ef6c7e1cfe46335b4ec2bab6c9927715681e512518
 === 65 rsvelte_projection/svelte2tsx_event_dispatcher_2157/dispatcher_factory_must_come_from_the_svelte_import/f2850978a27bb0d5.svelte	ast.sha256
 acc1975188d3f43aac18236e69d75a163e3fba65f919784ac937bee9b2eade8e
 
-=== 225 rsvelte_projection/svelte2tsx_event_dispatcher_2157/every_typed_dispatcher_contributes_its_own_event_typings/8d81e5b3fe2e0e7c.svelte	error.json
+=== 264 rsvelte_projection/svelte2tsx_event_dispatcher_2157/every_typed_dispatcher_contributes_its_own_event_typings/8d81e5b3fe2e0e7c.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 3,
 		"column": 54,
@@ -7006,7 +7006,7 @@ caf42239890ff6b4bba87e0d90379874e4989e5ccb7965b07f73641fa9dfdb44
 325282d40f994e3e0ed99869ab113fa4cf99428a7c3abea28bc897a718078667
 
 === 65 rsvelte_projection/svelte2tsx_option_axis/option_axis_matches_official_svelte2tsx/144f8910fdc34ca5.svelte	ast.sha256
-130f902b64a2c5070714f28213fca116962fd9628dd065fb6c932858b54c3227
+52444f686d14d330c925bf9bff24de660e559c8a4d5c7f96ec1ab234569d137a
 
 === 65 rsvelte_projection/svelte2tsx_option_axis/option_axis_matches_official_svelte2tsx/9f03c8fc5d8e3342.svelte	ast.sha256
 64e13328580d5495516657274a5317781bfe40a0231e2527a493f8118d895edc

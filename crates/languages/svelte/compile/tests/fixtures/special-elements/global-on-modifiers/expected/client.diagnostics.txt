@@ -1,0 +1,6 @@
+warning event_directive_deprecated 1:16-1:53 Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead
+    https://svelte.dev/e/event_directive_deprecated
+warning event_directive_deprecated 1:72-1:104 Using `on:touchmove` to listen to the touchmove event is deprecated. Use `on` from `svelte/events` with `{ passive: false }` instead
+    https://svelte.dev/e/event_directive_deprecated
+warning event_directive_deprecated 1:119-1:159 Using `on:keydown` to listen to the keydown event is deprecated. Use the event attribute `onkeydowncapture` instead
+    https://svelte.dev/e/event_directive_deprecated

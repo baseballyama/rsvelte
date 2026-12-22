@@ -234,12 +234,8 @@ impl Printer<'_> {
             Node::UnmappedSource(span) => self.output.push(span.text(self.source)),
             Node::Commented { comments, value } => self.commented(comments, value),
             Node::IgnoredRange(value) => self.ignored_range(value),
-            Node::Ignored(statement) => {
-                self.output.push("// @ts-ignore\n");
-                self.indentation();
-                self.node(statement);
-                self.output.push(";\n");
-            }
+            Node::Ignored(statement) => self.ignored(statement),
+            Node::Moved(span) => self.moved(span),
             Node::Parenthesized(value) => {
                 self.output.push("(");
                 self.node(value);
@@ -258,6 +254,22 @@ impl Printer<'_> {
             Node::TypeParameter { .. } => unreachable!("type parameters are printed as a list"),
             node => self.contract_node(node),
         }
+    }
+
+    fn ignored(&mut self, statement: NodeIdentifier) {
+        self.output.push("// @ts-ignore\n");
+        self.indentation();
+        self.node(statement);
+        self.output.push(";\n");
+    }
+
+    /// The statement at `span` and a point at its end, where TypeScript inserts after it.
+    fn moved(&mut self, span: Span) {
+        self.output.copy(self.source, span);
+        self.output.mark(span.end_offset);
+        let end = Span::new(span.end_offset, span.end_offset);
+        self.output.atom("", end);
+        self.output.push(";\n");
     }
 
     /// `value` after `comments`, each on lines of their own.

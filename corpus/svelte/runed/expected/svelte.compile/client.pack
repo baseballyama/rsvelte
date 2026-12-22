@@ -1628,7 +1628,7 @@ export default function Resource($$anchor, $$props) {
 		--fg: #ffffff20;
 	}
 
-=== 8581 sites/docs/src/lib/components/demos/scroll-state.svelte	js
+=== 8481 sites/docs/src/lib/components/demos/scroll-state.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -1903,16 +1903,10 @@ export default function Scroll_state($$anchor, $$props) {
 
 	$.reset(div);
 
-	$.template_effect(
-		($0, $1) => {
-			$.set_style(div_3, `width: ${scroll.progress.y ?? ''}%;`);
-			$.set_style(div_6, `height: ${scroll.progress.x ?? ''}%;`);
-		},
-		[
-			() => scroll.progress.x.toFixed(0),
-			() => scroll.progress.y.toFixed(0)
-		]
-	);
+	$.template_effect(() => {
+		$.set_style(div_3, `width: ${scroll.progress.y ?? ''}%;`);
+		$.set_style(div_6, `height: ${scroll.progress.x ?? ''}%;`);
+	});
 
 	$.append($$anchor, div);
 	$.pop();

@@ -679,6 +679,24 @@ export default function Settings_module($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
+=== 310 src/routes/(admin)/account/(menu)/settings/settings_module.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 97,
+			"column": 8,
+			"character": 2516
+		},
+		"end": {
+			"line": 97,
+			"column": 34,
+			"character": 2542
+		}
+	}
+]
+
 === 673 src/routes/(admin)/account/+layout.svelte	js
 import * as $ from 'svelte/internal/server';
 import { invalidate } from "$app/navigation";
@@ -752,6 +770,24 @@ export default function _page($$renderer, $$props) {
 		$$renderer.push(`<!--]--> <div class="mt-4"><input type="submit" class="btn btn-primary mt-3 btn-wide"${$.attr('value', loading ? "..." : "Create Profile")}${$.attr('disabled', loading, true)}/></div></form> <div class="text-sm text-slate-800 mt-14">You are logged in as ${$.escape(user()?.email)}. <br/> <a class="underline" href="/account/sign_out">Sign out</a></div></div></div></div>`);
 	});
 }
+=== 310 src/routes/(admin)/account/create_profile/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 60,
+			"column": 8,
+			"character": 1493
+		},
+		"end": {
+			"line": 60,
+			"column": 34,
+			"character": 1519
+		}
+	}
+]
+
 === 765 src/routes/(admin)/account/select_plan/+page.svelte	js
 import * as $ from 'svelte/internal/server';
 import PricingModule from "../../../(marketing)/pricing/pricing_module.svelte";
@@ -1280,6 +1316,24 @@ export default function _page($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div></div>`);
 	});
 }
+=== 313 src/routes/(marketing)/contact_us/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 115,
+			"column": 10,
+			"character": 3326
+		},
+		"end": {
+			"line": 115,
+			"column": 36,
+			"character": 3352
+		}
+	}
+]
+
 === 678 src/routes/(marketing)/login/+layout.svelte	js
 import * as $ from 'svelte/internal/server';
 

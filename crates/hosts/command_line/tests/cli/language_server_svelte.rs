@@ -406,3 +406,56 @@ fn a_component_closes_a_tag_as_the_official_language_server_does() {
     assert_eq!(closed(&mut client, 1, 7), json!(null));
     client.exit();
 }
+
+#[test]
+fn a_rename_rewrites_the_module_names_in_components_as_written() {
+    let app = "<script lang=\"ts\">\n\timport Button from './lib/Button.svelte';\n\
+               \timport { double } from './math';\n</script>\n";
+    let button = "<script lang=\"ts\">\n\timport { double } from '../math.js';\n</script>\n";
+    let root = Scratch::new(&[
+        ("src/App.svelte", app),
+        ("src/lib/Button.svelte", button),
+        (
+            "src/math.ts",
+            "export const double = (n: number) => n * 2;\n",
+        ),
+    ]);
+    let (mut client, initialized) = Client::start_with(&root, false, &["--no-typescript"]);
+    let renames = &initialized["capabilities"]["workspace"]["fileOperations"]["willRename"];
+    assert_eq!(renames["filters"][0]["pattern"]["glob"], "**/*");
+    // The editor's text of an open component, which it has not saved.
+    let app_path = root.join("src/App.svelte");
+    let edited = app.replace("</script>", "\timport again from './math.js';\n</script>");
+    client.open(&app_path, &edited);
+    let rename = |client: &mut Client, from: &str, to: &str| {
+        let files = json!([{ "oldUri": uri(&root.join(from)), "newUri": uri(&root.join(to)) }]);
+        client.request("workspace/willRenameFiles", &json!({ "files": files }))
+    };
+    let at = |line: u32, start: u32, end: u32| {
+        json!({ "start": { "line": line, "character": start },
+                "end": { "line": line, "character": end } })
+    };
+    let moved = rename(&mut client, "src/math.ts", "src/util/sums.ts");
+    assert_eq!(
+        moved["changes"][uri(&app_path)],
+        json!([
+            { "range": at(2, 25, 31), "newText": "./util/sums" },
+            { "range": at(3, 20, 29), "newText": "./util/sums.js" },
+        ]),
+    );
+    assert_eq!(
+        moved["changes"][uri(&root.join("src/lib/Button.svelte"))],
+        json!([{ "range": at(1, 25, 35), "newText": "../util/sums.js" }]),
+    );
+    // A moved component's own names change only where its folder does.
+    let folder = rename(&mut client, "src/lib", "src/parts/lib");
+    assert_eq!(
+        folder["changes"][uri(&app_path)],
+        json!([{ "range": at(1, 21, 40), "newText": "./parts/lib/Button.svelte" }]),
+    );
+    assert_eq!(
+        folder["changes"][uri(&root.join("src/lib/Button.svelte"))],
+        json!([{ "range": at(1, 25, 35), "newText": "../../math.js" }]),
+    );
+    client.exit();
+}

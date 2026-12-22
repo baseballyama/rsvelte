@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
-import { createRequire, stripTypeScriptTypes } from 'node:module';
+import { stripTypeScriptTypes } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -17,8 +17,6 @@ const CHROME =
 	process.env.RSVELTE_BROWSER ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const CASES = path.join(ROOT, 'crates/bridges/svelte_to_vue_vapor/tests/fixtures');
 const SVELTE = fs.realpathSync(path.join(import.meta.dirname, '../node_modules/svelte'));
-const requireSvelte = createRequire(path.join(SVELTE, 'package.json'));
-const CLSX = requireSvelte.resolve('clsx').replace(/\.js$/, '.mjs');
 const VUE = path.join(
 	import.meta.dirname,
 	'../node_modules/vue-vapor/dist/vue.runtime-with-vapor.esm-browser.prod.js',
@@ -66,7 +64,6 @@ test(
 			'svelte/internal/flags/async': '/svelte/src/internal/flags/async.js',
 			'#client/constants': '/svelte/src/internal/client/constants.js',
 			'esm-env': '/environment.js',
-			clsx: '/clsx.js',
 		};
 		const server = http.createServer((request, response) => {
 			try {
@@ -101,11 +98,9 @@ test(
 							? RUNNER
 							: url.pathname === '/vue.js'
 								? VUE
-								: url.pathname === '/clsx.js'
-									? CLSX
-									: url.pathname.startsWith('/svelte/')
-										? path.join(SVELTE, url.pathname.slice('/svelte/'.length))
-										: undefined;
+								: url.pathname.startsWith('/svelte/')
+									? path.join(SVELTE, url.pathname.slice('/svelte/'.length))
+									: undefined;
 					if (
 						!file ||
 						(url.pathname.startsWith('/svelte/') && path.relative(SVELTE, file).startsWith('..'))

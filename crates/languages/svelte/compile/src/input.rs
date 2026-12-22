@@ -26,6 +26,27 @@ pub enum Renderer {
     Dom,
 }
 
+/// The official `dev` and `hmr` options.
+///
+/// A development build checks at runtime what a production one trusts and records where each
+/// node came from; hot module replacement lets a client component be swapped while it runs.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Development {
+    pub dev: bool,
+    pub hmr: bool,
+}
+
+impl Development {
+    pub const DEV: Self = Self {
+        dev: true,
+        hmr: false,
+    };
+    pub const HMR: Self = Self {
+        dev: true,
+        hmr: true,
+    };
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Target {
     Client,

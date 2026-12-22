@@ -3851,10 +3851,10 @@ bfdd95983e19d7afdfe8e7d9c36f40e5be59fa800770015818388e35b40a15a9
 	}
 }
 
-=== 223 each_block_as_const/each_block_with_as_typeannotation_alias/777574d3543f09b6.svelte	error.json
+=== 262 each_block_as_const/each_block_with_as_typeannotation_alias/777574d3543f09b6.svelte	error.json
 {
-	"code": "expected_token",
-	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
 		"column": 25,
@@ -3922,7 +3922,7 @@ e02c0a3d080793b47f6672f9ebfeb04956a11d31b56bd2bd4d23d6cc0a872b91
 7f37c4ea99cedfeaa4bcf2eb7bffefea60cfbff76d552bc765fcda91005bee77
 
 === 65 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/b86d645a8f1d74dc.svelte	ast.sha256
-6d05432e6d68574bbcc2e27e311f5cc9e52783545e2fbb3f99dd9720ff28a2b0
+dd9ec3b84936a31d543e49fa889583d8fe55d3fa2c6af1a790809c48c8284c1c
 
 === 65 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/bf42a4ddd55e7558.svelte	ast.sha256
 3f2b625a72d1430cbf70eedded11ec3d0ad1957f211ecbed71c4caf5128465c1
@@ -9028,10 +9028,10 @@ c289b85ce01a4f3534d84f704ceedab1c937a15a1842a3c45babaaae739a136c
 	}
 }
 
-=== 223 js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/4359fe0ee1f2b351.svelte	error.json
+=== 230 js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/4359fe0ee1f2b351.svelte	error.json
 {
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
 	"start": {
 		"line": 1,
 		"column": 48,
@@ -11909,229 +11909,47 @@ dd49f01c811da743c2ad208b2cd0ac83e354041e4b6f5daa40ebe2d2cf2b9339
 === 65 malformed_markup_positions/well_formed_markup_still_compiles/f4120cad1616bb13.svelte	ast.sha256
 51574dbd4dbb6c2a4e8b9f53d0f5526a127afd1aef46805ff28be85c6676f60b
 
-=== 221 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2cd944404c6f582d.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 3,
-		"column": 5,
-		"character": 54
-	},
-	"end": {
-		"line": 3,
-		"column": 5,
-		"character": 54
-	}
-}
+=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2cd944404c6f582d.svelte	ast.sha256
+1ae5b27b54b39de896d757439c34c3dffcf146899e58b2fd2f11a411bf89aad3
 
-=== 235 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2e89c1157ec74951.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unterminated string constant\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 2,
-		"column": 18,
-		"character": 46
-	},
-	"end": {
-		"line": 2,
-		"column": 18,
-		"character": 46
-	}
-}
+=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2e89c1157ec74951.svelte	ast.sha256
+afadcd7c3b15ecea71500fdee21da4c7b73fb54161f9024b6ffa6ee9a383366c
 
-=== 227 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/4e771fa40bd97617.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unterminated comment\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 2,
-		"column": 16,
-		"character": 44
-	},
-	"end": {
-		"line": 2,
-		"column": 16,
-		"character": 44
-	}
-}
+=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/4e771fa40bd97617.svelte	ast.sha256
+5b0b1f4d6c1d4cce03ea05e46eca26d625710a3bac3c5b7e3ed9383f36b8ad2c
 
-=== 238 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/7370e3b0d921b9a6.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unterminated regular expression\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 1,
-		"column": 19,
-		"character": 19
-	},
-	"end": {
-		"line": 1,
-		"column": 19,
-		"character": 19
-	}
-}
+=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/7370e3b0d921b9a6.svelte	ast.sha256
+0ac3c3a685c3e715734432a638a2748025f9449e6a777884e6dea5f65c8f81a5
 
-=== 235 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/739c024643461abe.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unterminated string constant\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 2,
-		"column": 18,
-		"character": 46
-	},
-	"end": {
-		"line": 2,
-		"column": 18,
-		"character": 46
-	}
-}
+=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/739c024643461abe.svelte	ast.sha256
+3fdee971d23c9d43ebc6e4eea6ea4d492b74a7a50c5e546aaf88c8050e4ef68f
 
-=== 238 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/740eda764e0c6d24.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unterminated regular expression\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 2,
-		"column": 19,
-		"character": 47
-	},
-	"end": {
-		"line": 2,
-		"column": 19,
-		"character": 47
-	}
-}
+=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/740eda764e0c6d24.svelte	ast.sha256
+36c1f934ad960d04c7a7d5acf26ebad4196b042399252f5c2009fb3c905de5e5
 
-=== 228 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/83677579220f056e.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unterminated template\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 2,
-		"column": 19,
-		"character": 47
-	},
-	"end": {
-		"line": 2,
-		"column": 19,
-		"character": 47
-	}
-}
+=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/83677579220f056e.svelte	ast.sha256
+530351eff9f88636b31eca90183f5a6594f44b3d56e741ea261906bac7bbd3a9
 
-=== 235 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/9050855e3dca6c79.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unterminated string constant\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 2,
-		"column": 17,
-		"character": 45
-	},
-	"end": {
-		"line": 2,
-		"column": 17,
-		"character": 45
-	}
-}
+=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/9050855e3dca6c79.svelte	ast.sha256
+7e58ae02fb62c4f2029d58cb56ddced303d274122310cd4d5571a0ac7219f32e
 
-=== 223 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/ac06de890973951c.svelte	error.json
-{
-	"code": "expected_token",
-	"message": "Expected token )\nhttps://svelte.dev/e/expected_token",
-	"start": {
-		"line": 1,
-		"column": 43,
-		"character": 43
-	},
-	"end": {
-		"line": 1,
-		"column": 43,
-		"character": 43
-	}
-}
+=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/ac06de890973951c.svelte	ast.sha256
+c7523f2fc5243f958e4bca006927c998efe1f355811227b4e4aa0535085b79c3
 
-=== 223 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/b6bcad46807ea3c1.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 2,
-		"column": 32,
-		"character": 60
-	},
-	"end": {
-		"line": 2,
-		"column": 32,
-		"character": 60
-	}
-}
+=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/b6bcad46807ea3c1.svelte	ast.sha256
+cf38748edd1834455bca4b917d1cc5c644e3ae3c5d900419b839168771ef13c4
 
-=== 221 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/c5bc4d862a4fa46e.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 2,
-		"column": 5,
-		"character": 26
-	},
-	"end": {
-		"line": 2,
-		"column": 5,
-		"character": 26
-	}
-}
+=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/c5bc4d862a4fa46e.svelte	ast.sha256
+2bf75465a82c862209f24eccd514a1baa38e5cae6c93c3ff145bce43cc476121
 
-=== 228 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/cbcfea7d5e126f53.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unterminated template\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 1,
-		"column": 19,
-		"character": 19
-	},
-	"end": {
-		"line": 1,
-		"column": 19,
-		"character": 19
-	}
-}
+=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/cbcfea7d5e126f53.svelte	ast.sha256
+c9740a4c96f4f8801182abecd807290308e34b8da34e15f8b7848056ec77f4d4
 
-=== 227 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/edb4326baad78ed4.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unterminated comment\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 1,
-		"column": 16,
-		"character": 16
-	},
-	"end": {
-		"line": 1,
-		"column": 16,
-		"character": 16
-	}
-}
+=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/edb4326baad78ed4.svelte	ast.sha256
+4227edd3027c91e31473b031d34b84365589064bb13021789baf6346a49f98af
 
-=== 235 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/f3d69febbb423077.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unterminated string constant\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 1,
-		"column": 18,
-		"character": 18
-	},
-	"end": {
-		"line": 1,
-		"column": 18,
-		"character": 18
-	}
-}
+=== 65 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/f3d69febbb423077.svelte	ast.sha256
+8732abe3bbc452cf1880c9e811814848d7ec59d545d2d9244bd49e3a34401872
 
 === 65 malformed_snippet_header/an_apostrophe_in_a_parameter_comment_is_not_a_string/bba758e354c38861.svelte	ast.sha256
 69dd199f0b97838d7a23bafe41f62be5508b4d228b91211a25b72f600840ac80
@@ -12139,19 +11957,19 @@ dd49f01c811da743c2ad208b2cd0ac83e354041e4b6f5daa40ebe2d2cf2b9339
 === 65 malformed_snippet_header/an_apostrophe_in_a_parameter_comment_is_not_a_string/fdb42f015f7a5656.svelte	ast.sha256
 d44a6043120be92d6eb8b13e82cddb4632687c499c913d028b15c78e21eb56c9
 
-=== 223 malformed_snippet_header/an_optional_parameter_marker_without_lang_ts_fails_after_the_question_mark/8584ad3a7a51e39c.svelte	error.json
+=== 262 malformed_snippet_header/an_optional_parameter_marker_without_lang_ts_fails_after_the_question_mark/8584ad3a7a51e39c.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
-		"column": 16,
-		"character": 16
+		"column": 15,
+		"character": 15
 	},
 	"end": {
 		"line": 1,
-		"column": 16,
-		"character": 16
+		"column": 15,
+		"character": 15
 	}
 }
 
@@ -12173,17 +11991,17 @@ d44a6043120be92d6eb8b13e82cddb4632687c499c913d028b15c78e21eb56c9
 
 === 223 malformed_snippet_header/an_unclosed_snippet_parameter_list_requires_the_closing_paren/4b3afcfbeea8e458.svelte	error.json
 {
-	"code": "expected_token",
-	"message": "Expected token )\nhttps://svelte.dev/e/expected_token",
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
-		"column": 31,
-		"character": 31
+		"column": 21,
+		"character": 21
 	},
 	"end": {
 		"line": 1,
-		"column": 31,
-		"character": 31
+		"column": 21,
+		"character": 21
 	}
 }
 
@@ -12191,7 +12009,7 @@ d44a6043120be92d6eb8b13e82cddb4632687c499c913d028b15c78e21eb56c9
 b10789e19f43a024da1573f41e5f7ac8386123314770832cf8d6e9cf4c9cd378
 
 === 65 malformed_snippet_header/balanced_literals_and_comments_in_a_header_compile/44c6a6bf39a9398d.svelte	ast.sha256
-dd311dd98a7dd0f2ae93a6dff2ad534c89458d8bfaa591a4f03ff78be64ec1db
+3aee148f416c119baeeb555a3c6c5bd78f17e16ac03317db91f75f4bb8d56162
 
 === 65 malformed_snippet_header/balanced_literals_and_comments_in_a_header_compile/483c1f44d6379435.svelte	ast.sha256
 bd9478dc660deb720da6404e169551d7794a7b3886c26f67464bfb9cbef2f188
@@ -12200,13 +12018,13 @@ bd9478dc660deb720da6404e169551d7794a7b3886c26f67464bfb9cbef2f188
 c5c60c521ea2fd0eec569acd35c04ad563ef6d4d961856dba614a0e5856d5918
 
 === 65 malformed_snippet_header/balanced_literals_and_comments_in_a_header_compile/86694d4fc5f9bbf9.svelte	ast.sha256
-2f81456aaab02ada1564d75c213cb350f52ea2db76f50f36c4fe75d9ce10eada
+1b7dbdfb5a64c2fcd6e37786b31b41adcaaec080fa31c282760f7d0c84ebc18d
 
 === 65 malformed_snippet_header/balanced_literals_and_comments_in_a_header_compile/877d2d02e603fddb.svelte	ast.sha256
-3286685870cb33c40b4e41fbf4795d921c3e6eaea2f79c8f86f261d232e4e984
+e578e92178aae834b16677375ec7500c23351a481dafab8ab5321313146b1bc1
 
 === 65 malformed_snippet_header/balanced_literals_and_comments_in_a_header_compile/88fd777b751b3c9a.svelte	ast.sha256
-b9c44b482914f62dc87bbbb66400794ed1f990b4cc9fb05254783ba2f88d4c45
+3b9c81981736bbb00ecfcb1bc5b5d0a2ff1652a95e9f7f9d3c822d0dd97ddc19
 
 === 65 malformed_snippet_header/balanced_literals_and_comments_in_a_header_compile/a02c826770bb12c9.svelte	ast.sha256
 81d9bac7e334edd4c65bec3467f98842339ac636bb04d344410262a462e02c9e
@@ -12261,10 +12079,10 @@ f8188478924e1dc2b800a7b36bbe2e8163ab241f414673d3744bf78600c0171f
 	}
 }
 
-=== 263 malformed_snippet_header/type_parameters_are_matched_as_upstream/90bcb294528162d3.svelte	error.json
+=== 228 malformed_snippet_header/type_parameters_are_matched_as_upstream/90bcb294528162d3.svelte	error.json
 {
-	"code": "unterminated_string_constant",
-	"message": "Unterminated string constant\nhttps://svelte.dev/e/unterminated_string_constant",
+	"code": "js_parse_error",
+	"message": "Unterminated template\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 25,
@@ -12277,19 +12095,19 @@ f8188478924e1dc2b800a7b36bbe2e8163ab241f414673d3744bf78600c0171f
 	}
 }
 
-=== 263 malformed_snippet_header/type_parameters_are_matched_as_upstream/bd84f87d4116a0bf.svelte	error.json
+=== 235 malformed_snippet_header/type_parameters_are_matched_as_upstream/bd84f87d4116a0bf.svelte	error.json
 {
-	"code": "unterminated_string_constant",
-	"message": "Unterminated string constant\nhttps://svelte.dev/e/unterminated_string_constant",
+	"code": "js_parse_error",
+	"message": "Unterminated string constant\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
-		"column": 25,
-		"character": 53
+		"column": 24,
+		"character": 52
 	},
 	"end": {
 		"line": 2,
-		"column": 25,
-		"character": 53
+		"column": 24,
+		"character": 52
 	}
 }
 
@@ -14063,10 +13881,10 @@ a46db25130c236323277ae4debf7d6c26d555f659d1397f4f739317b7a19cb4e
 99db85bed0beab86eec88ccc9aef7afa04db7e5c181ea814c2ebefb06acd213a
 
 === 65 parse_ast_comment_attachment_4133/a_comment_before_a_parenthesized_template_expression_is_dropped_with_the_parens/29a76cd13f320fec.svelte	ast.sha256
-2616a8acccdb99623078341999b23770793424fbfb6d8a2c3a7f38764c182acb
+696a6434f0623bdcf0a1ceb8961935ba2698a8d803cde02cf2be06f825173b4a
 
 === 65 parse_ast_comment_attachment_4133/a_comment_before_a_parenthesized_template_expression_is_dropped_with_the_parens/c0fa0bf9bc74b579.svelte	ast.sha256
-be70d6476f3039ff521ad4c0d6d5500c8061f0ee463e6de418c3e1c4c75099d5
+888071a6ae604bee0d4a56d318ba3d8b5bbc3088315d55ce5fcc2042dae4e718
 
 === 65 parse_ast_comment_attachment_4133/a_custom_element_shadow_object_keeps_its_comments/431c28e810fb6b2f.svelte	ast.sha256
 2264f88ff35ee7e72fedffe4f4d0bec046622e022779ac1e50f0ce65c39a8e56
@@ -14087,7 +13905,7 @@ bd6bc2686f669df3d2b9ed134392178e75c50119fcaab9492db46008f645983a
 9638c8ae9c4eff42eac6a6f34cb9aec4ee52b9cb7d71cbad718d4af83969d279
 
 === 65 parse_ast_comment_attachment_4133/the_html_comment_before_a_script_must_be_the_last_node_before_it/16f1c4c836f31f9f.svelte	ast.sha256
-a7ee0b3720172c30c72ca4b26c152f7f7fafac5a6022602330103bdc75b43fcc
+d6f0d0530bd76c013cdff92f3bd28bd0639c99c6aff89fa00791b8c8cf9decda
 
 === 65 parse_ast_comment_attachment_4133/the_html_comment_before_a_script_must_be_the_last_node_before_it/3ff92fdc74cd8679.svelte	ast.sha256
 3f69f17414c7ef441fa76ef501c840d5331453854b8fd4ae749e67110a5e4d5f
@@ -14134,10 +13952,10 @@ ccfe926d7ad15d08e8945d3fc574054701d5e28439e72c0fa1bfdb2922c110d0
 }
 
 === 65 parse_ast_official_shapes/a_snippet_parameter_keeps_its_parenthesized_expressions/510e1a0897c9e254.svelte	ast.sha256
-b72d800a7fd220b569c8695c3dfb4c377d78f353fb7fe7d3e8bac68d29edc525
+1c380f24d2bb26438f98657eaba5f298f09481e4aa547200be7b22114bbfaed9
 
 === 65 parse_ast_official_shapes/a_snippet_parameter_pair_wraps_the_outermost_node_it_encloses/441796d456d60b90.svelte	ast.sha256
-642502543bebfc72497aa9f3d311853e6f4cd709593a5023b684a476f765b667
+107e225b0f7643c02577b2d6e8e3e7ed4751bff53483408cbbf24fbbaf49b866
 
 === 65 parse_ast_official_shapes/a_value_comment_position_counts_utf16_units/00e0e84271a12149.svelte	ast.sha256
 e2134fc1bdb59dcc0c3293856c7b8a05b60e0541a0d1285097a79d1b8f3f5d3e
@@ -14632,19 +14450,19 @@ acb7e35899c1c546be5f7b8b6da829de464e11961717a9e296f600fa3d9cacb1
 === 65 parse_ts_types/type_reference_with_arguments_emits_type_arguments/4215117bda90deb3.svelte	ast.sha256
 b0506574de8d3598f94d8a13d00e7bd4cf88e6aa5b3f49af808150dee2d3a968
 
-=== 223 parser_hardening/declaration_tag_multibyte_type_annotation_does_not_panic/47244ebc480a595e.svelte	error.json
+=== 262 parser_hardening/declaration_tag_multibyte_type_annotation_does_not_panic/47244ebc480a595e.svelte	error.json
 {
-	"code": "expected_token",
-	"message": "Expected token =\nhttps://svelte.dev/e/expected_token",
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
-		"column": 19,
-		"character": 19
+		"column": 22,
+		"character": 22
 	},
 	"end": {
 		"line": 1,
-		"column": 19,
-		"character": 19
+		"column": 22,
+		"character": 22
 	}
 }
 
@@ -14667,10 +14485,10 @@ b0506574de8d3598f94d8a13d00e7bd4cf88e6aa5b3f49af808150dee2d3a968
 === 65 parser_hardening/high_codepoint_type_selector_parses/09576c64dce4eb66.svelte	ast.sha256
 3db360284bba732d7f9b09b2ee107a23a3a7c4132f1108326ff9539d24af4ea2
 
-=== 223 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/0f1f907a1ad44d35.svelte	error.json
+=== 230 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/0f1f907a1ad44d35.svelte	error.json
 {
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
 	"start": {
 		"line": 1,
 		"column": 14,
@@ -14683,10 +14501,10 @@ b0506574de8d3598f94d8a13d00e7bd4cf88e6aa5b3f49af808150dee2d3a968
 	}
 }
 
-=== 223 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/3dd12a7cda8e4165.svelte	error.json
+=== 230 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/3dd12a7cda8e4165.svelte	error.json
 {
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
 	"start": {
 		"line": 1,
 		"column": 20,
@@ -14699,10 +14517,10 @@ b0506574de8d3598f94d8a13d00e7bd4cf88e6aa5b3f49af808150dee2d3a968
 	}
 }
 
-=== 219 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/58cef0969dcf6b6c.svelte	error.json
+=== 226 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/58cef0969dcf6b6c.svelte	error.json
 {
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
 	"start": {
 		"line": 1,
 		"column": 9,
@@ -14715,10 +14533,10 @@ b0506574de8d3598f94d8a13d00e7bd4cf88e6aa5b3f49af808150dee2d3a968
 	}
 }
 
-=== 219 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/8bdf1ffdc0afa0d0.svelte	error.json
+=== 226 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/8bdf1ffdc0afa0d0.svelte	error.json
 {
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
 	"start": {
 		"line": 1,
 		"column": 8,
@@ -14817,10 +14635,10 @@ ccb1ceb652b89ae556df49de422dfad681a04026d666db1630456e07ad13a006
 === 65 pattern_annotation_comment_4398/the_bracket_is_the_pattern_s_own_whatever_it_contains/f723e6897df237ce.svelte	ast.sha256
 6d91d2a07360dada0e38988362d8d2e374bb7a5154760dbb9d633aadd7c3a940
 
-=== 221 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/05b2487cbe722987.svelte	error.json
+=== 260 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/05b2487cbe722987.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 9,
@@ -14833,10 +14651,10 @@ ccb1ceb652b89ae556df49de422dfad681a04026d666db1630456e07ad13a006
 	}
 }
 
-=== 223 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/0987dd6e6407d320.svelte	error.json
+=== 262 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/0987dd6e6407d320.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 13,
@@ -14849,10 +14667,10 @@ ccb1ceb652b89ae556df49de422dfad681a04026d666db1630456e07ad13a006
 	}
 }
 
-=== 235 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/20d491fc9d358155.svelte	error.json
+=== 274 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/20d491fc9d358155.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "The keyword 'enum' is reserved\nhttps://svelte.dev/e/js_parse_error",
+	"message": "The keyword 'enum' is reserved (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 1,
@@ -14881,10 +14699,10 @@ ccb1ceb652b89ae556df49de422dfad681a04026d666db1630456e07ad13a006
 	}
 }
 
-=== 223 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/39fb701037e389d2.svelte	error.json
+=== 262 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/39fb701037e389d2.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 13,
@@ -14897,10 +14715,10 @@ ccb1ceb652b89ae556df49de422dfad681a04026d666db1630456e07ad13a006
 	}
 }
 
-=== 240 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/3a490aac23c3444d.svelte	error.json
+=== 279 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/3a490aac23c3444d.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "The keyword 'private' is reserved\nhttps://svelte.dev/e/js_parse_error",
+	"message": "The keyword 'private' is reserved (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 23,
@@ -14913,10 +14731,10 @@ ccb1ceb652b89ae556df49de422dfad681a04026d666db1630456e07ad13a006
 	}
 }
 
-=== 223 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/3d56d9801c12773d.svelte	error.json
+=== 262 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/3d56d9801c12773d.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 11,
@@ -14945,10 +14763,10 @@ ccb1ceb652b89ae556df49de422dfad681a04026d666db1630456e07ad13a006
 	}
 }
 
-=== 221 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/571789c13b1b8d12.svelte	error.json
+=== 260 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/571789c13b1b8d12.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 9,
@@ -14961,10 +14779,10 @@ ccb1ceb652b89ae556df49de422dfad681a04026d666db1630456e07ad13a006
 	}
 }
 
-=== 240 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/a1651bcbdae2de8a.svelte	error.json
+=== 279 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/a1651bcbdae2de8a.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "The keyword 'interface' is reserved\nhttps://svelte.dev/e/js_parse_error",
+	"message": "The keyword 'interface' is reserved (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 1,
@@ -14977,10 +14795,10 @@ ccb1ceb652b89ae556df49de422dfad681a04026d666db1630456e07ad13a006
 	}
 }
 
-=== 223 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/ca077147de19dd9b.svelte	error.json
+=== 262 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/ca077147de19dd9b.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 11,
@@ -14993,10 +14811,10 @@ ccb1ceb652b89ae556df49de422dfad681a04026d666db1630456e07ad13a006
 	}
 }
 
-=== 223 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/ca21d6f4785b170c.svelte	error.json
+=== 262 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/ca21d6f4785b170c.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 13,
@@ -15009,10 +14827,10 @@ ccb1ceb652b89ae556df49de422dfad681a04026d666db1630456e07ad13a006
 	}
 }
 
-=== 223 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/e714ffce293f85b2.svelte	error.json
+=== 262 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/e714ffce293f85b2.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 11,
@@ -15025,10 +14843,10 @@ ccb1ceb652b89ae556df49de422dfad681a04026d666db1630456e07ad13a006
 	}
 }
 
-=== 223 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/f58d1a5521286042.svelte	error.json
+=== 262 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/f58d1a5521286042.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 13,

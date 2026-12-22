@@ -6,14 +6,14 @@
 
 ;
 
-import { onMount } from 'svelte';;
+import { onMount } from 'svelte';
+;
 
 ;
 
 function $$render() {
   
 	
-
 	let count = $state(0);
 	onMount(() => count++);
 

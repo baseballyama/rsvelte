@@ -610,7 +610,7 @@ export default function _layout($$anchor, $$props) {
         text-align: right;
     }
 
-=== 12187 src/routes/+page.svelte	js
+=== 12314 src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -932,9 +932,9 @@ export default function _page($$anchor, $$props) {
 	$.bind_checked(input_17, () => props.useTab, ($$value) => props.useTab = $$value);
 	$.bind_value(input_18, () => props.tabSize, ($$value) => props.tabSize = $$value);
 	$.delegated('change', select, on_language_change);
-	$.bind_select_value(select, () => $.get(language), ($$value) => $.set(language, $$value));
+	$.bind_select_value(select, () => $.get(language), ($$value) => $.set(language, select.multiple ? $.proxy_selection($.get(language), $$value) : $$value));
 	$.delegated('change', select_1, on_theme_change);
-	$.bind_select_value(select_1, () => $.get(theme), ($$value) => $.set(theme, $$value));
+	$.bind_select_value(select_1, () => $.get(theme), ($$value) => $.set(theme, select_1.multiple ? $.proxy_selection($.get(theme), $$value) : $$value));
 	$.append($$anchor, div);
 	$.pop();
 }

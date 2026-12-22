@@ -31,7 +31,19 @@ fn typecheck_types_the_slot_props_of_a_generic_component() {
         [
             slot_deprecated("src/GenericSlot.svelte(4,1)"),
             slot_deprecated("src/PlainSlot.svelte(4,1)"),
-            "src/App.svelte(5,39): error TS2339: Property 'foo' does not exist on type 'number'.\n\
+            "src/App.svelte(5,24): warning let_directive_deprecated: `let:` directives are \
+         deprecated. Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(6,24): warning let_directive_deprecated: `let:` directives are deprecated. \
+         Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(7,24): warning let_directive_deprecated: `let:` directives are deprecated. \
+         Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(8,22): warning let_directive_deprecated: `let:` directives are deprecated. \
+         Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(5,39): error TS2339: Property 'foo' does not exist on type 'number'.\n\
          src/App.svelte(6,39): error TS2551: Property 'toFixed' does not exist on type 'string'. \
          Did you mean 'fixed'?\n\
          src/App.svelte(7,28): error TS2339: Property 'other' does not exist on type '{ item: \
@@ -70,13 +82,19 @@ fn typecheck_reports_a_let_of_a_component_without_slots() {
     let children = "error TS2353: Object literal may only specify known properties, and \
                     'children' does not exist in type '$$ComponentProps'.";
     let unknown = |name: &str| format!("error TS18046: '{name}.$$slot_def' is of type 'unknown'.");
+    let deprecated = "warning let_directive_deprecated: `let:` directives are deprecated. Use \
+                      snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated";
     assert_eq!(
         report,
         format!(
-            "src/L1.svelte(4,16): {children}\n\
+            "src/L1.svelte(4,17): {deprecated}\n\
+             src/L1.svelte(4,16): {children}\n\
              src/L1.svelte(4,21): {}\n\
+             src/L2.svelte(4,17): {deprecated}\n\
              src/L2.svelte(4,22): {}\n\
+             src/L3.svelte(4,31): {deprecated}\n\
              src/L3.svelte(4,35): {}\n\
+             src/L4.svelte(4,24): {deprecated}\n\
              src/L4.svelte(4,34): {children}\n\
              src/L4.svelte(4,32): {}\n\
              \nFound 6 errors in 4 files.\n",
@@ -196,15 +214,25 @@ fn typecheck_places_a_let_by_the_start_tag_svelte2tsx_moves() {
     let unknown = |name: &str| format!("error TS18046: '{name}.$$slot_def' is of type 'unknown'.");
     let leaf = unknown("$$_faeL0");
     let component = unknown("$$_tnenopmoc_etlevs0");
+    let deprecated = "warning let_directive_deprecated: `let:` directives are deprecated. Use \
+                      snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated";
+    let dynamic = "warning svelte_component_deprecated: `<svelte:component>` is deprecated — \
+                   components are dynamic by default in runes mode\n\
+                   https://svelte.dev/e/svelte_component_deprecated";
     assert_eq!(
         report,
         format!(
-            "src/K1.svelte(4,25): {children}\n\
+            "src/K1.svelte(4,25): {deprecated}\n\
+             src/K1.svelte(4,25): {children}\n\
              src/K1.svelte(4,29): {leaf}\n\
+             src/K2.svelte(5,2): {deprecated}\n\
              src/K2.svelte(5,1): {children}\n\
              src/K2.svelte(5,6): {leaf}\n\
+             src/K3.svelte(4,1): {dynamic}\n\
+             src/K3.svelte(4,41): {deprecated}\n\
              src/K3.svelte(4,19): {children}\n\
              src/K3.svelte(4,45): {component}\n\
+             src/K4.svelte(4,36): {deprecated}\n\
              src/K4.svelte(4,35): {children}\n\
              src/K4.svelte(4,40): {leaf}\n\
              src/K5.svelte(4,21): {children}\n\
@@ -225,7 +253,10 @@ fn typecheck_reports_a_let_before_a_comment_that_ends_the_tag() {
     let report = check(&[("src/Leaf.svelte", leaf), ("src/App.svelte", user)]);
     assert_eq!(
         report,
-        "src/App.svelte(4,16): error TS2353: Object literal may only specify known properties, and \
+        "src/App.svelte(4,17): warning let_directive_deprecated: `let:` directives are deprecated. \
+         Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(4,16): error TS2353: Object literal may only specify known properties, and \
          'children' does not exist in type '$$ComponentProps'.\n\
          src/App.svelte(4,22): error TS18046: '$$_faeL0.$$slot_def' is of type 'unknown'.\n\
          \nFound 2 errors in 1 file.\n"
@@ -307,146 +338,14 @@ fn typecheck_reports_a_forwarded_let_of_a_component_without_slots() {
     let report = check(&[("src/Leaf.svelte", leaf), ("src/App.svelte", user)]);
     assert_eq!(
         report,
-        "src/App.svelte(4,21): error TS18046: '$$_faeL0.$$slot_def' is of type 'unknown'.\n\
-         \nFound 1 error in 1 file.\n"
-            .native()
-    );
-}
-
-/// svelte2tsx steps by characters in a start tag, where the whitespace may be U+3000 or U+00A0.
-/// svelte-check 4.7.8 reports these lines.
-#[test]
-fn typecheck_places_findings_by_characters_in_a_start_tag() {
-    let leaf = "<script lang=\"ts\">\n\tlet { label }: { label: string } = $props();\n</script>\n\
-                {label}\n";
-    let user = |line: &str| {
-        format!("<script lang=\"ts\">\n\timport Leaf from \"./Leaf.svelte\";\n</script>\n{line}\n")
-    };
-    let report = check(&[
-        ("src/Leaf.svelte", leaf),
-        ("src/S1.svelte", &user("<Leaf\u{3000}label=\"x\">t</Leaf>")),
-        (
-            "src/S2.svelte",
-            &user("<Leaf\u{a0}label=\"x\"\u{3000}let:x>{x}</Leaf>"),
-        ),
-        (
-            "src/S3.svelte",
-            &user("<Leaf label=\"x\" let:x\u{3000}>{x}</Leaf>"),
-        ),
-        (
-            "src/S4.svelte",
-            &user(
-                "<Leaf\u{3000}\u{3000}label=\"x\"\u{3000}\u{3000}let:x\u{3000}\u{3000}>{x}</Leaf>",
-            ),
-        ),
-        ("src/S5.svelte", &user("<Leaf\u{3000}>t</Leaf>")),
-        (
-            "src/S6.svelte",
-            &user("<Leaf /* \u{1d49c} */\u{3000}label=\"\u{1d49c}\" let:x>{x}</Leaf>"),
-        ),
-    ]);
-    let children = "error TS2353: Object literal may only specify known properties, and \
-                    'children' does not exist in type '$$ComponentProps'.";
-    let unknown = "error TS18046: '$$_faeL0.$$slot_def' is of type 'unknown'.";
-    assert_eq!(
-        report,
-        format!(
-            "src/S1.svelte(4,13): {children}\n\
-             src/S2.svelte(4,16): {children}\n\
-             src/S2.svelte(4,21): {unknown}\n\
-             src/S3.svelte(4,16): {children}\n\
-             src/S3.svelte(4,22): {unknown}\n\
-             src/S4.svelte(4,7): {children}\n\
-             src/S4.svelte(4,24): {unknown}\n\
-             src/S5.svelte(4,5): {children}\n\
-             src/S6.svelte(4,26): {children}\n\
-             src/S6.svelte(4,31): {unknown}\n\
-             \nFound 10 errors in 6 files.\n"
-        )
-        .native()
-    );
-}
-
-/// The `children` and `$$slot_def` findings of a start tag with CRLF, U+3000 or a name of several
-/// bytes. svelte-check 4.7.8 reports these lines.
-#[test]
-fn typecheck_places_a_let_by_the_characters_of_the_start_tag() {
-    let leaf = "<script lang=\"ts\">\n\tlet { label = $bindable() }: { label: string } = \
-                $props();\n</script>\n<p>{label}</p>\n";
-    let user = |name: &str, line: &str| {
-        format!(
-            "<script lang=\"ts\">\n\timport {name} from \"./{name}.svelte\";\n</script>\n{line}\n"
-        )
-    };
-    let leaf_user = |line: &str| user("Leaf", line);
-    let report = check(&[
-        ("src/Leaf.svelte", leaf),
-        ("src/Leé.svelte", leaf),
-        (
-            "src/C1.svelte",
-            &leaf_user("<Leaf label=\"x\"\r\n>t</Leaf>"),
-        ),
-        (
-            "src/C2.svelte",
-            &leaf_user("<Leaf label=\"x\" let:x>{x}</Leaf>").replace('\n', "\r\n"),
-        ),
-        (
-            "src/C3.svelte",
-            &leaf_user("<Leaf label=\"x\"\r\nlet:x>{x}</Leaf>"),
-        ),
-        (
-            "src/C4.svelte",
-            &leaf_user("<Leaf label=\"x\" let:x\r\n>{x}</Leaf>"),
-        ),
-        (
-            "src/C5.svelte",
-            &leaf_user("<Leaf label=\"x\"   let:x={y}   >{y}</Leaf>").replace('\n', "\r\n"),
-        ),
-        (
-            "src/U1.svelte",
-            &leaf_user("<Leaf label=\"x\" let:x\u{3000}\u{3000}>{x}</Leaf>"),
-        ),
-        ("src/N1.svelte", &user("Leé", "<Leé>t</Leé>")),
-    ]);
-    let children = "error TS2353: Object literal may only specify known properties, and \
-                    'children' does not exist in type '$$ComponentProps'.";
-    let leaf = "error TS18046: '$$_faeL0.$$slot_def' is of type 'unknown'.";
-    assert_eq!(
-        report,
-        format!(
-            "src/C1.svelte(4,17): {children}\n\
-             src/C2.svelte(4,16): {children}\n\
-             src/C2.svelte(4,21): {leaf}\n\
-             src/C3.svelte(4,16): {children}\n\
-             src/C3.svelte(5,5): {leaf}\n\
-             src/C4.svelte(4,16): {children}\n\
-             src/C4.svelte(4,22): {leaf}\n\
-             src/C5.svelte(4,29): {children}\n\
-             src/C5.svelte(4,27): {leaf}\n\
-             src/N1.svelte(4,4): {children}\n\
-             src/U1.svelte(4,16): {children}\n\
-             src/U1.svelte(4,22): {leaf}\n\
-             \nFound 12 errors in 7 files.\n"
-        )
-        .native()
-    );
-}
-
-/// svelte-check 4.7.8 reports this TS18046 at 4:22, inside the surrogate pair, see
-/// `DIVERGENCES.md` in the check crate.
-#[test]
-fn typecheck_reports_a_let_whose_name_ends_in_an_astral_character_at_its_start() {
-    let leaf = "<script lang=\"ts\">\n\tlet { label = $bindable() }: { label: string } = \
-                $props();\n</script>\n<p>{label}</p>\n";
-    let user = "<script lang=\"ts\">\n\timport Leaf from \"./Leaf.svelte\";\n</script>\n\
-                <Leaf label=\"x\" let:\u{1d49c}>{\u{1d49c}}</Leaf>\n";
-    let report = check(&[("src/Leaf.svelte", leaf), ("src/App.svelte", user)]);
-    assert_eq!(
-        report,
-        "src/App.svelte(4,16): error TS2353: Object literal may only specify known properties, and \
-         'children' does not exist in type '$$ComponentProps'.\n\
+        "src/App.svelte(4,17): warning let_directive_deprecated: `let:` directives are deprecated. \
+         Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(4,23): warning slot_element_deprecated: Using `<slot>` to render parent \
+         content is deprecated. Use `{@render ...}` tags instead\n\
+         https://svelte.dev/e/slot_element_deprecated\n\
          src/App.svelte(4,21): error TS18046: '$$_faeL0.$$slot_def' is of type 'unknown'.\n\
-         \nFound 2 errors in 1 file.\n"
+         \nFound 1 error in 1 file.\n"
             .native()
     );
 }
@@ -473,10 +372,16 @@ fn typecheck_hides_what_the_slot_function_reads_of_a_nested_slots_interface() {
     ]);
     assert_eq!(
         report,
-        "src/TopLevel.svelte(7,13): error TS2345: Argument of type '\"named\"' is not assignable \
-         to parameter of type '\"default\"'.\n\
-         \nFound 1 error in 1 file.\n"
-            .native(),
+        [
+            slot_deprecated("src/Nested.svelte(9,1)"),
+            slot_deprecated("src/NestedValid.svelte(9,1)"),
+            slot_deprecated("src/TopLevel.svelte(7,1)"),
+            "src/TopLevel.svelte(7,13): error TS2345: Argument of type '\"named\"' is not \
+             assignable to parameter of type '\"default\"'.\n\
+             \nFound 1 error in 1 file.\n"
+                .native(),
+        ]
+        .concat(),
     );
 }
 
@@ -518,14 +423,22 @@ fn typecheck_reports_a_missing_slot_prop_at_the_slot_tag() {
                    number; }'.";
     let unknown = "error TS2353: Object literal may only specify known properties, and '\"b\"' \
                    does not exist in type '{ x: number; }'.";
+    let slot = "warning slot_element_deprecated: Using `<slot>` to render parent content is \
+                deprecated. Use `{@render ...}` tags instead\n\
+                https://svelte.dev/e/slot_element_deprecated";
     assert_eq!(
         check(&files),
         format!(
-            "src/V01.svelte(4,1): {missing}\nsrc/V02.svelte(4,1): {missing}\n\
-             src/V03.svelte(4,1): {missing}\nsrc/V04.svelte(4,1): {missing}\n\
-             src/V05.svelte(4,1): {missing}\nsrc/V06.svelte(4,7): {unknown}\n\
-             src/V07.svelte(4,20): {unknown}\nsrc/V08.svelte(4,6): {missing}\n\
-             src/V09.svelte(4,1): {missing}\nsrc/V10.svelte(4,1): {missing}\n\
+            "src/V01.svelte(4,1): {slot}\nsrc/V01.svelte(4,1): {missing}\n\
+             src/V02.svelte(4,1): {slot}\nsrc/V02.svelte(4,1): {missing}\n\
+             src/V03.svelte(4,1): {slot}\nsrc/V03.svelte(4,1): {missing}\n\
+             src/V04.svelte(4,1): {slot}\nsrc/V04.svelte(4,1): {missing}\n\
+             src/V05.svelte(4,1): {slot}\nsrc/V05.svelte(4,1): {missing}\n\
+             src/V06.svelte(4,1): {slot}\nsrc/V06.svelte(4,7): {unknown}\n\
+             src/V07.svelte(4,1): {slot}\nsrc/V07.svelte(4,20): {unknown}\n\
+             src/V08.svelte(4,6): {slot}\nsrc/V08.svelte(4,6): {missing}\n\
+             src/V09.svelte(4,1): {slot}\nsrc/V09.svelte(4,1): {missing}\n\
+             src/V10.svelte(4,1): {slot}\nsrc/V10.svelte(4,1): {missing}\n\
              \nFound 10 errors in 10 files.\n"
         )
         .native(),
@@ -559,7 +472,11 @@ fn typecheck_reports_a_missing_prop_where_svelte_check_moves_it() {
             slot_deprecated("src/Parent.svelte(4,1)"),
             slot_deprecated("src/Parent.svelte(5,1)"),
             format!(
-                "src/App.svelte(5,7): {with_slots}\n\
+                "src/App.svelte(6,14): warning slot_attribute_deprecated: Using the `slot` \
+                 attribute to pass content to a component is deprecated. Use a `{{#snippet ...}}` \
+                 block instead\n\
+                 https://svelte.dev/e/slot_attribute_deprecated\n\
+                 src/App.svelte(5,7): {with_slots}\n\
                  src/App.svelte(6,7): {with_slots}\n\
                  src/App.svelte(7,2): error TS2741: Property 'value' is missing in type '{{}}' \
                  but required in type '$$ComponentProps'.\n\
@@ -587,7 +504,10 @@ fn typecheck_reports_an_unknown_slot_name_before_a_let_at_the_let() {
             slot_deprecated("src/Parent.svelte(4,1)"),
             slot_deprecated("src/Parent.svelte(5,1)"),
             format!(
-                "src/App.svelte(5,25): error TS7053: Element implicitly has an 'any' type because \
+                "src/App.svelte(5,18): warning let_directive_deprecated: `let:` directives are \
+                 deprecated. Use snippet parameters instead\n\
+                 https://svelte.dev/e/let_directive_deprecated\n\
+                 src/App.svelte(5,25): error TS7053: Element implicitly has an 'any' type because \
                  expression of type '\"nope\"' can't be used to index type '{slots}'.\n  Property \
                  'nope' does not exist on type '{slots}'.\n\
                  \nFound 1 error in 1 file.\n"

@@ -15895,6 +15895,66 @@ export default function _page($$renderer) {
 
 	$$renderer.push(`<!----> <div class="flex justify-center items-center"><p class="opacity-50">Contents</p></div></div></section></div>`);
 }
+=== 1515 playgrounds/skeleton-svelte/src/routes/components/navigation/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 63,
+			"column": 6,
+			"character": 2193
+		},
+		"end": {
+			"line": 63,
+			"column": 31,
+			"character": 2218
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 88,
+			"column": 7,
+			"character": 3007
+		},
+		"end": {
+			"line": 88,
+			"column": 32,
+			"character": 3032
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 133,
+			"column": 9,
+			"character": 4638
+		},
+		"end": {
+			"line": 133,
+			"column": 34,
+			"character": 4663
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 166,
+			"column": 7,
+			"character": 5886
+		},
+		"end": {
+			"line": 166,
+			"column": 32,
+			"character": 5911
+		}
+	}
+]
+
 === 3568 playgrounds/skeleton-svelte/src/routes/components/pagination/+page.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Pagination } from '@skeletonlabs/skeleton-svelte';
@@ -19168,6 +19228,24 @@ export default function Footer($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div></div></footer>`);
 	});
 }
+=== 380 sites/plus.skeleton.dev/src/lib/components/layout/footer.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 27,
+			"column": 6,
+			"character": 1052
+		},
+		"end": {
+			"line": 27,
+			"column": 49,
+			"character": 1095
+		}
+	}
+]
+
 === 3505 sites/plus.skeleton.dev/src/lib/components/layout/page-header.svelte	js
 import * as $ from 'svelte/internal/server';
 import { page } from '$app/state';
@@ -36262,6 +36340,24 @@ export default function Default($$renderer) {
 
 	$$renderer.push(`<!----></div>`);
 }
+=== 378 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/default.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 24,
+			"column": 4,
+			"character": 856
+		},
+		"end": {
+			"line": 24,
+			"column": 29,
+			"character": 881
+		}
+	}
+]
+
 === 4870 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/rail.svelte	js
 import * as $ from 'svelte/internal/server';
 import BikeIcon from '@lucide/svelte/icons/bike';
@@ -36441,6 +36537,24 @@ export default function Rail($$renderer) {
 
 	$$renderer.push(`<!----> <div class="flex justify-center items-center"><p class="opacity-50">Contents</p></div></div>`);
 }
+=== 380 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/rail.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 29,
+			"column": 5,
+			"character": 1071
+		},
+		"end": {
+			"line": 29,
+			"column": 30,
+			"character": 1096
+		}
+	}
+]
+
 === 9001 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/sidebar.svelte	js
 import * as $ from 'svelte/internal/server';
 import BedDoubleIcon from '@lucide/svelte/icons/bed-double';
@@ -36747,6 +36861,24 @@ export default function Sidebar($$renderer) {
 
 	$$renderer.push(`<!----> <div class="flex justify-center items-center"><p class="opacity-50">Contents</p></div></div>`);
 }
+=== 380 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/sidebar.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 57,
+			"column": 7,
+			"character": 2222
+		},
+		"end": {
+			"line": 57,
+			"column": 32,
+			"character": 2247
+		}
+	}
+]
+
 === 4768 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/toggle.svelte	js
 import * as $ from 'svelte/internal/server';
 import ArrowLeftRightIcon from '@lucide/svelte/icons/arrow-left-right';
@@ -36906,6 +37038,24 @@ export default function Toggle($$renderer) {
 
 	$$renderer.push(`<!----> <div class="flex justify-center items-center"><pre class="pre">Layout: ${$.escape(layoutRail ? 'Rail' : 'Sidebar')}</pre></div></div>`);
 }
+=== 380 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/toggle.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 39,
+			"column": 5,
+			"character": 1488
+		},
+		"end": {
+			"line": 39,
+			"column": 30,
+			"character": 1513
+		}
+	}
+]
+
 === 3913 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/default.svelte	js
 import * as $ from 'svelte/internal/server';
 import { users } from './data';
@@ -47823,6 +47973,24 @@ export default function Feed($$renderer) {
 
 	$$renderer.push(`<!--]--></section>`);
 }
+=== 378 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/feed.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 27,
+			"column": 2,
+			"character": 544
+		},
+		"end": {
+			"line": 27,
+			"column": 57,
+			"character": 599
+		}
+	}
+]
+
 === 812 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/rows.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -48531,11 +48699,11 @@ export default function Code_block($$renderer, $$props) {
 		$$renderer.push(`<div${$.attr_class(`${$.stringify(base)} ${$.stringify(rounded)} ${$.stringify(shadow)} ${$.stringify(classes)} ${$.stringify(preBase)} ${$.stringify(prePadding)} ${$.stringify(preClasses)}`)}>${$.html(generatedHtml)}</div>`);
 	});
 }
-=== 721 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte	warnings.json
+=== 737 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `code`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `code`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 47,
 			"column": 46,
@@ -48549,7 +48717,7 @@ export default function Code_block($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `lang`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `lang`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 48,
 			"column": 2,
@@ -51831,6 +51999,24 @@ export default function Preview($$renderer, $$props) {
 		$$renderer.push(`<!----></div>`);
 	});
 }
+=== 347 sites/skeleton.dev/src/components/ui/preview.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 140,
+			"column": 4,
+			"character": 4324
+		},
+		"end": {
+			"line": 140,
+			"column": 37,
+			"character": 4357
+		}
+	}
+]
+
 === 3799 sites/skeleton.dev/src/components/ui/table-of-contents.svelte	js
 import * as $ from 'svelte/internal/server';
 import { SegmentedControl } from '@skeletonlabs/skeleton-svelte';
@@ -52461,7 +52647,7 @@ export default function Controls($$renderer, $$props) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 88,
 			"column": 8,
@@ -52475,7 +52661,7 @@ export default function Controls($$renderer, $$props) {
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 105,
 			"column": 6,
@@ -53038,6 +53224,24 @@ export default function ControlsColors($$renderer, $$props) {
 		$$renderer.push(`<!----></div>`);
 	});
 }
+=== 380 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColors.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 82,
+			"column": 5,
+			"character": 3555
+		},
+		"end": {
+			"line": 82,
+			"column": 99,
+			"character": 3649
+		}
+	}
+]
+
 === 4654 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColorsContrast.svelte	js
 import * as $ from 'svelte/internal/server';
 import * as constants from '$lib/constants/generator';
@@ -56527,6 +56731,24 @@ export default function PreviewPalette($$renderer, $$props) {
 	$$renderer.push(`<!----></div></div></div></section></div>`);
 	$.bind_props($$props, { palette });
 }
+=== 347 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewPalette.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 141,
+			"column": 9,
+			"character": 7744
+		},
+		"end": {
+			"line": 141,
+			"column": 46,
+			"character": 7781
+		}
+	}
+]
+
 === 3447 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewTypography.svelte	js
 import * as $ from 'svelte/internal/server';
 import { resolve } from '$app/paths';

@@ -1,0 +1,4 @@
+warning event_directive_deprecated 1:16-1:25 Using `on:resize` to forward events is deprecated. Accept and forward a callback prop such as `onresize` instead
+    https://svelte.dev/e/event_directive_deprecated
+warning event_directive_deprecated 1:44-1:63 Using `on:visibilitychange` to forward events is deprecated. Accept and forward a callback prop such as `onvisibilitychange` instead
+    https://svelte.dev/e/event_directive_deprecated

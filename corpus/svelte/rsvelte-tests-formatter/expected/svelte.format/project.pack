@@ -669,25 +669,6 @@ let someCalleeNameHere = { getGrid: (a, ...r) => [] };
 	</div>
 </div>
 
-=== 282 broken_mustache_in_place_4310/every_cell_formats_to_the_oracle_output/5610aef733fc5f5f.svelte	svelte
-<div>
-	<div>
-		<div>
-			<div>
-				<div>
-					<div>
-						<div>
-							<span class="breakdown-value">
-								{formatNumber(result.summary.totalPoolSpace - result.summary.allocatedSpace)} addresses
-							</span>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
-
 === 371 broken_mustache_in_place_4310/every_cell_formats_to_the_oracle_output/6ceced0038711441.svelte	svelte
 <div>
 	<div>
@@ -859,25 +840,6 @@ let someCalleeNameHere = { getGrid: (a, ...r) => [] };
 					Best happened at {categoryData.record_holders.max_distance.location_name ||
 						'this location'} and more words follow here
 				</p>
-			</div>
-		</div>
-	</div>
-</div>
-
-=== 282 broken_mustache_in_place_4310/the_oracle_output_is_a_fixed_point/3dc5b17ab991f172.svelte	svelte
-<div>
-	<div>
-		<div>
-			<div>
-				<div>
-					<div>
-						<div>
-							<span class="breakdown-value">
-								{formatNumber(result.summary.totalPoolSpace - result.summary.allocatedSpace)} addresses
-							</span>
-						</div>
-					</div>
-				</div>
 			</div>
 		</div>
 	</div>
@@ -12774,9 +12736,9 @@ const a = cn('b a');
 
 <p>{(x as string).length}</p>
 
-=== 101 typescript/non_ts_component_does_not_parse_ts_syntax/9bf10663481a3c3d.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 138 typescript/non_ts_component_does_not_parse_ts_syntax/9bf10663481a3c3d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 > 1 | <p>{value as string}</p>
     |          ^
 
@@ -12792,9 +12754,9 @@ import type { PageProps } from './$types';
 let x = 1;
 </script>
 
-=== 133 typescript/plain_script_with_ts_template_expr_triggers_ts_retry/676842df71c3cf7b.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 170 typescript/plain_script_with_ts_template_expr_triggers_ts_retry/676842df71c3cf7b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
   1 | <script>let x = 1;</script>
 > 2 | <p>{x as string}</p>
     |      ^

@@ -76,6 +76,8 @@ enum Parent {
     /// and the `$inspect(…)` in it.
     InitializerWith,
     InitializerInspect,
+    /// The expression of a `{…}` tag in a fragment.
+    TagExpression,
     /// The value of a class field that is neither static nor computed.
     ClassField,
     /// The value of `this.x = …`, a statement of a constructor's body.
@@ -128,10 +130,13 @@ struct RuneWalk<'a> {
     res: &'a Resolution,
     unit: Unit,
     target: Target,
+    /// Whether the build is a development one, which lowers an `$inspect` wherever upstream
+    /// allows one.
+    dev: bool,
     custom_element: bool,
     awaits: Awaits,
-    props: bool,
-    props_id: bool,
+    /// Whether a `$props()` and a `$props.id()` call were met, which upstream allows once each.
+    props_met: [bool; 2],
     /// Where the root being walked sits.
     root: Place,
     frames: Vec<Frame<'a>>,
@@ -169,10 +174,17 @@ pub(in crate::lower) fn check_runes(
     input: &CompileInput<'_>,
     res: &Resolution,
     unit: Unit,
-    target: Target,
+    (target, dev): (Target, bool),
     custom_element: bool,
 ) -> Result<(), Diagnostic> {
-    check_runes_with(input, res, unit, target, custom_element, Awaits::Here)
+    check_runes_with(
+        input,
+        res,
+        unit,
+        (target, dev),
+        custom_element,
+        Awaits::Here,
+    )
 }
 
 /// [`check_runes`], with what raises `experimental_async`.
@@ -180,13 +192,13 @@ pub(in crate::lower) fn check_runes_with(
     input: &CompileInput<'_>,
     res: &Resolution,
     unit: Unit,
-    target: Target,
+    lowering: (Target, bool),
     custom_element: bool,
     awaits: Awaits,
 ) -> Result<(), Diagnostic> {
     walk_template(
         input,
-        walk_scripts(input, res, unit, target, custom_element, awaits),
+        walk_scripts(input, res, unit, lowering, custom_element, awaits),
     )
 }
 
@@ -259,6 +271,11 @@ fn walk_template<'a>(input: &CompileInput<'a>, mut walk: RuneWalk<'a>) -> Result
                     break;
                 }
                 walk.tag = tags.get(&identifier).copied();
+                walk.root.parent = if walk.tag.is_some() {
+                    Parent::TagExpression
+                } else {
+                    Parent::Other
+                };
                 walk.bind_arrows = match e {
                     Expression::SequenceExpression(pair) if binds.contains_key(&identifier) => {
                         let mut arrows = pair.expressions.iter().map(|e| match e {
@@ -277,6 +294,7 @@ fn walk_template<'a>(input: &CompileInput<'a>, mut walk: RuneWalk<'a>) -> Result
             }
             Root::Declaration(d) => {
                 walk.tag = None;
+                walk.root.parent = Parent::Other;
                 walk.visit_variable_declaration(d);
             }
         }
@@ -292,7 +310,7 @@ fn walk_scripts<'a>(
     input: &CompileInput<'a>,
     res: &'a Resolution,
     unit: Unit,
-    target: Target,
+    (target, dev): (Target, bool),
     custom_element: bool,
     awaits: Awaits,
 ) -> RuneWalk<'a> {
@@ -306,10 +324,10 @@ fn walk_scripts<'a>(
         res,
         unit,
         target,
+        dev,
         custom_element,
         awaits,
-        props: false,
-        props_id: false,
+        props_met: [false; 2],
         root: place(false, false),
         frames: Vec::new(),
         error: None,

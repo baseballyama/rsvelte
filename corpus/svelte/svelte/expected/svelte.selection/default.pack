@@ -392,8 +392,8 @@ Cannot assign to constant
 https://svelte.dev/e/constant_assignment
 
 === 53 packages/svelte/tests/compiler-errors/samples/malformed-snippet-2/main.svelte	error.txt
-Expected token )
-https://svelte.dev/e/expected_token
+Unexpected token
+https://svelte.dev/e/js_parse_error
 
 === 53 packages/svelte/tests/compiler-errors/samples/malformed-snippet/main.svelte	error.txt
 Expected token }
@@ -411,9 +411,10 @@ https://svelte.dev/e/svelte_meta_invalid_content
 Expected whitespace
 https://svelte.dev/e/expected_whitespace
 
-=== 124 packages/svelte/tests/compiler-errors/samples/render-tag-invalid-call/main.svelte	error.txt
-Calling a snippet function using apply, bind or call is not allowed
-https://svelte.dev/e/render_tag_invalid_call_expression
+=== 67 packages/svelte/tests/compiler-errors/samples/render-tag-invalid-call/main.svelte	selection.txt
+0:0 0:0-0:40
+0:9 0:9-0:16 0:9-0:22 0:9-0:39 0:0-0:40
+0:40 0:0-0:40
 
 === 89 packages/svelte/tests/compiler-errors/samples/runes-before-after-update/main.svelte	error.txt
 beforeUpdate cannot be used in runes mode
@@ -61945,8 +61946,8 @@ https://svelte.dev/e/js_parse_error
 Unexpected keyword 'case'
 https://svelte.dev/e/js_parse_error
 
-=== 53 packages/svelte/tests/validator/samples/each-block-invalid-context-destructured/input.svelte	error.txt
-Unexpected token
+=== 62 packages/svelte/tests/validator/samples/each-block-invalid-context-destructured/input.svelte	error.txt
+Unexpected keyword 'case'
 https://svelte.dev/e/js_parse_error
 
 === 110 packages/svelte/tests/validator/samples/each-block-invalid-context/input.svelte	error.txt

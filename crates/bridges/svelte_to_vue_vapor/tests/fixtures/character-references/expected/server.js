@@ -132,11 +132,11 @@ export default $$v_defineComponent({
 		const $$ssr_context = $$v_useSSRContext();
 		const count = $$ref(0);
 		return { renderContent: ($$ssr_parent) => $$join([
-			$$render_head($$ssr_context, $$join([$$render_title($$ssr_context, ["f ©   title"].join(""))])),
+			$$render_head($$ssr_context, $$join([$$render_title($$ssr_context, ["fj ©   title"].join(""))])),
 			$$join([
 				"<textarea",
 				">",
-				$$join(["f|&amp;notit;|&amp;amp=|&lt;b>x&lt;/b>"]),
+				$$join(["fj|&amp;notit;|&amp;amp=|&lt;b>x&lt;/b>"]),
 				"</textarea>"
 			]),
 			" ",
@@ -149,26 +149,26 @@ export default $$v_defineComponent({
 			" ",
 			$$join([
 				"<p",
-				" title=\"&amp;notit;|&amp;amp_|&amp;amp=|©!|\n|{|f\"",
+				" title=\"&amp;notit;|&amp;amp_|&amp;amp=|©!|\n|{|fj\"",
 				">",
-				$$join(["¬it;|&amp;_|&amp;=|©!| |{|f|&amp;unknown;"]),
+				$$join(["¬it;|&amp;_|&amp;=|©!| |{|fj|&amp;unknown;"]),
 				"</p>"
 			]),
 			" ",
 			$$join([
 				"<p",
 				$$attribute("title", `${$$stringify(count.value)}:&notit;|&amp_|&amp=|©!|
-|{|f`),
+|{|fj`),
 				">",
-				$$join([$$escape(`${String(count.value ?? "")}:¬it;|&_|&=|©!| |{|f`)]),
+				$$join([$$escape(`${String(count.value ?? "")}:¬it;|&_|&=|©!| |{|fj`)]),
 				"</p>"
 			]),
 			" ",
 			$$join([
 				"<p",
-				" title=\"Asuffix|€|\0|\0|󠄀|\0\"",
+				" title=\"Asuffix|€|�|𰀀|󠄀|�\"",
 				">",
-				$$join(["Asuffix|€|\0|\0|󠄀|\0"]),
+				$$join(["Asuffix|€|�|𰀀|󠄀|�"]),
 				"</p>"
 			]),
 			" ",
@@ -184,7 +184,7 @@ export default $$v_defineComponent({
 					"<span",
 					" class=\"raw\"",
 					">",
-					$$join(["&amp;#0;|&amp;#x0;|&amp;#x;|&amp;#;"]),
+					$$join(["�|�|&amp;#x;|&amp;#;"]),
 					"</span>"
 				])]),
 				"</div>"

@@ -311,8 +311,8 @@ https://svelte.dev/e/js_parse_error
 
 === 0 acorn_unchecked_ts_grammar_hosts_4084/a_legal_generic_arrow_is_untouched/8573bbaeac5163e7.svelte	hover.txt
 
-=== 53 acorn_unchecked_ts_grammar_hosts_4084/a_real_syntax_error_is_still_a_syntax_error/2504ed6a23607760.svelte	error.txt
-Unexpected token
+=== 90 acorn_unchecked_ts_grammar_hosts_4084/a_real_syntax_error_is_still_a_syntax_error/2504ed6a23607760.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 53 acorn_unchecked_ts_grammar_hosts_4084/a_real_syntax_error_is_still_a_syntax_error/47bf36251424d824.svelte	error.txt
@@ -324,8 +324,8 @@ Unexpected token
 https://svelte.dev/e/js_parse_error
 
 === 53 acorn_unchecked_ts_grammar_hosts_4084/a_real_syntax_error_is_still_a_syntax_error/bec813216ad0a9bf.svelte	error.txt
-Expected token )
-https://svelte.dev/e/expected_token
+Unexpected token
+https://svelte.dev/e/js_parse_error
 
 === 0 acorn_unchecked_ts_grammar_hosts_4084/every_host_erases_the_annotation_upstream_also_erases/0904d0657e31cf1b.svelte	hover.txt
 
@@ -1986,9 +1986,9 @@ https://svelte.dev/e/expected_token
 Expected identifier or destructure pattern
 https://svelte.dev/e/expected_pattern
 
-=== 53 block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/0b24bfbbdce0218c.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/0b24bfbbdce0218c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 53 block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/10c874f4dba66b14.svelte	error.txt
 Expected token }

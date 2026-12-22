@@ -1,0 +1,582 @@
+# rsvelte pack 1
+=== 2609 src/lib/components/AppInfo.svelte	css
+
+  .app-info.svelte-w37f43 {
+    display: flex;
+    gap: 8px;
+    position: relative;
+  }
+
+  .info-button.svelte-w37f43,
+  .theme-button {
+    height: 28px;
+    padding: 0 12px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    background: var(--surface0);
+    border: 1px solid var(--surface1);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+  }
+
+  .info-button.svelte-w37f43:hover,
+  .theme-button:hover {
+    background: var(--surface1);
+  }
+
+  .icon.svelte-w37f43 {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10px;
+    color: var(--subtext0);
+  }
+
+  .icon.update-available.svelte-w37f43 {
+    color: var(--red);
+  }
+
+  .info-panel.svelte-w37f43 {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 4px;
+    padding: 16px;
+    background: var(--base);
+    border: 1px solid var(--surface0);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    min-width: 400px;
+  }
+
+  .info-content.svelte-w37f43 {
+    display: flex;
+    gap: 24px;
+  }
+
+  .ascii-art.svelte-w37f43 {
+    font-family: monospace;
+    font-size: 8px;
+    line-height: 1;
+    color: var(--mauve);
+    margin: 0;
+    padding: 0;
+    white-space: pre;
+  }
+
+  .details.svelte-w37f43 {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .detail-row.svelte-w37f43 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: monospace;
+    font-size: 13px;
+  }
+
+  .label.svelte-w37f43 {
+    color: var(--green);
+    min-width: 80px;
+  }
+
+  .separator.svelte-w37f43 {
+    color: var(--subtext0);
+  }
+
+  .value.svelte-w37f43 {
+    color: var(--text);
+  }
+
+  .detail-row.svelte-w37f43 span:where(.svelte-w37f43) {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .info-button.has-update.svelte-w37f43 {
+    border-color: var(--red);
+  }
+
+  .info-button.has-update.svelte-w37f43:hover {
+    background: color-mix(in srgb, var(--red) 10%, transparent);
+  }
+
+  .info-button.has-update.svelte-w37f43 .icon:where(.svelte-w37f43) {
+    color: var(--red);
+  }
+
+  .update-button.svelte-w37f43 {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: var(--base);
+    background: var(--red);
+    border-radius: 4px;
+    text-decoration: none;
+    margin-left: 8px;
+    transition: all 0.2s ease;
+  }
+
+  .update-button.svelte-w37f43:hover {
+    background: color-mix(in srgb, var(--red) 90%, white);
+    transform: translateY(-1px);
+  }
+
+=== 6749 src/lib/components/AppInfo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+AppInfo[$.FILENAME] = 'src/lib/components/AppInfo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { getVersion } from "@tauri-apps/api/app";
+import { onMount } from "svelte";
+import { ThemeSwitcher } from "$lib/components";
+import { faInfo } from "@fortawesome/free-solid-svg-icons";
+import Fa from "svelte-fa";
+import { ASCII_ART, APP_INFO } from "$lib/constants";
+
+var root = $.add_locations($.from_html(`<a class="update-button svelte-w37f43" target="_blank" rel="noopener noreferrer"> </a>`), AppInfo[$.FILENAME], [[82, 14]]);
+
+var root_1 = $.add_locations($.from_html(`<div class="info-panel svelte-w37f43"><div class="info-content svelte-w37f43"><pre class="ascii-art svelte-w37f43"> </pre> <div class="details svelte-w37f43"><div class="detail-row svelte-w37f43"><span class="svelte-w37f43"> </span> <!></div> <div class="detail-row svelte-w37f43"><span class="label svelte-w37f43">app</span> <span class="separator svelte-w37f43">::</span> <span class="value svelte-w37f43"> </span></div> <div class="detail-row svelte-w37f43"><span class="label svelte-w37f43">source</span> <span class="separator svelte-w37f43">::</span> <a class="value svelte-w37f43" target="_blank" rel="noopener noreferrer"> </a></div> <div class="detail-row svelte-w37f43"><span class="label svelte-w37f43">stack</span> <span class="separator svelte-w37f43">::</span> <span class="value svelte-w37f43"> </span></div></div></div></div>`), AppInfo[$.FILENAME], [
+	[
+		75,
+		4,
+		[
+			[
+				76,
+				6,
+				[
+					[77, 8],
+					[
+						78,
+						8,
+						[
+							[79, 10, [[80, 12]]],
+							[92, 10, [[93, 12], [94, 12], [95, 12]]],
+							[97, 10, [[98, 12], [99, 12], [100, 12]]],
+							[109, 10, [[110, 12], [111, 12], [112, 12]]]
+						]
+					]
+				]
+			]
+		]
+	]
+]);
+
+var root_2 = $.add_locations($.from_html(`<div class="app-info svelte-w37f43"><!> <button aria-label="Toggle app info"><span><!></span></button> <!></div>`), AppInfo[$.FILENAME], [[60, 0, [[62, 2, [[68, 4]]]]]]);
+
+export default function AppInfo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, AppInfo);
+
+	let version = "";
+	let latestVersion = "";
+	let showInfo = false;
+	let hasUpdate = false;
+
+	async function checkLatestVersion() {
+		try {
+			const response = (await $.track_reactivity_loss(fetch("https://api.github.com/repos/abdenasser/neohtop/releases/latest")))();
+			const data = (await $.track_reactivity_loss(response.json()))();
+
+			// Extract version number from tag (e.g., "1.0.6" from "macos-nightly-1.0.6")
+			const versionMatch = data.tag_name.match(/\d+\.\d+\.\d+/);
+
+			if (!versionMatch) {
+				console.warn(...$.log_if_contains_state('warn', "Unexpected version format in latest release:", data.tag_name));
+
+				return;
+			}
+
+			latestVersion = versionMatch[0];
+
+			// Extract version number from current version
+			const currentVersionMatch = version.match(/\d+\.\d+\.\d+/);
+
+			if (!currentVersionMatch) {
+				console.warn(...$.log_if_contains_state('warn', "Unexpected current version format:", version));
+
+				return;
+			}
+
+			// Compare only the version numbers
+			hasUpdate = $.strict_equals(currentVersionMatch[0], latestVersion, false);
+		} catch(error) {
+			console.error(...$.log_if_contains_state('error', "Failed to check latest version:", error));
+			latestVersion = "";
+			hasUpdate = false;
+		}
+	}
+
+	onMount(async () => {
+		try {
+			version = (await $.track_reactivity_loss(getVersion()))();
+			(await $.track_reactivity_loss(checkLatestVersion()))();
+		} catch(error) {
+			console.error(...$.log_if_contains_state('error', "Failed to initialize version info:", error));
+			version = "";
+		}
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_2();
+	var node = $.child(div);
+
+	$.add_svelte_meta(() => ThemeSwitcher(node, {}), 'component', AppInfo, 61, 2, { componentTag: 'ThemeSwitcher' });
+
+	var button = $.sibling(node, 2);
+	let classes;
+	var span = $.child(button);
+	let classes_1;
+	var node_1 = $.child(span);
+
+	$.add_svelte_meta(
+		() => Fa(node_1, {
+			get icon() {
+				return faInfo;
+			}
+		}),
+		'component',
+		AppInfo,
+		69,
+		6,
+		{ componentTag: 'Fa' }
+	);
+
+	$.reset(span);
+	$.reset(button);
+
+	var node_2 = $.sibling(button, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var div_1 = root_1();
+			var div_2 = $.child(div_1);
+			var pre = $.child(div_2);
+			var text = $.only_child(pre, true);
+			var div_3 = $.sibling(pre, 2);
+			var div_4 = $.child(div_3);
+			var span_1 = $.child(div_4);
+			var text_1 = $.only_child(span_1);
+			var node_3 = $.sibling(span_1, 2);
+
+			{
+				var consequent = ($$anchor) => {
+					var a = root();
+
+					$.set_attribute(a, 'href', `https://github.com/abdenasser/neohtop/releases/latest`);
+
+					var text_2 = $.only_child(a);
+
+					$.template_effect(() => $.set_text(text_2, `Update to v${latestVersion ?? ''}`));
+					root.hydrate_assign_locations(a);
+					$.append($$anchor, a);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_3, ($$render) => {
+						if (hasUpdate) $$render(consequent);
+					}),
+					'if',
+					AppInfo,
+					81,
+					12
+				);
+			}
+
+			$.reset(div_4);
+
+			var div_5 = $.sibling(div_4, 2);
+			var span_2 = $.sibling($.child(div_5), 4);
+			var text_3 = $.only_child(span_2, true);
+
+			$.reset(div_5);
+
+			var div_6 = $.sibling(div_5, 2);
+			var a_1 = $.sibling($.child(div_6), 4);
+			var text_4 = $.only_child(a_1, true);
+
+			$.reset(div_6);
+
+			var div_7 = $.sibling(div_6, 2);
+			var span_3 = $.sibling($.child(div_7), 4);
+			var text_5 = $.only_child(span_3, true);
+
+			$.reset(div_7);
+			$.reset(div_3);
+			$.reset(div_2);
+			$.reset(div_1);
+
+			$.template_effect(
+				($0) => {
+					$.set_text(text, ASCII_ART);
+					$.set_text(text_1, `NeoHtop v${version ?? ''}`);
+					$.set_text(text_3, APP_INFO.name);
+					$.set_attribute(a_1, 'href', APP_INFO.github);
+					$.set_text(text_4, APP_INFO.github);
+					$.set_text(text_5, $0);
+				},
+				[() => APP_INFO.stack.join(", ")]
+			);
+
+			$.event('mouseleave', div_1, function mouseleave() {
+				return showInfo = false;
+			});
+
+			root_1.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_2, ($$render) => {
+				if (showInfo) $$render(consequent_1);
+			}),
+			'if',
+			AppInfo,
+			73,
+			2
+		);
+	}
+
+	$.reset(div);
+
+	$.template_effect(() => {
+		classes = $.set_class(button, 1, 'svelte-w37f43', null, classes, { 'info-button': true, 'has-update': hasUpdate });
+		classes_1 = $.set_class(span, 1, 'icon svelte-w37f43', null, classes_1, { 'update-available': hasUpdate });
+	});
+
+	$.event('click', button, function click() {
+		return showInfo = !showInfo;
+	});
+
+	root_2.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 2817 src/lib/components/AppInfo.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 63,
+			"column": 4,
+			"character": 1761
+		},
+		"end": {
+			"line": 63,
+			"column": 28,
+			"character": 1785
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 65,
+			"column": 4,
+			"character": 1823
+		},
+		"end": {
+			"line": 65,
+			"column": 43,
+			"character": 1862
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 68,
+			"column": 23,
+			"character": 1923
+		},
+		"end": {
+			"line": 68,
+			"column": 57,
+			"character": 1957
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mouseleave` to listen to the mouseleave event is deprecated. Use the event attribute `onmouseleave` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 75,
+			"column": 28,
+			"character": 2119
+		},
+		"end": {
+			"line": 75,
+			"column": 68,
+			"character": 2159
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`version` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 9,
+			"column": 6,
+			"character": 313
+		},
+		"end": {
+			"line": 9,
+			"column": 13,
+			"character": 320
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`latestVersion` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 10,
+			"column": 6,
+			"character": 333
+		},
+		"end": {
+			"line": 10,
+			"column": 19,
+			"character": 346
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`showInfo` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 11,
+			"column": 6,
+			"character": 359
+		},
+		"end": {
+			"line": 11,
+			"column": 14,
+			"character": 367
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`hasUpdate` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 12,
+			"column": 6,
+			"character": 383
+		},
+		"end": {
+			"line": 12,
+			"column": 15,
+			"character": 392
+		}
+	}
+]
+
+=== 674 src/lib/components/TitleBar.svelte	css
+
+  .title-bar.svelte-tq03kl {
+    height: 32px;
+    /* background: var(--mantle); */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    -webkit-user-select: none;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .title.svelte-tq03kl {
+    display: flex;
+    align-items: center;
+    position: relative;
+    height: 100%;
+  }
+
+  .neon.svelte-tq03kl {
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text);
+  }
+
+  .app-icon.svelte-tq03kl {
+    width: 24px;
+    height: 24px;
+    margin-right: 4px;
+    display: flex;
+    align-items: center;
+  }
+
+=== 791 src/lib/components/TitleBar.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+TitleBar[$.FILENAME] = 'src/lib/components/TitleBar.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div class="title-bar svelte-tq03kl" data-tauri-drag-region=""><div class="title svelte-tq03kl"><img src="/32x32.png" alt="NeoHtop" class="app-icon svelte-tq03kl"/> <div class="neon svelte-tq03kl">NeoHtop</div></div></div>`), TitleBar[$.FILENAME], [[4, 0, [[5, 2, [[6, 4], [7, 4]]]]]]);
+
+export default function TitleBar($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, TitleBar);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 561 src/routes/+layout.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_layout[$.FILENAME] = 'src/routes/+layout.svelte';
+
+import * as $ from 'svelte/internal/client';
+import "../app.css";
+
+export default function _layout($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _layout);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.slot(node, $$props, 'default', {}, null, [_layout[$.FILENAME], 5, 0]);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 328 src/routes/+layout.svelte	warnings.json
+[
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 43
+		},
+		"end": {
+			"line": 5,
+			"column": 8,
+			"character": 51
+		}
+	}
+]
+

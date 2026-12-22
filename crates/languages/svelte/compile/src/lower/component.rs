@@ -200,13 +200,15 @@ pub(super) enum Standalone {
 }
 
 /// Upstream `is_standalone`: the static component without CSS custom properties, or the render
-/// tag, that is a fragment's only item needs no template.
+/// tag, that is a fragment's only item needs no template. Hot replacement swaps a component in
+/// place, so it keeps an anchor of its own.
 pub(super) fn standalone(
     compiler_syntax_tree: &CompilerSyntaxTree,
     javascript: &Tree,
     res: &Resolution,
     source_text: &str,
     items: &[Item],
+    hmr: bool,
 ) -> Option<Standalone> {
     let &[Item::Node(identifier)] = items else {
         return None;
@@ -214,6 +216,7 @@ pub(super) fn standalone(
     match &compiler_syntax_tree.node(identifier).kind {
         NodeKind::Element(element)
             if element.kind == ElementKind::Component
+                && !hmr
                 && !(compiler_syntax_tree.attributes(element.attributes).iter()).any(|a| {
                     !is_directive(&a.value) && a.name.text(source_text).starts_with("--")
                 })
@@ -276,17 +279,17 @@ pub(super) type SnippetName<'t> = (&'t str, Span);
 
 /// The snippets a component holds, each declared by `declare`, and their names. Upstream
 /// declares them in a block, so that they can be props without clashing with the parent's names.
-pub(super) fn child_snippets<'t, 'o>(
+pub(super) fn child_snippets<'t, 'o, S: IntoIterator<Item = Statement<'o>>>(
     tree: &'t CompilerSyntaxTree,
     javascript: &'t Tree,
     children: Children,
-    mut declare: impl FnMut(&'t Snippet) -> Result<Statement<'o>, Diagnostic>,
+    mut declare: impl FnMut(&'t Snippet) -> Result<S, Diagnostic>,
 ) -> Result<(Vec<Statement<'o>>, Vec<SnippetName<'t>>), Diagnostic> {
     let mut declarations = Vec::new();
     let mut names = Vec::new();
     for &child in tree.children(children) {
         if let NodeKind::Snippet(snippet) = &tree.node(child).kind {
-            declarations.push(declare(snippet)?);
+            declarations.extend(declare(snippet)?);
             names.push((
                 super::snippets::snippet_name(javascript, snippet),
                 super::snippets::snippet_name_span(javascript, snippet),
@@ -346,6 +349,7 @@ pub(super) fn push_children<'s, 'o>(
     snippets: &[(&str, Span)],
     slot_callbacks: impl Iterator<Item = Result<SlotCallback<'s, 'o>, Diagnostic>>,
     default: DefaultSlot,
+    children: impl Fn(Expression<'o>) -> Expression<'o>,
 ) -> Result<(), Diagnostic> {
     let mut slots = Vec::new();
     for &(name, span) in snippets {
@@ -362,7 +366,7 @@ pub(super) fn push_children<'s, 'o>(
         }
         let callback = b.arrow_block(parameters, body, false);
         if name == "default" && default == DefaultSlot::Children {
-            parts.push(Entry::Property(b.init("children", callback)));
+            parts.push(Entry::Property(b.init("children", children(callback))));
             slots.push(b.init("default", b.boolean(true)));
         } else {
             if name == "default" && default == DefaultSlot::Slot {

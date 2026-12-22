@@ -143,7 +143,9 @@ pub(in crate::lower) fn lower_script<'t, 'o>(
             _ if rw.target == Target::Server && removed_on_server(rw.res, statement) => {
                 rw.removed.push(oxc_span::GetSpan::span(statement));
             }
-            _ if let Some(inspect) = inspect(rw.res, statement) => {
+            _ if let Some(inspect) = inspect(rw.res, statement)
+                .filter(|inspect| !(rw.dev && *inspect == Inspect::Value)) =>
+            {
                 if inspect == Inspect::Value {
                     let span = oxc_span::GetSpan::span(statement);
                     let empty = || Statement::new_empty_statement(span, rw.b);

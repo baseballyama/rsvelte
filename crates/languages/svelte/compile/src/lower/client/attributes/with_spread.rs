@@ -6,6 +6,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
 use crate::lower::attributes::{event_attribute, implicit_attributes, is_behaviour};
 use crate::lower::builder::Runtime;
 use crate::lower::client::{ClientCompilationContext, Lists, Memo, NodeVar, normalize_attribute};
+use crate::lower::script::Exempt;
 
 impl<'o> ClientCompilationContext<'_, 'o> {
     /// Upstream `build_attribute_effect`: every attribute and spread, in order, as one object the
@@ -52,9 +53,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 }
                 _ => {}
             }
-            let (value, _) = self.attribute_value(a, &mut memo, false);
+            let event = event_attribute(self.source_text, a).is_some();
+            let exempt = if event { Exempt::HANDLER } else { Exempt::NONE };
+            let (value, _) = self.value_of(a, &mut memo, false, exempt);
             let raw_name = a.name.text(self.source_text);
-            if event_attribute(self.source_text, a).is_some()
+            if event
                 && matches!(
                     value,
                     Expression::ArrowFunctionExpression(_) | Expression::FunctionExpression(_)
@@ -108,6 +111,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 None,
                 hash,
                 remove,
+                self.hydration_unchecked(identifier)
+                    .then(|| b.boolean(true)),
             ],
         );
         l.initializer.push(b.statement(call));
