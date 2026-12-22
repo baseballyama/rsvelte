@@ -40,18 +40,15 @@ impl Printer<'_, '_, '_> {
             return Ok(None);
         }
         self.trim_children(children);
-        let printed = self.print_children(children)?;
+        // The plugin trims the lines around the root's children; trimmed at their ends already,
+        // they start and end with text, so only the break that ends the list is left to drop.
+        let printed = self.print_list(children, false);
+        self.ignore.next = false;
+        let printed = printed?;
         let inner = self.cat(&printed);
         self.give_buffer(printed);
-        let mut output = vec![inner];
-        self.d().trim(&mut output, |d, x| {
-            d.is_line(x) || d.as_str(x).is_some_and(only_ws) || d.is_break_parent(x)
-        });
-        if output.iter().all(|&x| self.docs.is_empty(x)) {
-            return Ok(None);
-        }
-        output.push(self.d().hardline());
-        Ok(Some(self.group(&output)))
+        let line = self.d().hardline();
+        Ok(Some(self.group(&[inner, line])))
     }
 
     /// `trimChildren`.
@@ -109,13 +106,18 @@ impl Printer<'_, '_, '_> {
         &mut self,
         children: &[C],
     ) -> R<Vec<LayoutInstructionIdentifier>> {
-        let docs = self.print_list(children);
+        let docs = self.print_list(children, true);
         // The plugin's flag reaches whatever it prints next, which keeps unrelated code as written.
         self.ignore.next = false;
         docs
     }
 
-    fn print_list<C: AsChild>(&mut self, children: &[C]) -> R<Vec<LayoutInstructionIdentifier>> {
+    /// `breaks`: a list of several children that holds a block ends by breaking its parent.
+    fn print_list<C: AsChild>(
+        &mut self,
+        children: &[C],
+        breaks: bool,
+    ) -> R<Vec<LayoutInstructionIdentifier>> {
         // `printChildren` prints each node as it is inside `<pre>`.
         if self.in_pre {
             let mut docs = self.take_buffer();
@@ -212,7 +214,7 @@ impl Printer<'_, '_, '_> {
                 ws_of_prev_text = false;
             }
         }
-        if n > 1 && prepared.iter().any(|&c| self.child_is_block(c)) {
+        if breaks && n > 1 && prepared.iter().any(|&c| self.child_is_block(c)) {
             docs.push(self.d().break_parent());
         }
         Ok(docs)

@@ -146,6 +146,20 @@ impl<'a> Lowering<'_, '_, 'a> {
     }
 }
 
+impl LayoutInstructions {
+    fn children(&self, start: u32, len: u32) -> &[LayoutInstructionIdentifier] {
+        &self.children[start as usize..(start + len) as usize]
+    }
+
+    fn str_of(&self, n: Node) -> &str {
+        match n {
+            Node::Static(s) => s,
+            Node::Text { start, len, .. } => &self.buffer[start as usize..(start + len) as usize],
+            _ => "",
+        }
+    }
+}
+
 /// `text` in `f`'s arena. The source's `\r\n` reaches here only in text copied from it, and oxc's
 /// printer writes line breaks as `\n` only.
 fn arena_text<'a, C>(text: &str, f: &Formatter<'_, 'a, C>) -> &'a str {

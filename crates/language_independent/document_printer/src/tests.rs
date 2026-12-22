@@ -41,21 +41,6 @@ fn width(columns: u16) -> CoreFormatOptions {
     }
 }
 
-/// Prettier propagates breaks at print time, after a trim: a hard line trimmed away breaks
-/// nothing, here or in the groups around it.
-#[test]
-fn a_trimmed_hard_line_no_longer_breaks() {
-    let mut d = LayoutInstructions::new();
-    let (a, x) = (d.lit("a"), d.lit("x"));
-    let hard = d.hardline();
-    let inner = d.concat(&[x, hard]);
-    let line = d.line();
-    let outer = d.group(&[a, line, inner]);
-    let mut docs = vec![outer];
-    d.trim_right(&mut docs, LayoutInstructions::is_line);
-    assert_eq!(print(&d, outer, width(80)), "a x");
-}
-
 #[test]
 fn group_prints_flat_when_it_fits_and_breaks_otherwise() {
     let mut d = LayoutInstructions::new();
@@ -92,7 +77,6 @@ fn text_parts_is_the_text_of_its_parts_joined() {
     let mut d = LayoutInstructions::new();
     let a = d.text_parts(&["</", "div", ">"]);
     let b = d.text_parts(&[]);
-    assert_eq!((d.as_str(a), d.as_str(b)), (Some("</div>"), Some("")));
     let root = d.concat(&[a, b]);
     assert_eq!(print(&d, root, width(80)), "</div>");
 }
@@ -151,88 +135,4 @@ fn if_break_follows_a_named_group() {
     let ib = d.if_break_of(yes, no, identifier);
     let root = d.concat(&[g, ib]);
     assert!(print(&d, root, width(80)).ends_with("\nbroken"));
-}
-
-#[test]
-fn trim_descends_into_the_last_part() {
-    let mut d = LayoutInstructions::new();
-    let a = d.lit("a");
-    let h = d.hardline();
-    let inner = d.concat(&[a, h]);
-    let mut docs = vec![inner];
-    d.trim_right(&mut docs, LayoutInstructions::is_line);
-    let root = d.concat(&docs);
-    assert_eq!(print(&d, root, width(80)), "a");
-}
-
-#[test]
-fn deeply_nested_documents_trim_on_a_small_stack() {
-    const DEPTH: usize = 100_000;
-    for left in [false, true] {
-        let mut d = LayoutInstructions::new();
-        let (a, line) = (d.lit("a"), d.line());
-        // Each level is `a`, then the level inside it, then a line: mirrored when trimming left.
-        let level = |d: &mut LayoutInstructions, inner: Option<LayoutInstructionIdentifier>| {
-            let mut items: Vec<_> = std::iter::once(a).chain(inner).chain([line]).collect();
-            if left {
-                items.reverse();
-            }
-            d.concat(&items)
-        };
-        let mut inner = level(&mut d, None);
-        for _ in 1..DEPTH {
-            inner = level(&mut d, Some(inner));
-        }
-        let mut docs = if left {
-            vec![line, inner]
-        } else {
-            vec![inner, line]
-        };
-        let (d, root) = std::thread::scope(|scope| {
-            std::thread::Builder::new()
-                .stack_size(1 << 20)
-                .spawn_scoped(scope, move || {
-                    // Lines are empty docs, so no whitespace test is needed to trim them.
-                    if left {
-                        d.trim_left(&mut docs, |_, _| false);
-                    } else {
-                        d.trim_right(&mut docs, |_, _| false);
-                    }
-                    let root = d.concat(&docs);
-                    (d, root)
-                })
-                .expect("spawns")
-                .join()
-                .expect("trims within a 1 MiB stack")
-        });
-        assert_eq!(print(&d, root, width(80)), "a".repeat(DEPTH));
-    }
-}
-
-#[test]
-fn deeply_nested_lines_are_judged_on_a_small_stack() {
-    const DEPTH: usize = 100_000;
-    let mut d = LayoutInstructions::new();
-    let line = d.line();
-    let mut lines = d.concat(&[line]);
-    for _ in 1..DEPTH {
-        lines = d.concat(&[lines, line]);
-    }
-    let a = d.lit("a");
-    let not_lines = d.concat(&[lines, a]);
-    let mut wrapped = line;
-    for _ in 1..DEPTH {
-        wrapped = d.indent(wrapped);
-    }
-    let verdicts = std::thread::scope(|scope| {
-        std::thread::Builder::new()
-            .stack_size(1 << 20)
-            .spawn_scoped(scope, || {
-                (d.is_line(lines), d.is_line(not_lines), d.is_empty(wrapped))
-            })
-            .expect("spawns")
-            .join()
-            .expect("judges within a 1 MiB stack")
-    });
-    assert_eq!(verdicts, (true, false, true));
 }

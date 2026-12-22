@@ -10,9 +10,7 @@ use std::num::NonZeroU32;
 
 mod construct;
 mod embedding;
-mod inspect;
 mod lower;
-mod rewrite;
 
 pub use embedding::Embedding;
 use rsvelte_kernel::performance::buffer_pool;
