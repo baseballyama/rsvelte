@@ -1,11 +1,11 @@
-//! The relative module names a component's scripts import, and each written again after a file
-//! moves, as the official Svelte language server updates them when the editor renames a file.
+//! The module names a script imports, and each relative one written again after a file moves, as
+//! the official Svelte language server updates them when the editor renames a file.
 
 use std::path::{Component as PathComponent, Path, PathBuf};
 
 use oxc_ast::ast::{
     ExportAllDeclaration, ExportFromDeclaration, Expression, ImportDeclaration, ImportExpression,
-    StringLiteral,
+    Program, StringLiteral,
 };
 use oxc_ast_visit::Visit;
 use rsvelte_kernel::source::positions::Span;
@@ -20,9 +20,21 @@ pub struct Specifier<'t> {
 }
 
 /// The names that start with `./` or `../` in the component's imports, exports and `import()`s,
-/// in source order. A name written with an escape is left out, as its text is not its value.
+/// in source order.
 #[must_use]
 pub fn relative<'t>(component: &Component, text: &'t str) -> Vec<Specifier<'t>> {
+    let mut names = of_component(component, text);
+    names.retain(|name| {
+        let text = name.text;
+        [".", ".."].contains(&text) || text.starts_with("./") || text.starts_with("../")
+    });
+    names
+}
+
+/// Each name in the component's imports, exports and `import()`s, in source order. A name
+/// written with an escape is left out, as its text is not its value.
+#[must_use]
+pub fn of_component<'t>(component: &Component, text: &'t str) -> Vec<Specifier<'t>> {
     let mut found = Found {
         text,
         names: Vec::new(),
@@ -31,6 +43,17 @@ pub fn relative<'t>(component: &Component, text: &'t str) -> Vec<Specifier<'t>> 
         found.visit_program(component.javascript.get_program(script.program));
     }
     found.names.sort_by_key(|name| name.span.start_offset);
+    found.names
+}
+
+/// [`of_component`] of a script `text` that `program` is parsed from.
+#[must_use]
+pub fn of_program<'t>(program: &Program<'_>, text: &'t str) -> Vec<Specifier<'t>> {
+    let mut found = Found {
+        text,
+        names: Vec::new(),
+    };
+    found.visit_program(program);
     found.names
 }
 
@@ -48,9 +71,7 @@ impl Found<'_> {
         else {
             return;
         };
-        let relative =
-            [".", ".."].contains(&text) || text.starts_with("./") || text.starts_with("../");
-        if relative && literal.value.as_str() == Some(text) {
+        if literal.value.as_str() == Some(text) {
             self.names.push(Specifier { span, text });
         }
     }
