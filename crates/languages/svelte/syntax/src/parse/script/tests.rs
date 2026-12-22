@@ -141,3 +141,18 @@ fn the_formatter_records_where_acorn_stops_in_the_template_only() {
         Some(14)
     );
 }
+
+#[test]
+fn the_formatter_reads_a_script_as_typescript_as_babel_ts_does() {
+    use crate::parse::{parse_for_formatter, parse_reading_scripts_as_typescript};
+    let typescript = |component: crate::syntax_tree::Component| {
+        let instance = component.instance.as_ref().expect("a script");
+        let program = component.javascript.get_program(instance.program);
+        program.source_type.is_typescript()
+    };
+    let source = "<script>let a = 1;</script>";
+    assert!(!typescript(
+        parse_reading_scripts_as_typescript(source).expect(source)
+    ));
+    assert!(typescript(parse_for_formatter(source).expect(source)));
+}

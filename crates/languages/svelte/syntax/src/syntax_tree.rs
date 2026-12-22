@@ -301,8 +301,9 @@ pub struct Script {
     pub attributes: Vec<TagAttributes>,
     pub content: Span,
     pub program: ProgramIdentifier,
-    /// Whether its program is TypeScript: the component's `lang="ts"`, or a script
-    /// [`crate::parse::parse_reading_scripts_as_typescript`] read as TypeScript.
+    /// Whether its program is TypeScript: the component's `lang="ts"`, a script
+    /// [`crate::parse::parse_reading_scripts_as_typescript`] read as TypeScript, or any script
+    /// [`crate::parse::parse_for_formatter`] read.
     pub typescript: bool,
     /// The type parameters of an instance script's `generics="…"`, when they parse.
     pub generics: Option<TypeParametersIdentifier>,
