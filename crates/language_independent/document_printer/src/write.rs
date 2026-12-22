@@ -1,5 +1,5 @@
-//! The vocabulary of [`crate::LayoutInstructions`] written straight into oxc's elements, for a
-//! printer that writes its document in order. Lowering a document writes the same elements.
+//! Prettier's doc vocabulary written straight into oxc's elements, for a printer that writes its
+//! document in order.
 
 use oxc_allocator::ArenaVec;
 use oxc_formatter_core::tag::{Condition, DedentMode, Group, Tag};
@@ -7,6 +7,9 @@ use oxc_formatter_core::{
     Format, FormatContext, FormatElement, FormatOptions, Formatter, GroupId, Interned, LineMode,
     PrintMode, builders,
 };
+
+#[cfg(test)]
+mod tests;
 
 /// What [`open`] starts and [`close`] ends.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -163,7 +166,7 @@ pub fn break_parent<C>(f: &mut Formatter<'_, '_, C>) {
 
 /// Every byte is in `' '..='\x7F'`, so the text is its own static node.
 #[inline]
-pub(crate) fn is_printable_ascii(s: &str) -> bool {
+fn is_printable_ascii(s: &str) -> bool {
     // No early exit, so the loop vectorizes; non-ASCII text is rare.
     s.bytes()
         .fold(true, |ascii, b| ascii & (b.wrapping_sub(b' ') < 96))
