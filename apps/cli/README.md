@@ -120,8 +120,9 @@ directory named `lint` as `./lint`.
 reports what `lint` reports and offers its fixes. It formats as `format` does. After each change, it
 reports the errors `typecheck` finds in every file of the project, with the unsaved texts. In Svelte
 components it offers TypeScript's features from the checker `typecheck` runs: hover and completion,
-definitions and references, renames, inlay hints and semantic tokens; `--no-typescript` leaves them to another server. The
-checker reads the editor's TypeScript settings. It folds the markup
+definitions and references, renames and calls, inlay hints and semantic tokens. With
+`--no-typescript` it leaves them to another server. The checker reads the editor's TypeScript
+settings. It folds the markup
 of components, lists its elements as symbols and shows the documentation of its elements,
 attributes and character references, as the official Svelte language server does. The
 [Visual Studio Code extension](../vscode/README.md) runs the project's `rsvelte lsp`. Another editor can run
