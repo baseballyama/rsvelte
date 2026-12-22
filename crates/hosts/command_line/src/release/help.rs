@@ -67,7 +67,8 @@ unsaved texts. In Svelte components it offers TypeScript's hover, completion, si
 definitions, references, highlights, renames, calls, inlay hints, code lenses and semantic
 tokens, from the type checker rsvelte typecheck runs, with the editor's TypeScript settings. It
 answers the official Svelte server's $/getCompiledCode with the code an open component compiles
-to, and its $/getFileReferences with the module names in the workspace that name a file.
+to, its $/getFileReferences with the module names in the workspace that name a file, and its
+$/getComponentReferences with the imports of a component and where the checker finds them used.
 --stdio, which language clients add, is accepted.
 
 Options:
