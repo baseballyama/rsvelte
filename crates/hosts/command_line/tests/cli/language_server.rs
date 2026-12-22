@@ -36,7 +36,7 @@ pub(crate) struct Client {
     /// Notifications read while waiting for a response.
     notifications: Vec<Value>,
     /// The editor's settings by their section, which it answers `workspace/configuration` with.
-    settings: Value,
+    pub(crate) settings: Value,
 }
 
 impl Client {

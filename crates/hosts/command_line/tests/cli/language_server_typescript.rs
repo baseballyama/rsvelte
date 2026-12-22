@@ -184,8 +184,30 @@ fn a_component_gets_the_fixes_of_lint_and_typescript_together() {
     assert_eq!(client.exit(), Some(0));
 }
 
+/// The import that the fix of a missing `double` in `file` adds.
+fn added_import(client: &mut Client, file: &Path) -> String {
+    let range =
+        json!({ "start": { "line": 3, "character": 4 }, "end": { "line": 3, "character": 10 } });
+    let missing = json!({ "range": range, "severity": 1, "code": 2304,
+                          "source": "ts", "message": "Cannot find name 'double'." });
+    let actions = client.request(
+        "textDocument/codeAction",
+        &json!({ "textDocument": { "uri": uri(file) }, "range": range,
+                 "context": { "diagnostics": [missing], "only": ["quickfix"] } }),
+    );
+    let import = (actions.as_array().expect("actions").iter())
+        .find(|action| action["title"] == "Add import from \"./math\"")
+        .unwrap_or_else(|| panic!("{actions}"));
+    let edits = &import["edit"]["changes"][uri(file)];
+    edits[0]["newText"]
+        .as_str()
+        .unwrap_or_else(|| panic!("{edits}"))
+        .trim()
+        .to_owned()
+}
+
 #[test]
-fn the_checker_reads_the_editors_typescript_settings() {
+fn the_checker_reads_the_editors_typescript_settings_and_their_changes() {
     let app = "<script lang=\"ts\">\n\
                </script>\n\
                \n\
@@ -195,22 +217,24 @@ fn the_checker_reads_the_editors_typescript_settings() {
     let (mut client, _) = Client::configured(&root, settings);
     let file = root.join("src/App.svelte");
     client.open(&file, app);
-    let range =
-        json!({ "start": { "line": 3, "character": 4 }, "end": { "line": 3, "character": 10 } });
-    let missing = json!({ "range": range, "severity": 1, "code": 2304,
-                          "source": "ts", "message": "Cannot find name 'double'." });
-    let actions = client.request(
-        "textDocument/codeAction",
-        &json!({ "textDocument": { "uri": uri(&file) }, "range": range,
-                 "context": { "diagnostics": [missing], "only": ["quickfix"] } }),
-    );
-    let import = (actions.as_array().expect("actions").iter())
-        .find(|action| action["title"] == "Add import from \"./math\"")
-        .unwrap_or_else(|| panic!("{actions}"));
-    let edits = &import["edit"]["changes"][uri(&file)];
     assert_eq!(
-        edits[0]["newText"], "\nimport { double } from \"./math\";\n",
-        "{edits}"
+        added_import(&mut client, &file),
+        "import { double } from \"./math\";"
+    );
+    // The editor tells only that the settings changed, and answers what they are now.
+    client.settings = json!({ "typescript": { "preferences": { "quoteStyle": "single" } } });
+    client.notify(
+        "workspace/didChangeConfiguration",
+        &json!({ "settings": null }),
+    );
+    // The client answers that request while it waits, so the checker reads the change before the
+    // next request; the component is still read through the content mapper.
+    let hover = client.request("textDocument/hover", &at(&file, 3, 5));
+    let markup = json!({ "line": 3, "character": 4 });
+    assert_eq!(hover["range"]["start"], markup, "{hover}");
+    assert_eq!(
+        added_import(&mut client, &file),
+        "import { double } from './math';"
     );
     assert_eq!(client.exit(), Some(0));
 }

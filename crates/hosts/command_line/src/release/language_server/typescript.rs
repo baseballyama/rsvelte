@@ -3,22 +3,24 @@
 //! through the content mapper the check reads it through, from a tsconfig that extends the
 //! folder's and exists only in the checker's memory.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::Arc;
 
 use oxc_language_server::uri_utils::file_path_to_uri;
 use rsvelte_typescript_check::{MappedLanguages, TypeChecker, TypeCheckers};
-use serde::Deserialize;
 use serde_json::value::RawValue;
 use tokio::io::{AsyncRead, AsyncWrite, BufReader};
 use tokio::sync::mpsc;
 use tower_lsp_server::gen_lsp_types::InitializeParams;
 
+use self::settings::{Route, Settings};
 use super::folders::{Folder, folders};
-use super::rpc::{self, Id, Message};
+use super::rpc::{self, Message};
 use crate::configuration;
+
+mod settings;
 
 /// The requests the checker answers for the editor.
 pub(super) const METHODS: &[&str] = &[
@@ -93,7 +95,7 @@ pub(super) async fn serve(
     let Ok(prepared) = prepared else {
         return;
     };
-    let editor_configures = parameters.as_ref().is_some_and(|parameters| {
+    let editor_answers = parameters.as_ref().is_some_and(|parameters| {
         (parameters.capabilities.workspace.as_ref())
             .and_then(|workspace| workspace.configuration)
             .unwrap_or(false)
@@ -118,16 +120,17 @@ pub(super) async fn serve(
                 return;
             };
             let (checker, writing) = rpc::writer(stdin);
-            let asked = Asked::default();
+            let settings = Arc::new(Settings::new(editor_answers));
             let answering = from_checker(
                 stdout,
                 checker.clone(),
                 router.clone(),
-                editor_configures.then(|| Arc::clone(&asked)),
+                Arc::clone(&settings),
             );
+            let ends = (&checker, &router);
             // Either side's end is this server's: the editor's `exit`, or the checker's.
             tokio::select! {
-                () = to_checker(&mut input, initialize, &checker, &prepared.configs, &asked) => {}
+                () = to_checker(&mut input, initialize, ends, &prepared.configs, &settings) => {}
                 () = answering => {}
             }
             drop(checker);
@@ -171,18 +174,17 @@ async fn idle(
     }
 }
 
-/// The sections of each configuration request of the checker that the editor answers, by its id.
-type Asked = Arc<Mutex<HashMap<Id, Vec<Option<String>>>>>;
-
 /// Hands the router's messages to the checker: `initialize` as the checker needs it, after
-/// `initialized` the tsconfig of each folder, and the editor's configuration as [`configuration`]
-/// adds to it.
+/// `initialized` the tsconfig of each folder, and the editor's settings as [`Settings`] reads them.
 async fn to_checker(
     input: &mut BufReader<impl AsyncRead + Unpin>,
     mut initialize: Message,
-    checker: &mpsc::UnboundedSender<Message>,
+    (checker, router): (
+        &mpsc::UnboundedSender<Message>,
+        &mpsc::UnboundedSender<Message>,
+    ),
     configs: &[Opened],
-    asked: &Asked,
+    settings: &Settings,
 ) {
     initialize.parameters = (initialize.parameters.as_deref())
         .and_then(for_checker)
@@ -197,16 +199,14 @@ async fn to_checker(
         {
             message.parameters = None;
         }
-        let sections = (message.id.as_ref())
-            .filter(|_| message.is_response())
-            .and_then(|id| {
-                asked
-                    .lock()
-                    .unwrap_or_else(PoisonError::into_inner)
-                    .remove(id)
-            });
-        if let (Some(sections), Some(id)) = (sections, message.id.clone()) {
-            message = configuration(id, &sections, message.result.as_deref());
+        if message.is_response() {
+            message = settings.answered(message);
+        } else if message.method.as_deref() == Some("workspace/didChangeConfiguration") {
+            match settings.changed(&message) {
+                Route::Editor(request) => drop(router.send(request)),
+                Route::Checker(change) => drop(checker.send(change)),
+            }
+            continue;
         }
         let method = message.method.clone();
         drop(checker.send(message));
@@ -222,26 +222,21 @@ async fn to_checker(
 }
 
 /// Hands the checker's answers to the router, and answers the checker's own requests: the editor
-/// shows only what [`METHODS`] answer. Its configuration requests go to the editor where `asked`
-/// is given, as the editor answers them.
+/// shows only what [`METHODS`] answer, and [`Settings`] routes its configuration requests.
 async fn from_checker(
     output: impl AsyncRead + Unpin,
     checker: mpsc::UnboundedSender<Message>,
     router: mpsc::UnboundedSender<Message>,
-    asked: Option<Asked>,
+    settings: Arc<Settings>,
 ) {
     let mut output = BufReader::new(output);
     while let Some(message) = next(&mut output).await {
         match (&message.id, message.method.as_deref()) {
             (Some(_), None) => drop(router.send(message)),
             (Some(id), Some("workspace/configuration")) => {
-                let sections = sections(&message);
-                if let Some(asked) = &asked {
-                    (asked.lock().unwrap_or_else(PoisonError::into_inner))
-                        .insert(id.clone(), sections);
-                    drop(router.send(message));
-                } else {
-                    drop(checker.send(configuration(id.clone(), &sections, None)));
+                match settings.requested(id.clone(), message) {
+                    Route::Editor(request) => drop(router.send(request)),
+                    Route::Checker(answer) => drop(checker.send(answer)),
                 }
             }
             (Some(id), Some(_)) => drop(checker.send(Message::empty(id.clone()))),
@@ -283,51 +278,6 @@ fn object(value: Option<&RawValue>) -> Option<Object> {
 
 fn raw(object: &Object) -> Option<Box<RawValue>> {
     serde_json::value::to_raw_value(object).ok()
-}
-
-/// The section of each item a `workspace/configuration` request asks for.
-fn sections(request: &Message) -> Vec<Option<String>> {
-    #[derive(Deserialize)]
-    struct Configuration {
-        items: Vec<Item>,
-    }
-    #[derive(Deserialize)]
-    struct Item {
-        section: Option<String>,
-    }
-    (request.parameters.as_deref())
-        .and_then(|parameters| serde_json::from_str::<Configuration>(parameters.get()).ok())
-        .map_or_else(Vec::new, |asked| {
-            asked.items.into_iter().map(|item| item.section).collect()
-        })
-}
-
-/// The answer to the checker's `workspace/configuration` of `sections`: the editor's answer where
-/// it gave one for each, with the `js/ts` section opening [`CONFIG`] for a project.
-fn configuration(id: Id, sections: &[Option<String>], editor: Option<&RawValue>) -> Message {
-    let editor = editor
-        .and_then(|answer| serde_json::from_str::<Vec<Box<RawValue>>>(answer.get()).ok())
-        .filter(|answers| answers.len() == sections.len());
-    let config = RawValue::from_string(format!("\"{CONFIG}\"")).ok();
-    let answers: Option<Vec<Box<RawValue>>> = (sections.iter().enumerate())
-        .map(|(index, section)| {
-            let given = editor.as_ref().and_then(|answers| answers.get(index));
-            if section.as_deref() != Some("js/ts") {
-                return given
-                    .cloned()
-                    .or_else(|| RawValue::from_string("null".to_owned()).ok());
-            }
-            let mut settings = given
-                .and_then(|given| serde_json::from_str::<Object>(given.get()).ok())
-                .unwrap_or_default();
-            settings.insert("customConfigFileName".to_owned(), config.clone()?);
-            raw(&settings)
-        })
-        .collect();
-    Message::answer(
-        id,
-        answers.and_then(|answers| serde_json::value::to_raw_value(&answers).ok()),
-    )
 }
 
 fn log(message: &str) -> Message {
