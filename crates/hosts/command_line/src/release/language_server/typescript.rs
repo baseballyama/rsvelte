@@ -36,6 +36,7 @@ pub(super) const METHODS: &[&str] = &[
     "textDocument/prepareRename",
     "textDocument/rename",
     "textDocument/codeAction",
+    "textDocument/inlayHint",
 ];
 
 /// The capabilities that tell the editor the checker answers [`METHODS`].
@@ -50,7 +51,11 @@ pub(super) const CAPABILITIES: &[&str] = &[
     "documentHighlightProvider",
     "renameProvider",
     "codeActionProvider",
+    "inlayHintProvider",
 ];
+
+/// The requests of the checker that the editor answers, beside those for its settings.
+const TO_EDITOR: &[&str] = &["workspace/inlayHint/refresh"];
 
 /// Whether the checker answers for the document at `uri`: a component, since the editor's own
 /// TypeScript serves the other files.
@@ -239,6 +244,7 @@ async fn from_checker(
                     Route::Checker(answer) => drop(checker.send(answer)),
                 }
             }
+            (Some(_), Some(method)) if TO_EDITOR.contains(&method) => drop(router.send(message)),
             (Some(id), Some(_)) => drop(checker.send(Message::empty(id.clone()))),
             // Its diagnostics are the type check's, which the editor already gets.
             (None, _) => {}

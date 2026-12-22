@@ -37,6 +37,8 @@ pub(crate) struct Client {
     notifications: Vec<Value>,
     /// The editor's settings by their section, which it answers `workspace/configuration` with.
     pub(crate) settings: Value,
+    /// The methods of the server's requests answered while waiting for something else.
+    answered: Vec<String>,
 }
 
 impl Client {
@@ -89,6 +91,7 @@ impl Client {
             next: 0,
             notifications: Vec::new(),
             settings: settings.unwrap_or_default(),
+            answered: Vec::new(),
         };
         let diagnostics = if pull {
             json!({
@@ -103,6 +106,7 @@ impl Client {
         merge(&mut capabilities, diagnostics);
         if configures {
             capabilities["workspace"]["configuration"] = json!(true);
+            capabilities["workspace"]["inlayHint"] = json!({ "refreshSupport": true });
         }
         let uri = uri(root);
         let initialized = client.request(
@@ -165,6 +169,23 @@ impl Client {
         }
     }
 
+    /// Waits until the server has sent the request `method`, which the client answers.
+    pub(crate) fn requested(&mut self, method: &str) {
+        if let Some(i) = self.answered.iter().position(|m| m == method) {
+            self.answered.remove(i);
+            return;
+        }
+        loop {
+            let message = self.receive();
+            let asked = message["method"] == method && message.get("id").is_some();
+            self.answer_or_keep(message);
+            if asked {
+                self.answered.pop();
+                return;
+            }
+        }
+    }
+
     fn receive(&self) -> Value {
         match self.messages.recv_timeout(PATIENCE) {
             Ok(message) => message,
@@ -188,6 +209,8 @@ impl Client {
                     Value::Null
                 };
                 let id = id.clone();
+                self.answered
+                    .push(method.as_str().unwrap_or_default().to_owned());
                 self.send(&json!({ "jsonrpc": "2.0", "id": id, "result": result }));
             }
             (None, Some(_)) => self.notifications.push(message),

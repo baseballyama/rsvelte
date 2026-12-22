@@ -238,3 +238,75 @@ fn the_checker_reads_the_editors_typescript_settings_and_their_changes() {
     );
     assert_eq!(client.exit(), Some(0));
 }
+
+const HINTED: &str = "<script lang=\"ts\">\n\
+                      \timport { double } from './math';\n\
+                      \tconst twice = double(2);\n\
+                      </script>\n\
+                      \n\
+                      {#each [1] as item}<p>{double(item)}</p>{/each}\n";
+
+/// Each inlay hint in `file`, as its line, its character and its label.
+fn hints(client: &mut Client, file: &Path) -> Vec<(u64, u64, String)> {
+    let whole =
+        json!({ "start": { "line": 0, "character": 0 }, "end": { "line": 6, "character": 0 } });
+    let hints = client.request(
+        "textDocument/inlayHint",
+        &json!({ "textDocument": { "uri": uri(file) }, "range": whole }),
+    );
+    let label = |hint: &Value| match &hint["label"] {
+        Value::Array(parts) => parts.iter().filter_map(|p| p["value"].as_str()).collect(),
+        label => label.as_str().unwrap_or_default().to_owned(),
+    };
+    (hints.as_array().into_iter().flatten())
+        .map(|hint| {
+            let at = &hint["position"];
+            let line = at["line"].as_u64().unwrap_or_else(|| panic!("{hint}"));
+            (
+                line,
+                at["character"].as_u64().unwrap_or_default(),
+                label(hint),
+            )
+        })
+        .collect()
+}
+
+#[test]
+fn inlay_hints_in_the_script_and_the_markup_come_from_the_checker() {
+    let root = project();
+    let settings = json!({ "typescript": { "inlayHints": {
+        "parameterNames": { "enabled": "all" }, "variableTypes": { "enabled": true },
+    } } });
+    let (mut client, initialized) = Client::configured(&root, settings);
+    assert_eq!(initialized["capabilities"]["inlayHintProvider"], true);
+    let file = root.join("src/App.svelte");
+    client.open(&file, HINTED);
+    assert_eq!(
+        hints(&mut client, &file),
+        [
+            (2, 12, ": number".to_owned()),
+            (2, 22, "n:".to_owned()),
+            (5, 30, "n:".to_owned()),
+        ]
+    );
+    assert_eq!(client.exit(), Some(0));
+}
+
+#[test]
+fn a_change_of_the_settings_asks_the_editor_for_the_hints_again() {
+    let root = project();
+    let (mut client, _) = Client::configured(&root, json!({}));
+    let file = root.join("src/App.svelte");
+    client.open(&file, HINTED);
+    assert_eq!(hints(&mut client, &file), []);
+    client.settings = json!({ "typescript": { "inlayHints": {
+        "parameterNames": { "enabled": "literals" },
+    } } });
+    client.notify(
+        "workspace/didChangeConfiguration",
+        &json!({ "settings": null }),
+    );
+    client.requested("workspace/inlayHint/refresh");
+    assert_eq!(hints(&mut client, &file), [(2, 22, "n:".to_owned())]);
+    assert_eq!(client.exit(), Some(0));
+}

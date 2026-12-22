@@ -64,7 +64,8 @@ server does with the configuration oxlint reads, and it formats as rsvelte forma
 file when run in the workspace folder. After each change, it reports the errors that rsvelte
 typecheck run in the workspace folder finds in every file of the project, with the editor's
 unsaved texts. In Svelte components it offers TypeScript's hover, completion, signature help,
-definitions, references, highlights and renames, from the type checker rsvelte typecheck runs.
+definitions, references, highlights, renames and inlay hints, from the type checker rsvelte
+typecheck runs, with the editor's TypeScript settings.
 --stdio, which language clients add, is accepted.
 
 Options:
