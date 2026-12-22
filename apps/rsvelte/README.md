@@ -14,5 +14,5 @@ npm install --save-dev @rsvelte/rsvelte
   `rsvelte lint --format json` does.
 - `rsvelte` is the command of [`@rsvelte/cli`](https://www.npmjs.com/package/@rsvelte/cli).
 
-npm installs the addon for the machine, `@rsvelte/binding-<platform>-<arch>`, as an optional
+npm installs the addon for the machine, such as `@rsvelte/rsvelte-linux-x64-gnu`, as an optional
 dependency.

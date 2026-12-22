@@ -44,11 +44,12 @@ Each platform builds `rsvelte`, `rsvelte-svelte-content-mapper` and the Node add
 - `@rsvelte/cli`, which depends on every platform package. npm installs only the one for the
   machine. The package's `rsvelte` command is [`apps/cli/launcher.js`](../../apps/cli/launcher.js),
   which starts that program, and its README is [`apps/cli/README.md`](../../apps/cli/README.md).
-- `@rsvelte/binding-<platform>-<arch>` for each platform, with the addon `rsvelte.node` and the
+- `@rsvelte/rsvelte-<platform>` for each platform, with the addon `rsvelte.node` and the
   content mapper it starts.
 - `@rsvelte/rsvelte`, from [`apps/rsvelte`](../../apps/rsvelte), with the WebAssembly module. It
-  depends on every addon package, by the name
-  [`apps/rsvelte/binding.js`](../../apps/rsvelte/binding.js) loads.
+  depends on every addon package, and
+  [`apps/rsvelte/binding.js`](../../apps/rsvelte/binding.js) finds the machine's in its
+  `platforms.json`, as the command of `@rsvelte/cli` does.
 
 The workflow publishes in that order, so that each platform package is on npm before the
 package that depends on it. Last comes the GitHub release with each platform's programs, which
