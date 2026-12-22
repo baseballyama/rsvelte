@@ -23,7 +23,7 @@ use crate::pack::Entry;
 pub(crate) enum Verdict {
     /// A task panicked on the unit.
     Panicked,
-    /// rsvelte rejected a unit the official tool accepted.
+    /// rsvelte rejected a unit the official tool accepted, or said it does not support one.
     Refused,
     /// rsvelte's JavaScript does not parse.
     Unparseable,
@@ -103,6 +103,8 @@ pub(crate) fn verdict(
         return Ok(Some(match ours.and_then(|o| o.diagnostics.as_deref()) {
             _ if wrote => Verdict::Unexpected,
             None => Verdict::Missing,
+            // Giving up is not the official tool's rejection.
+            Some(diagnostics) if refusal(diagnostics) => Verdict::Refused,
             Some(diagnostics) if error.attributes == "error.json" => {
                 error_verdict(error.body, diagnostics)?
             }
@@ -254,6 +256,20 @@ pub(crate) fn source_map_verdict(
             javascript.path
         )),
     }
+}
+
+/// Whether rsvelte's diagnostics, as `task_files::diagnostics_json` writes them, only say that a
+/// task does not support the unit.
+fn refusal(diagnostics: &str) -> bool {
+    #[derive(Deserialize)]
+    struct Coded<'a> {
+        #[serde(borrow)]
+        code: std::borrow::Cow<'a, str>,
+    }
+    serde_json::from_str::<Vec<Coded<'_>>>(diagnostics).is_ok_and(|all| {
+        !all.is_empty()
+            && (all.iter()).all(|d| d.code == "unsupported" || d.code.ends_with("_unsupported"))
+    })
 }
 
 fn file<'a>(output: &'a TaskOutput, name: &str) -> Option<&'a str> {

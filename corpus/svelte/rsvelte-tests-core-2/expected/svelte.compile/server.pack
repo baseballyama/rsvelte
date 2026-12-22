@@ -1046,10 +1046,10 @@ export default function _7f4006910ab1634($$renderer) {
 	}
 }
 
-=== 219 declaration_tag_missing_initializer_3705/neighbouring_declaration_shapes_keep_their_existing_outcomes/79df455b3881d80f.svelte	error.json
+=== 243 declaration_tag_missing_initializer_3705/neighbouring_declaration_shapes_keep_their_existing_outcomes/79df455b3881d80f.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
 		"column": 8,

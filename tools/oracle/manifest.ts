@@ -47,16 +47,25 @@ function readUnitTables(): Record<string, UnitTable> {
 export function allUnits(sourceIds?: string[], families?: string[]): Unit[] {
 	const ids = sourceIds ?? includedSources().map((s) => s.id);
 	const tables = readUnitTables();
+	const tasks = new Map(loadSources().map((s) => [s.id, s.tasks]));
 	return ids
 		.flatMap((id) => readSourceUnits(id, families))
 		.map((u) =>
-			Object.assign(u, { table: tables[unitKey(u)] ?? {}, ext: languageById(u.lang).ext }),
+			Object.assign(u, {
+				table: tables[unitKey(u)] ?? {},
+				ext: languageById(u.lang).ext,
+				...(tasks.get(u.source) && { tasks: tasks.get(u.source) }),
+			}),
 		);
 }
 
+/** Whether `task` runs on `unit`, before the unit's skips. */
+const runs = (task: Task, unit: Unit): boolean =>
+	task.appliesTo(unit) && (!unit.tasks || unit.tasks.includes(task.id));
+
 export function applies(task: Task, variantId: string, unit: Unit): boolean {
 	const skip = unit.table.skip ?? {};
-	return task.appliesTo(unit) && !skip[task.id] && !skip[`${task.id}/${variantId}`];
+	return runs(task, unit) && !skip[task.id] && !skip[`${task.id}/${variantId}`];
 }
 
 let readers: { name: string; pack: string }[] | undefined;
@@ -67,7 +76,7 @@ let readers: { name: string; pack: string }[] | undefined;
  */
 export function writes(task: Task, variantId: string, unit: Unit): boolean {
 	if (applies(task, variantId, unit)) return true;
-	if (!task.appliesTo(unit)) return false;
+	if (!runs(task, unit)) return false;
 	readers ??= Object.entries(
 		parseToml(fs.readFileSync(READERS_FILE, 'utf8')) as Record<string, { pack: string }>,
 	).map(([name, r]) => ({ name, pack: r.pack }));

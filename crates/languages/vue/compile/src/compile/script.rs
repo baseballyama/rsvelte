@@ -97,7 +97,7 @@ pub(super) fn script_setup<'o>(
     if let Some(runtime) = define_props.as_ref().and_then(|d| d.runtime) {
         fields.push(b.property(b.key("props"), runtime.clone_in(b.allocator())));
     }
-    let setup = b.function_expression(None, b.parameters(["__props"]), setup_body, false);
+    let setup = b.function(None, b.parameters(["__props"]), setup_body, false);
     fields.push(b.method("setup", setup));
     let defined = options.map(|o| o.clone_in(b.allocator()));
     let main = component_object(b, fields, defined, input.component.typescript);

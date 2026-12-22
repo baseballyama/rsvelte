@@ -265,7 +265,11 @@ fn bindable_names<'a>(pattern: &BindingPattern<'a>, out: &mut impl FnMut(&Bindin
             }
         }
         BindingPattern::ArrayPattern(array) => {
-            for element in array.elements.iter().flatten() {
+            for element in array
+                .elements
+                .iter()
+                .filter_map(oxc_ast::ast::ArrayPatternElement::as_binding_pattern)
+            {
                 bindable_names(element, out);
             }
             if let Some(rest) = &array.rest {

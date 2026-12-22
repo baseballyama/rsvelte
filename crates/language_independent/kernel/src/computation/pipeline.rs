@@ -344,8 +344,7 @@ pub fn run_per_document<'t>(
 }
 
 /// The last requested pool is kept for the process, so repeated runs reuse its threads and those
-/// threads' buffer pools. Its workers have [`crate::performance::stack::WORKER`] of stack, which
-/// rayon's global pool does not give.
+/// threads' buffer pools.
 #[cfg(not(target_arch = "wasm32"))]
 fn in_pool(threads: Option<usize>, work: impl FnOnce() + Send) {
     type Kept = Option<(Option<usize>, std::sync::Arc<rayon::ThreadPool>)>;
@@ -358,12 +357,8 @@ fn in_pool(threads: Option<usize>, work: impl FnOnce() + Send) {
         if let Some((_, pool)) = cached.as_ref().filter(|(kept, _)| *kept == threads) {
             std::sync::Arc::clone(pool)
         } else {
-            let mut builder =
-                rayon::ThreadPoolBuilder::new().stack_size(crate::performance::stack::WORKER);
-            if let Some(n) = threads {
-                builder = builder.num_threads(n);
-            }
-            let pool = std::sync::Arc::new(builder.build().expect("thread pool"));
+            let pool = crate::performance::stack::pool(threads).build();
+            let pool = std::sync::Arc::new(pool.expect("thread pool"));
             *cached = Some((threads, std::sync::Arc::clone(&pool)));
             pool
         }

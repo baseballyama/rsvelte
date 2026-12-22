@@ -416,7 +416,8 @@ pub struct Component {
 /// [`TokenType::MustacheClose`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TokenType {
-    /// A word of text; the whitespace between words is [`TokenType::Whitespace`].
+    /// A word of text; the whitespace between words is [`TokenType::Whitespace`]. Read by
+    /// [`crate::parse::parse_for_formatter`], the whole text.
     Text,
     MarkupComment,
     /// `<`
@@ -435,7 +436,7 @@ pub enum TokenType {
     DoubleQuote,
     /// `'`
     SingleQuote,
-    /// A word of an attribute value's text.
+    /// A word of an attribute value's text, or the whole text as [`TokenType::Text`].
     AttributeText,
     /// `{`
     MustacheOpen,

@@ -29502,38 +29502,6 @@ export default function _0d66496a2f92045($$renderer) {
 	}
 }
 
-=== 293 compiler/tests/diagnostic_locates_dollar_binding_declarations/006355ef73142e17.svelte	error.json
-{
-	"code": "dollar_binding_invalid",
-	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
-	"start": {
-		"line": 10,
-		"column": 5,
-		"character": 108
-	},
-	"end": {
-		"line": 10,
-		"column": 6,
-		"character": 109
-	}
-}
-
-=== 291 compiler/tests/diagnostic_locates_dollar_binding_imports/d9fbfc9cb461187b.svelte	error.json
-{
-	"code": "dollar_binding_invalid",
-	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
-	"start": {
-		"line": 2,
-		"column": 10,
-		"character": 19
-	},
-	"end": {
-		"line": 2,
-		"column": 11,
-		"character": 20
-	}
-}
-
 === 271 compiler/tests/diagnostic_locates_duplicate_component_slot_attributes/e5280b1a65fd62b7.svelte	error.json
 {
 	"code": "slot_attribute_duplicate",
@@ -29627,86 +29595,6 @@ export default function _0d66496a2f92045($$renderer) {
 		"line": 1,
 		"column": 30,
 		"character": 30
-	}
-}
-
-=== 297 compiler/tests/diagnostics_locate_global_css_validation_nodes/78ba1da507b27d53.svelte	error.json
-{
-	"code": "css_global_block_invalid_placement",
-	"message": "A `:global` selector cannot be inside a pseudoclass\nhttps://svelte.dev/e/css_global_block_invalid_placement",
-	"start": {
-		"line": 3,
-		"column": 5,
-		"character": 28
-	},
-	"end": {
-		"line": 3,
-		"column": 12,
-		"character": 35
-	}
-}
-
-=== 338 compiler/tests/diagnostics_locate_global_css_validation_nodes/a6ad980048d214df.svelte	error.json
-{
-	"code": "css_global_block_invalid_modifier_start",
-	"message": "A `:global` selector can only be modified if it is a descendant of other selectors\nhttps://svelte.dev/e/css_global_block_invalid_modifier_start",
-	"start": {
-		"line": 8,
-		"column": 8,
-		"character": 75
-	},
-	"end": {
-		"line": 8,
-		"column": 10,
-		"character": 77
-	}
-}
-
-=== 299 compiler/tests/diagnostics_locate_global_css_validation_nodes/aa386de067c642e6.svelte	error.json
-{
-	"code": "css_global_block_invalid_modifier",
-	"message": "A `:global` selector cannot modify an existing selector\nhttps://svelte.dev/e/css_global_block_invalid_modifier",
-	"start": {
-		"line": 8,
-		"column": 3,
-		"character": 70
-	},
-	"end": {
-		"line": 8,
-		"column": 10,
-		"character": 77
-	}
-}
-
-=== 328 compiler/tests/diagnostics_locate_global_css_validation_nodes/c091945fafbacfc1.svelte	error.json
-{
-	"code": "css_global_block_invalid_declaration",
-	"message": "A top-level `:global {...}` block can only contain rules, not declarations\nhttps://svelte.dev/e/css_global_block_invalid_declaration",
-	"start": {
-		"line": 13,
-		"column": 2,
-		"character": 109
-	},
-	"end": {
-		"line": 13,
-		"column": 12,
-		"character": 119
-	}
-}
-
-=== 299 compiler/tests/diagnostics_locate_global_css_validation_nodes/f0bea7f51d3ad2b0.svelte	error.json
-{
-	"code": "css_global_block_invalid_combinator",
-	"message": "A `:global` selector cannot follow a `>` combinator\nhttps://svelte.dev/e/css_global_block_invalid_combinator",
-	"start": {
-		"line": 7,
-		"column": 4,
-		"character": 54
-	},
-	"end": {
-		"line": 7,
-		"column": 13,
-		"character": 63
 	}
 }
 
@@ -39910,22 +39798,6 @@ export default function _ab4544ed560e35f($$renderer) {}
 		"line": 3,
 		"column": 8,
 		"character": 26
-	}
-}
-
-=== 254 css_sass_error_position/content_that_forms_no_rule_at_all_still_reports_at_the_block_end/27754a3a62db163d.svelte	error.json
-{
-	"code": "css_expected_identifier",
-	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
-	"start": {
-		"line": 3,
-		"column": 0,
-		"character": 25
-	},
-	"end": {
-		"line": 3,
-		"column": 0,
-		"character": 25
 	}
 }
 

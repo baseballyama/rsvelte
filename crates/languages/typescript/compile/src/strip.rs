@@ -11,7 +11,7 @@ use oxc_ast::ast::{
     PropertyDefinition, PropertyDefinitionType, SimpleAssignmentTarget, Statement,
     TSModuleReference, TaggedTemplateExpression, VariableDeclarator,
 };
-use oxc_ast::builder::AstBuilder;
+use oxc_ast::builder::DummyAstBuilder;
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_span::{GetSpan, Span};
 use oxc_syntax::scope::ScopeFlags;
@@ -120,7 +120,8 @@ pub(crate) fn is_type_only_element(element: &ClassElement<'_>) -> bool {
         ClassElement::PropertyDefinition(p) => {
             p.declare || p.r#type != PropertyDefinitionType::PropertyDefinition
         }
-        _ => false,
+        ClassElement::AccessorProperty(p) => p.r#type.is_abstract(),
+        ClassElement::StaticBlock(_) => false,
     }
 }
 
@@ -238,7 +239,7 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
 
     fn visit_method_definition(&mut self, it: &mut MethodDefinition<'a>) {
         if is_bodiless_accessor(it) {
-            let b = AstBuilder::new(self.allocator);
+            let b = DummyAstBuilder::new(self.allocator);
             let (directives, statements) = (
                 ArenaVec::new_in(&self.allocator),
                 ArenaVec::new_in(&self.allocator),

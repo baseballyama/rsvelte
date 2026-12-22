@@ -5,11 +5,11 @@ use oxc_allocator::{Allocator, ArenaBox, ArenaVec, GetAllocator};
 use oxc_ast::ast;
 use oxc_ast::ast::{
     Argument, ArrayExpressionElement, AssignmentOperator, AssignmentTarget, BinaryOperator,
-    Expression, FormalParameters, IdentifierName, LogicalOperator, ObjectPropertyKind, PropertyKey,
-    PropertyKind, SimpleAssignmentTarget, Statement, TemplateElement, TemplateElementValue,
-    UnaryOperator,
+    Expression, FormalParameters, Function, IdentifierName, LogicalOperator, ObjectMethodKind,
+    ObjectPropertyKind, PropertyKey, SimpleAssignmentTarget, Statement, TemplateElement,
+    TemplateElementValue, UnaryOperator,
 };
-use oxc_ast::builder::{AstBuilder, GetAstBuilder};
+use oxc_ast::builder::{DummyAstBuilder, GetAstBuilder};
 use oxc_span::{SPAN, Span};
 use rsvelte_typescript_tree::is_valid_identifier;
 use rsvelte_typescript_tree::javascript_string::{JavaScriptString, Run};
@@ -17,9 +17,9 @@ use rsvelte_typescript_tree::javascript_string::{JavaScriptString, Run};
 mod functions;
 mod statements;
 
-/// A thin layer over [`AstBuilder`] for the nodes compilers write most.
+/// A thin layer over [`DummyAstBuilder`] for the nodes compilers write most.
 pub struct Builder<'o> {
-    nodes: AstBuilder<'o>,
+    nodes: DummyAstBuilder<'o>,
 }
 
 impl std::fmt::Debug for Builder<'_> {
@@ -29,9 +29,9 @@ impl std::fmt::Debug for Builder<'_> {
 }
 
 impl<'o> GetAstBuilder<'o> for Builder<'o> {
-    type Builder = AstBuilder<'o>;
+    type Builder = DummyAstBuilder<'o>;
 
-    fn builder(&self) -> &AstBuilder<'o> {
+    fn builder(&self) -> &DummyAstBuilder<'o> {
         &self.nodes
     }
 }
@@ -46,7 +46,7 @@ impl<'o> Builder<'o> {
     #[must_use]
     pub fn new(allocator: &'o Allocator) -> Self {
         Self {
-            nodes: AstBuilder::new(allocator),
+            nodes: DummyAstBuilder::new(allocator),
         }
     }
 
@@ -218,15 +218,7 @@ impl<'o> Builder<'o> {
 
     #[must_use]
     pub fn property(&self, key: PropertyKey<'o>, value: Expression<'o>) -> ObjectPropertyKind<'o> {
-        ObjectPropertyKind::new_object_property(
-            SPAN,
-            PropertyKind::Init,
-            key,
-            value,
-            false,
-            false,
-            self,
-        )
+        ObjectPropertyKind::new_object_property(SPAN, key, value, false, self)
     }
 
     /// `b.init(name, value)`: `{ name }` when the value is that identifier.
@@ -234,15 +226,7 @@ impl<'o> Builder<'o> {
     pub fn init(&self, name: &str, value: Expression<'o>) -> ObjectPropertyKind<'o> {
         let shorthand = matches!(&value, Expression::Identifier(v) if v.name == name)
             && is_valid_identifier(name);
-        ObjectPropertyKind::new_object_property(
-            SPAN,
-            PropertyKind::Init,
-            self.key(name),
-            value,
-            false,
-            shorthand,
-            self,
-        )
+        ObjectPropertyKind::new_object_property(SPAN, self.key(name), value, shorthand, self)
     }
 
     #[must_use]
@@ -253,44 +237,38 @@ impl<'o> Builder<'o> {
     /// `get name() { … }` or `set name(…) { … }`, as `kind` says.
     pub fn accessor(
         &self,
-        kind: PropertyKind,
+        kind: ObjectMethodKind,
         name: &str,
         parameters: ArenaBox<'o, FormalParameters<'o>>,
         body: impl IntoIterator<Item = Statement<'o>>,
     ) -> ObjectPropertyKind<'o> {
-        let function = self.function_expression(None, parameters, body, false);
-        ObjectPropertyKind::new_object_property(
-            SPAN,
-            kind,
-            self.key(name),
-            function,
-            false,
-            false,
-            self,
-        )
+        let function = self.function(None, parameters, body, false);
+        ObjectPropertyKind::new_method_property(SPAN, kind, self.key(name), function, self)
     }
 
     /// `get name() { return value; }`
     #[must_use]
     pub fn getter(&self, name: &str, value: Expression<'o>) -> ObjectPropertyKind<'o> {
         self.accessor(
-            PropertyKind::Get,
+            ObjectMethodKind::Get,
             name,
             self.parameters([]),
             [self.return_(Some(value))],
         )
     }
 
-    /// `name(…) { … }`, from a function expression.
+    /// `name(…) { … }`, from a function.
     #[must_use]
-    pub fn method(&self, name: &str, function: Expression<'o>) -> ObjectPropertyKind<'o> {
-        ObjectPropertyKind::new_object_property(
+    pub fn method(
+        &self,
+        name: &str,
+        function: ArenaBox<'o, Function<'o>>,
+    ) -> ObjectPropertyKind<'o> {
+        ObjectPropertyKind::new_method_property(
             SPAN,
-            PropertyKind::Init,
+            ObjectMethodKind::Method,
             self.key(name),
             function,
-            true,
-            false,
             self,
         )
     }

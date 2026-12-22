@@ -1,4 +1,4 @@
-# svelte.css-highlight/default: 35524 match
+# svelte.css-highlight/default: 35523 match
 svelte/appwrite-console/src/lib/components/code.svelte	refused
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	refused
 svelte/appwrite-console/src/lib/components/csvExportBox.svelte	refused
@@ -438,6 +438,7 @@ svelte/svelte/packages/svelte/tests/validator/samples/css-invalid-combinator-sel
 svelte/svelte/packages/svelte/tests/validator/samples/css-invalid-combinator-selector-3/input.svelte	mismatch
 svelte/syntaxfm-website/src/lib/AdminSearch.svelte	refused
 svelte/syntaxfm-website/src/lib/AmsterdamBanner.svelte	refused
+svelte/syntaxfm-website/src/lib/ComponentWindow.svelte	refused
 svelte/syntaxfm-website/src/lib/DropdownMenu.svelte	refused
 svelte/syntaxfm-website/src/lib/FacePile.svelte	refused
 svelte/syntaxfm-website/src/lib/HostsAndGuests.svelte	refused

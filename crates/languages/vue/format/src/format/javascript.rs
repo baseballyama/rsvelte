@@ -22,6 +22,8 @@ const fn expression(layout: ExpressionLayout) -> ExpressionRoot {
         reads_as_statements: false,
         in_parens: false,
         without_parent: false,
+        in_jsx_braces: false,
+        host_suffix: 0,
     }
 }
 
@@ -43,7 +45,7 @@ impl Printer<'_, '_, '_> {
         root: JsRoot,
         embedded_in: JsEmbeddedIn,
     ) -> Option<LayoutInstructionIdentifier> {
-        let text = normalize_newlines(span.text(self.source_text), ['\r']);
+        let text = normalize_newlines(span.text(self.source_text));
         // Prettier reads a script without `lang="ts"` with `babel`, which reads JSX.
         let source_type = if self.component.typescript {
             SourceType::ts()
@@ -57,6 +59,7 @@ impl Printer<'_, '_, '_> {
             self.options.clone(),
             root,
             embedded_in,
+            None,
         )
         .ok()?;
         Some(self.embedding.keep(self.docs, ir.ir))
@@ -68,7 +71,12 @@ impl Printer<'_, '_, '_> {
         if text.trim_ascii().is_empty() {
             return Ok(self.docs.nil());
         }
-        let text = normalize_newlines(text, ['\r']);
+        // The sheet's IR borrows its text, so it goes into the session's arena.
+        let text = self
+            .embedding
+            .session()
+            .allocator()
+            .alloc_str(&normalize_newlines(text));
         let core = super::core_options();
         let options = oxc_formatter_css::CssFormatOptions {
             indent_style: core.indent_style,
@@ -81,7 +89,7 @@ impl Printer<'_, '_, '_> {
             clippy::map_err_ignore,
             reason = "oxc's diagnostic points into the sheet, not the component"
         )]
-        let ir = oxc_formatter_css::format_to_ir(self.embedding.session(), &text, options, None)
+        let ir = oxc_formatter_css::format_to_ir(self.embedding.session(), text, options, None)
             .map_err(|_| Unsupported::at("CSS that oxc's formatter does not format", content))?;
         Ok(self.embedding.keep(self.docs, ir.ir))
     }
@@ -109,7 +117,7 @@ impl Printer<'_, '_, '_> {
             in_html_attribute: false,
             inlines_code: true,
             template_expressions_only: false,
-            keeps_recovered: None,
+            ..JsEmbeddedIn::default()
         };
         self.javascript(Span::new(start, end), root, embedded_in)
     }
@@ -124,7 +132,7 @@ impl Printer<'_, '_, '_> {
             in_html_attribute: true,
             inlines_code: true,
             template_expressions_only: false,
-            keeps_recovered: None,
+            ..JsEmbeddedIn::default()
         };
         let root = match name {
             DirectiveName::Bind => {
@@ -167,7 +175,7 @@ impl Printer<'_, '_, '_> {
             in_html_attribute: true,
             inlines_code: true,
             template_expressions_only: false,
-            keeps_recovered: None,
+            ..JsEmbeddedIn::default()
         };
         let parameters = self.component.javascript.get_parameters(parameters);
         let first = parameters.items.first().map(|p| p.span.start);

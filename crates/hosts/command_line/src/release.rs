@@ -4,11 +4,14 @@
 use std::path::PathBuf;
 use std::process::ExitCode;
 
+use rsvelte_kernel::performance::stack;
 use rsvelte_plugin_interface::{Extension, Selection};
 
 use crate::commands::typecheck;
 use crate::{Installation, configuration, configured_registry, usage};
 
+mod check_document;
+pub use check_document::check_document;
 mod combined;
 mod format;
 pub use format::format_document;
@@ -57,9 +60,14 @@ pub fn release() -> ExitCode {
 /// `rsvelte` with `arguments`, for a host that runs it inside its own process, such as Node.js,
 /// and installs the other programs in `programs`.
 pub fn release_with(arguments: &[String], programs: PathBuf) -> ExitCode {
-    // A second run in the same process keeps the first directory, which names the same install.
-    crate::PROGRAMS.get_or_init(|| Some(programs));
+    install_programs(programs);
     run(arguments)
+}
+
+/// Names the directory of the programs a release installs, for a host that is not the command.
+/// A second call in the same process keeps the first directory, which names the same install.
+pub fn install_programs(programs: PathBuf) {
+    crate::PROGRAMS.get_or_init(|| Some(programs));
 }
 
 fn run(arguments: &[String]) -> ExitCode {
@@ -188,6 +196,16 @@ fn print_help(positional: &[&str], flag: bool) -> ExitCode {
     };
     print!("{guide}");
     ExitCode::SUCCESS
+}
+
+/// Builds rayon's global pool, where oxfmt and oxlint run each file, with workers deep enough for
+/// [`stack::for_text`]. The first call in a process wins, as `rsvelte format lint` calls it twice.
+fn init_global_pool(threads: Option<usize>) {
+    static BUILT: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+    BUILT.get_or_init(|| {
+        let pool = stack::pool(threads).build_global();
+        pool.expect("nothing else builds rayon's global pool");
+    });
 }
 
 #[cfg(test)]

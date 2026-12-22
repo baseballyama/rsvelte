@@ -3717,10 +3717,6 @@
 []
 === 2 compiler/tests/diagnostic_locates_default_slot_content_conflict/4b834b21886cb0b9.svelte	folding.json
 []
-=== 29 compiler/tests/diagnostic_locates_dollar_binding_declarations/006355ef73142e17.svelte	folding.json
-[{"startLine":2,"endLine":9}]
-=== 29 compiler/tests/diagnostic_locates_dollar_binding_imports/d9fbfc9cb461187b.svelte	folding.json
-[{"startLine":0,"endLine":1}]
 === 2 compiler/tests/diagnostic_locates_duplicate_component_slot_attributes/e5280b1a65fd62b7.svelte	folding.json
 []
 === 2 compiler/tests/diagnostic_locates_invalid_svelte_self/ddd277fa500214de.svelte	folding.json
@@ -3733,16 +3729,6 @@
 []
 === 2 compiler/tests/diagnostic_span_is_a_utf16_position_not_a_byte_offset/600ba409dcdc125e.svelte	folding.json
 []
-=== 29 compiler/tests/diagnostics_locate_global_css_validation_nodes/78ba1da507b27d53.svelte	folding.json
-[{"startLine":0,"endLine":2}]
-=== 29 compiler/tests/diagnostics_locate_global_css_validation_nodes/a6ad980048d214df.svelte	folding.json
-[{"startLine":0,"endLine":9}]
-=== 29 compiler/tests/diagnostics_locate_global_css_validation_nodes/aa386de067c642e6.svelte	folding.json
-[{"startLine":0,"endLine":9}]
-=== 30 compiler/tests/diagnostics_locate_global_css_validation_nodes/c091945fafbacfc1.svelte	folding.json
-[{"startLine":0,"endLine":13}]
-=== 29 compiler/tests/diagnostics_locate_global_css_validation_nodes/f0bea7f51d3ad2b0.svelte	folding.json
-[{"startLine":0,"endLine":7}]
 === 29 compiler/tests/dollar_import_diagnostic_uses_the_imported_identifier/22cf7bd0b1ec7220.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 57 compiler/tests/frame_caret_stops_at_the_end_of_the_quoted_line/cbc1d8dbc2146d30.svelte	folding.json
@@ -4847,8 +4833,6 @@
 [{"startLine":0,"endLine":2}]
 === 29 css_sass_error_position/a_pseudo_element_and_a_vendor_prefix_read_as_names_too/86105588f2241e84.svelte	folding.json
 [{"startLine":0,"endLine":2}]
-=== 29 css_sass_error_position/content_that_forms_no_rule_at_all_still_reports_at_the_block_end/27754a3a62db163d.svelte	folding.json
-[{"startLine":0,"endLine":1}]
 === 29 css_sass_error_position/unprocessed_indented_sass_errors_after_the_first_property_colon/b00e59ebc1ef01f6.svelte	folding.json
 [{"startLine":0,"endLine":2}]
 === 29 css_sass_error_position/with_no_stopping_colon_the_point_is_the_end_of_the_block/06a14209988c8089.svelte	folding.json
