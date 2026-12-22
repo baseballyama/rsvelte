@@ -200,6 +200,28 @@ test("a preprocessor's map is merged under the compiler's, as the official one m
 	}
 });
 
+test("the stylesheet's source map is the official one", () => {
+	const lines = COMPONENT.split('\n').length;
+	const preprocessed = {
+		version: 3,
+		names: [],
+		sources: [''],
+		mappings: Array(lines).fill('AACA').join(';'),
+	};
+	for (const options of [
+		{ filename: `${process.cwd()}/src/App.svelte` },
+		{ filename: 'App.svelte', dev: true },
+		{ filename: 'App.svelte', generate: 'server' },
+		{ filename: 'App.svelte', sourcemap: preprocessed },
+	] as const) {
+		const ours = rsvelte.compile(COMPONENT, options).css!.map;
+		const theirs = official.compile(COMPONENT, options as never).css!.map;
+		assert.deepEqual({ ...ours }, { ...theirs });
+		assert.equal(String(ours), String(theirs));
+		assert.equal(ours.toUrl(), theirs.toUrl());
+	}
+});
+
 test('parse returns the modern AST, with the values JSON cannot hold', () => {
 	const source = `<script lang="ts">\n\t// a comment\n\tlet big = 10n, re = /a/g;\n</script>\n\n<p class:on={big}>{re}</p>\n`;
 	// A copy drops acorn's classes, which the AST's shape does not depend on.

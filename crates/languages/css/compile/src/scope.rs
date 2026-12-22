@@ -26,11 +26,13 @@ pub fn render(
     hash: &str,
     mode: RenderMode,
 ) -> String {
-    rendered(source, sheet, used, scoped, hash, mode, None).0
+    walked(source, sheet, used, scoped, hash, mode, false, |renderer| {
+        renderer.edits.apply_in(source, sheet.content)
+    })
 }
 
-/// The development rendering and the `sourceMappingURL` of its source map, which Svelte appends
-/// to a stylesheet it injects.
+/// The rendering and its source map (version 3) as JSON, which names the source by the file name
+/// of `filename`, as `magic-string` names it.
 #[must_use]
 pub fn render_mapped(
     source: &str,
@@ -38,29 +40,47 @@ pub fn render_mapped(
     used: &[bool],
     scoped: &[bool],
     hash: &str,
+    mode: RenderMode,
     filename: &str,
 ) -> (String, String) {
-    let (code, url) = rendered(
+    walked(
         source,
         sheet,
         used,
         scoped,
         hash,
-        RenderMode::Development,
-        Some(filename),
-    );
-    (code, url.unwrap_or_default())
+        mode,
+        true,
+        |mut renderer| {
+            let mut locations = renderer.locations.take().unwrap_or_default();
+            locations.sort_unstable();
+            locations.dedup();
+            let edits = renderer.edits.sorted();
+            let map = map::json(source, filename, edits, sheet.content, &locations);
+            (renderer.edits.apply_in(source, sheet.content), map)
+        },
+    )
 }
 
-fn rendered(
+/// The `sourceMappingURL` of a source map, which Svelte appends to a stylesheet it injects.
+#[must_use]
+pub fn source_mapping_url(map: &str) -> String {
+    map::url(map)
+}
+
+/// The renderer after Svelte's walk of `sheet`, given to `finish`; it marks the locations of a
+/// source map when `mapped`.
+#[expect(clippy::too_many_arguments, reason = "the inputs of one rendering")]
+fn walked<T>(
     source: &str,
     sheet: &StyleSheet,
     used: &[bool],
     scoped: &[bool],
     hash: &str,
     mode: RenderMode,
-    mapped: Option<&str>,
-) -> (String, Option<String>) {
+    mapped: bool,
+    finish: impl FnOnce(Renderer<'_>) -> T,
+) -> T {
     let modifier_end = hash.len() + ".".len();
     let repeated_end = modifier_end + hash.len() + ":where(.)".len();
     let mut modifiers = String::with_capacity(repeated_end + hash.len() + "-".len());
@@ -84,7 +104,7 @@ fn rendered(
         repeated,
         keyframes: keyframes::Names::new(source, sheet, prefix),
         edits: Edits::default(),
-        locations: mapped.map(|_| Vec::new()),
+        locations: mapped.then(Vec::new),
     };
     // Svelte's walk visits the stylesheet's comments as nodes too.
     for &comment in &sheet.comments {
@@ -96,14 +116,7 @@ fn rendered(
     if mode == RenderMode::Minify {
         renderer.trim_before(sheet.content.end_offset);
     }
-    let url = mapped.map(|filename| {
-        let mut locations = renderer.locations.take().unwrap_or_default();
-        locations.sort_unstable();
-        locations.dedup();
-        let edits = renderer.edits.sorted();
-        map::url(source, filename, edits, sheet.content, &locations)
-    });
-    (renderer.edits.apply_in(source, sheet.content), url)
+    finish(renderer)
 }
 
 struct Renderer<'a> {

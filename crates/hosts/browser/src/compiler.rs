@@ -131,10 +131,12 @@ fn outcome(source: &str, result: Result<CompileResult, Diagnostic>) -> String {
                 .end_object()
                 .key("css");
             match &result.css {
-                Some(code) => json
+                Some(stylesheet) => json
                     .begin_object()
                     .key("code")
-                    .write_string(code)
+                    .write_string(&stylesheet.code)
+                    .key("map")
+                    .write_string(&stylesheet.map)
                     .end_object(),
                 None => json.null(),
             };

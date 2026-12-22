@@ -123,7 +123,10 @@ fn outcome(source: &str, result: Result<CompileResult, Diagnostic>) -> Outcome {
                     code: result.js.code,
                     map: Some(result.js.map),
                 },
-                stylesheet: result.css.map(|code| Output { code, map: None }),
+                stylesheet: result.css.map(|stylesheet| Output {
+                    code: stylesheet.code,
+                    map: Some(stylesheet.map),
+                }),
                 warnings: result
                     .warnings
                     .iter()
