@@ -25,6 +25,10 @@ runs:
       run: |
         echo "channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
         echo "save=$SAVE" >> "$GITHUB_OUTPUT"
+    # The oxc fork has paths longer than Windows' 260 characters, which cargo's git checks out.
+    - if: runner.os == 'Windows'
+      shell: bash
+      run: git config --global core.longpaths true
     - id: rustup
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
