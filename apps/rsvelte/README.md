@@ -48,7 +48,9 @@ import { defineConfig } from 'vite';
 import * as compiler from '@rsvelte/rsvelte/compiler';
 
 export default defineConfig(({ command }) => ({
-  plugins: [sveltekit({ adapter: adapter(), compiler: command === 'build' ? compiler : undefined })],
+  plugins: [
+    sveltekit({ adapter: adapter(), compiler: command === 'build' ? compiler : undefined }),
+  ],
 }));
 ```
 
