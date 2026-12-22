@@ -2,7 +2,9 @@
 
 use oxc_ast::ast::Expression;
 use oxc_ast_visit::Visit;
+use oxc_formatter_core::FormatElement;
 use oxc_parser::Kind;
+use rsvelte_document_printer::{Embedding, write};
 use rsvelte_kernel::source::tokens::{Token, TokenKind};
 use rsvelte_typescript_tree::{
     DeclarationIdentifier, ExpressionIdentifier, document_span, node_span,
@@ -10,7 +12,7 @@ use rsvelte_typescript_tree::{
 
 use super::javascript::{Adjust, LeadingSlash, Part, trim_semicolon};
 use super::patterns::has_typescript;
-use super::{LayoutInstructionIdentifier, Printer, R, Span, TokenType, Unsupported};
+use super::{Printer, R, Span, TokenType, Unsupported};
 use crate::options::EmbeddedLanguageFormatting;
 
 /// Which comments around a template expression the output keeps.
@@ -22,17 +24,14 @@ pub(super) enum Comments {
     Refused,
 }
 
-impl Printer<'_, '_, '_> {
+impl<'x> Printer<'_, '_, 'x> {
     /// `{@html …}` and `{@render …}`.
-    pub(super) fn tag(
-        &mut self,
-        open: &'static str,
-        expression: ExpressionIdentifier,
-    ) -> R<LayoutInstructionIdentifier> {
-        let open = self.lit(open);
+    pub(super) fn tag(&mut self, open: &'static str, expression: ExpressionIdentifier) -> R<()> {
         let e = self.expression(expression, false, false)?;
-        let close = self.lit("}");
-        Ok(self.cat(&[open, e, close]))
+        write::lit(&mut self.out, open);
+        self.out.write_element(e);
+        write::lit(&mut self.out, "}");
+        Ok(())
     }
 
     /// An embedded expression (`printJS`), optionally forced onto one line or into single quotes.
@@ -41,15 +40,12 @@ impl Printer<'_, '_, '_> {
         e: ExpressionIdentifier,
         single_line: bool,
         single_quote: bool,
-    ) -> R<LayoutInstructionIdentifier> {
+    ) -> R<FormatElement<'x>> {
         self.expression_with(e, single_line, single_quote, false, Comments::AsThePlugin)
     }
 
     /// A `{…}` in the markup, where Svelte reads a leading `/` as a block's closing tag.
-    pub(super) fn markup_expression(
-        &mut self,
-        e: ExpressionIdentifier,
-    ) -> R<LayoutInstructionIdentifier> {
+    pub(super) fn markup_expression(&mut self, e: ExpressionIdentifier) -> R<FormatElement<'x>> {
         let adjust = Adjust {
             leading_slash: LeadingSlash::ClosesBlock,
             ..Adjust::default()
@@ -62,10 +58,7 @@ impl Printer<'_, '_, '_> {
     /// sequence (`removeParentheses`).
     /// With `embeddedLanguageFormatting: "off"`, Prettier does not call the plugin's `embed`, and
     /// its printer knows only a name and a literal (`JSON.stringify(value)`); anything else throws.
-    fn unformatted_expression(
-        &mut self,
-        e: ExpressionIdentifier,
-    ) -> R<LayoutInstructionIdentifier> {
+    fn unformatted_expression(&mut self, e: ExpressionIdentifier) -> R<FormatElement<'x>> {
         let e = self.c.javascript.get_expression(e);
         let span = node_span(e);
         let raw = span.text(self.source_text);
@@ -94,7 +87,7 @@ impl Printer<'_, '_, '_> {
                 ));
             }
         };
-        Ok(self.d().text(&text))
+        Ok(self.layout(|f| write::text(f, &text)))
     }
 
     /// The plugin throws, or drops code, for this construct when `embed` does not run.
@@ -115,7 +108,7 @@ impl Printer<'_, '_, '_> {
         single_quote: bool,
         bare_sequence: bool,
         comments: Comments,
-    ) -> R<LayoutInstructionIdentifier> {
+    ) -> R<FormatElement<'x>> {
         let adjust = Adjust {
             single_quote,
             single_line,
@@ -130,7 +123,7 @@ impl Printer<'_, '_, '_> {
         adjust: Adjust,
         bare_sequence: bool,
         comments: Comments,
-    ) -> R<LayoutInstructionIdentifier> {
+    ) -> R<FormatElement<'x>> {
         if self.options.embedded_language_formatting == EmbeddedLanguageFormatting::Off {
             return self.unformatted_expression(e);
         }
@@ -149,15 +142,16 @@ impl Printer<'_, '_, '_> {
             remove_parentheses: sequence && !keeps_parentheses,
             ..adjust
         };
-        let d = self.embed_expression(span, expression, adjust)?;
+        let e = self.embed_expression(span, expression, adjust)?;
         // The plugin parses `(a = b\n)`, and Prettier keeps those parentheses; oxc keeps them
         // around a sequence only.
-        if !matches!(expression, Expression::AssignmentExpression(_)) {
-            return Ok(d);
-        }
-        let open = self.lit("(");
-        let close = self.lit(")");
-        Ok(self.cat(&[open, d, close]))
+        Ok(
+            if matches!(expression, Expression::AssignmentExpression(_)) {
+                self.in_parentheses(e)
+            } else {
+                e
+            },
+        )
     }
 
     /// Whether the plugin's `removeParentheses` keeps a bare sequence's parentheses, by the
@@ -237,10 +231,7 @@ impl Printer<'_, '_, '_> {
     }
 
     /// `{@const a = b}`'s declarator, which the plugin formats as the expression `a = b`.
-    pub(super) fn const_tag(
-        &mut self,
-        declaration: DeclarationIdentifier,
-    ) -> R<LayoutInstructionIdentifier> {
+    pub(super) fn const_tag(&mut self, declaration: DeclarationIdentifier) -> R<FormatElement<'x>> {
         let declaration = self.c.javascript.get_declaration(declaration);
         let [declarator] = declaration.declarations.as_slice() else {
             return Err(Unsupported::at(
@@ -252,7 +243,7 @@ impl Printer<'_, '_, '_> {
         // `(a: T = b)` is no expression: the plugin's parse fails and it prints the source.
         if declarator.type_annotation.is_some() {
             let source = span.text(self.source_text);
-            return Ok(self.d().text(source));
+            return Ok(self.layout(|f| write::text(f, source)));
         }
         self.embed(span, Part::Expression, Adjust::default())
     }
@@ -263,7 +254,7 @@ impl Printer<'_, '_, '_> {
     pub(super) fn template_statement(
         &mut self,
         statement: DeclarationIdentifier,
-    ) -> R<LayoutInstructionIdentifier> {
+    ) -> R<FormatElement<'x>> {
         let statement = self.c.javascript.get_declaration(statement);
         let plain = matches!(statement.declarations.as_slice(), [only] if only.init.is_none());
         let span = document_span(statement.span);
@@ -279,6 +270,6 @@ impl Printer<'_, '_, '_> {
         if !plain {
             trim_semicolon(&mut ir);
         }
-        Ok(self.keep(ir))
+        Ok(Embedding::kept(ir))
     }
 }

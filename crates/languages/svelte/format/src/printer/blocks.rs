@@ -59,7 +59,7 @@ impl Printer<'_, '_, '_> {
         let e = self.expression(expression, true, false)?;
         write::open(&mut self.out, Container::Group);
         write::lit(&mut self.out, "{#each ");
-        self.put(e);
+        self.out.write_element(e);
         // `{#each items}` and `{#each items, i}` have no context.
         if context.is_some() {
             let context = self.expand(context)?;
@@ -76,7 +76,7 @@ impl Printer<'_, '_, '_> {
         if let Some(key) = key {
             let key = self.expression(key, true, false)?;
             write::lit(&mut self.out, " (");
-            self.put(key);
+            self.out.write_element(key);
             write::lit(&mut self.out, ")");
         }
         write::lit(&mut self.out, "}");
@@ -113,7 +113,7 @@ impl Printer<'_, '_, '_> {
     fn block_tag(&mut self, open: &'static str, expression: ExpressionIdentifier) -> R<()> {
         let e = self.expression(expression, true, false)?;
         write::lit(&mut self.out, open);
-        self.put(e);
+        self.out.write_element(e);
         write::lit(&mut self.out, "}");
         Ok(())
     }
@@ -160,14 +160,14 @@ impl Printer<'_, '_, '_> {
             let pattern = self.expand(pattern)?;
             write::open(&mut self.out, Container::Group);
             write::lit(&mut self.out, "{#await ");
-            self.put(e);
+            self.out.write_element(e);
             write::text_parts(&mut self.out, [word, &pattern, "}"]);
             write::close(&mut self.out, Container::Group);
             self.block_children(children)?;
         } else {
             write::open(&mut self.out, Container::Group);
             write::lit(&mut self.out, "{#await ");
-            self.put(e);
+            self.out.write_element(e);
             write::lit(&mut self.out, "}");
             write::close(&mut self.out, Container::Group);
             if has_pending {
@@ -215,7 +215,7 @@ impl Printer<'_, '_, '_> {
         let head_end = c.javascript.get_parameters(parameters).span.end;
         let signature = self.snippet_signature(Span::new(name_start, head_end))?;
         write::lit(&mut self.out, "{#snippet ");
-        self.put(signature);
+        self.out.write_element(signature);
         write::lit(&mut self.out, "}");
         self.block_children(c.children(body))?;
         write::lit(&mut self.out, "{/snippet}");

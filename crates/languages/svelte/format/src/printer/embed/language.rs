@@ -1,5 +1,6 @@
 //! Which printer a script or style body goes to, by the language its tag names.
 
+use rsvelte_document_printer::Embedding;
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_typescript_format::options::ObjectWrap;
 use rsvelte_typescript_tree::ProgramIdentifier;
@@ -87,7 +88,7 @@ impl Printer<'_, '_, '_> {
             return self.preformatted(content);
         };
         self.embedder.kept.push(content);
-        let body = self.keep(ir.ir);
+        let body = self.placed(Embedding::kept(ir.ir));
         self.indented_body(body)
     }
 
@@ -107,12 +108,10 @@ impl Printer<'_, '_, '_> {
             });
         }
         let body = match program {
-            Some(program) => {
-                let ir = self.format_script(program, content)?;
-                self.keep(ir)
-            }
+            Some(program) => Embedding::kept(self.format_script(program, content)?),
             None => self.embed(content, JavaScriptPart::Script, Adjust::default())?,
         };
+        let body = self.placed(body);
         Ok(self.indented_body(body))
     }
 
@@ -175,7 +174,7 @@ impl Printer<'_, '_, '_> {
         ) else {
             return Ok(self.preformatted(content));
         };
-        let body = self.keep(ir.ir);
+        let body = self.placed(Embedding::kept(ir.ir));
         Ok(self.indented_body(body))
     }
 }

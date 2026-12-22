@@ -17,7 +17,9 @@ use std::sync::Arc;
 
 use oxc_allocator::Allocator;
 use oxc_formatter::JsFormatOptions;
-use oxc_formatter_core::{CoreFormatOptions, FormatState, Formatter, IndentStyle, LineEnding};
+use oxc_formatter_core::{
+    CoreFormatOptions, FormatElement, FormatState, Formatter, IndentStyle, Interned, LineEnding,
+};
 use rsvelte_document_printer::{
     DocumentContext, Embedding, LayoutInstructionIdentifier, LayoutInstructions,
 };
@@ -381,6 +383,21 @@ struct Printer<'a: 'x, 'd, 'x> {
     readings: unparsed::Readings,
     /// Every JavaScript comment's span, in order.
     comments: Vec<Span>,
+}
+
+impl<'x> Printer<'_, '_, 'x> {
+    /// `element`, a layout already built, as a document, for a part still built as one.
+    fn placed(&mut self, element: FormatElement<'x>) -> LayoutInstructionIdentifier {
+        self.embedder.embedding.place(self.docs, element)
+    }
+
+    /// What `write` writes, as one element.
+    fn layout(
+        &mut self,
+        write: impl FnOnce(&mut Formatter<'_, 'x, DocumentContext>),
+    ) -> FormatElement<'x> {
+        FormatElement::Interned(Interned::new(self.out.format_to_vec(write)))
+    }
 }
 
 impl Printer<'_, '_, '_> {

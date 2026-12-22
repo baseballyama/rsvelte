@@ -416,6 +416,7 @@ impl Printer<'_, '_, '_> {
                     let open = self.lit("this={");
                     let e =
                         self.expression_with(expression, false, false, false, Comments::Refused)?;
+                    let e = self.placed(e);
                     let close = self.lit("}");
                     return Ok(self.cat(&[open, e, close]));
                 }

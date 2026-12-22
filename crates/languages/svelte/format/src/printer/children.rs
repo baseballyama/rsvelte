@@ -1,5 +1,5 @@
 use oxc_ast::ast::Expression;
-use oxc_formatter_core::Formatter;
+use oxc_formatter_core::{FormatElement, Formatter};
 use rsvelte_document_printer::DocumentContext;
 use rsvelte_document_printer::write::{self, Container};
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
@@ -33,7 +33,7 @@ impl AsChild for Child {
     }
 }
 
-impl Printer<'_, '_, '_> {
+impl<'x> Printer<'_, '_, 'x> {
     /// Whether the plugin's `print` for the root `Fragment` gives its empty result.
     pub(super) fn is_empty_fragment(&self, children: &[Child]) -> bool {
         children.is_empty() || children.iter().all(|&c| self.child_is_empty_text(c))
@@ -285,10 +285,10 @@ impl Printer<'_, '_, '_> {
             self.as_written(identifier);
             return Ok(());
         }
-        let d = match *self.c.node(identifier) {
+        match *self.c.node(identifier) {
             TemplateNode::Text { .. } => {
                 self.text_node(identifier);
-                return Ok(());
+                Ok(())
             }
             TemplateNode::Comment { data, .. } => {
                 let source_text = self.source_text;
@@ -308,32 +308,32 @@ impl Printer<'_, '_, '_> {
                 write::text(&mut self.out, data);
                 write::lit(&mut self.out, "-->");
                 write::close(&mut self.out, Container::Group);
-                return Ok(());
+                Ok(())
             }
             TemplateNode::Expression { expression, .. } => {
                 let e = self.markup_expression(expression)?;
                 self.between("{", e, "}");
-                return Ok(());
+                Ok(())
             }
-            TemplateNode::Element { .. } => return self.element(identifier),
-            TemplateNode::If { .. } => return self.if_block(identifier),
-            TemplateNode::Each { .. } => return self.each_block(identifier),
-            TemplateNode::Key { .. } => return self.key_block(identifier),
-            TemplateNode::Await { .. } => return self.await_block(identifier),
-            TemplateNode::Snippet { .. } => return self.snippet_block(identifier),
-            TemplateNode::Html { expression, .. } => self.tag("{@html ", expression)?,
-            TemplateNode::Render { expression, .. } => self.tag("{@render ", expression)?,
+            TemplateNode::Element { .. } => self.element(identifier),
+            TemplateNode::If { .. } => self.if_block(identifier),
+            TemplateNode::Each { .. } => self.each_block(identifier),
+            TemplateNode::Key { .. } => self.key_block(identifier),
+            TemplateNode::Await { .. } => self.await_block(identifier),
+            TemplateNode::Snippet { .. } => self.snippet_block(identifier),
+            TemplateNode::Html { expression, .. } => self.tag("{@html ", expression),
+            TemplateNode::Render { expression, .. } => self.tag("{@render ", expression),
             TemplateNode::Const { declaration, span } => {
                 self.refuse_unembedded(span)?;
                 let d = self.const_tag(declaration)?;
                 self.between("{@const ", d, "}");
-                return Ok(());
+                Ok(())
             }
             TemplateNode::Declaration { declaration, span } => {
                 self.refuse_unembedded(span)?;
                 let d = self.template_statement(declaration)?;
                 self.between("{", d, "}");
-                return Ok(());
+                Ok(())
             }
             TemplateNode::Debug { identifiers, span } => {
                 // The plugin prints the names only and deletes the comments.
@@ -357,17 +357,15 @@ impl Printer<'_, '_, '_> {
                     format!("{{@debug {}}}", names.join(", "))
                 };
                 write::text(&mut self.out, &text);
-                return Ok(());
+                Ok(())
             }
-        };
-        self.put(d);
-        Ok(())
+        }
     }
 
-    /// `d` between two literal texts.
-    fn between(&mut self, open: &'static str, d: LayoutInstructionIdentifier, close: &'static str) {
+    /// `e` between two literal texts.
+    fn between(&mut self, open: &'static str, e: FormatElement<'x>, close: &'static str) {
         write::lit(&mut self.out, open);
-        self.put(d);
+        self.out.write_element(e);
         write::lit(&mut self.out, close);
     }
 

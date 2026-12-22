@@ -109,6 +109,7 @@ impl Printer<'_, '_, '_> {
                     "{..."
                 });
                 let e = self.expression(expression, false, false)?;
+                let e = self.placed(e);
                 let close = self.lit("}");
                 Ok(self.cat(&[open, e, close]))
             }
@@ -146,6 +147,7 @@ impl Printer<'_, '_, '_> {
                 let bind = a.kind == AttributeKind::Bind;
                 let e =
                     self.expression_with(expression, false, false, bind, Comments::AsThePlugin)?;
+                let e = self.placed(e);
                 // `surroundWithSoftline` belongs to `embed`, which "off" skips.
                 let embedded = self.options.embedded_language_formatting
                     != crate::options::EmbeddedLanguageFormatting::Off;
@@ -203,6 +205,7 @@ impl Printer<'_, '_, '_> {
             ));
         };
         let e = self.expression(expression, false, false)?;
+        let e = self.placed(e);
         let open = self.lit("={");
         let close = self.lit("}");
         Ok(self.cat(&[n, open, e, close]))
@@ -268,6 +271,7 @@ impl Printer<'_, '_, '_> {
                 }
                 Part::Expression { expression, .. } => {
                     let e = self.expression(expression, false, !lone)?;
+                    let e = self.placed(e);
                     let o = self.lit("{");
                     let c = self.lit("}");
                     value.push(self.cat(&[o, e, c]));

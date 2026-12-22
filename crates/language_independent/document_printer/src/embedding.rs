@@ -102,17 +102,31 @@ impl<'x> Embedding<'x> {
         f.into_vec()
     }
 
-    /// Writes `layout` into `docs`, without the hard lines that end it, as Prettier strips an
+    /// `layout` as one element, without the hard lines that end it, as Prettier strips an
     /// embedded part's trailing hard lines: the document puts its own line after the part.
+    #[must_use]
+    pub fn kept(mut layout: ArenaVec<'x, FormatElement<'x>>) -> FormatElement<'x> {
+        strip_trailing_hard_lines(&mut layout);
+        FormatElement::Interned(Interned::new(layout))
+    }
+
+    /// Writes [`Embedding::kept`] of `layout` into `docs`.
     pub fn keep(
         &mut self,
         docs: &mut LayoutInstructions,
-        mut layout: ArenaVec<'x, FormatElement<'x>>,
+        layout: ArenaVec<'x, FormatElement<'x>>,
     ) -> LayoutInstructionIdentifier {
-        strip_trailing_hard_lines(&mut layout);
+        self.place(docs, Self::kept(layout))
+    }
+
+    /// `element` as a document of `docs`.
+    pub fn place(
+        &mut self,
+        docs: &mut LayoutInstructions,
+        element: FormatElement<'x>,
+    ) -> LayoutInstructionIdentifier {
         let index = self.layouts.len() as u32;
-        self.layouts
-            .push(FormatElement::Interned(Interned::new(layout)));
+        self.layouts.push(element);
         docs.embedded(index)
     }
 
@@ -140,10 +154,7 @@ impl<'x> Embedding<'x> {
         }
         let layout = ArenaVec::from_iter_in(written.iter().cloned(), &*f);
         f.replace_end(start, &[]);
-        let index = self.layouts.len() as u32;
-        self.layouts
-            .push(FormatElement::Interned(Interned::new(layout)));
-        docs.embedded(index)
+        self.place(docs, FormatElement::Interned(Interned::new(layout)))
     }
 
     /// Writes the document `d` of `docs` to `f`.
