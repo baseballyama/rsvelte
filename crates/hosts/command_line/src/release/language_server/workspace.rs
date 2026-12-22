@@ -2,7 +2,7 @@
 //! module names their scripts import.
 
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, PoisonError};
+use std::sync::Arc;
 
 use oxc_allocator::Allocator;
 use oxc_language_server::uri_utils::file_path_to_uri;
@@ -12,7 +12,6 @@ use oxc_span::SourceType;
 use rsvelte_svelte_editor::imports::{self, Specifier};
 use tower_lsp_server::gen_lsp_types::Uri;
 
-use super::Svelte;
 use crate::commands::files::{Walk, find};
 
 /// A file below a workspace folder.
@@ -23,26 +22,31 @@ pub(super) struct Source {
     pub(super) text: Arc<str>,
 }
 
-impl Svelte {
-    /// Each file below the workspace folders that `wanted` takes.
-    pub(super) fn sources(&self, wanted: &dyn Fn(&Path) -> bool) -> Vec<Source> {
-        let folders = (self.folders.lock().unwrap_or_else(PoisonError::into_inner)).clone();
-        let folders: Vec<&str> = folders.iter().filter_map(|f| f.to_str()).collect();
-        let walk = Walk { ignore_files: &[] };
-        let Ok(paths) = find(&folders, &walk, wanted) else {
-            return Vec::new();
-        };
-        (paths.into_iter())
-            .filter_map(|path| {
-                let uri = file_path_to_uri(&path)?;
-                let text = self.text(&uri).or_else(|| {
-                    let text = std::fs::read_to_string(&path).ok()?;
-                    Some(text.into())
-                })?;
-                Some(Source { path, uri, text })
-            })
-            .collect()
-    }
+/// Each file below `folders` that `wanted` takes, with the text `open` gives where the editor has
+/// it open.
+pub(super) fn sources(
+    folders: &[PathBuf],
+    open: &dyn Fn(&Uri) -> Option<Arc<str>>,
+    wanted: &dyn Fn(&Path) -> bool,
+) -> Vec<Source> {
+    let folders: Vec<&str> = folders
+        .iter()
+        .filter_map(|folder| folder.to_str())
+        .collect();
+    let walk = Walk { ignore_files: &[] };
+    let Ok(paths) = find(&folders, &walk, wanted) else {
+        return Vec::new();
+    };
+    (paths.into_iter())
+        .filter_map(|path| {
+            let uri = file_path_to_uri(&path)?;
+            let text = open(&uri).or_else(|| {
+                let text = std::fs::read_to_string(&path).ok()?;
+                Some(text.into())
+            })?;
+            Some(Source { path, uri, text })
+        })
+        .collect()
 }
 
 /// The resolver of module names, which names the paths as the editor does.
@@ -82,4 +86,24 @@ pub(super) fn module_names<'t>(path: &Path, text: &'t str) -> Vec<Specifier<'t>>
     let allocator = Allocator::default();
     let parsed = Parser::new(&allocator, text, source_type).parse();
     imports::of_program(&parsed.program, text)
+}
+
+/// Each module name in `sources` that names the file `target`, with the file that writes it. A
+/// name resolves as `rsvelte typecheck` resolves it, from the file itself, which finds the
+/// tsconfig whose paths name aliases.
+pub(super) fn references_of<'s>(
+    target: &Path,
+    sources: &'s [Source],
+) -> Vec<(&'s Source, Specifier<'s>)> {
+    let resolver = resolver();
+    let mut references = Vec::new();
+    for source in sources {
+        for name in module_names(&source.path, &source.text) {
+            let named = resolver.resolve_file(&source.path, name.text);
+            if named.is_ok_and(|named| named.path() == target) {
+                references.push((source, name));
+            }
+        }
+    }
+    references
 }

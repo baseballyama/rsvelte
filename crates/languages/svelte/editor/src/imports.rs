@@ -4,8 +4,8 @@
 use std::path::{Component as PathComponent, Path, PathBuf};
 
 use oxc_ast::ast::{
-    ExportAllDeclaration, ExportFromDeclaration, Expression, ImportDeclaration, ImportExpression,
-    Program, StringLiteral,
+    ExportAllDeclaration, ExportFromDeclaration, Expression, ImportDeclaration,
+    ImportDeclarationSpecifier, ImportExpression, Program, StringLiteral,
 };
 use oxc_ast_visit::Visit;
 use rsvelte_kernel::source::positions::Span;
@@ -17,6 +17,8 @@ pub struct Specifier<'t> {
     /// The text between the quotes.
     pub span: Span,
     pub text: &'t str,
+    /// The name a default import binds, as `A` in `import A from` and `import { default as A }`.
+    pub default: Option<Span>,
 }
 
 /// The names that start with `./` or `../` in the component's imports, exports and `import()`s,
@@ -63,7 +65,7 @@ struct Found<'t> {
 }
 
 impl Found<'_> {
-    fn name(&mut self, literal: &StringLiteral<'_>) {
+    fn name(&mut self, literal: &StringLiteral<'_>, default: Option<Span>) {
         let span = Span::new(literal.span.start + 1, literal.span.end.saturating_sub(1));
         let Some(text) = self
             .text
@@ -72,27 +74,41 @@ impl Found<'_> {
             return;
         };
         if literal.value.as_str() == Some(text) {
-            self.names.push(Specifier { span, text });
+            self.names.push(Specifier {
+                span,
+                text,
+                default,
+            });
         }
     }
 }
 
 impl<'a> Visit<'a> for Found<'_> {
     fn visit_import_declaration(&mut self, it: &ImportDeclaration<'a>) {
-        self.name(&it.source);
+        let default = (it.specifiers.iter().flatten()).find_map(|specifier| match specifier {
+            ImportDeclarationSpecifier::ImportDefaultSpecifier(default) => Some(default.local.span),
+            ImportDeclarationSpecifier::ImportSpecifier(named)
+                if named.imported.name() == "default" =>
+            {
+                Some(named.local.span)
+            }
+            _ => None,
+        });
+        let default = default.map(|span| Span::new(span.start, span.end));
+        self.name(&it.source, default);
     }
 
     fn visit_export_from_declaration(&mut self, it: &ExportFromDeclaration<'a>) {
-        self.name(&it.source);
+        self.name(&it.source, None);
     }
 
     fn visit_export_all_declaration(&mut self, it: &ExportAllDeclaration<'a>) {
-        self.name(&it.source);
+        self.name(&it.source, None);
     }
 
     fn visit_import_expression(&mut self, it: &ImportExpression<'a>) {
         if let Expression::StringLiteral(source) = &it.source {
-            self.name(source);
+            self.name(source, None);
         }
         oxc_ast_visit::walk::walk_import_expression(self, it);
     }

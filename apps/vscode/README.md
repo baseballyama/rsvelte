@@ -75,7 +75,9 @@ that does not parse, stays unchanged; `rsvelte format` prints why.
 The commands are "rsvelte: Restart the language server", "rsvelte: Show the output" and, in a
 Svelte component, "rsvelte: Show the compiled code", which opens the JavaScript the component
 compiles to for the browser beside it. "rsvelte: Find the places that import this file" lists the
-imports, exports and `import()` calls in the workspace that name the file in the editor.
+imports, exports and `import()` calls in the workspace that name the file in the editor. "rsvelte:
+Find the places that use this component" lists the imports of the component and where they are
+used, from the type checker.
 
 ## Develop
 

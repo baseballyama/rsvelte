@@ -36,10 +36,11 @@ mod linked_editing;
 mod outline;
 mod selection;
 mod tag_close;
-mod workspace;
 
 pub(super) use colors::service;
 use outline::{flatten, list, nest};
+
+use super::workspace;
 
 /// The requests this server answers, on components alone.
 pub(super) const METHODS: &[&str] = &[
@@ -100,6 +101,13 @@ impl Svelte {
         (self.open.lock().unwrap_or_else(PoisonError::into_inner))
             .get(uri)
             .cloned()
+    }
+
+    /// Each file below the workspace folders that `wanted` takes, with the editor's text of those
+    /// it has open.
+    fn sources(&self, wanted: &dyn Fn(&std::path::Path) -> bool) -> Vec<workspace::Source> {
+        let folders = (self.folders.lock().unwrap_or_else(PoisonError::into_inner)).clone();
+        workspace::sources(&folders, &|uri| self.text(uri), wanted)
     }
 
     /// What `read` makes of the open component `uri`; `None` where it is not open or does not

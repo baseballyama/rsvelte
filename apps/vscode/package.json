@@ -112,6 +112,12 @@
 				"command": "rsvelte.findFileReferences",
 				"title": "Find the places that import this file",
 				"category": "rsvelte"
+			},
+			{
+				"command": "rsvelte.findComponentReferences",
+				"title": "Find the places that use this component",
+				"category": "rsvelte",
+				"enablement": "editorLangId == svelte"
 			}
 		]
 	},

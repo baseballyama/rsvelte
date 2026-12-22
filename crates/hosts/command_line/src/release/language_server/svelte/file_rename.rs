@@ -13,8 +13,8 @@ use tower_lsp_server::gen_lsp_types::{
 };
 
 use super::Svelte;
-use super::workspace::{is_component, resolver};
 use crate::release::language_server::convert;
+use crate::release::language_server::workspace::{is_component, resolver};
 
 /// That the editor asks before it renames any file or folder on the disk.
 pub(super) fn capability() -> WorkspaceOptions {
