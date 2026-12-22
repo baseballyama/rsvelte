@@ -50,12 +50,17 @@ impl Client {
 
     /// [`Self::start`], with `arguments` after `lsp --stdio`.
     pub(crate) fn start_with(root: &Path, pull: bool, arguments: &[&str]) -> (Self, Value) {
-        Self::launch(root, pull, arguments, None)
+        Self::launch(root, pull, arguments, None, &Value::Null)
     }
 
     /// [`Self::start`] for an editor that tells the server its `settings` by their section.
     pub(crate) fn configured(root: &Path, settings: Value) -> (Self, Value) {
-        Self::launch(root, false, &[], Some(settings))
+        Self::launch(root, false, &[], Some(settings), &Value::Null)
+    }
+
+    /// [`Self::configured`], with the initialization `options` the editor gives the server.
+    pub(crate) fn configured_with(root: &Path, settings: Value, options: &Value) -> (Self, Value) {
+        Self::launch(root, false, &[], Some(settings), options)
     }
 
     fn launch(
@@ -63,6 +68,7 @@ impl Client {
         pull: bool,
         arguments: &[&str],
         settings: Option<Value>,
+        options: &Value,
     ) -> (Self, Value) {
         let configures = settings.is_some();
         let mut child = Command::new(env!("CARGO_BIN_EXE_rsvelte"))
@@ -123,6 +129,7 @@ impl Client {
                 "rootUri": uri,
                 "capabilities": capabilities,
                 "workspaceFolders": [{ "uri": uri, "name": "root" }],
+                "initializationOptions": options,
             }),
         );
         client.notify("initialized", &json!({}));

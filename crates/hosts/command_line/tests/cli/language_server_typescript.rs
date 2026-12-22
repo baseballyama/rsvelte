@@ -416,3 +416,46 @@ fn the_calls_of_a_function_in_a_component_come_from_the_checker() {
     );
     assert_eq!(client.exit(), Some(0));
 }
+
+#[test]
+fn a_code_lens_counts_the_references_and_runs_the_editors_command() {
+    let app = "<script lang=\"ts\">\n\
+               \tfunction quadruple(n: number) { return n * 4; }\n\
+               </script>\n\
+               \n\
+               <p>{quadruple(1)} {quadruple(2)}</p>\n";
+    let root = project();
+    let settings = json!({ "typescript": { "referencesCodeLens": {
+        "enabled": true, "showOnAllFunctions": true,
+    } } });
+    let options = json!({ "codeLensShowLocationsCommandName": "editor.showLocations" });
+    let (mut client, initialized) = Client::configured_with(&root, settings, &options);
+    assert_eq!(
+        initialized["capabilities"]["codeLensProvider"]["resolveProvider"],
+        true
+    );
+    let file = root.join("src/App.svelte");
+    client.open(&file, app);
+    let lenses = client.request(
+        "textDocument/codeLens",
+        &json!({ "textDocument": { "uri": uri(&file) } }),
+    );
+    let lens = lenses.get(0).unwrap_or_else(|| panic!("{lenses}"));
+    let start = json!({ "line": 1, "character": 10 });
+    assert_eq!(lens["range"]["start"], start, "{lenses}");
+    let resolved = client.request("codeLens/resolve", lens);
+    let command = &resolved["command"];
+    assert_eq!(command["title"], "2 references", "{resolved}");
+    assert_eq!(command["command"], "editor.showLocations", "{resolved}");
+    let places: Vec<&Value> = (command["arguments"][2].as_array().into_iter().flatten())
+        .map(|place| &place["range"]["start"])
+        .collect();
+    assert_eq!(
+        places,
+        [
+            &json!({ "line": 4, "character": 4 }),
+            &json!({ "line": 4, "character": 19 }),
+        ]
+    );
+    assert_eq!(client.exit(), Some(0));
+}
