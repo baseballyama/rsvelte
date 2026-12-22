@@ -210,6 +210,64 @@ npm install --save-dev @typescript/native-preview   # 7.1 or newer`}</code
 	</tbody>
 </table>
 
+<h2 id="compiler">Compile with Vite and SvelteKit</h2>
+
+<p>
+	<a href="https://www.npmjs.com/package/@rsvelte/rsvelte">@rsvelte/rsvelte</a> has rsvelte's
+	compiler, with the API of <code>svelte/compiler</code>. This release is experimental. It needs
+	Node 26 or later. Each release reproduces the output of one svelte version, and throws at its
+	first compile when the project has another. This command installs the package with that version,
+	and <code>--save-exact</code> keeps a later install from moving svelte to another one:
+</p>
+
+<pre><code class="language-sh"
+		>npm install --save-dev --save-exact @rsvelte/rsvelte "svelte@$(npm view @rsvelte/rsvelte peerDependencies.svelte)"</code
+	></pre>
+
+<p>
+	Vite's Svelte plugin,
+	<a href="https://github.com/sveltejs/vite-plugin-svelte"
+		><code>@sveltejs/vite-plugin-svelte</code></a
+	>
+	7.4.0 or later, takes a compiler in place of <code>svelte/compiler</code>. The rsvelte compiler
+	does not compile for the development server yet, so pass it to <code>vite build</code> only:
+</p>
+
+<pre><code class="language-js"
+		>{`// vite.config.js
+import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { defineConfig } from 'vite';
+import * as compiler from '@rsvelte/rsvelte/compiler';
+
+export default defineConfig(({ command }) => ({
+  plugins: [svelte({ compiler: command === 'build' ? compiler : undefined })],
+}));`}</code
+	></pre>
+
+<p>
+	In SvelteKit 3, add the same option to the options of <code>sveltekit()</code>. The adapter here
+	stands for yours:
+</p>
+
+<pre><code class="language-js"
+		>{`// vite.config.js
+import adapter from '@sveltejs/adapter-static';
+import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig } from 'vite';
+import * as compiler from '@rsvelte/rsvelte/compiler';
+
+export default defineConfig(({ command }) => ({
+  plugins: [sveltekit({ adapter: adapter(), compiler: command === 'build' ? compiler : undefined })],
+}));`}</code
+	></pre>
+
+<p>
+	<code>vite build</code> fails when <code>compilerOptions</code> has an option the compiler does
+	not support, such as <code>dev: true</code>. The package also has the formatter, the linter and
+	the type checker as functions. Its
+	<a href="https://www.npmjs.com/package/@rsvelte/rsvelte">README</a> shows each one.
+</p>
+
 <h2 id="eslint">With ESLint</h2>
 
 <p>
