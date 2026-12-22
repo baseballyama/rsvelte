@@ -35,6 +35,8 @@ pub(crate) struct Client {
     next: u64,
     /// Notifications read while waiting for a response.
     notifications: Vec<Value>,
+    /// The editor's settings by their section, which it answers `workspace/configuration` with.
+    settings: Value,
 }
 
 impl Client {
@@ -46,6 +48,21 @@ impl Client {
 
     /// [`Self::start`], with `arguments` after `lsp --stdio`.
     pub(crate) fn start_with(root: &Path, pull: bool, arguments: &[&str]) -> (Self, Value) {
+        Self::launch(root, pull, arguments, None)
+    }
+
+    /// [`Self::start`] for an editor that tells the server its `settings` by their section.
+    pub(crate) fn configured(root: &Path, settings: Value) -> (Self, Value) {
+        Self::launch(root, false, &[], Some(settings))
+    }
+
+    fn launch(
+        root: &Path,
+        pull: bool,
+        arguments: &[&str],
+        settings: Option<Value>,
+    ) -> (Self, Value) {
+        let configures = settings.is_some();
         let mut child = Command::new(env!("CARGO_BIN_EXE_rsvelte"))
             .args(["lsp", "--stdio"])
             .args(arguments)
@@ -71,6 +88,7 @@ impl Client {
             messages,
             next: 0,
             notifications: Vec::new(),
+            settings: settings.unwrap_or_default(),
         };
         let diagnostics = if pull {
             json!({
@@ -83,6 +101,9 @@ impl Client {
         let mut capabilities =
             json!({ "workspace": { "applyEdit": true, "workspaceFolders": true } });
         merge(&mut capabilities, diagnostics);
+        if configures {
+            capabilities["workspace"]["configuration"] = json!(true);
+        }
         let uri = uri(root);
         let initialized = client.request(
             "initialize",
@@ -157,8 +178,12 @@ impl Client {
         match (message.get("id"), message.get("method")) {
             (Some(id), Some(method)) => {
                 let result = if method == "workspace/configuration" {
-                    let asked = message["params"]["items"].as_array().map_or(0, Vec::len);
-                    Value::Array(vec![Value::Null; asked])
+                    let items = message["params"]["items"].as_array().cloned();
+                    let section = |item: Value| {
+                        let section = item["section"].as_str().unwrap_or_default();
+                        self.settings.get(section).cloned().unwrap_or_default()
+                    };
+                    Value::Array(items.unwrap_or_default().into_iter().map(section).collect())
                 } else {
                     Value::Null
                 };

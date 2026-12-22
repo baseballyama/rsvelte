@@ -183,3 +183,34 @@ fn a_component_gets_the_fixes_of_lint_and_typescript_together() {
     );
     assert_eq!(client.exit(), Some(0));
 }
+
+#[test]
+fn the_checker_reads_the_editors_typescript_settings() {
+    let app = "<script lang=\"ts\">\n\
+               </script>\n\
+               \n\
+               <p>{double(1)}</p>\n";
+    let root = project();
+    let settings = json!({ "typescript": { "preferences": { "quoteStyle": "double" } } });
+    let (mut client, _) = Client::configured(&root, settings);
+    let file = root.join("src/App.svelte");
+    client.open(&file, app);
+    let range =
+        json!({ "start": { "line": 3, "character": 4 }, "end": { "line": 3, "character": 10 } });
+    let missing = json!({ "range": range, "severity": 1, "code": 2304,
+                          "source": "ts", "message": "Cannot find name 'double'." });
+    let actions = client.request(
+        "textDocument/codeAction",
+        &json!({ "textDocument": { "uri": uri(&file) }, "range": range,
+                 "context": { "diagnostics": [missing], "only": ["quickfix"] } }),
+    );
+    let import = (actions.as_array().expect("actions").iter())
+        .find(|action| action["title"] == "Add import from \"./math\"")
+        .unwrap_or_else(|| panic!("{actions}"));
+    let edits = &import["edit"]["changes"][uri(&file)];
+    assert_eq!(
+        edits[0]["newText"], "\nimport { double } from \"./math\";\n",
+        "{edits}"
+    );
+    assert_eq!(client.exit(), Some(0));
+}
