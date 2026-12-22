@@ -161,8 +161,9 @@ fn a_component_gets_the_fixes_of_lint_and_typescript_together() {
         json!({ "line": 2, "character": 0 }),
         "{edits}"
     );
+    // Indented as the script's import before it.
     assert_eq!(
-        edits[0]["newText"], "import { double } from './math';\n",
+        edits[0]["newText"], "\timport { double } from './math';\n",
         "{edits}"
     );
     // Organizing the imports drops the unused one, where the component writes it.
@@ -525,5 +526,45 @@ fn a_component_lists_its_imports_and_their_uses_but_no_end_tag() {
             at("main.ts", 1, 17, 23),
         ]
     );
+    assert_eq!(client.exit(), Some(0));
+}
+
+#[test]
+fn an_added_import_is_indented_as_the_script() {
+    let root = project();
+    let (mut client, _) = Client::start(&root, false);
+    let mut added = |name: &str, text: &str| {
+        let file = root.join(format!("src/{name}.svelte"));
+        std::fs::write(&file, text).expect("write the component");
+        client.open(&file, text);
+        let line = text
+            .lines()
+            .position(|l| l.contains("double("))
+            .expect("a call");
+        let character = text.lines().nth(line).and_then(|l| l.find("double"));
+        let range = json!({ "start": { "line": line, "character": character },
+                            "end": { "line": line, "character": character.map(|c| c + 6) } });
+        let missing = json!({ "range": range, "severity": 1, "code": 2304,
+                              "source": "ts", "message": "Cannot find name 'double'." });
+        let actions = client.request(
+            "textDocument/codeAction",
+            &json!({ "textDocument": { "uri": uri(&file) }, "range": range,
+                     "context": { "diagnostics": [missing], "only": ["quickfix"] } }),
+        );
+        let import = (actions.as_array().into_iter().flatten())
+            .find(|action| action["title"] == "Add import from \"./math\"")
+            .unwrap_or_else(|| panic!("{actions}"));
+        import["edit"]["changes"][uri(&file)][0]["newText"].clone()
+    };
+    // The first import of a script, which the checker writes at the start of the line.
+    let first = "<script lang=\"ts\">\n  const x = 1;\n</script>\n\n<p>{double(x)}</p>\n";
+    assert_eq!(
+        added("First", first),
+        "\n  import { double } from \"./math\";\n"
+    );
+    // After another import, which the checker copies the indentation of.
+    let next =
+        "<script lang=\"ts\">\n\timport { n } from './main';\n</script>\n\n<p>{double(n)}</p>\n";
+    assert_eq!(added("Next", next), "\timport { double } from './math';\n");
     assert_eq!(client.exit(), Some(0));
 }

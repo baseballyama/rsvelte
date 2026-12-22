@@ -13,12 +13,11 @@ use serde::Deserialize;
 use serde_json::value::RawValue;
 use tokio::sync::{mpsc, oneshot};
 use tower_lsp_server::gen_lsp_types::{
-    DidChangeTextDocumentParams, DidCloseTextDocumentParams, DidOpenTextDocumentParams, Location,
-    PartialResultParams, Position, ReferenceContext, ReferenceParams,
-    TextDocumentContentChangeEvent, TextDocumentIdentifier, TextDocumentPositionParams, Uri,
-    WorkDoneProgressParams,
+    Location, PartialResultParams, Position, ReferenceContext, ReferenceParams,
+    TextDocumentIdentifier, TextDocumentPositionParams, Uri, WorkDoneProgressParams,
 };
 
+use super::documents::Documents;
 use crate::release::language_server::convert;
 use crate::release::language_server::rpc::{Id, Message};
 use crate::release::language_server::workspace::{imports_modules, references_of, sources};
@@ -29,8 +28,7 @@ pub(super) const METHOD: &str = "$/getComponentReferences";
 /// What the server keeps to answer [`METHOD`].
 pub(super) struct References {
     folders: Vec<PathBuf>,
-    /// The editor's text of each open document.
-    open: Mutex<HashMap<Uri, Arc<str>>>,
+    documents: Arc<Documents>,
     /// Where the answer to each request this server asks the checker goes, by its id.
     waiting: Mutex<HashMap<Id, oneshot::Sender<Message>>>,
     asked: AtomicU64,
@@ -45,48 +43,12 @@ struct Import {
 }
 
 impl References {
-    pub(super) fn new(folders: Vec<PathBuf>) -> Self {
+    pub(super) fn new(folders: Vec<PathBuf>, documents: Arc<Documents>) -> Self {
         Self {
             folders,
-            open: Mutex::default(),
+            documents,
             waiting: Mutex::default(),
             asked: AtomicU64::new(0),
-        }
-    }
-
-    /// Keeps the editor's text of the document `notification` opens, changes or closes; the
-    /// editor sends each change whole.
-    pub(super) fn read(&self, notification: &Message) {
-        let parameters = notification.parameters.as_deref().map_or("", RawValue::get);
-        let mut open = self.open.lock().unwrap_or_else(PoisonError::into_inner);
-        match notification.method.as_deref() {
-            Some("textDocument/didOpen") => {
-                if let Ok(opened) = serde_json::from_str::<DidOpenTextDocumentParams>(parameters) {
-                    let document = opened.text_document;
-                    open.insert(document.uri, document.text.into());
-                }
-            }
-            Some("textDocument/didChange") => {
-                let Ok(changed) = serde_json::from_str::<DidChangeTextDocumentParams>(parameters)
-                else {
-                    return;
-                };
-                if let Some(
-                    TextDocumentContentChangeEvent::TextDocumentContentChangeWholeDocument(change),
-                ) = changed.content_changes.into_iter().last()
-                {
-                    open.insert(
-                        changed.text_document.text_document_identifier.uri,
-                        change.text.into(),
-                    );
-                }
-            }
-            Some("textDocument/didClose") => {
-                if let Ok(closed) = serde_json::from_str::<DidCloseTextDocumentParams>(parameters) {
-                    open.remove(&closed.text_document.uri);
-                }
-            }
-            _ => {}
         }
     }
 
@@ -150,7 +112,7 @@ impl References {
 
     /// Each default import of the component at `target` below the workspace folders.
     fn imports(&self, target: &std::path::Path) -> Vec<Import> {
-        let open = (self.open.lock().unwrap_or_else(PoisonError::into_inner)).clone();
+        let open = self.documents.all();
         let sources = sources(
             &self.folders,
             &|uri| open.get(uri).cloned(),
