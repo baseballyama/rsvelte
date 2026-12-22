@@ -65,7 +65,8 @@ file when run in the workspace folder. After each change, it reports the errors 
 typecheck run in the workspace folder finds in every file of the project, with the editor's
 unsaved texts. In Svelte components it offers TypeScript's hover, completion, signature help,
 definitions, references, highlights, renames, calls, inlay hints and semantic tokens, from the
-type checker rsvelte typecheck runs, with the editor's TypeScript settings.
+type checker rsvelte typecheck runs, with the editor's TypeScript settings. It answers the
+official Svelte server's $/getCompiledCode with the code an open component compiles to.
 --stdio, which language clients add, is accepted.
 
 Options:
