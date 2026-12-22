@@ -1,12 +1,12 @@
 ;
-import type { Readable } from 'svelte/store';;
+import type { Readable } from 'svelte/store';
+;
 
 ;
 
 function $$render() {
   
 	
-
 	let count = 1;;let $count = __sveltets_2_store_get(count);
 
 	let later: Readable<number>;;let $later = __sveltets_2_store_get(later);

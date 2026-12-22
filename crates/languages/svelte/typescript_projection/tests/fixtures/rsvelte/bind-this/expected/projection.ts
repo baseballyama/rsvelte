@@ -1,12 +1,12 @@
 ;
-import Foo from './Foo.svelte';;
+import Foo from './Foo.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	let /** @typedef {{ p?: any, C: any }} $$ComponentProps *//** @type {$$ComponentProps} */ { p = $bindable(), C } = $props();
+		let /** @typedef {{ p?: any, C: any }} $$ComponentProps *//** @type {$$ComponentProps} */ { p = $bindable(), C } = $props();
   p;
 
 	let el;

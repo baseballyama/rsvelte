@@ -1,12 +1,12 @@
 ;
-import Exports, { answer, double, type Answer } from './exports.svelte';;
+import Exports, { answer, double, type Answer } from './exports.svelte';
+;
 
 ;
 
 function $$render() {
   
 	
-
 	const doubled: Answer = double(answer);
 	const label: string = answer;
 

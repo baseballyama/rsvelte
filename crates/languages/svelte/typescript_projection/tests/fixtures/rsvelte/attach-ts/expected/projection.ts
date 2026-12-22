@@ -1,12 +1,12 @@
 ;
-import type { Attachment } from 'svelte/attachments';;
+import type { Attachment } from 'svelte/attachments';
+;
 
 ;
 
 function $$render() {
   
 	
-
 	let size = $state(12);
 
 	const grow: Attachment<HTMLElement> = (node) => {

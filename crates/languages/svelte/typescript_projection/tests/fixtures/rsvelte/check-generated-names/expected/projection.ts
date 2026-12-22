@@ -1,12 +1,12 @@
 ;
-import type { Component } from 'svelte';;
+import type { Component } from 'svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	const Foo: Component<{ a: number }> = null!;
+		const Foo: Component<{ a: number }> = null!;
 
 ;
 
