@@ -312,6 +312,9 @@
 1:4 $0</p>
 1:13 svelte:boundary>
 
+=== 11 format/decorator-in-a-template-expression.svelte	tag-close.txt
+0:3 $0</p>
+
 === 52 lint-env/no-sveltekit/src/nav.svelte	tag-close.txt
 0:8 $0</script>
 12:24 $0</button>

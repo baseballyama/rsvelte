@@ -640,6 +640,9 @@
 1:18 1:34 svelte/valid-compile "Attribute value must be a non-string expression\nhttps://svelte.dev/e/svelte_boundary_invalid_attribute_value(svelte_boundary_invalid_attribute_value)"
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
+=== 88 format/decorator-in-a-template-expression.svelte	lint.txt
+1:14 - - "Parsing error: Unexpected character '@'\nhttps://svelte.dev/e/js_parse_error"
+
 === 818 lint-env/no-sveltekit/src/nav.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."

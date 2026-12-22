@@ -143,6 +143,8 @@
 []
 === 2 errors/svelte_boundary_invalid_attribute_value.svelte	symbols.json
 []
+=== 2 format/decorator-in-a-template-expression.svelte	symbols.json
+[]
 === 2 lint-env/no-sveltekit/src/nav.svelte	symbols.json
 []
 === 2 lint-env/no-sveltekit/src/routes/+page.svelte	symbols.json

@@ -43,6 +43,24 @@ fn format_reports_what_the_task_reports() {
     );
 }
 
+#[test]
+fn format_refuses_what_acorn_throws_on_in_the_template_as_the_task_does() {
+    // Svelte's acorn throws on a decorator in a JavaScript component, and so the plugin does.
+    let source_text = "<p>{class A { @d m() {} }}</p>\n";
+    let error = format(source_text, &Options::default()).expect_err("acorn throws");
+    let reported = task_output(source_text);
+    let reported = reported.diagnostics.first().expect("the task reports it");
+    assert!(
+        error.message.starts_with("Unexpected character '@'"),
+        "{}",
+        error.message
+    );
+    assert_eq!(
+        (&error.code, &error.message, error.span),
+        (&reported.code, &reported.message, reported.span)
+    );
+}
+
 // Prettier 3.9.10 with prettier-plugin-svelte 4.1.1 cuts the first two sheets at the `</style>`
 // inside them and rejects the rest as markup; the formatter refuses them.
 #[test]

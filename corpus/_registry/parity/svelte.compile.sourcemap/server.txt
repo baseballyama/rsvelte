@@ -3762,6 +3762,7 @@ svelte/rsvelte/errors/render_tag_invalid_spread_argument.svelte	official-rejecte
 svelte/rsvelte/errors/script_invalid_attribute_value.svelte	official-rejected
 svelte/rsvelte/errors/script_reserved_attribute.svelte	official-rejected
 svelte/rsvelte/errors/svelte_boundary_invalid_attribute_value.svelte	official-rejected
+svelte/rsvelte/format/decorator-in-a-template-expression.svelte	official-rejected
 svelte/rsvelte/lint/block-lang/05-case-insensitive.svelte	official-rejected
 svelte/rsvelte/lint/button-has-type/03-bind-before-attr.svelte	official-rejected
 svelte/rsvelte/lint/derived-has-same-inputs-outputs/12-conflict-name.svelte	official-rejected
