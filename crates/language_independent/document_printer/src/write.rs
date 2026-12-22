@@ -65,6 +65,18 @@ pub fn text<C: FormatContext>(f: &mut Formatter<'_, '_, C>, s: &str) {
     Format::fmt(&builders::text(s).without_expand_parent(), f);
 }
 
+/// The texts of `parts` one after another, which hold no carriage return, copied into `f`'s arena
+/// once.
+pub fn text_parts<C: FormatContext, const N: usize>(
+    f: &mut Formatter<'_, '_, C>,
+    parts: [&str; N],
+) {
+    let s = f.allocator().alloc_concat_strs_array(parts);
+    if !s.is_empty() {
+        Format::fmt(&builders::text(s).without_expand_parent(), f);
+    }
+}
+
 /// Space when flat.
 pub fn line<C>(f: &mut Formatter<'_, '_, C>) {
     f.write_element(FormatElement::Line(LineMode::SoftOrSpace));

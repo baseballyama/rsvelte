@@ -1,3 +1,6 @@
+use oxc_formatter_core::Formatter;
+use rsvelte_document_printer::DocumentContext;
+use rsvelte_document_printer::write::{self, Container};
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 
 use super::expressions::Comments;
@@ -10,15 +13,17 @@ use crate::options::WhitespaceSensitivity;
 
 mod comments;
 
+/// One of Prettier's lines, or nothing, where a separator goes.
+type Line = fn(&mut Formatter<'_, '_, DocumentContext>);
+
+const fn nothing(_: &mut Formatter<'_, '_, DocumentContext>) {}
+
 impl Printer<'_, '_, '_> {
     #[expect(
         clippy::too_many_lines,
         reason = "ports the plugin's element branch of `print` in one piece"
     )]
-    pub(super) fn element(
-        &mut self,
-        identifier: TemplateNodeIdentifier,
-    ) -> R<LayoutInstructionIdentifier> {
+    pub(super) fn element(&mut self, identifier: TemplateNodeIdentifier) -> R<()> {
         let TemplateNode::Element {
             name,
             attributes,
@@ -32,15 +37,15 @@ impl Printer<'_, '_, '_> {
         let name = name.text(self.source_text);
         // Only `svelteSortOrder: "none"` leaves it among the root's children.
         if name == "svelte:options" {
-            return self.options_tag(identifier);
+            return self.options_tag(identifier).map(|d| self.put(d));
         }
         match name {
-            "script" => return self.nested_tag(identifier, "script"),
-            "style" => return self.nested_tag(identifier, "style"),
+            "script" => return self.nested_tag(identifier, "script").map(|d| self.put(d)),
+            "style" => return self.nested_tag(identifier, "style").map(|d| self.put(d)),
             _ => {}
         }
         if name == "template" && self.is_pug(attributes.get(&self.c.attributes)) {
-            return self.nested_tag(identifier, "template");
+            return self.nested_tag(identifier, "template").map(|d| self.put(d));
         }
         let children = self.children(identifier);
         let is_empty = children.iter().all(|&c| self.is_empty_text(c));
@@ -133,22 +138,31 @@ impl Printer<'_, '_, '_> {
             })
             .flatten();
         let same_line = self.options.bracket_same_line;
-        let lt = self.lit("<");
-        let name_doc = self.d().text(name);
+        let has_attributes = !attribute_docs.is_empty();
+        write::open(&mut self.out, Container::Group);
+        write::lit(&mut self.out, "<");
+        write::text(&mut self.out, name);
+        write::open(&mut self.out, Container::Indent);
+        write::open(&mut self.out, Container::Group);
+        for d in attribute_docs {
+            self.put(d);
+        }
         if self_closing {
-            let mut inner = attribute_docs;
             if !same_line && !is_doctype && !trailing_line_comment {
-                let line = self.d().line();
-                inner.push(self.d().dedent(line));
+                self.dedented(write::line);
             }
-            let g = self.group(&inner);
-            let indentation = self.d().indent(g);
-            let close = self.lit(match (is_doctype, same_line && !trailing_line_comment) {
-                (true, _) => ">",
-                (false, true) => " />",
-                (false, false) => "/>",
-            });
-            return Ok(self.group(&[lt, name_doc, indentation, close]));
+            write::close(&mut self.out, Container::Group);
+            write::close(&mut self.out, Container::Indent);
+            write::lit(
+                &mut self.out,
+                match (is_doctype, same_line && !trailing_line_comment) {
+                    (true, _) => ">",
+                    (false, true) => " />",
+                    (false, false) => "/>",
+                },
+            );
+            write::close(&mut self.out, Container::Group);
+            return Ok(());
         }
 
         let first = children.first().copied();
@@ -160,70 +174,63 @@ impl Printer<'_, '_, '_> {
             && children.first().is_some_and(|&f| self.text_starts_ws(f))
             && !in_pre;
 
-        let has_attributes = !attribute_docs.is_empty();
-        let mut open_inner = attribute_docs;
         if !trailing_line_comment
             && (is_empty || !hug_start)
             && !same_line
             && !in_pre
             && has_attributes
         {
-            let soft = self.d().softline();
-            open_inner.push(self.d().dedent(soft));
+            self.dedented(write::softline);
         }
-        let g = self.group(&open_inner);
-        let attributes_doc = self.d().indent(g);
-        let opening = [lt, name_doc, attributes_doc];
-        let close_full = self.d().text_parts(&["</", name, ">"]);
-
+        write::close(&mut self.out, Container::Group);
+        write::close(&mut self.out, Container::Indent);
         if hug_start && hug_end {
-            let body = self.element_body(children, is_empty, empty_line, in_pre, last_in_block)?;
-            let gt = self.lit(">");
-            let close_open = self.d().text_parts(&["</", name]);
-            let inner = self.group(&[gt, body, close_open]);
-            let hugged = if trailing_line_comment {
-                inner
-            } else {
-                let soft = self.d().softline();
-                self.cat(&[soft, inner])
-            };
-            let hugged = if is_empty {
-                self.group(&[hugged])
-            } else {
-                let indentation = self.d().indent(hugged);
-                self.group(&[indentation])
-            };
+            write::open(&mut self.out, Container::Group);
+            if !is_empty {
+                write::open(&mut self.out, Container::Indent);
+            }
+            if !trailing_line_comment {
+                write::softline(&mut self.out);
+            }
+            write::open(&mut self.out, Container::Group);
+            write::lit(&mut self.out, ">");
+            self.element_body(children, is_empty, empty_line, in_pre, last_in_block)?;
+            write::text_parts(&mut self.out, ["</", name]);
+            write::close(&mut self.out, Container::Group);
+            if !is_empty {
+                write::close(&mut self.out, Container::Indent);
+            }
+            write::close(&mut self.out, Container::Group);
             let omit =
                 (is_empty && !same_line) || self.can_omit_softline_before_closing_tag(identifier);
-            let mut parts = opening.to_vec();
-            parts.push(hugged);
             if !omit {
-                parts.push(self.d().softline());
+                write::softline(&mut self.out);
             }
-            parts.push(self.lit(">"));
-            return Ok(self.group(&parts));
+            write::lit(&mut self.out, ">");
+            write::close(&mut self.out, Container::Group);
+            return Ok(());
         }
 
-        let (sep_start, sep_end) = if in_pre {
-            (self.d().nil(), self.d().nil())
+        let (sep_start, sep_end): (Line, Line) = if in_pre {
+            (nothing, nothing)
         } else {
-            let mut sep_start = self.d().softline();
-            let mut sep_end = self.d().softline();
+            let mut sep_start: Line = write::softline;
+            let mut sep_end: Line = write::softline;
             let mut did_set_end = false;
             if !hug_start && let Some(f) = first.filter(|&f| self.is_text(f)) {
                 let l = last.expect("non-empty");
                 if self.text_starts_linebreak(f) && f != l && (!is_inline || self.text_ends_ws(l)) {
-                    sep_start = self.d().hardline();
-                    sep_end = self.d().hardline();
+                    sep_start = write::hardline;
+                    sep_end = write::hardline;
                     did_set_end = true;
                 } else if is_inline && self.text_starts_ws(f) {
-                    sep_start = self.d().line();
+                    sep_start = write::line;
                 }
                 self.trim_left(f);
             }
             if !hug_end && let Some(l) = last.filter(|&l| self.is_text(l)) {
                 if is_inline && !did_set_end && self.text_ends_ws(l) {
-                    sep_end = self.d().line();
+                    sep_end = write::line;
                 }
                 self.trim_right(l);
             }
@@ -231,76 +238,80 @@ impl Printer<'_, '_, '_> {
         };
 
         if hug_start {
-            let body = self.element_body(children, is_empty, empty_line, in_pre, last_in_block)?;
-            let gt = self.lit(">");
-            let inner = self.group(&[gt, body]);
-            let indentation = if trailing_line_comment {
-                inner
-            } else {
-                let soft = self.d().softline();
-                self.cat(&[soft, inner])
-            };
-            let indentation = self.d().indent(indentation);
-            let mut parts = opening.to_vec();
-            parts.extend([indentation, sep_end, close_full]);
-            return Ok(self.group(&parts));
-        }
-        if hug_end {
-            let body = self.element_body(children, is_empty, empty_line, in_pre, last_in_block)?;
-            let close_open = self.d().text_parts(&["</", name]);
-            let inner = self.group(&[body, close_open]);
-            let indentation = self.cat(&[sep_start, inner]);
-            let indentation = self.d().indent(indentation);
-            let gt = self.lit(">");
-            let mut parts = opening.to_vec();
-            parts.extend([gt, indentation]);
-            if !self.can_omit_softline_before_closing_tag(identifier) {
-                parts.push(self.d().softline());
+            write::open(&mut self.out, Container::Indent);
+            if !trailing_line_comment {
+                write::softline(&mut self.out);
             }
-            parts.push(self.lit(">"));
-            return Ok(self.group(&parts));
+            write::open(&mut self.out, Container::Group);
+            write::lit(&mut self.out, ">");
+            self.element_body(children, is_empty, empty_line, in_pre, last_in_block)?;
+            write::close(&mut self.out, Container::Group);
+            write::close(&mut self.out, Container::Indent);
+            sep_end(&mut self.out);
+        } else if hug_end {
+            write::lit(&mut self.out, ">");
+            write::open(&mut self.out, Container::Indent);
+            sep_start(&mut self.out);
+            write::open(&mut self.out, Container::Group);
+            self.element_body(children, is_empty, empty_line, in_pre, last_in_block)?;
+            write::text_parts(&mut self.out, ["</", name]);
+            write::close(&mut self.out, Container::Group);
+            write::close(&mut self.out, Container::Indent);
+            if !self.can_omit_softline_before_closing_tag(identifier) {
+                write::softline(&mut self.out);
+            }
+            write::lit(&mut self.out, ">");
+            write::close(&mut self.out, Container::Group);
+            return Ok(());
+        } else {
+            write::lit(&mut self.out, ">");
+            if is_empty {
+                self.element_body(children, is_empty, empty_line, in_pre, last_in_block)?;
+            } else {
+                write::open(&mut self.out, Container::Indent);
+                sep_start(&mut self.out);
+                self.element_body(children, is_empty, empty_line, in_pre, last_in_block)?;
+                write::close(&mut self.out, Container::Indent);
+                sep_end(&mut self.out);
+            }
         }
-        let body = self.element_body(children, is_empty, empty_line, in_pre, last_in_block)?;
-        let gt = self.lit(">");
-        let mut parts = opening.to_vec();
-        if is_empty {
-            parts.extend([gt, body, close_full]);
-            return Ok(self.group(&parts));
-        }
-        let indentation = self.cat(&[sep_start, body]);
-        let indentation = self.d().indent(indentation);
-        parts.extend([gt, indentation, sep_end, close_full]);
-        Ok(self.group(&parts))
+        write::text_parts(&mut self.out, ["</", name, ">"]);
+        write::close(&mut self.out, Container::Group);
+        Ok(())
+    }
+
+    /// `dedent(line)`, which ends the attributes on the tag's own indentation.
+    fn dedented(&mut self, line: Line) {
+        write::open(&mut self.out, Container::Dedent);
+        line(&mut self.out);
+        write::close(&mut self.out, Container::Dedent);
     }
 
     /// The element's `body()`, printed after the separators have trimmed its first/last text.
-    pub(super) fn element_body(
+    fn element_body(
         &mut self,
         children: &[TemplateNodeIdentifier],
         is_empty: bool,
         empty_line: bool,
         in_pre: bool,
         last_in_block: Option<TemplateNodeIdentifier>,
-    ) -> R<LayoutInstructionIdentifier> {
+    ) -> R<()> {
         if is_empty {
-            return Ok(if empty_line {
-                self.d().line()
+            if empty_line {
+                write::line(&mut self.out);
             } else if self.options.bracket_same_line {
-                self.d().softline()
-            } else {
-                self.d().nil()
-            });
+                write::softline(&mut self.out);
+            }
+            return Ok(());
         }
         let saved = (self.in_pre, self.last_in_block);
         self.last_in_block = last_in_block;
-        let printed = self.captured(|p| {
-            if in_pre {
-                p.pre(children)
-            } else {
-                p.in_pre = false;
-                p.print_children(children)
-            }
-        });
+        let printed = if in_pre {
+            self.pre(children)
+        } else {
+            self.in_pre = false;
+            self.print_children(children)
+        };
         (self.in_pre, self.last_in_block) = saved;
         printed
     }

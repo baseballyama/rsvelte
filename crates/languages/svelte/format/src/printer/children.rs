@@ -315,7 +315,7 @@ impl Printer<'_, '_, '_> {
                 self.between("{", e, "}");
                 return Ok(());
             }
-            TemplateNode::Element { .. } => self.element(identifier)?,
+            TemplateNode::Element { .. } => return self.element(identifier),
             TemplateNode::If { .. } => self.if_block(identifier)?,
             TemplateNode::Each { .. } => self.each_block(identifier)?,
             TemplateNode::Key { .. } => self.key_block(identifier)?,
