@@ -114,7 +114,35 @@ const EVERY_SERVER: &[&str] = &["initialize", "shutdown"];
 
 /// The requests every feature server that answers them on the document answers, the editor
 /// getting all their items in one list, as the official Svelte server lists each plugin's.
-const JOINED: &[&str] = &["textDocument/completion"];
+const JOINED: &[Joined] = &[
+    Joined {
+        method: "textDocument/completion",
+        with_first: false,
+        shape: Shape::CompletionList,
+    },
+    // The fixes of lint problems beside TypeScript's, as the editor shows them together.
+    Joined {
+        method: "textDocument/codeAction",
+        with_first: true,
+        shape: Shape::Array,
+    },
+];
+
+/// A request whose answers the router joins.
+struct Joined {
+    method: &'static str,
+    /// The first server, which answers every request no feature server does, answers it too.
+    with_first: bool,
+    shape: Shape,
+}
+
+/// How a joined answer lists its items.
+#[derive(Clone, Copy)]
+pub(super) enum Shape {
+    /// A completion list, incomplete where one of the answers is.
+    CompletionList,
+    Array,
+}
 
 /// The `data` of a completion item that needs no resolve, which the router answers itself.
 pub(super) const COMPLETE: &str = "rsvelte:complete";
@@ -154,7 +182,7 @@ enum Combined {
     /// The first server's, with the capabilities the feature servers lend.
     Lent,
     /// Every answer's items in one list.
-    Joined,
+    Joined(Shape),
 }
 
 struct Shared {
@@ -195,10 +223,14 @@ impl Router {
                 self.to_editor(answer);
                 return;
             }
-            if JOINED.contains(&method) {
-                let servers = self.servers_of(&message);
+            if let Some(joined) = JOINED.iter().find(|joined| joined.method == method) {
+                let mut servers = self.servers_of(&message);
+                if joined.with_first && self.servers[0].is_some() {
+                    servers.insert(0, 0);
+                }
                 if servers.len() > 1 {
-                    self.ask_servers(&editor_id, &message, &servers, Combined::Joined);
+                    let combined = Combined::Joined(joined.shape);
+                    self.ask_servers(&editor_id, &message, &servers, combined);
                     return;
                 }
             }
@@ -328,9 +360,9 @@ impl Router {
             return;
         };
         self.by_editor.remove(&shared.editor_id);
-        if matches!(shared.combined, Combined::Joined) {
+        if let Combined::Joined(shape) = shared.combined {
             let mut answer = Message::empty(shared.editor_id);
-            answer.result = joined(shared.answers.into_iter().flatten());
+            answer.result = joined(shared.answers.into_iter().flatten(), shape);
             self.to_editor(answer);
             return;
         }
