@@ -15,14 +15,12 @@
 use std::borrow::Cow;
 use std::sync::Arc;
 
-use oxc_allocator::Allocator;
+use oxc_allocator::{Allocator, ArenaVec};
 use oxc_formatter::JsFormatOptions;
 use oxc_formatter_core::{
     CoreFormatOptions, FormatElement, FormatState, Formatter, IndentStyle, Interned, LineEnding,
 };
-use rsvelte_document_printer::{
-    DocumentContext, Embedding, LayoutInstructionIdentifier, LayoutInstructions,
-};
+use rsvelte_document_printer::{DocumentContext, Embedding, write};
 use rsvelte_kernel::diagnostics::{Diagnostic, Unsupported};
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
@@ -154,7 +152,6 @@ fn print(
     readings: unparsed::Readings,
     allocator: &Allocator,
 ) -> R<String> {
-    let mut docs = LayoutInstructions::new();
     let sorter = (options.tailwind.as_ref()).map(crate::tailwind::Tailwind::session_sorter);
     let embedding = Embedding::with_tailwind_sorter(allocator, core, sorter);
     let mut state: FormatState<'_, DocumentContext> = embedding.state();
@@ -162,8 +159,8 @@ fn print(
         c,
         options,
         source_text,
-        docs: &mut docs,
         out: Formatter::new(&mut state),
+        printed: Vec::new(),
         embedder: javascript::Embedder {
             embedding,
             typescript: is_typescript(c, source_text),
@@ -365,9 +362,10 @@ struct Printer<'a: 'x, 'd, 'x> {
     c: &'a Component,
     options: &'a Options,
     source_text: &'a str,
-    docs: &'d mut LayoutInstructions,
     /// The document's elements so far, in order.
     out: Formatter<'d, 'x, DocumentContext>,
+    /// The root's `<script>` and `<style>` tags, printed before the markup they are placed in.
+    printed: Vec<FormatElement<'x>>,
     embedder: javascript::Embedder<'x>,
     /// The plugin's mutable `raw` of each text node, once it differs from the source.
     text: Vec<Option<Cow<'a, str>>>,
@@ -386,11 +384,6 @@ struct Printer<'a: 'x, 'd, 'x> {
 }
 
 impl<'x> Printer<'_, '_, 'x> {
-    /// `element`, a layout already built, as a document, for a part still built as one.
-    fn placed(&mut self, element: FormatElement<'x>) -> LayoutInstructionIdentifier {
-        self.embedder.embedding.place(self.docs, element)
-    }
-
     /// What `write` writes, as one element.
     fn layout(
         &mut self,
@@ -398,24 +391,30 @@ impl<'x> Printer<'_, '_, 'x> {
     ) -> FormatElement<'x> {
         FormatElement::Interned(Interned::new(self.out.format_to_vec(write)))
     }
+
+    /// What `write` writes, taken back off the elements as one, for a part placed later.
+    fn captured(&mut self, write: impl FnOnce(&mut Self) -> R<()>) -> R<FormatElement<'x>> {
+        let start = self.out.elements().len();
+        write(self)?;
+        let layout =
+            ArenaVec::from_iter_in(self.out.elements()[start..].iter().cloned(), &self.out);
+        self.out.replace_end(start, &[]);
+        Ok(FormatElement::Interned(Interned::new(layout)))
+    }
+}
+
+/// Prettier's `replaceEndOfLine(text, literalline)`: the lines of `text` with a literal line
+/// between each two.
+fn literal_lines(f: &mut Formatter<'_, '_, DocumentContext>, text: &str) {
+    for (i, line) in text.split('\n').enumerate() {
+        if i > 0 {
+            write::literalline(f);
+        }
+        write::text(f, line);
+    }
 }
 
 impl Printer<'_, '_, '_> {
-    /// Writes the document `d`, which this printer built, into its elements.
-    fn put(&mut self, d: LayoutInstructionIdentifier) {
-        self.embedder.embedding.write(self.docs, d, &mut self.out);
-    }
-
-    /// What `write` writes, as a document, for a part still built as one.
-    fn captured(
-        &mut self,
-        write: impl FnOnce(&mut Self) -> R<()>,
-    ) -> R<LayoutInstructionIdentifier> {
-        let start = self.out.elements().len();
-        write(self)?;
-        Ok((self.embedder.embedding).capture(self.docs, &mut self.out, start))
-    }
-
     /// Whether a JavaScript comment starts inside `span`.
     fn holds_comment(&self, span: Span) -> bool {
         let i = self

@@ -2,13 +2,12 @@
 //! after it, or to the last one when none follows (`attachAttributeComments`), and Prettier prints
 //! them around that attribute (`printComments`).
 
+use rsvelte_document_printer::write::{self, Container};
 use rsvelte_kernel::source::characters::is_ecmascript_line_terminator;
 use rsvelte_kernel::source::tokens::TokenKind;
 use rsvelte_svelte_syntax::syntax_tree::Component;
 
-use super::super::{
-    Attribute, LayoutInstructionIdentifier, Printer, R, Span, TokenType, Unsupported,
-};
+use super::super::{Attribute, Printer, R, Span, TokenType, Unsupported};
 
 /// The comments the plugin attaches to one attribute.
 #[derive(Default)]
@@ -106,66 +105,59 @@ impl Printer<'_, '_, '_> {
         (attached, Vec::new())
     }
 
-    /// `printDanglingTagComments`: appends the `dangling` comments of a tag without attributes to
-    /// `parts`, and says whether the last is a line comment, which ends the tag's line itself.
-    pub(super) fn dangling_comments(
-        &mut self,
-        dangling: &[Span],
-        parts: &mut Vec<LayoutInstructionIdentifier>,
-    ) -> bool {
+    /// `printDanglingTagComments`: writes the `dangling` comments of a tag without attributes, and
+    /// says whether the last is a line comment, which ends the tag's line itself.
+    pub(super) fn dangling_comments(&mut self, dangling: &[Span]) -> bool {
+        let source_text = self.source_text;
         for &comment in dangling {
-            let text = comment.text(self.source_text);
-            let line = self.d().line();
-            parts.push(line);
+            let text = comment.text(source_text);
+            write::line(&mut self.out);
             if is_block(text) {
-                parts.push(self.d().text(text));
+                write::text(&mut self.out, text);
             } else {
-                parts.push(self.d().text(text.strip_suffix('\r').unwrap_or(text)));
-                parts.push(self.d().break_parent());
+                write::text(&mut self.out, text.strip_suffix('\r').unwrap_or(text));
+                write::break_parent(&mut self.out);
             }
         }
         let trailing_line = dangling
             .last()
-            .is_some_and(|c| !is_block(c.text(self.source_text)));
+            .is_some_and(|c| !is_block(c.text(source_text)));
         if trailing_line {
-            let hardline = self.d().hardline();
-            parts.push(self.d().dedent(hardline));
+            write::open(&mut self.out, Container::Dedent);
+            write::hardline(&mut self.out);
+            write::close(&mut self.out, Container::Dedent);
         }
         trailing_line
     }
 
-    /// `document` with its comments, as Prettier's `printComments` prints them. `ends_line` says a
-    /// line break follows the last attribute, where Prettier writes a `lineSuffix` out.
+    /// What `write` writes with its comments, as Prettier's `printComments` prints them.
+    /// `ends_line` says a line break follows the last attribute, where Prettier writes a
+    /// `lineSuffix` out.
     pub(super) fn commented(
         &mut self,
         attached: &Attached,
-        document: LayoutInstructionIdentifier,
         ends_line: bool,
-    ) -> R<LayoutInstructionIdentifier> {
-        if attached.leading.is_empty() && attached.trailing.is_empty() {
-            return Ok(document);
-        }
+        write: impl FnOnce(&mut Self) -> R<()>,
+    ) -> R<()> {
         let (c, source_text) = (self.c, self.source_text);
-        let mut parts = Vec::new();
         for &comment in &attached.leading {
             let text = comment.text(source_text);
-            parts.push(self.d().text(text));
+            write::text(&mut self.out, text);
             let after = whitespace_after(c, source_text, comment);
-            let separator = if !is_block(text) {
-                self.d().hardline()
+            if !is_block(text) {
+                write::hardline(&mut self.out);
             } else if !starts_with_newline(without_spaces(after)) {
-                self.d().text(" ")
+                write::lit(&mut self.out, " ");
             } else if ends_with_newline(whitespace_before(c, source_text, comment)) {
-                self.d().hardline()
+                write::hardline(&mut self.out);
             } else {
-                self.d().line()
-            };
-            parts.push(separator);
+                write::line(&mut self.out);
+            }
             if starts_with_newline(without_spaces(without_newline(without_spaces(after)))) {
-                parts.push(self.d().hardline());
+                write::hardline(&mut self.out);
             }
         }
-        parts.push(document);
+        write(self)?;
         let mut previous: Option<Previous> = None;
         for &comment in &attached.trailing {
             let text = comment.text(source_text);
@@ -183,25 +175,24 @@ impl Printer<'_, '_, '_> {
                 ));
             }
             if after_line || newline_before {
-                parts.push(self.d().hardline());
+                write::hardline(&mut self.out);
                 if previous_line_empty(before) {
-                    parts.push(self.d().hardline());
+                    write::hardline(&mut self.out);
                 }
-                parts.push(self.d().text(text));
+                write::text(&mut self.out, text);
             } else {
-                parts.push(self.d().text(" "));
-                parts.push(self.d().text(text));
+                write::lit(&mut self.out, " ");
+                write::text(&mut self.out, text);
                 if !block {
-                    parts.push(self.d().break_parent());
+                    write::break_parent(&mut self.out);
                 }
             }
             previous = Some(Previous { line_suffix, block });
         }
-        Ok(self.cat(&parts))
+        Ok(())
     }
 }
 
-/// The whitespace right after `comment`, which Prettier's `hasNewline` reads.
 fn whitespace_after<'s>(c: &Component, source_text: &'s str, comment: Span) -> &'s str {
     (c.tokens.from_offset(comment.end_offset).first())
         .filter(|t| t.kind == TokenType::Whitespace)

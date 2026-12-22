@@ -1,8 +1,5 @@
 use super::whitespace::{ends_with_linebreak, is_collapse_ws, only_ws, starts_with_linebreak};
-use super::{
-    Cow, LayoutInstructionIdentifier, LayoutInstructions, Printer, TemplateNode,
-    TemplateNodeIdentifier,
-};
+use super::{Cow, Printer, TemplateNode, TemplateNodeIdentifier};
 use crate::options::WhitespaceSensitivity;
 
 /// prettier-plugin-svelte `blockElements`.
@@ -47,28 +44,6 @@ fn is_block_element(name: &str) -> bool {
 }
 
 impl<'a> Printer<'a, '_, '_> {
-    pub(super) const fn d(&mut self) -> &mut LayoutInstructions {
-        &mut *self.docs
-    }
-
-    pub(super) fn lit(&mut self, s: &'static str) -> LayoutInstructionIdentifier {
-        self.docs.lit(s)
-    }
-
-    pub(super) fn cat(
-        &mut self,
-        items: &[LayoutInstructionIdentifier],
-    ) -> LayoutInstructionIdentifier {
-        self.docs.concat(items)
-    }
-
-    pub(super) fn group(
-        &mut self,
-        items: &[LayoutInstructionIdentifier],
-    ) -> LayoutInstructionIdentifier {
-        self.docs.group(items)
-    }
-
     pub(super) fn is_text(&self, identifier: TemplateNodeIdentifier) -> bool {
         matches!(self.c.node(identifier), TemplateNode::Text { .. })
     }

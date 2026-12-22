@@ -9,7 +9,6 @@ use oxc_formatter_core::{
 };
 use rsvelte_kernel::diagnostics::Unsupported;
 
-use crate::lower::Lowered;
 use crate::{LayoutInstructionIdentifier, LayoutInstructions};
 
 #[cfg(test)]
@@ -22,7 +21,6 @@ pub struct Embedding<'x> {
     /// Each layout as one interned element, so the document places it without copying it.
     layouts: Vec<FormatElement<'x>>,
     options: CoreFormatOptions,
-    lowered: Lowered,
 }
 
 impl std::fmt::Debug for Embedding<'_> {
@@ -72,7 +70,6 @@ impl<'x> Embedding<'x> {
             session: FormatSession::with_services(allocator, InputKind::PhysicalFile, services),
             layouts: Vec::new(),
             options,
-            lowered: Lowered::default(),
         }
     }
 
@@ -116,55 +113,18 @@ impl<'x> Embedding<'x> {
         docs: &mut LayoutInstructions,
         layout: ArenaVec<'x, FormatElement<'x>>,
     ) -> LayoutInstructionIdentifier {
-        self.place(docs, Self::kept(layout))
-    }
-
-    /// `element` as a document of `docs`.
-    pub fn place(
-        &mut self,
-        docs: &mut LayoutInstructions,
-        element: FormatElement<'x>,
-    ) -> LayoutInstructionIdentifier {
         let index = self.layouts.len() as u32;
-        self.layouts.push(element);
+        self.layouts.push(Self::kept(layout));
         docs.embedded(index)
     }
 
-    /// The state a document's elements are written in, in order, with [`Embedding::write`] and
-    /// [`crate::write`].
+    /// The state a document's elements are written in, in order, with [`crate::write`].
     #[must_use]
     pub fn state(&self) -> FormatState<'x, DocumentContext> {
         let context = DocumentContext {
             options: self.options,
         };
         FormatState::new_with_session(context, self.session.clone())
-    }
-
-    /// What `f` wrote from `start` on, taken off it into a document of `docs`, for a printer that
-    /// still builds the document around it.
-    pub fn capture(
-        &mut self,
-        docs: &mut LayoutInstructions,
-        f: &mut Formatter<'_, 'x, DocumentContext>,
-        start: usize,
-    ) -> LayoutInstructionIdentifier {
-        let written = &f.elements()[start..];
-        if written.is_empty() {
-            return docs.nil();
-        }
-        let layout = ArenaVec::from_iter_in(written.iter().cloned(), &*f);
-        f.replace_end(start, &[]);
-        self.place(docs, FormatElement::Interned(Interned::new(layout)))
-    }
-
-    /// Writes the document `d` of `docs` to `f`.
-    pub fn write(
-        &mut self,
-        docs: &LayoutInstructions,
-        d: LayoutInstructionIdentifier,
-        f: &mut Formatter<'_, 'x, DocumentContext>,
-    ) {
-        docs.lower(d, &self.layouts, &mut self.lowered, f);
     }
 
     /// Prints the document `root` of `docs` with every `\n` as a line feed. `source_len` is the
@@ -174,14 +134,14 @@ impl<'x> Embedding<'x> {
     ///
     /// [`Unsupported`] when oxc's printer rejects the document.
     pub fn print(
-        mut self,
+        self,
         docs: &LayoutInstructions,
         root: LayoutInstructionIdentifier,
         source_len: usize,
     ) -> Result<String, Unsupported> {
         let mut state = self.state();
         let mut formatter = Formatter::new(&mut state);
-        self.write(docs, root, &mut formatter);
+        docs.lower(root, &self.layouts, &mut formatter);
         let elements = formatter.into_vec();
         self.finish(elements, source_len)
     }

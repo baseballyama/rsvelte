@@ -18,19 +18,13 @@ enum Step {
     Entry(LayoutInstructionIdentifier),
 }
 
-/// What lowering keeps from one document to the next part of it it writes.
-#[derive(Default)]
-pub(crate) struct Lowered {
+struct Lowering<'d, 'e, 'a> {
+    docs: &'d LayoutInstructions,
+    embedded: &'e [FormatElement<'a>],
     /// oxc's identifier of each named group, made when it is first written.
     groups: Vec<Option<GroupId>>,
     /// Documents nest as deep as their input, so the walk keeps its own stack.
     stack: Vec<Step>,
-}
-
-struct Lowering<'d, 'e, 'a> {
-    docs: &'d LayoutInstructions,
-    embedded: &'e [FormatElement<'a>],
-    lowered: &'d mut Lowered,
 }
 
 impl LayoutInstructions {
@@ -44,17 +38,15 @@ impl LayoutInstructions {
         &self,
         root: LayoutInstructionIdentifier,
         embedded: &[FormatElement<'a>],
-        lowered: &mut Lowered,
         f: &mut Formatter<'_, 'a, C>,
     ) {
-        lowered.groups.resize(self.groups as usize + 1, None);
-        lowered.stack.push(Step::Node(root));
         let mut lowering = Lowering {
             docs: self,
             embedded,
-            lowered,
+            groups: vec![None; self.groups as usize + 1],
+            stack: vec![Step::Node(root)],
         };
-        while let Some(step) = lowering.lowered.stack.pop() {
+        while let Some(step) = lowering.stack.pop() {
             match step {
                 Step::Node(identifier) => lowering.node(identifier, f),
                 Step::Tag(tag) => f.write_element(FormatElement::Tag(tag)),
@@ -137,7 +129,7 @@ impl<'a> Lowering<'_, '_, 'a> {
     }
 
     fn push(&mut self, step: Step) {
-        self.lowered.stack.push(step);
+        self.stack.push(step);
     }
 
     /// Writes the start of `container` and leaves its end to write after what is pushed next.
@@ -148,12 +140,11 @@ impl<'a> Lowering<'_, '_, 'a> {
 
     fn children(&mut self, start: u32, len: u32, step: fn(LayoutInstructionIdentifier) -> Step) {
         let children = self.docs.children(start, len);
-        (self.lowered.stack).extend(children.iter().rev().map(|&k| step(k)));
+        (self.stack).extend(children.iter().rev().map(|&k| step(k)));
     }
 
     fn group<C>(&mut self, g: GroupIdentifier, f: &Formatter<'_, 'a, C>) -> GroupId {
-        *self.lowered.groups[g.0.get() as usize]
-            .get_or_insert_with(|| f.state().group_id("document"))
+        *self.groups[g.0.get() as usize].get_or_insert_with(|| f.state().group_id("document"))
     }
 }
 

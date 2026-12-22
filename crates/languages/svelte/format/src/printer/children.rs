@@ -5,16 +5,15 @@ use rsvelte_document_printer::write::{self, Container};
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 
 use super::whitespace::{ends_with_linebreak, is_collapse_ws, only_ws, starts_with_linebreak};
-use super::{
-    Cow, LayoutInstructionIdentifier, Printer, R, TemplateNode, TemplateNodeIdentifier, TokenType,
-};
+use super::{Cow, Printer, R, TemplateNode, TemplateNodeIdentifier, TokenType, literal_lines};
 
 /// A child of a fragment: a template node, or, at the root under `svelteSortOrder: "none"`, a
 /// `<script>` or `<style>` already printed, which the plugin prints like any other node.
 #[derive(Clone, Copy)]
 pub(super) enum Child {
     Node(TemplateNodeIdentifier),
-    Printed(LayoutInstructionIdentifier),
+    /// The index of the tag in [`super::Printer::printed`].
+    Printed(usize),
 }
 
 pub(super) trait AsChild: Copy {
@@ -98,8 +97,8 @@ impl<'x> Printer<'_, '_, 'x> {
     fn print_child(&mut self, c: impl AsChild) -> R<()> {
         match c.child() {
             Child::Node(n) => self.node(n),
-            Child::Printed(d) => {
-                self.put(d);
+            Child::Printed(i) => {
+                self.out.write_element(self.printed[i].clone());
                 Ok(())
             }
         }
@@ -255,19 +254,7 @@ impl<'x> Printer<'_, '_, 'x> {
         let span = self.c.node(identifier).span();
         // The JavaScript comments inside are printed with the rest of the source.
         self.embedder.kept.push(span);
-        let source_text = self.source_text;
-        self.literal_lines(span.text(source_text));
-    }
-
-    /// Prettier's `replaceEndOfLine(text, literalline)`: the lines of `text` with a literal line
-    /// between each two.
-    pub(super) fn literal_lines(&mut self, text: &str) {
-        for (i, line) in text.split('\n').enumerate() {
-            if i > 0 {
-                write::literalline(&mut self.out);
-            }
-            write::text(&mut self.out, line);
-        }
+        literal_lines(&mut self.out, span.text(self.source_text));
     }
 
     /// The plugin's `isNodeTopLevelHTML`: the node is a child of the root.

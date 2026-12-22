@@ -4,8 +4,8 @@ use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use super::expressions::Comments;
 use super::whitespace::is_collapse_ws;
 use super::{
-    Attribute, AttributeKind, AttributeValue, ElementKind, LayoutInstructionIdentifier, Line, Part,
-    Printer, R, TemplateNode, TemplateNodeIdentifier, TokenType, Unsupported, nothing,
+    Attribute, AttributeKind, AttributeValue, ElementKind, Line, Part, Printer, R, TemplateNode,
+    TemplateNodeIdentifier, TokenType, Unsupported, literal_lines, nothing,
 };
 use crate::options::WhitespaceSensitivity;
 
@@ -30,15 +30,15 @@ impl Printer<'_, '_, '_> {
         let name = name.text(self.source_text);
         // Only `svelteSortOrder: "none"` leaves it among the root's children.
         if name == "svelte:options" {
-            return self.options_tag(identifier).map(|d| self.put(d));
+            return self.options_tag(identifier);
         }
         match name {
-            "script" => return self.nested_tag(identifier, "script").map(|d| self.put(d)),
-            "style" => return self.nested_tag(identifier, "style").map(|d| self.put(d)),
+            "script" => return self.nested_tag(identifier, "script"),
+            "style" => return self.nested_tag(identifier, "style"),
             _ => {}
         }
         if name == "template" && self.is_pug(attributes.get(&self.c.attributes)) {
-            return self.nested_tag(identifier, "template").map(|d| self.put(d));
+            return self.nested_tag(identifier, "template");
         }
         let children = self.children(identifier);
         let is_empty = children.iter().all(|&c| self.is_empty_text(c));
@@ -60,7 +60,6 @@ impl Printer<'_, '_, '_> {
         let hug_start = self.should_hug(identifier, children, true, in_pre);
         let hug_end = self.should_hug(identifier, children, false, in_pre);
 
-        let mut attribute_docs = Vec::new();
         let c = self.c;
         let attributes = attributes.get(&c.attributes);
         // Svelte takes `this` out of the attributes, and the plugin prints it first.
@@ -73,10 +72,15 @@ impl Printer<'_, '_, '_> {
             .flatten();
         let many = attributes.len() - usize::from(this.is_some()) > 1
             || (this.is_some() && attributes.len() > 1);
+        write::open(&mut self.out, Container::Group);
+        write::lit(&mut self.out, "<");
+        write::text(&mut self.out, name);
+        write::open(&mut self.out, Container::Indent);
+        write::open(&mut self.out, Container::Group);
+        let attribute_line = self.attribute_line(many);
         if let Some(i) = this {
-            let line = self.attribute_line(many);
-            let document = self.this_binding(&attributes[i], name == "svelte:element")?;
-            attribute_docs.push(self.cat(&[line, document]));
+            attribute_line(&mut self.out);
+            self.this_binding(&attributes[i], name == "svelte:element")?;
         }
         let tag = self.c.node(identifier).span();
         // Most tags hold no comment, and their attributes print without the search.
@@ -101,24 +105,25 @@ impl Printer<'_, '_, '_> {
         self.in_pre = in_pre;
         let listed = (attributes.iter().enumerate()).filter(|&(i, _)| Some(i) != this);
         for (j, (_, a)) in listed.enumerate() {
-            let line = self.attribute_line(many);
-            let document = self.attribute(a, kind).and_then(|d| match &comments {
-                Some((comments, ends_line, _)) => self.commented(&comments[j], d, *ends_line),
-                None => Ok(d),
-            });
-            let document = match document {
-                Ok(d) => d,
-                Err(e) => {
-                    self.in_pre = was_pre;
-                    return Err(e);
+            attribute_line(&mut self.out);
+            let written = match &comments {
+                Some((comments, ends_line, _)) => {
+                    self.commented(&comments[j], *ends_line, |p| p.attribute(a, kind))
                 }
+                None => self.attribute(a, kind),
             };
-            attribute_docs.push(self.cat(&[line, document]));
+            if let Err(e) = written {
+                self.in_pre = was_pre;
+                return Err(e);
+            }
         }
         self.in_pre = was_pre;
-        let trailing_line_comment = match &comments {
-            Some((_, _, dangling)) => self.dangling_comments(dangling, &mut attribute_docs),
-            None => false,
+        let (trailing_line_comment, has_attributes) = match &comments {
+            Some((_, _, dangling)) => (
+                self.dangling_comments(dangling),
+                !attributes.is_empty() || !dangling.is_empty(),
+            ),
+            None => (false, !attributes.is_empty()),
         };
         let last_in_block = self
             .is_block(identifier)
@@ -131,15 +136,6 @@ impl Printer<'_, '_, '_> {
             })
             .flatten();
         let same_line = self.options.bracket_same_line;
-        let has_attributes = !attribute_docs.is_empty();
-        write::open(&mut self.out, Container::Group);
-        write::lit(&mut self.out, "<");
-        write::text(&mut self.out, name);
-        write::open(&mut self.out, Container::Indent);
-        write::open(&mut self.out, Container::Group);
-        for d in attribute_docs {
-            self.put(d);
-        }
         if self_closing {
             if !same_line && !is_doctype && !trailing_line_comment {
                 self.dedented(write::line);
@@ -315,8 +311,7 @@ impl Printer<'_, '_, '_> {
         self.in_pre = true;
         for &c in children {
             if let TemplateNode::Text { span } = *self.c.node(c) {
-                let source_text = self.source_text;
-                self.literal_lines(span.text(source_text));
+                literal_lines(&mut self.out, span.text(self.source_text));
             } else if let Err(e) = self.node(c) {
                 self.in_pre = saved;
                 return Err(e);
@@ -374,7 +369,7 @@ impl Printer<'_, '_, '_> {
     /// `this=` of `<svelte:component>` or `<svelte:element>`. Svelte reads a string `this` of
     /// `<svelte:element>` into a literal, which the plugin prints in double quotes unless it was
     /// written in braces.
-    fn this_binding(&mut self, a: &Attribute, element: bool) -> R<LayoutInstructionIdentifier> {
+    fn this_binding(&mut self, a: &Attribute, element: bool) -> R<()> {
         let (c, source_text) = (self.c, self.source_text);
         let parts = match a.value {
             AttributeValue::Parts(r) => r.get(&c.parts),
@@ -413,19 +408,20 @@ impl Printer<'_, '_, '_> {
                             comment.span,
                         ));
                     }
-                    let open = self.lit("this={");
                     let e =
                         self.expression_with(expression, false, false, false, Comments::Refused)?;
-                    let e = self.placed(e);
-                    let close = self.lit("}");
-                    return Ok(self.cat(&[open, e, close]));
+                    write::lit(&mut self.out, "this={");
+                    self.out.write_element(e);
+                    write::lit(&mut self.out, "}");
+                    return Ok(());
                 }
                 let value = quoted(&raw.text(source_text)[1..raw.len() as usize - 1])?;
                 format!("this=\"{value}\"")
             }
             _ => return Err(Unsupported::at("this `this`", a.span)),
         };
-        Ok(self.d().text(&text))
+        write::text(&mut self.out, &text);
+        Ok(())
     }
 }
 

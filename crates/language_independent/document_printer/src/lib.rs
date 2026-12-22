@@ -4,8 +4,9 @@
 //! Documents live in an arena ([`LayoutInstructions`]) and are addressed by
 //! [`LayoutInstructionIdentifier`], so building a document allocates growing vectors instead of one
 //! box per node. Text is either `&'static str` or a slice of the arena's string buffer.
-//! [`Embedding::write`] lowers a document to `oxc_formatter_core`'s elements, which a printer may
-//! also write itself with [`write`], and [`Embedding::finish`] prints them.
+//! [`Embedding::print`] lowers a document to `oxc_formatter_core`'s elements and prints them. A
+//! printer may instead write the elements itself with [`write`] and print them with
+//! [`Embedding::finish`].
 
 use std::num::NonZeroU32;
 
