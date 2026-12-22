@@ -6,8 +6,8 @@ use tower_lsp_server::gen_lsp_types::{Location, Uri};
 use tower_lsp_server::jsonrpc::Result;
 
 use super::Svelte;
-use super::workspace::{imports_modules, module_names, resolver};
 use crate::release::language_server::convert;
+use crate::release::language_server::workspace::{imports_modules, references_of};
 
 /// The method the Svelte extension for VS Code asks to find the references of a file.
 pub(super) const METHOD: &str = "$/getFileReferences";
@@ -24,20 +24,13 @@ impl Svelte {
         uri: Uri,
     ) -> impl Future<Output = Result<Option<Vec<Location>>>> + Send {
         let references = uri_to_file_path(&uri).map(|target| {
-            let resolver = resolver();
-            let mut references = Vec::new();
-            for source in self.sources(&imports_modules) {
-                let lines = convert::lines(&source.text);
-                for name in module_names(&source.path, &source.text) {
-                    // A file, not its folder, finds the tsconfig whose paths name aliases.
-                    let named = resolver.resolve_file(&source.path, name.text);
-                    if named.is_ok_and(|named| named.path() == target.as_ref()) {
-                        let range = convert::range(&lines, name.span);
-                        references.push(Location::new(source.uri.clone(), range));
-                    }
-                }
-            }
-            references
+            let sources = self.sources(&imports_modules);
+            (references_of(&target, &sources).into_iter())
+                .map(|(source, name)| {
+                    let range = convert::range(&convert::lines(&source.text), name.span);
+                    Location::new(source.uri.clone(), range)
+                })
+                .collect()
         });
         std::future::ready(Ok(references))
     }

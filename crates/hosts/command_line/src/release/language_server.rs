@@ -27,6 +27,7 @@ mod rpc;
 mod svelte;
 mod typecheck;
 mod typescript;
+mod workspace;
 
 /// Serves the editor until it exits. `arguments` are the words after `lsp`.
 pub(super) fn language_server(arguments: &[String]) -> ExitCode {
