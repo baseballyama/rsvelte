@@ -236,7 +236,7 @@ impl Printer<'_, '_, '_> {
         let h = self.d().hardline();
         let mut doc = self.group(&[tag, h]);
         if let Some(comment) = comment {
-            let comment = self.node(comment)?;
+            let comment = self.captured(|p| p.node(comment))?;
             let h = self.d().hardline();
             doc = self.group(&[comment, h, doc]);
         }

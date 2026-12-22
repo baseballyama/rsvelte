@@ -121,15 +121,6 @@ impl<'a> Printer<'a, '_, '_> {
         stored.unwrap_or_else(|| Cow::Borrowed(self.source_text_of(identifier)))
     }
 
-    pub(super) fn take_buffer(&mut self) -> Vec<LayoutInstructionIdentifier> {
-        self.buffers.pop().unwrap_or_default()
-    }
-
-    pub(super) fn give_buffer(&mut self, mut buffer: Vec<LayoutInstructionIdentifier>) {
-        buffer.clear();
-        self.buffers.push(buffer);
-    }
-
     pub(super) fn is_empty_text(&self, identifier: TemplateNodeIdentifier) -> bool {
         self.is_text(identifier) && only_ws(self.raw(identifier))
     }

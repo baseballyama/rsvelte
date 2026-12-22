@@ -252,7 +252,10 @@ impl Printer<'_, '_, '_> {
                         continue;
                     }
                     if fill_text {
-                        let d = self.whitespace_or_words(&raw);
+                        let d = self.captured(|p| {
+                            p.whitespace_or_words(&raw);
+                            Ok(())
+                        })?;
                         value.push(d);
                         continue;
                     }

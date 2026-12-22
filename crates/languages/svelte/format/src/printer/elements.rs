@@ -293,45 +293,34 @@ impl Printer<'_, '_, '_> {
         }
         let saved = (self.in_pre, self.last_in_block);
         self.last_in_block = last_in_block;
-        let docs = if in_pre {
-            self.pre(children).map(|d| vec![d])
-        } else {
-            self.in_pre = false;
-            self.print_children(children)
-        };
+        let printed = self.captured(|p| {
+            if in_pre {
+                p.pre(children)
+            } else {
+                p.in_pre = false;
+                p.print_children(children)
+            }
+        });
         (self.in_pre, self.last_in_block) = saved;
-        let docs = docs?;
-        let d = self.cat(&docs);
-        self.give_buffer(docs);
-        Ok(d)
+        printed
     }
 
     /// `printPre`: text verbatim, line breaks as literal lines.
-    pub(super) fn pre(
-        &mut self,
-        children: &[TemplateNodeIdentifier],
-    ) -> R<LayoutInstructionIdentifier> {
+    fn pre(&mut self, children: &[TemplateNodeIdentifier]) -> R<()> {
         let saved = self.in_pre;
         self.in_pre = true;
-        let mut out = Vec::new();
         for &c in children {
             if let TemplateNode::Text { span } = *self.c.node(c) {
-                let text = span.text(self.source_text);
-                self.d().replace_end_of_line(text, &mut out);
-            } else {
-                let d = self.node(c);
-                match d {
-                    Ok(d) => out.push(d),
-                    Err(e) => {
-                        self.in_pre = saved;
-                        return Err(e);
-                    }
-                }
+                let source_text = self.source_text;
+                self.literal_lines(span.text(source_text));
+            } else if let Err(e) = self.node(c) {
+                self.in_pre = saved;
+                return Err(e);
             }
         }
         self.in_pre = saved;
         self.ignore.next = false;
-        Ok(self.cat(&out))
+        Ok(())
     }
 
     /// `shouldHugStart` / `shouldHugEnd`, for an element that is `in_pre` if it or an ancestor is

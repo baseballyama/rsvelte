@@ -170,7 +170,6 @@ fn print(
             .svelte_option_flag(source_text, "preserveWhitespace")
             .unwrap_or(false),
         last_in_block: None,
-        buffers: Vec::new(),
         ignore: Ignore::default(),
         readings,
         comments: (c.tokens.iter())
@@ -372,8 +371,6 @@ struct Printer<'a: 'x, 'd, 'x> {
     preserve_whitespace: bool,
     /// The last child, ignoring blank text, of the block element being printed.
     last_in_block: Option<TemplateNodeIdentifier>,
-    /// Emptied lists of child layouts, kept so each text node and child list does not allocate.
-    buffers: Vec<Vec<LayoutInstructionIdentifier>>,
     ignore: Ignore,
     /// How the plugin's parsers read the top-level scripts.
     readings: unparsed::Readings,
@@ -385,6 +382,16 @@ impl Printer<'_, '_, '_> {
     /// Writes the document `d`, which this printer built, into its elements.
     fn put(&mut self, d: LayoutInstructionIdentifier) {
         self.embedder.embedding.write(self.docs, d, &mut self.out);
+    }
+
+    /// What `write` writes, as a document, for a part still built as one.
+    fn captured(
+        &mut self,
+        write: impl FnOnce(&mut Self) -> R<()>,
+    ) -> R<LayoutInstructionIdentifier> {
+        let start = self.out.elements().len();
+        write(self)?;
+        Ok((self.embedder.embedding).capture(self.docs, &mut self.out, start))
     }
 
     /// Whether a JavaScript comment starts inside `span`.

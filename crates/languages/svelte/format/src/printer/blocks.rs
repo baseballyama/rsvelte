@@ -1,4 +1,5 @@
 use oxc_ast::ast::{BindingPattern, Expression};
+use rsvelte_document_printer::write::{self, Container};
 
 use super::whitespace::{ends_with_linebreak, only_ws, starts_with_linebreak};
 use super::{
@@ -286,9 +287,12 @@ impl Printer<'_, '_, '_> {
         if self.text_ends_ws(last) {
             self.trim_right(last);
         }
-        let docs = self.print_children(children)?;
-        let g = self.group(&docs);
-        self.give_buffer(docs);
+        let g = self.captured(|p| {
+            write::open(&mut p.out, Container::Group);
+            p.print_children(children)?;
+            write::close(&mut p.out, Container::Group);
+            Ok(())
+        })?;
         let inner = self.cat(&[startline, g]);
         let inner = self.d().indent(inner);
         Ok(self.cat(&[inner, endline]))

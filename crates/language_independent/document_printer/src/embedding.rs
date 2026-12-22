@@ -126,6 +126,26 @@ impl<'x> Embedding<'x> {
         FormatState::new_with_session(context, self.session.clone())
     }
 
+    /// What `f` wrote from `start` on, taken off it into a document of `docs`, for a printer that
+    /// still builds the document around it.
+    pub fn capture(
+        &mut self,
+        docs: &mut LayoutInstructions,
+        f: &mut Formatter<'_, 'x, DocumentContext>,
+        start: usize,
+    ) -> LayoutInstructionIdentifier {
+        let written = &f.elements()[start..];
+        if written.is_empty() {
+            return docs.nil();
+        }
+        let layout = ArenaVec::from_iter_in(written.iter().cloned(), &*f);
+        f.replace_end(start, &[]);
+        let index = self.layouts.len() as u32;
+        self.layouts
+            .push(FormatElement::Interned(Interned::new(layout)));
+        docs.embedded(index)
+    }
+
     /// Writes the document `d` of `docs` to `f`.
     pub fn write(
         &mut self,
