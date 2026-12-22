@@ -406,12 +406,15 @@ impl Renderer<'_> {
                             "",
                         );
                     } else {
+                        let nested = relative.parent_rule.is_some();
                         // Svelte removes `:global` and writes the `&` before it, two edits its
                         // source map tells apart.
-                        if relative.parent_rule.is_some() {
+                        if nested && self.locations.is_some() {
                             self.edits.insert(span.start_offset, "&");
+                            self.edits.replace(*span, "");
+                        } else {
+                            self.edits.replace(*span, if nested { "&" } else { "" });
                         }
-                        self.edits.replace(*span, "");
                     }
                 }
             }

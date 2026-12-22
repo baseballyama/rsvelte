@@ -132,8 +132,8 @@ struct RuneWalk<'a> {
     dev: bool,
     custom_element: bool,
     awaits: Awaits,
-    /// The `$props()` and `$props.id()` calls met so far, which upstream allows once each.
-    props_met: Vec<&'static str>,
+    /// Whether a `$props()` and a `$props.id()` call were met, which upstream allows once each.
+    props_met: [bool; 2],
     /// Where the root being walked sits.
     root: Place,
     frames: Vec<Frame<'a>>,
@@ -318,7 +318,7 @@ fn walk_scripts<'a>(
         dev,
         custom_element,
         awaits,
-        props_met: Vec::new(),
+        props_met: [false; 2],
         root: place(false, false),
         frames: Vec::new(),
         error: None,

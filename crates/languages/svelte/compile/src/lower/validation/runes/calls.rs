@@ -61,8 +61,8 @@ impl RuneWalk<'_> {
                 "`$host()` can only be used inside custom element component instances".to_owned(),
             ),
             "$props" | "$props.id" => {
-                let met = self.props_met.contains(&rune);
-                self.props_met.push(rune);
+                let met =
+                    std::mem::replace(&mut self.props_met[usize::from(rune == "$props.id")], true);
                 if met {
                     (
                         "props_duplicate",
