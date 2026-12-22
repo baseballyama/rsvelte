@@ -9,6 +9,7 @@ mod elements;
 pub mod folding;
 pub mod hover;
 pub mod imports;
+pub mod indentation;
 pub mod linked_editing;
 pub mod markup;
 mod outline;
