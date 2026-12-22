@@ -1,12 +1,12 @@
 ;
-import { Spring } from 'svelte/motion';;
+import { Spring } from 'svelte/motion';
+;
 
 ;
 
 function $$render() {
   
 	
-
 	const size = new Spring(10);
 
 ;

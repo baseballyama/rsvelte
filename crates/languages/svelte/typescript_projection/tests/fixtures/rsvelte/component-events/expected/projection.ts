@@ -1,12 +1,12 @@
 ;
-import C from './C.svelte';;
+import C from './C.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	let n = $state(0);
+		let n = $state(0);
 	let h = $state(() => {});
 	function f() { n++; }
 	const make = () => () => {};

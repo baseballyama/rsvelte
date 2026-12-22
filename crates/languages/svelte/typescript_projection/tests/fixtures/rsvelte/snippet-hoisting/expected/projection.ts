@@ -1,5 +1,6 @@
 ;
-type Item = { label: string };;
+type Item = { label: string };
+;
 type $$ComponentProps = { name: string };
 
 ;
@@ -31,8 +32,7 @@ function $$render() {
     return __rsvelte_snippet_return;
   };
 
-	
-	let { name }: $$ComponentProps = $props();
+		let { name }: $$ComponentProps = $props();
 
 ;
 

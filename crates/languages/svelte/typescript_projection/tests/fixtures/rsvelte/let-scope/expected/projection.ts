@@ -1,12 +1,12 @@
 ;
-import C from "./C.svelte";;
+import C from "./C.svelte";
+;
 
 ;
 
 function $$render() {
   
-	
-	let x = $state(1);
+		let x = $state(1);
 
 ;
 

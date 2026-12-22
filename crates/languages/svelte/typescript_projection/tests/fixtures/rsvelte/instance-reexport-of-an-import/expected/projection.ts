@@ -1,12 +1,12 @@
 ;
-import { helper } from "./helper.js";;
+import { helper } from "./helper.js";
+;
 
 ;
 
 function $$render() {
   
-	
-	
+		
 	export * from "./all.js";
 	const label = helper();
 

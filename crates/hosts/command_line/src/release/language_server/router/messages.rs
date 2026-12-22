@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 use serde::Deserialize;
 use serde_json::value::RawValue;
 
-use super::COMPLETE;
+use super::{COMPLETE, Shape};
 use crate::release::language_server::rpc::{Id, Message};
 
 /// The URI of the document a request is on, if it names one.
@@ -78,9 +78,11 @@ pub(super) fn merged(earlier: &RawValue, later: &RawValue) -> Option<Box<RawValu
     serde_json::value::to_raw_value(&earlier).ok()
 }
 
-/// The items of each answer in order as one list, incomplete where one is; `None` where no answer
-/// lists items.
-pub(super) fn joined(answers: impl Iterator<Item = Message>) -> Option<Box<RawValue>> {
+/// The items of each answer in order as one list of `shape`; `None` where no answer lists items.
+pub(super) fn joined(
+    answers: impl Iterator<Item = Message>,
+    shape: Shape,
+) -> Option<Box<RawValue>> {
     #[derive(Deserialize)]
     #[serde(rename_all = "camelCase")]
     struct List {
@@ -108,14 +110,20 @@ pub(super) fn joined(answers: impl Iterator<Item = Message>) -> Option<Box<RawVa
     if !listed {
         return None;
     }
-    let mut out = format!(r#"{{"isIncomplete":{incomplete},"items":["#);
+    let mut out = match shape {
+        Shape::CompletionList => format!(r#"{{"isIncomplete":{incomplete},"items":["#),
+        Shape::Array => "[".to_owned(),
+    };
     for (index, item) in items.iter().enumerate() {
         if index > 0 {
             out.push(',');
         }
         out.push_str(item.get());
     }
-    out.push_str("]}");
+    out.push(']');
+    if matches!(shape, Shape::CompletionList) {
+        out.push('}');
+    }
     RawValue::from_string(out).ok()
 }
 

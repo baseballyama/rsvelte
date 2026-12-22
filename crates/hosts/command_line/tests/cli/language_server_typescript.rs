@@ -107,3 +107,79 @@ fn without_typescript_the_editor_is_offered_none_of_its_features() {
     );
     assert_eq!(client.exit(), Some(0));
 }
+
+#[test]
+fn a_component_gets_the_fixes_of_lint_and_typescript_together() {
+    let app = "<script lang=\"ts\">\n\
+               \timport { n } from './main';\n\
+               </script>\n\
+               \n\
+               <p>{double(1)} {\"x\"}</p>\n";
+    let root = project();
+    std::fs::write(
+        root.join(".oxlintrc.json"),
+        r#"{ "rules": { "svelte/no-useless-mustaches": "error" } }"#,
+    )
+    .expect("write the lint configuration");
+    let (mut client, initialized) = Client::start(&root, true);
+    let kinds = &initialized["capabilities"]["codeActionProvider"]["codeActionKinds"];
+    for kind in ["quickfix", "source.fixAll.oxc", "source.organizeImports.ts"] {
+        assert!(
+            kinds.as_array().is_some_and(|k| k.contains(&json!(kind))),
+            "{kinds}"
+        );
+    }
+    let file = root.join("src/App.svelte");
+    client.open(&file, app);
+    // The client asks for the diagnostics before it asks for their actions.
+    client.request(
+        "textDocument/diagnostic",
+        &json!({ "textDocument": { "uri": uri(&file) } }),
+    );
+    let range = |sl: u64, sc: u64, el: u64, ec: u64| json!({ "start": { "line": sl, "character": sc }, "end": { "line": el, "character": ec } });
+    // The type check's error, as the editor hands back the diagnostics it shows.
+    let missing = json!({ "range": range(4, 4, 4, 10), "severity": 1, "code": 2304,
+                          "source": "ts", "message": "Cannot find name 'double'." });
+    let actions = client.request(
+        "textDocument/codeAction",
+        &json!({ "textDocument": { "uri": uri(&file) }, "range": range(4, 4, 4, 20),
+                 "context": { "diagnostics": [missing], "only": ["quickfix"] } }),
+    );
+    let titles: Vec<&str> = (actions.as_array().expect("actions").iter())
+        .filter_map(|action| action["title"].as_str())
+        .collect();
+    // A lint fix is the preferred action for its problem.
+    let lint = (actions.as_array().expect("actions").iter()).any(|a| a["isPreferred"] == true);
+    assert!(lint, "{titles:?}");
+    let import = (actions.as_array().expect("actions").iter())
+        .find(|action| action["title"] == "Add import from \"./math\"")
+        .unwrap_or_else(|| panic!("{titles:?}"));
+    // The import goes on the line after the one the script has.
+    let edits = &import["edit"]["changes"][uri(&file)];
+    assert_eq!(
+        edits[0]["range"]["start"],
+        json!({ "line": 2, "character": 0 }),
+        "{edits}"
+    );
+    assert_eq!(
+        edits[0]["newText"], "import { double } from './math';\n",
+        "{edits}"
+    );
+    // Organizing the imports drops the unused one, where the component writes it.
+    let organized = client.request(
+        "textDocument/codeAction",
+        &json!({ "textDocument": { "uri": uri(&file) }, "range": range(0, 0, 0, 0),
+                 "context": { "diagnostics": [], "only": ["source.organizeImports"] } }),
+    );
+    assert_eq!(
+        organized[0]["kind"], "source.organizeImports.ts",
+        "{organized}"
+    );
+    let removed = &organized[0]["edit"]["changes"][uri(&file)][0]["range"];
+    assert_eq!(
+        removed["start"],
+        json!({ "line": 1, "character": 1 }),
+        "{organized}"
+    );
+    assert_eq!(client.exit(), Some(0));
+}

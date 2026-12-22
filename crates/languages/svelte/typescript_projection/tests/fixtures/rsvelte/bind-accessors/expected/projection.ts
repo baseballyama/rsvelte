@@ -1,5 +1,6 @@
 ;
-import C from './C.svelte';;
+import C from './C.svelte';
+;
 
 ;
 

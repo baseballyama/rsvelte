@@ -5,7 +5,7 @@ const VERBATIM: u32 = 0;
 const ATOM: u32 = 1;
 
 /// Copies as verbatim segments and atoms as atom segments, in generated order, as native
-/// TypeScript's span map requires.
+/// TypeScript's span map requires. An empty atom of an empty original is a point.
 pub fn write_mappings(mappings: &[Mapping], atoms: &[Atom], output: &mut StructuredDataWriter) {
     output.key("mappings").begin_array();
     // Point mappings have no range and cannot make generated helpers appear source-authored.
@@ -14,12 +14,19 @@ pub fn write_mappings(mappings: &[Mapping], atoms: &[Atom], output: &mut Structu
         .filter(|mapping| mapping.len > 0)
         .map(|m| [m.generated, m.len, m.source_text, m.len, VERBATIM]);
     let atoms = atoms.iter().map(|a| {
+        // Native TypeScript maps a position, such as where a fix inserts, only from a verbatim
+        // span.
+        let kind = if a.generated.is_empty() && a.original.is_empty() {
+            VERBATIM
+        } else {
+            ATOM
+        };
         [
             a.generated.start_offset,
             a.generated.len(),
             a.original.start_offset,
             a.original.len(),
-            ATOM,
+            kind,
         ]
     });
     let mut copies = copies.peekable();

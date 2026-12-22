@@ -1,12 +1,12 @@
 ;
-import Comp from './Comp.svelte';;
+import Comp from './Comp.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	function f(node: Element, p: { d: number }) { return {}; }
+		function f(node: Element, p: { d: number }) { return {}; }
 	function g(node: Element, m: any, p: { d: number }) { return {}; }
 
 ;

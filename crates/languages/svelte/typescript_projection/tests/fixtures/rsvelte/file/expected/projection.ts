@@ -1,5 +1,6 @@
 ;
-import { type Snippet as File } from 'svelte';;
+import { type Snippet as File } from 'svelte';
+;
 type $$ComponentProps = { header?: File };
 
 ;
@@ -7,7 +8,6 @@ type $$ComponentProps = { header?: File };
 function $$render() {
   
 	
-
 	let { header }: $$ComponentProps = $props();
 
 ;

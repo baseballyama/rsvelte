@@ -183,10 +183,7 @@ impl Builder<'_> {
     ) -> Result<()> {
         let start = self.scratch.len();
         let mut moved = |builder: &mut Self, at: Span| {
-            let copy = builder.source_at(at, None);
-            builder
-                .scratch
-                .push(builder.tree.push(Node::Statement(copy)));
+            builder.scratch.push(builder.tree.push(Node::Moved(at)));
             edits.push(Edit {
                 span: at,
                 replacement: None,
@@ -215,10 +212,15 @@ impl Builder<'_> {
                 .is_some()
             {}
             for import in super::nested::Nested::inside(statement).imports {
-                moved(self, import);
+                moved(self, with_line_break(self.source, import));
             }
             match statement {
-                Statement::ImportDeclaration(import) => moved(self, document_span(import.span)),
+                Statement::ImportDeclaration(import) => {
+                    moved(
+                        self,
+                        with_line_break(self.source, document_span(import.span)),
+                    );
+                }
                 // A type export would leave the render function; svelte2tsx moves it out.
                 Statement::ExportDeclaration(export)
                     if generic
@@ -257,13 +259,13 @@ impl Builder<'_> {
                 .filter_map(|alias| alias.arguments.first())
                 .any(|constraint| constraint.text(self.source) == name);
             if constrains && !aliases.found.iter().any(|alias| alias.span == declaration) {
-                moved(self, declaration);
+                moved(self, with_line_break(self.source, declaration));
             }
         }
         if !generic {
             for hoisted in self.hoistable_types(program) {
                 match hoisted {
-                    Hoisted::Statement(at) => moved(self, at),
+                    Hoisted::Statement(at) => moved(self, with_line_break(self.source, at)),
                     Hoisted::ComponentProps(annotation) => {
                         let alias = self.component_props_alias(annotation);
                         self.scratch.push(alias);
@@ -494,4 +496,13 @@ impl<'a> Visit<'a> for DollarGenerics {
         self.convention(declared, &it.id.name);
         walk::walk_ts_interface_declaration(self, it);
     }
+}
+
+/// `statement` with the line break right after it, so that it ends where TypeScript inserts the
+/// next statement. A comment keeps its line, as it may apply to the line after it.
+fn with_line_break(source: &str, statement: Span) -> Span {
+    let rest = &source[statement.end_offset as usize..];
+    let line_break = ["\r\n", "\n"].into_iter().find(|b| rest.starts_with(b));
+    let end = statement.end_offset + line_break.map_or(0, |b| b.len() as u32);
+    Span::new(statement.start_offset, end)
 }

@@ -1,12 +1,12 @@
 ;
-import A from './A.svelte';;
+import A from './A.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	let /** @typedef {{ depth?: number, other: any }} $$ComponentProps *//** @type {$$ComponentProps} */ { depth = 0, other } = $props();
+		let /** @typedef {{ depth?: number, other: any }} $$ComponentProps *//** @type {$$ComponentProps} */ { depth = 0, other } = $props();
 	let current = $state(A);
 
 ;

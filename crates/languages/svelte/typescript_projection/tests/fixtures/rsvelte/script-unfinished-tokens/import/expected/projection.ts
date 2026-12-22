@@ -1,12 +1,12 @@
 ;
-import Component from './component.svelte';;
+import Component from './component.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	let component: ReturnType<typeof Component> | undefined = $state();
+		let component: ReturnType<typeof Component> | undefined = $state();
 	const named: string = component!.api();
 
 ;

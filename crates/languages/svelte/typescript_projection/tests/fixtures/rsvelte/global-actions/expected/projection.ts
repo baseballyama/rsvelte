@@ -1,12 +1,12 @@
 ;
-import { tip, lock } from './a.js';;
+import { tip, lock } from './a.js';
+;
 
 ;
 
 function $$render() {
   
-	
-	let locked = $state(false);
+		let locked = $state(false);
 
 ;
 

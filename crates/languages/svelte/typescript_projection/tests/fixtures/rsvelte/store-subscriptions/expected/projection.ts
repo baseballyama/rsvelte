@@ -1,15 +1,15 @@
 ;
-import { writable } from 'svelte/store';;
-import { page } from '$app/stores';;
+import { writable } from 'svelte/store';
+;
+import { page } from '$app/stores';
+;
 
 ;
 
 function $$render() {
   ;let $page = __sveltets_2_store_get(page);
 
-	
-	
-	let /** @typedef {{ store: any }} $$ComponentProps *//** @type {$$ComponentProps} */ { store } = $props();;let $store = __sveltets_2_store_get(store);
+			let /** @typedef {{ store: any }} $$ComponentProps *//** @type {$$ComponentProps} */ { store } = $props();;let $store = __sveltets_2_store_get(store);
 
 	const count = writable(0);;let $count = __sveltets_2_store_get(count);
 

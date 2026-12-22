@@ -1,13 +1,13 @@
 ;
-import { createEventDispatcher } from "svelte";;
+import { createEventDispatcher } from "svelte";
+;
 type $$ComponentProps = { a: number };
 
 ;
 
 function $$render() {
   
-	
-	const d = createEventDispatcher();
+		const d = createEventDispatcher();
 	let { a }: $$ComponentProps = $props();
 	d("go", 1);
 

@@ -1,13 +1,13 @@
 ;
-interface $$Events {};
+interface $$Events {}
+;
 type $$ComponentProps = { a: number };
 
 ;
 
 function $$render() {
   
-	
-	let { a }: $$ComponentProps = $props();
+		let { a }: $$ComponentProps = $props();
 
 ;
 
