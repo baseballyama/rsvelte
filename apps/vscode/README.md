@@ -72,7 +72,9 @@ that does not parse, stays unchanged; `rsvelte format` prints why.
 | `rsvelte.path`         |         | The program to run instead of the folder's             |
 | `rsvelte.trace.server` | `off`   | Log the messages with the server in the output channel |
 
-The commands are "rsvelte: Restart the language server" and "rsvelte: Show the output".
+The commands are "rsvelte: Restart the language server", "rsvelte: Show the output" and, in a
+Svelte component, "rsvelte: Show the compiled code", which opens the JavaScript the component
+compiles to for the browser beside it.
 
 ## Develop
 

@@ -101,6 +101,12 @@
 				"command": "rsvelte.showOutputChannel",
 				"title": "Show the output",
 				"category": "rsvelte"
+			},
+			{
+				"command": "rsvelte.showCompiledCode",
+				"title": "Show the compiled code",
+				"category": "rsvelte",
+				"enablement": "editorLangId == svelte"
 			}
 		]
 	},
