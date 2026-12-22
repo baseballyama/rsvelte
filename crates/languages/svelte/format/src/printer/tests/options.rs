@@ -73,3 +73,13 @@ fn operator_position_reaches_the_template_expressions() {
          {@const o = { a: 1, \"b-c\": 2 }}\n"
     );
 }
+
+#[test]
+fn trailing_comma_none_reaches_a_scss_map() {
+    // Expected output from prettier-plugin-svelte 4.2.0 with `"trailingComma": "none"`.
+    let source = "<style lang=\"scss\">\n\t$m: (\n\t\ta: 1,\n\t\tb: 2,\n\t);\n</style>\n";
+    assert_eq!(
+        formatted_with(source, &options(r#"{"trailingComma": "none"}"#)),
+        "<style lang=\"scss\">\n  $m: (\n    a: 1,\n    b: 2\n  );\n</style>\n"
+    );
+}

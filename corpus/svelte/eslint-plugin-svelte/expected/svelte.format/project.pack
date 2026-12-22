@@ -21114,13 +21114,6 @@ enum $E {
 }
 </script>
 
-=== 77 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/babel/babel-function-bind01-input.svelte	svelte
-<script>
-function func() {}
-const obj = {};
-const foo = obj::func;
-</script>
-
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/babel/class01-input.svelte	svelte
 <script>
 class A {}

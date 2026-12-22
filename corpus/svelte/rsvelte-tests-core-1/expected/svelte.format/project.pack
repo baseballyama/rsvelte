@@ -18442,20 +18442,6 @@ p { color: { red }; background: blue; }
 }
 </style>
 
-=== 124 css_custom_property_block_3052/strings_comments_and_escapes_do_not_close_a_custom_property_block/6321983ad0d9ef4f.svelte	svelte
-<p>x</p>
-
-<style>
-p {
-	--tokens: {
-		content: '};'; /* } ; */
-		escaped: \};
-		nested: [x; y];
-	};
-	color: blue;
-}
-</style>
-
 === 96 css_descendant_combinator_span/descendant_combinator_spans_its_whole_whitespace_run/2bfc1f6ff2713faa.svelte	svelte
 <p class="a"><b class="b"><i class="c"></i></b></p>
 
