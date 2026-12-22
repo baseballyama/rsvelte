@@ -510,14 +510,14 @@
 [
 	{
 		"code": -1,
-		"message": "Expected token )\nhttps://svelte.dev/e/expected_token",
+		"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
 		"start": {
 			"line": 0,
-			"character": 31
+			"character": 21
 		},
 		"end": {
 			"line": 0,
-			"character": 31
+			"character": 21
 		}
 	}
 ]
@@ -9777,11 +9777,11 @@
 	}
 ]
 
-=== 193 packages/svelte/tests/validator/samples/each-block-invalid-context-destructured/input.svelte	json
+=== 202 packages/svelte/tests/validator/samples/each-block-invalid-context-destructured/input.svelte	json
 [
 	{
 		"code": -1,
-		"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+		"message": "Unexpected keyword 'case'\nhttps://svelte.dev/e/js_parse_error",
 		"start": {
 			"line": 0,
 			"character": 17

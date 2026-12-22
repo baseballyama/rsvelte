@@ -45,8 +45,8 @@ impl<'a> Template<'a> {
         }
     }
 
-    /// The element `node`.
-    pub(super) fn element(&mut self, node: u32, parent: a11y::Parent<'a>) {
+    /// The element `node`; `component_child` says a component's fragment holds it.
+    pub(super) fn element(&mut self, node: u32, parent: a11y::Parent<'a>, component_child: bool) {
         let component = self.context.component;
         let source = self.context.source;
         let TemplateNode::Element {
@@ -72,7 +72,10 @@ impl<'a> Template<'a> {
         } else {
             Tag::Regular
         };
-        self.checks(tag, name, span, attributes, children, parent);
+        // Upstream reads a `slot` attribute against the element's parent, unless `let:` declares
+        // the slot.
+        let slot_owner = component_child && !self.has_let(attributes);
+        self.checks(tag, name, span, attributes, children, parent, slot_owner);
         let local = name.rsplit(':').next().unwrap_or(name);
         if tag == Tag::Regular
             && self_closing
@@ -89,7 +92,7 @@ impl<'a> Template<'a> {
                 warning("element_invalid_self_closing_tag", &message, span),
             );
         }
-        self.directives(attributes, matches!(tag, Tag::Regular | Tag::Dynamic));
+        self.directives(attributes, tag, name);
         if matches!(tag, Tag::Regular | Tag::Dynamic | Tag::Component) {
             self.attribute_errors(span, attributes, tag != Tag::Component);
         }
@@ -126,7 +129,9 @@ impl<'a> Template<'a> {
         };
         if let Some(ancestor) = ancestor {
             self.within(ancestor, parent_element, |walk| {
+                walk.component_child = tag == Tag::Component;
                 walk.fragment_of(owner, children, inner);
+                walk.component_child = false;
             });
         } else {
             let outer = std::mem::replace(&mut self.parent_element, parent_element);
@@ -136,7 +141,9 @@ impl<'a> Template<'a> {
         self.shadow_root = shadow_root;
     }
 
-    /// The checks of one kind of element, before its directives and children.
+    /// The checks of one kind of element, before its directives and children. `slot_owner` says
+    /// a `slot` attribute names a slot of the component around it.
+    #[expect(clippy::too_many_arguments, reason = "the element's parts, read once")]
     fn checks(
         &mut self,
         tag: Tag,
@@ -145,16 +152,16 @@ impl<'a> Template<'a> {
         attributes: Range,
         children: Range,
         parent: a11y::Parent<'a>,
+        slot_owner: bool,
     ) {
         let component = self.context.component;
         let source = self.context.source;
-        let runes = self.context.runes;
         let at = span.start_offset;
         if tag == Tag::Dynamic {
             self.dynamic_this(attributes);
         }
         if matches!(tag, Tag::Regular | Tag::Dynamic) {
-            self.validate_element(at, tag, name, attributes);
+            self.validate_element(at, tag, name, attributes, slot_owner);
             let mut found = Vec::new();
             a11y::check_element(
                 component,
@@ -176,15 +183,18 @@ impl<'a> Template<'a> {
             self.placement(name, span);
         }
         if tag == Tag::Component {
-            if runes && name == "svelte:component" {
-                self.warn(at, warning(
-                    "svelte_component_deprecated",
-                    "`<svelte:component>` is deprecated in runes mode — components are dynamic by \
-                        default",
-                    span,
-                ));
+            if name == "svelte:component" {
+                self.warn(
+                    at,
+                    warning(
+                        "svelte_component_deprecated",
+                        "`<svelte:component>` is deprecated — components are dynamic by default in \
+                        runes mode",
+                        span,
+                    ),
+                );
             }
-            if runes && name == "svelte:self" {
+            if name == "svelte:self" {
                 let message = format!(
                     "`<svelte:self>` is deprecated — use self-imports (e.g. `import {} from \
                         './{}'`) instead",
@@ -192,10 +202,10 @@ impl<'a> Template<'a> {
                 );
                 self.warn(at, warning("svelte_self_deprecated", &message, span));
             }
-            self.validate_component(at, name, attributes);
+            self.validate_component(at, name, attributes, slot_owner);
         }
         if tag == Tag::Slot {
-            if runes && !self.context.custom_element {
+            if !self.context.custom_element {
                 self.warn(at, warning(
                     "slot_element_deprecated",
                     "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` \
@@ -204,6 +214,20 @@ impl<'a> Template<'a> {
                 ));
             }
             self.slot(span, attributes);
+            // A native slot inside a custom element still passes its content to the component.
+            if self.context.custom_element && slot_owner {
+                self.slot_attribute(at, attributes);
+            }
+        }
+        if name == "svelte:fragment" {
+            self.warn(
+                at,
+                warning(
+                    "svelte_fragment_deprecated",
+                    "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead",
+                    span,
+                ),
+            );
         }
         if matches!(name, "svelte:window" | "svelte:document" | "svelte:body") {
             self.special(name, span, attributes, children);

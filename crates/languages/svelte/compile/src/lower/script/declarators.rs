@@ -4,7 +4,7 @@ use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_span::{GetSpan, Span};
 use rsvelte_typescript_tree::node_span;
 
-use super::{ScriptRewrite, should_proxy_read};
+use super::ScriptRewrite;
 use crate::input::Target;
 use crate::lower::builder::Runtime;
 use crate::lower::derived::{Created, callback, keeps_callee};
@@ -43,7 +43,7 @@ pub(super) fn lower_value_declarator<'o>(
     }
     // What the value is decided on is the argument as written, before the rewrite reads it.
     let argument = argument.map(Expression::get_inner_expression);
-    let proxy = rune == "$state" && argument.is_some_and(|a| should_proxy_read(rw.res, a));
+    let proxy = rune == "$state" && argument.is_some_and(|a| rw.res.should_proxy(a));
     let keeps = rune == "$derived" && keeps_callee(rw.res, argument, Created::Script(node_span(d)));
     let callee = rune_callee(d);
     let mut value = rune_argument(rw, d);

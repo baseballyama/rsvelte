@@ -525,22 +525,6 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
     }
 }
 
-/// Upstream `should_proxy` on a value it has already visited, where a prop's name has become a
-/// call or a member read and so proxies whatever its default.
-#[must_use]
-pub(super) fn should_proxy_read(res: &Resolution, e: &Expression<'_>) -> bool {
-    let prop = match e {
-        Expression::Identifier(identifier) => res.symbol(identifier).is_some_and(|symbol| {
-            matches!(
-                res.binding(symbol).kind,
-                BindingKind::Property | BindingKind::BindableProperty
-            )
-        }),
-        _ => false,
-    };
-    prop || res.should_proxy(e)
-}
-
 /// Where the instance script stands in the source, or [`SPAN`](oxc_span::SPAN) without one.
 /// Upstream gives the block that holds the script's statements this position, so that its printer
 /// writes the script's comments there.

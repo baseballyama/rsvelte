@@ -1,2 +1,8 @@
+warning let_directive_deprecated 5:4-5:9 `let:` directives are deprecated. Use snippet parameters instead
+    https://svelte.dev/e/let_directive_deprecated
+warning slot_attribute_deprecated 7:5-7:13 Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead
+    https://svelte.dev/e/slot_attribute_deprecated
+warning let_directive_deprecated 8:14-8:19 `let:` directives are deprecated. Use snippet parameters instead
+    https://svelte.dev/e/let_directive_deprecated
 warning a11y_consider_explicit_label 10:1-10:38 Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute
     https://svelte.dev/e/a11y_consider_explicit_label

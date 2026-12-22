@@ -1,15 +1,23 @@
 use crate::warnings::tests::{compiled, compiled_with_errors, texts};
 
 #[test]
-fn only_a_reference_below_a_state_argument_suggests_a_derived() {
-    let source = "<script>\n  let { a, b } = $props();\n  let c = $state(a);\n  let d = \
-        $state([b]);\n</script>\n";
+fn a_reference_in_an_initializer_suggests_a_derived() {
+    // svelte 5.62.0: any initializer, not only `$state(…)`'s argument; elsewhere a closure.
+    let source = "<script>\n  let { a, b, c } = $props();\n  let d = $state(a);\n  let e = \
+        [b];\n  console.log(c);\n</script>\n";
     let kinds: Vec<(String, bool)> = compiled(source)
         .into_iter()
         .filter(|(c, ..)| c == "state_referenced_locally")
-        .map(|(_, text, message)| (text, message.contains("inside a derived")))
+        .map(|(_, text, message)| (text, message.contains("inside a `$derived(...)`")))
         .collect();
-    assert_eq!(kinds, [("a".to_owned(), false), ("b".to_owned(), true)]);
+    assert_eq!(
+        kinds,
+        [
+            ("a".to_owned(), true),
+            ("b".to_owned(), true),
+            ("c".to_owned(), false)
+        ]
+    );
 }
 
 #[test]
@@ -111,6 +119,49 @@ fn a_reactive_statement_off_the_instance_top_level_warns_in_legacy_mode() {
     );
     assert_eq!(
         codes("<script>\nlet y = 1;\n$: x = y;\n</script>\n{x}\n"),
+        Vec::<String>::new()
+    );
+}
+
+#[test]
+fn a_declaration_tag_reads_the_initial_value_of_what_it_sees() {
+    // From svelte 5.62.0: a tag runs once, so items, keyed indexes and snippet parameters count.
+    let head = "<script>let { x, items } = $props(); let s = $state(0); s = 1;</script>\n";
+    for (template, expected) in [
+        (
+            "{#each items as item}{const a = item}{/each}",
+            &["item"][..],
+        ),
+        ("{#each items as item (item)}{const a = item}{/each}", &[]),
+        (
+            "{#each items as item, i (item.id)}{const a = i}{/each}",
+            &["i"],
+        ),
+        ("{#each items as item, i}{const a = i}{/each}", &[]),
+        ("{#snippet sn(p)}{const a = p}{/snippet}", &["p"]),
+        ("{const a = x}", &["x"]),
+        ("{const a = () => x}", &[]),
+        ("{let a = s}", &["s"]),
+        ("{const a = $derived(x)}", &[]),
+        ("{#each items as item}{@const a = item}{/each}", &[]),
+        ("{#if x}{const a = x + s}{/if}", &["x", "s"]),
+    ] {
+        let source = format!("{head}{template}");
+        assert_eq!(
+            texts("state_referenced_locally", &source),
+            expected,
+            "{template}"
+        );
+    }
+}
+
+#[test]
+fn a_class_static_block_is_a_scope_one_function_deeper() {
+    // svelte 5.62.0 reads `r` at the class's depth, below the block's own.
+    let source = "<script>class K { static seen = 0; static { let r = $state(4); K.seen = r; } }\
+        </script><p>{K.seen}</p>";
+    assert_eq!(
+        texts("state_referenced_locally", source),
         Vec::<String>::new()
     );
 }

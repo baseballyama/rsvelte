@@ -2,7 +2,7 @@ import "svelte/internal/init-operations";
 import "svelte/internal/disclose-version";
 import * as $ from "svelte/internal/client";
 import "./custom-button.js";
-var root = $.from_html(`<button is="custom-button">Click</button>`, 2);
+var root = $.from_html(`<button is="custom-button">Click</button>`);
 export default function Options_custom_extended_builtin($$anchor) {
 	var button = root();
 	$.append($$anchor, button);

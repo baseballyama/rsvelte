@@ -131,9 +131,20 @@ impl VisitOrder {
             let mut index = FxHashMap::from_iter([("default", 0)]);
             let mut comments = Vec::new();
             for &child in children {
-                if let TemplateNode::Comment { .. } = component.node(child) {
-                    comments.push(child);
-                    continue;
+                match component.node(child) {
+                    TemplateNode::Comment { .. } => {
+                        comments.push(child);
+                        continue;
+                    }
+                    // Whitespace belongs to the default slot, but comments follow the next child.
+                    TemplateNode::Text { span }
+                        if (span.text(source).bytes())
+                            .all(|b| matches!(b, b' ' | b'\t' | b'\n' | b'\r' | 0x0C)) =>
+                    {
+                        groups[0].push(child);
+                        continue;
+                    }
+                    _ => {}
                 }
                 let slot = slot_of(component, source, component.node(child)).unwrap_or("default");
                 let next = groups.len();

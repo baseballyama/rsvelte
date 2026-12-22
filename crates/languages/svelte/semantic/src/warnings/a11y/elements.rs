@@ -65,14 +65,16 @@ impl Element<'_, '_> {
             "img" => {
                 if let Some(alt) = a.text("alt")
                     && !alt.is_empty()
-                    && matches!(a.value("aria-hidden"), Static::Unknown)
+                    && !matches!(a.value("aria-hidden"), Static::Bare)
+                    && !a.is_true("aria-hidden")
                     && !a.spread
                     && values::redundant_alt(&alt)
+                    && let Some(attribute) = a.get("alt")
                 {
                     self.warn(
                         "a11y_img_redundant_alt",
                         "Screenreaders already announce `<img>` elements as an image",
-                        span,
+                        attribute.span,
                     );
                 }
             }

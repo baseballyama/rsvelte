@@ -674,8 +674,8 @@ https://svelte.dev/e/js_parse_error
 Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 53 real_world_false_positives/typescript_grammar_rules_acorn_does_check_stay_parse_errors/696aaefc0ff5653b.svelte	error.txt
-Unexpected token
+=== 90 real_world_false_positives/typescript_grammar_rules_acorn_does_check_stay_parse_errors/696aaefc0ff5653b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 53 real_world_false_positives/typescript_grammar_rules_acorn_does_check_stay_parse_errors/af2787da59b35a7f.svelte	error.txt
@@ -4929,9 +4929,9 @@ https://svelte.dev/e/expected_token
 Expected token (
 https://svelte.dev/e/expected_token
 
-=== 60 snippet_header_typescript_guard/an_unterminated_type_parameter_list_is_unexpected_eof/691e470a6e4c4d4e.svelte	error.txt
-Unexpected end of input
-https://svelte.dev/e/unexpected_eof
+=== 53 snippet_header_typescript_guard/an_unterminated_type_parameter_list_is_unexpected_eof/691e470a6e4c4d4e.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
 
 === 55 snippet_header_typescript_guard/plain_headers_are_unaffected/21b5a5fb4f715c61.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -7313,13 +7313,9 @@ https://svelte.dev/e/debug_tag_invalid_arguments
 1:1 131 0 eed409f81611bc5a
 1:45 127 0 2621e8bcccf9e657
 
-=== 163 style_close_tag_scan_3281/a_closing_tag_inside_an_html_comment_is_content/37e835c52cab486b.svelte	completion.txt
-0:1 132 0 eeb475fe27c35a01
-0:3 248 0 d24c64aab351d7b9
-0:10 0 0 e3b0c44298fc1c14
-0:16 127 0 5488b0530606b7be
-1:1 131 0 eed409f81611bc5a
-1:44 127 0 4d59dc4d2d23373e
+=== 53 style_close_tag_scan_3281/a_closing_tag_inside_an_html_comment_is_content/37e835c52cab486b.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
 
 === 163 style_close_tag_scan_3281/a_closing_tag_inside_an_unquoted_url_is_content/e40e97f4d6a6be6c.svelte	completion.txt
 0:1 132 0 eeb475fe27c35a01
@@ -9784,9 +9780,9 @@ https://svelte.dev/e/expected_token
 Unterminated regular expression
 https://svelte.dev/e/js_parse_error
 
-=== 53 tag_directive_parse_errors/unterminated_expression_is_blamed_on_the_expression/8f4c20f231400449.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 60 tag_directive_parse_errors/unterminated_expression_is_blamed_on_the_expression/8f4c20f231400449.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 
 === 68 tag_directive_parse_errors/unterminated_expression_is_blamed_on_the_expression/d65a1352b4aca6f3.svelte	error.txt
 Unterminated regular expression
@@ -11416,8 +11412,8 @@ https://svelte.dev/e/js_parse_error
 1:3 248 0 2eff3c9e3bc589d6
 1:23 127 0 eb55f241dac6e403
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/029f6072b1b622e8.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/029f6072b1b622e8.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 303 template_expression_ts_gate/matches_the_official_compiler/04328b2fa846c684.svelte	completion.txt
@@ -11467,21 +11463,21 @@ https://svelte.dev/e/js_parse_error
 0:1 132 0 eeb475fe27c35a01
 0:20 127 0 c14d3a4b14c0e0be
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/0625d0a522dcecde.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/0625d0a522dcecde.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/063940aa40cc95ff.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
-
-=== 53 template_expression_ts_gate/matches_the_official_compiler/0657d8fca4600ce1.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/063940aa40cc95ff.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/06efc6b748882cce.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/0657d8fca4600ce1.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
+
+=== 90 template_expression_ts_gate/matches_the_official_compiler/06efc6b748882cce.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 112 template_expression_ts_gate/matches_the_official_compiler/07010401d0355aa6.svelte	completion.txt
 0:28 132 0 40821c79fb0d6360
@@ -11528,21 +11524,21 @@ https://svelte.dev/e/expected_token
 2:53 131 0 c59b44a274f411f8
 2:60 127 0 ae72514580469108
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/0ae8ded7510e5a7e.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/0ae8ded7510e5a7e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/0bbecd1e64beaed5.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/0bbecd1e64beaed5.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/0c9510661778510f.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/0c9510661778510f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/0cbae019c90910dc.svelte	error.txt
-Expected token )
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/0cbae019c90910dc.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 246 template_expression_ts_gate/matches_the_official_compiler/0e2a0e32a39f575f.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -11564,8 +11560,8 @@ https://svelte.dev/e/expected_token
 1:3 248 0 2eff3c9e3bc589d6
 1:25 127 0 3bd49ee1c3593675
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/0ee0142f1a001491.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/0ee0142f1a001491.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 158 template_expression_ts_gate/matches_the_official_compiler/0eed96cc09896ba3.svelte	completion.txt
@@ -11588,8 +11584,8 @@ https://svelte.dev/e/js_parse_error
 2:25 249 0 eaaed596f32b25fc
 2:52 127 0 a8b6c94afdfb6ed8
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/0f5e0f26d5e36813.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/0f5e0f26d5e36813.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 220 template_expression_ts_gate/matches_the_official_compiler/0fc2ca232084c657.svelte	completion.txt
@@ -11602,24 +11598,24 @@ https://svelte.dev/e/js_parse_error
 1:62 131 0 b895e3dfc9574546
 1:69 127 0 a42d0c130cad2d76
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/0fdd7aaa007cc12d.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/0fdd7aaa007cc12d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/105d1f27678c2ba2.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
-
-=== 53 template_expression_ts_gate/matches_the_official_compiler/11aed36f5a31dd1f.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/105d1f27678c2ba2.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/125f05979d66004d.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/11aed36f5a31dd1f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/1270b7b2ac64583f.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/125f05979d66004d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
+
+=== 90 template_expression_ts_gate/matches_the_official_compiler/1270b7b2ac64583f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/12bd71ed2d9c214b.svelte	completion.txt
@@ -11647,9 +11643,9 @@ https://svelte.dev/e/js_parse_error
 1:3 249 0 40ad1f3b926ad7ef
 1:33 127 0 bd0edc529f9c8897
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/1613736259a1bdc5.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/1613736259a1bdc5.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 163 template_expression_ts_gate/matches_the_official_compiler/161726226857b08a.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -11670,20 +11666,20 @@ https://svelte.dev/e/expected_token
 2:1 131 0 b2d6890472edff5d
 2:37 127 0 e490104f94cf00f9
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/17135b642b0a5f50.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
-
-=== 53 template_expression_ts_gate/matches_the_official_compiler/17243c639dbb5a73.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/17135b642b0a5f50.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/17cd942d20707fd7.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/17243c639dbb5a73.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/17f8dd695bf7da98.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/17cd942d20707fd7.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
+
+=== 90 template_expression_ts_gate/matches_the_official_compiler/17f8dd695bf7da98.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 247 template_expression_ts_gate/matches_the_official_compiler/1a0f32d4ff38073e.svelte	completion.txt
@@ -11720,8 +11716,8 @@ https://svelte.dev/e/js_parse_error
 2:3 249 0 11adf4402e151739
 2:19 127 0 34abdd96db5185f4
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/1bb5fb922d107565.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/1bb5fb922d107565.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/1d2e7c4057bdb217.svelte	completion.txt
@@ -11732,24 +11728,24 @@ https://svelte.dev/e/js_parse_error
 1:33 131 0 9741b54988c4d4b2
 1:44 127 0 801fa69201682996
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/1d66e90f7200f283.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/1d66e90f7200f283.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 53 template_expression_ts_gate/matches_the_official_compiler/1daf8790d27ed961.svelte	error.txt
 Expected token (
 https://svelte.dev/e/expected_token
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/1ddfc0f7641e8752.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/1ddfc0f7641e8752.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/1ec8cdbd1539c3c5.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/1ec8cdbd1539c3c5.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/2072e08fd96a880b.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/2072e08fd96a880b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 108 template_expression_ts_gate/matches_the_official_compiler/2178bcd902dde245.svelte	completion.txt
@@ -11845,8 +11841,8 @@ https://svelte.dev/e/js_parse_error
 0:15 132 0 68bd0112869a0e33
 0:22 127 0 e7fcb1f4a4aa3747
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/284da945db31eb46.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/284da945db31eb46.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 163 template_expression_ts_gate/matches_the_official_compiler/284e0763d17b9ab9.svelte	completion.txt
@@ -11866,8 +11862,8 @@ https://svelte.dev/e/js_parse_error
 1:8 261 0 d1737562435c4517
 1:29 127 0 31cc2c3e7491cf61
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/294b9a96c0d4a818.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/294b9a96c0d4a818.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 167 template_expression_ts_gate/matches_the_official_compiler/294f6fbba64a9f68.svelte	completion.txt
@@ -11910,8 +11906,8 @@ https://svelte.dev/e/js_parse_error
 1:25 249 0 888ec1b90ac6babf
 1:60 127 0 a7cb1675758c0f0e
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/2f1cc72196dfe24c.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/2f1cc72196dfe24c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 246 template_expression_ts_gate/matches_the_official_compiler/2f61a4b95c91c010.svelte	completion.txt
@@ -11971,8 +11967,8 @@ https://svelte.dev/e/js_parse_error
 2:1 131 0 b2d6890472edff5d
 2:23 127 0 138c6b67522080e6
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/3154e2cd54bfaefc.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/3154e2cd54bfaefc.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 119 template_expression_ts_gate/matches_the_official_compiler/316a3d2b021b238c.svelte	error.txt
@@ -11990,16 +11986,16 @@ https://svelte.dev/e/debug_tag_invalid_arguments
 2:19 131 0 1d29aac1080f284f
 2:24 127 0 73d85d9f59630262
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/31e76d4b4b4c8286.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/31e76d4b4b4c8286.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/32cec3dbbafd2838.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/32cec3dbbafd2838.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/33a108ca4da11c8e.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/33a108ca4da11c8e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 111 template_expression_ts_gate/matches_the_official_compiler/33fe4461466d32e7.svelte	completion.txt
@@ -12020,12 +12016,12 @@ https://svelte.dev/e/js_parse_error
 2:3 249 0 11adf4402e151739
 2:29 127 0 6a3700ee0c7282cb
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/34c50b99e6ddbb4b.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/34c50b99e6ddbb4b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/351839832f7e3cd4.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/351839832f7e3cd4.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 273 template_expression_ts_gate/matches_the_official_compiler/352be5c37b112081.svelte	completion.txt
@@ -12060,9 +12056,9 @@ https://svelte.dev/e/js_parse_error
 1:3 249 0 40ad1f3b926ad7ef
 1:27 127 0 2f371f305aeb91ee
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/35f581ceeb5bcbd2.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/35f581ceeb5bcbd2.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/363cc528c539fa07.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -12072,9 +12068,9 @@ https://svelte.dev/e/expected_token
 1:44 131 0 6d31966fac7c4ba4
 1:51 127 0 8037d7a928ee18a8
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/36950525da0cb684.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/36950525da0cb684.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 111 template_expression_ts_gate/matches_the_official_compiler/36d1e01cc71f6797.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -12093,8 +12089,8 @@ https://svelte.dev/e/expected_token
 2:25 131 0 4426f63828c82ef3
 2:36 127 0 bd22e9e0b348313f
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/37ef3b628bffcf33.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/37ef3b628bffcf33.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 186 template_expression_ts_gate/matches_the_official_compiler/389629abab915315.svelte	completion.txt
@@ -12129,8 +12125,8 @@ https://svelte.dev/e/expected_token
 2:1 131 0 b2d6890472edff5d
 2:39 127 0 e6da594518b4a380
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/3a1149a0a85e318f.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/3a1149a0a85e318f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/3a213cc1ab4202d1.svelte	completion.txt
@@ -12141,8 +12137,8 @@ https://svelte.dev/e/js_parse_error
 1:30 131 0 ad5bce397e70e156
 1:37 127 0 95ec9a3f65be2dbe
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/3acff67079c7e918.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/3acff67079c7e918.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 163 template_expression_ts_gate/matches_the_official_compiler/3b76317b4063497b.svelte	completion.txt
@@ -12164,12 +12160,12 @@ https://svelte.dev/e/js_parse_error
 2:1 0 0 e3b0c44298fc1c14
 2:6 0 0 e3b0c44298fc1c14
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/3d6ba0ace2613e84.svelte	error.txt
-Expected token )
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/3d6ba0ace2613e84.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/3dadc066f0f76798.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/3dadc066f0f76798.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 110 template_expression_ts_gate/matches_the_official_compiler/3ddcf2ffc6ba32ec.svelte	completion.txt
@@ -12178,8 +12174,8 @@ https://svelte.dev/e/js_parse_error
 1:1 131 0 03334e2814b77af2
 1:20 127 0 781a9becb032e201
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/3e96b360f6c0e187.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/3e96b360f6c0e187.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 220 template_expression_ts_gate/matches_the_official_compiler/3ffa44ab9ff25664.svelte	completion.txt
@@ -12203,8 +12199,8 @@ https://svelte.dev/e/js_parse_error
 2:35 131 0 0cf515b3a5697e5f
 2:42 127 0 0b05f28c4a5aa37a
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/412b5b32e4696afa.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/412b5b32e4696afa.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 110 template_expression_ts_gate/matches_the_official_compiler/446591c535d6da8f.svelte	completion.txt
@@ -12223,8 +12219,8 @@ https://svelte.dev/e/js_parse_error
 1:63 127 0 7e8b5af9dfd763cf
 2:1 0 0 e3b0c44298fc1c14
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/45a8942704b5c2b3.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/45a8942704b5c2b3.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 220 template_expression_ts_gate/matches_the_official_compiler/45b294ddbf5c57e3.svelte	completion.txt
@@ -12253,9 +12249,9 @@ https://svelte.dev/e/js_parse_error
 1:1 131 0 03334e2814b77af2
 1:29 127 0 3f613e332812907a
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/46c24d5ad774682b.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/46c24d5ad774682b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 163 template_expression_ts_gate/matches_the_official_compiler/482ec341f330742e.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -12265,12 +12261,12 @@ https://svelte.dev/e/expected_token
 1:8 131 0 083a40b5aae7720e
 1:13 127 0 612905690dd0971f
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/484aea0f33b6f1a0.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/484aea0f33b6f1a0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/489c49e90b082148.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/489c49e90b082148.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/48fb78899a4b74a6.svelte	completion.txt
@@ -12290,12 +12286,12 @@ https://svelte.dev/e/js_parse_error
 1:8 261 0 d1737562435c4517
 1:39 127 0 ccced8b53e20d52f
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/49c4466e9da1389b.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/49c4466e9da1389b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/49ed4a0ac0e36713.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/49ed4a0ac0e36713.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 53 template_expression_ts_gate/matches_the_official_compiler/4a0bce831a9fc110.svelte	error.txt
@@ -12309,8 +12305,8 @@ https://svelte.dev/e/js_parse_error
 1:8 261 0 d1737562435c4517
 1:29 127 0 31cc2c3e7491cf61
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/4a7ac66f02728a75.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/4a7ac66f02728a75.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/4b56b40a3022d931.svelte	completion.txt
@@ -12321,8 +12317,8 @@ https://svelte.dev/e/js_parse_error
 1:19 131 0 11ec7af4aa6ce791
 1:26 127 0 b9dc7c359dd16cf0
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/4c96cc68ff653d6f.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/4c96cc68ff653d6f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 111 template_expression_ts_gate/matches_the_official_compiler/4cd296fb2b427da3.svelte	completion.txt
@@ -12331,8 +12327,8 @@ https://svelte.dev/e/js_parse_error
 1:15 131 0 8d8e31604f0d5937
 1:22 127 0 e6467a4dc13dfb84
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/4d719f4aa66fe45b.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/4d719f4aa66fe45b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 133 template_expression_ts_gate/matches_the_official_compiler/4d8188a58e168209.svelte	completion.txt
@@ -12405,8 +12401,8 @@ https://svelte.dev/e/js_parse_error
 Expected token }
 https://svelte.dev/e/expected_token
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/534444420fe144a0.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/534444420fe144a0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 220 template_expression_ts_gate/matches_the_official_compiler/5378b0107cea15c1.svelte	completion.txt
@@ -12419,17 +12415,17 @@ https://svelte.dev/e/js_parse_error
 1:45 131 0 dcce56de4f973555
 1:52 127 0 5334ecdade33695d
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/5387c5cf00565de4.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/5387c5cf00565de4.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 119 template_expression_ts_gate/matches_the_official_compiler/53f30394236fa151.svelte	error.txt
 {@debug ...} arguments must be identifiers, not arbitrary expressions
 https://svelte.dev/e/debug_tag_invalid_arguments
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/54d48d499ce846b8.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/54d48d499ce846b8.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/550d4668efc1c113.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -12450,8 +12446,8 @@ https://svelte.dev/e/expected_token
 2:34 131 0 1c57f4ac7cc4ef35
 2:41 127 0 314e878d60143016
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/56688c4871105a83.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/56688c4871105a83.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 273 template_expression_ts_gate/matches_the_official_compiler/56e74571bc8bf5fe.svelte	completion.txt
@@ -12466,8 +12462,8 @@ https://svelte.dev/e/js_parse_error
 2:3 248 0 602cdad57e46009a
 2:25 127 0 d6db96c58ce043d2
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/56f1a09849962861.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/56f1a09849962861.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 241 template_expression_ts_gate/matches_the_official_compiler/57dae8556ac9d1d5.svelte	completion.txt
@@ -12501,9 +12497,9 @@ https://svelte.dev/e/js_parse_error
 2:3 248 0 602cdad57e46009a
 2:27 127 0 9e825f168f595a78
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/59dc22a1c3910c78.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/59dc22a1c3910c78.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 56 template_expression_ts_gate/matches_the_official_compiler/5a6929559a786d67.svelte	completion.txt
 0:18 132 0 ddfe6c96a411f84c
@@ -12518,9 +12514,9 @@ https://svelte.dev/e/expected_token
 1:1 131 0 a8845d0b6cc6ee3e
 1:40 127 0 c361e31997bff357
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/5c0d800bab67778d.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/5c0d800bab67778d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 273 template_expression_ts_gate/matches_the_official_compiler/5c6134989eb3493f.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -12551,8 +12547,8 @@ https://svelte.dev/e/expected_token
 0:54 132 0 494db2c08e0ff001
 0:61 127 0 5fcd755b247a94ef
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/5d506a45bb61d14d.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/5d506a45bb61d14d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 246 template_expression_ts_gate/matches_the_official_compiler/5d952a30e9808148.svelte	completion.txt
@@ -12582,28 +12578,28 @@ https://svelte.dev/e/js_parse_error
 1:16 131 0 815c73e2479cf178
 1:23 127 0 eb55f241dac6e403
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/5f5bdf1d69647dbe.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/5f5bdf1d69647dbe.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/60cfee8c694eb13a.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/60cfee8c694eb13a.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/6201e286995f5a98.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/6201e286995f5a98.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/62509279ca01baba.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/62509279ca01baba.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/63073641d20ff0fe.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/63073641d20ff0fe.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/6379b84be95deee1.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/6379b84be95deee1.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 111 template_expression_ts_gate/matches_the_official_compiler/637d79703ded4e92.svelte	completion.txt
@@ -12612,9 +12608,9 @@ https://svelte.dev/e/js_parse_error
 1:16 131 0 815c73e2479cf178
 1:23 127 0 eb55f241dac6e403
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/64b2ff26579cedf0.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/64b2ff26579cedf0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 137 template_expression_ts_gate/matches_the_official_compiler/6539a66eba0e3a1f.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -12630,12 +12626,12 @@ https://svelte.dev/e/expected_token
 1:3 248 0 2eff3c9e3bc589d6
 1:13 127 0 612905690dd0971f
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/6682807b24220733.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/6682807b24220733.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/6879c99b25c564a4.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/6879c99b25c564a4.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 247 template_expression_ts_gate/matches_the_official_compiler/68f5cb449bdec399.svelte	completion.txt
@@ -12684,8 +12680,8 @@ https://svelte.dev/e/js_parse_error
 2:32 131 0 880b1583949be5db
 2:37 127 0 e490104f94cf00f9
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/69f692192084e5dd.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/69f692192084e5dd.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 220 template_expression_ts_gate/matches_the_official_compiler/6a12d1a4ee521a3b.svelte	completion.txt
@@ -12707,12 +12703,12 @@ https://svelte.dev/e/js_parse_error
 1:3 249 0 40ad1f3b926ad7ef
 1:22 127 0 e6467a4dc13dfb84
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/6c2bb5cb71bc45fd.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/6c2bb5cb71bc45fd.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/6d6b9a5a93da5652.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/6d6b9a5a93da5652.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 247 template_expression_ts_gate/matches_the_official_compiler/6dd7f09179199829.svelte	completion.txt
@@ -12832,28 +12828,28 @@ https://svelte.dev/e/js_parse_error
 2:43 131 0 cc12ae262fcd75ba
 2:50 127 0 f1c3c06840ecb753
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/744298b8ab9bccff.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/744298b8ab9bccff.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/74918999a3364372.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/74918999a3364372.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 56 template_expression_ts_gate/matches_the_official_compiler/74b965c1ef66ffe2.svelte	completion.txt
 0:26 132 0 5a8118c012cd2a7f
 0:33 127 0 595e62d7fcb3e250
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/75103304d5a7a0ad.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/75103304d5a7a0ad.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 53 template_expression_ts_gate/matches_the_official_compiler/7564d5347933c34e.svelte	error.txt
 Expected token (
 https://svelte.dev/e/expected_token
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/7621971e50d0c1c2.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/7621971e50d0c1c2.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 190 template_expression_ts_gate/matches_the_official_compiler/769ab3f0a11b3627.svelte	completion.txt
@@ -12874,8 +12870,8 @@ https://svelte.dev/e/js_parse_error
 1:3 249 0 40ad1f3b926ad7ef
 1:26 127 0 b9dc7c359dd16cf0
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/76e45e187fa6a440.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/76e45e187fa6a440.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 247 template_expression_ts_gate/matches_the_official_compiler/76f08d5d395f109e.svelte	completion.txt
@@ -12889,16 +12885,16 @@ https://svelte.dev/e/js_parse_error
 2:26 131 0 e70e8aa426ad8d75
 2:43 127 0 364138ef216b78b3
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/78c519a258ae2441.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/78c519a258ae2441.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/78d7c18928b594cb.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/78d7c18928b594cb.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/7936328343d3108b.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/7936328343d3108b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/79bd879b6935eba9.svelte	completion.txt
@@ -12909,9 +12905,9 @@ https://svelte.dev/e/js_parse_error
 1:47 131 0 d55a5fd16e977a9a
 1:54 127 0 c0bd5dd53d59188c
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/7a58e54764ae034b.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/7a58e54764ae034b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 247 template_expression_ts_gate/matches_the_official_compiler/7a8958cbd1317b33.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -12924,9 +12920,9 @@ https://svelte.dev/e/expected_token
 2:18 131 0 e4c06da26c6be3eb
 2:33 127 0 d22afd66ca8a1174
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/7c5d2a484b39eeea.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/7c5d2a484b39eeea.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 247 template_expression_ts_gate/matches_the_official_compiler/7cd96353f6252f64.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -12971,12 +12967,12 @@ https://svelte.dev/e/expected_token
 2:25 249 0 eaaed596f32b25fc
 2:62 127 0 28460b307b324c54
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/7f312bbd9c93daf8.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/7f312bbd9c93daf8.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/7fd32825aec72e85.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/7fd32825aec72e85.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 247 template_expression_ts_gate/matches_the_official_compiler/8045387c4d046cfb.svelte	completion.txt
@@ -13068,8 +13064,8 @@ https://svelte.dev/e/js_parse_error
 2:1 131 0 b2d6890472edff5d
 2:17 127 0 b14557b7eae01c78
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/832d456d132601d2.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/832d456d132601d2.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/83a1a9f7d5911fa6.svelte	completion.txt
@@ -13080,12 +13076,12 @@ https://svelte.dev/e/js_parse_error
 1:18 131 0 c14ca26d627b59ec
 1:25 127 0 3bd49ee1c3593675
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/83bb3c62baaa4468.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/83bb3c62baaa4468.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/83fbb250bbdde749.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/83fbb250bbdde749.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 216 template_expression_ts_gate/matches_the_official_compiler/84cd5332ee018b82.svelte	completion.txt
@@ -13098,8 +13094,8 @@ https://svelte.dev/e/js_parse_error
 1:63 127 0 7e8b5af9dfd763cf
 2:1 0 0 e3b0c44298fc1c14
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/85480dfcec67c468.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/85480dfcec67c468.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/857982772fe2cc17.svelte	completion.txt
@@ -13121,24 +13117,24 @@ https://svelte.dev/e/js_parse_error
 2:1 131 0 b2d6890472edff5d
 2:18 127 0 66a3b2a52cd3b90a
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/88e379690cd69f47.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/88e379690cd69f47.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/898a53464d87ce73.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/898a53464d87ce73.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/8b031f0bfd160f59.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
-
-=== 53 template_expression_ts_gate/matches_the_official_compiler/8b4e254097f6ec2b.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/8b031f0bfd160f59.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/8c6db6e06fb56d86.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/8b4e254097f6ec2b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
+
+=== 90 template_expression_ts_gate/matches_the_official_compiler/8c6db6e06fb56d86.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 273 template_expression_ts_gate/matches_the_official_compiler/8cb4a8f736294b2a.svelte	completion.txt
@@ -13153,8 +13149,8 @@ https://svelte.dev/e/js_parse_error
 2:3 249 0 11adf4402e151739
 2:32 127 0 38af3aa6d1723487
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/8df2645b32f26620.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/8df2645b32f26620.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 191 template_expression_ts_gate/matches_the_official_compiler/8f22c45f8cf0fc94.svelte	completion.txt
@@ -13174,9 +13170,9 @@ https://svelte.dev/e/js_parse_error
 1:1 131 0 03334e2814b77af2
 1:29 127 0 3f613e332812907a
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/90393c9fad490b5f.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/90393c9fad490b5f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 247 template_expression_ts_gate/matches_the_official_compiler/9061d46e89155d6c.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -13287,13 +13283,13 @@ https://svelte.dev/e/expected_token
 2:28 131 0 8473b3cf11b3f7ce
 2:35 127 0 205d413a99707c30
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/976ebc223675775b.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/976ebc223675775b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/9808e7c4fe60229c.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/9808e7c4fe60229c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/98a0a94dcb8ac89a.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -13303,8 +13299,8 @@ https://svelte.dev/e/expected_token
 1:17 131 0 ff03849c49e3224b
 1:22 127 0 e6467a4dc13dfb84
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/99193b02f4e7ab77.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/99193b02f4e7ab77.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 111 template_expression_ts_gate/matches_the_official_compiler/995ec6db74c95bfb.svelte	completion.txt
@@ -13313,21 +13309,21 @@ https://svelte.dev/e/js_parse_error
 1:25 131 0 b0ea80445436f587
 1:36 127 0 df7fa6d6ff7d342f
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/99de15ba5221d0e0.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/99de15ba5221d0e0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/9adc803eeb402a59.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/9adc803eeb402a59.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 82 template_expression_ts_gate/matches_the_official_compiler/9aee2228d0c65f59.svelte	completion.txt
 0:1 132 0 eeb475fe27c35a01
 0:3 249 0 c870ef0b8b33cb18
 0:19 127 0 1a76adcbff171469
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/9afc08169a986b3f.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/9afc08169a986b3f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/9b713a4162fc1237.svelte	completion.txt
@@ -13338,9 +13334,9 @@ https://svelte.dev/e/js_parse_error
 1:28 131 0 f1938b1d9c6fd6eb
 1:35 127 0 e158867e3921d8d0
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/9b9b10a1f8a0c953.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/9b9b10a1f8a0c953.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 246 template_expression_ts_gate/matches_the_official_compiler/9d188a2e5378ae16.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -13412,12 +13408,12 @@ https://svelte.dev/e/expected_token
 2:16 131 0 cad515e606995c8a
 2:23 127 0 138c6b67522080e6
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/a1fa177b4cd4a778.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/a1fa177b4cd4a778.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/a2296dc5dc35d6cf.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/a2296dc5dc35d6cf.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 190 template_expression_ts_gate/matches_the_official_compiler/a2a3b3c49aca6ef5.svelte	completion.txt
@@ -13434,8 +13430,8 @@ https://svelte.dev/e/js_parse_error
 0:25 249 0 97a64db2716bec11
 0:52 127 0 6ad4ae99e5e9fd40
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/a34667d6fc181010.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/a34667d6fc181010.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 82 template_expression_ts_gate/matches_the_official_compiler/a4b86ab454de333a.svelte	completion.txt
@@ -13447,9 +13443,9 @@ https://svelte.dev/e/js_parse_error
 {@debug ...} arguments must be identifiers, not arbitrary expressions
 https://svelte.dev/e/debug_tag_invalid_arguments
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/a50c50a88b88dd0f.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/a50c50a88b88dd0f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 246 template_expression_ts_gate/matches_the_official_compiler/a52d7a7d2f28c530.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -13504,8 +13500,8 @@ https://svelte.dev/e/expected_token
 === 25 template_expression_ts_gate/matches_the_official_compiler/a92b409497e27c93.svelte	completion.txt
 0:1 0 0 e3b0c44298fc1c14
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/aa592e2a00fb5326.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/aa592e2a00fb5326.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 303 template_expression_ts_gate/matches_the_official_compiler/aa59d7a6eadc88f3.svelte	completion.txt
@@ -13527,8 +13523,8 @@ https://svelte.dev/e/js_parse_error
 1:1 131 0 03334e2814b77af2
 1:8 127 0 6444f82a81b6ddb4
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/ab33b383356e6e08.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/ab33b383356e6e08.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 220 template_expression_ts_gate/matches_the_official_compiler/ab59b2d9733e2a66.svelte	completion.txt
@@ -13572,8 +13568,8 @@ https://svelte.dev/e/js_parse_error
 2:45 131 0 fd45d803f390aecc
 2:52 127 0 a8b6c94afdfb6ed8
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/ad2916d4771d675a.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/ad2916d4771d675a.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 111 template_expression_ts_gate/matches_the_official_compiler/aea5991221cdaa7b.svelte	completion.txt
@@ -13593,8 +13589,8 @@ https://svelte.dev/e/js_parse_error
 2:20 131 0 195dbd73db2eb5e0
 2:27 127 0 9e825f168f595a78
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/b06c6ce7dbc85523.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/b06c6ce7dbc85523.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 158 template_expression_ts_gate/matches_the_official_compiler/b0f75fb747031ebe.svelte	completion.txt
@@ -13605,8 +13601,8 @@ https://svelte.dev/e/js_parse_error
 1:1 0 0 e3b0c44298fc1c14
 1:6 0 0 e3b0c44298fc1c14
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/b28da838da56faaf.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/b28da838da56faaf.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 273 template_expression_ts_gate/matches_the_official_compiler/b3523673d18816a7.svelte	completion.txt
@@ -13644,8 +13640,8 @@ https://svelte.dev/e/js_parse_error
 1:3 249 0 40ad1f3b926ad7ef
 1:22 127 0 e6467a4dc13dfb84
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/b4692a5c939438cd.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/b4692a5c939438cd.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 133 template_expression_ts_gate/matches_the_official_compiler/b4a0984be389d2ed.svelte	completion.txt
@@ -13655,12 +13651,12 @@ https://svelte.dev/e/js_parse_error
 0:88 127 0 f5d12bab8f01f21b
 1:1 0 0 e3b0c44298fc1c14
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/b50935bb54cb997a.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/b50935bb54cb997a.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/b6b73e66b10efb25.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/b6b73e66b10efb25.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/b6b78ee4af97f807.svelte	completion.txt
@@ -13671,9 +13667,9 @@ https://svelte.dev/e/js_parse_error
 1:18 131 0 c14ca26d627b59ec
 1:23 127 0 eb55f241dac6e403
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/b6dfdc9e5d812d7d.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/b6dfdc9e5d812d7d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 273 template_expression_ts_gate/matches_the_official_compiler/b6f7b2e423126d45.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -13699,8 +13695,8 @@ https://svelte.dev/e/expected_token
 2:3 248 0 602cdad57e46009a
 2:23 127 0 138c6b67522080e6
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/ba909ca5c460f1d8.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/ba909ca5c460f1d8.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 112 template_expression_ts_gate/matches_the_official_compiler/bb1d9f4dfb5be20c.svelte	completion.txt
@@ -13717,9 +13713,9 @@ https://svelte.dev/e/js_parse_error
 1:1 131 0 03334e2814b77af2
 1:29 127 0 3f613e332812907a
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/bc75680708ab4f51.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/bc75680708ab4f51.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 246 template_expression_ts_gate/matches_the_official_compiler/bcbf2b1bacf3822c.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -13752,8 +13748,8 @@ https://svelte.dev/e/expected_token
 2:3 249 0 11adf4402e151739
 2:22 127 0 61a2df92818536f4
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/bea8fd65638c8165.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/bea8fd65638c8165.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/bf07678e0f2a2f94.svelte	completion.txt
@@ -13764,8 +13760,8 @@ https://svelte.dev/e/js_parse_error
 1:16 131 0 815c73e2479cf178
 1:23 127 0 eb55f241dac6e403
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/bf2067372c7f4697.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/bf2067372c7f4697.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 273 template_expression_ts_gate/matches_the_official_compiler/bf3b830a4454a4ce.svelte	completion.txt
@@ -13780,12 +13776,12 @@ https://svelte.dev/e/js_parse_error
 2:3 248 0 602cdad57e46009a
 2:21 127 0 602bdbbd3edc1057
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/bfb8c8a8b198e133.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/bfb8c8a8b198e133.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/c056d2827609a4f2.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/c056d2827609a4f2.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 190 template_expression_ts_gate/matches_the_official_compiler/c105869f0341989e.svelte	completion.txt
@@ -13805,21 +13801,21 @@ https://svelte.dev/e/js_parse_error
 1:42 131 0 25f1b441aafca879
 1:49 127 0 d4434d376476c89c
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/c2309829f4c02849.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/c2309829f4c02849.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/c3e60b411fd98cea.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/c3e60b411fd98cea.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/c474a7b4d6c11da3.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/c474a7b4d6c11da3.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/c5767f434b1437ad.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/c5767f434b1437ad.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 273 template_expression_ts_gate/matches_the_official_compiler/c631d23dd154d41f.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -13859,8 +13855,8 @@ https://svelte.dev/e/expected_token
 0:1 0 0 e3b0c44298fc1c14
 0:6 0 0 e3b0c44298fc1c14
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/c767e43976e0429c.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/c767e43976e0429c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 220 template_expression_ts_gate/matches_the_official_compiler/c84438b67de0b3d3.svelte	completion.txt
@@ -13889,12 +13885,12 @@ https://svelte.dev/e/js_parse_error
 1:45 131 0 dcce56de4f973555
 1:52 127 0 5334ecdade33695d
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/c9bbf5062beac367.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/c9bbf5062beac367.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/c9d1dcc61fc13c1e.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/c9d1dcc61fc13c1e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 246 template_expression_ts_gate/matches_the_official_compiler/ca37ac567faefdde.svelte	completion.txt
@@ -13940,12 +13936,12 @@ https://svelte.dev/e/js_parse_error
 Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/cdad8c4722e50d6b.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/cdad8c4722e50d6b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/cdaf56b235586980.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/cdaf56b235586980.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 273 template_expression_ts_gate/matches_the_official_compiler/ce412559ee413a56.svelte	completion.txt
@@ -13992,16 +13988,16 @@ https://svelte.dev/e/js_parse_error
 2:62 131 0 c1d83a5b793dda6c
 2:69 127 0 ea9cfd3aacbaa7ef
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/d1bc3ae5f2923543.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/d1bc3ae5f2923543.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 55 template_expression_ts_gate/matches_the_official_compiler/d252d5748676422d.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
 0:40 127 0 6a023c3754ba6231
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/d2d28eac3c45dcdf.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/d2d28eac3c45dcdf.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/d2e90c7da08185fe.svelte	completion.txt
@@ -14012,16 +14008,16 @@ https://svelte.dev/e/js_parse_error
 1:33 131 0 9741b54988c4d4b2
 1:40 127 0 2bf16c0538941a93
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/d37875595ac6c4a8.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
-
-=== 53 template_expression_ts_gate/matches_the_official_compiler/d3eb57ffefb05e45.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/d37875595ac6c4a8.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/d40628c3c6986c91.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/d3eb57ffefb05e45.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
+
+=== 90 template_expression_ts_gate/matches_the_official_compiler/d40628c3c6986c91.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/d40b088a160ba24d.svelte	completion.txt
@@ -14038,13 +14034,13 @@ https://svelte.dev/e/js_parse_error
 1:34 131 0 9008fa41789063f4
 1:41 127 0 32890e6385f6bb09
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/d5790d97000285e1.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/d5790d97000285e1.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/d586254f0ffe632a.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/d586254f0ffe632a.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 139 template_expression_ts_gate/matches_the_official_compiler/d7e88aecc83e62cb.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -14053,12 +14049,12 @@ https://svelte.dev/e/expected_token
 1:25 249 0 888ec1b90ac6babf
 1:52 127 0 5334ecdade33695d
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/d8b8cb08d64de3a3.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/d8b8cb08d64de3a3.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/d933f2208d0d0402.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/d933f2208d0d0402.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 78 template_expression_ts_gate/matches_the_official_compiler/d9a5c768c5e6ef6d.svelte	completion.txt
@@ -14066,8 +14062,8 @@ https://svelte.dev/e/js_parse_error
 0:6 0 0 e3b0c44298fc1c14
 0:19 127 0 ea04f8f282deec44
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/d9d9fd067e5c2dd5.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/d9d9fd067e5c2dd5.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/dae9454e56d1d4ff.svelte	completion.txt
@@ -14093,9 +14089,9 @@ https://svelte.dev/e/js_parse_error
 1:3 249 0 40ad1f3b926ad7ef
 1:33 127 0 bd0edc529f9c8897
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/dcbd24e7be9ebcdc.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/dcbd24e7be9ebcdc.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 247 template_expression_ts_gate/matches_the_official_compiler/dd176fbeafcb0e4b.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -14116,8 +14112,8 @@ https://svelte.dev/e/expected_token
 1:19 131 0 11ec7af4aa6ce791
 1:24 127 0 8950451515e8c831
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/dda167487ad5526f.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/dda167487ad5526f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/ddf40235bfff48e8.svelte	completion.txt
@@ -14152,16 +14148,16 @@ https://svelte.dev/e/js_parse_error
 2:54 131 0 e933e530592ca452
 2:61 127 0 a2a125ebd76049d1
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/de6edbf48ae64ae5.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/de6edbf48ae64ae5.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/deaa0d2fb2c93cec.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/deaa0d2fb2c93cec.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/deb07175c5242908.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/deb07175c5242908.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 55 template_expression_ts_gate/matches_the_official_compiler/defbda5d37cec306.svelte	completion.txt
@@ -14177,8 +14173,8 @@ https://svelte.dev/e/js_parse_error
 1:3 249 0 40ad1f3b926ad7ef
 1:18 127 0 f7936157dd7e62be
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/dfdfe53b5e014595.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/dfdfe53b5e014595.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 163 template_expression_ts_gate/matches_the_official_compiler/e0756e1ed73c1398.svelte	completion.txt
@@ -14259,9 +14255,9 @@ https://svelte.dev/e/expected_token
 2:1 131 0 b2d6890472edff5d
 2:20 127 0 91fc1b0a3c8f9c8e
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/e60f1cf12cf75386.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/e60f1cf12cf75386.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 56 template_expression_ts_gate/matches_the_official_compiler/e66a44181974ac84.svelte	completion.txt
 0:20 132 0 6c716d8b50bc88f6
@@ -14276,12 +14272,12 @@ https://svelte.dev/e/expected_token
 1:3 248 0 2eff3c9e3bc589d6
 1:21 127 0 200b309b6cbcd3ec
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/e6f5d39e8f5d4aef.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/e6f5d39e8f5d4aef.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/e757cd2cff9b03d0.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/e757cd2cff9b03d0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 133 template_expression_ts_gate/matches_the_official_compiler/e795346e96970665.svelte	completion.txt
@@ -14367,8 +14363,8 @@ https://svelte.dev/e/js_parse_error
 1:3 249 0 40ad1f3b926ad7ef
 1:41 127 0 32890e6385f6bb09
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/eca5d73e967411e9.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/eca5d73e967411e9.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 133 template_expression_ts_gate/matches_the_official_compiler/ed361f56842a499f.svelte	completion.txt
@@ -14386,8 +14382,8 @@ https://svelte.dev/e/js_parse_error
 1:43 131 0 fc1a22ed7fc4fcd1
 1:50 127 0 9fc4c553816fe3c7
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/eedd78d93179d4ae.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/eedd78d93179d4ae.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 56 template_expression_ts_gate/matches_the_official_compiler/ef40728a21cf9b58.svelte	completion.txt
@@ -14410,9 +14406,9 @@ https://svelte.dev/e/js_parse_error
 0:14 0 0 e3b0c44298fc1c14
 0:60 127 0 7b5f2514b776a890
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/efe01af886cf6e5b.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/efe01af886cf6e5b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/effc4127ae4bac5c.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -14435,8 +14431,8 @@ https://svelte.dev/e/expected_token
 2:55 131 0 b7396b66b99b8a22
 2:62 127 0 28460b307b324c54
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/f04b2f6ee9d0ceb0.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/f04b2f6ee9d0ceb0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 164 template_expression_ts_gate/matches_the_official_compiler/f14e77c14be5eeb5.svelte	completion.txt
@@ -14463,12 +14459,12 @@ https://svelte.dev/e/js_parse_error
 0:3 248 0 ce85216627d08b9e
 0:17 127 0 a9eb23d404bb73a7
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/f1d9f44bc05ef2f1.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/f1d9f44bc05ef2f1.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/f28c81b7bcccf140.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/f28c81b7bcccf140.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 273 template_expression_ts_gate/matches_the_official_compiler/f2d0d7423470c4d9.svelte	completion.txt
@@ -14544,9 +14540,9 @@ https://svelte.dev/e/debug_tag_invalid_arguments
 2:64 131 0 3f801f8c5660cd5d
 2:71 127 0 b2d9b204662294de
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/f4e17fe509e30b5c.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/f4e17fe509e30b5c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 247 template_expression_ts_gate/matches_the_official_compiler/f53615fedb824434.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -14565,8 +14561,8 @@ https://svelte.dev/e/expected_token
 1:1 0 0 e3b0c44298fc1c14
 1:6 0 0 e3b0c44298fc1c14
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/f64b7babf6ac3f80.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/f64b7babf6ac3f80.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 167 template_expression_ts_gate/matches_the_official_compiler/f679a72381168b56.svelte	completion.txt
@@ -14577,8 +14573,8 @@ https://svelte.dev/e/js_parse_error
 1:54 131 0 38d538cd11314e78
 1:61 127 0 379dc03e6c24e8e1
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/f7b1d4185c2f8a2f.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/f7b1d4185c2f8a2f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 247 template_expression_ts_gate/matches_the_official_compiler/f7f7751af92f3fd7.svelte	completion.txt
@@ -14596,12 +14592,12 @@ https://svelte.dev/e/js_parse_error
 0:25 132 0 187a2f8c273eb400
 0:32 127 0 6f6a1c7d23dc866e
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/f85ddef228e9edea.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/f85ddef228e9edea.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/f9322bc73fbda049.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/f9322bc73fbda049.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 190 template_expression_ts_gate/matches_the_official_compiler/f9ef94804bd86156.svelte	completion.txt
@@ -14653,16 +14649,16 @@ https://svelte.dev/e/js_parse_error
 1:25 131 0 b0ea80445436f587
 1:32 127 0 40d52d512010a2df
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/fc3c6852f9827cd9.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
-
-=== 53 template_expression_ts_gate/matches_the_official_compiler/fe05c0fe679b9855.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/fc3c6852f9827cd9.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_expression_ts_gate/matches_the_official_compiler/ffe1fc25e7606413.svelte	error.txt
-Unexpected token
+=== 90 template_expression_ts_gate/matches_the_official_compiler/fe05c0fe679b9855.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
+
+=== 90 template_expression_ts_gate/matches_the_official_compiler/ffe1fc25e7606413.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 246 template_expression_ts_gate/matches_the_official_compiler/fff242f39886b817.svelte	completion.txt
@@ -16286,12 +16282,12 @@ https://svelte.dev/e/js_parse_error
 3:30 131 0 8e76959a46ba41db
 3:37 127 0 614239da7490e2eb
 
-=== 53 template_typescript_mode_3261/snippet_default_parameter_agrees_in_both_modes/a526d5cf3c0d783c.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/snippet_default_parameter_agrees_in_both_modes/a526d5cf3c0d783c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/snippet_default_parameter_agrees_in_both_modes/a76f0194615b53fd.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/snippet_default_parameter_agrees_in_both_modes/a76f0194615b53fd.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 191 template_typescript_mode_3261/snippet_type_parameters_follow_the_component_mode/018553c08ae494e4.svelte	completion.txt
@@ -16336,8 +16332,8 @@ https://svelte.dev/e/expected_token
 7:19 131 0 d59f2f8f22b2ca02
 7:26 127 0 fa2b7ed57d423473
 
-=== 53 template_typescript_mode_3261/snippet_type_parameters_follow_the_component_mode/6a95339970b84d32.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/snippet_type_parameters_follow_the_component_mode/6a95339970b84d32.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 163 template_typescript_mode_3261/snippet_type_parameters_follow_the_component_mode/90cd8b35450d71ba.svelte	completion.txt
@@ -16365,8 +16361,8 @@ https://svelte.dev/e/js_parse_error
 7:18 131 0 db52f13e9ef24af8
 7:23 127 0 7ce0c6d8c194d064
 
-=== 53 template_typescript_mode_3261/snippet_type_parameters_follow_the_component_mode/f40e185e774b6a2d.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/snippet_type_parameters_follow_the_component_mode/f40e185e774b6a2d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 191 template_typescript_mode_3261/typescript_only_expressions_are_accepted_with_lang_ts/00881b5fd646e06c.svelte	completion.txt
@@ -18679,985 +18675,985 @@ https://svelte.dev/e/js_parse_error
 3:1 131 0 a5889609c072631c
 3:30 127 0 1888da333481a1e1
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/005c6098b87f192d.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/005c6098b87f192d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/03084a7512e4586d.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/03084a7512e4586d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0310fa24f6daa2ff.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0310fa24f6daa2ff.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/034f3575dbf56ac8.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/034f3575dbf56ac8.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/065566171135118d.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/065566171135118d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/065e20078c6e2c3b.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/065e20078c6e2c3b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/06d4dbe7942835e6.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/06d4dbe7942835e6.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/09aabdb69588f12b.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/09aabdb69588f12b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/09e16c1dc94837e4.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/09e16c1dc94837e4.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0b16005dbfa22c51.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0b16005dbfa22c51.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0b476746d26daac9.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0b476746d26daac9.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0c85e0e144be93a6.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0c85e0e144be93a6.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0cd87f3447329f91.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0cd87f3447329f91.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0d53935b4a182af0.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0d53935b4a182af0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0ef01ac740646693.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0ef01ac740646693.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0f6b0d326b400b08.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/0f6b0d326b400b08.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/118288721ebaf77b.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/118288721ebaf77b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/119d26930675c7b4.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/119d26930675c7b4.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1323179e07cecfbf.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1323179e07cecfbf.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/14ccafcf2d6a8a90.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/14ccafcf2d6a8a90.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/15e3425c0b164667.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/15e3425c0b164667.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/16193ec6d91335c5.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/16193ec6d91335c5.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1aa2e9f7f3192070.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1aa2e9f7f3192070.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1ac91d1fc160c6a5.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1ac91d1fc160c6a5.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1ba9cf0e07b9d305.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1ba9cf0e07b9d305.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1c487d39a5198411.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1c487d39a5198411.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1c58fa11536a776b.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1c58fa11536a776b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1c6023cc9eef965c.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1c6023cc9eef965c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1d9c288ff2415eed.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/1d9c288ff2415eed.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2101f16e5aba3cbb.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2101f16e5aba3cbb.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/22c6cb288ecf5d2e.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/22c6cb288ecf5d2e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/230c3df125cf12ff.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/230c3df125cf12ff.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/23172083dfcd7522.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/23172083dfcd7522.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/23a46f91ecd40f56.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/23a46f91ecd40f56.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/250a9730e944fd0f.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/250a9730e944fd0f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/264fab7007897398.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/264fab7007897398.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2838aa5e27566e40.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2838aa5e27566e40.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/288b840ed3221891.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/288b840ed3221891.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2b42a4cc6e484574.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2b42a4cc6e484574.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2b841cfe37bafec8.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2b841cfe37bafec8.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2bc00359b5e7b142.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2bc00359b5e7b142.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2beb5c4b81e03ce1.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2beb5c4b81e03ce1.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2ce3ebac68e79611.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2ce3ebac68e79611.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2d885a0175082bfd.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2d885a0175082bfd.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2e7db28ac1d74a3f.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2e7db28ac1d74a3f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2f55f35c09ebcea0.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/2f55f35c09ebcea0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/328671c5551491ef.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/328671c5551491ef.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/33878b9933900147.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/33878b9933900147.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/33e5ba3e3d9916a1.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/33e5ba3e3d9916a1.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/34174f1371801981.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/34174f1371801981.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/344e1923dd53405d.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/344e1923dd53405d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/3636e915b60cef5e.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/3636e915b60cef5e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/37fadf86acc0cbc2.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/37fadf86acc0cbc2.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/38c2c7d2c4aa0194.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/38c2c7d2c4aa0194.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/398f6ef6610258da.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/398f6ef6610258da.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/3a3e7d5d02ce6063.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/3a3e7d5d02ce6063.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/3bb3477757eaf11f.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/3bb3477757eaf11f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/3cddb2b94cda6bd8.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/3cddb2b94cda6bd8.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/3faabdcbbc453656.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/3faabdcbbc453656.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/3fd73fe6b0109e22.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/3fd73fe6b0109e22.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/40702a8d3d6ab81f.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/40702a8d3d6ab81f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/4085562aa436bdc3.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/4085562aa436bdc3.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/42231278a9c6f4c0.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/42231278a9c6f4c0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/42880f5a86f7c192.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/42880f5a86f7c192.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/42aed49b28b6b31b.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/42aed49b28b6b31b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/42fc4fc78fc8fe05.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/42fc4fc78fc8fe05.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/43cd15cb12087378.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/43cd15cb12087378.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/453408696e0c0d25.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/453408696e0c0d25.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/46185ea65a6536c1.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/46185ea65a6536c1.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/46f4a93ff70ad6e0.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/46f4a93ff70ad6e0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/492d954a93d16cbb.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/492d954a93d16cbb.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/49976261b2fe1c18.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/49976261b2fe1c18.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/49b8aac124181f37.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/49b8aac124181f37.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/4a8b6d71fdb894e0.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/4a8b6d71fdb894e0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/4aea0f09e73e9b86.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/4aea0f09e73e9b86.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/4b7c8bf023c14dee.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/4b7c8bf023c14dee.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/4b856ac353ba4dcb.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/4b856ac353ba4dcb.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/4f87c8b99d8b6125.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/4f87c8b99d8b6125.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/502e0f5b110d9dc2.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/502e0f5b110d9dc2.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/507a909cb4b90a15.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/507a909cb4b90a15.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5139105dd01b82f5.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5139105dd01b82f5.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/514b2d46f98e4ac1.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/514b2d46f98e4ac1.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/520ba12a18ee0d6e.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/520ba12a18ee0d6e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/53960d5eb8bcf061.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/53960d5eb8bcf061.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/53bf32a03989af85.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/53bf32a03989af85.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/565d05898f14d88f.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/565d05898f14d88f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/56c3b02826a99ff3.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/56c3b02826a99ff3.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5823e6990d60c716.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5823e6990d60c716.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5847fd07d563312f.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5847fd07d563312f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/58c877e2566b8783.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/58c877e2566b8783.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/58d9ac53b65fba50.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/58d9ac53b65fba50.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/59ea32f7d8194452.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/59ea32f7d8194452.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5a00a586360ede9f.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5a00a586360ede9f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5a781904441bc874.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5a781904441bc874.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5c1e7cf75abadb92.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5c1e7cf75abadb92.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5cbacb9b4d3402fa.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5cbacb9b4d3402fa.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5d70e7f46dfba83a.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5d70e7f46dfba83a.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5e7a380622bc16cb.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5e7a380622bc16cb.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5ed9de61ff53ac53.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/5ed9de61ff53ac53.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/61d608e310b9261a.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/61d608e310b9261a.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/6216ffe8593ba5b4.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/6216ffe8593ba5b4.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/644da303ac356687.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/644da303ac356687.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/658e4539c0f64c56.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/658e4539c0f64c56.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/6686b7a9d673208d.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/6686b7a9d673208d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/66c8397e1e7c944b.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/66c8397e1e7c944b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/66d09e1afc5a5124.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/66d09e1afc5a5124.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/670496b75acf40f0.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/670496b75acf40f0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/6749954f144feca5.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/6749954f144feca5.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/68e6b59e66fa8bdb.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/68e6b59e66fa8bdb.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/68eb259bdf67cc95.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/68eb259bdf67cc95.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/68f18c7db3747a60.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/68f18c7db3747a60.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/68f28f943128fa74.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/68f28f943128fa74.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/6961ac011ace88ef.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/6961ac011ace88ef.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/6c6e382fcbbcfc2a.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/6c6e382fcbbcfc2a.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/6cbc38112f2f5be6.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/6cbc38112f2f5be6.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/6cf751af186a4355.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/6cf751af186a4355.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/70f606f3e4d51a3d.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/70f606f3e4d51a3d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/716ca9bc892c2e5c.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/716ca9bc892c2e5c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7180af2b0b53a4d7.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7180af2b0b53a4d7.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/71ca4c9169dded2e.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/71ca4c9169dded2e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/72eacb85c1cfd7b0.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/72eacb85c1cfd7b0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/746c0a40c2d294d0.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/746c0a40c2d294d0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/758a0fcc032c1da8.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/758a0fcc032c1da8.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/779e10f78acf9244.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/779e10f78acf9244.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/77c23c47c4e1bec3.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/77c23c47c4e1bec3.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/77da3f93d2307714.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/77da3f93d2307714.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/77e993946ebf38ae.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/77e993946ebf38ae.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7978328417bdfa27.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7978328417bdfa27.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/79e55042261b6aff.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/79e55042261b6aff.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7aae36d9cbfd8c85.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7aae36d9cbfd8c85.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7b3b5059a47ee6c5.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7b3b5059a47ee6c5.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7ba04bd8b9f7af12.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7ba04bd8b9f7af12.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7e63c44cd28844c2.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7e63c44cd28844c2.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7e8eb8e4a672b7bb.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7e8eb8e4a672b7bb.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7f9303e187b26ecd.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/7f9303e187b26ecd.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/81e4f8832cd62d39.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/81e4f8832cd62d39.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8417c60ded1aac54.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8417c60ded1aac54.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/84479c83ad3716e1.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/84479c83ad3716e1.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/84aaf146b7118630.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/84aaf146b7118630.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/85ef162deb2c1b53.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/85ef162deb2c1b53.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8697d582f1faa18d.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8697d582f1faa18d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/873869031f28733f.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/873869031f28733f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/887f449ef13ad048.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/887f449ef13ad048.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8993bc3255cc19b3.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8993bc3255cc19b3.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8a6991743e3395fb.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8a6991743e3395fb.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8a9770286f3e2394.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8a9770286f3e2394.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8bee15a6e2fd7934.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8bee15a6e2fd7934.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8d0e7a1a202b921a.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8d0e7a1a202b921a.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8e1bb663be5dd11b.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/8e1bb663be5dd11b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/93c89040dcb6486e.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/93c89040dcb6486e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/952bfe768ce7e7c1.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/952bfe768ce7e7c1.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/958c96f535597bef.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/958c96f535597bef.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/977e4999c4fe664e.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/977e4999c4fe664e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/984d279cd7b2c651.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/984d279cd7b2c651.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/99172208051b4c95.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/99172208051b4c95.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/9aa33fdcab25ae7a.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/9aa33fdcab25ae7a.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/9c20eeb734d8bb78.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/9c20eeb734d8bb78.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/9c3e4deaec9bb1f2.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/9c3e4deaec9bb1f2.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/9de00b2e543ae1be.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/9de00b2e543ae1be.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a295bfc57e58318e.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a295bfc57e58318e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a2ce9f6f9951db4b.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a2ce9f6f9951db4b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a394e3f1a946a83c.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a394e3f1a946a83c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a4764c50863bf11e.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a4764c50863bf11e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a55188783aff25ef.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a55188783aff25ef.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a6724d75d50fd8ba.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a6724d75d50fd8ba.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a6cf3a052280d89c.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a6cf3a052280d89c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a6d12b5c543e078d.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a6d12b5c543e078d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a7ad464f6387276f.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a7ad464f6387276f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a7b349ebd5e8d0b7.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a7b349ebd5e8d0b7.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a7de1885ea4319c2.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a7de1885ea4319c2.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a8279423ee6b7ca9.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a8279423ee6b7ca9.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a9c109511a7da84f.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a9c109511a7da84f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a9db361494263720.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/a9db361494263720.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/aa8bb49e45fdaa78.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/aa8bb49e45fdaa78.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ab4dc1a1b0dcb475.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ab4dc1a1b0dcb475.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ac67c7c797710476.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ac67c7c797710476.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/acff6bc2114ed233.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/acff6bc2114ed233.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ad0de3341aa3a23c.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ad0de3341aa3a23c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/af034e5faaf633ef.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/af034e5faaf633ef.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/af58706523075aad.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/af58706523075aad.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/af631e99e40e2079.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/af631e99e40e2079.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/b3262ca3bccc2011.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/b3262ca3bccc2011.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/b3365e96e04d4fd3.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/b3365e96e04d4fd3.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/b40da07046237663.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/b40da07046237663.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/b467038297e65a9e.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/b467038297e65a9e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/b6c501c2ebe2b2c4.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/b6c501c2ebe2b2c4.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/b7a2f45be5f19afa.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/b7a2f45be5f19afa.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ba616f11e0ded891.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ba616f11e0ded891.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/bb2f9352b576fcc2.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/bb2f9352b576fcc2.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/bb86b6a0cc78d1aa.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/bb86b6a0cc78d1aa.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/bcbf3652d9b4a97a.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/bcbf3652d9b4a97a.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/bcde97d3ed9e5405.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/bcde97d3ed9e5405.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/bdf51604cf27257a.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/bdf51604cf27257a.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/bed5736469be90ad.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/bed5736469be90ad.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c0390186f64a1736.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c0390186f64a1736.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c2908db61bb5b1a9.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c2908db61bb5b1a9.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c431ae860146db6a.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c431ae860146db6a.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c6ed884bad34f30f.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c6ed884bad34f30f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c7524e21ef9eb3b2.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c7524e21ef9eb3b2.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c7596e11b919821b.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c7596e11b919821b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c75c6ac4cdec7eda.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c75c6ac4cdec7eda.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c7b85a6c79de2419.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c7b85a6c79de2419.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c99f0fa60133cdfc.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c99f0fa60133cdfc.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c9a039fe3b651288.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/c9a039fe3b651288.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ca2623c8e48193d8.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ca2623c8e48193d8.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cad626bf05721929.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cad626bf05721929.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cb4a45d6d94f77d4.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cb4a45d6d94f77d4.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cb8bf2715fff8a06.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cb8bf2715fff8a06.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cbc1dcee854aaf7d.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cbc1dcee854aaf7d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cbc6878214c9e2f3.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cbc6878214c9e2f3.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cc40f9da395e0196.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cc40f9da395e0196.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cc702a4ea2f4a7e7.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cc702a4ea2f4a7e7.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cc957367b096340e.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cc957367b096340e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cd2aabdb6209a56a.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cd2aabdb6209a56a.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cf17b7681bde5886.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/cf17b7681bde5886.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/d0720cbc3cbef8a4.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/d0720cbc3cbef8a4.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/d17b5f21dd4e99e5.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/d17b5f21dd4e99e5.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/d597f8e23ff13a5c.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/d597f8e23ff13a5c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/d59b17318bb70675.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/d59b17318bb70675.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/d7343791b28fd37c.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/d7343791b28fd37c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/d7c6da84d34d2f23.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/d7c6da84d34d2f23.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/da02ebb395fd6c83.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/da02ebb395fd6c83.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/db4fd280c80c6063.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/db4fd280c80c6063.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/dbe58259dcba8189.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/dbe58259dcba8189.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/dd0baeca06697efd.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/dd0baeca06697efd.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ddaa4fa46586c66c.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ddaa4fa46586c66c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/df39bc88070108ee.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/df39bc88070108ee.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/e0d2ad714378b4a1.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/e0d2ad714378b4a1.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/e118acb4e891ae40.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/e118acb4e891ae40.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/e51ee61341a11b03.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/e51ee61341a11b03.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/e64a92100d0d5d81.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/e64a92100d0d5d81.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/e78a6dc17de0529f.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/e78a6dc17de0529f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/e7d7446b8bacf1dd.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/e7d7446b8bacf1dd.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/e8d3e9a58528dead.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/e8d3e9a58528dead.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ea6928f4527c9107.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ea6928f4527c9107.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/eaa7aa34e370ca35.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/eaa7aa34e370ca35.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/eac8c30b10dc5f7e.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/eac8c30b10dc5f7e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ec46e4c49b358a05.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ec46e4c49b358a05.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ef8f4dbfcd442994.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/ef8f4dbfcd442994.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/efc74a225c4f0cfe.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/efc74a225c4f0cfe.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/f322712cf48092d6.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/f322712cf48092d6.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/f537391a6cbd1cbc.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/f537391a6cbd1cbc.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/facb8b0de959931f.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/facb8b0de959931f.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/fd6f35cb6e519844.svelte	error.txt
-Unexpected token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/fd6f35cb6e519844.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/fdec5d2a68d75241.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 template_typescript_mode_3261/typescript_only_expressions_are_rejected_without_lang_ts/fdec5d2a68d75241.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 300 text_content_shortcut_has_state/a_known_value_that_reads_state_still_gets_its_own_text_node/0aca0df36a0a751b.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
@@ -25499,9 +25495,9 @@ https://svelte.dev/e/expected_token
 Expected token }
 https://svelte.dev/e/expected_token
 
-=== 53 wrapper_only_parse_error_4083/the_retry_widens_nothing_upstream_rejects/3eaadf3dbbde0f43.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 wrapper_only_parse_error_4083/the_retry_widens_nothing_upstream_rejects/3eaadf3dbbde0f43.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 53 wrapper_only_parse_error_4083/the_retry_widens_nothing_upstream_rejects/68c8b92d11d6e121.svelte	error.txt
 Expected token }

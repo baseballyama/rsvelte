@@ -1,2 +1,8 @@
 warning a11y_consider_explicit_label 6:1-6:41 Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute
     https://svelte.dev/e/a11y_consider_explicit_label
+warning const_tag_deprecated 8:2-8:28 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+    https://svelte.dev/e/const_tag_deprecated
+warning const_tag_deprecated 9:2-9:28 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+    https://svelte.dev/e/const_tag_deprecated
+warning const_tag_deprecated 21:2-21:23 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+    https://svelte.dev/e/const_tag_deprecated

@@ -4,5 +4,7 @@ warning a11y_no_static_element_interactions 5:1-5:83 `<my-el>` with a click hand
     https://svelte.dev/e/a11y_no_static_element_interactions
 warning attribute_avoid_is 9:6-9:17 The "is" attribute is not supported cross-browser and should be avoided
     https://svelte.dev/e/attribute_avoid_is
+warning class_directive_deprecated 10:8-10:24 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+    https://svelte.dev/e/class_directive_deprecated
 warning attribute_avoid_is 11:14-11:23 The "is" attribute is not supported cross-browser and should be avoided
     https://svelte.dev/e/attribute_avoid_is

@@ -304,7 +304,7 @@
 30:1 30:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 31:1 31:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 8789 src/components/Navbar.svelte	lint.txt
+=== 9197 src/components/Navbar.svelte	lint.txt
 1:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -352,10 +352,12 @@
 33:1 33:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 35:1 35:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 35:28 35:53 svelte/max-attributes-per-line "'class:active' should be on a new line."
+35:28 35:53 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 36:1 36:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 36:20 36:39 svelte/max-attributes-per-line "'class' should be on a new line."
 36:20 36:39 svelte/sort-attributes "Attribute 'class' should go before 'href'."
 36:40 36:93 svelte/sort-attributes "Attribute 'class:active' should go before 'href'."
+36:40 36:93 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 36:54 36:63 svelte/prefer-destructured-store-props "Destructure url from $page for better change tracking & fewer redraws"
 37:1 37:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 38:1 38:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -409,7 +411,7 @@
 165:3 165:15 svelte/consistent-selector-style "Selector should select by ID instead of class"
 174:3 174:14 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 11085 src/components/Sidebar.svelte	lint.txt
+=== 11492 src/components/Sidebar.svelte	lint.txt
 1:1 57:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -475,6 +477,7 @@
 62:1 62:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 63:1 63:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 66:24 66:53 svelte/max-attributes-per-line "'class:open' should be on a new line."
+66:24 66:53 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 67:1 67:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 68:1 68:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 68:19 68:40 svelte/max-attributes-per-line "'class' should be on a new line."
@@ -511,6 +514,7 @@
 85:9 85:25 svelte/sort-attributes "Attribute 'class' should go before 'href'."
 86:1 86:9 svelte/indent "Expected indentation of 16 spaces but found 8 whitespaces."
 86:9 86:56 svelte/sort-attributes "Attribute 'class:active' should go before 'href'."
+86:9 86:56 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 86:23 86:32 svelte/prefer-destructured-store-props "Destructure url from $page for better change tracking & fewer redraws"
 87:1 87:9 svelte/indent "Expected indentation of 16 spaces but found 8 whitespaces."
 88:1 88:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
@@ -541,7 +545,7 @@
 232:3 232:18 svelte/consistent-selector-style "Selector should select by ID instead of class"
 236:3 236:19 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 35956 src/lib/components/CommandPalette.svelte	lint.txt
+=== 36572 src/lib/components/CommandPalette.svelte	lint.txt
 1:1 318:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -860,6 +864,7 @@
 326:5 326:38 svelte/sort-attributes "Attribute 'style' should go before 'class'."
 326:11 326:38 svelte/require-optimized-style-attribute "It cannot be optimized because too complex."
 327:1 327:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
+327:5 327:33 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 328:1 328:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 328:5 328:31 svelte/sort-attributes "Attribute 'bind:this' should go before 'id'."
 329:1 329:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
@@ -874,6 +879,7 @@
 336:1 336:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 337:1 337:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 338:1 338:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
+338:7 338:37 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 339:1 339:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 339:7 339:39 svelte/sort-attributes "Attribute 'class' should go before 'class:cp-container'."
 340:1 340:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
@@ -930,6 +936,7 @@
 367:10 367:28 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 368:1 368:10 svelte/indent "Expected indentation of 18 spaces but found 9 whitespaces."
 368:10 368:36 svelte/sort-attributes "Attribute 'class:cp-input' should go before 'type'."
+368:10 368:36 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 369:1 369:10 svelte/indent "Expected indentation of 18 spaces but found 9 whitespaces."
 369:10 369:41 svelte/no-inline-styles "Found disallowed style attribute."
 369:10 369:41 svelte/sort-attributes "Attribute 'style' should go before 'type'."
@@ -970,7 +977,7 @@
 392:1 392:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 393:1 393:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 2972 src/lib/components/KeyboardButton.svelte	lint.txt
+=== 3175 src/lib/components/KeyboardButton.svelte	lint.txt
 1:1 22:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -998,6 +1005,7 @@
 27:8 27:29 svelte/require-optimized-style-attribute "It cannot be optimized because too complex."
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 28:2 28:26 svelte/sort-attributes "Attribute 'class:cp-kbd' should go before 'role'."
+28:2 28:26 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 29:2 29:29 svelte/sort-attributes "Attribute 'class' should go before 'role'."
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1009,7 +1017,7 @@
 34:1 34:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 35:1 35:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 2994 src/lib/components/Portal.svelte	lint.txt
+=== 3162 src/lib/components/Portal.svelte	lint.txt
 1:1 37:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1044,11 +1052,12 @@
 34:1 34:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 35:1 35:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 36:1 36:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+39:6 39:25 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 40:1 40:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 41:1 41:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 42:1 42:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 13563 src/lib/components/Result.svelte	lint.txt
+=== 13972 src/lib/components/Result.svelte	lint.txt
 1:1 80:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1121,6 +1130,7 @@
 77:1 77:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 78:1 78:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 83:1 83:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+83:2 83:29 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 84:1 84:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 85:1 85:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 85:2 87:5 svelte/sort-attributes "Attribute 'class' should go before 'class:cp-result'."
@@ -1170,6 +1180,7 @@
 115:3 115:103 svelte/no-unused-class-name "Unused class \"title\"."
 115:14 115:53 svelte/prefer-attribute-interpolation "Prefer attribute interpolation over a template literal."
 115:54 115:77 svelte/max-attributes-per-line "'class:title' should be on a new line."
+115:54 115:77 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 115:78 115:102 svelte/no-inline-styles "Found disallowed style attribute."
 115:78 115:102 svelte/sort-attributes "Attribute 'style' should go before 'class'."
 115:84 115:102 svelte/require-optimized-style-attribute "It cannot be optimized because too complex."
@@ -1210,7 +1221,7 @@
 139:1 139:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 140:1 140:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 6728 src/lib/components/ResultPanel.svelte	lint.txt
+=== 6931 src/lib/components/ResultPanel.svelte	lint.txt
 1:1 31:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1237,6 +1248,7 @@
 34:1 34:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 35:1 35:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 36:1 36:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+36:3 36:31 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 37:1 37:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 37:3 37:32 svelte/no-inline-styles "Found disallowed style attribute."
 37:3 37:32 svelte/sort-attributes "Attribute 'style' should go before 'class'."

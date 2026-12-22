@@ -1,2 +1,6 @@
+warning slot_attribute_deprecated 6:5-6:13 Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead
+    https://svelte.dev/e/slot_attribute_deprecated
+warning const_tag_deprecated 7:3-7:25 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+    https://svelte.dev/e/const_tag_deprecated
 warning a11y_consider_explicit_label 11:1-11:38 Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute
     https://svelte.dev/e/a11y_consider_explicit_label

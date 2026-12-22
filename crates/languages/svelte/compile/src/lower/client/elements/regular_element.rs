@@ -25,7 +25,6 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         }
         let mut lets = self.let_directives(identifier, el)?;
         l.lets.append(&mut lets);
-        let custom_element = compiler_syntax_tree.is_custom_element(el, self.source_text);
         let is_markup = self.is_markup(identifier);
         let name = el.name.text(self.source_text);
         let tag = if is_markup {
@@ -39,7 +38,6 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             return Ok(());
         }
         let attribute_list = compiler_syntax_tree.attributes(el.attributes);
-        frag.tpl.needs_import_node |= tag == "video" || custom_element;
         // Upstream visits directives into their own lists, which follow the children's.
         let directives =
             self.element_directives(attribute_list, &tag, node, Some(&mut l.initializer));

@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 2633 sites/hn.svelte.dev/src/lib/Nav.svelte	lint.txt
+=== 3040 sites/hn.svelte.dev/src/lib/Nav.svelte	lint.txt
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -16,6 +16,7 @@
 18:1 18:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 19:1 19:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 19:6 19:39 svelte/sort-attributes "Attribute 'class:selected' should go before 'href'."
+19:6 19:39 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 19:39 19:39 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 19:49 20:5 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
 20:1 20:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
@@ -25,6 +26,7 @@
 25:1 25:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 25:32 25:68 svelte/max-attributes-per-line "'class:selected' should be on a new line."
 25:32 25:68 svelte/sort-attributes "Attribute 'class:selected' should go before 'href'."
+25:32 25:68 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 26:1 26:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 27:1 27:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 39:2 39:7 svelte/consistent-selector-style "Selector should select by element type instead of class"
@@ -60,7 +62,7 @@
 47:2 47:7 svelte/consistent-selector-style "Selector should select by ID instead of class"
 57:21 57:26 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 5008 sites/hn.svelte.dev/src/lib/SubsetHTML.svelte	lint.txt
+=== 5484 sites/hn.svelte.dev/src/lib/SubsetHTML.svelte	lint.txt
 1:1 33:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -95,10 +97,12 @@
 38:1 38:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 39:1 39:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 39:3 39:45 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+39:3 39:45 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 39:29 39:32 no-undef "'URL' is not defined."
 40:1 40:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 41:1 41:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 41:4 41:56 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+41:4 41:56 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 42:1 42:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 42:14 42:19 svelte/max-attributes-per-line "'rel' should be on a new line."
 43:1 43:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -123,7 +127,7 @@
 62:1 62:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 63:1 63:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 4445 sites/hn.svelte.dev/src/lib/ThemeToggler.svelte	lint.txt
+=== 4648 sites/hn.svelte.dev/src/lib/ThemeToggler.svelte	lint.txt
 1:1 30:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -159,6 +163,7 @@
 34:1 34:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 35:1 35:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 35:2 35:12 svelte/sort-attributes "Attribute 'class:nice' should go before 'aria-label'."
+35:2 35:12 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 36:1 36:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 36:2 36:35 svelte/sort-attributes "Attribute 'onmousedown' should go before 'title'."
 37:1 37:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."

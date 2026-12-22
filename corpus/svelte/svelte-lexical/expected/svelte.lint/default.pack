@@ -378,7 +378,7 @@
 142:3 142:12 svelte/consistent-selector-style "Selector should select by ID instead of class"
 155:3 155:12 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 3148 demos/qalam/src/lib/Sidebar.svelte	lint.txt
+=== 3352 demos/qalam/src/lib/Sidebar.svelte	lint.txt
 1:1 50:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 9:24 9:40 no-undef "'HTMLInputElement' is not defined."
 15:5 15:15 no-undef "'setTimeout' is not defined."
@@ -388,6 +388,7 @@
 59:25 59:25 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 62:7 65:26 svelte/button-has-type "Missing an explicit type attribute for button."
 65:25 65:25 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
+84:11 84:61 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 87:11 87:55 svelte/sort-attributes "Attribute 'onclick' should go before 'role'."
 88:11 88:79 svelte/sort-attributes "Attribute 'onkeydown' should go before 'role'."
 88:79 88:79 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
@@ -490,10 +491,10 @@
 29:3 29:9 svelte/consistent-selector-style "Selector should select by element type instead of ID"
 33:3 33:9 svelte/consistent-selector-style "Selector should select by element type instead of ID"
 
-=== 3283 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPicker.svelte	lint.txt
+=== 3299 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPicker.svelte	lint.txt
 3:1 78:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-23:48 23:53 svelte/valid-compile "This reference only captures the initial value of `color`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-24:27 24:32 svelte/valid-compile "This reference only captures the initial value of `color`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+23:48 23:53 svelte/valid-compile "This reference only captures the initial value of `color`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+24:27 24:32 svelte/valid-compile "This reference only captures the initial value of `color`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 25:20 25:34 no-undef "'HTMLDivElement' is not defined."
 82:3 82:27 svelte/no-inline-styles "Found disallowed style attribute."
 82:3 82:27 svelte/sort-attributes "Attribute 'style' should go before 'class'."
@@ -574,7 +575,7 @@
 187:30 187:43 no-undef "'KeyboardEvent' is not defined."
 207:17 207:30 no-undef "'KeyboardEvent' is not defined."
 
-=== 3382 packages/svelte-lexical/src/lib/components/generic/contextmenu/TypeAheadMenu.svelte	lint.txt
+=== 3398 packages/svelte-lexical/src/lib/components/generic/contextmenu/TypeAheadMenu.svelte	lint.txt
 3:1 290:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:19 3:56 svelte/max-attributes-per-line "'generics=\"TOption extends MenuOption\"' should be on a new line."
 3:19 3:56 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
@@ -606,8 +607,8 @@
 146:1 146:15 svelte/indent "Expected indentation of 16 spaces but found 14 spaces."
 146:57 146:63 no-undef "'window' is not defined."
 206:7 206:17 svelte/prefer-const "'resolution' is never reassigned. Use 'const' instead."
-209:5 209:20 svelte/valid-compile "This reference only captures the initial value of `anchorClassName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-210:5 210:11 svelte/valid-compile "This reference only captures the initial value of `parent`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+209:5 209:20 svelte/valid-compile "This reference only captures the initial value of `anchorClassName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+210:5 210:11 svelte/valid-compile "This reference only captures the initial value of `parent`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 236:48 236:54 no-undef "'window' is not defined."
 296:5 296:13 svelte/sort-attributes "Attribute 'editor' should go before 'resolution'."
 297:5 297:23 svelte/sort-attributes "Attribute 'anchorElementRef' should go before 'close'."
@@ -826,9 +827,9 @@
 30:5 30:17 no-undef "'localStorage' is not defined."
 52:7 52:15 no-undef "'document' is not defined."
 
-=== 849 packages/svelte-lexical/src/lib/components/richtext/RichTextComposer.svelte	lint.txt
+=== 857 packages/svelte-lexical/src/lib/components/richtext/RichTextComposer.svelte	lint.txt
 3:1 51:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-34:5 34:10 svelte/valid-compile "This reference only captures the initial value of `theme`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+34:5 34:10 svelte/valid-compile "This reference only captures the initial value of `theme`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 53:27 53:47 svelte/max-attributes-per-line "'bind:this' should be on a new line."
 53:27 53:47 svelte/sort-attributes "Attribute 'bind:this' should go before 'initialConfig'."
 54:3 54:44 svelte/no-unused-class-name "Unused class \"editor-shell\"."
@@ -1271,7 +1272,7 @@
 40:3 40:26 svelte/no-unused-class-name "Unused class \"format\"."
 40:3 40:26 svelte/no-unused-class-name "Unused class \"undo\"."
 
-=== 1833 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	lint.txt
+=== 2039 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	lint.txt
 9:1 110:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 17:7 17:13 svelte/prefer-const "'editor' is never reassigned. Use 'const' instead."
 61:41 61:44 no-undef "'URL' is not defined."
@@ -1292,6 +1293,7 @@
 126:11 126:32 svelte/sort-attributes "Attribute 'disabled' should go before 'type'."
 127:11 127:31 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 128:11 128:46 svelte/sort-attributes "Attribute 'class:Button__disabled' should go before 'type'."
+128:11 128:46 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 129:11 129:34 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 129:34 129:34 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 
@@ -1361,7 +1363,7 @@
 42:11 42:11 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 50:3 50:9 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 1607 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	lint.txt
+=== 1811 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	lint.txt
 9:1 50:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 55:5 55:30 svelte/no-unused-class-name "Unused class \"Modal__title\"."
 56:5 56:33 svelte/no-unused-class-name "Unused class \"Modal__content\"."
@@ -1378,10 +1380,11 @@
 70:11 70:32 svelte/sort-attributes "Attribute 'disabled' should go before 'type'."
 71:11 71:31 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 72:11 72:46 svelte/sort-attributes "Attribute 'class:Button__disabled' should go before 'type'."
+72:11 72:46 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 73:11 73:28 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 73:28 73:28 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 
-=== 1577 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	lint.txt
+=== 1781 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	lint.txt
 9:1 50:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:12 18:44 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
 19:20 19:42 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
@@ -1397,10 +1400,11 @@
 66:11 66:32 svelte/sort-attributes "Attribute 'disabled' should go before 'type'."
 67:11 67:31 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 68:11 68:46 svelte/sort-attributes "Attribute 'class:Button__disabled' should go before 'type'."
+68:11 68:46 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 69:11 69:29 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 69:29 69:29 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 
-=== 1577 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	lint.txt
+=== 1781 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	lint.txt
 9:1 48:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:12 18:44 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
 19:20 19:42 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
@@ -1416,14 +1420,15 @@
 64:11 64:32 svelte/sort-attributes "Attribute 'disabled' should go before 'type'."
 65:11 65:31 svelte/sort-attributes "Attribute 'class' should go before 'type'."
 66:11 66:46 svelte/sort-attributes "Attribute 'class:Button__disabled' should go before 'type'."
+66:11 66:46 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 67:11 67:32 svelte/sort-attributes "Attribute 'onclick' should go before 'type'."
 67:32 67:32 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 
-=== 487 packages/svelte-lexical/src/lib/core/Composer.svelte	lint.txt
+=== 495 packages/svelte-lexical/src/lib/core/Composer.svelte	lint.txt
 1:1 17:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
 21:1 95:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-58:7 58:20 svelte/valid-compile "This reference only captures the initial value of `initialConfig`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+58:7 58:20 svelte/valid-compile "This reference only captures the initial value of `initialConfig`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
 === 949 packages/svelte-lexical/src/lib/core/ContentEditable.svelte	lint.txt
 1:1 77:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -1444,12 +1449,12 @@
 38:23 38:26 svelte/prefer-const "'key' is never reassigned. Use 'const' instead."
 38:28 38:31 svelte/prefer-const "'val' is never reassigned. Use 'const' instead."
 
-=== 1464 packages/svelte-lexical/src/lib/core/NestedComposer.svelte	lint.txt
+=== 1488 packages/svelte-lexical/src/lib/core/NestedComposer.svelte	lint.txt
 3:1 68:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-40:25 40:37 svelte/valid-compile "This reference only captures the initial value of `initialTheme`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-40:41 40:53 svelte/valid-compile "This reference only captures the initial value of `parentEditor`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+40:25 40:37 svelte/valid-compile "This reference only captures the initial value of `initialTheme`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+40:41 40:53 svelte/valid-compile "This reference only captures the initial value of `parentEditor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 45:33 45:45 svelte/valid-compile "This reference only captures the initial value of `parentEditor`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-47:55 47:67 svelte/valid-compile "This reference only captures the initial value of `parentEditor`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+47:55 47:67 svelte/valid-compile "This reference only captures the initial value of `parentEditor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 59:37 59:49 svelte/valid-compile "This reference only captures the initial value of `parentEditor`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 61:29 61:41 svelte/valid-compile "This reference only captures the initial value of `parentEditor`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
@@ -1462,10 +1467,10 @@
 === 91 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPluginCore.svelte	lint.txt
 1:1 484:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 1085 packages/svelte-lexical/src/lib/core/plugins/BlockWithAlignableContents.svelte	lint.txt
+=== 1093 packages/svelte-lexical/src/lib/core/plugins/BlockWithAlignableContents.svelte	lint.txt
 3:1 96:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 40:7 40:17 svelte/prefer-const "'isSelected' is never reassigned. Use 'const' instead."
-40:53 40:60 svelte/valid-compile "This reference only captures the initial value of `nodeKey`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+40:53 40:60 svelte/valid-compile "This reference only captures the initial value of `nodeKey`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 41:12 41:26 no-undef "'HTMLDivElement' is not defined."
 77:30 77:40 no-undef "'MouseEvent' is not defined."
 102:3 102:18 svelte/sort-attributes "Attribute 'bind:this' should go before 'class'."
@@ -1727,13 +1732,13 @@
 === 90 packages/svelte-lexical/src/lib/core/plugins/HistoryPlugin.svelte	lint.txt
 1:1 22:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 953 packages/svelte-lexical/src/lib/core/plugins/HorizontalRuleComponent.svelte	lint.txt
+=== 977 packages/svelte-lexical/src/lib/core/plugins/HorizontalRuleComponent.svelte	lint.txt
 3:1 56:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 23:11 23:22 no-undef "'HTMLElement' is not defined."
 27:7 27:17 svelte/prefer-const "'isSelected' is never reassigned. Use 'const' instead."
-27:45 27:51 svelte/valid-compile "This reference only captures the initial value of `editor`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-27:53 27:60 svelte/valid-compile "This reference only captures the initial value of `nodeKey`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-28:31 28:37 svelte/valid-compile "This reference only captures the initial value of `editor`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+27:45 27:51 svelte/valid-compile "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+27:53 27:60 svelte/valid-compile "This reference only captures the initial value of `nodeKey`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+28:31 28:37 svelte/valid-compile "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 42:17 42:27 no-undef "'MouseEvent' is not defined."
 
 === 152 packages/svelte-lexical/src/lib/core/plugins/HorizontalRulePlugin.svelte	lint.txt
@@ -1747,7 +1752,7 @@
 === 89 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorHistoryPlugin.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 5368 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	lint.txt
+=== 5597 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	lint.txt
 3:1 8:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:16 3:25 svelte/max-attributes-per-line "'lang' should be on a new line."
 3:16 3:25 svelte/sort-attributes "Attribute 'lang' should go before 'module'."
@@ -1758,8 +1763,8 @@
 78:7 78:52 svelte/prefer-const "'buttonRef' is never reassigned. Use 'const' instead."
 78:27 78:44 no-undef "'HTMLButtonElement' is not defined."
 79:7 79:17 svelte/prefer-const "'isSelected' is never reassigned. Use 'const' instead."
-79:45 79:51 svelte/valid-compile "This reference only captures the initial value of `editor`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-79:53 79:60 svelte/valid-compile "This reference only captures the initial value of `nodeKey`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+79:45 79:51 svelte/valid-compile "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+79:53 79:60 svelte/valid-compile "This reference only captures the initial value of `nodeKey`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 82:7 82:17 svelte/prefer-const "'isEditable' is never reassigned. Use 'const' instead."
 89:7 89:14 svelte/prefer-const "'promise' is never reassigned. Use 'const' instead."
 93:23 93:28 no-undef "'Image' is not defined."
@@ -1774,10 +1779,11 @@
 200:30 200:40 no-undef "'MouseEvent' is not defined."
 226:5 226:63 svelte/no-add-event-listener "Do not use `addEventListener`. Use the `on` function from `svelte/events` instead."
 248:5 248:15 no-undef "'setTimeout' is not defined."
-274:28 274:31 svelte/valid-compile "This reference only captures the initial value of `src`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+274:28 274:31 svelte/valid-compile "This reference only captures the initial value of `src`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 332:10 332:11 no-unused-vars "'_' is defined but never used."
 333:5 354:12 svelte/no-unused-class-name "Unused class \"focused\"."
 333:5 354:12 svelte/no-unused-class-name "Unused class \"draggable\"."
+334:7 334:32 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 335:7 335:64 svelte/sort-attributes "Attribute 'class:draggable' should go before 'class:focused'."
 337:7 337:20 svelte/sort-attributes "Attribute 'alt' should go before 'src'."
 338:7 338:27 svelte/sort-attributes "Attribute 'bind:this' should go before 'class:focused'."
@@ -1833,14 +1839,14 @@
 211:15 211:23 no-undef "'document' is not defined."
 223:1 223:42 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 
-=== 5493 packages/svelte-lexical/src/lib/core/plugins/Image/ImageResizer.svelte	lint.txt
+=== 5517 packages/svelte-lexical/src/lib/core/plugins/Image/ImageResizer.svelte	lint.txt
 3:1 255:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 14:25 14:42 no-undef "'HTMLButtonElement' is not defined."
 15:15 15:26 no-undef "'HTMLElement' is not defined."
 35:26 35:40 no-undef "'HTMLDivElement' is not defined."
-75:29 75:35 svelte/valid-compile "This reference only captures the initial value of `editor`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-77:29 77:37 svelte/valid-compile "This reference only captures the initial value of `maxWidth`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-78:7 78:15 svelte/valid-compile "This reference only captures the initial value of `maxWidth`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+75:29 75:35 svelte/valid-compile "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+77:29 77:37 svelte/valid-compile "This reference only captures the initial value of `maxWidth`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+78:7 78:15 svelte/valid-compile "This reference only captures the initial value of `maxWidth`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 80:1 80:7 svelte/indent "Expected indentation of 4 spaces but found 6 spaces."
 81:1 81:7 svelte/indent "Expected indentation of 4 spaces but found 6 spaces."
 95:1 95:7 svelte/indent "Expected indentation of 8 spaces but found 6 spaces."
@@ -1928,12 +1934,12 @@
 7:1 115:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 66:30 66:43 no-undef "'KeyboardEvent' is not defined."
 
-=== 11320 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenu.svelte	lint.txt
+=== 11328 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenu.svelte	lint.txt
 2:1 2:47 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 3:1 443:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 48:24 48:35 no-undef "'HTMLElement' is not defined."
 63:20 63:34 no-undef "'HTMLDivElement' is not defined."
-64:30 64:44 svelte/valid-compile "This reference only captures the initial value of `_tableCellNode`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+64:30 64:44 svelte/valid-compile "This reference only captures the initial value of `_tableCellNode`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 120:7 120:22 svelte/prefer-const "'backgroundColor' is never reassigned. Use 'const' instead."
 172:52 172:58 no-undef "'window' is not defined."
 177:61 177:67 no-undef "'window' is not defined."
@@ -2063,7 +2069,7 @@
 631:7 631:26 svelte/no-unused-class-name "Unused class \"text\"."
 633:1 633:9 svelte/indent "Expected indentation of 10 spaces but found 8 spaces."
 
-=== 2791 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenuPlugin.svelte	lint.txt
+=== 2799 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenuPlugin.svelte	lint.txt
 2:1 2:47 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 3:1 228:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 29:17 29:28 no-undef "'HTMLElement' is not defined."
@@ -2078,7 +2084,7 @@
 195:21 195:31 no-undef "'setTimeout' is not defined."
 211:11 211:69 svelte/no-add-event-listener "Do not use `addEventListener`. Use the `on` function from `svelte/events` instead."
 215:13 215:25 no-undef "'clearTimeout' is not defined."
-219:33 219:46 svelte/valid-compile "This reference only captures the initial value of `tableCellNode`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+219:33 219:46 svelte/valid-compile "This reference only captures the initial value of `tableCellNode`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 231:3 231:77 svelte/no-unused-class-name "Unused class \"table-cell-action-button-container\"."
 231:51 231:76 svelte/max-attributes-per-line "'bind:this' should be on a new line."
 231:51 231:76 svelte/sort-attributes "Attribute 'bind:this' should go before 'class'."
@@ -2239,7 +2245,7 @@
 1:16 1:25 svelte/sort-attributes "Attribute 'lang' should go before 'module'."
 11:1 43:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 638 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	lint.txt
+=== 876 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	lint.txt
 1:1 21:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:16 20:4 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
 23:41 23:49 svelte/max-attributes-per-line "'format' should be on a new line."
@@ -2247,17 +2253,18 @@
 24:15 24:37 svelte/prefer-style-directive "Can use style directives instead."
 24:38 24:50 svelte/prefer-style-directive "Can use style directives instead."
 28:7 28:41 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+28:7 28:41 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
-=== 3020 packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte	lint.txt
+=== 3076 packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte	lint.txt
 3:1 74:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 28:27 28:38 no-undef "'HTMLElement' is not defined."
-48:49 48:57 svelte/valid-compile "This reference only captures the initial value of `username`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-48:59 48:70 svelte/valid-compile "This reference only captures the initial value of `cursorColor`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-52:20 52:35 svelte/valid-compile "This reference only captures the initial value of `providerFactory`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-52:36 52:38 svelte/valid-compile "This reference only captures the initial value of `id`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-53:29 53:31 svelte/valid-compile "This reference only captures the initial value of `id`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-57:5 57:7 svelte/valid-compile "This reference only captures the initial value of `id`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-60:5 60:23 svelte/valid-compile "This reference only captures the initial value of `excludedProperties`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+48:49 48:57 svelte/valid-compile "This reference only captures the initial value of `username`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+48:59 48:70 svelte/valid-compile "This reference only captures the initial value of `cursorColor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+52:20 52:35 svelte/valid-compile "This reference only captures the initial value of `providerFactory`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+52:36 52:38 svelte/valid-compile "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+53:29 53:31 svelte/valid-compile "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+57:5 57:7 svelte/valid-compile "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+60:5 60:23 svelte/valid-compile "This reference only captures the initial value of `excludedProperties`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 78:3 78:7 svelte/sort-attributes "Attribute 'id' should go before 'editor'."
 80:3 80:12 svelte/sort-attributes "Attribute 'binding' should go before 'editor'."
 81:3 81:21 svelte/sort-attributes "Attribute 'docMap' should go before 'editor'."
@@ -2274,11 +2281,11 @@
 91:46 91:53 svelte/sort-attributes "Attribute 'color' should go before 'editor'."
 91:54 91:69 svelte/sort-attributes "Attribute 'awarenessData' should go before 'editor'."
 
-=== 1194 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsCollaboration.svelte	lint.txt
+=== 1210 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsCollaboration.svelte	lint.txt
 3:1 336:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 38:27 38:38 no-undef "'HTMLElement' is not defined."
-61:13 61:19 svelte/valid-compile "This reference only captures the initial value of `docMap`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-61:24 61:26 svelte/valid-compile "This reference only captures the initial value of `id`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+61:13 61:19 svelte/valid-compile "This reference only captures the initial value of `docMap`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+61:24 61:26 svelte/valid-compile "This reference only captures the initial value of `id`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 105:7 - - "Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')."
 126:7 126:15 no-undef "'document' is not defined."
 195:17 195:25 no-undef "'document' is not defined."
@@ -2292,10 +2299,10 @@
 === 90 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsFocusTracking.svelte	lint.txt
 1:1 48:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 538 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsHistory.svelte	lint.txt
+=== 554 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsHistory.svelte	lint.txt
 3:1 76:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-22:41 22:48 svelte/valid-compile "This reference only captures the initial value of `binding`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-22:50 22:57 svelte/valid-compile "This reference only captures the initial value of `binding`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+22:41 22:48 svelte/valid-compile "This reference only captures the initial value of `binding`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+22:50 22:57 svelte/valid-compile "This reference only captures the initial value of `binding`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
 === 3570 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditor.svelte	lint.txt
 1:1 255:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."

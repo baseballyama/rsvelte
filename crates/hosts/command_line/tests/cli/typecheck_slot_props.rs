@@ -116,14 +116,62 @@ fn typecheck_types_a_slot_prop_by_the_template_name_it_reads() {
         "Await.svelte(4,26)",
         "Await.svelte(4,55)",
     ])
-    .chain(["Const.svelte(4,39)", "Shadow.svelte(5,29)"])
     .map(|at| slot_deprecated(&format!("src/{at}")))
     .collect();
     assert_eq!(
         report,
         [
         deprecated,
-            "src/App.svelte(11,61): error TS2339: Property 'foo' does not exist on type 'number'.\n\
+            "src/Const.svelte(4,22): warning const_tag_deprecated: `{@const ...}` is deprecated in \
+             runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with \
+             `npx sv migrate const`\n\
+             https://svelte.dev/e/const_tag_deprecated\n"
+                .native(),
+            slot_deprecated("src/Const.svelte(4,39)"),
+            slot_deprecated("src/Shadow.svelte(5,29)"),
+            slot_deprecated("src/Inner.svelte(4,1)"),
+            slot_deprecated("src/Inner.svelte(4,13)"),
+            "src/Forward.svelte(4,8): warning let_directive_deprecated: `let:` directives are \
+             deprecated. Use snippet parameters instead\n\
+             https://svelte.dev/e/let_directive_deprecated\n"
+                .native(),
+            slot_deprecated("src/Forward.svelte(4,14)"),
+            "src/Forward.svelte(4,44): warning let_directive_deprecated: `let:` directives are \
+             deprecated. Use snippet parameters instead\n\
+             https://svelte.dev/e/let_directive_deprecated\n"
+                .native(),
+            slot_deprecated("src/Forward.svelte(4,50)"),
+            "src/App.svelte(11,19): warning let_directive_deprecated: `let:` directives are \
+         deprecated. Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(12,20): warning let_directive_deprecated: `let:` directives are \
+         deprecated. Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(13,25): warning let_directive_deprecated: `let:` directives are \
+         deprecated. Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(14,19): warning let_directive_deprecated: `let:` directives are \
+         deprecated. Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(15,34): warning let_directive_deprecated: `let:` directives are \
+         deprecated. Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(15,57): warning svelte_fragment_deprecated: `<svelte:fragment>` is \
+         deprecated. Use a `{#snippet ...}` block instead\n\
+         https://svelte.dev/e/svelte_fragment_deprecated\n\
+         src/App.svelte(16,20): warning let_directive_deprecated: `let:` directives are \
+         deprecated. Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(17,21): warning let_directive_deprecated: `let:` directives are \
+         deprecated. Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(18,10): warning let_directive_deprecated: `let:` directives are \
+         deprecated. Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(18,23): warning svelte_fragment_deprecated: `<svelte:fragment>` is \
+         deprecated. Use a `{#snippet ...}` block instead\n\
+         https://svelte.dev/e/svelte_fragment_deprecated\n\
+         src/App.svelte(11,61): error TS2339: Property 'foo' does not exist on type 'number'.\n\
          src/App.svelte(11,82): error TS2339: Property 'foo' does not exist on type 'number[]'.\n\
          src/App.svelte(11,91): error TS2339: Property 'foo' does not exist on type '{ item: \
          number; }'.\n\
@@ -174,6 +222,12 @@ fn typecheck_reads_a_block_name_in_the_blocks_other_branches() {
              'items'?\n\
          src/Fallback.svelte(5,33): error TS18004: No value exists in scope for the shorthand \
          property 'v'. Either declare one or provide an initializer.\n\
+         src/App.svelte(4,46): warning let_directive_deprecated: `let:` directives are deprecated. \
+         Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(4,65): warning svelte_fragment_deprecated: `<svelte:fragment>` is \
+         deprecated. Use a `{#snippet ...}` block instead\n\
+         https://svelte.dev/e/svelte_fragment_deprecated\n\
          src/App.svelte(4,61): error TS2339: Property 'foo' does not exist on type 'number'.\n\
          src/App.svelte(4,106): error TS2339: Property 'foo' does not exist on type 'number'.\n\
          \nFound 4 errors in 2 files.\n"
@@ -218,7 +272,23 @@ fn typecheck_types_a_value_forwarded_from_a_generic_component_by_its_constraint(
         [
             slot_deprecated("src/Generic.svelte(4,1)"),
             slot_deprecated("src/Bounded.svelte(4,1)"),
-            "src/App.svelte(4,17): error TS18046: 'x' is of type 'unknown'.\n\
+            "src/Forward.svelte(5,16): warning let_directive_deprecated: `let:` directives are \
+             deprecated. Use snippet parameters instead\n\
+             https://svelte.dev/e/let_directive_deprecated\n"
+                .native(),
+            slot_deprecated("src/Forward.svelte(5,24)"),
+            "src/Forward.svelte(6,16): warning let_directive_deprecated: `let:` directives are \
+             deprecated. Use snippet parameters instead\n\
+             https://svelte.dev/e/let_directive_deprecated\n"
+                .native(),
+            slot_deprecated("src/Forward.svelte(6,24)"),
+            "src/App.svelte(4,10): warning let_directive_deprecated: `let:` directives are \
+         deprecated. Use snippet parameters instead\n\
+         https://svelte.dev/e/let_directive_deprecated\n\
+         src/App.svelte(4,23): warning svelte_fragment_deprecated: `<svelte:fragment>` is \
+         deprecated. Use a `{#snippet ...}` block instead\n\
+         https://svelte.dev/e/svelte_fragment_deprecated\n\
+         src/App.svelte(4,17): error TS18046: 'x' is of type 'unknown'.\n\
          src/App.svelte(4,58): error TS2339: Property 'foo' does not exist on type 'string'.\n\
          \nFound 2 errors in 1 file.\n"
                 .native(),

@@ -46,6 +46,7 @@ mod typecheck_notes;
 mod typecheck_props;
 mod typecheck_rejected;
 mod typecheck_slot_attribute;
+mod typecheck_slot_characters;
 mod typecheck_slot_props;
 mod typecheck_slots;
 mod typecheck_stores;

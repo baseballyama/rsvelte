@@ -49,19 +49,16 @@ fn the_table_comes_from_the_versions_the_oracle_installs() {
 #[test]
 fn every_name_decodes_with_its_semicolon_and_legacy_ones_without() {
     for &(name, first, second, legacy) in NAMED {
-        let first = char::from_u32(first).expect("a scalar").to_string();
-        assert_eq!(decode_attribute(&format!("&{name};")), first, "{name}");
-        let specified = match char::from_u32(second) {
-            Some(second) if second != '\0' => format!("{first}{second}"),
-            _ => first.clone(),
-        };
-        assert_eq!(
-            specified_attribute(&format!("&{name};")),
-            specified,
-            "{name}"
-        );
+        let decoded: String = [first, second]
+            .into_iter()
+            .filter(|&code| code != 0)
+            .map(|code| char::from_u32(code).expect("a scalar"))
+            .collect();
+        let reference = format!("&{name};");
+        assert_eq!(decode_attribute(&reference), decoded, "{name}");
+        assert_eq!(specified_attribute(&reference), decoded, "{name}");
         if legacy {
-            assert_eq!(decode_text(&format!("&{name}")), first, "{name}");
+            assert_eq!(decode_text(&format!("&{name}")), decoded, "{name}");
         }
     }
 }
@@ -70,7 +67,7 @@ fn every_name_decodes_with_its_semicolon_and_legacy_ones_without() {
 fn a_name_matches_longest_first_and_needs_a_boundary_in_an_attribute() {
     assert_eq!(
         decode_text("&notit; &notin; &amp_ &amp= &lbrace; &lbrace &fjlig;"),
-        "¬it; ∉ &_ &= { &lbrace f"
+        "¬it; ∉ &_ &= { &lbrace fj"
     );
     assert_eq!(
         decode_attribute("&notit; &amp_ &amp= &ampx &amp1 &lbrace; &amp"),
@@ -83,14 +80,15 @@ fn a_name_matches_longest_first_and_needs_a_boundary_in_an_attribute() {
 }
 
 #[test]
-fn svelte_numbers_keep_zero_and_replace_what_is_outside_its_planes() {
+fn svelte_numbers_replace_zero_surrogates_and_what_is_past_unicode() {
+    // Each expected text is what svelte 5.62.0's `decode_character_references` gives.
     assert_eq!(
         decode_text("&#0; &#10; &#x80 &#xD800; &#x30000; &#xE0100; &#x81;"),
-        "&#0;   € \0 \0 \u{e0100} \u{81}"
+        "\u{fffd}   € \u{fffd} \u{30000} \u{e0100} \u{81}"
     );
     assert_eq!(
         decode_attribute("&#10; &#x0; &#00; &#999999999999999999999; &#x110000;"),
-        "\n &#x0; &#00; \0 \0"
+        "\n \u{fffd} \u{fffd} \u{fffd} \u{fffd}"
     );
     assert_eq!(
         decode_text("&#x; &#; &#65suffix &#X41; &#x4a;"),
@@ -117,7 +115,8 @@ fn the_specification_replaces_zero_surrogate_and_overflowing_numbers() {
 }
 
 #[test]
-fn the_specification_keeps_a_name_s_second_code_point_and_lets_an_underscore_through() {
+fn a_name_s_second_code_point_is_kept_and_the_specification_lets_an_underscore_through() {
+    assert_eq!(decode_text("&fjlig; &NotEqualTilde;"), "fj \u{2242}\u{338}");
     assert_eq!(
         specified_text("&fjlig; &NotEqualTilde;"),
         "fj \u{2242}\u{338}"
@@ -147,12 +146,12 @@ fn the_specification_holds_where_compiler_core_does_not() {
 
 #[test]
 fn unchanged_text_stays_borrowed() {
-    for text in ["plain text", "&unknown;", "&#0;", "&", "&&;", "&#x"] {
+    for text in ["plain text", "&unknown;", "&", "&&;", "&#x"] {
         assert!(matches!(decode_text(text), Cow::Borrowed(_)), "{text}");
     }
     assert_eq!(
         decode_text("&unknown; &lt; &unknown; &#0; &gt;"),
-        "&unknown; < &unknown; &#0; >"
+        "&unknown; < &unknown; \u{fffd} >"
     );
     assert_eq!(decode_text("&&amp;&"), "&&&");
 }

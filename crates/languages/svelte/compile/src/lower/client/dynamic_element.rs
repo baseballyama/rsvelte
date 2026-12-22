@@ -6,6 +6,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
 use super::{ClientCompilationContext, Frag, Lists, NodeVar, R};
 use crate::lower::attributes::{DynamicTag, dynamic_tag, is_behaviour, single_expression};
 use crate::lower::builder::Runtime;
+use crate::render_plan::Namespace;
 
 impl<'o> ClientCompilationContext<'_, 'o> {
     pub(super) fn dynamic_element(
@@ -87,14 +88,21 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         body.extend(self.fragment(element.children)?);
         let callback = (!body.is_empty())
             .then(|| b.arrow_block(b.parameters([name.name(), "$$anchor"]), body, false));
-        let namespace = self.dynamic_namespace(attributes);
-        let foreign = self.plan.named(identifier) != crate::render_plan::Namespace::Html;
+        let plan = self.plan.named(identifier);
+        let namespace = self.dynamic_namespace(attributes).or_else(|| {
+            (plan == Namespace::Mathml).then(|| {
+                b.arrow(
+                    b.parameters([]),
+                    b.string("http://www.w3.org/1998/Math/MathML"),
+                )
+            })
+        });
         let call = b.runtime_some(
             "element",
             vec![
                 Some(node.id(b)),
                 Some(get_tag),
-                Some(b.boolean(foreign)),
+                Some(b.boolean(plan == Namespace::Svg)),
                 callback,
                 namespace,
             ],

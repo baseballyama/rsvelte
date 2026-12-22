@@ -559,6 +559,38 @@ export default function Navbar($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
+=== 689 src/components/Navbar.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 35,
+			"column": 27,
+			"character": 1584
+		},
+		"end": {
+			"line": 35,
+			"column": 52,
+			"character": 1609
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 36,
+			"column": 39,
+			"character": 1650
+		},
+		"end": {
+			"line": 36,
+			"column": 92,
+			"character": 1703
+		}
+	}
+]
+
 === 2875 src/components/Sidebar.svelte	css
 
 	.sidebar-toggle.svelte-181dlmc {
@@ -794,6 +826,38 @@ export default function Sidebar($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
+=== 688 src/components/Sidebar.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 66,
+			"column": 23,
+			"character": 1574
+		},
+		"end": {
+			"line": 66,
+			"column": 52,
+			"character": 1603
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 86,
+			"column": 8,
+			"character": 2259
+		},
+		"end": {
+			"line": 86,
+			"column": 55,
+			"character": 2306
+		}
+	}
+]
+
 === 3311 src/lib/components/CommandPalette.svelte	css
 
 	.sr-only.svelte-wh9uu8 {
@@ -1272,6 +1336,52 @@ export default function CommandPalette($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
+=== 1039 src/lib/components/CommandPalette.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 327,
+			"column": 4,
+			"character": 9937
+		},
+		"end": {
+			"line": 327,
+			"column": 32,
+			"character": 9965
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 338,
+			"column": 6,
+			"character": 10157
+		},
+		"end": {
+			"line": 338,
+			"column": 36,
+			"character": 10187
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 368,
+			"column": 9,
+			"character": 11140
+		},
+		"end": {
+			"line": 368,
+			"column": 35,
+			"character": 11166
+		}
+	}
+]
+
 === 882 src/lib/components/KeyboardButton.svelte	css
 
 	/* Default: Dark mode styles */
@@ -1345,6 +1455,24 @@ export default function KeyboardButton($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
+=== 343 src/lib/components/KeyboardButton.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 1,
+			"character": 818
+		},
+		"end": {
+			"line": 28,
+			"column": 25,
+			"character": 842
+		}
+	}
+]
+
 === 1034 src/lib/components/Portal.svelte	js
 import * as $ from 'svelte/internal/server';
 import { tick } from 'svelte';
@@ -1393,6 +1521,24 @@ export default function Portal($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div>`);
 	});
 }
+=== 308 src/lib/components/Portal.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 39,
+			"column": 5,
+			"character": 825
+		},
+		"end": {
+			"line": 39,
+			"column": 24,
+			"character": 844
+		}
+	}
+]
+
 === 2669 src/lib/components/Result.svelte	css
 
 	.cp-result.svelte-16jqtxf {
@@ -1661,6 +1807,38 @@ export default function Result($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
+=== 690 src/lib/components/Result.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 83,
+			"column": 1,
+			"character": 1926
+		},
+		"end": {
+			"line": 83,
+			"column": 28,
+			"character": 1953
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 115,
+			"column": 53,
+			"character": 3026
+		},
+		"end": {
+			"line": 115,
+			"column": 76,
+			"character": 3049
+		}
+	}
+]
+
 === 1889 src/lib/components/ResultPanel.svelte	css
 
 	.cp-results.svelte-1wexb39 {
@@ -1826,6 +2004,24 @@ export default function ResultPanel($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
+=== 345 src/lib/components/ResultPanel.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 36,
+			"column": 2,
+			"character": 1114
+		},
+		"end": {
+			"line": 36,
+			"column": 30,
+			"character": 1142
+		}
+	}
+]
+
 === 48 src/routes/+layout.svelte	css
 
 	main.svelte-12qhfyh {

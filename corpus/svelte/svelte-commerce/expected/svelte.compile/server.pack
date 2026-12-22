@@ -544,11 +544,11 @@ export default function Address_list_modal($$renderer, $$props) {
 		$.bind_props($$props, { show });
 	});
 }
-=== 1456 src/lib/components/address/address-list-modal.svelte	warnings.json
+=== 1488 src/lib/components/address/address-list-modal.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `paginateAddress`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `paginateAddress`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 24,
 			"column": 46,
@@ -562,7 +562,7 @@ export default function Address_list_modal($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `onaddnew`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `onaddnew`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 24,
 			"column": 63,
@@ -576,7 +576,7 @@ export default function Address_list_modal($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `onedit`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `onedit`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 24,
 			"column": 73,
@@ -590,7 +590,7 @@ export default function Address_list_modal($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `onselect`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `onselect`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 24,
 			"column": 81,
@@ -2860,6 +2860,24 @@ export default function Footer($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
+=== 346 src/lib/components/common/footer.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 82,
+			"column": 10,
+			"character": 3435
+		},
+		"end": {
+			"line": 82,
+			"column": 50,
+			"character": 3475
+		}
+	}
+]
+
 === 1260 src/lib/components/common/logo.svelte	js
 import * as $ from 'svelte/internal/server';
 import { page } from '$app/state';
@@ -3155,8 +3173,22 @@ export default function Modal($$renderer, $$props) {
 		$.bind_props($$props, { show });
 	});
 }
-=== 1343 src/lib/components/common/modal.svelte	warnings.json
+=== 1652 src/lib/components/common/modal.svelte	warnings.json
 [
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 102,
+			"column": 4,
+			"character": 2886
+		},
+		"end": {
+			"line": 102,
+			"column": 28,
+			"character": 2910
+		}
+	},
 	{
 		"code": "css_unused_selector",
 		"message": "Unused CSS selector \".width\"\nhttps://svelte.dev/e/css_unused_selector",
@@ -3699,6 +3731,24 @@ export default function Pagination_1($$renderer, $$props) {
 		$.bind_props($$props, { noOfPage });
 	});
 }
+=== 381 src/lib/components/common/pagination.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 73,
+			"column": 13,
+			"character": 3495
+		},
+		"end": {
+			"line": 73,
+			"column": 65,
+			"character": 3547
+		}
+	}
+]
+
 === 3886 src/lib/components/common/status-cell.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Undo, Package2 } from '@lucide/svelte';
@@ -5747,6 +5797,24 @@ export default function Cart_sidebar($$renderer, $$props) {
 		$$renderer.subsume($$inner_renderer);
 	});
 }
+=== 312 src/lib/components/nav/cart-sidebar.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 138,
+			"column": 3,
+			"character": 4855
+		},
+		"end": {
+			"line": 138,
+			"column": 23,
+			"character": 4875
+		}
+	}
+]
+
 === 371 src/lib/components/nav/main-nav.svelte	css
 
 	[data-theme='default'] .ed-nav-link {
@@ -6040,6 +6108,24 @@ export default function Mega_menu($$renderer, $$props) {
 		}
 	});
 }
+=== 380 src/lib/components/nav/mega-menu.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 43,
+			"column": 2,
+			"character": 1683
+		},
+		"end": {
+			"line": 43,
+			"column": 40,
+			"character": 1721
+		}
+	}
+]
+
 === 3276 src/lib/components/nav/ms-search-renderer.svelte	js
 import * as $ from 'svelte/internal/server';
 import { meilisearchService } from '$lib/core/services/index.js';
@@ -6938,6 +7024,38 @@ export default function Blocks($$renderer, $$props) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 754 src/lib/components/page-blocks/blocks.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 20,
+			"column": 3,
+			"character": 893
+		},
+		"end": {
+			"line": 20,
+			"column": 70,
+			"character": 960
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 21,
+			"column": 3,
+			"character": 964
+		},
+		"end": {
+			"line": 21,
+			"column": 74,
+			"character": 1035
+		}
+	}
+]
+
 === 5737 src/lib/components/page-blocks/blocks/banner-block.svelte	js
 import * as $ from 'svelte/internal/server';
 import LazyImg from '$lib/core/components/image/lazy-img.svelte';
@@ -7117,6 +7235,24 @@ export default function Banner_block($$renderer, $$props) {
 		$$renderer.push(`</div>`);
 	});
 }
+=== 380 src/lib/components/page-blocks/blocks/banner-block.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 53,
+			"column": 4,
+			"character": 1554
+		},
+		"end": {
+			"line": 53,
+			"column": 47,
+			"character": 1597
+		}
+	}
+]
+
 === 3821 src/lib/components/page-blocks/blocks/collection-carousel.svelte	js
 import * as $ from 'svelte/internal/server';
 import Product from '$lib/components/product-catalogue/product-card.svelte';
@@ -7315,6 +7451,24 @@ export default function Collection_grid($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div></div>`);
 	});
 }
+=== 380 src/lib/components/page-blocks/blocks/collection-grid.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 40,
+			"column": 3,
+			"character": 1694
+		},
+		"end": {
+			"line": 40,
+			"column": 55,
+			"character": 1746
+		}
+	}
+]
+
 === 1251 src/lib/components/page-blocks/blocks/collection.svelte	js
 import * as $ from 'svelte/internal/server';
 import Skeleton from '$lib/components/ui/skeleton/skeleton.svelte';
@@ -8249,7 +8403,7 @@ export default function Desktop_filter($$renderer, $$props) {
 		$$renderer.subsume($$inner_renderer);
 	});
 }
-=== 501 src/lib/components/product-catalogue/desktop-filter.svelte	warnings.json
+=== 2398 src/lib/components/product-catalogue/desktop-filter.svelte	warnings.json
 [
 	{
 		"code": "a11y_autofocus",
@@ -8266,6 +8420,48 @@ export default function Desktop_filter($$renderer, $$props) {
 		}
 	},
 	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 136,
+			"column": 5,
+			"character": 5005
+		},
+		"end": {
+			"line": 136,
+			"column": 75,
+			"character": 5075
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 138,
+			"column": 6,
+			"character": 5126
+		},
+		"end": {
+			"line": 138,
+			"column": 88,
+			"character": 5208
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 162,
+			"column": 6,
+			"character": 6302
+		},
+		"end": {
+			"line": 162,
+			"column": 88,
+			"character": 6384
+		}
+	},
+	{
 		"code": "a11y_autofocus",
 		"message": "Avoid using autofocus\nhttps://svelte.dev/e/a11y_autofocus",
 		"start": {
@@ -8277,6 +8473,34 @@ export default function Desktop_filter($$renderer, $$props) {
 			"line": 196,
 			"column": 15,
 			"character": 7912
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 239,
+			"column": 5,
+			"character": 9233
+		},
+		"end": {
+			"line": 239,
+			"column": 63,
+			"character": 9291
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 344,
+			"column": 7,
+			"character": 14740
+		},
+		"end": {
+			"line": 344,
+			"column": 76,
+			"character": 14809
 		}
 	}
 ]
@@ -8338,11 +8562,11 @@ export default function Featured_products_grid($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
-=== 1081 src/lib/components/product-catalogue/featured-products-grid.svelte	warnings.json
+=== 1105 src/lib/components/product-catalogue/featured-products-grid.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `loadMore`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `loadMore`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 6,
 			"column": 56,
@@ -8356,7 +8580,7 @@ export default function Featured_products_grid($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `loading`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `loading`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 6,
 			"column": 66,
@@ -8370,7 +8594,7 @@ export default function Featured_products_grid($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `hasMore`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `hasMore`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 6,
 			"column": 75,
@@ -8620,11 +8844,11 @@ export default function Listing_grid($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
-=== 361 src/lib/components/product-catalogue/listing-grid.svelte	warnings.json
+=== 678 src/lib/components/product-catalogue/listing-grid.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 19,
 			"column": 30,
@@ -8634,6 +8858,20 @@ export default function Listing_grid($$renderer, $$props) {
 			"line": 19,
 			"column": 34,
 			"character": 921
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 126,
+			"column": 7,
+			"character": 4563
+		},
+		"end": {
+			"line": 126,
+			"column": 25,
+			"character": 4581
 		}
 	}
 ]
@@ -9461,6 +9699,38 @@ export default function Mobile_filter($$renderer, $$props) {
 		$.bind_props($$props, { selectedSort });
 	});
 }
+=== 763 src/lib/components/product-catalogue/mobile-filter.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 214,
+			"column": 9,
+			"character": 8872
+		},
+		"end": {
+			"line": 214,
+			"column": 92,
+			"character": 8955
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 299,
+			"column": 6,
+			"character": 13740
+		},
+		"end": {
+			"line": 299,
+			"column": 89,
+			"character": 13823
+		}
+	}
+]
+
 === 3988 src/lib/components/product-catalogue/pincode-check.svelte	js
 import * as $ from 'svelte/internal/server';
 import LoadingDots from '$lib/core/components/common/loading-dots.svelte';
@@ -9831,11 +10101,11 @@ export default function Product_card($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
-=== 2183 src/lib/components/product-catalogue/product-card.svelte	warnings.json
+=== 2231 src/lib/components/product-catalogue/product-card.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `product`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `product`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 26,
 			"column": 18,
@@ -9849,7 +10119,7 @@ export default function Product_card($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `product`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `product`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 26,
 			"column": 33,
@@ -9863,7 +10133,7 @@ export default function Product_card($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `product`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `product`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 26,
 			"column": 47,
@@ -9877,7 +10147,7 @@ export default function Product_card($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `product`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `product`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 26,
 			"column": 76,
@@ -9891,7 +10161,7 @@ export default function Product_card($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `product`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `product`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 26,
 			"column": 90,
@@ -9905,7 +10175,7 @@ export default function Product_card($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `product`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `product`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 26,
 			"column": 107,
@@ -10943,6 +11213,24 @@ export default function Carousel_content($$renderer, $$props) {
 		$.bind_props($$props, { ref });
 	});
 }
+=== 307 src/lib/components/ui/carousel/carousel-content.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 16,
+			"column": 1,
+			"character": 571
+		},
+		"end": {
+			"line": 24,
+			"column": 3,
+			"character": 811
+		}
+	}
+]
+
 === 791 src/lib/components/ui/carousel/carousel-item.svelte	js
 import * as $ from 'svelte/internal/server';
 import { getEmblaContext } from './context.js';
@@ -11195,11 +11483,11 @@ export default function Carousel($$renderer, $$props) {
 		$$renderer.push(`<!----></div>`);
 	});
 }
-=== 1084 src/lib/components/ui/carousel/carousel.svelte	warnings.json
+=== 1108 src/lib/components/ui/carousel/carousel.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `orientation`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `orientation`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 11,
 			"column": 2,
@@ -11213,7 +11501,7 @@ export default function Carousel($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `opts`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `opts`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 15,
 			"column": 11,
@@ -11227,7 +11515,7 @@ export default function Carousel($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `plugins`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `plugins`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 16,
 			"column": 2,
@@ -16881,6 +17169,24 @@ export default function Sidebar_menu_button($$renderer, $$props) {
 		$.bind_props($$props, { ref });
 	});
 }
+=== 380 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 68,
+			"column": 1,
+			"character": 2969
+		},
+		"end": {
+			"line": 68,
+			"column": 54,
+			"character": 3022
+		}
+	}
+]
+
 === 563 src/lib/components/ui/sidebar/sidebar-menu-item.svelte	js
 import * as $ from 'svelte/internal/server';
 import { cn } from '$lib/core/utils';
@@ -17871,6 +18177,24 @@ export default function Loading_dots($$renderer) {
 
 	$$renderer.push(`<span${$.attr_class('loading-dots svelte-1i86j2l', void 0, { 'visible': visible })}><span class="dot svelte-1i86j2l"></span> <span class="dot svelte-1i86j2l"></span> <span class="dot svelte-1i86j2l"></span></span>`);
 }
+=== 342 src/lib/core/components/common/loading-dots.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 27,
+			"character": 112
+		},
+		"end": {
+			"line": 6,
+			"column": 40,
+			"character": 125
+		}
+	}
+]
+
 === 1009 src/lib/core/components/common/theme-provider.svelte	js
 import * as $ from 'svelte/internal/server';
 import { page } from '$app/state';
@@ -18190,11 +18514,11 @@ export default function Klaviyo_plugin($$renderer, $$props) {
 		let identifiedEmail = '';
 	});
 }
-=== 364 src/lib/core/components/plugins/klaviyo-plugin.svelte	warnings.json
+=== 372 src/lib/core/components/plugins/klaviyo-plugin.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `storeData`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `storeData`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 9,
 			"column": 62,
@@ -18355,11 +18679,11 @@ export default function Share_button($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div>`);
 	});
 }
-=== 6188 src/lib/core/components/plugins/share-button.svelte	warnings.json
+=== 6300 src/lib/core/components/plugins/share-button.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `productName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `productName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 24,
 			"column": 33,
@@ -18373,7 +18697,7 @@ export default function Share_button($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `url`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `url`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 24,
 			"column": 48,
@@ -18387,7 +18711,7 @@ export default function Share_button($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `productName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `productName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 47,
@@ -18401,7 +18725,7 @@ export default function Share_button($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `url`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `url`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 66,
@@ -18415,7 +18739,7 @@ export default function Share_button($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `url`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `url`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 34,
 			"column": 53,
@@ -18429,7 +18753,7 @@ export default function Share_button($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `productName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `productName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 34,
 			"column": 66,
@@ -18443,7 +18767,7 @@ export default function Share_button($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `productName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `productName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 39,
 			"column": 51,
@@ -18457,7 +18781,7 @@ export default function Share_button($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `url`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `url`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 39,
 			"column": 193,
@@ -18471,7 +18795,7 @@ export default function Share_button($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `url`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `url`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 44,
 			"column": 57,
@@ -18485,7 +18809,7 @@ export default function Share_button($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `productImage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `productImage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 44,
 			"column": 70,
@@ -18499,7 +18823,7 @@ export default function Share_button($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `productName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `productName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 44,
 			"column": 98,
@@ -18513,7 +18837,7 @@ export default function Share_button($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `url`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `url`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 49,
 			"column": 64,
@@ -18527,7 +18851,7 @@ export default function Share_button($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `productName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `productName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 54,
 			"column": 112,
@@ -18541,7 +18865,7 @@ export default function Share_button($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `url`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `url`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 54,
 			"column": 132,
@@ -18644,6 +18968,24 @@ export default function ThemeSections($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div>`);
 	});
 }
+=== 380 src/lib/theme/ThemeSections.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 28,
+			"column": 2,
+			"character": 1057
+		},
+		"end": {
+			"line": 28,
+			"column": 43,
+			"character": 1098
+		}
+	}
+]
+
 === 18946 src/lib/theme/default/DefaultHomepage.svelte	css
 
 	/* The --ed-* token set (canvas / surface / ink / soft / line / radius / display / body) is
@@ -20030,6 +20372,52 @@ export default function DefaultHomepage($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
+=== 1077 src/lib/theme/default/DefaultHomepage.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 276,
+			"column": 17,
+			"character": 10596
+		},
+		"end": {
+			"line": 276,
+			"column": 37,
+			"character": 10616
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 499,
+			"column": 7,
+			"character": 17581
+		},
+		"end": {
+			"line": 499,
+			"column": 52,
+			"character": 17626
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 542,
+			"column": 5,
+			"character": 18879
+		},
+		"end": {
+			"line": 542,
+			"column": 43,
+			"character": 18917
+		}
+	}
+]
+
 === 4843 src/lib/theme/default/DefaultProductCard.svelte	css
 
 	.dpc.svelte-zzwhth {
@@ -21429,8 +21817,22 @@ export default function LimeHomepage($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div></section></div>`);
 	});
 }
-=== 1143 src/lib/theme/lime/LimeHomepage.svelte	warnings.json
+=== 1522 src/lib/theme/lime/LimeHomepage.svelte	warnings.json
 [
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 144,
+			"column": 5,
+			"character": 4756
+		},
+		"end": {
+			"line": 144,
+			"column": 47,
+			"character": 4798
+		}
+	},
 	{
 		"code": "css_unused_selector",
 		"message": "Unused CSS selector \".lime-product img\"\nhttps://svelte.dev/e/css_unused_selector",
@@ -22009,6 +22411,24 @@ export default function LimeProductCard($$renderer, $$props) {
 		}
 	});
 }
+=== 345 src/lib/theme/lime/LimeProductCard.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 51,
+			"column": 6,
+			"character": 2198
+		},
+		"end": {
+			"line": 51,
+			"column": 36,
+			"character": 2228
+		}
+	}
+]
+
 === 1271 src/lib/theme/lime/ui/ll-button.svelte	css
 
 	.ll-btn.svelte-kb7xdd {
@@ -22151,6 +22571,38 @@ export default function Ll_button($$renderer, $$props) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 685 src/lib/theme/lime/ui/ll-button.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 38,
+			"column": 2,
+			"character": 851
+		},
+		"end": {
+			"line": 38,
+			"column": 27,
+			"character": 876
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 50,
+			"column": 2,
+			"character": 1121
+		},
+		"end": {
+			"line": 50,
+			"column": 27,
+			"character": 1146
+		}
+	}
+]
+
 === 355 src/lib/theme/lime/ui/ll-heading.svelte	css
 
 	.ll-heading-title.svelte-1t1774b {
@@ -23345,6 +23797,24 @@ export default function NoorProductCard($$renderer, $$props) {
 		}
 	});
 }
+=== 345 src/lib/theme/noor/NoorProductCard.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 42,
+			"column": 6,
+			"character": 2042
+		},
+		"end": {
+			"line": 42,
+			"column": 36,
+			"character": 2072
+		}
+	}
+]
+
 === 17162 src/lib/theme/organic/OrganicHomepage.svelte	css
 
 	.organic-container.svelte-1nhk12g {
@@ -24402,6 +24872,66 @@ export default function OrganicHomepage($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div></div></section>`);
 	});
 }
+=== 1519 src/lib/theme/organic/OrganicHomepage.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 128,
+			"column": 4,
+			"character": 3899
+		},
+		"end": {
+			"line": 128,
+			"column": 54,
+			"character": 3949
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 185,
+			"column": 5,
+			"character": 5590
+		},
+		"end": {
+			"line": 185,
+			"column": 40,
+			"character": 5625
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 249,
+			"column": 4,
+			"character": 7771
+		},
+		"end": {
+			"line": 249,
+			"column": 50,
+			"character": 7817
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 309,
+			"column": 0,
+			"character": 9740
+		},
+		"end": {
+			"line": 309,
+			"column": 56,
+			"character": 9796
+		}
+	}
+]
+
 === 2869 src/lib/theme/sections/banner.svelte	js
 import * as $ from 'svelte/internal/server';
 import { getImageCDNUrl } from '@misiki/kitcommerce-core/utils';
@@ -25410,11 +25940,11 @@ export default function _page($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
-=== 2139 src/routes/(legal)/p/[slug]/+page.svelte	warnings.json
+=== 2187 src/routes/(legal)/p/[slug]/+page.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 7,
 			"column": 16,
@@ -25428,7 +25958,7 @@ export default function _page($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 7,
 			"column": 39,
@@ -25442,7 +25972,7 @@ export default function _page($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 8,
 			"column": 22,
@@ -25456,7 +25986,7 @@ export default function _page($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 8,
 			"column": 51,
@@ -25470,7 +26000,7 @@ export default function _page($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 9,
 			"column": 19,
@@ -25484,7 +26014,7 @@ export default function _page($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 9,
 			"column": 45,
@@ -25751,6 +26281,38 @@ export default function _layout($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
+=== 725 src/routes/(my)/+layout.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 95,
+			"column": 2,
+			"character": 3488
+		},
+		"end": {
+			"line": 95,
+			"column": 26,
+			"character": 3512
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 107,
+			"column": 5,
+			"character": 4158
+		},
+		"end": {
+			"line": 107,
+			"column": 109,
+			"character": 4262
+		}
+	}
+]
+
 === 4112 src/routes/(my)/my/+page.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25884,7 +26446,7 @@ export default function _page($$renderer, $$props) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 86,
 			"column": 5,
@@ -26997,6 +27559,38 @@ export default function _page($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div>`);
 	});
 }
+=== 761 src/routes/(my)/my/orders/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 127,
+			"column": 6,
+			"character": 4802
+		},
+		"end": {
+			"line": 127,
+			"column": 53,
+			"character": 4849
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 128,
+			"column": 6,
+			"character": 4857
+		},
+		"end": {
+			"line": 128,
+			"column": 68,
+			"character": 4919
+		}
+	}
+]
+
 === 41 src/routes/(my)/my/orders/[id]/+page.svelte	css
 
 	body {
@@ -28239,11 +28833,11 @@ export default function _page($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
-=== 703 src/routes/(www)/+page.svelte	warnings.json
+=== 711 src/routes/(www)/+page.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 40,
 			"column": 15,
@@ -28257,7 +28851,7 @@ export default function _page($$renderer, $$props) {
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 184,
 			"column": 1,
@@ -31964,11 +32558,11 @@ export default function Payment($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div></div>`);
 	});
 }
-=== 370 src/routes/(www)/checkout/payment/payment.svelte	warnings.json
+=== 378 src/routes/(www)/checkout/payment/payment.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `paymentModule`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `paymentModule`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 18,
 			"column": 19,
@@ -32250,11 +32844,11 @@ export default function Review($$renderer, $$props) {
 		$$renderer.push(`<!----></div></div></div></div>`);
 	});
 }
-=== 370 src/routes/(www)/checkout/payment/review.svelte	warnings.json
+=== 378 src/routes/(www)/checkout/payment/review.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `paymentModule`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `paymentModule`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 13,
 			"column": 19,
@@ -35108,6 +35702,66 @@ export default function Product_gallery($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div></div>`);
 	});
 }
+=== 1519 src/routes/(www)/products/[slug]/components/product-gallery.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 93,
+			"column": 5,
+			"character": 2860
+		},
+		"end": {
+			"line": 93,
+			"column": 43,
+			"character": 2898
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 166,
+			"column": 5,
+			"character": 5365
+		},
+		"end": {
+			"line": 166,
+			"column": 43,
+			"character": 5403
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 265,
+			"column": 6,
+			"character": 8850
+		},
+		"end": {
+			"line": 265,
+			"column": 44,
+			"character": 8888
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 299,
+			"column": 5,
+			"character": 10181
+		},
+		"end": {
+			"line": 299,
+			"column": 43,
+			"character": 10219
+		}
+	}
+]
+
 === 535 src/routes/(www)/products/[slug]/components/product-meta-data-section.svelte	css
 
 	/* Refined Editorial — default theme only. Hairline definition blocks, no card+shadow. */
@@ -35756,6 +36410,38 @@ export default function Product_reviews_section($$renderer, $$props) {
 		$$renderer.subsume($$inner_renderer);
 	});
 }
+=== 761 src/routes/(www)/products/[slug]/components/product-reviews-section.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 176,
+			"column": 5,
+			"character": 6950
+		},
+		"end": {
+			"line": 176,
+			"column": 43,
+			"character": 6988
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 177,
+			"column": 5,
+			"character": 6994
+		},
+		"end": {
+			"line": 177,
+			"column": 51,
+			"character": 7040
+		}
+	}
+]
+
 === 746 src/routes/(www)/products/[slug]/components/product-specifications.svelte	css
 
 	/* Refined Editorial — default theme only. */

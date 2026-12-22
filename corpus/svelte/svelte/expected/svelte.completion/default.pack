@@ -393,8 +393,8 @@ https://svelte.dev/e/js_parse_error
 3:2 127 0 b33a8b9185ae0ff7
 
 === 53 packages/svelte/tests/compiler-errors/samples/malformed-snippet-2/main.svelte	error.txt
-Expected token )
-https://svelte.dev/e/expected_token
+Unexpected token
+https://svelte.dev/e/js_parse_error
 
 === 53 packages/svelte/tests/compiler-errors/samples/malformed-snippet/main.svelte	error.txt
 Expected token }
@@ -30479,8 +30479,8 @@ https://svelte.dev/e/js_parse_error
 Unexpected keyword 'case'
 https://svelte.dev/e/js_parse_error
 
-=== 53 packages/svelte/tests/validator/samples/each-block-invalid-context-destructured/input.svelte	error.txt
-Unexpected token
+=== 62 packages/svelte/tests/validator/samples/each-block-invalid-context-destructured/input.svelte	error.txt
+Unexpected keyword 'case'
 https://svelte.dev/e/js_parse_error
 
 === 110 packages/svelte/tests/validator/samples/each-block-invalid-context/input.svelte	error.txt

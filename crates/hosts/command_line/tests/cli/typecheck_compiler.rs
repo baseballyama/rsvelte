@@ -176,7 +176,7 @@ fn typecheck_drops_the_warnings_the_warning_filter_of_svelte_config_rejects() {
     assert_eq!(
         report,
         "src/A.svelte(3,12): warning state_referenced_locally: This reference only captures the \
-         initial value of `n`. Did you mean to reference it inside a closure instead?\n\
+         initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\n\
          https://svelte.dev/e/state_referenced_locally\n"
             .native(),
     );

@@ -21,8 +21,22 @@ export default function Device($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
-=== 315 apps/docs/src/lib/components/Device.svelte	warnings.json
+=== 678 apps/docs/src/lib/components/Device.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mousemove` to listen to the mousemove event is deprecated. Use the event attribute `onmousemove` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 45,
+			"column": 1,
+			"character": 934
+		},
+		"end": {
+			"line": 45,
+			"column": 35,
+			"character": 968
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -379,7 +393,7 @@ export default function AllComponents($$renderer, $$props) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 37,
 			"column": 7,
@@ -393,7 +407,7 @@ export default function AllComponents($$renderer, $$props) {
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 54,
 			"column": 6,
@@ -421,7 +435,7 @@ export default function AllComponents($$renderer, $$props) {
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 58,
 			"column": 6,
@@ -532,7 +546,7 @@ export default function Features($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 20,
 			"column": 7,
@@ -648,7 +662,7 @@ export default function NextSteps($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 29,
 			"column": 5,
@@ -1064,6 +1078,24 @@ export default function _page($$renderer) {
 
 	if ($$store_subs) $.unsubscribe_stores($$store_subs);
 }
+=== 362 apps/docs/src/routes/+page.svelte	warnings.json
+[
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 58,
+			"column": 27,
+			"character": 1868
+		},
+		"end": {
+			"line": 58,
+			"column": 42,
+			"character": 1883
+		}
+	}
+]
+
 === 874 configuration/storybook/ThemeDecorator.svelte	js
 import * as $ from 'svelte/internal/server';
 import { onMount } from 'svelte';
@@ -1180,8 +1212,50 @@ export default function Use_click_outside_stories($$renderer) {
 	Story($$renderer, { name: 'use-click-outside', id: 'useClickOutsideStory' });
 	$$renderer.push(`<!---->`);
 }
-=== 347 packages/svelteui-composables/src/actions/use-click-outside/use-click-outside.stories.svelte	warnings.json
+=== 1301 packages/svelteui-composables/src/actions/use-click-outside/use-click-outside.stories.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 10,
+			"character": 270
+		},
+		"end": {
+			"line": 11,
+			"column": 18,
+			"character": 278
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 12,
+			"column": 6,
+			"character": 286
+		},
+		"end": {
+			"line": 12,
+			"column": 74,
+			"character": 354
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 13,
+			"column": 10,
+			"character": 366
+		},
+		"end": {
+			"line": 13,
+			"column": 40,
+			"character": 396
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`open` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -1268,8 +1342,50 @@ export default function Use_focus_trap_stories($$renderer) {
 	Story($$renderer, { name: 'use-focus-trap', id: 'useFocusTrapStory' });
 	$$renderer.push(`<!---->`);
 }
-=== 350 packages/svelteui-composables/src/actions/use-focus-trap/use-focus-trap.stories.svelte	warnings.json
+=== 1303 packages/svelteui-composables/src/actions/use-focus-trap/use-focus-trap.stories.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 10,
+			"character": 307
+		},
+		"end": {
+			"line": 11,
+			"column": 18,
+			"character": 315
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 12,
+			"column": 9,
+			"character": 326
+		},
+		"end": {
+			"line": 12,
+			"column": 44,
+			"character": 361
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 15,
+			"column": 6,
+			"character": 441
+		},
+		"end": {
+			"line": 15,
+			"column": 28,
+			"character": 463
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`active` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -1323,8 +1439,36 @@ export default function Use_move_stories($$renderer) {
 	Story($$renderer, { name: 'use-move', id: 'useMoveStory' });
 	$$renderer.push(`<!---->`);
 }
-=== 2146 packages/svelteui-composables/src/actions/use-move/use-move.stories.svelte	warnings.json
+=== 2761 packages/svelteui-composables/src/actions/use-move/use-move.stories.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 21,
+			"column": 10,
+			"character": 435
+		},
+		"end": {
+			"line": 21,
+			"column": 18,
+			"character": 443
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 23,
+			"column": 2,
+			"character": 453
+		},
+		"end": {
+			"line": 23,
+			"column": 10,
+			"character": 461
+		}
+	},
 	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:move:start` to listen to the move:start event is deprecated. Use the event attribute `onmove:start` instead\nhttps://svelte.dev/e/event_directive_deprecated",
@@ -1493,8 +1637,36 @@ export default function Use_debounce_stories($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
-=== 699 packages/svelteui-composables/src/utilities/use-debounce/use-debounce.stories.svelte	warnings.json
+=== 1348 packages/svelteui-composables/src/utilities/use-debounce/use-debounce.stories.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 19,
+			"column": 10,
+			"character": 420
+		},
+		"end": {
+			"line": 19,
+			"column": 18,
+			"character": 428
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 21,
+			"column": 10,
+			"character": 464
+		},
+		"end": {
+			"line": 21,
+			"column": 30,
+			"character": 484
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`updated` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -1532,6 +1704,24 @@ import { focus } from '$clib/actions/use-focus/use-focus';
 export default function Use_focus($$renderer) {
 	$$renderer.push(`<input id="focus"/>`);
 }
+=== 307 packages/svelteui-composables/test/actions/components/use-focus.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 5,
+			"column": 18,
+			"character": 108
+		},
+		"end": {
+			"line": 5,
+			"column": 27,
+			"character": 117
+		}
+	}
+]
+
 === 10940 packages/svelteui-core/src/components/Accordion/Accordion.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -1946,8 +2136,148 @@ export default function Accordion_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
-=== 701 packages/svelteui-core/src/components/Accordion/Accordion.stories.svelte	warnings.json
+=== 5301 packages/svelteui-core/src/components/Accordion/Accordion.stories.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 10,
+			"column": 10,
+			"character": 237
+		},
+		"end": {
+			"line": 10,
+			"column": 18,
+			"character": 245
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 13,
+			"column": 8,
+			"character": 342
+		},
+		"end": {
+			"line": 13,
+			"column": 22,
+			"character": 356
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 19,
+			"column": 8,
+			"character": 658
+		},
+		"end": {
+			"line": 19,
+			"column": 22,
+			"character": 672
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 24,
+			"column": 8,
+			"character": 904
+		},
+		"end": {
+			"line": 24,
+			"column": 22,
+			"character": 918
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 38,
+			"column": 8,
+			"character": 1439
+		},
+		"end": {
+			"line": 38,
+			"column": 22,
+			"character": 1453
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 44,
+			"column": 8,
+			"character": 1764
+		},
+		"end": {
+			"line": 44,
+			"column": 22,
+			"character": 1778
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 49,
+			"column": 8,
+			"character": 2010
+		},
+		"end": {
+			"line": 49,
+			"column": 22,
+			"character": 2024
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 59,
+			"column": 8,
+			"character": 2458
+		},
+		"end": {
+			"line": 59,
+			"column": 22,
+			"character": 2472
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 65,
+			"column": 8,
+			"character": 2774
+		},
+		"end": {
+			"line": 65,
+			"column": 22,
+			"character": 2788
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 70,
+			"column": 8,
+			"character": 3020
+		},
+		"end": {
+			"line": 70,
+			"column": 22,
+			"character": 3034
+		}
+	},
 	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
@@ -1960,6 +2290,48 @@ export default function Accordion_stories($$renderer) {
 			"line": 82,
 			"column": 4,
 			"character": 3477
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 87,
+			"column": 8,
+			"character": 3577
+		},
+		"end": {
+			"line": 87,
+			"column": 22,
+			"character": 3591
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 93,
+			"column": 8,
+			"character": 3893
+		},
+		"end": {
+			"line": 93,
+			"column": 22,
+			"character": 3907
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 98,
+			"column": 8,
+			"character": 4139
+		},
+		"end": {
+			"line": 98,
+			"column": 22,
+			"character": 4153
 		}
 	},
 	{
@@ -2092,6 +2464,38 @@ export default function ActionIcon_stories($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
+=== 623 packages/svelteui-core/src/components/ActionIcon/ActionIcon.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 13,
+			"column": 10,
+			"character": 379
+		},
+		"end": {
+			"line": 13,
+			"column": 18,
+			"character": 387
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 24,
+			"character": 452
+		},
+		"end": {
+			"line": 17,
+			"column": 32,
+			"character": 460
+		}
+	}
+]
+
 === 748 packages/svelteui-core/src/components/Alert/Alert.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -2122,6 +2526,24 @@ export default function Alert_stories($$renderer) {
 	Story($$renderer, { name: 'Alert', id: 'alertStory' });
 	$$renderer.push(`<!---->`);
 }
+=== 311 packages/svelteui-core/src/components/Alert/Alert.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 10,
+			"character": 197
+		},
+		"end": {
+			"line": 8,
+			"column": 18,
+			"character": 205
+		}
+	}
+]
+
 === 2573 packages/svelteui-core/src/components/AppShell/AppShell.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -2220,6 +2642,38 @@ export default function AppShell_stories($$renderer) {
 	Story($$renderer, { name: 'App Shell', id: 'appShellStory' });
 	$$renderer.push(`<!---->`);
 }
+=== 717 packages/svelteui-core/src/components/AppShell/AppShell.stories.svelte	warnings.json
+[
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 14,
+			"column": 10,
+			"character": 400
+		},
+		"end": {
+			"line": 14,
+			"column": 23,
+			"character": 413
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 23,
+			"column": 10,
+			"character": 661
+		},
+		"end": {
+			"line": 23,
+			"column": 23,
+			"character": 674
+		}
+	}
+]
+
 === 1481 packages/svelteui-core/src/components/AspectRatio/AspectRatio.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -2279,6 +2733,24 @@ export default function AspectRatio_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 311 packages/svelteui-core/src/components/AspectRatio/AspectRatio.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 10,
+			"character": 250
+		},
+		"end": {
+			"line": 9,
+			"column": 18,
+			"character": 258
+		}
+	}
+]
+
 === 1570 packages/svelteui-core/src/components/Badge/Badge.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -2346,6 +2818,24 @@ export default function Badge_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 311 packages/svelteui-core/src/components/Badge/Badge.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 10,
+			"character": 232
+		},
+		"end": {
+			"line": 9,
+			"column": 18,
+			"character": 240
+		}
+	}
+]
+
 === 2305 packages/svelteui-core/src/components/Blockquote/Blockquote.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -2425,6 +2915,38 @@ export default function Blockquote_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 633 packages/svelteui-core/src/components/Blockquote/Blockquote.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 15,
+			"column": 10,
+			"character": 707
+		},
+		"end": {
+			"line": 15,
+			"column": 18,
+			"character": 715
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 20,
+			"column": 4,
+			"character": 802
+		},
+		"end": {
+			"line": 20,
+			"column": 65,
+			"character": 863
+		}
+	}
+]
+
 === 5050 packages/svelteui-core/src/components/Breadcrumbs/Breadcrumbs.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Story, Template } from '@storybook/addon-svelte-csf';
@@ -2645,6 +3167,80 @@ export default function Breadcrumbs_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 1745 packages/svelteui-core/src/components/Breadcrumbs/Breadcrumbs.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 10,
+			"column": 10,
+			"character": 332
+		},
+		"end": {
+			"line": 10,
+			"column": 18,
+			"character": 340
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 22,
+			"column": 17,
+			"character": 737
+		},
+		"end": {
+			"line": 22,
+			"column": 28,
+			"character": 748
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 25,
+			"column": 17,
+			"character": 824
+		},
+		"end": {
+			"line": 25,
+			"column": 28,
+			"character": 835
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 35,
+			"column": 17,
+			"character": 1140
+		},
+		"end": {
+			"line": 35,
+			"column": 28,
+			"character": 1151
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 38,
+			"column": 17,
+			"character": 1227
+		},
+		"end": {
+			"line": 38,
+			"column": 28,
+			"character": 1238
+		}
+	}
+]
+
 === 1104 packages/svelteui-core/src/components/Burger/Burger.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -2690,8 +3286,50 @@ export default function Burger_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
-=== 350 packages/svelteui-core/src/components/Burger/Burger.stories.svelte	warnings.json
+=== 1338 packages/svelteui-core/src/components/Burger/Burger.stories.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 10,
+			"character": 259
+		},
+		"end": {
+			"line": 11,
+			"column": 18,
+			"character": 267
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 12,
+			"column": 18,
+			"character": 287
+		},
+		"end": {
+			"line": 12,
+			"column": 53,
+			"character": 322
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 18,
+			"column": 48,
+			"character": 500
+		},
+		"end": {
+			"line": 18,
+			"column": 83,
+			"character": 535
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`opened` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -2967,6 +3605,52 @@ export default function Button_stories($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
+=== 982 packages/svelteui-core/src/components/Button/Button.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 10,
+			"character": 417
+		},
+		"end": {
+			"line": 14,
+			"column": 18,
+			"character": 425
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 18,
+			"column": 24,
+			"character": 486
+		},
+		"end": {
+			"line": 18,
+			"column": 32,
+			"character": 494
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 47,
+			"column": 14,
+			"character": 1458
+		},
+		"end": {
+			"line": 47,
+			"column": 29,
+			"character": 1473
+		}
+	}
+]
+
 === 5078 packages/svelteui-core/src/components/Card/Card.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -3168,6 +3852,24 @@ export default function Card_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 313 packages/svelteui-core/src/components/Card/Card.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 10,
+			"character": 462
+		},
+		"end": {
+			"line": 14,
+			"column": 18,
+			"character": 470
+		}
+	}
+]
+
 === 1472 packages/svelteui-core/src/components/Checkbox/Checkbox.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -3225,6 +3927,24 @@ export default function Checkbox_stories($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
+=== 313 packages/svelteui-core/src/components/Checkbox/Checkbox.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 12,
+			"column": 10,
+			"character": 338
+		},
+		"end": {
+			"line": 12,
+			"column": 18,
+			"character": 346
+		}
+	}
+]
+
 === 5153 packages/svelteui-core/src/components/Chip/Chip.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Story, Template } from '@storybook/addon-svelte-csf';
@@ -3446,6 +4166,24 @@ export default function Chip_stories($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
+=== 313 packages/svelteui-core/src/components/Chip/Chip.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 10,
+			"character": 396
+		},
+		"end": {
+			"line": 14,
+			"column": 18,
+			"character": 404
+		}
+	}
+]
+
 === 4715 packages/svelteui-core/src/components/Chip/ChipGroup/ChipGroup.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -3662,8 +4400,22 @@ export default function ChipGroup_stories($$renderer) {
 
 	$$renderer.subsume($$inner_renderer);
 }
-=== 353 packages/svelteui-core/src/components/Chip/ChipGroup/ChipGroup.stories.svelte	warnings.json
+=== 663 packages/svelteui-core/src/components/Chip/ChipGroup/ChipGroup.stories.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 10,
+			"character": 422
+		},
+		"end": {
+			"line": 14,
+			"column": 18,
+			"character": 430
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`bindValue` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -3789,8 +4541,64 @@ export default function Collapse_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
-=== 698 packages/svelteui-core/src/components/Collapse/Collapse.stories.svelte	warnings.json
+=== 2019 packages/svelteui-core/src/components/Collapse/Collapse.stories.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 13,
+			"column": 10,
+			"character": 323
+		},
+		"end": {
+			"line": 13,
+			"column": 18,
+			"character": 331
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 15,
+			"column": 2,
+			"character": 344
+		},
+		"end": {
+			"line": 17,
+			"column": 4,
+			"character": 383
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 2,
+			"character": 659
+		},
+		"end": {
+			"line": 33,
+			"column": 4,
+			"character": 698
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 40,
+			"column": 4,
+			"character": 822
+		},
+		"end": {
+			"line": 42,
+			"column": 6,
+			"character": 877
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`open` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -4113,8 +4921,50 @@ export default function FileUpload_stories($$renderer) {
 
 	$$renderer.subsume($$inner_renderer);
 }
-=== 351 packages/svelteui-core/src/components/FileUpload/FileUpload.stories.svelte	warnings.json
+=== 1347 packages/svelteui-core/src/components/FileUpload/FileUpload.stories.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 26,
+			"column": 10,
+			"character": 654
+		},
+		"end": {
+			"line": 26,
+			"column": 18,
+			"character": 662
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:selected` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 44,
+			"column": 3,
+			"character": 1077
+		},
+		"end": {
+			"line": 44,
+			"column": 31,
+			"character": 1105
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 132,
+			"column": 43,
+			"character": 3028
+		},
+		"end": {
+			"line": 132,
+			"column": 69,
+			"character": 3054
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`files` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -4187,6 +5037,24 @@ export default function Flex_stories($$renderer) {
 	Story($$renderer, { name: 'Flex', id: 'FlexStory', args: { gap: 'xl' } });
 	$$renderer.push(`<!---->`);
 }
+=== 311 packages/svelteui-core/src/components/Flex/Flex.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 10,
+			"character": 231
+		},
+		"end": {
+			"line": 9,
+			"column": 18,
+			"character": 239
+		}
+	}
+]
+
 === 1738 packages/svelteui-core/src/components/IconRenderer/IconRenderer.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Story, Template } from '@storybook/addon-svelte-csf';
@@ -4238,6 +5106,24 @@ export default function IconRenderer_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 315 packages/svelteui-core/src/components/IconRenderer/IconRenderer.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 38,
+			"column": 10,
+			"character": 1058
+		},
+		"end": {
+			"line": 38,
+			"column": 18,
+			"character": 1066
+		}
+	}
+]
+
 === 5738 packages/svelteui-core/src/components/IconRenderer/IconRendererUsage.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Story } from '@storybook/addon-svelte-csf';
@@ -4465,6 +5351,52 @@ export default function IconRendererUsage_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 1079 packages/svelteui-core/src/components/IconRenderer/IconRendererUsage.stories.svelte	warnings.json
+[
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 54,
+			"column": 16,
+			"character": 1770
+		},
+		"end": {
+			"line": 54,
+			"column": 31,
+			"character": 1785
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 59,
+			"column": 16,
+			"character": 1889
+		},
+		"end": {
+			"line": 59,
+			"column": 31,
+			"character": 1904
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 72,
+			"column": 7,
+			"character": 2202
+		},
+		"end": {
+			"line": 72,
+			"column": 21,
+			"character": 2216
+		}
+	}
+]
+
 === 3290 packages/svelteui-core/src/components/Input/Input.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -4636,8 +5568,64 @@ export default function Input_stories($$renderer) {
 
 	$$renderer.subsume($$inner_renderer);
 }
-=== 701 packages/svelteui-core/src/components/Input/Input.stories.svelte	warnings.json
+=== 1996 packages/svelteui-core/src/components/Input/Input.stories.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 13,
+			"column": 10,
+			"character": 333
+		},
+		"end": {
+			"line": 13,
+			"column": 18,
+			"character": 341
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 37,
+			"column": 2,
+			"character": 1058
+		},
+		"end": {
+			"line": 39,
+			"column": 20,
+			"character": 1130
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 45,
+			"column": 2,
+			"character": 1235
+		},
+		"end": {
+			"line": 47,
+			"column": 20,
+			"character": 1345
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 46,
+			"column": 11,
+			"character": 1284
+		},
+		"end": {
+			"line": 46,
+			"column": 48,
+			"character": 1321
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -4754,6 +5742,24 @@ export default function JsonInput_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 313 packages/svelteui-core/src/components/JsonInput/JsonInput.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 11,
+			"column": 10,
+			"character": 339
+		},
+		"end": {
+			"line": 11,
+			"column": 18,
+			"character": 347
+		}
+	}
+]
+
 === 2057 packages/svelteui-core/src/components/Loader/Loader.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Story, Template } from '@storybook/addon-svelte-csf';
@@ -4832,6 +5838,24 @@ export default function Loader_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 311 packages/svelteui-core/src/components/Loader/Loader.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 10,
+			"character": 200
+		},
+		"end": {
+			"line": 8,
+			"column": 18,
+			"character": 208
+		}
+	}
+]
+
 === 839 packages/svelteui-core/src/components/Mark/Mark.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Story } from '@storybook/addon-svelte-csf';
@@ -5754,8 +6778,176 @@ export default function Menu_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
-=== 356 packages/svelteui-core/src/components/Menu/Menu.stories.svelte	warnings.json
+=== 4547 packages/svelteui-core/src/components/Menu/Menu.stories.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 18,
+			"column": 10,
+			"character": 593
+		},
+		"end": {
+			"line": 18,
+			"column": 18,
+			"character": 601
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 33,
+			"column": 8,
+			"character": 1004
+		},
+		"end": {
+			"line": 33,
+			"column": 27,
+			"character": 1023
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 47,
+			"column": 10,
+			"character": 1331
+		},
+		"end": {
+			"line": 47,
+			"column": 24,
+			"character": 1345
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 77,
+			"column": 12,
+			"character": 2077
+		},
+		"end": {
+			"line": 77,
+			"column": 26,
+			"character": 2091
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 84,
+			"column": 12,
+			"character": 2257
+		},
+		"end": {
+			"line": 84,
+			"column": 26,
+			"character": 2271
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 91,
+			"column": 12,
+			"character": 2431
+		},
+		"end": {
+			"line": 91,
+			"column": 26,
+			"character": 2445
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 99,
+			"column": 9,
+			"character": 2635
+		},
+		"end": {
+			"line": 99,
+			"column": 72,
+			"character": 2698
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:open` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 101,
+			"column": 2,
+			"character": 2728
+		},
+		"end": {
+			"line": 101,
+			"column": 58,
+			"character": 2784
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 102,
+			"column": 2,
+			"character": 2787
+		},
+		"end": {
+			"line": 102,
+			"column": 59,
+			"character": 2844
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 104,
+			"column": 10,
+			"character": 2858
+		},
+		"end": {
+			"line": 104,
+			"column": 24,
+			"character": 2872
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 116,
+			"column": 10,
+			"character": 3105
+		},
+		"end": {
+			"line": 116,
+			"column": 24,
+			"character": 3119
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 125,
+			"column": 9,
+			"character": 3434
+		},
+		"end": {
+			"line": 125,
+			"column": 42,
+			"character": 3467
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`menuEvents` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -5889,8 +7081,78 @@ export default function Modal_stories($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
-=== 350 packages/svelteui-core/src/components/Modal/Modal.stories.svelte	warnings.json
+=== 2018 packages/svelteui-core/src/components/Modal/Modal.stories.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 23,
+			"column": 10,
+			"character": 507
+		},
+		"end": {
+			"line": 23,
+			"column": 18,
+			"character": 515
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 24,
+			"column": 9,
+			"character": 526
+		},
+		"end": {
+			"line": 24,
+			"column": 30,
+			"character": 547
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 25,
+			"column": 17,
+			"character": 583
+		},
+		"end": {
+			"line": 25,
+			"column": 39,
+			"character": 605
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 41,
+			"column": 9,
+			"character": 1027
+		},
+		"end": {
+			"line": 41,
+			"column": 30,
+			"character": 1048
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 42,
+			"column": 17,
+			"character": 1084
+		},
+		"end": {
+			"line": 42,
+			"column": 39,
+			"character": 1106
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`opened` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -5987,6 +7249,38 @@ export default function NativeSelect_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 633 packages/svelteui-core/src/components/NativeSelect/NativeSelect.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 10,
+			"character": 218
+		},
+		"end": {
+			"line": 8,
+			"column": 18,
+			"character": 226
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 50,
+			"column": 2,
+			"character": 1301
+		},
+		"end": {
+			"line": 50,
+			"column": 58,
+			"character": 1357
+		}
+	}
+]
+
 === 1421 packages/svelteui-core/src/components/NumberInput/NumberInput.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -6051,6 +7345,38 @@ export default function NumberInput_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 631 packages/svelteui-core/src/components/NumberInput/NumberInput.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 10,
+			"character": 269
+		},
+		"end": {
+			"line": 9,
+			"column": 18,
+			"character": 277
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 29,
+			"column": 2,
+			"character": 725
+		},
+		"end": {
+			"line": 31,
+			"column": 20,
+			"character": 797
+		}
+	}
+]
+
 === 781 packages/svelteui-core/src/components/Paper/Paper.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -6145,6 +7471,24 @@ export default function PasswordInput_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 311 packages/svelteui-core/src/components/PasswordInput/PasswordInput.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 10,
+			"character": 221
+		},
+		"end": {
+			"line": 8,
+			"column": 18,
+			"character": 229
+		}
+	}
+]
+
 === 1138 packages/svelteui-core/src/components/Progress/Progress.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -6193,6 +7537,24 @@ export default function Progress_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 311 packages/svelteui-core/src/components/Progress/Progress.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 10,
+			"character": 206
+		},
+		"end": {
+			"line": 8,
+			"column": 18,
+			"character": 214
+		}
+	}
+]
+
 === 5630 packages/svelteui-core/src/components/Radio/Radio.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Story, Template } from '@storybook/addon-svelte-csf';
@@ -6444,8 +7806,22 @@ export default function Radio_stories($$renderer) {
 
 	$$renderer.subsume($$inner_renderer);
 }
-=== 707 packages/svelteui-core/src/components/Radio/Radio.stories.svelte	warnings.json
+=== 1017 packages/svelteui-core/src/components/Radio/Radio.stories.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 16,
+			"column": 10,
+			"character": 496
+		},
+		"end": {
+			"line": 16,
+			"column": 18,
+			"character": 504
+		}
+	},
 	{
 		"code": "non_reactive_update",
 		"message": "`bindValue` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
@@ -6539,6 +7915,24 @@ export default function Stack_stories($$renderer) {
 	Story($$renderer, { name: 'Stack', id: 'stackStory' });
 	$$renderer.push(`<!---->`);
 }
+=== 311 packages/svelteui-core/src/components/Stack/Stack.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 10,
+			"character": 234
+		},
+		"end": {
+			"line": 9,
+			"column": 18,
+			"character": 242
+		}
+	}
+]
+
 === 1164 packages/svelteui-core/src/components/Switch/Switch.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -6588,6 +7982,24 @@ export default function Switch_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 311 packages/svelteui-core/src/components/Switch/Switch.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 10,
+			"character": 200
+		},
+		"end": {
+			"line": 8,
+			"column": 18,
+			"character": 208
+		}
+	}
+]
+
 === 9196 packages/svelteui-core/src/components/Tabs/Tabs.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -6896,6 +8308,38 @@ export default function Tabs_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 635 packages/svelteui-core/src/components/Tabs/Tabs.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 14,
+			"column": 10,
+			"character": 445
+		},
+		"end": {
+			"line": 14,
+			"column": 18,
+			"character": 453
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 65,
+			"column": 3,
+			"character": 3579
+		},
+		"end": {
+			"line": 67,
+			"column": 21,
+			"character": 3653
+		}
+	}
+]
+
 === 743 packages/svelteui-core/src/components/Text/Text.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -6926,6 +8370,24 @@ export default function Text_stories($$renderer) {
 	Story($$renderer, { name: 'Text', id: 'textStory' });
 	$$renderer.push(`<!---->`);
 }
+=== 311 packages/svelteui-core/src/components/Text/Text.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 10,
+			"character": 194
+		},
+		"end": {
+			"line": 8,
+			"column": 18,
+			"character": 202
+		}
+	}
+]
+
 === 1718 packages/svelteui-core/src/components/TextInput/TextInput.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Story, Template } from '@storybook/addon-svelte-csf';
@@ -7012,6 +8474,38 @@ export default function TextInput_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 632 packages/svelteui-core/src/components/TextInput/TextInput.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 9,
+			"column": 10,
+			"character": 263
+		},
+		"end": {
+			"line": 9,
+			"column": 18,
+			"character": 271
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 53,
+			"column": 2,
+			"character": 963
+		},
+		"end": {
+			"line": 55,
+			"column": 20,
+			"character": 1035
+		}
+	}
+]
+
 === 1339 packages/svelteui-core/src/components/Textarea/Textarea.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Story, Template } from '@storybook/addon-svelte-csf';
@@ -7077,6 +8571,24 @@ export default function Textarea_stories($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
+=== 311 packages/svelteui-core/src/components/Textarea/Textarea.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 10,
+			"character": 206
+		},
+		"end": {
+			"line": 8,
+			"column": 18,
+			"character": 214
+		}
+	}
+]
+
 === 746 packages/svelteui-core/src/components/Title/Title.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -7107,6 +8619,24 @@ export default function Title_stories($$renderer) {
 	Story($$renderer, { name: 'Title', id: 'titleStory' });
 	$$renderer.push(`<!---->`);
 }
+=== 311 packages/svelteui-core/src/components/Title/Title.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 10,
+			"character": 197
+		},
+		"end": {
+			"line": 8,
+			"column": 18,
+			"character": 205
+		}
+	}
+]
+
 === 679 packages/svelteui-dates/src/components/Month/Month.stories.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Meta, Template, Story } from '@storybook/addon-svelte-csf';
@@ -7131,6 +8661,24 @@ export default function Month_stories($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
+=== 311 packages/svelteui-dates/src/components/Month/Month.stories.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 8,
+			"column": 10,
+			"character": 192
+		},
+		"end": {
+			"line": 8,
+			"column": 18,
+			"character": 200
+		}
+	}
+]
+
 === 2041 packages/svelteui-demos/src/demos/composables/actions/use-click-outside/usage.svelte	js
 import * as $ from 'svelte/internal/server';
 import { Button, Center, Group, Paper, useSvelteUITheme } from '@svelteuidev/core';
@@ -7214,20 +8762,34 @@ export default function Usage($$renderer, $$props) {
 		});
 	});
 }
-=== 663 packages/svelteui-demos/src/demos/composables/actions/use-click-outside/usage.svelte	warnings.json
+=== 1310 packages/svelteui-demos/src/demos/composables/actions/use-click-outside/usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 39,
+			"column": 2,
+			"character": 943
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 39,
+			"column": 70,
+			"character": 1011
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 42,
+			"column": 11,
+			"character": 1054
+		},
+		"end": {
+			"line": 42,
+			"column": 41,
+			"character": 1084
 		}
 	},
 	{
@@ -7242,6 +8804,20 @@ export default function Usage($$renderer, $$props) {
 			"line": 32,
 			"column": 9,
 			"character": 842
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -7306,20 +8882,20 @@ export default function Usage($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 666 packages/svelteui-demos/src/demos/composables/actions/use-clipboard/usage.svelte	warnings.json
+=== 1013 packages/svelteui-demos/src/demos/composables/actions/use-clipboard/usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:useclipboard` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 51,
+			"column": 2,
+			"character": 1110
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 51,
+			"column": 26,
+			"character": 1134
 		}
 	},
 	{
@@ -7334,6 +8910,20 @@ export default function Usage($$renderer) {
 			"line": 39,
 			"column": 11,
 			"character": 934
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -7390,20 +8980,20 @@ export default function Usage($$renderer, $$props) {
 		});
 	});
 }
-=== 663 packages/svelteui-demos/src/demos/composables/actions/use-download/usage.svelte	warnings.json
+=== 1009 packages/svelteui-demos/src/demos/composables/actions/use-download/usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:usedownload` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 46,
+			"column": 2,
+			"character": 1119
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 46,
+			"column": 55,
+			"character": 1172
 		}
 	},
 	{
@@ -7418,6 +9008,20 @@ export default function Usage($$renderer, $$props) {
 			"line": 36,
 			"column": 9,
 			"character": 897
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -7514,20 +9118,20 @@ export default function Usage($$renderer) {
 
 	$$renderer.subsume($$inner_renderer);
 }
-=== 1013 packages/svelteui-demos/src/demos/composables/actions/use-focus/usage.svelte	warnings.json
+=== 1353 packages/svelteui-demos/src/demos/composables/actions/use-focus/usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 49,
+			"column": 9,
+			"character": 1135
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 49,
+			"column": 30,
+			"character": 1156
 		}
 	},
 	{
@@ -7556,6 +9160,20 @@ export default function Usage($$renderer) {
 			"line": 36,
 			"column": 12,
 			"character": 894
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -7623,20 +9241,20 @@ export default function Target($$renderer, $$props) {
 		$$renderer.subsume($$inner_renderer);
 	});
 }
-=== 665 packages/svelteui-demos/src/demos/composables/actions/use-hot-key/target.svelte	warnings.json
+=== 1007 packages/svelteui-demos/src/demos/composables/actions/use-hot-key/target.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:keydown` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 46,
+			"column": 1,
+			"character": 1098
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 46,
+			"column": 70,
+			"character": 1167
 		}
 	},
 	{
@@ -7651,6 +9269,20 @@ export default function Target($$renderer, $$props) {
 			"line": 35,
 			"column": 10,
 			"character": 857
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -7694,22 +9326,8 @@ export default function Usage($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 688 packages/svelteui-demos/src/demos/composables/actions/use-hot-key/usage.svelte	warnings.json
+=== 993 packages/svelteui-demos/src/demos/composables/actions/use-hot-key/usage.svelte	warnings.json
 [
-	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
 	{
 		"code": "element_invalid_self_closing_tag",
 		"message": "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag",
@@ -7722,6 +9340,34 @@ export default function Usage($$renderer) {
 			"line": 34,
 			"column": 55,
 			"character": 823
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 34,
+			"column": 6,
+			"character": 774
+		},
+		"end": {
+			"line": 34,
+			"column": 52,
+			"character": 820
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -7786,20 +9432,20 @@ export default function Usage($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 1026 packages/svelteui-demos/src/demos/composables/actions/use-io/usage.svelte	warnings.json
+=== 1333 packages/svelteui-demos/src/demos/composables/actions/use-io/usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 44,
+			"column": 7,
+			"character": 1203
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 44,
+			"column": 32,
+			"character": 1228
 		}
 	},
 	{
@@ -7828,6 +9474,20 @@ export default function Usage($$renderer) {
 			"line": 38,
 			"column": 12,
 			"character": 1009
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -7875,8 +9535,22 @@ export default function Usage($$renderer, $$props) {
 		});
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/composables/actions/use-lazy/usage.svelte	warnings.json
+=== 624 packages/svelteui-demos/src/demos/composables/actions/use-lazy/usage.svelte	warnings.json
 [
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 36,
+			"column": 6,
+			"character": 1160
+		},
+		"end": {
+			"line": 36,
+			"column": 88,
+			"character": 1242
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -7950,25 +9624,25 @@ export default function Usage($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 1011 packages/svelteui-demos/src/demos/composables/actions/use-lock-scroll/usage.svelte	warnings.json
+=== 1710 packages/svelteui-demos/src/demos/composables/actions/use-lock-scroll/usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 37,
+			"column": 9,
+			"character": 1055
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 37,
+			"column": 56,
+			"character": 1102
 		}
 	},
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 38,
 			"column": 2,
@@ -7978,6 +9652,20 @@ export default function Usage($$renderer) {
 			"line": 38,
 			"column": 83,
 			"character": 1205
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 38,
+			"column": 65,
+			"character": 1187
+		},
+		"end": {
+			"line": 38,
+			"column": 80,
+			"character": 1202
 		}
 	},
 	{
@@ -7992,6 +9680,20 @@ export default function Usage($$renderer) {
 			"line": 33,
 			"column": 17,
 			"character": 964
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -8060,20 +9762,34 @@ export default function Usage($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 1018 packages/svelteui-demos/src/demos/composables/actions/use-long-press/usage.svelte	warnings.json
+=== 1707 packages/svelteui-demos/src/demos/composables/actions/use-long-press/usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:longpress` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 53,
+			"column": 2,
+			"character": 1118
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 53,
+			"column": 39,
+			"character": 1155
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mouseenter` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 54,
+			"column": 2,
+			"character": 1158
+		},
+		"end": {
+			"line": 54,
+			"column": 41,
+			"character": 1197
 		}
 	},
 	{
@@ -8102,6 +9818,20 @@ export default function Usage($$renderer) {
 			"line": 42,
 			"column": 13,
 			"character": 932
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -8147,20 +9877,20 @@ export default function Usage($$renderer) {
 
 	$$renderer.push(`<div style="position: relative; width: 90%; height: 200px; background-color: lightgrey; margin: 20px;"><div${$.attr_style(`position: absolute; cursor: pointer; background-color: ${moving ? 'green' : 'red'}; width: 20px; height: 20px; left: calc(${$.stringify(position.x * 100)}% - 10px); top: calc(${$.stringify(position.y * 100)}% - 10px);`)}></div></div> <div style="text-align: center; margin-top: 10px;">X: ${$.escape(position.x * 100)}% Y: ${$.escape(position.y * 100)}%</div>`);
 }
-=== 2472 packages/svelteui-demos/src/demos/composables/actions/use-move/usage.svelte	warnings.json
+=== 2778 packages/svelteui-demos/src/demos/composables/actions/use-move/usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 44,
+			"column": 1,
+			"character": 1022
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 44,
+			"column": 9,
+			"character": 1030
 		}
 	},
 	{
@@ -8246,6 +9976,20 @@ export default function Usage($$renderer) {
 			"column": 13,
 			"character": 788
 		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
+		}
 	}
 ]
 
@@ -8283,22 +10027,8 @@ export default function Usage($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 1024 packages/svelteui-demos/src/demos/composables/actions/use-persistent-tab/usage.svelte	warnings.json
+=== 1329 packages/svelteui-demos/src/demos/composables/actions/use-persistent-tab/usage.svelte	warnings.json
 [
-	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
 	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
@@ -8314,6 +10044,20 @@ export default function Usage($$renderer) {
 		}
 	},
 	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 38,
+			"column": 6,
+			"character": 941
+		},
+		"end": {
+			"line": 38,
+			"column": 39,
+			"character": 974
+		}
+	},
+	{
 		"code": "non_reactive_update",
 		"message": "`isNotClosable` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
 		"start": {
@@ -8325,6 +10069,20 @@ export default function Usage($$renderer) {
 			"line": 30,
 			"column": 18,
 			"character": 763
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -8403,20 +10161,20 @@ export default function Usage($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 665 packages/svelteui-demos/src/demos/composables/actions/use-portal/usage.svelte	warnings.json
+=== 1005 packages/svelteui-demos/src/demos/composables/actions/use-portal/usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 53,
+			"column": 9,
+			"character": 1268
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 53,
+			"column": 42,
+			"character": 1301
 		}
 	},
 	{
@@ -8431,6 +10189,20 @@ export default function Usage($$renderer) {
 			"line": 38,
 			"column": 10,
 			"character": 931
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -8530,20 +10302,20 @@ export default function Usage($$renderer, $$props) {
 		});
 	});
 }
-=== 1017 packages/svelteui-demos/src/demos/composables/utilities/use-debounce/usage.svelte	warnings.json
+=== 1357 packages/svelteui-demos/src/demos/composables/utilities/use-debounce/usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 52,
+			"column": 9,
+			"character": 1162
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 52,
+			"column": 29,
+			"character": 1182
 		}
 	},
 	{
@@ -8572,6 +10344,20 @@ export default function Usage($$renderer, $$props) {
 			"line": 41,
 			"column": 12,
 			"character": 981
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -8676,8 +10462,36 @@ export default function Usage($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/composables/utilities/use-eye-dropper/usage.svelte	warnings.json
+=== 1017 packages/svelteui-demos/src/demos/composables/utilities/use-eye-dropper/usage.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 48,
+			"column": 28,
+			"character": 1414
+		},
+		"end": {
+			"line": 48,
+			"column": 51,
+			"character": 1437
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 49,
+			"column": 12,
+			"character": 1451
+		},
+		"end": {
+			"line": 49,
+			"column": 27,
+			"character": 1466
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -8789,8 +10603,22 @@ export default function Usage($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/composables/utilities/use-focus-within/usage.svelte	warnings.json
+=== 624 packages/svelteui-demos/src/demos/composables/utilities/use-focus-within/usage.svelte	warnings.json
 [
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 49,
+			"column": 5,
+			"character": 1241
+		},
+		"end": {
+			"line": 49,
+			"column": 12,
+			"character": 1248
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -8845,8 +10673,22 @@ export default function Persist($$renderer, $$props) {
 		});
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/composables/utilities/use-hash/persist.svelte	warnings.json
+=== 655 packages/svelteui-demos/src/demos/composables/utilities/use-hash/persist.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 29,
+			"column": 9,
+			"character": 626
+		},
+		"end": {
+			"line": 29,
+			"column": 50,
+			"character": 667
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -9063,20 +10905,34 @@ export default function Options($$renderer, $$props) {
 		});
 	});
 }
-=== 665 packages/svelteui-demos/src/demos/composables/utilities/use-raf-fn/options.svelte	warnings.json
+=== 1341 packages/svelteui-demos/src/demos/composables/utilities/use-raf-fn/options.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 35,
+			"column": 9,
+			"character": 870
 		},
 		"end": {
-			"line": 1,
+			"line": 35,
+			"column": 33,
+			"character": 894
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 36,
+			"column": 9,
+			"character": 919
+		},
+		"end": {
+			"line": 36,
 			"column": 34,
-			"character": 34
+			"character": 944
 		}
 	},
 	{
@@ -9091,6 +10947,20 @@ export default function Options($$renderer, $$props) {
 			"line": 29,
 			"column": 10,
 			"character": 717
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -9152,20 +11022,34 @@ export default function Usage($$renderer, $$props) {
 		});
 	});
 }
-=== 665 packages/svelteui-demos/src/demos/composables/utilities/use-raf-fn/usage.svelte	warnings.json
+=== 1341 packages/svelteui-demos/src/demos/composables/utilities/use-raf-fn/usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 37,
+			"column": 9,
+			"character": 836
 		},
 		"end": {
-			"line": 1,
+			"line": 37,
+			"column": 33,
+			"character": 860
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 38,
+			"column": 9,
+			"character": 885
+		},
+		"end": {
+			"line": 38,
 			"column": 34,
-			"character": 34
+			"character": 910
 		}
 	},
 	{
@@ -9180,6 +11064,20 @@ export default function Usage($$renderer, $$props) {
 			"line": 29,
 			"column": 10,
 			"character": 697
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -9281,20 +11179,20 @@ export default function Usage($$renderer, $$props) {
 		});
 	});
 }
-=== 1017 packages/svelteui-demos/src/demos/composables/utilities/use-throttle/usage.svelte	warnings.json
+=== 1357 packages/svelteui-demos/src/demos/composables/utilities/use-throttle/usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 54,
+			"column": 9,
+			"character": 1144
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 54,
+			"column": 29,
+			"character": 1164
 		}
 	},
 	{
@@ -9323,6 +11221,20 @@ export default function Usage($$renderer, $$props) {
 			"line": 43,
 			"column": 12,
 			"character": 963
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -9442,8 +11354,50 @@ export default function Accordion_demo_chevron($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.chevron.svelte	warnings.json
+=== 1391 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.chevron.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 42,
+			"column": 7,
+			"character": 1464
+		},
+		"end": {
+			"line": 42,
+			"column": 21,
+			"character": 1478
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 47,
+			"column": 7,
+			"character": 1772
+		},
+		"end": {
+			"line": 47,
+			"column": 21,
+			"character": 1786
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 52,
+			"column": 7,
+			"character": 2013
+		},
+		"end": {
+			"line": 52,
+			"column": 21,
+			"character": 2027
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -9573,20 +11527,62 @@ export default function Accordion_demo_controlled($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 665 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.controlled.svelte	warnings.json
+=== 2077 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.controlled.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 38,
+			"column": 19,
+			"character": 902
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 38,
+			"column": 56,
+			"character": 939
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 40,
+			"column": 7,
+			"character": 985
+		},
+		"end": {
+			"line": 40,
+			"column": 21,
+			"character": 999
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 45,
+			"column": 7,
+			"character": 1293
+		},
+		"end": {
+			"line": 45,
+			"column": 21,
+			"character": 1307
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 50,
+			"column": 7,
+			"character": 1534
+		},
+		"end": {
+			"line": 50,
+			"column": 21,
+			"character": 1548
 		}
 	},
 	{
@@ -9601,6 +11597,20 @@ export default function Accordion_demo_controlled($$renderer) {
 			"line": 35,
 			"column": 10,
 			"character": 855
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -9887,8 +11897,50 @@ export default function Accordion_demo_custom($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.custom.svelte	warnings.json
+=== 1393 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.custom.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 67,
+			"column": 7,
+			"character": 2621
+		},
+		"end": {
+			"line": 67,
+			"column": 21,
+			"character": 2635
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 84,
+			"column": 7,
+			"character": 3272
+		},
+		"end": {
+			"line": 84,
+			"column": 21,
+			"character": 3286
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 100,
+			"column": 7,
+			"character": 3854
+		},
+		"end": {
+			"line": 100,
+			"column": 21,
+			"character": 3868
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -10027,8 +12079,50 @@ export default function Accordion_demo_data($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.data.svelte	warnings.json
+=== 1391 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.data.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 54,
+			"column": 7,
+			"character": 1144
+		},
+		"end": {
+			"line": 54,
+			"column": 21,
+			"character": 1158
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 59,
+			"column": 7,
+			"character": 1452
+		},
+		"end": {
+			"line": 59,
+			"column": 21,
+			"character": 1466
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 64,
+			"column": 7,
+			"character": 1693
+		},
+		"end": {
+			"line": 64,
+			"column": 21,
+			"character": 1707
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -10154,8 +12248,50 @@ export default function Accordion_demo_default($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.default.svelte	warnings.json
+=== 1389 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.default.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 36,
+			"column": 7,
+			"character": 882
+		},
+		"end": {
+			"line": 36,
+			"column": 21,
+			"character": 896
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 41,
+			"column": 7,
+			"character": 1190
+		},
+		"end": {
+			"line": 41,
+			"column": 21,
+			"character": 1204
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 46,
+			"column": 7,
+			"character": 1431
+		},
+		"end": {
+			"line": 46,
+			"column": 21,
+			"character": 1445
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -10282,8 +12418,50 @@ export default function Accordion_demo_defaultMultiple($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.defaultMultiple.svelte	warnings.json
+=== 1389 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.defaultMultiple.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 36,
+			"column": 7,
+			"character": 936
+		},
+		"end": {
+			"line": 36,
+			"column": 21,
+			"character": 950
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 41,
+			"column": 7,
+			"character": 1244
+		},
+		"end": {
+			"line": 41,
+			"column": 21,
+			"character": 1258
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 46,
+			"column": 7,
+			"character": 1485
+		},
+		"end": {
+			"line": 46,
+			"column": 21,
+			"character": 1499
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -10413,8 +12591,50 @@ export default function Accordion_demo_disabled($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.disabled.svelte	warnings.json
+=== 1391 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.disabled.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 40,
+			"column": 7,
+			"character": 1354
+		},
+		"end": {
+			"line": 40,
+			"column": 21,
+			"character": 1368
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 45,
+			"column": 7,
+			"character": 1671
+		},
+		"end": {
+			"line": 45,
+			"column": 21,
+			"character": 1685
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 50,
+			"column": 7,
+			"character": 1912
+		},
+		"end": {
+			"line": 50,
+			"column": 21,
+			"character": 1926
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -10540,8 +12760,50 @@ export default function Accordion_demo_noTransition($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.noTransition.svelte	warnings.json
+=== 1389 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.noTransition.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 36,
+			"column": 7,
+			"character": 884
+		},
+		"end": {
+			"line": 36,
+			"column": 21,
+			"character": 898
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 41,
+			"column": 7,
+			"character": 1192
+		},
+		"end": {
+			"line": 41,
+			"column": 21,
+			"character": 1206
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 46,
+			"column": 7,
+			"character": 1433
+		},
+		"end": {
+			"line": 46,
+			"column": 21,
+			"character": 1447
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -10667,8 +12929,50 @@ export default function Accordion_demo_transitionDuration($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.transitionDuration.svelte	warnings.json
+=== 1389 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.transitionDuration.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 36,
+			"column": 7,
+			"character": 890
+		},
+		"end": {
+			"line": 36,
+			"column": 21,
+			"character": 904
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 41,
+			"column": 7,
+			"character": 1198
+		},
+		"end": {
+			"line": 41,
+			"column": 21,
+			"character": 1212
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 46,
+			"column": 7,
+			"character": 1439
+		},
+		"end": {
+			"line": 46,
+			"column": 21,
+			"character": 1453
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -10969,20 +13273,48 @@ export default function Affix_demo_usage($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
-=== 669 packages/svelteui-demos/src/demos/core/Affix/Affix.demo.usage.svelte	warnings.json
+=== 1689 packages/svelteui-demos/src/demos/core/Affix/Affix.demo.usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:scroll` to listen to the scroll event is deprecated. Use the event attribute `onscroll` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 44,
+			"column": 15,
+			"character": 1197
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 44,
+			"column": 59,
+			"character": 1241
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 50,
+			"column": 11,
+			"character": 1462
+		},
+		"end": {
+			"line": 50,
+			"column": 49,
+			"character": 1500
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 51,
+			"column": 4,
+			"character": 1506
+		},
+		"end": {
+			"line": 53,
+			"column": 22,
+			"character": 1579
 		}
 	},
 	{
@@ -10997,6 +13329,20 @@ export default function Affix_demo_usage($$renderer) {
 			"line": 41,
 			"column": 12,
 			"character": 1165
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -11231,22 +13577,8 @@ export default function AppShell_demo_usage($$renderer, $$props) {
 		});
 	});
 }
-=== 1351 packages/svelteui-demos/src/demos/core/AppShell/AppShell.demo.usage.svelte	warnings.json
+=== 2067 packages/svelteui-demos/src/demos/core/AppShell/AppShell.demo.usage.svelte	warnings.json
 [
-	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
 	{
 		"code": "slot_element_deprecated",
 		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
@@ -11259,6 +13591,34 @@ export default function AppShell_demo_usage($$renderer, $$props) {
 			"line": 87,
 			"column": 38,
 			"character": 1972
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 68,
+			"column": 2,
+			"character": 1437
+		},
+		"end": {
+			"line": 68,
+			"column": 15,
+			"character": 1450
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 81,
+			"column": 2,
+			"character": 1731
+		},
+		"end": {
+			"line": 81,
+			"column": 15,
+			"character": 1744
 		}
 	},
 	{
@@ -11287,6 +13647,20 @@ export default function AppShell_demo_usage($$renderer, $$props) {
 			"line": 48,
 			"column": 11,
 			"character": 1097
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -11459,8 +13833,36 @@ export default function Badge_demo_sections($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Badge/Badge.demo.sections.svelte	warnings.json
+=== 960 packages/svelteui-demos/src/demos/core/Badge/Badge.demo.sections.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 37,
+			"column": 2,
+			"character": 896
+		},
+		"end": {
+			"line": 39,
+			"column": 20,
+			"character": 1032
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 44,
+			"column": 2,
+			"character": 1081
+		},
+		"end": {
+			"line": 46,
+			"column": 20,
+			"character": 1216
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -11606,8 +14008,22 @@ export default function Blockquote_demo_icon($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.icon.svelte	warnings.json
+=== 637 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.icon.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 35,
+			"column": 2,
+			"character": 888
+		},
+		"end": {
+			"line": 35,
+			"column": 59,
+			"character": 945
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -11668,8 +14084,22 @@ export default function Blockquote_demo_noicon($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.noicon.svelte	warnings.json
+=== 637 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.noicon.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 33,
+			"column": 2,
+			"character": 701
+		},
+		"end": {
+			"line": 33,
+			"column": 67,
+			"character": 766
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -11738,8 +14168,22 @@ export default function Blockquote_demo_usage($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.usage.svelte	warnings.json
+=== 639 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.usage.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 39,
+			"column": 2,
+			"character": 1349
+		},
+		"end": {
+			"line": 39,
+			"column": 63,
+			"character": 1410
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -12026,8 +14470,36 @@ export default function Breadcrumbs_demo_usage($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
-=== 317 packages/svelteui-demos/src/demos/core/Breadcrumbs/Breadcrumbs.demo.usage.svelte	warnings.json
+=== 1035 packages/svelteui-demos/src/demos/core/Breadcrumbs/Breadcrumbs.demo.usage.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 41,
+			"column": 16,
+			"character": 1151
+		},
+		"end": {
+			"line": 41,
+			"column": 27,
+			"character": 1162
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 44,
+			"column": 16,
+			"character": 1235
+		},
+		"end": {
+			"line": 44,
+			"column": 27,
+			"character": 1246
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -12082,8 +14554,50 @@ export default function Burger_demo_color($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.color.svelte	warnings.json
+=== 1334 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.color.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 29,
+			"character": 599
+		},
+		"end": {
+			"line": 28,
+			"column": 70,
+			"character": 640
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 29,
+			"column": 45,
+			"character": 689
+		},
+		"end": {
+			"line": 29,
+			"column": 86,
+			"character": 730
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 30,
+			"column": 45,
+			"character": 779
+		},
+		"end": {
+			"line": 30,
+			"column": 86,
+			"character": 820
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -12144,8 +14658,78 @@ export default function Burger_demo_size($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.size.svelte	warnings.json
+=== 2013 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.size.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 30,
+			"column": 39,
+			"character": 649
+		},
+		"end": {
+			"line": 30,
+			"column": 80,
+			"character": 690
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 39,
+			"character": 733
+		},
+		"end": {
+			"line": 31,
+			"column": 80,
+			"character": 774
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 32,
+			"column": 39,
+			"character": 817
+		},
+		"end": {
+			"line": 32,
+			"column": 80,
+			"character": 858
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 33,
+			"column": 39,
+			"character": 901
+		},
+		"end": {
+			"line": 33,
+			"column": 80,
+			"character": 942
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 34,
+			"column": 39,
+			"character": 985
+		},
+		"end": {
+			"line": 34,
+			"column": 80,
+			"character": 1026
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -12191,20 +14775,20 @@ export default function Burger_demo_usage($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 666 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.usage.svelte	warnings.json
+=== 1005 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
+			"line": 30,
 			"column": 18,
-			"character": 18
+			"character": 544
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 30,
+			"column": 53,
+			"character": 579
 		}
 	},
 	{
@@ -12219,6 +14803,20 @@ export default function Burger_demo_usage($$renderer) {
 			"line": 26,
 			"column": 11,
 			"character": 496
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -12368,8 +14966,22 @@ export default function Button_demo_customize($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Button/Button.demo.customize.svelte	warnings.json
+=== 676 packages/svelteui-demos/src/demos/core/Button/Button.demo.customize.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 52,
+			"column": 14,
+			"character": 1332
+		},
+		"end": {
+			"line": 52,
+			"column": 29,
+			"character": 1347
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -12553,8 +15165,36 @@ export default function Button_demo_icons($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Button/Button.demo.icons.svelte	warnings.json
+=== 1031 packages/svelteui-demos/src/demos/core/Button/Button.demo.icons.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 34,
+			"column": 14,
+			"character": 688
+		},
+		"end": {
+			"line": 34,
+			"column": 29,
+			"character": 703
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 39,
+			"column": 14,
+			"character": 773
+		},
+		"end": {
+			"line": 39,
+			"column": 30,
+			"character": 789
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -13704,20 +16344,34 @@ export default function Collapse_demo_nested($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 1016 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.nested.svelte	warnings.json
+=== 1693 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.nested.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 49,
+			"column": 2,
+			"character": 991
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 51,
+			"column": 4,
+			"character": 1030
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 58,
+			"column": 4,
+			"character": 1154
+		},
+		"end": {
+			"line": 60,
+			"column": 6,
+			"character": 1209
 		}
 	},
 	{
@@ -13746,6 +16400,20 @@ export default function Collapse_demo_nested($$renderer) {
 			"line": 44,
 			"column": 15,
 			"character": 936
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -13804,20 +16472,20 @@ export default function Collapse_demo_transition($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 665 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.transition.svelte	warnings.json
+=== 1005 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.transition.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 30,
+			"column": 9,
+			"character": 1263
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 30,
+			"column": 40,
+			"character": 1294
 		}
 	},
 	{
@@ -13832,6 +16500,20 @@ export default function Collapse_demo_transition($$renderer) {
 			"line": 26,
 			"column": 9,
 			"character": 1210
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -13889,20 +16571,20 @@ export default function Collapse_demo_usage($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 665 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.usage.svelte	warnings.json
+=== 1005 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 30,
+			"column": 9,
+			"character": 1237
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 30,
+			"column": 40,
+			"character": 1268
 		}
 	},
 	{
@@ -13917,6 +16599,20 @@ export default function Collapse_demo_usage($$renderer) {
 			"line": 26,
 			"column": 9,
 			"character": 1184
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -14066,8 +16762,22 @@ export default function Divider_demo_label($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
-=== 317 packages/svelteui-demos/src/demos/core/Divider/Divider.demo.label.svelte	warnings.json
+=== 675 packages/svelteui-demos/src/demos/core/Divider/Divider.demo.label.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 47,
+			"column": 6,
+			"character": 1262
+		},
+		"end": {
+			"line": 47,
+			"column": 18,
+			"character": 1274
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -15076,8 +17786,22 @@ export default function Image_demo_placeholder($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Image/Image.demo.placeholder.svelte	warnings.json
+=== 639 packages/svelteui-demos/src/demos/core/Image/Image.demo.placeholder.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 31,
+			"column": 2,
+			"character": 1090
+		},
+		"end": {
+			"line": 33,
+			"column": 20,
+			"character": 1218
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -15332,8 +18056,22 @@ export default function Input_demo_headless($$renderer) {
 		}
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Input/Input.demo.headless.svelte	warnings.json
+=== 673 packages/svelteui-demos/src/demos/core/Input/Input.demo.headless.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 35,
+			"column": 4,
+			"character": 840
+		},
+		"end": {
+			"line": 35,
+			"column": 23,
+			"character": 859
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -15395,8 +18133,22 @@ export default function Input_demo_sections($$renderer) {
 		}
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Input/Input.demo.sections.svelte	warnings.json
+=== 673 packages/svelteui-demos/src/demos/core/Input/Input.demo.sections.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 38,
+			"column": 8,
+			"character": 907
+		},
+		"end": {
+			"line": 38,
+			"column": 27,
+			"character": 926
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -15746,8 +18498,22 @@ export default function Kbd_demo_example($$renderer) {
 		}
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Kbd/Kbd.demo.example.svelte	warnings.json
+=== 638 packages/svelteui-demos/src/demos/core/Kbd/Kbd.demo.example.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 40,
+			"column": 1,
+			"character": 902
+		},
+		"end": {
+			"line": 44,
+			"column": 19,
+			"character": 1040
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -16371,8 +19137,22 @@ export default function Menu_demo_control($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.control.svelte	warnings.json
+=== 674 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.control.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 31,
+			"column": 10,
+			"character": 796
+		},
+		"end": {
+			"line": 31,
+			"column": 24,
+			"character": 810
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -16697,8 +19477,22 @@ export default function Menu_demo_disabled($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.disabled.svelte	warnings.json
+=== 639 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.disabled.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 48,
+			"column": 3,
+			"character": 1471
+		},
+		"end": {
+			"line": 50,
+			"column": 21,
+			"character": 1575
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -16928,8 +19722,22 @@ export default function Menu_demo_hover($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.hover.svelte	warnings.json
+=== 639 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.hover.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 48,
+			"column": 3,
+			"character": 1509
+		},
+		"end": {
+			"line": 50,
+			"column": 21,
+			"character": 1613
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -17051,8 +19859,22 @@ export default function Menu_demo_outside($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.outside.svelte	warnings.json
+=== 655 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.outside.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 36,
+			"column": 9,
+			"character": 925
+		},
+		"end": {
+			"line": 36,
+			"column": 42,
+			"character": 958
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -17309,8 +20131,22 @@ export default function Menu_demo_styles($$renderer, $$props) {
 		});
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.styles.svelte	warnings.json
+=== 639 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.styles.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 68,
+			"column": 3,
+			"character": 2212
+		},
+		"end": {
+			"line": 70,
+			"column": 21,
+			"character": 2316
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -17541,8 +20377,22 @@ export default function Menu_demo_transition($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.transition.svelte	warnings.json
+=== 639 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.transition.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 48,
+			"column": 3,
+			"character": 1567
+		},
+		"end": {
+			"line": 50,
+			"column": 21,
+			"character": 1671
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -17770,8 +20620,22 @@ export default function Menu_demo_usage($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.usage.svelte	warnings.json
+=== 639 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.usage.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 48,
+			"column": 3,
+			"character": 1453
+		},
+		"end": {
+			"line": 50,
+			"column": 21,
+			"character": 1557
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -17872,20 +20736,34 @@ export default function Modal_demo_header($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
-=== 666 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.header.svelte	warnings.json
+=== 1343 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.header.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 26,
+			"column": 16,
+			"character": 537
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 26,
+			"column": 49,
+			"character": 570
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 9,
+			"character": 706
+		},
+		"end": {
+			"line": 31,
+			"column": 41,
+			"character": 738
 		}
 	},
 	{
@@ -17900,6 +20778,20 @@ export default function Modal_demo_header($$renderer) {
 			"line": 23,
 			"column": 11,
 			"character": 508
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -18003,20 +20895,62 @@ export default function Modal_demo_overflow($$renderer, $$props) {
 		$$renderer.push(`<!---->`);
 	});
 }
-=== 1028 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.overflow.svelte	warnings.json
+=== 2387 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.overflow.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 36,
+			"column": 1,
+			"character": 862
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 36,
+			"column": 24,
+			"character": 885
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 45,
+			"column": 29,
+			"character": 1021
+		},
+		"end": {
+			"line": 45,
+			"column": 51,
+			"character": 1043
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 52,
+			"column": 9,
+			"character": 1181
+		},
+		"end": {
+			"line": 52,
+			"column": 31,
+			"character": 1203
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 53,
+			"column": 9,
+			"character": 1252
+		},
+		"end": {
+			"line": 53,
+			"column": 30,
+			"character": 1273
 		}
 	},
 	{
@@ -18045,6 +20979,20 @@ export default function Modal_demo_overflow($$renderer, $$props) {
 			"line": 26,
 			"column": 18,
 			"character": 604
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -18223,20 +21171,6 @@ export default function NativeSelect_demo_binding($$renderer) {
 === 665 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.binding.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
-	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
 		"start": {
@@ -18248,6 +21182,20 @@ export default function NativeSelect_demo_binding($$renderer) {
 			"line": 27,
 			"column": 10,
 			"character": 656
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -18489,8 +21437,36 @@ export default function NativeSelect_demo_section($$renderer) {
 		}
 	});
 }
-=== 654 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.section.svelte	warnings.json
+=== 1011 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.section.svelte	warnings.json
 [
+	{
+		"code": "svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"start": {
+			"line": 33,
+			"column": 1,
+			"character": 817
+		},
+		"end": {
+			"line": 33,
+			"column": 60,
+			"character": 876
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 33,
+			"column": 38,
+			"character": 854
+		},
+		"end": {
+			"line": 33,
+			"column": 57,
+			"character": 873
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -18503,20 +21479,6 @@ export default function NativeSelect_demo_section($$renderer) {
 			"line": 1,
 			"column": 34,
 			"character": 34
-		}
-	},
-	{
-		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
-		"start": {
-			"line": 33,
-			"column": 1,
-			"character": 817
-		},
-		"end": {
-			"line": 33,
-			"column": 60,
-			"character": 876
 		}
 	}
 ]
@@ -18844,8 +21806,36 @@ export default function NumberInput_demo_externalcontrols($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.externalcontrols.svelte	warnings.json
+=== 997 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.externalcontrols.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 47,
+			"column": 31,
+			"character": 832
+		},
+		"end": {
+			"line": 47,
+			"column": 65,
+			"character": 866
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 51,
+			"column": 31,
+			"character": 1062
+		},
+		"end": {
+			"line": 51,
+			"column": 65,
+			"character": 1096
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -19062,20 +22052,6 @@ export default function NumberInput_demo_invalid($$renderer) {
 === 665 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.invalid.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
-	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
 		"start": {
@@ -19087,6 +22063,20 @@ export default function NumberInput_demo_invalid($$renderer) {
 			"line": 23,
 			"column": 18,
 			"character": 577
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -19358,8 +22348,22 @@ export default function ObserverRender_demo_slots($$renderer) {
 		}
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/ObserverRender/ObserverRender.demo.slots.svelte	warnings.json
+=== 627 packages/svelteui-demos/src/demos/core/ObserverRender/ObserverRender.demo.slots.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 16,
+			"character": 655
+		},
+		"end": {
+			"line": 31,
+			"column": 25,
+			"character": 664
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -19439,8 +22443,22 @@ export default function ObserverRender_demo_usage($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/ObserverRender/ObserverRender.demo.usage.svelte	warnings.json
+=== 627 packages/svelteui-demos/src/demos/core/ObserverRender/ObserverRender.demo.usage.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 39,
+			"column": 18,
+			"character": 909
+		},
+		"end": {
+			"line": 39,
+			"column": 29,
+			"character": 920
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -19528,20 +22546,20 @@ export default function Overlay_demo_blur($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
-=== 667 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.blur.svelte	warnings.json
+=== 1006 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.blur.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 42,
+			"column": 9,
+			"character": 972
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 42,
+			"column": 46,
+			"character": 1009
 		}
 	},
 	{
@@ -19556,6 +22574,20 @@ export default function Overlay_demo_blur($$renderer) {
 			"line": 31,
 			"column": 12,
 			"character": 714
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -19774,20 +22806,34 @@ export default function Overlay_demo_usage($$renderer) {
 
 	$$renderer.push(`<!---->`);
 }
-=== 1015 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.usage.svelte	warnings.json
+=== 1695 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 51,
+			"column": 9,
+			"character": 1157
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 51,
+			"column": 33,
+			"character": 1181
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 57,
+			"column": 9,
+			"character": 1395
+		},
+		"end": {
+			"line": 57,
+			"column": 46,
+			"character": 1432
 		}
 	},
 	{
@@ -19816,6 +22862,20 @@ export default function Overlay_demo_usage($$renderer) {
 			"line": 36,
 			"column": 10,
 			"character": 931
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -19859,20 +22919,6 @@ export default function PasswordInput_demo_controlledvisibility($$renderer) {
 === 663 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.controlledvisibility.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
-	{
 		"code": "non_reactive_update",
 		"message": "`show` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
 		"start": {
@@ -19884,6 +22930,20 @@ export default function PasswordInput_demo_controlledvisibility($$renderer) {
 			"line": 29,
 			"column": 9,
 			"character": 659
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -20159,8 +23219,22 @@ export default function PasswordInput_demo_visibilityicon($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.visibilityicon.svelte	warnings.json
+=== 637 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.visibilityicon.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 35,
+			"column": 2,
+			"character": 840
+		},
+		"end": {
+			"line": 41,
+			"column": 20,
+			"character": 999
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -20404,20 +23478,34 @@ export default function Progress_demo_tween($$renderer) {
 
 	$$renderer.subsume($$inner_renderer);
 }
-=== 665 packages/svelteui-demos/src/demos/core/Progress/Progress.demo.tween.svelte	warnings.json
+=== 1341 packages/svelteui-demos/src/demos/core/Progress/Progress.demo.tween.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 23,
+			"column": 9,
+			"character": 468
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 23,
+			"column": 39,
+			"character": 498
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 24,
+			"column": 9,
+			"character": 527
+		},
+		"end": {
+			"line": 24,
+			"column": 39,
+			"character": 557
 		}
 	},
 	{
@@ -20432,6 +23520,20 @@ export default function Progress_demo_tween($$renderer) {
 			"line": 17,
 			"column": 10,
 			"character": 376
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -20616,20 +23718,20 @@ export default function Skeleton_demo_content($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 667 packages/svelteui-demos/src/demos/core/Skeleton/Skeleton.demo.content.svelte	warnings.json
+=== 1007 packages/svelteui-demos/src/demos/core/Skeleton/Skeleton.demo.content.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 40,
+			"column": 9,
+			"character": 1161
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 40,
+			"column": 46,
+			"character": 1198
 		}
 	},
 	{
@@ -20644,6 +23746,20 @@ export default function Skeleton_demo_content($$renderer) {
 			"line": 29,
 			"column": 12,
 			"character": 605
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -21594,8 +24710,22 @@ export default function TextInput_demo_rightsection($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/TextInput/TextInput.demo.rightsection.svelte	warnings.json
+=== 637 packages/svelteui-demos/src/demos/core/TextInput/TextInput.demo.rightsection.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 32,
+			"column": 2,
+			"character": 685
+		},
+		"end": {
+			"line": 34,
+			"column": 20,
+			"character": 780
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -21819,8 +24949,22 @@ export default function Textarea_demo_rightsection($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Textarea/Textarea.demo.rightsection.svelte	warnings.json
+=== 637 packages/svelteui-demos/src/demos/core/Textarea/Textarea.demo.rightsection.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 29,
+			"column": 2,
+			"character": 673
+		},
+		"end": {
+			"line": 31,
+			"column": 20,
+			"character": 768
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -22106,8 +25250,36 @@ export default function Timeline_demo_component($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/core/Timeline/Timeline.demo.component.svelte	warnings.json
+=== 961 packages/svelteui-demos/src/demos/core/Timeline/Timeline.demo.component.svelte	warnings.json
 [
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 59,
+			"column": 3,
+			"character": 1768
+		},
+		"end": {
+			"line": 61,
+			"column": 21,
+			"character": 1883
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 65,
+			"column": 3,
+			"character": 2004
+		},
+		"end": {
+			"line": 67,
+			"column": 21,
+			"character": 2129
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -22696,20 +25868,20 @@ export default function Tooltip_demo_controlled($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 666 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.controlled.svelte	warnings.json
+=== 1005 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.controlled.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 30,
+			"column": 10,
+			"character": 635
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 30,
+			"column": 45,
+			"character": 670
 		}
 	},
 	{
@@ -22724,6 +25896,20 @@ export default function Tooltip_demo_controlled($$renderer) {
 			"line": 25,
 			"column": 11,
 			"character": 561
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -22990,20 +26176,62 @@ export default function Tooltip_demo_pointer($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 668 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.pointer.svelte	warnings.json
+=== 2049 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.pointer.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
+			"line": 69,
+			"column": 10,
+			"character": 1609
 		},
 		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
+			"line": 69,
+			"column": 43,
+			"character": 1642
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 62,
+			"column": 7,
+			"character": 1280
+		},
+		"end": {
+			"line": 62,
+			"column": 19,
+			"character": 1292
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 67,
+			"column": 39,
+			"character": 1541
+		},
+		"end": {
+			"line": 67,
+			"column": 72,
+			"character": 1574
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 73,
+			"column": 62,
+			"character": 1758
+		},
+		"end": {
+			"line": 73,
+			"column": 94,
+			"character": 1790
 		}
 	},
 	{
@@ -23018,6 +26246,20 @@ export default function Tooltip_demo_pointer($$renderer) {
 			"line": 49,
 			"column": 11,
 			"character": 1121
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -23563,20 +26805,6 @@ export default function Month_demo_boundaries($$renderer, $$props) {
 === 665 packages/svelteui-demos/src/demos/dates/Month/Month.demo.boundaries.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
-	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
 		"start": {
@@ -23588,6 +26816,20 @@ export default function Month_demo_boundaries($$renderer, $$props) {
 			"line": 34,
 			"column": 10,
 			"character": 906
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -23636,20 +26878,6 @@ export default function Month_demo_exclude($$renderer, $$props) {
 === 665 packages/svelteui-demos/src/demos/dates/Month/Month.demo.exclude.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
-	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
 		"start": {
@@ -23661,6 +26889,20 @@ export default function Month_demo_exclude($$renderer, $$props) {
 			"line": 29,
 			"column": 10,
 			"character": 618
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -23751,20 +26993,6 @@ export default function Month_demo_localization($$renderer, $$props) {
 === 665 packages/svelteui-demos/src/demos/dates/Month/Month.demo.localization.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
-	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
 		"start": {
@@ -23776,6 +27004,20 @@ export default function Month_demo_localization($$renderer, $$props) {
 			"line": 26,
 			"column": 10,
 			"character": 602
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -23915,20 +27157,6 @@ export default function Month_demo_usage($$renderer, $$props) {
 === 665 packages/svelteui-demos/src/demos/dates/Month/Month.demo.usage.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
-	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
 		"start": {
@@ -23940,6 +27168,20 @@ export default function Month_demo_usage($$renderer, $$props) {
 			"line": 25,
 			"column": 10,
 			"character": 555
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -24033,20 +27275,6 @@ export default function Month_demo_weekendDays($$renderer, $$props) {
 === 665 packages/svelteui-demos/src/demos/dates/Month/Month.demo.weekendDays.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 18,
-			"character": 18
-		},
-		"end": {
-			"line": 1,
-			"column": 34,
-			"character": 34
-		}
-	},
-	{
 		"code": "non_reactive_update",
 		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
 		"start": {
@@ -24058,6 +27286,20 @@ export default function Month_demo_weekendDays($$renderer, $$props) {
 			"line": 29,
 			"column": 10,
 			"character": 569
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
 		}
 	}
 ]
@@ -24406,8 +27648,22 @@ export default function DarkTheme_demo_basic($$renderer, $$props) {
 		});
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/theme/DarkTheme.demo.basic.svelte	warnings.json
+=== 656 packages/svelteui-demos/src/demos/theme/DarkTheme.demo.basic.svelte	warnings.json
 [
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 38,
+			"column": 9,
+			"character": 947
+		},
+		"end": {
+			"line": 38,
+			"column": 32,
+			"character": 970
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
@@ -24559,8 +27815,22 @@ export default function Override_demo_basic($$renderer) {
 		$$slots: { default: true }
 	});
 }
-=== 317 packages/svelteui-demos/src/demos/theme/Override.demo.basic.svelte	warnings.json
+=== 676 packages/svelteui-demos/src/demos/theme/Override.demo.basic.svelte	warnings.json
 [
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 47,
+			"column": 14,
+			"character": 1040
+		},
+		"end": {
+			"line": 47,
+			"column": 29,
+			"character": 1055
+		}
+	},
 	{
 		"code": "script_context_deprecated",
 		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",

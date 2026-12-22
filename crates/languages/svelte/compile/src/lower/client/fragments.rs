@@ -12,8 +12,6 @@ use crate::render_plan::{Item, Region};
 
 pub(super) const TEMPLATE_FRAGMENT: u32 = 1;
 
-const TEMPLATE_USE_IMPORT_NODE: u32 = 2;
-
 impl<'o> ClientCompilationContext<'_, 'o> {
     /// Upstream `Fragment` visitor: the statements of one block.
     pub(super) fn fragment(&mut self, children: Children) -> R<Vec<Statement<'o>>> {
@@ -86,12 +84,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             let (name, location) = self.element_name(name);
             let identifier = NodeVar::new(self.names.generate(name), location);
             self.element(el, &identifier, &mut frag, &mut l)?;
-            let flags = if frag.tpl.needs_import_node {
-                TEMPLATE_USE_IMPORT_NODE
-            } else {
-                0
-            };
-            let callee = self.transform_template(&frag.tpl, cleaned.namespace, "root", flags);
+            let callee = self.transform_template(&frag.tpl, cleaned.namespace, "root", 0);
             Some((identifier, b.call(callee, [])))
         } else if let [Item::Text { data, .. }] = items.as_ref() {
             let identifier = NodeVar::bare(self.names.generate("text"));
@@ -132,11 +125,12 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                     content: false,
                 };
                 self.process_children(items, initial, false, &mut frag, &mut l)?;
-                let mut flags = TEMPLATE_FRAGMENT;
-                if frag.tpl.needs_import_node {
-                    flags |= TEMPLATE_USE_IMPORT_NODE;
-                }
-                let callee = self.transform_template(&frag.tpl, cleaned.namespace, "root", flags);
+                let callee = self.transform_template(
+                    &frag.tpl,
+                    cleaned.namespace,
+                    "root",
+                    TEMPLATE_FRAGMENT,
+                );
                 Some((identifier, b.call(callee, [])))
             }
         };

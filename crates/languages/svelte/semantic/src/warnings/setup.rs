@@ -12,13 +12,7 @@ use super::{Options, warning};
 /// What a script tag may carry.
 const SCRIPT_ATTRIBUTES: &[&str] = &["context", "generics", "lang", "module"];
 
-pub(super) fn warnings(
-    component: &Component,
-    source: &str,
-    runes: bool,
-    options: Options,
-    found: &mut Found,
-) {
+pub(super) fn warnings(component: &Component, source: &str, options: Options, found: &mut Found) {
     for &closed in &component.implicitly_closed {
         implicitly_closed(component, source, closed, found);
     }
@@ -35,23 +29,6 @@ pub(super) fn warnings(
             }
         }
     }
-    if runes
-        && let Some(module) = &component.module
-        && let Some(context) = module
-            .attributes
-            .iter()
-            .find(|a| a.0.text(source) == "context")
-    {
-        found.push(
-            Stage::Setup,
-            1,
-            warning(
-                "script_context_deprecated",
-                "`context=\"module\"` is deprecated, use the `module` attribute instead",
-                tag_attribute(component, context),
-            ),
-        );
-    }
     let Some((attributes, _)) = component.svelte_options(source) else {
         return;
     };
@@ -60,7 +37,7 @@ pub(super) fn warnings(
             continue;
         }
         let found_one = match attribute.name.text(source) {
-            "accessors" if runes => warning(
+            "accessors" => warning(
                 "options_deprecated_accessors",
                 "The `accessors` option has been deprecated. It will have no effect in runes \
                     mode",
@@ -72,7 +49,7 @@ pub(super) fn warnings(
                     forget the `customElement: true` compile option?",
                 attribute.span,
             ),
-            "immutable" if runes => warning(
+            "immutable" => warning(
                 "options_deprecated_immutable",
                 "The `immutable` option has been deprecated. It will have no effect in runes \
                     mode",
@@ -124,6 +101,27 @@ fn implicitly_closed(
             Span::new(span.start_offset, end),
         ),
     );
+}
+
+/// `script_context_deprecated`, which upstream emits once the walks end.
+pub(super) fn script_context(component: &Component, source: &str, found: &mut Found) {
+    let context = (component.module.as_ref()).and_then(|module| {
+        module
+            .attributes
+            .iter()
+            .find(|a| a.0.text(source) == "context")
+    });
+    if let Some(context) = context {
+        found.push(
+            Stage::Bindings,
+            0,
+            warning(
+                "script_context_deprecated",
+                "`context=\"module\"` is deprecated, use the `module` attribute instead",
+                tag_attribute(component, context),
+            ),
+        );
+    }
 }
 
 /// A script tag attribute from its name to the end of its value, the closing quote included.

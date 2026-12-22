@@ -97,9 +97,9 @@
 1:19 180 0 2b433d3aec975a0f
 1:22 180 0 2b433d3aec975a0f
 
-=== 53 rsvelte_capi/envelope/parse_error_returns_ok_false_envelope/8e1bcd9b9718852e.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 60 rsvelte_capi/envelope/parse_error_returns_ok_false_envelope/8e1bcd9b9718852e.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 
 === 167 rsvelte_capi/envelope/warning_objects_have_documented_keys/d4d4b04065a9b9b5.svelte	completion.txt
 1:7 378 0 a2ba480c6670fa7c
@@ -1021,9 +1021,9 @@ https://svelte.dev/e/element_invalid_closing_tag
 Expected whitespace
 https://svelte.dev/e/expected_whitespace
 
-=== 53 rsvelte_language_server/folding/tests/no_input_panics/2a41f21ad90803ef.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 60 rsvelte_language_server/folding/tests/no_input_panics/2a41f21ad90803ef.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 
 === 60 rsvelte_language_server/folding/tests/no_input_panics/2b0703d4990b9223.svelte	error.txt
 Unexpected end of input
@@ -1161,9 +1161,9 @@ https://svelte.dev/e/js_parse_error
 
 === 0 rsvelte_language_server/hover/tests/an_attribute_hover_carries_its_range/c0d262fbc96b450d.svelte	completion.txt
 
-=== 53 rsvelte_language_server/hover/tests/at_tags_hover/1dbb24bfa4df915d.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 60 rsvelte_language_server/hover/tests/at_tags_hover/1dbb24bfa4df915d.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 
 === 91 rsvelte_language_server/hover/tests/at_tags_hover/5c7977de916e1eae.svelte	error.txt
 Expected 'html', 'render', 'attach', 'const', or 'debug'
@@ -1649,9 +1649,9 @@ https://svelte.dev/e/js_parse_error
 
 === 0 rsvelte_language_server/tsgo_symbols/tests/a_module_script_end_is_not_the_instance_script_end/7e4e8cbc41a0cbbb.svelte	completion.txt
 
-=== 53 rsvelte_language_server/tsgo_symbols/tests/a_result_without_anonymous_functions_is_left_alone/477348a05994e72e.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 60 rsvelte_language_server/tsgo_symbols/tests/a_result_without_anonymous_functions_is_left_alone/477348a05994e72e.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 
 === 0 rsvelte_language_server/tsgo_symbols/tests/a_script_function_is_named_after_its_text_and_the_generated_callback_is_dropped/30bff2a27eae1af2.svelte	completion.txt
 
@@ -2320,8 +2320,8 @@ https://svelte.dev/e/expected_token
 
 === 0 rsvelte_projection/svelte2tsx/script/stores/tests/props_id_rune_next_to_props_declaration_is_not_a_store/7d8614a62c3f9ead.svelte	completion.txt
 
-=== 53 rsvelte_projection/svelte2tsx/script/stores/tests/props_id_rune_next_to_props_declaration_is_not_a_store/c1144c764992de79.svelte	error.txt
-Unexpected token
+=== 90 rsvelte_projection/svelte2tsx/script/stores/tests/props_id_rune_next_to_props_declaration_is_not_a_store/c1144c764992de79.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 0 rsvelte_projection/svelte2tsx/script/stores/tests/props_id_rune_without_props_rune_declaration_still_subscribes/e25b3cdcd3d9b9d6.svelte	completion.txt
@@ -2348,32 +2348,32 @@ https://svelte.dev/e/js_parse_error
 
 === 0 rsvelte_projection/svelte2tsx/script/tests/late_same_name_binding_keeps_earlier_dollar_call_out_of_runes_mode/db69c2b4886b6d43.svelte	completion.txt
 
-=== 53 rsvelte_projection/svelte2tsx/script/tests/module_script_exported_interface_dollar_props_throws/6f1a3ee68490bdbe.svelte	error.txt
-Unexpected token
+=== 90 rsvelte_projection/svelte2tsx/script/tests/module_script_exported_interface_dollar_props_throws/6f1a3ee68490bdbe.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 72 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_events_throws/7912b9ac275589fe.svelte	error.txt
-The keyword 'interface' is reserved
+=== 109 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_events_throws/7912b9ac275589fe.svelte	error.txt
+The keyword 'interface' is reserved (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 72 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_props_throws/352fcc03b20230c6.svelte	error.txt
-The keyword 'interface' is reserved
+=== 109 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_props_throws/352fcc03b20230c6.svelte	error.txt
+The keyword 'interface' is reserved (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 72 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_slots_throws/509b97563cda3059.svelte	error.txt
-The keyword 'interface' is reserved
+=== 109 rsvelte_projection/svelte2tsx/script/tests/module_script_interface_dollar_slots_throws/509b97563cda3059.svelte	error.txt
+The keyword 'interface' is reserved (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_events_throws/1b161dfe8e55cab0.svelte	error.txt
-Unexpected token
+=== 90 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_events_throws/1b161dfe8e55cab0.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_props_throws/eaa03a9c78c87a89.svelte	error.txt
-Unexpected token
+=== 90 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_props_throws/eaa03a9c78c87a89.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
-=== 53 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_slots_throws/fa4fcf48fd739f6d.svelte	error.txt
-Unexpected token
+=== 90 rsvelte_projection/svelte2tsx/script/tests/module_script_type_dollar_slots_throws/fa4fcf48fd739f6d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 0 rsvelte_projection/svelte2tsx/script/tests/namespace_import_stays_in_its_namespace/25decd71616c26c8.svelte	completion.txt
@@ -3284,14 +3284,14 @@ https://svelte.dev/e/debug_tag_invalid_arguments
 
 === 0 rsvelte_projection/svelte2tsx_event_dispatcher_2157/a_template_dispatch_never_resolves_an_identifier/6d3579c75616de68.svelte	completion.txt
 
-=== 53 rsvelte_projection/svelte2tsx_event_dispatcher_2157/a_typed_dispatchers_own_dispatch_calls_are_not_scanned/2d878381cb5c90fb.svelte	error.txt
-Unexpected token
+=== 90 rsvelte_projection/svelte2tsx_event_dispatcher_2157/a_typed_dispatchers_own_dispatch_calls_are_not_scanned/2d878381cb5c90fb.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 0 rsvelte_projection/svelte2tsx_event_dispatcher_2157/aliased_create_event_dispatcher_import_is_recognised/c6d3aea8a6a844f1.svelte	completion.txt
 
-=== 53 rsvelte_projection/svelte2tsx_event_dispatcher_2157/an_event_declared_by_two_typed_dispatchers_also_becomes_a_custom_event/b01fa1aa066f852e.svelte	error.txt
-Unexpected token
+=== 90 rsvelte_projection/svelte2tsx_event_dispatcher_2157/an_event_declared_by_two_typed_dispatchers_also_becomes_a_custom_event/b01fa1aa066f852e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 0 rsvelte_projection/svelte2tsx_event_dispatcher_2157/dispatch_resolves_a_traced_string_constant/e70922df1a7e800f.svelte	completion.txt
@@ -3300,8 +3300,8 @@ https://svelte.dev/e/js_parse_error
 
 === 0 rsvelte_projection/svelte2tsx_event_dispatcher_2157/dispatcher_factory_must_come_from_the_svelte_import/f2850978a27bb0d5.svelte	completion.txt
 
-=== 53 rsvelte_projection/svelte2tsx_event_dispatcher_2157/every_typed_dispatcher_contributes_its_own_event_typings/8d81e5b3fe2e0e7c.svelte	error.txt
-Unexpected token
+=== 90 rsvelte_projection/svelte2tsx_event_dispatcher_2157/every_typed_dispatcher_contributes_its_own_event_typings/8d81e5b3fe2e0e7c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 0 rsvelte_projection/svelte2tsx_event_dispatcher_2157/traced_constant_is_only_visible_after_its_declaration/b596110aa4fe6274.svelte	completion.txt

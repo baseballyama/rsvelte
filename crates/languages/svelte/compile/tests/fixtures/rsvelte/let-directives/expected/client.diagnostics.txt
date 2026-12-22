@@ -1,4 +1,20 @@
+warning let_directive_deprecated 5:4-5:12 `let:` directives are deprecated. Use snippet parameters instead
+    https://svelte.dev/e/let_directive_deprecated
 warning a11y_click_events_have_key_events 6:19-6:74 Visible, non-interactive element `<p>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
     https://svelte.dev/e/a11y_click_events_have_key_events
 warning a11y_no_noninteractive_element_interactions 6:19-6:74 Non-interactive element `<p>` should not be assigned mouse or keyboard event listeners
     https://svelte.dev/e/a11y_no_noninteractive_element_interactions
+warning let_directive_deprecated 7:20-7:25 `let:` directives are deprecated. Use snippet parameters instead
+    https://svelte.dev/e/let_directive_deprecated
+warning svelte_fragment_deprecated 8:2-8:63 `<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead
+    https://svelte.dev/e/svelte_fragment_deprecated
+warning let_directive_deprecated 9:17-9:22 `let:` directives are deprecated. Use snippet parameters instead
+    https://svelte.dev/e/let_directive_deprecated
+warning let_directive_deprecated 10:19-10:24 `let:` directives are deprecated. Use snippet parameters instead
+    https://svelte.dev/e/let_directive_deprecated
+warning const_tag_deprecated 11:3-11:25 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+    https://svelte.dev/e/const_tag_deprecated
+warning svelte_fragment_deprecated 15:4-15:48 `<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead
+    https://svelte.dev/e/svelte_fragment_deprecated
+warning svelte_fragment_deprecated 16:4-16:63 `<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead
+    https://svelte.dev/e/svelte_fragment_deprecated

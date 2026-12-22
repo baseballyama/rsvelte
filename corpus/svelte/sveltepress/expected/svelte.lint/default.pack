@@ -275,11 +275,12 @@
 2:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 18:3 18:16 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
-=== 928 packages/theme-blog/src/components/Pagination.svelte	lint.txt
+=== 1132 packages/theme-blog/src/components/Pagination.svelte	lint.txt
 1:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 21:22 21:45 svelte/max-attributes-per-line "'aria-label' should be on a new line."
 23:29 23:50 svelte/max-attributes-per-line "'href' should be on a new line."
 25:5 25:24 svelte/require-each-key "Each block should have a key"
+31:11 31:40 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 33:11 33:58 svelte/sort-attributes "Attribute 'aria-current' should go before 'href'."
 33:58 33:58 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 33:66 34:9 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
@@ -544,7 +545,7 @@
 49:3 49:20 svelte/consistent-selector-style "Selector should select by element type instead of class"
 62:3 62:20 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
-=== 3282 packages/theme-blog/src/components/SearchModal.svelte	lint.txt
+=== 3488 packages/theme-blog/src/components/SearchModal.svelte	lint.txt
 2:1 124:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 38:14 38:30 no-undef "'HTMLInputElement' is not defined."
 40:32 40:42 no-undef "'setTimeout' is not defined."
@@ -568,6 +569,7 @@
 139:7 139:24 svelte/sort-attributes "Attribute 'oninput' should go before 'placeholder'."
 140:7 140:28 svelte/sort-attributes "Attribute 'onkeydown' should go before 'placeholder'."
 144:9 144:32 svelte/require-each-key "Each block should have a key"
+147:13 147:47 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 150:45 150:62 svelte/max-attributes-per-line "'onclick' should be on a new line."
 170:3 170:22 svelte/consistent-selector-style "Selector should select by element type instead of class"
 179:3 179:13 svelte/consistent-selector-style "Selector should select by element type instead of class"
@@ -649,7 +651,7 @@
 332:5 332:24 svelte/consistent-selector-style "Selector should select by element type instead of class"
 335:5 335:30 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
-=== 2443 packages/theme-blog/src/components/TableOfContents.svelte	lint.txt
+=== 2851 packages/theme-blog/src/components/TableOfContents.svelte	lint.txt
 2:1 75:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 22:14 22:25 no-undef "'HTMLElement' is not defined."
 27:9 27:17 no-undef "'document' is not defined."
@@ -666,9 +668,11 @@
 72:7 72:13 no-undef "'window' is not defined."
 83:9 83:30 svelte/require-each-key "Each block should have a key"
 84:36 84:74 svelte/max-attributes-per-line "'class:sp-toc__item--h3' should be on a new line."
+84:36 84:74 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 86:20 86:32 svelte/prefer-attribute-interpolation "Prefer attribute interpolation over a template literal."
 87:15 87:35 svelte/sort-attributes "Attribute 'class' should go before 'href'."
 88:15 88:61 svelte/sort-attributes "Attribute 'class:sp-toc__link--active' should go before 'href'."
+88:15 88:61 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 88:61 88:61 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 88:73 89:13 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
 98:3 98:15 svelte/consistent-selector-style "Selector should select by element type instead of class"
@@ -820,7 +824,8 @@
 48:3 48:12 svelte/consistent-selector-style "Selector should select by ID instead of class"
 51:3 51:12 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 416 packages/theme-default/src/components/Backdrop.svelte	lint.txt
+=== 619 packages/theme-default/src/components/Backdrop.svelte	lint.txt
+21:3 21:13 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 25:3 25:12 svelte/no-inline-styles "Found disallowed style directive."
 25:3 25:12 svelte/sort-attributes "Attribute 'style:top' should go before 'class'."
 26:3 26:25 svelte/no-inline-styles "Found disallowed style directive."
@@ -846,7 +851,8 @@
 26:3 26:8 svelte/consistent-selector-style "Selector should select by ID instead of class"
 29:3 29:9 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 1684 packages/theme-default/src/components/Expansion.svelte	lint.txt
+=== 1852 packages/theme-default/src/components/Expansion.svelte	lint.txt
+53:8 53:28 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 53:29 53:48 svelte/max-attributes-per-line "'bind:this' should be on a new line."
 53:29 53:48 svelte/sort-attributes "Attribute 'bind:this' should go before 'use:slide'."
 53:49 53:74 svelte/sort-attributes "Attribute 'class' should go before 'use:slide'."
@@ -868,7 +874,7 @@
 159:3 159:28 svelte/consistent-selector-style "Selector should select by ID instead of class"
 162:3 162:22 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 1011 packages/theme-default/src/components/GlobalLayout.svelte	lint.txt
+=== 1659 packages/theme-default/src/components/GlobalLayout.svelte	lint.txt
 58:10 58:18 no-undef "'document' is not defined."
 59:9 59:15 no-undef "'window' is not defined."
 62:7 62:15 no-undef "'document' is not defined."
@@ -878,9 +884,12 @@
 92:3 92:7 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 98:3 98:29 svelte/sort-attributes "Attribute 'onclick' should go before 'onscroll'."
 99:3 99:29 svelte/sort-attributes "Attribute 'onkeyup' should go before 'onscroll'."
+110:9 110:53 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
+117:7 117:46 svelte/valid-compile "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 118:7 118:17 svelte/sort-attributes "Attribute 'top' should go before 'on:close'."
 119:7 119:19 svelte/sort-attributes "Attribute 'zIndex' should go before 'on:close'."
 128:7 128:46 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+128:7 128:46 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
 === 0 packages/theme-default/src/components/GoogleAnalytics.svelte	lint.txt
 
@@ -917,9 +926,10 @@
 === 102 packages/theme-default/src/components/LastUpdate.svelte	lint.txt
 23:3 23:15 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
-=== 545 packages/theme-default/src/components/Link.svelte	lint.txt
+=== 748 packages/theme-default/src/components/Link.svelte	lint.txt
 39:3 39:15 svelte/sort-attributes "Attribute 'class' should go before 'href'."
 40:3 40:28 svelte/sort-attributes "Attribute 'class:no-inline' should go before 'href'."
+40:3 40:28 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 41:3 41:15 svelte/sort-attributes "Attribute 'class:active' should go before 'href'."
 42:3 42:18 svelte/sort-attributes "Attribute 'class:highlight' should go before 'href'."
 72:3 72:8 svelte/consistent-selector-style "Selector should select by element type instead of class"
@@ -944,17 +954,19 @@
 26:53 26:73 svelte/sort-attributes "Attribute 'onkeypress' should go before 'role'."
 32:3 32:11 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
-=== 2091 packages/theme-default/src/components/NavItem.svelte	lint.txt
-33:24 33:26 svelte/valid-compile "This reference only captures the initial value of `to`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-33:43 33:45 svelte/valid-compile "This reference only captures the initial value of `to`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-33:61 33:63 svelte/valid-compile "This reference only captures the initial value of `to`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+=== 2521 packages/theme-default/src/components/NavItem.svelte	lint.txt
+33:24 33:26 svelte/valid-compile "This reference only captures the initial value of `to`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+33:43 33:45 svelte/valid-compile "This reference only captures the initial value of `to`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+33:61 33:63 svelte/valid-compile "This reference only captures the initial value of `to`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 39:3 - - "Unused eslint-disable directive (no problems were reported from 'no-unused-expressions')."
 40:3 40:7 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 44:3 51:4 svelte/no-unused-class-name "Unused class \"built-in-icon\"."
 44:3 51:4 svelte/no-unused-class-name "Unused class \"nav-item--user-icon\"."
+46:5 46:38 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 50:5 50:23 svelte/sort-attributes "Attribute 'aria-label' should go before 'role'."
 62:7 62:31 svelte/require-each-key "Each block should have a key"
 70:5 70:32 svelte/sort-attributes "Attribute 'class:nav-item--icon' should go before 'href'."
+70:5 70:32 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 71:5 71:21 svelte/sort-attributes "Attribute 'class' should go before 'href'."
 72:5 72:17 svelte/sort-attributes "Attribute 'class:active' should go before 'href'."
 73:5 73:16 svelte/sort-attributes "Attribute 'class:brand' should go before 'href'."
@@ -964,16 +976,20 @@
 131:3 131:9 svelte/consistent-selector-style "Selector should select by ID instead of class"
 134:19 134:25 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 2839 packages/theme-default/src/components/Navbar.svelte	lint.txt
+=== 3653 packages/theme-default/src/components/Navbar.svelte	lint.txt
 1:1 47:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 29:9 29:16 no-undef "'console' is not defined."
 43:9 43:16 no-undef "'console' is not defined."
 49:24 49:76 svelte/max-attributes-per-line "'class:hidden-in-mobile' should be on a new line."
+49:24 49:76 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 53:35 53:77 svelte/max-attributes-per-line "'class:desktop-visible' should be on a new line."
+53:35 53:77 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
+59:9 59:31 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 61:9 61:27 svelte/sort-attributes "Attribute 'class' should go before 'class:is-home'."
-63:9 63:75 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+63:9 63:75 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+67:9 67:31 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 69:9 69:27 svelte/sort-attributes "Attribute 'class' should go before 'class:is-home'."
-71:9 74:11 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+71:9 74:11 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 78:28 78:45 svelte/max-attributes-per-line "'aria-label' should be on a new line."
 80:9 80:35 svelte/no-unused-class-name "Unused class \"sm:flex\"."
 80:9 80:35 svelte/no-unused-class-name "Unused class \"none\"."
@@ -1008,8 +1024,8 @@
 60:3 60:15 svelte/consistent-selector-style "Selector should select by ID instead of class"
 63:3 63:17 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
-=== 1556 packages/theme-default/src/components/PageLayout.svelte	lint.txt
-27:7 27:9 svelte/valid-compile "This reference only captures the initial value of `fm`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+=== 1768 packages/theme-default/src/components/PageLayout.svelte	lint.txt
+27:7 27:9 svelte/valid-compile "This reference only captures the initial value of `fm`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 51:9 52:5 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
 52:1 52:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 52:80 53:3 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
@@ -1017,6 +1033,7 @@
 68:15 68:49 svelte/max-attributes-per-line "'class' should be on a new line."
 68:15 68:49 svelte/sort-attributes "Attribute 'class' should go before 'pb-4'."
 76:27 76:75 svelte/max-attributes-per-line "'class:without-edit-link' should be on a new line."
+76:27 76:75 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 82:23 82:36 svelte/prefer-destructured-store-props "Destructure length from $pages for better change tracking & fewer redraws"
 91:7 91:48 svelte/sort-attributes "Attribute 'heroImage' should go before 'siteConfig'."
 92:7 92:17 svelte/sort-attributes "Attribute 'children' should go before 'siteConfig'."
@@ -1025,13 +1042,17 @@
 145:3 145:14 svelte/consistent-selector-style "Selector should select by element type instead of class"
 148:3 148:8 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 1348 packages/theme-default/src/components/PageSwitcher.svelte	lint.txt
+=== 2231 packages/theme-default/src/components/PageSwitcher.svelte	lint.txt
+22:8 22:36 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 24:7 24:48 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+24:7 24:48 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 24:26 24:47 svelte/prefer-destructured-store-props "Destructure activeIdx - 1 from $pages for better change tracking & fewer redraws"
 25:46 25:61 svelte/max-attributes-per-line "'class' should be on a new line."
 25:46 25:61 svelte/sort-attributes "Attribute 'class' should go before 'href'."
 40:22 40:50 svelte/max-attributes-per-line "'class:switcher' should be on a new line."
+40:22 40:50 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 42:7 42:48 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+42:7 42:48 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 42:26 42:47 svelte/prefer-destructured-store-props "Destructure activeIdx + 1 from $pages for better change tracking & fewer redraws"
 43:46 43:61 svelte/max-attributes-per-line "'class' should be on a new line."
 43:46 43:61 svelte/sort-attributes "Attribute 'class' should go before 'href'."
@@ -1041,23 +1062,30 @@
 82:3 82:9 svelte/consistent-selector-style "Selector should select by ID instead of class"
 88:3 88:11 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
-=== 628 packages/theme-default/src/components/Sidebar.svelte	lint.txt
+=== 1271 packages/theme-default/src/components/Sidebar.svelte	lint.txt
+24:3 24:38 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 40:3 40:42 svelte/require-each-key "Each block should have a key"
 41:5 41:57 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+41:5 41:57 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 43:7 43:72 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
 48:37 48:59 svelte/max-attributes-per-line "'on:close' should be on a new line."
+48:37 48:59 svelte/valid-compile "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 60:3 60:25 svelte/consistent-selector-style "Selector should select by element type instead of class"
 63:3 63:16 svelte/consistent-selector-style "Selector should select by ID instead of class"
 70:3 70:9 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 1738 packages/theme-default/src/components/SidebarGroup.svelte	lint.txt
+=== 2588 packages/theme-default/src/components/SidebarGroup.svelte	lint.txt
 34:28 34:40 svelte/max-attributes-per-line "'class:nested' should be on a new line."
+34:28 34:40 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 35:28 35:51 svelte/max-attributes-per-line "'class:with-mb' should be on a new line."
+35:28 35:51 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 46:9 46:40 svelte/sort-attributes "Attribute 'aria-label' should go before 'onclick'."
 48:28 48:43 svelte/max-attributes-per-line "'class:collapsed' should be on a new line."
+48:28 48:43 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 55:24 55:40 svelte/max-attributes-per-line "'transition:slide' should be on a new line."
 56:7 56:28 svelte/require-each-key "Each block should have a key"
 57:9 57:57 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+57:9 57:57 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 59:35 59:41 svelte/max-attributes-per-line "'nested' should be on a new line."
 63:13 63:21 svelte/sort-attributes "Attribute 'active' should go before 'to'."
 64:13 64:31 svelte/sort-attributes "Attribute 'label' should go before 'to'."
@@ -1078,8 +1106,8 @@
 18:5 18:17 svelte/valid-compile "This reference only captures the initial value of `inactiveIcon`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 20:3 - - "Unused eslint-disable directive (no problems were reported from 'no-self-assign')."
 
-=== 1820 packages/theme-default/src/components/Tabs.svelte	lint.txt
-28:28 28:38 svelte/valid-compile "This reference only captures the initial value of `activeName`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+=== 3156 packages/theme-default/src/components/Tabs.svelte	lint.txt
+28:28 28:38 svelte/valid-compile "This reference only captures the initial value of `activeName`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 39:21 39:37 no-undef "'getComputedStyle' is not defined."
 71:22 71:46 svelte/max-attributes-per-line "'bind:this' should be on a new line."
 71:22 71:46 svelte/sort-attributes "Attribute 'bind:this' should go before 'class'."
@@ -1088,18 +1116,24 @@
 72:27 72:46 svelte/sort-attributes "Attribute 'style' should go before 'class'."
 72:34 72:45 svelte/prefer-style-directive "Can use style directives instead."
 74:7 74:42 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+74:7 74:42 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
+77:9 77:21 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 86:13 86:50 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+86:13 86:50 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 90:11 90:52 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+90:11 90:52 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
+93:14 93:78 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 101:9 101:65 svelte/no-inline-styles "Found disallowed style attribute."
 101:9 101:65 svelte/sort-attributes "Attribute 'style' should go before 'class'."
 101:15 101:65 svelte/prefer-attribute-interpolation "Prefer attribute interpolation over a template literal."
 101:15 101:65 svelte/require-optimized-style-attribute "It cannot be optimized because too complex."
+115:8 115:35 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 123:3 123:11 svelte/consistent-selector-style "Selector should select by ID instead of class"
 129:3 129:11 svelte/consistent-selector-style "Selector should select by ID instead of class"
 139:3 139:12 svelte/consistent-selector-style "Selector should select by ID instead of class"
 142:3 142:14 svelte/consistent-selector-style "Selector should select by ID instead of class"
 
-=== 2331 packages/theme-default/src/components/Toc.svelte	lint.txt
+=== 3181 packages/theme-default/src/components/Toc.svelte	lint.txt
 36:23 36:31 no-undef "'document' is not defined."
 39:42 39:48 no-undef "'window' is not defined."
 40:23 40:31 no-undef "'document' is not defined."
@@ -1107,18 +1141,22 @@
 81:29 81:58 svelte/max-attributes-per-line "'onresize' should be on a new line."
 81:29 81:58 svelte/sort-attributes "Attribute 'onresize' should go before 'bind:scrollY'."
 83:20 83:51 svelte/max-attributes-per-line "'class:collapsed' should be on a new line."
+83:20 83:51 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 89:7 89:114 svelte/no-inline-styles "Found disallowed style attribute."
 89:7 89:114 svelte/sort-attributes "Attribute 'style' should go before 'class'."
 89:13 89:114 svelte/prefer-attribute-interpolation "Prefer attribute interpolation over a template literal."
 89:13 89:114 svelte/require-optimized-style-attribute "It cannot be optimized because too complex."
 91:7 91:31 svelte/require-each-key "Each block should have a key"
 92:9 92:69 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+92:9 92:69 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 95:11 95:23 svelte/sort-attributes "Attribute 'class' should go before 'href'."
 96:11 96:23 svelte/sort-attributes "Attribute 'class:active' should go before 'href'."
+96:11 96:23 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 97:11 97:66 svelte/no-inline-styles "Found disallowed style attribute."
 97:11 97:66 svelte/sort-attributes "Attribute 'style' should go before 'href'."
 97:18 97:65 svelte/prefer-style-directive "Can use style directives instead."
 107:33 107:64 svelte/max-attributes-per-line "'on:close' should be on a new line."
+107:33 107:64 svelte/valid-compile "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 110:3 110:7 svelte/consistent-selector-style "Selector should select by ID instead of class"
 113:3 113:7 svelte/consistent-selector-style "Selector should select by ID instead of class"
 116:3 116:9 svelte/consistent-selector-style "Selector should select by ID instead of class"
@@ -1152,8 +1190,9 @@
 165:3 165:32 svelte/sort-attributes "Attribute 'aria-label' should go before 'onclick'."
 179:3 179:10 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
-=== 625 packages/theme-default/src/components/home/Feature.svelte	lint.txt
+=== 828 packages/theme-default/src/components/home/Feature.svelte	lint.txt
 29:19 29:25 no-undef "'window' is not defined."
+36:3 36:25 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 42:3 42:49 svelte/no-unused-class-name "Unused class \"flex\"."
 42:3 42:49 svelte/no-unused-class-name "Unused class \"justify-between\"."
 42:3 42:49 svelte/no-unused-class-name "Unused class \"items-start\"."
@@ -1843,10 +1882,11 @@
 11:3 11:2200 svelte/sort-attributes "Attribute 'd' should go before 'fill'."
 12:8 13:1 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
 
-=== 602 packages/theme-default/src/components/pwa/Btn.svelte	lint.txt
+=== 805 packages/theme-default/src/components/pwa/Btn.svelte	lint.txt
 1:1 9:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:3 13:14 svelte/sort-attributes "Attribute 'class' should go before 'role'."
 14:3 14:24 svelte/sort-attributes "Attribute 'class:primary' should go before 'role'."
+14:3 14:24 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 15:3 15:13 svelte/sort-attributes "Attribute 'class:flat' should go before 'role'."
 16:3 16:12 svelte/sort-attributes "Attribute 'onclick' should go before 'role'."
 17:3 17:20 svelte/sort-attributes "Attribute 'onkeyup' should go before 'role'."
@@ -1866,9 +1906,10 @@
 21:26 21:62 svelte/max-attributes-per-line "'href' should be on a new line."
 21:26 21:62 svelte/sort-attributes "Attribute 'href' should go before 'rel'."
 
-=== 160 packages/theme-default/src/components/pwa/ReloadPrompt.svelte	lint.txt
+=== 362 packages/theme-default/src/components/pwa/ReloadPrompt.svelte	lint.txt
 25:1 25:5 svelte/indent "Expected indentation of 6 spaces but found 4 spaces."
 33:21 33:37 svelte/max-attributes-per-line "'on:close' should be on a new line."
+33:21 33:37 svelte/valid-compile "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
 === 64257 packages/twoslash/__tests__/test-result.svelte	lint.txt
 1:1 1:176 svelte/no-unused-class-name "Unused class \"shiki\"."
@@ -2745,13 +2786,15 @@
 13:1 13:33 svelte/button-has-type "Missing an explicit type attribute for button."
 16:1 16:21 svelte/no-unused-class-name "Unused class \"text-6\"."
 
-=== 980 packages/twoslash/src/components/Floating.svelte	lint.txt
+=== 1351 packages/twoslash/src/components/Floating.svelte	lint.txt
 1:1 72:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 19:18 19:33 no-undef "'HTMLSpanElement' is not defined."
 20:24 20:38 no-undef "'HTMLDivElement' is not defined."
 21:16 21:30 no-undef "'HTMLDivElement' is not defined."
+84:5 84:17 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 85:5 85:80 svelte/sort-attributes "Attribute 'class' should go before 'use:teleport'."
 86:5 86:35 svelte/sort-attributes "Attribute 'class:always-show' should go before 'use:teleport'."
+86:5 86:35 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 87:5 87:36 svelte/sort-attributes "Attribute 'class:show' should go before 'use:teleport'."
 88:5 88:32 svelte/sort-attributes "Attribute 'bind:this' should go before 'use:teleport'."
 89:5 89:39 svelte/sort-attributes "Attribute 'onmouseenter' should go before 'use:teleport'."

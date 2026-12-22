@@ -1,5 +1,6 @@
 # rsvelte pack 1
-=== 1106 packages/accordion/src/Accordion.svelte	lint.txt
+=== 1272 packages/accordion/src/Accordion.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 11:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 25:3 28:5 svelte/sort-attributes "Attribute 'onSMUIDialogClosedcapture' should go before 'onSMUIDialogOpeningcapture'."
 33:1 144:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -13,8 +14,10 @@
 100:12 100:23 no-undef "'CustomEvent' is not defined."
 123:12 123:23 no-undef "'CustomEvent' is not defined."
 
-=== 2668 packages/accordion/src/Header.svelte	lint.txt
+=== 3000 packages/accordion/src/Header.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 14:5 svelte/sort-attributes "Attribute 'use:Ripple' should go before 'use:useActions'."
+6:3 14:5 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 15:3 19:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 20:3 23:16 svelte/no-inline-styles "Found disallowed style attribute."
 20:3 23:16 svelte/sort-attributes "Attribute 'style' should go before 'use:useActions'."
@@ -45,7 +48,7 @@
 119:31 119:41 no-undef "'MouseEvent' is not defined."
 127:33 127:46 no-undef "'KeyboardEvent' is not defined."
 
-=== 2297 packages/accordion/src/Panel.svelte	lint.txt
+=== 2313 packages/accordion/src/Panel.svelte	lint.txt
 6:3 19:6 svelte/sort-attributes "Attribute 'class' should go before 'use'."
 15:1 15:5 svelte/indent "Expected indentation of 6 spaces but found 4 spaces."
 17:1 17:7 svelte/indent "Expected indentation of 8 spaces but found 6 spaces."
@@ -62,14 +65,15 @@
 97:5 97:22 no-useless-assignment "The value assigned to 'extendedElevation' is not used in subsequent statements."
 98:5 98:13 no-useless-assignment "The value assigned to 'children' is not used in subsequent statements."
 104:7 104:13 no-useless-assignment "The value assigned to 'opened' is not used in subsequent statements."
-106:34 106:42 svelte/valid-compile "This reference only captures the initial value of `disabled`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-111:40 111:54 svelte/valid-compile "This reference only captures the initial value of `nonInteractive`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+106:34 106:42 svelte/valid-compile "This reference only captures the initial value of `disabled`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+111:40 111:54 svelte/valid-compile "This reference only captures the initial value of `nonInteractive`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 129:36 129:50 no-undef "'HTMLDivElement' is not defined."
 165:13 165:34 no-undef "'requestAnimationFrame' is not defined."
 207:34 207:48 no-undef "'HTMLDivElement' is not defined."
 219:40 219:51 no-undef "'CustomEvent' is not defined."
 
-=== 1160 packages/badge/src/Badge.svelte	lint.txt
+=== 1326 packages/badge/src/Badge.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 13:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 14:3 14:16 svelte/sort-attributes "Attribute 'role' should go before 'use:useActions'."
 20:1 79:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -114,9 +118,10 @@
 78:7 78:46 svelte/prefer-const "'internalStyles' is never reassigned. Use 'const' instead."
 80:9 80:20 no-useless-assignment "The value assigned to 'adjustClass' is not used in subsequent statements."
 
-=== 3191 packages/bottom-app-bar/src/BottomAppBar.svelte	lint.txt
+=== 3389 packages/bottom-app-bar/src/BottomAppBar.svelte	lint.txt
 3:46 3:75 svelte/max-attributes-per-line "'onresize' should be on a new line."
 3:46 3:75 svelte/sort-attributes "Attribute 'onresize' should go before 'onscroll'."
+7:3 7:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 8:3 13:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 14:3 17:16 svelte/no-inline-styles "Found disallowed style attribute."
 14:3 17:16 svelte/sort-attributes "Attribute 'style' should go before 'use:useActions'."
@@ -129,15 +134,15 @@
 63:8 63:17 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 66:16 66:30 no-undef "'HTMLDivElement' is not defined."
 68:7 68:46 svelte/prefer-const "'internalStyles' is never reassigned. Use 'const' instead."
-69:31 69:36 svelte/valid-compile "This reference only captures the initial value of `color`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+69:31 69:36 svelte/valid-compile "This reference only captures the initial value of `color`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 78:1 78:9 svelte/indent "Expected indentation of 6 spaces but found 8 spaces."
 79:1 79:9 svelte/indent "Expected indentation of 6 spaces but found 8 spaces."
 80:1 80:9 svelte/indent "Expected indentation of 6 spaces but found 8 spaces."
 81:1 81:7 svelte/indent "Expected indentation of 4 spaces but found 6 spaces."
 83:7 83:16 svelte/prefer-const "'propStore' is never reassigned. Use 'const' instead."
-85:7 85:14 svelte/valid-compile "This reference only captures the initial value of `withFab`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-86:7 86:19 svelte/valid-compile "This reference only captures the initial value of `adjustOffset`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-87:7 87:14 svelte/valid-compile "This reference only captures the initial value of `variant`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+85:7 85:14 svelte/valid-compile "This reference only captures the initial value of `withFab`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+86:7 86:19 svelte/valid-compile "This reference only captures the initial value of `adjustOffset`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+87:7 87:14 svelte/valid-compile "This reference only captures the initial value of `variant`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 104:26 104:42 no-undef "'MutationObserver' is not defined."
 107:39 107:53 no-undef "'HTMLDivElement' is not defined."
 153:25 153:31 no-undef "'NodeJS' is not defined."
@@ -165,7 +170,7 @@
 55:9 55:14 no-useless-assignment "The value assigned to 'color' is not used in subsequent statements."
 56:5 56:16 no-undef "'SvelteStore' is not defined."
 
-=== 3065 packages/button/src/Button.svelte	lint.txt
+=== 3073 packages/button/src/Button.svelte	lint.txt
 5:3 5:22 svelte/sort-attributes "Attribute 'bind:this' should go before 'tag'."
 21:3 39:6 svelte/sort-attributes "Attribute 'class' should go before 'tag'."
 40:3 43:16 svelte/sort-attributes "Attribute 'style' should go before 'tag'."
@@ -196,9 +201,10 @@
 155:9 155:19 no-useless-assignment "The value assigned to 'actionProp' is not used in subsequent statements."
 160:9 160:20 no-useless-assignment "The value assigned to 'defaultProp' is not used in subsequent statements."
 165:9 165:22 no-useless-assignment "The value assigned to 'secondaryProp' is not used in subsequent statements."
-167:26 167:35 svelte/valid-compile "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+167:26 167:35 svelte/valid-compile "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
-=== 760 packages/button/src/Group.svelte	lint.txt
+=== 926 packages/button/src/Group.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 10:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 16:1 53:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 41:5 41:8 no-useless-assignment "The value assigned to 'use' is not used in subsequent statements."
@@ -228,7 +234,8 @@
 25:22 25:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 28:7 28:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 762 packages/card/src/Actions.svelte	lint.txt
+=== 928 packages/card/src/Actions.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 10:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 16:1 55:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 40:5 40:8 no-useless-assignment "The value assigned to 'use' is not used in subsequent statements."
@@ -238,7 +245,8 @@
 44:8 44:17 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 47:16 47:30 no-undef "'HTMLDivElement' is not defined."
 
-=== 864 packages/card/src/Card.svelte	lint.txt
+=== 1030 packages/card/src/Card.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 11:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 17:1 57:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 44:5 44:8 no-useless-assignment "The value assigned to 'use' is not used in subsequent statements."
@@ -259,7 +267,8 @@
 25:22 25:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 28:7 28:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 764 packages/card/src/Media.svelte	lint.txt
+=== 930 packages/card/src/Media.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 11:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 17:1 52:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 40:5 40:8 no-useless-assignment "The value assigned to 'use' is not used in subsequent statements."
@@ -279,8 +288,10 @@
 25:22 25:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 28:7 28:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 1968 packages/card/src/PrimaryAction.svelte	lint.txt
+=== 2300 packages/card/src/PrimaryAction.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 13:5 svelte/sort-attributes "Attribute 'use:Ripple' should go before 'use:useActions'."
+6:3 13:5 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 14:3 19:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 20:3 23:16 svelte/no-inline-styles "Found disallowed style attribute."
 20:3 23:16 svelte/sort-attributes "Attribute 'style' should go before 'use:useActions'."
@@ -302,7 +313,8 @@
 84:7 84:48 svelte/prefer-const "'internalClasses' is never reassigned. Use 'const' instead."
 85:7 85:46 svelte/prefer-const "'internalStyles' is never reassigned. Use 'const' instead."
 
-=== 976 packages/chips/src/Checkmark.svelte	lint.txt
+=== 1142 packages/chips/src/Checkmark.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 9:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 15:5 15:64 svelte/no-unused-class-name "Unused class \"mdc-chip__checkmark-svg\"."
 15:42 15:63 svelte/max-attributes-per-line "'viewBox' should be on a new line."
@@ -315,7 +327,7 @@
 48:8 48:17 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 51:16 51:31 no-undef "'HTMLSpanElement' is not defined."
 
-=== 4249 packages/chips/src/Chip.svelte	lint.txt
+=== 4265 packages/chips/src/Chip.svelte	lint.txt
 5:3 5:22 svelte/sort-attributes "Attribute 'bind:this' should go before 'tag'."
 19:3 25:6 svelte/sort-attributes "Attribute 'class' should go before 'tag'."
 26:3 29:16 svelte/sort-attributes "Attribute 'style' should go before 'tag'."
@@ -356,15 +368,16 @@
 190:37 190:48 no-undef "'SvelteStore' is not defined."
 193:29 193:40 no-undef "'SvelteStore' is not defined."
 194:28 194:39 no-undef "'SvelteStore' is not defined."
-197:5 197:36 svelte/valid-compile "This reference only captures the initial value of `shouldRemoveOnTrailingIconClick`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-207:36 207:44 svelte/valid-compile "This reference only captures the initial value of `selected`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+197:5 197:36 svelte/valid-compile "This reference only captures the initial value of `shouldRemoveOnTrailingIconClick`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+207:36 207:44 svelte/valid-compile "This reference only captures the initial value of `selected`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 221:17 221:25 svelte/valid-compile "This reference only captures the initial value of `selected`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 228:1 228:9 svelte/indent "Expected indentation of 6 spaces but found 8 spaces."
 276:24 276:35 no-undef "'HTMLElement' is not defined."
 304:9 304:25 no-undef "'getComputedStyle' is not defined."
 415:9 415:25 no-undef "'getComputedStyle' is not defined."
 
-=== 5935 packages/chips/src/ChipSet.svelte	lint.txt
+=== 6133 packages/chips/src/ChipSet.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 13:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 14:3 14:14 svelte/sort-attributes "Attribute 'role' should go before 'use:useActions'."
 17:8 17:19 no-undef "'CustomEvent' is not defined."
@@ -404,10 +417,10 @@
 172:1 172:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."
 173:1 173:9 svelte/indent "Expected indentation of 10 spaces but found 8 spaces."
 176:32 176:35 svelte/valid-compile "This reference only captures the initial value of `key`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-178:40 178:54 svelte/valid-compile "This reference only captures the initial value of `nonInteractive`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-183:32 183:38 svelte/valid-compile "This reference only captures the initial value of `choice`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-188:32 188:38 svelte/valid-compile "This reference only captures the initial value of `filter`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-194:26 194:32 svelte/valid-compile "This reference only captures the initial value of `filter`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+178:40 178:54 svelte/valid-compile "This reference only captures the initial value of `nonInteractive`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+183:32 183:38 svelte/valid-compile "This reference only captures the initial value of `choice`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+188:32 188:38 svelte/valid-compile "This reference only captures the initial value of `filter`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+194:26 194:32 svelte/valid-compile "This reference only captures the initial value of `filter`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 227:18 227:24 svelte/prefer-const "'chipId' is never reassigned. Use 'const' instead."
 236:18 236:24 svelte/prefer-const "'chipId' is never reassigned. Use 'const' instead."
 248:9 248:20 svelte/prefer-const "'_difference' is never reassigned. Use 'const' instead."
@@ -427,7 +440,8 @@
 398:22 398:33 no-undef "'EventTarget' is not defined."
 398:36 398:50 no-undef "'HTMLDivElement' is not defined."
 
-=== 1384 packages/chips/src/LeadingIcon.svelte	lint.txt
+=== 1550 packages/chips/src/LeadingIcon.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 12:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 13:17 13:17 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 13:43 14:1 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
@@ -444,8 +458,9 @@
 46:41 46:52 no-undef "'SvelteStore' is not defined."
 50:16 50:27 no-undef "'HTMLElement' is not defined."
 
-=== 986 packages/chips/src/TrailingIcon.svelte	lint.txt
+=== 1153 packages/chips/src/TrailingIcon.svelte	lint.txt
 3:27 3:47 svelte/max-attributes-per-line "'use:useActions' should be on a new line."
+3:27 3:47 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 3:48 3:63 svelte/sort-attributes "Attribute 'role' should go before 'use:useActions'."
 10:19 10:19 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 10:45 11:3 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
@@ -456,7 +471,8 @@
 36:8 36:17 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 39:16 39:31 no-undef "'HTMLSpanElement' is not defined."
 
-=== 2975 packages/circular-progress/src/CircularProgress.svelte	lint.txt
+=== 3141 packages/circular-progress/src/CircularProgress.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 12:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 13:3 13:21 svelte/sort-attributes "Attribute 'role' should go before 'use:useActions'."
 14:3 14:20 svelte/sort-attributes "Attribute 'aria-valuemin' should go before 'use:useActions'."
@@ -527,11 +543,14 @@
 5:1 32:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 13:5 13:13 no-useless-assignment "The value assigned to 'children' is not used in subsequent statements."
 
-=== 1574 packages/common/src/SmuiElement.svelte	lint.txt
+=== 2077 packages/common/src/SmuiElement.svelte	lint.txt
 4:28 4:48 svelte/max-attributes-per-line "'use:useActions' should be on a new line."
+4:28 4:48 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 4:63 5:5 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
 5:1 5:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 5:33 6:3 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
+11:5 11:25 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
+18:5 18:25 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 19:19 19:19 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 19:58 20:3 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
 23:1 76:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -543,8 +562,9 @@
 52:9 52:20 no-useless-assignment "The value assigned to 'selfClosing' is not used in subsequent statements."
 71:7 71:48 svelte/valid-compile "`element` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 
-=== 1005 packages/common/src/Svg.svelte	lint.txt
+=== 1172 packages/common/src/Svg.svelte	lint.txt
 3:26 3:46 svelte/max-attributes-per-line "'use:useActions' should be on a new line."
+3:26 3:46 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 3:61 4:3 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
 4:1 4:3 svelte/indent "Expected indentation of 0 spaces but found 2 spaces."
 4:31 5:1 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
@@ -581,7 +601,8 @@
 110:23 110:37 no-prototype-builtins "Do not access Object.prototype method 'hasOwnProperty' from target object."
 111:27 111:40 svelte/valid-compile "This reference only captures the initial value of `_smuiContexts`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
-=== 1112 packages/data-table/src/Body.svelte	lint.txt
+=== 1278 packages/data-table/src/Body.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 9:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 10:17 10:17 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 10:47 11:1 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
@@ -595,7 +616,8 @@
 45:5 45:24 no-undef "'HTMLTableRowElement' is not defined."
 94:40 94:59 no-undef "'HTMLTableRowElement' is not defined."
 
-=== 7272 packages/data-table/src/Cell.svelte	lint.txt
+=== 7606 packages/data-table/src/Cell.svelte	lint.txt
+6:5 6:25 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 7:5 15:8 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 16:5 16:24 svelte/sort-attributes "Attribute 'role' should go before 'use:useActions'."
 17:5 17:16 svelte/sort-attributes "Attribute 'scope' should go before 'use:useActions'."
@@ -621,6 +643,7 @@
 46:1 46:7 svelte/indent "Expected indentation of 4 spaces but found 6 spaces."
 47:1 47:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 47:43 48:3 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
+52:5 52:25 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 53:5 59:8 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 67:7 67:7 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 67:34 68:3 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
@@ -675,8 +698,9 @@
 223:38 223:43 no-undef "'Event' is not defined."
 227:36 227:41 no-undef "'Event' is not defined."
 
-=== 1079 packages/data-table/src/Head.svelte	lint.txt
+=== 1246 packages/data-table/src/Head.svelte	lint.txt
 3:28 3:48 svelte/max-attributes-per-line "'use:useActions' should be on a new line."
+3:28 3:48 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 3:63 4:3 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
 4:1 4:3 svelte/indent "Expected indentation of 0 spaces but found 2 spaces."
 4:33 5:1 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
@@ -694,7 +718,8 @@ Cannot read properties of null (reading 'range')
 Occurred while linting packages/data-table/src/Pagination.svelte:88
 Rule: "svelte/indent"
 
-=== 4609 packages/data-table/src/Row.svelte	lint.txt
+=== 4775 packages/data-table/src/Row.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 12:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 13:3 13:79 svelte/sort-attributes "Attribute 'aria-selected' should go before 'use:useActions'."
 23:5 23:5 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
@@ -821,7 +846,8 @@ Rule: "svelte/indent"
 25:22 25:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 28:7 28:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 4377 packages/drawer/src/Drawer.svelte	lint.txt
+=== 4551 packages/drawer/src/Drawer.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 13:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 31:1 241:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 84:5 84:8 no-useless-assignment "The value assigned to 'use' is not used in subsequent statements."
@@ -832,7 +858,7 @@ Rule: "svelte/indent"
 97:7 97:19 svelte/prefer-const "'eventManager' is never reassigned. Use 'const' instead."
 99:22 99:29 no-undef "'Element' is not defined."
 101:14 101:21 no-undef "'Element' is not defined."
-117:20 117:27 svelte/valid-compile "This reference only captures the initial value of `variant`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+117:20 117:27 svelte/valid-compile "This reference only captures the initial value of `variant`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 165:1 165:11 svelte/indent "Expected indentation of 8 spaces but found 10 spaces."
 166:1 166:11 svelte/indent "Expected indentation of 8 spaces but found 10 spaces."
 170:1 170:11 svelte/indent "Expected indentation of 8 spaces but found 10 spaces."
@@ -953,13 +979,15 @@ Rule: "svelte/indent"
 136:7 136:48 svelte/prefer-const "'internalClasses' is never reassigned. Use 'const' instead."
 137:7 137:46 svelte/prefer-const "'internalStyles' is never reassigned. Use 'const' instead."
 
-=== 2910 packages/floating-label/src/FloatingLabel.svelte	lint.txt
+=== 3244 packages/floating-label/src/FloatingLabel.svelte	lint.txt
+6:5 6:25 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 7:5 13:8 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 14:5 17:18 svelte/no-inline-styles "Found disallowed style attribute."
 14:5 17:18 svelte/sort-attributes "Attribute 'style' should go before 'use:useActions'."
 14:11 17:18 svelte/require-optimized-style-attribute "It cannot be optimized because too complex."
 18:19 18:19 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 18:48 19:3 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
+23:5 23:25 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 24:5 30:8 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 31:5 34:18 svelte/no-inline-styles "Found disallowed style attribute."
 31:5 34:18 svelte/sort-attributes "Attribute 'style' should go before 'use:useActions'."
@@ -984,7 +1012,7 @@ Rule: "svelte/indent"
 107:7 107:17 svelte/prefer-const "'inputProps' is never reassigned. Use 'const' instead."
 107:7 107:17 no-useless-assignment "The value assigned to 'inputProps' is not used in subsequent statements."
 
-=== 4184 packages/icon-button/src/IconButton.svelte	lint.txt
+=== 4192 packages/icon-button/src/IconButton.svelte	lint.txt
 5:3 5:22 svelte/sort-attributes "Attribute 'bind:this' should go before 'tag'."
 21:3 42:6 svelte/sort-attributes "Attribute 'class' should go before 'tag'."
 39:1 39:7 svelte/indent "Expected indentation of 8 spaces but found 6 spaces."
@@ -1027,7 +1055,7 @@ Rule: "svelte/indent"
 203:7 203:22 svelte/prefer-const "'ariaDescribedby' is never reassigned. Use 'const' instead."
 203:7 203:22 no-useless-assignment "The value assigned to 'ariaDescribedby' is not used in subsequent statements."
 205:9 205:19 no-useless-assignment "The value assigned to 'actionProp' is not used in subsequent statements."
-226:28 226:37 svelte/valid-compile "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+226:28 226:37 svelte/valid-compile "This reference only captures the initial value of `restProps`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
 === 809 packages/image-list/src/Image.svelte	lint.txt
 6:3 6:39 svelte/sort-attributes "Attribute 'bind:this' should go before '_smuiClass'."
@@ -1049,7 +1077,8 @@ Rule: "svelte/indent"
 25:22 25:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 28:7 28:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 878 packages/image-list/src/ImageList.svelte	lint.txt
+=== 1044 packages/image-list/src/ImageList.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 11:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 17:1 60:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 45:5 45:8 no-useless-assignment "The value assigned to 'use' is not used in subsequent statements."
@@ -1080,7 +1109,8 @@ Rule: "svelte/indent"
 25:22 25:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 28:7 28:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 1071 packages/layout-grid/src/Cell.svelte	lint.txt
+=== 1237 packages/layout-grid/src/Cell.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 18:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 24:1 82:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 67:5 67:8 no-useless-assignment "The value assigned to 'use' is not used in subsequent statements."
@@ -1093,7 +1123,8 @@ Rule: "svelte/indent"
 74:8 74:17 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 77:16 77:30 no-undef "'HTMLDivElement' is not defined."
 
-=== 654 packages/layout-grid/src/InnerGrid.svelte	lint.txt
+=== 820 packages/layout-grid/src/InnerGrid.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 9:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 15:1 45:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 34:5 34:8 no-useless-assignment "The value assigned to 'use' is not used in subsequent statements."
@@ -1102,7 +1133,8 @@ Rule: "svelte/indent"
 37:8 37:17 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 40:16 40:30 no-undef "'HTMLDivElement' is not defined."
 
-=== 1335 packages/layout-grid/src/LayoutGrid.svelte	lint.txt
+=== 1501 packages/layout-grid/src/LayoutGrid.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 11:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 19:1 71:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 53:5 53:8 no-useless-assignment "The value assigned to 'use' is not used in subsequent statements."
@@ -1119,7 +1151,8 @@ Rule: "svelte/indent"
 70:1 70:3 svelte/indent "Expected indentation of 8 spaces but found 2 spaces."
 71:1 71:1 svelte/indent "Expected indentation of 8 spaces but found 0 spaces."
 
-=== 1290 packages/line-ripple/src/LineRipple.svelte	lint.txt
+=== 1456 packages/line-ripple/src/LineRipple.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 11:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 12:3 15:16 svelte/no-inline-styles "Found disallowed style attribute."
 12:3 15:16 svelte/sort-attributes "Attribute 'style' should go before 'use:useActions'."
@@ -1135,7 +1168,8 @@ Rule: "svelte/indent"
 60:7 60:48 svelte/prefer-const "'internalClasses' is never reassigned. Use 'const' instead."
 61:7 61:46 svelte/prefer-const "'internalStyles' is never reassigned. Use 'const' instead."
 
-=== 3366 packages/linear-progress/src/LinearProgress.svelte	lint.txt
+=== 3532 packages/linear-progress/src/LinearProgress.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 13:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 14:3 17:16 svelte/no-inline-styles "Found disallowed style attribute."
 14:3 17:16 svelte/sort-attributes "Attribute 'style' should go before 'use:useActions'."
@@ -1175,7 +1209,8 @@ Rule: "svelte/indent"
 174:20 174:26 no-undef "'window' is not defined."
 177:36 177:58 no-undef "'ResizeObserverCallback' is not defined."
 
-=== 1113 packages/list/src/Graphic.svelte	lint.txt
+=== 1279 packages/list/src/Graphic.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 10:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 11:17 11:17 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 11:46 12:1 svelte/html-closing-bracket-new-line "Expected no line breaks before closing bracket, but 1 line break found."
@@ -1256,7 +1291,8 @@ Rule: "svelte/indent"
 424:29 424:42 no-undef "'KeyboardEvent' is not defined."
 432:29 432:34 no-undef "'Event' is not defined."
 
-=== 1184 packages/list/src/Label.svelte	lint.txt
+=== 1350 packages/list/src/Label.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 9:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 10:3 10:47 svelte/sort-attributes "Attribute 'for' should go before 'use:useActions'."
 11:17 11:17 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
@@ -1416,7 +1452,8 @@ Rule: "svelte/indent"
 25:22 25:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 28:7 28:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 2427 packages/menu-surface/src/MenuSurface.svelte	lint.txt
+=== 2593 packages/menu-surface/src/MenuSurface.svelte	lint.txt
+7:3 7:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 8:3 16:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 17:3 20:16 svelte/no-inline-styles "Found disallowed style attribute."
 17:3 20:16 svelte/sort-attributes "Attribute 'style' should go before 'use:useActions'."
@@ -1482,7 +1519,8 @@ Rule: "svelte/indent"
 26:22 26:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 29:7 29:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 1622 packages/notched-outline/src/NotchedOutline.svelte	lint.txt
+=== 1788 packages/notched-outline/src/NotchedOutline.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 12:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 15:3 15:45 svelte/no-unused-class-name "Unused class \"mdc-notched-outline__leading\"."
 17:5 22:6 svelte/no-unused-class-name "Unused class \"mdc-notched-outline__notch\"."
@@ -1512,7 +1550,8 @@ Rule: "svelte/indent"
 25:22 25:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 28:7 28:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 1182 packages/paper/src/Paper.svelte	lint.txt
+=== 1348 packages/paper/src/Paper.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 17:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 23:1 81:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 65:5 65:8 no-useless-assignment "The value assigned to 'use' is not used in subsequent statements."
@@ -1546,7 +1585,9 @@ Rule: "svelte/indent"
 25:22 25:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 28:7 28:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 3118 packages/segmented-button/src/Segment.svelte	lint.txt
+=== 3452 packages/segmented-button/src/Segment.svelte	lint.txt
+5:3 11:5 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
+12:3 12:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 13:3 19:6 svelte/sort-attributes "Attribute 'class' should go before 'use:Ripple'."
 20:3 23:16 svelte/no-inline-styles "Found disallowed style attribute."
 20:3 23:16 svelte/sort-attributes "Attribute 'style' should go before 'use:Ripple'."
@@ -1583,7 +1624,8 @@ Rule: "svelte/indent"
 120:35 120:46 no-undef "'SvelteStore' is not defined."
 123:28 123:39 no-undef "'SvelteStore' is not defined."
 
-=== 3763 packages/segmented-button/src/SegmentedButton.svelte	lint.txt
+=== 3953 packages/segmented-button/src/SegmentedButton.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 10:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 11:3 11:47 svelte/sort-attributes "Attribute 'role' should go before 'use:useActions'."
 19:64 19:73 svelte/max-attributes-per-line "'value' should be on a new line."
@@ -1600,14 +1642,14 @@ Rule: "svelte/indent"
 109:7 109:29 svelte/prefer-const "'segmentAccessorWeakMap' is never reassigned. Use 'const' instead."
 113:7 113:22 svelte/prefer-const "'initialSelected' is never reassigned. Use 'const' instead."
 113:7 113:22 no-useless-assignment "The value assigned to 'initialSelected' is not used in subsequent statements."
-113:25 113:33 svelte/valid-compile "This reference only captures the initial value of `segments`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+113:25 113:33 svelte/valid-compile "This reference only captures the initial value of `segments`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 118:1 118:7 svelte/indent "Expected indentation of 8 spaces but found 6 spaces."
 119:1 119:9 svelte/indent "Expected indentation of 10 spaces but found 8 spaces."
 120:1 120:9 svelte/indent "Expected indentation of 10 spaces but found 8 spaces."
 121:1 121:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."
 122:1 122:9 svelte/indent "Expected indentation of 10 spaces but found 8 spaces."
-127:38 127:50 svelte/valid-compile "This reference only captures the initial value of `singleSelect`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-133:26 133:38 svelte/valid-compile "This reference only captures the initial value of `singleSelect`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+127:38 127:50 svelte/valid-compile "This reference only captures the initial value of `singleSelect`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+133:26 133:38 svelte/valid-compile "This reference only captures the initial value of `singleSelect`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 170:18 170:27 svelte/prefer-const "'segmentId' is never reassigned. Use 'const' instead."
 178:18 178:27 svelte/prefer-const "'segmentId' is never reassigned. Use 'const' instead."
 188:9 188:20 svelte/prefer-const "'_difference' is never reassigned. Use 'const' instead."
@@ -1631,7 +1673,8 @@ Rule: "svelte/indent"
 40:8 40:17 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 45:36 45:47 no-undef "'SvelteStore' is not defined."
 
-=== 1699 packages/select/src/helper-text/HelperText.svelte	lint.txt
+=== 1865 packages/select/src/helper-text/HelperText.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 12:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 13:3 13:48 svelte/sort-attributes "Attribute 'aria-hidden' should go before 'use:useActions'."
 14:3 14:7 svelte/sort-attributes "Attribute 'id' should go before 'use:useActions'."
@@ -1651,7 +1694,8 @@ Rule: "svelte/indent"
 73:7 73:57 svelte/prefer-const "'internalAttrs' is never reassigned. Use 'const' instead."
 74:7 74:34 no-useless-assignment "The value assigned to 'content' is not used in subsequent statements."
 
-=== 1544 packages/select/src/icon/Icon.svelte	lint.txt
+=== 1710 packages/select/src/icon/Icon.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 9:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 10:3 10:51 svelte/sort-attributes "Attribute 'aria-hidden' should go before 'use:useActions'."
 11:3 11:80 svelte/sort-attributes "Attribute 'aria-disabled' should go before 'use:useActions'."
@@ -1669,7 +1713,7 @@ Rule: "svelte/indent"
 70:7 70:34 no-useless-assignment "The value assigned to 'content' is not used in subsequent statements."
 72:9 72:18 no-useless-assignment "The value assigned to 'roleProps' is not used in subsequent statements."
 
-=== 4546 packages/site/src/lib/Demo.svelte	lint.txt
+=== 4554 packages/site/src/lib/Demo.svelte	lint.txt
 4:7 4:71 svelte/no-unused-class-name "Unused class \"mdc-typography--headline6\"."
 4:45 4:70 svelte/no-inline-styles "Found disallowed style attribute."
 4:45 4:70 svelte/max-attributes-per-line "'style' should be on a new line."
@@ -1719,7 +1763,7 @@ Rule: "svelte/indent"
 134:7 134:21 no-useless-assignment "The value assigned to 'loadSourceView' is not used in subsequent statements."
 135:7 135:11 no-useless-assignment "The value assigned to 'hide' is not used in subsequent statements."
 136:7 136:46 svelte/prefer-const "'sources' is never reassigned. Use 'const' instead."
-137:24 137:29 svelte/valid-compile "This reference only captures the initial value of `files`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+137:24 137:29 svelte/valid-compile "This reference only captures the initial value of `files`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 143:14 143:21 svelte/prefer-const "'curFile' is never reassigned. Use 'const' instead."
 147:30 147:35 no-undef "'fetch' is not defined."
 
@@ -2722,13 +2766,15 @@ Rule: "svelte/indent"
 20:1 20:21 svelte/no-unused-class-name "Unused class \"status\"."
 22:1 26:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 965 packages/site/src/routes/demo/button/_SplitButtons.svelte	lint.txt
+=== 1299 packages/site/src/routes/demo/button/_SplitButtons.svelte	lint.txt
 2:37 2:53 svelte/max-attributes-per-line "'variant' should be on a new line."
+5:8 5:21 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 9:7 9:43 svelte/sort-attributes "Attribute 'style' should go before 'onclick'."
 11:36 11:54 svelte/max-attributes-per-line "'style' should be on a new line."
 11:36 11:54 svelte/sort-attributes "Attribute 'style' should go before 'class'."
 13:28 13:51 svelte/max-attributes-per-line "'anchorCorner' should be on a new line."
 31:37 31:55 svelte/max-attributes-per-line "'variant' should be on a new line."
+34:8 34:21 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 38:7 38:43 svelte/sort-attributes "Attribute 'style' should go before 'onclick'."
 40:36 40:54 svelte/max-attributes-per-line "'style' should be on a new line."
 40:36 40:54 svelte/sort-attributes "Attribute 'style' should go before 'class'."
@@ -3275,8 +3321,9 @@ Rule: "svelte/indent"
 21:1 26:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 29:3 29:13 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
-=== 630 packages/site/src/routes/demo/common/_UseActionsComponent.svelte	lint.txt
+=== 797 packages/site/src/routes/demo/common/_UseActionsComponent.svelte	lint.txt
 1:21 1:41 svelte/max-attributes-per-line "'use:useActions' should be on a new line."
+1:21 1:41 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 2:9 2:35 svelte/no-inline-styles "Found disallowed style attribute."
 2:16 2:34 svelte/prefer-style-directive "Can use style directives instead."
 7:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -3607,15 +3654,18 @@ Rule: "svelte/indent"
 7:3 7:52 svelte/require-each-key "Each block should have a key"
 8:5 8:48 svelte/no-unused-class-name "Unused class \"mdc-elevation--z\"."
 
-=== 888 packages/site/src/routes/demo/elevation/_TransitionsAndColor.svelte	lint.txt
+=== 1497 packages/site/src/routes/demo/elevation/_TransitionsAndColor.svelte	lint.txt
 16:3 19:4 svelte/no-unused-class-name "Unused class \"mdc-elevation-transition\"."
 16:3 19:4 svelte/no-unused-class-name "Unused class \"mdc-elevation--z4\"."
+18:5 18:39 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 22:3 25:4 svelte/no-unused-class-name "Unused class \"my-primary\"."
 22:3 25:4 svelte/no-unused-class-name "Unused class \"mdc-elevation-transition\"."
 22:3 25:4 svelte/no-unused-class-name "Unused class \"elevated\"."
+24:5 24:30 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 28:3 31:4 svelte/no-unused-class-name "Unused class \"my-secondary\"."
 28:3 31:4 svelte/no-unused-class-name "Unused class \"mdc-elevation-transition\"."
 28:3 31:4 svelte/no-unused-class-name "Unused class \"elevated\"."
+30:5 30:30 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 36:1 41:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 40:7 40:15 no-useless-assignment "The value assigned to 'liftMeUp' is not used in subsequent statements."
 44:3 44:13 svelte/consistent-selector-style "Selector should select by ID instead of class"
@@ -4143,7 +4193,8 @@ Rule: "svelte/indent"
 22:7 22:11 no-useless-assignment "The value assigned to 'name' is not used in subsequent statements."
 23:7 23:12 no-useless-assignment "The value assigned to 'email' is not used in subsequent statements."
 
-=== 943 packages/site/src/routes/demo/menu-surface/_ManualAnchor.svelte	lint.txt
+=== 1109 packages/site/src/routes/demo/menu-surface/_ManualAnchor.svelte	lint.txt
+3:3 14:5 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 15:3 15:21 svelte/sort-attributes "Attribute 'bind:this' should go before 'class'."
 16:3 16:33 svelte/no-inline-styles "Found disallowed style attribute."
 16:3 16:33 svelte/sort-attributes "Attribute 'style' should go before 'class'."
@@ -4235,7 +4286,8 @@ Rule: "svelte/indent"
 21:1 26:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 25:7 25:14 no-useless-assignment "The value assigned to 'clicked' is not used in subsequent statements."
 
-=== 692 packages/site/src/routes/demo/menu/_TwoLineManunalAnchor.svelte	lint.txt
+=== 858 packages/site/src/routes/demo/menu/_TwoLineManunalAnchor.svelte	lint.txt
+3:3 14:5 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 15:3 15:21 svelte/sort-attributes "Attribute 'bind:this' should go before 'class'."
 24:5 24:31 svelte/sort-attributes "Attribute 'anchorCorner' should go before 'anchorElement'."
 56:1 56:21 svelte/no-unused-class-name "Unused class \"status\"."
@@ -4412,7 +4464,8 @@ Rule: "svelte/indent"
 20:31 20:62 svelte/max-attributes-per-line "'file' should be on a new line."
 28:1 36:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 739 packages/site/src/routes/demo/ripple/_KeyboardActivation.svelte	lint.txt
+=== 905 packages/site/src/routes/demo/ripple/_KeyboardActivation.svelte	lint.txt
+2:3 2:41 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 3:3 3:45 svelte/sort-attributes "Attribute 'onmousedowncapture' should go before 'use:Ripple'."
 4:3 4:44 svelte/sort-attributes "Attribute 'onmouseupcapture' should go before 'use:Ripple'."
 5:3 5:80 svelte/sort-attributes "Attribute 'onkeydowncapture' should go before 'use:Ripple'."
@@ -4422,29 +4475,35 @@ Rule: "svelte/indent"
 13:1 17:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 16:7 16:13 no-useless-assignment "The value assigned to 'active' is not used in subsequent statements."
 
-=== 258 packages/site/src/routes/demo/ripple/_PrimaryColor.svelte	lint.txt
+=== 424 packages/site/src/routes/demo/ripple/_PrimaryColor.svelte	lint.txt
+2:3 2:51 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 3:3 3:15 svelte/sort-attributes "Attribute 'tabindex' should go before 'use:Ripple'."
 4:3 4:16 svelte/sort-attributes "Attribute 'role' should go before 'use:Ripple'."
 9:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 258 packages/site/src/routes/demo/ripple/_SecondaryColor.svelte	lint.txt
+=== 424 packages/site/src/routes/demo/ripple/_SecondaryColor.svelte	lint.txt
+2:3 2:53 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 3:3 3:15 svelte/sort-attributes "Attribute 'tabindex' should go before 'use:Ripple'."
 4:3 4:16 svelte/sort-attributes "Attribute 'role' should go before 'use:Ripple'."
 9:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 338 packages/site/src/routes/demo/ripple/_Simple.svelte	lint.txt
+=== 504 packages/site/src/routes/demo/ripple/_Simple.svelte	lint.txt
+1:6 1:36 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 1:37 1:49 svelte/max-attributes-per-line "'tabindex' should be on a new line."
 1:37 1:49 svelte/sort-attributes "Attribute 'tabindex' should go before 'use:Ripple'."
 1:50 1:63 svelte/sort-attributes "Attribute 'role' should go before 'use:Ripple'."
 6:1 8:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 1151 packages/site/src/routes/demo/ripple/_Unbounded.svelte	lint.txt
+=== 1651 packages/site/src/routes/demo/ripple/_Unbounded.svelte	lint.txt
+3:5 19:7 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 20:5 20:17 svelte/sort-attributes "Attribute 'tabindex' should go before 'use:Ripple'."
 21:5 21:18 svelte/sort-attributes "Attribute 'role' should go before 'use:Ripple'."
 22:5 22:61 svelte/sort-attributes "Attribute 'class' should go before 'use:Ripple'."
+27:5 44:7 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 45:5 45:17 svelte/sort-attributes "Attribute 'tabindex' should go before 'use:Ripple'."
 46:5 46:18 svelte/sort-attributes "Attribute 'role' should go before 'use:Ripple'."
 47:5 47:68 svelte/sort-attributes "Attribute 'class' should go before 'use:Ripple'."
+52:5 69:7 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 70:5 70:17 svelte/sort-attributes "Attribute 'tabindex' should go before 'use:Ripple'."
 71:5 71:18 svelte/sort-attributes "Attribute 'role' should go before 'use:Ripple'."
 72:5 72:70 svelte/sort-attributes "Attribute 'class' should go before 'use:Ripple'."
@@ -5912,7 +5971,8 @@ Rule: "svelte/indent"
 25:22 25:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 28:7 28:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 1379 packages/textfield/src/Input.svelte	lint.txt
+=== 1545 packages/textfield/src/Input.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 9:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 10:3 10:9 svelte/sort-attributes "Attribute 'type' should go before 'use:useActions'."
 11:3 11:16 svelte/sort-attributes "Attribute 'placeholder' should go before 'use:useActions'."
@@ -5952,7 +6012,8 @@ Rule: "svelte/indent"
 25:22 25:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 28:7 28:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 1328 packages/textfield/src/Textarea.svelte	lint.txt
+=== 1494 packages/textfield/src/Textarea.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 9:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 10:3 10:57 svelte/no-inline-styles "Found disallowed style attribute."
 10:3 10:57 svelte/sort-attributes "Attribute 'style' should go before 'use:useActions'."
@@ -5968,7 +6029,8 @@ Rule: "svelte/indent"
 76:16 76:35 no-undef "'HTMLTextAreaElement' is not defined."
 77:7 77:57 svelte/prefer-const "'internalAttrs' is never reassigned. Use 'const' instead."
 
-=== 899 packages/textfield/src/character-counter/CharacterCounter.svelte	lint.txt
+=== 1065 packages/textfield/src/character-counter/CharacterCounter.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 9:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 15:1 80:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 37:5 37:8 no-useless-assignment "The value assigned to 'use' is not used in subsequent statements."
@@ -5980,7 +6042,8 @@ Rule: "svelte/indent"
 59:25 59:38 no-unused-vars "'currentLength' is defined but never used."
 59:40 59:49 no-unused-vars "'maxLength' is defined but never used."
 
-=== 1699 packages/textfield/src/helper-text/HelperText.svelte	lint.txt
+=== 1865 packages/textfield/src/helper-text/HelperText.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 12:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 13:3 13:48 svelte/sort-attributes "Attribute 'aria-hidden' should go before 'use:useActions'."
 14:3 14:7 svelte/sort-attributes "Attribute 'id' should go before 'use:useActions'."
@@ -6000,7 +6063,8 @@ Rule: "svelte/indent"
 73:7 73:57 svelte/prefer-const "'internalAttrs' is never reassigned. Use 'const' instead."
 74:7 74:34 no-useless-assignment "The value assigned to 'content' is not used in subsequent statements."
 
-=== 1598 packages/textfield/src/icon/Icon.svelte	lint.txt
+=== 1764 packages/textfield/src/icon/Icon.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 11:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 12:3 12:51 svelte/sort-attributes "Attribute 'aria-hidden' should go before 'use:useActions'."
 13:3 13:80 svelte/sort-attributes "Attribute 'aria-disabled' should go before 'use:useActions'."
@@ -6059,7 +6123,8 @@ Rule: "svelte/indent"
 25:22 25:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 28:7 28:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 1251 packages/tooltip/src/Wrapper.svelte	lint.txt
+=== 1417 packages/tooltip/src/Wrapper.svelte	lint.txt
+6:5 6:25 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 7:5 10:8 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 19:1 71:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 47:5 47:8 no-useless-assignment "The value assigned to 'use' is not used in subsequent statements."
@@ -6097,7 +6162,8 @@ Rule: "svelte/indent"
 25:22 25:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 28:7 28:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 1201 packages/top-app-bar/src/Section.svelte	lint.txt
+=== 1367 packages/top-app-bar/src/Section.svelte	lint.txt
+5:3 5:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 6:3 11:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 18:1 68:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 46:5 46:8 no-useless-assignment "The value assigned to 'use' is not used in subsequent statements."
@@ -6119,10 +6185,11 @@ Rule: "svelte/indent"
 25:22 25:31 no-useless-assignment "The value assigned to 'restProps' is not used in subsequent statements."
 28:7 28:29 no-unassigned-vars "'element' is always 'undefined' because it's never assigned."
 
-=== 2919 packages/top-app-bar/src/TopAppBar.svelte	lint.txt
+=== 3119 packages/top-app-bar/src/TopAppBar.svelte	lint.txt
 6:1 6:5 svelte/indent "Expected indentation of 6 spaces but found 4 spaces."
 7:1 7:5 svelte/indent "Expected indentation of 6 spaces but found 4 spaces."
 8:1 8:5 svelte/indent "Expected indentation of 6 spaces but found 4 spaces."
+14:3 14:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 15:3 26:6 svelte/sort-attributes "Attribute 'class' should go before 'use:useActions'."
 27:3 30:16 svelte/no-inline-styles "Found disallowed style attribute."
 27:3 30:16 svelte/sort-attributes "Attribute 'style' should go before 'use:useActions'."
@@ -6142,11 +6209,11 @@ Rule: "svelte/indent"
 145:1 145:9 svelte/indent "Expected indentation of 6 spaces but found 8 spaces."
 146:1 146:7 svelte/indent "Expected indentation of 4 spaces but found 6 spaces."
 148:7 148:16 svelte/prefer-const "'propStore' is never reassigned. Use 'const' instead."
-148:30 148:37 svelte/valid-compile "This reference only captures the initial value of `variant`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-148:39 148:48 svelte/valid-compile "This reference only captures the initial value of `prominent`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-148:50 148:55 svelte/valid-compile "This reference only captures the initial value of `dense`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+148:30 148:37 svelte/valid-compile "This reference only captures the initial value of `variant`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+148:39 148:48 svelte/valid-compile "This reference only captures the initial value of `prominent`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+148:50 148:55 svelte/valid-compile "This reference only captures the initial value of `dense`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 167:24 167:35 no-undef "'HTMLElement' is not defined."
-180:20 180:27 svelte/valid-compile "This reference only captures the initial value of `variant`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+180:20 180:27 svelte/valid-compile "This reference only captures the initial value of `variant`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 222:32 222:38 no-undef "'window' is not defined."
 
 === 809 packages/touch-target/src/Wrapper.svelte	lint.txt
