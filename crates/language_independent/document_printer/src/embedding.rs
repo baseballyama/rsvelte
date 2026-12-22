@@ -9,6 +9,7 @@ use oxc_formatter_core::{
 };
 use rsvelte_kernel::diagnostics::Unsupported;
 
+use crate::lower::Lowered;
 use crate::{LayoutInstructionIdentifier, LayoutInstructions};
 
 #[cfg(test)]
@@ -21,6 +22,7 @@ pub struct Embedding<'x> {
     /// Each layout as one interned element, so the document places it without copying it.
     layouts: Vec<FormatElement<'x>>,
     options: CoreFormatOptions,
+    lowered: Lowered,
 }
 
 impl std::fmt::Debug for Embedding<'_> {
@@ -32,11 +34,12 @@ impl std::fmt::Debug for Embedding<'_> {
 }
 
 /// oxc's context for the elements a document writes itself: only the options.
-struct Context {
+#[derive(Debug)]
+pub struct DocumentContext {
     options: CoreFormatOptions,
 }
 
-impl FormatContext for Context {
+impl FormatContext for DocumentContext {
     type Options = CoreFormatOptions;
 
     fn options(&self) -> &CoreFormatOptions {
@@ -69,6 +72,7 @@ impl<'x> Embedding<'x> {
             session: FormatSession::with_services(allocator, InputKind::PhysicalFile, services),
             layouts: Vec::new(),
             options,
+            lowered: Lowered::default(),
         }
     }
 
@@ -89,7 +93,7 @@ impl<'x> Embedding<'x> {
         &self,
         layout: ArenaVec<'x, FormatElement<'x>>,
     ) -> ArenaVec<'x, FormatElement<'x>> {
-        let context = Context {
+        let context = DocumentContext {
             options: self.options,
         };
         let mut state = FormatState::new_with_session(context, self.session.clone());
@@ -112,6 +116,26 @@ impl<'x> Embedding<'x> {
         docs.embedded(index)
     }
 
+    /// The state a document's elements are written in, in order, with [`Embedding::write`] and
+    /// [`crate::write`].
+    #[must_use]
+    pub fn state(&self) -> FormatState<'x, DocumentContext> {
+        let context = DocumentContext {
+            options: self.options,
+        };
+        FormatState::new_with_session(context, self.session.clone())
+    }
+
+    /// Writes the document `d` of `docs` to `f`.
+    pub fn write(
+        &mut self,
+        docs: &LayoutInstructions,
+        d: LayoutInstructionIdentifier,
+        f: &mut Formatter<'_, 'x, DocumentContext>,
+    ) {
+        docs.lower(d, &self.layouts, &mut self.lowered, f);
+    }
+
     /// Prints the document `root` of `docs` with every `\n` as a line feed. `source_len` is the
     /// length of the text it formats, which sizes the output.
     ///
@@ -119,25 +143,37 @@ impl<'x> Embedding<'x> {
     ///
     /// [`Unsupported`] when oxc's printer rejects the document.
     pub fn print(
-        self,
+        mut self,
         docs: &LayoutInstructions,
         root: LayoutInstructionIdentifier,
         source_len: usize,
     ) -> Result<String, Unsupported> {
-        let options = self.options;
-        let context = Context { options };
-        let classes = self.session.clone();
-        let mut state = FormatState::new_with_session(context, self.session);
+        let mut state = self.state();
         let mut formatter = Formatter::new(&mut state);
-        docs.lower(root, &self.layouts, &mut formatter);
+        self.write(docs, root, &mut formatter);
         let elements = formatter.into_vec();
+        self.finish(elements, source_len)
+    }
+
+    /// Prints `elements`, written in a [`Embedding::state`], with every `\n` as a line feed.
+    /// `source_len` is the length of the text they format, which sizes the output.
+    ///
+    /// # Errors
+    ///
+    /// [`Unsupported`] when oxc's printer rejects the document.
+    pub fn finish(
+        self,
+        elements: ArenaVec<'x, FormatElement<'x>>,
+        source_len: usize,
+    ) -> Result<String, Unsupported> {
+        let options = self.options;
         let print = PrinterOptions::default()
             .with_print_width(PrintWidth::new(u32::from(options.line_width.value())))
             .with_indent_style(options.indent_style)
             .with_indent_width(options.indent_width)
             .with_line_ending(LineEnding::Lf);
         Ok(
-            Document::new(elements, classes.take_sorted_tailwind_classes())
+            Document::new(elements, self.session.take_sorted_tailwind_classes())
                 .print(source_len, print)
                 .map_err(|PrintError::InvalidDocument(_)| {
                     Unsupported::nowhere("a document oxc's printer rejects")

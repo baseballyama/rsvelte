@@ -1,3 +1,4 @@
+use rsvelte_document_printer::write::{self, Container};
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 
 use super::children::Child;
@@ -12,7 +13,7 @@ use crate::options::Part as SortPart;
 impl Printer<'_, '_, '_> {
     /// `printTopLevelParts`: options, scripts, markup and styles in `svelteSortOrder`, or in the
     /// source's order without one.
-    pub(super) fn top_level(&mut self) -> R<LayoutInstructionIdentifier> {
+    pub(super) fn top_level(&mut self) -> R<()> {
         self.refuse_moved_comments()?;
         let c = self.c;
         for span in hoisted(c) {
@@ -60,50 +61,51 @@ impl Printer<'_, '_, '_> {
             let tag = self.with_comments(&comments, tag);
             hoisted.push((SortPart::Styles, style.span, tag));
         }
+        // `insertPragma`: `<!-- @format -->` on a line of its own above the rest.
         let pragma = self.options.insert_pragma && !super::has_pragma(self.source_text);
+        if pragma {
+            write::lit(&mut self.out, "<!-- @format -->");
+            write::hardline(&mut self.out);
+        }
         let Some(order) = self.options.svelte_sort_order.0 else {
-            let markup = self.in_source_order(&root, &hoisted)?;
-            return Ok(self.with_pragma(pragma, markup));
+            return self.in_source_order(&root, &hoisted);
         };
         let (options, root) = self.svelte_options(root)?;
         let root: Vec<Child> = root.into_iter().map(Child::Node).collect();
         let root = self.merged_root(&root);
-        let markup = self.fragment(&root)?;
-        let mut parts = Vec::new();
+        write::open(&mut self.out, Container::Group);
+        // The plugin joins the parts with hard lines, and only groups them under a pragma.
+        let mut first = true;
+        let mut separate = |p: &mut Self| {
+            if !pragma && !std::mem::take(&mut first) {
+                write::hardline(&mut p.out);
+            }
+        };
         for part in order {
             match part {
-                SortPart::Options => parts.extend(options),
-                SortPart::Markup => parts.extend(markup),
+                SortPart::Options => {
+                    if let Some(options) = options {
+                        separate(self);
+                        self.put(options);
+                    }
+                }
+                SortPart::Markup => {
+                    if !self.is_empty_fragment(&root) {
+                        separate(self);
+                        self.fragment(&root)?;
+                    }
+                }
                 SortPart::Scripts | SortPart::Styles => {
                     for &(_, _, tag) in hoisted.iter().filter(|h| h.0 == part) {
-                        let h = self.d().hardline();
-                        parts.push(self.cat(&[tag, h]));
+                        separate(self);
+                        self.put(tag);
+                        write::hardline(&mut self.out);
                     }
                 }
             }
         }
-        if pragma {
-            // The plugin groups the parts without joining them here.
-            let parts = self.group(&parts);
-            return Ok(self.with_pragma(true, parts));
-        }
-        let sep = self.d().hardline();
-        let joined = self.d().join(sep, &parts);
-        Ok(self.group(&joined))
-    }
-
-    /// `insertPragma`: `<!-- @format -->` on a line of its own above the rest.
-    fn with_pragma(
-        &mut self,
-        pragma: bool,
-        rest: LayoutInstructionIdentifier,
-    ) -> LayoutInstructionIdentifier {
-        if !pragma {
-            return rest;
-        }
-        let comment = self.lit("<!-- @format -->");
-        let h = self.d().hardline();
-        self.cat(&[comment, h, rest])
+        write::close(&mut self.out, Container::Group);
+        Ok(())
     }
 
     /// `svelteSortOrder: "none"`: each `<script>` and `<style>` goes back before the root node that
@@ -113,7 +115,7 @@ impl Printer<'_, '_, '_> {
         &mut self,
         root: &[TemplateNodeIdentifier],
         hoisted: &[(SortPart, Span, LayoutInstructionIdentifier)],
-    ) -> R<LayoutInstructionIdentifier> {
+    ) -> R<()> {
         let c = self.c;
         let end = self.source_text.len() as u32;
         // The plugin parses the trimmed source, where whitespace alone at either end is no node.
@@ -158,8 +160,10 @@ impl Printer<'_, '_, '_> {
         }
         let children: Vec<Child> = children.into_iter().map(|(c, _)| c).collect();
         let root = self.merged_root(&children);
-        let markup = self.fragment(&root)?;
-        Ok(markup.unwrap_or_else(|| self.d().nil()))
+        if self.is_empty_fragment(&root) {
+            return Ok(());
+        }
+        self.fragment(&root)
     }
 
     /// `<svelte:options …/>`, as the plugin prints it at the top or, unsorted, in place.

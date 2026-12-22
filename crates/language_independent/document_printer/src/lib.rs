@@ -4,15 +4,17 @@
 //! Documents live in an arena ([`LayoutInstructions`]) and are addressed by
 //! [`LayoutInstructionIdentifier`], so building a document allocates growing vectors instead of one
 //! box per node. Text is either `&'static str` or a slice of the arena's string buffer.
-//! [`Embedding::print`] lowers a document to `oxc_formatter_core`'s elements and prints them.
+//! [`Embedding::write`] lowers a document to `oxc_formatter_core`'s elements, which a printer may
+//! also write itself with [`write`], and [`Embedding::finish`] prints them.
 
 use std::num::NonZeroU32;
 
 mod construct;
 mod embedding;
 mod lower;
+pub mod write;
 
-pub use embedding::Embedding;
+pub use embedding::{DocumentContext, Embedding};
 use rsvelte_kernel::performance::buffer_pool;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

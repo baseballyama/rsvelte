@@ -17,8 +17,10 @@ use std::sync::Arc;
 
 use oxc_allocator::Allocator;
 use oxc_formatter::JsFormatOptions;
-use oxc_formatter_core::{CoreFormatOptions, IndentStyle, LineEnding};
-use rsvelte_document_printer::{Embedding, LayoutInstructionIdentifier, LayoutInstructions};
+use oxc_formatter_core::{CoreFormatOptions, FormatState, Formatter, IndentStyle, LineEnding};
+use rsvelte_document_printer::{
+    DocumentContext, Embedding, LayoutInstructionIdentifier, LayoutInstructions,
+};
 use rsvelte_kernel::diagnostics::{Diagnostic, Unsupported};
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
@@ -147,13 +149,16 @@ fn print(
 ) -> R<String> {
     let mut docs = LayoutInstructions::new();
     let sorter = (options.tailwind.as_ref()).map(crate::tailwind::Tailwind::session_sorter);
+    let embedding = Embedding::with_tailwind_sorter(allocator, core, sorter);
+    let mut state: FormatState<'_, DocumentContext> = embedding.state();
     let mut f = Printer {
         c,
         options,
         source_text,
         docs: &mut docs,
+        out: Formatter::new(&mut state),
         embedder: javascript::Embedder {
-            embedding: Embedding::with_tailwind_sorter(allocator, core, sorter),
+            embedding,
             typescript: is_typescript(c, source_text),
             options: javascript_options(options, core),
             kept: Vec::new(),
@@ -173,11 +178,11 @@ fn print(
             .map(|t| t.span)
             .collect(),
     };
-    let root = f.top_level()?;
+    f.top_level()?;
     refuse_lost_comments(&f.comments, &mut f.embedder.kept, &mut f.embedder.dropped)?;
-    let embedding = f.embedder.embedding;
+    let elements = f.out.into_vec();
     // Room for output a quarter longer than its source, so the buffer seldom grows.
-    embedding.print(&docs, root, text.len() + text.len() / 4)
+    (f.embedder.embedding).finish(elements, text.len() + text.len() / 4)
 }
 
 /// The options oxc's printer and formatters share.
@@ -355,6 +360,8 @@ struct Printer<'a: 'x, 'd, 'x> {
     options: &'a Options,
     source_text: &'a str,
     docs: &'d mut LayoutInstructions,
+    /// The document's elements so far, in order.
+    out: Formatter<'d, 'x, DocumentContext>,
     embedder: javascript::Embedder<'x>,
     /// The plugin's mutable `raw` of each text node, once it differs from the source.
     text: Vec<Option<Cow<'a, str>>>,
@@ -375,6 +382,11 @@ struct Printer<'a: 'x, 'd, 'x> {
 }
 
 impl Printer<'_, '_, '_> {
+    /// Writes the document `d`, which this printer built, into its elements.
+    fn put(&mut self, d: LayoutInstructionIdentifier) {
+        self.embedder.embedding.write(self.docs, d, &mut self.out);
+    }
+
     /// Whether a JavaScript comment starts inside `span`.
     fn holds_comment(&self, span: Span) -> bool {
         let i = self

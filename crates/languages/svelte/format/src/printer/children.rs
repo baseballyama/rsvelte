@@ -1,4 +1,5 @@
 use oxc_ast::ast::Expression;
+use rsvelte_document_printer::write::{self, Container};
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 
 use super::whitespace::{ends_with_linebreak, is_collapse_ws, only_ws, starts_with_linebreak};
@@ -31,24 +32,27 @@ impl AsChild for Child {
 }
 
 impl Printer<'_, '_, '_> {
-    /// `print` for the root `Fragment`; `None` for the plugin's empty result.
-    pub(super) fn fragment(
-        &mut self,
-        children: &[Child],
-    ) -> R<Option<LayoutInstructionIdentifier>> {
-        if children.is_empty() || children.iter().all(|&c| self.child_is_empty_text(c)) {
-            return Ok(None);
-        }
+    /// Whether the plugin's `print` for the root `Fragment` gives its empty result.
+    pub(super) fn is_empty_fragment(&self, children: &[Child]) -> bool {
+        children.is_empty() || children.iter().all(|&c| self.child_is_empty_text(c))
+    }
+
+    /// `print` for the root `Fragment`, which is not empty.
+    pub(super) fn fragment(&mut self, children: &[Child]) -> R<()> {
         self.trim_children(children);
         // The plugin trims the lines around the root's children; trimmed at their ends already,
         // they start and end with text, so only the break that ends the list is left to drop.
         let printed = self.print_list(children, false);
         self.ignore.next = false;
         let printed = printed?;
-        let inner = self.cat(&printed);
+        write::open(&mut self.out, Container::Group);
+        for &d in &printed {
+            self.put(d);
+        }
         self.give_buffer(printed);
-        let line = self.d().hardline();
-        Ok(Some(self.group(&[inner, line])))
+        write::hardline(&mut self.out);
+        write::close(&mut self.out, Container::Group);
+        Ok(())
     }
 
     /// `trimChildren`.
