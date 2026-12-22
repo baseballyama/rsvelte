@@ -1,5 +1,108 @@
 # @rsvelte/cli
 
+## 0.8.0
+
+### Minor Changes
+
+- f38d283: The `svelte.compile.sourcemap/client` and `svelte.compile.sourcemap/server` tasks write a component's module with its source map, `js.map`.
+- 8685369: `rsvelte lsp` now offers TypeScript's fixes and import organizing in components, beside the lint fixes.
+- af0682c: `rsvelte lsp` now completes the elements, attributes, attribute values and character references of Svelte components, as the official Svelte language server does.
+- 937d4a5: `rsvelte lsp` now rewrites the relative imports in components when the editor renames or moves a file or folder.
+- ec844ff: `rsvelte lsp` now folds the markup of Svelte components, as the official Svelte language server does.
+- c9d1816: `rsvelte lsp` now shows the documentation of HTML elements, attributes and character references in Svelte components, as the official Svelte language server does.
+- 61fa1c5: `rsvelte lsp` now renames an element's start and end tag together through linked editing, as the official Svelte language server does.
+- c729d0b: `rsvelte lsp` now grows a selection in a component's markup through the same ranges as the official Svelte language server, and still does so in a component the compiler rejects.
+- 2f6d84f: `rsvelte lsp` now shows the colors in a component's style sheet and offers the official Svelte language server's ways to write each one.
+- a0d0f54: `rsvelte lsp` now completes properties, values, selectors and at-rules in a component's style sheet, as the official Svelte language server does.
+- c079ee8: `rsvelte lsp` now highlights the other uses of a selector, custom property, animation name or value under the cursor in a component's style sheet, as the official Svelte language server does.
+- 6bc5bab: `rsvelte lsp` now shows what a selector matches and its specificity, and the documentation of a property, in a component's style sheet, as the official Svelte language server does.
+- f5ab0dd: `rsvelte lsp` now lists the rules of a component's style sheet among its symbols and folds the sheet's blocks and comments, as the official Svelte language server does.
+- 9834a4f: `rsvelte lsp` now grows a selection in a component's style sheet through the same ranges as the official Svelte language server.
+- 990c720: `rsvelte lsp` now lists the elements of Svelte components as symbols, as the official Svelte language server does.
+- fc83f1f: `rsvelte lsp` now writes an element's end tag after its `>` or a `</`, as the official Svelte language server does.
+- 2603cc8: `rsvelte lsp` now also reports type errors: after each change, the errors `rsvelte typecheck` run in the workspace folder finds in every file of the project, with the editor's unsaved texts.
+- 0d0511e: `rsvelte lsp` now offers TypeScript's features in Svelte components, such as hover and completion, from the TypeScript 7.1 that `rsvelte typecheck` runs. `--no-typescript` turns them off. The Visual Studio Code extension leaves them to the Svelte extension where you install that one, unless `rsvelte.typescript` says otherwise.
+- c59f59d: `@rsvelte/rsvelte` is on npm: rsvelte's `compiler`, `format` and `lint` APIs and the `rsvelte` command, over a native addon.
+- 5893afa: rsvelte now targets Svelte 5.62.0. The compiler and `rsvelte lint` give the deprecation warnings 5.62 adds. They cover actions, `class:` and `let:` directives, `{@const}` and `{@debug}`. They also cover `slot` attributes, `<svelte:fragment>` and `$$slots`. `on:` warns with 5.62's new messages. `$state(prop)` now proxies the prop's value whatever its default.
+
+### Patch Changes
+
+- a612427: `rsvelte typecheck` resolves an import of a component that svelte2tsx rejects even where it checks no other component of the project, as svelte-check does. Before, the import reported TS2307.
+- 2de4e9a: `rsvelte format` no longer refuses a component whose script uses `arguments` in the value of a class field or in a class static block. It keeps a JavaScript script as written there, since Prettier's `babel-ts` parser throws on it, and formats a `lang="ts"` script, as prettier-plugin-svelte does.
+- 6d2736d: The compiler now rejects the attributes svelte rejects. An element's attribute name such as `3aa` or `+` fails with `attribute_invalid_name`. An unquoted value with text and an expression, such as `title=a{b}`, fails with `attribute_unquoted_sequence`. A script fails on a reserved attribute such as `server`, on `module` with a value, and on a `context` other than `"module"`.
+- f666291: `rsvelte typecheck` checks the other files of a project with a file whose name holds a `\` outside Windows, as svelte-check does, instead of failing on every file.
+- 78ddfe9: `rsvelte typecheck` no longer reports `check_unmapped` for a component whose `generics` list does not parse. Where such a list closes the render function, an importer reads the component as svelte-check does.
+- 8ca0702: `rsvelte typecheck` checks a project once where a package's JavaScript component reads as untyped, instead of twice.
+- 9d56922: `rsvelte typecheck` types the other props of a `$props()` pattern that has a computed key, as svelte-check does. Before, a TypeScript component reported `check_unsupported` and the check read a JavaScript one as untyped.
+- dd15abb: `rsvelte typecheck` constructs a component the way svelte2tsx does. A component whose props are a union now reports a missing prop with TS2322, as svelte-check does. A `null` component, or a function that returns no object, now reports TS2351 `This expression is not constructable.` at svelte-check's position. A function component that is generic takes its constraints, as in svelte-check.
+- 9f0f531: `rsvelte compile` of a TypeScript file writes the second dot after a number where TypeScript does. That includes a byte order mark, a next line character or a zero width space before the dot.
+- 9a35ba1: TypeScript emit now writes the second dot TypeScript writes after an integer that a property access follows, as in `1..toString()`.
+- c8dd998: TypeScript emit now writes the second dot after an integer that a private field access follows, as in `1..#p`. Before, it wrote `1.#p`, which does not parse.
+- 0c73aed: `rsvelte format` no longer breaks an attribute value written in single quotes that holds a `"`, such as `title='say "hi" {b}'`. It prints the value in double quotes as before and writes each `"` of its text as `&quot;`, which Svelte reads back as `"`. The output of prettier-plugin-svelte does not compile, because it prints the `"` bare.
+- ba34675: `rsvelte format` formats Svelte files a little faster. It takes a file's options from the configuration oxfmt resolved, without building and reading a JSON object of Prettier options for each file.
+- 8952941: `rsvelte format` reads each script with the parser prettier-plugin-svelte picks for it:
+
+  - It formats JSON and import map scripts.
+  - It formats a JavaScript script that holds JSX.
+  - It keeps a nested or JSON script as written where Prettier rejects U+0085 or U+200B in it.
+  - It keeps a JavaScript script as written where a class field or static block names `arguments`.
+  - It keeps a script with any of eight more TypeScript errors as written, and no longer refuses it.
+  - It trims comments and prints a form feed in JSX text as Prettier does.
+
+- 5b0343e: `rsvelte format` no longer splits each text of a component into words, which only lint reads. A component made of markup, such as one with large inline SVG, formats about a third faster.
+- 6fabddb: `rsvelte typecheck` infers the generics of a class component from the props a tag passes, as svelte-check does. A snippet under `@tanstack/svelte-form`'s `form.Field` now types its parameter, with no TS7006.
+- 8dbb177: `rsvelte typecheck` types a `let:` value that a component forwards from a generic component by the generics' constraints, as svelte-check does. Before, the value was `any`.
+- 7ab0e24: `rsvelte typecheck` no longer checks a JavaScript component of a package that TypeScript finds beyond `maxNodeModuleJsDepth`, as svelte-check does not.
+- b227115: `rsvelte typecheck` adds Svelte's shims and types to a project without components too, as svelte-check does. An import of a component that does not exist is then TS2307 in such a project as well.
+- 10abb5c: `rsvelte lsp` now completes right after you type `<` or `</`, as the official Svelte language server does.
+- 5e5b0cb: `rsvelte compile` raises Svelte's `declaration_duplicate` when two `let:` directives of one element declare the same name. Before, it raised `js_parse_error`.
+- 5b34377: `compileModule` now rejects `export default name` in a `.svelte.js` module when `name` holds `$derived` state or state the module reassigns, as svelte does.
+- bf61e27: `compileModule` now leaves an undeclared `$name` in a `.svelte.js` or `.svelte.ts` module alone, as svelte does, instead of reading it as a store subscription. `promise.then($DONE)` no longer becomes `promise.then($DONE())`.
+- 74251bf: `rsvelte typecheck` moves a top-level snippet into the module script when the component has no instance script, as svelte2tsx does, so `<script module>` can reference a snippet that uses its own declarations. The `@storybook/addon-svelte-csf` pattern `defineMeta({ render: template })` no longer reports TS2304.
+- 65d8468: An `export { … }` list inside a namespace now resolves its names as TypeScript's emit does. `ts.compile` and a `.svelte.ts` module erase a namespace whose list names only types, where `ts.compile` refused it before. A `.svelte.ts` module also drops the list instead of printing it into the namespace's function.
+- 9d58750: `svelte/no-navigation-without-resolve` accepts a link to a value whose declared type is `ResolvedPathname` from `$app/types`, as eslint-plugin-svelte does with type information. The rule reads the annotation in the component or in a module it imports. It finds that module through `tsconfig.json` `paths` such as `$lib`, package `imports` such as `#lib`, or a relative path.
+- eccdc13: `rsvelte typecheck` reports nothing for a component that declares its `$$Slots` interface inside a function, as svelte-check does. Before, it reported a `check_unmapped` error.
+- cd49586: `no-unused-vars` and `no-undef` in a component now read their options from the configuration, such as `varsIgnorePattern` and `typeof`. Before, a component ignored them. An option the Svelte linter does not take now fails when oxlint reads the configuration.
+- 02a773a: `no-unused-vars` in a component now follows typescript-eslint's rule, as oxlint's does. It no longer reports the parameters of a function type such as `(mode: string) => void`. A report covers the name without its type annotation.
+- dc007ca: `rsvelte format` keeps a JavaScript script as written when it has U+0085 or U+200B between two tokens, since Prettier's `babel-ts` parser throws on them, as prettier-plugin-svelte does. A `lang="ts"` script is still formatted.
+- 41644b4: `rsvelte format` formats `.astro` files, as oxfmt now does.
+- a557b58: `rsvelte typecheck` reports TS7016 at an import of a JavaScript component inside a package's `node_modules`, as svelte-check does. Such a file is no document of the run, so the check reads its scripts to tell its language.
+- f07c678: `rsvelte compile` raises Svelte's `unexpected_eof` for a declaration tag that runs to the end of the file. It raises `expected_token` for an attribute value left open at a `/>` that starts a regular expression. Before, both raised `js_parse_error`.
+- 2451cf2: `rsvelte format` no longer breaks a tag in the markup whose code starts with a regular expression, such as `{(/a/).source}`. It printed `{/a/.source}`, which Svelte reads as a block's closing tag. Such code now prints in parentheses: `{(/a/.source)}`. In attribute values and block heads, where a `/` is code, the parentheses still go. The output of prettier-plugin-svelte does not compile, because it drops them everywhere.
+- 8d329d3: `typecheck` reads a component that svelte2tsx rejects as its instance script, else its module script, as svelte-check does. An import of the component now reports a missing default export and the types of the script's exports, instead of TS2306. A script that neither imports nor exports declares no names for the rest of the project, unlike in svelte-check.
+- f162ae0: The compiler reports a `return` outside a function at the `return` even when its argument does not parse, as svelte does. Before, it reported the error in the argument.
+- 62ad9d7: `rsvelte format` follows `trailingComma: "none"` in the Sass maps of a component's `<style lang="scss">`, as Prettier does.
+- 92a428c: A block or a tag inside a `<textarea>` or an attribute value now fails with svelte's `block_invalid_placement` or `tag_invalid_placement`, at the `{`.
+- b68da07: `rsvelte typecheck` reports a `<slot>` that misses a required slot prop at the slot's tag. Before, it reported a `check_unmapped` error at the start of the file.
+- 8a30cc2: A compiled component's source map maps a node's start at its first name when a comment comes before it, as Svelte's does.
+- f9611b5: A compiled component's source map maps each node's start where Svelte's does, and gives no position to the names Svelte builds without one.
+- a48654b: A compiled component's source map maps a token that starts at the same source position as the token before it, such as `el` in `$.get(el)`.
+- dbc56e2: `rsvelte compile` raises Svelte's error for `<svelte:element>` with no `this` or a bare `this`, for `let:` on an element that cannot take it, and for `bind:group` on a snippet parameter. Before, it raised a different error or refused the file as unsupported.
+- f162ae0: The compiler reports a statement whose expression is a name, or a parenthesized expression, followed by a token on the same line at that token, as svelte does. Before, it reported the name.
+- e1dd63a: `rsvelte typecheck` no longer reports `Cannot find name` at an exported function when a stray `}` closes the component's script before it, as svelte-check does not.
+- 80be01d: `svelte/no-unused-svelte-ignore` no longer reports the words of a note after the codes, such as `-- reason`, which Svelte reads as prose in runes mode. A Svelte code there is still reported, since Svelte does not read it.
+- d73726d: `rsvelte format` now fails with Svelte's parse error when a template expression holds JavaScript that Svelte's parser rejects, such as U+0085 between tokens or an octal number, as prettier-plugin-svelte does. It formatted the first and refused the second before.
+- 3164e0a: `rsvelte compile` of a TypeScript file writes `(x?.y as any)?.()` as `x?.y?.()`, as TypeScript does. There and in a `.svelte.ts` module, `(1 as any).x` becomes `1..x`.
+- 2dc4c1f: `rsvelte compile` of a TypeScript file keeps a module one as TypeScript does. It writes `export {}` where every import and export was a type, and keeps an import or export of types only without its names.
+- 17ebcea: `rsvelte compile` of a TypeScript file keeps the parentheses TypeScript keeps. Those are the source's, except around a type assertion, plus the ones TypeScript adds at the start of a statement, an arrow body or a default export.
+- c613a89: The compiler now raises `global_reference_invalid` for a `$name` whose `name` is only a type import, as svelte does, instead of reading it as a store.
+- c613a89: `rsvelte typecheck` now reports the Svelte compiler's errors and warnings in each component, before TypeScript's findings, as svelte-check does. Like svelte-check, it skips a component under `node_modules`, outside the project's directory, or one TypeScript does not load.
+- 9bd05fa: `rsvelte typecheck` reports the CSS linting warnings svelte-check reports in a plain CSS `<style>`, such as an unknown property or an empty rule.
+- 83a91a1: `rsvelte typecheck` reports a missing prop of a component with slots at the tag name's last character, as svelte-check does.
+- 704cdb4: `rsvelte typecheck` compiles each component with `compilerOptions.runes` and `compilerOptions.experimental.async` from the nearest `svelte.config.*`, as svelte-check does. An `await` in a project that turns on `experimental.async` is then no error.
+- 26ffaeb: `rsvelte typecheck` and `rsvelte lint` apply the `compilerOptions.warningFilter` of `svelte.config.*` when it compares the warning's `code` or `message` with strings, such as `(w) => !w.code.startsWith('a11y')`.
+- c56ab2d: `rsvelte typecheck` runs TypeScript 7.1.2. It does not report TS18125, which TypeScript 7.1.2 reports where a component's declaration output would be in a package of another module format, since the check writes no output.
+- 939a668: The compiler writes state, a prop or a store through a TypeScript assertion, such as `count!++` or `(count as number) = 1`, as svelte does. Before, it panicked.
+- f6e4bae: `rsvelte typecheck` no longer checks a file that only an untyped package component imports. TypeScript never loads such a component, so svelte-check never reaches what it imports.
+- f36a123: `rsvelte typecheck` reports TS7016 alone at an import of a JavaScript component that does not parse and exports nothing, as svelte-check does, instead of TS2306.
+- 597d5f5: `rsvelte typecheck` no longer reports TS2305, TS2614, TS2724 or TS1192 at an import of a JavaScript component that TypeScript reads as untyped. Like svelte-check, it reports TS7016 there alone.
+- 9e3f302: `rsvelte typecheck` types a component's untyped `$props()` as svelte-check does, as `$$ComponentProps`. A missing or unknown prop now gets the error and message that svelte-check reports, in both JavaScript and TypeScript components.
+- 6d33d0a: The TypeScript compile writes the `"use strict"` prologue TypeScript writes at the top of a file that is not a module.
+- a1d6180: The Vue Vapor translation now reports the error svelte reports for a component svelte rejects, such as `<svelte:element />`, instead of panicking.
+- 88df103: `vuelte.compile` imports `shallowRef` once for a component with an `{#await}` block and a prop that keeps its own cell, where its client output imported it twice and did not parse.
+- 0befc5f: `vuelte.compile` erases the TypeScript declarations at the top level of a script, which it used to print into its JavaScript: `type`, `interface`, `declare` and namespaces of types. It refuses the TypeScript that Svelte refuses.
+- 8cf7772: `rsvelte format`, `rsvelte lint` and `rsvelte lsp` run each file on a worker thread with a deep enough stack. Before, most files larger than about 1 KB got a new stack segment, which the kernel had to map and free again.
+
 ## 0.7.6
 
 ### Patch Changes
