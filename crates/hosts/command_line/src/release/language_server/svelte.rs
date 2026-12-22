@@ -2,6 +2,7 @@
 //! completion, on the editor's text of each open component.
 
 use std::collections::HashMap;
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
@@ -21,12 +22,14 @@ use tower_lsp_server::gen_lsp_types::{
     DocumentHighlightKind, DocumentHighlightParams, DocumentSymbolParams, DocumentSymbolResponse,
     Documentation, FoldingRange, FoldingRangeKind, FoldingRangeParams, Hover, HoverParams,
     InitializeParams, InitializeResult, InsertTextFormat, LinkedEditingRangeParams,
-    LinkedEditingRanges, MarkupContent, MarkupKind, SelectionRange, SelectionRangeParams,
-    ServerCapabilities, TextDocumentContentChangeEvent, TextDocumentPositionParams, TextEdit, Uri,
+    LinkedEditingRanges, MarkupContent, MarkupKind, RenameFilesParams, SelectionRange,
+    SelectionRangeParams, ServerCapabilities, TextDocumentContentChangeEvent,
+    TextDocumentPositionParams, TextEdit, Uri, WorkspaceEdit,
 };
 use tower_lsp_server::jsonrpc::Result;
 
 mod colors;
+mod file_rename;
 mod linked_editing;
 mod outline;
 mod selection;
@@ -46,6 +49,7 @@ pub(super) const METHODS: &[&str] = &[
     "textDocument/documentHighlight",
     "textDocument/selectionRange",
     "textDocument/linkedEditingRange",
+    "workspace/willRenameFiles",
     tag_close::METHOD,
 ];
 
@@ -59,6 +63,7 @@ pub(super) const CAPABILITIES: &[&str] = &[
     "documentHighlightProvider",
     "selectionRangeProvider",
     "linkedEditingRangeProvider",
+    "workspace",
 ];
 
 /// The characters the official server's HTML part completes after.
@@ -72,6 +77,8 @@ pub(in crate::release) struct Svelte {
     nested_symbols: AtomicBool,
     markdown_hover: AtomicBool,
     markdown_completion: AtomicBool,
+    /// The workspace folders, as the editor names them.
+    folders: Mutex<Vec<PathBuf>>,
 }
 
 impl Svelte {
@@ -100,8 +107,20 @@ impl Svelte {
 impl LanguageServer for Svelte {
     fn initialize(
         &self,
-        InitializeParams { capabilities, .. }: InitializeParams,
+        #[expect(
+            deprecated,
+            reason = "a client without workspace folders sends only its root"
+        )]
+        InitializeParams {
+            capabilities,
+            root_uri,
+            workspace_folders_initialize_params: listed,
+            ..
+        }: InitializeParams,
     ) -> impl Future<Output = Result<InitializeResult>> + Send {
+        let folders = super::folders::folders(root_uri.as_ref(), listed.workspace_folders.as_ref());
+        *self.folders.lock().unwrap_or_else(PoisonError::into_inner) =
+            folders.into_iter().map(|folder| folder.given).collect();
         let text = capabilities.text_document;
         let nested = (text.as_ref().and_then(|text| text.document_symbol.as_ref()))
             .and_then(|symbols| symbols.hierarchical_document_symbol_support);
@@ -125,6 +144,7 @@ impl LanguageServer for Svelte {
                 document_highlight_provider: Some(true.into()),
                 selection_range_provider: Some(true.into()),
                 linked_editing_range_provider: Some(true.into()),
+                workspace: Some(file_rename::capability()),
                 completion_provider: Some(CompletionOptions {
                     trigger_characters: Some(
                         TRIGGER_CHARACTERS.iter().map(|&c| c.to_owned()).collect(),
@@ -167,6 +187,13 @@ impl LanguageServer for Svelte {
             );
         }
         std::future::ready(())
+    }
+
+    fn will_rename_files(
+        &self,
+        RenameFilesParams { files }: RenameFilesParams,
+    ) -> impl Future<Output = Result<Option<WorkspaceEdit>>> + Send {
+        std::future::ready(Ok(self.renamed(&files)))
     }
 
     async fn did_close(
