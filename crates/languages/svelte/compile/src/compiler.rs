@@ -111,7 +111,7 @@ pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, 
         source_name(&options.filename),
     );
     // Rendered again with its map, which only this entry point returns.
-    let css = compiled.stylesheet.and_then(|_| {
+    let stylesheet = compiled.stylesheet.and_then(|_| {
         let (code, map) = crate::computation::mapped_stylesheet(&context, options.development.dev)?;
         Some(Stylesheet { code, map })
     });
@@ -120,7 +120,7 @@ pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, 
             code: compiled.javascript.out,
             map,
         },
-        css,
+        css: stylesheet,
         warnings: compiled.warnings.to_vec(),
     })
 }
