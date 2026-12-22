@@ -30,11 +30,13 @@ use tower_lsp_server::jsonrpc::Result;
 
 mod colors;
 mod compiled;
+mod file_references;
 mod file_rename;
 mod linked_editing;
 mod outline;
 mod selection;
 mod tag_close;
+mod workspace;
 
 pub(super) use colors::service;
 use outline::{flatten, list, nest};
@@ -53,6 +55,7 @@ pub(super) const METHODS: &[&str] = &[
     "workspace/willRenameFiles",
     tag_close::METHOD,
     compiled::METHOD,
+    file_references::METHOD,
 ];
 
 /// The capabilities that tell the editor the server answers [`METHODS`].

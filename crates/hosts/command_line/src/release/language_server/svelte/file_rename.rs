@@ -3,10 +3,9 @@
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::PoisonError;
 
-use oxc_language_server::uri_utils::{file_path_to_uri, uri_to_file_path};
-use oxc_resolver::{ResolveOptions, Resolver};
+use oxc_language_server::uri_utils::uri_to_file_path;
+use oxc_resolver::Resolver;
 use rsvelte_svelte_editor::imports;
 use tower_lsp_server::gen_lsp_types::{
     FileOperationFilter, FileOperationOptions, FileOperationPattern,
@@ -14,7 +13,7 @@ use tower_lsp_server::gen_lsp_types::{
 };
 
 use super::Svelte;
-use crate::commands::files::{Walk, find};
+use super::workspace::{is_component, resolver};
 use crate::release::language_server::convert;
 
 /// That the editor asks before it renames any file or folder on the disk.
@@ -48,42 +47,13 @@ impl Svelte {
                 Some((from, uri_to_file_path(&file.new_uri)?.into_owned()))
             })
             .collect();
-        let folders = self
-            .folders
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .clone();
-        let folders: Vec<&str> = folders
-            .iter()
-            .filter_map(|folder| folder.to_str())
-            .collect();
-        let walk = Walk { ignore_files: &[] };
-        let is_component = |path: &Path| path.extension().is_some_and(|e| e == "svelte");
-        let components = find(&folders, &walk, &is_component).ok()?;
         // The paths as the editor names them, as the moves do.
-        let resolver = Resolver::new(ResolveOptions {
-            symlinks: false,
-            ..crate::imports::options()
-        });
+        let resolver = resolver();
         let mut changes = HashMap::new();
-        for component in components {
-            let Some(uri) = file_path_to_uri(&component) else {
-                continue;
-            };
-            let open = self
-                .open
-                .lock()
-                .unwrap_or_else(PoisonError::into_inner)
-                .get(&uri)
-                .cloned();
-            let Some(text) =
-                open.or_else(|| std::fs::read_to_string(&component).ok().map(Into::into))
-            else {
-                continue;
-            };
-            let edits = renamed_in(&component, &text, &moves, &resolver);
+        for component in self.sources(&is_component) {
+            let edits = renamed_in(&component.path, &component.text, &moves, &resolver);
             if !edits.is_empty() {
-                changes.insert(uri, edits);
+                changes.insert(component.uri, edits);
             }
         }
         (!changes.is_empty()).then(|| WorkspaceEdit {
