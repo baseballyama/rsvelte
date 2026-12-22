@@ -29,6 +29,7 @@ use tower_lsp_server::gen_lsp_types::{
 use tower_lsp_server::jsonrpc::Result;
 
 mod colors;
+mod compiled;
 mod file_rename;
 mod linked_editing;
 mod outline;
@@ -51,6 +52,7 @@ pub(super) const METHODS: &[&str] = &[
     "textDocument/linkedEditingRange",
     "workspace/willRenameFiles",
     tag_close::METHOD,
+    compiled::METHOD,
 ];
 
 /// The capabilities that tell the editor the server answers [`METHODS`].
@@ -90,12 +92,17 @@ impl Svelte {
         };
     }
 
+    /// The editor's text of `uri`, where it is open.
+    fn text(&self, uri: &Uri) -> Option<Arc<str>> {
+        (self.open.lock().unwrap_or_else(PoisonError::into_inner))
+            .get(uri)
+            .cloned()
+    }
+
     /// What `read` makes of the open component `uri`; `None` where it is not open or does not
     /// parse even loosely, until it parses again.
     fn answer<T>(&self, uri: &Uri, read: impl FnOnce(&Component, &str) -> T) -> Option<T> {
-        let text = (self.open.lock().unwrap_or_else(PoisonError::into_inner))
-            .get(uri)
-            .cloned()?;
+        let text = self.text(uri)?;
         // The loose tree only where the compiler's fails, as while a tag is typed.
         let component = rsvelte_svelte_syntax::parse::parse_reading_scripts_as_typescript(&text)
             .or_else(|_| rsvelte_svelte_syntax::parse::parse_for_editor(&text))

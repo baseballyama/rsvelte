@@ -459,3 +459,37 @@ fn a_rename_rewrites_the_module_names_in_components_as_written() {
     );
     client.exit();
 }
+
+#[test]
+fn an_open_component_shows_the_code_it_compiles_to() {
+    let saved = "<p>saved</p>\n";
+    let root = Scratch::new(&[("src/Counter.svelte", saved), ("src/Other.svelte", saved)]);
+    let (mut client, _) = Client::start_with(&root, false, &["--no-typescript"]);
+    let counter = root.join("src/Counter.svelte");
+    let unsaved = "<script>\n\tlet count = $state(0);\n</script>\n\n\
+                   <button onclick={() => count++}>{count}</button>\n\n\
+                   <style>\n\tbutton { color: red; }\n</style>\n";
+    client.open(&counter, unsaved);
+    let compiled = client.request("$/getCompiledCode", &json!(uri(&counter)));
+    let javascript = compiled["js"]["code"].as_str().unwrap_or_default();
+    // The client's code of the unsaved text, named after the file.
+    assert!(
+        javascript.contains("from \"svelte/internal/client\""),
+        "{javascript}"
+    );
+    assert!(
+        javascript.contains("export default function Counter("),
+        "{javascript}"
+    );
+    assert!(javascript.contains("$.state(0)"), "{javascript}");
+    assert!(compiled["js"]["map"]["mappings"].is_string(), "{compiled}");
+    let stylesheet = compiled["css"]["code"].as_str().unwrap_or_default();
+    assert!(stylesheet.contains("button.svelte-"), "{stylesheet}");
+    // A component the editor has not opened has no code to show.
+    let other = root.join("src/Other.svelte");
+    assert_eq!(
+        client.request("$/getCompiledCode", &json!(uri(&other))),
+        json!(null)
+    );
+    client.exit();
+}

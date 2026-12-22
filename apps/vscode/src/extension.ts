@@ -3,6 +3,7 @@
 import path from 'node:path';
 import * as vscode from 'vscode';
 import { LanguageClient } from 'vscode-languageclient/node';
+import { showCompiledCode } from './compiled.ts';
 import { outermost } from './folders.ts';
 import { SHOW_LOCATIONS, showLocations } from './locations.ts';
 import { findProgram } from './program.ts';
@@ -24,6 +25,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 		vscode.commands.registerCommand('rsvelte.restartServer', restart),
 		vscode.commands.registerCommand('rsvelte.showOutputChannel', () => output.show()),
 		vscode.commands.registerCommand(SHOW_LOCATIONS, showLocations),
+		showCompiledCode(clientOf),
 		// The Svelte extension closes tags itself, and both would write the end tag.
 		...(vscode.extensions.getExtension('svelte.svelte-vscode') === undefined
 			? [closeTags(clientOf)]
