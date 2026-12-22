@@ -63,9 +63,9 @@ impl<'x> Printer<'_, '_, 'x> {
     /// empty.
     fn blank_body(&mut self, text: &str) -> FormatElement<'x> {
         if text.is_empty() {
-            self.layout(|_| {})
+            write::layout(&mut self.out, |_| {})
         } else {
-            self.layout(write::hardline)
+            write::layout(&mut self.out, write::hardline)
         }
     }
 

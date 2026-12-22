@@ -106,7 +106,7 @@ impl<'a, 'x> Printer<'a, '_, 'x> {
 
     /// `(e)`.
     pub(super) fn in_parentheses(&mut self, e: FormatElement<'x>) -> FormatElement<'x> {
-        self.layout(|f| {
+        write::layout(&mut self.out, |f| {
             write::lit(f, "(");
             f.write_element(e);
             write::lit(f, ")");

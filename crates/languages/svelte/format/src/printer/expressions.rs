@@ -87,7 +87,7 @@ impl<'x> Printer<'_, '_, 'x> {
                 ));
             }
         };
-        Ok(self.layout(|f| write::text(f, &text)))
+        Ok(write::layout(&mut self.out, |f| write::text(f, &text)))
     }
 
     /// The plugin throws, or drops code, for this construct when `embed` does not run.
@@ -243,7 +243,7 @@ impl<'x> Printer<'_, '_, 'x> {
         // `(a: T = b)` is no expression: the plugin's parse fails and it prints the source.
         if declarator.type_annotation.is_some() {
             let source = span.text(self.source_text);
-            return Ok(self.layout(|f| write::text(f, source)));
+            return Ok(write::layout(&mut self.out, |f| write::text(f, source)));
         }
         self.embed(span, Part::Expression, Adjust::default())
     }

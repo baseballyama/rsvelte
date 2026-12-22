@@ -15,10 +15,10 @@
 use std::borrow::Cow;
 use std::sync::Arc;
 
-use oxc_allocator::{Allocator, ArenaVec};
+use oxc_allocator::Allocator;
 use oxc_formatter::JsFormatOptions;
 use oxc_formatter_core::{
-    CoreFormatOptions, FormatElement, FormatState, Formatter, IndentStyle, Interned, LineEnding,
+    CoreFormatOptions, FormatElement, FormatState, Formatter, IndentStyle, LineEnding,
 };
 use rsvelte_document_printer::{DocumentContext, Embedding, write};
 use rsvelte_kernel::diagnostics::{Diagnostic, Unsupported};
@@ -384,22 +384,11 @@ struct Printer<'a: 'x, 'd, 'x> {
 }
 
 impl<'x> Printer<'_, '_, 'x> {
-    /// What `write` writes, as one element.
-    fn layout(
-        &mut self,
-        write: impl FnOnce(&mut Formatter<'_, 'x, DocumentContext>),
-    ) -> FormatElement<'x> {
-        FormatElement::Interned(Interned::new(self.out.format_to_vec(write)))
-    }
-
     /// What `write` writes, taken back off the elements as one, for a part placed later.
     fn captured(&mut self, write: impl FnOnce(&mut Self) -> R<()>) -> R<FormatElement<'x>> {
         let start = self.out.elements().len();
         write(self)?;
-        let layout =
-            ArenaVec::from_iter_in(self.out.elements()[start..].iter().cloned(), &self.out);
-        self.out.replace_end(start, &[]);
-        Ok(FormatElement::Interned(Interned::new(layout)))
+        Ok(write::taken(&mut self.out, start))
     }
 }
 
