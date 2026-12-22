@@ -42,7 +42,11 @@ fn compile_gives_what_the_task_writes() {
         };
         let result = compile(BUTTON, &options).expect("compiles");
         let mut files = vec![("js".to_owned(), result.js.code)];
-        files.extend(result.css.map(|stylesheet| ("css".to_owned(), stylesheet)));
+        files.extend(
+            result
+                .css
+                .map(|stylesheet| ("css".to_owned(), stylesheet.code)),
+        );
         assert_eq!(files, task_files(BUTTON, generate), "{generate:?}");
         assert!(
             result.js.map.starts_with("{\"version\":3"),
@@ -203,7 +207,7 @@ fn the_stylesheet_hash_comes_from_the_filename_or_else_from_the_stylesheet() {
             ..CompileOptions::default()
         };
         let stylesheet = compile(source, &options).expect("it compiles").css;
-        stylesheet.expect("a stylesheet")
+        stylesheet.expect("a stylesheet").code
     };
     assert!(class("Logo.svelte").contains("svelte-70rkpb"));
     assert!(class(UNKNOWN_FILENAME).contains("svelte-1erwqir"));

@@ -65,12 +65,19 @@ impl Default for ModuleCompileOptions {
 pub struct CompileResult {
     pub js: JavaScript,
     /// The scoped stylesheet, when the component has one and does not inject it.
-    pub css: Option<String>,
+    pub css: Option<Stylesheet>,
     pub warnings: Vec<Diagnostic>,
 }
 
 #[derive(Debug)]
 pub struct JavaScript {
+    pub code: String,
+    /// A source map (version 3) from `code` to the source.
+    pub map: String,
+}
+
+#[derive(Debug)]
+pub struct Stylesheet {
     pub code: String,
     /// A source map (version 3) from `code` to the source.
     pub map: String,
@@ -103,12 +110,17 @@ pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, 
         context.lines(LineBreaks::Newline),
         source_name(&options.filename),
     );
+    // Rendered again with its map, which only this entry point returns.
+    let css = compiled.stylesheet.and_then(|_| {
+        let (code, map) = crate::computation::mapped_stylesheet(&context, options.development.dev)?;
+        Some(Stylesheet { code, map })
+    });
     Ok(CompileResult {
         js: JavaScript {
             code: compiled.javascript.out,
             map,
         },
-        css: compiled.stylesheet.map(str::to_owned),
+        css,
         warnings: compiled.warnings.to_vec(),
     })
 }

@@ -166,7 +166,12 @@ function result(source, options, outcome) {
 			code: js.code,
 			map: sourceMap(/** @type {string} */ (js.map), source, options.sourcemap),
 		},
-		css: css ? { code: css.code, map: null } : null,
+		css: css
+			? {
+					code: css.code,
+					map: sourceMap(/** @type {string} */ (css.map), source, options.sourcemap),
+				}
+			: null,
 		warnings: warnings
 			.map((warning) => diagnostic(source, filename, warning, 'CompileWarning'))
 			.filter((warning) => filter(warning)),
