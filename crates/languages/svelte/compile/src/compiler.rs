@@ -12,7 +12,7 @@ use rsvelte_kernel::source::positions::{LineBreaks, Span};
 use rsvelte_plugin_interface::Function;
 
 use crate::computation::CompileConfiguration;
-use crate::{Configuration, CssHash, Target};
+use crate::{Configuration, CssHash, Development, Target};
 
 /// The version of the official compiler whose output this compiler reproduces.
 pub const VERSION: &str = "5.62.0";
@@ -26,6 +26,7 @@ pub struct CompileOptions {
     /// The component name and the default CSS hash derive from it.
     pub filename: String,
     pub generate: Target,
+    pub development: Development,
     pub preserve_whitespace: bool,
     pub css_hash: Option<Function<CssHash>>,
 }
@@ -35,6 +36,7 @@ impl Default for CompileOptions {
         Self {
             filename: UNKNOWN_FILENAME.to_owned(),
             generate: Target::Client,
+            development: Development::default(),
             preserve_whitespace: false,
             css_hash: None,
         }
@@ -46,6 +48,7 @@ impl Default for CompileOptions {
 pub struct ModuleCompileOptions {
     pub filename: String,
     pub generate: Target,
+    pub dev: bool,
 }
 
 impl Default for ModuleCompileOptions {
@@ -53,6 +56,7 @@ impl Default for ModuleCompileOptions {
         Self {
             filename: UNKNOWN_FILENAME.to_owned(),
             generate: Target::Client,
+            dev: false,
         }
     }
 }
@@ -93,7 +97,7 @@ pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, 
     );
     let document = document(&options.filename, source)?;
     let context = DocumentContext::new(&document, registry.artifacts());
-    let compiled = crate::task::compiled(&context, options.generate, true)?;
+    let compiled = crate::task::compiled(&context, options.generate, options.development, true)?;
     let map = compiled.javascript.source_map(
         context.source_text(),
         context.lines(LineBreaks::Newline),
@@ -127,6 +131,7 @@ pub fn compile_module(
         &document,
         oxc_span::SourceType::mjs(),
         options.generate,
+        options.dev,
         Some(&lines),
     )?;
     let map = module

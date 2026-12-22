@@ -21,6 +21,13 @@ impl<T: AsRef<str>> TextEdits<T> {
             .push((span.start_offset, span.end_offset, text.into()));
     }
 
+    /// The edits in the order [`Self::apply_in`] applies them.
+    pub fn sorted(&mut self) -> &[(u32, u32, T)] {
+        self.items
+            .sort_by_key(|&(start_offset, end_offset, _)| (start_offset, end_offset));
+        &self.items
+    }
+
     /// Applies the edits and returns only `range` of the result. Inserts at the same offset keep
     /// the order they were added in.
     ///

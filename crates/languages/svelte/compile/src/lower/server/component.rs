@@ -34,49 +34,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         };
         let mut parts = Vec::new();
         let mut custom_properties = Vec::new();
-        for prop in props(
-            tree.attributes(element.attributes),
-            self.source_text,
-            self.javascript,
-        ) {
-            match prop {
-                Prop::Accessors(a, get, set) => {
-                    let mut rewrite = self.rewrite();
-                    let functions = (rewrite.expression(get), rewrite.expression(set));
-                    let name = a.name.text(self.source_text);
-                    // Upstream declares them first in the fragment, with the snippets.
-                    let mut declarations = Vec::new();
-                    push_accessors(
-                        b,
-                        &mut parts,
-                        &mut declarations,
-                        name,
-                        functions,
-                        &self.names,
-                    );
-                    self.snippets.append(&mut declarations);
-                }
-                Prop::Value(a) => {
-                    let value = self.attribute_value(a, false, false);
-                    let name = a.name.text(self.source_text);
-                    parts.push(Entry::Property(b.init(name, value)));
-                }
-                Prop::CustomProperty(a) => {
-                    let value = self.attribute_value(a, false, false);
-                    custom_properties.push(b.init(a.name.text(self.source_text), value));
-                }
-                Prop::Spread(e) => parts.push(Entry::Spread(self.expression(e))),
-                Prop::Attach(_) => {}
-                Prop::Bind(a, target) => {
-                    let value = self.expression(target);
-                    let source = self.javascript.get_expression(target);
-                    let assignment = self.rewrite().binding_assignment(source, false);
-                    let setter = vec![b.statement(assignment), set_settled(b, false)];
-                    let name = a.name.text(self.source_text);
-                    push_binding(b, &mut parts, (name, SPAN), value, setter);
-                }
-            }
-        }
+        self.push_props(element, &mut parts, &mut custom_properties);
         let (mut declarations, snippets) =
             child_snippets(tree, self.javascript, element.children, |snippet| {
                 self.snippet_declaration(snippet)
@@ -88,8 +46,17 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             element,
             Target::Server,
         );
+        // A development build refuses to print the default slot's snippet as a string.
+        let dev = self.dev;
+        let children = move |callback| {
+            if dev {
+                b.runtime("prevent_snippet_stringification", [callback])
+            } else {
+                callback
+            }
+        };
         let callbacks = self.slot_callbacks(identifier, element);
-        push_children(b, &mut parts, &snippets, callbacks, default)?;
+        push_children(b, &mut parts, &snippets, callbacks, default, children)?;
         let props = props_expression(b, parts, Target::Server);
         let callee = callee(tree, self.javascript, self.res, identifier);
         let read = || callee.read(|e| self.expression(e));
@@ -124,6 +91,56 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             template.text(EMPTY_COMMENT);
         }
         Ok(())
+    }
+
+    /// The component's props, and its CSS custom properties apart.
+    fn push_props(
+        &mut self,
+        element: &Element,
+        parts: &mut Vec<Entry<'o>>,
+        custom_properties: &mut Vec<ObjectPropertyKind<'o>>,
+    ) {
+        let b = self.b;
+        for prop in props(
+            self.compiler_syntax_tree.attributes(element.attributes),
+            self.source_text,
+            self.javascript,
+        ) {
+            match prop {
+                Prop::Accessors(a, get, set) => {
+                    let mut rewrite = self.rewrite();
+                    let functions = (rewrite.expression(get), rewrite.expression(set));
+                    let name = a.name.text(self.source_text);
+                    // Upstream declares them first in the fragment, with the snippets.
+                    let mut declarations = Vec::new();
+                    push_accessors(b, parts, &mut declarations, name, functions, &self.names);
+                    self.snippets.append(&mut declarations);
+                }
+                Prop::Value(a) => {
+                    let value = self.attribute_value(a, false, false);
+                    let name = a.name.text(self.source_text);
+                    parts.push(Entry::Property(b.init(name, value)));
+                }
+                Prop::CustomProperty(a) => {
+                    let value = self.attribute_value(a, false, false);
+                    custom_properties.push(b.init(a.name.text(self.source_text), value));
+                }
+                Prop::Spread(e) => parts.push(Entry::Spread(self.expression(e))),
+                Prop::Attach(_) => {}
+                Prop::Bind(a, target) => {
+                    let value = self.expression(target);
+                    let source = self.javascript.get_expression(target);
+                    let assignment = self.rewrite().binding_assignment(
+                        source,
+                        false,
+                        crate::lower::script::Bound::Built,
+                    );
+                    let setter = vec![b.statement(assignment), set_settled(b, false)];
+                    let name = a.name.text(self.source_text);
+                    push_binding(b, parts, (name, SPAN), value, setter);
+                }
+            }
+        }
     }
 
     /// Upstream wraps a component with CSS custom properties in an element that holds them.

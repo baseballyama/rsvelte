@@ -64,6 +64,56 @@ impl Artifact for ScopedStylesheet {
     }
 }
 
+/// The scoped stylesheet of a development build, which is never minified and keeps empty rules.
+#[derive(Debug)]
+pub(crate) struct DevelopmentStylesheet;
+
+impl Artifact for DevelopmentStylesheet {
+    type Output = Option<String>;
+
+    const NAME: &'static str = "svelte.css.development";
+
+    fn compute(context: &DocumentContext<'_>) -> Self::Output {
+        crate::stylesheet::scoped_stylesheet_with_mode(
+            &component_input(context)?,
+            context.get::<Analyzed>().as_ref()?,
+            context.get::<Identified>().as_ref().ok()?,
+            rsvelte_stylesheet_compile::scope::RenderMode::Development,
+        )
+    }
+}
+
+/// The development stylesheet a module injects, which ends with its source map as a
+/// `sourceMappingURL` comment.
+#[derive(Debug)]
+pub(crate) struct MappedStylesheet;
+
+impl Artifact for MappedStylesheet {
+    type Output = Option<String>;
+
+    const NAME: &'static str = "svelte.css.development.mapped";
+
+    fn compute(context: &DocumentContext<'_>) -> Self::Output {
+        let input = component_input(context)?;
+        let analysis = context.get::<Analyzed>().as_ref()?;
+        let identity = context.get::<Identified>().as_ref().ok()?;
+        let sheet = input.style?;
+        let hash = identity.stylesheet_hash.as_deref()?;
+        let (code, url) = rsvelte_stylesheet_compile::scope::render_mapped(
+            input.source_text,
+            sheet,
+            &analysis.stylesheet_used,
+            &analysis.stylesheet_scoped,
+            hash,
+            input.filename,
+        );
+        if code.is_empty() {
+            return Some(code);
+        }
+        Some(format!("{code}\n/*# sourceMappingURL={url} */"))
+    }
+}
+
 #[derive(Debug)]
 pub struct Identified;
 

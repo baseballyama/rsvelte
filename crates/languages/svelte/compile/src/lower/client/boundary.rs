@@ -44,8 +44,10 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let mut declarations = Vec::new();
         for &child in &self.plan.fragment(element.children).hoisted {
             if let NodeKind::Snippet(snippet) = &tree.node(child).kind {
+                // Only the declarations, not a development build's reads of them.
                 let leading = consts
                     .iter()
+                    .filter(|s| matches!(s, oxc_ast::ast::Statement::VariableDeclaration(_)))
                     .map(|s| s.clone_in_with_semantic_ids(b.allocator()));
                 declarations.push(self.snippet_declaration_after(snippet, leading.collect())?);
                 let name = self.snippet_name(snippet);

@@ -1,3 +1,4 @@
+use oxc_ast::ast::Expression;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, NodeKind};
 
 use super::{ClientCompilationContext, Frag, Lists, Memo, NodeVar};
@@ -48,7 +49,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         };
         l.initializer.extend(lets);
         let mut statements: Vec<_> = self.memo_deriveds(memo).collect();
-        let call = slot_call(
+        let mut call = slot_call(
             b,
             node.id(b),
             name,
@@ -57,12 +58,14 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             fallback,
             Target::Client,
         );
+        let start = tree.node(identifier).span.start_offset;
+        if let (Some(location), Expression::CallExpression(slot)) =
+            (self.location(start, true), &mut call)
+        {
+            slot.arguments.push(location.into());
+        }
         statements.push(b.statement(call));
-        l.initializer.push(if statements.len() == 1 {
-            statements.pop().expect("one statement")
-        } else {
-            b.block(statements)
-        });
+        l.initializer.push(super::single_or_block(b, statements));
         Ok(())
     }
 }

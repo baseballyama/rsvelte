@@ -91,7 +91,7 @@ fn misplaced_runes_and_wrong_rune_arguments_raise_upstream_errors_on_both_target
             "function* g() { $inspect.trace(); }",
             "inspect_trace_generator",
         ),
-        ("let x = $inspect(1);", "unsupported"),
+        ("let x = $inspect(1);", "inspect_invalid_placement"),
         ("function f(a) { if (a) $inspect(a); }", "unsupported"),
         ("let { a: { b } } = $props();", "props_invalid_pattern"),
         ("let { [k]: a } = $props();", "props_invalid_pattern"),

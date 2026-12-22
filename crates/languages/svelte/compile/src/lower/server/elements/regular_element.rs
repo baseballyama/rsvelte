@@ -110,12 +110,15 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         );
         let void = is_void(tag);
         template.text(if void { "/>" } else { ">" });
+        let start = compiler_syntax_tree.node(identifier).span.start_offset;
+        let push = self.push_element(self.b.string(tag), start);
 
         let cleaned = self.plan.fragment(el.children);
         let body = self.element_body(tag, compiler_syntax_tree.attributes(el.attributes));
         if let Some(body) = body {
             // Upstream renders the children only when the bound content is empty.
             let b = self.b;
+            template.optional(push);
             let id = if let Expression::Identifier(_) = body {
                 body
             } else {
@@ -132,6 +135,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             template.statement(b.if_(id, b.block(content), Some(b.block(children))));
         } else {
             self.hoisted_elements(&cleaned.hoisted, (Hoisted::All, |_| false), template)?;
+            template.optional(push);
             self.process_children(&cleaned.items, template)?;
             // The hydration marker of rich content, which upstream puts after it.
             if matches!(tag, "optgroup" | "select")
@@ -143,6 +147,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         if !void {
             template.text_fmt(format_args!("</{tag}>"));
         }
+        template.optional(self.pop_element());
         Ok(())
     }
 }

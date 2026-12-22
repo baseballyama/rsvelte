@@ -1,0 +1,3160 @@
+# rsvelte pack 1
+=== 4104 src/lib/components/Canvas.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Canvas[$.FILENAME] = 'src/lib/components/Canvas.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+import { createHitCanvas } from 'hit-canvas';
+import LayerManager from '../util/LayerManager.svelte';
+import { getMaxPixelRatio } from '../util/getMaxPixelRatio';
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'width',
+	'height',
+	'pixelRatio',
+	'class',
+	'style',
+	'autoplay',
+	'autoclear',
+	'layerEvents',
+	'onresize',
+	'contextSettings',
+	'children'
+]);
+
+var root = $.add_locations($.from_html(`<canvas></canvas> <div><!></div>`, 1), Canvas[$.FILENAME], [[84, 0], [97, 0]]);
+
+export default function Canvas($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Canvas);
+
+	let style = $.prop($$props, 'style', 3, ''),
+		autoplay = $.prop($$props, 'autoplay', 3, false),
+		autoclear = $.prop($$props, 'autoclear', 3, true),
+		layerEvents = $.prop($$props, 'layerEvents', 3, false),
+		handlers = $.rest_props($$props, rest_excludes, 'handlers');
+
+	let canvas;
+	let context;
+	let layerRef;
+	let devicePixelRatio = $.tag($.state(2), 'devicePixelRatio');
+	let canvasWidth = $.tag($.state(0), 'canvasWidth');
+	let canvasHeight = $.tag($.state(0), 'canvasHeight');
+	const width = $.tag($.derived(() => $$props.width ?? $.get(canvasWidth)), 'width');
+	const height = $.tag($.derived(() => $$props.height ?? $.get(canvasHeight)), 'height');
+
+	const pixelRatio = $.tag(
+		$.derived(() => {
+			if ($.get(devicePixelRatio) && $.strict_equals($$props.pixelRatio, 'auto')) return getMaxPixelRatio($.get(width), $.get(height), $.get(devicePixelRatio));
+			if ($$props.pixelRatio && $.strict_equals($$props.pixelRatio, 'auto', false)) return $$props.pixelRatio;
+
+			return $.get(devicePixelRatio);
+		}),
+		'pixelRatio'
+	);
+
+	const manager = new LayerManager({
+		get width() {
+			return $.get(width);
+		},
+
+		get height() {
+			return $.get(height);
+		},
+
+		get pixelRatio() {
+			return $.get(pixelRatio);
+		},
+
+		get autoplay() {
+			return autoplay();
+		},
+
+		get autoclear() {
+			return autoclear();
+		},
+
+		get layerEvents() {
+			return layerEvents();
+		},
+
+		get onresize() {
+			return $$props.onresize;
+		},
+		handlers
+	});
+
+	onMount(() => {
+		if (layerEvents()) {
+			context = createHitCanvas(canvas, $$props.contextSettings);
+		} else {
+			context = canvas.getContext('2d', $$props.contextSettings);
+		}
+
+		manager.init(context, layerRef);
+	});
+
+	const redraw = () => manager.redraw();
+
+	var $$exports = {
+		...$.legacy_api(),
+		get redraw() {
+			return redraw;
+		},
+
+		get canvas() {
+			return canvas;
+		},
+
+		set canvas($$value) {
+			canvas = $$value;
+		},
+
+		get context() {
+			return context;
+		},
+
+		set context($$value) {
+			context = $$value;
+		}
+	};
+
+	var fragment = root();
+	var canvas_1 = $.first_child(fragment);
+
+	$.attribute_effect(
+		canvas_1,
+		($0) => ({
+			class: $$props.class,
+			width: $.get(width) * $.get(pixelRatio),
+			height: $.get(height) * $.get(pixelRatio),
+			style: style(),
+			...$0,
+			[$.STYLE]: {
+				width: $$props.width ? `${$$props.width}px` : '100%',
+				height: $$props.height ? `${$$props.height}px` : '100%'
+			}
+		}),
+		[() => manager.createEventHandlers()]
+	);
+
+	$.bind_this(canvas_1, ($$value) => canvas = $$value, () => canvas);
+
+	var div = $.sibling(canvas_1, 2);
+
+	$.set_style(div, '', {}, { display: 'none' });
+
+	var node = $.child(div);
+
+	$.add_svelte_meta(() => $.snippet(node, () => $$props.children ?? $.noop), 'render', Canvas, 98, 2, { snippetName: 'children' });
+	$.reset(div);
+	$.bind_this(div, ($$value) => layerRef = $$value, () => layerRef);
+
+	$.bind_property('devicePixelRatio', 'resize', $.window, function set($$value) {
+		$.set(devicePixelRatio, $$value, true);
+	});
+
+	$.bind_element_size(canvas_1, 'clientWidth', function set($$value) {
+		$.set(canvasWidth, $$value);
+	});
+
+	$.bind_element_size(canvas_1, 'clientHeight', function set($$value) {
+		$.set(canvasHeight, $$value);
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 374 src/lib/components/Canvas.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `handlers`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 65,
+			"column": 4,
+			"character": 1550
+		},
+		"end": {
+			"line": 65,
+			"column": 12,
+			"character": 1558
+		}
+	}
+]
+
+=== 823 src/lib/components/Layer.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Layer[$.FILENAME] = 'src/lib/components/Layer.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { register } from '../util/registerLayer';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy']);
+var root = $.add_locations($.from_html(`<div></div>`), Layer[$.FILENAME], [[9, 0]]);
+
+export default function Layer($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Layer);
+
+	const layer = $.rest_props($$props, rest_excludes, 'layer');
+	const layerId = register(layer);
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+
+	$.template_effect(() => $.set_attribute(div, 'data-layer-id', layerId));
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 368 src/lib/components/Layer.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `layer`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 6,
+			"column": 27,
+			"character": 183
+		},
+		"end": {
+			"line": 6,
+			"column": 32,
+			"character": 188
+		}
+	}
+]
+
+=== 1738 src/routes/_components/Code.svelte	css
+
+  .code.svelte-1mat97j {
+    height: auto;
+    width: 100%;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    font-size: 0.9rem;
+    position: relative;
+  }
+
+  .code.svelte-1mat97j pre {
+    margin: 0;
+    line-height: 1.25;
+    padding: 0.75rem;
+    overflow-x: scroll;
+  }
+
+  .title.svelte-1mat97j {
+    position: relative;
+  }
+
+  button.svelte-1mat97j {
+    appearance: none;
+    background-color: transparent;
+    border: none;
+    font-family: 'Fira Mono', monospace;
+    color: inherit;
+    font-size: inherit;
+    cursor: pointer;
+  }
+
+  .inner.svelte-1mat97j {
+    position: relative;
+  }
+
+  .copy.svelte-1mat97j {
+    position: absolute;
+    z-index: 1;
+    top: 0.5rem;
+    right: 0.5rem;
+    opacity: 0.7;
+    aspect-ratio: 1;
+    width: 2rem;
+    border-radius: 2px;
+    transition-property: opacity, background-color;
+    transition-duration: 0.1s;
+    transition-timing-function: ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  path.svelte-1mat97j {
+    fill: var(--body);
+  }
+
+  .copy.svelte-1mat97j:hover {
+    opacity: 1;
+    background-color: var(--bg);
+  }
+
+  .tab.svelte-1mat97j {
+    padding: 1rem;
+    position: relative;
+  }
+
+  .tab.svelte-1mat97j:after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    left: 0;
+    bottom: 0;
+  }
+
+  button.svelte-1mat97j:not(.active):hover:after {
+    background-color: rgba(255, 255, 255, 0.25);
+  }
+
+  .active.svelte-1mat97j:after {
+    background-color: rgba(255, 255, 255, 0.5);
+  }
+
+  .title.svelte-1mat97j:after {
+    content: '';
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+  }
+
+=== 6070 src/routes/_components/Code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code[$.FILENAME] = 'src/routes/_components/Code.svelte';
+
+import { createHighlighter } from 'shiki';
+import * as $ from 'svelte/internal/client';
+
+const { codeToHtml } = await createHighlighter({ themes: ['one-dark-pro'], langs: ['typescript', 'svelte'] });
+var root = $.add_locations($.from_html(`<button> </button>`), Code[$.FILENAME], [[33, 8]]);
+var root_1 = $.add_locations($.from_html(`<div class="hljs title svelte-1mat97j"></div>`), Code[$.FILENAME], [[31, 4]]);
+var root_2 = $.add_locations($.from_html(`<button class="copy svelte-1mat97j" aria-label="Copy to clipboard"><svg viewBox="0 0 32 32"><path d="m17.709 1.9941c-0.51479-8.807e-4 -1.0805 0.0058594-1.709 0.0058594h-4c-1.4978 0-2.6354-0.002642-3.5762 0.10352s-1.7668 0.33644-2.377 0.94727c-0.61012 0.61083-0.83978 1.4368-0.94531 2.377s-0.10156 2.0765-0.10156 3.5723v10a1.0001 1.0001 0 0 0 0 0.009766 1.0001 1.0001 0 0 0 0 0.011718c0 2.5474-0.1083 4.0675 0.58984 5.3379 0.34907 0.63518 0.97662 1.101 1.666 1.3242 0.53202 0.17225 1.1381 0.23738 1.8125 0.27734 0.013242 0.19927 0.01449 0.4321 0.035156 0.61523 0.10616 0.94072 0.33644 1.7668 0.94727 2.377 0.61083 0.61012 1.4368 0.83978 2.377 0.94531 0.94019 0.10553 2.0765 0.10156 3.5723 0.10156h4c1.4978 0 2.6354 0.0026 3.5762-0.10352 0.94072-0.10616 1.7668-0.33644 2.377-0.94726s0.83978-1.4368 0.94531-2.377c0.10553-0.94019 0.10156-2.0765 0.10156-3.5723v-10c0-1.4978 0.0026-2.6354-0.10352-3.5762-0.10616-0.94072-0.33644-1.7668-0.94726-2.377s-1.4368-0.83978-2.377-0.94531c-0.18849-0.021156-0.42724-0.021887-0.63281-0.035156-0.04161-0.70746-0.11126-1.3341-0.30273-1.8867-0.23402-0.67543-0.71468-1.2822-1.3477-1.6152-0.94946-0.49955-2.0357-0.56767-3.5801-0.57031zm-5.709 2.0059h4c2.513 0 3.9261 0.10706 4.3574 0.33398 0.21565 0.11346 0.27566 0.17381 0.38867 0.5 0.081847 0.23623 0.13914 0.65988 0.18164 1.1719-0.3111-9.989e-4 -0.57979-0.0058594-0.92773-0.0058594h-4c-1.4978 0-2.6354-0.002642-3.5762 0.10352s-1.7668 0.33644-2.377 0.94727c-0.61012 0.61083-0.83978 1.4368-0.94531 2.377-0.10553 0.94019-0.10156 2.0765-0.10156 3.5723v10c0 0.35612 0.0046599 0.63162 0.0058594 0.94922-0.48679-0.039688-0.89531-0.091073-1.1328-0.16797-0.34888-0.11296-0.41474-0.17827-0.5293-0.38672-0.22911-0.41689-0.34375-1.8274-0.34375-4.373a1.0001 1.0001 0 0 0 0 -0.009765 1.0001 1.0001 0 0 0 0 -0.011719v-10c0-1.4952 0.0061497-2.604 0.089844-3.3496 0.08369-0.74562 0.22984-1.0461 0.37109-1.1875 0.14126-0.14142 0.44176-0.28889 1.1875-0.37305 0.74574-0.084155 1.8548-0.089844 3.3516-0.089844zm4 4h4c1.4952 0 2.604 0.0061497 3.3496 0.089844 0.74562 0.08369 1.0461 0.22984 1.1875 0.37109 0.14142 0.14126 0.28889 0.44176 0.37305 1.1875 0.084155 0.74575 0.089844 1.8548 0.089844 3.3516v10c0 1.4952-0.006204 2.604-0.089844 3.3496-0.08369 0.74562-0.22984 1.0461-0.37109 1.1875-0.14126 0.14142-0.44175 0.28889-1.1875 0.37305-0.74575 0.084155-1.8548 0.089844-3.3516 0.089844h-4c-1.4952 0-2.604-0.006204-3.3496-0.089844-0.74562-0.08369-1.0461-0.22984-1.1875-0.37109-0.14142-0.14126-0.28889-0.44175-0.37305-1.1875-0.084155-0.74575-0.089844-1.8548-0.089844-3.3516v-10c0-1.4952 0.006204-2.604 0.089844-3.3496 0.08369-0.74562 0.22984-1.0461 0.37109-1.1875 0.14126-0.14142 0.44175-0.28889 1.1875-0.37305 0.74575-0.084155 1.8548-0.089844 3.3516-0.089844z" class="svelte-1mat97j"></path></svg></button>`), Code[$.FILENAME], [[45, 6, [[50, 8, [[51, 10]]]]]]);
+var root_3 = $.add_locations($.from_html(`<div class="code svelte-1mat97j"><!> <div class="inner svelte-1mat97j"><!> <!></div></div>`), Code[$.FILENAME], [[29, 0, [[43, 2]]]]);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	let files = $.prop($$props, 'files', 19, () => []),
+		text = $.prop($$props, 'text', 3, ''),
+		lang = $.prop($$props, 'lang', 3, 'svelte'),
+		copy = $.prop($$props, 'copy', 3, false);
+
+	let selectedFile = $.tag($.state(0), 'selectedFile');
+	let code = $.tag($.derived(() => files().length ? files()[$.get(selectedFile)][1] : text().trim()), 'code');
+	let html = $.tag($.derived(() => codeToHtml($.get(code), { lang: lang(), theme: 'one-dark-pro' })), 'html');
+	var $$exports = { ...$.legacy_api() };
+	var div = root_3();
+	var node = $.child(div);
+
+	{
+		var consequent = ($$anchor) => {
+			var div_1 = root_1();
+
+			$.add_svelte_meta(
+				() => $.each(div_1, 21, files, $.index, ($$anchor, $$item, i) => {
+					var $$array = $.derived(() => $.to_array($.get($$item), 1));
+					let title = () => $.get($$array)[0];
+
+					title();
+
+					var button = root();
+					let classes;
+					var text_1 = $.only_child(button, true);
+
+					$.template_effect(() => {
+						classes = $.set_class(button, 1, 'tab svelte-1mat97j', null, classes, { active: $.strict_equals($.get(selectedFile), i) });
+						$.set_text(text_1, title());
+					});
+
+					$.delegated('click', button, function click() {
+						return $.set(selectedFile, i, true);
+					});
+
+					root.hydrate_assign_locations(button);
+					$.append($$anchor, button);
+				}),
+				'each',
+				Code,
+				32,
+				6
+			);
+
+			$.reset(div_1);
+			root_1.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (files()) $$render(consequent);
+			}),
+			'if',
+			Code,
+			30,
+			2
+		);
+	}
+
+	var div_2 = $.sibling(node, 2);
+	var node_1 = $.child(div_2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var button_1 = root_2();
+
+			$.delegated('click', button_1, function click_1() {
+				return navigator.clipboard.writeText($.get(code));
+			});
+
+			root_2.hydrate_assign_locations(button_1);
+			$.append($$anchor, button_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if (copy()) $$render(consequent_1);
+			}),
+			'if',
+			Code,
+			44,
+			4
+		);
+	}
+
+	var node_2 = $.sibling(node_1, 2);
+
+	$.html(node_2, () => $.get(html), void 0, void 0, void 0, void 0, [Code[$.FILENAME], 57, 4]);
+	$.reset(div_2);
+	$.reset(div);
+	root_3.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 344 src/routes/_components/Code.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 35,
+			"column": 10,
+			"character": 755
+		},
+		"end": {
+			"line": 35,
+			"column": 43,
+			"character": 788
+		}
+	}
+]
+
+=== 1278 src/routes/_components/Demo/Blob.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Blob[$.FILENAME] = 'src/routes/_components/Demo/Blob.svelte';
+
+import * as $ from 'svelte/internal/client';
+import DemoLayer from './DemoLayer.svelte';
+
+export default function Blob($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Blob);
+
+	const pathString = 'M26.8,-43.9C33.8,-37.1,38,-28.2,47,-18.5C56,-8.9,69.7,1.6,70.3,11.5C71,21.4,58.7,30.7,46,33C33.4,35.3,20.5,30.5,9.6,34.7C-1.4,38.8,-10.2,52,-18.9,54.1C-27.5,56.2,-35.9,47.3,-46.6,38.4C-57.3,29.6,-70.2,20.8,-68.1,12C-65.9,3.2,-48.6,-5.6,-40.9,-17.1C-33.2,-28.6,-35,-43,-29.8,-50.6C-24.5,-58.2,-12.3,-59.1,-1.2,-57.2C9.9,-55.4,19.7,-50.7,26.8,-43.9Z';
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => DemoLayer($$anchor, {
+			name: 'Blob',
+			render: ({ context, width, height, active }) => {
+				const path = new Path2D(pathString);
+
+				context.fillStyle = 'mediumturquoise';
+				context.translate(width * 0.85, height * 0.6);
+
+				const scale = width * 0.0018;
+
+				context.scale(scale * 0.9, scale);
+				context.fill(path);
+
+				if (active()) {
+					context.stroke(path);
+				}
+			}
+		}),
+		'component',
+		Blob,
+		8,
+		0,
+		{ componentTag: 'DemoLayer' }
+	);
+
+	return $.pop($$exports);
+}
+=== 865 src/routes/_components/Demo/Circle.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Circle[$.FILENAME] = 'src/routes/_components/Demo/Circle.svelte';
+
+import * as $ from 'svelte/internal/client';
+import DemoLayer from './DemoLayer.svelte';
+
+export default function Circle($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Circle);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => DemoLayer($$anchor, {
+			name: 'Circle',
+			render: ({ context, width, height, active }) => {
+				context.fillStyle = 'goldenrod';
+				context.translate(width * 0.15, height * 0.7);
+				context.beginPath();
+				context.arc(0, 0, width * 0.1, 0, 2 * Math.PI);
+				context.fill();
+
+				if (active()) {
+					context.stroke();
+				}
+			}
+		}),
+		'component',
+		Circle,
+		5,
+		0,
+		{ componentTag: 'DemoLayer' }
+	);
+
+	return $.pop($$exports);
+}
+=== 120 src/routes/_components/Demo/Demo.svelte	css
+
+  div.svelte-7096nr {
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 5/3;
+    touch-action: none;
+  }
+
+=== 3360 src/routes/_components/Demo/Demo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Demo[$.FILENAME] = 'src/routes/_components/Demo/Demo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Canvas } from '$lib';
+import Rect from './Rect.svelte';
+import Circle from './Circle.svelte';
+import Blob from './Blob.svelte';
+import Text from './Text.svelte';
+import Tooltip from './Tooltip.svelte';
+import { coords, activeLayer } from './store';
+
+var root = $.from_html(`<!> <!> <!> <!> <!> <!>`, 1);
+var root_1 = $.add_locations($.from_html(`<div class="svelte-7096nr"><!></div>`), Demo[$.FILENAME], [[17, 0]]);
+
+export default function Demo($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Demo);
+
+	const $coords = () => (
+		$.validate_store(coords, 'coords'),
+		$.store_get(coords, '$coords', $$stores)
+	);
+
+	const $activeLayer = () => (
+		$.validate_store(activeLayer, 'activeLayer'),
+		$.store_get(activeLayer, '$activeLayer', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+
+	const touch = (e) => {
+		const { left, top } = e.target.getBoundingClientRect();
+		const { clientX, clientY } = e.changedTouches[0];
+
+		$.store_set(coords, [clientX - left, clientY - top]);
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_1();
+	var node = $.child(div);
+
+	{
+		let $0 = $.derived(() => $activeLayer() ? 'pointer' : 'default');
+
+		$.add_svelte_meta(
+			() => Canvas(node, {
+				layerEvents: true,
+				get style() {
+					return `cursor: ${$.get($0) ?? ''}`;
+				},
+				onpointermove: (e) => $.store_set(coords, [e.offsetX, e.offsetY]),
+				ontouchstart: touch,
+				ontouchmove: touch,
+				children: $.wrap_snippet(Demo, ($$anchor, $$slotProps) => {
+					var fragment = root();
+					var node_1 = $.first_child(fragment);
+
+					$.add_svelte_meta(() => Rect(node_1, {}), 'component', Demo, 25, 4, { componentTag: 'Rect' });
+
+					var node_2 = $.sibling(node_1, 2);
+
+					$.add_svelte_meta(() => Blob(node_2, {}), 'component', Demo, 26, 4, { componentTag: 'Blob' });
+
+					var node_3 = $.sibling(node_2, 2);
+
+					$.add_svelte_meta(() => Circle(node_3, {}), 'component', Demo, 27, 4, { componentTag: 'Circle' });
+
+					var node_4 = $.sibling(node_3, 2);
+
+					$.add_svelte_meta(() => Text(node_4, { text: 'svelte-canvas', yOffset: -0.03, scale: 0.06 }), 'component', Demo, 28, 4, { componentTag: 'Text' });
+
+					var node_5 = $.sibling(node_4, 2);
+
+					$.add_svelte_meta(
+						() => Text(node_5, {
+							text: 'Reactive canvas components',
+							scale: 0.0297,
+							yOffset: 0.04,
+							opacity: 0.7
+						}),
+						'component',
+						Demo,
+						29,
+						4,
+						{ componentTag: 'Text' }
+					);
+
+					var node_6 = $.sibling(node_5, 2);
+
+					{
+						var consequent = ($$anchor) => {
+							$.add_svelte_meta(() => Tooltip($$anchor, {}), 'component', Demo, 36, 6, { componentTag: 'Tooltip' });
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_6, ($$render) => {
+								if ($activeLayer()?.id) $$render(consequent);
+							}),
+							'if',
+							Demo,
+							35,
+							4
+						);
+					}
+
+					$.append($$anchor, fragment);
+				}),
+				$$slots: { default: true }
+			}),
+			'component',
+			Demo,
+			18,
+			2,
+			{ componentTag: 'Canvas' }
+		);
+	}
+
+	$.reset(div);
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 3403 src/routes/_components/Demo/DemoLayer.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+DemoLayer[$.FILENAME] = 'src/routes/_components/Demo/DemoLayer.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Layer } from '$lib';
+import { spring, tweened } from 'svelte/motion';
+import { quadInOut as easing } from 'svelte/easing';
+import { coords, activeLayer } from './store';
+
+export default function DemoLayer($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, DemoLayer);
+
+	const $activeLayer = () => (
+		$.validate_store(activeLayer, 'activeLayer'),
+		$.store_get(activeLayer, '$activeLayer', $$stores)
+	);
+
+	const $coords = () => (
+		$.validate_store(coords, 'coords'),
+		$.store_get(coords, '$coords', $$stores)
+	);
+
+	const $scale = () => (
+		$.validate_store(scale, 'scale'),
+		$.store_get(scale, '$scale', $$stores)
+	);
+
+	const $opacity = () => (
+		$.validate_store(opacity, 'opacity'),
+		$.store_get(opacity, '$opacity', $$stores)
+	);
+
+	const $blur = () => (
+		$.validate_store(blur, 'blur'),
+		$.store_get(blur, '$blur', $$stores)
+	);
+
+	const $saturation = () => (
+		$.validate_store(saturation, 'saturation'),
+		$.store_get(saturation, '$saturation', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	const id = Symbol();
+
+	const styleTween = (initial) => {
+		const tween = tweened(initial, { duration: 250, easing });
+
+		return {
+			subscribe: tween.subscribe,
+			set: (value) => tween.set(value, { delay: Math.random() * 50 + 10 })
+		};
+	};
+
+	const blur = styleTween(0);
+	const saturation = styleTween(1);
+	const opacity = styleTween(1);
+	const scale = spring(1, { stiffness: 0.1, damping: 0.2 });
+	let active = $.tag($.derived(() => $.strict_equals($activeLayer()?.id, id)), 'active');
+	let inactive = $.tag($.derived(() => $activeLayer()?.id && !$.get(active)), 'inactive');
+
+	$.user_effect(() => {
+		blur.set($.get(inactive) ? 0.018 : 0);
+		saturation.set($.get(inactive) ? 0.4 : 1);
+		opacity.set($.get(inactive) ? 0.5 : 1);
+	});
+
+	$.user_effect(() => {
+		scale.set(!$activeLayer()?.id
+			? 1
+			: (!$.get(active) ? 0.95 : 1.1) + Math.random() / 10);
+	});
+
+	let styleActive = $.tag(
+		$.derived(() => (context) => () => {
+			if ($.get(active)) {
+				context.setLineDash([4, 4]);
+				context.strokeStyle = '#dcdcdc';
+				context.lineWidth = 2;
+			}
+
+			return $.get(active);
+		}),
+		'styleActive'
+	);
+
+	const _render = ({ context, width, height, time }) => {
+		const [x, y] = $coords();
+
+		context.save();
+		context.translate(x, y);
+		context.scale($scale(), $scale());
+		context.translate(-x, -y);
+		context.globalAlpha = $opacity();
+		context.filter = `blur(${width * $blur()}px) saturate(${$saturation() * 100}%)`;
+
+		$$props.render({
+			context,
+			width,
+			height,
+			time,
+			active: $.get(styleActive)(context)
+		});
+
+		context.restore();
+	};
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Layer($$anchor, {
+			onpointerenter: () => $.store_set(activeLayer, { name: $$props.name, id }),
+			ontouchstart: () => $.store_set(activeLayer, { name: $$props.name, id }),
+			onpointerleave: () => $.store_set(activeLayer, null),
+			ontouchend: () => $.store_set(activeLayer, null),
+			onpointerdown: () => scale.set(0.95),
+			onpointerup: () => scale.set(1.1),
+			render: _render
+		}),
+		'component',
+		DemoLayer,
+		62,
+		0,
+		{ componentTag: 'Layer' }
+	);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 819 src/routes/_components/Demo/Rect.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Rect[$.FILENAME] = 'src/routes/_components/Demo/Rect.svelte';
+
+import * as $ from 'svelte/internal/client';
+import DemoLayer from './DemoLayer.svelte';
+
+export default function Rect($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Rect);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => DemoLayer($$anchor, {
+			name: 'Rect',
+			render: ({ context, width, height, active }) => {
+				const rect = [width * 0.2, height * 0.14, width * 0.2, width * 0.12];
+
+				context.fillStyle = 'tomato';
+				context.fillRect(...rect);
+
+				if (active()) {
+					context.strokeRect(...rect);
+				}
+			}
+		}),
+		'component',
+		Rect,
+		5,
+		0,
+		{ componentTag: 'DemoLayer' }
+	);
+
+	return $.pop($$exports);
+}
+=== 1351 src/routes/_components/Demo/Text.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Text[$.FILENAME] = 'src/routes/_components/Demo/Text.svelte';
+
+import * as $ from 'svelte/internal/client';
+import DemoLayer from './DemoLayer.svelte';
+
+export default function Text($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Text);
+
+	let opacity = $.prop($$props, 'opacity', 3, 1),
+		yOffset = $.prop($$props, 'yOffset', 3, 0);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => DemoLayer($$anchor, {
+			name: 'Text',
+			render: ({ context, width, height, active }) => {
+				const size = width * $$props.scale;
+				const offset = height * yOffset();
+
+				context.font = `${size}px 'Fira Mono', monospace`;
+				context.textAlign = 'center';
+				context.textBaseline = 'middle';
+				context.fillStyle = '#dcdcdc';
+				context.globalAlpha = opacity();
+				context.fillText($$props.text, width / 2, height / 2 + offset);
+
+				const { width: w } = context.measureText($$props.text);
+				const rect = [width / 2 - w / 2, height / 2 - size / 2 + offset, w, size];
+
+				context.globalAlpha = 0;
+				context.fillRect(...rect);
+				context.globalAlpha = 1;
+
+				if (active()) {
+					context.strokeRect(...rect);
+				}
+			}
+		}),
+		'component',
+		Text,
+		7,
+		0,
+		{ componentTag: 'DemoLayer' }
+	);
+
+	return $.pop($$exports);
+}
+=== 1587 src/routes/_components/Demo/Tooltip.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Tooltip[$.FILENAME] = 'src/routes/_components/Demo/Tooltip.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Layer } from '$lib';
+import { coords, activeLayer } from './store';
+
+export default function Tooltip($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Tooltip);
+
+	const $coords = () => (
+		$.validate_store(coords, 'coords'),
+		$.store_get(coords, '$coords', $$stores)
+	);
+
+	const $activeLayer = () => (
+		$.validate_store(activeLayer, 'activeLayer'),
+		$.store_get(activeLayer, '$activeLayer', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Layer($$anchor, {
+			render: ({ context }) => {
+				const [x, y] = $coords();
+				const text = `<${$activeLayer()?.name} />`;
+				const size = 17;
+				const tooltipX = x + size;
+				const tooltipY = y + size;
+
+				context.font = `${size}px 'Fira Mono', monospace`;
+				context.textAlign = 'left';
+				context.textBaseline = 'top';
+
+				const { width: w } = context.measureText(text);
+				const rect = [tooltipX - 2, tooltipY - 2, w + 4, size + 4];
+
+				context.fillStyle = '#fff';
+				context.globalAlpha = 0.9;
+				context.fillRect(...rect);
+				context.strokeRect(...rect);
+				context.globalAlpha = 1;
+				context.fillStyle = '#000';
+				context.fillText(text, tooltipX, tooltipY);
+			}
+		}),
+		'component',
+		Tooltip,
+		6,
+		0,
+		{ componentTag: 'Layer' }
+	);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 158 src/routes/_components/Example.svelte	css
+
+  div.svelte-3hti2i {
+    width: 100%;
+    justify-self: center;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: var(--bg-light);
+  }
+
+=== 1334 src/routes/_components/Example.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Example[$.FILENAME] = 'src/routes/_components/Example.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Code from './Code.svelte';
+
+var root = $.add_locations($.from_html(`<div class="svelte-3hti2i"><!></div> <!>`, 1), Example[$.FILENAME], [[18, 0]]);
+
+export default function Example($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Example);
+
+	let width = $.prop($$props, 'width', 3, '100%'),
+		aspectRatio = $.prop($$props, 'aspectRatio', 3, '1'),
+		files = $.prop($$props, 'files', 19, () => []);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var div = $.first_child(fragment);
+	let styles;
+	var node = $.child(div);
+
+	$.add_svelte_meta(() => $.snippet(node, () => $$props.children), 'render', Example, 19, 2, { snippetName: 'children' });
+	$.reset(div);
+
+	var node_1 = $.sibling(div, 2);
+
+	$.add_svelte_meta(
+		() => Code(node_1, {
+			copy: true,
+			get files() {
+				return files();
+			}
+		}),
+		'component',
+		Example,
+		22,
+		0,
+		{ componentTag: 'Code' }
+	);
+
+	$.template_effect(() => styles = $.set_style(div, '', styles, { 'max-width': width(), 'aspect-ratio': aspectRatio() }));
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 3015 src/routes/_components/Layout.svelte	css
+
+  .page.svelte-18s1yha {
+    position: relative;
+  }
+
+  nav.svelte-18s1yha {
+    display: flex;
+    gap: 0.33rem;
+    flex-direction: column;
+  }
+
+  .header.svelte-18s1yha {
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  button.svelte-18s1yha {
+    appearance: none;
+    border: none;
+    background: none;
+    padding: 0;
+    line-height: 0;
+    color: var(--secondary);
+    cursor: pointer;
+  }
+
+  button.svelte-18s1yha:hover,
+  button.svelte-18s1yha:active {
+    color: var(--primary);
+  }
+
+  svg.svelte-18s1yha {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  line.svelte-18s1yha {
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .github.svelte-18s1yha {
+    line-height: 0;
+    margin-left: auto;
+  }
+
+  h1.svelte-18s1yha span:where(.svelte-18s1yha) {
+    font-size: 0.8rem;
+  }
+
+  main.svelte-18s1yha {
+    width: 100%;
+    max-width: 100%;
+    min-height: calc(100vh - var(--header-offset, 0vh));
+    display: grid;
+    grid-template-columns: minmax(auto, 80ch);
+    grid-auto-rows: min-content;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 2rem;
+    background-color: var(--bg);
+    padding: 1.5rem 1.5rem 2rem;
+  }
+
+  .article.svelte-18s1yha {
+    gap: 1rem;
+  }
+
+  @media (max-width: 45rem) {
+    .page.svelte-18s1yha {
+      --header-pad: 0.75rem;
+      --header-height: 2rem;
+      --header-offset: calc(var(--header-height) + var(--header-pad) * 2);
+    }
+
+    .header.svelte-18s1yha {
+      width: 100%;
+      position: fixed;
+      z-index: 1;
+      padding: var(--header-pad) 1.5rem;
+      background-color: var(--bg-dark);
+      border-bottom: 1px solid var(--bg-light);
+      line-height: 1.3;
+    }
+
+    h1.svelte-18s1yha {
+      height: var(--header-height);
+    }
+
+    .menu.svelte-18s1yha,
+    main.svelte-18s1yha {
+      margin-top: var(--header-offset);
+    }
+
+    .menu.svelte-18s1yha {
+      transform: translateX(-100%);
+      opacity: 0;
+      transition-property: transform, opacity, visibility;
+      transition-duration: 0.2s;
+      transition-timing-function: ease-in-out;
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg);
+      top: 0;
+      z-index: 2;
+      visibility: hidden;
+      padding: 1rem 1.5rem;
+    }
+
+    .menu.visible.svelte-18s1yha {
+      transform: none;
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  @media (min-width: 45rem) {
+    .page.svelte-18s1yha {
+      --sidebar-width: max(25vw, 20rem);
+      --gutter-width: 4rem;
+      --margin-top: 4rem;
+
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+    }
+
+    nav.svelte-18s1yha {
+      position: fixed;
+      top: var(--margin-top);
+      right: 0;
+      margin-right: calc(100% - var(--sidebar-width) + var(--gutter-width));
+    }
+
+    main.svelte-18s1yha {
+      gap: 3rem;
+      padding: var(--margin-top) 2rem 4rem var(--gutter-width);
+      grid-column: 2;
+      border-left: 1px solid var(--bg-light);
+    }
+
+    button.svelte-18s1yha {
+      display: none;
+    }
+  }
+
+=== 5018 src/routes/_components/Layout.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Layout[$.FILENAME] = 'src/routes/_components/Layout.svelte';
+
+import * as $ from 'svelte/internal/client';
+import './page.css';
+import { page } from '$app/stores';
+import { browser, version } from '$app/environment';
+import NavMenu from './NavMenu.svelte';
+
+var root = $.add_locations($.from_html(`<style>@import url('https://fonts.googleapis.com/css2?family=Fira+Mono&family=Source+Sans+3:wght@400;600;800&display=swap');</style>`), Layout[$.FILENAME], [[29, 2]]);
+
+var root_1 = $.add_locations($.from_html(`<div class="page svelte-18s1yha"><nav class="svelte-18s1yha"><div class="header svelte-18s1yha"><button aria-label="Toggle menu" class="svelte-18s1yha"><svg viewBox="0 0 24 24" class="svelte-18s1yha"><line x1="4" y1="6" x2="20" y2="6" stroke="currentColor" class="svelte-18s1yha"></line><line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" class="svelte-18s1yha"></line><line x1="4" y1="18" x2="20" y2="18" stroke="currentColor" class="svelte-18s1yha"></line></svg></button> <h1 class="svelte-18s1yha"><a href="/svelte-canvas">svelte-canvas</a> <a target="_blank" href="https://github.com/dnass/svelte-canvas/blob/master/CHANGELOG.md"><span class="svelte-18s1yha"> </span></a></h1> <a class="github svelte-18s1yha" target="_blank" href="https://github.com/dnass/svelte-canvas" aria-label="GitHub"><svg viewBox="0 0 98 96" class="svelte-18s1yha"><path fill-rule="evenodd" clip-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z" fill="currentColor"></path></svg></a></div> <div><!></div></nav> <main><!></main></div>`), Layout[$.FILENAME], [
+	[
+		36,
+		0,
+		[
+			[
+				37,
+				2,
+				[
+					[
+						38,
+						4,
+						[
+							[39, 6, [[44, 8, [[45, 10], [46, 10], [47, 10]]]]],
+							[50, 6, [[51, 8], [52, 8, [[56, 10]]]]],
+							[61, 6, [[67, 8, [[68, 10]]]]]
+						]
+					],
+					[77, 4]
+				]
+			],
+			[82, 2]
+		]
+	]
+]);
+
+export default function Layout($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Layout);
+
+	const $page = () => (
+		$.validate_store(page, 'page'),
+		$.store_get(page, '$page', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	let menuVisible = $.tag($.state(false), 'menuVisible');
+	let article = $.tag($.derived(() => !$page().url.pathname.includes('/examples/')), 'article');
+
+	$.user_effect(() => {
+		$page();
+		$.set(menuVisible, false);
+	});
+
+	$.user_effect(() => {
+		if (!browser) return;
+
+		document.body.style.overflow = $.get(menuVisible) ? 'hidden' : 'auto';
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_1();
+
+	$.head('18s1yha', ($$anchor) => {
+		var style = root();
+
+		$.deferred_template_effect(() => {
+			$.document.title = `${$$props.title ?? ''} • svelte-canvas`;
+		});
+
+		root.hydrate_assign_locations(style);
+		$.append($$anchor, style);
+	});
+
+	var nav = $.child(div);
+	var div_1 = $.child(nav);
+	var button = $.child(div_1);
+	var h1 = $.sibling(button, 2);
+	var a = $.sibling($.child(h1), 2);
+	var span = $.child(a);
+	var text = $.only_child(span, true);
+
+	$.reset(a);
+	$.reset(h1);
+	$.next(2);
+	$.reset(div_1);
+
+	var div_2 = $.sibling(div_1, 2);
+	let classes;
+	var node = $.child(div_2);
+
+	$.add_svelte_meta(
+		() => NavMenu(node, {
+			get items() {
+				return $$props.data.menu;
+			}
+		}),
+		'component',
+		Layout,
+		78,
+		6,
+		{ componentTag: 'NavMenu' }
+	);
+
+	$.reset(div_2);
+	$.reset(nav);
+
+	var main = $.sibling(nav, 2);
+	let classes_1;
+	var node_1 = $.child(main);
+
+	$.add_svelte_meta(() => $.snippet(node_1, () => $$props.children), 'render', Layout, 83, 4, { snippetName: 'children' });
+	$.reset(main);
+	$.reset(div);
+
+	$.template_effect(() => {
+		$.set_attribute(button, 'aria-expanded', $.get(menuVisible));
+		$.set_text(text, version);
+		classes = $.set_class(div_2, 1, 'menu svelte-18s1yha', null, classes, { visible: $.get(menuVisible) });
+		classes_1 = $.set_class(main, 1, 'svelte-18s1yha', null, classes_1, { article: $.get(article) });
+	});
+
+	$.delegated('click', button, function click() {
+		return $.set(menuVisible, !$.get(menuVisible));
+	});
+
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+
+$.delegate(['click']);
+=== 688 src/routes/_components/Layout.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 77,
+			"column": 22,
+			"character": 2828
+		},
+		"end": {
+			"line": 77,
+			"column": 49,
+			"character": 2855
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 82,
+			"column": 8,
+			"character": 2922
+		},
+		"end": {
+			"line": 82,
+			"column": 21,
+			"character": 2935
+		}
+	}
+]
+
+=== 282 src/routes/_components/NavMenu.svelte	css
+
+  a.svelte-1uzwzmu {
+    display: block;
+    line-height: 1.4;
+  }
+
+  a.active.svelte-1uzwzmu {
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  p.svelte-1uzwzmu {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.25rem;
+  }
+
+=== 2854 src/routes/_components/NavMenu.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+NavMenu_1[$.FILENAME] = 'src/routes/_components/NavMenu.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { page } from '$app/stores';
+import NavMenu from './NavMenu.svelte';
+
+var root = $.add_locations($.from_html(`<a> </a>`), NavMenu_1[$.FILENAME], [[17, 4]]);
+var root_1 = $.add_locations($.from_html(`<p class="svelte-1uzwzmu"> </p> <!>`, 1), NavMenu_1[$.FILENAME], [[21, 4]]);
+
+export default function NavMenu_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, NavMenu_1);
+
+	const $page = () => (
+		$.validate_store(page, 'page'),
+		$.store_get(page, '$page', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.each(node, 17, () => Object.entries($$props.items), $.index, ($$anchor, $$item) => {
+			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let title = () => $.get($$array)[0];
+
+			title();
+
+			let value = () => $.get($$array)[1];
+
+			value();
+
+			var fragment_1 = $.comment();
+			var node_1 = $.first_child(fragment_1);
+
+			{
+				var consequent = ($$anchor) => {
+					const href = $.tag($.derived(() => `/svelte-canvas${value()}`), 'href');
+
+					$.get(href);
+
+					var a = root();
+					let classes;
+					var text = $.only_child(a, true);
+
+					$.template_effect(
+						($0) => {
+							$.set_attribute(a, 'href', $.get(href));
+							classes = $.set_class(a, 1, 'svelte-1uzwzmu', null, classes, { active: $0 });
+							$.set_text(text, title());
+						},
+						[
+							() => $.strict_equals($page().url.pathname.replace(/\/$/, ''), $.get(href))
+						]
+					);
+
+					root.hydrate_assign_locations(a);
+					$.append($$anchor, a);
+				};
+
+				var consequent_1 = ($$anchor) => {
+					var fragment_2 = root_1();
+					var p = $.first_child(fragment_2);
+					var text_1 = $.only_child(p, true);
+					var node_2 = $.sibling(p, 2);
+
+					$.add_svelte_meta(
+						() => NavMenu(node_2, {
+							get items() {
+								return value();
+							}
+						}),
+						'component',
+						NavMenu_1,
+						22,
+						4,
+						{ componentTag: 'NavMenu' }
+					);
+
+					$.template_effect(() => $.set_text(text_1, title()));
+					root_1.hydrate_assign_locations(fragment_2);
+					$.append($$anchor, fragment_2);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_1, ($$render) => {
+						if ($.strict_equals(typeof value(), 'string')) $$render(consequent); else if ($.strict_equals(typeof value(), 'object')) $$render(consequent_1, 1);
+					}),
+					'if',
+					NavMenu_1,
+					15,
+					2
+				);
+			}
+
+			$.append($$anchor, fragment_1);
+		}),
+		'each',
+		NavMenu_1,
+		14,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 718 src/routes/_components/NavMenu.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 16,
+			"column": 4,
+			"character": 355
+		},
+		"end": {
+			"line": 16,
+			"column": 44,
+			"character": 395
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 17,
+			"column": 7,
+			"character": 403
+		},
+		"end": {
+			"line": 17,
+			"column": 68,
+			"character": 464
+		}
+	}
+]
+
+=== 224 src/routes/examples/canvas-svg/App.svelte	css
+
+  div.svelte-jgosct {
+    position: relative;
+    height: 100%;
+  }
+
+  svg.svelte-jgosct {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+
+  path.svelte-jgosct {
+    stroke: #ccc;
+    fill: transparent;
+  }
+
+=== 2878 src/routes/examples/canvas-svg/App.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+App[$.FILENAME] = 'src/routes/examples/canvas-svg/App.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Canvas } from '$lib';
+import { mesh, feature } from 'topojson-client';
+import { geoIdentity, geoPath } from 'd3-geo';
+import Bubble from './Bubble.svelte';
+import us from 'us-atlas/states-albers-10m.json';
+
+var root = $.add_locations($.from_svg(`<path class="svelte-jgosct"></path>`), App[$.FILENAME], [[25, 6]]);
+var root_1 = $.add_locations($.from_html(`<div class="svelte-jgosct"><svg class="svelte-jgosct"><!></svg> <!></div>`), App[$.FILENAME], [[22, 0, [[23, 2]]]]);
+
+export default function App($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, App);
+
+	let width = $.tag($.state(0), 'width');
+	const projection = $.tag($.derived(() => geoIdentity().scale($.get(width) / 975)), 'projection');
+	const path = $.tag($.derived(() => geoPath($.get(projection))), 'path');
+
+	const centroids = $.tag(
+		$.derived(() => us
+			? feature(us, us.objects.states).features.map($.get(path).centroid).sort(([a], [b]) => b - a)
+			: []),
+		'centroids'
+	);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_1();
+	var svg = $.child(div);
+	var node = $.child(svg);
+
+	{
+		var consequent = ($$anchor) => {
+			var path_1 = root();
+
+			$.template_effect(($0) => $.set_attribute(path_1, 'd', $0), [() => $.get(path)(mesh(us, us.objects.states))]);
+			root.hydrate_assign_locations(path_1);
+			$.append($$anchor, path_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (us) $$render(consequent);
+			}),
+			'if',
+			App,
+			24,
+			4
+		);
+	}
+
+	$.reset(svg);
+
+	var node_1 = $.sibling(svg, 2);
+
+	$.add_svelte_meta(
+		() => Canvas(node_1, {
+			onresize: (e) => $.set(width, e.width, true),
+			style: 'position: absolute',
+			autoplay: true,
+			children: $.wrap_snippet(App, ($$anchor, $$slotProps) => {
+				var fragment = $.comment();
+				var node_2 = $.first_child(fragment);
+
+				$.add_svelte_meta(
+					() => $.each(node_2, 17, () => $.get(centroids), $.index, ($$anchor, $$item, i) => {
+						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+						let x = () => $.get($$array)[0];
+
+						x();
+
+						let y = () => $.get($$array)[1];
+
+						y();
+
+						$.add_svelte_meta(
+							() => Bubble($$anchor, {
+								get x() {
+									return x();
+								},
+
+								get y() {
+									return y();
+								},
+								i
+							}),
+							'component',
+							App,
+							34,
+							6,
+							{ componentTag: 'Bubble' }
+						);
+					}),
+					'each',
+					App,
+					33,
+					4
+				);
+
+				$.append($$anchor, fragment);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		App,
+		28,
+		2,
+		{ componentTag: 'Canvas' }
+	);
+
+	$.reset(div);
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 1196 src/routes/examples/canvas-svg/Bubble.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Bubble[$.FILENAME] = 'src/routes/examples/canvas-svg/Bubble.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Layer } from '$lib';
+import { quadInOut } from 'svelte/easing';
+import { piecewise, interpolateRgbBasis } from 'd3-interpolate';
+
+export default function Bubble($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Bubble);
+
+	const pieces = piecewise([
+		{ r: 0.005, alpha: 0.1 },
+		{ r: 0.02, alpha: 0.9 },
+		{ r: 0.005, alpha: 0.1 }
+	]);
+
+	const scale = (t) => pieces(quadInOut(t));
+	const interpolate = interpolateRgbBasis(['tomato', 'goldenrod', 'mediumturquoise']);
+
+	const render = ({ context, width, time }) => {
+		const { r, alpha } = scale((time / 25 + $$props.i * 3) % 100 / 100);
+
+		context.fillStyle = interpolate(1 - $$props.i / 50);
+		context.globalAlpha = alpha;
+		context.beginPath();
+		context.arc($$props.x, $$props.y, r * width, 0, Math.PI * 2);
+		context.fill();
+	};
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(() => Layer($$anchor, { render }), 'component', Bubble, 32, 0, { componentTag: 'Layer' });
+
+	return $.pop($$exports);
+}
+=== 1110 src/routes/examples/dvd-bounce/App.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+App[$.FILENAME] = 'src/routes/examples/dvd-bounce/App.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Canvas } from '$lib';
+import Background from './Background.svelte';
+import Logo from './Logo.svelte';
+
+var root = $.from_html(`<!> <!>`, 1);
+
+export default function App($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, App);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Canvas($$anchor, {
+			autoplay: true,
+			children: $.wrap_snippet(App, ($$anchor, $$slotProps) => {
+				var fragment_1 = root();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(() => Logo(node, {}), 'component', App, 8, 2, { componentTag: 'Logo' });
+
+				var node_1 = $.sibling(node, 2);
+
+				$.add_svelte_meta(() => Background(node_1, {}), 'component', App, 9, 2, { componentTag: 'Background' });
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		App,
+		7,
+		0,
+		{ componentTag: 'Canvas' }
+	);
+
+	return $.pop($$exports);
+}
+=== 913 src/routes/examples/dvd-bounce/Background.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Background[$.FILENAME] = 'src/routes/examples/dvd-bounce/Background.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Layer } from '$lib';
+
+export default function Background($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Background);
+
+	const render = ({ context, width, height }) => {
+		const w = width / 2;
+		const h = height / 2;
+		const gradient = context.createRadialGradient(w, h, 0, w, h, height);
+
+		gradient.addColorStop(0, '#222');
+		gradient.addColorStop(1, '#000');
+		context.globalCompositeOperation = 'lighten';
+		context.fillStyle = gradient;
+		context.fillRect(0, 0, width, height);
+	};
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(() => Layer($$anchor, { render }), 'component', Background, 17, 0, { componentTag: 'Layer' });
+
+	return $.pop($$exports);
+}
+=== 1696 src/routes/examples/dvd-bounce/Logo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Logo_1[$.FILENAME] = 'src/routes/examples/dvd-bounce/Logo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Layer } from '$lib';
+import { onMount, untrack } from 'svelte';
+import Logo from './DVD_logo.svg?raw';
+
+export default function Logo_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Logo_1);
+
+	let logo = $.tag($.state(void 0), 'logo');
+
+	onMount(() => {
+		$.set(logo, new Image(), true);
+		$.get(logo).src = `data:image/svg+xml,${encodeURIComponent(Logo)}`;
+	});
+
+	let x = $.tag($.state(0), 'x');
+	let y = $.tag($.state(0), 'y');
+	let xflip = $.tag($.state(1), 'xflip');
+	let yflip = $.tag($.state(1), 'yflip');
+	let colorIndex = $.tag($.state(0), 'colorIndex');
+	const colors = ['tomato', 'goldenrod', 'mediumturquoise'];
+
+	const render = ({ context, width, height }) => {
+		untrack(() => {
+			const w = Math.min(210, width / 3);
+			const h = w / 2;
+
+			if ($.set(x, $.get(x) + 5 * $.get(xflip)) <= 0 || $.get(x) + w >= width) {
+				$.set(xflip, $.get(xflip) * -1);
+				$.update(colorIndex);
+			}
+
+			if ($.set(y, $.get(y) + 5 * $.get(yflip)) <= 0 || $.get(y) + h >= height) {
+				$.set(yflip, $.get(yflip) * -1);
+				$.update(colorIndex);
+			}
+
+			context.fillStyle = colors[$.get(colorIndex) % colors.length];
+			context.fillRect(0, 0, width, height);
+			context.globalCompositeOperation = 'destination-in';
+			context.drawImage($.get(logo), $.get(x), $.get(y), w, h);
+		});
+	};
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(() => Layer($$anchor, { render }), 'component', Logo_1, 44, 0, { componentTag: 'Layer' });
+
+	return $.pop($$exports);
+}
+=== 2179 src/routes/examples/globe/App.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+App[$.FILENAME] = 'src/routes/examples/globe/App.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Canvas, Layer } from '$lib';
+import { geoOrthographic, geoGraticule10, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import land from 'world-atlas/land-110m.json';
+
+var root = $.from_html(`<!> <!>`, 1);
+
+export default function App($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, App);
+
+	const map = feature(land, 'land');
+	let width = $.tag($.state(void 0), 'width');
+	const pad = $.tag($.derived(() => $.get(width) * 0.02), 'pad');
+
+	const projection = $.tag(
+		$.derived(() => geoOrthographic().fitExtent(
+			[
+				[$.get(pad), $.get(pad)],
+				[$.get(width) - $.get(pad), $.get(width) - $.get(pad)]
+			],
+			{ type: 'Sphere' }
+		)),
+		'projection'
+	);
+
+	const path = $.tag($.derived(() => geoPath($.get(projection))), 'path');
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Canvas($$anchor, {
+			autoplay: true,
+			onresize: (e) => $.set(width, e.width, true),
+			children: $.wrap_snippet(App, ($$anchor, $$slotProps) => {
+				var fragment_1 = root();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => Layer(node, {
+						render: ({ context, time }) => {
+							$.get(path).context(context);
+							$.get(projection).rotate([time / 50, -10]);
+							context.strokeStyle = '#ccc';
+							context.beginPath();
+							$.get(path)(geoGraticule10());
+							context.stroke();
+						}
+					}),
+					'component',
+					App,
+					27,
+					2,
+					{ componentTag: 'Layer' }
+				);
+
+				var node_1 = $.sibling(node, 2);
+
+				$.add_svelte_meta(
+					() => Layer(node_1, {
+						render: ({ context }) => {
+							context.fillStyle = 'tomato';
+							context.beginPath();
+							$.get(path)(map);
+							context.fill();
+						}
+					}),
+					'component',
+					App,
+					40,
+					2,
+					{ componentTag: 'Layer' }
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		App,
+		25,
+		0,
+		{ componentTag: 'Canvas' }
+	);
+
+	return $.pop($$exports);
+}
+=== 999 src/routes/examples/hello-world/App.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+App[$.FILENAME] = 'src/routes/examples/hello-world/App.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Canvas, Layer } from '$lib';
+
+export default function App($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, App);
+
+	const render = ({ context, width, height }) => {
+		context.font = `${width / 10}px sans-serif`;
+		context.textAlign = 'center';
+		context.textBaseline = 'middle';
+		context.fillStyle = 'tomato';
+		context.fillText('hello world', width / 2, height / 2);
+	};
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Canvas($$anchor, {
+			children: $.wrap_snippet(App, ($$anchor, $$slotProps) => {
+				$.add_svelte_meta(() => Layer($$anchor, { render }), 'component', App, 14, 2, { componentTag: 'Layer' });
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		App,
+		13,
+		0,
+		{ componentTag: 'Canvas' }
+	);
+
+	return $.pop($$exports);
+}
+=== 1844 src/routes/examples/layer-events/App.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+App[$.FILENAME] = 'src/routes/examples/layer-events/App.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Canvas } from '$lib';
+import Ball from './Ball.svelte';
+
+export default function App($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, App);
+
+	let balls = [
+		{ color: 'tomato', x: 0.5, y: 0.333 },
+		{ color: 'goldenrod', x: 0.333, y: 0.625 },
+		{ color: 'mediumturquoise', x: 0.667, y: 0.625 }
+	];
+
+	const reorder = (color) => {
+		balls = balls.filter((c) => $.strict_equals(c.color, color, false)).concat(balls.filter((c) => $.strict_equals(c.color, color)));
+	};
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Canvas($$anchor, {
+			layerEvents: true,
+			style: 'touch-action: none',
+			children: $.wrap_snippet(App, ($$anchor, $$slotProps) => {
+				var fragment_1 = $.comment();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => $.each(node, 17, () => balls, ({ color, x, y }) => color, ($$anchor, $$item) => {
+						let color = () => $.get($$item).color;
+
+						color();
+
+						let x = () => $.get($$item).x;
+
+						x();
+
+						let y = () => $.get($$item).y;
+
+						y();
+
+						$.add_svelte_meta(
+							() => Ball($$anchor, {
+								get color() {
+									return color();
+								},
+
+								get x() {
+									return x();
+								},
+
+								get y() {
+									return y();
+								},
+								onclick: () => reorder(color())
+							}),
+							'component',
+							App,
+							20,
+							4,
+							{ componentTag: 'Ball' }
+						);
+					}),
+					'each',
+					App,
+					19,
+					2
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		App,
+		18,
+		0,
+		{ componentTag: 'Canvas' }
+	);
+
+	return $.pop($$exports);
+}
+=== 347 src/routes/examples/layer-events/App.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`balls` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 5,
+			"column": 6,
+			"character": 85
+		},
+		"end": {
+			"line": 5,
+			"column": 11,
+			"character": 90
+		}
+	}
+]
+
+=== 2396 src/routes/examples/layer-events/Ball.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Ball[$.FILENAME] = 'src/routes/examples/layer-events/Ball.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Layer } from '$lib';
+import { spring } from 'svelte/motion';
+
+export default function Ball($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Ball);
+
+	const $_x = () => (
+		$.validate_store($.get(_x), '_x'),
+		$.store_get($.get(_x), '$_x', $$stores)
+	);
+
+	const $_y = () => (
+		$.validate_store($.get(_y), '_y'),
+		$.store_get($.get(_y), '$_y', $$stores)
+	);
+
+	const $radius = () => (
+		$.validate_store(radius, 'radius'),
+		$.store_get(radius, '$radius', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	let dragging = $.tag($.state(false), 'dragging');
+	let _x = $.tag($.state(void 0), '_x');
+	let _y = $.tag($.state(void 0), '_y');
+	const radius = spring(80, { stiffness: 0.15, damping: 0.2 });
+
+	const setup = ({ width, height }) => {
+		$.store_unsub($.set(_x, spring(width * $$props.x, { stiffness: 0.15, damping: 0.2 }), true), '$_x', $$stores);
+		$.store_unsub($.set(_y, spring(height * $$props.y, { stiffness: 0.15, damping: 0.2 }), true), '$_y', $$stores);
+	};
+
+	const render = ({ context }) => {
+		context.globalCompositeOperation = 'screen';
+		context.fillStyle = $$props.color;
+		context.lineWidth = 10;
+		context.beginPath();
+		context.arc($_x(), $_y(), $radius(), 0, Math.PI * 2);
+		context.fill();
+		context.stroke();
+	};
+
+	const onEnter = () => {
+		document.body.style.cursor = 'pointer';
+		radius.set(90);
+	};
+
+	const onLeave = () => {
+		document.body.style.cursor = 'auto';
+		$.set(dragging, false);
+		radius.set(80);
+	};
+
+	const onDown = (e) => {
+		$.set(dragging, true);
+		radius.set(120);
+		$$props.onclick?.();
+	};
+
+	const onUp = () => {
+		$.set(dragging, false);
+		radius.set(80);
+	};
+
+	const onMove = ({ x, y }) => {
+		if ($.get(dragging)) {
+			$.get(_x).set(x);
+			$.get(_y).set(y);
+		}
+	};
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Layer($$anchor, {
+			setup,
+			render,
+			onmouseenter: onEnter,
+			onmouseleave: onLeave,
+			onmousedown: onDown,
+			onmousemove: onMove,
+			onmouseup: onUp,
+			ontouchstart: onDown,
+			ontouchmove: onMove,
+			ontouchend: onUp
+		}),
+		'component',
+		Ball,
+		59,
+		0,
+		{ componentTag: 'Layer' }
+	);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 155 src/routes/examples/pixel-ratio/App.svelte	css
+
+  .controls.svelte-erjzvw {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1em;
+    padding: 0.25em;
+  }
+
+=== 3736 src/routes/examples/pixel-ratio/App.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+App[$.FILENAME] = 'src/routes/examples/pixel-ratio/App.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Canvas, Layer } from '$lib';
+
+var root = $.add_locations($.from_html(`<button> </button>`), App[$.FILENAME], [[26, 6]]);
+var root_1 = $.add_locations($.from_html(`<button> </button>`), App[$.FILENAME], [[38, 6]]);
+var root_2 = $.add_locations($.from_html(`<div class="controls svelte-erjzvw"><div>canvas height: <!></div> <div>pixel ratio: <!></div></div> <!>`, 1), App[$.FILENAME], [[22, 0, [[23, 2], [35, 2]]]]);
+
+export default function App($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, App);
+
+	const heights = [
+		{ value: 1000, label: '1000' },
+		{ value: 10000, label: '10000' },
+		{ value: 100000, label: '100000' }
+	];
+
+	const pixelRatios = [
+		{ value: undefined, label: 'unset' },
+		{ value: 3, label: '3' },
+		{ value: 0.5, label: '0.5' },
+		{ value: 'auto', label: "'auto'" }
+	];
+
+	let heightSetting = $.tag($.state($.proxy(heights[0])), 'heightSetting');
+	let pixelRatioSetting = $.tag($.state($.proxy(pixelRatios[0])), 'pixelRatioSetting');
+	let pixelRatioValue = $.tag($.state(void 0), 'pixelRatioValue');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_2();
+	var div = $.first_child(fragment);
+	var div_1 = $.child(div);
+	var node = $.sibling($.child(div_1));
+
+	$.add_svelte_meta(
+		() => $.each(node, 17, () => heights, $.index, ($$anchor, option) => {
+			var button = root();
+			var text = $.only_child(button, true);
+
+			$.template_effect(() => {
+				button.disabled = $.strict_equals($.get(option).label, $.get(heightSetting).label);
+				$.set_text(text, $.get(option).label);
+			});
+
+			$.delegated('click', button, function click() {
+				return $.set(heightSetting, $.get(option), true);
+			});
+
+			root.hydrate_assign_locations(button);
+			$.append($$anchor, button);
+		}),
+		'each',
+		App,
+		25,
+		4
+	);
+
+	$.reset(div_1);
+
+	var div_2 = $.sibling(div_1, 2);
+	var node_1 = $.sibling($.child(div_2));
+
+	$.add_svelte_meta(
+		() => $.each(node_1, 17, () => pixelRatios, $.index, ($$anchor, option) => {
+			var button_1 = root_1();
+			var text_1 = $.only_child(button_1, true);
+
+			$.template_effect(() => {
+				button_1.disabled = $.strict_equals($.get(option).label, $.get(pixelRatioSetting).label);
+				$.set_text(text_1, $.get(option).label);
+			});
+
+			$.delegated('click', button_1, function click_1() {
+				return $.set(pixelRatioSetting, $.get(option), true);
+			});
+
+			root_1.hydrate_assign_locations(button_1);
+			$.append($$anchor, button_1);
+		}),
+		'each',
+		App,
+		37,
+		4
+	);
+
+	$.reset(div_2);
+	$.reset(div);
+
+	var node_2 = $.sibling(div, 2);
+
+	$.add_svelte_meta(
+		() => Canvas(node_2, {
+			get height() {
+				return $.get(heightSetting).value;
+			},
+
+			get pixelRatio() {
+				return $.get(pixelRatioSetting).value;
+			},
+			onresize: (e) => $.set(pixelRatioValue, e.pixelRatio, true),
+			children: $.wrap_snippet(App, ($$anchor, $$slotProps) => {
+				$.add_svelte_meta(
+					() => Layer($$anchor, {
+						render: ({ context, width }) => {
+							context.font = `${width / 20}px 'Fira Mono', monospace`;
+							context.textAlign = 'center';
+							context.textBaseline = 'middle';
+							context.fillStyle = 'tomato';
+							context.fillText(`pixelRatio: ${$.get(pixelRatioValue)?.toFixed(1)}`, width / 2, width / 4);
+						}
+					}),
+					'component',
+					App,
+					53,
+					2,
+					{ componentTag: 'Layer' }
+				);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		App,
+		48,
+		0,
+		{ componentTag: 'Canvas' }
+	);
+
+	root_2.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1465 src/routes/examples/reactive-render/App.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+App[$.FILENAME] = 'src/routes/examples/reactive-render/App.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Canvas, Layer } from '$lib';
+import { onMount } from 'svelte';
+import { tweened } from 'svelte/motion';
+import { quadOut as easing } from 'svelte/easing';
+
+export default function App($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, App);
+
+	const $position = () => (
+		$.validate_store(position, 'position'),
+		$.store_get(position, '$position', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	const position = tweened([0.5, 0.5], { duration: 400, easing });
+
+	onMount(() => {
+		setInterval(() => $.store_set(position, [Math.random(), Math.random()]), 1000);
+	});
+
+	const render = ({ context, width, height }) => {
+		const [x, y] = $position();
+
+		context.fillStyle = 'tomato';
+		context.beginPath();
+		context.arc(x * width, y * height, 20, 0, 2 * Math.PI);
+		context.fill();
+	};
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Canvas($$anchor, {
+			children: $.wrap_snippet(App, ($$anchor, $$slotProps) => {
+				$.add_svelte_meta(() => Layer($$anchor, { render }), 'component', App, 23, 2, { componentTag: 'Layer' });
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		App,
+		22,
+		0,
+		{ componentTag: 'Canvas' }
+	);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 2486 src/routes/examples/resize/App.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+App[$.FILENAME] = 'src/routes/examples/resize/App.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Canvas, Layer } from '$lib';
+import ResizableLayer from './ResizableLayer.svelte';
+
+export default function App($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, App);
+
+	let colors = $.tag($.state($.proxy(['tomato', 'goldenrod', 'mediumturquoise'])), 'colors');
+	const sort = (color) => $.set(colors, $.get(colors).sort((a, b) => $.strict_equals(a, color) ? 1 : $.strict_equals(b, color) ? -1 : 0), true);
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Canvas($$anchor, {
+			style: 'touch-action: none',
+			layerEvents: true,
+			children: $.wrap_snippet(App, ($$anchor, $$slotProps) => {
+				var fragment_1 = $.comment();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => $.each(node, 18, () => $.get(colors), (color) => color, ($$anchor, color, i) => {
+						const c = $.tag($.derived(() => ($.get(i) + 1) * 85), 'c');
+
+						$.get(c);
+
+						{
+							const content = $.wrap_snippet(App, function ($$anchor, bounds = $.noop) {
+								$.validate_snippet_args(...arguments);
+
+								$.add_svelte_meta(
+									() => Layer($$anchor, {
+										render: ({ context }) => {
+											const { x0, y0, x1, y1 } = bounds();
+
+											context.globalAlpha = 0.9;
+											context.fillStyle = color;
+											context.fillRect(x0, y0, x1 - x0, y1 - y0);
+											context.globalAlpha = 1;
+										}
+									}),
+									'component',
+									App,
+									20,
+									8,
+									{ componentTag: 'Layer' }
+								);
+							});
+
+							let $0 = $.derived(() => ({
+								x0: $.get(c),
+								y0: $.get(c),
+								x1: $.get(c) + 338,
+								y1: $.get(c) + 338
+							}));
+
+							$.add_svelte_meta(
+								() => ResizableLayer($$anchor, {
+									get initialBounds() {
+										return $.get($0);
+									},
+									onmousedown: () => sort(color),
+									ontouchstart: () => sort(color),
+									content,
+									$$slots: { content: true }
+								}),
+								'component',
+								App,
+								14,
+								4,
+								{ componentTag: 'ResizableLayer' }
+							);
+						}
+					}),
+					'each',
+					App,
+					12,
+					2
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		App,
+		11,
+		0,
+		{ componentTag: 'Canvas' }
+	);
+
+	return $.pop($$exports);
+}
+=== 378 src/routes/examples/resize/App.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 13,
+			"column": 4,
+			"character": 380
+		},
+		"end": {
+			"line": 13,
+			"column": 29,
+			"character": 405
+		}
+	}
+]
+
+=== 5726 src/routes/examples/resize/ResizableLayer.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ResizableLayer[$.FILENAME] = 'src/routes/examples/resize/ResizableLayer.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Handle from './ResizableLayerHandle.svelte';
+import Surface from './ResizableLayerSurface.svelte';
+
+var root = $.from_html(`<!> <!> <!>`, 1);
+
+export default function ResizableLayer($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ResizableLayer);
+
+	const [N, S, E, W] = [1, 2, 4, 8];
+	const HANDLES = [N, S, E, W, N | E, N | W, S | E, S | W];
+	const SURFACE = N | S | E | W;
+	let initialBounds = $.prop($$props, 'initialBounds', 19, () => ({ x0: 160, y0: 160, x1: 480, y1: 480 }));
+	let x0 = $.tag($.state($.proxy(initialBounds().x0)), 'x0');
+	let y0 = $.tag($.state($.proxy(initialBounds().y0)), 'y0');
+	let x1 = $.tag($.state($.proxy(initialBounds().x1)), 'x1');
+	let y1 = $.tag($.state($.proxy(initialBounds().y1)), 'y1');
+	const bounds = $.tag($.derived(() => ({ x0: $.get(x0), y0: $.get(y0), x1: $.get(x1), y1: $.get(y1) })), 'bounds');
+	let hoveredHandle = $.tag($.state(null), 'hoveredHandle');
+	let draggedHandle = $.tag($.state(null), 'draggedHandle');
+	let previousTouch = $.tag($.state(void 0), 'previousTouch');
+	const active = $.tag($.derived(() => Boolean($.get(hoveredHandle) || $.get(draggedHandle))), 'active');
+	const sortedHandles = $.tag($.derived(() => HANDLES.sort((a, b) => $.strict_equals(a, $.get(hoveredHandle)) ? 1 : $.strict_equals(b, $.get(hoveredHandle)) ? -1 : 0)), 'sortedHandles');
+
+	const setCursor = ({ style }) => ({
+		update: (cursor) => $.assign(style, 'cursor', '=', cursor, 'src/​routes/​examples/​resize/​ResizableLayer.svelte:34:25')
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+
+	$.action($.document.body, ($$node, $$action_arg) => setCursor?.($$node, $$action_arg), () => $.get(active) ? 'pointer' : 'auto');
+
+	$.event('mousemove', $.document.body, function mousemove({ movementX, movementY }) {
+		$.set(x0, $.get(x0) + ($.get(draggedHandle) & W && movementX));
+		$.set(y0, $.get(y0) + ($.get(draggedHandle) & N && movementY));
+		$.set(x1, $.get(x1) + ($.get(draggedHandle) & E && movementX));
+		$.set(y1, $.get(y1) + ($.get(draggedHandle) & S && movementY));
+	});
+
+	$.event('mouseup', $.document.body, function mouseup() {
+		return $.set(draggedHandle, null);
+	});
+
+	$.event('pointerdown', $.document.body, function pointerdown() {
+		return $.set(draggedHandle, null);
+	});
+
+	$.event(
+		'touchstart',
+		$.document.body,
+		function touchstart(e) {
+			return $.set(previousTouch, e.touches[0], true);
+		},
+		void 0,
+		true
+	);
+
+	$.event(
+		'touchmove',
+		$.document.body,
+		function touchmove(e) {
+			const { clientX, clientY } = e.touches[0];
+			const movementX = clientX - $.get(previousTouch).clientX;
+			const movementY = clientY - $.get(previousTouch).clientY;
+
+			$.set(x0, $.get(x0) + ($.get(draggedHandle) & W && movementX));
+			$.set(y0, $.get(y0) + ($.get(draggedHandle) & N && movementY));
+			$.set(x1, $.get(x1) + ($.get(draggedHandle) & E && movementX));
+			$.set(y1, $.get(y1) + ($.get(draggedHandle) & S && movementY));
+			$.set(previousTouch, e.touches[0], true);
+		},
+		void 0,
+		true
+	);
+
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => $.snippet(node, () => $$props.content, () => $.get(bounds)), 'render', ResizableLayer, 61, 0, { snippetName: 'content' });
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Surface(node_1, {
+			get bounds() {
+				return $.get(bounds);
+			},
+
+			get show() {
+				return $.get(active);
+			},
+
+			onmouseenter: () => {
+				$.set(hoveredHandle, SURFACE);
+			},
+
+			ontouchstart: () => {
+				$.set(draggedHandle, SURFACE);
+				$$props.ontouchstart?.();
+			},
+
+			onmouseleave: () => {
+				$.set(hoveredHandle, null);
+			},
+
+			onmousedown: () => {
+				$.set(draggedHandle, SURFACE);
+				$$props.onmousedown?.();
+			}
+		}),
+		'component',
+		ResizableLayer,
+		63,
+		0,
+		{ componentTag: 'Surface' }
+	);
+
+	var node_2 = $.sibling(node_1, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var fragment_1 = $.comment();
+			var node_3 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(
+				() => $.each(node_3, 16, () => $.get(sortedHandles), (handle) => handle, ($$anchor, handle) => {
+					{
+						let $0 = $.derived(() => $.strict_equals(handle, $.get(hoveredHandle)) || $.strict_equals(handle, $.get(draggedHandle)));
+
+						let $1 = $.derived(() => handle & W
+							? $.get(x0)
+							: handle & E ? $.get(x1) : ($.get(x0) + $.get(x1)) / 2);
+
+						let $2 = $.derived(() => handle & N
+							? $.get(y0)
+							: handle & S ? $.get(y1) : ($.get(y0) + $.get(y1)) / 2);
+
+						$.add_svelte_meta(
+							() => Handle($$anchor, {
+								get active() {
+									return $.get($0);
+								},
+
+								get x() {
+									return $.get($1);
+								},
+
+								get y() {
+									return $.get($2);
+								},
+
+								onmouseenter: () => {
+									$.set(hoveredHandle, handle, true);
+								},
+
+								ontouchstart: () => {
+									$.set(draggedHandle, handle, true);
+									$$props.ontouchstart?.();
+								},
+								onmouseleave: () => $.set(hoveredHandle, null),
+								onmousedown: () => {
+									$.set(draggedHandle, handle, true);
+									$$props.onmousedown?.();
+								}
+							}),
+							'component',
+							ResizableLayer,
+							84,
+							4,
+							{ componentTag: 'Handle' }
+						);
+					}
+				}),
+				'each',
+				ResizableLayer,
+				83,
+				2
+			);
+
+			$.append($$anchor, fragment_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_2, ($$render) => {
+				if ($.get(active)) $$render(consequent);
+			}),
+			'if',
+			ResizableLayer,
+			82,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1810 src/routes/examples/resize/ResizableLayer.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 16,
+			"column": 18,
+			"character": 394
+		},
+		"end": {
+			"line": 16,
+			"column": 31,
+			"character": 407
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 17,
+			"column": 18,
+			"character": 431
+		},
+		"end": {
+			"line": 17,
+			"column": 31,
+			"character": 444
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 18,
+			"column": 18,
+			"character": 468
+		},
+		"end": {
+			"line": 18,
+			"column": 31,
+			"character": 481
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `initialBounds`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 19,
+			"column": 18,
+			"character": 505
+		},
+		"end": {
+			"line": 19,
+			"column": 31,
+			"character": 518
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 39,
+			"column": 2,
+			"character": 1000
+		},
+		"end": {
+			"line": 39,
+			"column": 45,
+			"character": 1043
+		}
+	}
+]
+
+=== 988 src/routes/examples/resize/ResizableLayerHandle.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ResizableLayerHandle[$.FILENAME] = 'src/routes/examples/resize/ResizableLayerHandle.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Layer } from '$lib';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'x', 'y', 'active']);
+
+export default function ResizableLayerHandle($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ResizableLayerHandle);
+
+	let active = $.prop($$props, 'active', 3, false),
+		eventHandlers = $.rest_props($$props, rest_excludes, 'eventHandlers');
+
+	const render = ({ context }) => {
+		context.fillStyle = active() ? '#111' : '#444';
+		context.fillRect($$props.x - 6, $$props.y - 6, 12, 12);
+	};
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(() => Layer($$anchor, $.spread_props({ render }, () => eventHandlers)), 'component', ResizableLayerHandle, 12, 0, { componentTag: 'Layer' });
+
+	return $.pop($$exports);
+}
+=== 1154 src/routes/examples/resize/ResizableLayerSurface.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ResizableLayerSurface[$.FILENAME] = 'src/routes/examples/resize/ResizableLayerSurface.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Layer } from '$lib';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'bounds', 'show']);
+
+export default function ResizableLayerSurface($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ResizableLayerSurface);
+
+	let show = $.prop($$props, 'show', 3, false),
+		eventHandlers = $.rest_props($$props, rest_excludes, 'eventHandlers');
+
+	const render = ({ context }) => {
+		const { x0, y0, x1, y1 } = $$props.bounds;
+
+		if (show()) {
+			context.strokeStyle = '#444';
+			context.lineWidth = 2;
+			context.strokeRect(x0, y0, x1 - x0, y1 - y0);
+		}
+
+		context.globalAlpha = 0;
+		context.fillRect(x0, y0, x1 - x0, y1 - y0);
+		context.globalAlpha = 1;
+	};
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(() => Layer($$anchor, $.spread_props({ render }, () => eventHandlers)), 'component', ResizableLayerSurface, 21, 0, { componentTag: 'Layer' });
+
+	return $.pop($$exports);
+}
+=== 4244 src/routes/examples/scatterplot/App.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+App[$.FILENAME] = 'src/routes/examples/scatterplot/App.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+import { Canvas } from '$lib';
+import { extent } from 'd3-array';
+import { scaleLinear } from 'd3-scale';
+import { Delaunay } from 'd3-delaunay';
+import Point from './Point.svelte';
+import Axis from './Axis.svelte';
+
+var root = $.from_html(`<!> <!> <!>`, 1);
+
+export default function App($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, App);
+
+	const margin = { top: 24, right: 24, bottom: 36, left: 36 };
+	let points = $.tag($.state($.proxy([])), 'points');
+	let width = $.tag($.state(void 0), 'width');
+	let height = $.tag($.state(void 0), 'height');
+	let picked = $.tag($.state(null), 'picked');
+	let click = $.tag($.state(false), 'click');
+
+	onMount(() => fetch('https://raw.githubusercontent.com/vega/vega/master/docs/data/cars.json').then((data) => data.json()).then((data) => {
+		$.set(points, data.map((d, id) => ({ mpg: d.Miles_per_Gallon, hp: d.Horsepower, id })).filter((d) => d.mpg && d.hp), true);
+	}));
+
+	let x = $.tag($.derived(() => scaleLinear().domain(extent($.get(points), (d) => d.mpg)).range([margin.left, $.get(width) - margin.right]).nice()), 'x');
+	let y = $.tag($.derived(() => scaleLinear().domain(extent($.get(points), (d) => d.hp)).range([$.get(height) - margin.bottom, margin.top]).nice()), 'y');
+	let delaunay = $.tag($.derived(() => Delaunay.from($.get(points), (d) => $.get(x)(d.mpg), (d) => $.get(y)(d.hp))), 'delaunay');
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Canvas($$anchor, {
+			style: 'cursor: pointer',
+			onresize: (e) => {
+				$.set(width, e.width, true);
+				$.set(height, e.height, true);
+			},
+
+			onmousemove: ({ offsetX, offsetY }) => {
+				const i = $.get(delaunay).find(offsetX, offsetY);
+
+				if (i) {
+					$.set(picked, $.get(points)[i].id, true);
+					$.get(points).push($.get(points).splice(i, 1)[0]);
+					$.set(points, $.get(points), true);
+				}
+			},
+			onmouseout: () => $.set(picked, null),
+			onmousedown: () => $.set(click, true),
+			onmouseup: () => $.set(click, false),
+			children: $.wrap_snippet(App, ($$anchor, $$slotProps) => {
+				var fragment_1 = root();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => Axis(node, {
+						type: 'x',
+						get scale() {
+							return $.get(x);
+						},
+						tickNumber: 8,
+						get margin() {
+							return margin;
+						}
+					}),
+					'component',
+					App,
+					72,
+					2,
+					{ componentTag: 'Axis' }
+				);
+
+				var node_1 = $.sibling(node, 2);
+
+				$.add_svelte_meta(
+					() => Axis(node_1, {
+						type: 'y',
+						get scale() {
+							return $.get(y);
+						},
+						tickNumber: 10,
+						get margin() {
+							return margin;
+						}
+					}),
+					'component',
+					App,
+					73,
+					2,
+					{ componentTag: 'Axis' }
+				);
+
+				var node_2 = $.sibling(node_1, 2);
+
+				$.add_svelte_meta(
+					() => $.each(node_2, 17, () => $.get(points), ({ mpg, hp, id }) => id, ($$anchor, $$item) => {
+						let mpg = () => $.get($$item).mpg;
+
+						mpg();
+
+						let hp = () => $.get($$item).hp;
+
+						hp();
+
+						let id = () => $.get($$item).id;
+
+						id();
+
+						{
+							let $0 = $.derived(() => $.get(x)(mpg()));
+							let $1 = $.derived(() => $.get(y)(hp()));
+							let $2 = $.derived(() => $.strict_equals(id(), $.get(picked)) && !$.get(click) ? 5 : 3);
+							let $3 = $.derived(() => $.strict_equals(id(), $.get(picked)) ? '#eee' : null);
+
+							$.add_svelte_meta(
+								() => Point($$anchor, {
+									get x() {
+										return $.get($0);
+									},
+
+									get y() {
+										return $.get($1);
+									},
+									fill: 'tomato',
+									get r() {
+										return $.get($2);
+									},
+
+									get stroke() {
+										return $.get($3);
+									}
+								}),
+								'component',
+								App,
+								75,
+								4,
+								{ componentTag: 'Point' }
+							);
+						}
+					}),
+					'each',
+					App,
+					74,
+					2
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		App,
+		54,
+		0,
+		{ componentTag: 'Canvas' }
+	);
+
+	return $.pop($$exports);
+}
+=== 1719 src/routes/examples/scatterplot/Axis.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Axis[$.FILENAME] = 'src/routes/examples/scatterplot/Axis.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Layer } from '$lib';
+
+export default function Axis($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Axis);
+
+	const tickSize = $.prop($$props, 'tickSize', 3, 4),
+		tickNumber = $.prop($$props, 'tickNumber', 3, 10),
+		type = $.prop($$props, 'type', 3, 'x');
+
+	const render = ({ context, height }) => {
+		const ticks = $$props.scale.ticks(tickNumber());
+
+		context.beginPath();
+
+		ticks.forEach((d) => {
+			if ($.strict_equals(type(), 'x')) {
+				context.moveTo($$props.scale(d), height - $$props.margin.bottom);
+				context.lineTo($$props.scale(d), height - $$props.margin.bottom + tickSize());
+			} else if ($.strict_equals(type(), 'y')) {
+				context.moveTo($$props.margin.left, $$props.scale(d));
+				context.lineTo($$props.margin.left - tickSize(), $$props.scale(d));
+			}
+		});
+
+		context.strokeStyle = '#ccc';
+		context.stroke();
+		context.textAlign = $.strict_equals(type(), 'x') ? 'center' : 'right';
+		context.textBaseline = $.strict_equals(type(), 'x') ? 'top' : 'middle';
+		context.fillStyle = '#ccc';
+
+		ticks.forEach((d) => {
+			if ($.strict_equals(type(), 'x')) {
+				context.fillText(d, $$props.scale(d), height - $$props.margin.bottom + tickSize() + 1);
+			} else if ($.strict_equals(type(), 'y')) {
+				context.fillText(d, $$props.margin.left - tickSize() - 1, $$props.scale(d));
+			}
+		});
+	};
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(() => Layer($$anchor, { render }), 'component', Axis, 37, 0, { componentTag: 'Layer' });
+
+	return $.pop($$exports);
+}
+=== 1524 src/routes/examples/scatterplot/Point.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Point[$.FILENAME] = 'src/routes/examples/scatterplot/Point.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Layer } from '$lib';
+import { spring } from 'svelte/motion';
+
+export default function Point($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Point);
+
+	const $radius = () => (
+		$.validate_store(radius, 'radius'),
+		$.store_get(radius, '$radius', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+
+	const x = $.prop($$props, 'x', 3, 0),
+		y = $.prop($$props, 'y', 3, 0),
+		r = $.prop($$props, 'r', 3, 1),
+		fill = $.prop($$props, 'fill', 3, 'black'),
+		stroke = $.prop($$props, 'stroke', 3, null),
+		strokeWidth = $.prop($$props, 'strokeWidth', 3, 1);
+
+	const radius = spring(r(), { stiffness: 0.15, damping: 0.3 });
+
+	$.user_effect(() => {
+		radius.set(r());
+	});
+
+	const render = ({ context }) => {
+		const r = Math.max($radius(), 0);
+
+		context.fillStyle = fill();
+		context.beginPath();
+		context.arc(x(), y(), r, 0, 2 * Math.PI);
+		context.fill();
+
+		if (stroke()) {
+			context.strokeStyle = stroke();
+			context.lineWidth = strokeWidth();
+			context.beginPath();
+			context.arc(x(), y(), r + strokeWidth() / 2, 0, 2 * Math.PI);
+			context.stroke();
+		}
+	};
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(() => Layer($$anchor, { render }), 'component', Point, 37, 0, { componentTag: 'Layer' });
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 366 src/routes/examples/scatterplot/Point.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `r`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 14,
+			"column": 24,
+			"character": 228
+		},
+		"end": {
+			"line": 14,
+			"column": 25,
+			"character": 229
+		}
+	}
+]
+

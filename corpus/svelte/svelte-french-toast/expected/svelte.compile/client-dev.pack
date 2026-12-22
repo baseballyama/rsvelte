@@ -1,0 +1,1688 @@
+# rsvelte pack 1
+=== 1053 src/lib/components/CheckmarkIcon.svelte	css
+
+	div.svelte-1fonl50 {
+		width: 20px;
+		opacity: 0;
+		height: 20px;
+		border-radius: 10px;
+		background: var(--primary, #61d345);
+		position: relative;
+		transform: rotate(45deg);
+		animation: svelte-1fonl50-circleAnimation 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+		animation-delay: 100ms;
+	}
+
+	div.svelte-1fonl50::after {
+		content: '';
+		box-sizing: border-box;
+		animation: svelte-1fonl50-checkmarkAnimation 0.2s ease-out forwards;
+		opacity: 0;
+		animation-delay: 200ms;
+		position: absolute;
+		border-right: 2px solid;
+		border-bottom: 2px solid;
+		border-color: var(--secondary, #fff);
+		bottom: 6px;
+		left: 6px;
+		height: 10px;
+		width: 6px;
+	}
+
+	@keyframes svelte-1fonl50-circleAnimation {
+		from {
+			transform: scale(0) rotate(45deg);
+			opacity: 0;
+		}
+		to {
+			transform: scale(1) rotate(45deg);
+			opacity: 1;
+		}
+	}
+
+	@keyframes svelte-1fonl50-checkmarkAnimation {
+		0% {
+			height: 0;
+			width: 0;
+			opacity: 0;
+		}
+		40% {
+			height: 0;
+			width: 6px;
+			opacity: 1;
+		}
+		100% {
+			opacity: 1;
+			height: 10px;
+		}
+	}
+
+=== 848 src/lib/components/CheckmarkIcon.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+CheckmarkIcon[$.FILENAME] = 'src/lib/components/CheckmarkIcon.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div class="svelte-1fonl50"></div>`), CheckmarkIcon[$.FILENAME], [[13, 0]]);
+
+export default function CheckmarkIcon($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, CheckmarkIcon);
+
+	let primary = $.prop($$props, 'primary', 3, '#61d345'),
+		secondary = $.prop($$props, 'secondary', 3, '#fff');
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	let styles;
+
+	$.template_effect(() => styles = $.set_style(div, '', styles, { '--primary': primary(), '--secondary': secondary() }));
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 1313 src/lib/components/ErrorIcon.svelte	css
+
+	div.svelte-1rqrtk7 {
+		width: 20px;
+		opacity: 0;
+		height: 20px;
+		border-radius: 10px;
+		background: var(--primary, #ff4b4b);
+		position: relative;
+		transform: rotate(45deg);
+		animation: svelte-1rqrtk7-circleAnimation 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+		animation-delay: 100ms;
+	}
+
+	div.svelte-1rqrtk7::after,
+	div.svelte-1rqrtk7::before {
+		content: '';
+		animation: svelte-1rqrtk7-firstLineAnimation 0.15s ease-out forwards;
+		animation-delay: 150ms;
+		position: absolute;
+		border-radius: 3px;
+		opacity: 0;
+		background: var(--secondary, #fff);
+		bottom: 9px;
+		left: 4px;
+		height: 2px;
+		width: 12px;
+	}
+
+	div.svelte-1rqrtk7:before {
+		animation: svelte-1rqrtk7-secondLineAnimation 0.15s ease-out forwards;
+		animation-delay: 180ms;
+		transform: rotate(90deg);
+	}
+
+	@keyframes svelte-1rqrtk7-circleAnimation {
+		from {
+			transform: scale(0) rotate(45deg);
+			opacity: 0;
+		}
+		to {
+			transform: scale(1) rotate(45deg);
+			opacity: 1;
+		}
+	}
+
+	@keyframes svelte-1rqrtk7-firstLineAnimation {
+		from {
+			transform: scale(0);
+			opacity: 0;
+		}
+		to {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+
+	@keyframes svelte-1rqrtk7-secondLineAnimation {
+		from {
+			transform: scale(0) rotate(90deg);
+			opacity: 0;
+		}
+		to {
+			transform: scale(1) rotate(90deg);
+			opacity: 1;
+		}
+	}
+
+=== 828 src/lib/components/ErrorIcon.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ErrorIcon[$.FILENAME] = 'src/lib/components/ErrorIcon.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div class="svelte-1rqrtk7"></div>`), ErrorIcon[$.FILENAME], [[13, 0]]);
+
+export default function ErrorIcon($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ErrorIcon);
+
+	let primary = $.prop($$props, 'primary', 3, '#ff4b4b'),
+		secondary = $.prop($$props, 'secondary', 3, '#fff');
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	let styles;
+
+	$.template_effect(() => styles = $.set_style(div, '', styles, { '--primary': primary(), '--secondary': secondary() }));
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 394 src/lib/components/LoaderIcon.svelte	css
+
+	div.svelte-1s5buy2 {
+		width: 12px;
+		height: 12px;
+		box-sizing: border-box;
+		border: 2px solid;
+		border-radius: 100%;
+		border-color: var(--secondary, #e0e0e0);
+		border-right-color: var(--primary, #616161);
+		animation: svelte-1s5buy2-rotate 1s linear infinite;
+	}
+
+	@keyframes svelte-1s5buy2-rotate {
+		from {
+			transform: rotate(0deg);
+		}
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+=== 836 src/lib/components/LoaderIcon.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+LoaderIcon[$.FILENAME] = 'src/lib/components/LoaderIcon.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div class="svelte-1s5buy2"></div>`), LoaderIcon[$.FILENAME], [[13, 0]]);
+
+export default function LoaderIcon($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, LoaderIcon);
+
+	let primary = $.prop($$props, 'primary', 3, '#616161'),
+		secondary = $.prop($$props, 'secondary', 3, '#e0e0e0');
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	let styles;
+
+	$.template_effect(() => styles = $.set_style(div, '', styles, { '--primary': primary(), '--secondary': secondary() }));
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 1530 src/lib/components/ToastBar.svelte	css
+
+	@keyframes svelte-l6lvp4-enterAnimation {
+		0% {
+			transform: translate3d(0, calc(var(--factor) * -200%), 0) scale(0.6);
+			opacity: 0.5;
+		}
+		100% {
+			transform: translate3d(0, 0, 0) scale(1);
+			opacity: 1;
+		}
+	}
+
+	@keyframes svelte-l6lvp4-exitAnimation {
+		0% {
+			transform: translate3d(0, 0, -1px) scale(1);
+			opacity: 1;
+		}
+		100% {
+			transform: translate3d(0, calc(var(--factor) * -150%), -1px) scale(0.6);
+			opacity: 0;
+		}
+	}
+
+	@keyframes svelte-l6lvp4-fadeInAnimation {
+		0% {
+			opacity: 0;
+		}
+		100% {
+			opacity: 1;
+		}
+	}
+
+	@keyframes svelte-l6lvp4-fadeOutAnimation {
+		0% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0;
+		}
+	}
+
+	._sft-base.svelte-l6lvp4 {
+		display: flex;
+		align-items: center;
+		background: #fff;
+		color: #363636;
+		line-height: 1.3;
+		will-change: transform;
+		box-shadow:
+			0 3px 10px rgba(0, 0, 0, 0.1),
+			0 3px 3px rgba(0, 0, 0, 0.05);
+		max-width: 350px;
+		pointer-events: auto;
+		padding: 8px 10px;
+		border-radius: 8px;
+	}
+
+	._sft-transparent.svelte-l6lvp4 {
+		opacity: 0;
+	}
+
+	._sft-enter.svelte-l6lvp4 {
+		animation: svelte-l6lvp4-enterAnimation 0.35s cubic-bezier(0.21, 1.02, 0.73, 1) forwards;
+	}
+
+	._sft-exit.svelte-l6lvp4 {
+		animation: svelte-l6lvp4-exitAnimation 0.4s cubic-bezier(0.06, 0.71, 0.55, 1) forwards;
+	}
+
+	._sft-fadeIn.svelte-l6lvp4 {
+		animation: svelte-l6lvp4-fadeInAnimation 0.35s cubic-bezier(0.21, 1.02, 0.73, 1) forwards;
+	}
+
+	._sft-fadeOut.svelte-l6lvp4 {
+		animation: svelte-l6lvp4-fadeOutAnimation 0.4s cubic-bezier(0.06, 0.71, 0.55, 1) forwards;
+	}
+
+=== 4006 src/lib/components/ToastBar.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ToastBar[$.FILENAME] = 'src/lib/components/ToastBar.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { prefersReducedMotion } from '../core/utils';
+import ToastIcon from './ToastIcon.svelte';
+import ToastMessage from './ToastMessage.svelte';
+
+var root = $.from_html(`<!> <!>`, 1);
+var root_1 = $.add_locations($.from_html(`<div><!></div>`), ToastBar[$.FILENAME], [[38, 0]]);
+
+export default function ToastBar($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ToastBar);
+
+	let position = $.prop($$props, 'position', 3, undefined),
+		style = $.prop($$props, 'style', 3, ''),
+		Component = $.prop($$props, 'Component', 3, undefined);
+
+	let factor = $.tag(
+		$.derived(() => {
+			const top = ($$props.toast.position || position() || 'top-center').includes('top');
+
+			return top ? 1 : -1;
+		}),
+		'factor'
+	);
+
+	let animation = $.tag(
+		$.derived(() => {
+			const [enter, exit] = prefersReducedMotion()
+				? ['_sft-fadeIn', '_sft-fadeOut']
+				: ['_sft-enter', '_sft-exit'];
+
+			return $$props.toast.visible ? enter : exit;
+		}),
+		'animation'
+	);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_1();
+	let styles;
+	var node = $.child(div);
+
+	{
+		var consequent = ($$anchor) => {
+			var fragment = $.comment();
+			var node_1 = $.first_child(fragment);
+
+			{
+				const icon = $.wrap_snippet(ToastBar, function ($$anchor) {
+					$.validate_snippet_args(...arguments);
+
+					$.add_svelte_meta(
+						() => ToastIcon($$anchor, {
+							get toast() {
+								return $$props.toast;
+							}
+						}),
+						'component',
+						ToastBar,
+						46,
+						4,
+						{ componentTag: 'ToastIcon' }
+					);
+				});
+
+				const message = $.wrap_snippet(ToastBar, function ($$anchor) {
+					$.validate_snippet_args(...arguments);
+
+					$.add_svelte_meta(
+						() => ToastMessage($$anchor, {
+							get toast() {
+								return $$props.toast;
+							}
+						}),
+						'component',
+						ToastBar,
+						49,
+						4,
+						{ componentTag: 'ToastMessage' }
+					);
+				});
+
+				$.add_svelte_meta(
+					() => $.component(node_1, Component, ($$anchor, Component_1) => {
+						Component_1($$anchor, { icon, message, $$slots: { icon: true, message: true } });
+					}),
+					'component',
+					ToastBar,
+					44,
+					2,
+					{ componentTag: 'Component' }
+				);
+			}
+
+			$.append($$anchor, fragment);
+		};
+
+		var consequent_1 = ($$anchor) => {
+			var fragment_3 = $.comment();
+			var node_2 = $.first_child(fragment_3);
+
+			$.add_svelte_meta(() => $.snippet(node_2, () => $$props.children, () => ({ ToastIcon, ToastMessage, toast: $$props.toast })), 'render', ToastBar, 52, 20, { snippetName: 'children' });
+			$.append($$anchor, fragment_3);
+		};
+
+		var alternate = ($$anchor) => {
+			var fragment_4 = root();
+			var node_3 = $.first_child(fragment_4);
+
+			$.add_svelte_meta(
+				() => ToastIcon(node_3, {
+					get toast() {
+						return $$props.toast;
+					}
+				}),
+				'component',
+				ToastBar,
+				53,
+				2,
+				{ componentTag: 'ToastIcon' }
+			);
+
+			var node_4 = $.sibling(node_3, 2);
+
+			$.add_svelte_meta(
+				() => ToastMessage(node_4, {
+					get toast() {
+						return $$props.toast;
+					}
+				}),
+				'component',
+				ToastBar,
+				54,
+				2,
+				{ componentTag: 'ToastMessage' }
+			);
+
+			$.append($$anchor, fragment_4);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (Component()) $$render(consequent); else if ($$props.children) $$render(consequent_1, 1); else $$render(alternate, -1);
+			}),
+			'if',
+			ToastBar,
+			43,
+			1
+		);
+	}
+
+	$.reset(div);
+
+	$.template_effect(() => {
+		$.set_class(div, 1, `_sft-base ${($$props.toast.height ? $.get(animation) : '_sft-transparent') ?? ''} ${($$props.toast.className || '') ?? ''}`, 'svelte-l6lvp4');
+		styles = $.set_style(div, `${style() ?? ''}; ${$$props.toast.style ?? ''}`, styles, { '--factor': $.get(factor) });
+	});
+
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 572 src/lib/components/ToastIcon.svelte	css
+
+	._sft-indicator.svelte-cjoyi {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		min-width: 20px;
+		min-height: 20px;
+	}
+
+	._sft-status.svelte-cjoyi {
+		position: absolute;
+	}
+
+	._sft-animated.svelte-cjoyi {
+		position: relative;
+		transform: scale(0.6);
+		opacity: 0.4;
+		min-width: 20px;
+		animation: svelte-cjoyi-enter 0.3s 0.12s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+	}
+
+	@keyframes svelte-cjoyi-enter {
+		from {
+			transform: scale(0.6);
+			opacity: 0.4;
+		}
+		to {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+
+=== 3798 src/lib/components/ToastIcon.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ToastIcon[$.FILENAME] = 'src/lib/components/ToastIcon.svelte';
+
+import * as $ from 'svelte/internal/client';
+import CheckmarkIcon from './CheckmarkIcon.svelte';
+import ErrorIcon from './ErrorIcon.svelte';
+import LoaderIcon from './LoaderIcon.svelte';
+
+var root = $.add_locations($.from_html(`<div class="_sft-animated svelte-cjoyi"> </div>`), ToastIcon[$.FILENAME], [[16, 1]]);
+var root_1 = $.add_locations($.from_html(`<div class="_sft-status svelte-cjoyi"><!></div>`), ToastIcon[$.FILENAME], [[24, 3]]);
+var root_2 = $.add_locations($.from_html(`<div class="_sft-indicator svelte-cjoyi"><!> <!></div>`), ToastIcon[$.FILENAME], [[21, 1]]);
+
+export default function ToastIcon($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ToastIcon);
+
+	let type = $.tag($.derived(() => $$props.toast.type), 'type'),
+		icon = $.tag($.derived(() => $$props.toast.icon), 'icon'),
+		iconTheme = $.tag($.derived(() => $$props.toast.iconTheme), 'iconTheme');
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var div = root();
+			var text = $.only_child(div, true);
+
+			$.template_effect(() => $.set_text(text, $.get(icon)));
+			root.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		};
+
+		var consequent_1 = ($$anchor) => {
+			const IconComponent = $.tag($.derived(() => $.get(icon)), 'IconComponent');
+
+			$.get(IconComponent);
+
+			var fragment_1 = $.comment();
+			var node_1 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(
+				() => $.component(node_1, () => $.get(IconComponent), ($$anchor, IconComponent_1) => {
+					IconComponent_1($$anchor, {});
+				}),
+				'component',
+				ToastIcon,
+				19,
+				1,
+				{ componentTag: 'IconComponent' }
+			);
+
+			$.append($$anchor, fragment_1);
+		};
+
+		var consequent_4 = ($$anchor) => {
+			var div_1 = root_2();
+			var node_2 = $.child(div_1);
+
+			$.add_svelte_meta(() => LoaderIcon(node_2, $.spread_props(() => $.get(iconTheme))), 'component', ToastIcon, 22, 2, { componentTag: 'LoaderIcon' });
+
+			var node_3 = $.sibling(node_2, 2);
+
+			{
+				var consequent_3 = ($$anchor) => {
+					var div_2 = root_1();
+					var node_4 = $.child(div_2);
+
+					{
+						var consequent_2 = ($$anchor) => {
+							$.add_svelte_meta(() => ErrorIcon($$anchor, $.spread_props(() => $.get(iconTheme))), 'component', ToastIcon, 26, 5, { componentTag: 'ErrorIcon' });
+						};
+
+						var alternate = ($$anchor) => {
+							$.add_svelte_meta(() => CheckmarkIcon($$anchor, $.spread_props(() => $.get(iconTheme))), 'component', ToastIcon, 28, 5, { componentTag: 'CheckmarkIcon' });
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_4, ($$render) => {
+								if ($.strict_equals($.get(type), 'error')) $$render(consequent_2); else $$render(alternate, -1);
+							}),
+							'if',
+							ToastIcon,
+							25,
+							4
+						);
+					}
+
+					$.reset(div_2);
+					root_1.hydrate_assign_locations(div_2);
+					$.append($$anchor, div_2);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_3, ($$render) => {
+						if ($.strict_equals($.get(type), 'loading', false)) $$render(consequent_3);
+					}),
+					'if',
+					ToastIcon,
+					23,
+					2
+				);
+			}
+
+			$.reset(div_1);
+			root_2.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.strict_equals(typeof $.get(icon), 'string')) $$render(consequent); else if ($.strict_equals(typeof $.get(icon), 'undefined', false)) $$render(consequent_1, 1); else if ($.strict_equals($.get(type), 'blank', false)) $$render(consequent_4, 2);
+			}),
+			'if',
+			ToastIcon,
+			15,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 378 src/lib/components/ToastIcon.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 18,
+			"column": 1,
+			"character": 456
+		},
+		"end": {
+			"line": 18,
+			"column": 30,
+			"character": 485
+		}
+	}
+]
+
+=== 161 src/lib/components/ToastMessage.svelte	css
+
+	._sft-message.svelte-1g19uu6 {
+		display: flex;
+		justify-content: center;
+		margin: 4px 10px;
+		color: inherit;
+		flex: 1 1 auto;
+		white-space: pre-line;
+	}
+
+=== 1752 src/lib/components/ToastMessage.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ToastMessage[$.FILENAME] = 'src/lib/components/ToastMessage.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div><!></div>`), ToastMessage[$.FILENAME], [[11, 0]]);
+
+export default function ToastMessage($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ToastMessage);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+
+	$.attribute_effect(div, () => ({ class: '_sft-message', ...$$props.toast.ariaProps }), void 0, void 0, void 0, 'svelte-1g19uu6');
+
+	var node = $.child(div);
+
+	{
+		var consequent = ($$anchor) => {
+			var text = $.text();
+
+			$.template_effect(() => $.set_text(text, $$props.toast.message));
+			$.append($$anchor, text);
+		};
+
+		var alternate = ($$anchor) => {
+			const Message = $.tag($.derived(() => $$props.toast.message), 'Message');
+
+			$.get(Message);
+
+			var fragment_1 = $.comment();
+			var node_1 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(
+				() => $.component(node_1, () => $.get(Message), ($$anchor, Message_1) => {
+					Message_1($$anchor, $.spread_props(
+						{
+							get toast() {
+								return $$props.toast;
+							}
+						},
+						() => $$props.toast.props
+					));
+				}),
+				'component',
+				ToastMessage,
+				16,
+				2,
+				{ componentTag: 'Message' }
+			);
+
+			$.append($$anchor, fragment_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.strict_equals(typeof $$props.toast.message, 'string')) $$render(consequent); else $$render(alternate, -1);
+			}),
+			'if',
+			ToastMessage,
+			12,
+			1
+		);
+	}
+
+	$.reset(div);
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 378 src/lib/components/ToastMessage.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 15,
+			"column": 2,
+			"character": 267
+		},
+		"end": {
+			"line": 15,
+			"column": 34,
+			"character": 299
+		}
+	}
+]
+
+=== 385 src/lib/components/ToastWrapper.svelte	css
+
+	._sft-wrapper.svelte-148ohzq {
+		left: 0;
+		right: 0;
+		display: flex;
+		position: absolute;
+		transform: translateY(calc(var(--offset, 16px) * var(--factor) * 1px));
+	}
+
+	._sft-transition.svelte-148ohzq {
+		transition: all 230ms cubic-bezier(0.21, 1.02, 0.73, 1);
+	}
+
+	._sft-active.svelte-148ohzq {
+		z-index: 9999;
+	}
+
+	._sft-active.svelte-148ohzq > * {
+		pointer-events: auto;
+	}
+
+=== 3241 src/lib/components/ToastWrapper.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ToastWrapper[$.FILENAME] = 'src/lib/components/ToastWrapper.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+import { prefersReducedMotion } from '../core/utils';
+import ToastBar from './ToastBar.svelte';
+import ToastMessage from './ToastMessage.svelte';
+
+var root = $.add_locations($.from_html(`<div><!></div>`), ToastWrapper[$.FILENAME], [[34, 0]]);
+
+export default function ToastWrapper($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ToastWrapper);
+
+	let clientHeight = $.tag($.state(void 0), 'clientHeight');
+
+	onMount(() => {
+		if ($.strict_equals($.get(clientHeight), undefined)) return;
+
+		$$props.setHeight($.get(clientHeight));
+	});
+
+	let top = $.tag($.derived(() => $$props.toast.position?.includes('top') ? 0 : null), 'top');
+	let bottom = $.tag($.derived(() => $$props.toast.position?.includes('bottom') ? 0 : null), 'bottom');
+	let factor = $.tag($.derived(() => $$props.toast.position?.includes('top') ? 1 : -1), 'factor');
+	let justifyContent = $.tag($.derived(() => $$props.toast.position?.includes('center') && 'center' || ($$props.toast.position?.includes('right') || $$props.toast.position?.includes('end')) && 'flex-end' || null), 'justifyContent');
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	let classes;
+	let styles;
+	var node = $.child(div);
+
+	{
+		var consequent = ($$anchor) => {
+			$.add_svelte_meta(
+				() => ToastMessage($$anchor, {
+					get toast() {
+						return $$props.toast;
+					}
+				}),
+				'component',
+				ToastWrapper,
+				46,
+				2,
+				{ componentTag: 'ToastMessage' }
+			);
+		};
+
+		var consequent_1 = ($$anchor) => {
+			var fragment_1 = $.comment();
+			var node_1 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(() => $.snippet(node_1, () => $$props.children, () => ({ toast: $$props.toast })), 'render', ToastWrapper, 47, 20, { snippetName: 'children' });
+			$.append($$anchor, fragment_1);
+		};
+
+		var alternate = ($$anchor) => {
+			$.add_svelte_meta(
+				() => ToastBar($$anchor, {
+					get toast() {
+						return $$props.toast;
+					},
+
+					get position() {
+						return $$props.toast.position;
+					}
+				}),
+				'component',
+				ToastWrapper,
+				48,
+				2,
+				{ componentTag: 'ToastBar' }
+			);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.strict_equals($$props.toast.type, 'custom')) $$render(consequent); else if ($$props.children) $$render(consequent_1, 1); else $$render(alternate, -1);
+			}),
+			'if',
+			ToastWrapper,
+			45,
+			1
+		);
+	}
+
+	$.reset(div);
+
+	$.template_effect(
+		($0) => {
+			classes = $.set_class(div, 1, '_sft-wrapper svelte-148ohzq', null, classes, { '_sft-active': $$props.toast.visible, '_sft-transition': $0 });
+
+			styles = $.set_style(div, '', styles, {
+				'--factor': $.get(factor),
+				'--offset': $$props.toast.offset,
+				top: $.get(top),
+				bottom: $.get(bottom),
+				'justify-content': $.get(justifyContent)
+			});
+		},
+		[() => !prefersReducedMotion()]
+	);
+
+	$.bind_element_size(div, 'clientHeight', function set($$value) {
+		$.set(clientHeight, $$value);
+	});
+
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 345 src/lib/components/ToastWrapper.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 37,
+			"column": 1,
+			"character": 1043
+		},
+		"end": {
+			"line": 37,
+			"column": 34,
+			"character": 1076
+		}
+	}
+]
+
+=== 249 src/lib/components/Toaster.svelte	css
+
+	._sft-toaster.svelte-1kymlcg {
+		--default-offset: 16px;
+
+		position: fixed;
+		z-index: 9999;
+		top: var(--default-offset);
+		left: var(--default-offset);
+		right: var(--default-offset);
+		bottom: var(--default-offset);
+		pointer-events: none;
+	}
+
+=== 2457 src/lib/components/Toaster.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Toaster[$.FILENAME] = 'src/lib/components/Toaster.svelte';
+
+import * as $ from 'svelte/internal/client';
+import useToaster from '../core/use-toaster';
+import ToastWrapper from './ToastWrapper.svelte';
+
+var root = $.add_locations($.from_html(`<div role="alert"></div>`), Toaster[$.FILENAME], [[39, 0]]);
+
+export default function Toaster($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Toaster);
+
+	const $toasts = () => (
+		$.validate_store(toasts, 'toasts'),
+		$.store_get(toasts, '$toasts', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+
+	let reverseOrder = $.prop($$props, 'reverseOrder', 3, false),
+		position = $.prop($$props, 'position', 3, 'top-center'),
+		toastOptions = $.prop($$props, 'toastOptions', 3, undefined),
+		gutter = $.prop($$props, 'gutter', 3, 8),
+		containerStyle = $.prop($$props, 'containerStyle', 3, undefined),
+		containerClassName = $.prop($$props, 'containerClassName', 3, undefined);
+
+	const { toasts, handlers } = useToaster(toastOptions());
+
+	let _toasts = $.tag(
+		$.derived(() => $toasts().map((toast) => ({
+			...toast,
+			position: toast.position || position(),
+			offset: handlers.calculateOffset(toast, $toasts(), {
+				reverseOrder: reverseOrder(),
+				gutter: gutter(),
+				defaultPosition: position()
+			})
+		}))),
+		'_toasts'
+	);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+
+	$.add_svelte_meta(
+		() => $.each(div, 21, () => $.get(_toasts), (toast) => toast.id, ($$anchor, toast) => {
+			$.add_svelte_meta(
+				() => ToastWrapper($$anchor, {
+					get toast() {
+						return $.get(toast);
+					},
+					setHeight: (height) => handlers.updateHeight($.get(toast).id, height)
+				}),
+				'component',
+				Toaster,
+				47,
+				2,
+				{ componentTag: 'ToastWrapper' }
+			);
+		}),
+		'each',
+		Toaster,
+		46,
+		1
+	);
+
+	$.reset(div);
+
+	$.template_effect(() => {
+		$.set_class(div, 1, `_sft-toaster ${(containerClassName() || '') ?? ''}`, 'svelte-1kymlcg');
+		$.set_style(div, containerStyle());
+	});
+
+	$.event('mouseenter', div, function (...$$args) {
+		$.apply(() => handlers.startPause, this, $$args, Toaster, [42, 15]);
+	});
+
+	$.event('mouseleave', div, function (...$$args) {
+		$.apply(() => handlers.endPause, this, $$args, Toaster, [43, 15]);
+	});
+
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 377 src/lib/components/Toaster.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `toastOptions`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 24,
+			"column": 41,
+			"character": 643
+		},
+		"end": {
+			"line": 24,
+			"column": 53,
+			"character": 655
+		}
+	}
+]
+
+=== 2070 src/routes/+layout.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_layout[$.FILENAME] = 'src/routes/+layout.svelte';
+
+import * as $ from 'svelte/internal/client';
+import '../app.css';
+
+var root = $.add_locations($.from_html(`<meta name="title" content="Svelte French Toast"/> <meta name="description" content="Buttery smooth toast notifications for Svelte. Lightweight, customizable, and beautiful by default."/> <meta property="og:type" content="website"/> <meta property="og:url" content="https://svelte-french-toast.com/"/> <meta property="og:title" content="Svelte French Toast"/> <meta property="og:description" content="Buttery smooth toast notifications for Svelte. Lightweight, customizable, and beautiful by default."/> <meta property="og:image" content="https://svelte-french-toast.com/og-image.png"/> <meta property="twitter:card" content="summary_large_image"/> <meta property="twitter:url" content="https://svelte-french-toast.com/"/> <meta property="twitter:title" content="Svelte French Toast"/> <meta property="twitter:description" content="Buttery smooth toast notifications for Svelte. Lightweight, customizable, and beautiful by default."/> <meta property="twitter:image" content="https://svelte-french-toast.com/og-image.png"/>`, 1), _layout[$.FILENAME], [
+	[12, 1],
+	[13, 1],
+	[19, 1],
+	[20, 1],
+	[21, 1],
+	[22, 1],
+	[26, 1],
+	[29, 1],
+	[30, 1],
+	[31, 1],
+	[32, 1],
+	[36, 1]
+]);
+
+export default function _layout($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _layout);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment_1 = $.comment();
+
+	$.head('12qhfyh', ($$anchor) => {
+		var fragment = root();
+
+		$.next(22);
+
+		$.effect(() => {
+			$.document.title = 'Svelte French Toast';
+		});
+
+		root.hydrate_assign_locations(fragment);
+		$.append($$anchor, fragment);
+	});
+
+	var node = $.first_child(fragment_1);
+
+	$.add_svelte_meta(() => $.snippet(node, () => $$props.children ?? $.noop), 'render', _layout, 38, 0, { snippetName: 'children' });
+	$.append($$anchor, fragment_1);
+
+	return $.pop($$exports);
+}
+=== 324 src/routes/+page.svelte	css
+
+	.svelte-1uha8ag:not(pre) > code:where(.svelte-1uha8ag),
+	pre.svelte-1uha8ag {
+		@apply p-5 block;
+	}
+
+	input[type='radio'].svelte-1uha8ag {
+		@apply appearance-none hidden;
+	}
+	label.svelte-1uha8ag {
+		cursor: pointer;
+		@apply px-3 py-1 rounded-full;
+	}
+	label.checked.svelte-1uha8ag {
+		@apply bg-gray-200 font-bold;
+	}
+
+=== 10324 src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import toast, { Toaster } from '../lib';
+import 'prismjs';
+import 'prism-svelte';
+import demoCode from '../www/demo-code';
+import Copy from '../www/Copy.svelte';
+import Examples from '../www/Examples.svelte';
+import pkg from '../../package.json';
+
+var root = $.add_locations($.from_html(`<div class="flex space-x-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#55aa88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <p> </p></div>`), _page[$.FILENAME], [[98, 4, [[99, 5, [[108, 30]]], [110, 5]]]]);
+var root_1 = $.add_locations($.from_html(`<label><input type="radio" name="installers" class="svelte-1uha8ag"/> </label>`), _page[$.FILENAME], [[122, 5, [[123, 6]]]]);
+var root_2 = $.add_locations($.from_html(`<div><code class="language-shell svelte-1uha8ag"> </code> <!></div>`), _page[$.FILENAME], [[136, 3, [[137, 4]]]]);
+
+var root_3 = $.add_locations($.from_html(`<!> <div class="py-24 bg-[#faf6f4] border-b-4"><div class="container max-w-xl flex flex-col items-center mx-auto text-center"><img class="h-16 mb-10" src="favicon.png" alt=""/> <div class="flex flex-col md:flex-row items-center space-y-3 md:space-y-0 md:space-x-3 mb-10 text-white"><div class="p-4 text-xl md:text-2xl font-extrabold bg-[#322f35] uppercase tracking-widest rounded-xl -rotate-2 shadow-lg">Svelte</div> <div class="p-4 text-xl md:text-2xl font-extrabold bg-[#fd6819] uppercase tracking-widest rounded-xl rotate-3 shadow-lg">French</div> <div class="p-4 text-xl md:text-2xl font-extrabold bg-[#322f35] uppercase tracking-widest rounded-xl -rotate-2 shadow-lg">Toast</div></div> <h1 class="font-bold text-3xl md:text-5xl">Buttery smooth toast notifications.</h1> <p class="mt-10 text-lg md:text-xl max-w-prose">Lightweight, customizable, and beautiful by default.<br/>Inspired by <a href="https://react-hot-toast.com" class="font-medium underline decoration-dotted underline-offset-4">React&nbsp;Hot&nbsp;Toast</a>.</p> <div class="flex items-center mt-10 space-x-4"><button class="flex items-center space-x-2 text-lg py-2 font-bold px-5 rounded-xl bg-amber-300 border-2 border-amber-400 shadow"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732l-3.354 1.935-1.18 4.455a1 1 0 01-1.933 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732l3.354-1.935 1.18-4.455A1 1 0 0112 2z" clip-rule="evenodd"></path></svg> <span>Launch toast</span></button> <a href="https://github.com/kbrgl/svelte-french-toast" class="flex items-center space-x-2 text-gray-500"><svg class="h-5 w-5" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> <span>Source</span></a></div> <p class="mt-5 text-sm border rounded-full px-2 py-1 text-gray-500"><a href="https://npmjs.com/package/svelte-french-toast"> </a></p> <div class="grid grid-cols-2 md:grid-cols-3 gap-4 self-stretch mt-10 font-medium"></div></div></div> <div class="container mx-auto max-w-2xl py-10"><section><div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-4"><p class="text-xl font-bold">1. Install</p> <div class="space-x-1"></div></div> <!></section> <section class="mt-10"><p class="text-xl font-bold mb-4">2. Mount and use</p> <pre class="language-html svelte-1uha8ag"><code class="svelte-1uha8ag"> </code></pre> <!></section> <hr class="my-10"/> <h1 class="text-4xl font-bold mb-5">Examples</h1> <!> <p class="mt-24 mb-2 text-center"><a href="https://github.com/kbrgl/svelte-french-toast" class="underline">GitHub</a></p> <p class="text-center text-gray-500">© 2022 svelte-french-toast · Built by <a class="text-gray-800" href="https://kabirgoel.com">Kabir Goel</a></p></div>`, 1), _page[$.FILENAME], [
+	[
+		30,
+		0,
+		[
+			[
+				31,
+				1,
+				[
+					[32, 2],
+					[33, 2, [[36, 3], [41, 3], [46, 3]]],
+					[52, 2],
+					[53, 2, [[54, 55], [55, 3]]],
+					[
+						61,
+						2,
+						[
+							[62, 3, [[66, 4, [[72, 5]]], [78, 4]]],
+							[80, 3, [[84, 4, [[85, 6], [85, 27]]], [90, 4]]]
+						]
+					],
+					[93, 2, [[94, 3]]],
+					[96, 2]
+				]
+			]
+		]
+	],
+
+	[
+		116,
+		0,
+		[
+			[117, 1, [[118, 2, [[119, 3], [120, 3]]]]],
+			[144, 1, [[145, 2], [146, 2, [[146, 29]]]]],
+			[149, 1],
+			[150, 1],
+			[152, 1, [[153, 2]]],
+			[155, 1, [[156, 40]]]
+		]
+	]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const binding_group = [];
+
+	function launchToast() {
+		toast.promise(
+			new Promise((resolve, reject) => {
+				setTimeout(Math.random() < 0.8 ? resolve : reject, 1000);
+			}),
+			{
+				loading: 'Toasting bread...',
+				success: 'Here’s your toast!',
+				error: 'Your toast burned :('
+			}
+		);
+	}
+
+	const installers = [
+		{ name: 'NPM', cmd: 'npm install svelte-french-toast' },
+		{ name: 'PNPM', cmd: 'pnpm install svelte-french-toast' },
+		{ name: 'Yarn', cmd: 'yarn add svelte-french-toast' },
+		{ name: 'Bun', cmd: 'bun add svelte-french-toast' }
+	];
+
+	let installer = $.tag($.state($.proxy(installers[0].name)), 'installer');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_3();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => Toaster(node, {}), 'component', _page, 28, 0, { componentTag: 'Toaster' });
+
+	var div = $.sibling(node, 2);
+	var div_1 = $.child(div);
+	var div_2 = $.sibling($.child(div_1), 8);
+	var button = $.child(div_2);
+
+	$.next(2);
+	$.reset(div_2);
+
+	var p = $.sibling(div_2, 2);
+	var a = $.child(p);
+	var text = $.only_child(a);
+
+	$.reset(p);
+
+	var div_3 = $.sibling(p, 2);
+
+	$.add_svelte_meta(
+		() => $.each(
+			div_3,
+			20,
+			() => [
+				'Emoji Support',
+				'Customizable',
+				'Promise API',
+				'Pause on hover',
+				'Accessible',
+				'Headless use'
+			],
+			$.index,
+			($$anchor, feature) => {
+				var div_4 = root();
+				var p_1 = $.sibling($.child(div_4), 2);
+				var text_1 = $.only_child(p_1, true);
+
+				$.reset(div_4);
+				$.template_effect(() => $.set_text(text_1, feature));
+				root.hydrate_assign_locations(div_4);
+				$.append($$anchor, div_4);
+			}
+		),
+		'each',
+		_page,
+		97,
+		3
+	);
+
+	$.reset(div_3);
+	$.reset(div_1);
+	$.reset(div);
+
+	var div_5 = $.sibling(div, 2);
+	var section = $.child(div_5);
+	var div_6 = $.child(section);
+	var div_7 = $.sibling($.child(div_6), 2);
+
+	$.add_svelte_meta(
+		() => $.each(div_7, 21, () => installers, $.index, ($$anchor, i) => {
+			var label = root_1();
+			let classes;
+			var input = $.child(label);
+
+			$.remove_input_defaults(input);
+
+			var input_value;
+			var text_2 = $.sibling(input);
+
+			$.reset(label);
+
+			$.template_effect(() => {
+				$.set_attribute(label, 'for', $.get(i).name);
+				classes = $.set_class(label, 1, 'svelte-1uha8ag', null, classes, { checked: $.strict_equals($.get(i).name, $.get(installer)) });
+				$.set_attribute(input, 'id', $.get(i).name);
+
+				if (input_value !== (input_value = $.get(i).name)) {
+					input.value = (input.__value = input_value) ?? '';
+				}
+
+				$.set_text(text_2, ` ${$.get(i).name ?? ''}`);
+			});
+
+			$.bind_group(
+				binding_group,
+				[],
+				input,
+				() => {
+					$.get(i).name;
+
+					return $.get(installer);
+				},
+				function set($$value) {
+					$.set(installer, input.type === 'checkbox'
+						? $.proxy_selection($.get(installer), $$value)
+						: $$value);
+				}
+			);
+
+			root_1.hydrate_assign_locations(label);
+			$.append($$anchor, label);
+		}),
+		'each',
+		_page,
+		121,
+		4
+	);
+
+	$.reset(div_7);
+	$.reset(div_6);
+
+	var node_1 = $.sibling(div_6, 2);
+
+	$.add_svelte_meta(
+		() => $.each(node_1, 17, () => installers, $.index, ($$anchor, i) => {
+			var div_8 = root_2();
+			let classes_1;
+			var code = $.child(div_8);
+			var text_3 = $.only_child(code, true);
+			var node_2 = $.sibling(code, 2);
+
+			$.add_svelte_meta(
+				() => Copy(node_2, {
+					get text() {
+						return $.get(i).cmd;
+					}
+				}),
+				'component',
+				_page,
+				140,
+				4,
+				{ componentTag: 'Copy' }
+			);
+
+			$.reset(div_8);
+
+			$.template_effect(() => {
+				classes_1 = $.set_class(div_8, 1, 'svelte-1uha8ag', null, classes_1, {
+					hidden: $.strict_equals($.get(installer), $.get(i).name, false)
+				});
+
+				$.set_text(text_3, $.get(i).cmd);
+			});
+
+			root_2.hydrate_assign_locations(div_8);
+			$.append($$anchor, div_8);
+		}),
+		'each',
+		_page,
+		135,
+		2
+	);
+
+	$.reset(section);
+
+	var section_1 = $.sibling(section, 2);
+	var pre = $.sibling($.child(section_1), 2);
+	var code_1 = $.child(pre);
+	var text_4 = $.only_child(code_1, true);
+
+	$.reset(pre);
+
+	var node_3 = $.sibling(pre, 2);
+
+	$.add_svelte_meta(
+		() => Copy(node_3, {
+			get text() {
+				return demoCode;
+			}
+		}),
+		'component',
+		_page,
+		147,
+		2,
+		{ componentTag: 'Copy' }
+	);
+
+	$.reset(section_1);
+
+	var node_4 = $.sibling(section_1, 6);
+
+	$.add_svelte_meta(() => Examples(node_4, {}), 'component', _page, 151, 1, { componentTag: 'Examples' });
+	$.next(4);
+	$.reset(div_5);
+
+	$.template_effect(() => {
+		$.set_text(text, `Version ${pkg.version ?? ''}`);
+		$.set_text(text_4, demoCode);
+	});
+
+	$.delegated('click', button, launchToast);
+	root_3.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 692 src/routes/+page.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 122,
+			"column": 25,
+			"character": 4894
+		},
+		"end": {
+			"line": 122,
+			"column": 61,
+			"character": 4930
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 136,
+			"column": 8,
+			"character": 5164
+		},
+		"end": {
+			"line": 136,
+			"column": 43,
+			"character": 5199
+		}
+	}
+]
+
+=== 1264 src/www/Copy.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Copy[$.FILENAME] = 'src/www/Copy.svelte';
+
+import * as $ from 'svelte/internal/client';
+import toast from '../lib';
+
+var root = $.add_locations($.from_html(`<button type="button" class="text-sm mt-2 text-blue-600 font-medium space-x-1 flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z"></path><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h8a2 2 0 00-2-2H5z"></path></svg> <span>Copy</span></button>`), Copy[$.FILENAME], [[16, 0, [[21, 1, [[22, 2], [23, 2]]], [25, 1]]]]);
+
+export default function Copy($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Copy);
+
+	function copy(text) {
+		const promise = navigator.clipboard.writeText(text);
+
+		toast.promise(promise, {
+			loading: 'Copying...',
+			success: 'Copied!',
+			error: 'Could not copy'
+		});
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var button = root();
+
+	$.delegated('click', button, function click() {
+		return copy($$props.text);
+	});
+
+	root.hydrate_assign_locations(button);
+	$.append($$anchor, button);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 137 src/www/Examples.svelte	css
+
+	input[type='radio'].svelte-5alodk {
+		@apply appearance-none;
+	}
+	._sft-checked.svelte-5alodk {
+		@apply border-blue-500 font-bold;
+	}
+
+=== 3896 src/www/Examples.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Examples[$.FILENAME] = 'src/www/Examples.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Copy from './Copy.svelte';
+import examples from './examples';
+
+var root = $.add_locations($.from_html(`<label><input type="radio" name="examples" class="svelte-5alodk"/> <span class="mr-1"> </span> <span class="font-medium"> </span></label>`), Examples[$.FILENAME], [[10, 2, [[15, 3], [25, 3], [26, 3]]]]);
+var root_1 = $.add_locations($.from_html(`<div><div class="overflow-auto"><pre><code class="table-cell align-middle"> </code></pre></div> <!></div>`), Examples[$.FILENAME], [[31, 1, [[32, 2, [[33, 3, [[33, 84]]]]]]]]);
+var root_2 = $.add_locations($.from_html(`<div class="grid grid-cols-2 md:grid-cols-3 gap-4 rounded-xl mb-5"></div> <!>`, 1), Examples[$.FILENAME], [[8, 0]]);
+
+export default function Examples($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Examples);
+
+	const binding_group = [];
+	let selected = $.tag($.state('Success'), 'selected');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_2();
+	var div = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.each(div, 21, () => examples, (example) => example.title, ($$anchor, example) => {
+			var label = root();
+			let classes;
+			var input = $.child(label);
+
+			$.remove_input_defaults(input);
+
+			var input_value;
+			var span = $.sibling(input, 2);
+			var text = $.only_child(span, true);
+			var span_1 = $.sibling(span, 2);
+			var text_1 = $.only_child(span_1, true);
+
+			$.reset(label);
+
+			$.template_effect(() => {
+				$.set_attribute(label, 'for', $.get(example).title);
+
+				classes = $.set_class(label, 1, 'cursor-pointer p-2 bg-gray-100 hover:border-blue-500 rounded-xl transition-colors border-2 border-transparent svelte-5alodk', null, classes, {
+					'_sft-checked': $.strict_equals($.get(example).title, $.get(selected))
+				});
+
+				$.set_attribute(input, 'id', $.get(example).title);
+
+				if (input_value !== (input_value = $.get(example).title)) {
+					input.value = (input.__value = input_value) ?? '';
+				}
+
+				$.set_text(text, $.get(example).emoji);
+				$.set_text(text_1, $.get(example).title);
+			});
+
+			$.delegated('change', input, function change() {
+				$.get(example).action();
+			});
+
+			$.bind_group(
+				binding_group,
+				[],
+				input,
+				() => {
+					$.get(example).title;
+
+					return $.get(selected);
+				},
+				function set($$value) {
+					$.set(selected, input.type === 'checkbox' ? $.proxy_selection($.get(selected), $$value) : $$value);
+				}
+			);
+
+			root.hydrate_assign_locations(label);
+			$.append($$anchor, label);
+		}),
+		'each',
+		Examples,
+		9,
+		1
+	);
+
+	$.reset(div);
+
+	var node = $.sibling(div, 2);
+
+	$.add_svelte_meta(
+		() => $.each(node, 17, () => examples, $.index, ($$anchor, example) => {
+			var div_1 = root_1();
+			let classes_1;
+			var div_2 = $.child(div_1);
+			var pre = $.child(div_2);
+			var code = $.child(pre);
+			var text_2 = $.only_child(code, true);
+
+			$.reset(pre);
+			$.reset(div_2);
+
+			var node_1 = $.sibling(div_2, 2);
+
+			$.add_svelte_meta(
+				() => Copy(node_1, {
+					get text() {
+						return $.get(example).snippet;
+					}
+				}),
+				'component',
+				Examples,
+				37,
+				2,
+				{ componentTag: 'Copy' }
+			);
+
+			$.reset(div_1);
+
+			$.template_effect(() => {
+				classes_1 = $.set_class(div_1, 1, '', null, classes_1, {
+					hidden: $.strict_equals($.get(example).title, $.get(selected), false)
+				});
+
+				$.set_class(pre, 1, `language-${$.get(example).html ? 'svelte' : 'javascript'} h-80 table w-full`);
+				$.set_text(text_2, $.get(example).snippet);
+			});
+
+			root_1.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		}),
+		'each',
+		Examples,
+		30,
+		0
+	);
+
+	root_2.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['change']);
+=== 683 src/www/Examples.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 13,
+			"column": 3,
+			"character": 449
+		},
+		"end": {
+			"line": 13,
+			"column": 50,
+			"character": 496
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 6,
+			"character": 839
+		},
+		"end": {
+			"line": 31,
+			"column": 47,
+			"character": 880
+		}
+	}
+]
+
+=== 962 src/www/RichContent.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+RichContent[$.FILENAME] = 'src/www/RichContent.svelte';
+
+import * as $ from 'svelte/internal/client';
+import toast_ from '../lib';
+
+var root = $.add_locations($.from_html(`<span>Custom and <b>bold</b> <button>Dismiss</button></span>`), RichContent[$.FILENAME], [[12, 0, [[13, 12], [14, 1]]]]);
+
+export default function RichContent($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, RichContent);
+
+	var $$exports = { ...$.legacy_api() };
+	var span = root();
+	var text = $.sibling($.child(span), 2);
+	var button = $.sibling(text);
+
+	$.reset(span);
+	$.template_effect(() => $.set_text(text, ` with props like ${$$props.someProp ?? ''}! `));
+
+	$.delegated('click', button, function click() {
+		return toast_.dismiss($$props.toast.id);
+	});
+
+	root.hydrate_assign_locations(span);
+	$.append($$anchor, span);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);

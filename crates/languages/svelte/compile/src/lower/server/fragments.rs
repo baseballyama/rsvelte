@@ -66,6 +66,7 @@ impl<'c, 'o> ServerCompilationContext<'c, 'o> {
             self.res,
             self.source_text,
             &cleaned.items,
+            false,
         ) {
             Some(Standalone::Render(tag)) => self.render_tag(tag, true, &mut template),
             Some(Standalone::Component(component)) => {

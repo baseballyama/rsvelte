@@ -178,7 +178,7 @@ pub(crate) fn rune_error(
         input,
         res,
         Unit::Component,
-        Target::Client,
+        (Target::Client, false),
         custom_element,
         Awaits::Analysis,
     )

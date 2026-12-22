@@ -20,7 +20,7 @@ pub(in crate::lower) fn script_error(
         input,
         res,
         unit,
-        Target::Client,
+        (Target::Client, false),
         custom_element,
         Awaits::Here,
     );
@@ -52,7 +52,7 @@ pub(in crate::lower) fn script_and_template_errors(
         input,
         res,
         unit,
-        Target::Client,
+        (Target::Client, false),
         custom_element,
         Awaits::Here,
     );

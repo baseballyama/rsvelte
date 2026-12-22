@@ -208,6 +208,7 @@ fn both_targets_reuse_the_document_plan() {
         rsvelte_svelte_compile::Compile {
             target,
             mapped: false,
+            development: rsvelte_svelte_compile::Development::default(),
         }
         .run(&context, &mut output);
         assert!(
@@ -289,11 +290,13 @@ fn the_mapped_task_writes_the_module_the_compile_task_writes_and_its_map() {
         rsvelte_svelte_compile::Compile {
             target,
             mapped: false,
+            development: rsvelte_svelte_compile::Development::default(),
         }
         .run(&context, &mut plain);
         rsvelte_svelte_compile::Compile {
             target,
             mapped: true,
+            development: rsvelte_svelte_compile::Development::default(),
         }
         .run(&context, &mut mapped);
         assert_eq!(file(&plain, "js"), file(&mapped, "js"), "{target:?}");

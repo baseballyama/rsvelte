@@ -31,8 +31,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let init = d.init.as_ref().expect("a `{@const}` has an initializer");
         if let BindingPattern::BindingIdentifier(id) = &d.id {
             let value = self.rewrite(init.get_inner_expression());
-            let derived = b.runtime("derived", [b.thunk(value)]);
+            let derived = self.tag_const(b.runtime("derived", [b.thunk(value)]), &id.name);
             l.consts.push(b.const_at(&id.name, id.span, derived));
+            self.read_const(&id.name, l);
             self.reads.insert(id.symbol_id(), Read::Get);
             return;
         }
@@ -63,10 +64,36 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         };
         let object = self.names.generate("computed_const");
         let derived = b.runtime("derived", [b.arrow_block(b.parameters([]), body, false)]);
+        let derived = self.tag_const(derived, "[@const]");
         l.consts.push(b.const_(&object, derived));
+        self.read_const(&object, l);
         for binding in names {
             self.reads
                 .insert(binding.symbol_id(), Read::Field(object.as_str().into()));
+        }
+    }
+}
+
+impl<'o> ClientCompilationContext<'_, 'o> {
+    /// A development build names the derived after what the tag declares.
+    fn tag_const(
+        &self,
+        derived: oxc_ast::ast::Expression<'o>,
+        label: &str,
+    ) -> oxc_ast::ast::Expression<'o> {
+        let b = self.b;
+        if self.development.dev {
+            b.runtime("tag", [derived, b.string(label)])
+        } else {
+            derived
+        }
+    }
+
+    /// A development build computes the tag at once, so that it fails where it is declared.
+    fn read_const(&self, name: &str, l: &mut Lists<'o>) {
+        let b = self.b;
+        if self.development.dev {
+            l.consts.push(b.statement(b.runtime("get", [b.id(name)])));
         }
     }
 }

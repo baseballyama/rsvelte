@@ -4,7 +4,9 @@
 use napi_derive::napi;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::{LineColumn, LineIndex};
-use rsvelte_svelte_compile::{CompileOptions, CompileResult, ModuleCompileOptions, Target};
+use rsvelte_svelte_compile::{
+    CompileOptions, CompileResult, Development, ModuleCompileOptions, Target,
+};
 
 /// The official options this compiler takes; `rsvelte/compiler` refuses the others by name.
 #[napi(object)]
@@ -12,6 +14,9 @@ use rsvelte_svelte_compile::{CompileOptions, CompileResult, ModuleCompileOptions
 pub struct Options {
     pub filename: Option<String>,
     pub generate: Option<String>,
+    pub dev: Option<bool>,
+    /// Read by `compile` alone, as the official `compileModule` reads no `hmr`.
+    pub hmr: Option<bool>,
     pub preserve_whitespace: Option<bool>,
 }
 
@@ -67,6 +72,10 @@ pub struct Outcome {
 pub fn compile(source: &str, options: Options) -> Result<Outcome, String> {
     let options = CompileOptions {
         generate: target(&options)?,
+        development: Development {
+            dev: options.dev.unwrap_or(false),
+            hmr: options.hmr.unwrap_or(false),
+        },
         filename: filename(options.filename),
         preserve_whitespace: options.preserve_whitespace.unwrap_or(false),
         css_hash: None,
@@ -82,6 +91,7 @@ pub fn compile(source: &str, options: Options) -> Result<Outcome, String> {
 pub fn compile_module(source: &str, options: Options) -> Result<Outcome, String> {
     let options = ModuleCompileOptions {
         generate: target(&options)?,
+        dev: options.dev.unwrap_or(false),
         filename: filename(options.filename),
     };
     Ok(outcome(

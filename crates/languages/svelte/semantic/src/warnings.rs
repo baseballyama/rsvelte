@@ -442,3 +442,60 @@ impl<'a> Scripts<'a> {
         .filter_map(|(section, script)| Some((section, script?)))
     }
 }
+
+/// The nodes `svelte-ignore` comments cover, which also turn off the runtime checks a development
+/// build adds for the codes they name.
+#[derive(Debug, Default)]
+pub struct Ignores(Vec<ignore::Region>);
+
+impl Ignores {
+    /// The regions of a component compiled in runes mode or not.
+    #[must_use]
+    pub fn of_component(
+        component: &Component,
+        compiler_syntax_tree: &CompilerSyntaxTree,
+        source: &str,
+        runes: bool,
+    ) -> Self {
+        if !source.contains("svelte-ignore") {
+            return Self::default();
+        }
+        let mut found = Found::default();
+        Self(ignore::regions(
+            component,
+            compiler_syntax_tree,
+            source,
+            runes,
+            &mut found,
+        ))
+    }
+
+    /// The regions of a `.svelte.js` or `.svelte.ts` module.
+    #[must_use]
+    pub fn of_module(javascript: &Tree, program: ProgramIdentifier, source: &str) -> Self {
+        if !source.contains("svelte-ignore") {
+            return Self::default();
+        }
+        let scripts = Scripts {
+            javascript,
+            module: Some(ScriptPart {
+                program,
+                content: Span::new(0, source.len() as u32),
+            }),
+            instance: None,
+            file: true,
+        };
+        let mut found = Found::default();
+        Self(ignore::module_regions(&scripts, source, &mut found))
+    }
+
+    /// Whether a comment naming `code` covers the node at `span`.
+    #[must_use]
+    pub fn covers(&self, span: Span, code: &str) -> bool {
+        self.0.iter().any(|r| {
+            r.span.start_offset <= span.start_offset
+                && span.end_offset <= r.span.end_offset
+                && r.codes.iter().any(|c| c == code)
+        })
+    }
+}

@@ -32,15 +32,21 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         } else {
             name.into()
         };
-        frag.tpl.push_element(&tag, is_markup);
+        let start = compiler_syntax_tree.node(identifier).span.start_offset;
+        frag.tpl.push_element(&tag, start, is_markup);
         if tag == "noscript" {
             frag.tpl.pop_element();
             return Ok(());
         }
         let attribute_list = compiler_syntax_tree.attributes(el.attributes);
         // Upstream visits directives into their own lists, which follow the children's.
-        let directives =
-            self.element_directives(attribute_list, &tag, node, Some(&mut l.initializer));
+        let directives = self.element_directives(
+            identifier,
+            attribute_list,
+            &tag,
+            node,
+            Some(&mut l.initializer),
+        );
         let has_spread = attribute_list
             .iter()
             .any(|a| matches!(a.value, AttributeValue::Spread(_)));

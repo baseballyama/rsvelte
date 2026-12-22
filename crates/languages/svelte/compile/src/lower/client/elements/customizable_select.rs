@@ -42,6 +42,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             &name,
             crate::lower::client::fragments::TEMPLATE_FRAGMENT,
         );
+        let hydrate_locations = self.hydrate_locations(&content.tpl, &template, &fragment);
         let mut body = vec![
             b.var(&anchor, b.runtime("child", [node.id(b)])),
             fragment.declare(b, b.call(template, [])),
@@ -51,6 +52,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             body.push(self.render_statement(&mut content, lists.update));
         }
         body.append(&mut lists.after);
+        body.extend(hydrate_locations);
         body.push(b.statement(b.runtime("append", [b.id(&anchor), fragment.id(b)])));
         let callback = b.arrow_block(b.parameters([]), body, false);
         Ok(b.statement(b.runtime("customizable_select", [node.id(b), callback])))

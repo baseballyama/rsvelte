@@ -61,12 +61,9 @@ impl RuneWalk<'_> {
                 "`$host()` can only be used inside custom element component instances".to_owned(),
             ),
             "$props" | "$props.id" => {
-                let seen = if rune == "$props" {
-                    &mut self.props
-                } else {
-                    &mut self.props_id
-                };
-                if std::mem::replace(seen, true) {
+                let met =
+                    std::mem::replace(&mut self.props_met[usize::from(rune == "$props.id")], true);
+                if met {
                     (
                         "props_duplicate",
                         format!("Cannot use `{rune}()` more than once"),
@@ -105,6 +102,22 @@ impl RuneWalk<'_> {
                 (
                     "effect_invalid_placement",
                     "`$effect()` can only be used as an expression statement".to_owned(),
+                )
+            }
+            "$inspect" | "$inspect().with"
+                if !matches!(
+                    parent,
+                    Parent::Statement(_)
+                        | Parent::LoneExpression
+                        | Parent::TagExpression
+                        | Parent::InitializerInspect
+                ) =>
+            {
+                (
+                    "inspect_invalid_placement",
+                    "`$inspect(...)` can only be used as a standalone statement or template \
+                        expression"
+                        .to_owned(),
                 )
             }
             "$inspect.trace" => match parent {
@@ -167,6 +180,7 @@ impl RuneWalk<'_> {
                     matches!(place.parent, Parent::Statement(_) | Parent::LoneExpression)
                         || self.target == Target::Client
                 }
+                "$inspect" | "$inspect().with" if self.dev => true,
                 // Upstream prints these statements as `;;` outside development, which only a
                 // statement list holds as written, and breaks the code it prints for any other
                 // use. A top-level name it initializes with `.with` takes the inspector on the

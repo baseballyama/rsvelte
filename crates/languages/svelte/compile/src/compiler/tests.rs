@@ -72,6 +72,7 @@ fn the_source_map_names_the_source_by_its_file_name() {
     let options = ModuleCompileOptions {
         filename: "src/lib/a.svelte.js".to_owned(),
         generate: Target::Client,
+        dev: false,
     };
     let map = compile_module("export const a = 1;\n", &options)
         .expect("compiles")
@@ -143,6 +144,7 @@ fn compile_module_reads_javascript_whatever_the_name_says() {
         let options = ModuleCompileOptions {
             filename: filename.to_owned(),
             generate: Target::Client,
+            dev: false,
         };
         compile_module(source, &options)
     };
@@ -171,6 +173,7 @@ fn a_module_file_store_subscription_is_the_module_error() {
             let options = ModuleCompileOptions {
                 filename: "a.svelte.js".to_owned(),
                 generate,
+                dev: false,
             };
             compile_module(source, &options)
         };

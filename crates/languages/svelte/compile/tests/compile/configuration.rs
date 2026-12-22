@@ -28,7 +28,7 @@ fn run_with(
 }
 
 #[test]
-fn client_server_and_stylesheet_share_one_stylesheet_hash_call() {
+fn every_target_and_the_stylesheet_share_one_stylesheet_hash_call() {
     let calls = Arc::new(AtomicUsize::new(0));
     let called = Arc::clone(&calls);
     let configuration = Configuration {
@@ -52,7 +52,7 @@ fn client_server_and_stylesheet_share_one_stylesheet_hash_call() {
         .iter()
         .filter(|(identifier, _)| identifier.starts_with("svelte.compile/"))
         .collect();
-    assert_eq!(compiled.len(), 2);
+    assert_eq!(compiled.len(), 5);
     for (_, output) in compiled {
         assert!(output.diagnostics.is_empty(), "{:?}", output.diagnostics);
         assert!(

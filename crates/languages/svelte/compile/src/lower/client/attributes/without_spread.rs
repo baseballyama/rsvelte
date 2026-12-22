@@ -39,6 +39,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             .collect();
         let in_markup = self.plan.named(identifier) == crate::render_plan::Namespace::Html;
         let defaults = self.defaults(identifier, tag, attributes);
+        let unchecked = self.hydration_unchecked(identifier);
         let custom_element = self.is_custom_element(identifier);
         let is = self.template_is(identifier, attributes).map(|(a, _)| a);
         for a in attributes
@@ -102,9 +103,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                     .push(self.custom_element_data(node, raw_name, a));
             } else {
                 let (value, has_state) = self.attribute_value(a, &mut frag.memo, false);
-                let s =
-                    self.b
-                        .statement(self.attribute_update(node, &attribute_name, value, defaults));
+                let s = self.b.statement(self.attribute_update(
+                    node,
+                    &attribute_name,
+                    value,
+                    defaults,
+                    unchecked,
+                ));
                 if has_state {
                     l.update.push(s);
                 } else {
@@ -222,6 +227,16 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         }
     }
 
+    /// Upstream `is_ignored(element, 'hydration_attribute_changed')`: the runtime then keeps an
+    /// attribute the server rendered differently.
+    pub(in crate::lower::client) fn hydration_unchecked(
+        &self,
+        identifier: CompilerNodeIdentifier,
+    ) -> bool {
+        let span = self.compiler_syntax_tree.node(identifier).span;
+        self.tracker.ignored(span, "hydration_attribute_changed")
+    }
+
     /// Upstream sets a default through the runtime beside the value it would override.
     fn defaults(
         &self,
@@ -257,6 +272,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         name: &str,
         value: Expression<'o>,
         defaults: Defaults,
+        unchecked: bool,
     ) -> Expression<'o> {
         let b = self.b;
         let x = node.id(b);
@@ -274,7 +290,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 } else {
                     "set_attribute"
                 };
-                b.runtime(method, [x, b.string(name), value])
+                let unchecked = unchecked.then(|| b.boolean(true));
+                b.runtime_some(
+                    method,
+                    vec![Some(x), Some(b.string(name)), Some(value), unchecked],
+                )
             }
         }
     }

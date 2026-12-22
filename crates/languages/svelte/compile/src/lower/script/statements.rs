@@ -18,7 +18,7 @@ impl<'o> ScriptRewrite<'_, 'o> {
         let b = self.b;
         let mut out = ArenaVec::with_capacity_in(list.len(), b);
         for mut statement in list.drain(..) {
-            if inspect(self.res, &statement) == Some(Inspect::Value) {
+            if !self.dev && inspect(self.res, &statement) == Some(Inspect::Value) {
                 let span = oxc_span::GetSpan::span(&statement);
                 out.push(Statement::new_empty_statement(span, b));
                 out.push(Statement::new_empty_statement(span, b));

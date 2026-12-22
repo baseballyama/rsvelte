@@ -1,0 +1,3368 @@
+# rsvelte pack 1
+=== 2735 src/lib/components/action.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Action_1[$.FILENAME] = 'src/lib/components/action.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Action from '$lib/components/action.svelte';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'order', 'actions']);
+var root = $.add_locations($.from_html(`<div class="fragment hidden"></div>`), Action_1[$.FILENAME], [[35, 1]]);
+
+function Action_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Action_1);
+
+	let props = $.rest_props($$props, rest_excludes, 'props');
+	let el = $.tag($.state(void 0), 'el');
+	const noop = () => {};
+	const action = () => $$props?.do?.() ?? noop();
+	const undo = () => $$props?.undo?.() ?? noop();
+
+	$.user_effect(() => {
+		$.get(el)?.addEventListener('current', action);
+		$.get(el)?.addEventListener('out', undo);
+
+		return () => {
+			$.get(el)?.removeEventListener('current', action);
+			$.get(el)?.removeEventListener('out', undo);
+		};
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var fragment_1 = $.comment();
+			var node_1 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(
+				() => $.each(node_1, 17, () => $$props.actions, $.index, ($$anchor, action, i, $$array) => {
+					const previousAction = $.tag($.derived(() => $.strict_equals(i, 0) ? undo : $$props.actions[i - 1]), 'previousAction');
+
+					$.get(previousAction);
+
+					var fragment_2 = $.comment();
+					var node_2 = $.first_child(fragment_2);
+
+					$.add_svelte_meta(
+						() => Action(node_2, {
+							get do() {
+								return $.get(action);
+							},
+
+							get undo() {
+								return $.get(previousAction);
+							}
+						}),
+						'component',
+						Action_1,
+						32,
+						2,
+						{ componentTag: 'Action' }
+					);
+
+					$.append($$anchor, fragment_2);
+				}),
+				'each',
+				Action_1,
+				30,
+				1
+			);
+
+			$.append($$anchor, fragment_1);
+		};
+
+		var alternate = ($$anchor) => {
+			var div = root();
+
+			$.bind_this(div, ($$value) => $.set(el, $$value), () => $.get(el));
+			$.template_effect(() => $.set_attribute(div, 'data-fragment-index', $$props.order));
+			root.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($$props.actions) $$render(consequent); else $$render(alternate, -1);
+			}),
+			'if',
+			Action_1,
+			29,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Action_1 = $.hmr(Action_1);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Action_1[$.HMR].update(module.default);
+	});
+}
+
+export default Action_1;
+=== 378 src/lib/components/action.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 31,
+			"column": 2,
+			"character": 674
+		},
+		"end": {
+			"line": 31,
+			"column": 59,
+			"character": 731
+		}
+	}
+]
+
+=== 22492 src/lib/components/code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Code_1[$.FILENAME] = 'src/lib/components/code.svelte';
+
+import { createHighlighter } from 'shiki';
+import * as $ from 'svelte/internal/client';
+import Action from '$lib/components/action.svelte';
+import Code from '$lib/components/code.svelte';
+import { codeToKeyedTokens, createMagicMoveMachine } from '@shikijs/magic-move/core';
+import { MagicMoveRenderer } from '@shikijs/magic-move/renderer';
+import { getPresentation } from './store.svelte.js';
+import '../styles/shiki.css';
+
+const highlighterCache = new Map();
+
+function getHighlighter(theme, lang) {
+	const key = `${theme}-${lang}`;
+
+	if (!highlighterCache.has(key)) {
+		highlighterCache.set(key, createHighlighter({ themes: [theme], langs: [lang] }));
+	}
+
+	return highlighterCache.get(key);
+}
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'code',
+	'codes',
+	'lang',
+	'theme',
+	'options',
+	'autoIndent',
+	'ref'
+]);
+
+var root = $.from_html(`<!> <!>`, 1);
+var root_1 = $.add_locations($.from_html(`<pre></pre>`), Code_1[$.FILENAME], [[713, 1]]);
+
+function Code_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code_1);
+
+	let theme = $.prop($$props, 'theme', 3, 'poimandres'),
+		options = $.prop($$props, 'options', 19, () => ({})),
+		autoIndent = $.prop($$props, 'autoIndent', 3, true),
+		props = $.rest_props($$props, rest_excludes, 'props');
+
+	let container = $.tag($.state(void 0), 'container');
+	let self = $.tag($.state(void 0), 'self');
+	let highlighter;
+	let machine;
+	let renderer;
+	let ready = false;
+	let currentCode = '';
+	let currentTokens = [];
+
+	const is = {
+		htmlEl: (el) => el instanceof HTMLElement,
+		token: (el) => el.className.includes('shiki-magic-move-item'),
+		newLine: (el) => $.strict_equals(el.tagName, 'BR')
+	};
+
+	function getRevealScale() {
+		const deck = getPresentation().slides;
+
+		return deck?.getScale?.() ?? 1;
+	}
+
+	// splits bracket characters for finer-grained selection
+	function splitPunctuationTokens(result) {
+		const brackets = /[{}\[\]()]/g;
+		const newTokens = [];
+
+		for (const token of result.tokens) {
+			if ($.strict_equals(token.content, '\n')) {
+				newTokens.push(token);
+
+				continue;
+			}
+
+			const matches = [...token.content.matchAll(brackets)];
+
+			if ($.strict_equals(matches.length, 0)) {
+				newTokens.push(token);
+
+				continue;
+			}
+
+			const splitPositions = matches.map((m) => m.index);
+			let lastEnd = 0;
+			const splits = [];
+
+			for (const pos of splitPositions) {
+				if (pos > lastEnd) {
+					splits.push({
+						content: token.content.slice(lastEnd, pos),
+						offset: token.offset + lastEnd
+					});
+				}
+
+				splits.push({
+					content: token.content.slice(pos, pos + 1),
+					offset: token.offset + pos
+				});
+
+				lastEnd = pos + 1;
+			}
+
+			if (lastEnd < token.content.length) {
+				splits.push({
+					content: token.content.slice(lastEnd),
+					offset: token.offset + lastEnd
+				});
+			}
+
+			for (let i = 0; i < splits.length; i++) {
+				newTokens.push({
+					...token,
+					content: splits[i].content,
+					offset: splits[i].offset,
+					key: $.strict_equals(i, 0) ? token.key : `${token.key}-${i}`
+				});
+			}
+		}
+
+		return { ...result, tokens: newTokens };
+	}
+
+	/**
+	 * removes common leading indentation from code
+	 */
+	function indent(text) {
+		const trimmed = text.trim();
+		const lines = trimmed.split('\n');
+
+		if ($.strict_equals(lines.length, 1)) return trimmed;
+
+		const firstIndented = lines.find((line) => (/^[\t ]/).test(line));
+
+		if (!firstIndented) return trimmed;
+
+		const isTabs = $.strict_equals(firstIndented[0], '\t');
+
+		if (isTabs) {
+			const common = lines.map((line) => line.match(/^(\t+)/)?.[1] || '').filter((tabs) => tabs.length > 0).sort((a, b) => a.length - b.length)[0];
+
+			if (!common || $.strict_equals(common, '\t')) return trimmed;
+
+			return lines.map((line) => line.replace(common, '')).join('\n');
+		} else {
+			const common = lines.map((line) => line.match(/^( +)/)?.[1] || '').filter((spaces) => spaces.length > 0).sort((a, b) => a.length - b.length)[0];
+
+			if (!common || $.strict_equals(common, ' ')) return trimmed;
+
+			return lines.map((line) => line.replace(common, '')).join('\n');
+		}
+	}
+
+	/**
+	 * modified indent mostly used by replace
+	 */
+	function dedent(text) {
+		const lines = text.split('\n');
+		let baseIndent = '';
+
+		for (const line of lines) {
+			if ($.strict_equals(line.trim(), '')) continue;
+
+			baseIndent = line.match(/^(\s*)/)?.[1] ?? '';
+
+			break;
+		}
+
+		if (!baseIndent) return text.trim();
+
+		const result = lines.map((line) => {
+			if ($.strict_equals(line.trim(), '')) return '';
+			if (line.startsWith(baseIndent)) return line.slice(baseIndent.length);
+
+			return line.trimStart();
+		});
+
+		while (result.length && $.strict_equals(result[0].trim(), '')) result.shift();
+		while (result.length && $.strict_equals(result[result.length - 1].trim(), '')) result.pop();
+
+		return result.join('\n');
+	}
+
+	function parseSelection(raw) {
+		let line = null;
+		let index = null;
+		let pattern = raw.trim();
+		const indexMatch = pattern.match(/:(\d+)$/);
+
+		if (indexMatch) {
+			index = parseInt(indexMatch[1], 10);
+			pattern = pattern.slice(0, -indexMatch[0].length).trim();
+		}
+
+		const parts = pattern.split(/\s+/);
+
+		if (parts.length > 0 && (/^\d+$/).test(parts[0])) {
+			line = parseInt(parts[0], 10);
+			pattern = parts.slice(1).join(' ');
+		}
+
+		return { line, index, pattern };
+	}
+
+	function stripWhitespace(code) {
+		const stripped = [];
+		const positions = [];
+
+		for (let i = 0; i < code.length; i++) {
+			if (!(/\s/).test(code[i])) {
+				stripped.push(code[i]);
+				positions.push(i);
+			}
+		}
+
+		return { stripped: stripped.join(''), positions };
+	}
+
+	function findOccurrences(code, pattern, line, index) {
+		const { stripped: strippedSource, positions } = stripWhitespace(code);
+		const strippedPattern = pattern.replace(/\s+/g, '');
+
+		if (!strippedPattern) return [];
+
+		const occurrences = [];
+		let searchPos = 0;
+
+		while (searchPos < strippedSource.length) {
+			const found = strippedSource.indexOf(strippedPattern, searchPos);
+
+			if ($.strict_equals(found, -1)) break;
+
+			const start = positions[found];
+			const end = positions[found + strippedPattern.length - 1] + 1;
+
+			occurrences.push({ start, end });
+			searchPos = found + 1;
+		}
+
+		if ($.strict_equals(occurrences.length, 0)) return [];
+
+		// filter by line if specified
+		if ($.strict_equals(line, null, false)) {
+			const lines = code.split('\n');
+			let charPos = 0;
+			const lineRanges = [];
+
+			for (let i = 0; i < lines.length; i++) {
+				lineRanges.push({ start: charPos, end: charPos + lines[i].length });
+				charPos += lines[i].length + 1;
+			}
+
+			const lineIndex = line - 1;
+
+			if (lineIndex >= 0 && lineIndex < lineRanges.length) {
+				const targetRange = lineRanges[lineIndex];
+
+				return occurrences.filter((occ) => occ.start >= targetRange.start && occ.end <= targetRange.end);
+			}
+		}
+
+		// apply index if specified
+		if ($.strict_equals(index, null, false)) {
+			const idx = index;
+
+			return occurrences[idx] ? [occurrences[idx]] : [];
+		}
+
+		return occurrences;
+	}
+
+	function getTokenOffsets(tokens, occurrences) {
+		const offsets = new Set();
+
+		for (const occ of occurrences) {
+			for (const token of tokens) {
+				const tokenStart = token.offset;
+				const tokenEnd = token.offset + token.content.length;
+
+				if (tokenEnd > occ.start && tokenStart < occ.end) {
+					offsets.add(token.offset);
+				}
+			}
+		}
+
+		return offsets;
+	}
+
+	function addLineNumbers(tokens) {
+		let line = 1;
+
+		return tokens.map((token) => {
+			const tokenWithLine = { ...token, line };
+
+			if ($.strict_equals(token.content, '\n')) line++;
+
+			return tokenWithLine;
+		});
+	}
+
+	function createRange(start, end) {
+		return Array.from({ length: end - start + 1 }, (_, i) => start + i);
+	}
+
+	function getLines(range) {
+		if ($.strict_equals(range, '*')) return [];
+
+		return range.split(',').flatMap((part) => {
+			if (part.includes('-')) {
+				const [start, end] = part.split('-').map(Number);
+
+				return createRange(start, end);
+			}
+
+			return [+part];
+		});
+	}
+
+	function merge(strings, expressions) {
+		let result = '';
+
+		for (let i = 0; i < strings.length; i++) {
+			result += strings[i];
+
+			if (expressions[i]) result += expressions[i].trim();
+		}
+
+		return result;
+	}
+
+	function transition(el, selected) {
+		const { promise, resolve } = Promise.withResolvers();
+		const willTransition = !selected && el.classList.contains('selected') || selected && el.classList.contains('deselected') || !selected && !el.classList.contains('deselected');
+
+		if (willTransition) {
+			el.ontransitionend = resolve;
+		} else {
+			resolve('finished');
+		}
+
+		el.classList.toggle('selected', selected);
+		el.classList.toggle('deselected', !selected);
+
+		return promise;
+	}
+
+	function applyToTokens(container, tokens, selectedOffsets, mode) {
+		const children = container.children;
+		const promises = [];
+		let tokenIndex = 0;
+
+		for (const el of children) {
+			if (!is.htmlEl(el)) continue;
+
+			if (is.token(el)) {
+				const token = tokens[tokenIndex];
+
+				tokenIndex++;
+
+				if (token) {
+					const isSelected = selectedOffsets.has(token.offset);
+
+					if ($.strict_equals(mode, 'replace')) {
+						promises.push(transition(el, isSelected));
+					} else if ($.strict_equals(mode, 'add') && isSelected) {
+						promises.push(transition(el, true));
+					}
+				}
+			}
+
+			if (is.newLine(el)) {
+				tokenIndex++;
+			}
+		}
+
+		return Promise.all(promises);
+	}
+
+	async function init() {
+		if (!$.get(container)) return;
+
+		highlighter = (await $.track_reactivity_loss(getHighlighter(theme(), $$props.lang)))();
+
+		machine = createMagicMoveMachine(
+			(code) => {
+				const result = codeToKeyedTokens(highlighter, code, { lang: $$props.lang, theme: theme() }, options().lineNumbers);
+
+				return splitPunctuationTokens(result);
+			},
+			options()
+		);
+
+		renderer = new MagicMoveRenderer($.get(container));
+		Object.assign(renderer.options, { ...options(), globalScale: getRevealScale() });
+
+		const indentedCode = autoIndent() ? indent($$props.code) : $$props.code;
+
+		currentCode = indentedCode;
+
+		const result = machine.commit(indentedCode);
+
+		currentTokens = addLineNumbers(result.current.tokens);
+		renderer.render(result.current);
+		ready = true;
+	}
+
+	async function render(code) {
+		if (!ready) return;
+
+		const indentedCode = autoIndent() ? indent(code) : code;
+
+		currentCode = indentedCode;
+
+		const result = machine.commit(indentedCode);
+
+		if (result.previous) renderer.replace(result.previous);
+
+		currentTokens = addLineNumbers(result.current.tokens);
+		renderer.options.globalScale = getRevealScale();
+		(await $.track_reactivity_loss(renderer.render(result.current)))();
+	}
+
+	/**
+	 * updates the code with animation
+	 */
+	function update(strings, ...expressions) {
+		return expressions.length > 0
+			? render(merge(strings, expressions))
+			: render(strings[0]);
+	}
+
+	/**
+	 * appends code to the current code with animation
+	 */
+	function append(strings, ...expressions) {
+		const newCode = expressions.length > 0 ? merge(strings, expressions) : strings[0];
+		const dedentedCode = autoIndent() ? indent(newCode) : newCode;
+
+		return render(currentCode + '\n\n' + dedentedCode);
+	}
+
+	/**
+	 * removes lines by line number with animation
+	 * supports: single line (5), range (5-7), multiple (5,7,9), or combinations (5,7-10)
+	 */
+	function remove(strings, ...expressions) {
+		const input = expressions.length > 0 ? merge(strings, expressions) : strings[0];
+		const lineNumbers = getLines(input.trim());
+
+		if ($.strict_equals(lineNumbers.length, 0)) {
+			console.warn('remove: invalid line range');
+
+			return Promise.resolve();
+		}
+
+		const lines = currentCode.split('\n');
+		const sortedLines = [...lineNumbers].sort((a, b) => b - a);
+
+		for (const lineNum of sortedLines) {
+			if (lineNum >= 1 && lineNum <= lines.length) {
+				lines.splice(lineNum - 1, 1);
+			}
+		}
+
+		return render(lines.join('\n'));
+	}
+
+	function detectIndentStyle(lines) {
+		for (const line of lines) {
+			const match = line.match(/^(\s+)/);
+
+			if (match) {
+				const whitespace = match[1];
+
+				if (whitespace.includes('\t')) {
+					return { char: '\t', size: 1 };
+				}
+
+				const spaces = whitespace.length;
+
+				return { char: ' ', size: spaces <= 2 ? 2 : 4 };
+			}
+		}
+
+		return { char: ' ', size: 2 };
+	}
+
+	/**
+	 * inserts code at a specific line with animation
+	 * format: `<lineNumber>:<indentLevel> <code>` where line number is 1-indexed
+	 * indentLevel is optional (defaults to 0)
+	 */
+	function insert(strings, ...expressions) {
+		const input = expressions.length > 0 ? merge(strings, expressions) : strings[0];
+		const match = input.match(/^(\d+)(?::(\d+))?[ \t]*/);
+
+		if (!match) {
+			console.warn('insert: line number required at start of code');
+
+			return Promise.resolve();
+		}
+
+		const lineNumber = parseInt(match[1], 10);
+		const indentLevel = match[2] ? parseInt(match[2], 10) : 0;
+		const codeFragment = input.slice(match[0].length);
+
+		// preserve leading newlines before dedenting
+		const leadingNewlines = codeFragment.match(/^\n*/)?.[0].length ?? 0;
+
+		const codeWithoutLeadingNewlines = codeFragment.slice(leadingNewlines);
+
+		const dedentedCode = autoIndent()
+			? indent(codeWithoutLeadingNewlines)
+			: codeWithoutLeadingNewlines;
+
+		const lines = currentCode.split('\n');
+		const { char, size } = detectIndentStyle(lines);
+
+		const actualIndent = $.strict_equals(char, '\t')
+			? ('\t').repeat(indentLevel)
+			: (' ').repeat(indentLevel * size);
+
+		const codeLines = dedentedCode.split('\n');
+		const indentedLines = codeLines.map((line) => line ? actualIndent + line : line);
+		const blankLines = Array(leadingNewlines).fill('');
+
+		lines.splice(lineNumber - 1, 0, ...blankLines, ...indentedLines);
+
+		return render(lines.join('\n'));
+	}
+
+	/**
+	 * replaces matching code with new code with animation
+	 */
+	function replace(from, to) {
+		const dedentedFrom = autoIndent() ? dedent(from) : from;
+		const dedentedTo = autoIndent() ? dedent(to) : to;
+		const [occ] = findOccurrences(currentCode, dedentedFrom, null, 0);
+
+		if (!occ) {
+			console.warn('replace: pattern not found');
+
+			return Promise.resolve();
+		}
+
+		const lineStart = currentCode.lastIndexOf('\n', occ.start - 1) + 1;
+		const lineIndent = currentCode.slice(lineStart).match(/^\s*/)?.[0] ?? '';
+		const toLines = dedentedTo.split('\n');
+		const reindentedTo = toLines.map((line, i) => $.strict_equals(i, 0) ? line : line ? lineIndent + line : line).join('\n');
+
+		return render(currentCode.slice(0, occ.start) + reindentedTo + currentCode.slice(occ.end));
+	}
+
+	/**
+	 * highlights specific lines, or all lines if `*` is passed
+	 */
+	function selectLines(strings, ...expressions) {
+		if (!$.get(container)) return;
+
+		const range = expressions.length > 0 ? merge(strings, expressions) : strings[0];
+		const lines = getLines(range);
+		const children = $.get(container).children;
+		const promises = [];
+		let currentLine = 1;
+
+		for (const el of children) {
+			if (!is.htmlEl(el)) return;
+
+			if (is.token(el)) {
+				const selected = $.strict_equals(lines.length, 0) ? true : lines.includes(currentLine);
+
+				promises.push(transition(el, selected));
+			}
+
+			if (is.newLine(el)) currentLine++;
+		}
+
+		return Promise.all(promises);
+	}
+
+	/**
+	 * adds specific lines to the current selection without deselecting others
+	 */
+	function selectLinesAdd(strings, ...expressions) {
+		if (!$.get(container)) return;
+
+		const range = expressions.length > 0 ? merge(strings, expressions) : strings[0];
+		const lines = getLines(range);
+		const children = $.get(container).children;
+		const promises = [];
+		let currentLine = 1;
+
+		for (const el of children) {
+			if (!is.htmlEl(el)) return;
+
+			if (is.token(el)) {
+				const shouldSelect = $.strict_equals(lines.length, 0) ? true : lines.includes(currentLine);
+
+				if (shouldSelect) {
+					promises.push(transition(el, true));
+				}
+			}
+
+			if (is.newLine(el)) currentLine++;
+		}
+
+		return Promise.all(promises);
+	}
+
+	/**
+	 * scrolls to make a specific line visible
+	 */
+	function scrollToLine(strings, ...expressions) {
+		if (!$.get(container)) return;
+
+		const raw = expressions.length > 0 ? merge(strings, expressions) : strings[0];
+		const line = parseInt(raw.trim());
+
+		if (isNaN(line) || line < 1) return;
+
+		let tokenIndex = 0;
+		let targetElement = null;
+
+		/*
+		 * shiki inserts an anchor span at index 0, then renders
+		 * every token (including \n as <br>) as a direct child.
+		 * we skip the anchor and map each remaining child 1:1 with currentTokens
+		 * to find the first token element on the target line.
+		 */
+		for (let i = 1; i < $.get(container).children.length; i++) {
+			const el = $.get(container).children[i];
+
+			if (!is.htmlEl(el)) continue;
+			if (tokenIndex >= currentTokens.length) break;
+
+			const token = currentTokens[tokenIndex];
+
+			tokenIndex++;
+
+			if (is.token(el) && $.strict_equals(token.line, line)) {
+				targetElement = el;
+
+				break;
+			}
+		}
+
+		if (!targetElement) return;
+
+		return new Promise((resolve) => {
+			/*
+			 * calculate where the target would be when centered so we can
+			 * skip the animation if we're already there
+			 */
+			const containerRect = $.get(container).getBoundingClientRect();
+
+			const targetRect = targetElement.getBoundingClientRect();
+			const targetOffsetTop = targetRect.top - containerRect.top + $.get(container).scrollTop;
+			const centerOffset = containerRect.height / 2 - targetRect.height / 2;
+			const scrollPosition = Math.max(0, targetOffsetTop - centerOffset);
+
+			if (Math.abs($.get(container).scrollTop - scrollPosition) < 1) {
+				resolve();
+
+				return;
+			}
+
+			targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+			let resolved = false;
+
+			const done = () => {
+				if (resolved) return;
+
+				resolved = true;
+				resolve();
+			};
+
+			$.get(container).addEventListener('scrollend', done, { once: true });
+			setTimeout(done, 500);
+		});
+	}
+
+	/**
+	 * selects tokens matching a pattern, optionally filtered by line number or index
+	 */
+	function select(strings, ...expressions) {
+		if (!$.get(container) || !currentCode) return;
+
+		const raw = expressions.length > 0 ? merge(strings, expressions) : strings[0];
+		const { line, index, pattern } = parseSelection(raw);
+
+		if (!pattern) return;
+
+		const occurrences = findOccurrences(currentCode, pattern, line, index);
+		const selectedOffsets = getTokenOffsets(currentTokens, occurrences);
+
+		return applyToTokens($.get(container), currentTokens, selectedOffsets, 'replace');
+	}
+
+	/**
+	 * adds to the current selection without deselecting other tokens
+	 */
+	function selectAdd(strings, ...expressions) {
+		if (!$.get(container) || !currentCode) return;
+
+		const raw = expressions.length > 0 ? merge(strings, expressions) : strings[0];
+		const { line, index, pattern } = parseSelection(raw);
+
+		if (!pattern) return;
+
+		const occurrences = findOccurrences(currentCode, pattern, line, index);
+		const selectedOffsets = getTokenOffsets(currentTokens, occurrences);
+
+		return applyToTokens($.get(container), currentTokens, selectedOffsets, 'add');
+	}
+
+	/**
+	 * @deprecated use `select` instead
+	 */
+	function selectToken(strings, ...expressions) {
+		console.warn('selectToken is deprecated, use select instead');
+
+		return select(strings, ...expressions);
+	}
+
+	$.user_effect(() => {
+		init();
+	});
+
+	$.user_effect(() => {
+		$$props.ref?.($.get(self));
+	});
+
+	var $$exports = {
+		...$.legacy_api(),
+		get indent() {
+			return indent;
+		},
+
+		get update() {
+			return update;
+		},
+
+		get append() {
+			return append;
+		},
+
+		get remove() {
+			return remove;
+		},
+
+		get insert() {
+			return insert;
+		},
+
+		get replace() {
+			return replace;
+		},
+
+		get selectLines() {
+			return selectLines;
+		},
+
+		get selectLinesAdd() {
+			return selectLinesAdd;
+		},
+
+		get scrollToLine() {
+			return scrollToLine;
+		},
+
+		get select() {
+			return select;
+		},
+
+		get selectAdd() {
+			return selectAdd;
+		},
+
+		get selectToken() {
+			return selectToken;
+		}
+	};
+
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var fragment_1 = root();
+			var node_1 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(
+				() => $.bind_this(
+					Code(node_1, $.spread_props(
+						{
+							get code() {
+								return $$props.codes[0];
+							},
+
+							get lang() {
+								return $$props.lang;
+							},
+
+							get theme() {
+								return theme();
+							},
+
+							get options() {
+								return options();
+							},
+
+							get autoIndent() {
+								return autoIndent();
+							}
+						},
+						() => props
+					)),
+					($$value) => $.set(self, $$value, true),
+					() => $.get(self)
+				),
+				'component',
+				Code_1,
+				705,
+				1,
+				{ componentTag: 'Code' }
+			);
+
+			var node_2 = $.sibling(node_1, 2);
+
+			$.add_svelte_meta(
+				() => $.each(node_2, 17, () => $$props.codes, $.index, ($$anchor, _, i) => {
+					var fragment_2 = $.comment();
+					var node_3 = $.first_child(fragment_2);
+
+					{
+						var consequent = ($$anchor) => {
+							var fragment_3 = $.comment();
+							var node_4 = $.first_child(fragment_3);
+
+							$.add_svelte_meta(
+								() => Action(node_4, {
+									do: () => $.get(self).update`${$$props.codes[i + 1]}`,
+									undo: () => $.get(self).update`${$$props.codes[i]}`
+								}),
+								'component',
+								Code_1,
+								709,
+								3,
+								{ componentTag: 'Action' }
+							);
+
+							$.append($$anchor, fragment_3);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_3, ($$render) => {
+								if ($$props.codes[i + 1]) $$render(consequent);
+							}),
+							'if',
+							Code_1,
+							708,
+							2
+						);
+					}
+
+					$.append($$anchor, fragment_2);
+				}),
+				'each',
+				Code_1,
+				707,
+				1
+			);
+
+			$.append($$anchor, fragment_1);
+		};
+
+		var alternate = ($$anchor) => {
+			var pre = root_1();
+
+			$.attribute_effect(pre, () => ({
+				...props,
+				class: `shiki-magic-move-container ${$$props.class ?? ''}`
+			}));
+
+			$.bind_this(pre, ($$value) => $.set(container, $$value), () => $.get(container));
+			root_1.hydrate_assign_locations(pre);
+			$.append($$anchor, pre);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($$props.codes) $$render(consequent_1); else $$render(alternate, -1);
+			}),
+			'if',
+			Code_1,
+			704,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Code_1 = $.hmr(Code_1);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Code_1[$.HMR].update(module.default);
+	});
+}
+
+export default Code_1;
+=== 127 src/lib/components/embed.svelte	css
+
+	.reveal.svelte-2a7m49 {
+		height: 200px;
+		margin-block: var(--size-3);
+
+		@media (width > 600px) {
+			height: 480px;
+		}
+	}
+
+=== 4502 src/lib/components/embed.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Embed[$.FILENAME] = 'src/lib/components/embed.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { tick } from 'svelte';
+import { setPresentation } from './store.svelte.js';
+import 'reveal.js/reveal.css';
+import '../styles/theme.css';
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'children',
+	'options',
+	'plugins'
+]);
+
+var root = $.add_locations($.from_html(`<div class="reveal svelte-2a7m49"><div><!></div></div>`), Embed[$.FILENAME], [[145, 0, [[146, 1]]]]);
+
+function Embed($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Embed);
+
+	let props = $.rest_props($$props, rest_excludes, 'props');
+	let deck;
+
+	async function init() {
+		const Reveal = (await $.track_reactivity_loss(import('reveal.js')))().default;
+		const pluginDefaults = { markdown: false, highlight: false, math: false, notes: false };
+		const enabled = { ...pluginDefaults, ...$$props.plugins };
+		const activePlugins = [];
+
+		if (enabled.markdown) {
+			const Markdown = (await $.track_reactivity_loss(import('reveal.js/plugin/markdown')))().default;
+
+			activePlugins.push(Markdown);
+		}
+
+		if (enabled.highlight) {
+			const Highlight = (await $.track_reactivity_loss(import('reveal.js/plugin/highlight')))().default;
+
+			activePlugins.push(Highlight);
+		}
+
+		if (enabled.math) {
+			const Math = (await $.track_reactivity_loss(import('reveal.js/plugin/math')))().default;
+
+			activePlugins.push(Math.KaTeX);
+		}
+
+		if (enabled.notes) {
+			const Notes = (await $.track_reactivity_loss(import('reveal.js/plugin/notes')))().default;
+
+			activePlugins.push(Notes);
+		}
+
+		/*
+			to have multiple slides we pass the new reference
+			to animotion and have to set `embedded: true`
+		*/
+		deck = new Reveal(animotion, {
+			display: 'grid',
+			disableLayout: false,
+			plugins: activePlugins,
+			keyboardCondition: 'focused',
+			embedded: true,
+			...$$props.options
+		});
+
+		setPresentation(deck);
+
+		// custom event listeners
+		const inEvent = new CustomEvent('in');
+
+		const outEvent = new CustomEvent('out');
+		const currentEvent = new CustomEvent('current');
+
+		// dispatch event for current active fragment
+		// so `do` works in both directions
+		async function dispatchFocused(event) {
+			(await $.track_reactivity_loss(tick()))();
+
+			const currentEmbedEl = event.target;
+			const currentFragmentEl = currentEmbedEl.querySelector('.current-fragment');
+
+			if (currentFragmentEl) {
+				currentFragmentEl.dispatchEvent(currentEvent);
+			}
+		}
+
+		// keep track of current slide
+		deck.on('slidechanged', (event) => {
+			if ('currentSlide' in event) {
+				const currentSlideEl = event.currentSlide;
+
+				currentSlideEl?.dispatchEvent(inEvent);
+			}
+
+			if ('previousSlide' in event) {
+				const currentPreviousEl = event.previousSlide;
+
+				currentPreviousEl?.dispatchEvent(outEvent);
+			}
+
+			dispatchFocused(event);
+		});
+
+		deck.on('slidetransitionend', (event) => {
+			dispatchFocused(event);
+		});
+
+		deck.on('fragmentshown', (event) => {
+			if ('fragment' in event) {
+				const el = event.fragment;
+				let eventType;
+
+				if ($.strict_equals(el.tagName, 'CODE')) {
+					const codeEvent = new CustomEvent('change', { bubbles: true, detail: { step: el.dataset.lineNumbers } });
+
+					eventType = codeEvent;
+				} else {
+					eventType = inEvent;
+				}
+
+				el?.dispatchEvent(eventType);
+				dispatchFocused(event);
+			}
+		});
+
+		deck.on('fragmenthidden', (event) => {
+			if ('fragment' in event) {
+				const fragmentEl = event.fragment;
+
+				fragmentEl?.dispatchEvent(outEvent);
+				dispatchFocused(event);
+			}
+		});
+
+		deck.initialize();
+	}
+
+	$.user_effect(() => {
+		init();
+
+		return () => {
+			deck?.destroy();
+		};
+	});
+
+	let animotion;
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	var div_1 = $.child(div);
+	var node = $.child(div_1);
+
+	$.add_svelte_meta(() => $.snippet(node, () => $$props.children), 'render', Embed, 147, 2, { snippetName: 'children' });
+	$.reset(div_1);
+	$.reset(div);
+	$.bind_this(div, ($$value) => animotion = $$value, () => animotion);
+	$.template_effect(() => $.set_class(div_1, 1, `slides ${$$props.class ?? ''}`, 'svelte-2a7m49'));
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Embed = $.hmr(Embed);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-2a7m49');
+		Embed[$.HMR].update(module.default);
+	});
+}
+
+export default Embed;
+=== 894 src/lib/components/notes.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Notes[$.FILENAME] = 'src/lib/components/notes.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<aside class="notes"><!></aside>`), Notes[$.FILENAME], [[11, 0]]);
+
+function Notes($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Notes);
+
+	var $$exports = { ...$.legacy_api() };
+	var aside = root();
+	var node = $.child(aside);
+
+	$.add_svelte_meta(() => $.snippet(node, () => $$props.children), 'render', Notes, 12, 1, { snippetName: 'children' });
+	$.reset(aside);
+	root.hydrate_assign_locations(aside);
+	$.append($$anchor, aside);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Notes = $.hmr(Notes);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Notes[$.HMR].update(module.default);
+	});
+}
+
+export default Notes;
+=== 5608 src/lib/components/presentation.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Presentation[$.FILENAME] = 'src/lib/components/presentation.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { tick } from 'svelte';
+import { setPresentation } from './store.svelte.js';
+import 'reveal.js/reveal.css';
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'children',
+	'options',
+	'plugins'
+]);
+
+var root = $.add_locations($.from_html(`<div class="reveal"><div><!></div></div>`), Presentation[$.FILENAME], [[185, 0, [[186, 1]]]]);
+
+function Presentation($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Presentation);
+
+	let props = $.rest_props($$props, rest_excludes, 'props');
+	let deck;
+
+	async function init() {
+		const Reveal = (await $.track_reactivity_loss(import('reveal.js')))().default;
+		const pluginDefaults = { markdown: false, highlight: false, math: false, notes: false };
+		const enabled = { ...pluginDefaults, ...$$props.plugins };
+		const activePlugins = [];
+
+		if (enabled.markdown) {
+			const Markdown = (await $.track_reactivity_loss(import('reveal.js/plugin/markdown')))().default;
+
+			activePlugins.push(Markdown);
+		}
+
+		if (enabled.highlight) {
+			const Highlight = (await $.track_reactivity_loss(import('reveal.js/plugin/highlight')))().default;
+
+			activePlugins.push(Highlight);
+		}
+
+		if (enabled.math) {
+			const Math = (await $.track_reactivity_loss(import('reveal.js/plugin/math')))().default;
+
+			activePlugins.push(Math.KaTeX);
+		}
+
+		if (enabled.notes) {
+			const Notes = (await $.track_reactivity_loss(import('reveal.js/plugin/notes')))().default;
+
+			activePlugins.push(Notes);
+		}
+
+		const defaults = {
+			// presentation size respecting aspect ratio
+			width: 960,
+			height: 700,
+			// content padding
+			margin: 0.04,
+
+			// smallest and largest possible scale
+			minScale: 0.2,
+			maxScale: 2.0,
+			// plugins
+			plugins: activePlugins,
+
+			// slide controls
+			controls: true,
+
+			// slide progress bar
+			progress: true,
+
+			// slide transition
+			transition: 'slide',
+
+			// bring your own layout
+			disableLayout: false,
+
+			// display mode used to show slides
+			display: 'grid',
+
+			// center slides on the screen
+			center: true,
+
+			// auto-animate duration
+			autoAnimateDuration: 1,
+
+			// auto-animate easing
+			autoAnimateEasing: 'ease',
+
+			// animate unmatched elements
+			autoAnimateUnmatched: true,
+
+			// hide cursor
+			hideInactiveCursor: true,
+
+			// time before cursor is hidden (ms)
+			hideCursorTime: 5000,
+
+			// show current slide
+			hash: false
+		};
+
+		// create deck instance
+		deck = new Reveal({ ...defaults, ...$$props.options });
+
+		// expose reveal instance
+		setPresentation(deck);
+
+		// custom event listeners
+		const inEvent = new CustomEvent('in');
+
+		const outEvent = new CustomEvent('out');
+		const currentEvent = new CustomEvent('current');
+
+		// dispatch event for current active fragment
+		// so `do` works in both directions
+		async function dispatchFocused() {
+			(await $.track_reactivity_loss(tick()))();
+
+			let currentFragmentEl = document.querySelector('.current-fragment');
+
+			if (currentFragmentEl) {
+				currentFragmentEl.dispatchEvent(currentEvent);
+			}
+		}
+
+		// keep track of current slide
+		deck.on('slidechanged', (event) => {
+			if ('currentSlide' in event) {
+				const currentSlideEl = event.currentSlide;
+
+				currentSlideEl?.dispatchEvent(inEvent);
+			}
+
+			if ('previousSlide' in event) {
+				const currentPreviousEl = event.previousSlide;
+
+				currentPreviousEl?.dispatchEvent(outEvent);
+			}
+
+			dispatchFocused();
+		});
+
+		deck.on('slidetransitionend', (event) => {
+			dispatchFocused();
+		});
+
+		deck.on('fragmentshown', (event) => {
+			if ('fragment' in event) {
+				const el = event.fragment;
+				let eventType;
+
+				if ($.strict_equals(el.tagName, 'CODE')) {
+					const codeEvent = new CustomEvent('change', { bubbles: true, detail: { step: el.dataset.lineNumbers } });
+
+					eventType = codeEvent;
+				} else {
+					eventType = inEvent;
+				}
+
+				el?.dispatchEvent(eventType);
+				dispatchFocused();
+			}
+		});
+
+		deck.on('fragmenthidden', (event) => {
+			if ('fragment' in event) {
+				const fragmentEl = event.fragment;
+
+				fragmentEl?.dispatchEvent(outEvent);
+				dispatchFocused();
+			}
+		});
+
+		deck.initialize();
+
+		if ($$props.options?.reload) {
+			// reload page after update to avoid HMR issues
+			reloadPageAfterUpdate();
+		}
+	}
+
+	function reloadPageAfterUpdate() {
+		if (import.meta.hot) {
+			import.meta.hot.on('vite:afterUpdate', () => {
+				location.reload();
+			});
+		}
+	}
+
+	$.user_effect(() => {
+		init();
+
+		return () => {
+			deck?.destroy();
+		};
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	var div_1 = $.child(div);
+	var node = $.child(div_1);
+
+	{
+		var consequent = ($$anchor) => {
+			var fragment = $.comment();
+			var node_1 = $.first_child(fragment);
+
+			$.add_svelte_meta(() => $.snippet(node_1, () => $$props.children), 'render', Presentation, 188, 3, { snippetName: 'children' });
+			$.append($$anchor, fragment);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($$props.children) $$render(consequent);
+			}),
+			'if',
+			Presentation,
+			187,
+			2
+		);
+	}
+
+	$.reset(div_1);
+	$.reset(div);
+	$.template_effect(() => $.set_class(div_1, 1, `slides ${$$props.class ?? ''}`));
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Presentation = $.hmr(Presentation);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Presentation[$.HMR].update(module.default);
+	});
+}
+
+export default Presentation;
+=== 1189 src/lib/components/recorder.svelte	css
+
+	.recorder.svelte-1aujns6 {
+		--txt-clr: oklch(98% 0% 0);
+		--circle-bg-clr: oklch(64% 100% 26);
+		--circle-border-clr: oklch(98% 0% 0);
+
+		position: fixed;
+		left: 50%;
+		bottom: 80px;
+		translate: -50% 0px;
+		font-family: var(--r-main-font);
+		color: var(--txt-clr);
+		text-align: center;
+		z-index: 10;
+
+		&[data-state='ready.countdown'] {
+			& .circle:where(.svelte-1aujns6) {
+				--txt-clr: oklch(10% 0% 0);
+				--circle-bg-clr: oklch(98% 0% 0);
+			}
+		}
+
+		.record:where(.svelte-1aujns6) {
+			width: 80px;
+			height: 80px;
+			padding: 4px;
+			border: 4px solid var(--circle-border-clr);
+			border-radius: 50%;
+
+			&:hover {
+				cursor: pointer;
+			}
+
+			.circle:where(.svelte-1aujns6) {
+				width: 100%;
+				height: 100%;
+				display: grid;
+				place-content: center;
+				font-size: 2rem;
+				font-weight: 700;
+				color: var(--txt-clr);
+				background: var(--circle-bg-clr);
+				border-radius: 50%;
+				transition: background-color 0.6s;
+			}
+		}
+
+		.info:where(.svelte-1aujns6) {
+			margin-block-start: 1rem;
+
+			& .shortcut:where(.svelte-1aujns6) {
+				font-weight: 700;
+			}
+
+			& .description:where(.svelte-1aujns6) {
+				margin-block-start: 4px;
+				opacity: 0.6;
+			}
+		}
+	}
+
+=== 6199 src/lib/components/recorder.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Recorder[$.FILENAME] = 'src/lib/components/recorder.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p class="shortcut svelte-1aujns6">Shift + R</p> <p class="description svelte-1aujns6">To start recording</p>`, 1), Recorder[$.FILENAME], [[132, 4], [133, 4]]);
+var root_1 = $.add_locations($.from_html(`<p class="shortcut svelte-1aujns6">Shift + S</p> <p class="description svelte-1aujns6">To stop recording</p>`, 1), Recorder[$.FILENAME], [[137, 4], [138, 4]]);
+var root_2 = $.add_locations($.from_html(`<div class="recorder svelte-1aujns6"><button class="record svelte-1aujns6"><div class="circle svelte-1aujns6"><!></div></button> <div class="info svelte-1aujns6"><!> <!></div></div>`), Recorder[$.FILENAME], [[121, 1, [[122, 2, [[123, 3]]], [130, 2]]]]);
+
+function Recorder($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Recorder);
+
+	let codec = $.prop($$props, 'codec', 3, 'video/mp4;codecs="vp9,opus"'),
+		fps = $.prop($$props, 'fps', 3, 60),
+		videoBitrate = $.prop($$props, 'videoBitrate', 3, 2500),
+		audioBitrate = $.prop($$props, 'audioBitrate', 3, 320),
+		systemAudio = $.prop($$props, 'systemAudio', 3, true),
+		useMicrophone = $.prop($$props, 'useMicrophone', 3, true),
+		useTimer = $.prop($$props, 'useTimer', 3, true);
+
+	let recorder = $.tag($.state('ready'), 'recorder');
+	let videoStream;
+	let audioStream;
+	let mediaRecorder;
+	let chunks = [];
+	let timer;
+	let seconds = $.tag($.state(3), 'seconds');
+
+	function kbpsToBits(kbps) {
+		return kbps * 1000;
+	}
+
+	async function getMediaStream() {
+		try {
+			videoStream = (await $.track_reactivity_loss(navigator.mediaDevices.getDisplayMedia({
+				video: { frameRate: fps() },
+				audio: true,
+				selfBrowserSurface: 'include',
+				systemAudio: systemAudio() ? 'include' : 'exclude'
+			})))();
+
+			videoStream.oninactive = stopRecording;
+
+			if (useMicrophone()) {
+				audioStream = (await $.track_reactivity_loss(navigator.mediaDevices.getUserMedia({ audio: true })))();
+
+				const [microphone] = audioStream.getAudioTracks();
+
+				videoStream.addTrack(microphone);
+			}
+
+			audioStream.oninactive = stopRecording;
+		} catch(e) {
+			console.error(...$.log_if_contains_state('error', e));
+		}
+	}
+
+	async function startRecording() {
+		(await $.track_reactivity_loss(getMediaStream()))();
+
+		if (useTimer()) {
+			(await $.track_reactivity_loss(countdown()))();
+		}
+
+		$.set(recorder, 'recording');
+
+		mediaRecorder = new MediaRecorder(videoStream, {
+			mimeType: codec(),
+			videoBitsPerSecond: kbpsToBits(videoBitrate()),
+			audioBitsPerSecond: kbpsToBits(audioBitrate())
+		});
+
+		mediaRecorder.ondataavailable = (e) => {
+			chunks.push(e.data);
+			download();
+		};
+
+		mediaRecorder.start();
+	}
+
+	function stopRecording() {
+		$.set(recorder, 'ready');
+		mediaRecorder?.stop();
+		clearInterval(timer);
+		$.set(seconds, 3);
+	}
+
+	function countdown() {
+		$.set(recorder, 'ready.countdown');
+
+		let { promise, resolve } = Promise.withResolvers();
+
+		timer = setInterval(
+			() => {
+				if ($.strict_equals($.get(seconds), 0)) {
+					clearInterval(timer);
+					resolve($.get(seconds));
+
+					return;
+				}
+
+				$.update(seconds, -1);
+			},
+			1000
+		);
+
+		return promise;
+	}
+
+	function download() {
+		const blob = new Blob(chunks, { type: codec() });
+		const a = document.createElement('a');
+
+		a.href = URL.createObjectURL(blob);
+		a.download = 'video.mp4';
+		a.click();
+		URL.revokeObjectURL(a.href);
+		chunks = [];
+	}
+
+	function handleKeydown(event) {
+		switch (event.key) {
+			case 'R':
+				$.strict_equals($.get(recorder), 'ready') && startRecording();
+				break;
+
+			case 'S':
+				$.strict_equals($.get(recorder), 'ready', false) && stopRecording();
+				break;
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+
+	$.event('keydown', $.window, handleKeydown);
+
+	var node = $.first_child(fragment);
+
+	{
+		var consequent_3 = ($$anchor) => {
+			var div = root_2();
+			var button = $.child(div);
+			var div_1 = $.child(button);
+			var node_1 = $.child(div_1);
+
+			{
+				var consequent = ($$anchor) => {
+					var text = $.text();
+
+					$.template_effect(() => $.set_text(text, $.get(seconds)));
+					$.append($$anchor, text);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_1, ($$render) => {
+						if ($.strict_equals($.get(recorder), 'ready.countdown')) $$render(consequent);
+					}),
+					'if',
+					Recorder,
+					124,
+					4
+				);
+			}
+
+			$.reset(div_1);
+			$.reset(button);
+
+			var div_2 = $.sibling(button, 2);
+			var node_2 = $.child(div_2);
+
+			{
+				var consequent_1 = ($$anchor) => {
+					var fragment_2 = root();
+
+					$.next(2);
+					root.hydrate_assign_locations(fragment_2);
+					$.append($$anchor, fragment_2);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_2, ($$render) => {
+						if ($.strict_equals($.get(recorder), 'ready')) $$render(consequent_1);
+					}),
+					'if',
+					Recorder,
+					131,
+					3
+				);
+			}
+
+			var node_3 = $.sibling(node_2, 2);
+
+			{
+				var consequent_2 = ($$anchor) => {
+					var fragment_3 = root_1();
+
+					$.next(2);
+					root_1.hydrate_assign_locations(fragment_3);
+					$.append($$anchor, fragment_3);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_3, ($$render) => {
+						if ($.strict_equals($.get(recorder), 'ready.countdown')) $$render(consequent_2);
+					}),
+					'if',
+					Recorder,
+					136,
+					3
+				);
+			}
+
+			$.reset(div_2);
+			$.reset(div);
+			$.template_effect(() => $.set_attribute(div, 'data-state', $.get(recorder)));
+			$.delegated('click', button, startRecording);
+			root_2.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		};
+
+		var d = $.derived(() => $.get(recorder).includes('ready'));
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(d)) $$render(consequent_3);
+			}),
+			'if',
+			Recorder,
+			120,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Recorder = $.hmr(Recorder);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-1aujns6');
+		Recorder[$.HMR].update(module.default);
+	});
+}
+
+export default Recorder;
+
+$.delegate(['click']);
+=== 2745 src/lib/components/slide.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Slide[$.FILENAME] = 'src/lib/components/slide.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'children']);
+var root = $.add_locations($.from_html(`<section><!></section>`), Slide[$.FILENAME], [[42, 0]]);
+
+function Slide($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Slide);
+
+	let props = $.rest_props($$props, rest_excludes, 'props');
+
+	function listeners(el) {
+		const events = ['in', 'out'];
+
+		const handlers = events.map((event) => {
+			const handler = () => props[event]?.();
+
+			el.addEventListener(event, handler);
+
+			return { event, handler };
+		});
+
+		return () => {
+			handlers.forEach(({ event, handler }) => el.removeEventListener(event, handler));
+		};
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var section = root();
+	var node = $.child(section);
+
+	{
+		var consequent = ($$anchor) => {
+			var fragment = $.comment();
+			var node_1 = $.first_child(fragment);
+
+			$.add_svelte_meta(() => $.snippet(node_1, () => $$props.children), 'render', Slide, 60, 2, { snippetName: 'children' });
+			$.append($$anchor, fragment);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($$props.children) $$render(consequent);
+			}),
+			'if',
+			Slide,
+			59,
+			1
+		);
+	}
+
+	$.reset(section);
+	$.attach(section, () => listeners);
+
+	$.template_effect(() => {
+		$.set_attribute(section, 'data-auto-animate', $$props.animate);
+		$.set_attribute(section, 'data-auto-animate-easing', $$props.animateEasing);
+		$.set_attribute(section, 'data-auto-animate-unmatched', $$props.animateUnmatched);
+		$.set_attribute(section, 'data-auto-animate-id', $$props.animateId);
+		$.set_attribute(section, 'data-auto-animate-restart', $$props.animateRestart);
+		$.set_attribute(section, 'data-autoslide', $$props.stepDuration);
+		$.set_attribute(section, 'data-background-color', $$props.background);
+		$.set_attribute(section, 'data-background-gradient', $$props.gradient);
+		$.set_attribute(section, 'data-background-image', $$props.image);
+		$.set_attribute(section, 'data-background-video', $$props.video);
+		$.set_attribute(section, 'data-background-iframe', $$props.iframe);
+		$.set_attribute(section, 'data-background-interactive', $$props.interactive);
+		$.set_attribute(section, 'data-transition', $$props.transition);
+		$.set_class(section, 1, $.clsx($$props.class));
+	});
+
+	root.hydrate_assign_locations(section);
+	$.append($$anchor, section);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Slide = $.hmr(Slide);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Slide[$.HMR].update(module.default);
+	});
+}
+
+export default Slide;
+=== 2524 src/lib/components/slides.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Slides[$.FILENAME] = 'src/lib/components/slides.svelte';
+
+import * as $ from 'svelte/internal/client';
+import AnimotionSlide from './slide.svelte';
+
+function Slides($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Slides);
+
+	let center = $.prop($$props, 'center', 3, false);
+
+	const slides = Object.entries(import.meta.glob('/src/slides/**/slide.svelte', { eager: true })).map(([filename, exports]) => {
+		const matches = filename.match(/slides\/(?<number>\d+)\/slide.svelte/);
+
+		return [+matches.groups.number, exports];
+	}).sort(([a], [b]) => a - b);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.each(node, 17, () => slides, $.index, ($$anchor, $$item) => {
+			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let _ = () => $.get($$array)[0];
+
+			_();
+
+			let Slide = () => $.get($$array)[1];
+
+			Slide();
+
+			const Wrapper = $.tag($.derived(() => Slide().component ?? AnimotionSlide), 'Wrapper');
+
+			$.get(Wrapper);
+
+			const props = $.tag(
+				$.derived(() => ({
+					class: center()
+						? 'h-full place-content-center place-items-center'
+						: null,
+					...Slide().props ?? {}
+				})),
+				'props'
+			);
+
+			$.get(props);
+
+			var fragment_1 = $.comment();
+			var node_1 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(
+				() => $.component(node_1, () => $.get(Wrapper), ($$anchor, Wrapper_1) => {
+					Wrapper_1($$anchor, $.spread_props(() => $.get(props), {
+						children: $.wrap_snippet(Slides, ($$anchor, $$slotProps) => {
+							var fragment_2 = $.comment();
+							var node_2 = $.first_child(fragment_2);
+
+							$.add_svelte_meta(
+								() => $.component(node_2, () => Slide().default, ($$anchor, Slide_default) => {
+									Slide_default($$anchor, {});
+								}),
+								'component',
+								Slides,
+								32,
+								2,
+								{ componentTag: 'Slide.default' }
+							);
+
+							$.append($$anchor, fragment_2);
+						}),
+						$$slots: { default: true }
+					}));
+				}),
+				'component',
+				Slides,
+				31,
+				1,
+				{ componentTag: 'Wrapper' }
+			);
+
+			$.append($$anchor, fragment_1);
+		}),
+		'each',
+		Slides,
+		25,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Slides = $.hmr(Slides);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Slides[$.HMR].update(module.default);
+	});
+}
+
+export default Slides;
+=== 752 src/lib/components/slides.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 26,
+			"column": 1,
+			"character": 591
+		},
+		"end": {
+			"line": 26,
+			"column": 53,
+			"character": 643
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 27,
+			"column": 1,
+			"character": 645
+		},
+		"end": {
+			"line": 30,
+			"column": 3,
+			"character": 766
+		}
+	}
+]
+
+=== 47 src/lib/components/transition.svelte	css
+
+	.ignore.svelte-1oofcvt {
+		display: none;
+	}
+
+=== 6055 src/lib/components/transition.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Transition_1[$.FILENAME] = 'src/lib/components/transition.svelte';
+
+import { browser } from '$app/environment';
+import * as $ from 'svelte/internal/client';
+import Transition from '$lib/components/transition.svelte';
+
+let customViewTransitions = $.tag($.state(void 0), 'customViewTransitions');
+
+if (browser) {
+	const style = document.createElement('style');
+
+	style.dataset.id = 'view-transitions';
+	document.head.appendChild(style);
+	$.set(customViewTransitions, style, true);
+}
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'children',
+	'order',
+	'stepDuration',
+	'name',
+	'visible',
+	'transitions',
+	'hidden',
+	'entry',
+	'exit',
+	'duration',
+	'delay'
+]);
+
+var root = $.add_locations($.from_html(`<div><!></div>`), Transition_1[$.FILENAME], [[151, 1]]);
+
+function Transition_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Transition_1);
+
+	const noop = () => {};
+
+	let visible = $.prop($$props, 'visible', 3, false),
+		props = $.rest_props($$props, rest_excludes, 'props');
+
+	let el = $.tag($.state(void 0), 'el');
+
+	let viewTransitionName = $.tag(
+		$.derived(() => $$props.name
+			? `transition-${$$props.name}`
+			: `transition-${crypto.randomUUID()}`),
+		'viewTransitionName'
+	);
+
+	function viewTransition(fn) {
+		if (!document.startViewTransition) {
+			console.warn('The View Transitions API is not supported by your browser');
+			fn();
+
+			return;
+		}
+
+		document.startViewTransition(fn);
+	}
+
+	/**
+	 * Transition elements are hidden so we can animate the change in position
+	 * otherwise the layout would never change if they're already in the DOM
+	 * so this checks for fragments that aren't visible and hides them.
+	 */
+	function prepareTransition() {
+		const currentSlide = $.get(el)?.closest('section');
+
+		currentSlide.querySelectorAll('.fragment').forEach((fragment) => {
+			if (!fragment.classList.contains('visible')) {
+				fragment.classList.add('hidden');
+			}
+		});
+	}
+
+	function enterTransition() {
+		prepareTransition();
+
+		viewTransition(() => {
+			$$props?.do?.() ?? noop();
+			$.get(el)?.classList.remove('hidden');
+		});
+	}
+
+	function leaveTransition() {
+		prepareTransition();
+
+		viewTransition(() => {
+			$$props?.undo?.() ?? noop();
+		});
+	}
+
+	$.user_effect(() => {
+		if (!$.get(el)) return;
+
+		$.get(el).addEventListener('current', enterTransition);
+		$.get(el).addEventListener('out', leaveTransition);
+
+		return () => {
+			$.get(el)?.removeEventListener('current', enterTransition);
+			$.get(el)?.removeEventListener('out', leaveTransition);
+		};
+	});
+
+	$.user_effect(() => {
+		if (!$.get(customViewTransitions)) return;
+
+		if ($$props.entry || $$props.exit) {
+			let transitions = '';
+
+			if ($$props.entry) {
+				transitions += `
+					::view-transition-new(${$.get(viewTransitionName)}):only-child {
+						${$$props.duration
+					? `--view-transition-duration: ${$$props.duration}s;`
+					: ''}
+						animation: ${$$props.entry} var(--view-transition-duration) var(--ease);
+						animation-delay: ${$$props.delay ?? 0}s;
+						animation-fill-mode: both;
+					}
+				`;
+			}
+
+			if ($$props.exit) {
+				transitions += `
+					::view-transition-old(${$.get(viewTransitionName)}):only-child {
+						${$$props.duration
+					? `--view-transition-duration: ${$$props.duration}s;`
+					: ''}
+						animation: ${$$props.exit} var(--view-transition-duration) var(--ease);
+						animation-delay: ${$$props.delay ?? 0}s;
+						animation-fill-mode: both;
+					}
+				`;
+			}
+
+			$.get(customViewTransitions).textContent += transitions;
+		}
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment_1 = $.comment();
+	var node = $.first_child(fragment_1);
+
+	{
+		var consequent = ($$anchor) => {
+			var fragment_2 = $.comment();
+			var node_1 = $.first_child(fragment_2);
+
+			$.add_svelte_meta(
+				() => $.each(node_1, 17, () => $$props.transitions, $.index, ($$anchor, transition, i) => {
+					const previousTransition = $.tag($.derived(() => $.strict_equals(i, 0) ? noop : $$props.transitions[i - 1]), 'previousTransition');
+
+					$.get(previousTransition);
+
+					var fragment_3 = $.comment();
+					var node_2 = $.first_child(fragment_3);
+
+					$.add_svelte_meta(
+						() => Transition(node_2, {
+							get do() {
+								return $.get(transition);
+							},
+
+							get undo() {
+								return $.get(previousTransition);
+							}
+						}),
+						'component',
+						Transition_1,
+						148,
+						2,
+						{ componentTag: 'Transition' }
+					);
+
+					$.append($$anchor, fragment_3);
+				}),
+				'each',
+				Transition_1,
+				146,
+				1
+			);
+
+			$.append($$anchor, fragment_2);
+		};
+
+		var alternate = ($$anchor) => {
+			var div = root();
+			let classes;
+			let styles;
+			var node_3 = $.child(div);
+
+			$.add_svelte_meta(() => $.snippet(node_3, () => $$props.children ?? $.noop), 'render', Transition_1, 160, 2, { snippetName: 'children' });
+			$.reset(div);
+			$.bind_this(div, ($$value) => $.set(el, $$value), () => $.get(el));
+
+			$.template_effect(() => {
+				classes = $.set_class(
+					div,
+					1,
+					$.clsx([
+						{ hidden: !visible(), ignore: $$props.hidden },
+						$$props.class
+					]),
+					'svelte-1oofcvt',
+					classes,
+					{ fragment: !visible() }
+				);
+
+				$.set_attribute(div, 'data-fragment-index', $$props.order);
+				$.set_attribute(div, 'data-autoslide', $$props.stepDuration);
+				styles = $.set_style(div, $$props.style, styles, { 'view-transition-name': $.get(viewTransitionName) });
+			});
+
+			root.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($$props.transitions) $$render(consequent); else $$render(alternate, -1);
+			}),
+			'if',
+			Transition_1,
+			145,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment_1);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Transition_1 = $.hmr(Transition_1);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-1oofcvt');
+		Transition_1[$.HMR].update(module.default);
+	});
+}
+
+export default Transition_1;
+=== 726 src/lib/components/transition.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 147,
+			"column": 2,
+			"character": 3355
+		},
+		"end": {
+			"line": 147,
+			"column": 67,
+			"character": 3420
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 153,
+			"column": 2,
+			"character": 3522
+		},
+		"end": {
+			"line": 153,
+			"column": 27,
+			"character": 3547
+		}
+	}
+]
+
+=== 890 src/routes/+layout.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_layout[$.FILENAME] = 'src/routes/+layout.svelte';
+
+import * as $ from 'svelte/internal/client';
+import '../styles/app.css';
+
+function _layout($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _layout);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+
+	$.head('12qhfyh', ($$anchor) => {
+		$.effect(() => {
+			$.document.title = 'Animotion';
+		});
+	});
+
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => $.snippet(node, () => $$props.children), 'render', _layout, 12, 0, { snippetName: 'children' });
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_layout = $.hmr(_layout);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_layout[$.HMR].update(module.default);
+	});
+}
+
+export default _layout;
+=== 12717 src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Presentation, Slide, Code, Transition, Action } from '$lib/index.js';
+import { tween } from '@animotion/motion';
+
+var root = $.add_locations($.from_html(`<p class="text-4xl font-bold drop-shadow-sm">🪄 Use arrow keys to navigate</p>`), _page[$.FILENAME], [[14, 2]]);
+var root_1 = $.add_locations($.from_html(`<p class="text-8xl font-bold drop-shadow-sm">🪄 Animotion</p>`), _page[$.FILENAME], [[24, 3]]);
+var root_2 = $.add_locations($.from_svg(`<svg width="560"><circle></circle><text font-family="Monaspace Neon" text-anchor="middle" dominant-baseline="middle"> </text></svg>`), _page[$.FILENAME], [[59, 3, [[60, 4], [61, 4]]]]);
+var root_3 = $.from_html(`<!> <!> <!> <!>`, 1);
+var root_4 = $.add_locations($.from_html(`<p class="text-6xl font-bold drop-shadow-sm">🪄 Layout Animations</p>`), _page[$.FILENAME], [[111, 3]]);
+var root_5 = $.add_locations($.from_html(`<div></div>`), _page[$.FILENAME], [[121, 3]]);
+var root_6 = $.from_html(`<!> <!> <!>`, 1);
+var root_7 = $.add_locations($.from_html(`<p class="mt-8 text-6xl font-bold">🪄 Animotion</p> <p class="mt-16 text-3xl">Learn more by reading the <a class="underline" href="https://animotion.pages.dev/docs" target="_blank">Animotion docs</a>.</p>`, 1), _page[$.FILENAME], [[160, 2], [161, 2, [[163, 3]]]]);
+var root_8 = $.from_html(`<!> <!> <!> <!>`, 1);
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let text;
+	let code;
+	let circle = tween({ x: 0, y: 80, r: 80, fill: '#00ffff' });
+	let items = $.tag($.state($.proxy([1, 2, 3, 4])), 'items');
+	let layout = $.tag($.state('flex gap-4'), 'layout');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Presentation(node, {
+			options: {
+				history: true,
+				transition: 'slide',
+				controls: true,
+				progress: true
+			},
+
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_1 = root_8();
+				var node_1 = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => Slide(node_1, {
+						class: 'h-full place-content-center place-items-center',
+						children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+							var p = root();
+
+							root.hydrate_assign_locations(p);
+							$.append($$anchor, p);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					_page,
+					13,
+					1,
+					{ componentTag: 'Slide' }
+				);
+
+				var node_2 = $.sibling(node_1, 2);
+
+				$.add_svelte_meta(
+					() => Slide(node_2, {
+						class: 'h-full place-content-center place-items-center',
+						children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+							var fragment_2 = root_3();
+							var node_3 = $.first_child(fragment_2);
+
+							$.add_svelte_meta(
+								() => Transition(node_3, {
+									do: async () => {
+										text.classList.replace('text-6xl', 'text-8xl');
+										(await $.track_reactivity_loss(code.update``))();
+									},
+
+									children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+										var p_1 = root_1();
+
+										$.bind_this(p_1, ($$value) => text = $$value, () => text);
+										root_1.hydrate_assign_locations(p_1);
+										$.append($$anchor, p_1);
+									}),
+									$$slots: { default: true }
+								}),
+								'component',
+								_page,
+								18,
+								2,
+								{ componentTag: 'Transition' }
+							);
+
+							var node_4 = $.sibling(node_3, 2);
+
+							$.add_svelte_meta(
+								() => Transition(node_4, {
+									do: async () => {
+										text.classList.replace('text-8xl', 'text-6xl');
+
+										(await $.track_reactivity_loss(code.update`
+					async function animate() {
+						// ...
+					}
+				`))();
+
+										(await $.track_reactivity_loss(circle.to({ x: 0, fill: '#00ffff' })))();
+									},
+									class: 'mt-16 rounded-lg border-t border-t-zinc-800 bg-zinc-900 px-8 py-4',
+									children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+										var fragment_3 = $.comment();
+										var node_5 = $.first_child(fragment_3);
+
+										$.add_svelte_meta(
+											() => $.bind_this(
+												Code(node_5, {
+													lang: 'ts',
+													theme: 'poimandres',
+													code: ``,
+													options: { duration: 600, stagger: 0.3, containerStyle: false }
+												}),
+												($$value) => code = $$value,
+												() => code
+											),
+											'component',
+											_page,
+											39,
+											3,
+											{ componentTag: 'Code' }
+										);
+
+										$.append($$anchor, fragment_3);
+									}),
+									$$slots: { default: true }
+								}),
+								'component',
+								_page,
+								27,
+								2,
+								{ componentTag: 'Transition' }
+							);
+
+							var node_6 = $.sibling(node_4, 2);
+
+							$.add_svelte_meta(
+								() => Transition(node_6, {
+									do: async () => {
+										(await $.track_reactivity_loss(code.update`
+					async function animate() {
+						// ...
+					}
+				`))();
+
+										(await $.track_reactivity_loss(circle.to({ x: 0, fill: '#00ffff' })))();
+									},
+									class: 'mt-16',
+									children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+										var svg = root_2();
+										var circle_1 = $.child(svg);
+										var text_1 = $.sibling(circle_1);
+										var text_2 = $.only_child(text_1, true);
+
+										$.reset(svg);
+
+										$.template_effect(
+											($0) => {
+												$.set_attribute(svg, 'height', circle.r * 2);
+												$.set_attribute(svg, 'viewBox', `-80 0 560 ${circle.r * 2}`);
+												$.set_attribute(circle_1, 'cx', circle.x);
+												$.set_attribute(circle_1, 'cy', circle.y);
+												$.set_attribute(circle_1, 'r', circle.r);
+												$.set_attribute(circle_1, 'fill', circle.fill);
+												$.set_attribute(text_1, 'x', circle.x);
+												$.set_attribute(text_1, 'y', circle.y);
+												$.set_attribute(text_1, 'font-size', circle.r * 0.4);
+												$.set_text(text_2, $0);
+											},
+											[() => circle.x.toFixed(0)]
+										);
+
+										root_2.hydrate_assign_locations(svg);
+										$.append($$anchor, svg);
+									}),
+									$$slots: { default: true }
+								}),
+								'component',
+								_page,
+								48,
+								2,
+								{ componentTag: 'Transition' }
+							);
+
+							var node_7 = $.sibling(node_6, 2);
+
+							$.add_svelte_meta(
+								() => Action(node_7, {
+									actions: [
+										async () => {
+											(await $.track_reactivity_loss(code.update`
+						async function animate() {
+							await circle.to({ x: 400, fill: '#ffff00' });
+						}
+					`))();
+
+											(await $.track_reactivity_loss(code.selectLines`2`))();
+											(await $.track_reactivity_loss(circle.to({ x: 400, fill: '#ffff00' })))();
+										},
+
+										async () => {
+											(await $.track_reactivity_loss(code.update`
+						async function animate() {
+							await circle.to({ x: 400, fill: '#ffff00' });
+							await circle.to({ x: 0, fill: '#00ffff' });
+						}
+					`))();
+
+											(await $.track_reactivity_loss(code.selectLines`3`))();
+											(await $.track_reactivity_loss(circle.to({ x: 0, fill: '#00ffff' })))();
+										},
+
+										async () => {
+											(await $.track_reactivity_loss(code.selectLines`*`))();
+
+											(await $.track_reactivity_loss(code.update`
+						async function animate() {
+							await circle.to({ x: 400, fill: '#ffff00' });
+							await circle.to({ x: 0, fill: '#00ffff' });
+						}
+					`))();
+
+											(await $.track_reactivity_loss(circle.to({ x: 0, fill: '#00ffff' })))();
+										}
+									]
+								}),
+								'component',
+								_page,
+								74,
+								2,
+								{ componentTag: 'Action' }
+							);
+
+							$.append($$anchor, fragment_2);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					_page,
+					17,
+					1,
+					{ componentTag: 'Slide' }
+				);
+
+				var node_8 = $.sibling(node_2, 2);
+
+				$.add_svelte_meta(
+					() => Slide(node_8, {
+						class: 'h-full place-content-center place-items-center',
+						children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+							var fragment_4 = root_6();
+							var node_9 = $.first_child(fragment_4);
+
+							$.add_svelte_meta(
+								() => Transition(node_9, {
+									children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+										var p_2 = root_4();
+
+										root_4.hydrate_assign_locations(p_2);
+										$.append($$anchor, p_2);
+									}),
+									$$slots: { default: true }
+								}),
+								'component',
+								_page,
+								110,
+								2,
+								{ componentTag: 'Transition' }
+							);
+
+							var node_10 = $.sibling(node_9, 2);
+
+							$.add_svelte_meta(
+								() => Transition(node_10, {
+									do: () => {
+										$.set(items, [1, 2, 3, 4], true);
+										$.set(layout, 'flex gap-4');
+									},
+									class: 'mt-16',
+									children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+										var div = root_5();
+
+										$.add_svelte_meta(
+											() => $.each(div, 22, () => $.get(items), (item) => item, ($$anchor, item, i) => {
+												var fragment_5 = $.comment();
+												var node_11 = $.first_child(fragment_5);
+
+												{
+													let $0 = $.derived(() => $.get(i) * 0.1);
+
+													$.add_svelte_meta(
+														() => Transition(node_11, {
+															class: 'grid h-45 w-45 place-content-center rounded-2xl border-t-2 border-white bg-gray-200 text-6xl font-semibold text-black shadow-2xl',
+															entry: 'rotate',
+															duration: 2,
+															get delay() {
+																return $.get($0);
+															},
+															visible: true,
+															children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+																$.next();
+
+																var text_3 = $.text();
+
+																$.template_effect(() => $.set_text(text_3, item));
+																$.append($$anchor, text_3);
+															}),
+															$$slots: { default: true }
+														}),
+														'component',
+														_page,
+														123,
+														5,
+														{ componentTag: 'Transition' }
+													);
+												}
+
+												$.append($$anchor, fragment_5);
+											}),
+											'each',
+											_page,
+											122,
+											4
+										);
+
+										$.reset(div);
+										$.template_effect(() => $.set_class(div, 1, $.clsx($.get(layout))));
+										root_5.hydrate_assign_locations(div);
+										$.append($$anchor, div);
+									}),
+									$$slots: { default: true }
+								}),
+								'component',
+								_page,
+								114,
+								2,
+								{ componentTag: 'Transition' }
+							);
+
+							var node_12 = $.sibling(node_10, 2);
+
+							$.add_svelte_meta(
+								() => Transition(node_12, {
+									transitions: [
+										() => {
+											$.set(layout, 'grid grid-cols-2 grid-rows-2 gap-4');
+											$.set(items, [4, 3, 2, 1], true);
+										},
+
+										() => {
+											$.set(layout, 'grid grid-cols-2 grid-rows-2 gap-4');
+											$.set(items, [2, 1, 4, 3], true);
+										},
+
+										() => {
+											$.set(layout, 'grid grid-cols-2 grid-rows-2 gap-4');
+											$.set(items, [4, 3, 2, 1], true);
+										},
+
+										() => {
+											$.set(layout, 'grid grid-cols-2 grid-rows-2 gap-4');
+											$.set(items, [1, 2, 3, 4], true);
+										},
+										() => $.set(layout, 'flex gap-4')
+									]
+								}),
+								'component',
+								_page,
+								136,
+								2,
+								{ componentTag: 'Transition' }
+							);
+
+							$.append($$anchor, fragment_4);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					_page,
+					109,
+					1,
+					{ componentTag: 'Slide' }
+				);
+
+				var node_13 = $.sibling(node_8, 2);
+
+				$.add_svelte_meta(
+					() => Slide(node_13, {
+						class: 'h-full place-content-center place-items-center',
+						children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+							var fragment_7 = root_7();
+
+							$.next(2);
+							root_7.hydrate_assign_locations(fragment_7);
+							$.append($$anchor, fragment_7);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					_page,
+					159,
+					1,
+					{ componentTag: 'Slide' }
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		_page,
+		12,
+		0,
+		{ componentTag: 'Presentation' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 1253 src/routes/file-based/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_page[$.FILENAME] = 'src/routes/file-based/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Presentation, Slides } from '$lib/index.js';
+
+function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Presentation(node, {
+			options: {
+				history: true,
+				transition: 'slide',
+				controls: true,
+				progress: true
+			},
+
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_1 = $.comment();
+				var node_1 = $.first_child(fragment_1);
+
+				$.add_svelte_meta(() => Slides(node_1, { center: true }), 'component', _page, 6, 1, { componentTag: 'Slides' });
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		_page,
+		5,
+		0,
+		{ componentTag: 'Presentation' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_page = $.hmr(_page);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_page[$.HMR].update(module.default);
+	});
+}
+
+export default _page;
+=== 760 src/slides/100/slide.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Slide[$.FILENAME] = 'src/slides/100/slide.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p class="text-4xl font-bold drop-shadow-sm">🪄 Use arrow keys to navigate</p>`), Slide[$.FILENAME], [[1, 0]]);
+
+function Slide($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Slide);
+
+	var $$exports = { ...$.legacy_api() };
+	var p = root();
+
+	root.hydrate_assign_locations(p);
+	$.append($$anchor, p);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Slide = $.hmr(Slide);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Slide[$.HMR].update(module.default);
+	});
+}
+
+export default Slide;
+=== 5313 src/slides/200/slide.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Slide[$.FILENAME] = 'src/slides/200/slide.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Code, Transition, Action } from '$lib/index.js';
+import { tween } from '@animotion/motion';
+
+var root = $.add_locations($.from_html(`<p class="text-8xl font-bold drop-shadow-sm">🪄 Animotion</p>`), Slide[$.FILENAME], [[16, 1]]);
+var root_1 = $.add_locations($.from_svg(`<svg width="560"><circle></circle><text font-family="Monaspace Neon" text-anchor="middle" dominant-baseline="middle"> </text></svg>`), Slide[$.FILENAME], [[51, 1, [[52, 2], [53, 2]]]]);
+var root_2 = $.from_html(`<!> <!> <!> <!>`, 1);
+
+function Slide($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Slide);
+
+	let text;
+	let code;
+	let circle = tween({ x: 0, y: 80, r: 80, fill: '#00ffff' });
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_2();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Transition(node, {
+			do: async () => {
+				text.classList.replace('text-6xl', 'text-8xl');
+				(await $.track_reactivity_loss(code.update``))();
+			},
+
+			children: $.wrap_snippet(Slide, ($$anchor, $$slotProps) => {
+				var p = root();
+
+				$.bind_this(p, ($$value) => text = $$value, () => text);
+				root.hydrate_assign_locations(p);
+				$.append($$anchor, p);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Slide,
+		10,
+		0,
+		{ componentTag: 'Transition' }
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Transition(node_1, {
+			do: async () => {
+				text.classList.replace('text-8xl', 'text-6xl');
+
+				(await $.track_reactivity_loss(code.update`
+					async function animate() {
+						// ...
+					}
+				`))();
+
+				(await $.track_reactivity_loss(circle.to({ x: 0, fill: '#00ffff' })))();
+			},
+			class: 'mt-16',
+			children: $.wrap_snippet(Slide, ($$anchor, $$slotProps) => {
+				var fragment_1 = $.comment();
+				var node_2 = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => $.bind_this(
+						Code(node_2, {
+							lang: 'ts',
+							theme: 'poimandres',
+							code: ``,
+							options: { duration: 600, stagger: 0.3, containerStyle: false }
+						}),
+						($$value) => code = $$value,
+						() => code
+					),
+					'component',
+					Slide,
+					31,
+					1,
+					{ componentTag: 'Code' }
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Slide,
+		19,
+		0,
+		{ componentTag: 'Transition' }
+	);
+
+	var node_3 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(
+		() => Transition(node_3, {
+			do: async () => {
+				(await $.track_reactivity_loss(code.update`
+					async function animate() {
+						// ...
+					}
+				`))();
+
+				(await $.track_reactivity_loss(circle.to({ x: 0, fill: '#00ffff' })))();
+			},
+			class: 'mt-16',
+			children: $.wrap_snippet(Slide, ($$anchor, $$slotProps) => {
+				var svg = root_1();
+				var circle_1 = $.child(svg);
+				var text_1 = $.sibling(circle_1);
+				var text_2 = $.only_child(text_1, true);
+
+				$.reset(svg);
+
+				$.template_effect(
+					($0) => {
+						$.set_attribute(svg, 'height', circle.r * 2);
+						$.set_attribute(svg, 'viewBox', `-80 0 560 ${circle.r * 2}`);
+						$.set_attribute(circle_1, 'cx', circle.x);
+						$.set_attribute(circle_1, 'cy', circle.y);
+						$.set_attribute(circle_1, 'r', circle.r);
+						$.set_attribute(circle_1, 'fill', circle.fill);
+						$.set_attribute(text_1, 'x', circle.x);
+						$.set_attribute(text_1, 'y', circle.y);
+						$.set_attribute(text_1, 'font-size', circle.r * 0.4);
+						$.set_text(text_2, $0);
+					},
+					[() => circle.x.toFixed(0)]
+				);
+
+				root_1.hydrate_assign_locations(svg);
+				$.append($$anchor, svg);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Slide,
+		40,
+		0,
+		{ componentTag: 'Transition' }
+	);
+
+	var node_4 = $.sibling(node_3, 2);
+
+	$.add_svelte_meta(
+		() => Action(node_4, {
+			actions: [
+				async () => {
+					(await $.track_reactivity_loss(code.update`
+						async function animate() {
+							await circle.to({ x: 400, fill: '#ffff00' })
+						}
+					`))();
+
+					(await $.track_reactivity_loss(code.selectLines`2`))();
+					(await $.track_reactivity_loss(circle.to({ x: 400, fill: '#ffff00' })))();
+				},
+
+				async () => {
+					(await $.track_reactivity_loss(code.update`
+						async function animate() {
+							await circle.to({ x: 400, fill: '#ffff00' })
+							await circle.to({ x: 0, fill: '#00ffff' })
+						}
+					`))();
+
+					(await $.track_reactivity_loss(code.selectLines`3`))();
+					(await $.track_reactivity_loss(circle.to({ x: 0, fill: '#00ffff' })))();
+				},
+
+				async () => {
+					(await $.track_reactivity_loss(code.selectLines`*`))();
+
+					(await $.track_reactivity_loss(code.update`
+						async function animate() {
+							await circle.to({ x: 400, fill: '#ffff00' })
+							await circle.to({ x: 0, fill: '#00ffff' })
+						}
+					`))();
+
+					(await $.track_reactivity_loss(circle.to({ x: 0, fill: '#00ffff' })))();
+				}
+			]
+		}),
+		'component',
+		Slide,
+		66,
+		0,
+		{ componentTag: 'Action' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Slide = $.hmr(Slide);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Slide[$.HMR].update(module.default);
+	});
+}
+
+export default Slide;
+=== 3725 src/slides/300/slide.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Slide[$.FILENAME] = 'src/slides/300/slide.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Transition } from '$lib/index.js';
+
+var root = $.add_locations($.from_html(`<p class="text-6xl font-bold drop-shadow-sm">🪄 Layout Animations</p>`), Slide[$.FILENAME], [[9, 1]]);
+var root_1 = $.add_locations($.from_html(`<div></div>`), Slide[$.FILENAME], [[19, 1]]);
+var root_2 = $.from_html(`<!> <!> <!>`, 1);
+
+function Slide($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Slide);
+
+	let items = $.tag($.state($.proxy([1, 2, 3, 4])), 'items');
+	let layout = $.tag($.state('flex gap-4'), 'layout');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_2();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Transition(node, {
+			children: $.wrap_snippet(Slide, ($$anchor, $$slotProps) => {
+				var p = root();
+
+				root.hydrate_assign_locations(p);
+				$.append($$anchor, p);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Slide,
+		8,
+		0,
+		{ componentTag: 'Transition' }
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Transition(node_1, {
+			do: () => {
+				$.set(items, [1, 2, 3, 4], true);
+				$.set(layout, 'flex gap-4');
+			},
+			class: 'mt-16',
+			children: $.wrap_snippet(Slide, ($$anchor, $$slotProps) => {
+				var div = root_1();
+
+				$.add_svelte_meta(
+					() => $.each(div, 22, () => $.get(items), (item) => item, ($$anchor, item, i) => {
+						var fragment_1 = $.comment();
+						var node_2 = $.first_child(fragment_1);
+
+						{
+							let $0 = $.derived(() => $.get(i) * 0.1);
+
+							$.add_svelte_meta(
+								() => Transition(node_2, {
+									class: 'grid h-[180px] w-[180px] place-content-center rounded-2xl border-t-2 border-white bg-gray-200 text-6xl font-semibold text-black shadow-2xl',
+									entry: 'rotate',
+									duration: 2,
+									get delay() {
+										return $.get($0);
+									},
+									visible: true,
+									children: $.wrap_snippet(Slide, ($$anchor, $$slotProps) => {
+										$.next();
+
+										var text = $.text();
+
+										$.template_effect(() => $.set_text(text, item));
+										$.append($$anchor, text);
+									}),
+									$$slots: { default: true }
+								}),
+								'component',
+								Slide,
+								21,
+								3,
+								{ componentTag: 'Transition' }
+							);
+						}
+
+						$.append($$anchor, fragment_1);
+					}),
+					'each',
+					Slide,
+					20,
+					2
+				);
+
+				$.reset(div);
+				$.template_effect(() => $.set_class(div, 1, $.clsx($.get(layout))));
+				root_1.hydrate_assign_locations(div);
+				$.append($$anchor, div);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Slide,
+		12,
+		0,
+		{ componentTag: 'Transition' }
+	);
+
+	var node_3 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(
+		() => Transition(node_3, {
+			transitions: [
+				() => {
+					$.set(layout, 'grid grid-cols-2 grid-rows-2 gap-4');
+					$.set(items, [4, 3, 2, 1], true);
+				},
+
+				() => {
+					$.set(layout, 'grid grid-cols-2 grid-rows-2 gap-4');
+					$.set(items, [2, 1, 4, 3], true);
+				},
+
+				() => {
+					$.set(layout, 'grid grid-cols-2 grid-rows-2 gap-4');
+					$.set(items, [4, 3, 2, 1], true);
+				},
+
+				() => {
+					$.set(layout, 'grid grid-cols-2 grid-rows-2 gap-4');
+					$.set(items, [1, 2, 3, 4], true);
+				},
+				() => $.set(layout, 'flex gap-4')
+			]
+		}),
+		'component',
+		Slide,
+		34,
+		0,
+		{ componentTag: 'Transition' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Slide = $.hmr(Slide);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Slide[$.HMR].update(module.default);
+	});
+}
+
+export default Slide;
+=== 940 src/slides/400/slide.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Slide[$.FILENAME] = 'src/slides/400/slide.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p class="mt-8 text-6xl font-bold">🪄 Animotion</p> <p class="mt-16 text-3xl">Learn more by reading the <a class="underline" href="https://animotion.pages.dev/docs" target="_blank">Animotion docs</a>.</p>`, 1), Slide[$.FILENAME], [[1, 0], [2, 0, [[4, 1]]]]);
+
+function Slide($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Slide);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+
+	$.next(2);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Slide = $.hmr(Slide);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Slide[$.HMR].update(module.default);
+	});
+}
+
+export default Slide;

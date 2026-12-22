@@ -49,7 +49,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             "await",
             vec![Some(node.id(b)), Some(promise), Some(pending), then, catch],
         );
-        l.initializer.push(b.statement(call));
+        let start = self.compiler_syntax_tree.node(identifier).span.start_offset;
+        l.initializer
+            .push(self.svelte_meta(call, start, "await", None));
         Ok(())
     }
 

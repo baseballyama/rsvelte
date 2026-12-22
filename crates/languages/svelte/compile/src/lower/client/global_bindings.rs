@@ -4,6 +4,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{Attribute, AttributeValue, M
 use super::{ClientCompilationContext, Lists, NodeVar};
 use crate::lower::builder::Runtime;
 use crate::lower::global_binding_table::GlobalBinding;
+use crate::lower::script::{Bound, Exempt};
 
 impl<'o> ClientCompilationContext<'_, 'o> {
     pub(super) fn global_binding(
@@ -19,6 +20,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         };
         let name = attribute.name.text(self.source_text);
         let binding = GlobalBinding::of(tag, name).expect("global bindings are validated");
+        if !matches!(binding, GlobalBinding::This) {
+            lists.initializer.extend(self.validate_binding(attribute));
+        }
         if matches!(binding, GlobalBinding::Element) {
             let call = self.binding(
                 attribute,
@@ -29,12 +33,6 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             lists.after.push(b.statement(call));
             return;
         }
-        let (get, set) = if matches!(binding, GlobalBinding::This | GlobalBinding::Scroll(_)) {
-            let (get, set) = self.binding_accessors(expression, false);
-            (Some(get), set)
-        } else {
-            (None, self.binding_setter(expression, false))
-        };
         let global = || {
             b.member(
                 b.id("$"),
@@ -45,15 +43,24 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 },
             )
         };
+        if matches!(binding, GlobalBinding::This) {
+            let target = if tag == MetadataTag::Body {
+                b.member(global(), "body")
+            } else {
+                global()
+            };
+            let call = self.bind_this(expression, target, false, Exempt::BINDING, Bound::Built);
+            lists.initializer.push(b.statement(call));
+            return;
+        }
+        let (get, set) = if matches!(binding, GlobalBinding::Scroll(_)) {
+            let (get, set) = self.binding_accessors(expression, false);
+            (Some(get), set)
+        } else {
+            (None, self.binding_setter(expression, false))
+        };
         let call = match binding {
-            GlobalBinding::This => {
-                let target = if tag == MetadataTag::Body {
-                    b.member(global(), "body")
-                } else {
-                    global()
-                };
-                b.runtime_some("bind_this", vec![Some(target), Some(set), get])
-            }
+            GlobalBinding::This => unreachable!("bound above"),
             GlobalBinding::Size => b.runtime("bind_window_size", [b.string(name), set]),
             GlobalBinding::Scroll(axis) => {
                 let get = get.expect("a scroll getter");
@@ -73,10 +80,6 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             ),
             GlobalBinding::Element => unreachable!("lowered as an element's"),
         };
-        if matches!(binding, GlobalBinding::This) {
-            lists.initializer.push(b.statement(call));
-        } else {
-            lists.after.push(b.statement(call));
-        }
+        lists.after.push(b.statement(call));
     }
 }
