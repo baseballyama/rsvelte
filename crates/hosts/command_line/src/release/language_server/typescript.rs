@@ -37,6 +37,8 @@ pub(super) const METHODS: &[&str] = &[
     "textDocument/rename",
     "textDocument/codeAction",
     "textDocument/inlayHint",
+    "textDocument/semanticTokens/full",
+    "textDocument/semanticTokens/range",
 ];
 
 /// The capabilities that tell the editor the checker answers [`METHODS`].
@@ -52,6 +54,7 @@ pub(super) const CAPABILITIES: &[&str] = &[
     "renameProvider",
     "codeActionProvider",
     "inlayHintProvider",
+    "semanticTokensProvider",
 ];
 
 /// The requests of the checker that the editor answers, beside those for its settings.

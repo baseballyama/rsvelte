@@ -24,10 +24,10 @@ cannot set it.
   folder needs a `tsconfig.json` and TypeScript 7.1 installed. They follow each change after a
   short pause.
 - TypeScript in Svelte components: hover, completion and signature help, definitions and
-  references, highlights, renames and inlay hints. They come from the TypeScript 7.1 that
-  `rsvelte typecheck` runs, which reads each component as the type check does, with VS Code's
-  TypeScript settings: `typescript.inlayHints.parameterNames.enabled` and the others turn on the
-  hints. To let TypeScript start that reader, rsvelte writes a small package to
+  references, highlights, renames, inlay hints and the colors of names. They come from the
+  TypeScript 7.1 that `rsvelte typecheck` runs, which reads each component as the type check does,
+  with VS Code's TypeScript settings: `typescript.inlayHints.parameterNames.enabled` and the
+  others turn on the hints. To let TypeScript start that reader, rsvelte writes a small package to
   `node_modules/.cache/rsvelte/`; it does not change your `tsconfig.json`.
 - Folding in Svelte components: elements, comments and `<!-- #region -->` blocks, as the
   Svelte extension folds them.

@@ -119,8 +119,8 @@ directory named `lint` as `./lint`.
 `rsvelte lsp` is a language server on standard input and output. For the text in the editor, it
 reports what `lint` reports and offers its fixes. It formats as `format` does. After each change, it
 reports the errors `typecheck` finds in every file of the project, with the unsaved texts. In Svelte
-components it offers TypeScript's hover and completion, definitions, references, renames and inlay
-hints from the checker `typecheck` runs; `--no-typescript` leaves them to another server. The
+components it offers TypeScript's features from the checker `typecheck` runs: hover and completion,
+definitions and references, renames, inlay hints and semantic tokens; `--no-typescript` leaves them to another server. The
 checker reads the editor's TypeScript settings. It folds the markup
 of components, lists its elements as symbols and shows the documentation of its elements,
 attributes and character references, as the official Svelte language server does. The
