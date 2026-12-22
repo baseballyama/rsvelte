@@ -1,22 +1,15 @@
-use oxc_formatter_core::Formatter;
-use rsvelte_document_printer::DocumentContext;
 use rsvelte_document_printer::write::{self, Container};
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 
 use super::expressions::Comments;
 use super::whitespace::is_collapse_ws;
 use super::{
-    Attribute, AttributeKind, AttributeValue, ElementKind, LayoutInstructionIdentifier, Part,
-    Printer, R, TemplateNode, TemplateNodeIdentifier, TokenType, Unsupported,
+    Attribute, AttributeKind, AttributeValue, ElementKind, LayoutInstructionIdentifier, Line, Part,
+    Printer, R, TemplateNode, TemplateNodeIdentifier, TokenType, Unsupported, nothing,
 };
 use crate::options::WhitespaceSensitivity;
 
 mod comments;
-
-/// One of Prettier's lines, or nothing, where a separator goes.
-type Line = fn(&mut Formatter<'_, '_, DocumentContext>);
-
-const fn nothing(_: &mut Formatter<'_, '_, DocumentContext>) {}
 
 impl Printer<'_, '_, '_> {
     #[expect(

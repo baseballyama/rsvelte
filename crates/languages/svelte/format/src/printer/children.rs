@@ -316,11 +316,11 @@ impl Printer<'_, '_, '_> {
                 return Ok(());
             }
             TemplateNode::Element { .. } => return self.element(identifier),
-            TemplateNode::If { .. } => self.if_block(identifier)?,
-            TemplateNode::Each { .. } => self.each_block(identifier)?,
-            TemplateNode::Key { .. } => self.key_block(identifier)?,
-            TemplateNode::Await { .. } => self.await_block(identifier)?,
-            TemplateNode::Snippet { .. } => self.snippet_block(identifier)?,
+            TemplateNode::If { .. } => return self.if_block(identifier),
+            TemplateNode::Each { .. } => return self.each_block(identifier),
+            TemplateNode::Key { .. } => return self.key_block(identifier),
+            TemplateNode::Await { .. } => return self.await_block(identifier),
+            TemplateNode::Snippet { .. } => return self.snippet_block(identifier),
             TemplateNode::Html { expression, .. } => self.tag("{@html ", expression)?,
             TemplateNode::Render { expression, .. } => self.tag("{@render ", expression)?,
             TemplateNode::Const { declaration, span } => {

@@ -35,6 +35,11 @@ use crate::options::{EndOfLine, Options, unported};
 
 type R<T> = Result<T, Unsupported>;
 
+/// One of Prettier's lines, or nothing, where a separator goes.
+type Line = fn(&mut Formatter<'_, '_, DocumentContext>);
+
+const fn nothing(_: &mut Formatter<'_, '_, DocumentContext>) {}
+
 /// # Errors
 ///
 /// [`Unsupported`] if the component holds a construct this formatter does not print, or a
