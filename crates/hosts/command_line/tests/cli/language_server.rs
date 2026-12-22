@@ -104,6 +104,13 @@ impl Client {
         let mut capabilities =
             json!({ "workspace": { "applyEdit": true, "workspaceFolders": true } });
         merge(&mut capabilities, diagnostics);
+        // The checker colors only the kinds of names the editor lists.
+        capabilities["textDocument"]["semanticTokens"] = json!({
+            "requests": { "full": true, "range": true },
+            "formats": ["relative"],
+            "tokenTypes": ["variable", "parameter", "property", "function"],
+            "tokenModifiers": ["declaration", "readonly"],
+        });
         if configures {
             capabilities["workspace"]["configuration"] = json!(true);
             capabilities["workspace"]["inlayHint"] = json!({ "refreshSupport": true });

@@ -310,3 +310,49 @@ fn a_change_of_the_settings_asks_the_editor_for_the_hints_again() {
     assert_eq!(hints(&mut client, &file), [(2, 22, "n:".to_owned())]);
     assert_eq!(client.exit(), Some(0));
 }
+
+#[test]
+fn names_in_the_script_and_the_markup_are_colored_by_the_checker() {
+    let app = "<script lang=\"ts\">\n\
+               \timport { double } from './math';\n\
+               \tconst twice = double(2);\n\
+               </script>\n\
+               \n\
+               {#each [1] as item}<p>{double(item)} {twice}</p>{/each}\n";
+    let root = project();
+    let (mut client, initialized) = Client::start(&root, false);
+    let legend = &initialized["capabilities"]["semanticTokensProvider"]["legend"];
+    let file = root.join("src/App.svelte");
+    client.open(&file, app);
+    let tokens = client.request(
+        "textDocument/semanticTokens/full",
+        &json!({ "textDocument": { "uri": uri(&file) } }),
+    );
+    let data: Vec<u64> = (tokens["data"].as_array().into_iter().flatten())
+        .filter_map(Value::as_u64)
+        .collect();
+    // Each token is its line and its start, relative to the one before, its length and its kind.
+    let (mut line, mut start) = (0, 0);
+    let mut colored = Vec::new();
+    for token in data.chunks(5) {
+        if token[0] > 0 {
+            start = 0;
+        }
+        line += token[0];
+        start += token[1];
+        let kind = legend["tokenTypes"][usize::try_from(token[3]).expect("an index")].clone();
+        colored.push((line, start, token[2], kind));
+    }
+    assert_eq!(
+        colored,
+        [
+            (2, 7, 5, json!("variable")),
+            (2, 15, 6, json!("function")),
+            (5, 14, 4, json!("variable")),
+            (5, 23, 6, json!("function")),
+            (5, 30, 4, json!("variable")),
+            (5, 38, 5, json!("variable")),
+        ]
+    );
+    assert_eq!(client.exit(), Some(0));
+}
