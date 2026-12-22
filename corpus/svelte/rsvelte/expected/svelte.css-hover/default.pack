@@ -6464,6 +6464,8 @@ https://svelte.dev/e/expected_token
 Expected token }
 https://svelte.dev/e/expected_token
 
+=== 0 pattern/each-else-with-a-space.svelte	hover.txt
+
 === 53 pattern/each-parenthesized-without-as.svelte	error.txt
 Expected token }
 https://svelte.dev/e/expected_token
@@ -6477,6 +6479,8 @@ https://svelte.dev/e/expected_token
 === 0 pattern/global-focused-bindings.svelte	hover.txt
 
 === 0 pattern/head-title-renders-after-the-rest-of-the-head.svelte	hover.txt
+
+=== 0 pattern/ignored-text-before-an-element.svelte	hover.txt
 
 === 0 pattern/input-default-value-style-directive.svelte	hover.txt
 

@@ -11549,6 +11549,9 @@
 === 16 pattern/each-comment-without-as.svelte	tag-close.txt
 0:8 $0</script>
 
+=== 16 pattern/each-else-with-a-space.svelte	tag-close.txt
+0:8 $0</script>
+
 === 16 pattern/each-parenthesized-without-as.svelte	tag-close.txt
 0:8 $0</script>
 
@@ -11565,6 +11568,9 @@
 6:8 $0</title>
 6:24 svelte:head>
 13:4 $0</h1>
+
+=== 11 pattern/ignored-text-before-an-element.svelte	tag-close.txt
+2:3 $0</p>
 
 === 16 pattern/input-default-value-style-directive.svelte	tag-close.txt
 0:8 $0</script>

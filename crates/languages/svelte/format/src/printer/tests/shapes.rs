@@ -236,6 +236,24 @@ fn javascript_a_module_rejects_is_refused() {
     }
 }
 
+/// Expected outputs from prettier-plugin-svelte 4.2.0.
+#[test]
+fn a_space_alone_in_a_broken_branch_prints_an_empty_line_as_the_plugin_does() {
+    // Its line breaks after the branch's own line break, which Prettier never merges into one.
+    for (source_text, want) in [
+        (
+            "{#each xs as x}\n  {x}\n{:else} {/each}\n",
+            "{#each xs as x}\n  {x}\n{:else}\n\n{/each}\n",
+        ),
+        (
+            "{#if a}\n  x\n{:else} {/if}\n",
+            "{#if a}\n  x\n{:else}\n\n{/if}\n",
+        ),
+    ] {
+        assert_eq!(formatted(source_text), want, "{source_text:?}");
+    }
+}
+
 /// Corpus files that printed otherwise; expected outputs from prettier-plugin-svelte 4.1.1.
 #[test]
 fn corpus_shapes_print_as_the_plugin_prints_them() {

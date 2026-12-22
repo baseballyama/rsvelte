@@ -158,11 +158,12 @@ fn arena_text<'a, C>(text: &str, f: &Formatter<'_, 'a, C>) -> &'a str {
     }
 }
 
+// Prettier prints every line that breaks; oxc's `Hard`, `Soft` and `SoftOrSpace` skip one at a
+// line's start.
 const fn line_mode(kind: LineKind) -> LineMode {
     match kind {
-        LineKind::Normal => LineMode::SoftOrSpace,
-        LineKind::Soft => LineMode::Soft,
-        // Prettier prints every hard line; oxc's `Hard` skips one at a line's start.
+        LineKind::Normal => LineMode::ExactSoftOrSpace,
+        LineKind::Soft => LineMode::ExactSoft,
         LineKind::Hard => LineMode::ExactLineBreaks(std::num::NonZeroU32::MIN),
         LineKind::Literal => LineMode::Literal,
     }

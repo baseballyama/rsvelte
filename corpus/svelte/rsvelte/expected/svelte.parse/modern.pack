@@ -6519,6 +6519,9 @@ bd4be482aa9ad12a6312ee22b595512229e3f2cbf67696bd47da8e43edb77f0f
 	}
 }
 
+=== 65 pattern/each-else-with-a-space.svelte	ast.sha256
+cb5037e331f3de251fe8d44601ee24075d2dd2248c9eba3380dd28e4173fe4f6
+
 === 223 pattern/each-parenthesized-without-as.svelte	error.json
 {
 	"code": "expected_token",
@@ -6543,6 +6546,9 @@ ba1038d01af091bdf543ebf1d102c034ab2336ed7437bfad066fd1ddd5135a92
 
 === 65 pattern/head-title-renders-after-the-rest-of-the-head.svelte	ast.sha256
 bc852e5016d46996a0b9bb5f334cb0817458ae2fb9fe5fddd8891aa00278a6ee
+
+=== 65 pattern/ignored-text-before-an-element.svelte	ast.sha256
+065548720d3cfb1d24948de291e515b36153c7e3ec8b9a6ea44f53f363e7fce8
 
 === 65 pattern/input-default-value-style-directive.svelte	ast.sha256
 5bf1fe75af679bcf7032dd8297b726c69bf9500ccb05ab1ee50be655aacc9216

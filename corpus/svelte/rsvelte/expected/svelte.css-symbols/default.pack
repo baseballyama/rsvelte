@@ -4115,6 +4115,8 @@
 []
 === 2 pattern/each-comment-without-as.svelte	symbols.json
 []
+=== 2 pattern/each-else-with-a-space.svelte	symbols.json
+[]
 === 2 pattern/each-parenthesized-without-as.svelte	symbols.json
 []
 === 114 pattern/event-directive-named-class.svelte	symbols.json
@@ -4122,6 +4124,8 @@
 === 2 pattern/global-focused-bindings.svelte	symbols.json
 []
 === 2 pattern/head-title-renders-after-the-rest-of-the-head.svelte	symbols.json
+[]
+=== 2 pattern/ignored-text-before-an-element.svelte	symbols.json
 []
 === 2 pattern/input-default-value-style-directive.svelte	symbols.json
 []

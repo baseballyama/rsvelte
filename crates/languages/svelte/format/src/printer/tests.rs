@@ -443,6 +443,11 @@ fn prettier_ignore_keeps_the_next_sibling_as_the_plugin_does() {
         ),
         "<!-- prettier-ignore -->\n<div\n      a=\"1\"   >x</div>\n<p>y</p>\n"
     );
+    // The kept text ends its line, and the line before the element still breaks after it.
+    assert_eq!(
+        formatted("<!-- prettier-ignore -->\n   foo   \n<p>x</p>\n"),
+        "<!-- prettier-ignore -->\n   foo   \n\n<p>x</p>\n"
+    );
     // A deviation: the plugin keeps `<p>` as written here, which the comment does not precede.
     assert_eq!(
         formatted("<div><!-- prettier-ignore --></div>\n<p   class=\"a\"   >x</p>\n"),

@@ -4109,6 +4109,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":12,"character":9}}}]
 === 112 pattern/each-comment-without-as.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 pattern/each-else-with-a-space.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 112 pattern/each-parenthesized-without-as.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 548 pattern/event-directive-named-class.svelte	symbols.json
@@ -4117,6 +4119,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":32}}},{"name":"svelte:window","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":40}}},{"name":"svelte:document","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":42}}}]
 === 825 pattern/head-title-renders-after-the-rest-of-the-head.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"svelte:head","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":11,"character":14}}},{"name":"meta","containerName":"svelte:head","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":50}}},{"name":"title","containerName":"svelte:head","range":{"start":{"line":6,"character":1},"end":{"line":6,"character":30}}},{"name":"link","containerName":"svelte:head","range":{"start":{"line":7,"character":1},"end":{"line":7,"character":41}}},{"name":"meta","containerName":"svelte:head","range":{"start":{"line":9,"character":2},"end":{"line":9,"character":58}}},{"name":"h1","containerName":"","range":{"start":{"line":13,"character":0},"end":{"line":13,"character":16}}}]
+=== 107 pattern/ignored-text-before-an-element.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":8}}}]
 === 334 pattern/input-default-value-style-directive.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":42}}},{"name":"input","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":59}}}]
 === 233 pattern/issues/008-comment-props-destructure.svelte	symbols.json

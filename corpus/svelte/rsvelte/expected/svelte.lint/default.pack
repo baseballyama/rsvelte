@@ -22503,6 +22503,11 @@ Rule: "svelte/valid-compile"
 === 80 pattern/each-comment-without-as.svelte	lint.txt
 5:13 - - "Parsing error: Expected token }\nhttps://svelte.dev/e/expected_token"
 
+=== 231 pattern/each-else-with-a-space.svelte	lint.txt
+2:7 2:9 svelte/prefer-const "'xs' is never reassigned. Use 'const' instead."
+5:1 5:16 svelte/require-each-key "Each block should have a key"
+7:8 7:9 svelte/valid-compile "Empty block\nhttps://svelte.dev/e/block_empty(block_empty)"
+
 === 80 pattern/each-parenthesized-without-as.svelte	lint.txt
 5:13 - - "Parsing error: Expected token }\nhttps://svelte.dev/e/expected_token"
 
@@ -22538,6 +22543,9 @@ Rule: "svelte/valid-compile"
 10:35 10:56 svelte/max-attributes-per-line "'content' should be on a new line."
 10:35 10:56 svelte/sort-attributes "Attribute 'content' should go before 'property'."
 11:1 11:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
+=== 66 pattern/ignored-text-before-an-element.svelte	lint.txt
+2:7 2:10 svelte/no-trailing-spaces "Trailing spaces not allowed."
 
 === 921 pattern/input-default-value-style-directive.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."

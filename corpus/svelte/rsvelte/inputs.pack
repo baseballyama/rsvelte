@@ -36260,6 +36260,15 @@ export interface Config {
 	text
 {/each}
 
+=== 82 pattern/each-else-with-a-space.svelte	svelte	runes	runes
+<script>
+  let xs = $state([1]);
+</script>
+
+{#each xs as x}
+  {x}
+{:else} {/each}
+
 === 79 pattern/each-parenthesized-without-as.svelte	svelte	runes	rejected
 <script>
 	let items = $state([1, 2]);
@@ -36308,6 +36317,11 @@ export interface Config {
 </svelte:head>
 
 <h1>{title}</h1>
+
+=== 44 pattern/ignored-text-before-an-element.svelte	svelte	runes	neutral
+<!-- prettier-ignore -->
+   foo   
+<p>x</p>
 
 === 146 pattern/input-default-value-style-directive.svelte	svelte	runes	runes
 <script>

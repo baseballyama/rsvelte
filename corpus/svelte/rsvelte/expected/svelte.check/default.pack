@@ -7688,6 +7688,9 @@
 	}
 ]
 
+=== 3 pattern/each-else-with-a-space.svelte	json
+[]
+
 === 193 pattern/each-parenthesized-without-as.svelte	json
 [
 	{
@@ -7711,6 +7714,9 @@
 []
 
 === 3 pattern/head-title-renders-after-the-rest-of-the-head.svelte	json
+[]
+
+=== 3 pattern/ignored-text-before-an-element.svelte	json
 []
 
 === 3 pattern/input-default-value-style-directive.svelte	json

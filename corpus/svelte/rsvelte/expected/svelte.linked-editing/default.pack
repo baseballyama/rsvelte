@@ -18539,6 +18539,10 @@
 0:1 0:7 0:1-0:7 2:2-2:8
 2:2 2:8 0:1-0:7 2:2-2:8
 
+=== 48 pattern/each-else-with-a-space.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
 === 48 pattern/each-parenthesized-without-as.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 2:2-2:8
 2:2 2:8 0:1-0:7 2:2-2:8
@@ -18568,6 +18572,10 @@
 11:2 11:13 4:1-4:12 11:2-11:13
 13:1 13:3 13:1-13:3 13:13-13:15
 13:13 13:15 13:1-13:3 13:13-13:15
+
+=== 48 pattern/ignored-text-before-an-element.svelte	linked-editing.txt
+2:1 2:2 2:1-2:2 2:6-2:7
+2:6 2:7 2:1-2:2 2:6-2:7
 
 === 48 pattern/input-default-value-style-directive.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 2:2-2:8

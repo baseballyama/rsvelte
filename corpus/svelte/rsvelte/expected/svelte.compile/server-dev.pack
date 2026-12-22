@@ -98028,6 +98028,58 @@ export default Destructure_iife_comment_cursor;
 	}
 }
 
+=== 925 pattern/each-else-with-a-space.svelte	js
+Each_else_with_a_space[$.FILENAME] = 'pattern/each-else-with-a-space.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Each_else_with_a_space($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let xs = [1];
+			const each_array = $.ensure_array_like(xs);
+
+			if (each_array.length !== 0) {
+				$$renderer.push('<!--[-->');
+
+				for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+					let x = each_array[$$index];
+
+					$$renderer.push(`<!---->${$.escape(x)}`);
+				}
+			} else {
+				$$renderer.push('<!--[!-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Each_else_with_a_space
+	);
+}
+
+Each_else_with_a_space.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Each_else_with_a_space;
+=== 228 pattern/each-else-with-a-space.svelte	warnings.json
+[
+	{
+		"code": "block_empty",
+		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
+		"start": {
+			"line": 7,
+			"column": 7,
+			"character": 73
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 74
+		}
+	}
+]
+
 === 223 pattern/each-parenthesized-without-as.svelte	error.json
 {
 	"code": "expected_token",
@@ -98213,6 +98265,28 @@ Head_title_renders_after_the_rest_of_the_head.render = function () {
 };
 
 export default Head_title_renders_after_the_rest_of_the_head;
+=== 708 pattern/ignored-text-before-an-element.svelte	js
+Ignored_text_before_an_element[$.FILENAME] = 'pattern/ignored-text-before-an-element.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Ignored_text_before_an_element($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<!---->foo <p>`);
+			$.push_element($$renderer, 'p', 3, 0);
+			$$renderer.push(`x</p>`);
+			$.pop_element();
+		},
+		Ignored_text_before_an_element
+	);
+}
+
+Ignored_text_before_an_element.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Ignored_text_before_an_element;
 === 1013 pattern/input-default-value-style-directive.svelte	js
 Input_default_value_style_directive[$.FILENAME] = 'pattern/input-default-value-style-directive.svelte';
 

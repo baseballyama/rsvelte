@@ -137864,6 +137864,72 @@ export default Destructure_iife_comment_cursor;
 	}
 }
 
+=== 1061 pattern/each-else-with-a-space.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Each_else_with_a_space[$.FILENAME] = 'pattern/each-else-with-a-space.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+function Each_else_with_a_space($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Each_else_with_a_space);
+
+	let xs = $.tag_proxy($.proxy([1]), 'xs');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.each(node, 17, () => xs, $.index, ($$anchor, x) => {
+			$.next();
+
+			var text = $.text();
+
+			$.template_effect(() => $.set_text(text, $.get(x)));
+			$.append($$anchor, text);
+		}),
+		'each',
+		Each_else_with_a_space,
+		5,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Each_else_with_a_space = $.hmr(Each_else_with_a_space);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Each_else_with_a_space[$.HMR].update(module.default);
+	});
+}
+
+export default Each_else_with_a_space;
+=== 228 pattern/each-else-with-a-space.svelte	warnings.json
+[
+	{
+		"code": "block_empty",
+		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
+		"start": {
+			"line": 7,
+			"column": 7,
+			"character": 73
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 74
+		}
+	}
+]
+
 === 223 pattern/each-parenthesized-without-as.svelte	error.json
 {
 	"code": "expected_token",
@@ -138128,6 +138194,44 @@ if (import.meta.hot) {
 }
 
 export default Head_title_renders_after_the_rest_of_the_head;
+=== 958 pattern/ignored-text-before-an-element.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Ignored_text_before_an_element[$.FILENAME] = 'pattern/ignored-text-before-an-element.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`foo <p>x</p>`, 1), Ignored_text_before_an_element[$.FILENAME], [[3, 0]]);
+
+function Ignored_text_before_an_element($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Ignored_text_before_an_element);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.next();
+
+	var fragment = root();
+
+	$.next();
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Ignored_text_before_an_element = $.hmr(Ignored_text_before_an_element);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Ignored_text_before_an_element[$.HMR].update(module.default);
+	});
+}
+
+export default Ignored_text_before_an_element;
 === 1383 pattern/input-default-value-style-directive.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

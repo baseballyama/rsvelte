@@ -4471,6 +4471,8 @@
 
 === 0 pattern/each-comment-without-as.svelte	colors.txt
 
+=== 0 pattern/each-else-with-a-space.svelte	colors.txt
+
 === 0 pattern/each-parenthesized-without-as.svelte	colors.txt
 
 === 179 pattern/event-directive-named-class.svelte	colors.txt
@@ -4479,6 +4481,8 @@
 === 0 pattern/global-focused-bindings.svelte	colors.txt
 
 === 0 pattern/head-title-renders-after-the-rest-of-the-head.svelte	colors.txt
+
+=== 0 pattern/ignored-text-before-an-element.svelte	colors.txt
 
 === 0 pattern/input-default-value-style-directive.svelte	colors.txt
 

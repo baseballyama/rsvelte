@@ -4129,6 +4129,8 @@
 []
 === 2 pattern/each-comment-without-as.svelte	folding.json
 []
+=== 2 pattern/each-else-with-a-space.svelte	folding.json
+[]
 === 2 pattern/each-parenthesized-without-as.svelte	folding.json
 []
 === 30 pattern/event-directive-named-class.svelte	folding.json
@@ -4136,6 +4138,8 @@
 === 2 pattern/global-focused-bindings.svelte	folding.json
 []
 === 2 pattern/head-title-renders-after-the-rest-of-the-head.svelte	folding.json
+[]
+=== 2 pattern/ignored-text-before-an-element.svelte	folding.json
 []
 === 2 pattern/input-default-value-style-directive.svelte	folding.json
 []

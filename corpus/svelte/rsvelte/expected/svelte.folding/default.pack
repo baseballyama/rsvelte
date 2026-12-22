@@ -4117,6 +4117,8 @@
 [{"startLine":0,"endLine":11}]
 === 29 pattern/each-comment-without-as.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 29 pattern/each-else-with-a-space.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 29 pattern/each-parenthesized-without-as.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 58 pattern/event-directive-named-class.svelte	folding.json
@@ -4125,6 +4127,8 @@
 [{"startLine":0,"endLine":1}]
 === 58 pattern/head-title-renders-after-the-rest-of-the-head.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":4,"endLine":10}]
+=== 2 pattern/ignored-text-before-an-element.svelte	folding.json
+[]
 === 29 pattern/input-default-value-style-directive.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 pattern/issues/008-comment-props-destructure.svelte	folding.json

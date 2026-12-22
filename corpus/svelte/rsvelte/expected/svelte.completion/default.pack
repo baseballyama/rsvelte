@@ -26226,6 +26226,10 @@ https://svelte.dev/e/expected_token
 Expected token }
 https://svelte.dev/e/expected_token
 
+=== 54 pattern/each-else-with-a-space.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+
 === 53 pattern/each-parenthesized-without-as.svelte	error.txt
 Expected token }
 https://svelte.dev/e/expected_token
@@ -26278,6 +26282,10 @@ https://svelte.dev/e/expected_token
 11:2 127 0 21468c70999ab30e
 13:1 131 0 a0b71adc85b52c0d
 13:13 127 0 7caebe25afe2bfba
+
+=== 54 pattern/ignored-text-before-an-element.svelte	completion.txt
+2:1 131 0 b2d6890472edff5d
+2:6 127 0 0aab4bf24086171b
 
 === 298 pattern/input-default-value-style-directive.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb

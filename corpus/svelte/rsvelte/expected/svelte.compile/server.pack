@@ -58183,6 +58183,45 @@ export default function Destructure_iife_comment_cursor($$renderer, $$props) {
 	}
 }
 
+=== 478 pattern/each-else-with-a-space.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Each_else_with_a_space($$renderer) {
+	let xs = [1];
+	const each_array = $.ensure_array_like(xs);
+
+	if (each_array.length !== 0) {
+		$$renderer.push('<!--[-->');
+
+		for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+			let x = each_array[$$index];
+
+			$$renderer.push(`<!---->${$.escape(x)}`);
+		}
+	} else {
+		$$renderer.push('<!--[!-->');
+	}
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 228 pattern/each-else-with-a-space.svelte	warnings.json
+[
+	{
+		"code": "block_empty",
+		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
+		"start": {
+			"line": 7,
+			"column": 7,
+			"character": 73
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 74
+		}
+	}
+]
+
 === 223 pattern/each-parenthesized-without-as.svelte	error.json
 {
 	"code": "expected_token",
@@ -58304,6 +58343,12 @@ export default function Head_title_renders_after_the_rest_of_the_head($$renderer
 	});
 
 	$$renderer.push(`<h1>${$.escape(title)}</h1>`);
+}
+=== 157 pattern/ignored-text-before-an-element.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Ignored_text_before_an_element($$renderer) {
+	$$renderer.push(`<!---->foo <p>x</p>`);
 }
 === 374 pattern/input-default-value-style-directive.svelte	js
 import * as $ from 'svelte/internal/server';

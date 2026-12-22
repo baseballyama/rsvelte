@@ -21197,6 +21197,10 @@ https://svelte.dev/e/expected_token
 Expected token }
 https://svelte.dev/e/expected_token
 
+=== 76 pattern/each-else-with-a-space.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
 === 53 pattern/each-parenthesized-without-as.svelte	error.txt
 Expected token }
 https://svelte.dev/e/expected_token
@@ -21237,6 +21241,10 @@ https://svelte.dev/e/expected_token
 11:2 11:2-11:13 markdown 948730f17a93de49
 13:1 13:1-13:3 markdown b2007c53bd8a317c
 13:13 13:13-13:15 markdown b2007c53bd8a317c
+
+=== 76 pattern/ignored-text-before-an-element.svelte	hover.txt
+2:1 2:1-2:2 markdown d23d57b2c55694f8
+2:6 2:6-2:7 markdown d23d57b2c55694f8
 
 === 152 pattern/input-default-value-style-directive.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6

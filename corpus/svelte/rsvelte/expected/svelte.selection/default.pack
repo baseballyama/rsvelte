@@ -60214,6 +60214,19 @@ https://svelte.dev/e/expected_token
 Expected token }
 https://svelte.dev/e/expected_token
 
+=== 199 pattern/each-else-with-a-space.svelte	selection.txt
+2:9 2:9-4:0
+4:0 2:9-4:0
+4:7 4:7-4:9 4:0-6:15
+4:15 4:0-6:15
+5:2 5:2-5:5 4:0-6:15
+5:3 5:3-5:4 5:2-5:5 4:0-6:15
+5:5 5:2-5:5 4:0-6:15
+6:0 4:0-6:15
+6:7 6:7-6:8 4:0-6:15
+6:8 6:7-6:8 4:0-6:15
+6:15 4:0-6:15
+
 === 53 pattern/each-parenthesized-without-as.svelte	error.txt
 Expected token }
 https://svelte.dev/e/expected_token
@@ -60316,6 +60329,14 @@ https://svelte.dev/e/expected_token
 13:5 13:5-13:10 13:4-13:11 13:0-13:16
 13:11 13:4-13:11 13:0-13:16
 13:16 13:0-13:16
+
+=== 92 pattern/ignored-text-before-an-element.svelte	selection.txt
+0:0 0:0-0:24
+0:24 0:0-0:24
+2:0 0:24-2:0
+2:3 2:3-2:4 2:0-2:8
+2:4 2:3-2:4 2:0-2:8
+2:8 2:0-2:8
 
 === 641 pattern/input-default-value-style-directive.svelte	selection.txt
 2:9 2:9-4:0

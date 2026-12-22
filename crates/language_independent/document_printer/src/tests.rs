@@ -109,6 +109,19 @@ fn literal_line_keeps_trailing_space_and_skips_indentation() {
 }
 
 #[test]
+fn a_line_that_breaks_at_a_line_start_prints_an_empty_line_as_in_prettier() {
+    let mut d = LayoutInstructions::new();
+    for second in [LayoutInstructions::softline, LayoutInstructions::line] {
+        let first = d.lit("a");
+        let literal = d.literalline();
+        let line = second(&mut d);
+        let last = d.lit("b");
+        let group = d.group(&[first, literal, line, last]);
+        assert_eq!(print(&d, group, width(80)), "a\n\nb");
+    }
+}
+
+#[test]
 fn fill_packs_words() {
     let mut d = LayoutInstructions::new();
     let mut items = Vec::new();
