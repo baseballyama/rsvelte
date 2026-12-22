@@ -493,3 +493,53 @@ fn an_open_component_shows_the_code_it_compiles_to() {
     );
     client.exit();
 }
+
+#[test]
+fn a_file_lists_the_module_names_that_import_it() {
+    let app = "<script lang=\"ts\">\n\timport Button from './lib/Button.svelte';\n\
+               \timport { double } from './math';\n</script>\n";
+    let aliased = "<script>\n\timport Button from '$lib/Button.svelte';\n</script>\n";
+    // As SvelteKit writes it: the paths apply to the files it includes, components too.
+    let tsconfig = r#"{ "compilerOptions": { "paths": { "$lib/*": ["./src/lib/*"] } },
+                        "include": ["src/**/*.ts", "src/**/*.js", "src/**/*.svelte"] }"#;
+    let root = Scratch::new(&[
+        ("tsconfig.json", tsconfig),
+        ("src/App.svelte", app),
+        ("src/Aliased.svelte", aliased),
+        ("src/lib/Button.svelte", "<button>x</button>\n"),
+        ("src/main.ts", "import Button from './lib/Button.svelte';\n"),
+        (
+            "src/lazy.js",
+            "export const load = () => import('./lib/Button.svelte');\n",
+        ),
+        (
+            "src/math.ts",
+            "export const double = (n: number) => n * 2;\n",
+        ),
+        ("src/alias.ts", "import Button from '$lib/Button.svelte';\n"),
+    ]);
+    let (mut client, _) = Client::start_with(&root, false, &["--no-typescript"]);
+    let button = root.join("src/lib/Button.svelte");
+    let references = client.request("$/getFileReferences", &json!(uri(&button)));
+    let found: Vec<(String, u64, u64)> = (references.as_array().into_iter().flatten())
+        .map(|reference| {
+            let file = reference["uri"].as_str().unwrap_or_default();
+            let file = file.rsplit('/').next().unwrap_or_default().to_owned();
+            let start = &reference["range"]["start"];
+            let line = start["line"].as_u64().unwrap_or_default();
+            (file, line, start["character"].as_u64().unwrap_or_default())
+        })
+        .collect();
+    let at = |file: &str, line, character| (file.to_owned(), line, character);
+    assert_eq!(
+        found,
+        [
+            at("Aliased.svelte", 1, 21),
+            at("App.svelte", 1, 21),
+            at("alias.ts", 0, 20),
+            at("lazy.js", 0, 34),
+            at("main.ts", 0, 20),
+        ]
+    );
+    client.exit();
+}

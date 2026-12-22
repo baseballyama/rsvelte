@@ -105,3 +105,21 @@ fn a_name_written_some_other_way_is_left_alone() {
         None
     );
 }
+
+#[test]
+fn every_name_is_found_in_a_component_and_in_a_script() {
+    let text = "<script>\n\timport A from '$lib/A.svelte';\n\timport b from './b';\n</script>\n";
+    let component =
+        rsvelte_svelte_syntax::parse::parse_reading_scripts_as_typescript(text).expect("parses");
+    let names: Vec<&str> = (of_component(&component, text).iter())
+        .map(|name| name.text)
+        .collect();
+    assert_eq!(names, ["$lib/A.svelte", "./b"]);
+    let script = "export * from 'pkg';\nconst c = import('./c.js');\n";
+    let allocator = oxc_allocator::Allocator::default();
+    let parsed = oxc_parser::Parser::new(&allocator, script, oxc_span::SourceType::mjs()).parse();
+    let names: Vec<&str> = (of_program(&parsed.program, script).iter())
+        .map(|name| name.text)
+        .collect();
+    assert_eq!(names, ["pkg", "./c.js"]);
+}

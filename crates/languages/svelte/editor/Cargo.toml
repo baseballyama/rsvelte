@@ -21,5 +21,9 @@ rsvelte_svelte_syntax.workspace = true
 rsvelte_typescript_tree.workspace = true
 sha2.workspace = true
 
+[dev-dependencies]
+oxc_allocator.workspace = true
+oxc_parser.workspace = true
+
 [lints]
 workspace = true

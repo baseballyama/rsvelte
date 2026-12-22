@@ -2537,8 +2537,10 @@ dependencies = [
 name = "rsvelte_svelte_editor"
 version = "0.9.0"
 dependencies = [
+ "oxc_allocator",
  "oxc_ast",
  "oxc_ast_visit",
+ "oxc_parser",
  "oxc_span",
  "oxc_syntax",
  "rsvelte_kernel",
