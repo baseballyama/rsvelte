@@ -9,7 +9,7 @@ interface Position {
 	character: number;
 }
 
-interface Location {
+export interface Location {
 	uri: string;
 	range: { start: Position; end: Position };
 }
