@@ -125,12 +125,6 @@
 === 14 js/scripts/compat-lsp/mechanism.test.mjs/fc77f34582ff0f3f.svelte	svelte
 <div a></div>
 
-=== 84 rsvelte/runtime_api/failures_do_not_expose_compiler_phase_errors/cae0c88bd9675a5a.svelte	error.txt
-`<div>` was left open
-https://svelte.dev/e/element_unclosed
-> 1 | <div>
-    |     ^
-
 === 76 rsvelte/runtime_api/fixed_css_scope_is_frozen_in_facts_and_runtime_output/0115c930074f2e71.svelte	svelte
 <div class="card">ok</div>
 
@@ -450,14 +444,6 @@ https://svelte.dev/e/js_parse_error
 </script>
 
 <Button n={1} />
-
-=== 122 rsvelte_check/svelte_check/runner/tests/compiler_errors_keep_their_specific_code/4e810ce2e7d5e62e.svelte	error.txt
-Expected token </style
-https://svelte.dev/e/expected_token
-  1 | <h1>Hello {name}!</h1>
-  2 |
-> 3 | <style>
-    |       ^
 
 === 82 rsvelte_check/svelte_check/runner/tests/compiler_errors_keep_their_specific_code/a2b0f77fff2325e8.svelte	error.txt
 Assigning to rvalue
@@ -1872,18 +1858,6 @@ https://svelte.dev/e/element_unclosed
 > 2 | <div>
     |     ^
   3 |
-
-=== 132 rsvelte_language_server/folding/tests/no_input_panics/94343e3237a4bce8.svelte	error.txt
-`</div>` attempted to close an element that was not open
-https://svelte.dev/e/element_invalid_closing_tag
-> 1 | </div>
-    |      ^
-
-=== 76 rsvelte_language_server/folding/tests/no_input_panics/975a1cfd04076805.svelte	error.txt
-Unexpected end of input
-https://svelte.dev/e/unexpected_eof
-> 1 | <
-    | ^
 
 === 101 rsvelte_language_server/folding/tests/no_input_panics/a2c04a7ff655c756.svelte	error.txt
 Unexpected end of input
@@ -17636,9 +17610,6 @@ https://svelte.dev/e/debug_tag_invalid_arguments
 
 === 27 rsvelte_projection/svelte2tsx_style_directive_blanking/the_quote_comes_from_the_source/9ef8b493047b9f67.svelte	svelte
 <div style:color=""></div>
-
-=== 35 rsvelte_projection/svelte2tsx_style_directive_blanking/the_quote_comes_from_the_source/d4bb55ff2d386e22.svelte	svelte
-<div style:color="say "hi""></div>
 
 === 41 rsvelte_projection/svelte2tsx_style_directive_blanking/the_shapes_that_do_not_go_through_blanking_are_unchanged/53d5572aeab2fb3e.svelte	svelte
 <div style:color="rgb({c}, 0, 0)"></div>

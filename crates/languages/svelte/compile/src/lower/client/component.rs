@@ -1,5 +1,5 @@
 use oxc_ast::ast::{
-    Expression, LogicalOperator, ObjectPropertyKind, PropertyKey, PropertyKind, Statement,
+    Expression, LogicalOperator, ObjectMethodKind, ObjectPropertyKind, PropertyKey, Statement,
 };
 use oxc_span::{GetSpanMut, SPAN, Span};
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
@@ -465,9 +465,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 if store {
                     let mark = b.statement(b.runtime("mark_store_binding", []));
                     let get = vec![mark, b.return_(Some(value))];
-                    let getter = b.accessor(PropertyKind::Get, name, b.parameters([]), get);
-                    let setter =
-                        b.accessor(PropertyKind::Set, name, b.parameters(["$$value"]), setter);
+                    let getter = b.accessor(ObjectMethodKind::Get, name, b.parameters([]), get);
+                    let setter = b.accessor(
+                        ObjectMethodKind::Set,
+                        name,
+                        b.parameters(["$$value"]),
+                        setter,
+                    );
                     parts.push(Entry::Property(keyed_at(getter, key)));
                     parts.push(Entry::Property(keyed_at(setter, key)));
                 } else {

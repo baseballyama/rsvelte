@@ -10,8 +10,9 @@ test('the sources of the programs ship, their tests and docs do not', () => {
 		'apps/cli/launcher.js',
 		'apps/cli/program.js',
 		'apps/cli/README.md',
-		'apps/eslint-plugin/configs.cjs',
-		'apps/eslint-plugin/rules.json',
+		'apps/rsvelte/eslint-plugin/configs.cjs',
+		'apps/rsvelte/eslint-plugin/rules.json',
+		'apps/rsvelte/eslint-plugin/README.md',
 	])
 		assert.equal(ships(file), true, file);
 	for (const file of [
@@ -24,9 +25,20 @@ test('the sources of the programs ship, their tests and docs do not', () => {
 		'tools/release/stage.ts',
 		'apps/cli/package.json',
 		'apps/cli/CHANGELOG.md',
-		'apps/eslint-plugin/index.test.ts',
-		'apps/eslint-plugin/package.json',
+		'apps/rsvelte/eslint-plugin/index.test.ts',
+		'apps/rsvelte/package.json',
 		'corpus/svelte/a/input.svelte',
+	])
+		assert.equal(ships(file), false, file);
+});
+
+test('the files @rsvelte/rsvelte publishes ship, its tests and build scripts do not', () => {
+	for (const file of ['apps/rsvelte/compiler.js', 'apps/rsvelte/README.md'])
+		assert.equal(ships(file), true, file);
+	for (const file of [
+		'apps/rsvelte/compiler.test.ts',
+		'apps/rsvelte/scripts/generate.ts',
+		'apps/rsvelte/package.json',
 	])
 		assert.equal(ships(file), false, file);
 });

@@ -2,7 +2,7 @@
 //! in how they spell each prop, the children callback and the call.
 
 use oxc_allocator::ArenaBox;
-use oxc_ast::ast::{Expression, FormalParameters, ObjectPropertyKind, PropertyKind, Statement};
+use oxc_ast::ast::{Expression, FormalParameters, ObjectMethodKind, ObjectPropertyKind, Statement};
 use oxc_ast_visit::VisitMut;
 use oxc_span::{GetSpanMut, SPAN, Span};
 use rsvelte_kernel::diagnostics::Diagnostic;
@@ -253,7 +253,12 @@ pub(super) fn push_binding<'o>(
     setter: Vec<Statement<'o>>,
 ) {
     let getter = b.getter(name, value);
-    let setter = b.accessor(PropertyKind::Set, name, b.parameters(["$$value"]), setter);
+    let setter = b.accessor(
+        ObjectMethodKind::Set,
+        name,
+        b.parameters(["$$value"]),
+        setter,
+    );
     parts.push(Entry::Property(keyed_at(getter, key)));
     parts.push(Entry::Property(keyed_at(setter, key)));
 }
@@ -261,8 +266,10 @@ pub(super) fn push_binding<'o>(
 /// `property`, its key mapped to `span`: upstream maps a binding's accessors to the directive's
 /// name.
 pub(super) fn keyed_at(mut property: ObjectPropertyKind<'_>, span: Span) -> ObjectPropertyKind<'_> {
-    if let ObjectPropertyKind::ObjectProperty(property) = &mut property {
-        *property.key.span_mut() = span;
+    match &mut property {
+        ObjectPropertyKind::ObjectProperty(property) => *property.key.span_mut() = span,
+        ObjectPropertyKind::MethodProperty(method) => *method.key.span_mut() = span,
+        ObjectPropertyKind::SpreadProperty(_) => {}
     }
     property
 }

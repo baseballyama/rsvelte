@@ -1,4 +1,4 @@
-// svelte-language-server 0.18.6, vscode-html-languageservice 5.4.0
+// svelte-language-server 0.19.2, vscode-html-languageservice 5.4.0
 
 use crate::elements::{Attribute, Entry};
 

@@ -928,8 +928,8 @@ https://svelte.dev/e/svelte_boundary_invalid_attribute_value
 4:24 4:3-4:24 4:0-4:28
 4:28 4:0-4:28
 
-=== 53 lint/block-lang/05-case-insensitive.svelte	error.txt
-Unexpected token
+=== 77 lint/block-lang/05-case-insensitive.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
 === 83 lint/block-lang/06-unquoted-lang.svelte	selection.txt

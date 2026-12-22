@@ -1,17 +1,26 @@
 // Fails a pull request that changes what a release ships but adds no changeset, since the release
 // pull request takes its version and changelog from the changesets alone.
 import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 
+/** What `@rsvelte/rsvelte` ships from `apps/rsvelte`, as its manifest names it. */
+const API_FILES = new Set(
+	[
+		...JSON.parse(fs.readFileSync(path.join(ROOT, 'apps/rsvelte/package.json'), 'utf8')).files,
+		'README.md',
+	].map((file: string) => `apps/rsvelte/${file}`),
+);
+
 /** Whether `file` goes into the programs or the npm package of a release. */
 export function ships(file: string): boolean {
+	if (API_FILES.has(file)) return true;
 	if (['apps/cli/launcher.js', 'apps/cli/program.js', 'apps/cli/README.md'].includes(file))
 		return true;
-	if (/^apps\/eslint-plugin\/[^/]+$/.test(file))
-		return !/\.test\.ts$|\/(package|tsconfig)\.json$/.test(file);
+	if (/^apps\/rsvelte\/eslint-plugin\/[^/]+$/.test(file)) return !file.endsWith('.test.ts');
 	if (!file.startsWith('crates/') || file.endsWith('.md')) return false;
 	const segments = file.split('/');
 	if (segments.at(-1) === 'tests.rs') return false;

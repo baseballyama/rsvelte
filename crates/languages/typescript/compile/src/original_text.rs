@@ -4,8 +4,8 @@ use std::borrow::Cow;
 
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{
-    BigIntLiteral, Expression, NumericLiteral, Program, StaticMemberExpression,
-    TSInterfaceDeclaration, TSType,
+    BigIntLiteral, Expression, NumericLiteral, PrivateFieldExpression, Program,
+    StaticMemberExpression, TSInterfaceDeclaration, TSType,
 };
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_span::GetSpan;
@@ -36,6 +36,16 @@ impl<'o> OriginalText<'o> {
             source_text: "",
         }
     }
+
+    fn numeric_member(&self, object: &mut Expression<'o>, property: u32, optional: bool) {
+        if !optional
+            && self.dot_follows(object, property)
+            && let Some(number) = number_in(object)
+            && let Some(text) = with_dot(number)
+        {
+            number.raw = Some(self.allocator.alloc_str(&text).into());
+        }
+    }
 }
 
 impl<'o> VisitMut<'o> for OriginalText<'o> {
@@ -54,13 +64,12 @@ impl<'o> VisitMut<'o> for OriginalText<'o> {
 
     fn visit_static_member_expression(&mut self, it: &mut StaticMemberExpression<'o>) {
         walk_mut::walk_static_member_expression(self, it);
-        if !it.optional
-            && self.dot_follows(&it.object, it.property.span.start)
-            && let Some(number) = number_in(&mut it.object)
-            && let Some(text) = with_dot(number)
-        {
-            number.raw = Some(self.allocator.alloc_str(&text).into());
-        }
+        self.numeric_member(&mut it.object, it.property.span.start, it.optional);
+    }
+
+    fn visit_private_field_expression(&mut self, it: &mut PrivateFieldExpression<'o>) {
+        walk_mut::walk_private_field_expression(self, it);
+        self.numeric_member(&mut it.object, it.field.span.start, it.optional);
     }
 
     // The types go, so their literals are not emitted.

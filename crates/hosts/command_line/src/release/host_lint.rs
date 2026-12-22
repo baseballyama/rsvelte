@@ -46,10 +46,10 @@ pub(crate) fn lint(arguments: &[String]) -> ExitCode {
             return ExitCode::from(u8::try_from(failure.exit_code()).unwrap_or(2));
         }
     };
-    // oxfmt's, which set up tracing and the thread pool as oxlint's do: each tool guards only its
-    // own, and `rsvelte format lint` runs both in one process.
+    // oxfmt's, which sets up tracing as oxlint's does: each tool guards only its own, and
+    // `rsvelte format lint` runs both in one process.
     oxfmt::cli::init_tracing();
-    oxfmt::cli::init_rayon(command.misc_options.threads);
+    super::init_global_pool(command.misc_options.threads);
     let mut stdout = BufWriter::new(std::io::stdout());
     let mut stderr = BufWriter::new(std::io::stderr());
     oxlint::cli::CliRunner::new(command, None)
@@ -116,7 +116,7 @@ impl Svelte {
 impl HostLinter for Svelte {
     /// The component's `<script module>` and `<script>`, as Svelte reads its markup. oxlint's own
     /// loader also takes a `<script>` in an attribute value, in `{@html}` or in `<svelte:head>`.
-    fn scripts<'a>(&self, path: &Path, source_text: &'a str) -> Option<Vec<JavaScriptSource<'a>>> {
+    fn scripts(&self, path: &Path, source_text: &str) -> Option<Vec<JavaScriptSource>> {
         if !is_component(path) {
             return None;
         }
@@ -129,7 +129,7 @@ impl HostLinter for Svelte {
         let Ok(Ok(component)) = component else {
             return Some(Vec::new());
         };
-        let scripts = (component.scripts())
+        let mut scripts = (component.scripts())
             .map(|script| {
                 let content = script.content;
                 let source_type = if script.typescript {
@@ -137,10 +137,11 @@ impl HostLinter for Svelte {
                 } else {
                     SourceType::mjs()
                 };
-                let text = &source_text[content.start_offset as usize..content.end_offset as usize];
-                JavaScriptSource::partial(text, source_type, content.start_offset)
+                JavaScriptSource::partial(source_type, content.start_offset, content.end_offset)
             })
-            .collect();
+            .collect::<Vec<_>>();
+        // oxlint parses the sections in place, in the order of the file.
+        scripts.sort_unstable_by_key(|script| script.start);
         Some(scripts)
     }
 
@@ -184,8 +185,8 @@ impl HostLinter for Svelte {
         if file.rules.is_empty() {
             return Vec::new();
         }
-        // oxlint runs a host on its own rayon workers, which neither catch a panic nor have the
-        // stack the passes need for deeply nested text.
+        // oxlint's workers do not catch a panic, and a thread outside them, such as a document API
+        // caller's, may lack the stack the passes need for deeply nested text.
         std::panic::catch_unwind(AssertUnwindSafe(|| {
             stack::for_text(file.source_text.len(), || self.lint_file(file))
         }))

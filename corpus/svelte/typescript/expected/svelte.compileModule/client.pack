@@ -9457,10 +9457,10 @@ import * as $ from 'svelte/internal/client';
 var c = { bogus: 0 };
 
 [...c] = ["", 0];
-=== 223 es6/for-ofStatements/for-of-excess-declarations.svelte.ts	error.json
+=== 247 es6/for-ofStatements/for-of-excess-declarations.svelte.ts	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 12,
@@ -10567,10 +10567,10 @@ let x;
 	}
 }
 
-=== 221 es6/variableDeclarations/VariableDeclaration2_es6.svelte.ts	error.json
+=== 245 es6/variableDeclarations/VariableDeclaration2_es6.svelte.ts	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 3,
 		"column": 7,
@@ -10590,10 +10590,10 @@ import * as $ from 'svelte/internal/client';
 "use strict";
 
 const a = 1;
-=== 223 es6/variableDeclarations/VariableDeclaration4_es6.svelte.ts	error.json
+=== 247 es6/variableDeclarations/VariableDeclaration4_es6.svelte.ts	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 15,
@@ -22255,10 +22255,10 @@ for (let x of []) {
 		return x + v0;
 	});
 }
-=== 225 statements/labeledStatements/labeledStatementExportDeclarationNoCrash1.svelte.ts	error.json
+=== 249 statements/labeledStatements/labeledStatementExportDeclarationNoCrash1.svelte.ts	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 7,
 		"column": 24,
@@ -27895,10 +27895,10 @@ if (x === "foo") {
 
 x = y;
 y = x;
-=== 225 types/stringLiteral/stringLiteralTypesInVariableDeclarations01.svelte.ts	error.json
+=== 249 types/stringLiteral/stringLiteralTypesInVariableDeclarations01.svelte.ts	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 8,
 		"column": 14,

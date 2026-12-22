@@ -57,7 +57,7 @@ fn format_formats_what_oxfmt_formats_natively_and_svelte() {
         read("F.svelte"),
         "<script>\n  let a = 1;\n</script>\n\n<p class=\"x\">{a}</p>\n"
     );
-    assert_eq!(read("G.astro"), "---\n---\n<p   class=\"x\">a</p>\n");
+    assert_eq!(read("G.astro"), "---\n---\n\n<p class=\"x\">a</p>\n");
 }
 
 #[test]

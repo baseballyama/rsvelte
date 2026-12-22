@@ -11111,64 +11111,6 @@ console.log('hello world');
 	Foo
 {/snippet}
 
-=== 306 packages/svelte/tests/print/samples/style-comments/input.svelte	svelte
-<style>
-/* first */
-/* second */
-.foo, /* between */
-	.bar /* trailing */ {
-	/* block */
-	color: r /* value */ ed;
-}
-
-@media screen/* media */and (width > 0) {
-	/* nested */
-	.baz {
-		display: block;
-	}
-}
-
-.empty {
-	/* only */
-}
-
-.part::part(/* argument */ label) {
-	display: block;
-}
-
-/* last */
-</style>
-
-=== 308 packages/svelte/tests/print/samples/style-comments/output.svelte	svelte
-<style>
-/* first */
-
-/* second */
-
-.foo, /* between */
-	.bar /* trailing */ {
-	/* block */
-	color: r /* value */ ed;
-}
-
-@media screen/* media */and (width > 0) {
-	/* nested */
-	.baz {
-		display: block;
-	}
-}
-
-.empty {
-	/* only */
-}
-
-.part::part(/* argument */ label) {
-	display: block;
-}
-
-/* last */
-</style>
-
 === 134 packages/svelte/tests/print/samples/style-directive/input.svelte	svelte
 <div style:color="red">...</div>
 <div style:color style:width="12rem" style:background-color={darkMode ? 'black' : 'white'}>...</div>
@@ -12582,12 +12524,6 @@ import Component from './Component.svelte';
 
 === 45 packages/svelte/tests/runtime-legacy/samples/attribute-static-at-symbol/main.svelte	svelte
 <a href="mailto:hello@example.com">email</a>
-
-=== 66 packages/svelte/tests/runtime-legacy/samples/attribute-static-quotemarks/main.svelte	svelte
-<span title=""foo"">
-	foo
-	<span title=""bar"">bar</span>
-</span>
 
 === 30 packages/svelte/tests/runtime-legacy/samples/attribute-undefined/main.svelte	svelte
 <div class={undefined}></div>
@@ -22971,13 +22907,6 @@ const { prop } = $props();
 </script>
 
 {prop}
-
-=== 75 packages/svelte/tests/runtime-runes/samples/component-prop-unescaped/main.svelte	svelte
-<script>
-import Child from './Child.svelte';
-</script>
-
-<Child prop=""" />
 
 === 137 packages/svelte/tests/runtime-runes/samples/component-transition-hmr/Red.svelte	svelte
 <script>

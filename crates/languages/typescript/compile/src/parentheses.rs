@@ -10,7 +10,7 @@ use oxc_ast::ast::{
     ExportDefaultDeclarationKind, Expression, ExpressionStatement, MemberExpression,
     SimpleAssignmentTarget,
 };
-use oxc_ast::builder::AstBuilder;
+use oxc_ast::builder::DummyAstBuilder;
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_span::GetSpan;
 
@@ -112,7 +112,7 @@ impl<'a> Factory<'a> {
 
     fn wrap(&self, expression: &mut Expression<'a>) {
         let inner = expression.take_in(&self.allocator);
-        let builder = AstBuilder::new(self.allocator);
+        let builder = DummyAstBuilder::new(self.allocator);
         *expression = Expression::new_parenthesized_expression(inner.span(), inner, &builder);
     }
 }

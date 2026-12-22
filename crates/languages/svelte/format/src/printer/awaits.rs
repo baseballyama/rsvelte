@@ -11,7 +11,8 @@ use oxc_syntax::scope::ScopeFlags;
 use rsvelte_svelte_syntax::syntax_tree::{Component, TokenType};
 use rsvelte_typescript_tree::document_span;
 
-use super::{R, Span, Unsupported, in_typescript};
+use super::unparsed::Readings;
+use super::{R, Span, Unsupported, in_typescript, javascript_scripts};
 
 /// Refuses a script oxc formats whose `await` outside an await context Prettier prints otherwise:
 /// typescript-estree reads `await (…)` there as a call of `await`, `babel-ts` throws on any such
@@ -19,10 +20,10 @@ use super::{R, Span, Unsupported, in_typescript};
 pub(super) fn refuse_misread_awaits(
     c: &Component,
     source_text: &str,
-    unparsed_scripts: &[Span],
+    readings: &Readings,
 ) -> R<()> {
-    for script in c.scripts() {
-        if unparsed_scripts.contains(&script.content) {
+    for script in javascript_scripts(c, source_text) {
+        if readings.kept.contains(&script.content) || readings.jsx.contains(&script.content) {
             continue;
         }
         let mut find = Find {

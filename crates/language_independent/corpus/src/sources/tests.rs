@@ -14,6 +14,7 @@ fn a_pack_with_a_reader_that_applies_is_not_skipped() {
                 file: "warnings.json".to_owned(),
             },
         )]),
+        tasks: BTreeMap::new(),
     };
     let table = |skips: &[&str]| UnitTable {
         skip: skips
@@ -48,4 +49,18 @@ fn an_unparseable_line_skips_its_task_beside_the_hand_written_skips() {
         "why\tstill the reason"
     );
     assert!(add_unparseable(&mut units, "svelte/s/c.svelte.ts\tts.compile/default\n").is_err());
+}
+
+#[test]
+fn a_source_made_for_some_tasks_runs_only_them() {
+    let registry = Registry {
+        dir: "_registry".into(),
+        units: BTreeMap::new(),
+        readers: BTreeMap::new(),
+        tasks: BTreeMap::from([("grid".to_owned(), vec!["svelte.format".to_owned()])]),
+    };
+    assert!(registry.runs("grid", "svelte.format/default"));
+    assert!(!registry.runs("grid", "svelte.compile/client"));
+    assert!(!registry.runs("grid", "test.svelte.coverage"));
+    assert!(registry.runs("other", "svelte.compile/client"));
 }

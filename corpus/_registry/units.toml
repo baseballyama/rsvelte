@@ -5633,6 +5633,7 @@
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_style_directive_blanking/the_quote_comes_from_the_source/d4bb55ff2d386e22.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server passes a `style:` value's raw text, so an entity in it is escaped twice (`a&amp;amp;b`), unlike the client"
 "svelte.compile/server-dev" = "upstream bug: the server passes a `style:` value's raw text, so an entity in it is escaped twice (`a&amp;amp;b`), unlike the client"
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
 
 ["svelte/rsvelte/pattern/css/attribute-selector-value-escapes.svelte".skip]
 "svelte.compile" = "upstream bug: svelte 5.57.3 matches an attribute selector's value with its CSS escapes undecoded (`a\\20 b` is not `a b`), so it prunes or misplaces the rule for the element CSS matches"
@@ -12045,3 +12046,114 @@
 
 ["svelte/typescript/parser/ecmascript5/Statements/parserForStatement2.svelte.ts".skip]
 "svelte.compileModule/client-dev" = "the oracle strips types with `ts.transpileModule`, which drops the lines of type-only declarations, so the lines of a development location count a text rsvelte does not compile"
+
+["svelte/rsvelte-format-boundary/characters/bom/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/en-quad/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/ff/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/hair/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/ideographic/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/ls/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/mmsp/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/mvs/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/nbsp/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/nel/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/nnbsp/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/ogham/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/ps/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/tab/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/vt/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/wj/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/zwj/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/zwnj/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/zwsp/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/shapes/generic-arrow/head.svelte".skip]
+"svelte.format" = "oxc formatter: apps/oxfmt/DIVERGENCES.md#ts-in-vue-generic-trailing-comma"
+
+["svelte/rsvelte-format-boundary/shapes/generic-arrow/if.svelte".skip]
+"svelte.format" = "oxc formatter: apps/oxfmt/DIVERGENCES.md#ts-in-vue-generic-trailing-comma"
+
+["svelte/rsvelte-format-boundary/shapes/generic-arrow/module.svelte".skip]
+"svelte.format" = "oxc formatter: apps/oxfmt/DIVERGENCES.md#ts-in-vue-generic-trailing-comma"
+
+["svelte/rsvelte-format-boundary/shapes/generic-arrow/script.svelte".skip]
+"svelte.format" = "oxc formatter: apps/oxfmt/DIVERGENCES.md#ts-in-vue-generic-trailing-comma"
+
+["svelte/rsvelte-format-boundary/shapes/generic-arrow/ts.svelte".skip]
+"svelte.format" = "oxc formatter: apps/oxfmt/DIVERGENCES.md#ts-in-vue-generic-trailing-comma"
+
+["svelte/svelte/packages/svelte/tests/runtime-legacy/samples/attribute-static-quotemarks/main.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/svelte/packages/svelte/tests/runtime-runes/samples/component-prop-unescaped/main.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/language-tools/packages/svelte2tsx/test/htmlx2jsx/samples/quotes-inside-quotes/input.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/rsvelte/lint/html-quotes/02-escape-avoidance.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/rsvelte/pattern/adversarial/attributes/attribute-quoting-hostile.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/rsvelte/pattern/issues/3149-scoped-class-escape.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/appwrite-console/src/routes/(public)/hackathon/+page.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#slash-spacing"
+
+["svelte/svelte/packages/svelte/tests/print/samples/style-comments/input.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#commented-as-uncommented"
+
+["svelte/svelte/packages/svelte/tests/print/samples/style-comments/output.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#commented-as-uncommented"
+
+["svelte/rsvelte-tests-core-2/parse_ast_official_shapes/print_reinserts_value_and_prelude_comments/6b51af6dc8919444.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#commented-as-uncommented"
+
+["svelte/rsvelte-tests-core-2/import_trailing_comment_4668/an_import_attributes_clause_on_the_next_line_still_joins/170dceea1f791cca.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#head-body-comment-relocation"
+
+["svelte/rsvelte-tests-formatter/markup_wrap/leading_regex_expression_tag_still_wraps_at_width/3ce6e102c001fabb.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 drops the parentheses around a regular expression that starts a markup tag (`{(/a/).b}` prints as `{/a/.b}`), which Svelte reads as a block's closing tag, so the output does not compile"
+
+["svelte/rsvelte/pattern/adversarial/expressions/regex-zoo.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 drops the parentheses around a regular expression that starts a markup tag (`{(/a/).b}` prints as `{/a/.b}`), which Svelte reads as a block's closing tag, so the output does not compile"

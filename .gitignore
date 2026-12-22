@@ -5,7 +5,6 @@
 /tools/performance/workloads/*/target/
 /node_modules/
 /tools/*/node_modules/
-/apps/eslint-plugin/node_modules/
 /apps/rsvelte/node_modules/
 /apps/vscode/node_modules/
 # Measurement output, kept next to the tool that writes it.

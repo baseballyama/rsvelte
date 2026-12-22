@@ -8,12 +8,10 @@ use std::process::ExitCode;
 use std::sync::Arc;
 
 use oxc_diagnostics::OxcDiagnostic;
-use oxc_formatter::JsFormatOptions;
-use oxfmt::{HostFormatter, HostFormatters, Language};
+use oxfmt::oxfmtrc::SortTailwindcssUserConfig;
+use oxfmt::{HostFormatter, HostFormatters, HostedFile, Language};
 use rsvelte_kernel::performance::stack;
 use rsvelte_kernel::source::positions::LineIndex;
-use rsvelte_svelte_format::Options;
-use rsvelte_svelte_format::options::NAMES;
 use serde_json::Value;
 
 /// Runs oxfmt's command line over `arguments`, the words after `format`.
@@ -29,7 +27,7 @@ pub(crate) fn format(arguments: &[String]) -> ExitCode {
         }
     };
     oxfmt::cli::init_tracing();
-    oxfmt::cli::init_rayon(command.runtime_options.threads);
+    super::init_global_pool(command.runtime_options.threads);
     let result = oxfmt::cli::WalkRunner::new(command)
         .with_hosts(hosts())
         .run();
@@ -65,32 +63,34 @@ pub(super) fn hosts() -> HostFormatters {
 struct Svelte(tailwind::Tailwind);
 
 impl HostFormatter for Svelte {
-    fn format(
-        &self,
-        source_text: &str,
-        options: &Value,
-        javascript: &JsFormatOptions,
-    ) -> Result<String, String> {
-        let prettier = options;
-        let mut options = svelte_options(prettier)?;
+    fn format(&self, source_text: &str, file: &HostedFile<'_>) -> Result<String, String> {
+        let mut options = options::svelte(file.config)?;
+        let javascript = file.javascript;
+        options.print_width = usize::from(javascript.line_width.value());
         options.sort_imports.clone_from(&javascript.sort_imports);
         options.jsdoc.clone_from(&javascript.jsdoc);
         if let Some(sort) = &javascript.sort_tailwindcss {
+            let preserve_duplicates = match &file.config.sort_tailwindcss {
+                Some(SortTailwindcssUserConfig::Object(tailwind)) => {
+                    tailwind.preserve_duplicates == Some(true)
+                }
+                _ => false,
+            };
             let sorter = tailwind::ForFile {
                 tailwind: self.0.clone(),
-                options: prettier.clone(),
+                options: file.sorter_options(),
             };
             options.tailwind = Some(rsvelte_svelte_format::tailwind::Tailwind::new(
                 Arc::clone(sort),
-                prettier["tailwindPreserveDuplicates"] == true,
+                preserve_duplicates,
                 Arc::new(sorter),
             ));
         }
         if let Some(name) = rsvelte_svelte_format::unported(&options) {
             return Err(unprinted(&format!("this `{name}` value")));
         }
-        // oxfmt runs a host on its own rayon workers, which neither catch a panic nor have the
-        // stack oxc's passes need for deeply nested text.
+        // oxfmt's workers do not catch a panic, and a thread outside them, such as a document API
+        // caller's, may lack the stack oxc's passes need for deeply nested text.
         let formatted = std::panic::catch_unwind(AssertUnwindSafe(|| {
             stack::for_text(source_text.len(), || {
                 rsvelte_svelte_format::format(source_text, &options)
@@ -104,43 +104,6 @@ impl HostFormatter for Svelte {
     }
 }
 
-/// What oxfmt gives a host that changes nothing in a Svelte file's output.
-const PLUMBING: &[&str] = &[
-    "parser",
-    "filepath",
-    "_useSveltePlugin",
-    "vueIndentScriptAndStyle",
-];
-
-/// What oxfmt gives a host for `sortTailwindcss`, which the host reads from the JavaScript options
-/// and its sorter reads from these.
-const TAILWIND: &[&str] = &[
-    "_useTailwindPlugin",
-    "tailwindConfig",
-    "tailwindStylesheet",
-    "tailwindFunctions",
-    "tailwindAttributes",
-    "tailwindPreserveWhitespace",
-    "tailwindPreserveDuplicates",
-];
-
-/// The options Prettier would give prettier-plugin-svelte, or the first option oxfmt would apply
-/// to a Svelte file that the Svelte formatter does not.
-fn svelte_options(prettier: &Value) -> Result<Options, String> {
-    let Value::Object(options) = prettier else {
-        return Err(format!("the options are not an object: {prettier}"));
-    };
-    let mut known = serde_json::Map::new();
-    for (name, value) in options {
-        if NAMES.contains(&name.as_str()) {
-            known.insert(name.clone(), value.clone());
-        } else if !PLUMBING.contains(&name.as_str()) && !TAILWIND.contains(&name.as_str()) {
-            return Err(unprinted(&format!("`{name}`")));
-        }
-    }
-    serde_json::from_value(Value::Object(known)).map_err(|error| error.to_string())
-}
-
 fn unprinted(what: &str) -> String {
     format!("the Svelte formatter does not print {what} yet")
 }
@@ -151,6 +114,7 @@ fn panic_message(panic: &(dyn Any + Send)) -> &str {
         .unwrap_or("a payload that is not a string")
 }
 
+mod options;
 mod tailwind;
 
 #[cfg(test)]
