@@ -5,35 +5,35 @@ use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
-use rsvelte_kernel::source::positions::{LineIndex, Span};
+use rsvelte_kernel::source::positions::LineIndex;
 use rsvelte_svelte_editor::completion::{self, Completion, Kind};
 use rsvelte_svelte_editor::folding::{self, FoldingKind};
 use rsvelte_svelte_editor::hover::{self, Contents};
 use rsvelte_svelte_editor::markup::Markup;
-use rsvelte_svelte_editor::stylesheet;
 use rsvelte_svelte_editor::stylesheet::hover::Marked;
-use rsvelte_svelte_editor::symbols::{self, Symbol};
+use rsvelte_svelte_editor::{stylesheet, symbols};
 use rsvelte_svelte_syntax::syntax_tree::Component;
 use tower_lsp_server::LanguageServer;
 use tower_lsp_server::gen_lsp_types::{
-    BaseSymbolInformation, Command, CompletionItem, CompletionItemKind, CompletionList,
-    CompletionOptions, CompletionParams, CompletionResponse, Contents as HoverContents,
-    DidChangeTextDocumentParams, DidCloseTextDocumentParams, DidOpenTextDocumentParams,
-    DocumentHighlight, DocumentHighlightKind, DocumentHighlightParams, DocumentSymbol,
-    DocumentSymbolParams, DocumentSymbolResponse, Documentation, FoldingRange, FoldingRangeKind,
-    FoldingRangeParams, Hover, HoverParams, InitializeParams, InitializeResult, InsertTextFormat,
-    LinkedEditingRangeParams, LinkedEditingRanges, Location, MarkupContent, MarkupKind,
-    SelectionRange, SelectionRangeParams, ServerCapabilities, SymbolInformation, SymbolKind,
-    TextDocumentContentChangeEvent, TextDocumentPositionParams, TextEdit, Uri,
+    Command, CompletionItem, CompletionItemKind, CompletionList, CompletionOptions,
+    CompletionParams, CompletionResponse, Contents as HoverContents, DidChangeTextDocumentParams,
+    DidCloseTextDocumentParams, DidOpenTextDocumentParams, DocumentHighlight,
+    DocumentHighlightKind, DocumentHighlightParams, DocumentSymbolParams, DocumentSymbolResponse,
+    Documentation, FoldingRange, FoldingRangeKind, FoldingRangeParams, Hover, HoverParams,
+    InitializeParams, InitializeResult, InsertTextFormat, LinkedEditingRangeParams,
+    LinkedEditingRanges, MarkupContent, MarkupKind, SelectionRange, SelectionRangeParams,
+    ServerCapabilities, TextDocumentContentChangeEvent, TextDocumentPositionParams, TextEdit, Uri,
 };
 use tower_lsp_server::jsonrpc::Result;
 
 mod colors;
 mod linked_editing;
+mod outline;
 mod selection;
 mod tag_close;
 
 pub(super) use colors::service;
+use outline::{flatten, list, nest};
 
 /// The requests this server answers, on components alone.
 pub(super) const METHODS: &[&str] = &[
@@ -493,91 +493,6 @@ fn stylesheet_completion_item(
         }),
         data: Some(super::router::COMPLETE.into()),
         ..CompletionItem::default()
-    }
-}
-
-/// `symbols` and the symbols in them, each before those in it, without their children.
-fn flatten(symbols: Vec<Symbol>, flat: &mut Vec<Symbol>) {
-    for mut symbol in symbols {
-        let children = std::mem::take(&mut symbol.children);
-        flat.push(symbol);
-        flatten(children, flat);
-    }
-}
-
-/// `flat` with each symbol in the last one before it whose range holds it, as the official
-/// server nests the symbols of all its parts.
-fn nest(lines: &LineIndex, mut flat: Vec<Symbol>) -> Vec<DocumentSymbol> {
-    flat.sort_by_key(|symbol| {
-        (
-            symbol.span.start_offset,
-            std::cmp::Reverse(symbol.span.end_offset),
-        )
-    });
-    let mut flat = flat.into_iter().peekable();
-    nested_in(lines, &mut flat, None)
-}
-
-fn nested_in(
-    lines: &LineIndex,
-    flat: &mut std::iter::Peekable<std::vec::IntoIter<Symbol>>,
-    parent: Option<Span>,
-) -> Vec<DocumentSymbol> {
-    let mut nested = Vec::new();
-    while let Some(symbol) = flat.next_if(|symbol| {
-        parent.is_none_or(|parent| {
-            parent.start_offset <= symbol.span.start_offset
-                && symbol.span.end_offset <= parent.end_offset
-        })
-    }) {
-        let range = super::convert::range(lines, symbol.span);
-        let children = nested_in(lines, flat, Some(symbol.span));
-        nested.push(DocumentSymbol::new(
-            symbol.name,
-            None,
-            kind(symbol.kind),
-            None,
-            None,
-            range,
-            range,
-            Some(children),
-        ));
-    }
-    nested
-}
-
-const fn kind(kind: symbols::SymbolKind) -> SymbolKind {
-    match kind {
-        symbols::SymbolKind::Field => SymbolKind::Field,
-        symbols::SymbolKind::Class => SymbolKind::Class,
-        symbols::SymbolKind::Module => SymbolKind::Module,
-    }
-}
-
-/// `symbols` and the symbols in them, each after the one it is in, which names it.
-fn list(
-    lines: &LineIndex,
-    uri: &Uri,
-    symbols: Vec<Symbol>,
-    container: Option<&str>,
-    listed: &mut Vec<SymbolInformation>,
-) {
-    for Symbol {
-        name,
-        kind: symbol_kind,
-        span,
-        children,
-    } in symbols
-    {
-        let location = Location::new(uri.clone(), super::convert::range(lines, span));
-        let base = BaseSymbolInformation::new(
-            name.clone(),
-            kind(symbol_kind),
-            None,
-            Some(container.unwrap_or_default().to_owned()),
-        );
-        listed.push(SymbolInformation::new(None, location, base));
-        list(lines, uri, children, Some(&name), listed);
     }
 }
 
