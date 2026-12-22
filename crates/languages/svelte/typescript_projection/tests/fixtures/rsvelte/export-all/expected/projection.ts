@@ -1,12 +1,12 @@
 ;
-import { x } from "m";;
+import { x } from "m";
+;
 
 ;
 
 function $$render() {
   
-	
-	export * from "mod" with { type: "json" };
+		export * from "mod" with { type: "json" };
 	export * as ns from "mod2";
 	let y = $state(1);
 

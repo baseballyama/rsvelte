@@ -1,22 +1,22 @@
 ;
-import StrayBrace from './stray-brace.svelte';;
-import Legacy from './stray-brace-legacy.svelte';;
-import JavaScript from './stray-brace-javascript.svelte';;
-import Async from './stray-brace-async.svelte';;
-import Slot from './stray-brace-slot.svelte';;
-import Generic from './stray-brace-generic.svelte';;
+import StrayBrace from './stray-brace.svelte';
+;
+import Legacy from './stray-brace-legacy.svelte';
+;
+import JavaScript from './stray-brace-javascript.svelte';
+;
+import Async from './stray-brace-async.svelte';
+;
+import Slot from './stray-brace-slot.svelte';
+;
+import Generic from './stray-brace-generic.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	
-	
-	
-	
-	
-	let legacy: Legacy | undefined;
+							let legacy: Legacy | undefined;
 
 ;
 

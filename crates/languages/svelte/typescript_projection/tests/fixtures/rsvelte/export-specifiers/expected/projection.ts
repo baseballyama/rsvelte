@@ -1,12 +1,12 @@
 ;
-import Imp from './Imp.svelte';;
+import Imp from './Imp.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	type $$ComponentProps = { p?: number, q: any }; let { p = 1, q }: $$ComponentProps = $props();
+		type $$ComponentProps = { p?: number, q: any }; let { p = 1, q }: $$ComponentProps = $props();
 	let a = 1;
 	let s = $state(0);
 	let r = $state.raw(0);

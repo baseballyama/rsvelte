@@ -1,12 +1,12 @@
 ;
-import Option from './Option.svelte';;
+import Option from './Option.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	let /** @typedef {{ p: any, c: any }} $$ComponentProps *//** @type {$$ComponentProps} */ { p, c } = $props();
+		let /** @typedef {{ p: any, c: any }} $$ComponentProps *//** @type {$$ComponentProps} */ { p, c } = $props();
 
 ;
 

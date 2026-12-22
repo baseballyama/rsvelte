@@ -1,12 +1,12 @@
 ;
-import Component from './component.svelte';;
+import Component from './component.svelte';
+;
 
 ;
 
 function $$render() {
   
 	
-
 ;
 
   async () => {

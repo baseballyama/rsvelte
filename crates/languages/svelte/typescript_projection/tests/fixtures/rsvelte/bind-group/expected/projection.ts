@@ -1,12 +1,12 @@
 ;
-import C from './C.svelte';;
+import C from './C.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	let selected = $state([]);
+		let selected = $state([]);
 	let one = $state('a');
 	let v = $state('x');
 	let items = $state([{ picks: [] }]);

@@ -1,5 +1,6 @@
 ;
-import type { w } from "./s";;
+import type { w } from "./s";
+;
 
 ;
 
@@ -7,7 +8,6 @@ function $$render() {
   ;let $w = __sveltets_2_store_get(w);
 
 	
-
 ;
 
   async () => {

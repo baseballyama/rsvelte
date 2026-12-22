@@ -2,14 +2,14 @@
 interface Props {
 		name: string;
 		count?: number;
-	};
+	}
+;
 
 ;
 
 function $$render() {
   
 	
-
 	type __rsvelte_props_type0 = Props;
 let { name, count = 0 }: __rsvelte_props_type0 = $props();
 	const shout = (s: string): string => s.toUpperCase();

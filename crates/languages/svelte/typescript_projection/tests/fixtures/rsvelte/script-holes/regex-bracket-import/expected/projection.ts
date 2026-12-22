@@ -1,12 +1,12 @@
 ;
-import R1 from './regex-bracket.svelte';;
+import R1 from './regex-bracket.svelte';
+;
 
 ;
 
 function $$render() {
   
 	
-
 ;
 
   async () => {

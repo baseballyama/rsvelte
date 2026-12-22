@@ -1,17 +1,17 @@
 ;
-import { createEventDispatcher } from "svelte";;
-interface $$Events { [GO]: CustomEvent<number> };
+import { createEventDispatcher } from "svelte";
+;
+interface $$Events { [GO]: CustomEvent<number> }
+;
 type $$ComponentProps = { a: number };
 
 ;
 
 function $$render() {
   
-	
-	let { a }: $$ComponentProps = $props();
+		let { a }: $$ComponentProps = $props();
 	const GO = 'go';
 	
-
 ;
 
   return __rsvelte_export_isomorphic<$$ComponentProps, {}, "">()(__rsvelte_value<$$Events>(), {});

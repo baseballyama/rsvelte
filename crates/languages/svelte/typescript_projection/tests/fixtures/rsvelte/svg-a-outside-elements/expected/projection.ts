@@ -1,12 +1,12 @@
 ;
-import Chart from './Chart.svelte';;
+import Chart from './Chart.svelte';
+;
 
 ;
 
 function $$render() {
   
 	
-
 ;
 
   async () => {

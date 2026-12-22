@@ -1,14 +1,14 @@
 ;
-import { writable } from 'svelte/store';;
-import Child from './Child.svelte';;
+import { writable } from 'svelte/store';
+;
+import Child from './Child.svelte';
+;
 
 ;
 
 function $$render() {
   
-	
-	
-	const count = writable(0);;let $count = __sveltets_2_store_get(count);
+			const count = writable(0);;let $count = __sveltets_2_store_get(count);
 
 	const obj = writable({ a: 1, list: [{ v: 1 }] });;let $obj = __sveltets_2_store_get(obj);
 

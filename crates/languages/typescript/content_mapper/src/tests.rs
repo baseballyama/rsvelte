@@ -113,10 +113,16 @@ fn copies_and_atoms_are_written_in_generated_order_with_their_kinds() {
             len: 2,
         },
     ];
-    let atoms = [Atom {
-        generated: Span::new(8, 16),
-        original: Span::new(7, 7),
-    }];
+    let atoms = [
+        Atom {
+            generated: Span::new(8, 16),
+            original: Span::new(7, 7),
+        },
+        Atom {
+            generated: Span::new(17, 17),
+            original: Span::new(11, 11),
+        },
+    ];
     let mut output = StructuredDataWriter::new(false);
     output.begin_object();
     super::write_mappings(&mappings, &atoms, &mut output);
@@ -125,6 +131,11 @@ fn copies_and_atoms_are_written_in_generated_order_with_their_kinds() {
     // [virtualStart, virtualLength, originalStart, originalLength, kind]: 0 verbatim, 1 atom.
     assert_eq!(
         written.mappings,
-        [[0, 3, 4, 3, 0], [8, 8, 7, 0, 1], [20, 2, 12, 2, 0]]
+        [
+            [0, 3, 4, 3, 0],
+            [8, 8, 7, 0, 1],
+            [17, 0, 11, 0, 0],
+            [20, 2, 12, 2, 0]
+        ]
     );
 }

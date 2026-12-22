@@ -1,12 +1,12 @@
 ;
-import { writable } from 'svelte/store';;
+import { writable } from 'svelte/store';
+;
 
 ;
 
 function $$render() {
   
-	
-	const items = writable([]);;let $items = __sveltets_2_store_get(items);
+		const items = writable([]);;let $items = __sveltets_2_store_get(items);
 
 
 ;
