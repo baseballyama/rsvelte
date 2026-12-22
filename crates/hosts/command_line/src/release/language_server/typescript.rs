@@ -15,13 +15,17 @@ use tokio::io::{AsyncRead, AsyncWrite, BufReader};
 use tokio::sync::mpsc;
 use tower_lsp_server::gen_lsp_types::InitializeParams;
 
+use self::code_actions::CodeActions;
 use self::component_references::References;
+use self::documents::Documents;
 use self::settings::{Route, Settings};
 use super::folders::{Folder, folders};
 use super::rpc::{self, Message};
 use crate::configuration;
 
+mod code_actions;
 mod component_references;
+mod documents;
 mod settings;
 
 /// The requests the checker answers for the editor.
@@ -139,9 +143,12 @@ pub(super) async fn serve(
                 return;
             };
             let (checker, writing) = rpc::writer(stdin);
+            let documents = Arc::new(Documents::default());
             let proxy = Arc::new(Proxy {
                 settings: Settings::new(editor_answers),
-                references: Arc::new(References::new(given)),
+                references: Arc::new(References::new(given, Arc::clone(&documents))),
+                code_actions: CodeActions::new(Arc::clone(&documents)),
+                documents,
             });
             let answering =
                 from_checker(stdout, checker.clone(), router.clone(), Arc::clone(&proxy));
@@ -195,7 +202,9 @@ async fn idle(
 /// What the server keeps between the editor's messages and the checker's.
 struct Proxy {
     settings: Settings,
+    documents: Arc<Documents>,
     references: Arc<References>,
+    code_actions: CodeActions,
 }
 
 /// Hands the router's messages to the checker: `initialize` as the checker needs it, after
@@ -240,7 +249,8 @@ async fn to_checker(
             }
             continue;
         }
-        proxy.references.read(&message);
+        proxy.documents.read(&message);
+        proxy.code_actions.ask(&message);
         let method = message.method.clone();
         drop(checker.send(message));
         if method.as_deref() == Some("exit") {
@@ -268,7 +278,7 @@ async fn from_checker(
         match (&message.id, message.method.as_deref()) {
             (Some(_), None) => {
                 if let Some(answer) = proxy.references.answered(message) {
-                    drop(router.send(answer));
+                    drop(router.send(proxy.code_actions.answered(answer)));
                 }
             }
             (Some(id), Some("workspace/configuration")) => {
