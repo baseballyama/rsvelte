@@ -2,7 +2,7 @@
 //! reports in a component before TypeScript's findings.
 
 use crate::typecheck::Native;
-use crate::typecheck_events::check;
+use crate::typecheck_events::{check, check_with};
 
 /// The compiler's first error of a component, or its warnings, in TypeScript and in JavaScript,
 /// with the hint svelte-check adds to an error in a JavaScript script. svelte-check 4.7.8
@@ -84,6 +84,29 @@ fn typecheck_reports_the_compilers_errors_and_warnings() {
          https://svelte.dev/e/css_unused_selector\n\
          \nFound 9 errors in 6 files.\n"
             .native(),
+    );
+}
+
+/// A project with only warnings passes, and fails with `--fail-on-warnings`, as svelte-check
+/// 4.7.8 exits with 1 under the same flag. The report is the same either way.
+#[test]
+fn typecheck_fails_on_warnings_when_asked() {
+    let files = [(
+        "src/Image.svelte",
+        "<script lang=\"ts\">\n\tlet n = $state(1);\n</script>\n<img src=\"x.png\">\n",
+    )];
+    let warning = "src/Image.svelte(4,1): warning a11y_missing_attribute: `<img>` element should \
+                   have an alt attribute\nhttps://svelte.dev/e/a11y_missing_attribute\n"
+        .native();
+    assert_eq!(check_with(&files, &[]), (Some(0), warning.clone()));
+    assert_eq!(
+        check_with(&files, &["--fail-on-warnings"]),
+        (Some(1), warning)
+    );
+    let clean = [("src/Clean.svelte", "<p>a</p>\n")];
+    assert_eq!(
+        check_with(&clean, &["--fail-on-warnings"]),
+        (Some(0), String::new())
     );
 }
 
