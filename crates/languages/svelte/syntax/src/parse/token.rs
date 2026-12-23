@@ -78,6 +78,8 @@ impl Parser<'_, '_> {
         let recorded = self.builder.recorded();
         let end_offset = recorded.end().map_or(end_offset, |end| end.max(end_offset));
         let mut at = start_offset;
+        // Each one, and the whitespace before it.
+        self.component.tokens.reserve(2 * recorded.count() + 1);
         for r in recorded.iter() {
             let tokens = &mut self.component.tokens;
             tokens.push(TokenType::Whitespace, Span::new(at, r.span.start_offset));
