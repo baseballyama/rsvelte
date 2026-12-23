@@ -741,6 +741,13 @@ https://svelte.dev/e/script_reserved_attribute
   <p>content</p>
 </svelte:boundary>
 
+=== 125 format/decorator-in-a-template-expression.svelte	error.txt
+Unexpected character '@'
+https://svelte.dev/e/js_parse_error
+> 1 | <p>{class A { @d m() {} }}</p>
+    |              ^
+  2 |
+
 === 281 lint-env/no-sveltekit/src/nav.svelte	svelte
 <script>
   import { goto } from "$app/navigation";
