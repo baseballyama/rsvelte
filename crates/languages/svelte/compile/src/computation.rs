@@ -94,24 +94,40 @@ impl Artifact for MappedStylesheet {
     const NAME: &'static str = "svelte.css.development.mapped";
 
     fn compute(context: &DocumentContext<'_>) -> Self::Output {
-        let input = component_input(context)?;
-        let analysis = context.get::<Analyzed>().as_ref()?;
-        let identity = context.get::<Identified>().as_ref().ok()?;
-        let sheet = input.style?;
-        let hash = identity.stylesheet_hash.as_deref()?;
-        let (code, url) = rsvelte_stylesheet_compile::scope::render_mapped(
-            input.source_text,
-            sheet,
-            &analysis.stylesheet_used,
-            &analysis.stylesheet_scoped,
-            hash,
-            input.filename,
-        );
+        let (code, map) = mapped_stylesheet(context, true)?;
         if code.is_empty() {
             return Some(code);
         }
+        let url = rsvelte_stylesheet_compile::scope::source_mapping_url(&map);
         Some(format!("{code}\n/*# sourceMappingURL={url} */"))
     }
+}
+
+/// The scoped stylesheet unminified, and its source map as JSON: a development one keeps the rules
+/// it would empty.
+pub(crate) fn mapped_stylesheet(
+    context: &DocumentContext<'_>,
+    dev: bool,
+) -> Option<(String, String)> {
+    let input = component_input(context)?;
+    let analysis = context.get::<Analyzed>().as_ref()?;
+    let identity = context.get::<Identified>().as_ref().ok()?;
+    let sheet = input.style?;
+    let hash = identity.stylesheet_hash.as_deref()?;
+    let mode = if dev {
+        rsvelte_stylesheet_compile::scope::RenderMode::Development
+    } else {
+        rsvelte_stylesheet_compile::scope::RenderMode::Preserve
+    };
+    Some(rsvelte_stylesheet_compile::scope::render_mapped(
+        input.source_text,
+        sheet,
+        &analysis.stylesheet_used,
+        &analysis.stylesheet_scoped,
+        hash,
+        mode,
+        input.filename,
+    ))
 }
 
 #[derive(Debug)]
@@ -165,7 +181,11 @@ impl Artifact for Validated {
             .get::<rsvelte_svelte_semantic::Resolved>()
             .as_ref()
             .expect("a parsed component is resolved");
+        let inject_stylesheet = context
+            .facet::<CompileConfiguration>()
+            .is_some_and(|configuration| configuration.inject_stylesheet);
         crate::lower::validate(&input.into(), res)
+            .map(|validation| validation.configured(inject_stylesheet))
     }
 }
 

@@ -104,3 +104,15 @@ test("Vite's server build leaves the package to Node.js", async () => {
 	});
 	assert.equal(await compiled(join(out, 'main.js')), expected);
 });
+
+test("Vite's server build that bundles the package runs the WebAssembly module", async () => {
+	const out = join(app, 'server-bundled');
+	await vite({
+		root: app,
+		logLevel: 'silent',
+		configFile: false,
+		ssr: { noExternal: true },
+		build: { outDir: out, ssr: 'main.js' },
+	});
+	assert.equal(await compiled(join(out, 'main.js')), expected);
+});

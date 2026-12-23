@@ -1,6 +1,6 @@
 use rsvelte_kernel::source::positions::Span;
 
-use super::{base64, url};
+use super::{base64, json};
 
 #[test]
 fn base64_pads_like_btoa() {
@@ -11,19 +11,14 @@ fn base64_pads_like_btoa() {
 
 // `new MagicString(s)` with `remove(0, 7)`, `appendLeft(10, '.x')`, `remove(12, 20)` and a
 // location at 12, then `generateMap({ includeContent: true, source: 'a/App.svelte', file:
-// 'a/App.svelte' }).toUrl()` in magic-string 0.30.21.
+// 'a/App.svelte' }).toString()` in magic-string 0.30.21.
 #[test]
 fn a_map_matches_magic_string() {
     let source = "<style>p {}\n</style>";
     let edits = [(10, 10, ".x")];
-    let got = url(source, "a/App.svelte", &edits, Span::new(7, 12), &[12]);
-    let json = "{\"version\":3,\"file\":\"App.svelte\",\"sources\":[\"App.svelte\"],\"sourcesConten\
-     t\":[\"<style>p {}\\n</style>\"],\"names\":[],\"mappings\":\"AAAO,KAAG;\"}";
     assert_eq!(
-        got,
-        format!(
-            "data:application/json;charset=utf-8;base64,{}",
-            base64(json.as_bytes())
-        )
+        json(source, "a/App.svelte", &edits, Span::new(7, 12), &[12]),
+        "{\"version\":3,\"file\":\"App.svelte\",\"sources\":[\"App.svelte\"],\"sourcesConten\
+         t\":[\"<style>p {}\\n</style>\"],\"names\":[],\"mappings\":\"AAAO,KAAG;\"}"
     );
 }

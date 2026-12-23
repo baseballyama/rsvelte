@@ -50,6 +50,19 @@ test('a component compiles to the official code, stylesheet and warnings', () =>
 	}
 });
 
+test("css: 'injected' puts the stylesheet in the module, as the official compiler does", () => {
+	for (const generate of ['client', 'server'] as const) {
+		for (const dev of [false, true]) {
+			const options = { filename: 'src/App.svelte', generate, dev, css: 'injected' } as const;
+			const ours = rsvelte.compile(COMPONENT, options);
+			const theirs = official.compile(COMPONENT, options);
+			assert.equal(ast(ours.js.code), ast(theirs.js.code), `${generate} dev=${dev}`);
+			assert.equal(ours.css, null);
+			assert.equal(theirs.css, null);
+		}
+	}
+});
+
 test('a filename below rootDir, the working directory by default, is read relative to it', () => {
 	for (const options of [
 		{ filename: `${process.cwd()}/src/App.svelte` },
@@ -121,7 +134,7 @@ test('an option this compiler does not take throws, and its default is taken', (
 		() => rsvelte.compile('', { customElement: true }),
 		/takes `customElement` only as false/,
 	);
-	assert.throws(() => rsvelte.compile('', { css: 'injected' }), /takes `css` only as "external"/);
+	assert.throws(() => rsvelte.compile('', invalid({ css: 'none' })), /"external" or "injected"/);
 	assert.throws(
 		() => rsvelte.compile('', { outputFilename: 'App.js' }),
 		/does not take the option `outputFilename`/,
@@ -197,6 +210,28 @@ test("a preprocessor's map is merged under the compiler's, as the official one m
 		const theirs = traced(official.compile(COMPONENT, { filename, sourcemap: sourcemap as never }));
 		assert.deepEqual(ours, theirs);
 		assert.equal(ours.at.line, 3);
+	}
+});
+
+test("the stylesheet's source map is the official one", () => {
+	const lines = COMPONENT.split('\n').length;
+	const preprocessed = {
+		version: 3,
+		names: [],
+		sources: [''],
+		mappings: Array(lines).fill('AACA').join(';'),
+	};
+	for (const options of [
+		{ filename: `${process.cwd()}/src/App.svelte` },
+		{ filename: 'App.svelte', dev: true },
+		{ filename: 'App.svelte', generate: 'server' },
+		{ filename: 'App.svelte', sourcemap: preprocessed },
+	] as const) {
+		const ours = rsvelte.compile(COMPONENT, options).css!.map;
+		const theirs = official.compile(COMPONENT, options as never).css!.map;
+		assert.deepEqual({ ...ours }, { ...theirs });
+		assert.equal(String(ours), String(theirs));
+		assert.equal(ours.toUrl(), theirs.toUrl());
 	}
 });
 
