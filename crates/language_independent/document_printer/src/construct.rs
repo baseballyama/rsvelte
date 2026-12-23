@@ -76,7 +76,7 @@ impl LayoutInstructions {
         self.push(Node::BreakParent)
     }
 
-    /// The `index`th of the layouts [`LayoutInstructions::lower`] is given.
+    /// The `index`th layout the [`crate::Embedding`] that prints the document keeps.
     pub fn embedded(&mut self, index: u32) -> LayoutInstructionIdentifier {
         self.push(Node::Embedded(index))
     }
