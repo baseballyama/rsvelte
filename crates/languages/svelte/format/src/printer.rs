@@ -15,10 +15,12 @@
 use std::borrow::Cow;
 use std::sync::Arc;
 
-use oxc_allocator::Allocator;
+use oxc_allocator::{Allocator, ArenaVec};
 use oxc_formatter::JsFormatOptions;
-use oxc_formatter_core::{CoreFormatOptions, IndentStyle, LineEnding};
-use rsvelte_document_printer::{Embedding, LayoutInstructionIdentifier, LayoutInstructions};
+use oxc_formatter_core::{
+    CoreFormatOptions, FormatElement, FormatState, Formatter, IndentStyle, Interned, LineEnding,
+};
+use rsvelte_document_printer::{DocumentContext, Embedding, write};
 use rsvelte_kernel::diagnostics::{Diagnostic, Unsupported};
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
@@ -32,6 +34,11 @@ use rsvelte_typescript_tree::SyntaxError;
 use crate::options::{EndOfLine, Options, unported};
 
 type R<T> = Result<T, Unsupported>;
+
+/// One of Prettier's lines, or nothing, where a separator goes.
+type Line = fn(&mut Formatter<'_, '_, DocumentContext>);
+
+const fn nothing(_: &mut Formatter<'_, '_, DocumentContext>) {}
 
 /// # Errors
 ///
@@ -145,15 +152,17 @@ fn print(
     readings: unparsed::Readings,
     allocator: &Allocator,
 ) -> R<String> {
-    let mut docs = LayoutInstructions::new();
     let sorter = (options.tailwind.as_ref()).map(crate::tailwind::Tailwind::session_sorter);
+    let embedding = Embedding::with_tailwind_sorter(allocator, core, sorter);
+    let mut state: FormatState<'_, DocumentContext> = embedding.state();
     let mut f = Printer {
         c,
         options,
         source_text,
-        docs: &mut docs,
+        out: Formatter::new(&mut state),
+        printed: Vec::new(),
         embedder: javascript::Embedder {
-            embedding: Embedding::with_tailwind_sorter(allocator, core, sorter),
+            embedding,
             typescript: is_typescript(c, source_text),
             options: javascript_options(options, core),
             kept: Vec::new(),
@@ -165,7 +174,6 @@ fn print(
             .svelte_option_flag(source_text, "preserveWhitespace")
             .unwrap_or(false),
         last_in_block: None,
-        buffers: Vec::new(),
         ignore: Ignore::default(),
         readings,
         comments: (c.tokens.iter())
@@ -173,11 +181,11 @@ fn print(
             .map(|t| t.span)
             .collect(),
     };
-    let root = f.top_level()?;
+    f.top_level()?;
     refuse_lost_comments(&f.comments, &mut f.embedder.kept, &mut f.embedder.dropped)?;
-    let embedding = f.embedder.embedding;
+    let elements = f.out.into_vec();
     // Room for output a quarter longer than its source, so the buffer seldom grows.
-    embedding.print(&docs, root, text.len() + text.len() / 4)
+    (f.embedder.embedding).finish(elements, text.len() + text.len() / 4)
 }
 
 /// The options oxc's printer and formatters share.
@@ -354,7 +362,10 @@ struct Printer<'a: 'x, 'd, 'x> {
     c: &'a Component,
     options: &'a Options,
     source_text: &'a str,
-    docs: &'d mut LayoutInstructions,
+    /// The document's elements so far, in order.
+    out: Formatter<'d, 'x, DocumentContext>,
+    /// The root's `<script>` and `<style>` tags, printed before the markup they are placed in.
+    printed: Vec<FormatElement<'x>>,
     embedder: javascript::Embedder<'x>,
     /// The plugin's mutable `raw` of each text node, once it differs from the source.
     text: Vec<Option<Cow<'a, str>>>,
@@ -365,13 +376,42 @@ struct Printer<'a: 'x, 'd, 'x> {
     preserve_whitespace: bool,
     /// The last child, ignoring blank text, of the block element being printed.
     last_in_block: Option<TemplateNodeIdentifier>,
-    /// Emptied lists of child layouts, kept so each text node and child list does not allocate.
-    buffers: Vec<Vec<LayoutInstructionIdentifier>>,
     ignore: Ignore,
     /// How the plugin's parsers read the top-level scripts.
     readings: unparsed::Readings,
     /// Every JavaScript comment's span, in order.
     comments: Vec<Span>,
+}
+
+impl<'x> Printer<'_, '_, 'x> {
+    /// What `write` writes, as one element.
+    fn layout(
+        &mut self,
+        write: impl FnOnce(&mut Formatter<'_, 'x, DocumentContext>),
+    ) -> FormatElement<'x> {
+        FormatElement::Interned(Interned::new(self.out.format_to_vec(write)))
+    }
+
+    /// What `write` writes, taken back off the elements as one, for a part placed later.
+    fn captured(&mut self, write: impl FnOnce(&mut Self) -> R<()>) -> R<FormatElement<'x>> {
+        let start = self.out.elements().len();
+        write(self)?;
+        let layout =
+            ArenaVec::from_iter_in(self.out.elements()[start..].iter().cloned(), &self.out);
+        self.out.replace_end(start, &[]);
+        Ok(FormatElement::Interned(Interned::new(layout)))
+    }
+}
+
+/// Prettier's `replaceEndOfLine(text, literalline)`: the lines of `text` with a literal line
+/// between each two.
+fn literal_lines(f: &mut Formatter<'_, '_, DocumentContext>, text: &str) {
+    for (i, line) in text.split('\n').enumerate() {
+        if i > 0 {
+            write::literalline(f);
+        }
+        write::text(f, line);
+    }
 }
 
 impl Printer<'_, '_, '_> {

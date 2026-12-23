@@ -1,24 +1,27 @@
+use oxc_formatter_core::FormatElement;
+use rsvelte_document_printer::write::{self, Container};
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 
 use super::children::Child;
 use super::whitespace::only_ws;
 use super::{
-    Attribute, AttributeKind, AttributeValue, Component, Cow, ElementKind,
-    LayoutInstructionIdentifier, Part, Printer, R, ScriptParser, Span, TagAttributes, TemplateNode,
-    TemplateNodeIdentifier, Unsupported, script_parser,
+    Attribute, AttributeKind, AttributeValue, Component, Cow, ElementKind, Line, Part, Printer, R,
+    ScriptParser, Span, TagAttributes, TemplateNode, TemplateNodeIdentifier, Unsupported,
+    literal_lines, script_parser,
 };
 use crate::options::Part as SortPart;
 
-impl Printer<'_, '_, '_> {
+impl<'x> Printer<'_, '_, 'x> {
     /// `printTopLevelParts`: options, scripts, markup and styles in `svelteSortOrder`, or in the
     /// source's order without one.
-    pub(super) fn top_level(&mut self) -> R<LayoutInstructionIdentifier> {
+    pub(super) fn top_level(&mut self) -> R<()> {
         self.refuse_moved_comments()?;
         let c = self.c;
         for span in hoisted(c) {
             self.refuse_unembedded(span)?;
         }
         let mut root = c.children(c.root).to_vec();
+        // Each `<script>` and `<style>`, whose tag is the same index of `self.printed`.
         let mut hoisted = Vec::new();
         for script in c.scripts() {
             let comments = self.leading_comments(&mut root, script.span.start_offset);
@@ -41,10 +44,8 @@ impl Printer<'_, '_, '_> {
                     self.script_body(script.content, program)?
                 }
             };
-            let attributes = self.tag_attributes(&script.attributes);
-            let tag = self.embed_tag("script", attributes, body);
-            let tag = self.with_comments(&comments, tag);
-            hoisted.push((SortPart::Scripts, script.span, tag));
+            self.root_tag("script", &comments, &script.attributes, body)?;
+            hoisted.push((SortPart::Scripts, script.span));
         }
         if let Some(style) = &c.style {
             let comments = self.leading_comments(&mut root, style.span.start_offset);
@@ -55,55 +56,75 @@ impl Printer<'_, '_, '_> {
             } else {
                 self.style_body(style.content, &style.attributes)?
             };
-            let attributes = self.tag_attributes(&style.attributes);
-            let tag = self.embed_tag("style", attributes, body);
-            let tag = self.with_comments(&comments, tag);
-            hoisted.push((SortPart::Styles, style.span, tag));
+            self.root_tag("style", &comments, &style.attributes, body)?;
+            hoisted.push((SortPart::Styles, style.span));
         }
+        // `insertPragma`: `<!-- @format -->` on a line of its own above the rest.
         let pragma = self.options.insert_pragma && !super::has_pragma(self.source_text);
+        if pragma {
+            write::lit(&mut self.out, "<!-- @format -->");
+            write::hardline(&mut self.out);
+        }
         let Some(order) = self.options.svelte_sort_order.0 else {
-            let markup = self.in_source_order(&root, &hoisted)?;
-            return Ok(self.with_pragma(pragma, markup));
+            return self.in_source_order(&root, &hoisted);
         };
         let (options, root) = self.svelte_options(root)?;
         let root: Vec<Child> = root.into_iter().map(Child::Node).collect();
         let root = self.merged_root(&root);
-        let markup = self.fragment(&root)?;
-        let mut parts = Vec::new();
+        write::open(&mut self.out, Container::Group);
+        // The plugin joins the parts with hard lines, and only groups them under a pragma.
+        let mut first = true;
+        let mut separate = |p: &mut Self| {
+            if !pragma && !std::mem::take(&mut first) {
+                write::hardline(&mut p.out);
+            }
+        };
         for part in order {
             match part {
-                SortPart::Options => parts.extend(options),
-                SortPart::Markup => parts.extend(markup),
+                SortPart::Options => {
+                    if let Some(options) = &options {
+                        separate(self);
+                        self.out.write_element(options.clone());
+                    }
+                }
+                SortPart::Markup => {
+                    if !self.is_empty_fragment(&root) {
+                        separate(self);
+                        self.fragment(&root)?;
+                    }
+                }
                 SortPart::Scripts | SortPart::Styles => {
-                    for &(_, _, tag) in hoisted.iter().filter(|h| h.0 == part) {
-                        let h = self.d().hardline();
-                        parts.push(self.cat(&[tag, h]));
+                    for (h, _) in hoisted.iter().enumerate().filter(|(_, h)| h.0 == part) {
+                        separate(self);
+                        self.out.write_element(self.printed[h].clone());
+                        write::hardline(&mut self.out);
                     }
                 }
             }
         }
-        if pragma {
-            // The plugin groups the parts without joining them here.
-            let parts = self.group(&parts);
-            return Ok(self.with_pragma(true, parts));
-        }
-        let sep = self.d().hardline();
-        let joined = self.d().join(sep, &parts);
-        Ok(self.group(&joined))
+        write::close(&mut self.out, Container::Group);
+        Ok(())
     }
 
-    /// `insertPragma`: `<!-- @format -->` on a line of its own above the rest.
-    fn with_pragma(
+    /// A root `<script>` or `<style>` under the comments moved above it, printed ahead of the
+    /// markup it is placed in.
+    fn root_tag(
         &mut self,
-        pragma: bool,
-        rest: LayoutInstructionIdentifier,
-    ) -> LayoutInstructionIdentifier {
-        if !pragma {
-            return rest;
-        }
-        let comment = self.lit("<!-- @format -->");
-        let h = self.d().hardline();
-        self.cat(&[comment, h, rest])
+        tag: &'static str,
+        comments: &[(Span, bool)],
+        attributes: &[TagAttributes],
+        body: FormatElement<'x>,
+    ) -> R<()> {
+        let printed = self.captured(|p| {
+            p.with_comments(comments);
+            let attributes = |p: &mut Self| {
+                p.tag_attributes(attributes);
+                Ok(())
+            };
+            p.embed_tag(tag, attributes, body)
+        })?;
+        self.printed.push(printed);
+        Ok(())
     }
 
     /// `svelteSortOrder: "none"`: each `<script>` and `<style>` goes back before the root node that
@@ -112,8 +133,8 @@ impl Printer<'_, '_, '_> {
     fn in_source_order(
         &mut self,
         root: &[TemplateNodeIdentifier],
-        hoisted: &[(SortPart, Span, LayoutInstructionIdentifier)],
-    ) -> R<LayoutInstructionIdentifier> {
+        hoisted: &[(SortPart, Span)],
+    ) -> R<()> {
         let c = self.c;
         let end = self.source_text.len() as u32;
         // The plugin parses the trimmed source, where whitespace alone at either end is no node.
@@ -140,13 +161,13 @@ impl Printer<'_, '_, '_> {
             {
                 by_end[h] = false;
                 placed[h] += 1;
-                children.insert(i, (Child::Printed(hoisted[h].2), hoisted[h].1));
+                children.insert(i, (Child::Printed(h), hoisted[h].1));
             } else if i + 1 == children.len()
                 && let Some(h) =
                     (0..hoisted.len()).find(|&h| hoisted[h].1.start_offset == span.end_offset)
             {
                 placed[h] += 1;
-                children.push((Child::Printed(hoisted[h].2), hoisted[h].1));
+                children.push((Child::Printed(h), hoisted[h].1));
             }
             i += 1;
         }
@@ -158,36 +179,39 @@ impl Printer<'_, '_, '_> {
         }
         let children: Vec<Child> = children.into_iter().map(|(c, _)| c).collect();
         let root = self.merged_root(&children);
-        let markup = self.fragment(&root)?;
-        Ok(markup.unwrap_or_else(|| self.d().nil()))
+        if self.is_empty_fragment(&root) {
+            return Ok(());
+        }
+        self.fragment(&root)
     }
 
     /// `<svelte:options …/>`, as the plugin prints it at the top or, unsorted, in place.
-    pub(super) fn options_tag(
-        &mut self,
-        identifier: TemplateNodeIdentifier,
-    ) -> R<LayoutInstructionIdentifier> {
+    pub(super) fn options_tag(&mut self, identifier: TemplateNodeIdentifier) -> R<()> {
         let c = self.c;
         let TemplateNode::Element { attributes, .. } = *c.node(identifier) else {
             unreachable!("an element")
         };
-        let mut inner = Vec::new();
         let attributes = attributes.get(&c.attributes);
-        for a in attributes {
-            let line = self.attribute_line(attributes.len() > 1);
-            let document = self.attribute(a, ElementKind::Other)?;
-            inner.push(self.cat(&[line, document]));
-        }
         let same_line = self.options.bracket_same_line;
-        if !same_line {
-            let line = self.d().line();
-            inner.push(self.d().dedent(line));
+        write::open(&mut self.out, Container::Group);
+        write::lit(&mut self.out, "<svelte:options");
+        write::open(&mut self.out, Container::Indent);
+        write::open(&mut self.out, Container::Group);
+        let attribute_line = self.attribute_line(attributes.len() > 1);
+        for a in attributes {
+            attribute_line(&mut self.out);
+            self.attribute(a, ElementKind::Other)?;
         }
-        let g = self.group(&inner);
-        let attributes = self.d().indent(g);
-        let open = self.lit("<svelte:options");
-        let close = self.lit(if same_line { " />" } else { "/>" });
-        Ok(self.group(&[open, attributes, close]))
+        if !same_line {
+            write::open(&mut self.out, Container::Dedent);
+            write::line(&mut self.out);
+            write::close(&mut self.out, Container::Dedent);
+        }
+        write::close(&mut self.out, Container::Group);
+        write::close(&mut self.out, Container::Indent);
+        write::lit(&mut self.out, if same_line { " />" } else { "/>" });
+        write::close(&mut self.out, Container::Group);
+        Ok(())
     }
 
     /// `printSvelteOptions` with `stripSvelteOptionsComment`: Svelte takes `<svelte:options>` out
@@ -196,10 +220,7 @@ impl Printer<'_, '_, '_> {
     fn svelte_options(
         &mut self,
         mut root: Vec<TemplateNodeIdentifier>,
-    ) -> R<(
-        Option<LayoutInstructionIdentifier>,
-        Vec<TemplateNodeIdentifier>,
-    )> {
+    ) -> R<(Option<FormatElement<'x>>, Vec<TemplateNodeIdentifier>)> {
         let c = self.c;
         let Some(at) = root
             .iter()
@@ -228,15 +249,22 @@ impl Printer<'_, '_, '_> {
                 break;
             }
         }
-        let tag = self.options_tag(identifier)?;
-        let h = self.d().hardline();
-        let mut doc = self.group(&[tag, h]);
-        if let Some(comment) = comment {
-            let comment = self.node(comment)?;
-            let h = self.d().hardline();
-            doc = self.group(&[comment, h, doc]);
-        }
-        Ok((Some(doc), root))
+        let options = self.captured(|p| {
+            if let Some(comment) = comment {
+                write::open(&mut p.out, Container::Group);
+                p.node(comment)?;
+                write::hardline(&mut p.out);
+            }
+            write::open(&mut p.out, Container::Group);
+            p.options_tag(identifier)?;
+            write::hardline(&mut p.out);
+            write::close(&mut p.out, Container::Group);
+            if comment.is_some() {
+                write::close(&mut p.out, Container::Group);
+            }
+            Ok(())
+        })?;
+        Ok((Some(options), root))
     }
 
     /// `removeAndGetLeadingComments`: the comments right above the root part that starts at
@@ -295,11 +323,11 @@ impl Printer<'_, '_, '_> {
     }
 
     /// `preformattedBody`: the text without its first and last line break, on a literal line.
-    fn preformatted(&mut self, content: Span) -> LayoutInstructionIdentifier {
+    fn preformatted(&mut self, content: Span) -> FormatElement<'x> {
         self.embedder.kept.push(content);
         let text = content.text(self.source_text);
         if text.is_empty() {
-            return self.d().nil();
+            return self.layout(|_| {});
         }
         let blank = |c: char| matches!(c, '\t' | '\x0C' | '\r' | ' ');
         let start = text
@@ -311,29 +339,23 @@ impl Printer<'_, '_, '_> {
             .rfind(|c: char| !blank(c))
             .filter(|&i| text[i..].starts_with('\n'))
             .unwrap_or(text.len());
-        let mut parts = vec![self.d().literalline()];
-        self.d().replace_end_of_line(&text[..end], &mut parts);
-        parts.push(self.d().hardline());
-        self.cat(&parts)
+        self.layout(|f| {
+            write::literalline(f);
+            literal_lines(f, &text[..end]);
+            write::hardline(f);
+        })
     }
 
     /// `embedTag`'s moved comments, each on its own line above the tag.
-    fn with_comments(
-        &mut self,
-        comments: &[(Span, bool)],
-        tag: LayoutInstructionIdentifier,
-    ) -> LayoutInstructionIdentifier {
-        let mut parts = Vec::new();
+    fn with_comments(&mut self, comments: &[(Span, bool)]) {
+        let source_text = self.source_text;
         for &(data, empty_line) in comments {
-            let text = format!("<!--{}-->", data.text(self.source_text));
-            parts.push(self.d().text(&text));
-            parts.push(self.d().hardline());
+            write::text_parts(&mut self.out, ["<!--", data.text(source_text), "-->"]);
+            write::hardline(&mut self.out);
             if empty_line {
-                parts.push(self.d().hardline());
+                write::hardline(&mut self.out);
             }
         }
-        parts.push(tag);
-        self.cat(&parts)
     }
 
     /// The plugin keeps `<!-- #endregion -->` below a `<script>`/`<style>`; that is not ported.
@@ -408,75 +430,76 @@ impl Printer<'_, '_, '_> {
     }
 
     /// A root `<script>` / `<style>`'s attributes, each after its attribute line.
-    fn tag_attributes(&mut self, attributes: &[TagAttributes]) -> Vec<LayoutInstructionIdentifier> {
-        let mut inner = Vec::with_capacity(attributes.len() + 1);
-        let many = attributes.len() > 1;
+    fn tag_attributes(&mut self, attributes: &[TagAttributes]) {
+        let source_text = self.source_text;
+        let attribute_line = self.attribute_line(attributes.len() > 1);
         for &(name, value) in attributes {
-            let line = self.attribute_line(many);
-            let a = match value {
-                None => {
-                    let source_text = self.source_text;
-                    self.d().text(name.text(source_text))
-                }
-                Some(v) => {
-                    let source_text = self.source_text;
-                    let mut parts = vec![self.d().text(name.text(source_text)), self.lit("=\"")];
-                    let value = super::attributes::in_double_quotes(v.text(source_text));
-                    self.d().replace_end_of_line(&value, &mut parts);
-                    parts.push(self.lit("\""));
-                    self.cat(&parts)
-                }
-            };
-            inner.push(self.cat(&[line, a]));
+            attribute_line(&mut self.out);
+            write::text(&mut self.out, name.text(source_text));
+            if let Some(v) = value {
+                write::lit(&mut self.out, "=\"");
+                let value = super::attributes::in_double_quotes(v.text(source_text));
+                literal_lines(&mut self.out, &value);
+                write::lit(&mut self.out, "\"");
+            }
         }
-        inner
     }
 
-    /// `embedTag`: the tag with its printed `attributes`, each after its attribute line, and
+    /// `embedTag`: the tag with the `attributes` it writes, each after its attribute line, and
     /// `body`.
     pub(super) fn embed_tag(
         &mut self,
         tag: &'static str,
-        mut inner: Vec<LayoutInstructionIdentifier>,
-        body: LayoutInstructionIdentifier,
-    ) -> LayoutInstructionIdentifier {
+        attributes: impl FnOnce(&mut Self) -> R<()>,
+        body: FormatElement<'x>,
+    ) -> R<()> {
+        write::open(&mut self.out, Container::Group);
+        write::open(&mut self.out, Container::Group);
+        write::lit(&mut self.out, "<");
+        write::lit(&mut self.out, tag);
+        write::open(&mut self.out, Container::Indent);
+        write::open(&mut self.out, Container::Group);
+        attributes(self)?;
         if !self.options.bracket_same_line {
-            let soft = self.d().softline();
-            inner.push(self.d().dedent(soft));
+            write::open(&mut self.out, Container::Dedent);
+            write::softline(&mut self.out);
+            write::close(&mut self.out, Container::Dedent);
         }
-        let g = self.group(&inner);
-        let attributes = self.d().indent(g);
-        let lt = self.lit("<");
-        let name = self.lit(tag);
-        let gt = self.lit(">");
-        let open = self.group(&[lt, name, attributes, gt]);
-        let close = self.d().text(&format!("</{tag}>"));
-        self.group(&[open, body, close])
+        write::close(&mut self.out, Container::Group);
+        write::close(&mut self.out, Container::Indent);
+        write::lit(&mut self.out, ">");
+        write::close(&mut self.out, Container::Group);
+        self.out.write_element(body);
+        write::text_parts(&mut self.out, ["</", tag, ">"]);
+        write::close(&mut self.out, Container::Group);
+        Ok(())
     }
 
     /// `[indent([hardline, body]), hardline]`, without the `indent` when
     /// `svelteIndentScriptAndStyle` is off. The plugin trims the body's trailing lines, which
-    /// [`Self::keep`] has stripped from its layout.
-    pub(super) fn indented_body(
-        &mut self,
-        body: LayoutInstructionIdentifier,
-    ) -> LayoutInstructionIdentifier {
-        let h = self.d().hardline();
-        let mut inner = self.cat(&[h, body]);
-        if self.options.svelte_indent_script_and_style {
-            inner = self.d().indent(inner);
-        }
-        let h = self.d().hardline();
-        self.cat(&[inner, h])
+    /// [`rsvelte_document_printer::Embedding::kept`] has stripped from its layout.
+    pub(super) fn indented_body(&mut self, body: FormatElement<'x>) -> FormatElement<'x> {
+        let indent = self.options.svelte_indent_script_and_style;
+        self.layout(|f| {
+            if indent {
+                write::open(f, Container::Indent);
+            }
+            write::hardline(f);
+            f.write_element(body);
+            if indent {
+                write::close(f, Container::Indent);
+            }
+            write::hardline(f);
+        })
     }
 
     /// `getAttributeLine`: each attribute on its own line under `singleAttributePerLine`, when
     /// there is more than one.
-    pub(super) fn attribute_line(&mut self, many: bool) -> LayoutInstructionIdentifier {
+    pub(super) fn attribute_line(&self, many: bool) -> Line {
         if self.options.single_attribute_per_line && many {
-            self.d().hardline()
+            write::hardline
         } else {
-            self.d().line()
+            write::line
         }
     }
 }

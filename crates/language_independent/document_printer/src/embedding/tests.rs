@@ -4,14 +4,14 @@ use oxc_formatter_core::{
     CoreFormatOptions, FormatElement, FormatState, Formatter, IndentWidth, LineMode,
 };
 
-use super::{Context, Embedding};
+use super::{DocumentContext, Embedding};
 use crate::LayoutInstructions;
 
 #[test]
 fn a_part_that_ends_with_a_hard_line_takes_the_document_line_after_it() {
     let allocator = Allocator::default();
     let mut embedding = Embedding::new(&allocator, CoreFormatOptions::default());
-    let context = Context {
+    let context = DocumentContext {
         options: embedding.options(),
     };
     let mut state = FormatState::new_with_session(context, embedding.session().clone());
@@ -38,7 +38,7 @@ fn a_part_that_ends_with_a_hard_line_takes_the_document_line_after_it() {
 fn a_part_the_document_refers_to_twice_prints_twice() {
     let allocator = Allocator::default();
     let mut embedding = Embedding::new(&allocator, CoreFormatOptions::default());
-    let context = Context {
+    let context = DocumentContext {
         options: embedding.options(),
     };
     let mut state = FormatState::new_with_session(context, embedding.session().clone());

@@ -2,6 +2,7 @@
 
 use std::num::NonZeroU32;
 
+use crate::write::is_printable_ascii;
 use crate::{GroupIdentifier, LayoutInstructionIdentifier, LayoutInstructions, LineKind, Node};
 
 impl LayoutInstructions {
@@ -75,7 +76,7 @@ impl LayoutInstructions {
         self.push(Node::BreakParent)
     }
 
-    /// The `index`th of the layouts [`LayoutInstructions::lower`] is given.
+    /// The `index`th layout the [`crate::Embedding`] that prints the document keeps.
     pub fn embedded(&mut self, index: u32) -> LayoutInstructionIdentifier {
         self.push(Node::Embedded(index))
     }
@@ -183,12 +184,4 @@ impl LayoutInstructions {
         }
         out
     }
-}
-
-/// Every byte is in `' '..='\x7F'`, so the text is its own static node.
-#[inline]
-fn is_printable_ascii(s: &str) -> bool {
-    // No early exit, so the loop vectorizes; non-ASCII text is rare.
-    s.bytes()
-        .fold(true, |ascii, b| ascii & (b.wrapping_sub(b' ') < 96))
 }
