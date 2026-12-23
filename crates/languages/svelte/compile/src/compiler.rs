@@ -28,6 +28,8 @@ pub struct CompileOptions {
     pub generate: Target,
     pub development: Development,
     pub preserve_whitespace: bool,
+    /// The `css: 'injected'` option.
+    pub inject_stylesheet: bool,
     pub css_hash: Option<Function<CssHash>>,
 }
 
@@ -38,8 +40,25 @@ impl Default for CompileOptions {
             generate: Target::Client,
             development: Development::default(),
             preserve_whitespace: false,
+            inject_stylesheet: false,
             css_hash: None,
         }
+    }
+}
+
+/// Whether the official `css` option, `"external"` (the default) or `"injected"`, injects the
+/// stylesheet.
+///
+/// # Errors
+///
+/// Any other value.
+pub fn injects_stylesheet(stylesheet: Option<&str>) -> Result<bool, String> {
+    match stylesheet {
+        None | Some("external") => Ok(false),
+        Some("injected") => Ok(true),
+        Some(other) => Err(format!(
+            "`css` is \"external\" or \"injected\", not {other:?}"
+        )),
     }
 }
 
@@ -65,12 +84,19 @@ impl Default for ModuleCompileOptions {
 pub struct CompileResult {
     pub js: JavaScript,
     /// The scoped stylesheet, when the component has one and does not inject it.
-    pub css: Option<String>,
+    pub css: Option<Stylesheet>,
     pub warnings: Vec<Diagnostic>,
 }
 
 #[derive(Debug)]
 pub struct JavaScript {
+    pub code: String,
+    /// A source map (version 3) from `code` to the source.
+    pub map: String,
+}
+
+#[derive(Debug)]
+pub struct Stylesheet {
     pub code: String,
     /// A source map (version 3) from `code` to the source.
     pub map: String,
@@ -88,6 +114,7 @@ pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, 
     let configuration = Arc::new(Configuration {
         css_hash: options.css_hash.clone(),
         preserve_whitespace: options.preserve_whitespace,
+        inject_stylesheet: options.inject_stylesheet,
     });
     // Every document of this registry is the one source, whatever its filename says.
     registry.provide::<CompileConfiguration>(
@@ -103,12 +130,17 @@ pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, 
         context.lines(LineBreaks::Newline),
         source_name(&options.filename),
     );
+    // Rendered again with its map, which only this entry point returns.
+    let stylesheet = compiled.stylesheet.and_then(|_| {
+        let (code, map) = crate::computation::mapped_stylesheet(&context, options.development.dev)?;
+        Some(Stylesheet { code, map })
+    });
     Ok(CompileResult {
         js: JavaScript {
             code: compiled.javascript.out,
             map,
         },
-        css: compiled.stylesheet.map(str::to_owned),
+        css: stylesheet,
         warnings: compiled.warnings.to_vec(),
     })
 }
