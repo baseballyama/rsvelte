@@ -18,6 +18,12 @@ pub(crate) fn slot_deprecated(at: &str) -> String {
 
 /// The report of a type check of `files` with svelte linked, its errors on stdout.
 pub(crate) fn check(files: &[(&str, &str)]) -> String {
+    check_with(files, &[]).1
+}
+
+/// The exit code and the report of `rsvelte typecheck` with `options` over `files`, with svelte
+/// linked.
+pub(crate) fn check_with(files: &[(&str, &str)], options: &[&str]) -> (Option<i32>, String) {
     let mut all = vec![(
         "tsconfig.json",
         r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
@@ -30,8 +36,12 @@ pub(crate) fn check(files: &[(&str, &str)]) -> String {
     link(svelte, project.0.join("node_modules/svelte"));
     let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
     std::fs::write(project.0.join("rsvelte.config.json"), config).expect("config");
-    let output = project.rsvelte(&["typecheck"]);
-    format!("{}{}", text(&output.stdout), text(&output.stderr))
+    let arguments: Vec<&str> = std::iter::once("typecheck")
+        .chain(options.iter().copied())
+        .collect();
+    let output = project.rsvelte(&arguments);
+    let report = format!("{}{}", text(&output.stdout), text(&output.stderr));
+    (output.status.code(), report)
 }
 
 /// A component's events are svelte2tsx's: a typed dispatcher's, an untyped one's as
