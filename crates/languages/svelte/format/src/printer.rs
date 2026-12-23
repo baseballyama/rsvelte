@@ -29,6 +29,7 @@ use rsvelte_svelte_syntax::syntax_tree::{
     TemplateNodeIdentifier, TokenType, decode_attribute,
 };
 use rsvelte_typescript_format::options::{indent_width, line_width};
+use rsvelte_typescript_semantic::semantic::Semantic;
 use rsvelte_typescript_tree::SyntaxError;
 
 use crate::options::{EndOfLine, Options, unported};
@@ -83,7 +84,7 @@ pub(crate) fn print_component(
                 Span::new(at, at + 1),
             )
         })?;
-        let rejected = module_syntax_errors(&reparsed, &normalized.text);
+        let rejected = module_syntax_errors(&Semantic::of_each_part(&reparsed.javascript));
         let options = Options {
             end_of_line: match options.end_of_line {
                 EndOfLine::Auto => guess_end_of_line(text),
@@ -451,9 +452,13 @@ mod whitespace;
 #[cfg(test)]
 mod tests;
 
-/// The errors a module rejects in `c`, in source order, outside the artifact database.
-pub(crate) fn module_syntax_errors(c: &Component, source_text: &str) -> Vec<SyntaxError> {
-    (rsvelte_svelte_semantic::resolve_alone(c, source_text).semantic())
-        .javascript_syntax_errors()
-        .to_vec()
+/// The errors a module rejects in `parts`, the [`Semantic::of_each_part`] of a component's tree,
+/// in source order.
+pub(crate) fn module_syntax_errors(parts: &[Semantic]) -> Vec<SyntaxError> {
+    let mut errors: Vec<SyntaxError> = (parts.iter())
+        .flat_map(Semantic::javascript_syntax_errors)
+        .cloned()
+        .collect();
+    errors.sort_by_key(SyntaxError::reported_at);
+    errors
 }
