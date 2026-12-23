@@ -23,6 +23,7 @@ impl Printer<'_, '_, '_> {
             name,
             attributes,
             self_closing: did_self_close,
+            regular,
             ..
         } = *self.c.node(identifier)
         else {
@@ -43,7 +44,11 @@ impl Printer<'_, '_, '_> {
         }
         let children = self.children(identifier);
         let is_empty = children.iter().all(|&c| self.is_empty_text(c));
-        let kind = self.element_kind(name);
+        let kind = if regular {
+            ElementKind::Regular
+        } else {
+            ElementKind::Other
+        };
         let is_doctype = name.eq_ignore_ascii_case("!DOCTYPE");
         let self_closing = is_empty
             && (did_self_close
@@ -117,30 +122,16 @@ impl Printer<'_, '_, '_> {
             Some((_, _, dangling)) => self.dangling_comments(dangling, &mut attribute_docs),
             None => false,
         };
-        // What the children see: Svelte's `parent_is_head` and `parent_is_shadowroot_template`.
-        let context = (
-            match (name, kind) {
-                ("svelte:head", _) => true,
-                (_, ElementKind::Regular) => false,
-                _ if rsvelte_svelte_syntax::names::is_component_name(name) => false,
-                _ => self.in_head,
-            },
-            self.in_shadow_root
-                || (kind == ElementKind::Regular
-                    && attributes.iter().any(|a| {
-                        a.kind == AttributeKind::Attribute
-                            && a.name.text(self.source_text) == "shadowrootmode"
-                    })),
-            self.is_block(identifier)
-                .then(|| {
-                    children
-                        .iter()
-                        .rev()
-                        .copied()
-                        .find(|&c| !self.is_empty_text(c))
-                })
-                .flatten(),
-        );
+        let last_in_block = self
+            .is_block(identifier)
+            .then(|| {
+                children
+                    .iter()
+                    .rev()
+                    .copied()
+                    .find(|&c| !self.is_empty_text(c))
+            })
+            .flatten();
         let same_line = self.options.bracket_same_line;
         let lt = self.lit("<");
         let name_doc = self.d().text(name);
@@ -186,7 +177,7 @@ impl Printer<'_, '_, '_> {
         let close_full = self.d().text_parts(&["</", name, ">"]);
 
         if hug_start && hug_end {
-            let body = self.element_body(children, is_empty, empty_line, in_pre, context)?;
+            let body = self.element_body(children, is_empty, empty_line, in_pre, last_in_block)?;
             let gt = self.lit(">");
             let close_open = self.d().text_parts(&["</", name]);
             let inner = self.group(&[gt, body, close_open]);
@@ -240,7 +231,7 @@ impl Printer<'_, '_, '_> {
         };
 
         if hug_start {
-            let body = self.element_body(children, is_empty, empty_line, in_pre, context)?;
+            let body = self.element_body(children, is_empty, empty_line, in_pre, last_in_block)?;
             let gt = self.lit(">");
             let inner = self.group(&[gt, body]);
             let indentation = if trailing_line_comment {
@@ -255,7 +246,7 @@ impl Printer<'_, '_, '_> {
             return Ok(self.group(&parts));
         }
         if hug_end {
-            let body = self.element_body(children, is_empty, empty_line, in_pre, context)?;
+            let body = self.element_body(children, is_empty, empty_line, in_pre, last_in_block)?;
             let close_open = self.d().text_parts(&["</", name]);
             let inner = self.group(&[body, close_open]);
             let indentation = self.cat(&[sep_start, inner]);
@@ -269,7 +260,7 @@ impl Printer<'_, '_, '_> {
             parts.push(self.lit(">"));
             return Ok(self.group(&parts));
         }
-        let body = self.element_body(children, is_empty, empty_line, in_pre, context)?;
+        let body = self.element_body(children, is_empty, empty_line, in_pre, last_in_block)?;
         let gt = self.lit(">");
         let mut parts = opening.to_vec();
         if is_empty {
@@ -289,7 +280,7 @@ impl Printer<'_, '_, '_> {
         is_empty: bool,
         empty_line: bool,
         in_pre: bool,
-        (in_head, in_shadow_root, last_in_block): (bool, bool, Option<TemplateNodeIdentifier>),
+        last_in_block: Option<TemplateNodeIdentifier>,
     ) -> R<LayoutInstructionIdentifier> {
         if is_empty {
             return Ok(if empty_line {
@@ -300,26 +291,15 @@ impl Printer<'_, '_, '_> {
                 self.d().nil()
             });
         }
-        let saved = (
-            self.in_pre,
-            self.in_head,
-            self.in_shadow_root,
-            self.last_in_block,
-        );
-        (self.in_head, self.in_shadow_root, self.last_in_block) =
-            (in_head, in_shadow_root, last_in_block);
+        let saved = (self.in_pre, self.last_in_block);
+        self.last_in_block = last_in_block;
         let docs = if in_pre {
             self.pre(children).map(|d| vec![d])
         } else {
             self.in_pre = false;
             self.print_children(children)
         };
-        (
-            self.in_pre,
-            self.in_head,
-            self.in_shadow_root,
-            self.last_in_block,
-        ) = saved;
+        (self.in_pre, self.last_in_block) = saved;
         let docs = docs?;
         let d = self.cat(&docs);
         self.give_buffer(docs);
@@ -394,7 +374,7 @@ impl Printer<'_, '_, '_> {
     fn keeps_edge_whitespace(&self, identifier: TemplateNodeIdentifier, in_pre: bool) -> bool {
         self.options.markup_whitespace_sensitivity == WhitespaceSensitivity::Strict
             || self.preserve_whitespace
-            || (self.in_head && self.element_name(identifier) == Some("title"))
+            || (self.element_name(identifier) == Some("title") && !self.is_regular(identifier))
             || in_pre
     }
 

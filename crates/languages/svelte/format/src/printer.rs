@@ -109,12 +109,15 @@ pub(crate) fn print_component(
         },
     };
     // Prettier's printer writes every `\n` as the chosen line ending.
-    let printed = if eol == "\n" {
+    let mut printed = if eol == "\n" {
         printed
     } else {
         printed.replace('\n', eol)
     };
-    Ok(format!("{bom}{printed}"))
+    if !bom.is_empty() {
+        printed.insert_str(0, bom);
+    }
+    Ok(printed)
 }
 
 /// The component as the plugin reads it, as
@@ -158,8 +161,6 @@ fn print(
         },
         text: vec![None; c.nodes.len()],
         in_pre: false,
-        in_head: false,
-        in_shadow_root: false,
         preserve_whitespace: c
             .svelte_option_flag(source_text, "preserveWhitespace")
             .unwrap_or(false),
@@ -349,10 +350,6 @@ fn refuse_lost_comments(
 }
 
 /// The component outlives the arena its layouts are built in, so they may borrow its trees.
-#[expect(
-    clippy::struct_excessive_bools,
-    reason = "each answers a question the plugin asks of the path or the root"
-)]
 struct Printer<'a: 'x, 'd, 'x> {
     c: &'a Component,
     options: &'a Options,
@@ -363,10 +360,6 @@ struct Printer<'a: 'x, 'd, 'x> {
     text: Vec<Option<Cow<'a, str>>>,
     /// The plugin's `isPreTagContent(path)`.
     in_pre: bool,
-    /// Svelte's `parent_is_head`: a `<title>` here is a `TitleElement`.
-    in_head: bool,
-    /// Svelte's `parent_is_shadowroot_template`: a `<slot>` here is a `RegularElement`.
-    in_shadow_root: bool,
     /// `<svelte:options preserveWhitespace>`, under which Svelte keeps an element's edge
     /// whitespace.
     preserve_whitespace: bool,

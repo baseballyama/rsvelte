@@ -4,8 +4,8 @@ use super::children::Child;
 use super::whitespace::only_ws;
 use super::{
     Attribute, AttributeKind, AttributeValue, Component, Cow, ElementKind,
-    LayoutInstructionIdentifier, LayoutInstructions, Part, Printer, R, ScriptParser, Span,
-    TagAttributes, TemplateNode, TemplateNodeIdentifier, Unsupported, script_parser,
+    LayoutInstructionIdentifier, Part, Printer, R, ScriptParser, Span, TagAttributes, TemplateNode,
+    TemplateNodeIdentifier, Unsupported, script_parser,
 };
 use crate::options::Part as SortPart;
 
@@ -454,18 +454,15 @@ impl Printer<'_, '_, '_> {
         self.group(&[open, body, close])
     }
 
-    /// `[indent([hardline, body]), hardline]` after trimming the body's trailing lines, without
-    /// the `indent` when `svelteIndentScriptAndStyle` is off.
+    /// `[indent([hardline, body]), hardline]`, without the `indent` when
+    /// `svelteIndentScriptAndStyle` is off. The plugin trims the body's trailing lines, which
+    /// [`Self::keep`] has stripped from its layout.
     pub(super) fn indented_body(
         &mut self,
         body: LayoutInstructionIdentifier,
     ) -> LayoutInstructionIdentifier {
-        let mut v = vec![body];
-        self.d().trim_right(&mut v, LayoutInstructions::is_line);
         let h = self.d().hardline();
-        let mut inner = vec![h];
-        inner.extend(v);
-        let mut inner = self.cat(&inner);
+        let mut inner = self.cat(&[h, body]);
         if self.options.svelte_indent_script_and_style {
             inner = self.d().indent(inner);
         }
