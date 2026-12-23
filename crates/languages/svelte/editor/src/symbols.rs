@@ -46,7 +46,7 @@ impl Task for Symbols {
     }
 
     fn run(&self, context: &DocumentContext<'_>, out: &mut TaskOutput) {
-        match rsvelte_svelte_syntax::parsed_reading_scripts_as_typescript(context) {
+        match rsvelte_svelte_syntax::parsed_for_editor(context) {
             Ok(component) => {
                 let text = context.source_text();
                 out.file("symbols.json", json(&symbols(component, text), text, ""));

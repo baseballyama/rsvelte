@@ -1,4 +1,4 @@
-# svelte.selection/default: 34615 match
+# svelte.selection/default: 34619 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	unexpected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-input.svelte	unexpected
@@ -74,7 +74,6 @@ svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/v
 svelte/headscale-ui/src/routes/devices.html/+page.svelte	unexpected
 svelte/headscale-ui/src/routes/users.html/+page.svelte	unexpected
 svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-animations-transitions-typechecks/input.svelte	unexpected
-svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element-error/input.svelte	unexpected
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-const-reassign.svelte	unexpected
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-store.svelte	unexpected
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-module-store.svelte	unexpected
@@ -1010,7 +1009,6 @@ svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_entry/test_runes_effect_pre_i
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_entry/test_runes_state_direct_in_template_expr/758e6d341c38abc0.svelte	unexpected
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_entry/test_runes_state_nested_in_use_directive/6c9d5612fde9e2b7.svelte	unexpected
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_entry/test_runes_top_level_await_script/49271f79e39fb03c.svelte	unexpected
-svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_error_message_3135/a_template_error_is_the_bare_sentence_official_throws/a039318f158dc9bc.svelte	unexpected
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_export_modifier_kinds_3257/a_declaration_outside_the_allow_list_keeps_its_export/33c045d3de18a8cc.svelte	unexpected
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_export_modifier_kinds_3257/a_declaration_outside_the_allow_list_keeps_its_export/4f502367a85185f5.svelte	unexpected
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_export_modifier_kinds_3257/a_declaration_outside_the_allow_list_keeps_its_export/93aa98e8cfc269c9.svelte	unexpected
@@ -1574,8 +1572,6 @@ svelte/svelte/packages/svelte/tests/validator/samples/dollar-dollar-global-in-ma
 svelte/svelte/packages/svelte/tests/validator/samples/dollar-dollar-global-in-script/input.svelte	unexpected
 svelte/svelte/packages/svelte/tests/validator/samples/dollar-global-in-markup/input.svelte	unexpected
 svelte/svelte/packages/svelte/tests/validator/samples/dollar-global-in-script/input.svelte	unexpected
-svelte/svelte/packages/svelte/tests/validator/samples/dynamic-element-invalid-tag/input.svelte	unexpected
-svelte/svelte/packages/svelte/tests/validator/samples/dynamic-element-missing-tag/input.svelte	unexpected
 svelte/svelte/packages/svelte/tests/validator/samples/error-mode-warn/input.svelte	unexpected
 svelte/svelte/packages/svelte/tests/validator/samples/event-attribute/input.svelte	unexpected
 svelte/svelte/packages/svelte/tests/validator/samples/event-modifiers-invalid-nonpassive/input.svelte	unexpected

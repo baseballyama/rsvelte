@@ -122,3 +122,13 @@ fn the_task_formats_a_script_whose_generics_acorn_would_reject() {
         );
     }
 }
+
+// prettier-plugin-svelte throws where svelte's parser does: at a `<svelte:element>` without `this`.
+#[test]
+fn a_svelte_element_without_this_is_refused_as_the_plugin_refuses_it() {
+    let source_text = "<script lang=\"ts\">\n</script>\n\n<svelte:element />\n";
+    let error = format(source_text, &Options::default()).expect_err("svelte throws");
+    assert_eq!(error.code, "svelte_element_missing_this");
+    let output = task_output(source_text);
+    assert_eq!(output.diagnostics[0].code, "svelte_element_missing_this");
+}
