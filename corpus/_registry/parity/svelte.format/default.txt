@@ -1,5 +1,4 @@
-# svelte.format/default: 38325 match
-svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element-error/input.svelte	unexpected
+# svelte.format/default: 38329 match
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	refused
@@ -708,12 +707,9 @@ svelte/rsvelte-tests-core-3/unary_fallback_arm_4386/an_each_destructuring_defaul
 svelte/rsvelte-tests-core-3/unary_fallback_arm_4386/an_each_destructuring_default_takes_the_arm_upstream_takes/e84574dbf9a70b28.svelte	refused
 svelte/rsvelte-tests-core-3/unary_fallback_arm_4386/an_each_destructuring_default_takes_the_arm_upstream_takes/f142ae9ec51b3baf.svelte	refused
 svelte/rsvelte-tests-core-3/unary_fallback_arm_4386/the_each_host_matches_the_official_compiler/91449ab04ce00e73.svelte	refused
-svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_error_message_3135/a_template_error_is_the_bare_sentence_official_throws/a039318f158dc9bc.svelte	unexpected
 svelte/rsvelte/errors/js_parse_error_radix_number_cut_short.svelte	refused
 svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	refused
 svelte/rsvelte/pattern/issues/unary-snippet-parameter-default.svelte	refused
 svelte/svelte/packages/svelte/tests/parser-modern/samples/each-block-object-pattern-special-characters/input.svelte	refused
 svelte/svelte/packages/svelte/tests/parser-modern/samples/each-block-object-pattern/input.svelte	refused
 svelte/svelte/packages/svelte/tests/runtime-runes/samples/each-block-default-arg/main.svelte	refused
-svelte/svelte/packages/svelte/tests/validator/samples/dynamic-element-invalid-tag/input.svelte	refused
-svelte/svelte/packages/svelte/tests/validator/samples/dynamic-element-missing-tag/input.svelte	unexpected

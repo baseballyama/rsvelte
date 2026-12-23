@@ -20,8 +20,8 @@ pub(super) struct SvelteOptions {
     pub(super) stylesheet_injected: bool,
 }
 
-/// What upstream's parser checks of the special elements: `<svelte:options>`, then each
-/// `<svelte:element>`'s `this`.
+/// What upstream's parser reads of the special elements: `<svelte:options>`, then the forms of
+/// a `<svelte:element>`'s `this` this port does not support.
 ///
 /// # Errors
 ///
@@ -50,22 +50,11 @@ fn check_element_tags(input: &CompileInput<'_>) -> Result<(), Diagnostic> {
         if element.kind != ElementKind::Metadata(Some(MetadataTag::Element)) {
             continue;
         }
-        let missing = |span| {
-            invalid(
-                "svelte_element_missing_this",
-                "`<svelte:element>` must have a 'this' attribute with a value",
-                span,
-            )
-        };
-        // Upstream's parser raises this at the element's start, and at a `this` with no value.
+        // The parser has raised a missing `this` and one with no value.
         let Some(tag) = element.this else {
-            let start = element.start_tag.start_offset;
-            return missing(Span::new(start, start));
+            continue;
         };
         let tag = &tree.attributes[tag];
-        if matches!(tag.value, AttributeValue::Boolean) {
-            return missing(tag.span);
-        }
         // Upstream keeps only the first chunk of `this="h{n}"`, which drops the rest of the tag.
         if matches!(&tag.value, AttributeValue::Interpolated(parts) if parts.len() > 1) {
             return unsupported(
