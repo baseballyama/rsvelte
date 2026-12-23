@@ -52,8 +52,8 @@ impl Default for CompileOptions {
 /// # Errors
 ///
 /// Any other value.
-pub fn injects_stylesheet(css: Option<&str>) -> Result<bool, String> {
-    match css {
+pub fn injects_stylesheet(stylesheet: Option<&str>) -> Result<bool, String> {
+    match stylesheet {
         None | Some("external") => Ok(false),
         Some("injected") => Ok(true),
         Some(other) => Err(format!(
