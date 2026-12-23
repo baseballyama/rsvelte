@@ -80,6 +80,9 @@ pub fn compile_module(
 pub struct Parsed {
     #[wasm_bindgen(js_name = ast)]
     pub syntax_tree: Option<String>,
+    /// A literal holds a bigint or a regular expression, which the reader revives.
+    #[wasm_bindgen(js_name = revive)]
+    pub needs_revival: bool,
     /// The report, as JSON.
     pub error: Option<String>,
 }
@@ -90,7 +93,8 @@ pub struct Parsed {
 pub fn parse(source: &str, loose: bool) -> Parsed {
     match rsvelte_svelte_compile::parse(source, loose) {
         Ok(syntax_tree) => Parsed {
-            syntax_tree: Some(syntax_tree),
+            syntax_tree: Some(syntax_tree.json),
+            needs_revival: syntax_tree.needs_revival,
             error: None,
         },
         Err(error) => {
@@ -98,6 +102,7 @@ pub fn parse(source: &str, loose: bool) -> Parsed {
             report(&mut json, &LineIndex::new(source), &error);
             Parsed {
                 syntax_tree: None,
+                needs_revival: false,
                 error: Some(json.finish()),
             }
         }

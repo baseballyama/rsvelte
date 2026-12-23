@@ -26,7 +26,7 @@ pub use extension::EXTENSION;
 pub use identity::OutputIdentity;
 pub use input::{CompileInput, Development, Renderer, Target};
 pub use module::CompileModule;
-pub use parse::parse;
+pub use parse::{SyntaxTree, parse};
 pub use render_plan::RenderPlan;
 pub use task::{
     Compile, PLUGIN, compile_to_javascript, lower_document, register, register_with_configuration,

@@ -6,7 +6,7 @@
  *   version(): string,
  *   compile(source: string, filename?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown): string,
  *   compileModule(source: string, filename?: unknown, generate?: unknown, dev?: unknown): string,
- *   parse(source: string, loose: boolean): { ast?: string, error?: string, free(): void },
+ *   parse(source: string, loose: boolean): { ast?: string, revive: boolean, error?: string, free(): void },
  * }} Module
  */
 
@@ -24,7 +24,8 @@ export function wasmBinding(wasm) {
 		parse(source, loose) {
 			const parsed = wasm.parse(source, loose);
 			try {
-				return { ast: parsed.ast, error: parsed.error && JSON.parse(parsed.error) };
+				const error = parsed.error && JSON.parse(parsed.error);
+				return { ast: parsed.ast, revive: parsed.revive, error };
 			} finally {
 				parsed.free();
 			}
