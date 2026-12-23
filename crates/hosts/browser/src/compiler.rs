@@ -35,6 +35,7 @@ pub fn compile(
     dev: Option<bool>,
     hmr: Option<bool>,
     preserve_whitespace: Option<bool>,
+    css: Option<String>,
 ) -> Result<String, JsError> {
     let options = CompileOptions {
         generate: target(generate.as_deref())?,
@@ -44,6 +45,8 @@ pub fn compile(
         },
         filename: filename.unwrap_or_else(|| CompileOptions::default().filename),
         preserve_whitespace: preserve_whitespace.unwrap_or(false),
+        inject_stylesheet: rsvelte_svelte_compile::injects_stylesheet(css.as_deref())
+            .map_err(|error| JsError::new(&error))?,
         css_hash: None,
     };
     Ok(outcome(

@@ -18,6 +18,8 @@ pub struct Options {
     /// Read by `compile` alone, as the official `compileModule` reads no `hmr`.
     pub hmr: Option<bool>,
     pub preserve_whitespace: Option<bool>,
+    /// `"external"` or `"injected"`; read by `compile` alone.
+    pub css: Option<String>,
 }
 
 #[napi(object)]
@@ -78,6 +80,7 @@ pub fn compile(source: &str, options: Options) -> Result<Outcome, String> {
         },
         filename: filename(options.filename),
         preserve_whitespace: options.preserve_whitespace.unwrap_or(false),
+        inject_stylesheet: rsvelte_svelte_compile::injects_stylesheet(options.css.as_deref())?,
         css_hash: None,
     };
     Ok(outcome(
