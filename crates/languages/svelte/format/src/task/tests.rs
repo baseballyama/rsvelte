@@ -21,7 +21,7 @@ fn task_output(source_text: &str) -> TaskOutput {
 }
 
 #[test]
-fn format_gives_what_the_task_writes() {
+fn the_task_writes_what_format_gives_and_reports_what_it_refuses() {
     let source_text = "<script>let a=1</script>\n<p   class='x'>{a}</p>\n";
     let output = task_output(source_text);
     assert_eq!(output.files.len(), 1);
@@ -29,10 +29,6 @@ fn format_gives_what_the_task_writes() {
         format(source_text, &Options::default()).expect("formats"),
         output.files[0].text
     );
-}
-
-#[test]
-fn format_reports_what_the_task_reports() {
     let source_text = "<p>{</p>";
     let output = task_output(source_text);
     let error = format(source_text, &Options::default()).expect_err("does not parse");
@@ -41,6 +37,7 @@ fn format_reports_what_the_task_reports() {
         (&error.code, &error.message, error.span),
         (&reported.code, &reported.message, reported.span)
     );
+    assert!(output.files.is_empty());
 }
 
 #[test]

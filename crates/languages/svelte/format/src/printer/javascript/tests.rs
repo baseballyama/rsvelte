@@ -1,3 +1,5 @@
+use rsvelte_typescript_semantic::semantic::Semantic;
+
 use crate::options::Options;
 use crate::printer::{module_syntax_errors, print_component};
 
@@ -7,7 +9,7 @@ fn formatted(source_text: &str) -> String {
         &c,
         source_text,
         &Options::default(),
-        &module_syntax_errors(&c, source_text),
+        &module_syntax_errors(&Semantic::of_each_part(&c.javascript)),
     )
     .expect("prints")
 }
