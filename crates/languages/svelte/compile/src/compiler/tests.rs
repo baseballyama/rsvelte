@@ -42,7 +42,11 @@ fn compile_gives_what_the_task_writes() {
         };
         let result = compile(BUTTON, &options).expect("compiles");
         let mut files = vec![("js".to_owned(), result.js.code)];
-        files.extend(result.css.map(|stylesheet| ("css".to_owned(), stylesheet)));
+        files.extend(
+            result
+                .css
+                .map(|stylesheet| ("css".to_owned(), stylesheet.code)),
+        );
         assert_eq!(files, task_files(BUTTON, generate), "{generate:?}");
         assert!(
             result.js.map.starts_with("{\"version\":3"),
@@ -203,8 +207,30 @@ fn the_stylesheet_hash_comes_from_the_filename_or_else_from_the_stylesheet() {
             ..CompileOptions::default()
         };
         let stylesheet = compile(source, &options).expect("it compiles").css;
-        stylesheet.expect("a stylesheet")
+        stylesheet.expect("a stylesheet").code
     };
     assert!(class("Logo.svelte").contains("svelte-70rkpb"));
     assert!(class(UNKNOWN_FILENAME).contains("svelte-1erwqir"));
+}
+
+#[test]
+fn an_injected_stylesheet_is_in_the_module_and_no_file() {
+    let options = CompileOptions {
+        filename: "Button.svelte".to_owned(),
+        inject_stylesheet: injects_stylesheet(Some("injected")).expect("a value it takes"),
+        ..CompileOptions::default()
+    };
+    let result = compile(BUTTON, &options).expect("it compiles");
+    assert!(result.css.is_none());
+    // Minified, as svelte/compiler 5.62.0 adds it.
+    assert!(
+        result.js.code.contains("button.svelte-") && result.js.code.contains("{color:red;}"),
+        "{}",
+        result.js.code
+    );
+    assert_eq!(injects_stylesheet(Some("external")), Ok(false));
+    assert_eq!(
+        injects_stylesheet(Some("none")),
+        Err("`css` is \"external\" or \"injected\", not \"none\"".to_owned())
+    );
 }

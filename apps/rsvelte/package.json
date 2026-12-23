@@ -9,6 +9,7 @@
 	"files": [
 		"bin.js",
 		"binding.js",
+		"package-file.js",
 		"compiler.js",
 		"compiler.browser.js",
 		"compiler-api.js",

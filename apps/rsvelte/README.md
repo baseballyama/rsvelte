@@ -54,6 +54,19 @@ export default defineConfig(({ command }) => ({
 }));
 ```
 
+## In a browser
+
+A bundler that applies the `browser` condition of `exports`, as Vite does, bundles the
+WebAssembly build of `@rsvelte/rsvelte/compiler` and emits `rsvelte_bg.wasm` beside the code.
+The bundler `esbuild` does not emit the module, so copy it beside the bundle yourself:
+
+```sh
+cp node_modules/@rsvelte/rsvelte/generated/wasm/rsvelte_bg.wasm dist/
+```
+
+A server build runs the addon, or the WebAssembly module where the addon does not load, from the
+installed package, also when the build bundles the package into its output.
+
 ## The functions
 
 In these examples, `source` is the text of the file. `@rsvelte/rsvelte/compiler` has the API of

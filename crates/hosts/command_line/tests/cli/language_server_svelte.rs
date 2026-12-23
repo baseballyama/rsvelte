@@ -485,6 +485,7 @@ fn an_open_component_shows_the_code_it_compiles_to() {
     assert!(compiled["js"]["map"]["mappings"].is_string(), "{compiled}");
     let stylesheet = compiled["css"]["code"].as_str().unwrap_or_default();
     assert!(stylesheet.contains("button.svelte-"), "{stylesheet}");
+    assert_eq!(compiled["css"]["map"]["sources"], json!(["Counter.svelte"]));
     // A component the editor has not opened has no code to show.
     let other = root.join("src/Other.svelte");
     assert_eq!(

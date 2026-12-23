@@ -9,8 +9,8 @@ import { sourceMap } from './source-map.js';
  * @typedef {{ code: string, message: string, start: Position, end: Position }} Report
  * @typedef {{ code: string, map?: string }} Output
  * @typedef {{ compiled?: { js: Output, css?: Output | null, warnings: Report[] }, error?: Report }} Outcome
- * @typedef {{ filename?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown }} Options
- * @typedef {{ ast?: string | null, error?: Report | null }} Parsed
+ * @typedef {{ filename?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown }} Options
+ * @typedef {{ ast?: string | null, revive?: boolean, error?: Report | null }} Parsed
  * @typedef {{
  *   VERSION: string,
  *   compile(source: string, options: Options): Outcome,
@@ -25,7 +25,6 @@ import { sourceMap } from './source-map.js';
  * @type {Record<string, unknown>}
  */
 const DEFAULTS = {
-	css: 'external',
 	customElement: false,
 	discloseVersion: true,
 	modernAst: false,
@@ -35,6 +34,7 @@ const DEFAULTS = {
 };
 
 const COMPONENT = new Set([
+	'css',
 	'dev',
 	'filename',
 	'generate',
@@ -86,30 +86,38 @@ export function compiler(binding, installed) {
 			if (modern !== true) {
 				throw new Error('rsvelte/compiler parses to the modern AST only: pass `modern: true`');
 			}
-			const { ast, error } = binding.parse(source, Boolean(loose));
+			const { ast, revive, error } = binding.parse(source, Boolean(loose));
 			if (error) throw compileError(diagnostic(source, undefined, error));
-			return JSON.parse(/** @type {string} */ (ast), revive);
+			const tree = JSON.parse(/** @type {string} */ (ast));
+			// A walk costs a tree as much as its parse, so only a tree with such a literal pays.
+			if (revive) reviveLiterals(tree);
+			return tree;
 		},
 	};
 }
 
 /**
- * Gives a literal the value JSON cannot hold, a bigint or a regular expression, from the field that
- * holds it, as acorn does.
- * @param {string} _key
- * @param {any} value
+ * Gives each literal the value JSON cannot hold, a bigint or a regular expression, from the field
+ * that holds it, as acorn does.
+ * @param {unknown} tree
  */
-function revive(_key, value) {
-	if (value?.type !== 'Literal' || value.value !== null) return value;
-	if (typeof value.bigint === 'string') value.value = BigInt(value.bigint);
-	else if (value.regex) {
-		try {
-			value.value = new RegExp(value.regex.pattern, value.regex.flags);
-		} catch {
-			// A flag this engine does not know leaves the value null, as acorn does.
+function reviveLiterals(tree) {
+	const stack = [tree];
+	while (stack.length > 0) {
+		const value = /** @type {any} */ (stack.pop());
+		if (value === null || typeof value !== 'object') continue;
+		if (value.type === 'Literal' && value.value === null) {
+			if (typeof value.bigint === 'string') value.value = BigInt(value.bigint);
+			else if (value.regex) {
+				try {
+					value.value = new RegExp(value.regex.pattern, value.regex.flags);
+				} catch {
+					// A flag this engine does not know leaves the value null, as acorn does.
+				}
+			}
 		}
+		for (const key in value) stack.push(value[key]);
 	}
-	return value;
 }
 
 /**
@@ -129,10 +137,10 @@ function taken(options, names) {
 			);
 		}
 	}
-	const { generate, preserveWhitespace } = options;
+	const { generate, preserveWhitespace, css } = options;
 	const filename = relative(options);
 	if (generate === false) throw new Error('rsvelte/compiler does not take `generate: false` yet');
-	return { filename, generate, preserveWhitespace };
+	return { filename, generate, preserveWhitespace, css };
 }
 
 /**
@@ -166,7 +174,12 @@ function result(source, options, outcome) {
 			code: js.code,
 			map: sourceMap(/** @type {string} */ (js.map), source, options.sourcemap),
 		},
-		css: css ? { code: css.code, map: null } : null,
+		css: css
+			? {
+					code: css.code,
+					map: sourceMap(/** @type {string} */ (css.map), source, options.sourcemap),
+				}
+			: null,
 		warnings: warnings
 			.map((warning) => diagnostic(source, filename, warning, 'CompileWarning'))
 			.filter((warning) => filter(warning)),

@@ -52,7 +52,10 @@ impl Svelte {
                     code: result.js.code,
                     map: RawValue::from_string(result.js.map).ok(),
                 },
-                stylesheet: result.css.map(|code| Output { code, map: None }),
+                stylesheet: result.css.map(|stylesheet| Output {
+                    code: stylesheet.code,
+                    map: RawValue::from_string(stylesheet.map).ok(),
+                }),
             })
         });
         std::future::ready(Ok(compiled))
