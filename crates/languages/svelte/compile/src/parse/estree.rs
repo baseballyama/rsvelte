@@ -80,8 +80,7 @@ impl<'w> Writer<'w> {
             parentheses: Vec::new(),
             seen: 0,
             slot: ("", None),
-            // The JSON is about 16 times as long as the component.
-            buffer: CodeBuffer::with_capacity(source.len() * 16),
+            buffer: CodeBuffer::new(),
             formatter: CompactFormatter,
             lines,
             svelte_lines,
