@@ -108,6 +108,9 @@ pub(super) struct Builder {
     objects: Vec<u32>,
     /// Each shape's index in [`Self::objects`], if an object has it.
     object_of: Vec<u32>,
+    /// Each shape's last transition: the place of its key, and the shape it led to. Nodes of a
+    /// type take their keys in the same order, so this answers most before the map.
+    last: Vec<(usize, usize, u32)>,
     frames: Vec<Frame>,
 }
 
@@ -132,6 +135,7 @@ impl Builder {
             }],
             objects: Vec::new(),
             object_of: vec![NONE],
+            last: vec![(0, 0, 0)],
             frames: Vec::new(),
         }
     }
@@ -265,6 +269,11 @@ impl Builder {
     /// Two places of the same key make two shapes of the same keys, which read alike.
     fn transition_at(&mut self, (at, length): (usize, usize), key: &str) {
         let frame = self.frames.last_mut().expect("an object is open");
+        let last = &mut self.last[frame.count as usize];
+        if (last.0, last.1) == (at, length) {
+            frame.count = last.2;
+            return;
+        }
         let next = self.shapes.len() as u32;
         let shape = *self
             .transitions
@@ -279,7 +288,9 @@ impl Builder {
             });
             self.key_names.push(key.into());
             self.object_of.push(NONE);
+            self.last.push((0, 0, 0));
         }
+        self.last[frame.count as usize] = (at, length, shape);
         frame.count = shape;
     }
 

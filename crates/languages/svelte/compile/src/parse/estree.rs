@@ -44,8 +44,6 @@ pub(super) struct Writer<'w> {
     seen: u32,
     /// The field the next node is in, and its place when the field is a list.
     slot: (&'static str, Option<u32>),
-    /// A literal with a value JSON cannot hold was written.
-    needs_revival: bool,
 }
 
 #[derive(Clone, Copy)]
@@ -82,14 +80,12 @@ impl<'w> Writer<'w> {
             svelte_lines,
             typescript,
             program: None,
-            needs_revival: false,
         }
     }
 
     pub(super) fn finish(self) -> super::SyntaxTree {
         super::SyntaxTree {
             transfer: self.out.finish(),
-            needs_revival: self.needs_revival,
         }
     }
 

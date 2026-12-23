@@ -177,9 +177,6 @@ pub struct Parsed {
     pub literals: Option<String>,
     pub kinds: Option<String>,
     pub keys: Option<String>,
-    /// A literal holds a bigint or a regular expression, which the reader revives.
-    #[napi(js_name = "revive")]
-    pub needs_revival: bool,
     pub error: Option<Report>,
 }
 
@@ -199,7 +196,6 @@ pub fn parse(source: &str, loose: bool) -> Parsed {
                 literals: Some(literals),
                 kinds: Some(kinds),
                 keys: Some(keys),
-                needs_revival: syntax_tree.needs_revival,
                 error: None,
             }
         }
@@ -208,7 +204,6 @@ pub fn parse(source: &str, loose: bool) -> Parsed {
             literals: None,
             kinds: None,
             keys: None,
-            needs_revival: false,
             error: Some(report(&LineIndex::new(source), &error)),
         },
     }

@@ -23,9 +23,6 @@ use rsvelte_svelte_syntax::syntax_tree::{
 #[derive(Debug)]
 pub struct SyntaxTree {
     pub transfer: transfer::Transfer,
-    /// A literal holds a bigint or a regular expression, which JSON cannot hold: the reader
-    /// revives its `value` from its `bigint` or `regex` field.
-    pub needs_revival: bool,
 }
 
 impl SyntaxTree {

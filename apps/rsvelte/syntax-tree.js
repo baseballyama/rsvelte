@@ -57,8 +57,30 @@ function maker(text) {
 			return object;
 		};
 	}
+	if (keys.includes('bigint') || keys.includes('regex')) {
+		const literal = make;
+		make = (next) => revive(literal(next));
+	}
 	made.set(text, make);
 	return make;
+}
+
+/**
+ * Gives a literal the value JSON cannot hold: a bigint or a regular expression.
+ * @param {Record<string, any>} node
+ */
+function revive(node) {
+	if (node.type === 'Literal' && node.value === null) {
+		if (typeof node.bigint === 'string') node.value = BigInt(node.bigint);
+		else if (node.regex) {
+			try {
+				node.value = new RegExp(node.regex.pattern, node.regex.flags);
+			} catch {
+				// A flag this engine does not know leaves the value null, as acorn does.
+			}
+		}
+	}
+	return node;
 }
 
 /**

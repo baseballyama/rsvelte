@@ -86,18 +86,20 @@ pub struct Parsed {
     pub literals: Option<String>,
     pub kinds: Option<String>,
     pub keys: Option<String>,
-    /// A literal holds a bigint or a regular expression, which the reader revives.
-    #[wasm_bindgen(js_name = revive)]
-    pub needs_revival: bool,
     /// The report, as JSON.
     pub error: Option<String>,
 }
 
-/// Parses a component, with the loose parser for an editor when `loose`.
+/// Parses a component, with the loose parser for an editor when `loose`. The source comes as its
+/// UTF-8 bytes, which JavaScript's `TextEncoder` writes faster than the binding copies a string.
+///
+/// # Errors
+///
+/// `source` is not UTF-8.
 #[wasm_bindgen]
-#[must_use]
-pub fn parse(source: &str, loose: bool) -> Parsed {
-    match rsvelte_svelte_compile::parse(source, loose) {
+pub fn parse(source: &[u8], loose: bool) -> Result<Parsed, String> {
+    let source = std::str::from_utf8(source).map_err(|error| error.to_string())?;
+    Ok(match rsvelte_svelte_compile::parse(source, loose) {
         Ok(syntax_tree) => {
             let rsvelte_svelte_compile::Transfer {
                 tokens,
@@ -111,7 +113,6 @@ pub fn parse(source: &str, loose: bool) -> Parsed {
                 literals: Some(literals),
                 kinds: Some(kinds),
                 keys: Some(keys),
-                needs_revival: syntax_tree.needs_revival,
                 error: None,
             }
         }
@@ -123,11 +124,10 @@ pub fn parse(source: &str, loose: bool) -> Parsed {
                 literals: None,
                 kinds: None,
                 keys: None,
-                needs_revival: false,
                 error: Some(json.finish()),
             }
         }
-    }
+    })
 }
 
 fn target(generate: Option<&str>) -> Result<Target, JsError> {

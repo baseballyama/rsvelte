@@ -60,11 +60,3 @@ fn a_script_attribute_value_without_its_closing_quote_drops_its_last_character()
     assert!(json.contains(r#""value":[{"start":14,"end":15,"type":"Text","raw":"t","data":"t"}]"#));
     parse("<script lang= \"ts\"></script>", false).expect("whitespace may follow the `=`");
 }
-
-#[test]
-fn only_a_tree_with_a_bigint_or_a_regular_expression_needs_revival() {
-    let revival = |source: &str| parse(source, false).expect("parses").needs_revival;
-    assert!(!revival("<script>let a = 1, b = 'c';</script>{a}"));
-    assert!(revival("<script>let a = 1n;</script>"));
-    assert!(revival("{b.match(/a/g)}"));
-}

@@ -103,9 +103,6 @@ impl StructSerializer for Node<'_, '_> {
             return;
         }
         writer.slot = (key, None);
-        if self.kind == "Literal" && matches!(key, "bigint" | "regex") {
-            writer.needs_revival = true;
-        }
         if key == "optional" && self.typed || (self.kind, key) == ("TSModuleDeclaration", "kind") {
             return;
         }
