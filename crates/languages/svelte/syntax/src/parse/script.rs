@@ -254,15 +254,22 @@ impl Parser<'_, '_> {
 
     /// The script's program as Prettier's Svelte plugin and svelte-eslint-parser read it: as the
     /// compiler reads it, else as TypeScript, else what oxc recovered of it, else empty, keeping
-    /// its TypeScript errors; and whether it is TypeScript.
+    /// its TypeScript errors; and whether it is TypeScript. [`Scripts::ReadAsPrettier`] reads it
+    /// as TypeScript first, as the plugin's `babel-ts` does.
     fn program_read_as_typescript(
         &mut self,
         content: Span,
         source_type: SourceType,
     ) -> Result<(ProgramIdentifier, bool), SyntaxError> {
         let typescript = SourceType::ts().with_module(true);
+        let plugin = self.scripts == Scripts::ReadAsPrettier;
         let read = |builder: &mut TreeBuilder<'_>| {
-            if source_type.is_typescript() {
+            if source_type.is_typescript() || plugin {
+                let source_type = if source_type.is_typescript() {
+                    source_type
+                } else {
+                    typescript
+                };
                 return builder
                     .program_or_errors(content, source_type)
                     .map(|p| (p, true));
@@ -276,7 +283,7 @@ impl Parser<'_, '_> {
                 |program| Ok((program, false)),
             )
         };
-        let read = if self.scripts == Scripts::ReadAsPrettier {
+        let read = if plugin {
             self.builder.read_unread_by_acorn(read)
         } else {
             read(self.builder)

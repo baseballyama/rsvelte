@@ -116,6 +116,27 @@ fn a_script_the_compiler_rejects_is_formatted_as_the_plugin_reads_it() {
     assert_eq!(task_output(source_text).files[0].text, source_text);
 }
 
+// Babel throws on a private name a static and an instance member share, so the plugin keeps that
+// JavaScript body as written; typescript-estree reads on, as the test262 units record.
+#[test]
+fn a_private_name_a_static_and_an_instance_member_share_is_kept_from_babels_typescript_parser() {
+    let class = "\tclass C {\n\t\tset #f(v) {}\n\t\tstatic get #f() {}\n\t}\n";
+    let source_text = format!("<script>\n{class}</script>\n");
+    assert_eq!(
+        format(&source_text, &Options::default()).expect(&source_text),
+        source_text
+    );
+    let source_text = format!("<script lang=\"ts\">\n{class}</script>\n");
+    assert_eq!(
+        format(&source_text, &Options::default()).expect(&source_text),
+        concat!(
+            "<script lang=\"ts\">\n",
+            "  class C {\n    set #f(v) {}\n    static get #f() {}\n  }\n",
+            "</script>\n"
+        )
+    );
+}
+
 #[test]
 fn the_task_formats_a_script_whose_generics_acorn_would_reject() {
     // prettier-plugin-svelte 4.2.0 formats each: Svelte only strips `generics`.
