@@ -34,7 +34,7 @@
 	},
 	"allocs": 54678943,
 	"alloc_bytes": 12669426375,
-	"peak_live_growth_bytes": 4864141,
+	"peak_live_growth_bytes": 4866189,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
 			"calls": 14774,
@@ -448,10 +448,10 @@
 		}
 	},
 	"instructions": {
-		"arm64-linux": 5461657974
+		"arm64-linux": 5461874045
 	},
 	"load_instructions": {
-		"arm64-linux": 201349826
+		"arm64-linux": 201340974
 	},
 	"instruction_sample": {
 		"every": 20,
