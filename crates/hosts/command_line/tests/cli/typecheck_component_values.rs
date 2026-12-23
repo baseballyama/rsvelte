@@ -211,10 +211,11 @@ fn typecheck_binds_a_component_instance_as_a_svelte_component() {
         report,
         format!(
             "src/A.svelte(14,29): error TS2322: Type '{instance}' is not assignable to type \
-             '(SvelteComponent<Record<string, any>, any, any> & {{ blur(): void; }}) | undefined'.\n  \
-             Type '{instance}' is not assignable to type 'SvelteComponent<Record<string, any>, any, \
-             any> & {{ blur(): void; }}'.\n    Property 'blur' is missing in type '{instance}' but \
-             required in type '{{ blur(): void; }}'.\n\nFound 1 error in 1 file.\n"
+             '(SvelteComponent<Record<string, any>, any, any> & {{ blur(): void; }}) | \
+             undefined'.\n  Type '{instance}' is not assignable to type \
+             'SvelteComponent<Record<string, any>, any, any> & {{ blur(): void; }}'.\n    \
+             Property 'blur' is missing in type '{instance}' but required in type \
+             '{{ blur(): void; }}'.\n\nFound 1 error in 1 file.\n"
         )
         .native()
     );
