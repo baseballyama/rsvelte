@@ -12,6 +12,7 @@ export default defineConfig({
 		'corpus/**',
 		'crates/**/tests/**',
 		'tools/oracle/behaviour/tests/**',
+		'apps/vscode/upstream/**',
 		'**/vendor/**',
 		'**/generated/**',
 		// Text that a compiler embeds in its output byte for byte (include_str!).
