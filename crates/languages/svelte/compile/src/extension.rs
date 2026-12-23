@@ -24,6 +24,8 @@ struct Options {
     stylesheet_hash: Option<FunctionReference>,
     #[serde(default, rename = "preserveWhitespace")]
     preserve_whitespace: bool,
+    #[serde(default, rename = "css")]
+    stylesheet: Option<String>,
 }
 
 fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallError> {
@@ -42,11 +44,14 @@ fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallE
             }))
         })
         .transpose()?;
+    let inject_stylesheet =
+        crate::injects_stylesheet(options.value.stylesheet.as_deref()).map_err(CallError)?;
     crate::register_with_configuration(
         registry,
         Configuration {
             css_hash: stylesheet_hash,
             preserve_whitespace: options.value.preserve_whitespace,
+            inject_stylesheet,
         },
     );
     Ok(())

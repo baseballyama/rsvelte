@@ -18,7 +18,7 @@ mod warnings;
 
 pub use compiler::{
     CompileOptions, CompileResult, JavaScript, ModuleCompileOptions, Stylesheet, UNKNOWN_FILENAME,
-    VERSION, compile, compile_module,
+    VERSION, compile, compile_module, injects_stylesheet,
 };
 pub use computation::{Identified, Planned, ScopedStylesheet, compile_errors, register_validation};
 pub use configuration::{Configuration, CssHash, CssHashInput};
@@ -26,7 +26,7 @@ pub use extension::EXTENSION;
 pub use identity::OutputIdentity;
 pub use input::{CompileInput, Development, Renderer, Target};
 pub use module::CompileModule;
-pub use parse::parse;
+pub use parse::{SyntaxTree, parse};
 pub use render_plan::RenderPlan;
 pub use task::{
     Compile, PLUGIN, compile_to_javascript, lower_document, register, register_with_configuration,

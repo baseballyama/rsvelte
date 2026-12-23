@@ -20,7 +20,7 @@ enum Step {
 
 struct Lowering<'d, 'e, 'a> {
     docs: &'d LayoutInstructions,
-    embedded: &'e [&'e [FormatElement<'a>]],
+    embedded: &'e [FormatElement<'a>],
     /// oxc's identifier of each named group, made when it is first written.
     groups: Vec<Option<GroupId>>,
     indent_width: IndentWidth,
@@ -38,7 +38,7 @@ impl LayoutInstructions {
     pub fn lower<'a, C: FormatContext>(
         &self,
         root: LayoutInstructionIdentifier,
-        embedded: &[&[FormatElement<'a>]],
+        embedded: &[FormatElement<'a>],
         f: &mut Formatter<'_, 'a, C>,
     ) {
         let mut lowering = Lowering {
@@ -78,9 +78,7 @@ impl<'a> Lowering<'_, '_, 'a> {
             }
             Node::Line(kind) => f.write_element(FormatElement::Line(line_mode(kind))),
             Node::BreakParent => f.write_element(FormatElement::ExpandParent),
-            Node::Embedded(index) => {
-                f.write_elements(self.embedded[index as usize].iter().cloned());
-            }
+            Node::Embedded(index) => f.write_element(self.embedded[index as usize].clone()),
             Node::Concat { start, len } => self.children(start, len, Step::Node),
             Node::Group {
                 start,

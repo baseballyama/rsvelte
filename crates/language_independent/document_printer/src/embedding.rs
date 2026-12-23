@@ -4,7 +4,7 @@
 use oxc_allocator::{Allocator, ArenaVec};
 use oxc_formatter_core::{
     CoreFormatOptions, Document, FormatContext, FormatElement, FormatSession, FormatState,
-    Formatter, InputKind, LineEnding, LineMode, PrintError, PrintWidth, PrinterOptions,
+    Formatter, InputKind, Interned, LineEnding, LineMode, PrintError, PrintWidth, PrinterOptions,
     SessionServices, TailwindSorter,
 };
 use rsvelte_kernel::diagnostics::Unsupported;
@@ -18,7 +18,8 @@ mod tests;
 /// and the layouts kept so far, which the document refers to by index.
 pub struct Embedding<'x> {
     session: FormatSession<'x>,
-    layouts: Vec<&'x [FormatElement<'x>]>,
+    /// Each layout as one interned element, so the document places it without copying it.
+    layouts: Vec<FormatElement<'x>>,
     options: CoreFormatOptions,
 }
 
@@ -106,7 +107,8 @@ impl<'x> Embedding<'x> {
     ) -> LayoutInstructionIdentifier {
         strip_trailing_hard_lines(&mut layout);
         let index = self.layouts.len() as u32;
-        self.layouts.push(layout.into_arena_slice());
+        self.layouts
+            .push(FormatElement::Interned(Interned::new(layout)));
         docs.embedded(index)
     }
 

@@ -18,6 +18,9 @@ pub struct Options {
     /// Read by `compile` alone, as the official `compileModule` reads no `hmr`.
     pub hmr: Option<bool>,
     pub preserve_whitespace: Option<bool>,
+    /// `"external"` or `"injected"`; read by `compile` alone.
+    #[napi(js_name = "css")]
+    pub stylesheet: Option<String>,
 }
 
 #[napi(object)]
@@ -78,6 +81,9 @@ pub fn compile(source: &str, options: Options) -> Result<Outcome, String> {
         },
         filename: filename(options.filename),
         preserve_whitespace: options.preserve_whitespace.unwrap_or(false),
+        inject_stylesheet: rsvelte_svelte_compile::injects_stylesheet(
+            options.stylesheet.as_deref(),
+        )?,
         css_hash: None,
     };
     Ok(outcome(
@@ -165,6 +171,9 @@ const fn position(at: &LineColumn) -> Position {
 pub struct Parsed {
     #[napi(js_name = "ast")]
     pub syntax_tree: Option<String>,
+    /// A literal holds a bigint or a regular expression, which the reader revives.
+    #[napi(js_name = "revive")]
+    pub needs_revival: bool,
     pub error: Option<Report>,
 }
 
@@ -172,11 +181,13 @@ pub struct Parsed {
 pub fn parse(source: &str, loose: bool) -> Parsed {
     match rsvelte_svelte_compile::parse(source, loose) {
         Ok(syntax_tree) => Parsed {
-            syntax_tree: Some(syntax_tree),
+            syntax_tree: Some(syntax_tree.json),
+            needs_revival: syntax_tree.needs_revival,
             error: None,
         },
         Err(error) => Parsed {
             syntax_tree: None,
+            needs_revival: false,
             error: Some(report(&LineIndex::new(source), &error)),
         },
     }
