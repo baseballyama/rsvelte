@@ -9,13 +9,14 @@ use crate::{configuration, usage};
 /// The commands a run can combine.
 pub(super) const COMBINABLE: &[&str] = &["lint", "format", "typecheck"];
 
-/// Runs `commands` over `paths`; `check` is `format`'s `--check`. The exit code is the worst of
-/// the commands'.
+/// Runs `commands` over `paths`; `check` is `format`'s `--check` and `fail_on_warnings`
+/// `typecheck`'s. The exit code is the worst of the commands'.
 pub(super) fn run(
     config: &configuration::Options,
     commands: &[&str],
     paths: &[&str],
     check: bool,
+    fail_on_warnings: bool,
 ) -> ExitCode {
     if let Some(twice) = (commands.iter().enumerate())
         .find_map(|(i, command)| commands[..i].contains(command).then_some(command))
@@ -35,7 +36,7 @@ pub(super) fn run(
         codes.push(host_lint::lint(&arguments));
     }
     if runs("typecheck") {
-        codes.push(typecheck_alone(config));
+        codes.push(typecheck_alone(config, fail_on_warnings));
     }
     worst(&codes)
 }

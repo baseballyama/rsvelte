@@ -9,6 +9,7 @@ result.
 | Directory               | Source                    | What it holds                                  |
 | ----------------------- | ------------------------- | ---------------------------------------------- |
 | `rsvelte/pattern/`      | `rsvelte`                 | compiler, formatter and svelte2tsx repros      |
+| `rsvelte/format/`       | `rsvelte`                 | verdicts of the formatter no other unit pins   |
 | `rsvelte/lint/`         | `rsvelte`                 | lint cases, one directory per rule             |
 | `rsvelte/lint-env/`     | `rsvelte`                 | lint cases whose `package.json` varies         |
 | `rsvelte/check/`        | `rsvelte`                 | type check projects                            |

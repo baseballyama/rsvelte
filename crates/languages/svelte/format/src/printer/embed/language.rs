@@ -1,15 +1,17 @@
 //! Which printer a script or style body goes to, by the language its tag names.
 
+use oxc_formatter_core::FormatElement;
+use rsvelte_document_printer::{Embedding, write};
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_typescript_format::options::ObjectWrap;
 use rsvelte_typescript_tree::ProgramIdentifier;
 
 use super::super::javascript::{Adjust, Part as JavaScriptPart};
 use super::super::tag_language;
-use super::{Cow, LayoutInstructionIdentifier, Printer, R, Span, TagAttributes, Unsupported};
+use super::{Cow, Printer, R, Span, TagAttributes, Unsupported};
 use crate::options::TrailingComma;
 
-impl Printer<'_, '_, '_> {
+impl<'x> Printer<'_, '_, 'x> {
     /// [`tag_language`].
     pub(super) fn language(&self, attributes: &[TagAttributes]) -> Option<(Span, Cow<'_, str>)> {
         tag_language(attributes, self.source_text)
@@ -57,16 +59,22 @@ impl Printer<'_, '_, '_> {
         }
     }
 
+    /// The body of a tag that holds only whitespace: nothing, or a line break when it is not
+    /// empty.
+    fn blank_body(&mut self, text: &str) -> FormatElement<'x> {
+        if text.is_empty() {
+            write::layout(&mut self.out, |_| {})
+        } else {
+            write::layout(&mut self.out, write::hardline)
+        }
+    }
+
     /// `formatBodyContent` with Prettier's `json` parser, which keeps the body as it is where
     /// that parser throws.
-    pub(super) fn json_body(&mut self, content: Span) -> LayoutInstructionIdentifier {
+    pub(super) fn json_body(&mut self, content: Span) -> FormatElement<'x> {
         let text = content.text(self.source_text);
         if text.trim_matches(is_ecmascript_whitespace).is_empty() {
-            return if text.is_empty() {
-                self.d().nil()
-            } else {
-                self.d().hardline()
-            };
+            return self.blank_body(text);
         }
         let core = &self.embedder.options;
         let options = oxc_formatter_json::JsonFormatOptions {
@@ -87,7 +95,7 @@ impl Printer<'_, '_, '_> {
             return self.preformatted(content);
         };
         self.embedder.kept.push(content);
-        let body = self.keep(ir.ir);
+        let body = Embedding::kept(ir.ir);
         self.indented_body(body)
     }
 
@@ -97,20 +105,13 @@ impl Printer<'_, '_, '_> {
         &mut self,
         content: Span,
         program: Option<ProgramIdentifier>,
-    ) -> R<LayoutInstructionIdentifier> {
+    ) -> R<FormatElement<'x>> {
         let text = content.text(self.source_text);
         if text.trim_matches(is_ecmascript_whitespace).is_empty() {
-            return Ok(if text.is_empty() {
-                self.d().nil()
-            } else {
-                self.d().hardline()
-            });
+            return Ok(self.blank_body(text));
         }
         let body = match program {
-            Some(program) => {
-                let ir = self.format_script(program, content)?;
-                self.keep(ir)
-            }
+            Some(program) => Embedding::kept(self.format_script(program, content)?),
             None => self.embed(content, JavaScriptPart::Script, Adjust::default())?,
         };
         Ok(self.indented_body(body))
@@ -121,7 +122,7 @@ impl Printer<'_, '_, '_> {
         &mut self,
         content: Span,
         attributes: &[TagAttributes],
-    ) -> R<LayoutInstructionIdentifier> {
+    ) -> R<FormatElement<'x>> {
         // The plugin's `embedStyle`: any language but Less and SCSS, such as `postcss`, is CSS.
         let variant = match self.language(attributes).as_ref().map(|(_, l)| &**l) {
             Some("less") => oxc_formatter_css::CssVariant::Less,
@@ -138,11 +139,7 @@ impl Printer<'_, '_, '_> {
             ));
         }
         if text.trim_matches(is_ecmascript_whitespace).is_empty() {
-            return Ok(if text.is_empty() {
-                self.d().nil()
-            } else {
-                self.d().hardline()
-            });
+            return Ok(self.blank_body(text));
         }
         let core = &self.embedder.options;
         let options = oxc_formatter_css::CssFormatOptions {
@@ -175,7 +172,7 @@ impl Printer<'_, '_, '_> {
         ) else {
             return Ok(self.preformatted(content));
         };
-        let body = self.keep(ir.ir);
+        let body = Embedding::kept(ir.ir);
         Ok(self.indented_body(body))
     }
 }

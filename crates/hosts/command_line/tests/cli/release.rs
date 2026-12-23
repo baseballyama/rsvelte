@@ -47,6 +47,24 @@ fn help_and_version_succeed_and_a_development_command_is_unknown() {
     }
 }
 
+/// `--fail-on-warnings` is `typecheck`'s, alone or among other commands.
+#[test]
+fn fail_on_warnings_without_typecheck_is_refused() {
+    let project = Project::new(&[]);
+    for arguments in [
+        &["version", "--fail-on-warnings"][..],
+        &["format", "lint", "--fail-on-warnings"],
+    ] {
+        let output = project.rsvelte(arguments);
+        assert_eq!(output.status.code(), Some(2), "{arguments:?}");
+        let stderr = text(&output.stderr);
+        assert!(
+            stderr.contains("--fail-on-warnings applies to `typecheck`"),
+            "{arguments:?}: {stderr}"
+        );
+    }
+}
+
 #[test]
 fn help_prints_the_guide_to_the_command_it_names() {
     let project = Project::new(&[]);

@@ -4,8 +4,8 @@ use rsvelte_typescript_tree::holds_non_ecmascript_whitespace;
 
 use super::super::{ScriptParser, script_parser};
 use super::{
-    Attribute, AttributeKind, AttributeValue, ElementKind, LayoutInstructionIdentifier, Part,
-    Printer, R, Span, TagAttributes, TemplateNode, TemplateNodeIdentifier,
+    Attribute, AttributeKind, AttributeValue, ElementKind, Part, Printer, R, Span, TagAttributes,
+    TemplateNode, TemplateNodeIdentifier,
 };
 
 impl Printer<'_, '_, '_> {
@@ -16,7 +16,7 @@ impl Printer<'_, '_, '_> {
         &mut self,
         identifier: TemplateNodeIdentifier,
         tag: &'static str,
-    ) -> R<LayoutInstructionIdentifier> {
+    ) -> R<()> {
         let c = self.c;
         let TemplateNode::Element {
             attributes,
@@ -62,14 +62,15 @@ impl Printer<'_, '_, '_> {
         } else {
             self.style_body(content, &named)?
         };
-        let many = attributes.len() > 1;
-        let mut docs = Vec::with_capacity(attributes.len() + 1);
-        for a in attributes {
-            let line = self.attribute_line(many);
-            let document = self.attribute(a, ElementKind::Regular)?;
-            docs.push(self.cat(&[line, document]));
-        }
-        Ok(self.embed_tag(tag, docs, body))
+        let attribute_line = self.attribute_line(attributes.len() > 1);
+        let attributes = |p: &mut Self| {
+            for a in attributes {
+                attribute_line(&mut p.out);
+                p.attribute(a, ElementKind::Regular)?;
+            }
+            Ok(())
+        };
+        self.embed_tag(tag, attributes, body)
     }
 
     /// The plugin's `isPugTemplate`, for a `<template>`'s attributes.

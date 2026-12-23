@@ -1107,6 +1107,22 @@
 === 3 errors/svelte_boundary_invalid_attribute_value.svelte	json
 []
 
+=== 201 format/decorator-in-a-template-expression.svelte	json
+[
+	{
+		"code": -1,
+		"message": "Unexpected character '@'\nhttps://svelte.dev/e/js_parse_error",
+		"start": {
+			"line": 0,
+			"character": 14
+		},
+		"end": {
+			"line": 0,
+			"character": 14
+		}
+	}
+]
+
 === 3 lint-env/no-sveltekit/src/nav.svelte	json
 []
 
