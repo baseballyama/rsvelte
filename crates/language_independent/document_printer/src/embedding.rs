@@ -4,38 +4,36 @@
 use oxc_allocator::{Allocator, ArenaVec};
 use oxc_formatter_core::{
     CoreFormatOptions, Document, FormatContext, FormatElement, FormatSession, FormatState,
-    Formatter, InputKind, LineEnding, LineMode, PrintError, PrintWidth, PrinterOptions,
+    Formatter, InputKind, Interned, LineEnding, LineMode, PrintError, PrintWidth, PrinterOptions,
     SessionServices, TailwindSorter,
 };
 use rsvelte_kernel::diagnostics::Unsupported;
 
-use crate::{LayoutInstructionIdentifier, LayoutInstructions};
-
 #[cfg(test)]
 mod tests;
 
-/// What every embedded layout shares: the session that owns their arena and group identifiers,
-/// and the layouts kept so far, which the document refers to by index.
+/// What a document and every layout embedded in it share: the session that owns their arena and
+/// group identifiers, and the options they print with.
 pub struct Embedding<'x> {
     session: FormatSession<'x>,
-    layouts: Vec<&'x [FormatElement<'x>]>,
     options: CoreFormatOptions,
 }
 
 impl std::fmt::Debug for Embedding<'_> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Embedding")
-            .field("layouts", &self.layouts.len())
+            .field("options", &self.options)
             .finish_non_exhaustive()
     }
 }
 
 /// oxc's context for the elements a document writes itself: only the options.
-struct Context {
+#[derive(Debug)]
+pub struct DocumentContext {
     options: CoreFormatOptions,
 }
 
-impl FormatContext for Context {
+impl FormatContext for DocumentContext {
     type Options = CoreFormatOptions;
 
     fn options(&self) -> &CoreFormatOptions {
@@ -66,7 +64,6 @@ impl<'x> Embedding<'x> {
         };
         Self {
             session: FormatSession::with_services(allocator, InputKind::PhysicalFile, services),
-            layouts: Vec::new(),
             options,
         }
     }
@@ -88,7 +85,7 @@ impl<'x> Embedding<'x> {
         &self,
         layout: ArenaVec<'x, FormatElement<'x>>,
     ) -> ArenaVec<'x, FormatElement<'x>> {
-        let context = Context {
+        let context = DocumentContext {
             options: self.options,
         };
         let mut state = FormatState::new_with_session(context, self.session.clone());
@@ -97,45 +94,42 @@ impl<'x> Embedding<'x> {
         f.into_vec()
     }
 
-    /// Writes `layout` into `docs`, without the hard lines that end it, as Prettier strips an
+    /// `layout` as one element, without the hard lines that end it, as Prettier strips an
     /// embedded part's trailing hard lines: the document puts its own line after the part.
-    pub fn keep(
-        &mut self,
-        docs: &mut LayoutInstructions,
-        mut layout: ArenaVec<'x, FormatElement<'x>>,
-    ) -> LayoutInstructionIdentifier {
+    #[must_use]
+    pub fn kept(mut layout: ArenaVec<'x, FormatElement<'x>>) -> FormatElement<'x> {
         strip_trailing_hard_lines(&mut layout);
-        let index = self.layouts.len() as u32;
-        self.layouts.push(layout.into_arena_slice());
-        docs.embedded(index)
+        FormatElement::Interned(Interned::new(layout))
     }
 
-    /// Prints the document `root` of `docs` with every `\n` as a line feed. `source_len` is the
-    /// length of the text it formats, which sizes the output.
+    /// The state a document's elements are written in, in order, with [`crate::write`].
+    #[must_use]
+    pub fn state(&self) -> FormatState<'x, DocumentContext> {
+        let context = DocumentContext {
+            options: self.options,
+        };
+        FormatState::new_with_session(context, self.session.clone())
+    }
+
+    /// Prints `elements`, written in a [`Embedding::state`], with every `\n` as a line feed.
+    /// `source_len` is the length of the text they format, which sizes the output.
     ///
     /// # Errors
     ///
     /// [`Unsupported`] when oxc's printer rejects the document.
-    pub fn print(
+    pub fn finish(
         self,
-        docs: &LayoutInstructions,
-        root: LayoutInstructionIdentifier,
+        elements: ArenaVec<'x, FormatElement<'x>>,
         source_len: usize,
     ) -> Result<String, Unsupported> {
         let options = self.options;
-        let context = Context { options };
-        let classes = self.session.clone();
-        let mut state = FormatState::new_with_session(context, self.session);
-        let mut formatter = Formatter::new(&mut state);
-        docs.lower(root, &self.layouts, &mut formatter);
-        let elements = formatter.into_vec();
         let print = PrinterOptions::default()
             .with_print_width(PrintWidth::new(u32::from(options.line_width.value())))
             .with_indent_style(options.indent_style)
             .with_indent_width(options.indent_width)
             .with_line_ending(LineEnding::Lf);
         Ok(
-            Document::new(elements, classes.take_sorted_tailwind_classes())
+            Document::new(elements, self.session.take_sorted_tailwind_classes())
                 .print(source_len, print)
                 .map_err(|PrintError::InvalidDocument(_)| {
                     Unsupported::nowhere("a document oxc's printer rejects")

@@ -145,6 +145,8 @@
 
 === 0 errors/svelte_boundary_invalid_attribute_value.svelte	colors.txt
 
+=== 0 format/decorator-in-a-template-expression.svelte	colors.txt
+
 === 0 lint-env/no-sveltekit/src/nav.svelte	colors.txt
 
 === 0 lint-env/no-sveltekit/src/routes/+page.svelte	colors.txt

@@ -6,6 +6,7 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::document::Document;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_syntax::syntax_tree::Component;
+use rsvelte_typescript_semantic::semantic::Semantic;
 
 use crate::Options;
 use crate::tailwind::Tailwind;
@@ -66,31 +67,9 @@ impl Task for Format {
     }
 
     fn run(&self, context: &DocumentContext<'_>, out: &mut TaskOutput) {
-        // The plugin takes the style sheet out before Svelte parses, so its errors do not count.
-        let c = match rsvelte_svelte_syntax::parsed_reading_scripts_as_typescript(context) {
-            Ok(c) => c,
-            Err(e) => {
-                out.diagnostics.push(e.clone());
-                return;
-            }
-        };
-        let own;
-        let resolution = if context.get::<rsvelte_svelte_syntax::Parsed>().is_ok() {
-            context.get::<rsvelte_svelte_semantic::Resolved>().as_ref()
-        } else {
-            // A component only the TypeScript read gives has no resolution of its own.
-            own = rsvelte_svelte_semantic::resolve_alone(c, context.source_text());
-            Some(&own)
-        };
-        let rejected = match resolution.map(|resolution| rejected(c, resolution)) {
-            Some(Err(error)) => {
-                out.diagnostics.push(error);
-                return;
-            }
-            Some(Ok(rejected)) => rejected,
-            None => &[],
-        };
-        match formatted(c, context.source_text(), &self.options, rejected) {
+        // The analysis writes its ids into the tree it reads, so the formatter's analysis of each
+        // part apart needs a tree no other task shares.
+        match format(context.source_text(), &self.options) {
             Ok(text) => out.file("svelte", text),
             Err(diagnostic) => out.diagnostics.push(diagnostic),
         }
@@ -117,26 +96,19 @@ pub fn format(source_text: &str, options: &Options) -> Result<String, Diagnostic
         }
         None => source_text,
     };
-    let resolution = rsvelte_svelte_semantic::resolve_alone(&component, source_text);
-    let formatted = formatted(
-        &component,
-        source_text,
-        options,
-        rejected(&component, &resolution)?,
-    )?;
+    let formatted = formatted(&component, source_text, options, &rejected(&component)?)?;
     (options.tailwind.as_ref().and_then(Tailwind::take_failure)).map_or(Ok(formatted), |error| {
         Err(Diagnostic::error("format_tailwind", error, Span::new(0, 0)))
     })
 }
 
 /// The errors a module rejects, which the plugin's parser of a script may throw on; or the error
-/// Svelte's parser raises outside the scripts, which the plugin throws.
-fn rejected<'r>(
-    c: &Component,
-    resolution: &'r rsvelte_svelte_semantic::resolve::Resolution,
-) -> Result<&'r [rsvelte_typescript_tree::SyntaxError], Diagnostic> {
-    rsvelte_svelte_semantic::javascript_error::parse_error_outside_scripts(c, resolution)
-        .map_or_else(|| Ok(resolution.semantic().javascript_syntax_errors()), Err)
+/// Svelte's parser raises outside the scripts, which the plugin throws. Each parser reads its own
+/// part: the plugin's a script, Svelte's an expression of the template.
+fn rejected(c: &Component) -> Result<Vec<rsvelte_typescript_tree::SyntaxError>, Diagnostic> {
+    let parts = Semantic::of_each_part(&c.javascript);
+    rsvelte_svelte_semantic::javascript_error::parse_error_outside_scripts(c, &parts)
+        .map_or_else(|| Ok(crate::printer::module_syntax_errors(&parts)), Err)
 }
 
 fn formatted(

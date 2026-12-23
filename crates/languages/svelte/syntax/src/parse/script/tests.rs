@@ -122,3 +122,37 @@ fn a_script_attribute_svelte_keeps_or_refuses_fails() {
     }
     parse(r#"<script context="module">let a = 1;</script>"#).expect("a module script");
 }
+
+#[test]
+fn the_formatter_records_where_acorn_stops_in_the_template_only() {
+    use crate::parse::{parse_for_formatter, parse_reading_scripts_as_typescript};
+    let stop = |component: crate::syntax_tree::Component| {
+        (component.javascript.acorn_rejection()).map(|error| error.diagnostic.span.start_offset)
+    };
+    let script = "<script>class A { @d m() {} }</script>";
+    assert_eq!(
+        stop(parse_reading_scripts_as_typescript(script).expect(script)),
+        Some(18)
+    );
+    assert_eq!(stop(parse_for_formatter(script).expect(script)), None);
+    let template = "<p>{class A { @d m() {} }}</p>";
+    assert_eq!(
+        stop(parse_for_formatter(template).expect(template)),
+        Some(14)
+    );
+}
+
+#[test]
+fn the_formatter_reads_a_script_as_typescript_as_babels_typescript_parser_does() {
+    use crate::parse::{parse_for_formatter, parse_reading_scripts_as_typescript};
+    let typescript = |component: crate::syntax_tree::Component| {
+        let instance = component.instance.as_ref().expect("a script");
+        let program = component.javascript.get_program(instance.program);
+        program.source_type.is_typescript()
+    };
+    let source = "<script>let a = 1;</script>";
+    assert!(!typescript(
+        parse_reading_scripts_as_typescript(source).expect(source)
+    ));
+    assert!(typescript(parse_for_formatter(source).expect(source)));
+}

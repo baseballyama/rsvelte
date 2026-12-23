@@ -181,7 +181,11 @@ impl Artifact for Validated {
             .get::<rsvelte_svelte_semantic::Resolved>()
             .as_ref()
             .expect("a parsed component is resolved");
+        let inject_stylesheet = context
+            .facet::<CompileConfiguration>()
+            .is_some_and(|configuration| configuration.inject_stylesheet);
         crate::lower::validate(&input.into(), res)
+            .map(|validation| validation.configured(inject_stylesheet))
     }
 }
 

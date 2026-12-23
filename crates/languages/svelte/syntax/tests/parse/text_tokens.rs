@@ -1,10 +1,10 @@
-//! The formatter's parse records each text as one token; the tree and every other token are the
-//! compiler's and lint's.
+//! The formatter's parse records each text as one token and reads each script as TypeScript; the
+//! rest of the tree and every other token are the compiler's and lint's.
 
 use rsvelte_svelte_syntax::parse::{
     parse, parse_for_formatter, parse_reading_scripts_as_typescript,
 };
-use rsvelte_svelte_syntax::syntax_tree::{Component, TokenType};
+use rsvelte_svelte_syntax::syntax_tree::{Component, Script, TokenType};
 
 const SOURCES: &[&str] = &[
     "<p class=\"a  b c\">one two\tthree</p>\n",
@@ -12,6 +12,13 @@ const SOURCES: &[&str] = &[
     "<svg><path d=\"M 0 0 L 10 10 Z\" /></svg>\n{#if x}  {:else} y z {/if}\n",
     "<textarea> keep  this </textarea><p> </p><p></p>\n",
 ];
+
+/// A script but its language, which the formatter's parse reads as `babel-ts` does.
+fn script(s: &Script) -> String {
+    let (span, attributes, content) = (s.span, &s.attributes, s.content);
+    let (program, generics, holes) = (s.program, s.generics, &s.holes);
+    format!("{span:?} {attributes:?} {content:?} {program:?} {generics:?} {holes:?}")
+}
 
 fn tree(c: &Component) -> String {
     format!(
@@ -23,8 +30,8 @@ fn tree(c: &Component) -> String {
         c.modifiers,
         c.tag_comments,
         c.root,
-        c.instance,
-        c.module
+        c.instance.as_ref().map(script),
+        c.module.as_ref().map(script)
     )
 }
 

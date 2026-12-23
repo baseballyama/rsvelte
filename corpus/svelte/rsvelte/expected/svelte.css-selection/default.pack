@@ -181,6 +181,10 @@ https://svelte.dev/e/script_reserved_attribute
 
 === 0 errors/svelte_boundary_invalid_attribute_value.svelte	selection.txt
 
+=== 61 format/decorator-in-a-template-expression.svelte	error.txt
+Unexpected character '@'
+https://svelte.dev/e/js_parse_error
+
 === 0 lint-env/no-sveltekit/src/nav.svelte	selection.txt
 
 === 0 lint-env/no-sveltekit/src/routes/+page.svelte	selection.txt

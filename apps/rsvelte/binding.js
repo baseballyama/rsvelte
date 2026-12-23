@@ -1,7 +1,10 @@
 // Loads the native addon: the file `RSVELTE_BINDING` names, which the tests build, or else the
 // platform package npm installed for this machine, which the release names in platforms.json.
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
+
+import { packageFile } from './package-file.js';
 
 const require = createRequire(import.meta.url);
 const path = process.env.RSVELTE_BINDING ?? `${platformPackage()}/rsvelte.node`;
@@ -9,7 +12,7 @@ const path = process.env.RSVELTE_BINDING ?? `${platformPackage()}/rsvelte.node`;
 function platformPackage() {
 	const platform = `${process.platform}-${process.arch}`;
 	/** @type {Record<string, string>} */
-	const platforms = require('./platforms.json');
+	const platforms = JSON.parse(readFileSync(packageFile('platforms.json'), 'utf8'));
 	const name = platforms[platform];
 	if (!name) throw new Error(`rsvelte: there is no addon for ${platform}`);
 	return name;

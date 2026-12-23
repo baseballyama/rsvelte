@@ -19,4 +19,5 @@ svelte/rsvelte-tests-core-2/malformed_snippet_header/a_paren_count_that_stops_in
 svelte/rsvelte-tests-core-2/malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/edb4326baad78ed4.svelte	refused
 svelte/rsvelte-tests-core-2/malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/f3d69febbb423077.svelte	refused
 svelte/rsvelte/errors/js_parse_error_arguments_in_static_block.svelte	unexpected
+svelte/rsvelte/format/decorator-in-a-template-expression.svelte	unexpected
 svelte/rsvelte/pattern/issues/script-data-lang-ts-strips.svelte	refused

@@ -119,13 +119,7 @@ impl<'a> Parser<'a, '_> {
             self.component_this(start_offset, attributes)?;
         }
         let start_tag = Span::new(start_offset as u32, self.position as u32);
-        // Upstream's `RegularElement`: its `TitleElement` and `SlotElement` are not.
-        let regular = match name_text {
-            _ if component_name || name_text.starts_with("svelte:") => false,
-            "title" => !self.ancestry.head,
-            "slot" => self.ancestry.shadow_root,
-            _ => true,
-        };
+        let regular = self.is_regular(name_text, component_name);
         let (children, closed, warned, close) =
             if start_tag_end != StartTagEnd::Close || is_void(name_text) {
                 (
@@ -151,6 +145,7 @@ impl<'a> Parser<'a, '_> {
             children,
             start_tag,
             self_closing,
+            regular,
             end: closed,
             span,
         };
@@ -244,6 +239,16 @@ impl<'a> Parser<'a, '_> {
     }
 
     /// What a component's name refers to: `Foo`, or the member chain `ui.Button`.
+    /// Upstream's `RegularElement`: its `TitleElement` and `SlotElement` are not.
+    fn is_regular(&self, name: &str, component: bool) -> bool {
+        match name {
+            _ if component || name.starts_with("svelte:") => false,
+            "title" => !self.ancestry.head,
+            "slot" => self.ancestry.shadow_root,
+            _ => true,
+        }
+    }
+
     fn component_reference(&mut self, name: Span) -> Option<ExpressionIdentifier> {
         let text = name.text(self.source_text);
         (!text.split('.').any(str::is_empty)).then(|| self.member_chain(name, false))

@@ -35,6 +35,7 @@ pub fn compile(
     dev: Option<bool>,
     hmr: Option<bool>,
     preserve_whitespace: Option<bool>,
+    stylesheet: Option<String>,
 ) -> Result<String, JsError> {
     let options = CompileOptions {
         generate: target(generate.as_deref())?,
@@ -44,6 +45,8 @@ pub fn compile(
         },
         filename: filename.unwrap_or_else(|| CompileOptions::default().filename),
         preserve_whitespace: preserve_whitespace.unwrap_or(false),
+        inject_stylesheet: rsvelte_svelte_compile::injects_stylesheet(stylesheet.as_deref())
+            .map_err(|error| JsError::new(&error))?,
         css_hash: None,
     };
     Ok(outcome(
@@ -80,6 +83,9 @@ pub fn compile_module(
 pub struct Parsed {
     #[wasm_bindgen(js_name = ast)]
     pub syntax_tree: Option<String>,
+    /// A literal holds a bigint or a regular expression, which the reader revives.
+    #[wasm_bindgen(js_name = revive)]
+    pub needs_revival: bool,
     /// The report, as JSON.
     pub error: Option<String>,
 }
@@ -90,7 +96,8 @@ pub struct Parsed {
 pub fn parse(source: &str, loose: bool) -> Parsed {
     match rsvelte_svelte_compile::parse(source, loose) {
         Ok(syntax_tree) => Parsed {
-            syntax_tree: Some(syntax_tree),
+            syntax_tree: Some(syntax_tree.json),
+            needs_revival: syntax_tree.needs_revival,
             error: None,
         },
         Err(error) => {
@@ -98,6 +105,7 @@ pub fn parse(source: &str, loose: bool) -> Parsed {
             report(&mut json, &LineIndex::new(source), &error);
             Parsed {
                 syntax_tree: None,
+                needs_revival: false,
                 error: Some(json.finish()),
             }
         }

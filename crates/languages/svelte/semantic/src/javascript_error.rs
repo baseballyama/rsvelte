@@ -26,13 +26,14 @@ pub fn parse_error(res: &Resolution) -> Option<Diagnostic> {
     raised_first(res.tree(), [res.semantic()], |_| true)
 }
 
-/// The [`parse_error`] upstream raises outside `c`'s script elements.
+/// The [`parse_error`] upstream raises outside `c`'s script elements, given `parts`, the
+/// [`Semantic::of_each_part`] of `c`'s tree.
 ///
 /// A host that takes the scripts out before Svelte parses, as prettier-plugin-svelte does, still
 /// meets it; their tags, `generics` included, it keeps as text.
 #[must_use]
-pub fn parse_error_outside_scripts(c: &Component, res: &Resolution) -> Option<Diagnostic> {
-    raised_first(res.tree(), [res.semantic()], |error| {
+pub fn parse_error_outside_scripts(c: &Component, parts: &[Semantic]) -> Option<Diagnostic> {
+    raised_first(&c.javascript, parts, |error| {
         let at = error.diagnostic.span.start_offset;
         !(c.scripts()).any(|script| script.span.start_offset <= at && at < script.span.end_offset)
     })

@@ -2,7 +2,7 @@
 //! reports in a component before TypeScript's findings.
 
 use crate::typecheck::Native;
-use crate::typecheck_events::check;
+use crate::typecheck_events::{check, check_with};
 
 /// The compiler's first error of a component, or its warnings, in TypeScript and in JavaScript,
 /// with the hint svelte-check adds to an error in a JavaScript script. svelte-check 4.7.8
@@ -87,6 +87,29 @@ fn typecheck_reports_the_compilers_errors_and_warnings() {
     );
 }
 
+/// A project with only warnings passes, and fails with `--fail-on-warnings`, as svelte-check
+/// 4.7.8 exits with 1 under the same flag. The report is the same either way.
+#[test]
+fn typecheck_fails_on_warnings_when_asked() {
+    let files = [(
+        "src/Image.svelte",
+        "<script lang=\"ts\">\n\tlet n = $state(1);\n</script>\n<img src=\"x.png\">\n",
+    )];
+    let warning = "src/Image.svelte(4,1): warning a11y_missing_attribute: `<img>` element should \
+                   have an alt attribute\nhttps://svelte.dev/e/a11y_missing_attribute\n"
+        .native();
+    assert_eq!(check_with(&files, &[]), (Some(0), warning.clone()));
+    assert_eq!(
+        check_with(&files, &["--fail-on-warnings"]),
+        (Some(1), warning)
+    );
+    let clean = [("src/Clean.svelte", "<p>a</p>\n")];
+    assert_eq!(
+        check_with(&clean, &["--fail-on-warnings"]),
+        (Some(0), String::new())
+    );
+}
+
 /// The `compilerOptions` of the nearest `svelte.config.*` reach the compile, as svelte-check
 /// imports the file: `experimental.async` allows an `await`, and `runes` decides the mode.
 /// svelte-check 4.7.8 reports these lines.
@@ -123,6 +146,63 @@ fn typecheck_compiles_with_the_options_of_svelte_config() {
          declared with `$state(...)`. Changing its value will not correctly trigger updates\n\
          https://svelte.dev/e/non_reactive_update\n"
             .native(),
+    );
+}
+
+/// The Svelte options a `vite.config.*` passes the `SvelteKit` or Svelte plugin reach the compile,
+/// as svelte-check takes them from Vite before any `svelte.config.*`: `runes`,
+/// `experimental.async` and `warningFilter`, over those of the `svelte.config.*` beside it, which
+/// the Svelte plugin reads too. svelte-check 4.7.8, with `@sveltejs/kit` 3.5.3,
+/// `@sveltejs/vite-plugin-svelte` 7.3.3 and Vite 8.4.4 installed, reports these lines.
+#[test]
+fn typecheck_compiles_with_the_plugin_options_of_vite_config() {
+    const TSCONFIG: &str = r#"{"compilerOptions":{"strict":true,"module":"esnext",
+"moduleResolution":"bundler","target":"esnext","types":[],"skipLibCheck":true},
+"include":["kit/src", "vps/src"]}"#;
+    let awaits = "<p>{await Promise.resolve(1)}</p>\n<img src=\"x.png\">\n";
+    let legacy = "<script>\n\texport let name;\n</script>\n\n{name}\n";
+    let report = check(&[
+        ("tsconfig.json", TSCONFIG),
+        (
+            "kit/vite.config.ts",
+            "import { sveltekit } from '@sveltejs/kit/vite';\n\
+             import { defineConfig } from 'vite';\n\n\
+             export default defineConfig({\n\tplugins: [sveltekit({ compilerOptions: { \
+             runes: true, experimental: { async: true }, warningFilter: (warning) => \
+             warning.code !== 'a11y_missing_attribute' } })]\n});\n",
+        ),
+        ("kit/src/Await.svelte", awaits),
+        ("kit/src/Legacy.svelte", legacy),
+        (
+            "vps/vite.config.js",
+            "import { svelte } from '@sveltejs/vite-plugin-svelte';\n\n\
+             export default {\n\tplugins: [svelte({ compilerOptions: { runes: true } })]\n};\n",
+        ),
+        (
+            "vps/svelte.config.js",
+            "export default { compilerOptions: { runes: false, experimental: { async: true } } \
+             };\n",
+        ),
+        ("vps/src/Await.svelte", awaits),
+        ("vps/src/Legacy.svelte", legacy),
+    ]);
+    let legacy_export = |directory: &str| {
+        format!(
+            "{directory}/src/Legacy.svelte(2,2): error legacy_export_invalid: Cannot use `export \
+             let` in runes mode — use `$props()` instead\n\
+             https://svelte.dev/e/legacy_export_invalid\n"
+        )
+    };
+    assert_eq!(
+        report,
+        format!(
+            "{}vps/src/Await.svelte(2,1): warning a11y_missing_attribute: `<img>` element should \
+             have an alt attribute\nhttps://svelte.dev/e/a11y_missing_attribute\n{}\n\
+             Found 2 errors in 2 files.\n",
+            legacy_export("kit"),
+            legacy_export("vps"),
+        )
+        .native(),
     );
 }
 

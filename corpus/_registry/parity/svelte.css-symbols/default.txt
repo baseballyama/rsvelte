@@ -1,4 +1,4 @@
-# svelte.css-symbols/default: 33438 match
+# svelte.css-symbols/default: 33439 match
 svelte/appwrite-console/src/lib/components/code.svelte	refused
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	refused
 svelte/appwrite-console/src/lib/components/csvExportBox.svelte	refused

@@ -1501,6 +1501,9 @@ return 1 /* c */ 2
 	<p>content</p>
 </svelte:boundary>
 
+=== 31 format/decorator-in-a-template-expression.svelte	svelte	runes	rejected
+<p>{class A { @d m() {} }}</p>
+
 === 271 lint-env/no-sveltekit/src/nav.svelte	svelte	runes	neutral
 <script>
 	import { goto } from '$app/navigation';

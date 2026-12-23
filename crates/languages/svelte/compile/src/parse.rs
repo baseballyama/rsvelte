@@ -18,12 +18,21 @@ use rsvelte_svelte_syntax::syntax_tree::{
     Component, Range, Script, TemplateNode, decode_attribute, tag_attribute_end,
 };
 
-/// The modern AST of `source`, as JSON, read by the loose parser for an editor when `loose`.
+/// A modern AST as JSON.
+#[derive(Debug)]
+pub struct SyntaxTree {
+    pub json: String,
+    /// A literal holds a bigint or a regular expression, which JSON cannot hold: the reader
+    /// revives its `value` from its `bigint` or `regex` field.
+    pub needs_revival: bool,
+}
+
+/// The modern AST of `source`, read by the loose parser for an editor when `loose`.
 ///
 /// # Errors
 ///
 /// What the official parser rejects.
-pub fn parse(source: &str, loose: bool) -> Result<String, Diagnostic> {
+pub fn parse(source: &str, loose: bool) -> Result<SyntaxTree, Diagnostic> {
     let component = if loose {
         rsvelte_svelte_syntax::parse::parse_loose(source)
     } else {
@@ -36,8 +45,8 @@ pub fn parse(source: &str, loose: bool) -> Result<String, Diagnostic> {
     Ok(print(source, &component))
 }
 
-/// The modern AST of `component`, parsed from `source`, as JSON.
-pub(crate) fn print(source: &str, component: &Component) -> String {
+/// The modern AST of `component`, parsed from `source`.
+pub(crate) fn print(source: &str, component: &Component) -> SyntaxTree {
     let svelte_lines = Lines::new(source, LineBreaks::Newline);
     let acorn_lines = Lines::new(source, LineBreaks::Ecmascript);
     let comments = javascript_comments(source, component);

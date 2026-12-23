@@ -1,67 +1,76 @@
 //! prettier's `printer-html.js` and `print/element.js`.
-use rsvelte_document_printer::LayoutInstructionIdentifier;
+use oxc_formatter_core::FormatElement;
+use rsvelte_document_printer::write::{self, Container};
 
 use super::{Embed, NodeIdentifier, NodeKind, Printer, R};
 
-impl Printer<'_, '_, '_> {
-    pub(super) fn print(&mut self, i: NodeIdentifier) -> R<LayoutInstructionIdentifier> {
+impl<'x> Printer<'_, '_, 'x> {
+    pub(super) fn print(&mut self, i: NodeIdentifier) -> R<()> {
         match &self.node(i).kind {
             NodeKind::Element { .. } => self.element(i),
             NodeKind::Text(_) => self.text(i),
             &NodeKind::Interpolation(span) => {
-                let start = self.opening_tag_start(i);
                 let expression = self.interpolation(span)?;
-                let l = self.docs.line();
-                let inner = self.cat(&[l, expression]);
-                let indentation = self.docs.indent(inner);
-                let after = if self
+                self.opening_tag_start(i);
+                write::open(&mut self.out, Container::Indent);
+                write::line(&mut self.out);
+                self.out.write_element(expression);
+                write::close(&mut self.out, Container::Indent);
+                if self
                     .node(i)
                     .next
                     .is_some_and(|x| self.borrows_prev_close_end(x))
                 {
-                    self.lit(" ")
+                    write::lit(&mut self.out, " ");
                 } else {
-                    self.docs.line()
-                };
-                let end = self.closing_tag_end(i);
-                Ok(self.cat(&[start, indentation, after, end]))
+                    write::line(&mut self.out);
+                }
+                self.closing_tag_end(i);
+                Ok(())
             }
             NodeKind::Root => unreachable!("the root is printed by `format`"),
         }
     }
 
-    pub(super) fn text(&mut self, i: NodeIdentifier) -> R<LayoutInstructionIdentifier> {
+    pub(super) fn text(&mut self, i: NodeIdentifier) -> R<()> {
         let parent = self.tree.parent(i);
         if let NodeKind::Element { embed, .. } = self.node(parent).kind
             && embed != Embed::None
         {
             let body = self.embedded(embed)?;
-            let bp = self.docs.break_parent();
-            let prefix = self.opening_tag_prefix(i);
-            let suffix = self.closing_tag_suffix(i);
-            return Ok(self.cat(&[bp, prefix, body, suffix]));
+            write::break_parent(&mut self.out);
+            self.opening_tag_prefix(i);
+            self.out.write_element(body);
+            self.closing_tag_suffix(i);
+            return Ok(());
         }
         let NodeKind::Text(value) = &self.node(i).kind else {
             unreachable!("a text node")
         };
-        let words: Vec<String> = value.split_ascii_whitespace().map(str::to_owned).collect();
-        let prefix = self.opening_tag_prefix(i);
-        let suffix = self.closing_tag_suffix(i);
-        let mut parts = Vec::with_capacity(words.len() * 2);
-        for (j, w) in words.iter().enumerate() {
+        let last = value.split_ascii_whitespace().count() - 1;
+        write::open(&mut self.out, Container::Fill);
+        for (j, w) in value.split_ascii_whitespace().enumerate() {
             if j > 0 {
-                parts.push(self.docs.line());
+                write::open(&mut self.out, Container::Entry);
+                write::line(&mut self.out);
+                write::close(&mut self.out, Container::Entry);
             }
-            parts.push(self.docs.text(w));
+            write::open(&mut self.out, Container::Entry);
+            if j == 0 {
+                self.opening_tag_prefix(i);
+            }
+            write::text(&mut self.out, w);
+            if j == last {
+                self.closing_tag_suffix(i);
+            }
+            write::close(&mut self.out, Container::Entry);
         }
-        parts[0] = self.cat(&[prefix, parts[0]]);
-        let last = parts.len() - 1;
-        parts[last] = self.cat(&[parts[last], suffix]);
-        Ok(self.docs.fill(&parts))
+        write::close(&mut self.out, Container::Fill);
+        Ok(())
     }
 
     /// A script or style body, as `textToDoc` returns it (no trailing line).
-    pub(super) fn embedded(&mut self, embed: Embed) -> R<LayoutInstructionIdentifier> {
+    pub(super) fn embedded(&mut self, embed: Embed) -> R<FormatElement<'x>> {
         match embed {
             Embed::Script(content) => self.script(content),
             Embed::Style(index) => self.style(self.component.styles[index].content),
@@ -70,9 +79,9 @@ impl Printer<'_, '_, '_> {
     }
 
     /// `printElement`.
-    pub(super) fn element(&mut self, i: NodeIdentifier) -> R<LayoutInstructionIdentifier> {
+    pub(super) fn element(&mut self, i: NodeIdentifier) -> R<()> {
         let n = self.node(i);
-        let children = n.children.clone();
+        let children = &n.children;
         let should_hug = children.len() == 1 && {
             let f = self.node(children[0]);
             matches!(f.kind, NodeKind::Interpolation(_))
@@ -81,62 +90,58 @@ impl Printer<'_, '_, '_> {
                 && f.sensitive.trailing
                 && !f.has.trailing
         };
-        let gid = self.docs.new_group_identifier();
-        let opening = self.opening_tag(i)?;
-        let opening = self.docs.group_with_identifier(&[opening], gid);
+        let opening = write::group_id(&self.out);
+        write::open(&mut self.out, Container::Group);
+        write::open(&mut self.out, Container::NamedGroup(opening));
+        self.opening_tag(i)?;
+        write::close(&mut self.out, Container::NamedGroup(opening));
         if children.is_empty() {
-            let n = self.node(i);
-            let inner = if n.has.dangling && n.sensitive.dangling {
-                self.docs.line()
-            } else {
-                self.docs.nil()
-            };
-            let closing = self.closing_tag(i);
-            return Ok(self.docs.group(&[opening, inner, closing]));
+            if n.has.dangling && n.sensitive.dangling {
+                write::line(&mut self.out);
+            }
+            self.closing_tag(i);
+            write::close(&mut self.out, Container::Group);
+            return Ok(());
         }
         let first = children[0];
         let last = *children.last().expect("non-empty");
-        let before = if should_hug {
-            let soft = self.docs.softline();
-            let nil = self.docs.nil();
-            self.docs.if_break_of(soft, nil, gid)
-        } else if self.node(first).has.leading && self.node(first).sensitive.leading {
-            self.docs.line()
-        } else {
-            self.docs.softline()
-        };
-        let printed = self.children(i)?;
-        let mut body = vec![before];
-        body.extend(printed);
-        let body = self.cat(&body);
+        if self.force_break_content(i) {
+            write::break_parent(&mut self.out);
+        }
         let body = if should_hug {
-            self.docs.indent_if_break(body, gid)
+            Some(Container::IndentIfBreak(opening))
         } else if self.tree.is_script_like(i) && self.tree.is_top_level(i) {
-            body
+            None
         } else {
-            self.docs.indent(body)
+            Some(Container::Indent)
         };
-        let after = if self.close_end_borrowed(i) {
+        if let Some(body) = body {
+            write::open(&mut self.out, body);
+        }
+        if should_hug {
+            write::if_break(&mut self.out, opening, write::softline, |_| {});
+        } else if self.node(first).has.leading && self.node(first).sensitive.leading {
+            write::line(&mut self.out);
+        } else {
+            write::softline(&mut self.out);
+        }
+        self.children(i)?;
+        if let Some(body) = body {
+            write::close(&mut self.out, body);
+        }
+        if self.close_end_borrowed(i) {
             if self.node(last).has.trailing && self.node(last).sensitive.trailing {
-                self.lit(" ")
-            } else {
-                self.docs.nil()
+                write::lit(&mut self.out, " ");
             }
         } else if should_hug {
-            let soft = self.docs.softline();
-            let nil = self.docs.nil();
-            self.docs.if_break_of(soft, nil, gid)
+            write::if_break(&mut self.out, opening, write::softline, |_| {});
         } else if self.node(last).has.trailing && self.node(last).sensitive.trailing {
-            self.docs.line()
+            write::line(&mut self.out);
         } else {
-            self.docs.softline()
-        };
-        let force = if self.force_break_content(i) {
-            self.docs.break_parent()
-        } else {
-            self.docs.nil()
-        };
-        let closing = self.closing_tag(i);
-        Ok(self.docs.group(&[opening, force, body, after, closing]))
+            write::softline(&mut self.out);
+        }
+        self.closing_tag(i);
+        write::close(&mut self.out, Container::Group);
+        Ok(())
     }
 }
