@@ -1,4 +1,4 @@
-# svelte.format/default: 38327 match
+# svelte.format/default: 38329 match
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	refused
@@ -105,7 +105,6 @@ svelte/rsvelte-format-boundary/shapes/super-in-function/head.svelte	mismatch
 svelte/rsvelte-format-boundary/shapes/super-in-function/if.svelte	mismatch
 svelte/rsvelte-format-boundary/shapes/unterminated-comment/head.svelte	refused
 svelte/rsvelte-format-boundary/shapes/unterminated-comment/if.svelte	refused
-svelte/rsvelte-format-boundary/shapes/var-and-function/template-ts.svelte	refused
 svelte/rsvelte-format-boundary/test262/block-scope/syntax/for-in/disallow-initialization-assignment/script.svelte	refused
 svelte/rsvelte-format-boundary/test262/block-scope/syntax/for-in/disallow-initialization-assignment/ts.svelte	refused
 svelte/rsvelte-format-boundary/test262/block-scope/syntax/for-in/disallow-multiple-lexical-bindings-with-and-without-initializer/script.svelte	refused

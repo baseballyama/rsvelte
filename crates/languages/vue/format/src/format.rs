@@ -8,17 +8,21 @@
 //! The port keeps prettier's two stages. `Tree::build` is `print-preprocess` (whitespace
 //! extraction, CSS display, space sensitivity, simple-element merging) over a tree of its own,
 //! since the preprocessing rewrites text and removes nodes. `Printer` is `printChildren`,
-//! `printElement` and the tag helpers of `print/tag.js`, one function per upstream function.
+//! `printElement` and the tag helpers of `print/tag.js`, one function per upstream function,
+//! each writing oxc's elements in order.
 //! Script bodies and template expressions go through `oxc_formatter`, each in the root oxc's own
 //! Vue formatter gives it, style bodies through `oxc_formatter_css`, and oxc's printer prints the
-//! document. Anything neither covers is an [`Unsupported`] error, never an approximation.
+//! elements. Anything neither covers is an [`Unsupported`] error, never an approximation.
 
 use std::borrow::Cow;
 
 use oxc_allocator::Allocator;
 use oxc_formatter::JsFormatOptions;
-use oxc_formatter_core::{CoreFormatOptions, IndentStyle, IndentWidth, LineEnding, LineWidth};
-use rsvelte_document_printer::{Embedding, LayoutInstructions};
+use oxc_formatter_core::{
+    CoreFormatOptions, Formatter, IndentStyle, IndentWidth, LineEnding, LineWidth,
+};
+use rsvelte_document_printer::write::{self, Container};
+use rsvelte_document_printer::{DocumentContext, Embedding};
 use rsvelte_kernel::diagnostics::Unsupported;
 use rsvelte_kernel::index::IndexVector;
 use rsvelte_kernel::newtype_index;
@@ -40,26 +44,27 @@ pub(crate) fn format(
     lines: &LineIndex,
 ) -> R<String> {
     let tree = Tree::build(component, source_text, lines)?;
-    let mut docs = LayoutInstructions::new();
     let allocator = Allocator::default();
     let core = core_options();
+    let embedding = Embedding::new(&allocator, core);
+    let mut state = embedding.state();
     let mut p = Printer {
         component,
         source_text,
         tree: &tree,
-        docs: &mut docs,
-        embedding: Embedding::new(&allocator, core),
+        out: Formatter::new(&mut state),
+        embedding,
         options: JsFormatOptions {
             line_width: core.line_width,
             ..JsFormatOptions::default()
         },
     };
-    let children = p.children(NodeIdentifier::ROOT)?;
-    let body = p.docs.group(&children);
-    let h = p.docs.hardline();
-    let root = p.docs.concat(&[body, h]);
-    let embedding = p.embedding;
-    embedding.print(&docs, root, source_text.len())
+    write::open(&mut p.out, Container::Group);
+    p.children(NodeIdentifier::ROOT)?;
+    write::close(&mut p.out, Container::Group);
+    write::hardline(&mut p.out);
+    let elements = p.out.into_vec();
+    p.embedding.finish(elements, source_text.len())
 }
 
 /// Prettier's defaults, which are the only options this port prints.
@@ -179,7 +184,8 @@ struct Printer<'a, 'd, 'x> {
     component: &'a SingleFileComponent,
     source_text: &'a str,
     tree: &'a Tree<'a>,
-    docs: &'d mut LayoutInstructions,
+    /// The document's elements so far, in order.
+    out: Formatter<'d, 'x, DocumentContext>,
     embedding: Embedding<'x>,
     options: JsFormatOptions,
 }

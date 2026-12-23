@@ -10,7 +10,7 @@ use oxc_formatter::{
 };
 use oxc_formatter_core::{FormatElement, LineMode, Tag};
 use oxc_span::SourceType;
-use rsvelte_document_printer::{Embedding, LayoutInstructionIdentifier};
+use rsvelte_document_printer::{Embedding, write};
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::ProgramIdentifier;
 
@@ -65,12 +65,7 @@ pub(super) enum Part {
 
 impl<'a, 'x> Printer<'a, '_, 'x> {
     /// The source in `span` formatted as `part`, as the plugin's `embed` adjusts it.
-    pub(super) fn embed(
-        &mut self,
-        span: Span,
-        part: Part,
-        adjust: Adjust,
-    ) -> R<LayoutInstructionIdentifier> {
+    pub(super) fn embed(&mut self, span: Span, part: Part, adjust: Adjust) -> R<FormatElement<'x>> {
         self.embed_parsed(span, None, part, adjust)
     }
 
@@ -80,7 +75,7 @@ impl<'a, 'x> Printer<'a, '_, 'x> {
         span: Span,
         parsed: &'a Expression<'a>,
         adjust: Adjust,
-    ) -> R<LayoutInstructionIdentifier> {
+    ) -> R<FormatElement<'x>> {
         self.embed_parsed(span, Some(parsed), Part::Expression, adjust)
     }
 
@@ -90,7 +85,7 @@ impl<'a, 'x> Printer<'a, '_, 'x> {
         parsed: Option<&'a Expression<'a>>,
         part: Part,
         adjust: Adjust,
-    ) -> R<LayoutInstructionIdentifier> {
+    ) -> R<FormatElement<'x>> {
         let text = span.text(self.source_text);
         let ir = self.format_javascript(text, parsed, span, part, adjust.single_quote)?;
         // Prettier's `removeLines` means flat; its expanded states that survive it are a quirk.
@@ -105,21 +100,17 @@ impl<'a, 'x> Printer<'a, '_, 'x> {
             remove_parentheses(&mut ir);
         }
         let in_parens = adjust.leading_slash == LeadingSlash::ClosesBlock && starts_with_regex(&ir);
-        let d = self.keep(ir);
-        if !in_parens {
-            return Ok(d);
-        }
-        let open = self.lit("(");
-        let close = self.lit(")");
-        Ok(self.cat(&[open, d, close]))
+        let e = Embedding::kept(ir);
+        Ok(if in_parens { self.in_parentheses(e) } else { e })
     }
 
-    /// Writes `ir` into the document.
-    pub(super) fn keep(
-        &mut self,
-        ir: ArenaVec<'x, FormatElement<'x>>,
-    ) -> LayoutInstructionIdentifier {
-        self.embedder.embedding.keep(self.docs, ir)
+    /// `(e)`.
+    pub(super) fn in_parentheses(&mut self, e: FormatElement<'x>) -> FormatElement<'x> {
+        write::layout(&mut self.out, |f| {
+            write::lit(f, "(");
+            f.write_element(e);
+            write::lit(f, ")");
+        })
     }
 
     /// `text`, the code at `span`, formatted as `part`; from `parsed`, the component's tree of
@@ -270,10 +261,10 @@ impl<'x> Printer<'_, '_, 'x> {
     }
 }
 
-impl Printer<'_, '_, '_> {
+impl<'x> Printer<'_, '_, 'x> {
     /// A snippet's `name(…)`, which the plugin formats as `function name(…) {}` and then takes
     /// the `function ` and the body off.
-    pub(super) fn snippet_signature(&mut self, head: Span) -> R<LayoutInstructionIdentifier> {
+    pub(super) fn snippet_signature(&mut self, head: Span) -> R<FormatElement<'x>> {
         let text = format!("function {} {{}}", head.text(self.source_text));
         let mut ir = self.format_javascript(&text, None, head, Part::Statement, false)?;
         if !strip_function(&mut ir) {
@@ -282,7 +273,7 @@ impl Printer<'_, '_, '_> {
                 head,
             ));
         }
-        Ok(self.keep(ir))
+        Ok(Embedding::kept(ir))
     }
 }
 

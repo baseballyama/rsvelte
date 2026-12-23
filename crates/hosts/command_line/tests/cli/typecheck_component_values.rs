@@ -180,3 +180,43 @@ fn typecheck_infers_the_generics_of_a_class_component_from_its_props() {
     assert_eq!(report.lines().next(), Some(oracle.as_str()), "{report}");
     assert!(!report.contains("TS7006"), "{report}");
 }
+
+/// `bind:this` on a component assigns svelte2tsx's instance, a `SvelteComponent` with the
+/// component's exports and bindings: it fits a `SvelteComponent` variable, one that adds an export,
+/// and the exports alone, and not one that adds a member the component lacks. svelte-check 4.7.8
+/// reports only that one.
+#[test]
+fn typecheck_binds_a_component_instance_as_a_svelte_component() {
+    let plain = "<script lang=\"ts\">\n\tconst { value = \"\" }: { value?: string } = $props();\n\
+                 </script>\n\n<input {value} />\n";
+    let input = "<script lang=\"ts\">\n\tconst { value = \"\" }: { value?: string } = $props();\n\
+                 \texport function focus() {}\n</script>\n\n<input {value} />\n";
+    let binds = "<script lang=\"ts\">\n\timport type { SvelteComponent } from 'svelte';\n\
+        \timport Plain from './Plain.svelte';\n\timport Input from './Input.svelte';\n\
+        \tlet plain: SvelteComponent | undefined = $state(undefined);\n\
+        \tlet input: (SvelteComponent & { focus(): void }) | undefined = $state(undefined);\n\
+        \tlet wrong: (SvelteComponent & { blur(): void }) | undefined = $state(undefined);\n\
+        \tlet exports: ReturnType<typeof Input> | undefined = $state(undefined);\n\
+        \t$effect(() => { void plain; void input; void wrong; void exports; });\n</script>\n\n\
+        <Plain value=\"a\" bind:this={plain} />\n<Input value=\"a\" bind:this={input} />\n\
+        <Input value=\"a\" bind:this={wrong} />\n<Input value=\"a\" bind:this={exports} />\n";
+    let report = check(&[
+        ("src/Plain.svelte", plain),
+        ("src/Input.svelte", input),
+        ("src/A.svelte", binds),
+    ]);
+    let instance = "SvelteComponent<$$ComponentProps, unknown, unknown> & { focus: () => void; } & \
+                    { $$bindings: \"\"; }";
+    assert_eq!(
+        report,
+        format!(
+            "src/A.svelte(14,29): error TS2322: Type '{instance}' is not assignable to type \
+             '(SvelteComponent<Record<string, any>, any, any> & {{ blur(): void; }}) | \
+             undefined'.\n  Type '{instance}' is not assignable to type \
+             'SvelteComponent<Record<string, any>, any, any> & {{ blur(): void; }}'.\n    \
+             Property 'blur' is missing in type '{instance}' but required in type \
+             '{{ blur(): void; }}'.\n\nFound 1 error in 1 file.\n"
+        )
+        .native()
+    );
+}

@@ -1228,6 +1228,7 @@ svelte/rsvelte/errors/js_parse_error_arguments_in_static_block.svelte	unexpected
 svelte/rsvelte/errors/props_invalid_identifier.svelte	unexpected
 svelte/rsvelte/errors/render_tag_invalid_spread_argument.svelte	unexpected
 svelte/rsvelte/errors/svelte_boundary_invalid_attribute_value.svelte	unexpected
+svelte/rsvelte/format/decorator-in-a-template-expression.svelte	unexpected
 svelte/rsvelte/lint/button-has-type/03-bind-before-attr.svelte	unexpected
 svelte/rsvelte/lint/derived-has-same-inputs-outputs/17-template-call.svelte	unexpected
 svelte/rsvelte/lint/infinite-reactive-loop/04-await-then-settimeout-order.svelte	unexpected

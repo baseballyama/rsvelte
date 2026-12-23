@@ -141,6 +141,8 @@
 [{"startLine":0,"endLine":1}]
 === 29 errors/svelte_boundary_invalid_attribute_value.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 2 format/decorator-in-a-template-expression.svelte	folding.json
+[]
 === 29 lint-env/no-sveltekit/src/nav.svelte	folding.json
 [{"startLine":0,"endLine":9}]
 === 57 lint-env/no-sveltekit/src/routes/+page.svelte	folding.json

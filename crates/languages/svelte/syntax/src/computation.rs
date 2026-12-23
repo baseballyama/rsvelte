@@ -31,8 +31,7 @@ impl Artifact for Parsed {
 /// The component when every part of it parsed, its style sheet included.
 ///
 /// The compiler and the type checker read this. Lint reads [`Parsed`] and tolerates a style
-/// sheet's error, as `svelte-eslint-parser` does; the formatter reads
-/// [`parsed_reading_scripts_as_typescript`].
+/// sheet's error, as `svelte-eslint-parser` does; the formatter parses a tree of its own.
 ///
 /// # Errors
 ///

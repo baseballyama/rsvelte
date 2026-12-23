@@ -1,71 +1,49 @@
 use super::whitespace::{ends_with_linebreak, is_collapse_ws, only_ws, starts_with_linebreak};
-use super::{
-    Cow, ElementKind, LayoutInstructionIdentifier, LayoutInstructions, Printer, TemplateNode,
-    TemplateNodeIdentifier,
-};
+use super::{Cow, Printer, TemplateNode, TemplateNodeIdentifier};
 use crate::options::WhitespaceSensitivity;
 
 /// prettier-plugin-svelte `blockElements`.
-const BLOCK_ELEMENTS: &[&str] = &[
-    "address",
-    "article",
-    "aside",
-    "blockquote",
-    "details",
-    "dialog",
-    "dd",
-    "div",
-    "dl",
-    "dt",
-    "fieldset",
-    "figcaption",
-    "figure",
-    "footer",
-    "form",
-    "h1",
-    "h2",
-    "h3",
-    "h4",
-    "h5",
-    "h6",
-    "header",
-    "hgroup",
-    "hr",
-    "li",
-    "main",
-    "menu",
-    "nav",
-    "ol",
-    "p",
-    "pre",
-    "section",
-    "table",
-    "ul",
-];
+fn is_block_element(name: &str) -> bool {
+    matches!(
+        name,
+        "address"
+            | "article"
+            | "aside"
+            | "blockquote"
+            | "details"
+            | "dialog"
+            | "dd"
+            | "div"
+            | "dl"
+            | "dt"
+            | "fieldset"
+            | "figcaption"
+            | "figure"
+            | "footer"
+            | "form"
+            | "h1"
+            | "h2"
+            | "h3"
+            | "h4"
+            | "h5"
+            | "h6"
+            | "header"
+            | "hgroup"
+            | "hr"
+            | "li"
+            | "main"
+            | "menu"
+            | "nav"
+            | "ol"
+            | "p"
+            | "pre"
+            | "section"
+            | "table"
+            | "ul"
+    )
+}
 
 impl<'a> Printer<'a, '_, '_> {
-    pub(super) const fn d(&mut self) -> &mut LayoutInstructions {
-        &mut *self.docs
-    }
-
-    pub(super) fn lit(&mut self, s: &'static str) -> LayoutInstructionIdentifier {
-        self.docs.lit(s)
-    }
-
-    pub(super) fn cat(
-        &mut self,
-        items: &[LayoutInstructionIdentifier],
-    ) -> LayoutInstructionIdentifier {
-        self.docs.concat(items)
-    }
-
-    pub(super) fn group(
-        &mut self,
-        items: &[LayoutInstructionIdentifier],
-    ) -> LayoutInstructionIdentifier {
-        self.docs.group(items)
-    }
-
     pub(super) fn is_text(&self, identifier: TemplateNodeIdentifier) -> bool {
         matches!(self.c.node(identifier), TemplateNode::Text { .. })
     }
@@ -118,15 +96,6 @@ impl<'a> Printer<'a, '_, '_> {
         stored.unwrap_or_else(|| Cow::Borrowed(self.source_text_of(identifier)))
     }
 
-    pub(super) fn take_buffer(&mut self) -> Vec<LayoutInstructionIdentifier> {
-        self.buffers.pop().unwrap_or_default()
-    }
-
-    pub(super) fn give_buffer(&mut self, mut buffer: Vec<LayoutInstructionIdentifier>) {
-        buffer.clear();
-        self.buffers.push(buffer);
-    }
-
     pub(super) fn is_empty_text(&self, identifier: TemplateNodeIdentifier) -> bool {
         self.is_text(identifier) && only_ws(self.raw(identifier))
     }
@@ -154,22 +123,11 @@ impl<'a> Printer<'a, '_, '_> {
         }
     }
 
-    /// Svelte's element type, in the context of the element being printed.
-    pub(super) fn element_kind(&self, name: &str) -> ElementKind {
-        if rsvelte_svelte_syntax::names::is_component_name(name)
-            || name.starts_with("svelte:")
-            || (name == "title" && self.in_head)
-            || (name == "slot" && !self.in_shadow_root)
-        {
-            ElementKind::Other
-        } else {
-            ElementKind::Regular
-        }
-    }
-
     pub(super) fn is_regular(&self, identifier: TemplateNodeIdentifier) -> bool {
-        self.element_name(identifier)
-            .is_some_and(|n| self.element_kind(n) == ElementKind::Regular)
+        matches!(
+            self.c.node(identifier),
+            TemplateNode::Element { regular: true, .. }
+        )
     }
 
     /// `isBlockElement`: by name, every element when whitespace is ignored, none when it is
@@ -178,7 +136,7 @@ impl<'a> Printer<'a, '_, '_> {
         self.is_regular(identifier)
             && match self.options.markup_whitespace_sensitivity {
                 WhitespaceSensitivity::Display => {
-                    BLOCK_ELEMENTS.contains(&self.element_name(identifier).expect("element"))
+                    is_block_element(self.element_name(identifier).expect("element"))
                 }
                 WhitespaceSensitivity::Ignore => true,
                 WhitespaceSensitivity::Strict => false,
