@@ -410,6 +410,9 @@ e8f439d693e1dfa98c6743cc7473fbdec330632d6c4feeb1cba665154274e9ea
 === 65 errors/svelte_boundary_invalid_attribute_value.svelte	ast.sha256
 cc0719a753c1912f53d6a026d5f42f628081c33b5fe0ab6cfd9a0f0353b1f9f2
 
+=== 65 format/decorator-in-a-template-expression.svelte	ast.sha256
+60d6b9b2b6e7069d624b9ec0d17e49823e761a5931d2826c40301eb1e828b213
+
 === 65 lint-env/no-sveltekit/src/nav.svelte	ast.sha256
 6fdd3da724fa219e6880005538bf386aa313ae1c9c1577ca3dc323de1b91260f
 

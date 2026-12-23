@@ -1284,6 +1284,22 @@ export default function A11y_incorrect_aria_attribute_type_idlist($$renderer) {
 	}
 }
 
+=== 231 format/decorator-in-a-template-expression.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected character '@'\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 14,
+		"character": 14
+	},
+	"end": {
+		"line": 1,
+		"column": 14,
+		"character": 14
+	}
+}
+
 === 386 lint-env/no-sveltekit/src/nav.svelte	js
 import * as $ from 'svelte/internal/server';
 import { goto } from '$app/navigation';

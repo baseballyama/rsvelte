@@ -148,13 +148,16 @@ pub fn parse_reading_scripts_as_typescript(source_text: &str) -> ParseResult<Com
 /// The component as [`parse_reading_scripts_as_typescript`] reads it, with each text one token,
 /// since the formatter reads no word of it.
 ///
+/// Where acorn would stop in a script is not recorded, as Prettier's Svelte plugin never gives a
+/// script to acorn.
+///
 /// # Errors
 ///
 /// As [`parse_reading_scripts_as_typescript`].
 pub fn parse_for_formatter(source_text: &str) -> ParseResult<Component> {
     Ok(parse_with(
         source_text,
-        Scripts::ReadAsTypeScript,
+        Scripts::ReadAsPrettier,
         Markup::Compiler,
         TextTokens::Whole,
     )?)

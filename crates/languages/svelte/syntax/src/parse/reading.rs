@@ -21,6 +21,9 @@ pub(super) enum Scripts {
     Left,
     /// As the compiler does, and as TypeScript where the compiler rejects it.
     ReadAsTypeScript,
+    /// As [`Self::ReadAsTypeScript`], with none of it given to acorn: Prettier's Svelte plugin
+    /// takes each script's content out before Svelte parses the component.
+    ReadAsPrettier,
     /// As [`super::parse_as_checked`] does.
     ReadAsChecked,
 }
