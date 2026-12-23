@@ -1,20 +1,9 @@
 //! prettier's `print/tag.js`, and the node queries it reads.
-use rsvelte_document_printer::LayoutInstructionIdentifier;
+use rsvelte_document_printer::write;
 
 use super::{Node, NodeIdentifier, NodeKind, Printer, R};
 
 impl<'a> Printer<'a, '_, '_> {
-    pub(super) fn lit(&mut self, s: &'static str) -> LayoutInstructionIdentifier {
-        self.docs.lit(s)
-    }
-
-    pub(super) fn cat(
-        &mut self,
-        items: &[LayoutInstructionIdentifier],
-    ) -> LayoutInstructionIdentifier {
-        self.docs.concat(items)
-    }
-
     pub(super) fn node(&self, i: NodeIdentifier) -> &'a Node<'a> {
         &self.tree.nodes[i]
     }
@@ -75,52 +64,47 @@ impl<'a> Printer<'a, '_, '_> {
         n.prev.is_none() && n.sensitive.leading && !n.has.leading
     }
 
-    pub(super) fn open_start_marker(&mut self, i: NodeIdentifier) -> LayoutInstructionIdentifier {
+    pub(super) fn open_start_marker(&mut self, i: NodeIdentifier) {
         match self.node(i).kind {
-            NodeKind::Interpolation(_) => self.lit("{{"),
-            NodeKind::Element { name, .. } => self.docs.text(&format!("<{name}")),
+            NodeKind::Interpolation(_) => write::lit(&mut self.out, "{{"),
+            NodeKind::Element { name, .. } => write::text_parts(&mut self.out, ["<", name]),
             _ => unreachable!("only tags have markers"),
         }
     }
 
-    pub(super) fn close_start_marker(&mut self, i: NodeIdentifier) -> LayoutInstructionIdentifier {
+    pub(super) fn close_start_marker(&mut self, i: NodeIdentifier) {
         let name = self.tree.name(i).expect("an element");
-        self.docs.text(&format!("</{name}"))
+        write::text_parts(&mut self.out, ["</", name]);
     }
 
-    pub(super) fn close_end_marker(&mut self, i: NodeIdentifier) -> LayoutInstructionIdentifier {
-        match self.node(i).kind {
-            NodeKind::Interpolation(_) => self.lit("}}"),
-            NodeKind::Element { .. } if self.node(i).self_closing => self.lit("/>"),
-            _ => self.lit(">"),
-        }
-    }
-
-    pub(super) fn closing_tag(&mut self, i: NodeIdentifier) -> LayoutInstructionIdentifier {
-        let start = if self.node(i).self_closing {
-            self.docs.nil()
-        } else {
-            self.closing_tag_start(i)
+    pub(super) fn close_end_marker(&mut self, i: NodeIdentifier) {
+        let marker = match self.node(i).kind {
+            NodeKind::Interpolation(_) => "}}",
+            NodeKind::Element { .. } if self.node(i).self_closing => "/>",
+            _ => ">",
         };
-        let end = self.closing_tag_end(i);
-        self.cat(&[start, end])
+        write::lit(&mut self.out, marker);
     }
 
-    pub(super) fn closing_tag_start(&mut self, i: NodeIdentifier) -> LayoutInstructionIdentifier {
+    pub(super) fn closing_tag(&mut self, i: NodeIdentifier) {
+        if !self.node(i).self_closing {
+            self.closing_tag_start(i);
+        }
+        self.closing_tag_end(i);
+    }
+
+    pub(super) fn closing_tag_start(&mut self, i: NodeIdentifier) {
         if self
             .last(i)
             .is_some_and(|l| self.borrows_parent_close_start(l))
         {
-            return self.docs.nil();
+            return;
         }
-        let prefix = if self.borrows_last_child_close_end(i) {
+        if self.borrows_last_child_close_end(i) {
             let l = self.last(i).expect("a last child");
-            self.close_end_marker(l)
-        } else {
-            self.docs.nil()
-        };
-        let marker = self.close_start_marker(i);
-        self.cat(&[prefix, marker])
+            self.close_end_marker(l);
+        }
+        self.close_start_marker(i);
     }
 
     /// Whether the next sibling (or, for a last child, the parent) prints this node's
@@ -133,63 +117,55 @@ impl<'a> Printer<'a, '_, '_> {
         )
     }
 
-    pub(super) fn closing_tag_end(&mut self, i: NodeIdentifier) -> LayoutInstructionIdentifier {
+    pub(super) fn closing_tag_end(&mut self, i: NodeIdentifier) {
         if self.close_end_borrowed(i) {
-            return self.docs.nil();
+            return;
         }
-        let marker = self.close_end_marker(i);
-        let suffix = self.closing_tag_suffix(i);
-        self.cat(&[marker, suffix])
+        self.close_end_marker(i);
+        self.closing_tag_suffix(i);
     }
 
-    pub(super) fn closing_tag_suffix(&mut self, i: NodeIdentifier) -> LayoutInstructionIdentifier {
+    pub(super) fn closing_tag_suffix(&mut self, i: NodeIdentifier) {
         if self.borrows_parent_close_start(i) {
             let p = self.tree.parent(i);
-            return self.close_start_marker(p);
-        }
-        if self.borrows_next_open_start(i) {
+            self.close_start_marker(p);
+        } else if self.borrows_next_open_start(i) {
             let x = self.node(i).next.expect("a next sibling");
-            return self.open_start_marker(x);
+            self.open_start_marker(x);
         }
-        self.docs.nil()
     }
 
-    pub(super) fn opening_tag_prefix(&mut self, i: NodeIdentifier) -> LayoutInstructionIdentifier {
+    pub(super) fn opening_tag_prefix(&mut self, i: NodeIdentifier) {
         if self.borrows_parent_open_end(i) {
-            return self.lit(">");
-        }
-        if self.borrows_prev_close_end(i) {
+            write::lit(&mut self.out, ">");
+        } else if self.borrows_prev_close_end(i) {
             let p = self.node(i).prev.expect("a previous sibling");
-            return self.close_end_marker(p);
+            self.close_end_marker(p);
         }
-        self.docs.nil()
     }
 
-    pub(super) fn opening_tag_start(&mut self, i: NodeIdentifier) -> LayoutInstructionIdentifier {
+    pub(super) fn opening_tag_start(&mut self, i: NodeIdentifier) {
         if self
             .node(i)
             .prev
             .is_some_and(|p| self.borrows_next_open_start(p))
         {
-            return self.docs.nil();
+            return;
         }
-        let prefix = self.opening_tag_prefix(i);
-        let marker = self.open_start_marker(i);
-        self.cat(&[prefix, marker])
+        self.opening_tag_prefix(i);
+        self.open_start_marker(i);
     }
 
-    pub(super) fn opening_tag(&mut self, i: NodeIdentifier) -> R<LayoutInstructionIdentifier> {
-        let start = self.opening_tag_start(i);
-        let attributes = self.attributes(i)?;
-        let end = if self.node(i).self_closing
+    pub(super) fn opening_tag(&mut self, i: NodeIdentifier) -> R<()> {
+        self.opening_tag_start(i);
+        self.attributes(i)?;
+        if !(self.node(i).self_closing
             || self
                 .first(i)
-                .is_some_and(|f| self.borrows_parent_open_end(f))
+                .is_some_and(|f| self.borrows_parent_open_end(f)))
         {
-            self.docs.nil()
-        } else {
-            self.lit(">")
-        };
-        Ok(self.cat(&[start, attributes, end]))
+            write::lit(&mut self.out, ">");
+        }
+        Ok(())
     }
 }

@@ -1,5 +1,6 @@
 //! prettier's `print/children.js`.
-use rsvelte_document_printer::{GroupIdentifier, LayoutInstructionIdentifier};
+use oxc_formatter_core::GroupId;
+use rsvelte_document_printer::write::{self, Container};
 
 use super::{Attributes, NodeIdentifier, NodeKind, Printer, R};
 
@@ -129,12 +130,12 @@ impl Printer<'_, '_, '_> {
         }
     }
 
-    fn between_doc(&mut self, b: Between) -> LayoutInstructionIdentifier {
+    fn write_between(&mut self, b: Between) {
         match b {
-            Between::None => self.docs.nil(),
-            Between::Soft => self.docs.softline(),
-            Between::Line => self.docs.line(),
-            Between::Hard => self.docs.hardline(),
+            Between::None => {}
+            Between::Soft => write::softline(&mut self.out),
+            Between::Line => write::line(&mut self.out),
+            Between::Hard => write::hardline(&mut self.out),
         }
     }
 
@@ -166,29 +167,28 @@ impl Printer<'_, '_, '_> {
     }
 
     /// `printChildren`.
-    pub(super) fn children(&mut self, i: NodeIdentifier) -> R<Vec<LayoutInstructionIdentifier>> {
-        let children = self.node(i).children.clone();
+    pub(super) fn children(&mut self, i: NodeIdentifier) -> R<()> {
+        let children = &self.node(i).children;
         if self.force_break_children(i) {
-            let mut out = vec![self.docs.break_parent()];
-            for &k in &children {
+            write::break_parent(&mut self.out);
+            for &k in children {
                 if let Some(p) = self.node(k).prev {
                     let b = self.between(p, k);
                     if b != Between::None {
-                        out.push(self.between_doc(b));
+                        self.write_between(b);
                         if self.force_next_empty_line(p) {
-                            out.push(self.docs.hardline());
+                            write::hardline(&mut self.out);
                         }
                     }
                 }
-                out.push(self.print(k)?);
+                self.print(k)?;
             }
-            return Ok(out);
+            return Ok(());
         }
-        let identifiers: Vec<GroupIdentifier> = children
+        let identifiers: Vec<GroupId> = children
             .iter()
-            .map(|_| self.docs.new_group_identifier())
+            .map(|_| write::group_id(&self.out))
             .collect();
-        let mut out = Vec::new();
         for (index, &k) in children.iter().enumerate() {
             let prev = self.node(k).prev;
             let next = self.node(k).next;
@@ -199,63 +199,68 @@ impl Printer<'_, '_, '_> {
                     let b = self.between(p, k);
                     if b != Between::None {
                         if self.force_next_empty_line(p) {
-                            let h1 = self.docs.hardline();
-                            let h2 = self.docs.hardline();
-                            out.extend([h1, h2]);
+                            write::hardline(&mut self.out);
+                            write::hardline(&mut self.out);
                         } else {
-                            out.push(self.between_doc(b));
+                            self.write_between(b);
                         }
                     }
                 }
-                out.push(self.print(k)?);
+                self.print(k)?;
                 continue;
             }
-            let mut prev_parts = Vec::new();
-            let mut leading = Vec::new();
-            let mut trailing = Vec::new();
-            let mut next_parts = Vec::new();
             let prev_between = prev.map_or(Between::None, |p| self.between(p, k));
             let next_between = next.map_or(Between::None, |x| self.between(k, x));
+            // The lines before the child that stay outside its group.
+            let mut leading = None;
             if prev_between != Between::None {
                 let p = prev.expect("a previous sibling");
                 if self.force_next_empty_line(p) {
-                    prev_parts.push(self.docs.hardline());
-                    prev_parts.push(self.docs.hardline());
+                    write::hardline(&mut self.out);
+                    write::hardline(&mut self.out);
                 } else if prev_between == Between::Hard {
-                    prev_parts.push(self.docs.hardline());
-                } else if self.text_like(p) {
-                    leading.push(self.between_doc(prev_between));
+                    write::hardline(&mut self.out);
                 } else {
-                    let nil = self.docs.nil();
-                    let soft = self.docs.softline();
-                    leading.push(self.docs.if_break_of(nil, soft, identifiers[index - 1]));
+                    leading = Some(p);
                 }
             }
+            write::open(&mut self.out, Container::Group);
+            if let Some(p) = leading {
+                if self.text_like(p) {
+                    self.write_between(prev_between);
+                } else {
+                    write::if_break(
+                        &mut self.out,
+                        identifiers[index - 1],
+                        |_| {},
+                        write::softline,
+                    );
+                }
+            }
+            write::open(&mut self.out, Container::NamedGroup(identifiers[index]));
+            self.print(k)?;
+            // The lines after it: inside its group, or, before text, after the group.
+            let mut after = 0;
             if next_between != Between::None {
                 let x = next.expect("a next sibling");
                 if self.force_next_empty_line(k) {
                     if self.text_like(x) {
-                        next_parts.push(self.docs.hardline());
-                        next_parts.push(self.docs.hardline());
+                        after = 2;
                     }
                 } else if next_between == Between::Hard {
                     if self.text_like(x) {
-                        next_parts.push(self.docs.hardline());
+                        after = 1;
                     }
                 } else {
-                    trailing.push(self.between_doc(next_between));
+                    self.write_between(next_between);
                 }
             }
-            let child = self.print(k)?;
-            let mut inner = vec![child];
-            inner.extend(trailing);
-            let inner = self.docs.group_with_identifier(&inner, identifiers[index]);
-            leading.push(inner);
-            let outer = self.docs.group(&leading);
-            out.extend(prev_parts);
-            out.push(outer);
-            out.extend(next_parts);
+            write::close(&mut self.out, Container::NamedGroup(identifiers[index]));
+            write::close(&mut self.out, Container::Group);
+            for _ in 0..after {
+                write::hardline(&mut self.out);
+            }
         }
-        Ok(out)
+        Ok(())
     }
 }
