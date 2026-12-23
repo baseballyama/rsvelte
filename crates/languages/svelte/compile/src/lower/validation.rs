@@ -71,6 +71,12 @@ pub(crate) struct Validation {
 }
 
 impl Validation {
+    /// With the `css: 'injected'` option, which `<svelte:options>` can only ask for too.
+    pub(crate) const fn configured(mut self, inject_stylesheet: bool) -> Self {
+        self.stylesheet_injected |= inject_stylesheet;
+        self
+    }
+
     /// Upstream `inject_styles`: no stylesheet file, and the minified stylesheet in the module.
     pub(crate) const fn injects_stylesheet(&self) -> bool {
         self.stylesheet_injected || self.custom_element.is_some()

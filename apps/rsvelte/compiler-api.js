@@ -9,7 +9,7 @@ import { sourceMap } from './source-map.js';
  * @typedef {{ code: string, message: string, start: Position, end: Position }} Report
  * @typedef {{ code: string, map?: string }} Output
  * @typedef {{ compiled?: { js: Output, css?: Output | null, warnings: Report[] }, error?: Report }} Outcome
- * @typedef {{ filename?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown }} Options
+ * @typedef {{ filename?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown }} Options
  * @typedef {{ ast?: string | null, revive?: boolean, error?: Report | null }} Parsed
  * @typedef {{
  *   VERSION: string,
@@ -25,7 +25,6 @@ import { sourceMap } from './source-map.js';
  * @type {Record<string, unknown>}
  */
 const DEFAULTS = {
-	css: 'external',
 	customElement: false,
 	discloseVersion: true,
 	modernAst: false,
@@ -35,6 +34,7 @@ const DEFAULTS = {
 };
 
 const COMPONENT = new Set([
+	'css',
 	'dev',
 	'filename',
 	'generate',
@@ -137,10 +137,10 @@ function taken(options, names) {
 			);
 		}
 	}
-	const { generate, preserveWhitespace } = options;
+	const { generate, preserveWhitespace, css } = options;
 	const filename = relative(options);
 	if (generate === false) throw new Error('rsvelte/compiler does not take `generate: false` yet');
-	return { filename, generate, preserveWhitespace };
+	return { filename, generate, preserveWhitespace, css };
 }
 
 /**

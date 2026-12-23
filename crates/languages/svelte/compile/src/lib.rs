@@ -18,7 +18,7 @@ mod warnings;
 
 pub use compiler::{
     CompileOptions, CompileResult, JavaScript, ModuleCompileOptions, Stylesheet, UNKNOWN_FILENAME,
-    VERSION, compile, compile_module,
+    VERSION, compile, compile_module, injects_stylesheet,
 };
 pub use computation::{Identified, Planned, ScopedStylesheet, compile_errors, register_validation};
 pub use configuration::{Configuration, CssHash, CssHashInput};
