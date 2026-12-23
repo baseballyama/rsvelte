@@ -77,12 +77,15 @@ pub fn compile_module(
     ))
 }
 
-/// A component's modern AST as JSON, or why it does not parse.
+/// A component's modern AST as its transfer (see `rsvelte_svelte_compile::Transfer`), or why it
+/// does not parse.
 #[wasm_bindgen(getter_with_clone)]
 #[derive(Debug)]
 pub struct Parsed {
-    #[wasm_bindgen(js_name = ast)]
-    pub syntax_tree: Option<String>,
+    pub tokens: Option<Vec<u32>>,
+    pub literals: Option<String>,
+    pub kinds: Option<String>,
+    pub keys: Option<String>,
     /// A literal holds a bigint or a regular expression, which the reader revives.
     #[wasm_bindgen(js_name = revive)]
     pub needs_revival: bool,
@@ -95,16 +98,31 @@ pub struct Parsed {
 #[must_use]
 pub fn parse(source: &str, loose: bool) -> Parsed {
     match rsvelte_svelte_compile::parse(source, loose) {
-        Ok(syntax_tree) => Parsed {
-            syntax_tree: Some(syntax_tree.json),
-            needs_revival: syntax_tree.needs_revival,
-            error: None,
-        },
+        Ok(syntax_tree) => {
+            let rsvelte_svelte_compile::Transfer {
+                tokens,
+                literals,
+                kinds,
+                keys,
+                ..
+            } = syntax_tree.transfer;
+            Parsed {
+                tokens: Some(tokens),
+                literals: Some(literals),
+                kinds: Some(kinds),
+                keys: Some(keys),
+                needs_revival: syntax_tree.needs_revival,
+                error: None,
+            }
+        }
         Err(error) => {
             let mut json = StructuredDataWriter::new(false);
             report(&mut json, &LineIndex::new(source), &error);
             Parsed {
-                syntax_tree: None,
+                tokens: None,
+                literals: None,
+                kinds: None,
+                keys: None,
                 needs_revival: false,
                 error: Some(json.finish()),
             }

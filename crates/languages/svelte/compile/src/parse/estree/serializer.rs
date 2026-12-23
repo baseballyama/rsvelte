@@ -22,11 +22,10 @@ impl<'s, 'w> Serializer for &'s mut Writer<'w> {
     }
 
     fn serialize_struct(self) -> Node<'s, 'w> {
-        self.buffer.print_ascii_byte(b'{');
+        self.out.object();
         Node {
             writer: self,
             kind: "",
-            fields: 0,
             tail: false,
             unread: false,
             typed: false,
@@ -36,7 +35,7 @@ impl<'s, 'w> Serializer for &'s mut Writer<'w> {
     }
 
     fn serialize_sequence(self) -> List<'s, 'w> {
-        self.buffer.print_ascii_byte(b'[');
+        self.out.array();
         let key = self.slot.0;
         List {
             writer: self,
@@ -48,11 +47,11 @@ impl<'s, 'w> Serializer for &'s mut Writer<'w> {
     fn record_fix_path(&mut self) {}
 
     fn buffer_mut(&mut self) -> &mut CodeBuffer {
-        &mut self.buffer
+        self.out.staging_mut()
     }
 
     fn buffer_and_formatter_mut(&mut self) -> (&mut CodeBuffer, &mut CompactFormatter) {
-        (&mut self.buffer, &mut self.formatter)
+        (self.out.staging_mut(), &mut self.formatter)
     }
 }
 
@@ -61,7 +60,6 @@ pub(in crate::parse) struct Node<'s, 'w> {
     writer: &'s mut Writer<'w>,
     /// The node's `type`, as acorn names it; empty before the field.
     kind: &'static str,
-    fields: u32,
     /// A `TemplateElement`'s `tail`, which decides its span.
     tail: bool,
     /// An identifier without a name: an expression the loose parser could not read, which
@@ -75,30 +73,17 @@ pub(in crate::parse) struct Node<'s, 'w> {
     parenthesized: Option<usize>,
 }
 
-impl Node<'_, '_> {
-    fn key(&mut self, key: &str) {
-        let buffer = &mut self.writer.buffer;
-        if self.fields > 0 {
-            buffer.print_ascii_byte(b',');
-        }
-        self.fields += 1;
-        buffer.print_ascii_byte(b'"');
-        buffer.print_str(key);
-        buffer.print_str("\":");
-    }
-}
-
 impl StructSerializer for Node<'_, '_> {
     type Config = ConfigNoFixes;
     type Formatter = CompactFormatter;
 
     fn serialize_field<T: ESTree + ?Sized>(&mut self, key: &'static str, value: &T) {
+        let writer = &mut *self.writer;
         if key == "type" {
-            let written = self.writer.apart(value);
-            let oxc = written.as_str().trim_matches('"');
+            value.serialize(&mut *writer);
+            let oxc = writer.out.staged().trim_matches('"');
             self.kind = acorn_type(oxc).unwrap_or_else(|| leak(oxc));
-            self.writer.give_back(written);
-            let writer = &mut *self.writer;
+            writer.out.discard_staged();
             self.index = Some(writer.seen);
             writer.seen += 1;
             if let Some(shape) = &mut writer.shape {
@@ -109,76 +94,62 @@ impl StructSerializer for Node<'_, '_> {
             {
                 // Each pair becomes a node around it, outermost first.
                 self.parenthesized = Some(at);
-                for _ in &writer.parentheses[at].1 {
-                    writer
-                        .buffer
-                        .print_str("\"type\":\"TSParenthesizedType\",\"typeAnnotation\":{");
+                for _ in 0..writer.parentheses[at].1.len() {
+                    writer.key("type").kind("TSParenthesizedType");
+                    writer.key("typeAnnotation").object();
                 }
             }
-            self.key("type");
-            let buffer = &mut self.writer.buffer;
-            buffer.print_ascii_byte(b'"');
-            buffer.print_str(self.kind);
-            buffer.print_ascii_byte(b'"');
+            writer.key("type").kind(self.kind);
             return;
         }
-        self.writer.slot = (key, None);
+        writer.slot = (key, None);
         if self.kind == "Literal" && matches!(key, "bigint" | "regex") {
-            self.writer.needs_revival = true;
-        }
-        if key == "tail" && self.kind == "TemplateElement" {
-            let written = self.writer.apart(value);
-            self.tail = written.as_str() == "true";
-            self.key(key);
-            self.writer.buffer.print_str(written.as_str());
-            self.writer.give_back(written);
-            return;
-        }
-        if key == "name" && self.kind == "Identifier" {
-            let written = self.writer.apart(value);
-            self.unread = written.as_str() == "\"\"";
-            self.key(key);
-            self.writer.buffer.print_str(written.as_str());
-            self.writer.give_back(written);
-            return;
+            writer.needs_revival = true;
         }
         if key == "optional" && self.typed || (self.kind, key) == ("TSModuleDeclaration", "kind") {
             return;
         }
+        if key == "tail" && self.kind == "TemplateElement" {
+            value.serialize(&mut *writer);
+            self.tail = writer.out.staged() == "true";
+        } else if key == "name" && self.kind == "Identifier" {
+            value.serialize(&mut *writer);
+            self.unread = writer.out.staged() == "\"\"";
+        }
+        if !writer.out.staged().is_empty() {
+            writer.key(key);
+            writer.out.settle();
+            return;
+        }
         if (self.kind, key) == ("TSTypeParameter", "name") {
             // acorn-typescript names a type parameter with a string.
-            let written = self.writer.apart(value);
-            self.key(key);
-            self.writer
-                .buffer
-                .print_str(identifier_name(written.as_str()));
-            self.writer.give_back(written);
+            let mark = writer.mark();
+            writer.serialized(value);
+            writer.out.keep_field(mark, "name");
+            writer.key(key);
             return;
         }
-        if absent_when_empty(self.kind, key, self.writer.typescript) {
-            let written = self.writer.apart(value);
-            let empty = matches!(written.as_str(), "null" | "false" | "[]");
-            if key == "typeArguments" && !empty {
+        if absent_when_empty(self.kind, key, writer.typescript) {
+            let mark = writer.mark();
+            writer.serialized(value);
+            if writer.out.empty_since(mark) {
+                writer.out.truncate(mark);
+                return;
+            }
+            if key == "typeArguments" {
                 self.typed = true;
             }
-            if empty {
-                // Left out.
-            } else if self.kind == "ImportExpression" && key == "options" {
+            if self.kind == "ImportExpression" && key == "options" {
                 // acorn-typescript keeps `import()`'s second argument in a list.
-                self.key("arguments");
-                let buffer = &mut self.writer.buffer;
-                buffer.print_ascii_byte(b'[');
-                buffer.print_str(written.as_str());
-                buffer.print_ascii_byte(b']');
+                writer.out.wrap_since(mark);
+                writer.key("arguments");
             } else {
-                self.key(acorn_key(self.kind, key));
-                self.writer.buffer.print_str(written.as_str());
+                writer.key(acorn_key(self.kind, key));
             }
-            self.writer.give_back(written);
             return;
         }
-        self.key(acorn_key(self.kind, key));
-        value.serialize(&mut *self.writer);
+        writer.key(acorn_key(self.kind, key));
+        writer.serialized(value);
     }
 
     fn serialize_js_field<T: ESTree + ?Sized>(&mut self, key: &'static str, value: &T) {
@@ -206,13 +177,9 @@ impl StructSerializer for Node<'_, '_> {
                 Some(program) if self.kind == "Program" => shape.span(0, program.content_end),
                 _ => shape.span(start, end),
             }
-            // The first pass's text is thrown away, so it places nothing.
+            // The first pass's output is taken back, so it places nothing.
             return;
         }
-        if self.fields > 0 {
-            self.writer.buffer.print_ascii_byte(b',');
-        }
-        self.fields += 1;
         if self.kind == "Program"
             && let Some(program) = self.writer.program.take()
         {
@@ -232,23 +199,23 @@ impl StructSerializer for Node<'_, '_> {
                     && let Some(comment) = self.writer.program_comment.take()
                 {
                     // svelte gives the program the HTML comment before its script.
-                    self.writer
-                        .buffer
-                        .print_str(",\"leadingComments\":[{\"type\":\"Line\",\"value\":");
-                    comment.serialize(&mut *self.writer);
-                    self.writer.buffer.print_str("}]");
+                    let writer = &mut *self.writer;
+                    writer.key("leadingComments").array().object();
+                    writer.key("type").kind("Line");
+                    writer.key("value").string(comment);
+                    writer.end().end();
                 }
             }
         }
         if let Some(at) = self.parenthesized {
             let pairs = std::mem::take(&mut self.writer.parentheses[at].1);
             for &[start, end] in &pairs {
-                self.writer.buffer.print_str("},");
+                self.writer.end();
                 self.writer.position(start, end, true);
             }
             self.writer.parentheses[at].1 = pairs;
         }
-        self.writer.buffer.print_ascii_byte(b'}');
+        self.writer.end();
     }
 
     fn include_ts_fields(&self) -> bool {
@@ -269,37 +236,17 @@ pub(in crate::parse) struct List<'s, 'w> {
 
 impl SequenceSerializer for List<'_, '_> {
     fn serialize_element<T: ESTree + ?Sized>(&mut self, value: &T) {
-        if self.elements > 0 {
-            self.writer.buffer.print_ascii_byte(b',');
-        }
         self.writer.slot = (self.key, Some(self.elements));
         self.elements += 1;
-        value.serialize(&mut *self.writer);
+        self.writer.serialized(value);
     }
 
     fn end(self) {
         if let Some(shape) = &mut self.writer.shape {
             shape.list(self.key, self.elements);
         }
-        self.writer.buffer.print_ascii_byte(b']');
+        self.writer.end();
     }
-}
-
-/// The JSON string of the `name` of an identifier written as JSON.
-fn identifier_name(json: &str) -> &str {
-    let Some(at) = json.find("\"name\":\"") else {
-        return "null";
-    };
-    let name = &json[at + "\"name\":".len()..];
-    let mut escaped = false;
-    for (index, byte) in name.bytes().enumerate().skip(1) {
-        match byte {
-            b'\\' if !escaped => escaped = true,
-            b'"' if !escaped => return &name[..=index],
-            _ => escaped = false,
-        }
-    }
-    "null"
 }
 
 /// A `type` oxc writes, kept for the life of the program: there are a few hundred of them. Each

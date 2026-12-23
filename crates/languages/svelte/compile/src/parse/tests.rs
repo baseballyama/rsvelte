@@ -1,7 +1,7 @@
 use super::*;
 
 fn syntax_tree(source: &str) -> String {
-    parse(source, false).expect("parses").json
+    parse(source, false).expect("parses").json()
 }
 
 #[test]
@@ -20,7 +20,7 @@ fn a_byte_order_mark_moves_no_position() {
 fn the_loose_parser_reads_a_component_being_typed() {
     let source = "<div>{a.}<span>";
     parse(source, false).unwrap_err();
-    let json = parse(source, true).expect("parses loosely").json;
+    let json = parse(source, true).expect("parses loosely").json();
     // The expression it cannot read has no name and no `loc`.
     assert!(json.contains(r#""expression":{"type":"Identifier","name":"","start":6,"end":8}"#));
     // The innermost open element ends with the component, and the one around it at -1.
@@ -30,7 +30,7 @@ fn the_loose_parser_reads_a_component_being_typed() {
 
 #[test]
 fn the_loose_parser_reads_what_upstream_reads_of_an_unfinished_tag() {
-    let loose = |source: &str| parse(source, true).expect("parses loosely").json;
+    let loose = |source: &str| parse(source, true).expect("parses loosely").json();
     // A textarea keeps no text that runs to the end.
     assert!(
         loose("<textarea>a{b}c").contains(

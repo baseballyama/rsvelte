@@ -26,6 +26,7 @@ pub use extension::EXTENSION;
 pub use identity::OutputIdentity;
 pub use input::{CompileInput, Development, Renderer, Target};
 pub use module::CompileModule;
+pub use parse::transfer::Transfer;
 pub use parse::{SyntaxTree, parse};
 pub use render_plan::RenderPlan;
 pub use task::{

@@ -40,9 +40,11 @@ fn a_module_compiles_without_a_stylesheet() {
 #[test]
 fn a_component_parses_to_its_syntax_tree_or_its_report() {
     let parsed = parse("<p>{a}</p>", false);
-    assert!(parsed.syntax_tree.unwrap().starts_with(r#"{"css":null"#));
+    assert!(parsed.kinds.unwrap().contains(r#""RegularElement""#));
+    assert!(parsed.keys.unwrap().contains(r#"\"fragment\""#));
+    assert!(parsed.tokens.is_some());
     let failed = parse("<p>{</p>", false);
-    assert!(failed.syntax_tree.is_none());
+    assert!(failed.tokens.is_none());
     assert!(
         failed
             .error

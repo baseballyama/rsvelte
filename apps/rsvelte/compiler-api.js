@@ -2,6 +2,7 @@
 // WebAssembly module. An option this compiler does not take, or takes only at its default, throws
 // instead of being ignored.
 import { sourceMap } from './source-map.js';
+import { syntaxTree } from './syntax-tree.js';
 
 /**
  * What a binding returns and takes.
@@ -10,7 +11,7 @@ import { sourceMap } from './source-map.js';
  * @typedef {{ code: string, map?: string }} Output
  * @typedef {{ compiled?: { js: Output, css?: Output | null, warnings: Report[] }, error?: Report }} Outcome
  * @typedef {{ filename?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown }} Options
- * @typedef {{ ast?: string | null, revive?: boolean, error?: Report | null }} Parsed
+ * @typedef {{ tokens?: Uint32Array | null, literals?: string | null, kinds?: string | null, keys?: string | null, revive?: boolean, error?: Report | null }} Parsed
  * @typedef {{
  *   VERSION: string,
  *   compile(source: string, options: Options): Outcome,
@@ -86,9 +87,14 @@ export function compiler(binding, installed) {
 			if (modern !== true) {
 				throw new Error('rsvelte/compiler parses to the modern AST only: pass `modern: true`');
 			}
-			const { ast, revive, error } = binding.parse(source, Boolean(loose));
+			const { tokens, literals, kinds, keys, revive, error } = binding.parse(
+				source,
+				Boolean(loose),
+			);
 			if (error) throw compileError(diagnostic(source, undefined, error));
-			const tree = JSON.parse(/** @type {string} */ (ast));
+			const tree = syntaxTree(
+				/** @type {import('./syntax-tree.js').Transfer} */ ({ tokens, literals, kinds, keys }),
+			);
 			// A walk costs a tree as much as its parse, so only a tree with such a literal pays.
 			if (revive) reviveLiterals(tree);
 			return tree;
