@@ -15,7 +15,7 @@ Commands:
   version                        Print the versions of the tools rsvelte matches and is built on
   help [<command>]               Print this help, or the guide to one command
 
-  <command> <command>... [<path>...] [--check]
+  <command> <command>... [<path>...] [--check] [--fail-on-warnings]
                                  Run several of lint, format and typecheck over the paths.
                                  format runs first
 
@@ -24,6 +24,7 @@ Options:
   -V, --version                  Print the version
 
 Options of typecheck, which reads rsvelte.config:
+  --fail-on-warnings             Exit with 1 when it finds a warning, as for an error
   --config <file>                The configuration file (default: rsvelte.config.* found upward)
   --config-runtime <program>     The program that evaluates a JavaScript or TypeScript one
                                  (default: node)
@@ -35,7 +36,7 @@ Run `rsvelte help <command>` for what a command reads, prints and exits with.
 ";
 
 pub(super) const TYPECHECK: &str = "\
-Usage: rsvelte typecheck [options]
+Usage: rsvelte typecheck [--fail-on-warnings] [options]
 
 Type checks a project and prints the errors that svelte-check reports, one per line, as
 tsc --pretty false prints them. It takes no paths: the project's tsconfig.json selects the
@@ -52,7 +53,8 @@ To check another tsconfig, name it, relative to rsvelte.config, in rsvelte.confi
 
   { \"plugins\": { \"typescript.check\": { \"tsconfig\": \"tsconfig.app.json\" } } }
 
-Exits with 1 when it finds an error, and with 2 when it cannot run.
+Exits with 1 when it finds an error, or with --fail-on-warnings a warning, and with 2 when it
+cannot run.
 ";
 
 pub(super) const LSP: &str = "\
