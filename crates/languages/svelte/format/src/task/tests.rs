@@ -119,7 +119,7 @@ fn a_script_the_compiler_rejects_is_formatted_as_the_plugin_reads_it() {
 // Babel throws on a private name a static and an instance member share, so the plugin keeps that
 // JavaScript body as written; typescript-estree reads on, as the test262 units record.
 #[test]
-fn a_private_name_a_static_and_an_instance_member_share_is_kept_from_babel_ts() {
+fn a_private_name_a_static_and_an_instance_member_share_is_kept_from_babels_typescript_parser() {
     let class = "\tclass C {\n\t\tset #f(v) {}\n\t\tstatic get #f() {}\n\t}\n";
     let source_text = format!("<script>\n{class}</script>\n");
     assert_eq!(
