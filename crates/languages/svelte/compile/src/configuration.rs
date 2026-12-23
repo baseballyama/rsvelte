@@ -22,4 +22,7 @@ impl Contract for CssHash {
 pub struct Configuration {
     pub css_hash: Option<Function<CssHash>>,
     pub preserve_whitespace: bool,
+    /// The `css: 'injected'` option: the module adds the stylesheet, as `<svelte:options
+    /// css="injected" />` asks.
+    pub inject_stylesheet: bool,
 }

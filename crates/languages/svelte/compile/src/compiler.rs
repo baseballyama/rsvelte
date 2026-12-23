@@ -28,6 +28,8 @@ pub struct CompileOptions {
     pub generate: Target,
     pub development: Development,
     pub preserve_whitespace: bool,
+    /// The `css: 'injected'` option.
+    pub inject_stylesheet: bool,
     pub css_hash: Option<Function<CssHash>>,
 }
 
@@ -38,8 +40,25 @@ impl Default for CompileOptions {
             generate: Target::Client,
             development: Development::default(),
             preserve_whitespace: false,
+            inject_stylesheet: false,
             css_hash: None,
         }
+    }
+}
+
+/// Whether the official `css` option, `"external"` (the default) or `"injected"`, injects the
+/// stylesheet.
+///
+/// # Errors
+///
+/// Any other value.
+pub fn injects_stylesheet(stylesheet: Option<&str>) -> Result<bool, String> {
+    match stylesheet {
+        None | Some("external") => Ok(false),
+        Some("injected") => Ok(true),
+        Some(other) => Err(format!(
+            "`css` is \"external\" or \"injected\", not {other:?}"
+        )),
     }
 }
 
@@ -95,6 +114,7 @@ pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, 
     let configuration = Arc::new(Configuration {
         css_hash: options.css_hash.clone(),
         preserve_whitespace: options.preserve_whitespace,
+        inject_stylesheet: options.inject_stylesheet,
     });
     // Every document of this registry is the one source, whatever its filename says.
     registry.provide::<CompileConfiguration>(
