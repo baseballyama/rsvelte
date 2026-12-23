@@ -14,10 +14,10 @@ npm install --save-dev @rsvelte/cli
 ```sh
 npx @rsvelte/cli lint [<path>...]
 npx @rsvelte/cli format [<path>...] [--check]
-npx @rsvelte/cli typecheck
+npx @rsvelte/cli typecheck [--fail-on-warnings]
 npx @rsvelte/cli help [<command>]
 npx @rsvelte/cli version
-npx @rsvelte/cli format lint typecheck [<path>...] [--check]
+npx @rsvelte/cli format lint typecheck [<path>...] [--check] [--fail-on-warnings]
 ```
 
 `npx` runs the project's copy, or downloads one when the project has none. In `package.json`
@@ -102,14 +102,15 @@ warning's `code` or `message` with strings, such as `(w) => !w.code.startsWith('
 
 `lint` exits with the codes of oxlint. It exits with 1 when it finds an error, or a warning
 with `--deny-warnings`, or when the configuration is invalid.
-`typecheck` exits with 1 when it finds an error, and with 2 when it cannot run.
+`typecheck` exits with 1 when it finds an error, or a warning with `--fail-on-warnings`, and
+with 2 when it cannot run.
 `format` exits with the codes of oxfmt. It exits with 1 when `--check` finds a file to format
 or when the configuration is invalid. It exits with 2 when a file does not format or when no
 path matches a file.
 
 Name more than one command to run them together, as `rsvelte format lint typecheck --check` in CI.
-The paths go to `lint` and `format`, `--check` goes to `format`, and the `--config` options go
-to `typecheck`. To pass other oxlint or oxfmt options, run `lint` or `format` alone. `format`
+The paths go to `lint` and `format`, `--check` goes to `format`, and `--fail-on-warnings` and the
+`--config` options go to `typecheck`. To pass other oxlint or oxfmt options, run `lint` or `format` alone. `format`
 runs first, and the other commands read what it wrote. Each prints what it prints alone. The
 run exits with the worst exit code of its commands. rsvelte reads each leading `lint`, `format` or `typecheck` as a command, so write a
 directory named `lint` as `./lint`.
