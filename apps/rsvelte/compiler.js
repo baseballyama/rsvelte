@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { VERSION as INSTALLED } from 'svelte/compiler';
 
 import { compiler } from './compiler-api.js';
+import { packageFile } from './package-file.js';
 import { wasmBinding } from './wasm-binding.js';
 
 // What this compiler does not reimplement, from the official one.
@@ -18,9 +19,7 @@ async function load() {
 		if (process.env.RSVELTE_BINDING) throw error;
 		try {
 			const wasm = await import('#wasm');
-			wasm.initSync({
-				module: readFileSync(new URL('./generated/wasm/rsvelte_bg.wasm', import.meta.url)),
-			});
+			wasm.initSync({ module: readFileSync(packageFile('generated/wasm/rsvelte_bg.wasm')) });
 			return wasmBinding(wasm);
 		} catch {
 			throw error;

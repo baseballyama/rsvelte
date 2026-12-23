@@ -1,5 +1,5 @@
-// The official compiler's source map of the JavaScript: the compiler's own map, then the
-// preprocessor's map merged under it as svelte merges them.
+// The official compiler's source map of the JavaScript or the stylesheet: the compiler's own map,
+// then the preprocessor's map merged under it as svelte merges them.
 import remapping from '@jridgewell/remapping';
 
 /**
