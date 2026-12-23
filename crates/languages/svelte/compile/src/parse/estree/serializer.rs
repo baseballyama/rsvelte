@@ -228,15 +228,24 @@ impl StructSerializer for Node<'_, '_> {
                 shape.close();
             } else {
                 self.writer.node_comments(index);
-                if self.kind == "Program"
-                    && let Some(comment) = self.writer.program_comment.take()
-                {
-                    // svelte gives the program the HTML comment before its script.
-                    self.writer
-                        .buffer
-                        .print_str(",\"leadingComments\":[{\"type\":\"Line\",\"value\":");
-                    comment.serialize(&mut *self.writer);
-                    self.writer.buffer.print_str("}]");
+                if self.kind == "Program" && !self.writer.program_comments.is_empty() {
+                    // svelte gives the program the HTML comments before its script.
+                    let comments = std::mem::take(&mut self.writer.program_comments);
+                    self.writer.buffer.print_str(",\"leadingComments\":[");
+                    for (at, (span, value)) in comments.iter().enumerate() {
+                        if at > 0 {
+                            self.writer.buffer.print_ascii_byte(b',');
+                        }
+                        self.writer
+                            .buffer
+                            .print_str("{\"type\":\"Line\",\"value\":");
+                        value.serialize(&mut *self.writer);
+                        self.writer.buffer.print_ascii_byte(b',');
+                        self.writer
+                            .position(span.start_offset, span.end_offset, false);
+                        self.writer.buffer.print_ascii_byte(b'}');
+                    }
+                    self.writer.buffer.print_ascii_byte(b']');
                 }
             }
         }

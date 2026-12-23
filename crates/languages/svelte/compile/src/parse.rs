@@ -211,9 +211,12 @@ impl<'a> Printer<'a> {
         let candidates = 0..self
             .comments
             .partition_point(|comment| comment.span.start_offset < content_end);
-        let markup_comment = self
-            .comment_before(script.span.start_offset)
-            .map(|(_, data)| data.text(self.source));
+        let mut markup_comments: Vec<_> = self
+            .comments_before(script.span.start_offset, false)
+            .into_iter()
+            .map(|(span, data)| (span, data.text(self.source)))
+            .collect();
+        markup_comments.reverse();
         self.out.program(
             program,
             script.typescript,
@@ -222,7 +225,7 @@ impl<'a> Printer<'a> {
             script.span,
             content_end,
             candidates,
-            markup_comment,
+            markup_comments,
             self.component.javascript.get_program_tokens(script.program),
         );
         self.out.key("attributes");
@@ -326,24 +329,32 @@ impl<'a> Printer<'a> {
 
     /// The HTML comment just before the `<script>` or `<style>` at `start`, with only
     /// whitespace between: its span and its text.
-    fn comment_before(&self, start: u32) -> Option<(Span, Span)> {
+    /// The HTML comments before a top-level tag at `start`, nearest first, across whitespace;
+    /// svelte stops at the first for a `<style>`.
+    fn comments_before(&self, start: u32, first_only: bool) -> Vec<(Span, Span)> {
         let component = self.component;
         let before = component
             .children(component.root)
             .iter()
             .map(|&node| component.node(node))
             .filter(|node| node.span().end_offset <= start);
+        let mut comments = Vec::new();
         for (at, node) in before.rev().enumerate() {
             if at == 0 && node.span().end_offset != start {
-                return None;
+                break;
             }
             match *node {
-                TemplateNode::Comment { span, data } => return Some((span, data)),
+                TemplateNode::Comment { span, data } => {
+                    comments.push((span, data));
+                    if first_only {
+                        break;
+                    }
+                }
                 TemplateNode::Text { span } if self.text(span).trim().is_empty() => {}
-                _ => return None,
+                _ => break,
             }
         }
-        None
+        comments
     }
 }
 

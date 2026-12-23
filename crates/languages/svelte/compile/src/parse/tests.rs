@@ -12,6 +12,22 @@ fn a_later_script_takes_the_comments_read_before_it() {
 }
 
 #[test]
+fn a_script_takes_every_html_comment_before_it_and_a_style_the_nearest() {
+    let json = syntax_tree("<!-- a -->\n<!-- b --><script>let x;</script>");
+    assert!(json.contains(concat!(
+        r#""leadingComments":[{"type":"Line","value":" a ","start":0,"end":10},"#,
+        r#"{"type":"Line","value":" b ","start":11,"end":21}]"#
+    )));
+    // Positions count characters, and an element ends the run.
+    let json = syntax_tree("<!-- é -->\n<p></p><!-- c --> <script>let x;</script>");
+    assert!(
+        json.contains(r#""leadingComments":[{"type":"Line","value":" c ","start":18,"end":28}]"#)
+    );
+    let json = syntax_tree("<!-- s --><!-- t --><style></style>");
+    assert!(json.contains(r#""comment":{"type":"Comment","start":10,"end":20,"#));
+}
+
+#[test]
 fn a_byte_order_mark_moves_no_position() {
     assert_eq!(syntax_tree("\u{feff}<p></p>"), syntax_tree("<p></p>"));
 }

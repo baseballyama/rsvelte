@@ -38,8 +38,8 @@ pub(super) struct Writer<'w> {
     shape: Option<Shape>,
     /// The comments of the nodes of the part being written, on the second pass.
     attached: Option<Attached>,
-    /// The text of the HTML comment before the script whose program is being written.
-    program_comment: Option<&'w str>,
+    /// The HTML comments before the script whose program is being written, in source order.
+    program_comments: Vec<(rsvelte_kernel::source::positions::Span, &'w str)>,
     /// The tokens of the program being written, which place the parentheses of its types.
     tokens: &'w [Token],
     /// The types of the part being written in parentheses, on the second pass.
@@ -75,7 +75,7 @@ impl<'w> Writer<'w> {
             comments,
             shape: None,
             attached: None,
-            program_comment: None,
+            program_comments: Vec::new(),
             tokens: &[],
             parentheses: Vec::new(),
             seen: 0,
@@ -300,7 +300,7 @@ impl<'w> Writer<'w> {
         tag: rsvelte_kernel::source::positions::Span,
         content_end: u32,
         candidates: std::ops::Range<usize>,
-        markup_comment: Option<&'w str>,
+        markup_comments: Vec<(rsvelte_kernel::source::positions::Span, &'w str)>,
         tokens: &'w [Token],
     ) {
         let outer = std::mem::replace(&mut self.typescript, typescript);
@@ -310,11 +310,11 @@ impl<'w> Writer<'w> {
             tag: [tag.start_offset, tag.end_offset],
             content_end,
         });
-        self.program_comment = markup_comment;
+        self.program_comments = markup_comments;
         self.tokens = tokens;
         self.javascript(program, candidates);
         self.program = None;
-        self.program_comment = None;
+        self.program_comments.clear();
         self.tokens = &[];
         self.typescript = outer;
     }
