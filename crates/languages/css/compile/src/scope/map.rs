@@ -106,10 +106,10 @@ impl Mappings {
     }
 }
 
-/// The `sourceMappingURL` of the stylesheet that `edits` make of `range` of `source`, with
-/// `locations` sorted: `magic-string`'s `generateMap({ includeContent: true, source: filename,
-/// file: filename }).toUrl()`.
-pub(super) fn url(
+/// The source map of the stylesheet that `edits` make of `range` of `source`, with `locations`
+/// sorted: `magic-string`'s `generateMap({ includeContent: true, source: filename, file: filename
+/// })` as JSON.
+pub(super) fn json(
     source: &str,
     filename: &str,
     edits: &[(u32, u32, &str)],
@@ -152,6 +152,11 @@ pub(super) fn url(
     json.push_str("],\"names\":[],\"mappings\":\"");
     json.push_str(&mappings.encode());
     json.push_str("\"}");
+    json
+}
+
+/// `SourceMap.toUrl()`.
+pub(super) fn url(json: &str) -> String {
     format!(
         "data:application/json;charset=utf-8;base64,{}",
         base64(json.as_bytes())

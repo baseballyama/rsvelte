@@ -123,6 +123,9 @@ impl StructSerializer for Node<'_, '_> {
             return;
         }
         self.writer.slot = (key, None);
+        if self.kind == "Literal" && matches!(key, "bigint" | "regex") {
+            self.writer.needs_revival = true;
+        }
         if key == "tail" && self.kind == "TemplateElement" {
             let written = self.writer.apart(value);
             self.tail = written.as_str() == "true";
@@ -203,6 +206,8 @@ impl StructSerializer for Node<'_, '_> {
                 Some(program) if self.kind == "Program" => shape.span(0, program.content_end),
                 _ => shape.span(start, end),
             }
+            // The first pass's text is thrown away, so it places nothing.
+            return;
         }
         if self.fields > 0 {
             self.writer.buffer.print_ascii_byte(b',');
@@ -297,20 +302,37 @@ fn identifier_name(json: &str) -> &str {
     "null"
 }
 
-/// A `type` that oxc writes for few nodes, kept for the life of the program.
+/// A `type` oxc writes, kept for the life of the program: there are a few hundred of them. Each
+/// thread looks it up in its own copy first, as every node asks.
 fn leak(oxc: &str) -> &'static str {
-    use std::collections::HashSet;
+    use std::cell::RefCell;
     use std::sync::{LazyLock, Mutex};
-    static NAMES: LazyLock<Mutex<HashSet<&'static str>>> = LazyLock::new(Mutex::default);
-    let mut names = NAMES
-        .lock()
-        .unwrap_or_else(std::sync::PoisonError::into_inner);
-    if let Some(name) = names.get(oxc) {
-        return name;
+    type Names = rustc_hash::FxHashSet<&'static str>;
+    static NAMES: LazyLock<Mutex<Names>> = LazyLock::new(Mutex::default);
+    thread_local! {
+        static SEEN: RefCell<Names> = RefCell::default();
     }
-    let name: &'static str = Box::leak(oxc.to_owned().into_boxed_str());
-    names.insert(name);
-    name
+    SEEN.with_borrow_mut(|seen| {
+        if let Some(name) = seen.get(oxc) {
+            return *name;
+        }
+        let name = intern(
+            &mut NAMES
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner),
+            oxc,
+        );
+        seen.insert(name);
+        name
+    })
+}
+
+fn intern(names: &mut rustc_hash::FxHashSet<&'static str>, name: &str) -> &'static str {
+    names.get(name).copied().unwrap_or_else(|| {
+        let leaked: &'static str = Box::leak(name.to_owned().into_boxed_str());
+        names.insert(leaked);
+        leaked
+    })
 }
 
 /// The `type` acorn-typescript gives the node oxc calls `oxc`, where the two differ.
