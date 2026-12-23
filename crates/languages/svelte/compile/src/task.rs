@@ -37,6 +37,7 @@ pub fn register(registry: &mut Registry) {
         .artifact::<MappedStylesheet>()
         .artifact::<Validated>()
         .artifact::<crate::warnings::Warned>()
+        .artifact::<crate::module::ReadModule>()
         .task(Compile::new(Target::Client, Development::default()))
         .task(Compile::new(Target::Server, Development::default()))
         .task(Compile::new(Target::Client, Development::DEV))
