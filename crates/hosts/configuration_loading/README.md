@@ -37,7 +37,7 @@ from the configuration file.
 
 | Plugin             | Options                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------ |
-| `svelte.compile`   | `cssHash`: a function                                                                |
+| `svelte.compile`   | `cssHash`: a function; `preserveWhitespace`; `css`: `"external"` or `"injected"`     |
 | `svelte.lint`      | `rules`: ESLint levels by rule name; `languageOptions.globals`: the declared globals |
 | `vue.lint`         | `rules`: ESLint levels by rule name; the rules take no options                       |
 | `typescript.lint`  | `rules`: ESLint levels by rule name; the rules take no options                       |
