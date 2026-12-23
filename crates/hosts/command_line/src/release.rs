@@ -89,7 +89,7 @@ fn run(arguments: &[String]) -> ExitCode {
     }
     let mut config = configuration::Options::default();
     let mut positional = Vec::new();
-    let (mut help, mut version, mut check) = (false, false, false);
+    let (mut help, mut version, mut check, mut fail_on_warnings) = (false, false, false, false);
     let mut mistake = None;
     let mut it = arguments.iter();
     while let Some(argument) = it.next() {
@@ -97,6 +97,7 @@ fn run(arguments: &[String]) -> ExitCode {
             "-h" | "--help" => help = true,
             "-V" | "--version" => version = true,
             "--check" => check = true,
+            "--fail-on-warnings" => fail_on_warnings = true,
             name if configuration::Options::accepts(name) => match it.next() {
                 Some(value) => config.argument(name, value),
                 None => _ = mistake.get_or_insert_with(|| format!("{name} needs a value")),
@@ -125,9 +126,12 @@ fn run(arguments: &[String]) -> ExitCode {
     if check && !positional[..commands].contains(&"format") {
         return usage("--check applies to `format`");
     }
+    if fail_on_warnings && !positional[..commands].contains(&"typecheck") {
+        return usage("--fail-on-warnings applies to `typecheck`");
+    }
     if commands >= 2 {
         let (commands, paths) = positional.split_at(commands);
-        return combined::run(&config, commands, paths, check);
+        return combined::run(&config, commands, paths, check, fail_on_warnings);
     }
     let Some((&name, paths)) = positional.split_first() else {
         eprint!("{}", help::OVERVIEW);
@@ -151,15 +155,15 @@ fn run(arguments: &[String]) -> ExitCode {
         }
         return version::version(&config);
     }
-    typecheck_alone(&config)
+    typecheck_alone(&config, fail_on_warnings)
 }
 
-/// `typecheck`.
-fn typecheck_alone(config: &configuration::Options) -> ExitCode {
+/// `typecheck`; with `fail_on_warnings`, a warning fails it as an error does.
+fn typecheck_alone(config: &configuration::Options, fail_on_warnings: bool) -> ExitCode {
     let configured = crate::current_directory()
         .and_then(|here| configured_registry(config, &[], installation(TYPECHECK), &here));
     match configured {
-        Ok((reg, _)) => typecheck::typecheck(&reg, TYPECHECK),
+        Ok((reg, _)) => typecheck::typecheck(&reg, TYPECHECK, fail_on_warnings),
         Err(error) => usage(&error),
     }
 }
