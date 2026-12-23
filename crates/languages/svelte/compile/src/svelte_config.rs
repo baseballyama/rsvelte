@@ -11,12 +11,16 @@
 //! rsvelte cannot run the import, so it reads that option the same static way, and a static value
 //! that is not a boolean is the invalid option `compile` rejects. A value with code in it is
 //! unknown here, so the option stays off.
+//!
+//! svelte-check also takes the options a `vite.config.*` passes the `SvelteKit` or Svelte plugin,
+//! which Vite resolves; [`parse_vite`] reads that argument the same static way.
 
 use std::sync::Arc;
 
 use oxc_ast::AstKind;
 use oxc_ast::ast::{
-    BindingPattern, Expression, ObjectExpression, ObjectPropertyKind, PropertyKey, Statement,
+    ArrayExpressionElement, BindingPattern, Expression, ImportDeclarationSpecifier,
+    ObjectExpression, ObjectPropertyKind, Program, PropertyKey, Statement,
 };
 use oxc_semantic::{SymbolFlags, SymbolId};
 use oxc_span::SourceType;
@@ -112,16 +116,95 @@ impl std::fmt::Debug for WarningHandler {
 ///
 /// The source does not parse, which makes `svelte-eslint-parser` fail on every document.
 pub fn parse(source: &str) -> Result<SvelteConfig, String> {
+    Ok(read(source, SourceType::mjs(), Options::DefaultExport)?
+        .unwrap_or_default()
+        .config())
+}
+
+/// The plugins whose options svelte-check takes from a `vite.config.*`, in the order it looks for
+/// them: the module that exports each, and the export.
+const VITE_PLUGINS: [(&str, &str); 2] = [
+    ("@sveltejs/kit/vite", "sveltekit"),
+    ("@sveltejs/vite-plugin-svelte", "svelte"),
+];
+
+/// The options a `vite.config.*` passes the `SvelteKit` or Svelte plugin as an object literal.
+///
+/// `path` names the file and `source` is its text. The options win over those of
+/// `svelte_config`, the `svelte.config.*` beside it, which the plugin reads too. `None` when no
+/// plugin call has such an argument, or the file does not parse, where svelte-check falls back to
+/// the `svelte.config.*`.
+#[must_use]
+pub fn parse_vite(
+    path: &std::path::Path,
+    source: &str,
+    svelte_config: Option<&str>,
+) -> Option<SvelteConfig> {
+    let source_type = SourceType::from_path(path).unwrap_or_else(|_| SourceType::mjs());
+    let inline = read(source, source_type, Options::VitePlugin).ok()??;
+    let base = svelte_config
+        .and_then(|source| read(source, SourceType::mjs(), Options::DefaultExport).ok())
+        .flatten()
+        .unwrap_or_default();
+    Some(inline.over(base).config())
+}
+
+/// Where a file holds the configuration object.
+#[derive(Clone, Copy)]
+enum Options {
+    /// The default export, as a `svelte.config.*` gives it.
+    DefaultExport,
+    /// The argument of a plugin of [`VITE_PLUGINS`] in a `vite.config.*`.
+    VitePlugin,
+}
+
+/// The options of the object `find` names in the program in `source`.
+fn read(source: &str, source_type: SourceType, find: Options) -> Result<Option<Read>, String> {
     let end = u32::try_from(source.len()).map_err(|e| format!("the file is too large: {e}"))?;
     let (tree, program) = Tree::build(source, |builder| {
-        (builder.program(Span::new(0, end), SourceType::mjs())).map_err(Into::into)
+        (builder.program(Span::new(0, end), source_type)).map_err(Into::into)
     })
     .map_err(|error| format!("does not parse: {}", error.message))?;
     let semantic = Semantic::program(tree, program);
     let evaluator = Evaluator {
         semantic: &semantic,
     };
-    Ok(evaluator.config(semantic.tree().get_program(program)))
+    let program = semantic.tree().get_program(program);
+    let config = match find {
+        Options::DefaultExport => evaluator.default_export(program),
+        Options::VitePlugin => evaluator.vite_plugin_options(program),
+    };
+    Ok(config.map(|config| evaluator.config(config)))
+}
+
+/// The options one file sets; `None` for one it leaves unset or sets with code.
+#[derive(Default)]
+struct Read {
+    runes: Option<bool>,
+    kit: Option<Kit>,
+    experimental_async: Option<ExperimentalAsync>,
+    on_warning: Option<WarningHandler>,
+}
+
+impl Read {
+    /// These options, each where it is set, else `base`'s.
+    fn over(self, base: Self) -> Self {
+        Self {
+            runes: self.runes.or(base.runes),
+            kit: self.kit.or(base.kit),
+            experimental_async: self.experimental_async.or(base.experimental_async),
+            on_warning: self.on_warning.or(base.on_warning),
+        }
+    }
+
+    fn config(self) -> SvelteConfig {
+        SvelteConfig {
+            runes: self.runes,
+            kit: self.kit,
+            experimental_async: self.experimental_async.unwrap_or_default(),
+            on_warning: self.on_warning,
+        }
+    }
 }
 
 /// A value `parseConfig` knows: a static value, or an object literal whose properties it
@@ -172,35 +255,133 @@ struct Evaluator<'a> {
 }
 
 impl<'a> Evaluator<'a> {
-    fn config(&self, program: &'a oxc_ast::ast::Program<'a>) -> SvelteConfig {
-        let Some(declaration) = program.body.iter().find_map(|s| match s {
+    /// The expression the program exports as its default.
+    fn exported(program: &'a Program<'a>) -> Option<&'a Expression<'a>> {
+        program.body.iter().find_map(|s| match s {
             Statement::ExportDefaultDeclaration(export) => export.declaration.as_expression(),
             _ => None,
-        }) else {
-            return SvelteConfig::default();
+        })
+    }
+
+    /// The object literal a `svelte.config.*` exports.
+    fn default_export(&self, program: &'a Program<'a>) -> Option<&'a ObjectExpression<'a>> {
+        match self.expression(Self::exported(program)?, 0)? {
+            Evaluated::Object(config) => Some(config),
+            Evaluated::Static(_) => None,
+        }
+    }
+
+    /// The object literal a `vite.config.*` passes the first plugin of [`VITE_PLUGINS`] it calls
+    /// in `plugins`, in its default export or the object `defineConfig` takes.
+    fn vite_plugin_options(&self, program: &'a Program<'a>) -> Option<&'a ObjectExpression<'a>> {
+        let mut exported = Self::exported(program)?;
+        if let Expression::CallExpression(call) = exported.without_parentheses()
+            && let Expression::Identifier(callee) = &call.callee
+            && callee.name == "defineConfig"
+        {
+            exported = call.arguments.first()?.as_expression()?;
+        }
+        let Evaluated::Object(config) = self.expression(exported, 0)? else {
+            return None;
         };
-        let Some(Evaluated::Object(config)) = self.expression(declaration, 0) else {
-            return SvelteConfig::default();
+        let plugins = self.function(config, "plugins")?;
+        let mut calls = Vec::new();
+        Self::calls(plugins, &mut calls, 0);
+        VITE_PLUGINS.iter().find_map(|&(module, export)| {
+            calls.iter().find_map(|call| {
+                let Expression::Identifier(callee) = &call.callee else {
+                    return None;
+                };
+                if !self.imports(program, callee, module, export) {
+                    return None;
+                }
+                match self.expression(call.arguments.first()?.as_expression()?, 0)? {
+                    Evaluated::Object(options) => Some(options),
+                    Evaluated::Static(_) => None,
+                }
+            })
+        })
+    }
+
+    /// The calls in a `plugins` array, which Vite flattens, nested arrays and spreads included.
+    fn calls(
+        node: &'a Expression<'a>,
+        out: &mut Vec<&'a oxc_ast::ast::CallExpression<'a>>,
+        depth: usize,
+    ) {
+        if depth > MAX_DEPTH {
+            return;
+        }
+        match node.without_parentheses() {
+            Expression::CallExpression(call) => out.push(call),
+            Expression::ArrayExpression(array) => {
+                for element in &array.elements {
+                    match element {
+                        ArrayExpressionElement::SpreadElement(spread) => {
+                            Self::calls(&spread.argument, out, depth + 1);
+                        }
+                        element => {
+                            if let Some(element) = element.as_expression() {
+                                Self::calls(element, out, depth + 1);
+                            }
+                        }
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// Whether `name` is the binding of `import { export } from 'module'` in `program`.
+    fn imports(
+        &self,
+        program: &'a Program<'a>,
+        name: &oxc_ast::ast::IdentifierReference<'a>,
+        module: &str,
+        export: &str,
+    ) -> bool {
+        let scoping = self.semantic.scoping();
+        let Some(symbol) = name
+            .reference_id
+            .get()
+            .and_then(|reference| scoping.get_reference(reference).symbol_id())
+        else {
+            return false;
         };
+        program.body.iter().any(|statement| {
+            let Statement::ImportDeclaration(import) = statement else {
+                return false;
+            };
+            import.source.value == module
+                && import.specifiers.iter().flatten().any(|specifier| {
+                    matches!(specifier, ImportDeclarationSpecifier::ImportSpecifier(specifier)
+                        if specifier.imported.name() == export
+                            && specifier.local.symbol_id.get() == Some(symbol))
+                })
+        })
+    }
+
+    /// The options of a configuration object, in a `svelte.config.*` or a plugin's argument.
+    fn config(&self, config: &'a ObjectExpression<'a>) -> Read {
         let options = match self.property(config, "compilerOptions", 0) {
             Some(Evaluated::Object(options)) => Some(options),
             _ => None,
         };
         let runes = options.and_then(|options| self.flag(options, "runes"));
         // Svelte's option validation takes only a boolean; anything else fails every compile.
-        let experimental_async = match options
-            .map(|options| self.property(options, "experimental", 0))
-        {
-            Some(Some(Evaluated::Object(experimental))) => match self
-                .property(experimental, "async", 0)
-                .and_then(|value| self.to_static(&value, 0))
-            {
-                None | Some(Static::Undefined | Static::Boolean(false)) => ExperimentalAsync::Off,
-                Some(Static::Boolean(true)) => ExperimentalAsync::On,
-                Some(_) => ExperimentalAsync::Invalid,
-            },
-            _ => ExperimentalAsync::Off,
-        };
+        let experimental_async =
+            match options.map(|options| self.property(options, "experimental", 0)) {
+                Some(Some(Evaluated::Object(experimental))) => match self
+                    .property(experimental, "async", 0)
+                    .and_then(|value| self.to_static(&value, 0))
+                {
+                    None | Some(Static::Undefined) => None,
+                    Some(Static::Boolean(false)) => Some(ExperimentalAsync::Off),
+                    Some(Static::Boolean(true)) => Some(ExperimentalAsync::On),
+                    Some(_) => Some(ExperimentalAsync::Invalid),
+                },
+                _ => None,
+            };
         let kit = match self.property(config, "kit", 0) {
             Some(Evaluated::Object(kit)) => Some(Kit {
                 files: KitFiles {
@@ -217,7 +398,7 @@ impl<'a> Evaluator<'a> {
                     filter.holds(&warning).then_some(warning)
                 }))
             });
-        SvelteConfig {
+        Read {
             runes,
             kit,
             experimental_async,

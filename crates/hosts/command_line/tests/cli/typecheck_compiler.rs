@@ -149,6 +149,63 @@ fn typecheck_compiles_with_the_options_of_svelte_config() {
     );
 }
 
+/// The Svelte options a `vite.config.*` passes the `SvelteKit` or Svelte plugin reach the compile,
+/// as svelte-check takes them from Vite before any `svelte.config.*`: `runes`,
+/// `experimental.async` and `warningFilter`, over those of the `svelte.config.*` beside it, which
+/// the Svelte plugin reads too. svelte-check 4.7.8, with `@sveltejs/kit` 3.5.3,
+/// `@sveltejs/vite-plugin-svelte` 7.3.3 and Vite 8.4.4 installed, reports these lines.
+#[test]
+fn typecheck_compiles_with_the_plugin_options_of_vite_config() {
+    const TSCONFIG: &str = r#"{"compilerOptions":{"strict":true,"module":"esnext",
+"moduleResolution":"bundler","target":"esnext","types":[],"skipLibCheck":true},
+"include":["kit/src", "vps/src"]}"#;
+    let awaits = "<p>{await Promise.resolve(1)}</p>\n<img src=\"x.png\">\n";
+    let legacy = "<script>\n\texport let name;\n</script>\n\n{name}\n";
+    let report = check(&[
+        ("tsconfig.json", TSCONFIG),
+        (
+            "kit/vite.config.ts",
+            "import { sveltekit } from '@sveltejs/kit/vite';\n\
+             import { defineConfig } from 'vite';\n\n\
+             export default defineConfig({\n\tplugins: [sveltekit({ compilerOptions: { \
+             runes: true, experimental: { async: true }, warningFilter: (warning) => \
+             warning.code !== 'a11y_missing_attribute' } })]\n});\n",
+        ),
+        ("kit/src/Await.svelte", awaits),
+        ("kit/src/Legacy.svelte", legacy),
+        (
+            "vps/vite.config.js",
+            "import { svelte } from '@sveltejs/vite-plugin-svelte';\n\n\
+             export default {\n\tplugins: [svelte({ compilerOptions: { runes: true } })]\n};\n",
+        ),
+        (
+            "vps/svelte.config.js",
+            "export default { compilerOptions: { runes: false, experimental: { async: true } } \
+             };\n",
+        ),
+        ("vps/src/Await.svelte", awaits),
+        ("vps/src/Legacy.svelte", legacy),
+    ]);
+    let legacy_export = |directory: &str| {
+        format!(
+            "{directory}/src/Legacy.svelte(2,2): error legacy_export_invalid: Cannot use `export \
+             let` in runes mode — use `$props()` instead\n\
+             https://svelte.dev/e/legacy_export_invalid\n"
+        )
+    };
+    assert_eq!(
+        report,
+        format!(
+            "{}vps/src/Await.svelte(2,1): warning a11y_missing_attribute: `<img>` element should \
+             have an alt attribute\nhttps://svelte.dev/e/a11y_missing_attribute\n{}\n\
+             Found 2 errors in 2 files.\n",
+            legacy_export("kit"),
+            legacy_export("vps"),
+        )
+        .native(),
+    );
+}
+
 /// A static `experimental.async` that is no boolean fails every compile at its start, as Svelte
 /// validates its options first. svelte-check 4.7.8 reports this line.
 #[test]

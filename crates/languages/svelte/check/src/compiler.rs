@@ -94,7 +94,7 @@ impl Artifact for Compiled {
     }
 }
 
-/// The `svelte.config.*` nearest above the component, as svelte-check loads it, read without
+/// The configuration nearest above the component, as svelte-check loads it, read without
 /// running it; the default without one or when it does not parse, as svelte-check falls back.
 fn config_near(files: &FileFacts, file: &Path) -> SvelteConfig {
     let file = std::path::absolute(file).unwrap_or_else(|_| file.to_owned());
@@ -103,7 +103,8 @@ fn config_near(files: &FileFacts, file: &Path) -> SvelteConfig {
         .unwrap_or_default()
 }
 
-/// The `svelte.config.js`, `.cjs` or `.mjs` of a directory, in that order; `None` without one.
+/// The configuration of a directory: the Svelte options its `vite.config.*` passes a plugin, else
+/// its `svelte.config.js`, `.cjs` or `.mjs`, in those orders; `None` without either file.
 struct ConfigFile;
 
 impl FileFact for ConfigFile {
@@ -112,13 +113,28 @@ impl FileFact for ConfigFile {
     const NAME: &'static str = "svelte.check.svelte_config";
 
     fn read(path: &Path) -> Self::Output {
-        let file = ["js", "cjs", "mjs"]
-            .iter()
-            .map(|extension| path.join(format!("svelte.config.{extension}")))
-            .find(|file| file.is_file())?;
-        let source = std::fs::read_to_string(file).ok();
+        let first = |name: &str, extensions: &[&str]| {
+            (extensions.iter())
+                .map(|extension| path.join(format!("{name}.{extension}")))
+                .find(|file| file.is_file())
+        };
+        let vite = first("vite.config", &["js", "mjs", "ts", "cjs", "mts", "cts"]);
+        let svelte = first("svelte.config", &["js", "cjs", "mjs"]);
+        let svelte_source = svelte
+            .as_ref()
+            .and_then(|file| std::fs::read_to_string(file).ok());
+        if let Some(vite) = &vite
+            && let Some(config) = std::fs::read_to_string(vite).ok().and_then(|source| {
+                svelte_config::parse_vite(vite, &source, svelte_source.as_deref())
+            })
+        {
+            return Some(config);
+        }
+        if vite.is_none() && svelte.is_none() {
+            return None;
+        }
         Some(
-            source
+            svelte_source
                 .and_then(|source| svelte_config::parse(&source).ok())
                 .unwrap_or_default(),
         )

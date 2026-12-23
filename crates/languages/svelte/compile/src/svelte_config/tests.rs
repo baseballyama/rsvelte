@@ -1,4 +1,4 @@
-use super::{ExperimentalAsync, parse};
+use super::{ExperimentalAsync, parse, parse_vite};
 
 /// `kit.files.routes`, `kit: {}` for a `kit` without it, or `none` without a static `kit`.
 fn routes(source: &str) -> String {
@@ -139,4 +139,89 @@ fn a_numeric_key_is_named_as_javascript_prints_it() {
     assert_eq!(read("1e21", "{ '1e+21': 'z' }"), "z");
     assert_eq!(read("1e-7", "{ '1e-7': 'y' }"), "y");
     assert_eq!(read("'1e+21'", "{ [1e21]: 'w' }"), "w");
+}
+
+/// `runes` of a `vite.config.ts` in `source`, over a `svelte.config.js` that sets it `false`, or
+/// `no options` when the file gives no plugin options.
+fn vite_runes(source: &str) -> &'static str {
+    let svelte_config = "export default { compilerOptions: { runes: false } };";
+    let config = parse_vite(
+        std::path::Path::new("vite.config.ts"),
+        source,
+        Some(svelte_config),
+    );
+    match config.map(|config| config.runes) {
+        None => "no options",
+        Some(None) => "unset",
+        Some(Some(true)) => "true",
+        Some(Some(false)) => "false",
+    }
+}
+
+const KIT: &str = "import { sveltekit } from '@sveltejs/kit/vite';\n";
+
+#[test]
+fn a_plugin_argument_in_vite_config_is_read_over_svelte_config() {
+    let read = |config: &str| vite_runes(&format!("{KIT}{config}"));
+    let on = "true";
+    assert_eq!(
+        read("export default { plugins: [sveltekit({ compilerOptions: { runes: true } })] };"),
+        on
+    );
+    assert_eq!(
+        read(
+            "import { defineConfig } from 'vite';\nexport default defineConfig({ plugins: \
+             [other(), [sveltekit({ compilerOptions: { runes: true } })]] });"
+        ),
+        on
+    );
+    assert_eq!(
+        read(
+            "const options = { compilerOptions: { runes: true } };\nconst config = { plugins: \
+             [...[sveltekit(options)]] } satisfies object;\nexport default config;"
+        ),
+        "no options",
+        "a `satisfies` is code, as everywhere in the reader"
+    );
+    assert_eq!(
+        read(
+            "const options = { compilerOptions: { runes: true } };\nconst config = { plugins: \
+             [...[sveltekit(options)]] };\nexport default config;"
+        ),
+        on
+    );
+    // Unset in the argument, `runes` is the `svelte.config.js`'s.
+    assert_eq!(
+        read("export default { plugins: [sveltekit({ compilerOptions: {} })] };"),
+        "false"
+    );
+    assert_eq!(
+        vite_runes(
+            "import { sveltekit as kit } from '@sveltejs/kit/vite';\nimport { svelte } from \
+             '@sveltejs/vite-plugin-svelte';\nexport default { plugins: [svelte({ compilerOptions: \
+             { runes: false } }), kit({ compilerOptions: { runes: true } })] };"
+        ),
+        on,
+        "the SvelteKit plugin's options win, wherever it is"
+    );
+}
+
+#[test]
+fn vite_config_without_a_known_plugin_argument_gives_no_options() {
+    let none = |source: &str| assert_eq!(vite_runes(source), "no options", "{source}");
+    none(&format!(
+        "{KIT}export default {{ plugins: [sveltekit()] }};"
+    ));
+    none(&format!(
+        "{KIT}export default {{ plugins: [sveltekit(makeOptions())] }};"
+    ));
+    none(&format!(
+        "{KIT}export default defineConfig(() => ({{ plugins: [sveltekit({{}})] }}));"
+    ));
+    let plugins = "export default { plugins: [sveltekit({ compilerOptions: { runes: true } })] };";
+    none(&format!("function sveltekit(o) {{ return o; }}\n{plugins}"));
+    none(&format!(
+        "import {{ sveltekit }} from 'elsewhere';\n{plugins}"
+    ));
+    none("export default {");
 }

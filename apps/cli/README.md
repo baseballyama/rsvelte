@@ -96,8 +96,11 @@ type errors that svelte-check reports. It runs a TypeScript 7 type checker from 
 
 For the Svelte compiler's own errors and warnings, `typecheck` reads `compilerOptions.runes`,
 `compilerOptions.experimental.async` and `compilerOptions.warningFilter` from the nearest
-`svelte.config.js`, `.cjs` or `.mjs` above each component. It reads the file without running it,
-and a value that code computes counts as unset. It reads a `warningFilter` that compares the
+configuration above each component, as svelte-check does. In a directory with a `vite.config.*`
+that passes options to `sveltekit(...)` or `svelte(...)`, those options win over the
+`svelte.config.*` beside it. Otherwise it reads the directory's `svelte.config.js`, `.cjs` or
+`.mjs`. It reads the files without running
+them, and a value that code computes counts as unset. It reads a `warningFilter` that compares the
 warning's `code` or `message` with strings, such as `(w) => !w.code.startsWith('a11y')`.
 
 `lint` exits with the codes of oxlint. It exits with 1 when it finds an error, or a warning
