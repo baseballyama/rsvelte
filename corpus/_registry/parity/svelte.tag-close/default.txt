@@ -1,4 +1,4 @@
-# svelte.tag-close/default: 34094 match
+# svelte.tag-close/default: 34101 match
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte3-options-custom-element-input.svelte	refused
 svelte/flowbite-svelte/src/routes/layouts/ComponentsLayout.svelte	mismatch
 svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	refused
@@ -617,12 +617,6 @@ svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/custom_element_tag_mus
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/shorthand_property_assignment_reports_acorns_error/53f41a05f9761fd1.svelte	refused
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/shorthand_property_assignment_reports_acorns_error/85f55f16bf223948.svelte	refused
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/shorthand_property_assignment_reports_acorns_error/95b9e8e5da2db271.svelte	refused
-svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/svelte_component_missing_this_reports_a_zero_width_range/ef2bf9467b1a065c.svelte	refused
-svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/svelte_component_missing_this_reports_a_zero_width_range/f8635540bd589b92.svelte	refused
-svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/svelte_component_this_must_be_an_expression/2b494586ed07ca8b.svelte	refused
-svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/svelte_component_this_must_be_an_expression/48451796604c65c7.svelte	refused
-svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/svelte_component_this_must_be_an_expression/6cd37ae39856db29.svelte	refused
-svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/svelte_component_this_must_be_an_expression/8f4ccfc2855c4cc4.svelte	refused
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/trailing_tokens_after_a_complete_expression_stay_expected_token/d8731a9107201201.svelte	refused
 svelte/rsvelte-tests-core-2/malformed_markup_positions/malformed_markup_reports_upstreams_code_and_point/0966e47b17ede54b.svelte	refused
 svelte/rsvelte-tests-core-2/malformed_markup_positions/malformed_markup_reports_upstreams_code_and_point/09c8d95ad5fcd642.svelte	refused
@@ -721,7 +715,6 @@ svelte/rsvelte-tests-core-3/style_terminator_3593/a_bare_terminator_inside_a_rul
 svelte/rsvelte-tests-core-3/style_terminator_3593/a_terminator_inside_a_comment_is_a_comment/4af889e4d7e202d4.svelte	mismatch
 svelte/rsvelte-tests-core-3/style_terminator_3593/a_terminator_inside_a_string_is_a_declaration_value/01726ffa6744c30a.svelte	mismatch
 svelte/rsvelte-tests-core-3/style_terminator_3593/a_terminator_inside_an_unquoted_url_is_a_declaration_value/88036cc31fc233f5.svelte	mismatch
-svelte/rsvelte-tests-core-3/svelte_component_validation/h046_missing_this_errors/d029d3ebcde7e8d2.svelte	refused
 svelte/rsvelte-tests-core-3/svelte_options_validation/h113_duplicate_svelte_options_errors/c2a7924708d92f18.svelte	refused
 svelte/rsvelte-tests-core-3/svelte_options_validation_3324_3325/svelte_options_grid_matches_official/0271511c073bc3b4.svelte	refused
 svelte/rsvelte-tests-core-3/svelte_options_validation_3324_3325/svelte_options_grid_matches_official/02af14e27b72bb31.svelte	refused

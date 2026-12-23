@@ -97,7 +97,9 @@ impl CodeActions {
             let Some(text) = self.documents.text(uri) else {
                 continue;
             };
-            let Ok(component) = rsvelte_svelte_syntax::parse::parse_for_editor(&text) else {
+            let Ok(component) = rsvelte_svelte_syntax::parse::parse_for_editor(&text)
+                .or_else(rsvelte_svelte_syntax::parse::ParseError::into_kept)
+            else {
                 continue;
             };
             let lines = convert::lines(&text);

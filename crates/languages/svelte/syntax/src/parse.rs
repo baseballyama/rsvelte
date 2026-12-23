@@ -103,13 +103,13 @@ pub fn parse_loose(source_text: &str) -> Result<Component, ParseError> {
 /// # Errors
 ///
 /// As [`parse_loose`], outside the scripts.
-pub fn parse_for_editor(source_text: &str) -> ParseResult<Component> {
-    Ok(parse_with(
+pub fn parse_for_editor(source_text: &str) -> Result<Component, ParseError> {
+    parse_with(
         source_text,
         Scripts::ReadAsTypeScript,
         Markup::Editor,
         TextTokens::Words,
-    )?)
+    )
 }
 
 /// The component as svelte2tsx parses it: with each script's content left out, so a script's
@@ -136,13 +136,13 @@ pub fn parse_without_scripts(source_text: &str) -> ParseResult<Component> {
 /// # Errors
 ///
 /// As [`parse`], outside the scripts.
-pub fn parse_reading_scripts_as_typescript(source_text: &str) -> ParseResult<Component> {
-    Ok(parse_with(
+pub fn parse_reading_scripts_as_typescript(source_text: &str) -> Result<Component, ParseError> {
+    parse_with(
         source_text,
         Scripts::ReadAsTypeScript,
         Markup::Compiler,
         TextTokens::Words,
-    )?)
+    )
 }
 
 /// The component as [`parse_reading_scripts_as_typescript`] reads it, with each text one token,
@@ -240,6 +240,7 @@ fn parse_as(
 ) -> (Result<Component, ParseError>, Option<bool>) {
     let mut lang_read = None;
     let mut raised_at = u32::MAX;
+    let mut kept = None;
     let parsed = Tree::build_keeping_parts(source_text, |builder| {
         builder.leave_unchecked(&ACORN_UNCHECKED_TYPESCRIPT_RULES);
         builder.read_as_acorn(TypeScriptReader::AcornTypescript);
@@ -263,6 +264,7 @@ fn parse_as(
             text_tokens,
             ancestry: Ancestry::default(),
             auto_closed: None,
+            kept_error: None,
         };
         // Upstream removes a leading byte order mark before parsing, so no node covers it.
         if source_text.starts_with('\u{feff}') {
@@ -281,12 +283,19 @@ fn parse_as(
             &mut parser.pending_children,
         ));
         lang_read = parser.lang_read;
-        // The style sheet's error came first in the document, so it is the one upstream reports.
+        let style_error = (parser.component.style.as_ref())
+            .and_then(|style| Some((style.sheet.as_ref().err()?.clone(), style.raised_at())));
+        let kept_error = parser.kept_error.take();
+        let keeps_tree = kept_error.is_some();
+        // Upstream throws at the first error it raises; the parser read on past these two. A sheet
+        // that starts where a start tag ends is raised after it.
+        let first = [kept_error, style_error]
+            .into_iter()
+            .flatten()
+            .min_by_key(|(_, at)| *at);
+        kept = first.clone().filter(|_| keeps_tree);
         parser.component.root = root.map_err(|e| {
-            let style_error = (parser.component.style.as_ref())
-                .and_then(|style| Some((style.sheet.as_ref().err()?.clone(), style.raised_at())));
-            let (error, at) =
-                style_error.unwrap_or_else(|| (acorn_position(e), parser.position as u32));
+            let (error, at) = first.unwrap_or_else(|| (acorn_position(e), parser.position as u32));
             raised_at = at;
             error
         })?;
@@ -295,24 +304,34 @@ fn parse_as(
     let component = match parsed {
         Ok((javascript, template)) => {
             let component = template.into_component(javascript, typescript);
-            // Upstream reads the options once the template is parsed; a style sheet's error comes
-            // first.
-            match component.style_error().map_or_else(
-                || options::read_options(&component, source_text),
-                |_| Ok(()),
-            ) {
-                Ok(()) => Ok(component),
-                Err(error) => Err(ParseError {
+            match kept {
+                Some((error, at)) => Err(ParseError {
                     error,
                     read: component.javascript.clone(),
-                    raised_at,
+                    raised_at: at,
+                    kept: Some(Box::new(component)),
                 }),
+                // Upstream reads the options once the template is parsed; a style sheet's error
+                // comes first.
+                None => match component.style_error().map_or_else(
+                    || options::read_options(&component, source_text),
+                    |_| Ok(()),
+                ) {
+                    Ok(()) => Ok(component),
+                    Err(error) => Err(ParseError {
+                        error,
+                        read: component.javascript.clone(),
+                        raised_at,
+                        kept: None,
+                    }),
+                },
             }
         }
         Err((error, read)) => Err(ParseError {
             error,
             read,
             raised_at,
+            kept: None,
         }),
     };
     (component, lang_read)
@@ -413,6 +432,8 @@ struct Parser<'a, 'b> {
     ancestry: Ancestry,
     /// Upstream's `last_auto_closed_tag`.
     auto_closed: Option<AutoClosed<'a>>,
+    /// The first error raised with the tree left whole, and how far the parser had read.
+    kept_error: Option<(Diagnostic, u32)>,
 }
 
 /// The latest element a start tag closed, kept until an end tag closes one of the elements that
