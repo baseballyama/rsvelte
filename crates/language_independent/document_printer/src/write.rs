@@ -1,10 +1,15 @@
-//! The vocabulary of [`crate::LayoutInstructions`] written straight into oxc's elements, for a
-//! printer that writes its document in order. Lowering a document writes the same elements.
+//! Prettier's doc vocabulary written straight into oxc's elements, for a printer that writes its
+//! document in order.
 
-use oxc_formatter_core::tag::{DedentMode, Group, Tag};
+use oxc_allocator::ArenaVec;
+use oxc_formatter_core::tag::{Condition, DedentMode, Group, Tag};
 use oxc_formatter_core::{
-    Format, FormatContext, FormatElement, FormatOptions, Formatter, LineMode, builders,
+    Format, FormatContext, FormatElement, FormatOptions, Formatter, GroupId, Interned, LineMode,
+    PrintMode, builders,
 };
+
+#[cfg(test)]
+mod tests;
 
 /// What [`open`] starts and [`close`] ends.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -16,6 +21,51 @@ pub enum Container {
     Indent,
     /// Prettier's `dedent`: drops the innermost indentation level.
     Dedent,
+    /// A group that [`Container::IfBreak`], [`Container::IfFlat`] and
+    /// [`Container::IndentIfBreak`] follow.
+    NamedGroup(GroupId),
+    /// Printed only when the named group breaks.
+    IfBreak(GroupId),
+    /// Printed only when the named group does not break.
+    IfFlat(GroupId),
+    /// Indented only when the named group breaks.
+    IndentIfBreak(GroupId),
+}
+
+/// A new name for a [`Container::NamedGroup`].
+#[must_use]
+pub fn group_id<C>(f: &Formatter<'_, '_, C>) -> GroupId {
+    f.state().group_id("document")
+}
+
+/// Prettier's `ifBreak(broken, flat, { groupId })`.
+pub fn if_break<'x, C>(
+    f: &mut Formatter<'_, 'x, C>,
+    group: GroupId,
+    broken: impl FnOnce(&mut Formatter<'_, 'x, C>),
+    flat: impl FnOnce(&mut Formatter<'_, 'x, C>),
+) {
+    open(f, Container::IfBreak(group));
+    broken(f);
+    close(f, Container::IfBreak(group));
+    open(f, Container::IfFlat(group));
+    flat(f);
+    close(f, Container::IfFlat(group));
+}
+
+/// What `write` writes, as one element.
+pub fn layout<'x, C>(
+    f: &mut Formatter<'_, 'x, C>,
+    write: impl FnOnce(&mut Formatter<'_, 'x, C>),
+) -> FormatElement<'x> {
+    FormatElement::Interned(Interned::new(f.format_to_vec(write)))
+}
+
+/// What `f` wrote from `start` of its elements on, taken back off as one element.
+pub fn taken<'x, C>(f: &mut Formatter<'_, 'x, C>, start: usize) -> FormatElement<'x> {
+    let layout = ArenaVec::from_iter_in(f.elements()[start..].iter().cloned(), &*f);
+    f.replace_end(start, &[]);
+    FormatElement::Interned(Interned::new(layout))
 }
 
 pub fn open<C>(f: &mut Formatter<'_, '_, C>, container: Container) {
@@ -25,16 +75,26 @@ pub fn open<C>(f: &mut Formatter<'_, '_, C>, container: Container) {
         Container::Entry => Tag::StartEntry,
         Container::Indent => Tag::StartIndent,
         Container::Dedent => Tag::StartDedent(DedentMode::Level),
+        Container::NamedGroup(id) => Tag::StartGroup(Group::new().with_id(Some(id))),
+        Container::IfBreak(id) => Tag::StartConditionalContent(
+            Condition::new(PrintMode::Expanded).with_group_id(Some(id)),
+        ),
+        Container::IfFlat(id) => {
+            Tag::StartConditionalContent(Condition::new(PrintMode::Flat).with_group_id(Some(id)))
+        }
+        Container::IndentIfBreak(id) => Tag::StartIndentIfGroupBreaks(id),
     }));
 }
 
 pub fn close<C>(f: &mut Formatter<'_, '_, C>, container: Container) {
     f.write_element(FormatElement::Tag(match container {
-        Container::Group => Tag::EndGroup,
+        Container::Group | Container::NamedGroup(_) => Tag::EndGroup,
         Container::Fill => Tag::EndFill,
         Container::Entry => Tag::EndEntry,
         Container::Indent => Tag::EndIndent,
         Container::Dedent => Tag::EndDedent(DedentMode::Level),
+        Container::IfBreak(_) | Container::IfFlat(_) => Tag::EndConditionalContent,
+        Container::IndentIfBreak(id) => Tag::EndIndentIfGroupBreaks(id),
     }));
 }
 
@@ -106,7 +166,7 @@ pub fn break_parent<C>(f: &mut Formatter<'_, '_, C>) {
 
 /// Every byte is in `' '..='\x7F'`, so the text is its own static node.
 #[inline]
-pub(crate) fn is_printable_ascii(s: &str) -> bool {
+fn is_printable_ascii(s: &str) -> bool {
     // No early exit, so the loop vectorizes; non-ASCII text is rare.
     s.bytes()
         .fold(true, |ascii, b| ascii & (b.wrapping_sub(b' ') < 96))

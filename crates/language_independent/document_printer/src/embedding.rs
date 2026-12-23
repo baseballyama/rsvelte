@@ -9,24 +9,20 @@ use oxc_formatter_core::{
 };
 use rsvelte_kernel::diagnostics::Unsupported;
 
-use crate::{LayoutInstructionIdentifier, LayoutInstructions};
-
 #[cfg(test)]
 mod tests;
 
-/// What every embedded layout shares: the session that owns their arena and group identifiers,
-/// and the layouts kept so far, which the document refers to by index.
+/// What a document and every layout embedded in it share: the session that owns their arena and
+/// group identifiers, and the options they print with.
 pub struct Embedding<'x> {
     session: FormatSession<'x>,
-    /// Each layout as one interned element, so the document places it without copying it.
-    layouts: Vec<FormatElement<'x>>,
     options: CoreFormatOptions,
 }
 
 impl std::fmt::Debug for Embedding<'_> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Embedding")
-            .field("layouts", &self.layouts.len())
+            .field("options", &self.options)
             .finish_non_exhaustive()
     }
 }
@@ -68,7 +64,6 @@ impl<'x> Embedding<'x> {
         };
         Self {
             session: FormatSession::with_services(allocator, InputKind::PhysicalFile, services),
-            layouts: Vec::new(),
             options,
         }
     }
@@ -107,17 +102,6 @@ impl<'x> Embedding<'x> {
         FormatElement::Interned(Interned::new(layout))
     }
 
-    /// Writes [`Embedding::kept`] of `layout` into `docs`.
-    pub fn keep(
-        &mut self,
-        docs: &mut LayoutInstructions,
-        layout: ArenaVec<'x, FormatElement<'x>>,
-    ) -> LayoutInstructionIdentifier {
-        let index = self.layouts.len() as u32;
-        self.layouts.push(Self::kept(layout));
-        docs.embedded(index)
-    }
-
     /// The state a document's elements are written in, in order, with [`crate::write`].
     #[must_use]
     pub fn state(&self) -> FormatState<'x, DocumentContext> {
@@ -125,25 +109,6 @@ impl<'x> Embedding<'x> {
             options: self.options,
         };
         FormatState::new_with_session(context, self.session.clone())
-    }
-
-    /// Prints the document `root` of `docs` with every `\n` as a line feed. `source_len` is the
-    /// length of the text it formats, which sizes the output.
-    ///
-    /// # Errors
-    ///
-    /// [`Unsupported`] when oxc's printer rejects the document.
-    pub fn print(
-        self,
-        docs: &LayoutInstructions,
-        root: LayoutInstructionIdentifier,
-        source_len: usize,
-    ) -> Result<String, Unsupported> {
-        let mut state = self.state();
-        let mut formatter = Formatter::new(&mut state);
-        docs.lower(root, &self.layouts, &mut formatter);
-        let elements = formatter.into_vec();
-        self.finish(elements, source_len)
     }
 
     /// Prints `elements`, written in a [`Embedding::state`], with every `\n` as a line feed.

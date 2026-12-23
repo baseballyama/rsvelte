@@ -327,7 +327,7 @@ impl<'x> Printer<'_, '_, 'x> {
         self.embedder.kept.push(content);
         let text = content.text(self.source_text);
         if text.is_empty() {
-            return self.layout(|_| {});
+            return write::layout(&mut self.out, |_| {});
         }
         let blank = |c: char| matches!(c, '\t' | '\x0C' | '\r' | ' ');
         let start = text
@@ -339,7 +339,7 @@ impl<'x> Printer<'_, '_, 'x> {
             .rfind(|c: char| !blank(c))
             .filter(|&i| text[i..].starts_with('\n'))
             .unwrap_or(text.len());
-        self.layout(|f| {
+        write::layout(&mut self.out, |f| {
             write::literalline(f);
             literal_lines(f, &text[..end]);
             write::hardline(f);
@@ -480,7 +480,7 @@ impl<'x> Printer<'_, '_, 'x> {
     /// [`rsvelte_document_printer::Embedding::kept`] has stripped from its layout.
     pub(super) fn indented_body(&mut self, body: FormatElement<'x>) -> FormatElement<'x> {
         let indent = self.options.svelte_indent_script_and_style;
-        self.layout(|f| {
+        write::layout(&mut self.out, |f| {
             if indent {
                 write::open(f, Container::Indent);
             }

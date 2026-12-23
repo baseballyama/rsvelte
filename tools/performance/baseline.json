@@ -448,10 +448,10 @@
 		}
 	},
 	"instructions": {
-		"arm64-linux": 5461874045
+		"arm64-linux": 5462258033
 	},
 	"load_instructions": {
-		"arm64-linux": 201340974
+		"arm64-linux": 201346182
 	},
 	"instruction_sample": {
 		"every": 20,
