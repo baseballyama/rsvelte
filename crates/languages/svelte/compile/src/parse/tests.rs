@@ -12,7 +12,7 @@ fn a_later_script_takes_the_comments_read_before_it() {
 }
 
 #[test]
-fn a_script_takes_every_html_comment_before_it_and_a_style_the_nearest() {
+fn a_script_takes_every_markup_comment_before_it_and_a_style_the_nearest() {
     let json = syntax_tree("<!-- a -->\n<!-- b --><script>let x;</script>");
     assert!(json.contains(concat!(
         r#""leadingComments":[{"type":"Line","value":" a ","start":0,"end":10},"#,
