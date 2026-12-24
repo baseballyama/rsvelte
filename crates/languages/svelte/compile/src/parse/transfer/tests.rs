@@ -103,3 +103,24 @@ fn of_an_object_only_one_field_is_kept() {
     out.end();
     assert_eq!(out.finish().json(), r#"["T"]"#);
 }
+
+#[test]
+fn the_same_text_at_two_places_is_one_key_and_one_type() {
+    let elsewhere = |text: &str| -> &'static str { Box::leak(text.to_owned().into_boxed_str()) };
+    let mut out = Builder::new(0);
+    out.array();
+    for (key, kind) in [("type", "A"), (elsewhere("type"), elsewhere("A"))] {
+        out.object();
+        out.key(key);
+        out.kind(kind);
+        out.end();
+    }
+    out.object();
+    out.dynamic_key("type");
+    out.kind("A");
+    out.end();
+    out.end();
+    let tables = out.finish().into_tables();
+    assert_eq!(tables.kinds, r#"["A"]"#);
+    assert_eq!(tables.keys, r#"["[\"type\"]"]"#);
+}
