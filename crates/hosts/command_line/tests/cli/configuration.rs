@@ -198,6 +198,56 @@ fn node_config_callbacks_reach_client_server_and_stylesheet_output() {
 }
 
 #[test]
+fn a_node_function_for_the_stylesheet_option_decides_each_component() {
+    let project = Project::new();
+    project.write(
+        "config.mjs",
+        "
+        export default {plugins: {'svelte.compile': {css: ({filename}) =>
+            filename.endsWith('Input.svelte') ? 'injected' : 'external'
+        }}};
+    ",
+    );
+    let output = project.run(&[
+        "--config",
+        "config.mjs",
+        "--config-loader",
+        "node",
+        "--task",
+        "svelte.compile/client",
+    ]);
+    assert!(
+        completed(&output),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let output = String::from_utf8(output.stdout).expect("UTF-8");
+    assert!(output.contains("$.append_styles"), "{output}");
+
+    project.write(
+        "config.mjs",
+        "export default {plugins: {'svelte.compile': {css: () => 'none'}}};",
+    );
+    let output = project.run(&[
+        "--config",
+        "config.mjs",
+        "--config-loader",
+        "node",
+        "--task",
+        "svelte.compile/client",
+    ]);
+    let all = format!(
+        "{}{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(
+        all.contains("svelte.compile.css") && all.contains("not \\\"none"),
+        "{all}"
+    );
+}
+
+#[test]
 fn a_node_function_is_a_lint_rule_with_options_and_utf16_ranges() {
     let project = Project::new();
     // JavaScript counts the emoji as two code units and Rust as four bytes.

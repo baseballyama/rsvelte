@@ -105,14 +105,12 @@ impl Printer<'_> {
             p.out.key("parameters").array();
             let parameters = p.component.javascript.get_parameters(parameters);
             for parameter in &parameters.items {
-                p.out.element();
                 p.javascript(parameter);
             }
             if let Some(rest) = &parameters.rest {
-                p.out.element();
                 p.javascript(&**rest);
             }
-            p.out.end_array();
+            p.out.end();
             if let Some(type_parameters) = type_parameters {
                 // svelte keeps the text between the angle brackets.
                 let text = type_parameters.text(p.source);
@@ -172,7 +170,7 @@ impl Printer<'_> {
         match component.node(id) {
             &TemplateNode::Text { span } => {
                 self.out.object();
-                self.out.key("type").string("Text");
+                self.out.key("type").kind("Text");
                 self.span(span);
                 let raw = self.text(span);
                 self.out.key("raw").string(raw);
@@ -181,7 +179,7 @@ impl Printer<'_> {
             }
             &TemplateNode::Comment { span, data } => {
                 self.out.object();
-                self.out.key("type").string("Comment");
+                self.out.key("type").kind("Comment");
                 self.span(span);
                 self.out.key("data").string(data.text(self.source));
                 self.out.end();
@@ -225,10 +223,9 @@ impl Printer<'_> {
                 self.tag("DebugTag", span, |p| {
                     p.out.key("identifiers").array();
                     for &identifier in p.component.debug_identifiers(identifiers) {
-                        p.out.element();
                         p.expression(identifier);
                     }
-                    p.out.end_array();
+                    p.out.end();
                 });
             }
             node @ TemplateNode::Each { .. } => self.each_block(id, node, place),
@@ -253,14 +250,14 @@ impl Printer<'_> {
             p.span(Span::new(span.start, span.end));
         };
         self.out.object();
-        self.out.key("type").string("VariableDeclaration");
+        self.out.key("type").kind("VariableDeclaration");
         self.out.key("kind").string(declaration.kind.as_str());
         self.out.key("declarations").array();
         for declarator in &declaration.declarations {
-            self.out.element().object();
-            self.out.key("type").string("VariableDeclarator");
+            self.out.object();
+            self.out.key("type").kind("VariableDeclarator");
             self.out.key("id").object();
-            self.out.key("type").string("Identifier");
+            self.out.key("type").kind("Identifier");
             self.out.key("name").string("");
             at(self, declarator.id.span());
             self.out.end();
@@ -268,7 +265,7 @@ impl Printer<'_> {
             at(self, declarator.span);
             self.out.end();
         }
-        self.out.end_array();
+        self.out.end();
         at(self, declaration.span);
         self.out.end();
     }
@@ -280,7 +277,7 @@ impl Printer<'_> {
         annotation: Option<&oxc_ast::ast::TSTypeAnnotation<'_>>,
     ) {
         self.out.object();
-        self.out.key("type").string("Identifier");
+        self.out.key("type").kind("Identifier");
         self.out.key("name").string(span.text(self.source));
         self.span(span);
         self.out.key("loc").object();
@@ -295,7 +292,7 @@ impl Printer<'_> {
         self.out.end();
         if let Some(annotation) = annotation {
             self.out.key("typeAnnotation").object();
-            self.out.key("type").string("TSTypeAnnotation");
+            self.out.key("type").kind("TSTypeAnnotation");
             self.span(Span::new(span.end_offset, annotation.span.end));
             self.out.key("typeAnnotation");
             self.javascript(&annotation.type_annotation);
@@ -337,10 +334,10 @@ impl Printer<'_> {
         let init_end = (inside.trim_end().len() as u32)
             .max(declarator.init.as_ref().map_or(0, |init| init.span().end));
         self.out.object();
-        self.out.key("type").string("VariableDeclaration");
+        self.out.key("type").kind("VariableDeclaration");
         self.out.key("kind").string("const");
-        self.out.key("declarations").array().element().object();
-        self.out.key("type").string("VariableDeclarator");
+        self.out.key("declarations").array().object();
+        self.out.key("type").kind("VariableDeclarator");
         self.out.key("id");
         match &declarator.id {
             oxc_ast::ast::BindingPattern::BindingIdentifier(id) => {
@@ -356,7 +353,7 @@ impl Printer<'_> {
         }
         let id_start = declarator.span.start;
         self.span(Span::new(id_start, init_end));
-        self.out.end().end_array();
+        self.out.end().end();
         self.span(Span::new(tag.start_offset + 2, close));
         self.out.end();
     }

@@ -15,6 +15,7 @@
 		"compiler-api.js",
 		"wasm-binding.js",
 		"source-map.js",
+		"syntax-tree.js",
 		"compiler.d.ts",
 		"check.js",
 		"check.d.ts",

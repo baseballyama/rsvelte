@@ -8,6 +8,7 @@ mod parentheses;
 mod shape;
 mod stylesheet;
 mod template;
+pub(crate) mod transfer;
 
 use comments::Comment;
 use estree::Writer;
@@ -18,13 +19,18 @@ use rsvelte_svelte_syntax::syntax_tree::{
     Component, Range, Script, TemplateNode, decode_attribute, tag_attribute_end,
 };
 
-/// A modern AST as JSON.
+/// A modern AST.
 #[derive(Debug)]
 pub struct SyntaxTree {
-    pub json: String,
-    /// A literal holds a bigint or a regular expression, which JSON cannot hold: the reader
-    /// revives its `value` from its `bigint` or `regex` field.
-    pub needs_revival: bool,
+    pub transfer: transfer::Transfer,
+}
+
+impl SyntaxTree {
+    /// The tree as the official parser's JSON.
+    #[must_use]
+    pub fn json(&self) -> String {
+        self.transfer.json()
+    }
 }
 
 /// The modern AST of `source`, read by the loose parser for an editor when `loose`.
@@ -140,7 +146,7 @@ impl<'a> Printer<'a> {
         if outer.contains(&node) {
             let start = self.character(span.start_offset);
             self.out.key("start").number(start);
-            self.out.key("end").raw("-1");
+            self.out.key("end").unended();
         } else {
             self.span(span);
         }
@@ -169,12 +175,12 @@ impl<'a> Printer<'a> {
             Some(style) => self.stylesheet(style),
             None => self.out.null(),
         }
-        self.out.key("js").raw("[]");
+        self.out.key("js").array().end();
         // The official parser places the root over the whole source.
         self.out.key("start").number(0);
         let end = self.character(self.source.len() as u32);
         self.out.key("end").number(end);
-        self.out.key("type").string("Root");
+        self.out.key("type").kind("Root");
         self.out.key("fragment");
         self.fragment(&nodes, Place::default());
         self.out.key("options");
@@ -201,7 +207,7 @@ impl<'a> Printer<'a> {
 
     fn script(&mut self, script: &Script, context: &str) {
         self.out.object();
-        self.out.key("type").string("Script");
+        self.out.key("type").kind("Script");
         self.span(script.span);
         self.out.key("context").string(context);
         self.out.key("content");
@@ -234,8 +240,8 @@ impl<'a> Printer<'a> {
     fn tag_attributes(&mut self, attributes: &[(Span, Option<Span>)]) {
         self.out.array();
         for &(name, value) in attributes {
-            self.out.element().object();
-            self.out.key("type").string("Attribute");
+            self.out.object();
+            self.out.key("type").kind("Attribute");
             let end = tag_attribute_end(self.source, (name, value));
             self.span(Span::new(name.start_offset, end));
             self.out.key("name").string(name.text(self.source));
@@ -244,18 +250,18 @@ impl<'a> Printer<'a> {
             match value {
                 None => self.out.boolean(true),
                 Some(value) => {
-                    self.out.array().element().object();
+                    self.out.array().object();
                     self.span(value);
-                    self.out.key("type").string("Text");
+                    self.out.key("type").kind("Text");
                     let raw = self.text(value);
                     self.out.key("raw").string(raw);
                     self.out.key("data").string(&decode_attribute(raw));
-                    self.out.end().end_array();
+                    self.out.end().end();
                 }
             }
             self.out.end();
         }
-        self.out.end_array();
+        self.out.end();
     }
 
     fn name_location(&mut self, name: Span) {
@@ -273,13 +279,12 @@ impl<'a> Printer<'a> {
 
     fn fragment(&mut self, nodes: &[u32], place: Place) {
         self.out.object();
-        self.out.key("type").string("Fragment");
+        self.out.key("type").kind("Fragment");
         self.out.key("nodes").array();
         for &node in nodes {
-            self.out.element();
             self.node(node, place);
         }
-        self.out.end_array().end();
+        self.out.end().end();
     }
 
     fn range(&mut self, range: Range, place: Place) {

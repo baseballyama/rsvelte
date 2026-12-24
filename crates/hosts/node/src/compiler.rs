@@ -1,11 +1,12 @@
 //! The options and results of `compile` and `compileModule`, as JavaScript objects. A compile
 //! error is data in the outcome, so that JavaScript throws it as the official `CompileError`.
 
+use napi::bindgen_prelude::Uint32Array;
 use napi_derive::napi;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::{LineColumn, LineIndex};
 use rsvelte_svelte_compile::{
-    CompileOptions, CompileResult, Development, ModuleCompileOptions, Target,
+    CompileOptions, CompileResult, Development, ModuleCompileOptions, Tables, Target,
 };
 
 /// The official options this compiler takes; `rsvelte/compiler` refuses the others by name.
@@ -165,29 +166,43 @@ const fn position(at: &LineColumn) -> Position {
     }
 }
 
-/// The modern AST as JSON, or the parse error.
+/// The modern AST as its transfer (see `rsvelte_svelte_compile::Transfer`), or the parse error.
 #[napi(object)]
-#[derive(Debug)]
+#[expect(
+    missing_debug_implementations,
+    reason = "napi's typed array has no Debug"
+)]
 pub struct Parsed {
-    #[napi(js_name = "ast")]
-    pub syntax_tree: Option<String>,
-    /// A literal holds a bigint or a regular expression, which the reader revives.
-    #[napi(js_name = "revive")]
-    pub needs_revival: bool,
+    pub tokens: Option<Uint32Array>,
+    pub literals: Option<String>,
+    pub kinds: Option<String>,
+    pub keys: Option<String>,
     pub error: Option<Report>,
 }
 
 #[must_use]
 pub fn parse(source: &str, loose: bool) -> Parsed {
     match rsvelte_svelte_compile::parse(source, loose) {
-        Ok(syntax_tree) => Parsed {
-            syntax_tree: Some(syntax_tree.json),
-            needs_revival: syntax_tree.needs_revival,
-            error: None,
-        },
+        Ok(syntax_tree) => {
+            let Tables {
+                tokens,
+                literals,
+                kinds,
+                keys,
+            } = syntax_tree.transfer.into_tables();
+            Parsed {
+                tokens: Some(Uint32Array::new(tokens)),
+                literals: Some(literals),
+                kinds: Some(kinds),
+                keys: Some(keys),
+                error: None,
+            }
+        }
         Err(error) => Parsed {
-            syntax_tree: None,
-            needs_revival: false,
+            tokens: None,
+            literals: None,
+            kinds: None,
+            keys: None,
             error: Some(report(&LineIndex::new(source), &error)),
         },
     }

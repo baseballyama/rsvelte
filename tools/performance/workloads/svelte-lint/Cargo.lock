@@ -992,6 +992,7 @@ dependencies = [
 name = "rsvelte_svelte_compile"
 version = "0.9.0"
 dependencies = [
+ "itoa",
  "oxc_allocator",
  "oxc_ast",
  "oxc_ast_visit",

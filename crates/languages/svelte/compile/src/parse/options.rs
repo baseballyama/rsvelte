@@ -38,11 +38,11 @@ impl<'a> Printer<'a> {
                     let value = component
                         .svelte_option_flag(self.source, name)
                         .unwrap_or(true);
-                    self.out.key(name).boolean(value);
+                    self.out.dynamic_key(name).boolean(value);
                 }
                 "namespace" | "css" => {
                     if let Some(text) = self.static_value(attribute) {
-                        self.out.key(name).string(text);
+                        self.out.dynamic_key(name).string(text);
                     }
                 }
                 "customRenderer" => self.custom_renderer(attribute),
@@ -109,7 +109,7 @@ impl<'a> Printer<'a> {
                 let Some(Expression::ObjectExpression(prop)) = value.expression() else {
                     continue;
                 };
-                self.out.key(name).object();
+                self.out.dynamic_key(name).object();
                 for (key, value) in properties(prop) {
                     let Some(value) = value.expression() else {
                         continue;
@@ -117,12 +117,12 @@ impl<'a> Printer<'a> {
                     match key {
                         "type" | "attribute" => {
                             if let Some(text) = string(value) {
-                                self.out.key(key).string(text);
+                                self.out.dynamic_key(key).string(text);
                             }
                         }
                         "reflect" => {
                             if let Expression::BooleanLiteral(literal) = value {
-                                self.out.key(key).boolean(literal.value);
+                                self.out.dynamic_key(key).boolean(literal.value);
                             }
                         }
                         _ => {}
