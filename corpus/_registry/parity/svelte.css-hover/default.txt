@@ -1,4 +1,4 @@
-# svelte.css-hover/default: 35519 match
+# svelte.css-hover/default: 35520 match
 svelte/appwrite-console/src/lib/components/code.svelte	refused
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	refused
 svelte/appwrite-console/src/lib/components/csvExportBox.svelte	refused

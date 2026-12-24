@@ -1501,6 +1501,9 @@ return 1 /* c */ 2
 	<p>content</p>
 </svelte:boundary>
 
+=== 29 format/a-block-alone-at-the-root.svelte	svelte	runes	neutral
+{#if open} <p>open</p> {/if}
+
 === 31 format/decorator-in-a-template-expression.svelte	svelte	runes	rejected
 <p>{class A { @d m() {} }}</p>
 

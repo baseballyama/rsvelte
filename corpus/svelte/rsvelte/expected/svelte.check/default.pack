@@ -1107,6 +1107,9 @@
 === 3 errors/svelte_boundary_invalid_attribute_value.svelte	json
 []
 
+=== 3 format/a-block-alone-at-the-root.svelte	json
+[]
+
 === 201 format/decorator-in-a-template-expression.svelte	json
 [
 	{
