@@ -113,12 +113,23 @@ fn the_last_of_the_combinators_in_a_row_is_the_selector_s() {
 }
 
 #[test]
-fn a_markup_comment_is_skipped_whole() {
-    let sheet = whole("<!-- .b { } --> .a { }").expect("parses");
+fn a_markup_comment_opener_and_closer_are_tokens_ignored_between_rules() {
+    let sheet = whole("<!-- .b { } --> .a { } <!--").expect("parses");
+    assert_eq!(sheet.rules.len(), 2);
+    let source = "<!-- </style> --> .a { }";
+    let sheet = parse_until(source, 0, "</style").expect("parses");
+    assert_eq!(sheet.content, Span::new(0, 5));
+    let error = whole(".a, <!-- .b { }").expect_err("a token in a selector");
+    assert_eq!(error.code, "css_expected_identifier");
+    assert_eq!(error.span.start_offset, 4);
+}
+
+#[test]
+fn a_linters_reading_skips_a_markup_comment_whole() {
+    let source = "<!-- .b { } --> .a { }";
+    let content = Span::new(0, source.len() as u32);
+    let sheet = parse_for_lint(source, content, Dialect::Standard).expect("parses");
     assert_eq!(sheet.rules.len(), 1);
-    let error = whole(".a { } <!-- .b { }").expect_err("the comment is open");
-    assert_eq!(error.code, "expected_token");
-    assert_eq!(error.span, Span::new(18, 18));
 }
 
 // Svelte 5 reads these declarations, a bracket closing nothing it reads.

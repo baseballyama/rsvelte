@@ -1,4 +1,4 @@
-# svelte.format/default: 38330 match
+# svelte.format/default: 38332 match
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	refused
@@ -656,7 +656,6 @@ svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_a_quo
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_a_single_quoted_value_is_content/2ffafb2f266c9dd0.svelte	refused
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_a_trailing_comment_is_content/b799d45c01a456cc.svelte	refused
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_attribute_selector_value_is_content/e1d926c94d7529d3.svelte	refused
-svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_html_comment_is_content/37e835c52cab486b.svelte	refused
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_unquoted_url_is_content/e40e97f4d6a6be6c.svelte	refused
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_with_a_space_before_the_bracket_is_content/5c2c2e9d9a7148a8.svelte	refused
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/an_escaped_quote_does_not_reopen_the_string/dd4791d121b63c3e.svelte	refused
@@ -708,7 +707,12 @@ svelte/rsvelte-tests-core-3/unary_fallback_arm_4386/an_each_destructuring_defaul
 svelte/rsvelte-tests-core-3/unary_fallback_arm_4386/an_each_destructuring_default_takes_the_arm_upstream_takes/f142ae9ec51b3baf.svelte	refused
 svelte/rsvelte-tests-core-3/unary_fallback_arm_4386/the_each_host_matches_the_official_compiler/91449ab04ce00e73.svelte	refused
 svelte/rsvelte/errors/js_parse_error_radix_number_cut_short.svelte	refused
-svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	refused
+svelte/rsvelte/pattern/css/a-markup-comment-in-a-block.svelte	mismatch
+svelte/rsvelte/pattern/css/a-markup-comment-in-an-at-rule-block.svelte	mismatch
+svelte/rsvelte/pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	mismatch
+svelte/rsvelte/pattern/css/a-markup-comment-right-after-a-rule.svelte	mismatch
+svelte/rsvelte/pattern/css/a-rule-between-markup-comment-tokens.svelte	mismatch
+svelte/rsvelte/pattern/css/lone-markup-comment-tokens.svelte	mismatch
 svelte/rsvelte/pattern/issues/unary-snippet-parameter-default.svelte	refused
 svelte/svelte/packages/svelte/tests/parser-modern/samples/each-block-object-pattern-special-characters/input.svelte	refused
 svelte/svelte/packages/svelte/tests/parser-modern/samples/each-block-object-pattern/input.svelte	refused

@@ -5141,6 +5141,15 @@
 === 108 pattern/class-member-name.svelte	js.map
 {"version":3,"mappings":";;sDAAA,CAAC;CACA,GAAG,CAAC,CAAC,GAAU,EAAE,CAAC,EAAE,IAAI,EAAE,CAAE;;;AACrB,CAAC"}
 
+=== 32 pattern/css/a-markup-comment-in-a-block.svelte	js.map
+{"version":3,"mappings":";;;;"}
+
+=== 32 pattern/css/a-markup-comment-right-after-a-rule.svelte	js.map
+{"version":3,"mappings":";;;;"}
+
+=== 32 pattern/css/a-rule-between-markup-comment-tokens.svelte	js.map
+{"version":3,"mappings":";;;;"}
+
 === 32 pattern/css/attribute-selector-value-escapes.svelte	js.map
 {"version":3,"mappings":";;;;"}
 
@@ -5148,6 +5157,9 @@
 {"version":3,"mappings":";;;;"}
 
 === 32 pattern/css/declaration-without-property-or-colon.svelte	js.map
+{"version":3,"mappings":";;;;"}
+
+=== 32 pattern/css/lone-markup-comment-tokens.svelte	js.map
 {"version":3,"mappings":";;;;"}
 
 === 32 pattern/css/value-ends-outside-strings-and-urls.svelte	js.map

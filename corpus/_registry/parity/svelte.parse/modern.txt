@@ -1,4 +1,4 @@
-# svelte.parse/modern: 34237 match
+# svelte.parse/modern: 34246 match
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	mismatch
 svelte/appwrite-console/src/lib/components/id.svelte	mismatch
 svelte/appwrite-console/src/lib/components/loadingDots.svelte	mismatch
@@ -720,7 +720,6 @@ svelte/rsvelte-tests-core-3/snippet_param_default_parens_4384/the_client_matches
 svelte/rsvelte-tests-core-3/snippet_param_ts_default_4383/a_typescript_default_keeps_the_whole_parameter_list/ceeed17f60466475.svelte	mismatch
 svelte/rsvelte-tests-core-3/special_tag_bracket_scan/const_tag_comment_with_brace/ddfdc4445d644eab.svelte	mismatch
 svelte/rsvelte-tests-core-3/ssr_typescript_erasure/const_tag_initializer_erases_non_wrapper_typescript/177330cbf9a123c8.svelte	mismatch
-svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_html_comment_is_content/37e835c52cab486b.svelte	unexpected
 svelte/rsvelte-tests-core-3/style_terminator_3593/a_terminator_inside_a_string_is_a_declaration_value/fe62b93807b9d785.svelte	mismatch
 svelte/rsvelte-tests-core-3/svelte_options_validation_3324_3325/svelte_options_grid_matches_official/02b8bd4a8ab920ef.svelte	mismatch
 svelte/rsvelte-tests-core-3/svelte_options_validation_3324_3325/svelte_options_grid_matches_official/08ce42869b21def9.svelte	mismatch
@@ -1539,7 +1538,6 @@ svelte/rsvelte/pattern/adversarial/typescript/declaration-forms.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/typescript/generic-component-usage.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/typescript/ts-class-modifiers.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/typescript/ts-decorator-and-modifiers.svelte	mismatch
-svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	unexpected
 svelte/rsvelte/pattern/issues/3126-escaped-selector-prune.svelte	mismatch
 svelte/rsvelte/pattern/issues/3129-comment-between-compounds.svelte	unexpected
 svelte/rsvelte/pattern/issues/3130-nth-of-in-any-pseudo-class.svelte	mismatch
@@ -1890,7 +1888,6 @@ svelte/svelte/packages/svelte/tests/compiler-errors/samples/illegal-expression/m
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/malformed-snippet-2/main.svelte	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/runes-export-let/main.svelte	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/store-autosub-context-module/main.svelte	mismatch
-svelte/svelte/packages/svelte/tests/css/samples/comment-html/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/css/samples/comment-with-apostrophe/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/css/samples/css-prune-edge-cases/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/css/samples/directive-special-character/input.svelte	mismatch

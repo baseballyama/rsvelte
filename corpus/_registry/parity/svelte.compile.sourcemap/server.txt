@@ -1,4 +1,4 @@
-# svelte.compile.sourcemap/server: 31798 match
+# svelte.compile.sourcemap/server: 31802 match
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	official-rejected
@@ -3888,6 +3888,8 @@ svelte/rsvelte/pattern/adversarial/typescript/ts-class-runes-annotated.svelte	mi
 svelte/rsvelte/pattern/bind-dashed-name.svelte	official-rejected
 svelte/rsvelte/pattern/bind-dollar-store-member-name.svelte	official-rejected
 svelte/rsvelte/pattern/bind-member-name.svelte	official-rejected
+svelte/rsvelte/pattern/css/a-markup-comment-in-an-at-rule-block.svelte	official-rejected
+svelte/rsvelte/pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	official-rejected
 svelte/rsvelte/pattern/css/attribute-selector-value-escapes.svelte	skipped
 svelte/rsvelte/pattern/css/empty-declaration.svelte	official-rejected
 svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	official-rejected

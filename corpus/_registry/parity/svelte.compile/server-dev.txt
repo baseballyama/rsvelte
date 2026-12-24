@@ -1,4 +1,4 @@
-# svelte.compile/server-dev: 34878 match
+# svelte.compile/server-dev: 34886 match
 svelte/appwrite-console/src/lib/components/filters/parsedTagList.svelte	mismatch
 svelte/appwrite-console/src/lib/components/viewSelector.svelte	mismatch
 svelte/bits-ui/packages/bits-ui/src/lib/bits/utilities/portal/portal.svelte	mismatch
@@ -343,7 +343,6 @@ svelte/rsvelte-tests-core-3/real_world_false_positives/typescript_grammar_rules_
 svelte/rsvelte-tests-core-3/real_world_false_positives/typescript_grammar_rules_acorn_does_check_stay_parse_errors/af2787da59b35a7f.svelte	js-equivalent
 svelte/rsvelte-tests-core-3/snippet_header_typescript_guard/an_unterminated_type_parameter_list_is_unexpected_eof/691e470a6e4c4d4e.svelte	mismatch
 svelte/rsvelte-tests-core-3/snippet_param_default_parens_4384/the_client_matches_the_official_compiler/4a893afa07686248.svelte	js-equivalent
-svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_html_comment_is_content/37e835c52cab486b.svelte	unexpected
 svelte/rsvelte-tests-core-3/tag_directive_parse_errors/await_head_propagates_js_parse_errors/79f5f25882e6934e.svelte	js-equivalent
 svelte/rsvelte-tests-core-3/tag_directive_parse_errors/const_tag_propagates_js_parse_errors/4f3b5e818c6180ec.svelte	js-equivalent
 svelte/rsvelte-tests-core-3/tag_directive_parse_errors/render_tag_propagates_js_parse_errors/a88a72d75ba45a21.svelte	js-equivalent
@@ -960,7 +959,6 @@ svelte/rsvelte/pattern/adversarial/bindings/bind-input-types.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/bindings/select-and-textarea-bindings.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/elements/form-control-shapes.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/runes/derived-dependency-shapes.svelte	mismatch
-svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	unexpected
 svelte/rsvelte/pattern/issues/3194-strict-assign-eval.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3194-strict-bind-eval.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3194-strict-delete-local.svelte	js-equivalent
