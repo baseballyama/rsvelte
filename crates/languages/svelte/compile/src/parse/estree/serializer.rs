@@ -22,6 +22,7 @@ impl<'s, 'w> Serializer for &'s mut Writer<'w> {
     }
 
     fn serialize_struct(self) -> Node<'s, 'w> {
+        let at = self.out.len();
         self.out.object();
         Node {
             writer: self,
@@ -30,7 +31,7 @@ impl<'s, 'w> Serializer for &'s mut Writer<'w> {
             unread: false,
             typed: false,
             index: None,
-            parenthesized: None,
+            at,
         }
     }
 
@@ -69,8 +70,8 @@ pub(in crate::parse) struct Node<'s, 'w> {
     typed: bool,
     /// Its order among the part's nodes; absent for an object that is not a node.
     index: Option<u32>,
-    /// Its place in [`Writer::parentheses`], when it is a type in parentheses.
-    parenthesized: Option<usize>,
+    /// Where its object's token is.
+    at: usize,
 }
 
 impl StructSerializer for Node<'_, '_> {
@@ -81,23 +82,13 @@ impl StructSerializer for Node<'_, '_> {
         let writer = &mut *self.writer;
         if key == "type" {
             value.serialize(&mut *writer);
-            let oxc = writer.out.staged().trim_matches('"');
-            self.kind = acorn_type(oxc).unwrap_or_else(|| leak(oxc));
+            self.kind = writer.types.acorn(writer.out.staged());
             writer.out.discard_staged();
             self.index = Some(writer.seen);
             writer.seen += 1;
             if let Some(shape) = &mut writer.shape {
                 shape.open(self.kind, writer.slot.0, writer.slot.1);
-            } else if let Ok(at) = writer
-                .parentheses
-                .binary_search_by_key(&(writer.seen - 1), |&(node, _)| node)
-            {
-                // Each pair becomes a node around it, outermost first.
-                self.parenthesized = Some(at);
-                for _ in 0..writer.parentheses[at].1.len() {
-                    writer.key("type").kind("TSParenthesizedType");
-                    writer.key("typeAnnotation").object();
-                }
+                writer.opened(self.at);
             }
             writer.key("type").kind(self.kind);
             return;
@@ -122,7 +113,7 @@ impl StructSerializer for Node<'_, '_> {
             // acorn-typescript names a type parameter with a string.
             let mark = writer.mark();
             writer.serialized(value);
-            writer.out.keep_field(mark, "name");
+            writer.keep_field(mark, "name");
             writer.key(key);
             return;
         }
@@ -138,7 +129,7 @@ impl StructSerializer for Node<'_, '_> {
             }
             if self.kind == "ImportExpression" && key == "options" {
                 // acorn-typescript keeps `import()`'s second argument in a list.
-                writer.out.wrap_since(mark);
+                writer.wrap_since(mark);
                 writer.key("arguments");
             } else {
                 writer.key(acorn_key(self.kind, key));
@@ -174,8 +165,6 @@ impl StructSerializer for Node<'_, '_> {
                 Some(program) if self.kind == "Program" => shape.span(0, program.content_end),
                 _ => shape.span(start, end),
             }
-            // The first pass's output is taken back, so it places nothing.
-            return;
         }
         if self.kind == "Program"
             && let Some(program) = self.writer.program.take()
@@ -187,32 +176,25 @@ impl StructSerializer for Node<'_, '_> {
     }
 
     fn end(self) {
-        if let Some(index) = self.index {
+        let shaped = self.index.filter(|_| self.writer.shape.is_some());
+        if let Some(index) = shaped {
             if let Some(shape) = &mut self.writer.shape {
                 shape.close();
-            } else {
-                self.writer.node_comments(index);
-                if self.kind == "Program"
-                    && let Some(comment) = self.writer.program_comment.take()
-                {
-                    // svelte gives the program the HTML comment before its script.
-                    let writer = &mut *self.writer;
-                    writer.key("leadingComments").array().object();
-                    writer.key("type").kind("Line");
-                    writer.key("value").string(comment);
-                    writer.end().end();
-                }
             }
+            self.writer.closed(index);
         }
-        if let Some(at) = self.parenthesized {
-            let pairs = std::mem::take(&mut self.writer.parentheses[at].1);
-            for &[start, end] in &pairs {
-                self.writer.end();
-                self.writer.position(start, end, true);
-            }
-            self.writer.parentheses[at].1 = pairs;
+        // With its shape, the program gets the comment after the part.
+        if self.index.is_some()
+            && shaped.is_none()
+            && self.kind == "Program"
+            && let Some(comment) = self.writer.program_comment.take()
+        {
+            self.writer.program_comment(comment);
         }
         self.writer.end();
+        if let Some(index) = shaped {
+            self.writer.ended(index);
+        }
     }
 
     fn include_ts_fields(&self) -> bool {
@@ -243,6 +225,33 @@ impl SequenceSerializer for List<'_, '_> {
             shape.list(self.key, self.elements);
         }
         self.writer.end();
+    }
+}
+
+/// The `type`s of the nodes written, by the JSON text oxc writes of each, one slot each: there
+/// are a few hundred, and every node asks.
+pub(in crate::parse) struct Types([(&'static str, &'static str); TYPES]);
+
+const TYPES: usize = 64;
+
+impl Types {
+    pub(in crate::parse) const fn new() -> Self {
+        Self([("", ""); TYPES])
+    }
+
+    /// acorn's name of the type oxc writes as `json`.
+    fn acorn(&mut self, json: &str) -> &'static str {
+        let bytes = json.as_bytes();
+        let at = |index: usize| usize::from(bytes.get(index).copied().unwrap_or(0));
+        let slot = (bytes.len() ^ (at(1) << 2) ^ (at(bytes.len().wrapping_sub(2)) << 4)) % TYPES;
+        let (written, name) = self.0[slot];
+        if written == json {
+            return name;
+        }
+        let oxc = json.trim_matches('"');
+        let name = acorn_type(oxc).unwrap_or_else(|| leak(oxc));
+        self.0[slot] = (leak(json), name);
+        name
     }
 }
 
