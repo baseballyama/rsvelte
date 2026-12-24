@@ -210,6 +210,31 @@ impl LineIndex {
     pub fn line_column(&self, byte: u32) -> LineColumn {
         let byte = byte.min(self.len);
         let line = self.line_starts.partition_point(|&s| s <= byte) - 1;
+        self.on_line(byte, line)
+    }
+
+    /// [`LineIndex::line_column`], which looks first at `line`, the 0-based line of the offset
+    /// asked before, and at the one after it, and leaves `line` at this offset's: a caller that
+    /// asks in document order rarely searches.
+    #[must_use]
+    pub fn line_column_from(&self, byte: u32, line: &mut usize) -> LineColumn {
+        let byte = byte.min(self.len);
+        let starts = &self.line_starts;
+        let on = |at: usize| {
+            starts.get(at).is_some_and(|&start| start <= byte)
+                && starts.get(at + 1).is_none_or(|&next| byte < next)
+        };
+        if !on(*line) {
+            *line = if on(*line + 1) {
+                *line + 1
+            } else {
+                starts.partition_point(|&s| s <= byte) - 1
+            };
+        }
+        self.on_line(byte, *line)
+    }
+
+    fn on_line(&self, byte: u32, line: usize) -> LineColumn {
         let character = self.utf16(byte);
         LineColumn {
             line: line as u32 + 1,

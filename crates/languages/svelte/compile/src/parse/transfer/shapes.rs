@@ -3,6 +3,7 @@
 
 use std::borrow::Cow;
 use std::cell::Cell;
+use std::sync::Arc;
 
 use rustc_hash::FxHashMap;
 
@@ -20,6 +21,16 @@ pub(super) struct Shape {
     /// Its last transition by a constant key: where the key's text is, and the shape it led to.
     /// Nodes of a type take their keys in the same order, so this answers most without hashing.
     last: (usize, usize, u32),
+    /// Its keys, once an object of a tree had them.
+    keys: Option<Arc<Keys>>,
+}
+
+/// The keys of an object, in order, and their list as JavaScript reads it: its JSON text,
+/// inside a JSON string.
+#[derive(Debug)]
+pub(in crate::parse) struct Keys {
+    pub(super) keys: Vec<Cow<'static, str>>,
+    pub(super) json: Box<str>,
 }
 
 impl Shape {
@@ -30,6 +41,7 @@ impl Shape {
             length,
             object: (0, NONE),
             last: (0, 0, 0),
+            keys: None,
         }
     }
 }
@@ -167,14 +179,40 @@ impl Shapes {
         of.object.1
     }
 
-    /// The keys of `shape`, in order, after `keys`.
-    pub(super) fn push_keys(&self, mut shape: u32, keys: &mut Vec<Cow<'static, str>>) {
-        let start = keys.len();
-        while shape != 0 {
-            let of = &self.list[shape as usize];
-            keys.push(of.key.clone());
-            shape = of.parent;
+    /// The keys of an object of `shape`.
+    pub(super) fn keys(&mut self, shape: u32) -> Arc<Keys> {
+        if let Some(keys) = &self.list[shape as usize].keys {
+            return Arc::clone(keys);
         }
-        keys[start..].reverse();
+        let mut keys = Vec::new();
+        let mut at = shape;
+        while at != 0 {
+            let of = &self.list[at as usize];
+            keys.push(of.key.clone());
+            at = of.parent;
+        }
+        keys.reverse();
+        let mut json = String::from("\"[");
+        for (index, key) in keys.iter().enumerate() {
+            if index > 0 {
+                json.push(',');
+            }
+            json.push_str("\\\"");
+            for character in key.chars() {
+                match character {
+                    '"' => json.push_str("\\\\\\\""),
+                    '\\' => json.push_str("\\\\\\\\"),
+                    other => json.push(other),
+                }
+            }
+            json.push_str("\\\"");
+        }
+        json.push_str("]\"");
+        let keys = Arc::new(Keys {
+            keys,
+            json: json.into_boxed_str(),
+        });
+        self.list[shape as usize].keys = Some(Arc::clone(&keys));
+        keys
     }
 }

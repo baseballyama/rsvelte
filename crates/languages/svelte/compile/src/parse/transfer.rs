@@ -16,13 +16,13 @@
 //!
 //! A shape is a list of keys: the empty one, or another shape and one more key.
 
-use std::borrow::Cow;
+use std::sync::Arc;
 
 use oxc_data_structures::code_buffer::{CodeBuffer, IndentChar};
 use rustc_hash::FxHashMap;
 
 use self::places::Places;
-use self::shapes::{Shape, Shapes};
+use self::shapes::{Keys, Shape, Shapes};
 
 /// A parsed tree's tokens, which print as its JSON or hand it to JavaScript as [`Tables`].
 #[derive(Debug)]
@@ -33,10 +33,8 @@ pub struct Transfer {
     /// Where each literal starts in [`Self::literals`].
     literal_starts: Vec<u32>,
     kind_names: Vec<&'static str>,
-    /// Each object's keys, one object after another, in the order of their indexes.
-    keys: Vec<Cow<'static, str>>,
-    /// Where each object's keys start in [`Self::keys`], and where the last ends.
-    key_starts: Vec<u32>,
+    /// Each object's keys, in the order of their indexes.
+    objects: Vec<Arc<Keys>>,
 }
 
 /// A tree as JavaScript reads it: its tokens and the JSON arrays of its literals, node types and
@@ -358,11 +356,9 @@ impl Builder {
         let tokens = &self.tokens[mark.tokens..];
         let mut kept = NULL;
         if tokens.first().is_some_and(|&token| token & 7 == OBJECT) {
-            let mut keys = Vec::new();
-            self.shapes
-                .push_keys(self.objects[(tokens[0] >> 3) as usize], &mut keys);
+            let keys = self.shapes.keys(self.objects[(tokens[0] >> 3) as usize]);
             let mut at = 1;
-            for each in keys {
+            for each in &keys.keys {
                 if each == key {
                     kept = tokens[at];
                     break;
@@ -377,22 +373,16 @@ impl Builder {
     pub(super) fn finish(mut self) -> Transfer {
         debug_assert!(self.frames.is_empty(), "every object and array is closed");
         close_array(&mut self.literals);
-        // Measured over the corpus: about five keys for each object.
-        let mut keys = Vec::with_capacity(self.objects.len() * 6);
-        let mut key_starts = Vec::with_capacity(self.objects.len() + 1);
-        for &shape in &self.objects {
-            key_starts.push(keys.len() as u32);
-            self.shapes.push_keys(shape, &mut keys);
-        }
-        key_starts.push(keys.len() as u32);
+        let objects = (self.objects.iter())
+            .map(|&shape| self.shapes.keys(shape))
+            .collect();
         Shapes::keep(self.shapes);
         Transfer {
             tokens: self.tokens,
             literals: self.literals,
             literal_starts: self.literal_starts,
             kind_names: self.kind_names,
-            keys,
-            key_starts,
+            objects,
         }
     }
 }

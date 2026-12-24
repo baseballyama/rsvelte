@@ -255,3 +255,24 @@ fn an_index_finds_the_breaks_that_reading_every_byte_finds() {
         }
     }
 }
+
+#[test]
+fn a_line_to_look_at_first_never_changes_the_answer() {
+    let source_text = "ab\r\n😀c\n\nd\u{2028}e";
+    for breaks in [LineBreaks::Newline, LineBreaks::Ecmascript] {
+        let index = LineIndex::with_breaks(source_text, breaks);
+        for first in [0, 1, 2, 3, 4, 99] {
+            for byte in 0..=source_text.len() as u32 + 2 {
+                let mut line = first;
+                let near = index.line_column_from(byte, &mut line);
+                let far = index.line_column(byte);
+                assert_eq!(
+                    (near.line, near.column, near.character),
+                    (far.line, far.column, far.character),
+                    "byte {byte} from line {first}"
+                );
+                assert_eq!(line as u32 + 1, far.line);
+            }
+        }
+    }
+}

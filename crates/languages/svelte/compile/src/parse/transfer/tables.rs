@@ -24,33 +24,11 @@ impl Transfer {
         }
         close_array(&mut kinds);
         // Measured over the corpus: about 55 bytes for each object's keys.
-        let mut keys = String::with_capacity(self.key_starts.len() * 64);
+        let mut keys = String::with_capacity(self.objects.len() * 64);
         keys.push('[');
-        for object in self.key_starts.windows(2) {
-            // Each list as JSON text, inside a JSON string.
-            keys.push_str("\"[");
-            for (index, key) in self.keys[object[0] as usize..object[1] as usize]
-                .iter()
-                .enumerate()
-            {
-                if index > 0 {
-                    keys.push(',');
-                }
-                keys.push_str("\\\"");
-                if key.contains(['"', '\\']) {
-                    for character in key.chars() {
-                        match character {
-                            '"' => keys.push_str("\\\\\\\""),
-                            '\\' => keys.push_str("\\\\\\\\"),
-                            other => keys.push(other),
-                        }
-                    }
-                } else {
-                    keys.push_str(key);
-                }
-                keys.push_str("\\\"");
-            }
-            keys.push_str("]\",");
+        for object in &self.objects {
+            keys.push_str(&object.json);
+            keys.push(',');
         }
         close_array(&mut keys);
         Tables {
@@ -98,11 +76,7 @@ impl Transfer {
             }
             _ => {
                 json.push('{');
-                let (start, end) = (
-                    self.key_starts[number as usize],
-                    self.key_starts[number as usize + 1],
-                );
-                for (index, key) in self.keys[start as usize..end as usize].iter().enumerate() {
+                for (index, key) in self.objects[number as usize].keys.iter().enumerate() {
                     if index > 0 {
                         json.push(',');
                     }

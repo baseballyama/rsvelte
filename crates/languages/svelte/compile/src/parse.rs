@@ -74,6 +74,8 @@ struct Lines {
     index: LineIndex,
     /// Where the text svelte reads starts, in bytes.
     start: u32,
+    /// The line of the offset asked last: nodes are written nearly in document order.
+    line: std::cell::Cell<usize>,
 }
 
 impl Lines {
@@ -82,11 +84,17 @@ impl Lines {
         Self {
             index: LineIndex::with_breaks(text, breaks),
             start: (source.len() - text.len()) as u32,
+            line: std::cell::Cell::new(0),
         }
     }
 
     fn line_column(&self, byte: u32) -> LineColumn {
-        self.index.line_column(byte.saturating_sub(self.start))
+        let mut line = self.line.get();
+        let at = self
+            .index
+            .line_column_from(byte.saturating_sub(self.start), &mut line);
+        self.line.set(line);
+        at
     }
 }
 
