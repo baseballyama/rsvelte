@@ -21,7 +21,7 @@ pub use compiler::{
     VERSION, compile, compile_module, injects_stylesheet,
 };
 pub use computation::{Identified, Planned, ScopedStylesheet, compile_errors, register_validation};
-pub use configuration::{Configuration, CssHash, CssHashInput};
+pub use configuration::{Configuration, Css, CssHash, CssHashInput, StylesheetPlacement};
 pub use extension::EXTENSION;
 pub use identity::OutputIdentity;
 pub use input::{CompileInput, Development, Renderer, Target};

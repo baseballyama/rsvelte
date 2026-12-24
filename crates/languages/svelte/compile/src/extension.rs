@@ -4,7 +4,7 @@ use rsvelte_plugin_interface::{
 };
 use serde::Deserialize;
 
-use crate::{Configuration, CssHash};
+use crate::{Configuration, Css, CssHash, StylesheetPlacement};
 
 pub static EXTENSION: Extension = Extension {
     identifier: "svelte.compile",
@@ -17,6 +17,20 @@ static STYLESHEET_HASH: TextContract = TextContract {
     arguments: &["name", "filename", "css"],
 };
 
+static STYLESHEET: TextContract = TextContract {
+    identifier: Css::IDENTIFIER,
+    version: Css::VERSION,
+    arguments: &["filename"],
+};
+
+/// `css`: a value, or a function that returns one for each component.
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+enum StylesheetOption {
+    Value(String),
+    Function(FunctionReference),
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Options {
@@ -25,7 +39,7 @@ struct Options {
     #[serde(default, rename = "preserveWhitespace")]
     preserve_whitespace: bool,
     #[serde(default, rename = "css")]
-    stylesheet: Option<String>,
+    stylesheet: Option<StylesheetOption>,
 }
 
 fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallError> {
@@ -44,14 +58,28 @@ fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallE
             }))
         })
         .transpose()?;
-    let inject_stylesheet =
-        crate::injects_stylesheet(options.value.stylesheet.as_deref()).map_err(CallError)?;
+    let stylesheet = match &options.value.stylesheet {
+        None => StylesheetPlacement::External,
+        Some(StylesheetOption::Value(value)) => {
+            if crate::injects_stylesheet(Some(value)).map_err(CallError)? {
+                StylesheetPlacement::Injected
+            } else {
+                StylesheetPlacement::External
+            }
+        }
+        Some(StylesheetOption::Function(reference)) => {
+            let function = settings.functions().resolve(reference, &STYLESHEET)?;
+            StylesheetPlacement::Decided(Function::<Css>::new(move |filename| {
+                function.call(&[filename])
+            }))
+        }
+    };
     crate::register_with_configuration(
         registry,
         Configuration {
             css_hash: stylesheet_hash,
             preserve_whitespace: options.value.preserve_whitespace,
-            inject_stylesheet,
+            stylesheet,
         },
     );
     Ok(())

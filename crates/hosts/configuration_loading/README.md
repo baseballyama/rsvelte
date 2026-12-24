@@ -35,15 +35,15 @@ a runtime loader such as `tsx`; rsvelte does not install it. See
 Each key of `plugins` is a plugin identifier, and the plugin decodes its value. Paths in it start
 from the configuration file.
 
-| Plugin             | Options                                                                              |
-| ------------------ | ------------------------------------------------------------------------------------ |
-| `svelte.compile`   | `cssHash`: a function; `preserveWhitespace`; `css`: `"external"` or `"injected"`     |
-| `svelte.lint`      | `rules`: ESLint levels by rule name; `languageOptions.globals`: the declared globals |
-| `vue.lint`         | `rules`: ESLint levels by rule name; the rules take no options                       |
-| `typescript.lint`  | `rules`: ESLint levels by rule name; the rules take no options                       |
-| `typescript.check` | `command`: the type checker and its own arguments; `tsconfig`                        |
-| `svelte.check`     | `svelte`: the package directory; `contentMapper`: the mapper executable              |
-| `vue.check`        | `vue`: the package directory                                                         |
+| Plugin             | Options                                                                                      |
+| ------------------ | -------------------------------------------------------------------------------------------- |
+| `svelte.compile`   | `cssHash`: a function; `preserveWhitespace`; `css`: `"external"`, `"injected"` or a function |
+| `svelte.lint`      | `rules`: ESLint levels by rule name; `languageOptions.globals`: the declared globals         |
+| `vue.lint`         | `rules`: ESLint levels by rule name; the rules take no options                               |
+| `typescript.lint`  | `rules`: ESLint levels by rule name; the rules take no options                               |
+| `typescript.check` | `command`: the type checker and its own arguments; `tsconfig`                                |
+| `svelte.check`     | `svelte`: the package directory; `contentMapper`: the mapper executable                      |
+| `vue.check`        | `vue`: the package directory                                                                 |
 
 ```json
 { "plugins": { "typescript.check": { "command": ["tsrs"] } } }
@@ -94,6 +94,9 @@ The CSS hash contract is `svelte.compile.css-hash`, version 1. Its arguments are
 ASCII CSS identifier. A component without a style makes no call. Client and server share one
 cached result. The Svelte callback gets only these three fields; it has no callable `hash`
 helper, which the upstream callback has.
+
+The `css` contract is `svelte.compile.css`, version 1. Its one argument is `filename`, and the
+result is `external` or `injected`, as upstream's `css` function returns.
 
 JS callbacks send serialized requests under one process mutex.
 
