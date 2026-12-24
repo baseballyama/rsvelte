@@ -837,6 +837,7 @@ svelte/rsvelte/lint/block-lang/05-case-insensitive.svelte	js-equivalent
 svelte/rsvelte/lint/no-dupe-on-directives/16-cr-only-lineno.svelte	unexpected
 svelte/rsvelte/lint/no-dupe-use-directives/11-cr-only-lineno.svelte	unexpected
 svelte/rsvelte/lint/prefer-const/23-redeclared-let.svelte	js-equivalent
+svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	mismatch
 svelte/rsvelte/pattern/issues/3194-strict-assign-eval.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3194-strict-bind-eval.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3194-strict-delete-local.svelte	js-equivalent

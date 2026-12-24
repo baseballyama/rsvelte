@@ -191,7 +191,6 @@
 		"duplicate": 44,
 		"rejected:not-runes-compatible:block_unexpected_character": 1,
 		"rejected:not-runes-compatible:dollar_prefix_invalid": 2,
-		"rejected:not-runes-compatible:duplicate_class_field": 1,
 		"rejected:not-runes-compatible:each_item_invalid_assignment": 3,
 		"rejected:not-runes-compatible:experimental_async": 2,
 		"rejected:not-runes-compatible:import_svelte_internal_forbidden": 11,
@@ -199,8 +198,7 @@
 		"rejected:not-runes-compatible:legacy_props_invalid": 13,
 		"rejected:not-runes-compatible:legacy_reactive_statement_invalid": 68,
 		"rejected:not-runes-compatible:legacy_rest_props_invalid": 8,
-		"rejected:not-runes-compatible:runes_mode_invalid_import": 1,
-		"rejected:not-runes-compatible:throw": 1
+		"rejected:not-runes-compatible:runes_mode_invalid_import": 1
 	},
 	"rsvelte-format-boundary": {
 		"admitted": 3555,
