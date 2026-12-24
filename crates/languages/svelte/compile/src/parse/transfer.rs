@@ -63,9 +63,11 @@ const LARGEST: u32 = u32::MAX >> 3;
 const NONE: u32 = u32::MAX;
 /// The size the small tables of a tree start at.
 const SMALL: usize = 64;
-/// The slots of the caches of node types and of shapes after a key.
-const KIND_PLACES: usize = 128;
-const STEPS: usize = 1024;
+
+/// The index in [`Builder::transitions`] of the type of `kind`, after every key's.
+const fn typed(kind: u32) -> u32 {
+    u32::MAX - kind
+}
 
 const fn tagged(number: u32, tag: u32) -> u32 {
     assert!(number <= LARGEST, "a tree too large for its tokens");
@@ -80,6 +82,9 @@ struct Shape {
     length: u32,
     /// Its index among the shapes objects have, or [`NONE`].
     object: u32,
+    /// Its last transition by a constant key: where the key's text is, and the shape it led to.
+    /// Nodes of a type take their keys in the same order, so this answers most without hashing.
+    last: (usize, usize, u32),
 }
 
 impl Shape {
@@ -89,6 +94,7 @@ impl Shape {
             key,
             length,
             object: NONE,
+            last: (0, 0, 0),
         }
     }
 }
@@ -120,16 +126,20 @@ pub(super) struct Builder {
     literal_starts: Vec<u32>,
     /// Each type's index, by its text: where the linker puts a constant differs between builds.
     kinds: FxHashMap<&'static str, u32>,
-    kind_places: Places<KIND_PLACES>,
+    kind_places: Places,
     kind_names: Vec<&'static str>,
     /// Each key's index, by its text: the constant keys and the kept others share one count.
     constant_keys: FxHashMap<&'static str, u32>,
+    key_places: Places,
+    /// The shape of an object whose first key is a constant: every object starts at the empty
+    /// shape, whose one [`Shape::last`] the first keys of nodes and of their positions would
+    /// keep taking from each other.
+    first_keys: Places,
     dynamic_keys: FxHashMap<Box<str>, u32>,
     key_count: u32,
-    /// The shape after a shape and a key's index.
+    /// The shape after a shape and a key's index, or after the key `type` and a type's
+    /// [`typed`] index.
     transitions: FxHashMap<(u32, u32), u32>,
-    /// The shape after a shape and a constant key, which answers most keys without hashing.
-    steps: Places<STEPS>,
     shapes: Vec<Shape>,
     /// The shape of each object's keys: only those an object has, not the shorter ones it
     /// passed on the way.
@@ -137,6 +147,8 @@ pub(super) struct Builder {
     frames: Vec<Frame>,
     /// Writes nothing, while a pass only reads what oxc's serializer visits.
     muted: bool,
+    /// The tokens of a location and of its places, without and with `character`, once written.
+    locations: [Option<[u32; 2]>; 2],
 }
 
 impl Builder {
@@ -156,16 +168,18 @@ impl Builder {
             literal_starts: Vec::with_capacity(source_length / 16),
             kinds: FxHashMap::with_capacity_and_hasher(SMALL, rustc_hash::FxBuildHasher),
             kind_places: Places::new(),
+            key_places: Places::new(),
+            first_keys: Places::new(),
             kind_names: Vec::with_capacity(SMALL),
             constant_keys: FxHashMap::with_capacity_and_hasher(SMALL, rustc_hash::FxBuildHasher),
             dynamic_keys: FxHashMap::default(),
             key_count: 0,
             transitions: FxHashMap::with_capacity_and_hasher(SMALL, rustc_hash::FxBuildHasher),
-            steps: Places::new(),
             shapes,
             objects: Vec::with_capacity(SMALL),
             frames: Vec::with_capacity(SMALL),
             muted: false,
+            locations: [None; 2],
         }
     }
 
@@ -221,11 +235,16 @@ impl Builder {
         if self.muted {
             return;
         }
+        let token = self.literal_token(json);
+        self.value(token);
+    }
+
+    fn literal_token(&mut self, json: &str) -> u32 {
         let index = self.literal_starts.len() as u32;
         self.literal_starts.push(self.literals.len() as u32);
         self.literals.push_str(json);
         self.literals.push(',');
-        self.value(tagged(index, LITERAL));
+        tagged(index, LITERAL)
     }
 
     pub(super) fn null(&mut self) {
@@ -237,11 +256,57 @@ impl Builder {
     }
 
     pub(super) fn integer(&mut self, number: u32) {
-        if number <= LARGEST {
-            self.value(tagged(number, INTEGER));
-        } else {
-            self.literal(itoa::Buffer::new().format(number));
+        if self.muted {
+            return;
         }
+        let token = self.integer_token(number);
+        self.value(token);
+    }
+
+    fn integer_token(&mut self, number: u32) -> u32 {
+        if number <= LARGEST {
+            tagged(number, INTEGER)
+        } else {
+            self.literal_token(itoa::Buffer::new().format(number))
+        }
+    }
+
+    /// A location: `start` and `end`, each a place of `line`, `column` and, when `character` is
+    /// set, `character`. Nearly every node has one, so after the first its tokens are written
+    /// without a key.
+    pub(super) fn location(&mut self, start: [u32; 3], end: [u32; 3], character: bool) {
+        if self.muted {
+            return;
+        }
+        let fields = if character { 3 } else { 2 };
+        if let Some([location, place]) = self.locations[usize::from(character)] {
+            self.value(location);
+            for place_numbers in [start, end] {
+                self.tokens.push(place);
+                for &number in &place_numbers[..fields] {
+                    let token = self.integer_token(number);
+                    self.tokens.push(token);
+                }
+            }
+            return;
+        }
+        let at = self.tokens.len();
+        self.object();
+        for (key, numbers) in [("start", start), ("end", end)] {
+            self.key(key);
+            self.object();
+            for (key, number) in ["line", "column", "character"]
+                .into_iter()
+                .zip(numbers)
+                .take(fields)
+            {
+                self.key(key);
+                self.integer(number);
+            }
+            self.end();
+        }
+        self.end();
+        self.locations[usize::from(character)] = Some([self.tokens[at], self.tokens[at + 1]]);
     }
 
     /// A node's `type`, which many nodes share.
@@ -249,7 +314,7 @@ impl Builder {
         if self.muted {
             return;
         }
-        let index = if let Some(index) = self.kind_places.get(0, kind) {
+        let index = if let Some(index) = self.kind_places.get(kind) {
             index
         } else {
             let next = self.kind_names.len() as u32;
@@ -257,10 +322,29 @@ impl Builder {
             if index == next {
                 self.kind_names.push(kind);
             }
-            self.kind_places.set(0, kind, index);
+            self.kind_places.set(kind, index);
             index
         };
         self.value(tagged(index, KIND));
+        if let Some(frame) = self.frames.last()
+            && frame.object
+        {
+            let shape = self.typed(frame.count, index);
+            self.set_open_shape(shape);
+        }
+    }
+
+    /// The twin of `shape` that only objects of the type of `kind` reach: the same keys, but
+    /// its own transitions, which the keys of one type of node follow almost every time.
+    fn typed(&mut self, shape: u32, kind: u32) -> u32 {
+        let next = self.shapes.len() as u32;
+        let twin = *self.transitions.entry((shape, typed(kind))).or_insert(next);
+        if twin == next {
+            let of = &self.shapes[shape as usize];
+            let twin = Shape::new(of.parent, of.key.clone(), of.length);
+            self.shapes.push(twin);
+        }
+        twin
     }
 
     pub(super) fn object(&mut self) {
@@ -306,14 +390,32 @@ impl Builder {
         if self.muted {
             return;
         }
+        let place = (key.as_ptr() as usize, key.len());
         let parent = self.open_shape();
-        if let Some(shape) = self.steps.get(parent, key) {
+        if parent == 0
+            && let Some(shape) = self.first_keys.get(key)
+        {
             self.set_open_shape(shape);
             return;
         }
-        let index = self.key_index(key, Some(key));
+        let (last_at, last_length, last_shape) = self.shapes[parent as usize].last;
+        if (last_at, last_length) == place {
+            self.set_open_shape(last_shape);
+            return;
+        }
+        let index = if let Some(index) = self.key_places.get(key) {
+            index
+        } else {
+            let index = self.key_index(key, Some(key));
+            self.key_places.set(key, index);
+            index
+        };
         let shape = self.transition(parent, index, || Cow::Borrowed(key));
-        self.steps.set(parent, key, shape);
+        if parent == 0 {
+            self.first_keys.set(key, shape);
+        } else {
+            self.shapes[parent as usize].last = (place.0, place.1, shape);
+        }
     }
 
     /// A key that is no constant, such as a name the component chose.

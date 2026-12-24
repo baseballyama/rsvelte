@@ -265,16 +265,11 @@ impl<'a> Printer<'a> {
     }
 
     fn name_location(&mut self, name: Span) {
-        self.out.key("name_loc").object();
-        for (key, byte) in [("start", name.start_offset), ("end", name.end_offset)] {
-            let at = self.lines.line_column(byte);
-            self.out.key(key).object();
-            self.out.key("line").number(at.line);
-            self.out.key("column").number(at.column);
-            self.out.key("character").number(at.character);
-            self.out.end();
-        }
-        self.out.end();
+        let (start, end) = (
+            self.lines.line_column(name.start_offset),
+            self.lines.line_column(name.end_offset),
+        );
+        self.out.key("name_loc").places(&start, &end, true);
     }
 
     fn fragment(&mut self, nodes: &[u32], place: Place) {

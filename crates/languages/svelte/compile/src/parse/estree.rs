@@ -207,21 +207,12 @@ impl<'w> Writer<'w> {
             } else {
                 self.lines
             };
-            self.key("loc").object();
-            for (key, byte) in [
-                ("start", comment.span.start_offset),
-                ("end", comment.span.end_offset),
-            ] {
-                let at = lines.line_column(byte);
-                self.key(key).object();
-                self.key("line").number(at.line);
-                self.key("column").number(at.column);
-                if comment.in_tag {
-                    self.key("character").number(at.character);
-                }
-                self.end();
-            }
-            self.end().end();
+            let (start, end) = (
+                lines.line_column(comment.span.start_offset),
+                lines.line_column(comment.span.end_offset),
+            );
+            self.key("loc").places(&start, &end, comment.in_tag);
+            self.end();
         }
         self.end();
     }
@@ -287,7 +278,7 @@ impl<'w> Writer<'w> {
         self.key("start").number(start.character);
         self.key("end").number(end.character);
         if location {
-            self.location(start, end);
+            self.key("loc").places(&start, &end, false);
         }
     }
 
@@ -299,22 +290,19 @@ impl<'w> Writer<'w> {
         );
         self.key("start").number(program.start);
         self.key("end").number(program.end);
-        self.location(start, end);
+        self.key("loc").places(&start, &end, false);
     }
 
-    fn location(
+    /// The `start` and `end` of a location, with `character` when `character` is set.
+    pub(super) fn places(
         &mut self,
-        start: rsvelte_kernel::source::positions::LineColumn,
-        end: rsvelte_kernel::source::positions::LineColumn,
+        start: &rsvelte_kernel::source::positions::LineColumn,
+        end: &rsvelte_kernel::source::positions::LineColumn,
+        character: bool,
     ) {
-        self.key("loc").object();
-        for (key, at) in [("start", start), ("end", end)] {
-            self.key(key).object();
-            self.key("line").number(at.line);
-            self.key("column").number(at.column);
-            self.end();
-        }
-        self.end();
+        let numbers =
+            |at: &rsvelte_kernel::source::positions::LineColumn| [at.line, at.column, at.character];
+        self.out.location(numbers(start), numbers(end), character);
     }
 
     /// Where the output is, to read or take back what is written after it.
