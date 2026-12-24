@@ -181,9 +181,24 @@ impl Artifact for Validated {
             .get::<rsvelte_svelte_semantic::Resolved>()
             .as_ref()
             .expect("a parsed component is resolved");
-        let inject_stylesheet = context
+        let inject_stylesheet = match context
             .facet::<CompileConfiguration>()
-            .is_some_and(|configuration| configuration.inject_stylesheet);
+            .map(|configuration| &configuration.stylesheet)
+        {
+            None | Some(crate::StylesheetPlacement::External) => false,
+            Some(crate::StylesheetPlacement::Injected) => true,
+            Some(crate::StylesheetPlacement::Decided(function)) => function
+                .call(input.filename)
+                .map_err(|error| error.0)
+                .and_then(|decided| crate::injects_stylesheet(Some(&decided)))
+                .map_err(|error| {
+                    Diagnostic::error(
+                        "svelte.compile.css",
+                        error,
+                        rsvelte_kernel::source::positions::Span::new(0, 0),
+                    )
+                })?,
+        };
         crate::lower::validate(&input.into(), res)
             .map(|validation| validation.configured(inject_stylesheet))
     }
