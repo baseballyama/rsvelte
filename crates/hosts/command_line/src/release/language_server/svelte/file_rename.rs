@@ -71,6 +71,7 @@ fn renamed_in(
     resolver: &Resolver,
 ) -> Vec<TextEdit> {
     let parsed = rsvelte_svelte_syntax::parse::parse_reading_scripts_as_typescript(text)
+        .or_else(rsvelte_svelte_syntax::parse::ParseError::into_kept)
         .or_else(|_| rsvelte_svelte_syntax::parse::parse_for_editor(text));
     let Ok(component) = parsed else {
         return Vec::new();

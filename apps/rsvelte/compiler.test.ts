@@ -63,6 +63,19 @@ test("css: 'injected' puts the stylesheet in the module, as the official compile
 	}
 });
 
+test('a function for css gets the filename and decides as the official compiler does', () => {
+	for (const value of ['injected', 'external'] as const) {
+		const asked: string[] = [];
+		const css = ({ filename }: { filename: string }) => (asked.push(filename), value);
+		const options = { filename: `${process.cwd()}/src/App.svelte`, css };
+		const ours = rsvelte.compile(COMPONENT, options);
+		const theirs = official.compile(COMPONENT, options);
+		assert.equal(ast(ours.js.code), ast(theirs.js.code), value);
+		assert.equal(ours.css?.code, theirs.css?.code);
+		assert.deepEqual(asked, [options.filename, options.filename]);
+	}
+});
+
 test('a filename below rootDir, the working directory by default, is read relative to it', () => {
 	for (const options of [
 		{ filename: `${process.cwd()}/src/App.svelte` },

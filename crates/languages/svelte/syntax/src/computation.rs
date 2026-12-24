@@ -7,6 +7,9 @@ use rsvelte_kernel::source::document::Document;
 use crate::parse::ParseError;
 use crate::syntax_tree::Component;
 
+#[cfg(test)]
+mod tests;
+
 #[must_use]
 pub fn matches(document: &Document) -> bool {
     document.path.ends_with(".svelte")
@@ -49,7 +52,7 @@ impl Artifact for ParsedAsTypeScript {
     const NAME: &'static str = "svelte.parse.typescript";
 
     fn compute(context: &DocumentContext<'_>) -> Self::Output {
-        crate::parse::parse_reading_scripts_as_typescript(context.source_text())
+        crate::parse::parse_reading_scripts_as_typescript(context.source_text()).map_err(Into::into)
     }
 }
 
@@ -85,6 +88,23 @@ pub fn parsed_reading_scripts_as_typescript<'a>(
         .get::<Parsed>()
         .as_ref()
         .or_else(|_| context.get::<ParsedAsTypeScript>().as_ref())
+}
+
+/// The component as an editor feature reads it: as [`parsed_reading_scripts_as_typescript`], or
+/// the whole tree a parse error left, which the language server still serves.
+///
+/// # Errors
+///
+/// As [`parsed_reading_scripts_as_typescript`], where the error left no whole tree.
+pub fn parsed_for_editor<'a>(
+    context: &'a DocumentContext<'_>,
+) -> Result<&'a Component, &'a Diagnostic> {
+    match context.get::<Parsed>() {
+        Ok(component) => Ok(component),
+        Err(error) => error
+            .kept()
+            .map_or_else(|| context.get::<ParsedAsTypeScript>().as_ref(), Ok),
+    }
 }
 
 pub static PLUGIN: Plugin = Plugin {
