@@ -21,9 +21,9 @@ impl Contract for CssHash {
 /// The `css` option as a function: it gets the component's filename and returns `"injected"` or
 /// `"external"`.
 #[derive(Debug)]
-pub struct Css;
+pub struct StylesheetDecision;
 
-impl Contract for Css {
+impl Contract for StylesheetDecision {
     type Input<'a> = &'a str;
     type Output = String;
 
@@ -40,7 +40,7 @@ pub enum StylesheetPlacement {
     /// Into the module too, which adds it, as `<svelte:options css="injected" />` asks.
     Injected,
     /// Where a function says for each component.
-    Decided(Function<Css>),
+    Decided(Function<StylesheetDecision>),
 }
 
 #[derive(Clone, Debug, Default)]

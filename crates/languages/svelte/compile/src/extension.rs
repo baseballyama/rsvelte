@@ -4,7 +4,7 @@ use rsvelte_plugin_interface::{
 };
 use serde::Deserialize;
 
-use crate::{Configuration, Css, CssHash, StylesheetPlacement};
+use crate::{Configuration, CssHash, StylesheetDecision, StylesheetPlacement};
 
 pub static EXTENSION: Extension = Extension {
     identifier: "svelte.compile",
@@ -18,8 +18,8 @@ static STYLESHEET_HASH: TextContract = TextContract {
 };
 
 static STYLESHEET: TextContract = TextContract {
-    identifier: Css::IDENTIFIER,
-    version: Css::VERSION,
+    identifier: StylesheetDecision::IDENTIFIER,
+    version: StylesheetDecision::VERSION,
     arguments: &["filename"],
 };
 
@@ -69,7 +69,7 @@ fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallE
         }
         Some(StylesheetOption::Function(reference)) => {
             let function = settings.functions().resolve(reference, &STYLESHEET)?;
-            StylesheetPlacement::Decided(Function::<Css>::new(move |filename| {
+            StylesheetPlacement::Decided(Function::<StylesheetDecision>::new(move |filename| {
                 function.call(&[filename])
             }))
         }

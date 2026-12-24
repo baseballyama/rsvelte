@@ -198,7 +198,7 @@ fn node_config_callbacks_reach_client_server_and_stylesheet_output() {
 }
 
 #[test]
-fn a_node_function_for_css_decides_each_component() {
+fn a_node_function_for_the_stylesheet_option_decides_each_component() {
     let project = Project::new();
     project.write(
         "config.mjs",
