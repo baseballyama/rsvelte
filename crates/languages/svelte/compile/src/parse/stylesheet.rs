@@ -13,17 +13,16 @@ impl Printer<'_> {
     pub(super) fn rules(&mut self, sheet: &StyleSheet, rules: &[Rule]) {
         self.out.array();
         for rule in rules {
-            self.out.element();
             self.rule(sheet, rule);
         }
-        self.out.end_array();
+        self.out.end();
     }
 
     fn rule(&mut self, sheet: &StyleSheet, rule: &Rule) {
         match &rule.kind {
             RuleKind::Style { selectors, block } => {
                 self.out.object();
-                self.out.key("type").string("Rule");
+                self.out.key("type").kind("Rule");
                 self.out.key("prelude");
                 self.selector_list(sheet, selectors);
                 self.out.key("block");
@@ -33,7 +32,7 @@ impl Printer<'_> {
             }
             RuleKind::Keyframe { prelude, block } => {
                 self.out.object();
-                self.out.key("type").string("Rule");
+                self.out.key("type").kind("Rule");
                 self.out.key("prelude");
                 self.keyframe_selectors(*prelude);
                 self.out.key("block");
@@ -48,7 +47,7 @@ impl Printer<'_> {
                 ..
             } => {
                 self.out.object();
-                self.out.key("type").string("Atrule");
+                self.out.key("type").kind("Atrule");
                 self.span(rule.span);
                 self.out.key("name").string(sheet.text(*name, self.source));
                 self.out
@@ -66,7 +65,7 @@ impl Printer<'_> {
 
     fn block(&mut self, sheet: &StyleSheet, rule: &Rule, block: Span) {
         self.out.object();
-        self.out.key("type").string("Block");
+        self.out.key("type").kind("Block");
         self.span(block);
         self.out.key("children").array();
         // Declarations and nested rules, in the order they are written.
@@ -78,29 +77,26 @@ impl Printer<'_> {
             match (next_declaration, next_rule) {
                 (Some(d), Some(r)) if d < r => {
                     let declaration = declarations.next().expect("peeked");
-                    self.out.element();
                     self.declaration(sheet, declaration);
                 }
                 (Some(_), None) => {
                     let declaration = declarations.next().expect("peeked");
-                    self.out.element();
                     self.declaration(sheet, declaration);
                 }
                 (_, Some(_)) => {
                     let child = children.next().expect("peeked");
-                    self.out.element();
                     self.rule(sheet, child);
                 }
                 (None, None) => break,
             }
         }
-        self.out.end_array();
+        self.out.end();
         self.out.end();
     }
 
     fn declaration(&mut self, sheet: &StyleSheet, declaration: &Declaration) {
         self.out.object();
-        self.out.key("type").string("Declaration");
+        self.out.key("type").kind("Declaration");
         // svelte ends a declaration where its `;` or the block's `}` is.
         let mut end = declaration
             .span
@@ -130,7 +126,7 @@ impl Printer<'_> {
 
     fn selector_list(&mut self, sheet: &StyleSheet, selectors: &[ComplexSelector]) {
         self.out.object();
-        self.out.key("type").string("SelectorList");
+        self.out.key("type").kind("SelectorList");
         let span = selectors
             .first()
             .zip(selectors.last())
@@ -140,29 +136,27 @@ impl Printer<'_> {
         self.span(span);
         self.out.key("children").array();
         for selector in selectors {
-            self.out.element();
             self.complex(sheet, selector);
         }
-        self.out.end_array();
+        self.out.end();
         self.out.end();
     }
 
     fn complex(&mut self, sheet: &StyleSheet, selector: &ComplexSelector) {
         self.out.object();
-        self.out.key("type").string("ComplexSelector");
+        self.out.key("type").kind("ComplexSelector");
         self.span(selector.span);
         self.out.key("children").array();
         for part in &selector.parts {
-            self.out.element();
             self.relative(sheet, part);
         }
-        self.out.end_array();
+        self.out.end();
         self.out.end();
     }
 
     fn relative(&mut self, sheet: &StyleSheet, part: &RelativeSelector) {
         self.out.object();
-        self.out.key("type").string("RelativeSelector");
+        self.out.key("type").kind("RelativeSelector");
         self.out.key("combinator");
         let first = part.simple.first().span().start_offset;
         match part.combinator {
@@ -185,7 +179,7 @@ impl Printer<'_> {
                     Span::new(at, at + name.len() as u32)
                 };
                 self.out.object();
-                self.out.key("type").string("Combinator");
+                self.out.key("type").kind("Combinator");
                 self.out.key("name").string(name);
                 self.span(span);
                 self.out.end();
@@ -193,10 +187,9 @@ impl Printer<'_> {
         }
         self.out.key("selectors").array();
         for simple in &part.simple {
-            self.out.element();
             self.simple(sheet, simple);
         }
-        self.out.end_array();
+        self.out.end();
         self.span(part.span);
         self.out.end();
     }
@@ -206,11 +199,11 @@ impl Printer<'_> {
         self.out.object();
         match simple {
             Simple::Type(span) | Simple::Universal(span) => {
-                self.out.key("type").string("TypeSelector");
+                self.out.key("type").kind("TypeSelector");
                 self.out.key("name").string(sheet.text(*span, source));
             }
             Simple::NamespacedType { span, name } => {
-                self.out.key("type").string("TypeSelector");
+                self.out.key("type").kind("TypeSelector");
                 self.out.key("name").string(sheet.text(*name, source));
                 let namespace = &source[span.start_offset as usize..name.start_offset as usize];
                 self.out
@@ -218,19 +211,19 @@ impl Printer<'_> {
                     .string(namespace.trim_end_matches('|'));
             }
             Simple::Nesting(_) => {
-                self.out.key("type").string("NestingSelector");
+                self.out.key("type").kind("NestingSelector");
                 self.out.key("name").string("&");
             }
             Simple::Nth(span) => {
-                self.out.key("type").string("Nth");
+                self.out.key("type").kind("Nth");
                 self.out.key("value").string(span.text(source).trim_end());
             }
             Simple::Class { name, .. } => {
-                self.out.key("type").string("ClassSelector");
+                self.out.key("type").kind("ClassSelector");
                 self.out.key("name").string(sheet.text(*name, source));
             }
             Simple::Identifier { name, .. } => {
-                self.out.key("type").string("IdSelector");
+                self.out.key("type").kind("IdSelector");
                 self.out.key("name").string(sheet.text(*name, source));
             }
             Simple::Attribute {
@@ -239,7 +232,7 @@ impl Printer<'_> {
                 insensitive,
                 ..
             } => {
-                self.out.key("type").string("AttributeSelector");
+                self.out.key("type").kind("AttributeSelector");
                 self.out.key("name").string(sheet.text(*name, source));
                 if let Some(Matcher {
                     operator, value, ..
@@ -278,7 +271,7 @@ impl Printer<'_> {
                 arguments,
                 ..
             } => {
-                self.out.key("type").string("PseudoClassSelector");
+                self.out.key("type").kind("PseudoClassSelector");
                 self.out.key("name").string(sheet.text(*name, source));
                 self.out.key("args");
                 if arguments.is_some() {
@@ -290,7 +283,7 @@ impl Printer<'_> {
             Simple::PseudoElement {
                 name, selectors, ..
             } => {
-                self.out.key("type").string("PseudoElementSelector");
+                self.out.key("type").kind("PseudoElementSelector");
                 self.out.key("name").string(sheet.text(*name, source));
                 if !selectors.is_empty() {
                     self.out.key("args");
@@ -304,20 +297,22 @@ impl Printer<'_> {
 
     pub(super) fn stylesheet(&mut self, style: &rsvelte_svelte_syntax::syntax_tree::Style) {
         self.out.object();
-        self.out.key("type").string("StyleSheet");
+        self.out.key("type").kind("StyleSheet");
         self.span(style.span);
         self.out.key("attributes");
         self.tag_attributes(&style.attributes);
         self.out.key("children");
         match &style.sheet {
             Ok(sheet) => self.rules(sheet, &sheet.rules),
-            Err(_) => self.out.raw("[]"),
+            Err(_) => {
+                self.out.array().end();
+            }
         }
         self.out.key("comments").array();
         if let Ok(sheet) = &style.sheet {
             for &comment in &sheet.comments {
-                self.out.element().object();
-                self.out.key("type").string("CSSComment");
+                self.out.object();
+                self.out.key("type").kind("CSSComment");
                 let text = comment.text(self.source);
                 let inner = text.strip_prefix("/*").unwrap_or(text);
                 let inner = inner.strip_suffix("*/").unwrap_or(inner);
@@ -326,7 +321,7 @@ impl Printer<'_> {
                 self.out.end();
             }
         }
-        self.out.end_array();
+        self.out.end();
         self.out.key("content").object();
         self.span(style.content);
         self.out
@@ -336,7 +331,7 @@ impl Printer<'_> {
         match self.comment_before(style.span.start_offset) {
             Some((span, data)) => {
                 self.out.object();
-                self.out.key("type").string("Comment");
+                self.out.key("type").kind("Comment");
                 self.span(span);
                 self.out.key("data").string(data.text(self.source));
                 self.out.end();
@@ -351,7 +346,7 @@ impl Printer<'_> {
     fn keyframe_selectors(&mut self, prelude: Span) {
         let text = prelude.text(self.source);
         self.out.object();
-        self.out.key("type").string("SelectorList");
+        self.out.key("type").kind("SelectorList");
         // From the first selector to the last, without the space before the block.
         let leading = (text.len() - text.trim_start().len()) as u32;
         let trailing = (text.len() - text.trim_end().len()) as u32;
@@ -366,27 +361,27 @@ impl Printer<'_> {
             let trimmed = item.trim();
             let span = Span::new(at + leading, at + leading + trimmed.len() as u32);
             at += item.len() as u32 + 1;
-            self.out.element().object();
-            self.out.key("type").string("ComplexSelector");
+            self.out.object();
+            self.out.key("type").kind("ComplexSelector");
             self.span(span);
-            self.out.key("children").array().element().object();
-            self.out.key("type").string("RelativeSelector");
+            self.out.key("children").array().object();
+            self.out.key("type").kind("RelativeSelector");
             self.out.key("combinator").null();
-            self.out.key("selectors").array().element().object();
+            self.out.key("selectors").array().object();
             if trimmed.ends_with('%') {
-                self.out.key("type").string("Percentage");
+                self.out.key("type").kind("Percentage");
                 self.out.key("value").string(trimmed);
             } else {
-                self.out.key("type").string("TypeSelector");
+                self.out.key("type").kind("TypeSelector");
                 self.out.key("name").string(trimmed);
             }
             self.span(span);
-            self.out.end().end_array();
+            self.out.end().end();
             self.span(span);
-            self.out.end().end_array();
+            self.out.end().end();
             self.out.end();
         }
-        self.out.end_array();
+        self.out.end();
         self.out.end();
     }
 }

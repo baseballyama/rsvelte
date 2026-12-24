@@ -1,0 +1,105 @@
+use super::Builder;
+
+/// `{"type":"A","start":0,"end":-1,"x":[true,null,"b",1.5],"y":{"type":"A"}}`, with `b` as oxc
+/// writes a string.
+fn written() -> super::Transfer {
+    let mut out = Builder::new(0);
+    out.object();
+    out.key("type");
+    out.kind("A");
+    out.key("start");
+    out.integer(0);
+    out.key("end");
+    out.literal("-1");
+    out.key("x");
+    out.array();
+    out.boolean(true);
+    out.null();
+    out.staging_mut().print_str("\"b\"");
+    out.settle();
+    out.literal("1.5");
+    out.end();
+    out.key("y");
+    out.object();
+    out.key("type");
+    out.kind("A");
+    out.end();
+    out.end();
+    out.finish()
+}
+
+#[test]
+fn a_tree_becomes_tokens_and_the_tables_of_its_literals_types_and_shapes() {
+    let transfer = written().into_tables();
+    let shape = |id: u32| (id << 3) | 6;
+    assert_eq!(
+        transfer.tokens,
+        [
+            // The keys of the object that closes second, type A, 0 and the literal -1.
+            shape(1),
+            7,
+            // The integer 0.
+            3,
+            4,
+            // An array of four: true, null, the literals "b" and 1.5.
+            (4 << 3) | 5,
+            1,
+            0,
+            (1 << 3) | 4,
+            (2 << 3) | 4,
+            // The keys of the object that closes first, `type` alone, and type A again.
+            shape(0),
+            7,
+        ]
+    );
+    assert_eq!(transfer.literals, r#"[-1,"b",1.5]"#);
+    assert_eq!(transfer.kinds, r#"["A"]"#);
+    assert_eq!(
+        transfer.keys,
+        concat!(
+            r#"["[\"type\"]","#,
+            r#""[\"type\",\"start\",\"end\",\"x\",\"y\"]"]"#,
+        )
+    );
+}
+
+#[test]
+fn a_tree_prints_as_its_json() {
+    assert_eq!(
+        written().json(),
+        r#"{"type":"A","start":0,"end":-1,"x":[true,null,"b",1.5],"y":{"type":"A"}}"#
+    );
+}
+
+#[test]
+fn what_is_taken_back_leaves_no_trace() {
+    let mut out = Builder::new(0);
+    out.array();
+    let mark = out.mark();
+    out.literal("\"gone\"");
+    out.truncate(mark);
+    out.literal("\"kept\"");
+    out.end();
+    let transfer = out.finish();
+    assert_eq!(transfer.json(), r#"["kept"]"#);
+    assert_eq!(transfer.into_tables().literals, r#"["kept"]"#);
+}
+
+#[test]
+fn of_an_object_only_one_field_is_kept() {
+    let mut out = Builder::new(0);
+    out.array();
+    let mark = out.mark();
+    out.object();
+    out.key("loc");
+    out.object();
+    out.key("line");
+    out.integer(1);
+    out.end();
+    out.key("name");
+    out.literal("\"T\"");
+    out.end();
+    out.keep_field(mark, "name");
+    out.end();
+    assert_eq!(out.finish().json(), r#"["T"]"#);
+}
