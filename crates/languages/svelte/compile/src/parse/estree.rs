@@ -9,7 +9,7 @@ use oxc_estree::{CompactFormatter, ESTree};
 use oxc_parser::Token;
 
 use super::Lines;
-use super::comments::{Attached, Comment, attach};
+use super::comments::{Comment, attach};
 use super::parentheses::parenthesized;
 use super::shape::Shape;
 use super::transfer::{Builder, Mark};
@@ -29,21 +29,22 @@ pub(super) struct Writer<'w> {
     source: &'w str,
     /// Every JavaScript comment, in document order.
     comments: &'w [Comment],
-    /// The shape of the part being written, on the first of the two passes over a part with
-    /// comments.
+    /// The shape of the part being written, when it has comments or types that may be in
+    /// parentheses.
     shape: Option<Shape>,
-    /// The comments of the nodes of the part being written, on the second pass.
-    attached: Option<Attached>,
+    /// Where each node of that part is written, in the order of [`Self::shape`]'s nodes.
+    placed: Vec<splice::Placed>,
+    /// Counts the openings and closings of that part's nodes.
+    clock: u32,
     /// The text of the HTML comment before the script whose program is being written.
     program_comment: Option<&'w str>,
     /// The tokens of the program being written, which place the parentheses of its types.
     tokens: &'w [Token],
-    /// The types of the part being written in parentheses, on the second pass.
-    parentheses: Vec<(u32, Vec<[u32; 2]>)>,
     /// How many nodes of the part were opened.
     seen: u32,
     /// The field the next node is in, and its place when the field is a list.
     slot: (&'static str, Option<u32>),
+    types: serializer::Types,
 }
 
 #[derive(Clone, Copy)]
@@ -68,12 +69,13 @@ impl<'w> Writer<'w> {
             source,
             comments,
             shape: None,
-            attached: None,
+            placed: Vec::new(),
+            clock: 0,
             program_comment: None,
             tokens: &[],
-            parentheses: Vec::new(),
             seen: 0,
             slot: ("", None),
+            types: serializer::Types::new(),
             out: Builder::new(source.len()),
             formatter: CompactFormatter,
             lines,
@@ -150,28 +152,36 @@ impl<'w> Writer<'w> {
 
     /// A JavaScript part, with the `candidates` of [`Self::comments`] svelte attaches to it.
     pub(super) fn javascript(&mut self, node: &impl ESTree, candidates: std::ops::Range<usize>) {
-        // A part with comments, or with types that may be in parentheses, needs its shape.
-        if !candidates.is_empty() || (self.typescript && !self.tokens.is_empty()) {
+        // A part with comments, or with types that may be in parentheses, needs its shape, which
+        // places them once the part is written.
+        let typed = self.typescript && !self.tokens.is_empty();
+        if !candidates.is_empty() || typed {
             self.shape = Some(Shape::default());
-            self.seen = 0;
-            let program = self.program;
-            // The first pass only reads the shape, so its output is taken back.
-            let mark = self.out.mark();
-            self.serialized(node);
-            self.out.truncate(mark);
-            self.program = program;
-            let shape = self.shape.take().expect("set above");
-            if !candidates.is_empty() {
-                self.attached = Some(attach(&shape, self.comments, candidates, self.source));
-            }
-            if self.typescript {
-                self.parentheses = parenthesized(&shape, self.tokens);
-            }
         }
+        let start = self.out.len();
         self.seen = 0;
         self.serialized(node);
-        self.attached = None;
-        self.parentheses.clear();
+        let Some(shape) = self.shape.take() else {
+            return;
+        };
+        let attached = (!candidates.is_empty())
+            .then(|| attach(&shape, self.comments, candidates, self.source));
+        let parentheses = if typed {
+            parenthesized(&shape, self.tokens)
+        } else {
+            Vec::new()
+        };
+        let program_comment = self.program_comment.take();
+        self.splice(start, attached.as_ref(), &parentheses, program_comment);
+        self.placed.clear();
+    }
+
+    /// The HTML comment before a script, which svelte gives its program.
+    fn program_comment(&mut self, comment: &str) {
+        self.key("leadingComments").array().object();
+        self.key("type").kind("Line");
+        self.key("value").string(comment);
+        self.end().end();
     }
 
     /// A comment as svelte attaches it to a node.
@@ -207,44 +217,14 @@ impl<'w> Writer<'w> {
             } else {
                 self.lines
             };
-            self.key("loc").object();
-            for (key, byte) in [
-                ("start", comment.span.start_offset),
-                ("end", comment.span.end_offset),
-            ] {
-                let at = lines.line_column(byte);
-                self.key(key).object();
-                self.key("line").number(at.line);
-                self.key("column").number(at.column);
-                if comment.in_tag {
-                    self.key("character").number(at.character);
-                }
-                self.end();
-            }
-            self.end().end();
-        }
-        self.end();
-    }
-
-    /// The comments the node opened `index`-th gets, before its closing brace.
-    fn node_comments(&mut self, index: u32) {
-        let Some(attached) = self.attached.take() else {
-            return;
-        };
-        for (key, list) in [
-            ("leadingComments", &attached.leading[index as usize]),
-            ("trailingComments", &attached.trailing[index as usize]),
-        ] {
-            if list.is_empty() {
-                continue;
-            }
-            self.key(key).array();
-            for &comment in list {
-                self.attached_comment(comment);
-            }
+            let (start, end) = (
+                lines.line_column(comment.span.start_offset),
+                lines.line_column(comment.span.end_offset),
+            );
+            self.key("loc").places(&start, &end, comment.in_tag);
             self.end();
         }
-        self.attached = Some(attached);
+        self.end();
     }
 
     /// A script's program, which svelte places from the script's content to its end, with the
@@ -287,7 +267,7 @@ impl<'w> Writer<'w> {
         self.key("start").number(start.character);
         self.key("end").number(end.character);
         if location {
-            self.location(start, end);
+            self.key("loc").places(&start, &end, false);
         }
     }
 
@@ -299,22 +279,19 @@ impl<'w> Writer<'w> {
         );
         self.key("start").number(program.start);
         self.key("end").number(program.end);
-        self.location(start, end);
+        self.key("loc").places(&start, &end, false);
     }
 
-    fn location(
+    /// The `start` and `end` of a location, with `character` when `character` is set.
+    pub(super) fn places(
         &mut self,
-        start: rsvelte_kernel::source::positions::LineColumn,
-        end: rsvelte_kernel::source::positions::LineColumn,
+        start: &rsvelte_kernel::source::positions::LineColumn,
+        end: &rsvelte_kernel::source::positions::LineColumn,
+        character: bool,
     ) {
-        self.key("loc").object();
-        for (key, at) in [("start", start), ("end", end)] {
-            self.key(key).object();
-            self.key("line").number(at.line);
-            self.key("column").number(at.column);
-            self.end();
-        }
-        self.end();
+        let numbers =
+            |at: &rsvelte_kernel::source::positions::LineColumn| [at.line, at.column, at.character];
+        self.out.location(numbers(start), numbers(end), character);
     }
 
     /// Where the output is, to read or take back what is written after it.
@@ -324,3 +301,4 @@ impl<'w> Writer<'w> {
 }
 
 mod serializer;
+mod splice;

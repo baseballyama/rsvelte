@@ -74,6 +74,8 @@ struct Lines {
     index: LineIndex,
     /// Where the text svelte reads starts, in bytes.
     start: u32,
+    /// The line of the offset asked last: nodes are written nearly in document order.
+    line: std::cell::Cell<usize>,
 }
 
 impl Lines {
@@ -82,11 +84,17 @@ impl Lines {
         Self {
             index: LineIndex::with_breaks(text, breaks),
             start: (source.len() - text.len()) as u32,
+            line: std::cell::Cell::new(0),
         }
     }
 
     fn line_column(&self, byte: u32) -> LineColumn {
-        self.index.line_column(byte.saturating_sub(self.start))
+        let mut line = self.line.get();
+        let at = self
+            .index
+            .line_column_from(byte.saturating_sub(self.start), &mut line);
+        self.line.set(line);
+        at
     }
 }
 
@@ -265,16 +273,11 @@ impl<'a> Printer<'a> {
     }
 
     fn name_location(&mut self, name: Span) {
-        self.out.key("name_loc").object();
-        for (key, byte) in [("start", name.start_offset), ("end", name.end_offset)] {
-            let at = self.lines.line_column(byte);
-            self.out.key(key).object();
-            self.out.key("line").number(at.line);
-            self.out.key("column").number(at.column);
-            self.out.key("character").number(at.character);
-            self.out.end();
-        }
-        self.out.end();
+        let (start, end) = (
+            self.lines.line_column(name.start_offset),
+            self.lines.line_column(name.end_offset),
+        );
+        self.out.key("name_loc").places(&start, &end, true);
     }
 
     fn fragment(&mut self, nodes: &[u32], place: Place) {

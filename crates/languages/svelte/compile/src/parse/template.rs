@@ -280,16 +280,11 @@ impl Printer<'_> {
         self.out.key("type").kind("Identifier");
         self.out.key("name").string(span.text(self.source));
         self.span(span);
-        self.out.key("loc").object();
-        for (key, byte) in [("start", span.start_offset), ("end", span.end_offset)] {
-            let at = self.lines.line_column(byte);
-            self.out.key(key).object();
-            self.out.key("line").number(at.line);
-            self.out.key("column").number(at.column);
-            self.out.key("character").number(at.character);
-            self.out.end();
-        }
-        self.out.end();
+        let (start, end) = (
+            self.lines.line_column(span.start_offset),
+            self.lines.line_column(span.end_offset),
+        );
+        self.out.key("loc").places(&start, &end, true);
         if let Some(annotation) = annotation {
             self.out.key("typeAnnotation").object();
             self.out.key("type").kind("TSTypeAnnotation");

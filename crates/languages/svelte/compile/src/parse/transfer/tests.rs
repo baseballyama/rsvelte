@@ -124,3 +124,43 @@ fn the_same_text_at_two_places_is_one_key_and_one_type() {
     assert_eq!(tables.kinds, r#"["A"]"#);
     assert_eq!(tables.keys, r#"["[\"type\"]"]"#);
 }
+
+#[test]
+fn values_written_after_a_closed_object_join_it_where_it_ended() {
+    let mut out = Builder::new(0);
+    out.array();
+    let at = out.len();
+    out.object();
+    out.key("a");
+    out.integer(1);
+    let (close, shape) = (out.len(), out.open_shape());
+    out.end();
+    out.integer(2);
+    let from = out.len();
+    out.reopen(shape);
+    out.key("b");
+    out.integer(3);
+    let shape = out.close_reopened();
+    out.reshape(at, shape);
+    let inserted = out.cut(from);
+    out.splice(at, vec![(close, 0, inserted)]);
+    out.end();
+    assert_eq!(out.finish().json(), r#"[{"a":1,"b":3},2]"#);
+}
+
+#[test]
+fn insertions_at_one_place_keep_their_order() {
+    let integer = |number: u32| (number << 3) | 3;
+    let mut out = Builder::new(0);
+    out.array();
+    out.integer(1);
+    out.integer(4);
+    out.end();
+    let place = out.len() - 1;
+    out.splice(
+        1,
+        vec![(place, 2, vec![integer(3)]), (place, 1, vec![integer(2)])],
+    );
+    let tables = out.finish().into_tables();
+    assert_eq!(tables.tokens[1..], [1, 2, 3, 4].map(integer));
+}
