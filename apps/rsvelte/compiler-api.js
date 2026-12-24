@@ -137,9 +137,14 @@ function taken(options, names) {
 			);
 		}
 	}
-	const { generate, preserveWhitespace, css } = options;
+	const { generate, preserveWhitespace } = options;
 	const filename = relative(options);
 	if (generate === false) throw new Error('rsvelte/compiler does not take `generate: false` yet');
+	// svelte asks a function for the component's filename as given, before rootDir shortens it.
+	const css =
+		typeof options.css === 'function'
+			? options.css({ filename: options.filename ?? '(unknown)' })
+			: options.css;
 	return { filename, generate, preserveWhitespace, css };
 }
 
