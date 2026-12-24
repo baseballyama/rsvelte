@@ -1,4 +1,4 @@
-# svelte.compile/client-hmr: 34776 match
+# svelte.compile/client-hmr: 34777 match
 svelte/appwrite-console/src/lib/components/filters/content.svelte	mismatch
 svelte/appwrite-console/src/lib/components/viewSelector.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/string.svelte	mismatch
@@ -1016,7 +1016,6 @@ svelte/rsvelte/pattern/adversarial/components/select-and-option-forms.svelte	mis
 svelte/rsvelte/pattern/adversarial/components/select-initial-selected.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/components/select-multiple-forms.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/components/select-option-forms.svelte	mismatch
-svelte/rsvelte/pattern/adversarial/control-flow/each-else-and-empty-bodies.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/elements/form-control-shapes.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/elements/option-and-select-value-shapes.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/runes/derived-dependency-shapes.svelte	mismatch
