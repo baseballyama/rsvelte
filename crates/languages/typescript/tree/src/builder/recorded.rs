@@ -23,28 +23,38 @@ impl<'a> Part<'a> {
     /// The tokens and comments in document order.
     pub fn iter(self) -> impl Iterator<Item = Recorded> + 'a {
         let shift = self.shift;
-        let mut comments = self.comments.iter().peekable();
-        let mut tokens = self.tokens.iter().peekable();
-        std::iter::from_fn(move || {
-            let comment_first = match (tokens.peek(), comments.peek()) {
-                (Some(token), Some(comment)) => comment.span.start < token.start(),
-                (None, Some(_)) => true,
-                (_, None) => false,
-            };
-            Some(if comment_first {
-                let comment = comments.next()?;
-                Recorded {
+        let (mut tokens, mut comments) = (self.tokens.iter(), self.comments.iter());
+        let (mut token, mut comment) = (tokens.next(), comments.next());
+        std::iter::from_fn(move || match (token, comment) {
+            (Some(t), Some(c)) if c.span.start < t.start() => {
+                comment = comments.next();
+                Some(Recorded {
                     kind: None,
-                    span: shifted(comment.span.start, comment.span.end, shift),
-                }
-            } else {
-                let token = tokens.next()?;
-                Recorded {
-                    kind: Some(token.kind()),
-                    span: shifted(token.start(), token.end(), shift),
-                }
-            })
+                    span: shifted(c.span.start, c.span.end, shift),
+                })
+            }
+            (Some(t), _) => {
+                token = tokens.next();
+                Some(Recorded {
+                    kind: Some(t.kind()),
+                    span: shifted(t.start(), t.end(), shift),
+                })
+            }
+            (None, Some(c)) => {
+                comment = comments.next();
+                Some(Recorded {
+                    kind: None,
+                    span: shifted(c.span.start, c.span.end, shift),
+                })
+            }
+            (None, None) => None,
         })
+    }
+
+    /// How many tokens and comments there are.
+    #[must_use]
+    pub const fn count(self) -> usize {
+        self.tokens.len() + self.comments.len()
     }
 
     /// Where the last of them ends.
