@@ -64,7 +64,7 @@ pub(super) struct Shapes {
 }
 
 /// Past this many shapes, which only keys a component chose reach, a thread starts again.
-const MOST: usize = 1 << 16;
+const MOST: usize = 1 << 13;
 
 thread_local! {
     static KEPT: Cell<Option<Box<Shapes>>> = const { Cell::new(None) };
