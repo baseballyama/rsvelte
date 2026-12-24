@@ -136,7 +136,10 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         ];
         if let Some(f) = each.fallback {
             let fallback = self.fragment(f)?;
-            arguments.push(Some(self.anchor_arrow(fallback)));
+            // An empty fallback would still create an effect, with no DOM nodes.
+            if !fallback.is_empty() {
+                arguments.push(Some(self.anchor_arrow(fallback)));
+            }
         }
         let start = self.compiler_syntax_tree.node(identifier).span.start_offset;
         let call = b.runtime_some("each", arguments);
