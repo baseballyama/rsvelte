@@ -13,13 +13,18 @@ use super::Semantic;
 impl Semantic {
     /// Analyzes each part of `tree` on its own, as a host's parser that reads them one at a time
     /// checks them: each program, and every other part in a scope of its own.
+    ///
+    /// The analyses serve their errors and the names they declare twice: an analysis without
+    /// either has no [`Self::nodes`].
     #[must_use]
     pub fn of_each_part(tree: &Tree) -> Vec<Self> {
-        let programs = tree
-            .programs()
-            .map(|(program, _)| Self::program(tree.clone(), program));
+        let programs = tree.programs().map(|(program, _)| {
+            Self::errors_of(tree.clone(), move |tree, builder| {
+                builder.build(tree.get_program(program))
+            })
+        });
         programs
-            .chain(std::iter::once(Self::build(
+            .chain(std::iter::once(Self::errors_of(
                 tree.clone(),
                 |tree, builder| builder.build_with_host(empty_program(tree), &Parts::new(tree)),
             )))
