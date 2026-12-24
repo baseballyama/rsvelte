@@ -21,6 +21,8 @@ use std::borrow::Cow;
 use oxc_data_structures::code_buffer::{CodeBuffer, IndentChar};
 use rustc_hash::FxHashMap;
 
+use self::places::Places;
+
 /// A parsed tree's tokens, which print as its JSON or hand it to JavaScript as [`Tables`].
 #[derive(Debug)]
 pub struct Transfer {
@@ -110,33 +112,6 @@ pub(super) struct Mark {
     /// The open object's shape or array's length.
     count: Option<u32>,
 }
-
-/// How many constants [`Places`] holds.
-const PLACES: usize = 128;
-
-/// The indexes of constants by where their text is, one slot each: a hit hashes no text, and a
-/// miss allocates nothing, so what a tree allocates never depends on where the linker put them.
-struct Places([(usize, usize, u32); PLACES]);
-
-impl Places {
-    const fn new() -> Self {
-        Self([(0, 0, 0); PLACES])
-    }
-
-    fn slot(text: &'static str) -> usize {
-        (text.as_ptr() as usize >> 3) % PLACES
-    }
-
-    fn get(&self, text: &'static str) -> Option<u32> {
-        let (at, length, index) = self.0[Self::slot(text)];
-        (at == text.as_ptr() as usize && length == text.len()).then_some(index)
-    }
-
-    fn set(&mut self, text: &'static str, index: u32) {
-        self.0[Self::slot(text)] = (text.as_ptr() as usize, text.len(), index);
-    }
-}
-
 /// Writes a tree's tokens and tables. oxc writes each string and number as its JSON text in
 /// [`Self::staging_mut`], which [`Self::settle`] takes as one value.
 pub(super) struct Builder {
@@ -603,5 +578,6 @@ impl Transfer {
     }
 }
 
+mod places;
 #[cfg(test)]
 mod tests;
