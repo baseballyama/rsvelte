@@ -2970,6 +2970,59 @@ export default A11y_incorrect_aria_attribute_type_idlist;
 	}
 }
 
+=== 1171 format/a-block-alone-at-the-root.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+A_block_alone_at_the_root[$.FILENAME] = 'format/a-block-alone-at-the-root.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p>open</p>`), A_block_alone_at_the_root[$.FILENAME], [[1, 11]]);
+
+function A_block_alone_at_the_root($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, A_block_alone_at_the_root);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var p = root();
+
+			root.hydrate_assign_locations(p);
+			$.append($$anchor, p);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (open) $$render(consequent);
+			}),
+			'if',
+			A_block_alone_at_the_root,
+			1,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	A_block_alone_at_the_root = $.hmr(A_block_alone_at_the_root);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		A_block_alone_at_the_root[$.HMR].update(module.default);
+	});
+}
+
+export default A_block_alone_at_the_root;
 === 231 format/decorator-in-a-template-expression.svelte	error.json
 {
 	"code": "js_parse_error",

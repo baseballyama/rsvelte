@@ -1755,6 +1755,31 @@ export default function A11y_incorrect_aria_attribute_type_idlist($$anchor) {
 	}
 }
 
+=== 496 format/a-block-alone-at-the-root.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p>open</p>`);
+
+export default function A_block_alone_at_the_root($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var p = root();
+
+			$.append($$anchor, p);
+		};
+
+		$.if(node, ($$render) => {
+			if (open) $$render(consequent);
+		});
+	}
+
+	$.append($$anchor, fragment);
+}
 === 231 format/decorator-in-a-template-expression.svelte	error.json
 {
 	"code": "js_parse_error",

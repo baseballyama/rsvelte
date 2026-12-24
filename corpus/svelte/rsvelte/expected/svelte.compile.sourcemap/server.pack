@@ -146,6 +146,9 @@
 === 32 errors/a11y_incorrect_aria_attribute_type_idlist.svelte	js.map
 {"version":3,"mappings":";;;;"}
 
+=== 47 format/a-block-alone-at-the-root.svelte	js.map
+{"version":3,"mappings":";;;KAAK,IAAI;;;;;;;"}
+
 === 273 lint-env/no-sveltekit/src/nav.svelte	js.map
 {"version":3,"mappings":";AACC,MAAM,GAAG,IAAI,QAAQ,iBAAiB,CAAC;AACvC,MAAM,GAAG,IAAI,QAAQ,YAAY,CAAC;;;sCAFnC,CAAC;EAIA,SAAS,KAAK,GAAG,CAAC;GACjB,IAAI,CAAC,QAAQ,CAAC,CAAC;EAChB,CAAC;;EACD,SAAS,QAAQ,GAAG,CAAC;GACpB,IAAI,CAAC,IAAI,GAAG,KAAK,CAAC,CAAC;EACpB,CAAC;;;CACM,CAAC;"}
 
