@@ -111,6 +111,32 @@ pub(super) struct Mark {
     count: Option<u32>,
 }
 
+/// How many constants [`Places`] holds.
+const PLACES: usize = 128;
+
+/// The indexes of constants by where their text is, one slot each: a hit hashes no text, and a
+/// miss allocates nothing, so what a tree allocates never depends on where the linker put them.
+struct Places([(usize, usize, u32); PLACES]);
+
+impl Places {
+    const fn new() -> Self {
+        Self([(0, 0, 0); PLACES])
+    }
+
+    fn slot(text: &'static str) -> usize {
+        (text.as_ptr() as usize >> 3) % PLACES
+    }
+
+    fn get(&self, text: &'static str) -> Option<u32> {
+        let (at, length, index) = self.0[Self::slot(text)];
+        (at == text.as_ptr() as usize && length == text.len()).then_some(index)
+    }
+
+    fn set(&mut self, text: &'static str, index: u32) {
+        self.0[Self::slot(text)] = (text.as_ptr() as usize, text.len(), index);
+    }
+}
+
 /// Writes a tree's tokens and tables. oxc writes each string and number as its JSON text in
 /// [`Self::staging_mut`], which [`Self::settle`] takes as one value.
 pub(super) struct Builder {
@@ -120,9 +146,11 @@ pub(super) struct Builder {
     literal_starts: Vec<u32>,
     /// Each type's index, by its text: where the linker puts a constant differs between builds.
     kinds: FxHashMap<&'static str, u32>,
+    kind_places: Places,
     kind_names: Vec<&'static str>,
     /// Each key's index, by its text: the constant keys and the kept others share one count.
     constant_keys: FxHashMap<&'static str, u32>,
+    key_places: Places,
     dynamic_keys: FxHashMap<Box<str>, u32>,
     key_count: u32,
     /// The shape after a shape and a key's index.
@@ -149,8 +177,10 @@ impl Builder {
             literals,
             literal_starts: Vec::with_capacity(source_length / 16),
             kinds: FxHashMap::with_capacity_and_hasher(SMALL, rustc_hash::FxBuildHasher),
+            kind_places: Places::new(),
             kind_names: Vec::with_capacity(SMALL),
             constant_keys: FxHashMap::with_capacity_and_hasher(SMALL, rustc_hash::FxBuildHasher),
+            key_places: Places::new(),
             dynamic_keys: FxHashMap::default(),
             key_count: 0,
             transitions: FxHashMap::with_capacity_and_hasher(SMALL, rustc_hash::FxBuildHasher),
@@ -226,11 +256,17 @@ impl Builder {
 
     /// A node's `type`, which many nodes share.
     pub(super) fn kind(&mut self, kind: &'static str) {
-        let next = self.kind_names.len() as u32;
-        let index = *self.kinds.entry(kind).or_insert(next);
-        if index == next {
-            self.kind_names.push(kind);
-        }
+        let index = if let Some(index) = self.kind_places.get(kind) {
+            index
+        } else {
+            let next = self.kind_names.len() as u32;
+            let index = *self.kinds.entry(kind).or_insert(next);
+            if index == next {
+                self.kind_names.push(kind);
+            }
+            self.kind_places.set(kind, index);
+            index
+        };
         self.value(tagged(index, KIND));
     }
 
@@ -275,7 +311,13 @@ impl Builder {
             self.set_open_shape(last_shape);
             return;
         }
-        let index = self.key_index(key, Some(key));
+        let index = if let Some(index) = self.key_places.get(key) {
+            index
+        } else {
+            let index = self.key_index(key, Some(key));
+            self.key_places.set(key, index);
+            index
+        };
         let shape = self.transition(parent, index, || Cow::Borrowed(key));
         self.shapes[parent as usize].last = (place.0, place.1, shape);
     }
