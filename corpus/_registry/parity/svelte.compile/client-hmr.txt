@@ -1,4 +1,4 @@
-# svelte.compile/client-hmr: 34777 match
+# svelte.compile/client-hmr: 34778 match
 svelte/appwrite-console/src/lib/components/filters/content.svelte	mismatch
 svelte/appwrite-console/src/lib/components/viewSelector.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/string.svelte	mismatch
@@ -1020,7 +1020,6 @@ svelte/rsvelte/pattern/adversarial/elements/form-control-shapes.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/elements/option-and-select-value-shapes.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/runes/derived-dependency-shapes.svelte	mismatch
 svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	unexpected
-svelte/rsvelte/pattern/each-else-with-a-space.svelte	mismatch
 svelte/rsvelte/pattern/issues/3039-value-attribute-known-defined.svelte	mismatch
 svelte/rsvelte/pattern/issues/3142-bind-group-in-containers.svelte	mismatch
 svelte/rsvelte/pattern/issues/3194-strict-assign-eval.svelte	js-equivalent
