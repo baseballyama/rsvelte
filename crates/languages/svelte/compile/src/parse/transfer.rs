@@ -75,8 +75,8 @@ struct Shape {
     length: u32,
     /// Its index among the shapes objects have, or [`NONE`].
     object: u32,
-    /// Its last transition: the place of the key, and the shape it led to. Nodes of a type take
-    /// their keys in the same order, so this answers most before the map.
+    /// Its last transition by a constant key: where the key's text is, and the shape it led to.
+    /// Nodes of a type take their keys in the same order, so this answers most without hashing.
     last: (usize, usize, u32),
 }
 
@@ -118,13 +118,15 @@ pub(super) struct Builder {
     staging: CodeBuffer,
     literals: String,
     literal_starts: Vec<u32>,
-    /// Each type's index, by where its text is: a type is a constant, so this hashes no text.
-    kinds: FxHashMap<usize, u32>,
+    /// Each type's index, by its text: where the linker puts a constant differs between builds.
+    kinds: FxHashMap<&'static str, u32>,
     kind_names: Vec<&'static str>,
-    /// The keys that are no constants, kept to give each one place.
-    dynamic_keys: rustc_hash::FxHashSet<Box<str>>,
-    /// The shape after a shape and a key, by where the key's text is.
-    transitions: FxHashMap<(u32, usize, usize), u32>,
+    /// Each key's index, by its text: the constant keys and the kept others share one count.
+    constant_keys: FxHashMap<&'static str, u32>,
+    dynamic_keys: FxHashMap<Box<str>, u32>,
+    key_count: u32,
+    /// The shape after a shape and a key's index.
+    transitions: FxHashMap<(u32, u32), u32>,
     shapes: Vec<Shape>,
     /// The shape of each object's keys: only those an object has, not the shorter ones it
     /// passed on the way.
@@ -148,7 +150,9 @@ impl Builder {
             literal_starts: Vec::with_capacity(source_length / 16),
             kinds: FxHashMap::with_capacity_and_hasher(SMALL, rustc_hash::FxBuildHasher),
             kind_names: Vec::with_capacity(SMALL),
-            dynamic_keys: rustc_hash::FxHashSet::default(),
+            constant_keys: FxHashMap::with_capacity_and_hasher(SMALL, rustc_hash::FxBuildHasher),
+            dynamic_keys: FxHashMap::default(),
+            key_count: 0,
             transitions: FxHashMap::with_capacity_and_hasher(SMALL, rustc_hash::FxBuildHasher),
             shapes,
             objects: Vec::with_capacity(SMALL),
@@ -223,7 +227,7 @@ impl Builder {
     /// A node's `type`, which many nodes share.
     pub(super) fn kind(&mut self, kind: &'static str) {
         let next = self.kind_names.len() as u32;
-        let index = *self.kinds.entry(kind.as_ptr() as usize).or_insert(next);
+        let index = *self.kinds.entry(kind).or_insert(next);
         if index == next {
             self.kind_names.push(kind);
         }
@@ -264,44 +268,67 @@ impl Builder {
 
     /// Before a value of the open object.
     pub(super) fn key(&mut self, key: &'static str) {
-        self.transition((key.as_ptr() as usize, key.len()), || Cow::Borrowed(key));
+        let place = (key.as_ptr() as usize, key.len());
+        let parent = self.open_shape();
+        let (last_at, last_length, last_shape) = self.shapes[parent as usize].last;
+        if (last_at, last_length) == place {
+            self.set_open_shape(last_shape);
+            return;
+        }
+        let index = self.key_index(key, Some(key));
+        let shape = self.transition(parent, index, || Cow::Borrowed(key));
+        self.shapes[parent as usize].last = (place.0, place.1, shape);
     }
 
     /// A key that is no constant, such as a name the component chose.
     pub(super) fn dynamic_key(&mut self, key: &str) {
-        if !self.dynamic_keys.contains(key) {
-            self.dynamic_keys.insert(key.into());
-        }
-        let kept = self.dynamic_keys.get(key).expect("inserted above");
-        // A boxed key stays where it is while the builder keeps it.
-        let place = (kept.as_ptr() as usize, kept.len());
-        self.transition(place, || Cow::Owned(key.to_owned()));
+        let index = self.key_index(key, None);
+        let parent = self.open_shape();
+        self.transition(parent, index, || Cow::Owned(key.to_owned()));
     }
 
-    /// Two places of the same key make two shapes of the same keys, which read alike.
+    /// The index of a key's text, kept borrowed when the key is a constant.
+    fn key_index(&mut self, key: &str, constant: Option<&'static str>) -> u32 {
+        if let Some(&index) = self
+            .constant_keys
+            .get(key)
+            .or_else(|| self.dynamic_keys.get(key))
+        {
+            return index;
+        }
+        let index = self.key_count;
+        self.key_count += 1;
+        match constant {
+            Some(constant) => self.constant_keys.insert(constant, index),
+            None => self.dynamic_keys.insert(key.into(), index),
+        };
+        index
+    }
+
+    fn open_shape(&self) -> u32 {
+        self.frames.last().expect("an object is open").count
+    }
+
+    fn set_open_shape(&mut self, shape: u32) {
+        self.frames.last_mut().expect("an object is open").count = shape;
+    }
+
+    /// Moves the open object from `parent` by the key of `index`, and returns the shape it took.
     fn transition(
         &mut self,
-        (at, length): (usize, usize),
+        parent: u32,
+        index: u32,
         key: impl FnOnce() -> Cow<'static, str>,
-    ) {
-        let frame = self.frames.last_mut().expect("an object is open");
-        let (last_at, last_length, last_shape) = self.shapes[frame.count as usize].last;
-        if (last_at, last_length) == (at, length) {
-            frame.count = last_shape;
-            return;
-        }
+    ) -> u32 {
         let next = self.shapes.len() as u32;
-        let shape = *self
-            .transitions
-            .entry((frame.count, at, length))
-            .or_insert(next);
+        let shape = *self.transitions.entry((parent, index)).or_insert(next);
         if shape == next {
-            let parent_length = self.shapes[frame.count as usize].length;
+            let parent_length = self.shapes[parent as usize].length;
             self.shapes
-                .push(Shape::new(frame.count, key(), parent_length + 1));
+                .push(Shape::new(parent, key(), parent_length + 1));
         }
-        self.shapes[frame.count as usize].last = (at, length, shape);
-        frame.count = shape;
+        self.set_open_shape(shape);
+        shape
     }
 
     pub(super) fn mark(&self) -> Mark {
