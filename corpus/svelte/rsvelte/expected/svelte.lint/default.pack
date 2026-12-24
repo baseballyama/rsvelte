@@ -22468,6 +22468,26 @@ Rule: "svelte/valid-compile"
 1:1 29:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 22:8 22:17 no-unused-vars "'SelfProps' is defined but never used."
 
+=== 154 pattern/css/a-markup-comment-in-a-block.svelte	lint.txt
+3:1 7:9 svelte/valid-style-parse "Error parsing style element. Error message: \"pattern/css/a-markup-comment-in-a-block.svelte:3:8: Unknown word color\""
+
+=== 296 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	lint.txt
+3:1 7:9 svelte/valid-style-parse "Error parsing style element. Error message: \"pattern/css/a-markup-comment-in-an-at-rule-block.svelte:3:27: Unknown word -->\""
+5:3 5:3 svelte/valid-compile "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier(css_expected_identifier)"
+
+=== 189 pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	error.txt
+Unexpected '!'. Escaping special characters with \ may help.
+Occurred while linting pattern/css/a-markup-comment-opener-in-a-selector-list.svelte:1
+Rule: "svelte/consistent-selector-style"
+
+=== 323 pattern/css/a-markup-comment-right-after-a-rule.svelte	lint.txt
+4:2 4:4 svelte/consistent-selector-style "Selector should select by element type instead of class"
+4:25 4:27 svelte/consistent-selector-style "Selector should select by element type instead of class"
+4:25 4:27 svelte/valid-compile "Unused CSS selector \".b\"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)"
+
+=== 99 pattern/css/a-rule-between-markup-comment-tokens.svelte	lint.txt
+4:7 4:9 svelte/consistent-selector-style "Selector should select by element type instead of class"
+
 === 639 pattern/css/consecutive-and-column-combinators.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -22482,6 +22502,9 @@ Rule: "svelte/valid-compile"
 === 225 pattern/css/empty-declaration.svelte	lint.txt
 4:2 4:4 svelte/consistent-selector-style "Selector should select by element type instead of class"
 5:3 5:9 svelte/valid-compile "Declaration cannot be empty\nhttps://svelte.dev/e/css_empty_declaration(css_empty_declaration)"
+
+=== 99 pattern/css/lone-markup-comment-tokens.svelte	lint.txt
+5:2 5:4 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
 === 161 pattern/css/value-ends-outside-strings-and-urls.svelte	lint.txt
 3:1 11:9 svelte/valid-style-parse "Error parsing style element. Error message: \"pattern/css/value-ends-outside-strings-and-urls.svelte:3:6: Unclosed bracket\""

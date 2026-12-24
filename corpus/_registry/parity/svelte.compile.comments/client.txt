@@ -1,4 +1,4 @@
-# svelte.compile.comments/client: 31729 match
+# svelte.compile.comments/client: 31733 match
 svelte/appwrite-console/src/lib/components/git/repositories.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
@@ -3954,6 +3954,8 @@ svelte/rsvelte/pattern/adversarial/typescript/ts-class-modifiers.svelte	official
 svelte/rsvelte/pattern/bind-dashed-name.svelte	official-rejected
 svelte/rsvelte/pattern/bind-dollar-store-member-name.svelte	official-rejected
 svelte/rsvelte/pattern/bind-member-name.svelte	official-rejected
+svelte/rsvelte/pattern/css/a-markup-comment-in-an-at-rule-block.svelte	official-rejected
+svelte/rsvelte/pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	official-rejected
 svelte/rsvelte/pattern/css/attribute-selector-value-escapes.svelte	skipped
 svelte/rsvelte/pattern/css/empty-declaration.svelte	official-rejected
 svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	official-rejected

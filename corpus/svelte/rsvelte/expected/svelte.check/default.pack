@@ -7617,6 +7617,21 @@
 === 3 pattern/class-member-name.svelte	json
 []
 
+=== 3 pattern/css/a-markup-comment-in-a-block.svelte	json
+[]
+
+=== 3 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	json
+[]
+
+=== 3 pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	json
+[]
+
+=== 3 pattern/css/a-markup-comment-right-after-a-rule.svelte	json
+[]
+
+=== 3 pattern/css/a-rule-between-markup-comment-tokens.svelte	json
+[]
+
 === 3 pattern/css/attribute-selector-value-escapes.svelte	json
 []
 
@@ -7627,6 +7642,9 @@
 []
 
 === 3 pattern/css/empty-declaration.svelte	json
+[]
+
+=== 3 pattern/css/lone-markup-comment-tokens.svelte	json
 []
 
 === 3 pattern/css/value-ends-outside-strings-and-urls.svelte	json

@@ -21141,6 +21141,35 @@ https://svelte.dev/e/attribute_duplicate
 4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
 4:18 4:18-4:21 markdown 4a87e9ccd6f2c172
 
+=== 193 pattern/css/a-markup-comment-in-a-block.svelte	hover.txt
+0:1 0:1-0:2 markdown d23d57b2c55694f8
+0:3 0:3-0:8 markdown 628a1473bdeda401
+0:16 0:16-0:17 markdown d23d57b2c55694f8
+2:1 2:1-2:6 markdown d347c7749687dae8
+6:2 6:2-6:7 markdown d347c7749687dae8
+
+=== 77 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 193 pattern/css/a-markup-comment-right-after-a-rule.svelte	hover.txt
+0:1 0:1-0:2 markdown d23d57b2c55694f8
+0:3 0:3-0:8 markdown 628a1473bdeda401
+0:16 0:16-0:17 markdown d23d57b2c55694f8
+2:1 2:1-2:6 markdown d347c7749687dae8
+4:2 4:2-4:7 markdown d347c7749687dae8
+
+=== 193 pattern/css/a-rule-between-markup-comment-tokens.svelte	hover.txt
+0:1 0:1-0:2 markdown d23d57b2c55694f8
+0:3 0:3-0:8 markdown 628a1473bdeda401
+0:16 0:16-0:17 markdown d23d57b2c55694f8
+2:1 2:1-2:6 markdown d347c7749687dae8
+4:2 4:2-4:7 markdown d347c7749687dae8
+
 === 158 pattern/css/attribute-selector-value-escapes.svelte	hover.txt
 0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
 0:48 0:48-0:51 markdown 4a87e9ccd6f2c172
@@ -21178,6 +21207,13 @@ https://svelte.dev/e/attribute_duplicate
 === 71 pattern/css/empty-declaration.svelte	error.txt
 Declaration cannot be empty
 https://svelte.dev/e/css_empty_declaration
+
+=== 193 pattern/css/lone-markup-comment-tokens.svelte	hover.txt
+0:1 0:1-0:2 markdown d23d57b2c55694f8
+0:3 0:3-0:8 markdown 628a1473bdeda401
+0:16 0:16-0:17 markdown d23d57b2c55694f8
+2:1 2:1-2:6 markdown d347c7749687dae8
+6:2 6:2-6:7 markdown d347c7749687dae8
 
 === 196 pattern/css/value-ends-outside-strings-and-urls.svelte	hover.txt
 0:1 0:1-0:2 markdown d23d57b2c55694f8

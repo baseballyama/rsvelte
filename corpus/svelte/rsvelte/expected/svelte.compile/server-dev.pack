@@ -97791,6 +97791,136 @@ export default Class_member_name;
 	}
 ]
 
+=== 47 pattern/css/a-markup-comment-in-a-block.svelte	css
+
+	.a.svelte-dtjh6n {
+		<!-- color: red; -->
+	}
+
+=== 707 pattern/css/a-markup-comment-in-a-block.svelte	js
+A_markup_comment_in_a_block[$.FILENAME] = 'pattern/css/a-markup-comment-in-a-block.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function A_markup_comment_in_a_block($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<p class="a svelte-dtjh6n">`);
+			$.push_element($$renderer, 'p', 1, 0);
+			$$renderer.push(`x</p>`);
+			$.pop_element();
+		},
+		A_markup_comment_in_a_block
+	);
+}
+
+A_markup_comment_in_a_block.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default A_markup_comment_in_a_block;
+=== 254 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 5,
+		"column": 2,
+		"character": 47
+	},
+	"end": {
+		"line": 5,
+		"column": 2,
+		"character": 47
+	}
+}
+
+=== 254 pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 4,
+		"column": 5,
+		"character": 33
+	},
+	"end": {
+		"line": 4,
+		"column": 5,
+		"character": 33
+	}
+}
+
+=== 77 pattern/css/a-markup-comment-right-after-a-rule.svelte	css
+
+	.a.svelte-133j4rg { color: red; } <!--/* (unused) .b { color: blue; }*/-->
+
+=== 756 pattern/css/a-markup-comment-right-after-a-rule.svelte	js
+A_markup_comment_right_after_a_rule[$.FILENAME] = 'pattern/css/a-markup-comment-right-after-a-rule.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function A_markup_comment_right_after_a_rule($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<p class="a svelte-133j4rg">`);
+			$.push_element($$renderer, 'p', 1, 0);
+			$$renderer.push(`x</p>`);
+			$.pop_element();
+		},
+		A_markup_comment_right_after_a_rule
+	);
+}
+
+A_markup_comment_right_after_a_rule.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default A_markup_comment_right_after_a_rule;
+=== 261 pattern/css/a-markup-comment-right-after-a-rule.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".b\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 4,
+			"column": 24,
+			"character": 52
+		},
+		"end": {
+			"line": 4,
+			"column": 26,
+			"character": 54
+		}
+	}
+]
+
+=== 45 pattern/css/a-rule-between-markup-comment-tokens.svelte	css
+
+	<!-- .a.svelte-1c05436 { color: red; } -->
+
+=== 762 pattern/css/a-rule-between-markup-comment-tokens.svelte	js
+A_rule_between_markup_comment_tokens[$.FILENAME] = 'pattern/css/a-rule-between-markup-comment-tokens.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function A_rule_between_markup_comment_tokens($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<p class="a svelte-1c05436">`);
+			$.push_element($$renderer, 'p', 1, 0);
+			$$renderer.push(`x</p>`);
+			$.pop_element();
+		},
+		A_rule_between_markup_comment_tokens
+	);
+}
+
+A_rule_between_markup_comment_tokens.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default A_rule_between_markup_comment_tokens;
 === 336 pattern/css/consecutive-and-column-combinators.svelte	css
 
 	a.svelte-1ggfu26 >> b:where(.svelte-1ggfu26) {
@@ -97955,6 +98085,34 @@ export default Declaration_without_property_or_colon;
 	}
 }
 
+=== 46 pattern/css/lone-markup-comment-tokens.svelte	css
+
+	-->
+	.a.svelte-rsktyn { color: red; }
+	<!--
+
+=== 701 pattern/css/lone-markup-comment-tokens.svelte	js
+Lone_markup_comment_tokens[$.FILENAME] = 'pattern/css/lone-markup-comment-tokens.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Lone_markup_comment_tokens($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<p class="a svelte-rsktyn">`);
+			$.push_element($$renderer, 'p', 1, 0);
+			$$renderer.push(`x</p>`);
+			$.pop_element();
+		},
+		Lone_markup_comment_tokens
+	);
+}
+
+Lone_markup_comment_tokens.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Lone_markup_comment_tokens;
 === 96 pattern/css/value-ends-outside-strings-and-urls.svelte	css
 
 	.a.svelte-12z6sm3 {

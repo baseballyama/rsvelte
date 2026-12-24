@@ -7575,6 +7575,44 @@ https://svelte.dev/e/attribute_duplicate
 
 === 0 pattern/class-member-name.svelte	completion.txt
 
+=== 164 pattern/css/a-markup-comment-in-a-block.svelte	completion.txt
+3:1 378 0 e275cb5ede4abe34
+3:3 377 0 4041aaf7eb7b542d
+4:2 888 0 2256a20459213fcc
+4:6 888 0 dcf439cb1b37e99e
+4:19 403 0 1f73066ad653d996
+4:22 403 0 8bc1ac8b1b87b943
+
+=== 77 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 333 pattern/css/a-markup-comment-right-after-a-rule.svelte	completion.txt
+3:1 379 0 e644caf6dddb6626
+3:3 378 0 4aabe1e1200b5242
+3:6 888 0 24f268d7e69679c1
+3:11 888 0 24f268d7e69679c1
+3:13 180 0 f4e4bb732113eff3
+3:16 180 0 f4e4bb732113eff3
+3:24 379 0 9ddfeb299c3f2631
+3:26 379 0 9ddfeb299c3f2631
+3:29 888 0 46d7622b3da16411
+3:34 888 0 46d7622b3da16411
+3:36 180 0 d16e1bec738807b0
+3:40 180 0 d16e1bec738807b0
+
+=== 166 pattern/css/a-rule-between-markup-comment-tokens.svelte	completion.txt
+3:6 378 0 770fa383c534f590
+3:8 377 0 2f525a7dcb7a6f1d
+3:11 888 0 cbd2b91bdd721b56
+3:16 888 0 cbd2b91bdd721b56
+3:18 180 0 eed23bfffe924473
+3:21 180 0 eed23bfffe924473
+
 === 666 pattern/css/attribute-selector-value-escapes.svelte	completion.txt
 3:1 377 0 44dec9309ced6a37
 3:18 377 0 470e6972253f6547
@@ -7664,6 +7702,14 @@ https://svelte.dev/e/css_empty_declaration
 === 108 pattern/css/html-comment-in-a-sheet.svelte	error.txt
 `</style>` attempted to close an element that was not open
 https://svelte.dev/e/element_invalid_closing_tag
+
+=== 165 pattern/css/lone-markup-comment-tokens.svelte	completion.txt
+4:1 378 0 81beb7faa2dab797
+4:3 377 0 e8cfba225e6e4cba
+4:6 888 0 a695174ebf6e14c5
+4:11 888 0 a695174ebf6e14c5
+4:13 180 0 3dcaed9d8f4b731d
+4:16 180 0 3dcaed9d8f4b731d
 
 === 585 pattern/css/value-ends-outside-strings-and-urls.svelte	completion.txt
 3:1 378 0 e275cb5ede4abe34

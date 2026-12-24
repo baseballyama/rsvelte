@@ -36139,6 +36139,45 @@ export const pair = $state({ a: 1, b: "two" });
 
 <div class:a.b>x</div>
 
+=== 69 pattern/css/a-markup-comment-in-a-block.svelte	svelte	runes	neutral
+<p class="a">x</p>
+
+<style>
+	.a {
+		<!-- color: red; -->
+	}
+</style>
+
+=== 87 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	svelte	runes	rejected
+<p class="a">x</p>
+
+<style>
+	@media screen {
+		<!-- .a { color: red; } -->
+	}
+</style>
+
+=== 66 pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	svelte	runes	rejected
+<p class="a">x</p>
+
+<style>
+	.a, <!-- .b { color: red; }
+</style>
+
+=== 84 pattern/css/a-markup-comment-right-after-a-rule.svelte	svelte	runes	neutral
+<p class="a">x</p>
+
+<style>
+	.a { color: red; } <!--.b { color: blue; }-->
+</style>
+
+=== 66 pattern/css/a-rule-between-markup-comment-tokens.svelte	svelte	runes	neutral
+<p class="a">x</p>
+
+<style>
+	<!-- .a { color: red; } -->
+</style>
+
 === 225 pattern/css/attribute-selector-value-escapes.svelte	svelte	runes	neutral
 <div data-x="a b" data-y="ab" data-w="a\20 b"></div>
 
@@ -36213,6 +36252,15 @@ export const pair = $state({ a: 1, b: "two" });
 		color: blue;
 	}
 	<!-- </style> -->
+</style>
+
+=== 68 pattern/css/lone-markup-comment-tokens.svelte	svelte	runes	neutral
+<p class="a">x</p>
+
+<style>
+	-->
+	.a { color: red; }
+	<!--
 </style>
 
 === 117 pattern/css/value-ends-outside-strings-and-urls.svelte	svelte	runes	neutral

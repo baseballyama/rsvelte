@@ -1,4 +1,4 @@
-# svelte.css-symbols/default: 33445 match
+# svelte.css-symbols/default: 33448 match
 svelte/appwrite-console/src/lib/components/code.svelte	refused
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	refused
 svelte/appwrite-console/src/lib/components/csvExportBox.svelte	refused
@@ -2434,6 +2434,9 @@ svelte/rsvelte/pattern/adversarial/css/css-selector-modern-features.svelte	misma
 svelte/rsvelte/pattern/adversarial/css/rejected-global-keyframes-selector.svelte	refused
 svelte/rsvelte/pattern/adversarial/expressions/rejected-comment-in-open-tag.svelte	refused
 svelte/rsvelte/pattern/adversarial/legacy/rejected-slot-duplicate-name.svelte	refused
+svelte/rsvelte/pattern/css/a-markup-comment-in-a-block.svelte	mismatch
+svelte/rsvelte/pattern/css/a-markup-comment-in-an-at-rule-block.svelte	refused
+svelte/rsvelte/pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	refused
 svelte/rsvelte/pattern/css/empty-declaration.svelte	refused
 svelte/rsvelte/pattern/deferred-interface-body-error.svelte	refused
 svelte/rsvelte/pattern/each-comment-without-as.svelte	refused

@@ -1,4 +1,4 @@
-# svelte.linked-editing/default: 34070 match
+# svelte.linked-editing/default: 34076 match
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte3-options-custom-element-input.svelte	refused
 svelte/flowbite-svelte/src/routes/layouts/ComponentsLayout.svelte	mismatch
 svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	refused
@@ -716,7 +716,7 @@ svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_a_quo
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_a_single_quoted_value_is_content/2ffafb2f266c9dd0.svelte	mismatch
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_a_trailing_comment_is_content/b799d45c01a456cc.svelte	mismatch
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_attribute_selector_value_is_content/e1d926c94d7529d3.svelte	mismatch
-svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_html_comment_is_content/37e835c52cab486b.svelte	mismatch
+svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_html_comment_is_content/37e835c52cab486b.svelte	refused
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_unquoted_url_is_content/e40e97f4d6a6be6c.svelte	mismatch
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_with_a_space_before_the_bracket_is_content/5c2c2e9d9a7148a8.svelte	mismatch
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/an_escaped_quote_does_not_reopen_the_string/dd4791d121b63c3e.svelte	mismatch
@@ -2013,7 +2013,7 @@ svelte/rsvelte/lint/sort-attributes/22-this-controls.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/expressions/regex-literal-shapes.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/expressions/rejected-comment-in-open-tag.svelte	refused
 svelte/rsvelte/pattern/adversarial/legacy/rejected-slot-duplicate-name.svelte	refused
-svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	mismatch
+svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	refused
 svelte/rsvelte/pattern/deferred-interface-body-error.svelte	refused
 svelte/rsvelte/pattern/each-comment-without-as.svelte	refused
 svelte/rsvelte/pattern/each-parenthesized-without-as.svelte	refused
