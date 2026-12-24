@@ -63,6 +63,9 @@ const LARGEST: u32 = u32::MAX >> 3;
 const NONE: u32 = u32::MAX;
 /// The size the small tables of a tree start at.
 const SMALL: usize = 64;
+/// The slots of the caches of node types and of shapes after a key.
+const KIND_PLACES: usize = 128;
+const STEPS: usize = 1024;
 
 const fn tagged(number: u32, tag: u32) -> u32 {
     assert!(number <= LARGEST, "a tree too large for its tokens");
@@ -77,9 +80,6 @@ struct Shape {
     length: u32,
     /// Its index among the shapes objects have, or [`NONE`].
     object: u32,
-    /// Its last transition by a constant key: where the key's text is, and the shape it led to.
-    /// Nodes of a type take their keys in the same order, so this answers most without hashing.
-    last: (usize, usize, u32),
 }
 
 impl Shape {
@@ -89,7 +89,6 @@ impl Shape {
             key,
             length,
             object: NONE,
-            last: (0, 0, 0),
         }
     }
 }
@@ -121,33 +120,37 @@ pub(super) struct Builder {
     literal_starts: Vec<u32>,
     /// Each type's index, by its text: where the linker puts a constant differs between builds.
     kinds: FxHashMap<&'static str, u32>,
-    kind_places: Places,
+    kind_places: Places<KIND_PLACES>,
     kind_names: Vec<&'static str>,
     /// Each key's index, by its text: the constant keys and the kept others share one count.
     constant_keys: FxHashMap<&'static str, u32>,
-    key_places: Places,
     dynamic_keys: FxHashMap<Box<str>, u32>,
     key_count: u32,
     /// The shape after a shape and a key's index.
     transitions: FxHashMap<(u32, u32), u32>,
+    /// The shape after a shape and a constant key, which answers most keys without hashing.
+    steps: Places<STEPS>,
     shapes: Vec<Shape>,
     /// The shape of each object's keys: only those an object has, not the shorter ones it
     /// passed on the way.
     objects: Vec<u32>,
     frames: Vec<Frame>,
+    /// Writes nothing, while a pass only reads what oxc's serializer visits.
+    muted: bool,
 }
 
 impl Builder {
     /// A builder for the tree of a component of `source_length` bytes, sized so that most of its
     /// tables grow once or not at all.
     pub(super) fn new(source_length: usize) -> Self {
-        // Measured over the corpus: a token for every byte or so, and a literal for every ten.
+        // Measured over the corpus: half as many tokens again as bytes, as many bytes of
+        // literals, and a literal for every ten bytes.
         let mut shapes = Vec::with_capacity(SMALL);
         shapes.push(Shape::new(0, Cow::Borrowed(""), 0));
-        let mut literals = String::with_capacity(source_length / 2);
+        let mut literals = String::with_capacity(source_length + source_length / 2);
         literals.push('[');
         Self {
-            tokens: Vec::with_capacity(source_length / 2),
+            tokens: Vec::with_capacity(source_length + source_length / 2),
             staging: CodeBuffer::new(),
             literals,
             literal_starts: Vec::with_capacity(source_length / 16),
@@ -155,13 +158,14 @@ impl Builder {
             kind_places: Places::new(),
             kind_names: Vec::with_capacity(SMALL),
             constant_keys: FxHashMap::with_capacity_and_hasher(SMALL, rustc_hash::FxBuildHasher),
-            key_places: Places::new(),
             dynamic_keys: FxHashMap::default(),
             key_count: 0,
             transitions: FxHashMap::with_capacity_and_hasher(SMALL, rustc_hash::FxBuildHasher),
+            steps: Places::new(),
             shapes,
             objects: Vec::with_capacity(SMALL),
             frames: Vec::with_capacity(SMALL),
+            muted: false,
         }
     }
 
@@ -174,7 +178,15 @@ impl Builder {
         self.staging.as_str()
     }
 
+    /// Writes nothing until it is called with `false`.
+    pub(super) const fn mute(&mut self, muted: bool) {
+        self.muted = muted;
+    }
+
     fn value(&mut self, token: u32) {
+        if self.muted {
+            return;
+        }
         if let Some(frame) = self.frames.last_mut()
             && !frame.object
         {
@@ -206,6 +218,9 @@ impl Builder {
 
     /// A string or number, as its JSON text.
     pub(super) fn literal(&mut self, json: &str) {
+        if self.muted {
+            return;
+        }
         let index = self.literal_starts.len() as u32;
         self.literal_starts.push(self.literals.len() as u32);
         self.literals.push_str(json);
@@ -231,7 +246,10 @@ impl Builder {
 
     /// A node's `type`, which many nodes share.
     pub(super) fn kind(&mut self, kind: &'static str) {
-        let index = if let Some(index) = self.kind_places.get(kind) {
+        if self.muted {
+            return;
+        }
+        let index = if let Some(index) = self.kind_places.get(0, kind) {
             index
         } else {
             let next = self.kind_names.len() as u32;
@@ -239,7 +257,7 @@ impl Builder {
             if index == next {
                 self.kind_names.push(kind);
             }
-            self.kind_places.set(kind, index);
+            self.kind_places.set(0, kind, index);
             index
         };
         self.value(tagged(index, KIND));
@@ -254,6 +272,9 @@ impl Builder {
     }
 
     fn open(&mut self, object: bool) {
+        if self.muted {
+            return;
+        }
         self.value(0);
         self.frames.push(Frame {
             at: self.tokens.len() - 1,
@@ -264,6 +285,9 @@ impl Builder {
 
     /// Closes the object or array opened last.
     pub(super) fn end(&mut self) {
+        if self.muted {
+            return;
+        }
         let frame = self.frames.pop().expect("an object or array is open");
         self.tokens[frame.at] = if frame.object {
             let shape = &mut self.shapes[frame.count as usize];
@@ -279,26 +303,24 @@ impl Builder {
 
     /// Before a value of the open object.
     pub(super) fn key(&mut self, key: &'static str) {
-        let place = (key.as_ptr() as usize, key.len());
-        let parent = self.open_shape();
-        let (last_at, last_length, last_shape) = self.shapes[parent as usize].last;
-        if (last_at, last_length) == place {
-            self.set_open_shape(last_shape);
+        if self.muted {
             return;
         }
-        let index = if let Some(index) = self.key_places.get(key) {
-            index
-        } else {
-            let index = self.key_index(key, Some(key));
-            self.key_places.set(key, index);
-            index
-        };
+        let parent = self.open_shape();
+        if let Some(shape) = self.steps.get(parent, key) {
+            self.set_open_shape(shape);
+            return;
+        }
+        let index = self.key_index(key, Some(key));
         let shape = self.transition(parent, index, || Cow::Borrowed(key));
-        self.shapes[parent as usize].last = (place.0, place.1, shape);
+        self.steps.set(parent, key, shape);
     }
 
     /// A key that is no constant, such as a name the component chose.
     pub(super) fn dynamic_key(&mut self, key: &str) {
+        if self.muted {
+            return;
+        }
         let index = self.key_index(key, None);
         let parent = self.open_shape();
         self.transition(parent, index, || Cow::Owned(key.to_owned()));
@@ -379,12 +401,18 @@ impl Builder {
 
     /// Puts the one value written since `mark` in an array.
     pub(super) fn wrap_since(&mut self, mark: Mark) {
+        if self.muted {
+            return;
+        }
         self.tokens.insert(mark.tokens, tagged(1, ARRAY));
     }
 
     /// Keeps of the object written since `mark` only the value of its `key`: a string or other
     /// scalar.
     pub(super) fn keep_field(&mut self, mark: Mark, key: &str) {
+        if self.muted {
+            return;
+        }
         let tokens = &self.tokens[mark.tokens..];
         let mut kept = NULL;
         if tokens.first().is_some_and(|&token| token & 7 == OBJECT) {
@@ -502,12 +530,17 @@ impl Transfer {
                     keys.push(',');
                 }
                 keys.push_str("\\\"");
-                for character in self.shapes[shape as usize].key.chars() {
-                    match character {
-                        '"' => keys.push_str("\\\\\\\""),
-                        '\\' => keys.push_str("\\\\\\\\"),
-                        other => keys.push(other),
+                let key = &self.shapes[shape as usize].key;
+                if key.contains(['"', '\\']) {
+                    for character in key.chars() {
+                        match character {
+                            '"' => keys.push_str("\\\\\\\""),
+                            '\\' => keys.push_str("\\\\\\\\"),
+                            other => keys.push(other),
+                        }
                     }
+                } else {
+                    keys.push_str(key);
                 }
                 keys.push_str("\\\"");
             }

@@ -155,10 +155,10 @@ impl<'w> Writer<'w> {
             self.shape = Some(Shape::default());
             self.seen = 0;
             let program = self.program;
-            // The first pass only reads the shape, so its output is taken back.
-            let mark = self.out.mark();
+            // The first pass only reads the shape, so it writes nothing.
+            self.out.mute(true);
             self.serialized(node);
-            self.out.truncate(mark);
+            self.out.mute(false);
             self.program = program;
             let shape = self.shape.take().expect("set above");
             if !candidates.is_empty() {
