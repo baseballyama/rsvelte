@@ -866,6 +866,17 @@ https://svelte.dev/e/script_reserved_attribute
 Attribute value must be a non-string expression
 https://svelte.dev/e/svelte_boundary_invalid_attribute_value
 
+=== 192 format/a-block-alone-at-the-root.svelte	selection.txt
+0:0 0:0-0:28
+0:5 0:5-0:9 0:0-0:28
+0:10 0:0-0:28
+0:11 0:11-0:22 0:0-0:28
+0:14 0:14-0:18 0:11-0:22 0:0-0:28
+0:18 0:14-0:18 0:11-0:22 0:0-0:28
+0:22 0:11-0:22 0:0-0:28
+0:23 0:0-0:28
+0:28 0:0-0:28
+
 === 61 format/decorator-in-a-template-expression.svelte	error.txt
 Unexpected character '@'
 https://svelte.dev/e/js_parse_error

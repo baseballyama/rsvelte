@@ -181,6 +181,8 @@ https://svelte.dev/e/script_reserved_attribute
 
 === 0 errors/svelte_boundary_invalid_attribute_value.svelte	completion.txt
 
+=== 0 format/a-block-alone-at-the-root.svelte	completion.txt
+
 === 61 format/decorator-in-a-template-expression.svelte	error.txt
 Unexpected character '@'
 https://svelte.dev/e/js_parse_error

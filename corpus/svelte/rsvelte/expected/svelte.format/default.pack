@@ -741,6 +741,9 @@ https://svelte.dev/e/script_reserved_attribute
   <p>content</p>
 </svelte:boundary>
 
+=== 29 format/a-block-alone-at-the-root.svelte	svelte
+{#if open} <p>open</p> {/if}
+
 === 125 format/decorator-in-a-template-expression.svelte	error.txt
 Unexpected character '@'
 https://svelte.dev/e/js_parse_error

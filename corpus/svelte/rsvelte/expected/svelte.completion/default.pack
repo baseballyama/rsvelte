@@ -561,6 +561,10 @@ https://svelte.dev/e/script_reserved_attribute
 1:13 1 0 df6e3aeb6a5d1c9d
 2:2 127 0 8745085a67ce8536
 
+=== 56 format/a-block-alone-at-the-root.svelte	completion.txt
+0:12 132 0 7801dc3144cfaaea
+0:20 127 0 c14d3a4b14c0e0be
+
 === 61 format/decorator-in-a-template-expression.svelte	error.txt
 Unexpected character '@'
 https://svelte.dev/e/js_parse_error

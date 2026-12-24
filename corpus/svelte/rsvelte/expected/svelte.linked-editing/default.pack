@@ -441,6 +441,10 @@
 1:13 1:14 1:2-1:3 1:13-1:14
 2:2 2:17 0:1-0:16 2:2-2:17
 
+=== 60 format/a-block-alone-at-the-root.svelte	linked-editing.txt
+0:12 0:13 0:12-0:13 0:20-0:21
+0:20 0:21 0:12-0:13 0:20-0:21
+
 === 54 format/decorator-in-a-template-expression.svelte	linked-editing.txt
 0:1 0:2 0:1-0:2 0:28-0:29
 0:28 0:29 0:1-0:2 0:28-0:29

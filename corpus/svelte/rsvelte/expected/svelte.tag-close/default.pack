@@ -312,6 +312,9 @@
 1:4 $0</p>
 1:13 svelte:boundary>
 
+=== 12 format/a-block-alone-at-the-root.svelte	tag-close.txt
+0:14 $0</p>
+
 === 11 format/decorator-in-a-template-expression.svelte	tag-close.txt
 0:3 $0</p>
 

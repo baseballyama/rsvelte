@@ -1284,6 +1284,18 @@ export default function A11y_incorrect_aria_attribute_type_idlist($$renderer) {
 	}
 }
 
+=== 244 format/a-block-alone-at-the-root.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function A_block_alone_at_the_root($$renderer) {
+	if (open) {
+		$$renderer.push(`<!--[0--><p>open</p>`);
+	} else {
+		$$renderer.push('<!--[-1-->');
+	}
+
+	$$renderer.push(`<!--]-->`);
+}
 === 231 format/decorator-in-a-template-expression.svelte	error.json
 {
 	"code": "js_parse_error",

@@ -2122,6 +2122,34 @@ export default A11y_incorrect_aria_attribute_type_idlist;
 	}
 }
 
+=== 783 format/a-block-alone-at-the-root.svelte	js
+A_block_alone_at_the_root[$.FILENAME] = 'format/a-block-alone-at-the-root.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function A_block_alone_at_the_root($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			if (open) {
+				$$renderer.push(`<!--[0--><p>`);
+				$.push_element($$renderer, 'p', 1, 11);
+				$$renderer.push(`open</p>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		A_block_alone_at_the_root
+	);
+}
+
+A_block_alone_at_the_root.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default A_block_alone_at_the_root;
 === 231 format/decorator-in-a-template-expression.svelte	error.json
 {
 	"code": "js_parse_error",

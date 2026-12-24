@@ -141,6 +141,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 244 errors/svelte_boundary_invalid_attribute_value.svelte	symbols.json
 [{"name":"svelte:boundary","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":18}}},{"name":"p","containerName":"svelte:boundary","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":15}}}]
+=== 109 format/a-block-alone-at-the-root.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":0,"character":11},"end":{"line":0,"character":22}}}]
 === 108 format/decorator-in-a-template-expression.svelte	symbols.json
 [{"name":"p","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":30}}}]
 === 341 lint-env/no-sveltekit/src/nav.svelte	symbols.json
