@@ -4121,6 +4121,8 @@
 [{"startLine":2,"endLine":7}]
 === 29 pattern/css/empty-declaration.svelte	folding.json
 [{"startLine":2,"endLine":5}]
+=== 29 pattern/css/html-comment-in-a-sheet.svelte	folding.json
+[{"startLine":2,"endLine":6}]
 === 74 pattern/css/lone-markup-comment-tokens.svelte	folding.json
 [{"startLine":5,"endLine":7,"kind":"comment"},{"startLine":2,"endLine":5}]
 === 29 pattern/css/value-ends-outside-strings-and-urls.svelte	folding.json

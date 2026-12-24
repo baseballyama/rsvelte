@@ -1,4 +1,4 @@
-# svelte.compile.sourcemap/server: 31801 match
+# svelte.compile.sourcemap/server: 31802 match
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	official-rejected
@@ -3804,7 +3804,7 @@ svelte/rsvelte/lint/no-inline-styles/opt-key-allow-transitions-false.svelte	offi
 svelte/rsvelte/lint/no-inline-styles/opt-key-allow-transitions-true.svelte	official-rejected
 svelte/rsvelte/lint/no-inspect/02-decoys.svelte	official-rejected
 svelte/rsvelte/lint/no-inspect/03-template.svelte	official-rejected
-svelte/rsvelte/lint/no-inspect/04-template-literal-interp.svelte	skipped
+svelte/rsvelte/lint/no-inspect/04-template-literal-interp.svelte	official-rejected
 svelte/rsvelte/lint/no-inspect/05-member.svelte	official-rejected
 svelte/rsvelte/lint/no-inspect/08-legacy.svelte	official-rejected
 svelte/rsvelte/lint/no-inspect/12-shadow-declaration.svelte	official-rejected
@@ -4011,7 +4011,6 @@ svelte/rsvelte/pattern/issues/scss-line-comment-apostrophe.svelte	official-rejec
 svelte/rsvelte/pattern/issues/scss-line-comment-brace-drift.svelte	official-rejected
 svelte/rsvelte/pattern/issues/scss-line-comment-declaration-boundary.svelte	official-rejected
 svelte/rsvelte/pattern/issues/scss-line-comment-error-position.svelte	official-rejected
-svelte/rsvelte/pattern/issues/ts-bodiless-constructor-alone.svelte	skipped
 svelte/rsvelte/pattern/issues/ts-bodiless-method-alone.svelte	skipped
 svelte/rsvelte/pattern/issues/type-import-value-redeclaration.svelte	official-rejected
 svelte/rsvelte/pattern/javascript-accessor-optional-field.svelte	official-rejected

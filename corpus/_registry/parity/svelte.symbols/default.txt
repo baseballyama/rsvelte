@@ -1949,6 +1949,7 @@ svelte/rsvelte/errors/script_reserved_attribute.svelte	refused
 svelte/rsvelte/lint/no-nested-style-tag/06-self-closing-top.svelte	refused
 svelte/rsvelte/pattern/adversarial/expressions/rejected-comment-in-open-tag.svelte	refused
 svelte/rsvelte/pattern/adversarial/legacy/rejected-slot-duplicate-name.svelte	refused
+svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	refused
 svelte/rsvelte/pattern/deferred-interface-body-error.svelte	refused
 svelte/rsvelte/pattern/each-comment-without-as.svelte	refused
 svelte/rsvelte/pattern/each-parenthesized-without-as.svelte	refused

@@ -177284,6 +177284,44 @@ if (import.meta.hot) {
 }
 
 export default Title_memo_definedness;
+=== 952 pattern/issues/ts-bodiless-constructor-alone.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Ts_bodiless_constructor_alone[$.FILENAME] = 'pattern/issues/ts-bodiless-constructor-alone.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b></b>`), Ts_bodiless_constructor_alone[$.FILENAME], [[8, 0]]);
+
+function Ts_bodiless_constructor_alone($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Ts_bodiless_constructor_alone);
+
+	class K {}
+
+	const v = 1;
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	b.textContent = '1';
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Ts_bodiless_constructor_alone = $.hmr(Ts_bodiless_constructor_alone);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Ts_bodiless_constructor_alone[$.HMR].update(module.default);
+	});
+}
+
+export default Ts_bodiless_constructor_alone;
 === 249 pattern/issues/type-import-value-redeclaration.svelte	error.json
 {
 	"code": "js_parse_error",

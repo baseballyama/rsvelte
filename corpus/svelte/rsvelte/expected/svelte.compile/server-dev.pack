@@ -127712,6 +127712,32 @@ Title_memo_definedness.render = function () {
 };
 
 export default Title_memo_definedness;
+=== 730 pattern/issues/ts-bodiless-constructor-alone.svelte	js
+Ts_bodiless_constructor_alone[$.FILENAME] = 'pattern/issues/ts-bodiless-constructor-alone.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Ts_bodiless_constructor_alone($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {}
+
+			const v = 1;
+
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`1</b>`);
+			$.pop_element();
+		},
+		Ts_bodiless_constructor_alone
+	);
+}
+
+Ts_bodiless_constructor_alone.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Ts_bodiless_constructor_alone;
 === 249 pattern/issues/type-import-value-redeclaration.svelte	error.json
 {
 	"code": "js_parse_error",
