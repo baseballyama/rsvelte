@@ -8859,7 +8859,7 @@ export { leaked };
 </script>
 <p>{value}</p>
 
-=== 110 lint/no-inspect/03-template.svelte	svelte	runes	runes
+=== 110 lint/no-inspect/03-template.svelte	svelte	runes	rejected
 <script>
 	let v = $state(1);
 	void 0;
@@ -8867,7 +8867,7 @@ export { leaked };
 <button onclick={() => $inspect(v)}>debug</button>
 <p>{v}</p>
 
-=== 95 lint/no-inspect/04-template-literal-interp.svelte	svelte	runes	runes
+=== 95 lint/no-inspect/04-template-literal-interp.svelte	svelte	runes	rejected
 <script>
 	let v = $state(1);
 	const s = `value: ${$inspect(v)}`;
@@ -36204,7 +36204,7 @@ export const pair = $state({ a: 1, b: "two" });
 	}
 </style>
 
-=== 126 pattern/css/html-comment-in-a-sheet.svelte	svelte	runes	neutral
+=== 126 pattern/css/html-comment-in-a-sheet.svelte	svelte	runes	rejected
 <p class="a"><i class="b">x</i></p>
 
 <style>
@@ -47879,7 +47879,7 @@ export function unbraced(cond) {
 	<title>{format(value)} — {format('suffix')}</title>
 </svelte:head>
 
-=== 95 pattern/issues/ts-bodiless-constructor-alone.svelte	svelte	runes	rejected
+=== 95 pattern/issues/ts-bodiless-constructor-alone.svelte	svelte	runes	neutral
 <script lang="ts">
 	class K {
 		constructor(a: number);
@@ -49437,7 +49437,7 @@ x";
 
 <p>after</p>
 
-=== 118 pattern/ts-class-generator-method-overload.svelte	svelte	runes	rejected
+=== 118 pattern/ts-class-generator-method-overload.svelte	svelte	runes	neutral
 <script lang="ts">
 	class C {
 		*m(): Generator<number>;
