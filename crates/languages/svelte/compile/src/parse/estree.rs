@@ -74,7 +74,7 @@ impl<'w> Writer<'w> {
             parentheses: Vec::new(),
             seen: 0,
             slot: ("", None),
-            out: Builder::new(),
+            out: Builder::new(source.len()),
             formatter: CompactFormatter,
             lines,
             svelte_lines,

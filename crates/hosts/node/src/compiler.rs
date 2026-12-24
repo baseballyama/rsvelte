@@ -6,7 +6,7 @@ use napi_derive::napi;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::{LineColumn, LineIndex};
 use rsvelte_svelte_compile::{
-    CompileOptions, CompileResult, Development, ModuleCompileOptions, Target, Transfer,
+    CompileOptions, CompileResult, Development, ModuleCompileOptions, Tables, Target,
 };
 
 /// The official options this compiler takes; `rsvelte/compiler` refuses the others by name.
@@ -184,13 +184,12 @@ pub struct Parsed {
 pub fn parse(source: &str, loose: bool) -> Parsed {
     match rsvelte_svelte_compile::parse(source, loose) {
         Ok(syntax_tree) => {
-            let Transfer {
+            let Tables {
                 tokens,
                 literals,
                 kinds,
                 keys,
-                ..
-            } = syntax_tree.transfer;
+            } = syntax_tree.transfer.into_tables();
             Parsed {
                 tokens: Some(Uint32Array::new(tokens)),
                 literals: Some(literals),

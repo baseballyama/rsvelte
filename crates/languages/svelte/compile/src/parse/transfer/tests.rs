@@ -3,7 +3,7 @@ use super::Builder;
 /// `{"type":"A","start":0,"end":-1,"x":[true,null,"b",1.5],"y":{"type":"A"}}`, with `b` as oxc
 /// writes a string.
 fn written() -> super::Transfer {
-    let mut out = Builder::new();
+    let mut out = Builder::new(0);
     out.object();
     out.key("type");
     out.kind("A");
@@ -30,7 +30,7 @@ fn written() -> super::Transfer {
 
 #[test]
 fn a_tree_becomes_tokens_and_the_tables_of_its_literals_types_and_shapes() {
-    let transfer = written();
+    let transfer = written().into_tables();
     let shape = |id: u32| (id << 3) | 6;
     assert_eq!(
         transfer.tokens,
@@ -73,7 +73,7 @@ fn a_tree_prints_as_its_json() {
 
 #[test]
 fn what_is_taken_back_leaves_no_trace() {
-    let mut out = Builder::new();
+    let mut out = Builder::new(0);
     out.array();
     let mark = out.mark();
     out.literal("\"gone\"");
@@ -81,13 +81,13 @@ fn what_is_taken_back_leaves_no_trace() {
     out.literal("\"kept\"");
     out.end();
     let transfer = out.finish();
-    assert_eq!(transfer.literals, r#"["kept"]"#);
     assert_eq!(transfer.json(), r#"["kept"]"#);
+    assert_eq!(transfer.into_tables().literals, r#"["kept"]"#);
 }
 
 #[test]
 fn of_an_object_only_one_field_is_kept() {
-    let mut out = Builder::new();
+    let mut out = Builder::new(0);
     out.array();
     let mark = out.mark();
     out.object();

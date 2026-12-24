@@ -101,13 +101,12 @@ pub fn parse(source: &[u8], loose: bool) -> Result<Parsed, String> {
     let source = std::str::from_utf8(source).map_err(|error| error.to_string())?;
     Ok(match rsvelte_svelte_compile::parse(source, loose) {
         Ok(syntax_tree) => {
-            let rsvelte_svelte_compile::Transfer {
+            let rsvelte_svelte_compile::Tables {
                 tokens,
                 literals,
                 kinds,
                 keys,
-                ..
-            } = syntax_tree.transfer;
+            } = syntax_tree.transfer.into_tables();
             Parsed {
                 tokens: Some(tokens),
                 literals: Some(literals),
