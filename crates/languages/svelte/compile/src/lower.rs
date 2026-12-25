@@ -147,11 +147,13 @@ pub(crate) fn lower_with_facts<'o>(
                 .source_type
                 .is_typescript()
         });
-    if typescript {
-        rsvelte_typescript_compile::strip::Strip::new(allocator).visit_program(&mut program);
-    }
-    if let Some(mut unlocate) = shorthand_names::Unlocate::of(component) {
-        unlocate.visit_program(&mut program);
+    // Both walk the whole output, so a component that needs both walks it once.
+    let mut strip = rsvelte_typescript_compile::strip::Strip::new(allocator);
+    match (typescript, shorthand_names::Unlocate::of(component)) {
+        (true, Some(unlocate)) => strip.with_spans(unlocate).visit_program(&mut program),
+        (true, None) => strip.visit_program(&mut program),
+        (false, Some(mut unlocate)) => unlocate.visit_program(&mut program),
+        (false, None) => {}
     }
     Ok(program)
 }

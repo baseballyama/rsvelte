@@ -7,6 +7,7 @@ use oxc_ast_visit::VisitMut;
 use oxc_span::{GetSpan, SPAN, Span};
 use rsvelte_svelte_semantic::compiler_syntax_tree::{AttributeValue, StyleValue};
 use rsvelte_svelte_semantic::input::ComponentInput;
+use rsvelte_typescript_compile::strip::SpanVisit;
 
 /// Each output node inside a name a directive spells, unmapped.
 pub(super) struct Unlocate(Vec<Span>);
@@ -42,10 +43,16 @@ impl Unlocate {
     }
 }
 
-impl VisitMut<'_> for Unlocate {
+impl SpanVisit for Unlocate {
     fn visit_span(&mut self, it: &mut Span) {
         if !it.is_empty() && self.holds(*it) {
             *it = SPAN;
         }
+    }
+}
+
+impl VisitMut<'_> for Unlocate {
+    fn visit_span(&mut self, it: &mut Span) {
+        SpanVisit::visit_span(self, it);
     }
 }

@@ -19,15 +19,26 @@ use oxc_syntax::scope::ScopeFlags;
 pub use crate::erased_comments::ErasedComments;
 use crate::instantiation::Instantiation;
 
+/// What a [`Strip`] also does to the span of each node it keeps, in the same walk.
+pub trait SpanVisit {
+    fn visit_span(&mut self, it: &mut Span);
+}
+
+impl SpanVisit for () {
+    #[inline]
+    fn visit_span(&mut self, _: &mut Span) {}
+}
+
 /// Erases the types of every node it visits.
-pub struct Strip<'a> {
+pub struct Strip<'a, S: SpanVisit = ()> {
     allocator: &'a Allocator,
     /// Whether an import or export of types only stays, emptied, as `verbatimModuleSyntax` keeps
     /// it.
     verbatim: bool,
+    spans: S,
 }
 
-impl std::fmt::Debug for Strip<'_> {
+impl<S: SpanVisit> std::fmt::Debug for Strip<'_, S> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Strip").finish_non_exhaustive()
     }
@@ -39,6 +50,7 @@ impl<'a> Strip<'a> {
         Self {
             allocator,
             verbatim: false,
+            spans: (),
         }
     }
 
@@ -49,6 +61,18 @@ impl<'a> Strip<'a> {
         Self {
             allocator,
             verbatim: true,
+            spans: (),
+        }
+    }
+
+    /// This [`Strip`], which also passes the span of each node it keeps to `spans`, as a walk of
+    /// the stripped tree would.
+    #[must_use]
+    pub const fn with_spans<S: SpanVisit>(self, spans: S) -> Strip<'a, S> {
+        Strip {
+            allocator: self.allocator,
+            verbatim: self.verbatim,
+            spans,
         }
     }
 }
@@ -315,7 +339,11 @@ pub fn strips(statement: &Statement<'_>) -> bool {
     is_type_only(statement) || is_ambient_enum(statement)
 }
 
-impl<'a> VisitMut<'a> for Strip<'a> {
+impl<'a, S: SpanVisit> VisitMut<'a> for Strip<'a, S> {
+    fn visit_span(&mut self, it: &mut Span) {
+        self.spans.visit_span(it);
+    }
+
     fn visit_statements(&mut self, it: &mut ArenaVec<'a, Statement<'a>>) {
         if self.verbatim {
             it.retain(|s| !is_type_declaration(s) && !is_ambient_enum(s));
@@ -330,10 +358,12 @@ impl<'a> VisitMut<'a> for Strip<'a> {
         it: &mut ArenaVec<'a, ImportDeclarationSpecifier<'a>>,
     ) {
         it.retain(|s| !is_type_import(s));
+        walk_mut::walk_import_declaration_specifiers(self, it);
     }
 
     fn visit_export_specifiers(&mut self, it: &mut ArenaVec<'a, ExportSpecifier<'a>>) {
         it.retain(|s| !is_type_export(s));
+        walk_mut::walk_export_specifiers(self, it);
     }
 
     fn visit_expression(&mut self, it: &mut Expression<'a>) {
