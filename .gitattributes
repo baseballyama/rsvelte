@@ -1,0 +1,2 @@
+# The packs frame each file by its byte length, so no checkout may change their line endings.
+*.pack -text

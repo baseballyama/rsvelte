@@ -63,3 +63,17 @@ npm trusted publishing cannot create a package. Before the first release, publis
 package once by hand. Then add this repository's release workflow as its trusted publisher on
 npmjs.com, and check "Allow npm publish". Without it npm accepts only `npm stage publish`, and
 the workflow's `npm publish` fails with 403.
+
+## Profile-guided optimization
+
+Each platform builds its programs and addon with `node tools/release/pgo.ts build --target
+<triple>`. The script first builds them instrumented. Then the program and the addon each run
+`rsvelte format` twice (default and other options), `rsvelte lint` and `rsvelte typecheck` over
+the corpus sources in [`pgo-training.json`](pgo-training.json). Last, it merges the profiles and
+builds again with them. Measure speed on the sources that list leaves out. On x86_64 macOS the
+training runs under Rosetta.
+
+The second build uses the profile only where it compiles a function exactly as the first did, so
+the two builds differ in `RUSTFLAGS` alone (`pgo.test.ts`). The script fails when the training
+counted almost nothing. It also fails when the second build finds no profile for more than 10,000
+functions, which a change to one build's cargo settings causes.
