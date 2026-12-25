@@ -73,14 +73,16 @@ jobs:
       fail-fast: true
       matrix:
         include:
-          - { target: aarch64-apple-darwin, runner: macos-15 }
-          - { target: x86_64-apple-darwin, runner: macos-15 }
+          - { target: aarch64-apple-darwin, runner: macos-15, node: arm64 }
+          # Rosetta runs the training, so Node.js is x64 to load the x64 addon.
+          - { target: x86_64-apple-darwin, runner: macos-15, node: x64 }
           # The oldest Ubuntu runner, so the binaries need the oldest glibc.
-          - { target: aarch64-unknown-linux-gnu, runner: ubuntu-22.04-arm }
-          - { target: x86_64-unknown-linux-gnu, runner: ubuntu-22.04 }
-          - { target: x86_64-pc-windows-msvc, runner: windows-2025 }
+          - { target: aarch64-unknown-linux-gnu, runner: ubuntu-22.04-arm, node: arm64 }
+          - { target: x86_64-unknown-linux-gnu, runner: ubuntu-22.04, node: x64 }
+          - { target: x86_64-pc-windows-msvc, runner: windows-2025, node: x64 }
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
+    # Profile-guided optimization builds everything twice and trains in between.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -93,13 +95,26 @@ jobs:
       # The oxc checkout that cargo makes has paths past Windows' 260 characters.
       - if: runner.os == 'Windows'
         run: git config --global core.longpaths true
+      # llvm-profdata merges the training's profiles.
+      - run: rustup component add llvm-tools
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          architecture: ${{ matrix.node }}
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      # Svelte and TypeScript for the training's typecheck project.
+      - run: pnpm install --frozen-lockfile --filter @rsvelte-experimental/workspace
+      # The training reads corpus/svelte/*/inputs.pack, plain files of this checkout.
+      - name: Build the programs and the Node.js addon with profile-guided optimization
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: node tools/release/pgo.ts build --target "$TARGET"
       - shell: bash
         env:
           TARGET: ${{ matrix.target }}
         run: |
-          cargo build --profile dist --locked --target "$TARGET" \
-            -p rsvelte_command_line -p rsvelte_svelte_typescript_projection \
-            --bin rsvelte --bin rsvelte-svelte-content-mapper
           extension=""
           if [ "$RUNNER_OS" = Windows ]; then extension=.exe; fi
           mkdir -p "artifacts/$TARGET"
@@ -107,13 +122,10 @@ jobs:
             cp "target/$TARGET/dist/$program$extension" "artifacts/$TARGET/"
           done
           "artifacts/$TARGET/rsvelte$extension" --version
-      # Apart from the programs' build, so that the addon's dependencies do not change their features.
-      - name: Build the Node.js addon
-        shell: bash
+      - shell: bash
         env:
           TARGET: ${{ matrix.target }}
         run: |
-          cargo build --profile dist --locked --target "$TARGET" -p rsvelte_node --lib
           case "$TARGET" in
             *windows*) addon=rsvelte_node.dll ;;
             *apple*) addon=librsvelte_node.dylib ;;
