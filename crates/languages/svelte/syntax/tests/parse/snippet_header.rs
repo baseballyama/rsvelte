@@ -3,7 +3,7 @@
 
 use rsvelte_svelte_syntax::parse::parse;
 
-const TS: &str = "<script lang=\"ts\"></script>";
+const TYPESCRIPT_SCRIPT: &str = "<script lang=\"ts\"></script>";
 
 #[test]
 fn a_bracket_inside_a_literal_or_a_comment_stays_in_the_list() {
@@ -15,8 +15,10 @@ fn a_bracket_inside_a_literal_or_a_comment_stays_in_the_list() {
         "{#snippet row(a = /\\)/)}<p>{a}</p>{/snippet}".to_owned(),
         "{#snippet row(a = `)`)}<p>{a}</p>{/snippet}".to_owned(),
         "{#snippet row(a = \"(\")}<p>{a}</p>{/snippet}".to_owned(),
-        format!("{TS}{{#snippet row(cb: (x: ')') => void)}}<p>{{cb}}</p>{{/snippet}}"),
-        format!("{TS}{{#snippet foo<T extends '>'>(x: T)}}<p>{{x}}</p>{{/snippet}}"),
+        format!(
+            "{TYPESCRIPT_SCRIPT}{{#snippet row(cb: (x: ')') => void)}}<p>{{cb}}</p>{{/snippet}}"
+        ),
+        format!("{TYPESCRIPT_SCRIPT}{{#snippet foo<T extends '>'>(x: T)}}<p>{{x}}</p>{{/snippet}}"),
     ] {
         if let Err(error) = parse(&source) {
             panic!("{source:?}: {} at {}", error.code, error.span.start_offset);
@@ -29,12 +31,14 @@ fn a_header_acorn_cannot_read_fails_where_acorn_stops() {
     // What svelte 5.62.0 reports, in bytes of each source.
     for (source, code, at) in [
         (
-            format!("{TS}{{#snippet foo<T extends \"abc>(x: T)}}<p>{{x}}</p>{{/snippet}}"),
+            format!(
+                "{TYPESCRIPT_SCRIPT}{{#snippet foo<T extends \"abc>(x: T)}}<p>{{x}}</p>{{/snippet}}"
+            ),
             "js_parse_error",
             51,
         ),
         (
-            format!("{TS}{{#snippet s<}}x{{/snippet}}"),
+            format!("{TYPESCRIPT_SCRIPT}{{#snippet s<}}x{{/snippet}}"),
             "js_parse_error",
             39,
         ),
