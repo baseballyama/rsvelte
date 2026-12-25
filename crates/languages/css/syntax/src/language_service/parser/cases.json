@@ -1,0 +1,584 @@
+[
+	{
+		"sheet": "a { color }",
+		"tree": "Stylesheet 0..9\n  Ruleset 0..9\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..9\n      Declaration 4..9\n        Property 4..9\n          Identifier 4..9\n",
+		"errors": [
+			"11..11 css-semicolonexpected semi-colon expected",
+			"10..11 css-colonexpected colon expected"
+		]
+	},
+	{
+		"sheet": "a { color: }",
+		"tree": "Stylesheet 0..12\n  Ruleset 0..12\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..12\n      Declaration 4..10\n        Property 4..9\n          Identifier 4..9\n",
+		"errors": ["11..12 css-propertyvalueexpected property value expected"]
+	},
+	{
+		"sheet": "a { color: red",
+		"tree": "Stylesheet 0..14\n  Ruleset 0..14\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..14\n      Declaration 4..14\n        Property 4..9\n          Identifier 4..9\n        Expression 11..14\n          BinaryExpression 11..14\n            Term 11..14\n              Identifier 11..14\n",
+		"errors": ["14..14 css-semicolonexpected semi-colon expected"]
+	},
+	{
+		"sheet": "a { color: red; } }",
+		"tree": "Stylesheet 0..19\n  Ruleset 0..17\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..17\n      Declaration 4..14\n        Property 4..9\n          Identifier 4..9\n        Expression 11..14\n          BinaryExpression 11..14\n            Term 11..14\n              Identifier 11..14\n",
+		"errors": ["18..19 css-ruleorselectorexpected at-rule or selector expected"]
+	},
+	{
+		"sheet": "a b { c: d e f; g: h !important }",
+		"tree": "Stylesheet 0..33\n  Ruleset 0..33\n    List 0..3\n      Selector 0..3\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n        SimpleSelector 2..3\n          ElementNameSelector 2..3\n            Identifier 2..3\n    Declarations 4..33\n      Declaration 6..14\n        Property 6..7\n          Identifier 6..7\n        Expression 9..14\n          BinaryExpression 9..10\n            Term 9..10\n              Identifier 9..10\n          BinaryExpression 11..12\n            Term 11..12\n              Identifier 11..12\n          BinaryExpression 13..14\n            Term 13..14\n              Identifier 13..14\n      Declaration 16..31\n        Property 16..17\n          Identifier 16..17\n        Expression 19..20\n          BinaryExpression 19..20\n            Term 19..20\n              Identifier 19..20\n        Prio 21..31\n",
+		"errors": []
+	},
+	{
+		"sheet": "a, { b: c }",
+		"tree": "Stylesheet 0..11\n  Ruleset 0..2\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n  Ruleset 5..11\n    List 5..6\n      Selector 5..6\n        SimpleSelector 5..6\n          ElementNameSelector 5..6\n            Identifier 5..6\n",
+		"errors": ["3..4 css-selectorexpected selector expected", "6..7 css-lcurlyexpected { expected"]
+	},
+	{
+		"sheet": "a { b: c } @media screen and (min-width: 10px) { d { e: f } }",
+		"tree": "Stylesheet 0..61\n  Ruleset 0..10\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..10\n      Declaration 4..8\n        Property 4..5\n          Identifier 4..5\n        Expression 7..8\n          BinaryExpression 7..8\n            Term 7..8\n              Identifier 7..8\n  Media 11..61\n    Undefined 18..46\n      MediaQuery 18..46\n        Identifier 18..24\n        MediaCondition 29..46\n          MediaFeature 30..45\n            Identifier 30..39\n            NumericValue 41..45\n    Declarations 47..61\n      Ruleset 49..59\n        List 49..50\n          Selector 49..50\n            SimpleSelector 49..50\n              ElementNameSelector 49..50\n                Identifier 49..50\n        Declarations 51..59\n          Declaration 53..57\n            Property 53..54\n              Identifier 53..54\n            Expression 56..57\n              BinaryExpression 56..57\n                Term 56..57\n                  Identifier 56..57\n",
+		"errors": []
+	},
+	{
+		"sheet": "@media (min-width: ) { a {} }",
+		"tree": "Stylesheet 0..29\n  Media 0..29\n    Undefined 7..20\n      MediaQuery 7..20\n        MediaCondition 7..20\n          MediaFeature 8..18\n            Identifier 8..17\n    Declarations 21..29\n      Ruleset 23..27\n        List 23..24\n          Selector 23..24\n            SimpleSelector 23..24\n              ElementNameSelector 23..24\n                Identifier 23..24\n        Declarations 25..27\n",
+		"errors": ["19..20 css-termexpected term expected"]
+	},
+	{
+		"sheet": "@media screen and { a {} }",
+		"tree": "Stylesheet 0..26\n  Media 0..26\n    Undefined 7..17\n      MediaQuery 7..17\n        Identifier 7..13\n        MediaCondition 18..18\n    Declarations 18..26\n      Ruleset 20..24\n        List 20..21\n          Selector 20..21\n            SimpleSelector 20..21\n              ElementNameSelector 20..21\n                Identifier 20..21\n        Declarations 22..24\n",
+		"errors": ["18..19 css-lparentexpected ( expected"]
+	},
+	{
+		"sheet": "@import url(x.css) screen;",
+		"tree": "Stylesheet 0..26\n  Import 0..25\n    URILiteral 8..18\n      Undefined 12..17\n    Undefined 19..25\n      MediaQuery 19..25\n        Identifier 19..25\n",
+		"errors": []
+	},
+	{
+		"sheet": "@import 'x.css'",
+		"tree": "Stylesheet 0..15\n  Import 0..15\n    StringLiteral 8..15\n",
+		"errors": []
+	},
+	{
+		"sheet": "@import ;",
+		"tree": "Stylesheet 0..9\n  Import 0..7\n",
+		"errors": ["8..9 css-uriorstringexpected uri or string expected"]
+	},
+	{
+		"sheet": "@charset 'utf-8';",
+		"tree": "Stylesheet 0..17\n  Undefined 0..17\n",
+		"errors": []
+	},
+	{
+		"sheet": "@charset x;",
+		"tree": "Stylesheet 0..11\n  Undefined 0..8\n  Ruleset 9..11\n    List 9..10\n      Selector 9..10\n        SimpleSelector 9..10\n          ElementNameSelector 9..10\n            Identifier 9..10\n",
+		"errors": [
+			"9..10 css-identifierexpected identifier expected",
+			"10..11 css-lcurlyexpected { expected"
+		]
+	},
+	{
+		"sheet": "@namespace svg url(x);",
+		"tree": "Stylesheet 0..22\n  Namespace 0..22\n    Identifier 11..14\n    URILiteral 15..21\n      Undefined 19..20\n",
+		"errors": []
+	},
+	{
+		"sheet": "@namespace ;",
+		"tree": "Stylesheet 0..12\n  Namespace 0..12\n",
+		"errors": ["11..12 css-uriexpected URI expected"]
+	},
+	{
+		"sheet": "@font-face { font-family: x; src: url(y) }",
+		"tree": "Stylesheet 0..42\n  FontFace 0..42\n    Declarations 11..42\n      Declaration 13..27\n        Property 13..24\n          Identifier 13..24\n        Expression 26..27\n          BinaryExpression 26..27\n            Term 26..27\n              Identifier 26..27\n      Declaration 29..40\n        Property 29..32\n          Identifier 29..32\n        Expression 34..40\n          BinaryExpression 34..40\n            Term 34..40\n              URILiteral 34..40\n                Undefined 38..39\n",
+		"errors": []
+	},
+	{
+		"sheet": "@font-face x { }",
+		"tree": "Stylesheet 0..16\n  FontFace 0..16\n",
+		"errors": ["11..12 css-lcurlyexpected { expected"]
+	},
+	{
+		"sheet": "@keyframes k { from { a: b } 50% { c: d } to {} }",
+		"tree": "Stylesheet 0..49\n  Keyframe 0..49\n    Identifier 11..12\n    Undefined 0..10\n    Declarations 13..49\n      KeyframeSelector 15..28\n        Identifier 15..19\n        Declarations 20..28\n          Declaration 22..26\n            Property 22..23\n              Identifier 22..23\n            Expression 25..26\n              BinaryExpression 25..26\n                Term 25..26\n                  Identifier 25..26\n      KeyframeSelector 29..41\n        Declarations 33..41\n          Declaration 35..39\n            Property 35..36\n              Identifier 35..36\n            Expression 38..39\n              BinaryExpression 38..39\n                Term 38..39\n                  Identifier 38..39\n      KeyframeSelector 42..47\n        Identifier 42..44\n        Declarations 45..47\n",
+		"errors": []
+	},
+	{
+		"sheet": "@keyframes { }",
+		"tree": "Stylesheet 0..14\n  Keyframe 0..14\n    Undefined 0..10\n",
+		"errors": ["11..12 css-identifierexpected identifier expected"]
+	},
+	{
+		"sheet": "@-ms-keyframes k { }",
+		"tree": "Stylesheet 0..20\n  Keyframe 0..20\n    Identifier 15..16\n    Undefined 0..14\n    Declarations 17..20\n",
+		"errors": []
+	},
+	{
+		"sheet": "@keyframes k { 10%, { } }",
+		"tree": "Stylesheet 0..25\n  Keyframe 0..23\n    Identifier 11..12\n    Undefined 0..10\n    Declarations 13..23\n      KeyframeSelector 15..19\n",
+		"errors": [
+			"24..25 css-ruleorselectorexpected at-rule or selector expected",
+			"20..21 css-percentageexpected percentage expected"
+		]
+	},
+	{
+		"sheet": "@supports (display: grid) and (not (display: inline-grid)) { a { b: c } }",
+		"tree": "Stylesheet 0..73\n  Supports 0..73\n    SupportsCondition 10..58\n      SupportsCondition 10..25\n        Declaration 11..24\n          Property 11..18\n            Identifier 11..18\n          Expression 20..24\n            BinaryExpression 20..24\n              Term 20..24\n                Identifier 20..24\n      SupportsCondition 30..58\n    Declarations 59..73\n      Ruleset 61..71\n        List 61..62\n          Selector 61..62\n            SimpleSelector 61..62\n              ElementNameSelector 61..62\n                Identifier 61..62\n        Declarations 63..71\n          Declaration 65..69\n            Property 65..66\n              Identifier 65..66\n            Expression 68..69\n              BinaryExpression 68..69\n                Term 68..69\n                  Identifier 68..69\n",
+		"errors": []
+	},
+	{
+		"sheet": "@supports display: grid { }",
+		"tree": "Stylesheet 0..9\n  Supports 0..9\n    SupportsCondition 10..10\n      SupportsCondition 10..10\n",
+		"errors": ["27..27 css-lcurlyexpected { expected", "10..17 css-lparentexpected ( expected"]
+	},
+	{
+		"sheet": "@supports selector(a > b) { }",
+		"tree": "Stylesheet 0..29\n  Supports 0..29\n    SupportsCondition 10..25\n      SupportsCondition 10..25\n    Declarations 26..29\n",
+		"errors": []
+	},
+	{
+		"sheet": "@layer a, b;",
+		"tree": "Stylesheet 0..12\n  Layer 0..12\n    LayerNameList 7..11\n      LayerName 7..8\n        Identifier 7..8\n      LayerName 10..11\n        Identifier 10..11\n",
+		"errors": []
+	},
+	{
+		"sheet": "@layer a.b { c { d: e } }",
+		"tree": "Stylesheet 0..25\n  Layer 0..25\n    LayerNameList 7..10\n      LayerName 7..10\n        Identifier 7..8\n        Identifier 9..10\n    Declarations 11..25\n      Ruleset 13..23\n        List 13..14\n          Selector 13..14\n            SimpleSelector 13..14\n              ElementNameSelector 13..14\n                Identifier 13..14\n        Declarations 15..23\n          Declaration 17..21\n            Property 17..18\n              Identifier 17..18\n            Expression 20..21\n              BinaryExpression 20..21\n                Term 20..21\n                  Identifier 20..21\n",
+		"errors": []
+	},
+	{
+		"sheet": "@layer a, b { }",
+		"tree": "Stylesheet 0..15\n  Layer 0..11\n    LayerNameList 7..11\n      LayerName 7..8\n        Identifier 7..8\n      LayerName 10..11\n        Identifier 10..11\n",
+		"errors": ["12..13 css-semicolonexpected semi-colon expected"]
+	},
+	{
+		"sheet": "@layer a. b;",
+		"tree": "Stylesheet 0..12\n  Layer 0..9\n    LayerNameList 7..9\n      LayerName 7..9\n        Identifier 7..8\n  Ruleset 10..12\n    List 10..11\n      Selector 10..11\n        SimpleSelector 10..11\n          ElementNameSelector 10..11\n            Identifier 10..11\n",
+		"errors": [
+			"10..11 css-identifierexpected identifier expected",
+			"11..12 css-lcurlyexpected { expected"
+		]
+	},
+	{
+		"sheet": "@property --x { syntax: '<length>'; inherits: false; initial-value: 0px }",
+		"tree": "Stylesheet 0..73\n  PropertyAtRule 0..73\n    Identifier 10..13\n    Declarations 14..73\n      Declaration 16..34\n        Property 16..22\n          Identifier 16..22\n        Expression 24..34\n          BinaryExpression 24..34\n            Term 24..34\n              StringLiteral 24..34\n      Declaration 36..51\n        Property 36..44\n          Identifier 36..44\n        Expression 46..51\n          BinaryExpression 46..51\n            Term 46..51\n              Identifier 46..51\n      Declaration 53..71\n        Property 53..66\n          Identifier 53..66\n        Expression 68..71\n          BinaryExpression 68..71\n            Term 68..71\n              NumericValue 68..71\n",
+		"errors": []
+	},
+	{
+		"sheet": "@property x { }",
+		"tree": "Stylesheet 0..15\n  PropertyAtRule 0..9\n  Ruleset 10..15\n    List 10..11\n      Selector 10..11\n        SimpleSelector 10..11\n          ElementNameSelector 10..11\n            Identifier 10..11\n    Declarations 12..15\n",
+		"errors": ["10..11 css-identifierexpected identifier expected"]
+	},
+	{
+		"sheet": "@container card (min-width: 400px) { a { b: c } }",
+		"tree": "Stylesheet 0..49\n  Container 0..49\n    Identifier 11..15\n    Undefined 16..34\n      Undefined 16..34\n        MediaFeature 17..33\n          Identifier 17..26\n          NumericValue 28..33\n    Declarations 35..49\n      Ruleset 37..47\n        List 37..38\n          Selector 37..38\n            SimpleSelector 37..38\n              ElementNameSelector 37..38\n                Identifier 37..38\n        Declarations 39..47\n          Declaration 41..45\n            Property 41..42\n              Identifier 41..42\n            Expression 44..45\n              BinaryExpression 44..45\n                Term 44..45\n                  Identifier 44..45\n",
+		"errors": []
+	},
+	{
+		"sheet": "@container style(--x: 1) { }",
+		"tree": "Stylesheet 0..28\n  Container 0..28\n    Identifier 11..16\n    Undefined 16..24\n      Undefined 16..24\n        MediaFeature 17..23\n          Identifier 17..20\n          NumericValue 22..23\n    Declarations 25..28\n",
+		"errors": []
+	},
+	{
+		"sheet": "@container (width > 10px) and (height < 5px) { }",
+		"tree": "Stylesheet 0..48\n  Container 0..48\n    Undefined 11..44\n      Undefined 11..25\n        MediaFeature 12..24\n          Identifier 12..17\n          NumericValue 20..24\n      Undefined 30..44\n        MediaFeature 31..43\n          Identifier 31..37\n          NumericValue 40..43\n    Declarations 45..48\n",
+		"errors": []
+	},
+	{
+		"sheet": "@scope (.a) to (.b) { c { d: e } }",
+		"tree": "Stylesheet 0..34\n  Scope 0..34\n    Scope 7..19\n      SelectorList 8..10\n        Selector 8..10\n          SimpleSelector 8..10\n            ClassSelector 8..10\n              Identifier 9..10\n      SelectorList 16..18\n        Selector 16..18\n          SimpleSelector 16..18\n            ClassSelector 16..18\n              Identifier 17..18\n    Declarations 20..34\n      Ruleset 22..32\n        List 22..23\n          Selector 22..23\n            SimpleSelector 22..23\n              ElementNameSelector 22..23\n                Identifier 22..23\n        Declarations 24..32\n          Declaration 26..30\n            Property 26..27\n              Identifier 26..27\n            Expression 29..30\n              BinaryExpression 29..30\n                Term 29..30\n                  Identifier 29..30\n",
+		"errors": []
+	},
+	{
+		"sheet": "@scope (.a { }",
+		"tree": "Stylesheet 0..14\n  Scope 0..14\n    Scope 7..10\n      SelectorList 8..10\n        Selector 8..10\n          SimpleSelector 8..10\n            ClassSelector 8..10\n              Identifier 9..10\n    Declarations 11..14\n",
+		"errors": ["11..12 css-rparentexpected ) expected"]
+	},
+	{
+		"sheet": "@page :first { margin: 1in; @top-left { content: 'x' } }",
+		"tree": "Stylesheet 0..56\n  Page 0..56\n    Undefined 6..12\n      Identifier 7..12\n    Declarations 13..56\n      Declaration 15..26\n        Property 15..21\n          Identifier 15..21\n        Expression 23..26\n          BinaryExpression 23..26\n            Term 23..26\n              NumericValue 23..26\n      PageBoxMarginBox 28..54\n        Declarations 38..54\n          Declaration 40..52\n            Property 40..47\n              Identifier 40..47\n            Expression 49..52\n              BinaryExpression 49..52\n                Term 49..52\n                  StringLiteral 49..52\n",
+		"errors": []
+	},
+	{
+		"sheet": "@page { @foo { } }",
+		"tree": "Stylesheet 0..18\n  Page 0..18\n    Declarations 6..18\n      PageBoxMarginBox 8..16\n        Declarations 13..16\n",
+		"errors": ["8..12 css-unknownatrule at-rule unknown"]
+	},
+	{
+		"sheet": "@starting-style { a { b: c } }",
+		"tree": "Stylesheet 0..30\n  StartingStyleAtRule 0..30\n    Declarations 16..30\n      Ruleset 18..28\n        List 18..19\n          Selector 18..19\n            SimpleSelector 18..19\n              ElementNameSelector 18..19\n                Identifier 18..19\n        Declarations 20..28\n          Declaration 22..26\n            Property 22..23\n              Identifier 22..23\n            Expression 25..26\n              BinaryExpression 25..26\n                Term 25..26\n                  Identifier 25..26\n",
+		"errors": []
+	},
+	{
+		"sheet": "@-moz-document url-prefix() { a { b: c } }",
+		"tree": "Stylesheet 0..42\n  Document 0..42\n    Declarations 28..42\n      Ruleset 30..40\n        List 30..31\n          Selector 30..31\n            SimpleSelector 30..31\n              ElementNameSelector 30..31\n                Identifier 30..31\n        Declarations 32..40\n          Declaration 34..38\n            Property 34..35\n              Identifier 34..35\n            Expression 37..38\n              BinaryExpression 37..38\n                Term 37..38\n                  Identifier 37..38\n",
+		"errors": []
+	},
+	{
+		"sheet": "@unknown foo bar;",
+		"tree": "Stylesheet 0..17\n  UnknownAtRule 0..8\n    Undefined 0..8\n",
+		"errors": []
+	},
+	{
+		"sheet": "@unknown { a { b } }",
+		"tree": "Stylesheet 0..20\n  UnknownAtRule 0..8\n    Undefined 0..8\n",
+		"errors": []
+	},
+	{
+		"sheet": "@unknown ( ;",
+		"tree": "Stylesheet 0..12\n  UnknownAtRule 0..12\n    Undefined 0..8\n",
+		"errors": ["12..12 css-rparentexpected ) expected"]
+	},
+	{
+		"sheet": "@unknown ] ;",
+		"tree": "Stylesheet 0..12\n  UnknownAtRule 0..8\n    Undefined 0..8\n",
+		"errors": ["9..10 css-rbracketexpected [ expected"]
+	},
+	{
+		"sheet": "@unknown ) ;",
+		"tree": "Stylesheet 0..12\n  UnknownAtRule 0..8\n    Undefined 0..8\n",
+		"errors": ["9..10 css-lparentexpected ( expected"]
+	},
+	{
+		"sheet": "a { --x: { b: c }; }",
+		"tree": "Stylesheet 0..20\n  Ruleset 0..20\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..20\n      CustomPropertyDeclaration 4..17\n        Property 4..7\n          Identifier 4..7\n        CustomPropertySet 9..17\n          Declarations 9..17\n            Declaration 11..15\n              Property 11..12\n                Identifier 11..12\n              Expression 14..15\n                BinaryExpression 14..15\n                  Term 14..15\n                    Identifier 14..15\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { --x: ; }",
+		"tree": "Stylesheet 0..12\n  Ruleset 0..12\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..12\n      CustomPropertyDeclaration 4..8\n        Property 4..7\n          Identifier 4..7\n        Undefined 9..9\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { --x:; }",
+		"tree": "Stylesheet 0..11\n  Ruleset 0..11\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..11\n      CustomPropertyDeclaration 4..8\n        Property 4..7\n          Identifier 4..7\n        Undefined 8..8\n",
+		"errors": ["8..9 css-propertyvalueexpected property value expected"]
+	},
+	{
+		"sheet": "a { --x: 1px 2px !important; }",
+		"tree": "Stylesheet 0..30\n  Ruleset 0..30\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..30\n      CustomPropertyDeclaration 4..27\n        Property 4..7\n          Identifier 4..7\n        Expression 9..16\n          BinaryExpression 9..12\n            Term 9..12\n              NumericValue 9..12\n          BinaryExpression 13..16\n            Term 13..16\n              NumericValue 13..16\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { --x: [ ; }",
+		"tree": "Stylesheet 0..14\n  Ruleset 0..14\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..14\n      CustomPropertyDeclaration 4..12\n        Property 4..7\n          Identifier 4..7\n        Undefined 9..12\n",
+		"errors": ["13..14 css-lcurlyexpected { expected"]
+	},
+	{
+		"sheet": "a { --x: ) ; }",
+		"tree": "Stylesheet 0..14\n  Ruleset 0..12\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..12\n      CustomPropertyDeclaration 4..8\n        Property 4..7\n          Identifier 4..7\n        Undefined 9..9\n",
+		"errors": [
+			"13..14 css-ruleorselectorexpected at-rule or selector expected",
+			"9..10 css-lparentexpected ( expected"
+		]
+	},
+	{
+		"sheet": "a { --x: ( }",
+		"tree": "Stylesheet 0..12\n  Ruleset 0..12\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..12\n      CustomPropertyDeclaration 4..10\n        Property 4..7\n          Identifier 4..7\n        Undefined 9..10\n",
+		"errors": ["11..12 css-lcurlyexpected { expected"]
+	},
+	{
+		"sheet": "a { --x }",
+		"tree": "Stylesheet 0..7\n  Ruleset 0..7\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..7\n      CustomPropertyDeclaration 4..7\n        Property 4..7\n          Identifier 4..7\n",
+		"errors": [
+			"9..9 css-semicolonexpected semi-colon expected",
+			"8..9 css-colonexpected colon expected"
+		]
+	},
+	{
+		"sheet": "a { b: rgb(1, 2, 3) url( x ) url('y') u+0025-00ff #fff #ab #abcd }",
+		"tree": "Stylesheet 0..66\n  Ruleset 0..66\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..66\n      Declaration 4..54\n        Property 4..5\n          Identifier 4..5\n        Expression 7..54\n          BinaryExpression 7..19\n            Term 7..19\n              Function 7..19\n                Identifier 7..10\n                List 11..18\n                  FunctionArgument 11..12\n                    Expression 11..12\n                      BinaryExpression 11..12\n                        Term 11..12\n                          NumericValue 11..12\n                  FunctionArgument 14..15\n                    Expression 14..15\n                      BinaryExpression 14..15\n                        Term 14..15\n                          NumericValue 14..15\n                  FunctionArgument 17..18\n                    Expression 17..18\n                      BinaryExpression 17..18\n                        Term 17..18\n                          NumericValue 17..18\n          BinaryExpression 20..28\n            Term 20..28\n              URILiteral 20..28\n                Undefined 25..26\n          BinaryExpression 29..37\n            Term 29..37\n              URILiteral 29..37\n                Undefined 33..36\n          BinaryExpression 38..49\n            Term 38..49\n              UnicodeRange 38..49\n          BinaryExpression 50..54\n            Term 50..54\n              HexColorValue 50..54\n",
+		"errors": ["55..58 css-semicolonexpected semi-colon expected"]
+	},
+	{
+		"sheet": "a { b: calc(1px + (2px * 3)) }",
+		"tree": "Stylesheet 0..30\n  Ruleset 0..30\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..30\n      Declaration 4..28\n        Property 4..5\n          Identifier 4..5\n        Expression 7..28\n          BinaryExpression 7..28\n            Term 7..28\n              Function 7..28\n                Identifier 7..11\n                List 12..27\n                  FunctionArgument 12..27\n                    Expression 12..27\n                      BinaryExpression 12..27\n                        Term 12..15\n                          NumericValue 12..15\n                        Operator 16..17\n                        Term 18..27\n                          Undefined 18..27\n                            Expression 19..26\n                              BinaryExpression 19..26\n                                Term 19..22\n                                  NumericValue 19..22\n                                Operator 23..24\n                                Term 25..26\n                                  NumericValue 25..26\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { b: f(1,,2) }",
+		"tree": "Stylesheet 0..16\n  Ruleset 0..16\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..16\n      Declaration 4..14\n        Property 4..5\n          Identifier 4..5\n        Expression 7..14\n          BinaryExpression 7..14\n            Term 7..14\n              Function 7..14\n                Identifier 7..8\n                List 9..13\n                  FunctionArgument 9..10\n                    Expression 9..10\n                      BinaryExpression 9..10\n                        Term 9..10\n                          NumericValue 9..10\n                  FunctionArgument 12..13\n                    Expression 12..13\n                      BinaryExpression 12..13\n                        Term 12..13\n                          NumericValue 12..13\n",
+		"errors": ["11..12 css-expressionexpected expression expected"]
+	},
+	{
+		"sheet": "a { b: f(1 }",
+		"tree": "Stylesheet 0..12\n  Ruleset 0..12\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..12\n      Declaration 4..10\n        Property 4..5\n          Identifier 4..5\n        Expression 7..10\n          BinaryExpression 7..10\n            Term 7..10\n              Function 7..10\n                Identifier 7..8\n                List 9..10\n                  FunctionArgument 9..10\n                    Expression 9..10\n                      BinaryExpression 9..10\n                        Term 9..10\n                          NumericValue 9..10\n",
+		"errors": ["11..12 css-rparentexpected ) expected"]
+	},
+	{
+		"sheet": "a { b: 1px / }",
+		"tree": "Stylesheet 0..14\n  Ruleset 0..14\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..14\n      Declaration 4..12\n        Property 4..5\n          Identifier 4..5\n        Expression 7..12\n          BinaryExpression 7..12\n            Term 7..10\n              NumericValue 7..10\n            Operator 11..12\n",
+		"errors": ["13..14 css-termexpected term expected"]
+	},
+	{
+		"sheet": "a { b: if(media(width > 1px): 1px; else: 2px) }",
+		"tree": "Stylesheet 0..47\n  Ruleset 0..47\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..47\n      Declaration 4..45\n        Property 4..5\n          Identifier 4..5\n        Expression 7..45\n          BinaryExpression 7..45\n            Term 7..45\n              Function 7..45\n                Identifier 7..9\n                List 10..44\n                  Undefined 10..33\n                    Undefined 10..28\n                      Undefined 10..28\n                        Undefined 10..28\n                          MediaFeature 16..27\n                            Identifier 16..21\n                            NumericValue 24..27\n                    Expression 30..33\n                      BinaryExpression 30..33\n                        Term 30..33\n                          NumericValue 30..33\n                  Undefined 35..44\n                    Undefined 35..39\n                      Identifier 35..39\n                    Expression 41..44\n                      BinaryExpression 41..44\n                        Term 41..44\n                          NumericValue 41..44\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { b: if(style(--x: 1): red; supports(display: grid): blue) }",
+		"tree": "Stylesheet 0..62\n  Ruleset 0..62\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..62\n      Declaration 4..60\n        Property 4..5\n          Identifier 4..5\n        Expression 7..60\n          BinaryExpression 7..60\n            Term 7..60\n              Function 7..60\n                Identifier 7..9\n                List 10..59\n                  Undefined 10..28\n                    Undefined 10..23\n                      Undefined 10..23\n                        Undefined 10..23\n                          Undefined 16..22\n                            CustomPropertyDeclaration 16..22\n                              Property 16..19\n                                Identifier 16..19\n                              Expression 21..22\n                                BinaryExpression 21..22\n                                  Term 21..22\n                                    NumericValue 21..22\n                    Expression 25..28\n                      BinaryExpression 25..28\n                        Term 25..28\n                          Identifier 25..28\n                  Undefined 30..59\n                    Undefined 30..53\n                      Undefined 30..53\n                        Undefined 30..53\n                          Declaration 39..52\n                            Property 39..46\n                              Identifier 39..46\n                            Expression 48..52\n                              BinaryExpression 48..52\n                                Term 48..52\n                                  Identifier 48..52\n                    Expression 55..59\n                      BinaryExpression 55..59\n                        Term 55..59\n                          Identifier 55..59\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { grid-template-columns: [a b] 1fr [c }",
+		"tree": "Stylesheet 0..41\n  Ruleset 0..41\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..41\n      Declaration 4..39\n        Property 4..25\n          Identifier 4..25\n        Expression 27..39\n          BinaryExpression 27..32\n            Term 27..32\n              GridLine 27..32\n                Identifier 28..29\n                Identifier 30..31\n          BinaryExpression 33..36\n            Term 33..36\n              NumericValue 33..36\n          BinaryExpression 37..39\n            Term 37..39\n              GridLine 37..39\n                Identifier 38..39\n",
+		"errors": ["40..41 css-lbracketexpected ] expected"]
+	},
+	{
+		"sheet": "a[b] c[d='e' i] f[g|h=i] [j { }",
+		"tree": "Stylesheet 0..31\n  Ruleset 0..31\n    List 0..27\n      Selector 0..27\n        SimpleSelector 0..4\n          ElementNameSelector 0..1\n            Identifier 0..1\n          AttributeSelector 1..4\n            Identifier 2..3\n        SimpleSelector 5..15\n          ElementNameSelector 5..6\n            Identifier 5..6\n          AttributeSelector 6..15\n            Identifier 7..8\n            Operator 8..9\n            BinaryExpression 9..12\n              Term 9..12\n                StringLiteral 9..12\n        SimpleSelector 16..24\n          ElementNameSelector 16..17\n            Identifier 16..17\n          AttributeSelector 17..24\n            NamespacePrefix 18..20\n              Identifier 18..19\n            Identifier 20..21\n            Operator 21..22\n            BinaryExpression 22..23\n              Term 22..23\n                Identifier 22..23\n        SimpleSelector 25..27\n          AttributeSelector 25..27\n            Identifier 26..27\n    Declarations 28..31\n",
+		"errors": ["28..29 css-lbracketexpected ] expected"]
+	},
+	{
+		"sheet": "a[ ] { }",
+		"tree": "Stylesheet 0..8\n  Ruleset 0..8\n    List 0..2\n      Selector 0..2\n        SimpleSelector 0..2\n          ElementNameSelector 0..1\n            Identifier 0..1\n          AttributeSelector 1..2\n",
+		"errors": ["3..4 css-identifierexpected identifier expected"]
+	},
+	{
+		"sheet": "a:hover::before:not(.b, .c):nth-child(2n + 1 of .d) { }",
+		"tree": "Stylesheet 0..55\n  Ruleset 0..55\n    List 0..51\n      Selector 0..51\n        SimpleSelector 0..51\n          ElementNameSelector 0..1\n            Identifier 0..1\n          PseudoSelector 1..7\n            Identifier 2..7\n          PseudoSelector 7..15\n            Identifier 9..15\n          PseudoSelector 15..27\n            Identifier 16..19\n            SelectorList 20..26\n              Selector 20..22\n                SimpleSelector 20..22\n                  ClassSelector 20..22\n                    Identifier 21..22\n              Selector 24..26\n                SimpleSelector 24..26\n                  ClassSelector 24..26\n                    Identifier 25..26\n          PseudoSelector 27..51\n            Identifier 28..37\n            Term 38..40\n              NumericValue 38..40\n            Term 41..44\n              Undefined 41..42\n              NumericValue 43..44\n            SelectorList 48..50\n              Selector 48..50\n                SimpleSelector 48..50\n                  ClassSelector 48..50\n                    Identifier 49..50\n    Declarations 52..55\n",
+		"errors": []
+	},
+	{
+		"sheet": "a:nth-child(2n+1 of ) { }",
+		"tree": "Stylesheet 0..25\n  Ruleset 0..25\n    List 0..19\n      Selector 0..19\n        SimpleSelector 0..19\n          ElementNameSelector 0..1\n            Identifier 0..1\n          PseudoSelector 1..19\n            Identifier 2..11\n            Term 12..14\n              NumericValue 12..14\n            Term 14..16\n              NumericValue 14..16\n",
+		"errors": ["20..21 css-selectorexpected selector expected"]
+	},
+	{
+		"sheet": "a: { }",
+		"tree": "Stylesheet 0..6\n  Ruleset 0..6\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n",
+		"errors": ["1..2 css-lcurlyexpected { expected"]
+	},
+	{
+		"sheet": "a:not(.b { }",
+		"tree": "Stylesheet 0..12\n  Ruleset 0..12\n    List 0..8\n      Selector 0..8\n        SimpleSelector 0..8\n          ElementNameSelector 0..1\n            Identifier 0..1\n          PseudoSelector 1..6\n            Identifier 2..5\n          ClassSelector 6..8\n            Identifier 7..8\n    Declarations 9..12\n",
+		"errors": ["6..7 css-rparentexpected ) expected"]
+	},
+	{
+		"sheet": ". { }",
+		"tree": "Stylesheet 0..5\n  Ruleset 0..5\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ClassSelector 0..1\n    Declarations 2..5\n",
+		"errors": ["2..3 css-identifierexpected identifier expected"]
+	},
+	{
+		"sheet": "# { }",
+		"tree": "Stylesheet 0..5\n  Ruleset 0..5\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          IdentifierSelector 0..1\n    Declarations 2..5\n",
+		"errors": ["2..3 css-identifierexpected identifier expected"]
+	},
+	{
+		"sheet": "#a.b > c ~ d + e >>> f /deep/ g { }",
+		"tree": "Stylesheet 0..35\n  Ruleset 0..35\n    List 0..31\n      Selector 0..31\n        SimpleSelector 0..4\n          IdentifierSelector 0..2\n          ClassSelector 2..4\n            Identifier 3..4\n        SelectorCombinatorParent 5..6\n        SimpleSelector 7..8\n          ElementNameSelector 7..8\n            Identifier 7..8\n        SelectorCombinatorAllSiblings 9..10\n        SimpleSelector 11..12\n          ElementNameSelector 11..12\n            Identifier 11..12\n        SelectorCombinatorSibling 13..14\n        SimpleSelector 15..16\n          ElementNameSelector 15..16\n            Identifier 15..16\n        SelectorCombinatorShadowPiercingDescendant 17..20\n        SimpleSelector 21..22\n          ElementNameSelector 21..22\n            Identifier 21..22\n        SelectorCombinatorShadowPiercingDescendant 23..29\n        SimpleSelector 30..31\n          ElementNameSelector 30..31\n            Identifier 30..31\n    Declarations 32..35\n",
+		"errors": []
+	},
+	{
+		"sheet": "svg|a *|b |c * { }",
+		"tree": "Stylesheet 0..18\n  Ruleset 0..18\n    List 0..14\n      Selector 0..14\n        SimpleSelector 0..5\n          ElementNameSelector 0..5\n            NamespacePrefix 0..4\n              Identifier 0..3\n            Identifier 4..5\n        SimpleSelector 6..9\n          ElementNameSelector 6..9\n            NamespacePrefix 6..8\n            Identifier 8..9\n        SimpleSelector 10..12\n          ElementNameSelector 10..12\n            NamespacePrefix 10..11\n            Identifier 11..12\n        SimpleSelector 13..14\n          ElementNameSelector 13..14\n    Declarations 15..18\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { & b { c: d } &:hover { e: f } > g { h: i } }",
+		"tree": "Stylesheet 0..48\n  Ruleset 0..48\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..48\n      Ruleset 4..16\n        List 4..7\n          Selector 4..7\n            SimpleSelector 4..5\n              SelectorCombinator 4..5\n            SimpleSelector 6..7\n              ElementNameSelector 6..7\n                Identifier 6..7\n        Declarations 8..16\n          Declaration 10..14\n            Property 10..11\n              Identifier 10..11\n            Expression 13..14\n              BinaryExpression 13..14\n                Term 13..14\n                  Identifier 13..14\n      Ruleset 17..33\n        List 17..24\n          Selector 17..24\n            SimpleSelector 17..24\n              SelectorCombinator 17..18\n              PseudoSelector 18..24\n                Identifier 19..24\n        Declarations 25..33\n          Declaration 27..31\n            Property 27..28\n              Identifier 27..28\n            Expression 30..31\n              BinaryExpression 30..31\n                Term 30..31\n                  Identifier 30..31\n      Ruleset 34..46\n        List 34..37\n          Selector 34..37\n            SelectorCombinatorParent 34..35\n            SimpleSelector 36..37\n              ElementNameSelector 36..37\n                Identifier 36..37\n        Declarations 38..46\n          Declaration 40..44\n            Property 40..41\n              Identifier 40..41\n            Expression 43..44\n              BinaryExpression 43..44\n                Term 43..44\n                  Identifier 43..44\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { b { c: d } e: f; }",
+		"tree": "Stylesheet 0..22\n  Ruleset 0..22\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..22\n      Ruleset 4..14\n        List 4..5\n          Selector 4..5\n            SimpleSelector 4..5\n              ElementNameSelector 4..5\n                Identifier 4..5\n        Declarations 6..14\n          Declaration 8..12\n            Property 8..9\n              Identifier 8..9\n            Expression 11..12\n              BinaryExpression 11..12\n                Term 11..12\n                  Identifier 11..12\n      Declaration 15..19\n        Property 15..16\n          Identifier 15..16\n        Expression 18..19\n          BinaryExpression 18..19\n            Term 18..19\n              Identifier 18..19\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { @media x { b: c } }",
+		"tree": "Stylesheet 0..23\n  Ruleset 0..23\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..23\n      Media 4..21\n        Undefined 11..12\n          MediaQuery 11..12\n            Identifier 11..12\n        Declarations 13..21\n          Declaration 15..19\n            Property 15..16\n              Identifier 15..16\n            Expression 18..19\n              BinaryExpression 18..19\n                Term 18..19\n                  Identifier 18..19\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { @supports (x: y) { b: c } }",
+		"tree": "Stylesheet 0..31\n  Ruleset 0..31\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..31\n      Supports 4..29\n        SupportsCondition 14..20\n          SupportsCondition 14..20\n            Declaration 15..19\n              Property 15..16\n                Identifier 15..16\n              Expression 18..19\n                BinaryExpression 18..19\n                  Term 18..19\n                    Identifier 18..19\n        Declarations 21..29\n          Declaration 23..27\n            Property 23..24\n              Identifier 23..24\n            Expression 26..27\n              BinaryExpression 26..27\n                Term 26..27\n                  Identifier 26..27\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { @foo bar; b: c }",
+		"tree": "Stylesheet 0..20\n  Ruleset 0..20\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..20\n      UnknownAtRule 4..8\n        Undefined 4..8\n      Declaration 14..18\n        Property 14..15\n          Identifier 14..15\n        Expression 17..18\n          BinaryExpression 17..18\n            Term 17..18\n              Identifier 17..18\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { *b: c; _d: e; * f: g }",
+		"tree": "Stylesheet 0..26\n  Ruleset 0..26\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..26\n      Ruleset 4..10\n        List 4..6\n          Selector 4..6\n            SimpleSelector 4..5\n              ElementNameSelector 4..5\n            SimpleSelector 5..6\n              ElementNameSelector 5..6\n                Identifier 5..6\n      Declaration 11..16\n        Property 11..13\n          Identifier 11..13\n        Expression 15..16\n          BinaryExpression 15..16\n            Term 15..16\n              Identifier 15..16\n      Ruleset 18..26\n        List 18..21\n          Selector 18..21\n            SimpleSelector 18..19\n              ElementNameSelector 18..19\n            SimpleSelector 20..21\n              ElementNameSelector 20..21\n                Identifier 20..21\n",
+		"errors": [
+			"26..26 css-rcurlyexpected } expected",
+			"6..7 css-lcurlyexpected { expected",
+			"21..22 css-lcurlyexpected { expected"
+		]
+	},
+	{
+		"sheet": "a { b: c; ; ; d: e }",
+		"tree": "Stylesheet 0..20\n  Ruleset 0..20\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..20\n      Declaration 4..8\n        Property 4..5\n          Identifier 4..5\n        Expression 7..8\n          BinaryExpression 7..8\n            Term 7..8\n              Identifier 7..8\n      Declaration 14..18\n        Property 14..15\n          Identifier 14..15\n        Expression 17..18\n          BinaryExpression 17..18\n            Term 17..18\n              Identifier 17..18\n",
+		"errors": []
+	},
+	{
+		"sheet": "{ }",
+		"tree": "Stylesheet 0..3\n",
+		"errors": ["0..1 css-ruleorselectorexpected at-rule or selector expected"]
+	},
+	{
+		"sheet": "} a { }",
+		"tree": "Stylesheet 0..7\n  Ruleset 2..7\n    List 2..3\n      Selector 2..3\n        SimpleSelector 2..3\n          ElementNameSelector 2..3\n            Identifier 2..3\n    Declarations 4..7\n",
+		"errors": ["0..1 css-ruleorselectorexpected at-rule or selector expected"]
+	},
+	{
+		"sheet": "a { b: c } }",
+		"tree": "Stylesheet 0..12\n  Ruleset 0..10\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..10\n      Declaration 4..8\n        Property 4..5\n          Identifier 4..5\n        Expression 7..8\n          BinaryExpression 7..8\n            Term 7..8\n              Identifier 7..8\n",
+		"errors": ["11..12 css-ruleorselectorexpected at-rule or selector expected"]
+	},
+	{
+		"sheet": "<!-- a { } -->",
+		"tree": "Stylesheet 0..14\n  Ruleset 5..10\n    List 5..6\n      Selector 5..6\n        SimpleSelector 5..6\n          ElementNameSelector 5..6\n            Identifier 5..6\n    Declarations 7..10\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { b: c }; d { }",
+		"tree": "Stylesheet 0..17\n  Ruleset 0..10\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..10\n      Declaration 4..8\n        Property 4..5\n          Identifier 4..5\n        Expression 7..8\n          BinaryExpression 7..8\n            Term 7..8\n              Identifier 7..8\n  Ruleset 12..17\n    List 12..13\n      Selector 12..13\n        SimpleSelector 12..13\n          ElementNameSelector 12..13\n            Identifier 12..13\n    Declarations 14..17\n",
+		"errors": []
+	},
+	{
+		"sheet": "@media x { a { b: c } ",
+		"tree": "Stylesheet 0..21\n  Media 0..21\n    Undefined 7..8\n      MediaQuery 7..8\n        Identifier 7..8\n    Declarations 9..21\n      Ruleset 11..21\n        List 11..12\n          Selector 11..12\n            SimpleSelector 11..12\n              ElementNameSelector 11..12\n                Identifier 11..12\n        Declarations 13..21\n          Declaration 15..19\n            Property 15..16\n              Identifier 15..16\n            Expression 18..19\n              BinaryExpression 18..19\n                Term 18..19\n                  Identifier 18..19\n",
+		"errors": ["22..22 css-rcurlyexpected } expected"]
+	},
+	{
+		"sheet": "a { b: 'x",
+		"tree": "Stylesheet 0..9\n  Ruleset 0..9\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..9\n      Declaration 4..9\n        Property 4..5\n          Identifier 4..5\n        Expression 7..9\n          BinaryExpression 7..9\n            Term 7..9\n              StringLiteral 7..9\n",
+		"errors": ["9..9 css-semicolonexpected semi-colon expected"]
+	},
+	{
+		"sheet": "a { b: url(x }",
+		"tree": "Stylesheet 0..14\n  Ruleset 0..14\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..14\n      Declaration 4..12\n        Property 4..5\n          Identifier 4..5\n        Expression 7..12\n          BinaryExpression 7..12\n            Term 7..12\n              URILiteral 7..12\n                Undefined 11..12\n",
+		"errors": ["13..14 css-rparentexpected ) expected"]
+	},
+	{
+		"sheet": "a { b: progid:DXImageTransform.Microsoft.gradient(x=1) }",
+		"tree": "Stylesheet 0..56\n  Ruleset 0..56\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..56\n      Declaration 4..54\n        Property 4..5\n          Identifier 4..5\n        Expression 7..54\n          BinaryExpression 7..54\n            Term 7..54\n              Function 7..54\n                Identifier 7..49\n                List 50..53\n                  FunctionArgument 50..53\n                    Expression 50..53\n                      BinaryExpression 50..53\n                        Term 50..51\n                          Identifier 50..51\n                        Operator 51..52\n                        Term 52..53\n                          NumericValue 52..53\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { b: -c; d: +1px; e: - 2px }",
+		"tree": "Stylesheet 0..30\n  Ruleset 0..30\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..30\n      Declaration 4..9\n        Property 4..5\n          Identifier 4..5\n        Expression 7..9\n          BinaryExpression 7..9\n            Term 7..9\n              Identifier 7..9\n      Declaration 11..18\n        Property 11..12\n          Identifier 11..12\n        Expression 14..18\n          BinaryExpression 14..18\n            Term 14..18\n              NumericValue 14..18\n      Declaration 20..28\n        Property 20..21\n          Identifier 20..21\n        Expression 23..28\n          BinaryExpression 23..28\n            Term 23..28\n              Undefined 23..24\n              NumericValue 25..28\n",
+		"errors": []
+	},
+	{
+		"sheet": "@media not all and (monochrome) { }",
+		"tree": "Stylesheet 0..35\n  Media 0..35\n    Undefined 7..31\n      MediaQuery 7..31\n        Identifier 11..14\n        MediaCondition 19..31\n          MediaFeature 20..30\n            Identifier 20..30\n    Declarations 32..35\n",
+		"errors": []
+	},
+	{
+		"sheet": "@media only screen and (min-aspect-ratio: 16/9) { }",
+		"tree": "Stylesheet 0..51\n  Media 0..51\n    Undefined 7..47\n      MediaQuery 7..47\n        Identifier 12..18\n        MediaCondition 23..47\n          MediaFeature 24..46\n            Identifier 24..40\n            RatioValue 42..46\n    Declarations 48..51\n",
+		"errors": []
+	},
+	{
+		"sheet": "@media (400px <= width <= 700px) { }",
+		"tree": "Stylesheet 0..36\n  Media 0..36\n    Undefined 7..32\n      MediaQuery 7..32\n        MediaCondition 7..32\n          MediaFeature 8..31\n            NumericValue 8..13\n            Identifier 17..22\n            NumericValue 26..31\n    Declarations 33..36\n",
+		"errors": []
+	},
+	{
+		"sheet": "@media (400px >= ) { }",
+		"tree": "Stylesheet 0..22\n  Media 0..22\n    Undefined 7..18\n      MediaQuery 7..18\n        MediaCondition 7..18\n          MediaFeature 8..16\n            NumericValue 8..13\n    Declarations 19..22\n",
+		"errors": ["17..18 css-identifierexpected identifier expected"]
+	},
+	{
+		"sheet": "@media (400px foo) { }",
+		"tree": "Stylesheet 0..22\n  Media 0..22\n    Undefined 7..18\n      MediaQuery 7..18\n        MediaCondition 7..18\n          MediaFeature 8..13\n            NumericValue 8..13\n    Declarations 19..22\n",
+		"errors": ["14..17 css-operatorexpected operator expected"]
+	},
+	{
+		"sheet": "@media screen, { }",
+		"tree": "Stylesheet 0..18\n  Media 0..18\n    Undefined 7..14\n      MediaQuery 7..13\n        Identifier 7..13\n    Declarations 15..18\n",
+		"errors": ["15..16 css-mediaqueryexpected media query expected"]
+	},
+	{
+		"sheet": "@import url(x) layer(a.b) supports(display: grid) screen;",
+		"tree": "Stylesheet 0..57\n  Import 0..56\n    URILiteral 8..14\n      Undefined 12..13\n    LayerName 21..24\n      Identifier 21..22\n      Identifier 23..24\n    Declaration 35..48\n      Property 35..42\n        Identifier 35..42\n      Expression 44..48\n        BinaryExpression 44..48\n          Term 44..48\n            Identifier 44..48\n    Undefined 50..56\n      MediaQuery 50..56\n        Identifier 50..56\n",
+		"errors": []
+	},
+	{
+		"sheet": "@import url(x) layer( ;",
+		"tree": "Stylesheet 0..23\n  Import 0..23\n    URILiteral 8..14\n      Undefined 12..13\n",
+		"errors": ["22..23 css-identifierexpected identifier expected"]
+	},
+	{
+		"sheet": "a \\62 c { \\63olor: red }",
+		"tree": "Stylesheet 0..24\n  Ruleset 0..24\n    List 0..7\n      Selector 0..7\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n        SimpleSelector 2..7\n          ElementNameSelector 2..7\n            Identifier 2..7\n    Declarations 8..24\n      Declaration 10..22\n        Property 10..17\n          Identifier 10..17\n        Expression 19..22\n          BinaryExpression 19..22\n            Term 19..22\n              Identifier 19..22\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { color: red !imp }",
+		"tree": "Stylesheet 0..21\n  Ruleset 0..21\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..21\n      Declaration 4..16\n        Property 4..9\n          Identifier 4..9\n        Expression 11..14\n          BinaryExpression 11..14\n            Term 11..14\n              Identifier 11..14\n",
+		"errors": ["16..19 css-semicolonexpected semi-colon expected"]
+	},
+	{
+		"sheet": "a { color: red ! }",
+		"tree": "Stylesheet 0..18\n  Ruleset 0..18\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..18\n      Declaration 4..16\n        Property 4..9\n          Identifier 4..9\n        Expression 11..14\n          BinaryExpression 11..14\n            Term 11..14\n              Identifier 11..14\n",
+		"errors": []
+	},
+	{
+		"sheet": "@viewport { width: device-width }",
+		"tree": "Stylesheet 0..33\n  ViewPort 0..33\n    Declarations 10..33\n      Declaration 12..31\n        Property 12..17\n          Identifier 12..17\n        Expression 19..31\n          BinaryExpression 19..31\n            Term 19..31\n              Identifier 19..31\n",
+		"errors": []
+	},
+	{
+		"sheet": "a{b:c}@x;d{e:f}",
+		"tree": "Stylesheet 0..15\n  Ruleset 0..6\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 1..6\n      Declaration 2..5\n        Property 2..3\n          Identifier 2..3\n        Expression 4..5\n          BinaryExpression 4..5\n            Term 4..5\n              Identifier 4..5\n  UnknownAtRule 6..8\n    Undefined 6..8\n  Ruleset 9..15\n    List 9..10\n      Selector 9..10\n        SimpleSelector 9..10\n          ElementNameSelector 9..10\n            Identifier 9..10\n    Declarations 10..15\n      Declaration 11..14\n        Property 11..12\n          Identifier 11..12\n        Expression 13..14\n          BinaryExpression 13..14\n            Term 13..14\n              Identifier 13..14\n",
+		"errors": []
+	},
+	{
+		"sheet": "a.b:hover > c, d { color: red !important; --x: 1px; e { f: rgb(1, 2) url(x) } } @media x { g {} }",
+		"tree": "Stylesheet 0..97\n  Ruleset 0..79\n    List 0..16\n      Selector 0..13\n        SimpleSelector 0..9\n          ElementNameSelector 0..1\n            Identifier 0..1\n          ClassSelector 1..3\n            Identifier 2..3\n          PseudoSelector 3..9\n            Identifier 4..9\n        SelectorCombinatorParent 10..11\n        SimpleSelector 12..13\n          ElementNameSelector 12..13\n            Identifier 12..13\n      Selector 15..16\n        SimpleSelector 15..16\n          ElementNameSelector 15..16\n            Identifier 15..16\n    Declarations 17..79\n      Declaration 19..40\n        Property 19..24\n          Identifier 19..24\n        Expression 26..29\n          BinaryExpression 26..29\n            Term 26..29\n              Identifier 26..29\n        Prio 30..40\n      CustomPropertyDeclaration 42..50\n        Property 42..45\n          Identifier 42..45\n        Expression 47..50\n          BinaryExpression 47..50\n            Term 47..50\n              NumericValue 47..50\n      Ruleset 52..77\n        List 52..53\n          Selector 52..53\n            SimpleSelector 52..53\n              ElementNameSelector 52..53\n                Identifier 52..53\n        Declarations 54..77\n          Declaration 56..75\n            Property 56..57\n              Identifier 56..57\n            Expression 59..75\n              BinaryExpression 59..68\n                Term 59..68\n                  Function 59..68\n                    Identifier 59..62\n                    List 63..67\n                      FunctionArgument 63..64\n                        Expression 63..64\n                          BinaryExpression 63..64\n                            Term 63..64\n                              NumericValue 63..64\n                      FunctionArgument 66..67\n                        Expression 66..67\n                          BinaryExpression 66..67\n                            Term 66..67\n                              NumericValue 66..67\n              BinaryExpression 69..75\n                Term 69..75\n                  URILiteral 69..75\n                    Undefined 73..74\n  Media 80..97\n    Undefined 87..88\n      MediaQuery 87..88\n        Identifier 87..88\n    Declarations 89..97\n      Ruleset 91..95\n        List 91..92\n          Selector 91..92\n            SimpleSelector 91..92\n              ElementNameSelector 91..92\n                Identifier 91..92\n        Declarations 93..95\n",
+		"errors": []
+	},
+	{
+		"sheet": "@supports (color: rgb(1, 2, 3)) and (display: grid) { } @supports not ((color: green) or (x: y)) { } @supports selector(:has(a)) or (color: #fff) { }",
+		"tree": "Stylesheet 0..149\n  Supports 0..55\n    SupportsCondition 10..51\n      SupportsCondition 10..31\n        Declaration 11..30\n          Property 11..16\n            Identifier 11..16\n          Expression 18..30\n            BinaryExpression 18..30\n              Term 18..30\n                Function 18..30\n                  Identifier 18..21\n                  List 22..29\n                    FunctionArgument 22..23\n                      Expression 22..23\n                        BinaryExpression 22..23\n                          Term 22..23\n                            NumericValue 22..23\n                    FunctionArgument 25..26\n                      Expression 25..26\n                        BinaryExpression 25..26\n                          Term 25..26\n                            NumericValue 25..26\n                    FunctionArgument 28..29\n                      Expression 28..29\n                        BinaryExpression 28..29\n                          Term 28..29\n                            NumericValue 28..29\n      SupportsCondition 36..51\n        Declaration 37..50\n          Property 37..44\n            Identifier 37..44\n          Expression 46..50\n            BinaryExpression 46..50\n              Term 46..50\n                Identifier 46..50\n    Declarations 52..55\n  Supports 56..100\n    SupportsCondition 66..96\n      SupportsCondition 70..96\n    Declarations 97..100\n  Supports 101..149\n    SupportsCondition 111..145\n      SupportsCondition 111..128\n      SupportsCondition 132..145\n        Declaration 133..144\n          Property 133..138\n            Identifier 133..138\n          Expression 140..144\n            BinaryExpression 140..144\n              Term 140..144\n                HexColorValue 140..144\n    Declarations 146..149\n",
+		"errors": []
+	},
+	{
+		"sheet": "@media (max-width: 768px) {} @media screen and (min-width: 1px), print {} @media not (hover: none) and ((a) or (b)) {} @media (400px <= width < 700px) {} @media (16/9) {}",
+		"tree": "Stylesheet 0..170\n  Media 0..28\n    Undefined 7..25\n      MediaQuery 7..25\n        MediaCondition 7..25\n          MediaFeature 8..24\n            Identifier 8..17\n            NumericValue 19..24\n    Declarations 26..28\n  Media 29..73\n    Undefined 36..70\n      MediaQuery 36..63\n        Identifier 36..42\n        MediaCondition 47..63\n          MediaFeature 48..62\n            Identifier 48..57\n            NumericValue 59..62\n      MediaQuery 65..70\n        Identifier 65..70\n    Declarations 71..73\n  Media 74..118\n    Undefined 81..115\n      MediaQuery 81..115\n        MediaCondition 81..115\n          MediaFeature 86..97\n            Identifier 86..91\n            Identifier 93..97\n          MediaCondition 104..114\n            MediaFeature 105..106\n              Identifier 105..106\n            MediaFeature 112..113\n              Identifier 112..113\n    Declarations 116..118\n  Media 119..153\n    Undefined 126..150\n      MediaQuery 126..150\n        MediaCondition 126..150\n          MediaFeature 127..149\n            NumericValue 127..132\n            Identifier 136..141\n            NumericValue 144..149\n    Declarations 151..153\n  Media 154..170\n    Undefined 161..167\n      MediaQuery 161..167\n        MediaCondition 161..167\n          MediaFeature 162..166\n            RatioValue 162..166\n    Declarations 168..170\n",
+		"errors": ["166..167 css-operatorexpected operator expected"]
+	},
+	{
+		"sheet": ":nth-child(1) {} [d|=e i] {} :lang(en) {}",
+		"tree": "Stylesheet 0..41\n  Ruleset 0..16\n    List 0..13\n      Selector 0..13\n        SimpleSelector 0..13\n          PseudoSelector 0..13\n            Identifier 1..10\n            Term 11..12\n              NumericValue 11..12\n    Declarations 14..16\n  Ruleset 17..28\n    List 17..25\n      Selector 17..25\n        SimpleSelector 17..25\n          AttributeSelector 17..25\n            Identifier 18..19\n            Operator 19..21\n            BinaryExpression 21..22\n              Term 21..22\n                Identifier 21..22\n    Declarations 26..28\n  Ruleset 29..41\n    List 29..38\n      Selector 29..38\n        SimpleSelector 29..38\n          PseudoSelector 29..38\n            Identifier 30..34\n            SelectorList 35..37\n              Selector 35..37\n                SimpleSelector 35..37\n                  ElementNameSelector 35..37\n                    Identifier 35..37\n    Declarations 39..41\n",
+		"errors": []
+	},
+	{
+		"sheet": "@container card (min-width: 410px) and style(color: b) {} @container (width < 400px) {}",
+		"tree": "Stylesheet 0..87\n  Container 0..57\n    Identifier 11..15\n    Undefined 16..54\n      Undefined 16..34\n        MediaFeature 17..33\n          Identifier 17..26\n          NumericValue 28..33\n      Undefined 39..54\n        Undefined 45..53\n          Declaration 45..53\n            Property 45..50\n              Identifier 45..50\n            Expression 52..53\n              BinaryExpression 52..53\n                Term 52..53\n                  Identifier 52..53\n    Declarations 55..57\n  Container 58..87\n    Undefined 69..84\n      Undefined 69..84\n        MediaFeature 70..83\n          Identifier 70..75\n          NumericValue 78..83\n    Declarations 85..87\n",
+		"errors": []
+	},
+	{
+		"sheet": "@supports (--a: b) {} @container style(--c: d) {}",
+		"tree": "Stylesheet 0..49\n  Supports 0..21\n    SupportsCondition 10..18\n      SupportsCondition 10..18\n        CustomPropertyDeclaration 11..17\n          Property 11..14\n            Identifier 11..14\n          Expression 16..17\n            BinaryExpression 16..17\n              Term 16..17\n                Identifier 16..17\n    Declarations 19..21\n  Container 22..49\n    Identifier 33..38\n    Undefined 38..46\n      Undefined 38..46\n        MediaFeature 39..45\n          Identifier 39..42\n          Identifier 44..45\n    Declarations 47..49\n",
+		"errors": []
+	},
+	{
+		"sheet": "@namespace svg url(x); svg|circle {} *|a {}",
+		"tree": "Stylesheet 0..43\n  Namespace 0..22\n    Identifier 11..14\n    URILiteral 15..21\n      Undefined 19..20\n  Ruleset 23..36\n    List 23..33\n      Selector 23..33\n        SimpleSelector 23..33\n          ElementNameSelector 23..33\n            NamespacePrefix 23..27\n              Identifier 23..26\n            Identifier 27..33\n    Declarations 34..36\n  Ruleset 37..43\n    List 37..40\n      Selector 37..40\n        SimpleSelector 37..40\n          ElementNameSelector 37..40\n            NamespacePrefix 37..39\n            Identifier 39..40\n    Declarations 41..43\n",
+		"errors": []
+	},
+	{
+		"sheet": " p { color: red; } ",
+		"tree": "Stylesheet 0..23\n  Ruleset 0..20\n    List 0..4\n      Selector 0..4\n        SimpleSelector 0..4\n          ElementNameSelector 0..4\n            Identifier 0..4\n    Declarations 5..20\n      Declaration 7..17\n        Property 7..12\n          Identifier 7..12\n        Expression 14..17\n          BinaryExpression 14..17\n            Term 14..17\n              Identifier 14..17\n  Ruleset 20..23\n    List 20..23\n      Selector 20..23\n        SimpleSelector 20..23\n          ElementNameSelector 20..23\n            Identifier 20..23\n",
+		"errors": ["23..23 css-lcurlyexpected { expected"]
+	},
+	{
+		"sheet": " p { color: red; } ",
+		"tree": "Stylesheet 0..23\n  Ruleset 0..20\n    List 0..4\n      Selector 0..4\n        SimpleSelector 0..4\n          ElementNameSelector 0..4\n            Identifier 0..4\n    Declarations 5..20\n      Declaration 7..17\n        Property 7..12\n          Identifier 7..12\n        Expression 14..17\n          BinaryExpression 14..17\n            Term 14..17\n              Identifier 14..17\n  Ruleset 20..23\n    List 20..23\n      Selector 20..23\n        SimpleSelector 20..23\n          ElementNameSelector 20..23\n            Identifier 20..23\n",
+		"errors": ["23..23 css-lcurlyexpected { expected"]
+	},
+	{
+		"sheet": "\np { colr: red; }\n",
+		"tree": "Stylesheet 1..17\n  Ruleset 1..17\n    List 1..2\n      Selector 1..2\n        SimpleSelector 1..2\n          ElementNameSelector 1..2\n            Identifier 1..2\n    Declarations 3..17\n      Declaration 5..14\n        Property 5..9\n          Identifier 5..9\n        Expression 11..14\n          BinaryExpression 11..14\n            Term 11..14\n              Identifier 11..14\n",
+		"errors": []
+	},
+	{
+		"sheet": "a { b: 'éé' } é { c: d } 😀 { }",
+		"tree": "Stylesheet 0..36\n  Ruleset 0..15\n    List 0..1\n      Selector 0..1\n        SimpleSelector 0..1\n          ElementNameSelector 0..1\n            Identifier 0..1\n    Declarations 2..15\n      Declaration 4..13\n        Property 4..5\n          Identifier 4..5\n        Expression 7..13\n          BinaryExpression 7..13\n            Term 7..13\n              StringLiteral 7..13\n  Ruleset 16..27\n    List 16..18\n      Selector 16..18\n        SimpleSelector 16..18\n          ElementNameSelector 16..18\n            Identifier 16..18\n    Declarations 19..27\n      Declaration 21..25\n        Property 21..22\n          Identifier 21..22\n        Expression 24..25\n          BinaryExpression 24..25\n            Term 24..25\n              Identifier 24..25\n  Ruleset 28..36\n    List 28..32\n      Selector 28..32\n        SimpleSelector 28..32\n          ElementNameSelector 28..32\n            Identifier 28..32\n    Declarations 33..36\n",
+		"errors": []
+	}
+]

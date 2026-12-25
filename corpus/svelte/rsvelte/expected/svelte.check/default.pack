@@ -7644,6 +7644,12 @@
 === 3 pattern/css/empty-declaration.svelte	json
 []
 
+=== 3 pattern/css/has-global-around-a-component.svelte	json
+[]
+
+=== 3 pattern/css/has-global-without-element-children.svelte	json
+[]
+
 === 246 pattern/css/html-comment-in-a-sheet.svelte	json
 [
 	{

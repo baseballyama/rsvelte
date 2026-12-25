@@ -26234,6 +26234,37 @@ https://svelte.dev/e/css_expected_identifier
 Declaration cannot be empty
 https://svelte.dev/e/css_empty_declaration
 
+=== 243 pattern/css/has-global-around-a-component.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 07e8793218da97e9
+4:5 248 0 7d880e0e9f314aab
+4:12 0 0 e3b0c44298fc1c14
+4:16 0 0 e3b0c44298fc1c14
+4:22 127 0 c2873a333ef2882a
+6:1 131 0 d63494237a4cbe1b
+10:2 127 0 af82096b8de9ea48
+
+=== 487 pattern/css/has-global-without-element-children.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 248 0 8c4c5def1381c8e2
+0:12 0 0 e3b0c44298fc1c14
+0:17 127 0 5e0c2d3eb1e838c2
+1:1 131 0 d46e9640b92fae67
+1:5 248 0 3220c816700052bd
+1:12 0 0 e3b0c44298fc1c14
+1:17 127 0 42475c092cb3a8c2
+2:1 131 0 2da147433ab1c43e
+2:5 248 0 ac93cca753607edf
+2:12 0 0 e3b0c44298fc1c14
+2:17 127 0 44c79251b25d833e
+3:1 131 0 3e258d56b2b80c28
+3:5 248 0 7a197fed123a5f1d
+3:12 0 0 e3b0c44298fc1c14
+3:17 127 0 cab98b34ccd870f9
+5:1 131 0 4463717cb7b8053d
+18:2 127 0 90ac30eaafc17024
+
 === 108 pattern/css/html-comment-in-a-sheet.svelte	error.txt
 `</style>` attempted to close an element that was not open
 https://svelte.dev/e/element_invalid_closing_tag
