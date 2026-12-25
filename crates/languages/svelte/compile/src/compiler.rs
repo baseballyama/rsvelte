@@ -163,9 +163,10 @@ pub fn compile_module(
     let document = document(&options.filename, source)?;
     let lines = rsvelte_kernel::source::positions::LineIndex::new(source);
     // The official one reads JavaScript whatever the name says.
+    let read = crate::module::read(&document, oxc_span::SourceType::mjs())?;
     let module = crate::module::compiled(
+        &read,
         &document,
-        oxc_span::SourceType::mjs(),
         options.generate,
         options.dev,
         Some(&lines),
