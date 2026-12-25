@@ -5,10 +5,16 @@ use super::{Parser, Recording};
 use crate::syntax_tree::TokenType;
 
 impl Parser<'_, '_> {
+    // Inlined, so a reading that records nothing pays a test and not a call per token.
+    #[inline]
     pub(super) fn token(&mut self, kind: TokenType, start_offset: usize) {
-        if self.recording == Recording::None {
-            return;
+        if self.recording != Recording::None {
+            self.push_token(kind, start_offset);
         }
+    }
+
+    #[inline(never)]
+    fn push_token(&mut self, kind: TokenType, start_offset: usize) {
         self.component
             .tokens
             .push(kind, Span::new(start_offset as u32, self.position as u32));
