@@ -4,6 +4,7 @@
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_stylesheet_syntax::StyleSheet;
+use rsvelte_stylesheet_syntax::language_service::scanner::Dialect;
 use rsvelte_svelte_syntax::syntax_tree::{Component, Style};
 
 pub mod colors;
@@ -19,23 +20,23 @@ mod reading;
 pub mod selection;
 pub mod symbols;
 
-/// What svelte-check reports in the component's style sheet: the language service's parse
-/// errors, then its lint warnings. Nothing in a language it does not validate, nor yet in SCSS
-/// and Less.
+/// What svelte-check reports in the component's style sheet.
+///
+/// That is the language service's parse errors, then its lint warnings: nothing in a language it
+/// does not validate, SCSS and Less with their own parsers, and every other language as CSS.
 #[must_use]
 pub fn diagnostics(component: &Component, text: &str) -> Vec<Diagnostic> {
     let Some(style) = &component.style else {
         return Vec::new();
     };
     let language = language(style, text);
-    let validated = !matches!(
-        language.strip_prefix("text/").unwrap_or(language),
-        "postcss" | "sass" | "stylus" | "styl" | "scss" | "less"
-    );
-    if !validated {
-        return Vec::new();
-    }
-    let tree = rsvelte_stylesheet_syntax::language_service::parse(text, style.content);
+    let dialect = match language.strip_prefix("text/").unwrap_or(language) {
+        "postcss" | "sass" | "stylus" | "styl" => return Vec::new(),
+        "scss" => Dialect::Scss,
+        "less" => Dialect::Less,
+        _ => Dialect::Standard,
+    };
+    let tree = rsvelte_stylesheet_syntax::language_service::parse(text, style.content, dialect);
     let errors = (tree.parse_errors().into_iter())
         .map(|marker| Diagnostic::error(marker.error.id(), marker.error.message(), marker.span));
     let nodes = nodes::Nodes::from_tree(&tree);

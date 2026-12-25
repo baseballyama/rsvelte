@@ -1,9 +1,11 @@
-//! `vscode-css-languageservice`'s `Scanner`: the tokens its parser reads, without whitespace and
-//! comments.
+//! `vscode-css-languageservice`'s `Scanner`, with its `SCSSScanner` and `LESSScanner`: the tokens
+//! its parsers read, without whitespace and comments.
 
 use std::borrow::Cow;
 
 use rsvelte_kernel::source::positions::Span;
+
+mod dialects;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum TokenType {
@@ -45,6 +47,24 @@ pub enum TokenType {
     Charset,
     Eof,
     ContainerQueryLength,
+    EscapedJavaScript,
+    BadEscapedJavaScript,
+    VariableName,
+    InterpolationFunction,
+    EqualsOperator,
+    NotEqualsOperator,
+    GreaterEqualsOperator,
+    SmallerEqualsOperator,
+    Ellipsis,
+}
+
+/// The language a sheet is in, which picks the scanner and the parser.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub enum Dialect {
+    #[default]
+    Standard,
+    Scss,
+    Less,
 }
 
 /// A token. `id` tells two scans of the same text apart, as upstream's token objects are.
@@ -91,6 +111,9 @@ pub struct Scanner<'a> {
     position: usize,
     end: usize,
     next_id: u32,
+    dialect: Dialect,
+    /// Inside `url(`, where `//` starts no comment.
+    pub(crate) in_url: bool,
 }
 
 impl<'a> Scanner<'a> {
@@ -103,7 +126,16 @@ impl<'a> Scanner<'a> {
             position: span.start_offset as usize,
             end: span.end_offset as usize,
             next_id: 0,
+            dialect: Dialect::Standard,
+            in_url: false,
         }
+    }
+
+    /// The scanner of `dialect`.
+    #[must_use]
+    pub const fn with_dialect(mut self, dialect: Dialect) -> Self {
+        self.dialect = dialect;
+        self
     }
 
     #[must_use]
@@ -133,6 +165,7 @@ impl<'a> Scanner<'a> {
                 | TokenType::BadString
                 | TokenType::UnquotedString
                 | TokenType::Charset
+                | TokenType::VariableName
         ) || token.kind == TokenType::Dimension
             || unit_token(token.kind);
         if decoded && raw.contains('\\') {
@@ -209,6 +242,14 @@ impl<'a> Scanner<'a> {
     }
 
     fn scan_next(&mut self, offset: usize) -> Token {
+        let dialect = match self.dialect {
+            Dialect::Standard => None,
+            Dialect::Scss => self.scan_next_scss(offset),
+            Dialect::Less => self.scan_next_less(offset),
+        };
+        if let Some(token) = dialect {
+            return token;
+        }
         if self.advance_if(b"<!--") {
             return self.token(TokenType::Cdo, offset);
         }
@@ -300,6 +341,10 @@ impl<'a> Scanner<'a> {
 
     fn comment(&mut self) -> bool {
         if !self.advance_if(b"/*") {
+            if self.dialect != Dialect::Standard && !self.in_url && self.advance_if(b"//") {
+                self.advance_while(|c| !matches!(c, b'\n' | b'\r' | b'\x0c'));
+                return true;
+            }
             return false;
         }
         let rest = &self.source[self.position..self.end];

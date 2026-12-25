@@ -1,9 +1,12 @@
 use super::{Parsed, Parser};
-use crate::language_service::scanner::TokenType;
+use crate::language_service::scanner::{Dialect, TokenType};
 use crate::language_service::tree::{NodeType, ParseError};
 
 impl Parser<'_> {
     pub(super) fn parse_selector(&mut self, nested: bool) -> Parsed {
+        if self.dialect == Dialect::Less {
+            return self.less_selector(nested);
+        }
         let node = self.create(NodeType::Selector);
         let mut content = nested && {
             let combinator = self.parse_combinator();
@@ -21,7 +24,7 @@ impl Parser<'_> {
         content.then(|| self.finish(node))
     }
 
-    fn parse_combinator(&mut self) -> Parsed {
+    pub(super) fn parse_combinator(&mut self) -> Parsed {
         if self.peek_delim(">") {
             let node = self.create(NodeType::Undefined);
             self.consume_token();
@@ -64,7 +67,7 @@ impl Parser<'_> {
         None
     }
 
-    fn parse_simple_selector(&mut self) -> Parsed {
+    pub(super) fn parse_simple_selector(&mut self) -> Parsed {
         let node = self.create(NodeType::SimpleSelector);
         let mut count = 0;
         let first = self
@@ -83,16 +86,34 @@ impl Parser<'_> {
         (count > 0).then(|| self.finish(node))
     }
 
-    fn parse_nesting_selector(&mut self) -> Parsed {
+    pub(super) fn parse_nesting_selector(&mut self) -> Parsed {
         if !self.peek_delim("&") {
             return None;
         }
         let node = self.create(NodeType::SelectorCombinator);
         self.consume_token();
+        // SCSS and Less read a suffix such as `&-item` or `&__item`.
+        if self.dialect != Dialect::Standard {
+            while !self.has_whitespace()
+                && (self.accept_delim("-")
+                    || self.accept(TokenType::Num)
+                    || self.accept(TokenType::Dimension)
+                    || {
+                        let identifier = self.parse_ident();
+                        self.add(node, identifier)
+                    }
+                    || self.accept_delim("&"))
+            {}
+        }
         Some(self.finish(node))
     }
 
     fn parse_simple_selector_body(&mut self) -> Parsed {
+        if self.dialect == Dialect::Scss
+            && let Some(placeholder) = self.scss_selector_placeholder()
+        {
+            return Some(placeholder);
+        }
         self.parse_pseudo()
             .or_else(|| self.parse_hash())
             .or_else(|| self.parse_class())
@@ -108,7 +129,7 @@ impl Parser<'_> {
             if self.has_whitespace() {
                 return Some(self.finish_error(node, ParseError::IdentifierExpected));
             }
-            let identifier = self.parse_ident();
+            let identifier = self.parse_selector_ident();
             if !self.add(node, identifier) {
                 return Some(self.finish_error(node, ParseError::IdentifierExpected));
             }
@@ -127,11 +148,18 @@ impl Parser<'_> {
         if self.has_whitespace() {
             return Some(self.finish_error(node, ParseError::IdentifierExpected));
         }
-        let identifier = self.parse_ident();
+        let identifier = self.parse_selector_ident();
         if !self.add(node, identifier) {
             return Some(self.finish_error(node, ParseError::IdentifierExpected));
         }
         Some(self.finish(node))
+    }
+
+    fn parse_selector_ident(&mut self) -> Parsed {
+        if self.dialect == Dialect::Less {
+            return self.less_selector_ident();
+        }
+        self.parse_ident()
     }
 
     fn parse_element_name(&mut self) -> Parsed {
@@ -139,8 +167,16 @@ impl Parser<'_> {
         let node = self.create(NodeType::ElementNameSelector);
         let prefix = self.parse_namespace_prefix();
         self.add(node, prefix);
-        let identifier = self.parse_ident();
+        let identifier = self.parse_selector_ident();
         if !self.add(node, identifier) && !self.accept_delim("*") {
+            self.restore_at_mark(mark);
+            return None;
+        }
+        // SCSS reads `name(` as a function, not a selector.
+        if self.dialect == Dialect::Scss
+            && !self.has_whitespace()
+            && self.peek(TokenType::ParenthesisL)
+        {
             self.restore_at_mark(mark);
             return None;
         }
@@ -187,6 +223,11 @@ impl Parser<'_> {
     }
 
     fn parse_pseudo(&mut self) -> Parsed {
+        if self.dialect == Dialect::Less
+            && let Some(extend) = self.less_pseudo_extend()
+        {
+            return Some(extend);
+        }
         let node = self.try_parse_pseudo_identifier()?;
         if !self.has_whitespace() && self.accept(TokenType::ParenthesisL) {
             let selectors = self.try_as_selector();
@@ -241,6 +282,11 @@ impl Parser<'_> {
     }
 
     fn try_parse_pseudo_identifier(&mut self) -> Parsed {
+        if self.dialect == Dialect::Scss
+            && let Some(interpolation) = self.scss_interpolation()
+        {
+            return Some(interpolation);
+        }
         if !self.peek(TokenType::Colon) {
             return None;
         }

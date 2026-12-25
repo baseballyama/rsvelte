@@ -3,7 +3,7 @@
 
 use rsvelte_kernel::source::positions::Span;
 
-/// `NodeType`, for the nodes the CSS parser builds.
+/// `NodeType`, for the nodes the CSS, SCSS and Less parsers build.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum NodeType {
     Undefined,
@@ -66,9 +66,39 @@ pub enum NodeType {
     Container,
     SelectorList,
     StartingStyleAtRule,
+    SelectorInterpolation,
+    EscapedValue,
+    MixinDeclaration,
+    MixinReference,
+    VariableName,
+    VariableDeclaration,
+    Interpolation,
+    NestedProperties,
+    ExtendsReference,
+    SelectorPlaceholder,
+    Debug,
+    If,
+    Else,
+    For,
+    Each,
+    While,
+    MixinContentReference,
+    MixinContentDeclaration,
+    FunctionDeclaration,
+    ReturnStatement,
+    FunctionParameter,
+    ListEntry,
+    Plugin,
+    Use,
+    ModuleConfiguration,
+    Forward,
+    ForwardVisibility,
+    Module,
+    ModuleConfig,
 }
 
-/// A parse error (`ParseError` of `cssErrors`): its rule's id and its message.
+/// A parse error (`ParseError` of `cssErrors`, and `SCSSParseError`): its rule's id and its
+/// message.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ParseError {
     NumberExpected,
@@ -94,6 +124,17 @@ pub enum ParseError {
     SelectorExpected,
     MediaQueryExpected,
     IfConditionExpected,
+    DotExpected,
+    VariableNameExpected,
+    VariableValueExpected,
+    UnknownKeyword,
+    StringLiteralExpected,
+    IdentifierOrWildcardExpected,
+    WildcardExpected,
+    IdentifierOrVariableExpected,
+    FromExpected,
+    ThroughOrToExpected,
+    InExpected,
 }
 
 impl ParseError {
@@ -124,6 +165,17 @@ impl ParseError {
             Self::SelectorExpected => "css-selectorexpected",
             Self::MediaQueryExpected => "css-mediaqueryexpected",
             Self::IfConditionExpected => "css-ifconditionexpected",
+            Self::DotExpected => "css-dotexpected",
+            Self::VariableNameExpected => "css-varnameexpected",
+            Self::VariableValueExpected => "css-varvalueexpected",
+            Self::UnknownKeyword => "css-unknownkeyword",
+            Self::StringLiteralExpected => "css-stringliteralexpected",
+            Self::IdentifierOrWildcardExpected => "css-idorwildcardexpected",
+            Self::WildcardExpected => "css-wildcardexpected",
+            Self::IdentifierOrVariableExpected => "css-idorvarexpected",
+            // Upstream gives `'in' expected` the id of `'from' expected`.
+            Self::FromExpected | Self::InExpected => "scss-fromexpected",
+            Self::ThroughOrToExpected => "scss-throughexpected",
         }
     }
 
@@ -153,6 +205,17 @@ impl ParseError {
             Self::SelectorExpected => "selector expected",
             Self::MediaQueryExpected => "media query expected",
             Self::IfConditionExpected => "if condition expected",
+            Self::DotExpected => "dot expected",
+            Self::VariableNameExpected => "variable name expected",
+            Self::VariableValueExpected => "variable value expected",
+            Self::UnknownKeyword => "unknown keyword",
+            Self::StringLiteralExpected => "string literal expected",
+            Self::IdentifierOrWildcardExpected => "identifier or wildcard expected",
+            Self::WildcardExpected => "wildcard expected",
+            Self::IdentifierOrVariableExpected => "identifier or variable expected",
+            Self::FromExpected => "'from' expected",
+            Self::ThroughOrToExpected => "'through' or 'to' expected",
+            Self::InExpected => "'in' expected",
         }
     }
 }
@@ -183,6 +246,8 @@ pub struct Node {
     pub colon: Option<u32>,
     /// The `;` after a declaration.
     pub semicolon: Option<u32>,
+    /// A Less variable declaration whose value is a detached rule set, which needs no `;`.
+    pub detached: bool,
 }
 
 impl Node {
@@ -232,6 +297,7 @@ impl Tree {
             is_list: false,
             colon: None,
             semicolon: None,
+            detached: false,
         });
         id
     }
