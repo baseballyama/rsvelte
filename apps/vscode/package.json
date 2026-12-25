@@ -239,6 +239,12 @@
 				"enablement": "editorLangId == svelte"
 			},
 			{
+				"command": "rsvelte.extractComponent",
+				"title": "Extract the selection to a component",
+				"category": "rsvelte",
+				"enablement": "editorLangId == svelte"
+			},
+			{
 				"command": "rsvelte.sveltekit.route",
 				"title": "Create a route",
 				"category": "SvelteKit"
@@ -334,6 +340,13 @@
 				{
 					"command": "rsvelte.sveltekit.error",
 					"group": "4_error"
+				}
+			],
+			"editor/context": [
+				{
+					"command": "rsvelte.extractComponent",
+					"when": "editorLangId == svelte && editorHasSelection",
+					"group": "1_modification"
 				}
 			]
 		}

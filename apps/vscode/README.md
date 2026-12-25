@@ -43,6 +43,9 @@ cannot set it.
 - SvelteKit routes: in a project that depends on `@sveltejs/kit`, the explorer's "SvelteKit
   Files" menu on a folder creates `+page.svelte`, `+layout.server.ts` and the other route
   files, with the text the Svelte extension writes for a JavaScript or TypeScript project.
+- Extract Component: select markup and pick "rsvelte: Extract the selection to a component".
+  The new component gets the markup and copies of the scripts and the style sheet, and the
+  component imports it in place of the markup.
 - Fixes: oxlint's quick fixes and its fix of all problems, and a fix that silences a Svelte
   compiler warning with a `svelte-ignore` comment. To fix on save:
 
