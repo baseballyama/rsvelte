@@ -30,7 +30,7 @@ fn written() -> super::Transfer {
 
 #[test]
 fn a_tree_becomes_tokens_and_the_tables_of_its_literals_types_and_shapes() {
-    let transfer = written().into_tables();
+    let transfer = written().into_tables(0, 0);
     let shape = |id: u32| (id << 3) | 6;
     assert_eq!(
         transfer.tokens,
@@ -54,13 +54,22 @@ fn a_tree_becomes_tokens_and_the_tables_of_its_literals_types_and_shapes() {
     );
     assert_eq!(transfer.literals, r#"[-1,"b",1.5]"#);
     assert_eq!(transfer.kinds, r#"["A"]"#);
+    assert_eq!(transfer.first, 0);
     assert_eq!(
         transfer.keys,
-        concat!(
-            r#"["[\"type\"]","#,
-            r#""[\"type\",\"start\",\"end\",\"x\",\"y\"]"]"#,
-        )
+        r#"[["type"],["type","start","end","x","y"]]"#
     );
+}
+
+#[test]
+fn a_reader_gets_only_the_keys_it_does_not_hold() {
+    let first = written().into_tables(0, 0);
+    let second = written().into_tables(first.epoch, 2);
+    assert_eq!((second.epoch, second.first), (first.epoch, 2));
+    assert_eq!(second.keys, "[]");
+    assert_eq!(second.tokens, first.tokens);
+    let elsewhere = written().into_tables(first.epoch + 1, 2);
+    assert_eq!((elsewhere.first, elsewhere.keys), (0, first.keys));
 }
 
 #[test]
@@ -82,7 +91,7 @@ fn what_is_taken_back_leaves_no_trace() {
     out.end();
     let transfer = out.finish();
     assert_eq!(transfer.json(), r#"["kept"]"#);
-    assert_eq!(transfer.into_tables().literals, r#"["kept"]"#);
+    assert_eq!(transfer.into_tables(0, 0).literals, r#"["kept"]"#);
 }
 
 #[test]
@@ -120,9 +129,9 @@ fn the_same_text_at_two_places_is_one_key_and_one_type() {
     out.kind("A");
     out.end();
     out.end();
-    let tables = out.finish().into_tables();
+    let tables = out.finish().into_tables(0, 0);
     assert_eq!(tables.kinds, r#"["A"]"#);
-    assert_eq!(tables.keys, r#"["[\"type\"]"]"#);
+    assert_eq!(tables.keys, r#"[["type"]]"#);
 }
 
 #[test]
@@ -161,6 +170,6 @@ fn insertions_at_one_place_keep_their_order() {
         1,
         vec![(place, 2, vec![integer(3)]), (place, 1, vec![integer(2)])],
     );
-    let tables = out.finish().into_tables();
+    let tables = out.finish().into_tables(0, 0);
     assert_eq!(tables.tokens[1..], [1, 2, 3, 4].map(integer));
 }

@@ -85,19 +85,24 @@ pub struct Parsed {
     pub tokens: Option<Vec<u32>>,
     pub literals: Option<String>,
     pub kinds: Option<String>,
+    pub epoch: Option<u32>,
+    pub first: Option<u32>,
     pub keys: Option<String>,
     /// The report, as JSON.
     pub error: Option<String>,
 }
 
-/// Parses a component, with the loose parser for an editor when `loose`. The source comes as its
-/// UTF-8 bytes, which JavaScript's `TextEncoder` writes faster than the binding copies a string.
+/// Parses a component, with the loose parser for an editor when `loose`, for a reader that holds
+/// the keys of the first `known` object indexes of `epoch`.
+///
+/// The source comes as its UTF-8 bytes, which JavaScript's `TextEncoder` writes faster than the
+/// binding copies a string.
 ///
 /// # Errors
 ///
 /// `source` is not UTF-8.
 #[wasm_bindgen]
-pub fn parse(source: &[u8], loose: bool) -> Result<Parsed, String> {
+pub fn parse(source: &[u8], loose: bool, epoch: u32, known: u32) -> Result<Parsed, String> {
     let source = std::str::from_utf8(source).map_err(|error| error.to_string())?;
     Ok(match rsvelte_svelte_compile::parse(source, loose) {
         Ok(syntax_tree) => {
@@ -105,12 +110,16 @@ pub fn parse(source: &[u8], loose: bool) -> Result<Parsed, String> {
                 tokens,
                 literals,
                 kinds,
+                epoch,
+                first,
                 keys,
-            } = syntax_tree.transfer.into_tables();
+            } = syntax_tree.transfer.into_tables(epoch, known);
             Parsed {
                 tokens: Some(tokens),
                 literals: Some(literals),
                 kinds: Some(kinds),
+                epoch: Some(epoch),
+                first: Some(first),
                 keys: Some(keys),
                 error: None,
             }
@@ -122,6 +131,8 @@ pub fn parse(source: &[u8], loose: bool) -> Result<Parsed, String> {
                 tokens: None,
                 literals: None,
                 kinds: None,
+                epoch: None,
+                first: None,
                 keys: None,
                 error: Some(json.finish()),
             }
