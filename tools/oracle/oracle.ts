@@ -12,6 +12,7 @@
 //   warnings                                                  vendor Svelte's warning codes and a11y tables
 //   html-data                                                 vendor the HTML data the Svelte language server describes
 //   stylesheet-data                                           vendor the CSS data the Svelte language server describes
+//   vscode-grammar <checkout>                                 vendor the Svelte extension's grammars into apps/vscode
 //   semantic --report <file> [--inputs <dir>] [--projector <binary>] [--filter <text>] [--limit <n>]
 //                                                             compare the TypeScript projection's semantics
 const commands: Record<string, () => Promise<{ main(args: string[]): Promise<void> }>> = {
@@ -27,6 +28,7 @@ const commands: Record<string, () => Promise<{ main(args: string[]): Promise<voi
 	warnings: () => import('./warnings.ts'),
 	'html-data': () => import('./html-data.ts'),
 	'stylesheet-data': () => import('./stylesheet-data.ts'),
+	'vscode-grammar': () => import('./vscode-grammar.ts'),
 	semantic: () => import('./semantic.ts'),
 };
 
