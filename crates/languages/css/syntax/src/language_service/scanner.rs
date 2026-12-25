@@ -62,7 +62,7 @@ pub enum TokenType {
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub enum Dialect {
     #[default]
-    Css,
+    Standard,
     Scss,
     Less,
 }
@@ -126,7 +126,7 @@ impl<'a> Scanner<'a> {
             position: span.start_offset as usize,
             end: span.end_offset as usize,
             next_id: 0,
-            dialect: Dialect::Css,
+            dialect: Dialect::Standard,
             in_url: false,
         }
     }
@@ -243,7 +243,7 @@ impl<'a> Scanner<'a> {
 
     fn scan_next(&mut self, offset: usize) -> Token {
         let dialect = match self.dialect {
-            Dialect::Css => None,
+            Dialect::Standard => None,
             Dialect::Scss => self.scan_next_scss(offset),
             Dialect::Less => self.scan_next_less(offset),
         };
@@ -341,7 +341,7 @@ impl<'a> Scanner<'a> {
 
     fn comment(&mut self) -> bool {
         if !self.advance_if(b"/*") {
-            if self.dialect != Dialect::Css && !self.in_url && self.advance_if(b"//") {
+            if self.dialect != Dialect::Standard && !self.in_url && self.advance_if(b"//") {
                 self.advance_while(|c| !matches!(c, b'\n' | b'\r' | b'\x0c'));
                 return true;
             }

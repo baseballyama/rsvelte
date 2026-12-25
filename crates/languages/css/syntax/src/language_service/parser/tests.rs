@@ -50,7 +50,7 @@ fn builds_the_nodes_and_marks_the_errors_of_the_language_service() {
         let dialect = match case["lang"].as_str() {
             Some("scss") => Dialect::Scss,
             Some("less") => Dialect::Less,
-            _ => Dialect::Css,
+            _ => Dialect::Standard,
         };
         let tree = parse(sheet, Span::new(0, sheet.len() as u32), dialect);
         let expected: Vec<&str> = (case["errors"].as_array().expect("errors").iter())

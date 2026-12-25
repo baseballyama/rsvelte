@@ -34,7 +34,7 @@ pub fn diagnostics(component: &Component, text: &str) -> Vec<Diagnostic> {
         "postcss" | "sass" | "stylus" | "styl" => return Vec::new(),
         "scss" => Dialect::Scss,
         "less" => Dialect::Less,
-        _ => Dialect::Css,
+        _ => Dialect::Standard,
     };
     let tree = rsvelte_stylesheet_syntax::language_service::parse(text, style.content, dialect);
     let errors = (tree.parse_errors().into_iter())

@@ -65,8 +65,8 @@ language service reports. First come its parse errors, from a port of its parser
 (`language_service` in `rsvelte_stylesheet_syntax`). Then come the linting warnings it reports with
 its default settings (`stylesheet/lint.rs` in `rsvelte_svelte_editor`). That includes a sheet the
 Svelte parser rejects, and a `lang` the server does not know, which it reads as CSS. A sheet
-in SCSS or Less is read with ports of the service's parsers for those languages, as svelte-check
-reads it.
+written for Sass (`lang="scss"`) or Less goes through ports of the service's parsers for those
+languages, as in svelte-check.
 Empty findings do not prove that the checker checked its props or its instance. A
 component that does not parse is not checked: as in svelte-check, its one finding is the
 parser's error, with the code `-1`.

@@ -25,7 +25,7 @@ const PAGE_BOX_DIRECTIVES: [&str; 16] = [
 impl Parser<'_> {
     pub(super) fn parse_import(&mut self) -> Parsed {
         match self.dialect {
-            Dialect::Css => {}
+            Dialect::Standard => {}
             Dialect::Scss => return self.scss_import(),
             Dialect::Less => return self.less_import(),
         }
@@ -183,7 +183,7 @@ impl Parser<'_> {
 
     pub(super) fn parse_keyframe_selector(&mut self) -> Parsed {
         match self.dialect {
-            Dialect::Css => {}
+            Dialect::Standard => {}
             Dialect::Scss => return self.scss_keyframe_selector(),
             Dialect::Less => {
                 if let Some(mixin) = self.less_detached_rule_set_mixin() {

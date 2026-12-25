@@ -7,7 +7,7 @@ use crate::language_service::tree::{NodeId, NodeType, ParseError};
 impl Parser<'_> {
     pub(super) fn parse_operator(&mut self) -> Parsed {
         match self.dialect {
-            Dialect::Css => {}
+            Dialect::Standard => {}
             Dialect::Scss => {
                 if let Some(operator) = self.scss_operator() {
                     return Some(operator);
@@ -149,21 +149,21 @@ impl Parser<'_> {
 
     pub(super) fn parse_term_expression(&mut self) -> Parsed {
         match self.dialect {
-            Dialect::Css => self.parse_css_term_expression(),
+            Dialect::Standard => self.parse_standard_term_expression(),
             Dialect::Scss => self
                 .scss_module_member()
                 .or_else(|| self.scss_variable())
                 .or_else(|| self.parse_nesting_selector())
-                .or_else(|| self.parse_css_term_expression()),
+                .or_else(|| self.parse_standard_term_expression()),
             Dialect::Less => self
                 .less_variable(false, false)
                 .or_else(|| self.less_escaped())
-                .or_else(|| self.parse_css_term_expression())
+                .or_else(|| self.parse_standard_term_expression())
                 .or_else(|| self.less_try_mixin_reference(false)),
         }
     }
 
-    fn parse_css_term_expression(&mut self) -> Parsed {
+    fn parse_standard_term_expression(&mut self) -> Parsed {
         self.parse_uri_literal()
             .or_else(|| self.parse_unicode_range())
             .or_else(|| self.parse_function())
@@ -255,11 +255,11 @@ impl Parser<'_> {
     }
 
     fn parse_url_argument(&mut self) -> Parsed {
-        if self.dialect == Dialect::Css {
-            return self.parse_css_url_argument();
+        if self.dialect == Dialect::Standard {
+            return self.parse_standard_url_argument();
         }
         let mark = self.mark();
-        if let Some(node) = self.parse_css_url_argument()
+        if let Some(node) = self.parse_standard_url_argument()
             && self.peek(TokenType::ParenthesisR)
         {
             return Some(node);
@@ -271,7 +271,7 @@ impl Parser<'_> {
         Some(self.finish(node))
     }
 
-    fn parse_css_url_argument(&mut self) -> Parsed {
+    fn parse_standard_url_argument(&mut self) -> Parsed {
         let node = self.create(NodeType::Undefined);
         if !self.accept(TokenType::String)
             && !self.accept(TokenType::BadString)

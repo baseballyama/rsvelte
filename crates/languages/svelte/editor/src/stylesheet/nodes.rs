@@ -195,7 +195,7 @@ impl Nodes {
         Self::from_tree(&rsvelte_stylesheet_syntax::language_service::parse(
             text,
             content,
-            Dialect::Css,
+            Dialect::Standard,
         ))
     }
 

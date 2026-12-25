@@ -359,7 +359,7 @@ impl<'a> Parser<'a> {
 
     fn parse_stylesheet_statement(&mut self, nested: bool) -> Parsed {
         match self.dialect {
-            Dialect::Css => {}
+            Dialect::Standard => {}
             Dialect::Scss => return self.scss_stylesheet_statement(nested),
             Dialect::Less => return self.less_stylesheet_statement(nested),
         }
@@ -428,7 +428,7 @@ impl<'a> Parser<'a> {
 
     fn parse_rule_set_declaration(&mut self) -> Parsed {
         match self.dialect {
-            Dialect::Css => {}
+            Dialect::Standard => {}
             Dialect::Scss => return self.scss_rule_set_declaration(),
             Dialect::Less => return self.less_rule_set_declaration(),
         }

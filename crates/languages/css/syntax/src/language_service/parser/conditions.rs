@@ -90,7 +90,7 @@ impl Parser<'_> {
     }
 
     fn parse_media_query(&mut self) -> Parsed {
-        let query = self.parse_css_media_query();
+        let query = self.parse_standard_media_query();
         if query.is_none() && self.dialect == Dialect::Less {
             let node = self.create(NodeType::MediaQuery);
             let variable = self.less_variable(false, false);
@@ -101,7 +101,7 @@ impl Parser<'_> {
         query
     }
 
-    fn parse_css_media_query(&mut self) -> Parsed {
+    fn parse_standard_media_query(&mut self) -> Parsed {
         let node = self.create(NodeType::MediaQuery);
         let mark = self.mark();
         self.accept_ident("not");
@@ -290,7 +290,7 @@ impl Parser<'_> {
 
     fn parse_media_feature_name(&mut self) -> Parsed {
         match self.dialect {
-            Dialect::Css => self.parse_ident(),
+            Dialect::Standard => self.parse_ident(),
             Dialect::Scss => self
                 .scss_module_member()
                 .or_else(|| self.parse_function())

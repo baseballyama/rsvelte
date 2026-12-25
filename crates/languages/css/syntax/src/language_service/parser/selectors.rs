@@ -93,7 +93,7 @@ impl Parser<'_> {
         let node = self.create(NodeType::SelectorCombinator);
         self.consume_token();
         // SCSS and Less read a suffix such as `&-item` or `&__item`.
-        if self.dialect != Dialect::Css {
+        if self.dialect != Dialect::Standard {
             while !self.has_whitespace()
                 && (self.accept_delim("-")
                     || self.accept(TokenType::Num)

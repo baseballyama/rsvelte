@@ -2,16 +2,12 @@
 	{
 		"lang": "scss",
 		"sheet": ".a { colr: red; }",
-		"diagnostics": [
-			"5..9 unknownProperties Unknown property: 'colr'"
-		]
+		"diagnostics": ["5..9 unknownProperties Unknown property: 'colr'"]
 	},
 	{
 		"lang": "scss",
 		"sheet": ".a { #{$p}: red; prop-#{$x}: 1px; colr: 1 }",
-		"diagnostics": [
-			"34..38 unknownProperties Unknown property: 'colr'"
-		]
+		"diagnostics": ["34..38 unknownProperties Unknown property: 'colr'"]
 	},
 	{
 		"lang": "scss",
@@ -21,9 +17,7 @@
 	{
 		"lang": "scss",
 		"sheet": ".a {}",
-		"diagnostics": [
-			"0..2 emptyRules Do not use empty rulesets"
-		]
+		"diagnostics": ["0..2 emptyRules Do not use empty rulesets"]
 	},
 	{
 		"lang": "scss",
@@ -38,9 +32,7 @@
 	{
 		"lang": "scss",
 		"sheet": ".a { font: 12px { family: x; } colr: 1 }",
-		"diagnostics": [
-			"31..35 unknownProperties Unknown property: 'colr'"
-		]
+		"diagnostics": ["31..35 unknownProperties Unknown property: 'colr'"]
 	},
 	{
 		"lang": "scss",
@@ -71,9 +63,7 @@
 	{
 		"lang": "scss",
 		"sheet": "@foo bar;\n@include m;\n@use 'x';\n@debug 1;",
-		"diagnostics": [
-			"0..4 unknownAtRules Unknown at rule @foo"
-		]
+		"diagnostics": ["0..4 unknownAtRules Unknown at rule @foo"]
 	},
 	{
 		"lang": "scss",
@@ -99,9 +89,7 @@
 	{
 		"lang": "scss",
 		"sheet": "@each $k in a b { .x-#{$k} { colr: $k } }",
-		"diagnostics": [
-			"29..33 unknownProperties Unknown property: 'colr'"
-		]
+		"diagnostics": ["29..33 unknownProperties Unknown property: 'colr'"]
 	},
 	{
 		"lang": "scss",
@@ -127,16 +115,12 @@
 	{
 		"lang": "scss",
 		"sheet": ".a { b: c !important; }",
-		"diagnostics": [
-			"5..6 unknownProperties Unknown property: 'b'"
-		]
+		"diagnostics": ["5..6 unknownProperties Unknown property: 'b'"]
 	},
 	{
 		"lang": "scss",
 		"sheet": "%p { colr: 1 }\n.a { @extend %p; }",
-		"diagnostics": [
-			"5..9 unknownProperties Unknown property: 'colr'"
-		]
+		"diagnostics": ["5..9 unknownProperties Unknown property: 'colr'"]
 	},
 	{
 		"lang": "scss",
@@ -151,16 +135,12 @@
 	{
 		"lang": "scss",
 		"sheet": ".a { -moz-foo: 1; zork: 2 }",
-		"diagnostics": [
-			"18..22 unknownProperties Unknown property: 'zork'"
-		]
+		"diagnostics": ["18..22 unknownProperties Unknown property: 'zork'"]
 	},
 	{
 		"lang": "scss",
 		"sheet": ".a { @at-root .b { colr: 1 } }",
-		"diagnostics": [
-			"19..23 unknownProperties Unknown property: 'colr'"
-		]
+		"diagnostics": ["19..23 unknownProperties Unknown property: 'colr'"]
 	},
 	{
 		"lang": "scss",
@@ -215,23 +195,17 @@
 	{
 		"lang": "scss",
 		"sheet": "@include m { .a {} }",
-		"diagnostics": [
-			"13..15 emptyRules Do not use empty rulesets"
-		]
+		"diagnostics": ["13..15 emptyRules Do not use empty rulesets"]
 	},
 	{
 		"lang": "less",
 		"sheet": ".a { colr: red }",
-		"diagnostics": [
-			"5..9 unknownProperties Unknown property: 'colr'"
-		]
+		"diagnostics": ["5..9 unknownProperties Unknown property: 'colr'"]
 	},
 	{
 		"lang": "less",
 		"sheet": ".a { @{p}: red; colr: 1 }",
-		"diagnostics": [
-			"16..20 unknownProperties Unknown property: 'colr'"
-		]
+		"diagnostics": ["16..20 unknownProperties Unknown property: 'colr'"]
 	},
 	{
 		"lang": "less",
@@ -259,9 +233,7 @@
 	{
 		"lang": "less",
 		"sheet": ".a {}",
-		"diagnostics": [
-			"0..2 emptyRules Do not use empty rulesets"
-		]
+		"diagnostics": ["0..2 emptyRules Do not use empty rulesets"]
 	},
 	{
 		"lang": "less",
@@ -278,16 +250,12 @@
 	{
 		"lang": "less",
 		"sheet": ".a when (@m) { colr: 1 }",
-		"diagnostics": [
-			"15..19 unknownProperties Unknown property: 'colr'"
-		]
+		"diagnostics": ["15..19 unknownProperties Unknown property: 'colr'"]
 	},
 	{
 		"lang": "less",
 		"sheet": ".a:extend(.b) {}",
-		"diagnostics": [
-			"0..13 emptyRules Do not use empty rulesets"
-		]
+		"diagnostics": ["0..13 emptyRules Do not use empty rulesets"]
 	},
 	{
 		"lang": "less",
@@ -297,16 +265,12 @@
 	{
 		"lang": "less",
 		"sheet": "@media @phone { .a { colr: 1 } }",
-		"diagnostics": [
-			"21..25 unknownProperties Unknown property: 'colr'"
-		]
+		"diagnostics": ["21..25 unknownProperties Unknown property: 'colr'"]
 	},
 	{
 		"lang": "less",
 		"sheet": "@plugin \"x\";\n@foo bar;",
-		"diagnostics": [
-			"13..17 unknownAtRules Unknown at rule @foo"
-		]
+		"diagnostics": ["13..17 unknownAtRules Unknown at rule @foo"]
 	},
 	{
 		"lang": "less",
@@ -360,16 +324,12 @@
 	{
 		"lang": "less",
 		"sheet": ".guard when (iscolor(@c)) { colr: 1 }",
-		"diagnostics": [
-			"28..32 unknownProperties Unknown property: 'colr'"
-		]
+		"diagnostics": ["28..32 unknownProperties Unknown property: 'colr'"]
 	},
 	{
 		"lang": "less",
 		"sheet": ".a { b: c !important; }",
-		"diagnostics": [
-			"5..6 unknownProperties Unknown property: 'b'"
-		]
+		"diagnostics": ["5..6 unknownProperties Unknown property: 'b'"]
 	},
 	{
 		"lang": "less",
