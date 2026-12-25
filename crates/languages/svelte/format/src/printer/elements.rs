@@ -75,8 +75,10 @@ impl Printer<'_, '_, '_> {
         write::open(&mut self.out, Container::Group);
         write::lit(&mut self.out, "<");
         write::text(&mut self.out, name);
-        write::open(&mut self.out, Container::Indent);
+        // The plugin's `indent([group([attributes, dedent(line)])])`, as the same document without
+        // a dedent, which would leave the group no flat summary.
         write::open(&mut self.out, Container::Group);
+        write::open(&mut self.out, Container::Indent);
         let attribute_line = self.attribute_line(many);
         if let Some(i) = this {
             attribute_line(&mut self.out);
@@ -137,11 +139,11 @@ impl Printer<'_, '_, '_> {
             .flatten();
         let same_line = self.options.bracket_same_line;
         if self_closing {
+            write::close(&mut self.out, Container::Indent);
             if !same_line && !is_doctype && !trailing_line_comment {
-                self.dedented(write::line);
+                write::line(&mut self.out);
             }
             write::close(&mut self.out, Container::Group);
-            write::close(&mut self.out, Container::Indent);
             write::lit(
                 &mut self.out,
                 match (is_doctype, same_line && !trailing_line_comment) {
@@ -163,16 +165,16 @@ impl Printer<'_, '_, '_> {
             && children.first().is_some_and(|&f| self.text_starts_ws(f))
             && !in_pre;
 
+        write::close(&mut self.out, Container::Indent);
         if !trailing_line_comment
             && (is_empty || !hug_start)
             && !same_line
             && !in_pre
             && has_attributes
         {
-            self.dedented(write::softline);
+            write::softline(&mut self.out);
         }
         write::close(&mut self.out, Container::Group);
-        write::close(&mut self.out, Container::Indent);
         if hug_start && hug_end {
             write::open(&mut self.out, Container::Group);
             if !is_empty {
@@ -267,13 +269,6 @@ impl Printer<'_, '_, '_> {
         write::text_parts(&mut self.out, ["</", name, ">"]);
         write::close(&mut self.out, Container::Group);
         Ok(())
-    }
-
-    /// `dedent(line)`, which ends the attributes on the tag's own indentation.
-    fn dedented(&mut self, line: Line) {
-        write::open(&mut self.out, Container::Dedent);
-        line(&mut self.out);
-        write::close(&mut self.out, Container::Dedent);
     }
 
     /// The element's `body()`, printed after the separators have trimmed its first/last text.
