@@ -1,9 +1,9 @@
-// `oracle vscode-grammar <checkout>`: vendor the grammars and language configurations of the
-// official Svelte extension into the rsvelte extension, from a checkout of sveltejs/language-tools
-// at the tag of the oracle's svelte-language-server, with the grammar snapshot tests that check
-// them. The YAML sources become the JSON that VS Code reads, and the Svelte language
-// configuration takes the rules the extension sets in code; every other file is copied byte for
-// byte. UPSTREAM.json records the commit.
+// `oracle vscode-grammar <checkout>`: vendor the grammars, language configurations and snippets
+// of the official Svelte extension into the rsvelte extension, from a checkout of
+// sveltejs/language-tools at the tag of the oracle's svelte-language-server, with the grammar
+// snapshot tests that check them. The YAML sources become the JSON that VS Code reads, and the
+// Svelte language configuration takes the rules the extension sets in code; every other file is
+// copied byte for byte. UPSTREAM.json records the commit.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -12,7 +12,7 @@ import ts from 'typescript';
 
 const EXTENSION = 'packages/svelte-vscode';
 /** The directories copied whole, from the extension; YAML files among them become JSON. */
-const DIRECTORIES = ['syntaxes', 'test/grammar/samples', 'test/grammar/dummy'];
+const DIRECTORIES = ['syntaxes', 'snippets', 'test/grammar/samples', 'test/grammar/dummy'];
 const FILES = ['language-configuration.json', 'language-configuration-start-tag.json'];
 
 export async function main(args: string[]): Promise<void> {
