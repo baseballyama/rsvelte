@@ -276,10 +276,13 @@ impl<'a> Completion<'a> {
         let (range, colon, semicolon) = match declaration {
             Some(declaration) => {
                 let property = self.child(declaration, |k| k == Kind::Property);
-                let Kind::Declaration { semicolon, .. } = self.kind(declaration) else {
+                let Kind::Declaration {
+                    colon, semicolon, ..
+                } = self.kind(declaration)
+                else {
                     return;
                 };
-                (self.range(property), true, semicolon.is_some())
+                (self.range(property), colon.is_some(), semicolon.is_some())
             }
             None => (self.range(None), false, true),
         };
@@ -354,7 +357,7 @@ impl<'a> Completion<'a> {
             Kind::Declaration {
                 colon, semicolon, ..
             } => {
-                if self.offset <= colon {
+                if colon.is_none_or(|colon| self.offset <= colon) {
                     self.property_proposals(Some(node));
                 } else if let Some(semicolon) = semicolon.filter(|&s| s < self.offset) {
                     if self.offset != semicolon + 1 {

@@ -525,6 +525,11 @@ fn has<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized, U: FnMut(u32
     scoped: &mut S,
     used: &mut U,
 ) -> bool {
+    // Svelte drops the trailing global compounds, and a selector left empty matches any element.
+    if selector.parts.iter().all(|part| is_global(source, part)) {
+        used(selector.id);
+        return true;
+    }
     let leading = selector.parts.first().and_then(|p| p.combinator);
     if matches!(
         leading,
