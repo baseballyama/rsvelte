@@ -70,7 +70,8 @@ jobs:
     needs: plan
     if: needs.plan.outputs.release == 'true' || github.event_name == 'workflow_dispatch'
     strategy:
-      fail-fast: true
+      # A hand-run build shows every target's result; a release stops at the first failure.
+      fail-fast: ${{ github.event_name != 'workflow_dispatch' }}
       matrix:
         include:
           - { target: aarch64-apple-darwin, runner: macos-15, node: arm64 }
