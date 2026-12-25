@@ -361,8 +361,9 @@ impl Router {
         };
         self.by_editor.remove(&shared.editor_id);
         if let Combined::Joined(shape) = shared.combined {
+            // With no list from any server, the answer is `null`, which still answers.
             let mut answer = Message::empty(shared.editor_id);
-            answer.result = joined(shared.answers.into_iter().flatten(), shape);
+            answer.result = joined(shared.answers.into_iter().flatten(), shape).or(answer.result);
             self.to_editor(answer);
             return;
         }

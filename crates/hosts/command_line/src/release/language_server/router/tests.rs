@@ -403,6 +403,29 @@ async fn the_editor_gets_the_completions_of_every_feature_server_in_one_list() {
 }
 
 #[tokio::test]
+async fn the_editor_gets_null_when_no_feature_server_completes() {
+    let (mut editor, mut servers, _routing) =
+        routed_with(vec![Answers::Rest, completions(), completions()]);
+    editor
+        .send(
+            json!({ "jsonrpc": "2.0", "id": 1, "method": "textDocument/completion",
+                      "params": { "textDocument": { "uri": "file:///a/App.svelte" },
+                                  "position": { "line": 0, "character": 1 } } }),
+        )
+        .await;
+    for server in &mut servers[1..] {
+        let request = server.receive().await;
+        server
+            .send(json!({ "jsonrpc": "2.0", "id": request["id"], "result": null }))
+            .await;
+    }
+    assert_eq!(
+        editor.receive().await,
+        json!({ "jsonrpc": "2.0", "id": 1, "result": null }),
+    );
+}
+
+#[tokio::test]
 async fn two_servers_that_complete_lend_the_editor_both_sets_of_trigger_characters() {
     let (mut editor, mut servers, _routing) =
         routed_with(vec![Answers::Rest, completions(), completions()]);
