@@ -1831,6 +1831,43 @@ export default function _17b882a6421b1f6($$renderer) {
 	}
 ]
 
+=== 321 abstract_property_erasure_3082/an_abstract_member_is_erased_on_every_target/2433da24234ea06f.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function _433da24234ea06f($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		class B {
+			kept = 'k';
+		}
+
+		const b = new (class extends B {
+			kind = 'x';
+			other = 1;
+
+			m() {}
+		})();
+
+		$$renderer.push(`<p>${$.escape(b.kind)}</p>`);
+	});
+}
+=== 316 abstract_property_erasure_3082/an_abstract_member_is_erased_on_every_target/2433da24234ea06f.svelte	warnings.json
+[
+	{
+		"code": "perf_avoid_inline_class",
+		"message": "Avoid 'new class' — instead, declare the class at the top level scope\nhttps://svelte.dev/e/perf_avoid_inline_class",
+		"start": {
+			"line": 9,
+			"column": 11,
+			"character": 192
+		},
+		"end": {
+			"line": 13,
+			"column": 5,
+			"character": 256
+		}
+	}
+]
+
 === 274 accessor_default_3587/a_bindable_default_is_the_calls_argument/02e589973fdf898c.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -41378,6 +41415,26 @@ export default function F18fd587018ddd2d($$renderer) {
 	}
 ]
 
+=== 51 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/12c6b8beaa21d52d.svelte	css
+
+	.a.svelte-i7sjz9:nth-child(-2n-1) { color: red }
+
+=== 159 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/12c6b8beaa21d52d.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function _2c6b8beaa21d52d($$renderer) {
+	$$renderer.push(`<div class="a svelte-i7sjz9"></div>`);
+}
+=== 48 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/1d52c2bf6295517c.svelte	css
+
+	.a.svelte-mx3ief:nth-child(2N) { color: red }
+
+=== 159 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/1d52c2bf6295517c.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function _d52c2bf6295517c($$renderer) {
+	$$renderer.push(`<div class="a svelte-mx3ief"></div>`);
+}
 === 256 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/7733d0ce2f3be523.svelte	error.json
 {
 	"code": "css_expected_identifier",
@@ -41442,6 +41499,16 @@ export default function F18fd587018ddd2d($$renderer) {
 	}
 }
 
+=== 48 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/d19e82e3c15ba56b.svelte	css
+
+	.a.svelte-p3o0tu:nth-child(-1) { color: red }
+
+=== 159 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/d19e82e3c15ba56b.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function D19e82e3c15ba56b($$renderer) {
+	$$renderer.push(`<div class="a svelte-p3o0tu"></div>`);
+}
 === 104 css_pseudo_class_args/nested_functional_pseudo_selector_lists_keep_their_commas/60249edcd32f6fb5.svelte	css
 
 	.tooltip.svelte-1k34vwk { &:not(:has(.key, .keys)) span.label:where(.svelte-1k34vwk) { color: red } }

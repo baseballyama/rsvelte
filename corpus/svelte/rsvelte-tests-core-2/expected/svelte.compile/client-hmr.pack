@@ -32354,6 +32354,44 @@ if (import.meta.hot) {
 }
 
 export default _c85ed5ab3539546;
+=== 872 early_errors_3243/typescript_declaration_merging_still_compiles/af3f36b95d8ac098.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Af3f36b95d8ac098[$.FILENAME] = 'early_errors_3243/typescript_declaration_merging_still_compiles/af3f36b95d8ac098.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p>ok</p>`), Af3f36b95d8ac098[$.FILENAME], [[8, 0]]);
+
+function Af3f36b95d8ac098($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Af3f36b95d8ac098);
+
+	class K {
+		constructor(a) {}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var p = root();
+
+	root.hydrate_assign_locations(p);
+	$.append($$anchor, p);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Af3f36b95d8ac098 = $.hmr(Af3f36b95d8ac098);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Af3f36b95d8ac098[$.HMR].update(module.default);
+	});
+}
+
+export default Af3f36b95d8ac098;
 === 850 early_errors_3243/typescript_declaration_merging_still_compiles/d1a0eec07bd2a00e.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -74948,6 +74986,47 @@ if (import.meta.hot) {
 }
 
 export default F4120cad1616bb13;
+=== 1079 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2cd944404c6f582d.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_cd944404c6f582d[$.FILENAME] = 'malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2cd944404c6f582d.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+const row = $.wrap_snippet(_cd944404c6f582d, function ($$anchor, a = $.noop) {
+	$.validate_snippet_args(...arguments);
+
+	var p = root();
+	var text = $.only_child(p, true);
+
+	$.template_effect(() => $.set_text(text, a()));
+	root.hydrate_assign_locations(p);
+	$.append($$anchor, p);
+});
+
+var root = $.add_locations($.from_html(`<p> </p>`), _cd944404c6f582d[$.FILENAME], [[3, 2]]);
+
+function _cd944404c6f582d($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _cd944404c6f582d);
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_cd944404c6f582d = $.hmr(_cd944404c6f582d);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_cd944404c6f582d[$.HMR].update(module.default);
+	});
+}
+
+export default _cd944404c6f582d;
 === 1160 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2e89c1157ec74951.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -75300,6 +75379,88 @@ if (import.meta.hot) {
 }
 
 export default Ac06de890973951c;
+=== 1082 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/b6bcad46807ea3c1.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+B6bcad46807ea3c1[$.FILENAME] = 'malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/b6bcad46807ea3c1.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+const row = $.wrap_snippet(B6bcad46807ea3c1, function ($$anchor, cb = $.noop) {
+	$.validate_snippet_args(...arguments);
+
+	var p = root();
+	var text = $.only_child(p, true);
+
+	$.template_effect(() => $.set_text(text, cb()));
+	root.hydrate_assign_locations(p);
+	$.append($$anchor, p);
+});
+
+var root = $.add_locations($.from_html(`<p> </p>`), B6bcad46807ea3c1[$.FILENAME], [[2, 36]]);
+
+function B6bcad46807ea3c1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, B6bcad46807ea3c1);
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	B6bcad46807ea3c1 = $.hmr(B6bcad46807ea3c1);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		B6bcad46807ea3c1[$.HMR].update(module.default);
+	});
+}
+
+export default B6bcad46807ea3c1;
+=== 1079 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/c5bc4d862a4fa46e.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+C5bc4d862a4fa46e[$.FILENAME] = 'malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/c5bc4d862a4fa46e.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+const row = $.wrap_snippet(C5bc4d862a4fa46e, function ($$anchor, a = $.noop) {
+	$.validate_snippet_args(...arguments);
+
+	var p = root();
+	var text = $.only_child(p, true);
+
+	$.template_effect(() => $.set_text(text, a()));
+	root.hydrate_assign_locations(p);
+	$.append($$anchor, p);
+});
+
+var root = $.add_locations($.from_html(`<p> </p>`), C5bc4d862a4fa46e[$.FILENAME], [[2, 2]]);
+
+function C5bc4d862a4fa46e($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, C5bc4d862a4fa46e);
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	C5bc4d862a4fa46e = $.hmr(C5bc4d862a4fa46e);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		C5bc4d862a4fa46e[$.HMR].update(module.default);
+	});
+}
+
+export default C5bc4d862a4fa46e;
 === 1172 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/cbcfea7d5e126f53.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -94868,6 +95029,62 @@ export default _4b28e03bfca5bd0;
 			"line": 7,
 			"column": 51,
 			"character": 182
+		}
+	}
+]
+
+=== 756 parse_abstract_class_member/an_abstract_property_is_still_dropped/331e2a10f431a57e.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_31e2a10f431a57e[$.FILENAME] = 'parse_abstract_class_member/an_abstract_property_is_still_dropped/331e2a10f431a57e.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+function _31e2a10f431a57e($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _31e2a10f431a57e);
+
+	class B {
+		concrete() {
+			return 1;
+		}
+	}
+
+	new (class extends B {
+		p = '';
+	})();
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	_31e2a10f431a57e = $.hmr(_31e2a10f431a57e);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		_31e2a10f431a57e[$.HMR].update(module.default);
+	});
+}
+
+export default _31e2a10f431a57e;
+=== 314 parse_abstract_class_member/an_abstract_property_is_still_dropped/331e2a10f431a57e.svelte	warnings.json
+[
+	{
+		"code": "perf_avoid_inline_class",
+		"message": "Avoid 'new class' — instead, declare the class at the top level scope\nhttps://svelte.dev/e/perf_avoid_inline_class",
+		"start": {
+			"line": 6,
+			"column": 1,
+			"character": 92
+		},
+		"end": {
+			"line": 6,
+			"column": 36,
+			"character": 127
 		}
 	}
 ]

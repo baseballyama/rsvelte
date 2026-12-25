@@ -3,7 +3,8 @@
 
 use std::borrow::Cow;
 use std::cell::Cell;
-use std::sync::Arc;
+use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use rustc_hash::FxHashMap;
 
@@ -16,22 +17,37 @@ pub(super) struct Shape {
     pub(super) parent: u32,
     pub(super) key: Cow<'static, str>,
     pub(super) length: u32,
-    /// The tree that gave it an index among the shapes its objects have, and that index.
-    object: (u32, u32),
+    /// Its index among the shapes objects have, once an object has it.
+    object: u32,
     /// Its last transition by a constant key: where the key's text is, and the shape it led to.
     /// Nodes of a type take their keys in the same order, so this answers most without hashing.
     last: (usize, usize, u32),
-    /// Its keys, once an object of a tree had them.
-    keys: Option<Arc<Keys>>,
 }
 
-/// The keys of an object, in order, and their list as JavaScript reads it: its JSON text,
-/// inside a JSON string.
+/// The keys of an object, in order, and their list as JavaScript reads it: a JSON array.
 #[derive(Debug)]
-pub(in crate::parse) struct Keys {
+pub(super) struct Keys {
     pub(super) keys: Vec<Cow<'static, str>>,
     pub(super) json: Box<str>,
 }
+
+/// The keys of the shapes objects have, by their index, which the trees of one [`Shapes`] share
+/// with whatever reads them, on any thread: a reader that kept those of an `epoch` asks only for
+/// the ones after.
+#[derive(Debug)]
+pub(in crate::parse) struct Objects {
+    pub(super) epoch: u32,
+    keys: Mutex<Vec<Keys>>,
+}
+
+impl Objects {
+    pub(super) fn keys(&self) -> MutexGuard<'_, Vec<Keys>> {
+        self.keys.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+}
+
+/// Numbers each [`Objects`], from 1, so that no two a process makes share an epoch.
+static EPOCHS: AtomicU32 = AtomicU32::new(1);
 
 impl Shape {
     const fn new(parent: u32, key: Cow<'static, str>, length: u32) -> Self {
@@ -39,9 +55,8 @@ impl Shape {
             parent,
             key,
             length,
-            object: (0, NONE),
+            object: NONE,
             last: (0, 0, 0),
-            keys: None,
         }
     }
 }
@@ -59,8 +74,9 @@ pub(super) struct Shapes {
     /// The shape after a shape and a key's index.
     transitions: FxHashMap<(u32, u32), u32>,
     pub(super) list: Vec<Shape>,
-    /// Counts the trees written, from 1.
-    tree: u32,
+    /// The shape of each object index.
+    pub(super) by_object: Vec<u32>,
+    pub(super) objects: Arc<Objects>,
 }
 
 /// Past this many shapes, which only keys a component chose reach, a thread starts again.
@@ -82,18 +98,19 @@ impl Shapes {
             key_count: 0,
             transitions: FxHashMap::default(),
             list: shapes,
-            tree: 0,
+            by_object: Vec::with_capacity(SMALL),
+            objects: Arc::new(Objects {
+                epoch: EPOCHS.fetch_add(1, Ordering::Relaxed),
+                keys: Mutex::new(Vec::with_capacity(SMALL)),
+            }),
         }
     }
 
     /// The thread's shapes, for one more tree.
     pub(super) fn take() -> Box<Self> {
-        let mut shapes = KEPT
-            .take()
-            .filter(|shapes| shapes.list.len() < MOST && shapes.tree < u32::MAX)
-            .unwrap_or_else(|| Box::new(Self::new()));
-        shapes.tree += 1;
-        shapes
+        KEPT.take()
+            .filter(|shapes| shapes.list.len() < MOST)
+            .unwrap_or_else(|| Box::new(Self::new()))
     }
 
     /// Gives the shapes back to the thread, for its next tree.
@@ -168,22 +185,15 @@ impl Shapes {
         shape
     }
 
-    /// The index of `shape` among the shapes of the tree's `objects`, which it joins the first
-    /// time.
-    pub(super) fn object(&mut self, shape: u32, objects: &mut Vec<u32>) -> u32 {
-        let of = &mut self.list[shape as usize];
-        if of.object.0 != self.tree {
-            of.object = (self.tree, objects.len() as u32);
-            objects.push(shape);
+    /// The index of `shape` among the shapes objects have, which it joins the first time.
+    pub(super) fn object(&mut self, shape: u32) -> u32 {
+        let index = self.list[shape as usize].object;
+        if index != NONE {
+            return index;
         }
-        of.object.1
-    }
-
-    /// The keys of an object of `shape`.
-    pub(super) fn keys(&mut self, shape: u32) -> Arc<Keys> {
-        if let Some(keys) = &self.list[shape as usize].keys {
-            return Arc::clone(keys);
-        }
+        let index = self.by_object.len() as u32;
+        self.by_object.push(shape);
+        self.list[shape as usize].object = index;
         let mut keys = Vec::new();
         let mut at = shape;
         while at != 0 {
@@ -192,27 +202,26 @@ impl Shapes {
             at = of.parent;
         }
         keys.reverse();
-        let mut json = String::from("\"[");
+        let mut json = String::from("[");
         for (index, key) in keys.iter().enumerate() {
             if index > 0 {
                 json.push(',');
             }
-            json.push_str("\\\"");
+            json.push('"');
             for character in key.chars() {
                 match character {
-                    '"' => json.push_str("\\\\\\\""),
-                    '\\' => json.push_str("\\\\\\\\"),
+                    '"' => json.push_str("\\\""),
+                    '\\' => json.push_str("\\\\"),
                     other => json.push(other),
                 }
             }
-            json.push_str("\\\"");
+            json.push('"');
         }
-        json.push_str("]\"");
-        let keys = Arc::new(Keys {
+        json.push(']');
+        self.objects.keys().push(Keys {
             keys,
             json: json.into_boxed_str(),
         });
-        self.list[shape as usize].keys = Some(Arc::clone(&keys));
-        keys
+        index
     }
 }

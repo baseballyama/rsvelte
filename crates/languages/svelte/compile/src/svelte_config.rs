@@ -30,11 +30,13 @@ use rsvelte_typescript_semantic::semantic::Semantic;
 use rsvelte_typescript_tree::Tree;
 use serde::Deserialize;
 
+mod directory;
 #[cfg(test)]
 mod tests;
 mod vite;
 mod warning_filter;
 
+pub use directory::in_directory;
 pub use vite::parse_vite;
 
 #[derive(Clone, Debug, Default, Deserialize)]
