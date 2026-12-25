@@ -128,4 +128,25 @@ export async function run(): Promise<void> {
 	const end = format.positionAt(format.getText().length);
 	await apply(format, [vscode.TextEdit.insert(end, '<b>')]);
 	await until('the end tag', () => (format.getText().endsWith('<b></b>') ? true : undefined));
+
+	// A selected element takes a block around it, with its tab stops, as the Svelte extension's
+	// snippets give it.
+	const element = format.getText().indexOf('<p');
+	const selected = new vscode.Range(
+		format.positionAt(element),
+		format.positionAt(format.getText().indexOf('</p>') + 4),
+	);
+	const refactors = await vscode.commands.executeCommand<vscode.CodeAction[]>(
+		'vscode.executeCodeActionProvider',
+		format.uri,
+		selected,
+		vscode.CodeActionKind.RefactorRewrite.value,
+	);
+	const surround = refactors.find((action) => action.title === 'Surround with if block');
+	assert.ok(surround?.edit, refactors.map((action) => action.title).join('\n'));
+	await apply(format, surround.edit);
+	assert.match(
+		format.getText(),
+		/\n\{#if condition\}\n[ \t]+<p class="x">\{a\}<\/p>\n\{\/if\}\n<b>/,
+	);
 }
