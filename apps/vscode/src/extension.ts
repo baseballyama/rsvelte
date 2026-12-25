@@ -9,7 +9,6 @@ import { SHOW_LOCATIONS, showLocations } from './locations.ts';
 import { findProgram } from './program.ts';
 import { findComponentReferences, findFileReferences } from './references.ts';
 import { closeTags } from './tags.ts';
-import { typescriptArguments, type Setting } from './typescript.ts';
 
 /** The languages `rsvelte lsp` lints and formats. */
 const LANGUAGES = ['svelte', 'javascript', 'javascriptreact', 'typescript', 'typescriptreact'];
@@ -29,10 +28,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 		showCompiledCode(clientOf),
 		findFileReferences(clientOf),
 		findComponentReferences(clientOf),
-		// The Svelte extension closes tags itself, and both would write the end tag.
-		...(vscode.extensions.getExtension('svelte.svelte-vscode') === undefined
-			? [closeTags(clientOf)]
-			: []),
+		closeTags(clientOf),
 		vscode.workspace.onDidChangeWorkspaceFolders(restart),
 		vscode.workspace.onDidChangeConfiguration((event) => {
 			if (
@@ -43,6 +39,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 				void restart();
 		}),
 	);
+	if (vscode.extensions.getExtension('svelte.svelte-vscode') !== undefined)
+		void vscode.window.showWarningMessage(
+			'rsvelte offers what the Svelte extension does. Disable the Svelte extension, or each hover, completion and problem shows twice.',
+		);
 	await restart();
 }
 
@@ -95,16 +95,15 @@ async function serve({
 	folder: vscode.WorkspaceFolder;
 	program: string;
 }): Promise<LanguageClient | undefined> {
-	const setting = vscode.workspace
+	const typescript = vscode.workspace
 		.getConfiguration('rsvelte', folder)
-		.get<Setting>('typescript', 'auto');
-	const svelte = vscode.extensions.getExtension('svelte.svelte-vscode') !== undefined;
+		.get<'on' | 'off'>('typescript', 'on');
 	const client = new LanguageClient(
 		'rsvelte',
 		`rsvelte (${folder.name})`,
 		{
 			command: program,
-			args: ['lsp', ...typescriptArguments(setting, svelte)],
+			args: ['lsp', ...(typescript === 'off' ? ['--no-typescript'] : [])],
 			options: { cwd: folder.uri.fsPath },
 		},
 		{
