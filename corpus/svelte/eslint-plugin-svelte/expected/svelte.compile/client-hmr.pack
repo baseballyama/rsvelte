@@ -14605,6 +14605,76 @@ export default Test01_output;
 	}
 ]
 
+=== 906 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Ts_abstract_accessor_property_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-input.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+function Ts_abstract_accessor_property_input($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Ts_abstract_accessor_property_input);
+
+	class Foo {
+		foo;
+		// parser v5 does not parse value.
+		//    =
+		//    1
+	}
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Ts_abstract_accessor_property_input = $.hmr(Ts_abstract_accessor_property_input);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Ts_abstract_accessor_property_input[$.HMR].update(module.default);
+	});
+}
+
+export default Ts_abstract_accessor_property_input;
+=== 914 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-output.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Ts_abstract_accessor_property_output[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-output.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+function Ts_abstract_accessor_property_output($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Ts_abstract_accessor_property_output);
+
+	class Foo {
+		foo;
+		// parser v5 does not parse value.
+		//    =
+		//    1
+	}
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Ts_abstract_accessor_property_output = $.hmr(Ts_abstract_accessor_property_output);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Ts_abstract_accessor_property_output[$.HMR].update(module.default);
+	});
+}
+
+export default Ts_abstract_accessor_property_output;
 === 805 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property01-input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

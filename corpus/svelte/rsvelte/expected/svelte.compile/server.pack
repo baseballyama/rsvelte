@@ -27552,6 +27552,14 @@ export default function _6_template_only_rune_rule_in_legacy($$renderer, $$props
 	}
 ]
 
+=== 167 lint/runes-mode/07-template-only-rune-rule-in-runes.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function _7_template_only_rune_rule_in_runes($$renderer) {
+	let count = 0;
+
+	$$renderer.push(`<p></p>`);
+}
 === 565 lint/shorthand-attribute/01-basic-longform.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -78237,6 +78245,16 @@ export default function Ts_bodiless_constructor_alone($$renderer) {
 
 	$$renderer.push(`<b>1</b>`);
 }
+=== 168 pattern/issues/ts-bodiless-method-alone.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Ts_bodiless_method_alone($$renderer) {
+	class K {}
+
+	const v = 1;
+
+	$$renderer.push(`<b>1</b>`);
+}
 === 249 pattern/issues/type-import-value-redeclaration.svelte	error.json
 {
 	"code": "js_parse_error",
@@ -80824,6 +80842,14 @@ export default function Ts_class_generator_method_overload($$renderer, $$props) 
 
 		console.log(new C());
 	});
+}
+=== 151 pattern/ts-class-generator-method-signature.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Ts_class_generator_method_signature($$renderer) {
+	class C {}
+
+	console.log(C);
 }
 === 753 pattern/typescript-assertion-write-targets.svelte	js
 import * as $ from 'svelte/internal/server';

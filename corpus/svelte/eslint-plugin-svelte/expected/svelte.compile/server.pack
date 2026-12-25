@@ -7321,6 +7321,28 @@ export default function Test01_output($$renderer) {
 	}
 ]
 
+=== 201 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-input.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Ts_abstract_accessor_property_input($$renderer) {
+	class Foo {
+		foo;
+		// parser v5 does not parse value.
+		//    =
+		//    1
+	}
+}
+=== 202 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-output.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Ts_abstract_accessor_property_output($$renderer) {
+	class Foo {
+		foo;
+		// parser v5 does not parse value.
+		//    =
+		//    1
+	}
+}
 === 149 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property01-input.svelte	js
 import * as $ from 'svelte/internal/server';
 
