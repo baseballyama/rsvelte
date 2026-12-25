@@ -318,7 +318,9 @@ pub struct Style {
     /// The text between the tags.
     pub content: Span,
     /// The CSS parser's error stays here, so a tool that does not read the style sheet still
-    /// gets the component, as `svelte-eslint-parser` does.
+    /// gets the component, as `svelte-eslint-parser` does. In
+    /// [`crate::parse::parse_for_formatter`]'s reading it is the empty sheet Svelte reads once
+    /// Prettier's plugin has taken the content out, unless no `</style>` closes it.
     pub sheet: Result<StyleSheet, Diagnostic>,
 }
 
