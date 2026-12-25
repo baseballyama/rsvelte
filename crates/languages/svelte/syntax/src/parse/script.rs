@@ -360,7 +360,7 @@ impl Parser<'_, '_> {
                  top-level `<script module>` element",
             );
         }
-        self.javascript_region(content.start_offset, content.end_offset);
+        self.script_region(content);
         // Svelte only strips `generics`, so a list that does not parse is left out, as
         // `svelte-eslint-parser` does; read after the program's tokens are taken.
         let generics = (!module && self.typescript && self.scripts != Scripts::Left)

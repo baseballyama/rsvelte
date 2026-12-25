@@ -1,5 +1,5 @@
-//! The formatter's parse records each text as one token and reads each script as TypeScript; the
-//! rest of the tree and every other token are the compiler's and lint's.
+//! The formatter's parse records each text and each script as one token and reads each script as
+//! TypeScript; the rest of the tree and every other token are the compiler's and lint's.
 
 use rsvelte_svelte_syntax::parse::{
     parse, parse_for_formatter, parse_reading_scripts_as_typescript,
@@ -49,7 +49,20 @@ fn the_formatter_reads_the_same_tree_with_each_text_whole() {
 
         let mut split = words.tokens.iter().peekable();
         let mut merged = 0;
+        let mut scripts = 0;
         for token in whole.tokens.iter() {
+            if token.kind == TokenType::Script {
+                // The script's tokens, comments and the whitespace between them.
+                let mut at = token.span.start_offset;
+                while let Some(piece) = split.next_if(|piece| {
+                    piece.span.start_offset == at && piece.span.end_offset <= token.span.end_offset
+                }) {
+                    at = piece.span.end_offset;
+                }
+                assert_eq!(at, token.span.end_offset, "{source}: {token:?}");
+                scripts += 1;
+                continue;
+            }
             if !is_text(token.kind) {
                 assert_eq!(split.next(), Some(token), "{source}");
                 continue;
@@ -73,6 +86,11 @@ fn the_formatter_reads_the_same_tree_with_each_text_whole() {
         }
         assert_eq!(split.next(), None, "{source}");
         assert!(merged > 0, "{source}: some text has more than one word");
+        let read = [&whole.instance, &whole.module]
+            .into_iter()
+            .flatten()
+            .count();
+        assert_eq!(scripts, read, "{source}");
     }
 }
 

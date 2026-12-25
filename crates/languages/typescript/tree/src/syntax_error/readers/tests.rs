@@ -6,16 +6,15 @@ use crate::Tree;
 
 /// What `reader` does with `text`, a TypeScript program oxc recovers from.
 fn throws(reader: Reader, text: &str) -> Option<bool> {
-    let (tree, (program, errors, tokens)) = Tree::build(text, |builder| {
+    let (tree, (program, errors)) = Tree::build(text, |builder| {
         let range = Span::new(0, text.len() as u32);
         let rejected =
             (builder.program_or_errors(range, SourceType::ts().with_module(true))).expect_err(text);
-        let tokens: Vec<_> = builder.recorded().iter().collect();
-        Ok((rejected.recovered.expect(text), rejected.errors, tokens))
+        Ok((rejected.recovered.expect(text), rejected.errors))
     })
     .expect(text);
     let errors: Vec<_> = errors.iter().collect();
-    reader.throws(&tree, program, &errors, &tokens)
+    reader.throws(&tree, program, &errors)
 }
 
 // What Prettier 3.10.1 does with each sample, with its `typescript` and `babel-ts` parsers.

@@ -145,8 +145,10 @@ pub fn parse_reading_scripts_as_typescript(source_text: &str) -> Result<Componen
     )
 }
 
-/// The component as [`parse_reading_scripts_as_typescript`] reads it, with each text one token,
-/// since the formatter reads no word of it.
+/// The component as [`parse_reading_scripts_as_typescript`] reads it, with fewer tokens.
+///
+/// Each text is one token, since the formatter reads no word of it, and so is each script, since
+/// the formatter reads a script's tokens and comments from its program.
 ///
 /// Where acorn would stop in a script is not recorded, as Prettier's Svelte plugin never gives a
 /// script to acorn.

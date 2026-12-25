@@ -374,7 +374,8 @@ pub struct Component {
     /// [`crate::parse::parse_as_checked`], those its language rejects. Empty otherwise.
     pub script_typescript_errors: Vec<SyntaxError>,
     /// The whole document as tokens: markup, the JavaScript parser's tokens and comments, and the
-    /// whitespace between them. The style sheet is one [`TokenType::Stylesheet`] token.
+    /// whitespace between them. The style sheet is one [`TokenType::Stylesheet`] token, and read
+    /// by [`crate::parse::parse_for_formatter`], a script one [`TokenType::Script`] token.
     pub tokens: Tokens<TokenType>,
 }
 
@@ -417,6 +418,8 @@ pub enum TokenType {
     Whitespace,
     /// A style sheet's content, until the CSS parser records its own tokens.
     Stylesheet,
+    /// A script's content, for a reader that takes its tokens and comments from its program.
+    Script,
     /// A leading U+FEFF, which belongs to no node.
     ByteOrderMark,
 }

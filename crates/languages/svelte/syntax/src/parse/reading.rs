@@ -29,12 +29,14 @@ pub(super) enum Scripts {
     ReadAsChecked,
 }
 
-/// How the parser records a text's tokens: a reader asks for what it reads, and the tree is the
-/// same either way.
+/// How the parser records the tokens of a text and of a script: a reader asks for what it reads,
+/// and the tree is the same either way.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum TextTokens {
-    /// Each word and the whitespace between words, as lint asks which word starts a line.
+    /// Each word and the whitespace between words, as lint asks which word starts a line, and
+    /// each token of a script and the whitespace between them.
     Words,
-    /// The whole text as one token of its kind.
+    /// The whole text as one token of its kind, and a script as one token, for a reader that
+    /// takes a script's tokens and comments from its program.
     Whole,
 }
