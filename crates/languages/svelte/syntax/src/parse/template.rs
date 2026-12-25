@@ -5,6 +5,7 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_typescript_tree::{SyntaxError, Tree};
 
+use super::Recording;
 use crate::syntax_tree::{
     Attribute, Component, ImplicitlyClosed, Part, Range, Script, Style, TemplateNode,
     TemplateNodeIdentifier, TokenType,
@@ -33,7 +34,12 @@ pub(super) struct Template {
 }
 
 impl Template {
-    pub(super) fn new(source_len: usize) -> Self {
+    pub(super) fn new(source_len: usize, recording: Recording) -> Self {
+        let tokens = if recording == Recording::None {
+            0
+        } else {
+            (source_len / ESTIMATED_BYTES_PER_TOKEN).min(INITIAL_TOKEN_CAPACITY_LIMIT)
+        };
         Self {
             nodes: buffer_pool::take_keyed::<Component, _>(),
             children: buffer_pool::take_keyed::<Component, _>(),
@@ -51,9 +57,7 @@ impl Template {
             style: None,
             script_typescript_errors: Vec::new(),
             // Long text regions need few tokens even when the source is large.
-            tokens: Tokens::with_capacity(
-                (source_len / ESTIMATED_BYTES_PER_TOKEN).min(INITIAL_TOKEN_CAPACITY_LIMIT),
-            ),
+            tokens: Tokens::with_capacity(tokens),
         }
     }
 

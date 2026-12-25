@@ -7,7 +7,7 @@ use rsvelte_markup_syntax::script_language::is_typescript;
 use rsvelte_typescript_tree::{Holes, ProgramIdentifier, SyntaxError, TreeBuilder};
 
 use super::javascript::javascript_failure;
-use super::{ParseResult, Parser, Scripts};
+use super::{ParseResult, Parser, Recording, Scripts};
 use crate::syntax_tree::{Script, Style, TagAttributes, TokenType, tag_attribute_end};
 
 /// The language a script element's attributes give it: `Some(true)` for `lang="ts"`, `None`
@@ -427,7 +427,9 @@ impl Parser<'_, '_> {
                 "A component can have a single top-level `<style>` element",
             );
         }
-        self.component.tokens.push(TokenType::Stylesheet, content);
+        if self.recording != Recording::None {
+            self.component.tokens.push(TokenType::Stylesheet, content);
+        }
         self.close_style();
         self.component.style = Some(Style {
             span: Span::new(start_offset as u32, self.position as u32),
