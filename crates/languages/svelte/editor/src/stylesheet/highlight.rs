@@ -12,6 +12,7 @@ use rsvelte_kernel::computation::task::{Task, TaskOutput};
 use rsvelte_kernel::source::document::Document;
 use rsvelte_kernel::source::positions::{LineBreaks, LineIndex, Span};
 use rsvelte_stylesheet_syntax::StyleSheet;
+use rsvelte_stylesheet_syntax::language_service::tree::NodeType;
 
 use super::nodes::{Kind, NodeId, Nodes, ROOT};
 
@@ -43,6 +44,8 @@ enum Reference {
     Keyframe,
     Variable,
     Function,
+    /// The name of a `@property`, which no symbol is of.
+    Property,
 }
 
 struct Symbol<'a> {
@@ -199,6 +202,9 @@ impl<'a> Symbols<'a> {
             match parent.map(|parent| parent.kind) {
                 Some(Kind::Keyframe) => return Some(&[Reference::Keyframe]),
                 Some(Kind::Function) => return Some(&[Reference::Function]),
+                Some(Kind::AtRule(NodeType::PropertyAtRule)) => {
+                    return Some(&[Reference::Property]);
+                }
                 _ => {}
             }
             if self.text(id).is_some_and(|name| name.starts_with("--")) {

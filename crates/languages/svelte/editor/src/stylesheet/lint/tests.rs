@@ -1,17 +1,11 @@
 use rsvelte_kernel::source::positions::{LineBreaks, LineIndex};
 
-use super::lint;
-use crate::stylesheet::of;
-
 /// The lint findings in `text`'s style sheet, a line each.
 fn found(text: &str) -> Vec<String> {
     let component =
         rsvelte_svelte_syntax::parse::parse_reading_scripts_as_typescript(text).expect("parses");
-    let sheet = of(&component, text)
-        .expect("reads as CSS")
-        .expect("has a style sheet");
     let lines = LineIndex::with_breaks(text, LineBreaks::LanguageServer);
-    (lint(sheet, text).iter())
+    (crate::stylesheet::diagnostics(&component, text).iter())
         .map(|d| {
             let at = lines.line_column(d.span.start_offset);
             format!(
