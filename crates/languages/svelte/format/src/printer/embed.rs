@@ -54,7 +54,7 @@ impl<'x> Printer<'_, '_, 'x> {
             let body = if self.ignores(&comments) || self.unsupported(&style.attributes) {
                 self.preformatted(style.content)
             } else {
-                self.style_body(style.content, &style.attributes)?
+                self.style_body(style.content, &style.attributes)
             };
             self.root_tag("style", &comments, &style.attributes, body)?;
             hoisted.push((SortPart::Styles, style.span));

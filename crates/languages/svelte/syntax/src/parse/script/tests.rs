@@ -156,3 +156,23 @@ fn the_formatter_reads_a_script_as_typescript_as_babels_typescript_parser_does()
     ));
     assert!(typescript(parse_for_formatter(source).expect(source)));
 }
+
+#[test]
+fn the_formatter_reads_a_sheet_the_plugin_takes_out_as_empty() {
+    let content = |source: &str| {
+        let component = crate::parse::parse_for_formatter(source).expect(source);
+        let style = component.style.as_ref().expect("a style");
+        let rules = style.sheet.as_ref().map_or(0, |sheet| sheet.rules.len());
+        (style.content.text(source).to_owned(), rules)
+    };
+    assert_eq!(
+        content("<style>.a { b: c }</style >"),
+        (".a { b: c }".to_owned(), 0)
+    );
+    // The plugin cuts at the first close, even inside a string.
+    let source = "<style>.a { content: '</style><p>' }</p>";
+    assert_eq!(content(source), (".a { content: '".to_owned(), 0));
+    // Without a `</style>` the plugin leaves the sheet to Svelte, which parses it.
+    let error = crate::parse::parse_for_formatter("<style>.a {").expect_err("an open sheet");
+    assert_eq!(error.code, "expected_token");
+}

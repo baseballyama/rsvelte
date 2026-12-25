@@ -1,9 +1,11 @@
 use std::ops::Range;
 
 use oxc_span::SourceType;
+use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_markup_syntax::script_language::is_typescript;
+use rsvelte_stylesheet_syntax::StyleSheet;
 use rsvelte_typescript_tree::{Holes, ProgramIdentifier, SyntaxError, TreeBuilder};
 
 use super::javascript::javascript_failure;
@@ -394,6 +396,50 @@ impl Parser<'_, '_> {
     }
 
     fn style(&mut self, start_offset: usize, attributes: Vec<TagAttributes>) -> ParseResult<()> {
+        let (content, sheet) = match self.unparsed_style() {
+            Some(read) => read,
+            None => self.parsed_style()?,
+        };
+        if self.component.style.is_some() {
+            return Self::err_at(
+                Span::new(start_offset as u32, start_offset as u32),
+                "style_duplicate",
+                "A component can have a single top-level `<style>` element",
+            );
+        }
+        if self.recording != Recording::None {
+            self.component.tokens.push(TokenType::Stylesheet, content);
+        }
+        self.close_style();
+        self.component.style = Some(Style {
+            span: Span::new(start_offset as u32, self.position as u32),
+            attributes,
+            content,
+            sheet,
+        });
+        Ok(())
+    }
+
+    /// The sheet's content as Prettier's Svelte plugin reads it: the plugin takes the content out
+    /// up to the first `</style\s*>` before Svelte parses, so Svelte reads an empty sheet. Without
+    /// that close the plugin leaves the sheet to Svelte.
+    fn unparsed_style(&mut self) -> Option<(Span, Result<StyleSheet, Diagnostic>)> {
+        if self.scripts != Scripts::ReadAsPrettier {
+            return None;
+        }
+        let start = self.position;
+        let Ok(content) = self.raw_text("style") else {
+            self.position = start;
+            return None;
+        };
+        let at = Span::new(content.end_offset, content.end_offset);
+        let sheet = rsvelte_stylesheet_syntax::parse(self.source_text, at)
+            .map_err(|e| super::svelte_error(e.code, e.message, e.span));
+        Some((content, sheet))
+    }
+
+    /// The sheet as upstream reads it, and its content.
+    fn parsed_style(&mut self) -> ParseResult<(Span, Result<StyleSheet, Diagnostic>)> {
         // The sheet ends at the first `</style` between its rules, as upstream reads it; one that
         // does not parse ends at the first closing tag, so the rest of the component still parses.
         // Svelte parses the template without its trailing whitespace, so an open sheet ends there.
@@ -420,24 +466,7 @@ impl Parser<'_, '_> {
                 Err(_) => return Err(error.clone()),
             },
         };
-        if self.component.style.is_some() {
-            return Self::err_at(
-                Span::new(start_offset as u32, start_offset as u32),
-                "style_duplicate",
-                "A component can have a single top-level `<style>` element",
-            );
-        }
-        if self.recording != Recording::None {
-            self.component.tokens.push(TokenType::Stylesheet, content);
-        }
-        self.close_style();
-        self.component.style = Some(Style {
-            span: Span::new(start_offset as u32, self.position as u32),
-            attributes,
-            content,
-            sheet,
-        });
-        Ok(())
+        Ok((content, sheet))
     }
 }
 

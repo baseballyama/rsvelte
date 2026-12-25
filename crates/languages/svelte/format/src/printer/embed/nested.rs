@@ -60,7 +60,7 @@ impl Printer<'_, '_, '_> {
                 self.script_body(content, None)?
             }
         } else {
-            self.style_body(content, &named)?
+            self.style_body(content, &named)
         };
         let attribute_line = self.attribute_line(attributes.len() > 1);
         let attributes = |p: &mut Self| {
