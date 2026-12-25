@@ -2,7 +2,7 @@
 //! pipeline as a component's module script with nothing else around it.
 
 use oxc_span::SourceType;
-use rsvelte_kernel::computation::database::DocumentContext;
+use rsvelte_kernel::computation::database::{Artifact, DocumentContext};
 use rsvelte_kernel::computation::task::{Task, TaskOutput};
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::output::emitter::Emitter;
@@ -11,9 +11,10 @@ use rsvelte_kernel::source::document::Document;
 use rsvelte_kernel::source::positions::LineIndex;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{Children, CompilerSyntaxTreeBuilder};
 use rsvelte_svelte_semantic::input::ComponentInput;
-use rsvelte_svelte_semantic::resolve::resolve_module;
+use rsvelte_svelte_semantic::resolve::{Resolution, resolve_module};
 use rsvelte_svelte_semantic::warnings::module_warnings;
 use rsvelte_typescript_compile::print;
+use rsvelte_typescript_tree::{ProgramIdentifier, Tree};
 
 use crate::warnings::OPTIONS;
 use crate::{CompileInput, Target, lower};
@@ -47,19 +48,71 @@ impl Task for CompileModule {
     }
 
     fn run(&self, context: &DocumentContext<'_>, out: &mut TaskOutput) {
-        // A bundler strips a `.svelte.ts` module's types before upstream reads it.
-        let source_type = if context.document.path.ends_with(".svelte.ts") {
-            SourceType::ts()
-        } else {
-            SourceType::mjs()
-        };
-        match compiled(context.document, source_type, self.target, self.dev, None) {
+        let compiled = (context.get::<ReadModule>().as_ref())
+            .map_err(Clone::clone)
+            .and_then(|read| compiled(read, context.document, self.target, self.dev, None));
+        match compiled {
             Ok(module) => {
                 out.file("js", module.javascript.out);
                 out.diagnostics.extend(module.warnings);
             }
             Err(diagnostic) => out.diagnostics.push(diagnostic),
         }
+    }
+}
+
+/// What every target and build of one module shares: its tree, its resolution and the warnings
+/// upstream shows for it.
+#[derive(Debug)]
+pub(crate) struct Read {
+    javascript: Tree,
+    program: ProgramIdentifier,
+    res: Resolution,
+    warnings: Vec<Diagnostic>,
+}
+
+/// # Errors
+///
+/// The parse error.
+pub(crate) fn read(document: &Document, source_type: SourceType) -> Result<Read, Diagnostic> {
+    let (javascript, program) = rsvelte_svelte_syntax::parse::parse_module(
+        &document.text,
+        source_type,
+        |allocator, program, record| {
+            if source_type.is_typescript() {
+                erase::erase(allocator, program, record)
+            } else {
+                Vec::new()
+            }
+        },
+    )?;
+    let res = resolve_module(&javascript, program);
+    let found = module_warnings(&javascript, program, &res, &document.text, OPTIONS);
+    let warnings = found.compiled().cloned().collect();
+    Ok(Read {
+        javascript,
+        program,
+        res,
+        warnings,
+    })
+}
+
+#[derive(Debug)]
+pub(crate) struct ReadModule;
+
+impl Artifact for ReadModule {
+    type Output = Result<Read, Diagnostic>;
+
+    const NAME: &'static str = "svelte.compileModule.read";
+
+    fn compute(context: &DocumentContext<'_>) -> Self::Output {
+        // A bundler strips a `.svelte.ts` module's types before upstream reads it.
+        let source_type = if context.document.path.ends_with(".svelte.ts") {
+            SourceType::ts()
+        } else {
+            SourceType::mjs()
+        };
+        read(context.document, source_type)
     }
 }
 
@@ -73,37 +126,31 @@ pub(crate) struct Module {
 ///
 /// # Errors
 ///
-/// The parse error, what upstream rejects, or what this port does not lower yet.
+/// What upstream rejects, or what this port does not lower yet.
 pub(crate) fn compiled(
+    read: &Read,
     document: &Document,
-    source_type: SourceType,
     target: Target,
     dev: bool,
     lines: Option<&LineIndex>,
 ) -> Result<Module, Diagnostic> {
-    let (javascript, program) = rsvelte_svelte_syntax::parse::parse_module(
-        &document.text,
-        source_type,
-        |allocator, program, record| {
-            if source_type.is_typescript() {
-                erase::erase(allocator, program, record)
-            } else {
-                Vec::new()
-            }
-        },
-    )?;
+    let Read {
+        javascript,
+        program,
+        res,
+        warnings,
+    } = read;
     let compiler_syntax_tree =
         CompilerSyntaxTreeBuilder::new(&document.text, 0, 0).finish(Children::default());
     let input = CompileInput::from(ComponentInput {
-        javascript: &javascript,
+        javascript,
         instance: None,
-        module: Some(program),
+        module: Some(*program),
         compiler_syntax_tree: &compiler_syntax_tree,
         style: None,
         filename: &document.path,
         source_text: &document.text,
     });
-    let res = resolve_module(&javascript, program);
     let basename =
         (document.path.rsplit_once(['/', '\\'])).map_or(&*document.path, |(_, name)| name);
     let banner = [
@@ -116,7 +163,7 @@ pub(crate) fn compiled(
     let emitted = rsvelte_typescript_tree::with_scratch_arena(|allocator| {
         let module = {
             let _p = measurement::phase(target.lower_phase());
-            lower::lower_module(&input, &res, target, dev, allocator)?
+            lower::lower_module(&input, res, target, dev, allocator)?
         };
         let _p = measurement::phase("js.print");
         Ok::<_, Diagnostic>(print::emit_after(
@@ -126,14 +173,9 @@ pub(crate) fn compiled(
             print::Comments::Placed,
         ))
     })?;
-    let warnings = {
-        let _p = measurement::phase("svelte.analyze");
-        let found = module_warnings(&javascript, program, &res, &document.text, OPTIONS);
-        found.compiled().cloned().collect()
-    };
     Ok(Module {
         javascript: emitted,
-        warnings,
+        warnings: warnings.clone(),
     })
 }
 
