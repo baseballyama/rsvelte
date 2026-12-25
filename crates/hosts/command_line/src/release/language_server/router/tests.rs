@@ -251,7 +251,7 @@ fn hovers() -> Answers {
     Answers::Features {
         methods: &["textDocument/hover"],
         capabilities: &["hoverProvider"],
-        documents: |uri| uri.ends_with(".svelte"),
+        documents: |_, uri| uri.ends_with(".svelte"),
     }
 }
 
@@ -369,7 +369,7 @@ fn completions() -> Answers {
     Answers::Features {
         methods: &["textDocument/completion"],
         capabilities: &["completionProvider"],
-        documents: |uri| uri.ends_with(".svelte"),
+        documents: |_, uri| uri.ends_with(".svelte"),
     }
 }
 

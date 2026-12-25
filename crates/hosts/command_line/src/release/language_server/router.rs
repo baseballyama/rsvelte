@@ -28,14 +28,14 @@ pub(super) enum Answers {
     Rest,
     /// Only the requests that every server answers.
     Nothing,
-    /// The requests of `methods`, on a document whose URI `documents` accepts or on none. The
-    /// router answers one on another document with no result, and lends the editor the
-    /// `capabilities` of the server's answer to `initialize`. Where the server has no answer, a
-    /// later server that answers the method does.
+    /// The requests of `methods`, on a document whose URI `documents` accepts with the method, or
+    /// on none. The router answers one on another document with no result, and lends the editor
+    /// the `capabilities` of the server's answer to `initialize`. Where the server has no answer,
+    /// a later server that answers the method does.
     Features {
         methods: &'static [&'static str],
         capabilities: &'static [&'static str],
-        documents: fn(&str) -> bool,
+        documents: fn(&str, &str) -> bool,
     },
 }
 
@@ -280,7 +280,7 @@ impl Router {
                 && methods.contains(&method)
             {
                 return document_of(request)
-                    .is_none_or(|uri| documents(&uri))
+                    .is_none_or(|uri| documents(method, &uri))
                     .then_some(server);
             }
         }
@@ -296,7 +296,7 @@ impl Router {
                 self.servers[*server].is_some()
                     && matches!(answers, Answers::Features { methods, documents, .. }
                         if methods.contains(&method)
-                            && document.as_deref().is_none_or(documents))
+                            && document.as_deref().is_none_or(|uri| documents(method, uri)))
             })
             .map(|(server, _)| server)
             .collect()

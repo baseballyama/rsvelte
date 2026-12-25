@@ -2549,6 +2549,7 @@ dependencies = [
  "rsvelte_stylesheet_syntax",
  "rsvelte_svelte_syntax",
  "rsvelte_typescript_tree",
+ "serde_json",
  "sha2",
 ]
 
