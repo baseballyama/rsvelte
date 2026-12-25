@@ -176,24 +176,30 @@ pub struct Parsed {
     pub tokens: Option<Uint32Array>,
     pub literals: Option<String>,
     pub kinds: Option<String>,
+    pub epoch: Option<u32>,
+    pub first: Option<u32>,
     pub keys: Option<String>,
     pub error: Option<Report>,
 }
 
 #[must_use]
-pub fn parse(source: &str, loose: bool) -> Parsed {
+pub fn parse(source: &str, loose: bool, epoch: u32, known: u32) -> Parsed {
     match rsvelte_svelte_compile::parse(source, loose) {
         Ok(syntax_tree) => {
             let Tables {
                 tokens,
                 literals,
                 kinds,
+                epoch,
+                first,
                 keys,
-            } = syntax_tree.transfer.into_tables();
+            } = syntax_tree.transfer.into_tables(epoch, known);
             Parsed {
                 tokens: Some(Uint32Array::new(tokens)),
                 literals: Some(literals),
                 kinds: Some(kinds),
+                epoch: Some(epoch),
+                first: Some(first),
                 keys: Some(keys),
                 error: None,
             }
@@ -202,6 +208,8 @@ pub fn parse(source: &str, loose: bool) -> Parsed {
             tokens: None,
             literals: None,
             kinds: None,
+            epoch: None,
+            first: None,
             keys: None,
             error: Some(report(&LineIndex::new(source), &error)),
         },

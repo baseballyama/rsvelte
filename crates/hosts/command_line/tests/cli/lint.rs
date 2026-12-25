@@ -163,3 +163,31 @@ fn lint_prints_a_parse_error_as_eslint_does() {
         assert!(worded, "{name}: {stdout}");
     }
 }
+
+#[test]
+fn lint_compiles_with_the_plugin_options_of_vite_config() {
+    let project = Scratch::new(&[
+        (
+            "rsvelte.config.json",
+            r#"{"plugins": {"svelte.lint": {"rules": {"svelte/valid-compile": "error"}}}}"#,
+        ),
+        ("src/Await.svelte", "<p>{await Promise.resolve(1)}</p>\n"),
+    ]);
+    let lint = || {
+        let output = (crate::rsvelte_dev(&project)
+            .arg("lint")
+            .arg("src/Await.svelte"))
+        .output()
+        .expect("run CLI");
+        String::from_utf8_lossy(&output.stdout).into_owned()
+    };
+    assert!(lint().contains("experimental_async"), "the control");
+    std::fs::write(
+        project.join("vite.config.ts"),
+        "import { sveltekit } from '@sveltejs/kit/vite';\n\
+         export default { plugins: [sveltekit({ compilerOptions: { experimental: { async: true } \
+         } })] };\n",
+    )
+    .expect("vite.config.ts");
+    assert_eq!(lint(), "");
+}

@@ -1,9 +1,9 @@
 //! The facts about a document's project that a host with a file system finds next to it, as
 //! `svelte-eslint-parser` and `eslint-plugin-svelte` find them.
 //!
-//! Each `package.json` and `svelte.config.js` is a [`FileFact`] of its own path, so a run reads
-//! and parses it once for all the documents below it, and a host that invalidates the path drops
-//! it alone.
+//! Each `package.json`, `svelte.config.*` and `vite.config.*` is a [`FileFact`] of its own path,
+//! so a run reads it once for all the documents below it, and a host that invalidates the path
+//! drops it alone.
 
 use std::path::{Component, Path, PathBuf};
 use std::sync::Arc;
@@ -23,8 +23,8 @@ mod tests;
 pub(crate) use disk::{PostcssConfigurationOnDisk, SameNamedFileOnDisk};
 use package::Package;
 
-/// The document's `svelte.config.js`, as `svelte-eslint-parser` finds it, or why it cannot be
-/// read. The host loads it ([`register_file_system`] from the files).
+/// The document's Svelte configuration ([`svelte_config_near`]), or why it cannot be read. The
+/// host loads it ([`register_file_system`] from the files).
 #[derive(Debug)]
 pub struct SvelteConfiguration;
 
@@ -202,24 +202,16 @@ impl FileFact for InstalledKit {
     }
 }
 
-/// A `svelte.config.js`, statically evaluated; `None` when it is no file.
-struct SvelteConfigFile;
+/// The text of a file that may hold the Svelte configuration; `None` when it is no file.
+struct ConfigSource;
 
-impl FileFact for SvelteConfigFile {
-    type Output = Option<Result<SvelteConfig, String>>;
+impl FileFact for ConfigSource {
+    type Output = Option<String>;
 
     const NAME: &'static str = "svelte.lint.svelte_config_file";
 
     fn read(path: &Path) -> Self::Output {
-        if !path.is_file() {
-            return None;
-        }
-        Some(
-            std::fs::read_to_string(path)
-                .map_err(|e| e.to_string())
-                .and_then(|source| crate::svelte_config::parse(&source))
-                .map_err(|e| format!("{}: {e}", path.display())),
-        )
+        std::fs::read_to_string(path).ok()
     }
 }
 
@@ -272,12 +264,13 @@ pub fn svelte_kit_project(files: &FileFacts, document: &Path) -> SvelteKitProjec
     }
 }
 
-/// The nearest `svelte.config.js` above the document, statically evaluated
-/// (`resolveSvelteConfig`); the default without one.
+/// The configuration nearest above the document, read without running it: the Svelte options of
+/// a `vite.config.*`, else a `svelte.config.*`, as `rsvelte typecheck` reads them; the default
+/// without one.
 ///
 /// # Errors
 ///
-/// The file cannot be read or does not parse.
+/// The `svelte.config.*` does not parse.
 pub fn svelte_config_near(files: &FileFacts, document: &Path) -> Result<SvelteConfig, String> {
     // Upstream stops before the file system's root.
     absolute(document)
@@ -285,7 +278,9 @@ pub fn svelte_config_near(files: &FileFacts, document: &Path) -> Result<SvelteCo
         .skip(1)
         .filter(|directory| directory.parent().is_some())
         .find_map(|directory| {
-            (*files.get::<SvelteConfigFile>(&directory.join("svelte.config.js"))).clone()
+            crate::svelte_config::in_directory(directory, |file| {
+                (*files.get::<ConfigSource>(file)).clone()
+            })
         })
         .unwrap_or_else(|| Ok(SvelteConfig::default()))
 }

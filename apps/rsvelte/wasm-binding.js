@@ -6,7 +6,7 @@
  *   version(): string,
  *   compile(source: string, filename?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown): string,
  *   compileModule(source: string, filename?: unknown, generate?: unknown, dev?: unknown): string,
- *   parse(source: Uint8Array, loose: boolean): { tokens?: Uint32Array, literals?: string, kinds?: string, keys?: string, error?: string, free(): void },
+ *   parse(source: Uint8Array, loose: boolean, epoch: number, known: number): { tokens?: Uint32Array, literals?: string, kinds?: string, epoch?: number, first?: number, keys?: string, error?: string, free(): void },
  * }} Module
  */
 
@@ -24,12 +24,12 @@ export function wasmBinding(wasm) {
 			JSON.parse(wasm.compile(source, filename, generate, dev, hmr, preserveWhitespace, css)),
 		compileModule: (source, { filename, generate, dev }) =>
 			JSON.parse(wasm.compileModule(source, filename, generate, dev)),
-		parse(source, loose) {
-			const parsed = wasm.parse(encoder.encode(source), loose);
+		parse(source, loose, epoch, known) {
+			const parsed = wasm.parse(encoder.encode(source), loose, epoch, known);
 			try {
 				const error = parsed.error && JSON.parse(parsed.error);
-				const { tokens, literals, kinds, keys } = parsed;
-				return { tokens, literals, kinds, keys, error };
+				const { tokens, literals, kinds, epoch: from, first, keys } = parsed;
+				return { tokens, literals, kinds, epoch: from, first, keys, error };
 			} finally {
 				parsed.free();
 			}

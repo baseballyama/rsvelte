@@ -1,4 +1,4 @@
-# svelte.compile/client: 34777 match
+# svelte.compile/client: 34848 match
 svelte/appwrite-console/src/lib/components/filters/content.svelte	mismatch
 svelte/appwrite-console/src/lib/components/viewSelector.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/string.svelte	mismatch
@@ -1001,6 +1001,7 @@ svelte/rsvelte/lint/block-lang/05-case-insensitive.svelte	js-equivalent
 svelte/rsvelte/lint/no-at-debug-tags/11-each-else.svelte	mismatch
 svelte/rsvelte/lint/prefer-const/14-bindings.svelte	mismatch
 svelte/rsvelte/lint/prefer-const/23-redeclared-let.svelte	js-equivalent
+svelte/rsvelte/lint/runes-mode/07-template-only-rune-rule-in-runes.svelte	refused
 svelte/rsvelte/pattern/adversarial/bindings/bind-form-exotic.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/bindings/bind-group-and-select.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/bindings/bind-group-and-store-members.svelte	mismatch

@@ -16455,6 +16455,16 @@ export default function _c85ed5ab3539546($$renderer) {
 
 	$$renderer.push(`<p>ok</p>`);
 }
+=== 168 early_errors_3243/typescript_declaration_merging_still_compiles/af3f36b95d8ac098.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Af3f36b95d8ac098($$renderer) {
+	class K {
+		constructor(a) {}
+	}
+
+	$$renderer.push(`<p>ok</p>`);
+}
 === 146 early_errors_3243/typescript_declaration_merging_still_compiles/d1a0eec07bd2a00e.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -26889,6 +26899,22 @@ export default function _f202a01bac611a6($$renderer) {
 	console.log(2);
 	$$renderer.push(`<p>1</p>`);
 }
+=== 310 inspect_operand_slot_3441/a_plain_inspect_initializer_on_client_dev/aa97fc3659968c06.svelte	error.json
+{
+	"code": "inspect_invalid_placement",
+	"message": "`$inspect(...)` can only be used as a standalone statement or template expression\nhttps://svelte.dev/e/inspect_invalid_placement",
+	"start": {
+		"line": 3,
+		"column": 11,
+		"character": 40
+	},
+	"end": {
+		"line": 3,
+		"column": 22,
+		"character": 51
+	}
+}
+
 === 310 inspect_operand_slot_3441/a_with_inspect_initializer_on_server_dev/c295403bf92ffd40.svelte	error.json
 {
 	"code": "inspect_invalid_placement",
@@ -26902,6 +26928,22 @@ export default function _f202a01bac611a6($$renderer) {
 		"line": 3,
 		"column": 40,
 		"character": 69
+	}
+}
+
+=== 310 inspect_operand_slot_3441/an_inspect_as_an_array_element_on_client_prod/45a2bd7db74e7d85.svelte	error.json
+{
+	"code": "inspect_invalid_placement",
+	"message": "`$inspect(...)` can only be used as a standalone statement or template expression\nhttps://svelte.dev/e/inspect_invalid_placement",
+	"start": {
+		"line": 3,
+		"column": 12,
+		"character": 41
+	},
+	"end": {
+		"line": 3,
+		"column": 41,
+		"character": 70
 	}
 }
 
@@ -26956,6 +26998,38 @@ export default function _122cb1322b507ab($$renderer) {
 
 	$$renderer.push(`<b>1</b>`);
 }
+=== 310 inspect_value_position_3213/an_instance_script_argument_slot_keeps_an_operand/6e19587c57d0bf02.svelte	error.json
+{
+	"code": "inspect_invalid_placement",
+	"message": "`$inspect(...)` can only be used as a standalone statement or template expression\nhttps://svelte.dev/e/inspect_invalid_placement",
+	"start": {
+		"line": 2,
+		"column": 12,
+		"character": 21
+	},
+	"end": {
+		"line": 2,
+		"column": 23,
+		"character": 32
+	}
+}
+
+=== 309 inspect_value_position_3213/an_instance_script_declarator_keeps_its_initializer/d5272b9e0cb2e154.svelte	error.json
+{
+	"code": "inspect_invalid_placement",
+	"message": "`$inspect(...)` can only be used as a standalone statement or template expression\nhttps://svelte.dev/e/inspect_invalid_placement",
+	"start": {
+		"line": 2,
+		"column": 9,
+		"character": 18
+	},
+	"end": {
+		"line": 2,
+		"column": 20,
+		"character": 29
+	}
+}
+
 === 233 instance_script_dropped_comment_4517/a_comment_after_the_last_statement_precedes_the_component_call/6050179597212228.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -35027,6 +35101,14 @@ import * as $ from 'svelte/internal/server';
 export default function F4120cad1616bb13($$renderer) {
 	$$renderer.push(`<textarea>a</textarea>`);
 }
+=== 177 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2cd944404c6f582d.svelte	js
+import * as $ from 'svelte/internal/server';
+
+function row($$renderer, a) {
+	$$renderer.push(`<p>${$.escape(a)}</p>`);
+}
+
+export default function _cd944404c6f582d($$renderer) {}
 === 183 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2e89c1157ec74951.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -35091,6 +35173,22 @@ function row($$renderer, a = "(") {
 }
 
 export default function Ac06de890973951c($$renderer) {}
+=== 179 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/b6bcad46807ea3c1.svelte	js
+import * as $ from 'svelte/internal/server';
+
+function row($$renderer, cb) {
+	$$renderer.push(`<p>${$.escape(cb)}</p>`);
+}
+
+export default function B6bcad46807ea3c1($$renderer) {}
+=== 177 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/c5bc4d862a4fa46e.svelte	js
+import * as $ from 'svelte/internal/server';
+
+function row($$renderer, a) {
+	$$renderer.push(`<p>${$.escape(a)}</p>`);
+}
+
+export default function C5bc4d862a4fa46e($$renderer) {}
 === 183 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/cbcfea7d5e126f53.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -35630,6 +35728,22 @@ export default function D3488024bad6b656($$renderer) {
 	;;
 	$$renderer.push(`<p>1</p>`);
 }
+=== 310 module_inspect_slot_3611/a_component_script_module_never_sees_the_placeholder/8a919f1d8f265066.svelte	error.json
+{
+	"code": "inspect_invalid_placement",
+	"message": "`$inspect(...)` can only be used as a standalone statement or template expression\nhttps://svelte.dev/e/inspect_invalid_placement",
+	"start": {
+		"line": 4,
+		"column": 11,
+		"character": 61
+	},
+	"end": {
+		"line": 4,
+		"column": 22,
+		"character": 72
+	}
+}
+
 === 219 module_instance_scope_resolution/instance_prop_shadows_same_named_module_export/cd6520e4b118f28a.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -42571,6 +42685,40 @@ export default function _4b28e03bfca5bd0($$renderer, $$props) {
 			"line": 7,
 			"column": 51,
 			"character": 182
+		}
+	}
+]
+
+=== 252 parse_abstract_class_member/an_abstract_property_is_still_dropped/331e2a10f431a57e.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function _31e2a10f431a57e($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		class B {
+			concrete() {
+				return 1;
+			}
+		}
+
+		new (class extends B {
+			p = '';
+		})();
+	});
+}
+=== 314 parse_abstract_class_member/an_abstract_property_is_still_dropped/331e2a10f431a57e.svelte	warnings.json
+[
+	{
+		"code": "perf_avoid_inline_class",
+		"message": "Avoid 'new class' — instead, declare the class at the top level scope\nhttps://svelte.dev/e/perf_avoid_inline_class",
+		"start": {
+			"line": 6,
+			"column": 1,
+			"character": 92
+		},
+		"end": {
+			"line": 6,
+			"column": 36,
+			"character": 127
 		}
 	}
 ]

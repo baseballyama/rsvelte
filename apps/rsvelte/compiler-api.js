@@ -2,7 +2,7 @@
 // WebAssembly module. An option this compiler does not take, or takes only at its default, throws
 // instead of being ignored.
 import { sourceMap } from './source-map.js';
-import { syntaxTree } from './syntax-tree.js';
+import { held, syntaxTree } from './syntax-tree.js';
 
 /**
  * What a binding returns and takes.
@@ -11,12 +11,12 @@ import { syntaxTree } from './syntax-tree.js';
  * @typedef {{ code: string, map?: string }} Output
  * @typedef {{ compiled?: { js: Output, css?: Output | null, warnings: Report[] }, error?: Report }} Outcome
  * @typedef {{ filename?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown }} Options
- * @typedef {{ tokens?: Uint32Array | null, literals?: string | null, kinds?: string | null, keys?: string | null, error?: Report | null }} Parsed
+ * @typedef {{ tokens?: Uint32Array | null, literals?: string | null, kinds?: string | null, epoch?: number | null, first?: number | null, keys?: string | null, error?: Report | null }} Parsed
  * @typedef {{
  *   VERSION: string,
  *   compile(source: string, options: Options): Outcome,
  *   compileModule(source: string, options: Options): Outcome,
- *   parse(source: string, loose: boolean): Parsed,
+ *   parse(source: string, loose: boolean, epoch: number, known: number): Parsed,
  * }} Compiler
  */
 
@@ -87,11 +87,9 @@ export function compiler(binding, installed) {
 			if (modern !== true) {
 				throw new Error('rsvelte/compiler parses to the modern AST only: pass `modern: true`');
 			}
-			const { tokens, literals, kinds, keys, error } = binding.parse(source, Boolean(loose));
-			if (error) throw compileError(diagnostic(source, undefined, error));
-			return syntaxTree(
-				/** @type {import('./syntax-tree.js').Transfer} */ ({ tokens, literals, kinds, keys }),
-			);
+			const parsed = binding.parse(source, Boolean(loose), ...held());
+			if (parsed.error) throw compileError(diagnostic(source, undefined, parsed.error));
+			return syntaxTree(/** @type {import('./syntax-tree.js').Transfer} */ (parsed));
 		},
 	};
 }

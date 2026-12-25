@@ -11,10 +11,12 @@
 //! | 3   | the integer above the tag                                 |
 //! | 4   | the literal of that index: a string or another number    |
 //! | 5   | an array of that many values, which follow                |
-//! | 6   | an object of the keys of that shape, whose values follow  |
+//! | 6   | an object of the keys of that index, whose values follow  |
 //! | 7   | the node type of that index                               |
 //!
-//! A shape is a list of keys: the empty one, or another shape and one more key.
+//! A shape is a list of keys: the empty one, or another shape and one more key. The shapes
+//! objects have are numbered across the trees a thread writes, until it starts again with a new
+//! epoch, so that a reader learns each one's keys once.
 
 use std::sync::Arc;
 
@@ -22,7 +24,7 @@ use oxc_data_structures::code_buffer::{CodeBuffer, IndentChar};
 use rustc_hash::FxHashMap;
 
 use self::places::Places;
-use self::shapes::{Keys, Shape, Shapes};
+use self::shapes::{Objects, Shapes};
 
 /// A parsed tree's tokens, which print as its JSON or hand it to JavaScript as [`Tables`].
 #[derive(Debug)]
@@ -33,19 +35,20 @@ pub struct Transfer {
     /// Where each literal starts in [`Self::literals`].
     literal_starts: Vec<u32>,
     kind_names: Vec<&'static str>,
-    /// Each object's keys, in the order of their indexes.
-    objects: Vec<Arc<Keys>>,
+    /// The keys of each object index.
+    objects: Arc<Objects>,
 }
 
-/// A tree as JavaScript reads it: its tokens and the JSON arrays of its literals, node types and
-/// objects' keys.
+/// A tree as JavaScript reads it: its tokens, the JSON arrays of its literals and node types,
+/// and the keys of the object indexes from `first` on, which the trees of an `epoch` share.
 #[derive(Debug)]
 pub struct Tables {
     pub tokens: Vec<u32>,
     pub literals: String,
     pub kinds: String,
-    /// Each object's keys as the JSON text of an array of strings: the same text for the same
-    /// keys, so that a reader can keep what it builds for each across trees.
+    pub epoch: u32,
+    pub first: u32,
+    /// A JSON array of each object index's keys, a JSON array of strings.
     pub keys: String,
 }
 
@@ -107,9 +110,6 @@ pub(super) struct Builder {
     kind_places: Places,
     kind_names: Vec<&'static str>,
     shapes: Box<Shapes>,
-    /// The shape of each object's keys: only those an object has, not the shorter ones it
-    /// passed on the way.
-    objects: Vec<u32>,
     frames: Vec<Frame>,
     /// The tokens of a location and of its places, without and with `character`, once written.
     locations: [Option<[u32; 2]>; 2],
@@ -132,7 +132,6 @@ impl Builder {
             kind_places: Places::new(),
             kind_names: Vec::with_capacity(SMALL),
             shapes: Shapes::take(),
-            objects: Vec::with_capacity(SMALL),
             frames: Vec::with_capacity(SMALL),
             locations: [None; 2],
         }
@@ -292,7 +291,7 @@ impl Builder {
 
     /// The token of an object of `shape`.
     fn object_token(&mut self, shape: u32) -> u32 {
-        tagged(self.shapes.object(shape, &mut self.objects), OBJECT)
+        tagged(self.shapes.object(shape), OBJECT)
     }
 
     /// Before a value of the open object.
@@ -356,14 +355,14 @@ impl Builder {
         let tokens = &self.tokens[mark.tokens..];
         let mut kept = NULL;
         if tokens.first().is_some_and(|&token| token & 7 == OBJECT) {
-            let keys = self.shapes.keys(self.objects[(tokens[0] >> 3) as usize]);
+            let objects = self.shapes.objects.keys();
             let mut at = 1;
-            for each in &keys.keys {
+            for each in &objects[(tokens[0] >> 3) as usize].keys {
                 if each == key {
                     kept = tokens[at];
                     break;
                 }
-                at = skip(&self.shapes.list, &self.objects, tokens, at);
+                at = skip(&self.shapes, tokens, at);
             }
         }
         self.tokens.truncate(mark.tokens);
@@ -373,9 +372,7 @@ impl Builder {
     pub(super) fn finish(mut self) -> Transfer {
         debug_assert!(self.frames.is_empty(), "every object and array is closed");
         close_array(&mut self.literals);
-        let objects = (self.objects.iter())
-            .map(|&shape| self.shapes.keys(shape))
-            .collect();
+        let objects = Arc::clone(&self.shapes.objects);
         Shapes::keep(self.shapes);
         Transfer {
             tokens: self.tokens,
@@ -396,16 +393,16 @@ fn close_array(json: &mut String) {
 }
 
 /// The token after the value at `at`.
-fn skip(shapes: &[Shape], objects: &[u32], tokens: &[u32], at: usize) -> usize {
+fn skip(shapes: &Shapes, tokens: &[u32], at: usize) -> usize {
     let token = tokens[at];
     let values = match token & 7 {
         ARRAY => token >> 3,
-        OBJECT => shapes[objects[(token >> 3) as usize] as usize].length,
+        OBJECT => shapes.list[shapes.by_object[(token >> 3) as usize] as usize].length,
         _ => 0,
     };
     let mut next = at + 1;
     for _ in 0..values {
-        next = skip(shapes, objects, tokens, next);
+        next = skip(shapes, tokens, next);
     }
     next
 }

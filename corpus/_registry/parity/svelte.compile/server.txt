@@ -1,4 +1,4 @@
-# svelte.compile/server: 34892 match
+# svelte.compile/server: 34962 match
 svelte/appwrite-console/src/lib/components/filters/parsedTagList.svelte	mismatch
 svelte/appwrite-console/src/lib/components/viewSelector.svelte	mismatch
 svelte/bits-ui/packages/bits-ui/src/lib/bits/utilities/portal/portal.svelte	mismatch
@@ -939,6 +939,7 @@ svelte/rsvelte/lint/block-lang/05-case-insensitive.svelte	js-equivalent
 svelte/rsvelte/lint/no-at-debug-tags/11-each-else.svelte	mismatch
 svelte/rsvelte/lint/no-raw-special-elements/03-decoys.svelte	mismatch
 svelte/rsvelte/lint/prefer-const/23-redeclared-let.svelte	js-equivalent
+svelte/rsvelte/lint/runes-mode/07-template-only-rune-rule-in-runes.svelte	refused
 svelte/rsvelte/pattern/adversarial/bindings/bind-group-and-select.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/bindings/bind-group-and-store-members.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/bindings/bind-group-nested-each.svelte	mismatch
