@@ -16,6 +16,8 @@ cannot set it.
 
 ## What it does
 
+- Highlighting: Svelte components, and Svelte code blocks in Markdown, with the grammar of the
+  official Svelte extension. It also indents, comments and closes brackets as that extension does.
 - Problems: what `rsvelte lint` reports, for the text in the editor, saved or not, with
   oxlint's configuration (`.oxlintrc.json` and the others oxlint reads). The language server of
   oxlint reports them, with the Svelte rules of rsvelte.
@@ -51,9 +53,9 @@ cannot set it.
 It lints as oxc's extension does, with Svelte files too, so turn that one off in the
 folder: with both, each problem shows twice.
 
-It does not highlight Svelte syntax. The
-[Svelte extension](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode) does,
-and the two can run together. That extension offers the TypeScript features too, so rsvelte
+The
+[Svelte extension](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode)
+can run beside it. That extension offers the TypeScript features too, so rsvelte
 leaves them to it where you install it; `"rsvelte.typescript": "on"` or `"off"` decides instead
 of `"auto"`. It reports type errors too; to see each once, set
 `svelte.plugin.typescript.diagnostics.enable` to `false`.

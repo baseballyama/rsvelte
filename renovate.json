@@ -149,6 +149,13 @@
 			"enabled": false
 		},
 		{
+			"description": "The Svelte extension builds its grammar with js-yaml 3, which reads YAML that later majors reject.",
+			"matchFileNames": ["tools/oracle/package.json"],
+			"matchDepNames": ["js-yaml"],
+			"matchUpdateTypes": ["major"],
+			"enabled": false
+		},
+		{
 			"description": "The performance image reproduces the CI runner, ubuntu-24.04, so its base image moves with the runner.",
 			"matchManagers": ["dockerfile"],
 			"matchDepNames": ["ubuntu"],

@@ -1,0 +1,9 @@
+{
+	"repository": "https://github.com/sveltejs/language-tools",
+	"commit": "6a0caf88ea8608671212577d98440460b9b13030",
+	"directory": "packages/svelte-vscode",
+	"license": "MIT",
+	"versions": {
+		"svelte-language-server": "0.19.2"
+	}
+}

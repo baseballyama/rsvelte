@@ -32,8 +32,8 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 55288929,
-	"alloc_bytes": 13668788706,
+	"allocs": 54717993,
+	"alloc_bytes": 13485925664,
 	"peak_live_growth_bytes": 5224466,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
@@ -52,9 +52,9 @@
 			"alloc_bytes": 11660783
 		},
 		"svelte.analyze": {
-			"calls": 58375,
-			"allocs": 390868,
-			"alloc_bytes": 45139358
+			"calls": 35391,
+			"allocs": 293184,
+			"alloc_bytes": 34113650
 		},
 		"svelte.compile.sourcemap/client": {
 			"calls": 37715,
@@ -96,25 +96,30 @@
 			"allocs": 140518,
 			"alloc_bytes": 27203443
 		},
+		"svelte.compileModule.read": {
+			"calls": 6364,
+			"allocs": 200928,
+			"alloc_bytes": 61758278
+		},
 		"svelte.compileModule/client": {
 			"calls": 6364,
-			"allocs": 181228,
-			"alloc_bytes": 59749993
+			"allocs": 12683,
+			"alloc_bytes": 1351090
 		},
 		"svelte.compileModule/client-dev": {
 			"calls": 6364,
-			"allocs": 181228,
-			"alloc_bytes": 59749993
+			"allocs": 12683,
+			"alloc_bytes": 1351090
 		},
 		"svelte.compileModule/server": {
 			"calls": 6364,
-			"allocs": 181228,
-			"alloc_bytes": 59749993
+			"allocs": 12683,
+			"alloc_bytes": 1351090
 		},
 		"svelte.compileModule/server-dev": {
 			"calls": 6364,
-			"allocs": 181228,
-			"alloc_bytes": 59749993
+			"allocs": 12683,
+			"alloc_bytes": 1351090
 		},
 		"svelte.compiler_syntax_tree": {
 			"calls": 35391,
@@ -448,7 +453,7 @@
 		}
 	},
 	"instructions": {
-		"arm64-linux": 5936119235
+		"arm64-linux": 5855896751
 	},
 	"load_instructions": {
 		"arm64-linux": 201346109
