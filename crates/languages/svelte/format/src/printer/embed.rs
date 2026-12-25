@@ -195,20 +195,19 @@ impl<'x> Printer<'_, '_, 'x> {
         let same_line = self.options.bracket_same_line;
         write::open(&mut self.out, Container::Group);
         write::lit(&mut self.out, "<svelte:options");
-        write::open(&mut self.out, Container::Indent);
+        // `indent([group([attributes, dedent(line)])])` without the dedent, as a start tag's.
         write::open(&mut self.out, Container::Group);
+        write::open(&mut self.out, Container::Indent);
         let attribute_line = self.attribute_line(attributes.len() > 1);
         for a in attributes {
             attribute_line(&mut self.out);
             self.attribute(a, ElementKind::Other)?;
         }
+        write::close(&mut self.out, Container::Indent);
         if !same_line {
-            write::open(&mut self.out, Container::Dedent);
             write::line(&mut self.out);
-            write::close(&mut self.out, Container::Dedent);
         }
         write::close(&mut self.out, Container::Group);
-        write::close(&mut self.out, Container::Indent);
         write::lit(&mut self.out, if same_line { " />" } else { "/>" });
         write::close(&mut self.out, Container::Group);
         Ok(())
@@ -457,16 +456,15 @@ impl<'x> Printer<'_, '_, 'x> {
         write::open(&mut self.out, Container::Group);
         write::lit(&mut self.out, "<");
         write::lit(&mut self.out, tag);
-        write::open(&mut self.out, Container::Indent);
+        // `indent([group([attributes, dedent(softline)])])` without the dedent, as a start tag's.
         write::open(&mut self.out, Container::Group);
+        write::open(&mut self.out, Container::Indent);
         attributes(self)?;
+        write::close(&mut self.out, Container::Indent);
         if !self.options.bracket_same_line {
-            write::open(&mut self.out, Container::Dedent);
             write::softline(&mut self.out);
-            write::close(&mut self.out, Container::Dedent);
         }
         write::close(&mut self.out, Container::Group);
-        write::close(&mut self.out, Container::Indent);
         write::lit(&mut self.out, ">");
         write::close(&mut self.out, Container::Group);
         self.out.write_element(body);

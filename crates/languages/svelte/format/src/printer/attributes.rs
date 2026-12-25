@@ -225,16 +225,16 @@ impl<'x> Printer<'_, '_, 'x> {
     /// `printJS`'s `surroundWithSoftline`: a long binding breaks inside its braces.
     fn surround_with_softline(&mut self, e: FormatElement<'x>) {
         let f = &mut self.out;
+        // `group([indent([softline, group(e), dedent(softline)])])` without the dedent, which
+        // would leave the group no flat summary.
         write::open(f, Container::Group);
         write::open(f, Container::Indent);
         write::softline(f);
         write::open(f, Container::Group);
         f.write_element(e);
         write::close(f, Container::Group);
-        write::open(f, Container::Dedent);
-        write::softline(f);
-        write::close(f, Container::Dedent);
         write::close(f, Container::Indent);
+        write::softline(f);
         write::close(f, Container::Group);
     }
 
