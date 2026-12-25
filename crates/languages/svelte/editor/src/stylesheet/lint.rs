@@ -7,7 +7,7 @@ use std::collections::HashMap;
 
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_stylesheet_syntax::StyleSheet;
+use rsvelte_stylesheet_syntax::language_service::tree::NodeType;
 
 use super::facts;
 use super::nodes::{Kind, NodeId, Nodes};
@@ -15,12 +15,10 @@ use super::nodes::{Kind, NodeId, Nodes};
 #[cfg(test)]
 mod tests;
 
-/// Each lint finding in `sheet`, in the order the language service reports them.
-#[must_use]
-pub fn lint(sheet: &StyleSheet, text: &str) -> Vec<Diagnostic> {
-    let nodes = Nodes::new(sheet, text);
+/// Each lint finding in the sheet of `nodes`, in the order the language service reports them.
+pub(crate) fn lint(nodes: &Nodes, text: &str) -> Vec<Diagnostic> {
     let mut lint = Lint {
-        nodes: &nodes,
+        nodes,
         text,
         found: Vec::new(),
         keyframes: Vec::new(),
@@ -29,7 +27,7 @@ pub fn lint(sheet: &StyleSheet, text: &str) -> Vec<Diagnostic> {
         match nodes.get(id).kind {
             Kind::UnknownAtRule => lint.unknown_at_rule(id),
             Kind::Keyframe => lint.keyframe(id),
-            Kind::AtRule => lint.font_face(id),
+            Kind::AtRule(NodeType::FontFace) => lint.font_face(id),
             Kind::RuleSet => lint.rule_set(id),
             _ => {}
         }
@@ -83,8 +81,8 @@ impl<'a> Lint<'a> {
     }
 
     fn keyframe(&mut self, id: NodeId) {
-        let (Some(&keyword), Some(name)) =
-            (self.children(id).first(), self.child(id, Kind::Identifier))
+        let (Some(keyword), Some(name)) =
+            (self.child(id, Kind::Node), self.child(id, Kind::Identifier))
         else {
             return;
         };
@@ -125,10 +123,6 @@ impl<'a> Lint<'a> {
     }
 
     fn font_face(&mut self, id: NodeId) {
-        let at_font_face = self.text_of(id).get(..10);
-        if !at_font_face.is_some_and(|start| start.eq_ignore_ascii_case("@font-face")) {
-            return;
-        }
         let Some(declarations) = self.child(id, Kind::Declarations) else {
             return;
         };
