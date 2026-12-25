@@ -42,9 +42,9 @@ impl Parser<'_> {
         None
     }
 
-    pub(super) fn parse_expr(&mut self, stop_on_comma: bool) -> Parsed {
+    pub(super) fn parse_expression(&mut self, stop_on_comma: bool) -> Parsed {
         let node = self.create(NodeType::Expression);
-        let first = self.parse_binary_expr(None, None);
+        let first = self.parse_binary_expression(None, None);
         if !self.add(node, first) {
             return None;
         }
@@ -55,7 +55,7 @@ impl Parser<'_> {
                 }
                 self.consume_token();
             }
-            let next = self.parse_binary_expr(None, None);
+            let next = self.parse_binary_expression(None, None);
             if !self.add(node, next) {
                 break;
             }
@@ -92,7 +92,7 @@ impl Parser<'_> {
         Some(self.finish(node))
     }
 
-    pub(super) fn parse_binary_expr(&mut self, left: Parsed, operator: Parsed) -> Parsed {
+    pub(super) fn parse_binary_expression(&mut self, left: Parsed, operator: Parsed) -> Parsed {
         let node = self.create(NodeType::BinaryExpression);
         let left = left.or_else(|| self.parse_term());
         if !self.tree.set(node, left, None) {
@@ -108,7 +108,7 @@ impl Parser<'_> {
         }
         let node = self.finish(node);
         let node = match self.parse_operator() {
-            Some(operator) => self.parse_binary_expr(Some(node), Some(operator))?,
+            Some(operator) => self.parse_binary_expression(Some(node), Some(operator))?,
             None => node,
         };
         Some(self.finish(node))
@@ -143,7 +143,7 @@ impl Parser<'_> {
         }
         let node = self.create(NodeType::Undefined);
         self.consume_token();
-        let expression = self.parse_expr(false);
+        let expression = self.parse_expression(false);
         self.add(node, expression);
         if !self.accept(TokenType::ParenthesisR) {
             return Some(self.finish_error(node, ParseError::RightParenthesisExpected));
@@ -287,7 +287,7 @@ impl Parser<'_> {
 
     fn parse_function_argument(&mut self) -> Parsed {
         let node = self.create(NodeType::FunctionArgument);
-        let value = self.parse_expr(true);
+        let value = self.parse_expression(true);
         if self.tree.set(node, value, Some(0)) {
             return Some(self.finish(node));
         }
@@ -313,7 +313,7 @@ impl Parser<'_> {
                 &[TokenType::SemiColon],
             );
         }
-        let expression = self.parse_expr(false);
+        let expression = self.parse_expression(false);
         self.add(node, expression);
         self.finish(node)
     }

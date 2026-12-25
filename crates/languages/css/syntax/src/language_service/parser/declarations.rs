@@ -29,7 +29,7 @@ impl Parser<'_> {
         if let Some(prev) = self.prev {
             self.tree.get_mut(node).colon = Some(prev.offset);
         }
-        let value = self.parse_expr(false);
+        let value = self.parse_expression(false);
         if !self.tree.set(node, value, None) {
             return Some(self.finish_error(node, ParseError::PropertyValueExpected));
         }
@@ -87,7 +87,7 @@ impl Parser<'_> {
             }
             self.restore_at_mark(mark);
         }
-        let expression = self.parse_expr(false);
+        let expression = self.parse_expression(false);
         if let Some(expression) = expression
             && !self.tree.is_erroneous(expression, true)
         {

@@ -112,7 +112,7 @@ impl<'a> Scanner<'a> {
     }
 
     #[must_use]
-    pub const fn pos(&self) -> u32 {
+    pub const fn position(&self) -> u32 {
         self.position as u32
     }
 

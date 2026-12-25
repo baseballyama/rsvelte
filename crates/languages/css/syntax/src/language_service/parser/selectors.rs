@@ -175,7 +175,7 @@ impl Parser<'_> {
         }
         let operator = self.parse_operator();
         if self.tree.set(node, operator, None) {
-            let value = self.parse_binary_expr(None, None);
+            let value = self.parse_binary_expression(None, None);
             self.tree.set(node, value, None);
             self.accept_ident("i");
             self.accept_ident("s");

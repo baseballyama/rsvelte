@@ -125,7 +125,7 @@ impl<'a> Parser<'a> {
         Mark {
             prev: self.prev,
             token: self.token,
-            position: self.scanner.pos(),
+            position: self.scanner.position(),
         }
     }
 
@@ -168,7 +168,7 @@ impl<'a> Parser<'a> {
     }
 
     fn accept_unquoted_string(&mut self) -> bool {
-        let position = self.scanner.pos();
+        let position = self.scanner.position();
         self.scanner.go_back_to(self.token.offset);
         if let Some(unquoted) = self.scanner.scan_unquoted_string() {
             self.token = unquoted;
