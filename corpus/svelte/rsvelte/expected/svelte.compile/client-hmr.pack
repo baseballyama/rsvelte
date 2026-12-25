@@ -177322,6 +177322,44 @@ if (import.meta.hot) {
 }
 
 export default Ts_bodiless_constructor_alone;
+=== 907 pattern/issues/ts-bodiless-method-alone.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Ts_bodiless_method_alone[$.FILENAME] = 'pattern/issues/ts-bodiless-method-alone.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b></b>`), Ts_bodiless_method_alone[$.FILENAME], [[8, 0]]);
+
+function Ts_bodiless_method_alone($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Ts_bodiless_method_alone);
+
+	class K {}
+
+	const v = 1;
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	b.textContent = '1';
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Ts_bodiless_method_alone = $.hmr(Ts_bodiless_method_alone);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Ts_bodiless_method_alone[$.HMR].update(module.default);
+	});
+}
+
+export default Ts_bodiless_method_alone;
 === 249 pattern/issues/type-import-value-redeclaration.svelte	error.json
 {
 	"code": "js_parse_error",
@@ -183467,6 +183505,38 @@ if (import.meta.hot) {
 }
 
 export default Ts_class_generator_method_overload;
+=== 827 pattern/ts-class-generator-method-signature.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Ts_class_generator_method_signature[$.FILENAME] = 'pattern/ts-class-generator-method-signature.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+function Ts_class_generator_method_signature($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Ts_class_generator_method_signature);
+
+	class C {}
+
+	console.log(...$.log_if_contains_state('log', C));
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Ts_class_generator_method_signature = $.hmr(Ts_class_generator_method_signature);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Ts_class_generator_method_signature[$.HMR].update(module.default);
+	});
+}
+
+export default Ts_class_generator_method_signature;
 === 1984 pattern/typescript-assertion-write-targets.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

@@ -28,12 +28,6 @@
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/no-svelte-internal/invalid/no-svelte-internal06-input.svelte".skip]
 "svelte.compile" = "upstream bug: svelte 5.57.3 exports `inspect` from an instance-script `export { inspect } from`, which binds no local `inspect`, so the component throws a ReferenceError"
 
-["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-input.svelte".skip]
-"svelte.compile" = "svelte 5.57.3 leaves the TypeScript `abstract accessor` in the emitted JS, which does not parse"
-
-["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-output.svelte".skip]
-"svelte.compile" = "svelte 5.57.3 leaves the TypeScript `abstract accessor` in the emitted JS, which does not parse"
-
 ["svelte/svelte/packages/svelte/tests/runtime-runes/samples/snippet-typescript/main.svelte".skip]
 "svelte.compile" = "upstream bug: acorn-typescript accepts a parameter with both `?` and an initializer, which TypeScript rejects (TS1015)"
 "svelte.lint" = "upstream bug: acorn-typescript accepts a parameter with both `?` and an initializer, which TypeScript rejects (TS1015)"
@@ -320,64 +314,12 @@
 "svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (31:40)"
 "svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (31:40)"
 
-["svelte/rsvelte-tests-core-1/abstract_property_erasure_3082/an_abstract_member_is_erased_on_every_target/2433da24234ea06f.svelte".skip]
-"svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (10:11)"
-"svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:12)"
-"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:11)"
-"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (9:13)"
-"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:11)"
-
-["svelte/rsvelte-tests-core-2/early_errors_3243/typescript_declaration_merging_still_compiles/af3f36b95d8ac098.svelte".skip]
-"svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:16)"
-"svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (5:16)"
-"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:16)"
-"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (9:18)"
-"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:16)"
-
-["svelte/rsvelte-tests-core-2/inspect_operand_slot_3441/a_plain_inspect_initializer_on_client_dev/aa97fc3659968c06.svelte".skip]
-"svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:11)"
-"svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (5:11)"
-
-["svelte/rsvelte-tests-core-2/inspect_operand_slot_3441/an_inspect_as_an_array_element_on_client_prod/45a2bd7db74e7d85.svelte".skip]
-"svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (10:12)"
-"svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:13)"
-
-["svelte/rsvelte-tests-core-2/inspect_value_position_3213/an_instance_script_argument_slot_keeps_an_operand/6e19587c57d0bf02.svelte".skip]
-"svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (7:12)"
-"svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (4:12)"
-
-["svelte/rsvelte-tests-core-2/inspect_value_position_3213/an_instance_script_declarator_keeps_its_initializer/d5272b9e0cb2e154.svelte".skip]
-"svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (7:9)"
-"svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (4:9)"
-
-["svelte/rsvelte-tests-core-2/parse_abstract_class_member/an_abstract_property_is_still_dropped/331e2a10f431a57e.svelte".skip]
-"svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:11)"
-"svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:12)"
-"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (13:11)"
-"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (9:13)"
-"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (13:11)"
-
-["svelte/rsvelte/lint/runes-mode/07-template-only-rune-rule-in-runes.svelte".skip]
-"svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (11:56)"
-"svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:32)"
-
-["svelte/rsvelte-tests-core-2/module_inspect_slot_3611/a_component_script_module_never_sees_the_placeholder/8a919f1d8f265066.svelte".skip]
-"svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:10)"
-"svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (7:10)"
-
 ["svelte/rsvelte-tests-core-3/root_fragment_scope_3375/a_top_level_snippet_may_shadow_a_module_script_const/8f79cd7fce7f75de.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (10:13)"
 "svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (7:13)"
 "svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (17:13)"
 "svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (15:13)"
 "svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (17:13)"
-
-["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/abstract_and_override_are_legal_where_acorn_typescript_allows_them/69496c69510a0f6c.svelte".skip]
-"svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:11)"
-"svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (5:11)"
-"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:11)"
-"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (9:13)"
-"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:11)"
 
 ["svelte/rsvelte-tests-core-3/ts_export_type_only_declaration/an_exported_import_equals_adds_no_props_parameter/5d0ce2b793c1ccd6.svelte".skip]
 "svelte.compile/client" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the import equals as TypeScript, so its output does not parse)"
@@ -431,13 +373,6 @@
 "svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (10:3)"
 "svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (14:1)"
 
-["svelte/rsvelte-tests-core-3/ts_overload_signature_3421/a_bodiless_class_member_is_erased_on_every_target/21e4b23cf8260a77.svelte".skip]
-"svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (10:16)"
-"svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:17)"
-"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:16)"
-"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (9:18)"
-"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (15:16)"
-
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_export_modifier_kinds_3257/a_declaration_outside_the_allow_list_keeps_its_export/a7c2da5fe5fdef8f.svelte".skip]
 "svelte.compile/client" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the import equals as TypeScript, so its output does not parse)"
 "svelte.compile/server" = "deliberate divergence: crates/languages/svelte/compile/DIVERGENCES.md#typescript-module-syntax (svelte keeps the import equals as TypeScript, so its output does not parse)"
@@ -469,50 +404,9 @@
 "svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (7:10)"
 "svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (13:12)"
 
-["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/60997a38b3c5b08f.svelte".skip]
-"svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (7:5)"
-"svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (4:5)"
-"svelte.compile/server-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:7)"
-"svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (14:5)"
-"svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (14:5)"
-
-["svelte/rsvelte-tests-core-2/inspect_value_position_3213/a_module_declarator_keeps_its_initializer_on_both_targets/244862b5c315026b.svelte.js".skip]
-"svelte.compileModule/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (4:17)"
-"svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (4:17)"
-
-["svelte/rsvelte-tests-core-2/module_inspect_slot_3611/a_declarator_initializer_keeps_its_slot_and_the_next_statement/8ec6933a34b9a8ef.svelte.js".skip]
-"svelte.compileModule/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:10)"
-"svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:10)"
-
-["svelte/rsvelte-tests-core-2/module_inspect_slot_3611/an_inspect_with_declarator_keeps_its_binding_and_value/5ec595030be1bb54.svelte.js".skip]
-"svelte.compileModule/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (7:7)"
-"svelte.compileModule/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (7:7)"
-
 ["svelte/rsvelte-tests-core-2/module_inspect_slot_3611/the_other_server_rune_lowerings_are_unchanged/dc1e292e8acf5fe8.svelte.js".skip]
-"svelte.compileModule/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:7)"
 "svelte.compileModule/server" = "upstream bug: the server lowers a declarator's `$effect.pending()` to `void 0`, not the `0` it gives every other call"
-"svelte.compileModule/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Unexpected token (8:7)"
 "svelte.compileModule/server-dev" = "upstream bug: the server lowers a declarator's `$effect.pending()` to `void 0`, not the `0` it gives every other call"
-
-["svelte/rsvelte-tests-core-2/module_inspect_slot_3611/the_server_lowers_a_module_inspect_in_dev/0faaa1e66aed13bb.svelte.js".skip]
-"svelte.compileModule/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:11)"
-"svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:11)"
-
-["svelte/rsvelte-tests-core-2/module_inspect_slot_3611/the_slot_survives_wherever_the_call_stood/8cd844f2321caaf2.svelte.js".skip]
-"svelte.compileModule/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:14)"
-"svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:14)"
-
-["svelte/rsvelte-tests-core-2/module_inspect_slot_3611/the_slot_survives_wherever_the_call_stood/a92cd96b79263890.svelte.js".skip]
-"svelte.compileModule/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:15)"
-"svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:15)"
-
-["svelte/rsvelte-tests-core-2/module_inspect_slot_3611/the_slot_survives_wherever_the_call_stood/e325601ddaa29f19.svelte.js".skip]
-"svelte.compileModule/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:14)"
-"svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (6:14)"
-
-["svelte/rsvelte-tests-core-2/module_inspect_statement_3440/a_value_position_inspect_still_keeps_its_operand/ec0351d598ba8e1e.svelte.js".skip]
-"svelte.compileModule/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (4:18)"
-"svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Unexpected token (4:18)"
 
 ["svelte/rsvelte-tests-core-2/nonthis_private_state_receiver_2467/logical_and_shift_compounds_are_rewritten_not_left_as_assignment_targets/bad348b4df04e3f2.svelte.js".skip]
 "svelte.compileModule/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (16:2)"
@@ -1858,153 +1752,6 @@
 ["svelte/rsvelte-tests-core-3/server_effect_pending_declarator_3213/a_declarator_initializer_is_void_0/cb83b250d1814afb.svelte".skip]
 "svelte.compile" = "upstream bug: svelte 5.57.3's client drops a declarator of `$effect.pending()`, so a read of its name throws a ReferenceError, and its server declares it `void 0` where the same rune in an expression is `0`"
 
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/006dc23b44cf5e7e.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/0121c9fe01f7e32a.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/0d48464ad8941351.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/0f774e57c9d74794.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/1448ddcb472f1c3f.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/27d3993b860f01e8.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/2825be34589c6b1b.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/2ea543ec22ab33fa.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/3411190034ac9678.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/344d1d7cf11e64d9.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/35fc36565914f3a0.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/3c8166683fae46e8.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/3d45e36d6e9603ee.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/429aee8b24691bff.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/46b8b395c46596e5.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/473da3c318ec575e.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/4e4363b2cc9ccc19.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/63303640c5809743.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/66cb7f081f9de9e0.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/6dbd34f637395da8.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/6fc94c72aa969b5e.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/7aab71439c181dff.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/7c1294900827bc06.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/7e13752c6952fa00.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/7ea6c0fb8775cdd3.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/7f66f6a90e513b41.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/9c44b42560a8c4b6.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/9ebc2f91c757cc97.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/ad284b3e20bc3023.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/af19c65462eca708.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/b308d0cfcd2d4aeb.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/b56356f71053279e.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/b81f3c5f9c3bceb0.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/ba34ca17bcf7e7b1.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/bcbe478c44406885.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/bfe574ecdabeeee4.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/c0b67e798da4f6b8.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/c3c865356a7e0d47.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/ca2a4e4ee0154d37.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/cbbb9eca79e8eeed.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/d227f247d645de8d.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/d60efcc102f2d0d4.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/d6eaba609b14c12c.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/dbdf4de0c2a5c7e5.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/dde53930efec98dd.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/e4b098035b15f26f.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/f81a0fc7d73bbcf1.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_index_signature_3422/a_class_index_signature_is_erased/fa34ecbed01b3f10.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
-["svelte/rsvelte-tests-core-3/ts_only_nodes_in_parse_ast_4195/a_class_body_index_signature_reaches_the_class_body/abcf83b10632eff3.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 crashes on a TypeScript index signature in a class body (`Cannot read properties of undefined (reading 'type')`)"
-
 ["svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/0e3abc198418bc74.svelte".skip]
 "svelte.compile" = "upstream bug: svelte 5.57.3 folds an operation that throws at run time, such as one that mixes a BigInt and a number, and crashes instead of leaving it for the component to throw"
 
@@ -2591,7 +2338,6 @@
 "svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-highlight" = "oracle limit: the oracle picks highlight places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-selection" = "oracle limit: the oracle picks selection places from the compiler's tree, and the compiler rejects this script"
-"svelte.compile" = "upstream bug: svelte 5.57.3 reads `An+B` with a pattern that misses spellings CSS Syntax 3 allows (`-2n-1`, `2N`, `-1`, a comment after it), so it reports css_expected_identifier"
 "svelte.lint" = "upstream bug: svelte 5.57.3 reads `An+B` with a pattern that misses spellings CSS Syntax 3 allows (`-2n-1`, `2N`, `-1`, a comment after it), so it reports css_expected_identifier"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
@@ -2601,7 +2347,6 @@
 "svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-highlight" = "oracle limit: the oracle picks highlight places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-selection" = "oracle limit: the oracle picks selection places from the compiler's tree, and the compiler rejects this script"
-"svelte.compile" = "upstream bug: svelte 5.57.3 reads `An+B` with a pattern that misses spellings CSS Syntax 3 allows (`-2n-1`, `2N`, `-1`, a comment after it), so it reports css_expected_identifier"
 "svelte.lint" = "upstream bug: svelte 5.57.3 reads `An+B` with a pattern that misses spellings CSS Syntax 3 allows (`-2n-1`, `2N`, `-1`, a comment after it), so it reports css_expected_identifier"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
@@ -2611,7 +2356,6 @@
 "svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-highlight" = "oracle limit: the oracle picks highlight places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-selection" = "oracle limit: the oracle picks selection places from the compiler's tree, and the compiler rejects this script"
-"svelte.compile" = "upstream bug: svelte 5.57.3 reads `An+B` with a pattern that misses spellings CSS Syntax 3 allows (`-2n-1`, `2N`, `-1`, a comment after it), so it reports css_expected_identifier"
 "svelte.lint" = "upstream bug: svelte 5.57.3 reads `An+B` with a pattern that misses spellings CSS Syntax 3 allows (`-2n-1`, `2N`, `-1`, a comment after it), so it reports css_expected_identifier"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
@@ -3832,12 +3576,6 @@
 ["svelte/rsvelte-tests-core-3/wrapper_only_parse_error_4083/the_source_s_own_parenthesis_is_still_rejected/ad65fdf7d6a621fb.svelte".skip]
 "svelte.format" = "upstream bug: TypeScript 6.0.3 reads `(accessor satisfies T)` as the start of an arrow function, as after a modifier and a name it excepts only `as`, and prettier parses the script with it, so it keeps the script as written"
 "svelte.lint" = "upstream bug: TypeScript 6.0.3 reads `(accessor satisfies T)` as the start of an arrow function, as after a modifier and a name it excepts only `as`, and svelte-eslint-parser parses the script with typescript-eslint, so it reports TypeScript's error"
-
-["svelte/rsvelte/pattern/issues/ts-bodiless-method-alone.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 erases a bodiless class method's types but keeps the signature, printing `m(a);`, which is not JavaScript"
-
-["svelte/rsvelte-tests-core-2/inspect_operand_slot_3441/a_with_inspect_initializer_on_server_dev/c295403bf92ffd40.svelte".skip]
-"svelte.compile/client" = "upstream bug: svelte 5.57.3 drops a `const` initialised with `$inspect(...).with(...)`, so a read of it throws a ReferenceError"
 
 ["svelte/rsvelte-tests-formatter/markup_patterns/let_directive_value_is_formatted_as_an_expression/ac7edb54ecf01f25.svelte".skip]
 "svelte.compile/client" = "upstream bug: svelte 5.57.3 destructures a `let:` pattern with defaults and returns `{}`, so the slot binds none of its names"
@@ -5404,17 +5142,14 @@
 "svelte.lint" = "upstream bug: svelte/no-unused-svelte-ignore drops the last of several codes when no separator follows it."
 
 ["svelte/rsvelte-tests-core-2/malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2cd944404c6f582d.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 ends a snippet's parameters at the first `)` it counts in the raw text, here one inside a line comment, and parses them with ` => {}` appended, so it rejects a valid header"
 "svelte.check" = "upstream bug: svelte 5.57.3 ends a snippet's parameters at the first `)` it counts in the raw text, here one inside a line comment, and parses them with ` => {}` appended, so it rejects a valid header, which svelte-check reports"
 "svelte.lint" = "upstream bug: svelte 5.57.3 ends a snippet's parameters at the first `)` it counts in the raw text, here one inside a line comment, and parses them with ` => {}` appended, so it rejects a valid header, which svelte/valid-compile reports"
 
 ["svelte/rsvelte-tests-core-2/malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/c5bc4d862a4fa46e.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 ends a snippet's parameters at the first `)` it counts in the raw text, here one inside a line comment, and parses them with ` => {}` appended, so it rejects a valid header"
 "svelte.check" = "upstream bug: svelte 5.57.3 ends a snippet's parameters at the first `)` it counts in the raw text, here one inside a line comment, and parses them with ` => {}` appended, so it rejects a valid header, which svelte-check reports"
 "svelte.lint" = "upstream bug: svelte 5.57.3 ends a snippet's parameters at the first `)` it counts in the raw text, here one inside a line comment, and parses them with ` => {}` appended, so it rejects a valid header, which svelte/valid-compile reports"
 
 ["svelte/rsvelte-tests-core-2/malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/b6bcad46807ea3c1.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 ends a snippet's parameters at the first `)` it counts in the raw text, here one inside a string, and parses them with ` => {}` appended, so it rejects a valid header"
 "svelte.check" = "upstream bug: svelte 5.57.3 ends a snippet's parameters at the first `)` it counts in the raw text, here one inside a string, and parses them with ` => {}` appended, so it rejects a valid header, which svelte-check reports"
 "svelte.lint" = "upstream bug: svelte 5.57.3 ends a snippet's parameters at the first `)` it counts in the raw text, here one inside a string, and parses them with ` => {}` appended, so it rejects a valid header, which svelte/valid-compile reports"
 
@@ -5804,9 +5539,6 @@
 
 ["svelte/rsvelte-tests-formatter/markup_cast_head_parens/type_operator_operand_matches_oracle/3f98a0deb6534381.svelte".skip]
 "svelte.check" = "checker: TS 7 prints an array type's last shown member as `with(...)` where TS 6 prints `[Symbol.unscopables]`"
-
-["svelte/rsvelte/pattern/ts-class-generator-method-signature.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 removes only abstract methods with the types, so a method signature without a body, such as `*m();`, stays in the output, which does not parse"
 
 ["svelte/rsvelte/pattern/javascript-name-escape-of-a-space.svelte".skip]
 "svelte.check" = "checker: TS 7 spans an invalid character in a name's escape over one character, where TS 6 gives it no length"

@@ -24021,6 +24021,32 @@ _c85ed5ab3539546.render = function () {
 };
 
 export default _c85ed5ab3539546;
+=== 711 early_errors_3243/typescript_declaration_merging_still_compiles/af3f36b95d8ac098.svelte	js
+Af3f36b95d8ac098[$.FILENAME] = 'early_errors_3243/typescript_declaration_merging_still_compiles/af3f36b95d8ac098.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Af3f36b95d8ac098($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {
+				constructor(a) {}
+			}
+
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 8, 0);
+			$$renderer.push(`ok</p>`);
+			$.pop_element();
+		},
+		Af3f36b95d8ac098
+	);
+}
+
+Af3f36b95d8ac098.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Af3f36b95d8ac098;
 === 685 early_errors_3243/typescript_declaration_merging_still_compiles/d1a0eec07bd2a00e.svelte	js
 D1a0eec07bd2a00e[$.FILENAME] = 'early_errors_3243/typescript_declaration_merging_still_compiles/d1a0eec07bd2a00e.svelte';
 
@@ -55738,6 +55764,30 @@ F4120cad1616bb13.render = function () {
 };
 
 export default F4120cad1616bb13;
+=== 810 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2cd944404c6f582d.svelte	js
+_cd944404c6f582d[$.FILENAME] = 'malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2cd944404c6f582d.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+$.prevent_snippet_stringification(row);
+
+function row($$renderer, a) {
+	$.validate_snippet_args($$renderer);
+	$$renderer.push(`<p>`);
+	$.push_element($$renderer, 'p', 3, 2);
+	$$renderer.push(`${$.escape(a)}</p>`);
+	$.pop_element();
+}
+
+function _cd944404c6f582d($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {}, _cd944404c6f582d);
+}
+
+_cd944404c6f582d.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _cd944404c6f582d;
 === 817 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2e89c1157ec74951.svelte	js
 _e89c1157ec74951[$.FILENAME] = 'malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2e89c1157ec74951.svelte';
 
@@ -55930,6 +55980,54 @@ Ac06de890973951c.render = function () {
 };
 
 export default Ac06de890973951c;
+=== 813 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/b6bcad46807ea3c1.svelte	js
+B6bcad46807ea3c1[$.FILENAME] = 'malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/b6bcad46807ea3c1.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+$.prevent_snippet_stringification(row);
+
+function row($$renderer, cb) {
+	$.validate_snippet_args($$renderer);
+	$$renderer.push(`<p>`);
+	$.push_element($$renderer, 'p', 2, 36);
+	$$renderer.push(`${$.escape(cb)}</p>`);
+	$.pop_element();
+}
+
+function B6bcad46807ea3c1($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {}, B6bcad46807ea3c1);
+}
+
+B6bcad46807ea3c1.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default B6bcad46807ea3c1;
+=== 810 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/c5bc4d862a4fa46e.svelte	js
+C5bc4d862a4fa46e[$.FILENAME] = 'malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/c5bc4d862a4fa46e.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+$.prevent_snippet_stringification(row);
+
+function row($$renderer, a) {
+	$.validate_snippet_args($$renderer);
+	$$renderer.push(`<p>`);
+	$.push_element($$renderer, 'p', 2, 2);
+	$$renderer.push(`${$.escape(a)}</p>`);
+	$.pop_element();
+}
+
+function C5bc4d862a4fa46e($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {}, C5bc4d862a4fa46e);
+}
+
+C5bc4d862a4fa46e.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default C5bc4d862a4fa46e;
 === 817 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/cbcfea7d5e126f53.svelte	js
 Cbcfea7d5e126f53[$.FILENAME] = 'malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/cbcfea7d5e126f53.svelte';
 
@@ -69319,6 +69417,51 @@ export default _4b28e03bfca5bd0;
 			"line": 7,
 			"column": 51,
 			"character": 182
+		}
+	}
+]
+
+=== 657 parse_abstract_class_member/an_abstract_property_is_still_dropped/331e2a10f431a57e.svelte	js
+_31e2a10f431a57e[$.FILENAME] = 'parse_abstract_class_member/an_abstract_property_is_still_dropped/331e2a10f431a57e.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _31e2a10f431a57e($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class B {
+				concrete() {
+					return 1;
+				}
+			}
+
+			new (class extends B {
+				p = '';
+			})();
+		},
+		_31e2a10f431a57e
+	);
+}
+
+_31e2a10f431a57e.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _31e2a10f431a57e;
+=== 314 parse_abstract_class_member/an_abstract_property_is_still_dropped/331e2a10f431a57e.svelte	warnings.json
+[
+	{
+		"code": "perf_avoid_inline_class",
+		"message": "Avoid 'new class' — instead, declare the class at the top level scope\nhttps://svelte.dev/e/perf_avoid_inline_class",
+		"start": {
+			"line": 6,
+			"column": 1,
+			"character": 92
+		},
+		"end": {
+			"line": 6,
+			"column": 36,
+			"character": 127
 		}
 	}
 ]

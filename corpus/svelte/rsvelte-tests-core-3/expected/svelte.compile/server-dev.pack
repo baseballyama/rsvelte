@@ -95380,6 +95380,32 @@ _75bb93fb650a845.render = function () {
 };
 
 export default _75bb93fb650a845;
+=== 758 ts_class_modifiers_3100_3203/abstract_and_override_are_legal_where_acorn_typescript_allows_them/69496c69510a0f6c.svelte	js
+_9496c69510a0f6c[$.FILENAME] = 'ts_class_modifiers_3100_3203/abstract_and_override_are_legal_where_acorn_typescript_allows_them/69496c69510a0f6c.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _9496c69510a0f6c($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class C {}
+
+			const s = C;
+
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 9, 0);
+			$$renderer.push(`${$.escape(s ? 'ok' : '')}</p>`);
+			$.pop_element();
+		},
+		_9496c69510a0f6c
+	);
+}
+
+_9496c69510a0f6c.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _9496c69510a0f6c;
 === 311 ts_class_modifiers_3100_3203/abstract_and_override_are_legal_where_acorn_typescript_allows_them/db38e88b8d3b5592.svelte	error.json
 {
 	"code": "js_parse_error",
@@ -98874,6 +98900,1296 @@ F885d612392a3a4f.render = function () {
 };
 
 export default F885d612392a3a4f;
+=== 697 ts_index_signature_3422/a_class_index_signature_is_erased/006dc23b44cf5e7e.svelte	js
+_06dc23b44cf5e7e[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/006dc23b44cf5e7e.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {
+	count = 0;
+}
+
+void K;
+
+function _06dc23b44cf5e7e($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_06dc23b44cf5e7e
+	);
+}
+
+_06dc23b44cf5e7e.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _06dc23b44cf5e7e;
+=== 689 ts_index_signature_3422/a_class_index_signature_is_erased/0121c9fe01f7e32a.svelte	js
+_121c9fe01f7e32a[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/0121c9fe01f7e32a.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _121c9fe01f7e32a($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_121c9fe01f7e32a
+	);
+}
+
+_121c9fe01f7e32a.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _121c9fe01f7e32a;
+=== 716 ts_index_signature_3422/a_class_index_signature_is_erased/0d48464ad8941351.svelte	js
+_d48464ad8941351[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/0d48464ad8941351.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+const K = class {
+	m() {
+		return 1;
+	}
+};
+
+void K;
+
+function _d48464ad8941351($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_d48464ad8941351
+	);
+}
+
+_d48464ad8941351.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _d48464ad8941351;
+=== 733 ts_index_signature_3422/a_class_index_signature_is_erased/0f774e57c9d74794.svelte	js
+_f774e57c9d74794[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/0f774e57c9d74794.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _f774e57c9d74794($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const K = class {
+				m() {
+					return 1;
+				}
+			};
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_f774e57c9d74794
+	);
+}
+
+_f774e57c9d74794.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _f774e57c9d74794;
+=== 693 ts_index_signature_3422/a_class_index_signature_is_erased/1448ddcb472f1c3f.svelte	js
+_448ddcb472f1c3f[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/1448ddcb472f1c3f.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+const K = class {};
+
+void K;
+
+function _448ddcb472f1c3f($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_448ddcb472f1c3f
+	);
+}
+
+_448ddcb472f1c3f.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _448ddcb472f1c3f;
+=== 722 ts_index_signature_3422/a_class_index_signature_is_erased/27d3993b860f01e8.svelte	js
+_7d3993b860f01e8[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/27d3993b860f01e8.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _7d3993b860f01e8($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {
+				name = 1;
+				count = 0;
+			}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 9, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_7d3993b860f01e8
+	);
+}
+
+_7d3993b860f01e8.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _7d3993b860f01e8;
+=== 716 ts_index_signature_3422/a_class_index_signature_is_erased/2825be34589c6b1b.svelte	js
+_825be34589c6b1b[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/2825be34589c6b1b.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _825be34589c6b1b($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const K = class {
+				name = 1;
+			};
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_825be34589c6b1b
+	);
+}
+
+_825be34589c6b1b.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _825be34589c6b1b;
+=== 693 ts_index_signature_3422/a_class_index_signature_is_erased/2ea543ec22ab33fa.svelte	js
+_ea543ec22ab33fa[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/2ea543ec22ab33fa.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+const K = class {};
+
+void K;
+
+function _ea543ec22ab33fa($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_ea543ec22ab33fa
+	);
+}
+
+_ea543ec22ab33fa.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _ea543ec22ab33fa;
+=== 707 ts_index_signature_3422/a_class_index_signature_is_erased/3411190034ac9678.svelte	js
+_411190034ac9678[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/3411190034ac9678.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {
+	m() {
+		return 1;
+	}
+}
+
+void K;
+
+function _411190034ac9678($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_411190034ac9678
+	);
+}
+
+_411190034ac9678.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _411190034ac9678;
+=== 689 ts_index_signature_3422/a_class_index_signature_is_erased/344d1d7cf11e64d9.svelte	js
+_44d1d7cf11e64d9[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/344d1d7cf11e64d9.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _44d1d7cf11e64d9($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_44d1d7cf11e64d9
+	);
+}
+
+_44d1d7cf11e64d9.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _44d1d7cf11e64d9;
+=== 693 ts_index_signature_3422/a_class_index_signature_is_erased/35fc36565914f3a0.svelte	js
+_5fc36565914f3a0[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/35fc36565914f3a0.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+const K = class {};
+
+void K;
+
+function _5fc36565914f3a0($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_5fc36565914f3a0
+	);
+}
+
+_5fc36565914f3a0.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _5fc36565914f3a0;
+=== 684 ts_index_signature_3422/a_class_index_signature_is_erased/3c8166683fae46e8.svelte	js
+_c8166683fae46e8[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/3c8166683fae46e8.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {}
+
+void K;
+
+function _c8166683fae46e8($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_c8166683fae46e8
+	);
+}
+
+_c8166683fae46e8.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _c8166683fae46e8;
+=== 693 ts_index_signature_3422/a_class_index_signature_is_erased/3d45e36d6e9603ee.svelte	js
+_d45e36d6e9603ee[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/3d45e36d6e9603ee.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+const K = class {};
+
+void K;
+
+function _d45e36d6e9603ee($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_d45e36d6e9603ee
+	);
+}
+
+_d45e36d6e9603ee.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _d45e36d6e9603ee;
+=== 689 ts_index_signature_3422/a_class_index_signature_is_erased/429aee8b24691bff.svelte	js
+_29aee8b24691bff[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/429aee8b24691bff.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _29aee8b24691bff($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_29aee8b24691bff
+	);
+}
+
+_29aee8b24691bff.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _29aee8b24691bff;
+=== 720 ts_index_signature_3422/a_class_index_signature_is_erased/46b8b395c46596e5.svelte	js
+_6b8b395c46596e5[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/46b8b395c46596e5.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {
+	m() {
+		return 1;
+	}
+
+	count = 0;
+}
+
+void K;
+
+function _6b8b395c46596e5($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 9, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_6b8b395c46596e5
+	);
+}
+
+_6b8b395c46596e5.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _6b8b395c46596e5;
+=== 708 ts_index_signature_3422/a_class_index_signature_is_erased/473da3c318ec575e.svelte	js
+_73da3c318ec575e[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/473da3c318ec575e.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _73da3c318ec575e($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {
+				count = 0;
+			}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_73da3c318ec575e
+	);
+}
+
+_73da3c318ec575e.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _73da3c318ec575e;
+=== 698 ts_index_signature_3422/a_class_index_signature_is_erased/4e4363b2cc9ccc19.svelte	js
+_e4363b2cc9ccc19[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/4e4363b2cc9ccc19.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _e4363b2cc9ccc19($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const K = class {};
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_e4363b2cc9ccc19
+	);
+}
+
+_e4363b2cc9ccc19.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _e4363b2cc9ccc19;
+=== 724 ts_index_signature_3422/a_class_index_signature_is_erased/63303640c5809743.svelte	js
+_3303640c5809743[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/63303640c5809743.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _3303640c5809743($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {
+				m() {
+					return 1;
+				}
+			}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_3303640c5809743
+	);
+}
+
+_3303640c5809743.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _3303640c5809743;
+=== 693 ts_index_signature_3422/a_class_index_signature_is_erased/66cb7f081f9de9e0.svelte	js
+_6cb7f081f9de9e0[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/66cb7f081f9de9e0.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+const K = class {};
+
+void K;
+
+function _6cb7f081f9de9e0($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_6cb7f081f9de9e0
+	);
+}
+
+_6cb7f081f9de9e0.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _6cb7f081f9de9e0;
+=== 698 ts_index_signature_3422/a_class_index_signature_is_erased/6dbd34f637395da8.svelte	js
+_dbd34f637395da8[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/6dbd34f637395da8.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _dbd34f637395da8($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const K = class {};
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_dbd34f637395da8
+	);
+}
+
+_dbd34f637395da8.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _dbd34f637395da8;
+=== 689 ts_index_signature_3422/a_class_index_signature_is_erased/6fc94c72aa969b5e.svelte	js
+_fc94c72aa969b5e[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/6fc94c72aa969b5e.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _fc94c72aa969b5e($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_fc94c72aa969b5e
+	);
+}
+
+_fc94c72aa969b5e.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _fc94c72aa969b5e;
+=== 708 ts_index_signature_3422/a_class_index_signature_is_erased/7aab71439c181dff.svelte	js
+_aab71439c181dff[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/7aab71439c181dff.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _aab71439c181dff($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {
+				count = 0;
+			}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_aab71439c181dff
+	);
+}
+
+_aab71439c181dff.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _aab71439c181dff;
+=== 697 ts_index_signature_3422/a_class_index_signature_is_erased/7c1294900827bc06.svelte	js
+_c1294900827bc06[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/7c1294900827bc06.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {
+	count = 0;
+}
+
+void K;
+
+function _c1294900827bc06($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_c1294900827bc06
+	);
+}
+
+_c1294900827bc06.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _c1294900827bc06;
+=== 684 ts_index_signature_3422/a_class_index_signature_is_erased/7e13752c6952fa00.svelte	js
+_e13752c6952fa00[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/7e13752c6952fa00.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {}
+
+void K;
+
+function _e13752c6952fa00($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_e13752c6952fa00
+	);
+}
+
+_e13752c6952fa00.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _e13752c6952fa00;
+=== 684 ts_index_signature_3422/a_class_index_signature_is_erased/7ea6c0fb8775cdd3.svelte	js
+_ea6c0fb8775cdd3[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/7ea6c0fb8775cdd3.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {}
+
+void K;
+
+function _ea6c0fb8775cdd3($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_ea6c0fb8775cdd3
+	);
+}
+
+_ea6c0fb8775cdd3.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _ea6c0fb8775cdd3;
+=== 705 ts_index_signature_3422/a_class_index_signature_is_erased/7f66f6a90e513b41.svelte	js
+_f66f6a90e513b41[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/7f66f6a90e513b41.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+const K = class {
+	name = 1;
+};
+
+void K;
+
+function _f66f6a90e513b41($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_f66f6a90e513b41
+	);
+}
+
+_f66f6a90e513b41.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _f66f6a90e513b41;
+=== 684 ts_index_signature_3422/a_class_index_signature_is_erased/9c44b42560a8c4b6.svelte	js
+_c44b42560a8c4b6[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/9c44b42560a8c4b6.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {}
+
+void K;
+
+function _c44b42560a8c4b6($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_c44b42560a8c4b6
+	);
+}
+
+_c44b42560a8c4b6.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _c44b42560a8c4b6;
+=== 697 ts_index_signature_3422/a_class_index_signature_is_erased/9ebc2f91c757cc97.svelte	js
+_ebc2f91c757cc97[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/9ebc2f91c757cc97.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {
+	count = 0;
+}
+
+void K;
+
+function _ebc2f91c757cc97($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		_ebc2f91c757cc97
+	);
+}
+
+_ebc2f91c757cc97.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _ebc2f91c757cc97;
+=== 708 ts_index_signature_3422/a_class_index_signature_is_erased/ad284b3e20bc3023.svelte	js
+Ad284b3e20bc3023[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/ad284b3e20bc3023.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Ad284b3e20bc3023($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {
+				count = 0;
+			}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		Ad284b3e20bc3023
+	);
+}
+
+Ad284b3e20bc3023.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Ad284b3e20bc3023;
+=== 693 ts_index_signature_3422/a_class_index_signature_is_erased/af19c65462eca708.svelte	js
+Af19c65462eca708[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/af19c65462eca708.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+const K = class {};
+
+void K;
+
+function Af19c65462eca708($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		Af19c65462eca708
+	);
+}
+
+Af19c65462eca708.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Af19c65462eca708;
+=== 707 ts_index_signature_3422/a_class_index_signature_is_erased/b308d0cfcd2d4aeb.svelte	js
+B308d0cfcd2d4aeb[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/b308d0cfcd2d4aeb.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function B308d0cfcd2d4aeb($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {
+				name = 1;
+			}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		B308d0cfcd2d4aeb
+	);
+}
+
+B308d0cfcd2d4aeb.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default B308d0cfcd2d4aeb;
+=== 740 ts_index_signature_3422/a_class_index_signature_is_erased/b56356f71053279e.svelte	js
+B56356f71053279e[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/b56356f71053279e.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function B56356f71053279e($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {
+				m() {
+					return 1;
+				}
+
+				count = 0;
+			}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 9, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		B56356f71053279e
+	);
+}
+
+B56356f71053279e.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default B56356f71053279e;
+=== 689 ts_index_signature_3422/a_class_index_signature_is_erased/b81f3c5f9c3bceb0.svelte	js
+B81f3c5f9c3bceb0[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/b81f3c5f9c3bceb0.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function B81f3c5f9c3bceb0($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		B81f3c5f9c3bceb0
+	);
+}
+
+B81f3c5f9c3bceb0.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default B81f3c5f9c3bceb0;
+=== 708 ts_index_signature_3422/a_class_index_signature_is_erased/ba34ca17bcf7e7b1.svelte	js
+Ba34ca17bcf7e7b1[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/ba34ca17bcf7e7b1.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Ba34ca17bcf7e7b1($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {
+				count = 0;
+			}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		Ba34ca17bcf7e7b1
+	);
+}
+
+Ba34ca17bcf7e7b1.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Ba34ca17bcf7e7b1;
+=== 708 ts_index_signature_3422/a_class_index_signature_is_erased/bcbe478c44406885.svelte	js
+Bcbe478c44406885[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/bcbe478c44406885.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Bcbe478c44406885($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {
+				count = 0;
+			}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		Bcbe478c44406885
+	);
+}
+
+Bcbe478c44406885.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Bcbe478c44406885;
+=== 697 ts_index_signature_3422/a_class_index_signature_is_erased/bfe574ecdabeeee4.svelte	js
+Bfe574ecdabeeee4[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/bfe574ecdabeeee4.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {
+	count = 0;
+}
+
+void K;
+
+function Bfe574ecdabeeee4($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		Bfe574ecdabeeee4
+	);
+}
+
+Bfe574ecdabeeee4.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Bfe574ecdabeeee4;
+=== 684 ts_index_signature_3422/a_class_index_signature_is_erased/c0b67e798da4f6b8.svelte	js
+C0b67e798da4f6b8[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/c0b67e798da4f6b8.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {}
+
+void K;
+
+function C0b67e798da4f6b8($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		C0b67e798da4f6b8
+	);
+}
+
+C0b67e798da4f6b8.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default C0b67e798da4f6b8;
+=== 696 ts_index_signature_3422/a_class_index_signature_is_erased/c3c865356a7e0d47.svelte	js
+C3c865356a7e0d47[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/c3c865356a7e0d47.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {
+	name = 1;
+}
+
+void K;
+
+function C3c865356a7e0d47($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		C3c865356a7e0d47
+	);
+}
+
+C3c865356a7e0d47.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default C3c865356a7e0d47;
+=== 697 ts_index_signature_3422/a_class_index_signature_is_erased/ca2a4e4ee0154d37.svelte	js
+Ca2a4e4ee0154d37[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/ca2a4e4ee0154d37.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {
+	count = 0;
+}
+
+void K;
+
+function Ca2a4e4ee0154d37($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		Ca2a4e4ee0154d37
+	);
+}
+
+Ca2a4e4ee0154d37.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Ca2a4e4ee0154d37;
+=== 698 ts_index_signature_3422/a_class_index_signature_is_erased/cbbb9eca79e8eeed.svelte	js
+Cbbb9eca79e8eeed[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/cbbb9eca79e8eeed.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Cbbb9eca79e8eeed($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const K = class {};
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		Cbbb9eca79e8eeed
+	);
+}
+
+Cbbb9eca79e8eeed.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Cbbb9eca79e8eeed;
+=== 698 ts_index_signature_3422/a_class_index_signature_is_erased/d227f247d645de8d.svelte	js
+D227f247d645de8d[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/d227f247d645de8d.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function D227f247d645de8d($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const K = class {};
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		D227f247d645de8d
+	);
+}
+
+D227f247d645de8d.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default D227f247d645de8d;
+=== 697 ts_index_signature_3422/a_class_index_signature_is_erased/d60efcc102f2d0d4.svelte	js
+D60efcc102f2d0d4[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/d60efcc102f2d0d4.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {
+	count = 0;
+}
+
+void K;
+
+function D60efcc102f2d0d4($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		D60efcc102f2d0d4
+	);
+}
+
+D60efcc102f2d0d4.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default D60efcc102f2d0d4;
+=== 684 ts_index_signature_3422/a_class_index_signature_is_erased/d6eaba609b14c12c.svelte	js
+D6eaba609b14c12c[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/d6eaba609b14c12c.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {}
+
+void K;
+
+function D6eaba609b14c12c($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		D6eaba609b14c12c
+	);
+}
+
+D6eaba609b14c12c.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default D6eaba609b14c12c;
+=== 689 ts_index_signature_3422/a_class_index_signature_is_erased/dbdf4de0c2a5c7e5.svelte	js
+Dbdf4de0c2a5c7e5[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/dbdf4de0c2a5c7e5.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Dbdf4de0c2a5c7e5($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		Dbdf4de0c2a5c7e5
+	);
+}
+
+Dbdf4de0c2a5c7e5.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Dbdf4de0c2a5c7e5;
+=== 698 ts_index_signature_3422/a_class_index_signature_is_erased/dde53930efec98dd.svelte	js
+Dde53930efec98dd[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/dde53930efec98dd.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Dde53930efec98dd($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const K = class {};
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		Dde53930efec98dd
+	);
+}
+
+Dde53930efec98dd.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Dde53930efec98dd;
+=== 698 ts_index_signature_3422/a_class_index_signature_is_erased/e4b098035b15f26f.svelte	js
+E4b098035b15f26f[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/e4b098035b15f26f.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function E4b098035b15f26f($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const K = class {};
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 7, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		E4b098035b15f26f
+	);
+}
+
+E4b098035b15f26f.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default E4b098035b15f26f;
+=== 708 ts_index_signature_3422/a_class_index_signature_is_erased/f81a0fc7d73bbcf1.svelte	js
+F81a0fc7d73bbcf1[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/f81a0fc7d73bbcf1.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+class K {
+	name = 1;
+	count = 0;
+}
+
+void K;
+
+function F81a0fc7d73bbcf1($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 9, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		F81a0fc7d73bbcf1
+	);
+}
+
+F81a0fc7d73bbcf1.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default F81a0fc7d73bbcf1;
+=== 708 ts_index_signature_3422/a_class_index_signature_is_erased/fa34ecbed01b3f10.svelte	js
+Fa34ecbed01b3f10[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/fa34ecbed01b3f10.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Fa34ecbed01b3f10($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {
+				count = 0;
+			}
+
+			void K;
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+		},
+		Fa34ecbed01b3f10
+	);
+}
+
+Fa34ecbed01b3f10.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Fa34ecbed01b3f10;
 === 731 ts_index_signature_3422/the_neighbouring_members_are_unaffected/01fb83704ca3b41c.svelte	js
 _1fb83704ca3b41c[$.FILENAME] = 'ts_index_signature_3422/the_neighbouring_members_are_unaffected/01fb83704ca3b41c.svelte';
 
@@ -100656,6 +101972,27 @@ B60167b8e3aca408.render = function () {
 };
 
 export default B60167b8e3aca408;
+=== 600 ts_only_nodes_in_parse_ast_4195/a_class_body_index_signature_reaches_the_class_body/abcf83b10632eff3.svelte	js
+Abcf83b10632eff3[$.FILENAME] = 'ts_only_nodes_in_parse_ast_4195/a_class_body_index_signature_reaches_the_class_body/abcf83b10632eff3.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Abcf83b10632eff3($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let a = 1;
+
+			class C {}
+		},
+		Abcf83b10632eff3
+	);
+}
+
+Abcf83b10632eff3.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Abcf83b10632eff3;
 === 610 ts_only_nodes_in_parse_ast_4195/the_controls_are_still_present/5ea2887815cf30a1.svelte	js
 _ea2887815cf30a1[$.FILENAME] = 'ts_only_nodes_in_parse_ast_4195/the_controls_are_still_present/5ea2887815cf30a1.svelte';
 
@@ -100767,6 +102104,36 @@ D8b3d2759f48c45b.render = function () {
 };
 
 export default D8b3d2759f48c45b;
+=== 762 ts_overload_signature_3421/a_bodiless_class_member_is_erased_on_every_target/21e4b23cf8260a77.svelte	js
+_1e4b23cf8260a77[$.FILENAME] = 'ts_overload_signature_3421/a_bodiless_class_member_is_erased_on_every_target/21e4b23cf8260a77.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _1e4b23cf8260a77($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {
+				constructor(a) {
+					this.a = a;
+				}
+			}
+
+			const v = 1;
+
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`1</b>`);
+			$.pop_element();
+		},
+		_1e4b23cf8260a77
+	);
+}
+
+_1e4b23cf8260a77.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _1e4b23cf8260a77;
 === 793 ts_overload_signature_3421/a_bodiless_class_member_is_erased_on_every_target/29fce3f92d8e5f7d.svelte	js
 _9fce3f92d8e5f7d[$.FILENAME] = 'ts_overload_signature_3421/a_bodiless_class_member_is_erased_on_every_target/29fce3f92d8e5f7d.svelte';
 
