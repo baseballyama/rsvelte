@@ -30,6 +30,7 @@ mod compiled;
 mod completion;
 mod file_references;
 mod file_rename;
+mod ignore;
 mod linked_editing;
 mod outline;
 mod selection;
@@ -78,6 +79,17 @@ pub(super) const CAPABILITIES: &[&str] = &[
 pub(super) fn documents(method: &str, uri: &str) -> bool {
     super::typescript::components(uri)
         || (method == "textDocument/completion" && snippets::script(uri).is_some())
+}
+
+/// Whether an editor that asks for code actions of the kinds `only`, or of any, takes `kind`.
+fn asks_for(only: Option<&[CodeActionKind]>, kind: &CodeActionKind) -> bool {
+    let kind = kind.to_string();
+    only.is_none_or(|only| {
+        only.iter().any(|only| {
+            (kind.strip_prefix(&only.to_string()))
+                .is_some_and(|rest| rest.is_empty() || rest.starts_with('.'))
+        })
+    })
 }
 
 /// The characters the official server's HTML part completes after.
@@ -180,7 +192,10 @@ impl LanguageServer for Svelte {
                 linked_editing_range_provider: Some(true.into()),
                 code_action_provider: Some(
                     CodeActionOptions {
-                        code_action_kinds: Some(vec![CodeActionKind::RefactorRewrite]),
+                        code_action_kinds: Some(vec![
+                            CodeActionKind::QuickFix,
+                            CodeActionKind::RefactorRewrite,
+                        ]),
                         ..CodeActionOptions::default()
                     }
                     .into(),
@@ -328,7 +343,13 @@ impl LanguageServer for Svelte {
         }: CodeActionParams,
     ) -> impl Future<Output = Result<Option<Vec<CodeActionResponse>>>> + Send {
         let only = context.only.as_deref();
-        std::future::ready(Ok(self.surround(&text_document.uri, range, only)))
+        let mut actions = self.ignore_fixes(&text_document.uri, &context.diagnostics, only);
+        actions.extend(
+            (self.surround(&text_document.uri, range, only))
+                .into_iter()
+                .flatten(),
+        );
+        std::future::ready(Ok((!actions.is_empty()).then_some(actions)))
     }
 
     fn selection_range(

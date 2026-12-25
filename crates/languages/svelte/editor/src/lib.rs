@@ -2,12 +2,14 @@
 
 use rsvelte_kernel::computation::plugins::{Dependency, Plugin};
 use rsvelte_kernel::computation::registry::Registry;
+use rsvelte_svelte_syntax::syntax_tree::{Range, TemplateNode};
 
 mod asked;
 pub mod completion;
 mod elements;
 pub mod folding;
 pub mod hover;
+pub mod ignore;
 pub mod imports;
 pub mod indentation;
 pub mod linked_editing;
@@ -50,4 +52,33 @@ pub fn register(registry: &mut Registry) {
 /// Whether JavaScript's `\s` matches `c`.
 const fn is_javascript_space(c: char) -> bool {
     (c.is_whitespace() && c != '\u{85}') || c == '\u{feff}'
+}
+
+/// The fragments directly inside `node`.
+pub(crate) fn fragments(node: &TemplateNode) -> impl Iterator<Item = Range> {
+    let fragments = match *node {
+        TemplateNode::Element { children, .. } => [Some(children), None, None],
+        TemplateNode::If {
+            consequent,
+            alternate,
+            ..
+        } => [Some(consequent), alternate, None],
+        TemplateNode::Each {
+            body,
+            fallback,
+            has_fallback,
+            ..
+        } => [Some(body), has_fallback.then_some(fallback), None],
+        TemplateNode::Key { body, .. } | TemplateNode::Snippet { body, .. } => {
+            [Some(body), None, None]
+        }
+        TemplateNode::Await {
+            pending,
+            then,
+            catch,
+            ..
+        } => [Some(pending), Some(then), Some(catch)],
+        _ => [None, None, None],
+    };
+    fragments.into_iter().flatten()
 }
