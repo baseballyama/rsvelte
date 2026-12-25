@@ -1,11 +1,14 @@
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
 
-use super::{Parser, TextTokens};
+use super::{Parser, Recording};
 use crate::syntax_tree::TokenType;
 
 impl Parser<'_, '_> {
     pub(super) fn token(&mut self, kind: TokenType, start_offset: usize) {
+        if self.recording == Recording::None {
+            return;
+        }
         self.component
             .tokens
             .push(kind, Span::new(start_offset as u32, self.position as u32));
@@ -14,7 +17,7 @@ impl Parser<'_, '_> {
     /// Text from `start_offset` to here as words and the whitespace between them, the way
     /// `svelte-eslint-parser` splits `HTMLText`: a rule asks which word starts a line.
     pub(super) fn words(&mut self, kind: TokenType, start_offset: usize) {
-        if self.text_tokens == TextTokens::Whole {
+        if self.recording != Recording::Words {
             self.token(kind, start_offset);
             return;
         }
@@ -77,17 +80,24 @@ impl Parser<'_, '_> {
     /// [`Self::javascript_region`] of a script's `content`, or one token for a reader that takes
     /// the script's tokens and comments from its program.
     pub(super) fn script_region(&mut self, content: Span) {
-        if self.text_tokens == TextTokens::Words {
-            self.javascript_region(content.start_offset, content.end_offset);
-            return;
+        match self.recording {
+            Recording::Words => {
+                self.javascript_region(content.start_offset, content.end_offset);
+                return;
+            }
+            Recording::Whole => self.component.tokens.push(TokenType::Script, content),
+            Recording::None => {}
         }
-        self.component.tokens.push(TokenType::Script, content);
         self.position = content.end_offset as usize;
     }
 
     pub(super) fn javascript_region(&mut self, start_offset: u32, end_offset: u32) {
         let recorded = self.builder.recorded();
         let end_offset = recorded.end().map_or(end_offset, |end| end.max(end_offset));
+        if self.recording == Recording::None {
+            self.position = end_offset as usize;
+            return;
+        }
         let mut at = start_offset;
         // Each one, and the whitespace before it.
         self.component.tokens.reserve(2 * recorded.count() + 1);

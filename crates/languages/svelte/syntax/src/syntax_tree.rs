@@ -374,8 +374,9 @@ pub struct Component {
     /// [`crate::parse::parse_as_checked`], those its language rejects. Empty otherwise.
     pub script_typescript_errors: Vec<SyntaxError>,
     /// The whole document as tokens: markup, the JavaScript parser's tokens and comments, and the
-    /// whitespace between them. The style sheet is one [`TokenType::Stylesheet`] token, and read
-    /// by [`crate::parse::parse_for_formatter`], a script one [`TokenType::Script`] token.
+    /// whitespace between them. The style sheet is one [`TokenType::Stylesheet`] token. Read by
+    /// [`crate::parse::parse_for_formatter`], a script is one [`TokenType::Script`] token, and a
+    /// component without JavaScript comments outside its scripts has no tokens.
     pub tokens: Tokens<TokenType>,
 }
 
