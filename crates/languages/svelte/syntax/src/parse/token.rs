@@ -74,6 +74,17 @@ impl Parser<'_, '_> {
         tokens.truncate(kept);
     }
 
+    /// [`Self::javascript_region`] of a script's `content`, or one token for a reader that takes
+    /// the script's tokens and comments from its program.
+    pub(super) fn script_region(&mut self, content: Span) {
+        if self.text_tokens == TextTokens::Words {
+            self.javascript_region(content.start_offset, content.end_offset);
+            return;
+        }
+        self.component.tokens.push(TokenType::Script, content);
+        self.position = content.end_offset as usize;
+    }
+
     pub(super) fn javascript_region(&mut self, start_offset: u32, end_offset: u32) {
         let recorded = self.builder.recorded();
         let end_offset = recorded.end().map_or(end_offset, |end| end.max(end_offset));
