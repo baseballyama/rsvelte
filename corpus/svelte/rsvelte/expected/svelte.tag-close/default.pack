@@ -312,6 +312,9 @@
 1:4 $0</p>
 1:13 svelte:boundary>
 
+=== 12 format/a-block-alone-at-the-root.svelte	tag-close.txt
+0:14 $0</p>
+
 === 11 format/decorator-in-a-template-expression.svelte	tag-close.txt
 0:3 $0</p>
 
@@ -11503,6 +11506,26 @@
 0:8 $0</script>
 4:15 $0</div>
 
+=== 27 pattern/css/a-markup-comment-in-a-block.svelte	tag-close.txt
+0:13 $0</p>
+2:7 $0</style>
+
+=== 27 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	tag-close.txt
+0:13 $0</p>
+2:7 $0</style>
+
+=== 27 pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	tag-close.txt
+0:13 $0</p>
+2:7 $0</style>
+
+=== 27 pattern/css/a-markup-comment-right-after-a-rule.svelte	tag-close.txt
+0:13 $0</p>
+2:7 $0</style>
+
+=== 27 pattern/css/a-rule-between-markup-comment-tokens.svelte	tag-close.txt
+0:13 $0</p>
+2:7 $0</style>
+
 === 15 pattern/css/attribute-selector-value-escapes.svelte	tag-close.txt
 2:7 $0</style>
 
@@ -11534,6 +11557,10 @@
 0:13 $0</p>
 0:26 $0</i>
 0:29 p>
+2:7 $0</style>
+
+=== 27 pattern/css/lone-markup-comment-tokens.svelte	tag-close.txt
+0:13 $0</p>
 2:7 $0</style>
 
 === 27 pattern/css/value-ends-outside-strings-and-urls.svelte	tag-close.txt

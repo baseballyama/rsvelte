@@ -441,6 +441,10 @@
 1:13 1:14 1:2-1:3 1:13-1:14
 2:2 2:17 0:1-0:16 2:2-2:17
 
+=== 60 format/a-block-alone-at-the-root.svelte	linked-editing.txt
+0:12 0:13 0:12-0:13 0:20-0:21
+0:20 0:21 0:12-0:13 0:20-0:21
+
 === 54 format/decorator-in-a-template-expression.svelte	linked-editing.txt
 0:1 0:2 0:1-0:2 0:28-0:29
 0:28 0:29 0:1-0:2 0:28-0:29
@@ -18477,6 +18481,36 @@
 4:1 4:4 4:1-4:4 4:18-4:21
 4:18 4:21 4:1-4:4 4:18-4:21
 
+=== 102 pattern/css/a-markup-comment-in-a-block.svelte	linked-editing.txt
+0:1 0:2 0:1-0:2 0:16-0:17
+0:16 0:17 0:1-0:2 0:16-0:17
+2:1 2:6 2:1-2:6 6:2-6:7
+6:2 6:7 2:1-2:6 6:2-6:7
+
+=== 102 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	linked-editing.txt
+0:1 0:2 0:1-0:2 0:16-0:17
+0:16 0:17 0:1-0:2 0:16-0:17
+2:1 2:6 2:1-2:6 6:2-6:7
+6:2 6:7 2:1-2:6 6:2-6:7
+
+=== 102 pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	linked-editing.txt
+0:1 0:2 0:1-0:2 0:16-0:17
+0:16 0:17 0:1-0:2 0:16-0:17
+2:1 2:6 2:1-2:6 4:2-4:7
+4:2 4:7 2:1-2:6 4:2-4:7
+
+=== 102 pattern/css/a-markup-comment-right-after-a-rule.svelte	linked-editing.txt
+0:1 0:2 0:1-0:2 0:16-0:17
+0:16 0:17 0:1-0:2 0:16-0:17
+2:1 2:6 2:1-2:6 4:2-4:7
+4:2 4:7 2:1-2:6 4:2-4:7
+
+=== 102 pattern/css/a-rule-between-markup-comment-tokens.svelte	linked-editing.txt
+0:1 0:2 0:1-0:2 0:16-0:17
+0:16 0:17 0:1-0:2 0:16-0:17
+2:1 2:6 2:1-2:6 4:2-4:7
+4:2 4:7 2:1-2:6 4:2-4:7
+
 === 108 pattern/css/attribute-selector-value-escapes.svelte	linked-editing.txt
 0:1 0:4 0:1-0:4 0:48-0:51
 0:48 0:51 0:1-0:4 0:48-0:51
@@ -18520,6 +18554,12 @@
 0:33 0:34 0:1-0:2 0:33-0:34
 2:1 2:6 2:1-2:6 7:8-7:13
 7:8 7:13 2:1-2:6 7:8-7:13
+
+=== 102 pattern/css/lone-markup-comment-tokens.svelte	linked-editing.txt
+0:1 0:2 0:1-0:2 0:16-0:17
+0:16 0:17 0:1-0:2 0:16-0:17
+2:1 2:6 2:1-2:6 6:2-6:7
+6:2 6:7 2:1-2:6 6:2-6:7
 
 === 108 pattern/css/value-ends-outside-strings-and-urls.svelte	linked-editing.txt
 0:1 0:2 0:1-0:2 0:16-0:17

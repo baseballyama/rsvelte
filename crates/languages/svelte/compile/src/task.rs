@@ -109,7 +109,7 @@ impl Task for Parse {
                 .map_err(Clone::clone)
         };
         match parsed {
-            Ok(syntax_tree) => out.file("ast.json", syntax_tree.json),
+            Ok(syntax_tree) => out.file("ast.json", syntax_tree.json()),
             Err(diagnostic) => out.diagnostics.push(diagnostic),
         }
     }

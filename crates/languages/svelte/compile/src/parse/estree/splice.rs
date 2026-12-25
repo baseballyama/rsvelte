@@ -1,0 +1,154 @@
+//! What a JavaScript part gets once all of it is written: the comments svelte attaches to its
+//! nodes, which depend on the nodes after them, and the `TSParenthesizedType` around each type
+//! in parentheses.
+
+use super::Writer;
+use crate::parse::comments::Attached;
+use crate::parse::transfer::Mark;
+
+/// Where a node of the part is written.
+#[derive(Clone, Copy)]
+pub(in crate::parse) struct Placed {
+    /// Its object's token, or [`GONE`].
+    at: usize,
+    /// Where its values end, before those svelte gives it after the tree.
+    close: usize,
+    /// Where its tokens end.
+    end: usize,
+    /// The shape of its keys.
+    shape: u32,
+    /// When it was opened and closed, which orders what is put at one place.
+    opened: u32,
+    closed: u32,
+}
+
+/// The place of a node whose tokens were taken back.
+const GONE: usize = usize::MAX;
+
+impl Writer<'_> {
+    /// The next node, whose object's token is at `at`, is open.
+    pub(super) fn opened(&mut self, at: usize) {
+        let opened = self.tick();
+        self.placed.push(Placed {
+            at,
+            close: 0,
+            end: 0,
+            shape: 0,
+            opened,
+            closed: 0,
+        });
+    }
+
+    /// The node opened `index`-th has all its values.
+    pub(super) fn closed(&mut self, index: u32) {
+        let (close, shape, closed) = (self.out.len(), self.out.open_shape(), self.tick());
+        let placed = &mut self.placed[index as usize];
+        (placed.close, placed.shape, placed.closed) = (close, shape, closed);
+    }
+
+    /// The node opened `index`-th is written.
+    pub(super) fn ended(&mut self, index: u32) {
+        self.placed[index as usize].end = self.out.len();
+    }
+
+    const fn tick(&mut self) -> u32 {
+        self.clock += 1;
+        self.clock
+    }
+
+    /// Keeps of the object written since `mark` only the value of its `key`, which takes back
+    /// the nodes inside it.
+    pub(super) fn keep_field(&mut self, mark: Mark, key: &str) {
+        for placed in &mut self.placed {
+            if placed.at != GONE && placed.at >= mark.at() {
+                placed.at = GONE;
+            }
+        }
+        self.out.keep_field(mark, key);
+    }
+
+    /// Puts the one value written since `mark` in an array, a token before it.
+    pub(super) fn wrap_since(&mut self, mark: Mark) {
+        for placed in &mut self.placed {
+            for place in [&mut placed.at, &mut placed.close, &mut placed.end] {
+                if *place != GONE && *place >= mark.at() {
+                    *place += 1;
+                }
+            }
+        }
+        self.out.wrap_since(mark);
+    }
+
+    /// Gives the nodes of the part written from the token `start` on the comments `attached`
+    /// to them, the `parentheses` around them, and the first, a program, the HTML comments
+    /// `program_comments`.
+    pub(super) fn splice(
+        &mut self,
+        start: usize,
+        attached: Option<&Attached>,
+        parentheses: &[(u32, Vec<[u32; 2]>)],
+        program_comments: &[(rsvelte_kernel::source::positions::Span, &str)],
+    ) {
+        let mut insertions = Vec::new();
+        let none = Vec::new();
+        for (index, placed) in self.placed.clone().into_iter().enumerate() {
+            let lists = [
+                (
+                    "leadingComments",
+                    attached.map_or(&none, |attached| &attached.leading[index]),
+                ),
+                (
+                    "trailingComments",
+                    attached.map_or(&none, |attached| &attached.trailing[index]),
+                ),
+            ];
+            let comments = if index == 0 { program_comments } else { &[] };
+            if placed.at == GONE
+                || comments.is_empty() && lists.iter().all(|(_, list)| list.is_empty())
+            {
+                continue;
+            }
+            let from = self.out.len();
+            self.out.reopen(placed.shape);
+            for (key, list) in lists {
+                if list.is_empty() {
+                    continue;
+                }
+                self.key(key).array();
+                for &comment in list {
+                    self.attached_comment(comment);
+                }
+                self.end();
+            }
+            if !comments.is_empty() {
+                self.program_comments(comments);
+            }
+            let shape = self.out.close_reopened();
+            self.out.reshape(placed.at, shape);
+            insertions.push((placed.close, placed.closed * 2, self.out.cut(from)));
+        }
+        for (index, pairs) in parentheses {
+            let placed = self.placed[*index as usize];
+            if placed.at == GONE {
+                continue;
+            }
+            // Each pair becomes a node around it, whose type and position the tokens before
+            // and after the node's are.
+            let (mut before, mut after) = (Vec::new(), Vec::new());
+            for &[pair_start, pair_end] in pairs {
+                let from = self.out.len();
+                self.out.reopen(0);
+                self.key("type").kind("TSParenthesizedType");
+                self.key("typeAnnotation");
+                self.position(pair_start, pair_end, true);
+                let shape = self.out.close_reopened();
+                let written = self.out.cut(from);
+                before.splice(0..0, [self.out.object_of(shape), written[0]]);
+                after.extend_from_slice(&written[1..]);
+            }
+            insertions.push((placed.at, placed.opened * 2, before));
+            insertions.push((placed.end, placed.closed * 2 + 1, after));
+        }
+        self.out.splice(start, insertions);
+    }
+}

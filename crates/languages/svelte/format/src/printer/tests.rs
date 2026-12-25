@@ -418,6 +418,7 @@ fn what_svelte_rejects_is_refused() {
 mod comments;
 mod directives;
 mod options;
+mod root;
 mod scripts;
 mod shapes;
 mod tag_comments;

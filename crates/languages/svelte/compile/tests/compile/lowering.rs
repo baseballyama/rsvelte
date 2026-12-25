@@ -171,3 +171,33 @@ fn a_module_scripts_prologue_keeps_each_strings_value() {
         );
     }
 }
+
+// svelte 5.62.0 passes `$.each` no fallback where the `{:else}` lowers to no statement.
+#[test]
+fn an_each_fallback_with_nothing_to_render_is_left_out() {
+    let options = rsvelte_svelte_compile::CompileOptions {
+        filename: "App.svelte".to_owned(),
+        generate: Target::Client,
+        ..rsvelte_svelte_compile::CompileOptions::default()
+    };
+    for source in [
+        "{#each xs as x}\n  {x}\n{:else} {/each}\n",
+        "{#each xs as x}{x}{:else}\n\n{/each}\n",
+        "{#each xs as x}{x}{:else}<!-- c -->{/each}\n",
+    ] {
+        let code = rsvelte_svelte_compile::compile(source, &options)
+            .expect("compiles")
+            .js
+            .code;
+        assert!(
+            code.contains("$.append($$anchor, text);\n\t});"),
+            "{source:?}:\n{code}"
+        );
+    }
+    let source = "{#each xs as x}{x}{:else}none{/each}\n";
+    let code = rsvelte_svelte_compile::compile(source, &options)
+        .expect("compiles")
+        .js
+        .code;
+    assert!(code.contains("}, ($$anchor) => {"), "{code}");
+}

@@ -2970,6 +2970,59 @@ export default A11y_incorrect_aria_attribute_type_idlist;
 	}
 }
 
+=== 1171 format/a-block-alone-at-the-root.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+A_block_alone_at_the_root[$.FILENAME] = 'format/a-block-alone-at-the-root.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p>open</p>`), A_block_alone_at_the_root[$.FILENAME], [[1, 11]]);
+
+function A_block_alone_at_the_root($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, A_block_alone_at_the_root);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var p = root();
+
+			root.hydrate_assign_locations(p);
+			$.append($$anchor, p);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (open) $$render(consequent);
+			}),
+			'if',
+			A_block_alone_at_the_root,
+			1,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	A_block_alone_at_the_root = $.hmr(A_block_alone_at_the_root);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		A_block_alone_at_the_root[$.HMR].update(module.default);
+	});
+}
+
+export default A_block_alone_at_the_root;
 === 231 format/decorator-in-a-template-expression.svelte	error.json
 {
 	"code": "js_parse_error",
@@ -137557,6 +137610,175 @@ export default Class_member_name;
 	}
 ]
 
+=== 47 pattern/css/a-markup-comment-in-a-block.svelte	css
+
+	.a.svelte-dtjh6n {
+		<!-- color: red; -->
+	}
+
+=== 944 pattern/css/a-markup-comment-in-a-block.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+A_markup_comment_in_a_block[$.FILENAME] = 'pattern/css/a-markup-comment-in-a-block.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p class="a svelte-dtjh6n">x</p>`), A_markup_comment_in_a_block[$.FILENAME], [[1, 0]]);
+
+function A_markup_comment_in_a_block($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, A_markup_comment_in_a_block);
+
+	var $$exports = { ...$.legacy_api() };
+	var p = root();
+
+	root.hydrate_assign_locations(p);
+	$.append($$anchor, p);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	A_markup_comment_in_a_block = $.hmr(A_markup_comment_in_a_block);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-dtjh6n');
+		A_markup_comment_in_a_block[$.HMR].update(module.default);
+	});
+}
+
+export default A_markup_comment_in_a_block;
+=== 254 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 5,
+		"column": 2,
+		"character": 47
+	},
+	"end": {
+		"line": 5,
+		"column": 2,
+		"character": 47
+	}
+}
+
+=== 254 pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 4,
+		"column": 5,
+		"character": 33
+	},
+	"end": {
+		"line": 4,
+		"column": 5,
+		"character": 33
+	}
+}
+
+=== 77 pattern/css/a-markup-comment-right-after-a-rule.svelte	css
+
+	.a.svelte-133j4rg { color: red; } <!--/* (unused) .b { color: blue; }*/-->
+
+=== 1018 pattern/css/a-markup-comment-right-after-a-rule.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+A_markup_comment_right_after_a_rule[$.FILENAME] = 'pattern/css/a-markup-comment-right-after-a-rule.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p class="a svelte-133j4rg">x</p>`), A_markup_comment_right_after_a_rule[$.FILENAME], [[1, 0]]);
+
+function A_markup_comment_right_after_a_rule($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, A_markup_comment_right_after_a_rule);
+
+	var $$exports = { ...$.legacy_api() };
+	var p = root();
+
+	root.hydrate_assign_locations(p);
+	$.append($$anchor, p);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	A_markup_comment_right_after_a_rule = $.hmr(A_markup_comment_right_after_a_rule);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-133j4rg');
+		A_markup_comment_right_after_a_rule[$.HMR].update(module.default);
+	});
+}
+
+export default A_markup_comment_right_after_a_rule;
+=== 261 pattern/css/a-markup-comment-right-after-a-rule.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".b\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 4,
+			"column": 24,
+			"character": 52
+		},
+		"end": {
+			"line": 4,
+			"column": 26,
+			"character": 54
+		}
+	}
+]
+
+=== 45 pattern/css/a-rule-between-markup-comment-tokens.svelte	css
+
+	<!-- .a.svelte-1c05436 { color: red; } -->
+
+=== 1027 pattern/css/a-rule-between-markup-comment-tokens.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+A_rule_between_markup_comment_tokens[$.FILENAME] = 'pattern/css/a-rule-between-markup-comment-tokens.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p class="a svelte-1c05436">x</p>`), A_rule_between_markup_comment_tokens[$.FILENAME], [[1, 0]]);
+
+function A_rule_between_markup_comment_tokens($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, A_rule_between_markup_comment_tokens);
+
+	var $$exports = { ...$.legacy_api() };
+	var p = root();
+
+	root.hydrate_assign_locations(p);
+	$.append($$anchor, p);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	A_rule_between_markup_comment_tokens = $.hmr(A_rule_between_markup_comment_tokens);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-1c05436');
+		A_rule_between_markup_comment_tokens[$.HMR].update(module.default);
+	});
+}
+
+export default A_rule_between_markup_comment_tokens;
 === 336 pattern/css/consecutive-and-column-combinators.svelte	css
 
 	a.svelte-1ggfu26 >> b:where(.svelte-1ggfu26) {
@@ -137729,6 +137951,47 @@ export default Declaration_without_property_or_colon;
 	}
 }
 
+=== 46 pattern/css/lone-markup-comment-tokens.svelte	css
+
+	-->
+	.a.svelte-rsktyn { color: red; }
+	<!--
+
+=== 935 pattern/css/lone-markup-comment-tokens.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Lone_markup_comment_tokens[$.FILENAME] = 'pattern/css/lone-markup-comment-tokens.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p class="a svelte-rsktyn">x</p>`), Lone_markup_comment_tokens[$.FILENAME], [[1, 0]]);
+
+function Lone_markup_comment_tokens($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Lone_markup_comment_tokens);
+
+	var $$exports = { ...$.legacy_api() };
+	var p = root();
+
+	root.hydrate_assign_locations(p);
+	$.append($$anchor, p);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Lone_markup_comment_tokens = $.hmr(Lone_markup_comment_tokens);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-rsktyn');
+		Lone_markup_comment_tokens[$.HMR].update(module.default);
+	});
+}
+
+export default Lone_markup_comment_tokens;
 === 96 pattern/css/value-ends-outside-strings-and-urls.svelte	css
 
 	.a.svelte-12z6sm3 {
@@ -177021,6 +177284,44 @@ if (import.meta.hot) {
 }
 
 export default Title_memo_definedness;
+=== 952 pattern/issues/ts-bodiless-constructor-alone.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Ts_bodiless_constructor_alone[$.FILENAME] = 'pattern/issues/ts-bodiless-constructor-alone.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b></b>`), Ts_bodiless_constructor_alone[$.FILENAME], [[8, 0]]);
+
+function Ts_bodiless_constructor_alone($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Ts_bodiless_constructor_alone);
+
+	class K {}
+
+	const v = 1;
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	b.textContent = '1';
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Ts_bodiless_constructor_alone = $.hmr(Ts_bodiless_constructor_alone);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Ts_bodiless_constructor_alone[$.HMR].update(module.default);
+	});
+}
+
+export default Ts_bodiless_constructor_alone;
 === 249 pattern/issues/type-import-value-redeclaration.svelte	error.json
 {
 	"code": "js_parse_error",

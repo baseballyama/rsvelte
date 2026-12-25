@@ -8,9 +8,9 @@ use rsvelte_svelte_syntax::syntax_tree::{
 use super::{Place, Printer};
 
 impl Printer<'_> {
-    pub(super) fn tag(&mut self, kind: &str, span: Span, fields: impl FnOnce(&mut Self)) {
+    pub(super) fn tag(&mut self, kind: &'static str, span: Span, fields: impl FnOnce(&mut Self)) {
         self.out.object();
-        self.out.key("type").string(kind);
+        self.out.key("type").kind(kind);
         self.span(span);
         fields(self);
         self.out.end();
@@ -19,13 +19,13 @@ impl Printer<'_> {
     /// The block `node`, written as [`Self::tag`] writes a tag.
     pub(super) fn template_tag(
         &mut self,
-        kind: &str,
+        kind: &'static str,
         node: u32,
         span: Span,
         fields: impl FnOnce(&mut Self),
     ) {
         self.out.object();
-        self.out.key("type").string(kind);
+        self.out.key("type").kind(kind);
         self.node_span(node, span);
         fields(self);
         self.out.end();
@@ -84,7 +84,7 @@ impl Printer<'_> {
             })
             .flatten();
         self.out.object();
-        self.out.key("type").string(kind);
+        self.out.key("type").kind(kind);
         self.node_span(node, span);
         self.out.key("name").string(name_text);
         self.name_location(name);
@@ -98,13 +98,13 @@ impl Printer<'_> {
             Some(close) if raw_text && self.component.children(children).is_empty() => {
                 let at = span.start_offset + close as u32;
                 self.out.object();
-                self.out.key("type").string("Fragment");
-                self.out.key("nodes").array().element().object();
-                self.out.key("type").string("Text");
+                self.out.key("type").kind("Fragment");
+                self.out.key("nodes").array().object();
+                self.out.key("type").kind("Text");
                 self.span(Span::new(at, at));
                 self.out.key("raw").string("");
                 self.out.key("data").string("");
-                self.out.end().end_array().end();
+                self.out.end().end().end();
             }
             _ => self.range(children, inner),
         }
@@ -129,7 +129,7 @@ impl Printer<'_> {
             Some(&Part::Expression { expression, .. }) => self.expression(expression),
             Some(&Part::Text(span)) => {
                 self.out.object();
-                self.out.key("type").string("Literal");
+                self.out.key("type").kind("Literal");
                 let raw = self.text(span);
                 self.out.key("value").string(&decode_attribute(raw));
                 self.out.key("raw").string(&format!("'{raw}'"));
@@ -151,10 +151,9 @@ impl Printer<'_> {
             if Some(index) == except {
                 continue;
             }
-            self.out.element();
             self.attribute(attribute);
         }
-        self.out.end_array();
+        self.out.end();
     }
 
     pub(super) fn attribute(&mut self, attribute: &Attribute) {
@@ -166,7 +165,7 @@ impl Printer<'_> {
                     "AttachTag"
                 };
                 self.out.object();
-                self.out.key("type").string(kind);
+                self.out.key("type").kind(kind);
                 self.span(attribute.span);
                 self.out.key("expression");
                 match self.value_expression(attribute) {
@@ -179,12 +178,12 @@ impl Printer<'_> {
                 // `{name}`: svelte reads the name itself, so the tag is just the identifier.
                 let name = attribute.name;
                 self.out.object();
-                self.out.key("type").string("Attribute");
+                self.out.key("type").kind("Attribute");
                 self.span(attribute.span);
                 self.out.key("name").string(name.text(self.source));
                 self.name_location(name);
                 self.out.key("value").object();
-                self.out.key("type").string("ExpressionTag");
+                self.out.key("type").kind("ExpressionTag");
                 self.span(name);
                 self.out.key("expression");
                 self.identifier(name, None);
@@ -193,7 +192,7 @@ impl Printer<'_> {
             }
             AttributeKind::Attribute => {
                 self.out.object();
-                self.out.key("type").string("Attribute");
+                self.out.key("type").kind("Attribute");
                 self.span(attribute.span);
                 self.out
                     .key("name")
@@ -223,7 +222,7 @@ impl Printer<'_> {
         };
         self.out.object();
         self.span(attribute.span);
-        self.out.key("type").string(directive);
+        self.out.key("type").kind(directive);
         let name = attribute
             .directive_name(&component.modifiers)
             .map_or("", |name| self.text(name));
@@ -249,7 +248,7 @@ impl Printer<'_> {
                     .unwrap_or(attribute.name);
                 self.out.object();
                 self.span(Span::new(name.start_offset, attribute.span.end_offset));
-                self.out.key("type").string("Identifier");
+                self.out.key("type").kind("Identifier");
                 self.out.key("name").string(name.text(self.source));
                 self.out.end();
             } else {
@@ -284,9 +283,9 @@ impl Printer<'_> {
     pub(super) fn modifiers(&mut self, attribute: &Attribute) {
         self.out.key("modifiers").array();
         for &modifier in self.component.modifiers(attribute.modifiers) {
-            self.out.element().string(modifier.text(self.source));
+            self.out.string(modifier.text(self.source));
         }
-        self.out.end_array();
+        self.out.end();
     }
 
     pub(super) fn attribute_value(&mut self, attribute: &Attribute) {
@@ -304,18 +303,17 @@ impl Printer<'_> {
         if parts.is_empty() {
             // `a=""`: one empty text, at the closing quote.
             let at = attribute.span.end_offset - 1;
-            self.out.element().object();
+            self.out.object();
             self.span(Span::new(at, at));
-            self.out.key("type").string("Text");
+            self.out.key("type").kind("Text");
             self.out.key("raw").string("");
             self.out.key("data").string("");
             self.out.end();
         }
         for &part in parts {
-            self.out.element();
             self.part(part);
         }
-        self.out.end_array();
+        self.out.end();
     }
 
     pub(super) fn part(&mut self, part: Part) {
@@ -323,7 +321,7 @@ impl Printer<'_> {
             Part::Text(span) => {
                 self.out.object();
                 self.span(span);
-                self.out.key("type").string("Text");
+                self.out.key("type").kind("Text");
                 let raw = self.text(span);
                 self.out.key("raw").string(raw);
                 self.out.key("data").string(&decode_attribute(raw));
@@ -331,7 +329,7 @@ impl Printer<'_> {
             }
             Part::Expression { expression, span } => {
                 self.out.object();
-                self.out.key("type").string("ExpressionTag");
+                self.out.key("type").kind("ExpressionTag");
                 self.span(span);
                 self.out.key("expression");
                 self.expression(expression);

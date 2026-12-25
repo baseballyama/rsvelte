@@ -208,7 +208,7 @@ impl Parser<'_> {
             Some(b')') => !inside_pseudo,
             Some(b'|') => !self.at(b"||"),
             Some(b'/') => !self.at(b"/*"),
-            Some(b'<') => !self.at(b"<!--"),
+            Some(b'<') => !(self.tolerant && self.at(b"<!--")),
             None | Some(_) => true,
         }
     }

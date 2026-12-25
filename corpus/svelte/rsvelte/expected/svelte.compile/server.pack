@@ -1284,6 +1284,18 @@ export default function A11y_incorrect_aria_attribute_type_idlist($$renderer) {
 	}
 }
 
+=== 244 format/a-block-alone-at-the-root.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function A_block_alone_at_the_root($$renderer) {
+	if (open) {
+		$$renderer.push(`<!--[0--><p>open</p>`);
+	} else {
+		$$renderer.push('<!--[-1-->');
+	}
+
+	$$renderer.push(`<!--]-->`);
+}
 === 231 format/decorator-in-a-template-expression.svelte	error.json
 {
 	"code": "js_parse_error",
@@ -15329,6 +15341,22 @@ export default function _1_basic($$renderer) {
 		"line": 5,
 		"column": 34,
 		"character": 82
+	}
+}
+
+=== 310 lint/no-inspect/04-template-literal-interp.svelte	error.json
+{
+	"code": "inspect_invalid_placement",
+	"message": "`$inspect(...)` can only be used as a standalone statement or template expression\nhttps://svelte.dev/e/inspect_invalid_placement",
+	"start": {
+		"line": 3,
+		"column": 21,
+		"character": 50
+	},
+	"end": {
+		"line": 3,
+		"column": 32,
+		"character": 61
 	}
 }
 
@@ -58004,6 +58032,88 @@ export default function Class_member_name($$renderer) {
 	}
 ]
 
+=== 47 pattern/css/a-markup-comment-in-a-block.svelte	css
+
+	.a.svelte-dtjh6n {
+		<!-- color: red; -->
+	}
+
+=== 167 pattern/css/a-markup-comment-in-a-block.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function A_markup_comment_in_a_block($$renderer) {
+	$$renderer.push(`<p class="a svelte-dtjh6n">x</p>`);
+}
+=== 254 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 5,
+		"column": 2,
+		"character": 47
+	},
+	"end": {
+		"line": 5,
+		"column": 2,
+		"character": 47
+	}
+}
+
+=== 254 pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 4,
+		"column": 5,
+		"character": 33
+	},
+	"end": {
+		"line": 4,
+		"column": 5,
+		"character": 33
+	}
+}
+
+=== 77 pattern/css/a-markup-comment-right-after-a-rule.svelte	css
+
+	.a.svelte-133j4rg { color: red; } <!--/* (unused) .b { color: blue; }*/-->
+
+=== 176 pattern/css/a-markup-comment-right-after-a-rule.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function A_markup_comment_right_after_a_rule($$renderer) {
+	$$renderer.push(`<p class="a svelte-133j4rg">x</p>`);
+}
+=== 261 pattern/css/a-markup-comment-right-after-a-rule.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".b\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 4,
+			"column": 24,
+			"character": 52
+		},
+		"end": {
+			"line": 4,
+			"column": 26,
+			"character": 54
+		}
+	}
+]
+
+=== 45 pattern/css/a-rule-between-markup-comment-tokens.svelte	css
+
+	<!-- .a.svelte-1c05436 { color: red; } -->
+
+=== 177 pattern/css/a-rule-between-markup-comment-tokens.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function A_rule_between_markup_comment_tokens($$renderer) {
+	$$renderer.push(`<p class="a svelte-1c05436">x</p>`);
+}
 === 336 pattern/css/consecutive-and-column-combinators.svelte	css
 
 	a.svelte-1ggfu26 >> b:where(.svelte-1ggfu26) {
@@ -58109,6 +58219,18 @@ export default function Declaration_without_property_or_colon($$renderer) {
 	}
 }
 
+=== 46 pattern/css/lone-markup-comment-tokens.svelte	css
+
+	-->
+	.a.svelte-rsktyn { color: red; }
+	<!--
+
+=== 166 pattern/css/lone-markup-comment-tokens.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Lone_markup_comment_tokens($$renderer) {
+	$$renderer.push(`<p class="a svelte-rsktyn">x</p>`);
+}
 === 96 pattern/css/value-ends-outside-strings-and-urls.svelte	css
 
 	.a.svelte-12z6sm3 {
@@ -78104,6 +78226,16 @@ export default function Title_memo_definedness($$renderer) {
 			$$renderer.push(`<title>${$.escape(format(value))} — ${$.escape(format('suffix'))}</title>`);
 		});
 	});
+}
+=== 173 pattern/issues/ts-bodiless-constructor-alone.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Ts_bodiless_constructor_alone($$renderer) {
+	class K {}
+
+	const v = 1;
+
+	$$renderer.push(`<b>1</b>`);
 }
 === 249 pattern/issues/type-import-value-redeclaration.svelte	error.json
 {

@@ -77,6 +77,7 @@ pub(super) fn imports_modules(path: &Path) -> bool {
 pub(super) fn module_names<'t>(path: &Path, text: &'t str) -> Vec<Specifier<'t>> {
     if is_component(path) {
         let parsed = rsvelte_svelte_syntax::parse::parse_reading_scripts_as_typescript(text)
+            .or_else(rsvelte_svelte_syntax::parse::ParseError::into_kept)
             .or_else(|_| rsvelte_svelte_syntax::parse::parse_for_editor(text));
         return parsed.map_or_else(|_| Vec::new(), |c| imports::of_component(&c, text));
     }

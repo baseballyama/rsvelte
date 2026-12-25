@@ -1,4 +1,4 @@
-# svelte.css-selection/default: 35507 match
+# svelte.css-selection/default: 35515 match
 svelte/appwrite-console/src/lib/components/code.svelte	refused
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	refused
 svelte/appwrite-console/src/lib/components/csvExportBox.svelte	refused
@@ -347,7 +347,6 @@ svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_a_lea
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_a_quoted_url_is_content/b386532cbe9926f3.svelte	mismatch
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_a_single_quoted_value_is_content/2ffafb2f266c9dd0.svelte	mismatch
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_attribute_selector_value_is_content/e1d926c94d7529d3.svelte	mismatch
-svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_html_comment_is_content/37e835c52cab486b.svelte	unexpected
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_unquoted_url_is_content/e40e97f4d6a6be6c.svelte	mismatch
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_with_a_space_before_the_bracket_is_content/5c2c2e9d9a7148a8.svelte	mismatch
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/an_escaped_quote_does_not_reopen_the_string/dd4791d121b63c3e.svelte	mismatch
@@ -396,9 +395,9 @@ svelte/rsvelte/lint/no-unused-class-name/05-scss-nesting.svelte	refused
 svelte/rsvelte/lint/no-unused-class-name/09-unknown-lang.svelte	refused
 svelte/rsvelte/lint/no-unused-svelte-ignore/10-style-scss-css-ignore.svelte	refused
 svelte/rsvelte/pattern/adversarial/css/css-at-rules-exotic.svelte	mismatch
+svelte/rsvelte/pattern/css/a-markup-comment-in-a-block.svelte	mismatch
 svelte/rsvelte/pattern/css/consecutive-and-column-combinators.svelte	mismatch
 svelte/rsvelte/pattern/css/declaration-without-property-or-colon.svelte	mismatch
-svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	unexpected
 svelte/rsvelte/pattern/css/value-ends-outside-strings-and-urls.svelte	mismatch
 svelte/rsvelte/pattern/issues/3404-repeated-combinators.svelte	mismatch
 svelte/rsvelte/pattern/issues/3404-unhandled-combinator-scope.svelte	mismatch

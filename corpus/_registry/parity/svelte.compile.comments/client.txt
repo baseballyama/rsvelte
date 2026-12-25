@@ -1,4 +1,4 @@
-# svelte.compile.comments/client: 31739 match
+# svelte.compile.comments/client: 31745 match
 svelte/appwrite-console/src/lib/components/git/repositories.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
@@ -3868,8 +3868,8 @@ svelte/rsvelte/lint/no-inline-styles/18-transitions-allowed-default.svelte	offic
 svelte/rsvelte/lint/no-inline-styles/opt-key-allow-transitions-false.svelte	official-rejected
 svelte/rsvelte/lint/no-inline-styles/opt-key-allow-transitions-true.svelte	official-rejected
 svelte/rsvelte/lint/no-inspect/02-decoys.svelte	official-rejected
-svelte/rsvelte/lint/no-inspect/03-template.svelte	skipped
-svelte/rsvelte/lint/no-inspect/04-template-literal-interp.svelte	skipped
+svelte/rsvelte/lint/no-inspect/03-template.svelte	official-rejected
+svelte/rsvelte/lint/no-inspect/04-template-literal-interp.svelte	official-rejected
 svelte/rsvelte/lint/no-inspect/05-member.svelte	official-rejected
 svelte/rsvelte/lint/no-inspect/08-legacy.svelte	official-rejected
 svelte/rsvelte/lint/no-inspect/12-shadow-declaration.svelte	official-rejected
@@ -3945,6 +3945,8 @@ svelte/rsvelte/pattern/adversarial/typescript/ts-class-modifiers.svelte	official
 svelte/rsvelte/pattern/bind-dashed-name.svelte	official-rejected
 svelte/rsvelte/pattern/bind-dollar-store-member-name.svelte	official-rejected
 svelte/rsvelte/pattern/bind-member-name.svelte	official-rejected
+svelte/rsvelte/pattern/css/a-markup-comment-in-an-at-rule-block.svelte	official-rejected
+svelte/rsvelte/pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	official-rejected
 svelte/rsvelte/pattern/css/attribute-selector-value-escapes.svelte	skipped
 svelte/rsvelte/pattern/css/empty-declaration.svelte	official-rejected
 svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	official-rejected
@@ -4066,7 +4068,6 @@ svelte/rsvelte/pattern/issues/scss-line-comment-apostrophe.svelte	official-rejec
 svelte/rsvelte/pattern/issues/scss-line-comment-brace-drift.svelte	official-rejected
 svelte/rsvelte/pattern/issues/scss-line-comment-declaration-boundary.svelte	official-rejected
 svelte/rsvelte/pattern/issues/scss-line-comment-error-position.svelte	official-rejected
-svelte/rsvelte/pattern/issues/ts-bodiless-constructor-alone.svelte	skipped
 svelte/rsvelte/pattern/issues/ts-bodiless-method-alone.svelte	skipped
 svelte/rsvelte/pattern/issues/type-import-value-redeclaration.svelte	official-rejected
 svelte/rsvelte/pattern/javascript-accessor-optional-field.svelte	official-rejected

@@ -208,8 +208,8 @@ impl Parser<'_> {
     /// Skips one comment, and tells whether there was one.
     fn comment(&mut self) -> R<bool> {
         let rest = &self.source_text[self.position..self.end];
-        // Svelte skips an HTML comment whole, so what it holds is not part of the sheet.
-        let (close, open) = if rest.starts_with("<!--") {
+        // Only a linter's reading skips an HTML comment whole; Svelte reads `<!--` as a token.
+        let (close, open) = if self.tolerant && rest.starts_with("<!--") {
             ("-->", 4)
         } else if rest.starts_with("/*") {
             ("*/", 2)
@@ -356,6 +356,9 @@ impl Parser<'_> {
         let mut rules = Vec::new();
         loop {
             self.skip_trivia()?;
+            if !nested && self.markup_comment_token() {
+                continue;
+            }
             match self.peek() {
                 None if !nested => return Ok(rules),
                 Some(_) if !nested && self.at_close() => return Ok(rules),
@@ -370,6 +373,24 @@ impl Parser<'_> {
                 Some(_) => push(&mut rules, self.style_rule()?),
             }
         }
+    }
+
+    /// Steps over a `<!--` or `-->`, which Svelte ignores between the rules of a sheet and only
+    /// there.
+    fn markup_comment_token(&mut self) -> bool {
+        if self.tolerant {
+            return false;
+        }
+        let rest = &self.b[self.position..self.end];
+        let length = if rest.starts_with(b"<!--") {
+            4
+        } else if rest.starts_with(b"-->") {
+            3
+        } else {
+            return false;
+        };
+        self.position += length;
+        true
     }
 
     fn at_rule(&mut self) -> R<Rule> {

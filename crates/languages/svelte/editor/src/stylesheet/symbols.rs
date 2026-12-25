@@ -29,7 +29,7 @@ impl Task for StylesheetSymbols {
     }
 
     fn run(&self, context: &DocumentContext<'_>, out: &mut TaskOutput) {
-        let component = match rsvelte_svelte_syntax::parsed_reading_scripts_as_typescript(context) {
+        let component = match rsvelte_svelte_syntax::parsed_for_editor(context) {
             Ok(component) => component,
             Err(error) => return out.diagnostics.push(error.clone()),
         };

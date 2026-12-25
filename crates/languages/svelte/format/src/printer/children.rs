@@ -42,11 +42,10 @@ impl<'x> Printer<'_, '_, 'x> {
     pub(super) fn fragment(&mut self, children: &[Child]) -> R<()> {
         self.trim_children(children);
         write::open(&mut self.out, Container::Group);
-        // The plugin trims the lines around the root's children; trimmed at their ends already,
-        // they start and end with text, so only the break that ends the list is left to drop.
-        let printed = self.print_list(children, false);
-        self.ignore.next = false;
-        printed?;
+        let start = self.out.elements().len();
+        self.print_children(children)?;
+        // Trimmed at their ends already, the children start with text, so only their end is left.
+        trim_end(&mut self.out, start);
         write::hardline(&mut self.out);
         write::close(&mut self.out, Container::Group);
         Ok(())
@@ -107,14 +106,14 @@ impl<'x> Printer<'_, '_, 'x> {
     /// `printChildren`, after which a `prettier-ignore` comment that ends the list ignores
     /// nothing.
     pub(super) fn print_children<C: AsChild>(&mut self, children: &[C]) -> R<()> {
-        let printed = self.print_list(children, true);
+        let printed = self.print_list(children);
         // The plugin's flag reaches whatever it prints next, which keeps unrelated code as written.
         self.ignore.next = false;
         printed
     }
 
-    /// `breaks`: a list of several children that holds a block ends by breaking its parent.
-    fn print_list<C: AsChild>(&mut self, children: &[C], breaks: bool) -> R<()> {
+    /// A list of several children that holds a block ends by breaking its parent.
+    fn print_list<C: AsChild>(&mut self, children: &[C]) -> R<()> {
         // `printChildren` prints each node as it is inside `<pre>`.
         if self.in_pre {
             for &c in children {
@@ -215,7 +214,7 @@ impl<'x> Printer<'_, '_, 'x> {
                 ws_of_prev_text = false;
             }
         }
-        if breaks && n > 1 && prepared.iter().any(|&c| self.child_is_block(c)) {
+        if n > 1 && prepared.iter().any(|&c| self.child_is_block(c)) {
             write::break_parent(&mut self.out);
         }
         Ok(())
@@ -444,4 +443,51 @@ fn entry(
     write::open(f, Container::Entry);
     line(f);
     write::close(f, Container::Entry);
+}
+
+/// The root's `trimRight` over what `f` wrote from `start` on: it drops the lines, break parents
+/// and spaces that end the document, and goes into the last group or fill only while it dropped
+/// nothing but soft lines and empty containers, which the plugin counts as empty documents.
+fn trim_end<C>(f: &mut Formatter<'_, '_, C>, start: usize) {
+    use oxc_formatter_core::tag::Tag;
+    // Where the level being trimmed ends; the closing tags after it stay.
+    let mut end = f.elements().len();
+    loop {
+        let elements = f.elements();
+        let mut kept = end;
+        let mut only_empty = true;
+        while kept > start {
+            match &elements[kept - 1] {
+                FormatElement::Line(mode) if !mode.will_break() => {}
+                FormatElement::Line(_) | FormatElement::ExpandParent | FormatElement::Space => {
+                    only_empty = false;
+                }
+                FormatElement::Text { text, .. } if only_ws(text) => only_empty = false,
+                FormatElement::Token { text } if only_ws(text) => only_empty = false,
+                _ => break,
+            }
+            kept -= 1;
+        }
+        if kept < end {
+            let closing = elements[end..].to_vec();
+            f.replace_end(kept, &closing);
+            end = kept;
+            if !only_empty {
+                return;
+            }
+            continue;
+        }
+        match elements[..end].last() {
+            Some(FormatElement::Tag(Tag::EndGroup | Tag::EndFill | Tag::EndEntry)) => end -= 1,
+            // A container left empty is an empty document too, dropped with its closing tag.
+            Some(FormatElement::Tag(Tag::StartGroup(_) | Tag::StartFill | Tag::StartEntry))
+                if end > start && end < elements.len() =>
+            {
+                let closing = elements[end + 1..].to_vec();
+                f.replace_end(end - 1, &closing);
+                end -= 1;
+            }
+            _ => return,
+        }
+    }
 }
