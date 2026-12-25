@@ -18,6 +18,7 @@ mod outline;
 pub mod selection;
 pub mod snippets;
 pub mod stylesheet;
+pub mod sveltekit_files;
 pub mod symbols;
 pub mod tag_close;
 

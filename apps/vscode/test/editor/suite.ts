@@ -149,4 +149,13 @@ export async function run(): Promise<void> {
 		format.getText(),
 		/\n\{#if condition\}\n[ \t]+<p class="x">\{a\}<\/p>\n\{\/if\}\n<b>/,
 	);
+
+	// A route command creates a file in a folder below the one picked in the explorer, with the
+	// text the server writes for the project.
+	const folder = vscode.workspace.workspaceFolders?.[0];
+	assert.ok(folder);
+	await vscode.commands.executeCommand('rsvelte.sveltekit.page', folder.uri, 'src/routes/about');
+	const page = vscode.Uri.joinPath(folder.uri, 'src/routes/about/+page.svelte');
+	const written = new TextDecoder().decode(await vscode.workspace.fs.readFile(page));
+	assert.match(written, /let \{ data \}/);
 }

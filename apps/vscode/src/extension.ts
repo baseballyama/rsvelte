@@ -8,6 +8,7 @@ import { outermost } from './folders.ts';
 import { SHOW_LOCATIONS, showLocations } from './locations.ts';
 import { findProgram } from './program.ts';
 import { findComponentReferences, findFileReferences } from './references.ts';
+import { createSvelteKitFiles } from './sveltekit.ts';
 import { closeTags } from './tags.ts';
 import { typescriptArguments, type Setting } from './typescript.ts';
 
@@ -29,6 +30,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 		showCompiledCode(clientOf),
 		findFileReferences(clientOf),
 		findComponentReferences(clientOf),
+		createSvelteKitFiles(clientOf),
 		// The Svelte extension closes tags itself, and both would write the end tag.
 		...(vscode.extensions.getExtension('svelte.svelte-vscode') === undefined
 			? [closeTags(clientOf)]
@@ -62,10 +64,11 @@ function restart(): Promise<void> {
 }
 
 /** The running client whose folder holds `document`. */
-function clientOf(document: vscode.TextDocument): LanguageClient | undefined {
+/** The client of the folder that holds `resource`, or that it is. */
+function clientOf(resource: { uri: vscode.Uri }): LanguageClient | undefined {
 	return clients.find((client) => {
 		const folder = client.clientOptions.workspaceFolder?.uri.fsPath;
-		return folder !== undefined && document.uri.fsPath.startsWith(folder + path.sep);
+		return folder !== undefined && (resource.uri.fsPath + path.sep).startsWith(folder + path.sep);
 	});
 }
 

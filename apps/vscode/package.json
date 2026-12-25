@@ -237,8 +237,106 @@
 				"title": "Find the places that use this component",
 				"category": "rsvelte",
 				"enablement": "editorLangId == svelte"
+			},
+			{
+				"command": "rsvelte.sveltekit.route",
+				"title": "Create a route",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.page",
+				"title": "Create +page.svelte",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.pageLoad",
+				"title": "Create +page.js/ts",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.pageServerLoad",
+				"title": "Create +page.server.js/ts",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.layout",
+				"title": "Create +layout.svelte",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.layoutLoad",
+				"title": "Create +layout.js/ts",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.layoutServerLoad",
+				"title": "Create +layout.server.js/ts",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.server",
+				"title": "Create +server.js/ts",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.error",
+				"title": "Create +error.svelte",
+				"category": "SvelteKit"
 			}
-		]
+		],
+		"submenus": [
+			{
+				"id": "rsvelte.sveltekit",
+				"label": "SvelteKit Files"
+			}
+		],
+		"menus": {
+			"explorer/context": [
+				{
+					"submenu": "rsvelte.sveltekit",
+					"when": "explorerResourceIsFolder && rsvelte.svelteKit",
+					"group": "1_sveltekit"
+				}
+			],
+			"rsvelte.sveltekit": [
+				{
+					"command": "rsvelte.sveltekit.route",
+					"group": "0_route"
+				},
+				{
+					"command": "rsvelte.sveltekit.page",
+					"group": "1_page"
+				},
+				{
+					"command": "rsvelte.sveltekit.pageLoad",
+					"group": "1_page"
+				},
+				{
+					"command": "rsvelte.sveltekit.pageServerLoad",
+					"group": "1_page"
+				},
+				{
+					"command": "rsvelte.sveltekit.layout",
+					"group": "3_layout"
+				},
+				{
+					"command": "rsvelte.sveltekit.layoutLoad",
+					"group": "3_layout"
+				},
+				{
+					"command": "rsvelte.sveltekit.layoutServerLoad",
+					"group": "3_layout"
+				},
+				{
+					"command": "rsvelte.sveltekit.server",
+					"group": "2_server"
+				},
+				{
+					"command": "rsvelte.sveltekit.error",
+					"group": "4_error"
+				}
+			]
+		}
 	},
 	"activationEvents": [
 		"onLanguage:javascript",
