@@ -11851,6 +11851,54 @@ export default Test01_output;
 	}
 ]
 
+=== 765 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-input.svelte	js
+Ts_abstract_accessor_property_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-input.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Ts_abstract_accessor_property_input($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class Foo {
+				foo;
+				// parser v5 does not parse value.
+				//    =
+				//    1
+			}
+		},
+		Ts_abstract_accessor_property_input
+	);
+}
+
+Ts_abstract_accessor_property_input.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Ts_abstract_accessor_property_input;
+=== 771 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-output.svelte	js
+Ts_abstract_accessor_property_output[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-output.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Ts_abstract_accessor_property_output($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class Foo {
+				foo;
+				// parser v5 does not parse value.
+				//    =
+				//    1
+			}
+		},
+		Ts_abstract_accessor_property_output
+	);
+}
+
+Ts_abstract_accessor_property_output.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Ts_abstract_accessor_property_output;
 === 674 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property01-input.svelte	js
 Ts_accessor_property01_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property01-input.svelte';
 

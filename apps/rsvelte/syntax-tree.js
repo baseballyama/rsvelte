@@ -1,8 +1,13 @@
 // Builds the modern AST from its transfer (see rsvelte_svelte_compile's `parse::transfer`):
-// tokens, and the JSON arrays of its literals, its node types and its objects' keys. It builds
-// the objects JSON.parse would build from the tree's JSON, several times faster.
+// tokens, the JSON arrays of its literals and node types, and the keys of the object indexes
+// this module does not hold yet. It builds the objects JSON.parse would build from the tree's
+// JSON, several times faster.
 
-/** @typedef {{ tokens: Uint32Array, literals: string, kinds: string, keys: string }} Transfer */
+/**
+ * @typedef {{
+ *   tokens: Uint32Array, literals: string, kinds: string, epoch: number, first: number, keys: string
+ * }} Transfer
+ */
 
 const NULL = 0;
 const TRUE = 1;
@@ -17,11 +22,18 @@ const KIND = 7;
  * @typedef {(next: () => unknown) => Record<string, unknown>} Make
  */
 
+/** The epoch of the object indexes `makes` holds, which the addon keeps across trees. */
+let epoch = 0;
+/** @type {Make[]} */
+const makes = [];
+
 /**
- * What makes each list of keys, by the JSON text of the list, which every tree shares.
- * @type {Map<string, Make>}
+ * What to tell the addon this module holds: the epoch and how many object indexes of it.
+ * @returns {[number, number]}
  */
-const made = new Map();
+export function held() {
+	return [epoch, makes.length];
+}
 
 /**
  * Whether the page lets a script make functions, which build each object with a literal: the
@@ -37,14 +49,12 @@ const functionsAllowed = (() => {
 })();
 
 /**
- * @param {string} text
+ * @param {string[]} keys
  * @returns {Make}
  */
-function maker(text) {
-	let make = made.get(text);
-	if (make) return make;
-	/** @type {string[]} */
-	const keys = JSON.parse(text);
+function maker(keys) {
+	/** @type {Make} */
+	let make;
 	if (functionsAllowed) {
 		const fields = keys.map((key) => `${JSON.stringify(key)}:next()`).join(',');
 		// oxlint-disable-next-line no-new-func -- the keys come from the compiler, not the page
@@ -61,7 +71,6 @@ function maker(text) {
 		const literal = make;
 		make = (next) => revive(literal(next));
 	}
-	made.set(text, make);
 	return make;
 }
 
@@ -87,13 +96,17 @@ function revive(node) {
  * @param {Transfer} transfer
  * @returns {unknown}
  */
-export function syntaxTree({ tokens, literals, kinds, keys }) {
+export function syntaxTree(transfer) {
+	const { tokens, literals, kinds } = transfer;
+	epoch = transfer.epoch;
+	makes.length = transfer.first;
+	for (const keys of /** @type {string[][]} */ (JSON.parse(transfer.keys))) {
+		makes.push(maker(keys));
+	}
 	/** @type {unknown[]} */
 	const values = JSON.parse(literals);
 	/** @type {string[]} */
 	const types = JSON.parse(kinds);
-	/** @type {Make[]} */
-	const makes = JSON.parse(keys).map(maker);
 	let at = 0;
 	/** @returns {unknown} */
 	const next = () => {

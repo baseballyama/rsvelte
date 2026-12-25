@@ -11911,6 +11911,52 @@ export default function Test01_output($$anchor, $$props) {
 	}
 ]
 
+=== 622 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Ts_abstract_accessor_property_input[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-input.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+export default function Ts_abstract_accessor_property_input($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Ts_abstract_accessor_property_input);
+
+	class Foo {
+		foo;
+		// parser v5 does not parse value.
+		//    =
+		//    1
+	}
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+=== 626 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-output.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Ts_abstract_accessor_property_output[$.FILENAME] = 'packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-output.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+export default function Ts_abstract_accessor_property_output($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Ts_abstract_accessor_property_output);
+
+	class Foo {
+		foo;
+		// parser v5 does not parse value.
+		//    =
+		//    1
+	}
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
 === 549 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property01-input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

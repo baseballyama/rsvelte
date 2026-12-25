@@ -127738,6 +127738,32 @@ Ts_bodiless_constructor_alone.render = function () {
 };
 
 export default Ts_bodiless_constructor_alone;
+=== 700 pattern/issues/ts-bodiless-method-alone.svelte	js
+Ts_bodiless_method_alone[$.FILENAME] = 'pattern/issues/ts-bodiless-method-alone.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Ts_bodiless_method_alone($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class K {}
+
+			const v = 1;
+
+			$$renderer.push(`<b>`);
+			$.push_element($$renderer, 'b', 8, 0);
+			$$renderer.push(`1</b>`);
+			$.pop_element();
+		},
+		Ts_bodiless_method_alone
+	);
+}
+
+Ts_bodiless_method_alone.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Ts_bodiless_method_alone;
 === 249 pattern/issues/type-import-value-redeclaration.svelte	error.json
 {
 	"code": "js_parse_error",
@@ -132231,6 +132257,27 @@ Ts_class_generator_method_overload.render = function () {
 };
 
 export default Ts_class_generator_method_overload;
+=== 643 pattern/ts-class-generator-method-signature.svelte	js
+Ts_class_generator_method_signature[$.FILENAME] = 'pattern/ts-class-generator-method-signature.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Ts_class_generator_method_signature($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class C {}
+
+			console.log(C);
+		},
+		Ts_class_generator_method_signature
+	);
+}
+
+Ts_class_generator_method_signature.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Ts_class_generator_method_signature;
 === 1299 pattern/typescript-assertion-write-targets.svelte	js
 Typescript_assertion_write_targets[$.FILENAME] = 'pattern/typescript-assertion-write-targets.svelte';
 

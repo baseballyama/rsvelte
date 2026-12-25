@@ -103005,6 +103005,33 @@ export default function _75bb93fb650a845($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 781 ts_class_modifiers_3100_3203/abstract_and_override_are_legal_where_acorn_typescript_allows_them/69496c69510a0f6c.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_9496c69510a0f6c[$.FILENAME] = 'ts_class_modifiers_3100_3203/abstract_and_override_are_legal_where_acorn_typescript_allows_them/69496c69510a0f6c.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p> </p>`), _9496c69510a0f6c[$.FILENAME], [[9, 0]]);
+
+export default function _9496c69510a0f6c($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _9496c69510a0f6c);
+
+	class C {}
+
+	const s = C;
+	var $$exports = { ...$.legacy_api() };
+	var p = root();
+	var text = $.only_child(p, true);
+
+	$.template_effect(() => $.set_text(text, s ? 'ok' : ''));
+	root.hydrate_assign_locations(p);
+	$.append($$anchor, p);
+
+	return $.pop($$exports);
+}
 === 311 ts_class_modifiers_3100_3203/abstract_and_override_are_legal_where_acorn_typescript_allows_them/db38e88b8d3b5592.svelte	error.json
 {
 	"code": "js_parse_error",
@@ -106741,6 +106768,1448 @@ export default function F885d612392a3a4f($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 791 ts_index_signature_3422/a_class_index_signature_is_erased/006dc23b44cf5e7e.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_06dc23b44cf5e7e[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/006dc23b44cf5e7e.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {
+	#count = $.tag($.state(0), 'K.count');
+
+	get count() {
+		return $.get(this.#count);
+	}
+
+	set count(value) {
+		$.set(this.#count, value, true);
+	}
+}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _06dc23b44cf5e7e[$.FILENAME], [[8, 0]]);
+
+export default function _06dc23b44cf5e7e($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _06dc23b44cf5e7e);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 645 ts_index_signature_3422/a_class_index_signature_is_erased/0121c9fe01f7e32a.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_121c9fe01f7e32a[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/0121c9fe01f7e32a.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _121c9fe01f7e32a[$.FILENAME], [[7, 0]]);
+
+export default function _121c9fe01f7e32a($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _121c9fe01f7e32a);
+
+	class K {}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 675 ts_index_signature_3422/a_class_index_signature_is_erased/0d48464ad8941351.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_d48464ad8941351[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/0d48464ad8941351.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+const K = class {
+	m() {
+		return 1;
+	}
+};
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _d48464ad8941351[$.FILENAME], [[8, 0]]);
+
+export default function _d48464ad8941351($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _d48464ad8941351);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 681 ts_index_signature_3422/a_class_index_signature_is_erased/0f774e57c9d74794.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_f774e57c9d74794[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/0f774e57c9d74794.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _f774e57c9d74794[$.FILENAME], [[8, 0]]);
+
+export default function _f774e57c9d74794($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _f774e57c9d74794);
+
+	const K = class {
+		m() {
+			return 1;
+		}
+	};
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 652 ts_index_signature_3422/a_class_index_signature_is_erased/1448ddcb472f1c3f.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_448ddcb472f1c3f[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/1448ddcb472f1c3f.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+const K = class {};
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _448ddcb472f1c3f[$.FILENAME], [[7, 0]]);
+
+export default function _448ddcb472f1c3f($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _448ddcb472f1c3f);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 813 ts_index_signature_3422/a_class_index_signature_is_erased/27d3993b860f01e8.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_7d3993b860f01e8[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/27d3993b860f01e8.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _7d3993b860f01e8[$.FILENAME], [[9, 0]]);
+
+export default function _7d3993b860f01e8($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _7d3993b860f01e8);
+
+	class K {
+		name = 1;
+		#count = $.tag($.state(0), 'K.count');
+
+		get count() {
+			return $.get(this.#count);
+		}
+
+		set count(value) {
+			$.set(this.#count, value, true);
+		}
+	}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 668 ts_index_signature_3422/a_class_index_signature_is_erased/2825be34589c6b1b.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_825be34589c6b1b[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/2825be34589c6b1b.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _825be34589c6b1b[$.FILENAME], [[8, 0]]);
+
+export default function _825be34589c6b1b($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _825be34589c6b1b);
+
+	const K = class {
+		name = 1;
+	};
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 652 ts_index_signature_3422/a_class_index_signature_is_erased/2ea543ec22ab33fa.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_ea543ec22ab33fa[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/2ea543ec22ab33fa.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+const K = class {};
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _ea543ec22ab33fa[$.FILENAME], [[7, 0]]);
+
+export default function _ea543ec22ab33fa($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _ea543ec22ab33fa);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 666 ts_index_signature_3422/a_class_index_signature_is_erased/3411190034ac9678.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_411190034ac9678[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/3411190034ac9678.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {
+	m() {
+		return 1;
+	}
+}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _411190034ac9678[$.FILENAME], [[8, 0]]);
+
+export default function _411190034ac9678($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _411190034ac9678);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 645 ts_index_signature_3422/a_class_index_signature_is_erased/344d1d7cf11e64d9.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_44d1d7cf11e64d9[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/344d1d7cf11e64d9.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _44d1d7cf11e64d9[$.FILENAME], [[7, 0]]);
+
+export default function _44d1d7cf11e64d9($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _44d1d7cf11e64d9);
+
+	class K {}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 652 ts_index_signature_3422/a_class_index_signature_is_erased/35fc36565914f3a0.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_5fc36565914f3a0[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/35fc36565914f3a0.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+const K = class {};
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _5fc36565914f3a0[$.FILENAME], [[7, 0]]);
+
+export default function _5fc36565914f3a0($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _5fc36565914f3a0);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 643 ts_index_signature_3422/a_class_index_signature_is_erased/3c8166683fae46e8.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_c8166683fae46e8[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/3c8166683fae46e8.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _c8166683fae46e8[$.FILENAME], [[7, 0]]);
+
+export default function _c8166683fae46e8($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _c8166683fae46e8);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 652 ts_index_signature_3422/a_class_index_signature_is_erased/3d45e36d6e9603ee.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_d45e36d6e9603ee[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/3d45e36d6e9603ee.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+const K = class {};
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _d45e36d6e9603ee[$.FILENAME], [[7, 0]]);
+
+export default function _d45e36d6e9603ee($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _d45e36d6e9603ee);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 645 ts_index_signature_3422/a_class_index_signature_is_erased/429aee8b24691bff.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_29aee8b24691bff[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/429aee8b24691bff.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _29aee8b24691bff[$.FILENAME], [[7, 0]]);
+
+export default function _29aee8b24691bff($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _29aee8b24691bff);
+
+	class K {}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 814 ts_index_signature_3422/a_class_index_signature_is_erased/46b8b395c46596e5.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_6b8b395c46596e5[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/46b8b395c46596e5.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {
+	m() {
+		return 1;
+	}
+
+	#count = $.tag($.state(0), 'K.count');
+
+	get count() {
+		return $.get(this.#count);
+	}
+
+	set count(value) {
+		$.set(this.#count, value, true);
+	}
+}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _6b8b395c46596e5[$.FILENAME], [[9, 0]]);
+
+export default function _6b8b395c46596e5($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _6b8b395c46596e5);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 801 ts_index_signature_3422/a_class_index_signature_is_erased/473da3c318ec575e.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_73da3c318ec575e[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/473da3c318ec575e.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _73da3c318ec575e[$.FILENAME], [[8, 0]]);
+
+export default function _73da3c318ec575e($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _73da3c318ec575e);
+
+	class K {
+		#count = $.tag($.state(0), 'K.count');
+
+		get count() {
+			return $.get(this.#count);
+		}
+
+		set count(value) {
+			$.set(this.#count, value, true);
+		}
+	}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 654 ts_index_signature_3422/a_class_index_signature_is_erased/4e4363b2cc9ccc19.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_e4363b2cc9ccc19[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/4e4363b2cc9ccc19.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _e4363b2cc9ccc19[$.FILENAME], [[7, 0]]);
+
+export default function _e4363b2cc9ccc19($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _e4363b2cc9ccc19);
+
+	const K = class {};
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 672 ts_index_signature_3422/a_class_index_signature_is_erased/63303640c5809743.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_3303640c5809743[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/63303640c5809743.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _3303640c5809743[$.FILENAME], [[8, 0]]);
+
+export default function _3303640c5809743($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _3303640c5809743);
+
+	class K {
+		m() {
+			return 1;
+		}
+	}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 652 ts_index_signature_3422/a_class_index_signature_is_erased/66cb7f081f9de9e0.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_6cb7f081f9de9e0[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/66cb7f081f9de9e0.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+const K = class {};
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _6cb7f081f9de9e0[$.FILENAME], [[7, 0]]);
+
+export default function _6cb7f081f9de9e0($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _6cb7f081f9de9e0);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 654 ts_index_signature_3422/a_class_index_signature_is_erased/6dbd34f637395da8.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_dbd34f637395da8[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/6dbd34f637395da8.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _dbd34f637395da8[$.FILENAME], [[7, 0]]);
+
+export default function _dbd34f637395da8($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _dbd34f637395da8);
+
+	const K = class {};
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 645 ts_index_signature_3422/a_class_index_signature_is_erased/6fc94c72aa969b5e.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_fc94c72aa969b5e[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/6fc94c72aa969b5e.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _fc94c72aa969b5e[$.FILENAME], [[7, 0]]);
+
+export default function _fc94c72aa969b5e($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _fc94c72aa969b5e);
+
+	class K {}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 801 ts_index_signature_3422/a_class_index_signature_is_erased/7aab71439c181dff.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_aab71439c181dff[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/7aab71439c181dff.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _aab71439c181dff[$.FILENAME], [[8, 0]]);
+
+export default function _aab71439c181dff($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _aab71439c181dff);
+
+	class K {
+		#count = $.tag($.state(0), 'K.count');
+
+		get count() {
+			return $.get(this.#count);
+		}
+
+		set count(value) {
+			$.set(this.#count, value, true);
+		}
+	}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 791 ts_index_signature_3422/a_class_index_signature_is_erased/7c1294900827bc06.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_c1294900827bc06[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/7c1294900827bc06.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {
+	#count = $.tag($.state(0), 'K.count');
+
+	get count() {
+		return $.get(this.#count);
+	}
+
+	set count(value) {
+		$.set(this.#count, value, true);
+	}
+}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _c1294900827bc06[$.FILENAME], [[8, 0]]);
+
+export default function _c1294900827bc06($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _c1294900827bc06);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 643 ts_index_signature_3422/a_class_index_signature_is_erased/7e13752c6952fa00.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_e13752c6952fa00[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/7e13752c6952fa00.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _e13752c6952fa00[$.FILENAME], [[7, 0]]);
+
+export default function _e13752c6952fa00($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _e13752c6952fa00);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 643 ts_index_signature_3422/a_class_index_signature_is_erased/7ea6c0fb8775cdd3.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_ea6c0fb8775cdd3[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/7ea6c0fb8775cdd3.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _ea6c0fb8775cdd3[$.FILENAME], [[7, 0]]);
+
+export default function _ea6c0fb8775cdd3($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _ea6c0fb8775cdd3);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 664 ts_index_signature_3422/a_class_index_signature_is_erased/7f66f6a90e513b41.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_f66f6a90e513b41[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/7f66f6a90e513b41.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+const K = class {
+	name = 1;
+};
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _f66f6a90e513b41[$.FILENAME], [[8, 0]]);
+
+export default function _f66f6a90e513b41($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _f66f6a90e513b41);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 643 ts_index_signature_3422/a_class_index_signature_is_erased/9c44b42560a8c4b6.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_c44b42560a8c4b6[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/9c44b42560a8c4b6.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _c44b42560a8c4b6[$.FILENAME], [[7, 0]]);
+
+export default function _c44b42560a8c4b6($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _c44b42560a8c4b6);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 791 ts_index_signature_3422/a_class_index_signature_is_erased/9ebc2f91c757cc97.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_ebc2f91c757cc97[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/9ebc2f91c757cc97.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {
+	#count = $.tag($.state(0), 'K.count');
+
+	get count() {
+		return $.get(this.#count);
+	}
+
+	set count(value) {
+		$.set(this.#count, value, true);
+	}
+}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), _ebc2f91c757cc97[$.FILENAME], [[8, 0]]);
+
+export default function _ebc2f91c757cc97($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _ebc2f91c757cc97);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 801 ts_index_signature_3422/a_class_index_signature_is_erased/ad284b3e20bc3023.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Ad284b3e20bc3023[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/ad284b3e20bc3023.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), Ad284b3e20bc3023[$.FILENAME], [[8, 0]]);
+
+export default function Ad284b3e20bc3023($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Ad284b3e20bc3023);
+
+	class K {
+		#count = $.tag($.state(0), 'K.count');
+
+		get count() {
+			return $.get(this.#count);
+		}
+
+		set count(value) {
+			$.set(this.#count, value, true);
+		}
+	}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 652 ts_index_signature_3422/a_class_index_signature_is_erased/af19c65462eca708.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Af19c65462eca708[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/af19c65462eca708.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+const K = class {};
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), Af19c65462eca708[$.FILENAME], [[7, 0]]);
+
+export default function Af19c65462eca708($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Af19c65462eca708);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 659 ts_index_signature_3422/a_class_index_signature_is_erased/b308d0cfcd2d4aeb.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+B308d0cfcd2d4aeb[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/b308d0cfcd2d4aeb.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), B308d0cfcd2d4aeb[$.FILENAME], [[8, 0]]);
+
+export default function B308d0cfcd2d4aeb($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, B308d0cfcd2d4aeb);
+
+	class K {
+		name = 1;
+	}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 827 ts_index_signature_3422/a_class_index_signature_is_erased/b56356f71053279e.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+B56356f71053279e[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/b56356f71053279e.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), B56356f71053279e[$.FILENAME], [[9, 0]]);
+
+export default function B56356f71053279e($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, B56356f71053279e);
+
+	class K {
+		m() {
+			return 1;
+		}
+
+		#count = $.tag($.state(0), 'K.count');
+
+		get count() {
+			return $.get(this.#count);
+		}
+
+		set count(value) {
+			$.set(this.#count, value, true);
+		}
+	}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 645 ts_index_signature_3422/a_class_index_signature_is_erased/b81f3c5f9c3bceb0.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+B81f3c5f9c3bceb0[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/b81f3c5f9c3bceb0.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), B81f3c5f9c3bceb0[$.FILENAME], [[7, 0]]);
+
+export default function B81f3c5f9c3bceb0($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, B81f3c5f9c3bceb0);
+
+	class K {}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 801 ts_index_signature_3422/a_class_index_signature_is_erased/ba34ca17bcf7e7b1.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Ba34ca17bcf7e7b1[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/ba34ca17bcf7e7b1.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), Ba34ca17bcf7e7b1[$.FILENAME], [[8, 0]]);
+
+export default function Ba34ca17bcf7e7b1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Ba34ca17bcf7e7b1);
+
+	class K {
+		#count = $.tag($.state(0), 'K.count');
+
+		get count() {
+			return $.get(this.#count);
+		}
+
+		set count(value) {
+			$.set(this.#count, value, true);
+		}
+	}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 801 ts_index_signature_3422/a_class_index_signature_is_erased/bcbe478c44406885.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Bcbe478c44406885[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/bcbe478c44406885.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), Bcbe478c44406885[$.FILENAME], [[8, 0]]);
+
+export default function Bcbe478c44406885($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Bcbe478c44406885);
+
+	class K {
+		#count = $.tag($.state(0), 'K.count');
+
+		get count() {
+			return $.get(this.#count);
+		}
+
+		set count(value) {
+			$.set(this.#count, value, true);
+		}
+	}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 791 ts_index_signature_3422/a_class_index_signature_is_erased/bfe574ecdabeeee4.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Bfe574ecdabeeee4[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/bfe574ecdabeeee4.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {
+	#count = $.tag($.state(0), 'K.count');
+
+	get count() {
+		return $.get(this.#count);
+	}
+
+	set count(value) {
+		$.set(this.#count, value, true);
+	}
+}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), Bfe574ecdabeeee4[$.FILENAME], [[8, 0]]);
+
+export default function Bfe574ecdabeeee4($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Bfe574ecdabeeee4);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 643 ts_index_signature_3422/a_class_index_signature_is_erased/c0b67e798da4f6b8.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+C0b67e798da4f6b8[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/c0b67e798da4f6b8.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), C0b67e798da4f6b8[$.FILENAME], [[7, 0]]);
+
+export default function C0b67e798da4f6b8($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, C0b67e798da4f6b8);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 655 ts_index_signature_3422/a_class_index_signature_is_erased/c3c865356a7e0d47.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+C3c865356a7e0d47[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/c3c865356a7e0d47.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {
+	name = 1;
+}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), C3c865356a7e0d47[$.FILENAME], [[8, 0]]);
+
+export default function C3c865356a7e0d47($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, C3c865356a7e0d47);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 791 ts_index_signature_3422/a_class_index_signature_is_erased/ca2a4e4ee0154d37.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Ca2a4e4ee0154d37[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/ca2a4e4ee0154d37.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {
+	#count = $.tag($.state(0), 'K.count');
+
+	get count() {
+		return $.get(this.#count);
+	}
+
+	set count(value) {
+		$.set(this.#count, value, true);
+	}
+}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), Ca2a4e4ee0154d37[$.FILENAME], [[8, 0]]);
+
+export default function Ca2a4e4ee0154d37($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Ca2a4e4ee0154d37);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 654 ts_index_signature_3422/a_class_index_signature_is_erased/cbbb9eca79e8eeed.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Cbbb9eca79e8eeed[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/cbbb9eca79e8eeed.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), Cbbb9eca79e8eeed[$.FILENAME], [[7, 0]]);
+
+export default function Cbbb9eca79e8eeed($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Cbbb9eca79e8eeed);
+
+	const K = class {};
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 654 ts_index_signature_3422/a_class_index_signature_is_erased/d227f247d645de8d.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+D227f247d645de8d[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/d227f247d645de8d.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), D227f247d645de8d[$.FILENAME], [[7, 0]]);
+
+export default function D227f247d645de8d($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, D227f247d645de8d);
+
+	const K = class {};
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 791 ts_index_signature_3422/a_class_index_signature_is_erased/d60efcc102f2d0d4.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+D60efcc102f2d0d4[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/d60efcc102f2d0d4.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {
+	#count = $.tag($.state(0), 'K.count');
+
+	get count() {
+		return $.get(this.#count);
+	}
+
+	set count(value) {
+		$.set(this.#count, value, true);
+	}
+}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), D60efcc102f2d0d4[$.FILENAME], [[8, 0]]);
+
+export default function D60efcc102f2d0d4($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, D60efcc102f2d0d4);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 643 ts_index_signature_3422/a_class_index_signature_is_erased/d6eaba609b14c12c.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+D6eaba609b14c12c[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/d6eaba609b14c12c.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), D6eaba609b14c12c[$.FILENAME], [[7, 0]]);
+
+export default function D6eaba609b14c12c($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, D6eaba609b14c12c);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 645 ts_index_signature_3422/a_class_index_signature_is_erased/dbdf4de0c2a5c7e5.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Dbdf4de0c2a5c7e5[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/dbdf4de0c2a5c7e5.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), Dbdf4de0c2a5c7e5[$.FILENAME], [[7, 0]]);
+
+export default function Dbdf4de0c2a5c7e5($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Dbdf4de0c2a5c7e5);
+
+	class K {}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 654 ts_index_signature_3422/a_class_index_signature_is_erased/dde53930efec98dd.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Dde53930efec98dd[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/dde53930efec98dd.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), Dde53930efec98dd[$.FILENAME], [[7, 0]]);
+
+export default function Dde53930efec98dd($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Dde53930efec98dd);
+
+	const K = class {};
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 654 ts_index_signature_3422/a_class_index_signature_is_erased/e4b098035b15f26f.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+E4b098035b15f26f[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/e4b098035b15f26f.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), E4b098035b15f26f[$.FILENAME], [[7, 0]]);
+
+export default function E4b098035b15f26f($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, E4b098035b15f26f);
+
+	const K = class {};
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 802 ts_index_signature_3422/a_class_index_signature_is_erased/f81a0fc7d73bbcf1.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+F81a0fc7d73bbcf1[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/f81a0fc7d73bbcf1.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+class K {
+	name = 1;
+	#count = $.tag($.state(0), 'K.count');
+
+	get count() {
+		return $.get(this.#count);
+	}
+
+	set count(value) {
+		$.set(this.#count, value, true);
+	}
+}
+
+void K;
+
+var root = $.add_locations($.from_html(`<b>x</b>`), F81a0fc7d73bbcf1[$.FILENAME], [[9, 0]]);
+
+export default function F81a0fc7d73bbcf1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, F81a0fc7d73bbcf1);
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
+=== 801 ts_index_signature_3422/a_class_index_signature_is_erased/fa34ecbed01b3f10.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Fa34ecbed01b3f10[$.FILENAME] = 'ts_index_signature_3422/a_class_index_signature_is_erased/fa34ecbed01b3f10.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b>x</b>`), Fa34ecbed01b3f10[$.FILENAME], [[8, 0]]);
+
+export default function Fa34ecbed01b3f10($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Fa34ecbed01b3f10);
+
+	class K {
+		#count = $.tag($.state(0), 'K.count');
+
+		get count() {
+			return $.get(this.#count);
+		}
+
+		set count(value) {
+			$.set(this.#count, value, true);
+		}
+	}
+
+	void K;
+
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
+
+	return $.pop($$exports);
+}
 === 679 ts_index_signature_3422/the_neighbouring_members_are_unaffected/01fb83704ca3b41c.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -108569,6 +110038,26 @@ export default function B60167b8e3aca408($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 503 ts_only_nodes_in_parse_ast_4195/a_class_body_index_signature_reaches_the_class_body/abcf83b10632eff3.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Abcf83b10632eff3[$.FILENAME] = 'ts_only_nodes_in_parse_ast_4195/a_class_body_index_signature_reaches_the_class_body/abcf83b10632eff3.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+export default function Abcf83b10632eff3($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Abcf83b10632eff3);
+
+	let a = 1;
+
+	class C {}
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
 === 505 ts_only_nodes_in_parse_ast_4195/the_controls_are_still_present/5ea2887815cf30a1.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -108677,6 +110166,36 @@ export default function D8b3d2759f48c45b($$anchor, $$props) {
 	console.log(...$.log_if_contains_state('log', new Foo(), new Bar()));
 
 	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+=== 729 ts_overload_signature_3421/a_bodiless_class_member_is_erased_on_every_target/21e4b23cf8260a77.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_1e4b23cf8260a77[$.FILENAME] = 'ts_overload_signature_3421/a_bodiless_class_member_is_erased_on_every_target/21e4b23cf8260a77.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<b></b>`), _1e4b23cf8260a77[$.FILENAME], [[8, 0]]);
+
+export default function _1e4b23cf8260a77($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _1e4b23cf8260a77);
+
+	class K {
+		constructor(a) {
+			this.a = a;
+		}
+	}
+
+	const v = 1;
+	var $$exports = { ...$.legacy_api() };
+	var b = root();
+
+	b.textContent = '1';
+	root.hydrate_assign_locations(b);
+	$.append($$anchor, b);
 
 	return $.pop($$exports);
 }
