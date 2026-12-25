@@ -1,5 +1,6 @@
 //! The tree as JavaScript reads it, and as its JSON.
 
+use super::shapes::Keys;
 use super::{ARRAY, FALSE, INTEGER, KIND, LITERAL, NULL, TRUE, Tables, Transfer, close_array};
 
 impl Transfer {
@@ -8,14 +9,15 @@ impl Transfer {
     pub fn json(&self) -> String {
         let mut json = String::with_capacity(self.literals.len() + self.tokens.len() * 8);
         if !self.tokens.is_empty() {
-            self.print(0, &mut json);
+            self.print(0, &self.objects.keys(), &mut json);
         }
         json
     }
 
-    /// The tree as JavaScript reads it.
+    /// The tree as JavaScript reads it, for a reader that holds the keys of the first `known`
+    /// object indexes of `epoch`.
     #[must_use]
-    pub fn into_tables(self) -> Tables {
+    pub fn into_tables(self, epoch: u32, known: u32) -> Tables {
         let mut kinds = String::from("[");
         for kind in &self.kind_names {
             kinds.push('"');
@@ -23,18 +25,25 @@ impl Transfer {
             kinds.push_str("\",");
         }
         close_array(&mut kinds);
-        // Measured over the corpus: about 55 bytes for each object's keys.
-        let mut keys = String::with_capacity(self.objects.len() * 64);
-        keys.push('[');
-        for object in &self.objects {
+        let objects = self.objects.keys();
+        let first = if epoch == self.objects.epoch && known as usize <= objects.len() {
+            known
+        } else {
+            0
+        };
+        let mut keys = String::from("[");
+        for object in &objects[first as usize..] {
             keys.push_str(&object.json);
             keys.push(',');
         }
         close_array(&mut keys);
+        drop(objects);
         Tables {
             tokens: self.tokens,
             literals: self.literals,
             kinds,
+            epoch: self.objects.epoch,
+            first,
             keys,
         }
     }
@@ -49,7 +58,7 @@ impl Transfer {
     }
 
     /// Prints the value at `at`, and returns the token after it.
-    fn print(&self, at: usize, json: &mut String) -> usize {
+    fn print(&self, at: usize, objects: &[Keys], json: &mut String) -> usize {
         let token = self.tokens[at];
         let number = token >> 3;
         let mut next = at + 1;
@@ -70,20 +79,20 @@ impl Transfer {
                     if index > 0 {
                         json.push(',');
                     }
-                    next = self.print(next, json);
+                    next = self.print(next, objects, json);
                 }
                 json.push(']');
             }
             _ => {
                 json.push('{');
-                for (index, key) in self.objects[number as usize].keys.iter().enumerate() {
+                for (index, key) in objects[number as usize].keys.iter().enumerate() {
                     if index > 0 {
                         json.push(',');
                     }
                     json.push('"');
                     json.push_str(key);
                     json.push_str("\":");
-                    next = self.print(next, json);
+                    next = self.print(next, objects, json);
                 }
                 json.push('}');
             }

@@ -35,11 +35,12 @@ pub fn compile_module(
     compiler::compile_module(&source, options).map_err(napi::Error::from_reason)
 }
 
-/// Parses a component into its modern AST, with the loose parser for an editor when `loose`.
+/// Parses a component into its modern AST, with the loose parser for an editor when `loose`, for
+/// a reader that holds the keys of the first `known` object indexes of `epoch`.
 #[napi]
 #[must_use]
-pub fn parse(source: String, loose: bool) -> compiler::Parsed {
-    compiler::parse(&source, loose)
+pub fn parse(source: String, loose: bool, epoch: u32, known: u32) -> compiler::Parsed {
+    compiler::parse(&source, loose, epoch, known)
 }
 
 /// Formats `source` as the file `file_name`, as oxfmt's `format()` does with Svelte's formatter;
