@@ -225,3 +225,34 @@ fn vite_config_without_a_known_plugin_argument_gives_no_options() {
     ));
     none("export default {");
 }
+
+#[test]
+fn a_directory_without_a_config_file_has_none() {
+    assert!(super::in_directory(std::path::Path::new("/d"), |_| None).is_none());
+}
+
+#[test]
+fn a_vite_config_without_plugin_options_falls_back_to_the_svelte_config() {
+    let config = super::in_directory(std::path::Path::new("/d"), |file| {
+        match file.file_name()?.to_str()? {
+            "vite.config.js" => Some("export default { plugins: [] };".to_owned()),
+            "svelte.config.cjs" => {
+                Some("export default { compilerOptions: { runes: true } };".to_owned())
+            }
+            _ => None,
+        }
+    });
+    assert_eq!(
+        config.and_then(Result::ok).and_then(|c| c.runes),
+        Some(true)
+    );
+}
+
+#[test]
+fn a_svelte_config_that_does_not_parse_names_its_file() {
+    let config = super::in_directory(std::path::Path::new("/d"), |file| {
+        (file.file_name()? == "svelte.config.js").then(|| "export default {".to_owned())
+    });
+    let error = config.expect("a config file").expect_err("does not parse");
+    assert!(error.contains("svelte.config.js"), "{error}");
+}

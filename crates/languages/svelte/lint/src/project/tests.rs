@@ -74,6 +74,37 @@ fn the_nearest_svelte_config_is_read() {
 }
 
 #[test]
+fn the_plugin_options_of_a_vite_config_win_over_a_svelte_config() {
+    let directory = Directory::new(&[
+        (
+            "vite.config.ts",
+            "import { sveltekit } from '@sveltejs/kit/vite';\n\
+             export default { plugins: [sveltekit({ compilerOptions: { runes: true } })] };",
+        ),
+        (
+            "svelte.config.mjs",
+            "export default { compilerOptions: { runes: false } };",
+        ),
+        ("src/a.svelte", ""),
+    ]);
+    let config = svelte_config_near(&FileFacts::default(), &directory.path("src/a.svelte"));
+    assert_eq!(config.expect("the configuration reads").runes, Some(true));
+}
+
+#[test]
+fn a_svelte_config_mjs_is_read() {
+    let directory = Directory::new(&[
+        (
+            "svelte.config.mjs",
+            "export default { compilerOptions: { runes: true } };",
+        ),
+        ("a.svelte", ""),
+    ]);
+    let config = svelte_config_near(&FileFacts::default(), &directory.path("a.svelte"));
+    assert_eq!(config.expect("the configuration reads").runes, Some(true));
+}
+
+#[test]
 fn a_config_that_does_not_parse_is_an_error() {
     let directory = Directory::new(&[("svelte.config.js", "export default {"), ("a.svelte", "")]);
     let error = svelte_config_near(&FileFacts::default(), &directory.path("a.svelte"))

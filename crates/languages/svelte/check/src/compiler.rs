@@ -113,31 +113,8 @@ impl FileFact for ConfigFile {
     const NAME: &'static str = "svelte.check.svelte_config";
 
     fn read(path: &Path) -> Self::Output {
-        let first = |name: &str, extensions: &[&str]| {
-            (extensions.iter())
-                .map(|extension| path.join(format!("{name}.{extension}")))
-                .find(|file| file.is_file())
-        };
-        let vite = first("vite.config", &["js", "mjs", "ts", "cjs", "mts", "cts"]);
-        let svelte = first("svelte.config", &["js", "cjs", "mjs"]);
-        let svelte_source = svelte
-            .as_ref()
-            .and_then(|file| std::fs::read_to_string(file).ok());
-        if let Some(vite) = &vite
-            && let Some(config) = std::fs::read_to_string(vite).ok().and_then(|source| {
-                svelte_config::parse_vite(vite, &source, svelte_source.as_deref())
-            })
-        {
-            return Some(config);
-        }
-        if vite.is_none() && svelte.is_none() {
-            return None;
-        }
-        Some(
-            svelte_source
-                .and_then(|source| svelte_config::parse(&source).ok())
-                .unwrap_or_default(),
-        )
+        svelte_config::in_directory(path, |file| std::fs::read_to_string(file).ok())
+            .map(Result::unwrap_or_default)
     }
 }
 
