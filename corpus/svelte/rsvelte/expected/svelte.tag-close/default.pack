@@ -11553,6 +11553,14 @@
 0:13 $0</p>
 2:7 $0</style>
 
+=== 45 pattern/css/has-global-around-a-component.svelte	tag-close.txt
+0:8 $0</script>
+4:15 $0</div>
+6:7 $0</style>
+
+=== 15 pattern/css/has-global-without-element-children.svelte	tag-close.txt
+5:7 $0</style>
+
 === 47 pattern/css/html-comment-in-a-sheet.svelte	tag-close.txt
 0:13 $0</p>
 0:26 $0</i>

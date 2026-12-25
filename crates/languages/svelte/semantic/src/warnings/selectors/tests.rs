@@ -18,3 +18,10 @@ fn a_cast_attribute_value_selects_as_its_value() {
         .collect();
     assert_eq!(codes, ["css_unused_selector"]);
 }
+
+#[test]
+fn a_has_of_only_global_compounds_selects_without_element_children() {
+    let source = "<div class=\"a\"></div>\n<style>\n  .a:has(:global(.b)) { opacity: 1; }\n  \
+                  .a:has(+ :global(.b), .c) { opacity: 1; }\n</style>\n";
+    assert_eq!(texts("css_unused_selector", source), Vec::<String>::new());
+}

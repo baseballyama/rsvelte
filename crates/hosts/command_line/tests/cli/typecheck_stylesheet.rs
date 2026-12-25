@@ -24,3 +24,35 @@ fn typecheck_reports_the_stylesheet_lint_warnings() {
             .native()
     );
 }
+
+/// The CSS language service's parse errors, which svelte-check 4.7.8 reports as these lines, in
+/// its order, also in a sheet the Svelte compiler rejects and in a language it reads as CSS.
+#[test]
+fn typecheck_reports_the_stylesheet_parse_errors() {
+    let report = check(&[
+        (
+            "src/B.svelte",
+            "<p>a</p>\n<style>\n\tp { color }\n\tp { b: rgb(1, 2 }\n\t@media screen and { p { \
+             color: red; } }\n</style>\n",
+        ),
+        (
+            "src/D.svelte",
+            "<p>a</p>\n<style lang=\"foo\">\n\tp { color }\n</style>\n",
+        ),
+    ]);
+    assert_eq!(
+        report,
+        "src/B.svelte(3,6): error css_empty_declaration: Declaration cannot be empty\n\
+         https://svelte.dev/e/css_empty_declaration\n\
+         src/B.svelte(4,9): error css-semicolonexpected: semi-colon expected\n\
+         src/B.svelte(3,12): error css-colonexpected: colon expected\n\
+         src/B.svelte(5,20): error css-lparentexpected: ( expected\n\
+         src/D.svelte(3,6): error css_empty_declaration: Declaration cannot be empty\n\
+         https://svelte.dev/e/css_empty_declaration\n\
+         src/D.svelte(4,1): error css-semicolonexpected: semi-colon expected\n\
+         src/D.svelte(3,12): error css-colonexpected: colon expected\n\
+         \n\
+         Found 7 errors in 2 files.\n"
+            .native()
+    );
+}

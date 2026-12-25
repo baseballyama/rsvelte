@@ -85728,6 +85728,74 @@ export default function Declaration_without_property_or_colon($$anchor) {
 	}
 }
 
+=== 50 pattern/css/has-global-around-a-component.svelte	css
+
+  .a.svelte-2pw58x:has(.b) {
+    opacity: 1;
+  }
+
+=== 394 pattern/css/has-global-around-a-component.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+import X from "./X.svelte";
+
+var root = $.from_html(`<div class="a svelte-2pw58x"><!></div>`);
+
+export default function Has_global_around_a_component($$anchor) {
+	var div = root();
+	var node = $.child(div);
+
+	X(node, {});
+	$.reset(div);
+	$.append($$anchor, div);
+}
+=== 230 pattern/css/has-global-without-element-children.svelte	css
+
+  .a.svelte-9jcsmv:has(.x) {
+    opacity: 1;
+  }
+  .b.svelte-9jcsmv:has(> .x) {
+    opacity: 1;
+  }
+  .c.svelte-9jcsmv:has(+ .x /* (unused) .y*/) {
+    opacity: 1;
+  }
+  /* (unused) .d:has(.y :global(.x)) {
+    opacity: 1;
+  }*/
+
+=== 433 pattern/css/has-global-without-element-children.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<div class="a svelte-9jcsmv"></div> <div class="b svelte-9jcsmv"></div> <div class="c svelte-9jcsmv"></div> <div class="d"></div>`, 1);
+
+export default function Has_global_without_element_children($$anchor) {
+	var fragment = root();
+
+	$.next(6);
+	$.append($$anchor, fragment);
+}
+=== 284 pattern/css/has-global-without-element-children.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".d:has(.y :global(.x))\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 16,
+			"column": 2,
+			"character": 239
+		},
+		"end": {
+			"line": 16,
+			"column": 24,
+			"character": 261
+		}
+	}
+]
+
 === 291 pattern/css/html-comment-in-a-sheet.svelte	error.json
 {
 	"code": "element_invalid_closing_tag",
