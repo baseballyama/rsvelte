@@ -1,11 +1,16 @@
 //! The conditions of `@supports`, `@media`, `@container` and `if()`.
 
 use super::{NONE, Parsed, Parser};
-use crate::language_service::scanner::TokenType;
+use crate::language_service::scanner::{Dialect, TokenType};
 use crate::language_service::tree::{NodeId, NodeType, ParseError};
 
 impl Parser<'_> {
     pub(super) fn parse_supports_condition(&mut self) -> NodeId {
+        if self.dialect == Dialect::Scss
+            && let Some(interpolation) = self.scss_interpolation()
+        {
+            return interpolation;
+        }
         let node = self.create(NodeType::SupportsCondition);
         if self.accept_ident("not") {
             let condition = self.parse_supports_condition_in_parens();
@@ -85,6 +90,18 @@ impl Parser<'_> {
     }
 
     fn parse_media_query(&mut self) -> Parsed {
+        let query = self.parse_css_media_query();
+        if query.is_none() && self.dialect == Dialect::Less {
+            let node = self.create(NodeType::MediaQuery);
+            let variable = self.less_variable(false, false);
+            if self.add(node, variable) {
+                return Some(self.finish(node));
+            }
+        }
+        query
+    }
+
+    fn parse_css_media_query(&mut self) -> Parsed {
         let node = self.create(NodeType::MediaQuery);
         let mark = self.mark();
         self.accept_ident("not");
@@ -174,6 +191,11 @@ impl Parser<'_> {
     }
 
     pub(super) fn parse_media_condition(&mut self) -> NodeId {
+        if self.dialect == Dialect::Scss
+            && let Some(interpolation) = self.scss_interpolation()
+        {
+            return interpolation;
+        }
         let node = self.create(NodeType::MediaCondition);
         self.accept_ident("not");
         loop {
@@ -209,7 +231,7 @@ impl Parser<'_> {
     pub(super) fn parse_media_feature(&mut self) -> NodeId {
         let stop = &[TokenType::ParenthesisR];
         let node = self.create(NodeType::MediaFeature);
-        let name = self.parse_ident();
+        let name = self.parse_media_feature_name();
         if self.add(node, name) {
             if self.accept(TokenType::Colon) {
                 let value = self.parse_media_feature_value();
@@ -236,7 +258,7 @@ impl Parser<'_> {
             if !self.parse_media_feature_range_operator() {
                 return self.finish_resync(node, ParseError::OperatorExpected, NONE, stop);
             }
-            let name = self.parse_ident();
+            let name = self.parse_media_feature_name();
             if !self.add(node, name) {
                 return self.finish_resync(node, ParseError::IdentifierExpected, NONE, stop);
             }
@@ -251,6 +273,12 @@ impl Parser<'_> {
     }
 
     fn parse_media_feature_range_operator(&mut self) -> bool {
+        if self.dialect == Dialect::Scss
+            && (self.accept(TokenType::SmallerEqualsOperator)
+                || self.accept(TokenType::GreaterEqualsOperator))
+        {
+            return true;
+        }
         if self.accept_delim("<") || self.accept_delim(">") {
             if !self.has_whitespace() {
                 self.accept_delim("=");
@@ -258,6 +286,20 @@ impl Parser<'_> {
             return true;
         }
         self.accept_delim("=")
+    }
+
+    fn parse_media_feature_name(&mut self) -> Parsed {
+        match self.dialect {
+            Dialect::Css => self.parse_ident(),
+            Dialect::Scss => self
+                .scss_module_member()
+                .or_else(|| self.parse_function())
+                .or_else(|| self.parse_ident())
+                .or_else(|| self.scss_variable()),
+            Dialect::Less => self
+                .parse_ident()
+                .or_else(|| self.less_variable(false, false)),
+        }
     }
 
     fn parse_media_feature_value(&mut self) -> Parsed {

@@ -1,0 +1,405 @@
+[
+	{
+		"lang": "scss",
+		"sheet": ".a { colr: red; }",
+		"diagnostics": [
+			"5..9 unknownProperties Unknown property: 'colr'"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { #{$p}: red; prop-#{$x}: 1px; colr: 1 }",
+		"diagnostics": [
+			"34..38 unknownProperties Unknown property: 'colr'"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { $v: 1; }",
+		"diagnostics": []
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a {}",
+		"diagnostics": [
+			"0..2 emptyRules Do not use empty rulesets"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { @include m; }",
+		"diagnostics": []
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { font: { family: x; size: 1px; } }",
+		"diagnostics": []
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { font: 12px { family: x; } colr: 1 }",
+		"diagnostics": [
+			"31..35 unknownProperties Unknown property: 'colr'"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { -webkit-appearance: none; }",
+		"diagnostics": [
+			"5..23 vendorPrefix Also define the standard property 'appearance' for compatibility"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { -webkit-appearance: none; $x: 1; @include m; }",
+		"diagnostics": [
+			"5..23 vendorPrefix Also define the standard property 'appearance' for compatibility"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": "@-webkit-keyframes #{$n} { from { a: b } }",
+		"diagnostics": [
+			"0..18 vendorPrefix Always define standard rule '@keyframes' when defining keyframes."
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": "@-webkit-keyframes spin { from { a: b } }\n@keyframes spin { to { a: b } }",
+		"diagnostics": []
+	},
+	{
+		"lang": "scss",
+		"sheet": "@foo bar;\n@include m;\n@use 'x';\n@debug 1;",
+		"diagnostics": [
+			"0..4 unknownAtRules Unknown at rule @foo"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { &:hover { colr: red } &-b {} }",
+		"diagnostics": [
+			"15..19 unknownProperties Unknown property: 'colr'",
+			"27..30 emptyRules Do not use empty rulesets"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": "@mixin m { colr: red; }",
+		"diagnostics": []
+	},
+	{
+		"lang": "scss",
+		"sheet": "@if $a { .b { colr: 1 } } @else { .c {} }",
+		"diagnostics": [
+			"14..18 unknownProperties Unknown property: 'colr'",
+			"34..36 emptyRules Do not use empty rulesets"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": "@each $k in a b { .x-#{$k} { colr: $k } }",
+		"diagnostics": [
+			"29..33 unknownProperties Unknown property: 'colr'"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": "@font-face { font-family: x }",
+		"diagnostics": [
+			"0..29 fontFaceProperties @font-face rule must define 'src' and 'font-family' properties"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { display: inline-block; float: left; }",
+		"diagnostics": [
+			"28..39 propertyIgnoredDueToDisplay inline-block is ignored due to the float. If 'float' has a value other than 'none', the box is floated and 'display' is treated as 'block'"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { display: block; vertical-align: top; }",
+		"diagnostics": [
+			"21..40 propertyIgnoredDueToDisplay Property is ignored due to the display. With 'display: block', vertical-align should not be used."
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { b: c !important; }",
+		"diagnostics": [
+			"5..6 unknownProperties Unknown property: 'b'"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": "%p { colr: 1 }\n.a { @extend %p; }",
+		"diagnostics": [
+			"5..9 unknownProperties Unknown property: 'colr'"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { @media (min-width: 1px) { colr: 1 } }",
+		"diagnostics": []
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { color: rgba($c, 0.5); width: math.div(1, 2) }",
+		"diagnostics": []
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { -moz-foo: 1; zork: 2 }",
+		"diagnostics": [
+			"18..22 unknownProperties Unknown property: 'zork'"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { @at-root .b { colr: 1 } }",
+		"diagnostics": [
+			"19..23 unknownProperties Unknown property: 'colr'"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": "@function f($a) { @return $a; }\n.a { width: f(1) }",
+		"diagnostics": []
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { :export { x: y } }",
+		"diagnostics": []
+	},
+	{
+		"lang": "scss",
+		"sheet": ":export { x: y }",
+		"diagnostics": []
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { --x: #{$y}; }",
+		"diagnostics": []
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { b: { c: d } }",
+		"diagnostics": []
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { b: c; d: e; }\n.f { }\n@media screen { .g {} }",
+		"diagnostics": [
+			"5..6 unknownProperties Unknown property: 'b'",
+			"19..21 emptyRules Do not use empty rulesets",
+			"42..44 emptyRules Do not use empty rulesets"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": "a { color }",
+		"diagnostics": [
+			"11..11 css-semicolonexpected semi-colon expected",
+			"10..11 css-colonexpected colon expected"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": ".a { colr: red; ",
+		"diagnostics": [
+			"16..16 css-rcurlyexpected } expected",
+			"5..9 unknownProperties Unknown property: 'colr'"
+		]
+	},
+	{
+		"lang": "scss",
+		"sheet": "@include m { .a {} }",
+		"diagnostics": [
+			"13..15 emptyRules Do not use empty rulesets"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { colr: red }",
+		"diagnostics": [
+			"5..9 unknownProperties Unknown property: 'colr'"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { @{p}: red; colr: 1 }",
+		"diagnostics": [
+			"16..20 unknownProperties Unknown property: 'colr'"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { b+: red; b+_: blue; }",
+		"diagnostics": [
+			"5..7 unknownProperties Unknown property: 'b'",
+			"14..17 unknownProperties Unknown property: 'b'"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": ".m() { colr: red }",
+		"diagnostics": []
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { .m(); }",
+		"diagnostics": []
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { .m; }",
+		"diagnostics": []
+	},
+	{
+		"lang": "less",
+		"sheet": ".a {}",
+		"diagnostics": [
+			"0..2 emptyRules Do not use empty rulesets"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": "@keyframes @k { from { a: b } }",
+		"diagnostics": []
+	},
+	{
+		"lang": "less",
+		"sheet": "@-webkit-keyframes @k { from { a: b } }",
+		"diagnostics": [
+			"0..18 vendorPrefix Always define standard rule '@keyframes' when defining keyframes."
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": ".a when (@m) { colr: 1 }",
+		"diagnostics": [
+			"15..19 unknownProperties Unknown property: 'colr'"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": ".a:extend(.b) {}",
+		"diagnostics": [
+			"0..13 emptyRules Do not use empty rulesets"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { &:extend(.b); }",
+		"diagnostics": []
+	},
+	{
+		"lang": "less",
+		"sheet": "@media @phone { .a { colr: 1 } }",
+		"diagnostics": [
+			"21..25 unknownProperties Unknown property: 'colr'"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": "@plugin \"x\";\n@foo bar;",
+		"diagnostics": [
+			"13..17 unknownAtRules Unknown at rule @foo"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { @r(); }",
+		"diagnostics": []
+	},
+	{
+		"lang": "less",
+		"sheet": "@r: { colr: 1 };",
+		"diagnostics": []
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { -webkit-appearance: none; @x: 1; }",
+		"diagnostics": [
+			"5..23 vendorPrefix Also define the standard property 'appearance' for compatibility"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": "@font-face { font-family: x }",
+		"diagnostics": [
+			"0..29 fontFaceProperties @font-face rule must define 'src' and 'font-family' properties"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { display: inline-block; float: left; }",
+		"diagnostics": [
+			"28..39 propertyIgnoredDueToDisplay inline-block is ignored due to the float. If 'float' has a value other than 'none', the box is floated and 'display' is treated as 'block'"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { color: ~\"x\"; width: e(%(\"%d\", 1)) }",
+		"diagnostics": []
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { .b { colr: 1 } &-c {} }",
+		"diagnostics": [
+			"10..14 unknownProperties Unknown property: 'colr'",
+			"20..23 emptyRules Do not use empty rulesets"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": "#ns { .m() { colr: 1 } }",
+		"diagnostics": []
+	},
+	{
+		"lang": "less",
+		"sheet": ".guard when (iscolor(@c)) { colr: 1 }",
+		"diagnostics": [
+			"28..32 unknownProperties Unknown property: 'colr'"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { b: c !important; }",
+		"diagnostics": [
+			"5..6 unknownProperties Unknown property: 'b'"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": "a { color }",
+		"diagnostics": [
+			"11..11 css-semicolonexpected semi-colon expected",
+			"10..11 css-colonexpected colon expected"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { colr: red; ",
+		"diagnostics": [
+			"16..16 css-rcurlyexpected } expected",
+			"5..9 unknownProperties Unknown property: 'colr'"
+		]
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { @media (min-width: 1px) { colr: 1 } }",
+		"diagnostics": []
+	},
+	{
+		"lang": "less",
+		"sheet": "@import (reference) 'x';",
+		"diagnostics": []
+	},
+	{
+		"lang": "less",
+		"sheet": ".a { --x: @y; }",
+		"diagnostics": []
+	}
+]

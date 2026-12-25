@@ -4,6 +4,7 @@
 
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_stylesheet_syntax::StyleSheet;
+use rsvelte_stylesheet_syntax::language_service::scanner::Dialect;
 use rsvelte_stylesheet_syntax::language_service::tree::{self, NodeType, Tree};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -143,7 +144,36 @@ impl Kind {
             | NodeType::GridLine
             | NodeType::UnicodeRange
             | NodeType::LayerNameList
-            | NodeType::LayerName) => Self::Other(other),
+            | NodeType::LayerName
+            | NodeType::SelectorInterpolation
+            | NodeType::EscapedValue
+            | NodeType::MixinDeclaration
+            | NodeType::MixinReference
+            | NodeType::VariableName
+            | NodeType::VariableDeclaration
+            | NodeType::Interpolation
+            | NodeType::NestedProperties
+            | NodeType::ExtendsReference
+            | NodeType::SelectorPlaceholder
+            | NodeType::Debug
+            | NodeType::If
+            | NodeType::Else
+            | NodeType::For
+            | NodeType::Each
+            | NodeType::While
+            | NodeType::MixinContentReference
+            | NodeType::MixinContentDeclaration
+            | NodeType::FunctionDeclaration
+            | NodeType::ReturnStatement
+            | NodeType::FunctionParameter
+            | NodeType::ListEntry
+            | NodeType::Plugin
+            | NodeType::Use
+            | NodeType::ModuleConfiguration
+            | NodeType::Forward
+            | NodeType::ForwardVisibility
+            | NodeType::Module
+            | NodeType::ModuleConfig) => Self::Other(other),
         }
     }
 }
@@ -163,7 +193,9 @@ impl Nodes {
     /// The nodes of the sheet in `content` of `text`.
     pub(crate) fn parse(text: &str, content: Span) -> Self {
         Self::from_tree(&rsvelte_stylesheet_syntax::language_service::parse(
-            text, content,
+            text,
+            content,
+            Dialect::Css,
         ))
     }
 

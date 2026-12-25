@@ -3,10 +3,11 @@ use std::fmt::Write as _;
 use rsvelte_kernel::source::positions::Span;
 
 use super::parse;
+use crate::language_service::scanner::Dialect;
 use crate::language_service::tree::{NodeType, Tree};
 
 /// Each sheet's nodes and parse errors as `vscode-css-languageservice` 6.3.10 builds and marks
-/// them, with UTF-8 offsets.
+/// them, with UTF-8 offsets; `lang` names the parser, CSS where it is missing.
 const CASES: &str = include_str!("cases.json");
 
 fn dumped(tree: &Tree) -> String {
@@ -46,19 +47,26 @@ fn builds_the_nodes_and_marks_the_errors_of_the_language_service() {
     let mut wrong = Vec::new();
     for case in cases.as_array().expect("cases") {
         let sheet = case["sheet"].as_str().expect("sheet");
-        let tree = parse(sheet, Span::new(0, sheet.len() as u32));
+        let dialect = match case["lang"].as_str() {
+            Some("scss") => Dialect::Scss,
+            Some("less") => Dialect::Less,
+            _ => Dialect::Css,
+        };
+        let tree = parse(sheet, Span::new(0, sheet.len() as u32), dialect);
         let expected: Vec<&str> = (case["errors"].as_array().expect("errors").iter())
             .map(|error| error.as_str().expect("error"))
             .collect();
         let found = errors(&tree);
         if found != expected {
             wrong.push(format!(
-                "{sheet:?}\n  expected {expected:?}\n  found    {found:?}"
+                "{dialect:?} {sheet:?}\n  expected {expected:?}\n  found    {found:?}"
             ));
         }
         let (expected, found) = (case["tree"].as_str().expect("tree"), dumped(&tree));
         if found != expected {
-            wrong.push(format!("{sheet:?}\n  expected\n{expected}  found\n{found}"));
+            wrong.push(format!(
+                "{dialect:?} {sheet:?}\n  expected\n{expected}  found\n{found}"
+            ));
         }
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
