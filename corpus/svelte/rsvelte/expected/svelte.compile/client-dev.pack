@@ -117009,6 +117009,94 @@ export default function Declaration_without_property_or_colon($$anchor, $$props)
 	}
 }
 
+=== 50 pattern/css/has-global-around-a-component.svelte	css
+
+  .a.svelte-2pw58x:has(.b) {
+    opacity: 1;
+  }
+
+=== 859 pattern/css/has-global-around-a-component.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Has_global_around_a_component[$.FILENAME] = 'pattern/css/has-global-around-a-component.svelte';
+
+import * as $ from 'svelte/internal/client';
+import X from "./X.svelte";
+
+var root = $.add_locations($.from_html(`<div class="a svelte-2pw58x"><!></div>`), Has_global_around_a_component[$.FILENAME], [[5, 0]]);
+
+export default function Has_global_around_a_component($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Has_global_around_a_component);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	var node = $.child(div);
+
+	$.add_svelte_meta(() => X(node, {}), 'component', Has_global_around_a_component, 5, 15, { componentTag: 'X' });
+	$.reset(div);
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 230 pattern/css/has-global-without-element-children.svelte	css
+
+  .a.svelte-9jcsmv:has(.x) {
+    opacity: 1;
+  }
+  .b.svelte-9jcsmv:has(> .x) {
+    opacity: 1;
+  }
+  .c.svelte-9jcsmv:has(+ .x /* (unused) .y*/) {
+    opacity: 1;
+  }
+  /* (unused) .d:has(.y :global(.x)) {
+    opacity: 1;
+  }*/
+
+=== 852 pattern/css/has-global-without-element-children.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Has_global_without_element_children[$.FILENAME] = 'pattern/css/has-global-without-element-children.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div class="a svelte-9jcsmv"></div> <div class="b svelte-9jcsmv"></div> <div class="c svelte-9jcsmv"></div> <div class="d"></div>`, 1), Has_global_without_element_children[$.FILENAME], [[1, 0], [2, 0], [3, 0], [4, 0]]);
+
+export default function Has_global_without_element_children($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Has_global_without_element_children);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+
+	$.next(6);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 284 pattern/css/has-global-without-element-children.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".d:has(.y :global(.x))\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 16,
+			"column": 2,
+			"character": 239
+		},
+		"end": {
+			"line": 16,
+			"column": 24,
+			"character": 261
+		}
+	}
+]
+
 === 291 pattern/css/html-comment-in-a-sheet.svelte	error.json
 {
 	"code": "element_invalid_closing_tag",

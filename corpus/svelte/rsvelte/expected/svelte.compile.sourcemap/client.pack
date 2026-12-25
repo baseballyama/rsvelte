@@ -5159,6 +5159,12 @@
 === 57 pattern/css/declaration-without-property-or-colon.svelte	js.map
 {"version":3,"mappings":";;;;;;;KAAC,CAAC;;oBAAD,CAAC;"}
 
+=== 144 pattern/css/has-global-around-a-component.svelte	js.map
+{"version":3,"mappings":";;;AACE,MAAM,CAAC,CAAC,MAAM,YAAY,CAAC;;;;gEAD7B,CAAC;KAIA,GAAG;oBAAH,GAAG;;CAAY,CAAC;SAAhB,GAAG;oBAAH,GAAG;AAFI,CAAC"}
+
+=== 39 pattern/css/has-global-without-element-children.svelte	js.map
+{"version":3,"mappings":";;;;;;;;;;;"}
+
 === 57 pattern/css/lone-markup-comment-tokens.svelte	js.map
 {"version":3,"mappings":";;;;;;;KAAC,CAAC;;oBAAD,CAAC;"}
 

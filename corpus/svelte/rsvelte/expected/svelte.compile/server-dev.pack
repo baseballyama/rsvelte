@@ -98069,6 +98069,103 @@ export default Declaration_without_property_or_colon;
 	}
 }
 
+=== 50 pattern/css/has-global-around-a-component.svelte	css
+
+  .a.svelte-2pw58x:has(.b) {
+    opacity: 1;
+  }
+
+=== 781 pattern/css/has-global-around-a-component.svelte	js
+Has_global_around_a_component[$.FILENAME] = 'pattern/css/has-global-around-a-component.svelte';
+
+import * as $ from 'svelte/internal/server';
+import X from "./X.svelte";
+
+function Has_global_around_a_component($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<div class="a svelte-2pw58x">`);
+			$.push_element($$renderer, 'div', 5, 0);
+			X($$renderer, {});
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+		},
+		Has_global_around_a_component
+	);
+}
+
+Has_global_around_a_component.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Has_global_around_a_component;
+=== 230 pattern/css/has-global-without-element-children.svelte	css
+
+  .a.svelte-9jcsmv:has(.x) {
+    opacity: 1;
+  }
+  .b.svelte-9jcsmv:has(> .x) {
+    opacity: 1;
+  }
+  .c.svelte-9jcsmv:has(+ .x /* (unused) .y*/) {
+    opacity: 1;
+  }
+  /* (unused) .d:has(.y :global(.x)) {
+    opacity: 1;
+  }*/
+
+=== 1190 pattern/css/has-global-without-element-children.svelte	js
+Has_global_without_element_children[$.FILENAME] = 'pattern/css/has-global-without-element-children.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Has_global_without_element_children($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<div class="a svelte-9jcsmv">`);
+			$.push_element($$renderer, 'div', 1, 0);
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="b svelte-9jcsmv">`);
+			$.push_element($$renderer, 'div', 2, 0);
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="c svelte-9jcsmv">`);
+			$.push_element($$renderer, 'div', 3, 0);
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="d">`);
+			$.push_element($$renderer, 'div', 4, 0);
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		Has_global_without_element_children
+	);
+}
+
+Has_global_without_element_children.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Has_global_without_element_children;
+=== 284 pattern/css/has-global-without-element-children.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".d:has(.y :global(.x))\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 16,
+			"column": 2,
+			"character": 239
+		},
+		"end": {
+			"line": 16,
+			"column": 24,
+			"character": 261
+		}
+	}
+]
+
 === 291 pattern/css/html-comment-in-a-sheet.svelte	error.json
 {
 	"code": "element_invalid_closing_tag",

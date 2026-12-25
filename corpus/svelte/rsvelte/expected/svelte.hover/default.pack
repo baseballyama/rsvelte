@@ -21208,6 +21208,31 @@ https://svelte.dev/e/css_expected_identifier
 Declaration cannot be empty
 https://svelte.dev/e/css_empty_declaration
 
+=== 273 pattern/css/has-global-around-a-component.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+4:5 4:5-4:10 markdown 628a1473bdeda401
+4:22 4:22-4:25 markdown 4a87e9ccd6f2c172
+6:1 6:1-6:6 markdown d347c7749687dae8
+10:2 10:2-10:7 markdown d347c7749687dae8
+
+=== 551 pattern/css/has-global-without-element-children.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:5 0:5-0:10 markdown 628a1473bdeda401
+0:17 0:17-0:20 markdown 4a87e9ccd6f2c172
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+1:5 1:5-1:10 markdown 628a1473bdeda401
+1:17 1:17-1:20 markdown 4a87e9ccd6f2c172
+2:1 2:1-2:4 markdown 4a87e9ccd6f2c172
+2:5 2:5-2:10 markdown 628a1473bdeda401
+2:17 2:17-2:20 markdown 4a87e9ccd6f2c172
+3:1 3:1-3:4 markdown 4a87e9ccd6f2c172
+3:5 3:5-3:10 markdown 628a1473bdeda401
+3:17 3:17-3:20 markdown 4a87e9ccd6f2c172
+5:1 5:1-5:6 markdown d347c7749687dae8
+18:2 18:2-18:7 markdown d347c7749687dae8
+
 === 108 pattern/css/html-comment-in-a-sheet.svelte	error.txt
 `</style>` attempted to close an element that was not open
 https://svelte.dev/e/element_invalid_closing_tag
