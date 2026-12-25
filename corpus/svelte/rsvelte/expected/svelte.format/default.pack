@@ -34006,6 +34006,40 @@ plain text with no script, no markup elements and no expressions
   }
 </style>
 
+=== 139 pattern/css/has-global-around-a-component.svelte	svelte
+<script>
+  import X from "./X.svelte";
+</script>
+
+<div class="a"><X /></div>
+
+<style>
+  .a:has(:global(.b)) {
+    opacity: 1;
+  }
+</style>
+
+=== 293 pattern/css/has-global-without-element-children.svelte	svelte
+<div class="a"></div>
+<div class="b"></div>
+<div class="c"></div>
+<div class="d"></div>
+
+<style>
+  .a:has(:global(.x)) {
+    opacity: 1;
+  }
+  .b:has(> :global(.x)) {
+    opacity: 1;
+  }
+  .c:has(+ :global(.x), .y) {
+    opacity: 1;
+  }
+  .d:has(.y :global(.x)) {
+    opacity: 1;
+  }
+</style>
+
 === 240 pattern/css/html-comment-in-a-sheet.svelte	error.txt
 `</style>` attempted to close an element that was not open
 https://svelte.dev/e/element_invalid_closing_tag

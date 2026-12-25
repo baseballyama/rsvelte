@@ -4121,6 +4121,10 @@
 [{"name":"[data-x='a\\20 b']","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":5,"character":2}}},{"name":"[data-y=a\\62]","containerName":"style","range":{"start":{"line":6,"character":1},"end":{"line":8,"character":2}}},{"name":"[data-w='a\\20 b']","containerName":"style","range":{"start":{"line":9,"character":1},"end":{"line":11,"character":2}}},{"name":"[data\\2d x='a b']","containerName":"style","range":{"start":{"line":12,"character":1},"end":{"line":14,"character":2}}}]
 === 113 pattern/css/empty-declaration.svelte	symbols.json
 [{"name":".a","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":5,"character":2}}}]
+=== 130 pattern/css/has-global-around-a-component.svelte	symbols.json
+[{"name":".a:has(:global(.b))","containerName":"style","range":{"start":{"line":7,"character":2},"end":{"line":9,"character":3}}}]
+=== 533 pattern/css/has-global-without-element-children.svelte	symbols.json
+[{"name":".a:has(:global(.x))","containerName":"style","range":{"start":{"line":6,"character":2},"end":{"line":8,"character":3}}},{"name":".b:has(> :global(.x))","containerName":"style","range":{"start":{"line":9,"character":2},"end":{"line":11,"character":3}}},{"name":".c:has(+ :global(.x), .y)","containerName":"style","range":{"start":{"line":12,"character":2},"end":{"line":14,"character":3}}},{"name":".d:has(.y :global(.x))","containerName":"style","range":{"start":{"line":15,"character":2},"end":{"line":17,"character":3}}}]
 === 114 pattern/css/lone-markup-comment-tokens.svelte	symbols.json
 [{"name":".a","containerName":"style","range":{"start":{"line":4,"character":1},"end":{"line":4,"character":19}}}]
 === 2 pattern/declared-legacy-props.svelte	symbols.json

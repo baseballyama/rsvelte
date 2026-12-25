@@ -22503,6 +22503,18 @@ Rule: "svelte/consistent-selector-style"
 4:2 4:4 svelte/consistent-selector-style "Selector should select by element type instead of class"
 5:3 5:9 svelte/valid-compile "Declaration cannot be empty\nhttps://svelte.dev/e/css_empty_declaration(css_empty_declaration)"
 
+=== 99 pattern/css/has-global-around-a-component.svelte	lint.txt
+8:3 8:5 svelte/consistent-selector-style "Selector should select by element type instead of class"
+
+=== 712 pattern/css/has-global-without-element-children.svelte	lint.txt
+7:3 7:5 svelte/consistent-selector-style "Selector should select by ID instead of class"
+10:3 10:5 svelte/consistent-selector-style "Selector should select by ID instead of class"
+13:3 13:5 svelte/consistent-selector-style "Selector should select by ID instead of class"
+13:25 13:27 svelte/consistent-selector-style "Selector should select by element type instead of class"
+16:3 16:5 svelte/consistent-selector-style "Selector should select by ID instead of class"
+16:3 16:25 svelte/valid-compile "Unused CSS selector \".d:has(.y :global(.x))\"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)"
+16:10 16:12 svelte/consistent-selector-style "Selector should select by element type instead of class"
+
 === 134 pattern/css/html-comment-in-a-sheet.svelte	lint.txt
 9:0 - - "Parsing error: `</style>` attempted to close an element that was not open\nhttps://svelte.dev/e/element_invalid_closing_tag"
 
