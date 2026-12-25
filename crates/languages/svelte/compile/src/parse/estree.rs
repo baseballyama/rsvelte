@@ -5,19 +5,19 @@
 //! oxc's serializer walks the tree and writes its fields through [`Writer`], which renames, moves
 //! and leaves out the fields where acorn's tree differs from oxc's.
 
-use oxc_data_structures::code_buffer::{CodeBuffer, IndentChar};
 use oxc_estree::{CompactFormatter, ESTree};
 use oxc_parser::Token;
 
 use super::Lines;
-use super::comments::{Attached, Comment, attach};
+use super::comments::{Comment, attach};
 use super::parentheses::parenthesized;
 use super::shape::Shape;
+use super::transfer::{Builder, Mark};
 
-/// Writes the AST's JSON: the component's nodes through its own methods, and each JavaScript
-/// part through oxc's serializer.
+/// Writes the AST: the component's nodes through its own methods, and each JavaScript part
+/// through oxc's serializer.
 pub(super) struct Writer<'w> {
-    buffer: CodeBuffer,
+    out: Builder,
     formatter: CompactFormatter,
     /// acorn counts lines at every ECMAScript line terminator.
     lines: &'w Lines,
@@ -26,30 +26,25 @@ pub(super) struct Writer<'w> {
     typescript: bool,
     /// The position of the next `Program`, which svelte sets itself.
     program: Option<ProgramPosition>,
-    /// A field's value, written apart, to read it before the field is kept.
-    scratch: Vec<CodeBuffer>,
-    /// Whether each open object or array has an entry yet.
-    open: Vec<bool>,
     source: &'w str,
     /// Every JavaScript comment, in document order.
     comments: &'w [Comment],
-    /// The shape of the part being written, on the first of the two passes over a part with
-    /// comments.
+    /// The shape of the part being written, when it has comments or types that may be in
+    /// parentheses.
     shape: Option<Shape>,
-    /// The comments of the nodes of the part being written, on the second pass.
-    attached: Option<Attached>,
+    /// Where each node of that part is written, in the order of [`Self::shape`]'s nodes.
+    placed: Vec<splice::Placed>,
+    /// Counts the openings and closings of that part's nodes.
+    clock: u32,
     /// The text of the HTML comment before the script whose program is being written.
     program_comment: Option<&'w str>,
     /// The tokens of the program being written, which place the parentheses of its types.
     tokens: &'w [Token],
-    /// The types of the part being written in parentheses, on the second pass.
-    parentheses: Vec<(u32, Vec<[u32; 2]>)>,
     /// How many nodes of the part were opened.
     seen: u32,
     /// The field the next node is in, and its place when the field is a list.
     slot: (&'static str, Option<u32>),
-    /// A literal with a value JSON cannot hold was written.
-    needs_revival: bool,
+    types: serializer::Types,
 }
 
 #[derive(Clone, Copy)]
@@ -74,158 +69,147 @@ impl<'w> Writer<'w> {
             source,
             comments,
             shape: None,
-            attached: None,
+            placed: Vec::new(),
+            clock: 0,
             program_comment: None,
             tokens: &[],
-            parentheses: Vec::new(),
             seen: 0,
             slot: ("", None),
-            buffer: CodeBuffer::new(),
+            types: serializer::Types::new(),
+            out: Builder::new(source.len()),
             formatter: CompactFormatter,
             lines,
             svelte_lines,
             typescript,
             program: None,
-            scratch: Vec::new(),
-            open: Vec::new(),
-            needs_revival: false,
         }
     }
 
     pub(super) fn finish(self) -> super::SyntaxTree {
         super::SyntaxTree {
-            json: self.buffer.into_string(),
-            needs_revival: self.needs_revival,
+            transfer: self.out.finish(),
         }
     }
 
     pub(super) fn object(&mut self) -> &mut Self {
-        self.buffer.print_ascii_byte(b'{');
-        self.open.push(false);
+        self.out.object();
         self
     }
 
+    /// Closes the object or array opened last.
     pub(super) fn end(&mut self) -> &mut Self {
-        self.open.pop();
-        self.buffer.print_ascii_byte(b'}');
+        self.out.end();
         self
     }
 
     pub(super) fn array(&mut self) -> &mut Self {
-        self.buffer.print_ascii_byte(b'[');
-        self.open.push(false);
+        self.out.array();
         self
     }
 
-    pub(super) fn end_array(&mut self) -> &mut Self {
-        self.open.pop();
-        self.buffer.print_ascii_byte(b']');
+    pub(super) fn key(&mut self, key: &'static str) -> &mut Self {
+        self.out.key(key);
         self
     }
 
-    fn separate(&mut self) {
-        if let Some(entry) = self.open.last_mut() {
-            if *entry {
-                self.buffer.print_ascii_byte(b',');
-            }
-            *entry = true;
-        }
-    }
-
-    /// Before an element of the open array.
-    pub(super) fn element(&mut self) -> &mut Self {
-        self.separate();
-        self
-    }
-
-    pub(super) fn key(&mut self, key: &str) -> &mut Self {
-        self.separate();
-        self.buffer.print_ascii_byte(b'"');
-        self.buffer.print_str(key);
-        self.buffer.print_str("\":");
+    /// A key that is no constant, such as a name the component chose.
+    pub(super) fn dynamic_key(&mut self, key: &str) -> &mut Self {
+        self.out.dynamic_key(key);
         self
     }
 
     pub(super) fn string(&mut self, text: &str) {
-        text.serialize(&mut *self);
+        self.serialized(text);
+    }
+
+    /// A node's `type`.
+    pub(super) fn kind(&mut self, kind: &'static str) {
+        self.out.kind(kind);
     }
 
     pub(super) fn number(&mut self, number: u32) {
-        number.serialize(&mut *self);
+        self.out.integer(number);
+    }
+
+    /// The `end` svelte gives a node the component ends inside.
+    pub(super) fn unended(&mut self) {
+        self.out.literal("-1");
     }
 
     pub(super) fn boolean(&mut self, value: bool) {
-        value.serialize(&mut *self);
+        self.out.boolean(value);
     }
 
     pub(super) fn null(&mut self) {
-        self.buffer.print_str("null");
+        self.out.null();
     }
 
-    pub(super) fn raw(&mut self, json: &str) {
-        self.buffer.print_str(json);
+    /// `value` through oxc's serializer, which writes a string or number as JSON text.
+    fn serialized(&mut self, value: &(impl ESTree + ?Sized)) {
+        value.serialize(&mut *self);
+        self.out.settle();
     }
 
     /// A JavaScript part, with the `candidates` of [`Self::comments`] svelte attaches to it.
     pub(super) fn javascript(&mut self, node: &impl ESTree, candidates: std::ops::Range<usize>) {
-        // A part with comments, or with types that may be in parentheses, needs its shape.
-        if !candidates.is_empty() || (self.typescript && !self.tokens.is_empty()) {
+        // A part with comments, or with types that may be in parentheses, needs its shape, which
+        // places them once the part is written.
+        let typed = self.typescript && !self.tokens.is_empty();
+        if !candidates.is_empty() || typed {
             self.shape = Some(Shape::default());
-            self.seen = 0;
-            let program = self.program;
-            let written = self.apart(node);
-            self.give_back(written);
-            self.program = program;
-            let shape = self.shape.take().expect("set above");
-            if !candidates.is_empty() {
-                self.attached = Some(attach(&shape, self.comments, candidates, self.source));
-            }
-            if self.typescript {
-                self.parentheses = parenthesized(&shape, self.tokens);
-            }
         }
+        let start = self.out.len();
         self.seen = 0;
-        node.serialize(&mut *self);
-        self.attached = None;
-        self.parentheses.clear();
+        self.serialized(node);
+        let Some(shape) = self.shape.take() else {
+            return;
+        };
+        let attached = (!candidates.is_empty())
+            .then(|| attach(&shape, self.comments, candidates, self.source));
+        let parentheses = if typed {
+            parenthesized(&shape, self.tokens)
+        } else {
+            Vec::new()
+        };
+        let program_comment = self.program_comment.take();
+        self.splice(start, attached.as_ref(), &parentheses, program_comment);
+        self.placed.clear();
+    }
+
+    /// The HTML comment before a script, which svelte gives its program.
+    fn program_comment(&mut self, comment: &str) {
+        self.key("leadingComments").array().object();
+        self.key("type").kind("Line");
+        self.key("value").string(comment);
+        self.end().end();
     }
 
     /// A comment as svelte attaches it to a node.
     fn attached_comment(&mut self, comment: usize) {
         self.comment_fields(comment);
-        self.buffer.print_ascii_byte(b'}');
+        self.end();
     }
 
-    /// A comment's object, without its closing brace.
+    /// A comment's object, still open.
     fn comment_fields(&mut self, comment: usize) {
         let comments = self.comments;
         let comment = &comments[comment];
-        self.buffer.print_str("{\"type\":");
-        self.buffer.print_str(if comment.block {
-            "\"Block\""
-        } else {
-            "\"Line\""
-        });
-        self.buffer.print_str(",\"value\":");
-        comment.value.as_str().serialize(&mut *self);
+        self.object().key("type");
+        self.kind(if comment.block { "Block" } else { "Line" });
+        self.key("value").string(comment.value.as_str());
         let (start, end) = (
             self.lines.line_column(comment.span.start_offset),
             self.lines.line_column(comment.span.end_offset),
         );
-        self.buffer.print_str(",\"start\":");
-        start.character.serialize(&mut *self);
-        self.buffer.print_str(",\"end\":");
-        end.character.serialize(&mut *self);
+        self.key("start").number(start.character);
+        self.key("end").number(end.character);
     }
 
     /// Every comment, as the root lists them.
     pub(super) fn comments(&mut self) {
         let comments = self.comments;
-        self.buffer.print_ascii_byte(b'[');
+        self.array();
         for (index, comment) in comments.iter().enumerate() {
-            if index > 0 {
-                self.buffer.print_ascii_byte(b',');
-            }
             self.comment_fields(index);
             // svelte's locator places a comment it reads itself; acorn the others.
             let lines = if comment.in_tag {
@@ -233,56 +217,14 @@ impl<'w> Writer<'w> {
             } else {
                 self.lines
             };
-            self.buffer.print_str(",\"loc\":{");
-            for (key, byte) in [
-                ("start", comment.span.start_offset),
-                ("end", comment.span.end_offset),
-            ] {
-                let at = lines.line_column(byte);
-                if key == "end" {
-                    self.buffer.print_ascii_byte(b',');
-                }
-                self.buffer.print_str("\"");
-                self.buffer.print_str(key);
-                self.buffer.print_str("\":{\"line\":");
-                at.line.serialize(&mut *self);
-                self.buffer.print_str(",\"column\":");
-                at.column.serialize(&mut *self);
-                if comment.in_tag {
-                    self.buffer.print_str(",\"character\":");
-                    at.character.serialize(&mut *self);
-                }
-                self.buffer.print_ascii_byte(b'}');
-            }
-            self.buffer.print_str("}}");
+            let (start, end) = (
+                lines.line_column(comment.span.start_offset),
+                lines.line_column(comment.span.end_offset),
+            );
+            self.key("loc").places(&start, &end, comment.in_tag);
+            self.end();
         }
-        self.buffer.print_ascii_byte(b']');
-    }
-
-    /// The comments the node opened `index`-th gets, before its closing brace.
-    fn node_comments(&mut self, index: u32) {
-        let Some(attached) = self.attached.take() else {
-            return;
-        };
-        for (key, list) in [
-            ("leadingComments", &attached.leading[index as usize]),
-            ("trailingComments", &attached.trailing[index as usize]),
-        ] {
-            if list.is_empty() {
-                continue;
-            }
-            self.buffer.print_str(",\"");
-            self.buffer.print_str(key);
-            self.buffer.print_str("\":[");
-            for (at, &comment) in list.iter().enumerate() {
-                if at > 0 {
-                    self.buffer.print_ascii_byte(b',');
-                }
-                self.attached_comment(comment);
-            }
-            self.buffer.print_ascii_byte(b']');
-        }
-        self.attached = Some(attached);
+        self.end();
     }
 
     /// A script's program, which svelte places from the script's content to its end, with the
@@ -322,22 +264,11 @@ impl<'w> Writer<'w> {
     /// `start`, `end` and `loc` of `[start, end)`, in bytes of the component.
     fn position(&mut self, start: u32, end: u32, location: bool) {
         let (start, end) = (self.lines.line_column(start), self.lines.line_column(end));
-        self.buffer.print_str("\"start\":");
-        start.character.serialize(&mut *self);
-        self.buffer.print_str(",\"end\":");
-        end.character.serialize(&mut *self);
-        if !location {
-            return;
+        self.key("start").number(start.character);
+        self.key("end").number(end.character);
+        if location {
+            self.key("loc").places(&start, &end, false);
         }
-        self.buffer.print_str(",\"loc\":{\"start\":{\"line\":");
-        start.line.serialize(&mut *self);
-        self.buffer.print_str(",\"column\":");
-        start.column.serialize(&mut *self);
-        self.buffer.print_str("},\"end\":{\"line\":");
-        end.line.serialize(&mut *self);
-        self.buffer.print_str(",\"column\":");
-        end.column.serialize(&mut *self);
-        self.buffer.print_str("}}");
     }
 
     fn program_position(&mut self, program: ProgramPosition) {
@@ -346,36 +277,28 @@ impl<'w> Writer<'w> {
             lines.line_column(program.tag[0]),
             lines.line_column(program.tag[1]),
         );
-        self.buffer.print_str("\"start\":");
-        program.start.serialize(&mut *self);
-        self.buffer.print_str(",\"end\":");
-        program.end.serialize(&mut *self);
-        self.buffer.print_str(",\"loc\":{\"start\":{\"line\":");
-        start.line.serialize(&mut *self);
-        self.buffer.print_str(",\"column\":");
-        start.column.serialize(&mut *self);
-        self.buffer.print_str("},\"end\":{\"line\":");
-        end.line.serialize(&mut *self);
-        self.buffer.print_str(",\"column\":");
-        end.column.serialize(&mut *self);
-        self.buffer.print_str("}}");
+        self.key("start").number(program.start);
+        self.key("end").number(program.end);
+        self.key("loc").places(&start, &end, false);
     }
 
-    /// `value` as JSON, apart from the output.
-    fn apart(&mut self, value: &(impl ESTree + ?Sized)) -> CodeBuffer {
-        let outer = std::mem::replace(&mut self.buffer, self.scratch.pop().unwrap_or_default());
-        value.serialize(&mut *self);
-        std::mem::replace(&mut self.buffer, outer)
+    /// The `start` and `end` of a location, with `character` when `character` is set.
+    pub(super) fn places(
+        &mut self,
+        start: &rsvelte_kernel::source::positions::LineColumn,
+        end: &rsvelte_kernel::source::positions::LineColumn,
+        character: bool,
+    ) {
+        let numbers =
+            |at: &rsvelte_kernel::source::positions::LineColumn| [at.line, at.column, at.character];
+        self.out.location(numbers(start), numbers(end), character);
     }
 
-    fn give_back(&mut self, buffer: CodeBuffer) {
-        let memory = buffer.into_string();
-        self.scratch.push(CodeBuffer::with_buffer_and_indent(
-            memory,
-            IndentChar::Space,
-            0,
-        ));
+    /// Where the output is, to read or take back what is written after it.
+    fn mark(&self) -> Mark {
+        self.out.mark()
     }
 }
 
 mod serializer;
+mod splice;

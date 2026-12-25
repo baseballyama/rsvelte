@@ -1,4 +1,4 @@
-# svelte.css-hover/default: 35519 match
+# svelte.css-hover/default: 35527 match
 svelte/appwrite-console/src/lib/components/code.svelte	refused
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	refused
 svelte/appwrite-console/src/lib/components/csvExportBox.svelte	refused
@@ -340,6 +340,7 @@ svelte/rsvelte-tests/rsvelte_lint/valid_style_parse/known_langs_and_plain_css_ar
 svelte/rsvelte-tests/rsvelte_projection/script_kind/tests/matches_upstream_where_the_substring_scan_did_not/94fbb10eb5568f72.svelte	refused
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_store_scan_opaque_regions/a_dollar_name_in_an_opaque_region_is_not_a_store/e249bebeeb278b64.svelte	refused
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_whitespace_parity_2172/style_the_parser_does_not_capture_keeps_the_whitespace_around_it/82635606e280819f.svelte	refused
+svelte/rsvelte/format/decorator-in-a-template-expression.svelte	unexpected
 svelte/rsvelte/lint/block-lang/03-option-ts.svelte	refused
 svelte/rsvelte/lint/block-lang/10-multibyte.svelte	refused
 svelte/rsvelte/lint/no-unused-class-name/05-scss-nesting.svelte	refused
@@ -347,7 +348,6 @@ svelte/rsvelte/lint/no-unused-class-name/09-unknown-lang.svelte	refused
 svelte/rsvelte/lint/no-unused-svelte-ignore/10-style-scss-css-ignore.svelte	refused
 svelte/rsvelte/pattern/adversarial/css/css-modern-at-rules.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/css/css-selector-modern-features.svelte	mismatch
-svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	unexpected
 svelte/rsvelte/pattern/issues/nested-global-parent-scopes-through-nesting.svelte	refused
 svelte/rsvelte/pattern/issues/script-data-lang-ts-strips.svelte	refused
 svelte/rsvelte/pattern/issues/store-scan-opaque-regions.svelte	refused

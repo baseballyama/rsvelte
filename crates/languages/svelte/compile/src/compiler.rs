@@ -114,7 +114,11 @@ pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, 
     let configuration = Arc::new(Configuration {
         css_hash: options.css_hash.clone(),
         preserve_whitespace: options.preserve_whitespace,
-        inject_stylesheet: options.inject_stylesheet,
+        stylesheet: if options.inject_stylesheet {
+            crate::StylesheetPlacement::Injected
+        } else {
+            crate::StylesheetPlacement::External
+        },
     });
     // Every document of this registry is the one source, whatever its filename says.
     registry.provide::<CompileConfiguration>(

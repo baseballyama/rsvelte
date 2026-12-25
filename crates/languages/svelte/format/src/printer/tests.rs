@@ -14,7 +14,7 @@ fn refusal_with<'s>(source_text: &'s str, options: &Options) -> (&'static str, O
         &c,
         source_text,
         options,
-        &module_syntax_errors(&c, source_text),
+        &module_syntax_errors(&Semantic::of_each_part(&c.javascript)),
     )
     .expect_err("refused");
     (
@@ -83,7 +83,7 @@ fn formatted_with(source_text: &str, options: &Options) -> String {
         &c,
         source_text,
         options,
-        &module_syntax_errors(&c, source_text),
+        &module_syntax_errors(&Semantic::of_each_part(&c.javascript)),
     )
     .expect("prints")
 }
@@ -418,6 +418,7 @@ fn what_svelte_rejects_is_refused() {
 mod comments;
 mod directives;
 mod options;
+mod root;
 mod scripts;
 mod shapes;
 mod tag_comments;

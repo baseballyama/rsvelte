@@ -6,8 +6,8 @@ use super::whitespace::is_ascii_ecmascript_whitespace;
 use super::{AutoClosed, Close, End, Markup, ParseResult, Parser, StartTagEnd, is_void};
 use crate::names::{META_TAGS, is_component_name, is_valid_element_name};
 use crate::syntax_tree::{
-    AttributeKind, AttributeValue, ClosingTag, ElementEnd, ImplicitlyClosed, Part, Range,
-    TemplateNode, TemplateNodeIdentifier, TokenType,
+    Attribute, AttributeKind, AttributeValue, ClosingTag, ElementEnd, ImplicitlyClosed, Part,
+    Range, TemplateNode, TemplateNodeIdentifier, TokenType,
 };
 
 #[cfg(test)]
@@ -115,17 +115,9 @@ impl<'a> Parser<'a, '_> {
             .flatten();
         let (attributes, start_tag_end) = self.attributes()?;
         let self_closing = start_tag_end == StartTagEnd::SelfClose;
-        if name_text == "svelte:component" {
-            self.component_this(start_offset, attributes)?;
-        }
+        self.required_this(name_text, start_offset, attributes);
         let start_tag = Span::new(start_offset as u32, self.position as u32);
-        // Upstream's `RegularElement`: its `TitleElement` and `SlotElement` are not.
-        let regular = match name_text {
-            _ if component_name || name_text.starts_with("svelte:") => false,
-            "title" => !self.ancestry.head,
-            "slot" => self.ancestry.shadow_root,
-            _ => true,
-        };
+        let regular = self.is_regular(name_text, component_name);
         let (children, closed, warned, close) =
             if start_tag_end != StartTagEnd::Close || is_void(name_text) {
                 (
@@ -151,6 +143,7 @@ impl<'a> Parser<'a, '_> {
             children,
             start_tag,
             self_closing,
+            regular,
             end: closed,
             span,
         };
@@ -212,16 +205,28 @@ impl<'a> Parser<'a, '_> {
             .any(|a| a.kind == AttributeKind::Attribute && a.name.text(self.source_text) == name)
     }
 
+    /// The `this` upstream requires on `<svelte:component>` and `<svelte:element>` while it
+    /// parses.
+    fn required_this(&mut self, name: &str, start_offset: usize, attributes: Range) {
+        let checked = match name {
+            "svelte:component" => self.component_this(start_offset, attributes),
+            "svelte:element" => self.element_this(start_offset, attributes),
+            _ => Ok(()),
+        };
+        // An error about a start tag's attributes, raised once they are read, leaves the tree
+        // whole.
+        if let Err(error) = checked {
+            self.kept_error.get_or_insert((error, self.position as u32));
+        }
+    }
+
     /// Upstream requires `this={…}` on `<svelte:component>` while it parses.
     #[expect(
         clippy::literal_string_with_formatting_args,
         reason = "upstream's message quotes an expression tag"
     )]
     fn component_this(&self, start_offset: usize, attributes: Range) -> ParseResult<()> {
-        let this = attributes.get(&self.component.attributes).iter().find(|a| {
-            a.kind == AttributeKind::Attribute && a.name.text(self.source_text) == "this"
-        });
-        let Some(this) = this else {
+        let Some(this) = self.this_attribute(attributes) else {
             let at = Span::new(start_offset as u32, start_offset as u32);
             return Self::err_at(
                 at,
@@ -243,7 +248,39 @@ impl<'a> Parser<'a, '_> {
         )
     }
 
+    /// Upstream requires `this` with a value on `<svelte:element>` while it parses.
+    fn element_this(&self, start_offset: usize, attributes: Range) -> ParseResult<()> {
+        let at = match self.this_attribute(attributes) {
+            None => Span::new(start_offset as u32, start_offset as u32),
+            Some(this) if matches!(this.value, AttributeValue::True) => this.span,
+            Some(_) => return Ok(()),
+        };
+        Self::err_at(
+            at,
+            "svelte_element_missing_this",
+            "`<svelte:element>` must have a 'this' attribute with a value",
+        )
+    }
+
+    /// The first `this`, which upstream takes when an element repeats it.
+    fn this_attribute(&self, attributes: Range) -> Option<&Attribute> {
+        attributes
+            .get(&self.component.attributes)
+            .iter()
+            .find(|a| a.kind == AttributeKind::Attribute && a.name.text(self.source_text) == "this")
+    }
+
     /// What a component's name refers to: `Foo`, or the member chain `ui.Button`.
+    /// Upstream's `RegularElement`: its `TitleElement` and `SlotElement` are not.
+    fn is_regular(&self, name: &str, component: bool) -> bool {
+        match name {
+            _ if component || name.starts_with("svelte:") => false,
+            "title" => !self.ancestry.head,
+            "slot" => self.ancestry.shadow_root,
+            _ => true,
+        }
+    }
+
     fn component_reference(&mut self, name: Span) -> Option<ExpressionIdentifier> {
         let text = name.text(self.source_text);
         (!text.split('.').any(str::is_empty)).then(|| self.member_chain(name, false))

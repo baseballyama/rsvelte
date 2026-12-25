@@ -90,8 +90,8 @@ impl Artifact for ParsedAsSvelteEslintParser {
 }
 
 /// The component as svelte-eslint-parser reads it, for a document [`Parsed`] rejects: the one read
-/// as TypeScript, which the formatter shares, unless that parse stopped at the `/>` of a
-/// self-closing `<script />` or `<style />`.
+/// as TypeScript, unless that parse stopped at the `/>` of a self-closing `<script />` or
+/// `<style />`.
 ///
 /// # Errors
 ///

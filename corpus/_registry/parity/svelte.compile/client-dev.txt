@@ -1,4 +1,4 @@
-# svelte.compile/client-dev: 34762 match
+# svelte.compile/client-dev: 34774 match
 svelte/appwrite-console/src/lib/components/filters/content.svelte	mismatch
 svelte/appwrite-console/src/lib/components/viewSelector.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/string.svelte	mismatch
@@ -401,7 +401,6 @@ svelte/rsvelte-tests-core-3/snippet_param_default_parens_4384/the_client_matches
 svelte/rsvelte-tests-core-3/snippet_param_default_parens_4384/the_client_matches_the_official_compiler/ee6e11939e921a80.svelte	mismatch
 svelte/rsvelte-tests-core-3/snippet_param_ts_default_4383/the_shapes_that_already_worked_are_unmoved/afaac46756026237.svelte	mismatch
 svelte/rsvelte-tests-core-3/ssr_select_bind_getset_3265/select_plain_bind_value_is_unchanged/1d692316937b3e6e.svelte	mismatch
-svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_html_comment_is_content/37e835c52cab486b.svelte	unexpected
 svelte/rsvelte-tests-core-3/style_directive_expression_metadata_3569/every_legal_host_populates_local_call_metadata/350040ccb8abca3b.svelte	mismatch
 svelte/rsvelte-tests-core-3/style_directive_expression_metadata_3569/every_legal_host_populates_local_call_metadata/c6376469d14e2c3e.svelte	mismatch
 svelte/rsvelte-tests-core-3/style_directive_expression_metadata_3569/every_legal_host_populates_local_call_metadata/d3b64582a1d4fa27.svelte	mismatch
@@ -1026,11 +1025,9 @@ svelte/rsvelte/pattern/adversarial/components/select-and-option-forms.svelte	mis
 svelte/rsvelte/pattern/adversarial/components/select-initial-selected.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/components/select-multiple-forms.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/components/select-option-forms.svelte	mismatch
-svelte/rsvelte/pattern/adversarial/control-flow/each-else-and-empty-bodies.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/elements/form-control-shapes.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/elements/option-and-select-value-shapes.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/runes/derived-dependency-shapes.svelte	mismatch
-svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	unexpected
 svelte/rsvelte/pattern/issues/3039-value-attribute-known-defined.svelte	mismatch
 svelte/rsvelte/pattern/issues/3142-bind-group-in-containers.svelte	mismatch
 svelte/rsvelte/pattern/issues/3194-strict-assign-eval.svelte	js-equivalent

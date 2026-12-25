@@ -30,7 +30,7 @@ impl Artifact for Warned {
     const NAME: &'static str = "svelte.compile.warnings";
 
     fn compute(context: &DocumentContext<'_>) -> Self::Output {
-        let component = context.get::<Parsed>().as_ref().map_err(Clone::clone)?;
+        let component = (context.get::<Parsed>().as_ref()).map_err(|error| (**error).clone())?;
         let Some(resolution) = context.get::<Resolved>().as_ref() else {
             return Ok(Vec::new());
         };

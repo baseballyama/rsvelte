@@ -1755,6 +1755,47 @@ export default function A11y_incorrect_aria_attribute_type_idlist($$anchor) {
 	}
 }
 
+=== 496 format/a-block-alone-at-the-root.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p>open</p>`);
+
+export default function A_block_alone_at_the_root($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var p = root();
+
+			$.append($$anchor, p);
+		};
+
+		$.if(node, ($$render) => {
+			if (open) $$render(consequent);
+		});
+	}
+
+	$.append($$anchor, fragment);
+}
+=== 231 format/decorator-in-a-template-expression.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected character '@'\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 14,
+		"character": 14
+	},
+	"end": {
+		"line": 1,
+		"column": 14,
+		"character": 14
+	}
+}
+
 === 700 lint-env/no-sveltekit/src/nav.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -85486,6 +85527,106 @@ export default function Class_member_name($$anchor) {
 	}
 ]
 
+=== 47 pattern/css/a-markup-comment-in-a-block.svelte	css
+
+	.a.svelte-dtjh6n {
+		<!-- color: red; -->
+	}
+
+=== 299 pattern/css/a-markup-comment-in-a-block.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p class="a svelte-dtjh6n">x</p>`);
+
+export default function A_markup_comment_in_a_block($$anchor) {
+	var p = root();
+
+	$.append($$anchor, p);
+}
+=== 254 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 5,
+		"column": 2,
+		"character": 47
+	},
+	"end": {
+		"line": 5,
+		"column": 2,
+		"character": 47
+	}
+}
+
+=== 254 pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 4,
+		"column": 5,
+		"character": 33
+	},
+	"end": {
+		"line": 4,
+		"column": 5,
+		"character": 33
+	}
+}
+
+=== 77 pattern/css/a-markup-comment-right-after-a-rule.svelte	css
+
+	.a.svelte-133j4rg { color: red; } <!--/* (unused) .b { color: blue; }*/-->
+
+=== 308 pattern/css/a-markup-comment-right-after-a-rule.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p class="a svelte-133j4rg">x</p>`);
+
+export default function A_markup_comment_right_after_a_rule($$anchor) {
+	var p = root();
+
+	$.append($$anchor, p);
+}
+=== 261 pattern/css/a-markup-comment-right-after-a-rule.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".b\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 4,
+			"column": 24,
+			"character": 52
+		},
+		"end": {
+			"line": 4,
+			"column": 26,
+			"character": 54
+		}
+	}
+]
+
+=== 45 pattern/css/a-rule-between-markup-comment-tokens.svelte	css
+
+	<!-- .a.svelte-1c05436 { color: red; } -->
+
+=== 309 pattern/css/a-rule-between-markup-comment-tokens.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p class="a svelte-1c05436">x</p>`);
+
+export default function A_rule_between_markup_comment_tokens($$anchor) {
+	var p = root();
+
+	$.append($$anchor, p);
+}
 === 336 pattern/css/consecutive-and-column-combinators.svelte	css
 
 	a.svelte-1ggfu26 >> b:where(.svelte-1ggfu26) {
@@ -85603,6 +85744,24 @@ export default function Declaration_without_property_or_colon($$anchor) {
 	}
 }
 
+=== 46 pattern/css/lone-markup-comment-tokens.svelte	css
+
+	-->
+	.a.svelte-rsktyn { color: red; }
+	<!--
+
+=== 298 pattern/css/lone-markup-comment-tokens.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p class="a svelte-rsktyn">x</p>`);
+
+export default function Lone_markup_comment_tokens($$anchor) {
+	var p = root();
+
+	$.append($$anchor, p);
+}
 === 96 pattern/css/value-ends-outside-strings-and-urls.svelte	css
 
 	.a.svelte-12z6sm3 {

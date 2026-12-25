@@ -1501,6 +1501,12 @@ return 1 /* c */ 2
 	<p>content</p>
 </svelte:boundary>
 
+=== 29 format/a-block-alone-at-the-root.svelte	svelte	runes	neutral
+{#if open} <p>open</p> {/if}
+
+=== 31 format/decorator-in-a-template-expression.svelte	svelte	runes	rejected
+<p>{class A { @d m() {} }}</p>
+
 === 271 lint-env/no-sveltekit/src/nav.svelte	svelte	runes	neutral
 <script>
 	import { goto } from '$app/navigation';
@@ -8853,7 +8859,7 @@ export { leaked };
 </script>
 <p>{value}</p>
 
-=== 110 lint/no-inspect/03-template.svelte	svelte	runes	runes
+=== 110 lint/no-inspect/03-template.svelte	svelte	runes	rejected
 <script>
 	let v = $state(1);
 	void 0;
@@ -8861,7 +8867,7 @@ export { leaked };
 <button onclick={() => $inspect(v)}>debug</button>
 <p>{v}</p>
 
-=== 95 lint/no-inspect/04-template-literal-interp.svelte	svelte	runes	runes
+=== 95 lint/no-inspect/04-template-literal-interp.svelte	svelte	runes	rejected
 <script>
 	let v = $state(1);
 	const s = `value: ${$inspect(v)}`;
@@ -36133,6 +36139,45 @@ export const pair = $state({ a: 1, b: "two" });
 
 <div class:a.b>x</div>
 
+=== 69 pattern/css/a-markup-comment-in-a-block.svelte	svelte	runes	neutral
+<p class="a">x</p>
+
+<style>
+	.a {
+		<!-- color: red; -->
+	}
+</style>
+
+=== 87 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	svelte	runes	rejected
+<p class="a">x</p>
+
+<style>
+	@media screen {
+		<!-- .a { color: red; } -->
+	}
+</style>
+
+=== 66 pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	svelte	runes	rejected
+<p class="a">x</p>
+
+<style>
+	.a, <!-- .b { color: red; }
+</style>
+
+=== 84 pattern/css/a-markup-comment-right-after-a-rule.svelte	svelte	runes	neutral
+<p class="a">x</p>
+
+<style>
+	.a { color: red; } <!--.b { color: blue; }-->
+</style>
+
+=== 66 pattern/css/a-rule-between-markup-comment-tokens.svelte	svelte	runes	neutral
+<p class="a">x</p>
+
+<style>
+	<!-- .a { color: red; } -->
+</style>
+
 === 225 pattern/css/attribute-selector-value-escapes.svelte	svelte	runes	neutral
 <div data-x="a b" data-y="ab" data-w="a\20 b"></div>
 
@@ -36198,7 +36243,7 @@ export const pair = $state({ a: 1, b: "two" });
 	}
 </style>
 
-=== 126 pattern/css/html-comment-in-a-sheet.svelte	svelte	runes	neutral
+=== 126 pattern/css/html-comment-in-a-sheet.svelte	svelte	runes	rejected
 <p class="a"><i class="b">x</i></p>
 
 <style>
@@ -36207,6 +36252,15 @@ export const pair = $state({ a: 1, b: "two" });
 		color: blue;
 	}
 	<!-- </style> -->
+</style>
+
+=== 68 pattern/css/lone-markup-comment-tokens.svelte	svelte	runes	neutral
+<p class="a">x</p>
+
+<style>
+	-->
+	.a { color: red; }
+	<!--
 </style>
 
 === 117 pattern/css/value-ends-outside-strings-and-urls.svelte	svelte	runes	neutral
@@ -47873,7 +47927,7 @@ export function unbraced(cond) {
 	<title>{format(value)} — {format('suffix')}</title>
 </svelte:head>
 
-=== 95 pattern/issues/ts-bodiless-constructor-alone.svelte	svelte	runes	rejected
+=== 95 pattern/issues/ts-bodiless-constructor-alone.svelte	svelte	runes	neutral
 <script lang="ts">
 	class K {
 		constructor(a: number);
@@ -49431,7 +49485,7 @@ x";
 
 <p>after</p>
 
-=== 118 pattern/ts-class-generator-method-overload.svelte	svelte	runes	rejected
+=== 118 pattern/ts-class-generator-method-overload.svelte	svelte	runes	neutral
 <script lang="ts">
 	class C {
 		*m(): Generator<number>;

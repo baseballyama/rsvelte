@@ -6,9 +6,12 @@
  *   version(): string,
  *   compile(source: string, filename?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown): string,
  *   compileModule(source: string, filename?: unknown, generate?: unknown, dev?: unknown): string,
- *   parse(source: string, loose: boolean): { ast?: string, revive: boolean, error?: string, free(): void },
+ *   parse(source: Uint8Array, loose: boolean): { tokens?: Uint32Array, literals?: string, kinds?: string, keys?: string, error?: string, free(): void },
  * }} Module
  */
+
+// The binding copies a string into the module one character at a time; the encoder is native.
+const encoder = new TextEncoder();
 
 /**
  * @param {Module} wasm
@@ -22,10 +25,11 @@ export function wasmBinding(wasm) {
 		compileModule: (source, { filename, generate, dev }) =>
 			JSON.parse(wasm.compileModule(source, filename, generate, dev)),
 		parse(source, loose) {
-			const parsed = wasm.parse(source, loose);
+			const parsed = wasm.parse(encoder.encode(source), loose);
 			try {
 				const error = parsed.error && JSON.parse(parsed.error);
-				return { ast: parsed.ast, revive: parsed.revive, error };
+				const { tokens, literals, kinds, keys } = parsed;
+				return { tokens, literals, kinds, keys, error };
 			} finally {
 				parsed.free();
 			}

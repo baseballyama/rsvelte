@@ -1,5 +1,5 @@
 use oxc_span::GetSpan;
-use rsvelte_document_printer::LayoutInstructionIdentifier;
+use rsvelte_document_printer::write::{self, Container};
 use rsvelte_kernel::diagnostics::Unsupported;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::document_span;
@@ -9,81 +9,77 @@ use super::{Attributes, NodeIdentifier, NodeKind, Printer, R};
 
 impl Printer<'_, '_, '_> {
     /// `printAttributes`.
-    pub(super) fn attributes(&mut self, i: NodeIdentifier) -> R<LayoutInstructionIdentifier> {
+    pub(super) fn attributes(&mut self, i: NodeIdentifier) -> R<()> {
         let NodeKind::Element { attributes, .. } = self.node(i).kind else {
             unreachable!("an element")
         };
-        let printed = match attributes {
-            Attributes::Template(list) => list
-                .iter()
-                .map(|a| self.attribute(a))
-                .collect::<R<Vec<_>>>()?,
-            Attributes::Block(list) => list
-                .iter()
-                .map(|&(name, value)| self.plain_attribute(name.text(self.source_text), value))
-                .collect::<R<Vec<_>>>()?,
-        };
         let self_closing = self.node(i).self_closing;
-        if printed.is_empty() {
-            return Ok(if self_closing {
-                self.lit(" ")
-            } else {
-                self.docs.nil()
-            });
+        let count = match attributes {
+            Attributes::Template(list) => list.len(),
+            Attributes::Block(list) => list.len(),
+        };
+        if count == 0 {
+            if self_closing {
+                write::lit(&mut self.out, " ");
+            }
+            return Ok(());
         }
-        let sep = self.docs.line();
-        let joined = self.docs.join(sep, &printed);
-        let l = self.docs.line();
-        let mut inner = vec![l];
-        inner.extend(joined);
-        let inner = self.cat(&inner);
-        let indented = self.docs.indent(inner);
+        write::open(&mut self.out, Container::Indent);
+        match attributes {
+            Attributes::Template(list) => {
+                for a in list {
+                    write::line(&mut self.out);
+                    self.attribute(a)?;
+                }
+            }
+            Attributes::Block(list) => {
+                for &(name, value) in list {
+                    write::line(&mut self.out);
+                    self.plain_attribute(name.text(self.source_text), value)?;
+                }
+            }
+        }
+        write::close(&mut self.out, Container::Indent);
         let parent = self.tree.parent(i);
         let hug_end = self
             .first(i)
             .is_some_and(|f| self.borrows_parent_open_end(f))
             || (self_closing && self.borrows_last_child_close_end(parent));
-        let end = match (hug_end, self_closing) {
-            (true, true) => self.lit(" "),
-            (true, false) => self.docs.nil(),
-            (false, true) => self.docs.line(),
-            (false, false) => self.docs.softline(),
-        };
-        Ok(self.cat(&[indented, end]))
+        match (hug_end, self_closing) {
+            (true, true) => write::lit(&mut self.out, " "),
+            (true, false) => {}
+            (false, true) => write::line(&mut self.out),
+            (false, false) => write::softline(&mut self.out),
+        }
+        Ok(())
     }
 
     /// The generic `attribute` print: the value with its preferred quote.
-    pub(super) fn plain_attribute(
-        &mut self,
-        name: &str,
-        value: Option<Span>,
-    ) -> R<LayoutInstructionIdentifier> {
+    pub(super) fn plain_attribute(&mut self, name: &str, value: Option<Span>) -> R<()> {
         let Some(v) = value else {
-            return Ok(self.docs.text(name));
+            write::text(&mut self.out, name);
+            return Ok(());
         };
         let raw = v.text(self.source_text);
         if raw.contains(['\n', '\r']) {
             return Err(Unsupported::at("a multi-line attribute value", v));
         }
         let value = raw.replace("&apos;", "'").replace("&quot;", "\"");
-        let quote = if value.matches('"').count() > value.matches('\'').count() {
-            '\''
+        let (quote, escaped) = if value.matches('"').count() > value.matches('\'').count() {
+            ("'", value.replace('\'', "&apos;"))
         } else {
-            '"'
+            ("\"", value.replace('"', "&quot;"))
         };
-        let escaped = if quote == '"' {
-            value.replace('"', "&quot;")
-        } else {
-            value.replace('\'', "&apos;")
-        };
-        Ok(self.docs.text(&format!("{name}={quote}{escaped}{quote}")))
+        write::text_parts(&mut self.out, [name, "=", quote, &escaped, quote]);
+        Ok(())
     }
 
     /// A template attribute: prettier's embedded attribute printers, then the generic one.
-    pub(super) fn attribute(&mut self, a: &Attribute) -> R<LayoutInstructionIdentifier> {
+    pub(super) fn attribute(&mut self, a: &Attribute) -> R<()> {
         let name = a.name.text(self.source_text);
         let Some(v) = a.value else {
-            return Ok(self.docs.text(name));
+            write::text(&mut self.out, name);
+            return Ok(());
         };
         let raw = v.text(self.source_text);
         match &a.kind {
@@ -101,7 +97,8 @@ impl Printer<'_, '_, '_> {
                     let value = raw.replace("&apos;", "'").replace("&quot;", "\"");
                     let collapsed: Vec<&str> = value.split_ascii_whitespace().collect();
                     let value = collapsed.join(" ").replace('"', "&quot;");
-                    return Ok(self.docs.text(&format!("{name}=\"{value}\"")));
+                    write::text_parts(&mut self.out, [name, "=\"", &value, "\""]);
+                    return Ok(());
                 }
                 self.plain_attribute(name, a.value)
             }
@@ -109,19 +106,34 @@ impl Printer<'_, '_, '_> {
                 if raw.contains(['&', '"']) {
                     return Err(Unsupported::at("an entity or quote in a directive", v));
                 }
-                let value = match &d.exp {
+                match &d.exp {
+                    DirectiveExpression::None => {
+                        write::text(&mut self.out, name);
+                        Ok(())
+                    }
+                    DirectiveExpression::Expression(_) => {
+                        let value = self.directive_value(d.name, v)?;
+                        self.directive(name, |p| {
+                            p.out.write_element(value);
+                            Ok(())
+                        })
+                    }
                     DirectiveExpression::For(f) => {
                         let source = self.component.javascript.get_expression(f.source).span();
-                        self.v_for(v, f.parameters, document_span(source))?
+                        self.directive(name, |p| p.v_for(v, f.parameters, document_span(source)))
                     }
-                    DirectiveExpression::Expression(_) => self.directive_value(d.name, v)?,
-                    DirectiveExpression::None => return Ok(self.docs.text(name)),
-                };
-                let open = self.docs.text(&format!("{name}=\""));
-                let g = self.docs.group(&[value]);
-                let close = self.lit("\"");
-                Ok(self.cat(&[open, g, close]))
+                }
             }
         }
+    }
+
+    /// `name="value"`, with what `value` writes in a group.
+    fn directive(&mut self, name: &str, value: impl FnOnce(&mut Self) -> R<()>) -> R<()> {
+        write::text_parts(&mut self.out, [name, "=\""]);
+        write::open(&mut self.out, Container::Group);
+        value(self)?;
+        write::close(&mut self.out, Container::Group);
+        write::lit(&mut self.out, "\"");
+        Ok(())
     }
 }

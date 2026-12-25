@@ -1,4 +1,4 @@
-# svelte.check/default: 35137 match
+# svelte.check/default: 35150 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/messaging/providers/create.svelte	mismatch
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-input.svelte	mismatch
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-output.svelte	mismatch
@@ -10,7 +10,6 @@ svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/n
 svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-animations-transitions-typechecks/input.svelte	mismatch
 svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/coffeescript-ignore/input.svelte	mismatch
 svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	refused
-svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element-error/input.svelte	mismatch
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	js-equivalent
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/completions/completions-in-reactive-statement.svelte	mismatch
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions.svelte	mismatch
@@ -627,7 +626,6 @@ svelte/rsvelte-tests/rsvelte_language_server/rsvelte_analysis/81cd6b670d392100.s
 svelte/rsvelte-tests/rsvelte_language_server/tsgo_symbols/tests/a_result_without_anonymous_functions_is_left_alone/477348a05994e72e.svelte	mismatch
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_broken_script_3232/every_unterminated_statement_in_one_script_is_recovered/147d312bc327f7bb.svelte	mismatch
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_broken_script_3232/export_is_blanked_when_the_instance_script_does_not_parse/59e03ffbb50128a1.svelte	mismatch
-svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_error_message_3135/a_template_error_is_the_bare_sentence_official_throws/a039318f158dc9bc.svelte	mismatch
 svelte/rsvelte/errors/js_parse_error_bad_unicode_escape.svelte	mismatch
 svelte/rsvelte/pattern/issues/3200-asi-reactive-block.svelte	mismatch
 svelte/rsvelte/pattern/issues/3201-template-fast-path-escape.svelte	js-equivalent
@@ -648,8 +646,6 @@ svelte/svelte/packages/svelte/tests/preprocess/samples/comments/output.svelte	mi
 svelte/svelte/packages/svelte/tests/preprocess/samples/script-multiple/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/preprocess/samples/script-multiple/output.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/action-on-component/input.svelte	mismatch
-svelte/svelte/packages/svelte/tests/validator/samples/dynamic-element-invalid-tag/input.svelte	mismatch
-svelte/svelte/packages/svelte/tests/validator/samples/dynamic-element-missing-tag/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/each-block-destructured-object-rest-comma-after/input.svelte	js-equivalent
 svelte/svelte/packages/svelte/tests/validator/samples/each-block-invalid-context-destructured-object/input.svelte	js-equivalent
 svelte/svelte/packages/svelte/tests/validator/samples/each-block-invalid-context-destructured/input.svelte	js-equivalent

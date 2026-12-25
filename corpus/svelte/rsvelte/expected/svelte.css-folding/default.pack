@@ -143,6 +143,10 @@
 []
 === 2 errors/svelte_boundary_invalid_attribute_value.svelte	folding.json
 []
+=== 2 format/a-block-alone-at-the-root.svelte	folding.json
+[]
+=== 2 format/decorator-in-a-template-expression.svelte	folding.json
+[]
 === 2 lint-env/no-sveltekit/src/nav.svelte	folding.json
 []
 === 2 lint-env/no-sveltekit/src/routes/+page.svelte	folding.json
@@ -4109,6 +4113,16 @@
 []
 === 2 pattern/class-member-name.svelte	folding.json
 []
+=== 29 pattern/css/a-markup-comment-in-a-block.svelte	folding.json
+[{"startLine":3,"endLine":4}]
+=== 29 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	folding.json
+[{"startLine":3,"endLine":4}]
+=== 2 pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	folding.json
+[]
+=== 2 pattern/css/a-markup-comment-right-after-a-rule.svelte	folding.json
+[]
+=== 2 pattern/css/a-rule-between-markup-comment-tokens.svelte	folding.json
+[]
 === 116 pattern/css/attribute-selector-value-escapes.svelte	folding.json
 [{"startLine":3,"endLine":4},{"startLine":6,"endLine":7},{"startLine":9,"endLine":10},{"startLine":12,"endLine":13}]
 === 178 pattern/css/consecutive-and-column-combinators.svelte	folding.json
@@ -4119,6 +4133,8 @@
 [{"startLine":3,"endLine":4}]
 === 29 pattern/css/html-comment-in-a-sheet.svelte	folding.json
 [{"startLine":4,"endLine":5}]
+=== 2 pattern/css/lone-markup-comment-tokens.svelte	folding.json
+[]
 === 29 pattern/css/value-ends-outside-strings-and-urls.svelte	folding.json
 [{"startLine":3,"endLine":8}]
 === 2 pattern/declared-legacy-props.svelte	folding.json

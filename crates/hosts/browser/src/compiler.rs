@@ -77,39 +77,56 @@ pub fn compile_module(
     ))
 }
 
-/// A component's modern AST as JSON, or why it does not parse.
+/// A component's modern AST as its transfer (see `rsvelte_svelte_compile::Transfer`), or why it
+/// does not parse.
 #[wasm_bindgen(getter_with_clone)]
 #[derive(Debug)]
 pub struct Parsed {
-    #[wasm_bindgen(js_name = ast)]
-    pub syntax_tree: Option<String>,
-    /// A literal holds a bigint or a regular expression, which the reader revives.
-    #[wasm_bindgen(js_name = revive)]
-    pub needs_revival: bool,
+    pub tokens: Option<Vec<u32>>,
+    pub literals: Option<String>,
+    pub kinds: Option<String>,
+    pub keys: Option<String>,
     /// The report, as JSON.
     pub error: Option<String>,
 }
 
-/// Parses a component, with the loose parser for an editor when `loose`.
+/// Parses a component, with the loose parser for an editor when `loose`. The source comes as its
+/// UTF-8 bytes, which JavaScript's `TextEncoder` writes faster than the binding copies a string.
+///
+/// # Errors
+///
+/// `source` is not UTF-8.
 #[wasm_bindgen]
-#[must_use]
-pub fn parse(source: &str, loose: bool) -> Parsed {
-    match rsvelte_svelte_compile::parse(source, loose) {
-        Ok(syntax_tree) => Parsed {
-            syntax_tree: Some(syntax_tree.json),
-            needs_revival: syntax_tree.needs_revival,
-            error: None,
-        },
+pub fn parse(source: &[u8], loose: bool) -> Result<Parsed, String> {
+    let source = std::str::from_utf8(source).map_err(|error| error.to_string())?;
+    Ok(match rsvelte_svelte_compile::parse(source, loose) {
+        Ok(syntax_tree) => {
+            let rsvelte_svelte_compile::Tables {
+                tokens,
+                literals,
+                kinds,
+                keys,
+            } = syntax_tree.transfer.into_tables();
+            Parsed {
+                tokens: Some(tokens),
+                literals: Some(literals),
+                kinds: Some(kinds),
+                keys: Some(keys),
+                error: None,
+            }
+        }
         Err(error) => {
             let mut json = StructuredDataWriter::new(false);
             report(&mut json, &LineIndex::new(source), &error);
             Parsed {
-                syntax_tree: None,
-                needs_revival: false,
+                tokens: None,
+                literals: None,
+                kinds: None,
+                keys: None,
                 error: Some(json.finish()),
             }
         }
-    }
+    })
 }
 
 fn target(generate: Option<&str>) -> Result<Target, JsError> {

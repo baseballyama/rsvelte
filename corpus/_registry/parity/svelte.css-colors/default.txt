@@ -1,4 +1,4 @@
-# svelte.css-colors/default: 33463 match
+# svelte.css-colors/default: 33476 match
 svelte/appwrite-console/src/lib/components/code.svelte	refused
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	refused
 svelte/appwrite-console/src/lib/components/csvExportBox.svelte	refused
@@ -1068,12 +1068,6 @@ svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/custom_element_tag_mus
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/shorthand_property_assignment_reports_acorns_error/53f41a05f9761fd1.svelte	refused
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/shorthand_property_assignment_reports_acorns_error/85f55f16bf223948.svelte	refused
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/shorthand_property_assignment_reports_acorns_error/95b9e8e5da2db271.svelte	refused
-svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/svelte_component_missing_this_reports_a_zero_width_range/ef2bf9467b1a065c.svelte	refused
-svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/svelte_component_missing_this_reports_a_zero_width_range/f8635540bd589b92.svelte	refused
-svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/svelte_component_this_must_be_an_expression/2b494586ed07ca8b.svelte	refused
-svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/svelte_component_this_must_be_an_expression/48451796604c65c7.svelte	refused
-svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/svelte_component_this_must_be_an_expression/6cd37ae39856db29.svelte	refused
-svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/svelte_component_this_must_be_an_expression/8f4ccfc2855c4cc4.svelte	refused
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/trailing_tokens_after_a_complete_expression_stay_expected_token/d8731a9107201201.svelte	refused
 svelte/rsvelte-tests-core-2/malformed_markup_positions/malformed_markup_reports_upstreams_code_and_point/0966e47b17ede54b.svelte	refused
 svelte/rsvelte-tests-core-2/malformed_markup_positions/malformed_markup_reports_upstreams_code_and_point/09c8d95ad5fcd642.svelte	refused
@@ -1167,7 +1161,7 @@ svelte/rsvelte-tests-core-3/special_tag_bracket_scan/const_tag_bare_sequence_is_
 svelte/rsvelte-tests-core-3/special_tag_bracket_scan/debug_tag_string_stops_at_real_close/65bafeb89e407813.svelte	refused
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_a_leading_comment_is_content/f9a9ddcdcef60879.svelte	mismatch
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_attribute_selector_value_is_content/e1d926c94d7529d3.svelte	mismatch
-svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_html_comment_is_content/37e835c52cab486b.svelte	mismatch
+svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_html_comment_is_content/37e835c52cab486b.svelte	refused
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_line_comment_paren_outside_a_block_is_still_the_identifier_error/92eb63b67fe4e7f0.svelte	refused
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_stray_open_tag_in_the_block_is_still_rejected/a1d8eb3f75962cab.svelte	refused
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/an_apostrophe_in_an_scss_line_comment_does_not_hide_the_css_error/94b995e04075acf2.svelte	refused
@@ -1179,7 +1173,6 @@ svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/balanced_apostrophes_in_sc
 svelte/rsvelte-tests-core-3/style_terminator_3593/a_bare_terminator_inside_a_rule_is_a_css_error/ff8caef21871e90a.svelte	refused
 svelte/rsvelte-tests-core-3/style_terminator_3593/a_terminator_inside_a_comment_is_a_comment/4af889e4d7e202d4.svelte	mismatch
 svelte/rsvelte-tests-core-3/style_terminator_3593/an_unterminated_string_is_still_unexpected_eof/126ce10a84e6b1a7.svelte	refused
-svelte/rsvelte-tests-core-3/svelte_component_validation/h046_missing_this_errors/d029d3ebcde7e8d2.svelte	refused
 svelte/rsvelte-tests-core-3/svelte_options_validation/h113_duplicate_svelte_options_errors/c2a7924708d92f18.svelte	refused
 svelte/rsvelte-tests-core-3/svelte_options_validation_3324_3325/svelte_options_grid_matches_official/0271511c073bc3b4.svelte	refused
 svelte/rsvelte-tests-core-3/svelte_options_validation_3324_3325/svelte_options_grid_matches_official/02af14e27b72bb31.svelte	refused
@@ -2467,10 +2460,12 @@ svelte/rsvelte/lint/no-unused-svelte-ignore/10-style-scss-css-ignore.svelte	refu
 svelte/rsvelte/pattern/adversarial/css/rejected-global-keyframes-selector.svelte	refused
 svelte/rsvelte/pattern/adversarial/expressions/rejected-comment-in-open-tag.svelte	refused
 svelte/rsvelte/pattern/adversarial/legacy/rejected-slot-duplicate-name.svelte	refused
+svelte/rsvelte/pattern/css/a-markup-comment-in-an-at-rule-block.svelte	refused
+svelte/rsvelte/pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	refused
 svelte/rsvelte/pattern/css/consecutive-and-column-combinators.svelte	mismatch
 svelte/rsvelte/pattern/css/declaration-without-property-or-colon.svelte	mismatch
 svelte/rsvelte/pattern/css/empty-declaration.svelte	refused
-svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	mismatch
+svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	refused
 svelte/rsvelte/pattern/deferred-interface-body-error.svelte	refused
 svelte/rsvelte/pattern/each-comment-without-as.svelte	refused
 svelte/rsvelte/pattern/each-parenthesized-without-as.svelte	refused

@@ -28,6 +28,9 @@ struct Analyzed<'a> {
     /// The errors a module rejects that the parser does not, in source order: `delete x`, a name
     /// declared twice, an octal escape, ….
     syntax_errors: Box<[SyntaxError]>,
+    /// Built without its node store, the analysis found what only the store can read: an error
+    /// or a name declared twice.
+    needs_nodes: bool,
 }
 
 impl Analyzed<'_> {
@@ -67,15 +70,53 @@ impl Semantic {
         tree: Tree,
         build: impl for<'a> FnOnce(&'a Tree, SemanticBuilder<'a>) -> SemanticBuilderReturn<'a>,
     ) -> Self {
+        Self::analyze(tree, true, build)
+    }
+
+    /// [`Self::build`] for a reader of the errors alone, whose analysis builds the node store
+    /// only when an error or a name declared twice needs it.
+    fn errors_of(
+        tree: Tree,
+        build: impl for<'a> Fn(&'a Tree, SemanticBuilder<'a>) -> SemanticBuilderReturn<'a>,
+    ) -> Self {
+        let semantic = Self::analyze(tree.clone(), false, &build);
+        if !semantic.analyzed().needs_nodes {
+            return semantic;
+        }
+        // Gives the scoping arena back before the analysis that replaces it takes one.
+        drop(semantic);
+        Self::analyze(tree, true, build)
+    }
+
+    fn analyze(
+        tree: Tree,
+        nodes: bool,
+        build: impl for<'a> FnOnce(&'a Tree, SemanticBuilder<'a>) -> SemanticBuilderReturn<'a>,
+    ) -> Self {
         Self(cell::Cell::new(tree, |tree| {
-            let builder = Self::builder().with_scoping_allocator(SCOPINGS.take());
+            let builder = Self::builder()
+                .with_build_nodes(nodes)
+                .with_scoping_allocator(SCOPINGS.take());
             let analysis = build(tree, builder);
-            let syntax_errors = syntax_errors(tree, &analysis);
+            let needs_nodes = !nodes
+                && (analysis.diagnostics.errors().next().is_some()
+                    || analysis
+                        .semantic
+                        .scoping()
+                        .redeclared_symbols()
+                        .next()
+                        .is_some());
+            let syntax_errors = if needs_nodes {
+                Box::default()
+            } else {
+                syntax_errors(tree, &analysis)
+            };
             let (scoping, nodes) = analysis.semantic.into_scoping_and_nodes();
             Analyzed {
                 scoping: Some(scoping),
                 nodes,
                 syntax_errors,
+                needs_nodes,
             }
         }))
     }

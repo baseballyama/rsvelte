@@ -410,6 +410,25 @@ e8f439d693e1dfa98c6743cc7473fbdec330632d6c4feeb1cba665154274e9ea
 === 65 errors/svelte_boundary_invalid_attribute_value.svelte	ast.sha256
 cc0719a753c1912f53d6a026d5f42f628081c33b5fe0ab6cfd9a0f0353b1f9f2
 
+=== 65 format/a-block-alone-at-the-root.svelte	ast.sha256
+fb31f38b8d47cbbc2ec67ed221ec7cd5b57243d6d1f042fcebd00eceec8d7ecf
+
+=== 231 format/decorator-in-a-template-expression.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected character '@'\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 14,
+		"character": 14
+	},
+	"end": {
+		"line": 1,
+		"column": 14,
+		"character": 14
+	}
+}
+
 === 65 lint-env/no-sveltekit/src/nav.svelte	ast.sha256
 6fdd3da724fa219e6880005538bf386aa313ae1c9c1577ca3dc323de1b91260f
 
@@ -6437,6 +6456,47 @@ fcf546b9a7490fb28e408bbc2c875c8d6a853fe4fa948dda646324c6987700c7
 === 65 pattern/class-member-name.svelte	ast.sha256
 8c571089b2ae81701ed13836fc137e8db22cf692dda7fda80458dfd66ec04f6f
 
+=== 65 pattern/css/a-markup-comment-in-a-block.svelte	ast.sha256
+a8e44fb838cf3870941872ef9f75df4af327e0c92cf019d1da8cb7c5965de4aa
+
+=== 254 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 5,
+		"column": 2,
+		"character": 47
+	},
+	"end": {
+		"line": 5,
+		"column": 2,
+		"character": 47
+	}
+}
+
+=== 254 pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 4,
+		"column": 5,
+		"character": 33
+	},
+	"end": {
+		"line": 4,
+		"column": 5,
+		"character": 33
+	}
+}
+
+=== 65 pattern/css/a-markup-comment-right-after-a-rule.svelte	ast.sha256
+bca7bfc0acffc5f27c8fb60b91a0b13cf5f8ea70caedd4c31b740107965efd57
+
+=== 65 pattern/css/a-rule-between-markup-comment-tokens.svelte	ast.sha256
+75640e2b2f24e9123bc1ff95d4bb6655ff405610ffd80a022888b323ffaca654
+
 === 65 pattern/css/attribute-selector-value-escapes.svelte	ast.sha256
 746aebe9cd65807a0bb08407108ca3b09a8df05ad907cd753ef457a9c90d74cd
 
@@ -6477,6 +6537,9 @@ e76aa0dbf346e285aa354251fb591e6e6f7c3790215d584727ef2f4471a0e1d8
 		"character": 117
 	}
 }
+
+=== 65 pattern/css/lone-markup-comment-tokens.svelte	ast.sha256
+84ea128e8a03ccbd983195566748bf48f888eb71c213992f167c5a355be5e09c
 
 === 65 pattern/css/value-ends-outside-strings-and-urls.svelte	ast.sha256
 9074da26d5d74e7b1a30db4f46c55eaaac868936b18418ebbbc93fcb6e75e67f
