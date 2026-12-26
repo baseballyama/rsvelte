@@ -10,19 +10,23 @@ use crate::TypeScriptReader;
 
 mod arguments;
 mod lexer;
+mod modifiers;
 mod number;
 use arguments::{ARGUMENTS_IN_STATIC_BLOCK, in_static_block};
 pub(crate) use lexer::lexer_failure;
+pub(crate) use modifiers::Heads;
 pub(crate) use number::shorter_number;
 use number::stops_after_number;
 
-/// Whether a host reports `error`, in the part whose tree `visit` walks: not when its code is one
-/// of `unchecked`, the rules the host's parser does not check, nor, for a host that reads as
-/// acorn, with `reader` reading its TypeScript, where acorn reads the text oxc rejects.
+/// Whether a host reports `error`, in the part whose tree `visit` walks and whose class members'
+/// and parameters' heads are `heads`: not when its code is one of `unchecked`, the rules the
+/// host's parser does not check, nor, for a host that reads as acorn, with `reader` reading its
+/// TypeScript, where acorn reads the text oxc rejects.
 pub(crate) fn reported(
     error: &OxcDiagnostic,
     unchecked: &[&str],
     reader: Option<TypeScriptReader>,
+    heads: &Heads<'_>,
     visit: impl FnOnce(&mut Locator),
 ) -> bool {
     let number = (error.code.scope.as_deref() == Some("TS"))
@@ -32,7 +36,8 @@ pub(crate) fn reported(
         return reader.is_none() || in_static_block(error, visit);
     }
     number.is_none_or(|number| {
-        let accepted = reader.is_some_and(|reader| acorn_accepts(error, number, reader, visit));
+        let accepted =
+            reader.is_some_and(|reader| acorn_accepts(error, number, reader, heads, visit));
         !(unchecked.contains(&number) || accepted)
     })
 }
@@ -43,6 +48,7 @@ fn acorn_accepts(
     error: &OxcDiagnostic,
     number: &str,
     reader: TypeScriptReader,
+    heads: &Heads<'_>,
     visit: impl FnOnce(&mut Locator),
 ) -> bool {
     let Some(label) = error.labels.first() else {
@@ -108,6 +114,10 @@ fn acorn_accepts(
                 Some((_, AstType::TSTypeAliasDeclaration)) => !locator.first_is_type,
                 _ => false,
             }
+        }
+        // The order and the pairs of a class member's modifiers, which each reader checks its way.
+        number if modifiers::rules(reader).contains(&number) => {
+            modifiers::accepted(start, reader, heads, visit)
         }
         _ => false,
     }

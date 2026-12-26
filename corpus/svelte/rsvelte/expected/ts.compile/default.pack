@@ -433,6 +433,15 @@ var O;
 })(O || (O = {}));
 export const y = N.b;
 
+=== 119 pattern/module-class-modifier-orders.svelte.ts	js
+export class Counter {
+    start = 1;
+    static create() {
+        return new Counter();
+    }
+    async load() { }
+}
+
 === 14 pattern/module-declare-module.svelte.ts	js
 "use strict";
 
