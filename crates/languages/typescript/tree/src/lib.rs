@@ -95,7 +95,7 @@ struct Trees<'a> {
         reason = "a thin pointer keeps every tree one word smaller"
     )]
     unchecked_errors: Option<Box<Vec<SyntaxError>>>,
-    as_acorn: bool,
+    as_acorn: Option<TypeScriptReader>,
 }
 
 /// The trees parsed from one document, and the arena that holds them.
@@ -260,6 +260,12 @@ impl Tree {
         (self.0.borrow_dependent().rare.as_ref()).is_some_and(|rare| {
             (rare.unread_by_acorn_parts.iter()).any(|part| part.start <= at && at < part.end)
         })
+    }
+
+    /// Whether a host reads the TypeScript parts as acorn reads what erasing their types leaves.
+    #[must_use]
+    pub fn erases_typescript(&self) -> bool {
+        self.0.borrow_dependent().as_acorn == Some(TypeScriptReader::Erasing)
     }
 
     #[must_use]
