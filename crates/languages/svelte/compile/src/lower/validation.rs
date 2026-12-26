@@ -109,13 +109,14 @@ pub(crate) enum Unit {
 
 impl Unit {
     /// Whether the erasure before upstream's analysis removes `element` from its class:
-    /// `remove_typescript_nodes` removes a `declare` field and an abstract method. A module's is
-    /// done.
+    /// `remove_typescript_nodes` removes an index signature, a `declare` or abstract field and a
+    /// method without a body. A module's is done.
     pub(crate) fn erases_member(self, element: &ClassElement<'_>) -> bool {
         self == Self::Component
             && match element {
-                ClassElement::PropertyDefinition(p) => p.declare,
-                ClassElement::MethodDefinition(m) => m.r#type.is_abstract(),
+                ClassElement::TSIndexSignature(_) => true,
+                ClassElement::PropertyDefinition(p) => p.declare || p.r#type.is_abstract(),
+                ClassElement::MethodDefinition(m) => m.value.body.is_none(),
                 _ => false,
             }
     }
