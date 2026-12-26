@@ -1477,6 +1477,9 @@ return 1 /* c */ 2
 	if (a) return )
 </script>
 
+=== 25 errors/js_parse_error_suggests_lang_ts.svelte	svelte	runes	rejected
+<p>{value as string}</p>
+
 === 75 errors/js_parse_error_unassignable_target_with_inner_error.svelte	svelte	runes	rejected
 <script>
 	(() => yield) = 1;

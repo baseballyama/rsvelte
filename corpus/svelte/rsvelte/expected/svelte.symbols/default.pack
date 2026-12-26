@@ -133,6 +133,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 112 errors/js_parse_error_return_outside_function_typescript.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 108 errors/js_parse_error_suggests_lang_ts.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":24}}}]
 === 112 errors/js_parse_error_unassignable_target_with_inner_error.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":9}}}]
 === 112 errors/props_invalid_identifier.svelte	symbols.json

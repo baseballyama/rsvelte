@@ -423,6 +423,10 @@
 0:1 0:7 0:1-0:7 2:2-2:8
 2:2 2:8 0:1-0:7 2:2-2:8
 
+=== 54 errors/js_parse_error_suggests_lang_ts.svelte	linked-editing.txt
+0:1 0:2 0:1-0:2 0:22-0:23
+0:22 0:23 0:1-0:2 0:22-0:23
+
 === 48 errors/js_parse_error_unassignable_target_with_inner_error.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 5:2-5:8
 5:2 5:8 0:1-0:7 5:2-5:8

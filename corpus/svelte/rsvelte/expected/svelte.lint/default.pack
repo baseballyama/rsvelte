@@ -630,6 +630,9 @@
 === 47 errors/js_parse_error_return_outside_function_typescript.svelte	lint.txt
 2:15 - - "Parsing error: Expression expected."
 
+=== 119 errors/js_parse_error_suggests_lang_ts.svelte	lint.txt
+1:10 - - "Parsing error: Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error"
+
 === 533 errors/js_parse_error_unassignable_target_with_inner_error.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:14 no-undef "'yield' is not defined."

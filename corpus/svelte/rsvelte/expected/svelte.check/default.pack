@@ -1056,6 +1056,22 @@
 	}
 ]
 
+=== 232 errors/js_parse_error_suggests_lang_ts.svelte	json
+[
+	{
+		"code": -1,
+		"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+		"start": {
+			"line": 0,
+			"character": 10
+		},
+		"end": {
+			"line": 0,
+			"character": 10
+		}
+	}
+]
+
 === 246 errors/js_parse_error_unassignable_target_with_inner_error.svelte	json
 [
 	{

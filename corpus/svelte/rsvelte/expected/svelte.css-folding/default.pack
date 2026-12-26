@@ -135,6 +135,8 @@
 []
 === 2 errors/js_parse_error_return_outside_function_typescript.svelte	folding.json
 []
+=== 2 errors/js_parse_error_suggests_lang_ts.svelte	folding.json
+[]
 === 2 errors/js_parse_error_unassignable_target_with_inner_error.svelte	folding.json
 []
 === 2 errors/props_invalid_identifier.svelte	folding.json

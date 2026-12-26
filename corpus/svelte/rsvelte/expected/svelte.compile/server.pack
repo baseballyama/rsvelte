@@ -1220,6 +1220,22 @@ export default function A11y_incorrect_aria_attribute_type_idlist($$renderer) {
 	}
 }
 
+=== 262 errors/js_parse_error_suggests_lang_ts.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	},
+	"end": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	}
+}
+
 === 236 errors/js_parse_error_unassignable_target_with_inner_error.svelte	error.json
 {
 	"code": "js_parse_error",
