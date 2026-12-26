@@ -127,6 +127,25 @@
 	}
 ]
 
+=== 3 check/generic-conditional-inference/project/src/Generic.svelte	json
+[]
+
+=== 196 check/generic-conditional-inference/project/src/Use.svelte	json
+[
+	{
+		"code": 2322,
+		"message": "Type 'number' is not assignable to type 'unknown[]'.",
+		"start": {
+			"line": 16,
+			"character": 19
+		},
+		"end": {
+			"line": 16,
+			"character": 23
+		}
+	}
+]
+
 === 3 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	json
 []
 

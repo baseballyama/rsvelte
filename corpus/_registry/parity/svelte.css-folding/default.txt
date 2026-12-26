@@ -1,4 +1,4 @@
-# svelte.css-folding/default: 33525 match
+# svelte.css-folding/default: 33527 match
 svelte/appwrite-console/src/lib/components/code.svelte	refused
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	refused
 svelte/appwrite-console/src/lib/components/csvExportBox.svelte	refused

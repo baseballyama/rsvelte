@@ -11,16 +11,14 @@ use super::{Builder, Node, NodeIdentifier, Result, refuse};
 
 impl Builder<'_> {
     /// `new (__rsvelte_component(C))({ target, props: properties })`, as svelte2tsx constructs
-    /// the component, with the name it gives the component when
-    /// the snippets' names are declared from its props or its instance is checked. A call that
-    /// `constructs` makes the instance, of the generics its props infer.
+    /// the component, with the name it gives the component when the snippets' names are declared
+    /// from its props or its instance is checked.
     pub(super) fn component_call(
         &mut self,
         (component, name): (Option<ExpressionIdentifier>, Span),
         properties: NodeIdentifier,
         snippets: Range,
         name_it: bool,
-        constructs: bool,
     ) -> (NodeIdentifier, Option<NodeIdentifier>) {
         // svelte-check reports that the value is no component at the component's expression, and
         // that it constructs nothing at the tag name's last character, or after the expression
@@ -52,14 +50,6 @@ impl Builder<'_> {
         });
         if let Some(name) = named {
             callee = name;
-        }
-        if constructs {
-            let bind_this = self.tree.push(Node::Identifier("__rsvelte_bind_this"));
-            let arguments = self.tree.list(&[callee]);
-            callee = self.tree.push(Node::Call {
-                callee: bind_this,
-                arguments,
-            });
         }
         let target = self.tree.push(Node::Identifier("__rsvelte_target"));
         let target = self.tree.push(Node::Call {
