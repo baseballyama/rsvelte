@@ -14,14 +14,17 @@
 		"compiler.browser.js",
 		"compiler-api.js",
 		"wasm-binding.js",
+		"tools.browser.js",
 		"source-map.js",
 		"syntax-tree.js",
 		"compiler.d.ts",
 		"check.js",
 		"check.d.ts",
 		"format.js",
+		"format.browser.js",
 		"format.d.ts",
 		"lint.js",
+		"lint.browser.js",
 		"lint.d.ts",
 		"eslint-plugin/build-from-oxlint-config.cjs",
 		"eslint-plugin/configs.cjs",
@@ -33,11 +36,14 @@
 		"eslint-plugin/rules-by-scope.d.cts",
 		"eslint-plugin/rules.json",
 		"generated/wasm/rsvelte.js",
-		"generated/wasm/rsvelte_bg.wasm"
+		"generated/wasm/rsvelte_bg.wasm",
+		"generated/wasm/rsvelte_tools.js",
+		"generated/wasm/rsvelte_tools_bg.wasm"
 	],
 	"type": "module",
 	"imports": {
-		"#wasm": "./generated/wasm/rsvelte.js"
+		"#wasm": "./generated/wasm/rsvelte.js",
+		"#wasm-tools": "./generated/wasm/rsvelte_tools.js"
 	},
 	"exports": {
 		"./compiler": {
@@ -51,10 +57,12 @@
 		},
 		"./format": {
 			"types": "./format.d.ts",
+			"browser": "./format.browser.js",
 			"default": "./format.js"
 		},
 		"./lint": {
 			"types": "./lint.d.ts",
+			"browser": "./lint.browser.js",
 			"default": "./lint.js"
 		},
 		"./eslint-plugin": {
@@ -74,7 +82,7 @@
 	"scripts": {
 		"generate": "node scripts/generate.ts",
 		"test:wasm": "node --test compiler-api.test.ts compiler.test.ts bundle.test.ts",
-		"test:browser": "node --conditions=browser --import ./browser.ts --test compiler.test.ts",
+		"test:browser": "node --conditions=browser --import ./browser.ts --test compiler.test.ts tools.browser.test.ts",
 		"typecheck": "rsvelte typecheck",
 		"test:eslint-plugin": "node --test eslint-plugin/*.test.ts"
 	},

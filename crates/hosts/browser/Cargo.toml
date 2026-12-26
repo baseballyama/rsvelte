@@ -12,9 +12,19 @@ crate-type = ["cdylib", "rlib"]
 
 [features]
 default = ["playground"]
-# The site's playground: every language's tasks, with the trees and facts each task computed. The
-# package builds without it, for `compile` and `compileModule` alone.
+# The npm package builds a module from each of these two, so that a page that only compiles does not
+# download the linter: `@rsvelte/rsvelte/compiler`, and `@rsvelte/rsvelte/format` with `/lint`.
+compiler = ["dep:rsvelte_svelte_compile"]
+tools = [
+  "dep:oxc_diagnostics",
+  "dep:oxfmt",
+  "dep:rsvelte_oxc_extension",
+  "dep:rsvelte_svelte_lint",
+  "dep:serde_json",
+]
+# The site's playground: every language's tasks, with the trees and facts each task computed.
 playground = [
+  "compiler",
   "rsvelte_kernel/trace-artifacts",
   "dep:rsvelte_plugin_interface",
   "dep:rsvelte_typescript_compile",
@@ -33,8 +43,12 @@ playground = [
 
 [dependencies]
 rsvelte_kernel.workspace = true
-rsvelte_svelte_compile.workspace = true
+rsvelte_svelte_compile = { workspace = true, optional = true }
 wasm-bindgen = "=0.2.130"
+oxc_diagnostics = { workspace = true, optional = true }
+oxfmt = { workspace = true, optional = true }
+rsvelte_oxc_extension = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
 rsvelte_plugin_interface = { workspace = true, optional = true }
 rsvelte_typescript_compile = { workspace = true, optional = true }
 rsvelte_typescript_format = { workspace = true, optional = true }
