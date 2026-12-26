@@ -30455,6 +30455,11 @@ Rule: "svelte/consistent-selector-style"
 
 === 0 pattern/module-top-level-return.svelte.ts	lint.txt
 
+=== 189 pattern/module-type-keyword-declaration-names.svelte.ts	lint.txt
+3:11 3:18 no-unused-vars "'unknown' is defined but never used."
+4:6 4:12 no-unused-vars "'object' is defined but never used."
+5:19 5:25 no-unused-vars "'symbol' is defined but never used."
+
 === 1123 pattern/nested-derived-shadows-prop.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -30646,6 +30651,19 @@ Rule: "svelte/consistent-selector-style"
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:2 5:9 no-undef "'console' is not defined."
+
+=== 809 pattern/type-keyword-declaration-names.svelte	lint.txt
+1:1 8:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+4:12 4:19 no-unused-vars "'unknown' is defined but never used."
+5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+5:7 5:13 no-unused-vars "'object' is defined but never used."
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:13 6:19 no-unused-vars "'symbol' is defined but never used."
+7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+7:2 7:9 no-undef "'console' is not defined."
 
 === 1378 pattern/typescript-assertion-write-targets.svelte	lint.txt
 1:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."

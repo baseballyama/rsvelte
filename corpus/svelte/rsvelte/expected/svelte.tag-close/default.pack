@@ -15464,6 +15464,9 @@
 === 17 pattern/ts-class-generator-method-signature.svelte	tag-close.txt
 0:18 $0</script>
 
+=== 17 pattern/type-keyword-declaration-names.svelte	tag-close.txt
+0:18 $0</script>
+
 === 17 pattern/typescript-assertion-write-targets.svelte	tag-close.txt
 0:18 $0</script>
 

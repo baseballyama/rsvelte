@@ -9819,5 +9819,7 @@ https://svelte.dev/e/block_unclosed
 
 === 0 pattern/ts-class-generator-method-signature.svelte	hover.txt
 
+=== 0 pattern/type-keyword-declaration-names.svelte	hover.txt
+
 === 0 pattern/typescript-assertion-write-targets.svelte	hover.txt
 

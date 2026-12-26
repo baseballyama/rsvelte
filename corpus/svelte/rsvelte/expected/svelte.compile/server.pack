@@ -81001,6 +81001,20 @@ export default function Ts_class_generator_method_signature($$renderer) {
 
 	console.log(C);
 }
+=== 266 pattern/type-keyword-declaration-names.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Type_keyword_declaration_names($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		class any {}
+
+		const C = class never {};
+
+		function f() {}
+
+		console.log(new any(), C, f);
+	});
+}
 === 753 pattern/typescript-assertion-write-targets.svelte	js
 import * as $ from 'svelte/internal/server';
 import { writable } from 'svelte/store';

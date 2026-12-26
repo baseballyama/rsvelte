@@ -76101,6 +76101,8 @@ https://svelte.dev/e/block_unclosed
 
 === 0 pattern/ts-class-generator-method-signature.svelte	selection.txt
 
+=== 0 pattern/type-keyword-declaration-names.svelte	selection.txt
+
 === 305 pattern/typescript-assertion-write-targets.svelte	selection.txt
 14:9 14:9-15:0
 15:0 14:9-15:0
