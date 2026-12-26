@@ -288,7 +288,6 @@ pub(super) fn lower_prepared<'c, 'o>(
         stylesheet.is_some(),
         props_id,
     );
-    let func = super::script::with_prologue(b, func, input.component);
     let registration = context.custom_element_registration(&exports);
     let development = facts.development;
     let hot = development.hmr.then(|| context.hot_replacement());

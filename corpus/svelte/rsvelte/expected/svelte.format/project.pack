@@ -45173,6 +45173,17 @@ const fitted = fit();
 
 <button on:click={move}>{options.top}: {fitted.top}</button>
 
+=== 160 pattern/literal-member-object.svelte	svelte
+<script>
+'use strict';
+let { x } = $props();
+let a = 'a'.length + /a/.test(x) + (1).toFixed();
+('not a directive');
+$effect(() => {});
+</script>
+
+<p>{x}{a}</p>
+
 === 212 pattern/matrix/const-shadow/await-then-body.svelte	svelte
 <script>
 let value = $state(0);

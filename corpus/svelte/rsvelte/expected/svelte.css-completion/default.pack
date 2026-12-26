@@ -11480,6 +11480,8 @@ https://svelte.dev/e/js_parse_error
 
 === 0 pattern/legacy-state-member-local-shadow.svelte	completion.txt
 
+=== 0 pattern/literal-member-object.svelte	completion.txt
+
 === 0 pattern/matrix/const-shadow/await-then-body.svelte	completion.txt
 
 === 0 pattern/matrix/const-shadow/boundary-children.svelte	completion.txt

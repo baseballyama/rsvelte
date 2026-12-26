@@ -128740,6 +128740,52 @@ export default Legacy_state_member_local_shadow;
 	}
 ]
 
+=== 794 pattern/literal-member-object.svelte	js
+Literal_member_object[$.FILENAME] = 'pattern/literal-member-object.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Literal_member_object($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			"use strict";
+
+			let { x } = $$props;
+			let a = ("a").length + (/a/).test(x) + (1).toFixed();
+
+			("not a directive");
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 9, 0);
+			$$renderer.push(`${$.escape(x)}${$.escape(a)}</p>`);
+			$.pop_element();
+		},
+		Literal_member_object
+	);
+}
+
+Literal_member_object.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Literal_member_object;
+=== 362 pattern/literal-member-object.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `x`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 4,
+			"column": 31,
+			"character": 78
+		},
+		"end": {
+			"line": 4,
+			"column": 32,
+			"character": 79
+		}
+	}
+]
+
 === 1010 pattern/matrix/const-shadow/await-then-body.svelte	js
 Await_then_body[$.FILENAME] = 'pattern/matrix/const-shadow/await-then-body.svelte';
 

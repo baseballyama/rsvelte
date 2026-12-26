@@ -1,4 +1,4 @@
-# svelte.compileModule/client-dev: 5658 match
+# svelte.compileModule/client-dev: 5660 match
 svelte/bits-ui/docs/src/lib/utils/use-toc.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/utils/key.svelte.ts	mismatch
 svelte/networking-toolbox/src/lib/composables/useValidation.svelte.ts	mismatch
@@ -104,6 +104,8 @@ svelte/rsvelte-tests-core-3/with_statement_strict_mode/with_statement_in_svelte_
 svelte/rsvelte/errors/js_parse_error_class_expression_named_eval.svelte.js	js-equivalent
 svelte/rsvelte/errors/js_parse_error_parenthesized_statement.svelte.js	js-equivalent
 svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte.js	js-equivalent
+svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.js	js-equivalent
+svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.ts	js-equivalent
 svelte/rsvelte/pattern/adversarial/typescript/ts-namespace-emit-shape.svelte.ts	mismatch
 svelte/rsvelte/pattern/module-duplicate-export-after-erasure.svelte.ts	js-equivalent
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	js-equivalent
@@ -359,7 +361,7 @@ svelte/typescript/externalModules/esnext/esnextmodulekindWithES5Target.svelte.ts
 svelte/typescript/externalModules/esnext/esnextmodulekindWithES5Target11.svelte.ts	unexpected
 svelte/typescript/externalModules/esnext/esnextmodulekindWithES5Target3.svelte.ts	unexpected
 svelte/typescript/externalModules/exportNonInitializedVariablesInIfThenStatementNoCrash1.svelte.ts	js-equivalent
-svelte/typescript/externalModules/exportNonLocalDeclarations.svelte.ts	mismatch
+svelte/typescript/externalModules/exportNonLocalDeclarations.svelte.ts	js-equivalent
 svelte/typescript/externalModules/multipleExportDefault3.svelte.ts	js-equivalent
 svelte/typescript/externalModules/multipleExportDefault6.svelte.ts	js-equivalent
 svelte/typescript/externalModules/topLevelAwaitErrors.2.svelte.ts	js-equivalent

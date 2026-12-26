@@ -32866,6 +32866,12 @@ https://svelte.dev/e/js_parse_error
 16:8 261 0 48b0cb2c8b5e1de7
 16:53 127 0 84c4d3c2617623c6
 
+=== 109 pattern/literal-member-object.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+6:2 127 0 01f0e27f3ae630d6
+8:1 131 0 e18293251f5655d2
+8:11 127 0 8e03e96fc4294173
+
 === 191 pattern/matrix/const-shadow/await-then-body.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
 3:2 127 0 b33a8b9185ae0ff7

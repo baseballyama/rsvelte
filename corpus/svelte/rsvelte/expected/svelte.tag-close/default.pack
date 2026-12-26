@@ -14983,6 +14983,10 @@
 0:8 $0</script>
 16:24 $0</button>
 
+=== 27 pattern/literal-member-object.svelte	tag-close.txt
+0:8 $0</script>
+8:3 $0</p>
+
 === 27 pattern/matrix/const-shadow/await-then-body.svelte	tag-close.txt
 0:8 $0</script>
 9:4 $0</p>

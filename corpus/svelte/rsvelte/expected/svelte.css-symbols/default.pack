@@ -5467,6 +5467,8 @@
 []
 === 2 pattern/legacy-state-member-local-shadow.svelte	symbols.json
 []
+=== 2 pattern/literal-member-object.svelte	symbols.json
+[]
 === 2 pattern/matrix/const-shadow/await-then-body.svelte	symbols.json
 []
 === 2 pattern/matrix/const-shadow/boundary-children.svelte	symbols.json

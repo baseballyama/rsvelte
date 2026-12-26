@@ -28,7 +28,7 @@ pub(crate) fn lower_module<'o>(
     target: Target,
     dev: bool,
     allocator: &'o Allocator,
-) -> Result<Program<'o>, Diagnostic> {
+) -> Result<super::Output<'o>, Diagnostic> {
     let validated = validate_unit(input, res, Unit::Module)?;
     check_runes(input, res, Unit::Module, (target, dev), false)?;
     let component = &input.component;
@@ -90,7 +90,10 @@ pub(crate) fn lower_module<'o>(
             builder::import(&b, None, "svelte/internal/flags/tracing"),
         );
     }
-    Ok(out)
+    Ok(super::Output {
+        program: out,
+        directives: b.directives(),
+    })
 }
 
 /// TypeScript's emit of a `.svelte.ts` module, which upstream reads instead of the module: enums
@@ -134,7 +137,8 @@ fn typescript_emit<'o>(
     if !module {
         // TypeScript reads a directive by its value, escapes and all.
         if !(source.directives.iter()).any(|d| d.expression.value == "use strict") {
-            out.body.insert(0, b.statement(b.string("use strict")));
+            out.body
+                .insert(0, b.moved_directive(SPAN, b.string("use strict")));
         }
     } else if !out.body.iter().any(Statement::is_module_declaration) {
         let nothing =

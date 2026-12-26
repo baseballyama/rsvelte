@@ -20364,6 +20364,11 @@ Rule: "svelte/valid-compile"
 === 121 pattern/adversarial/modules/module-ts-runes.svelte.ts	lint.txt
 14:25 14:45 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Map class. Use SvelteMap instead."
 
+=== 47 pattern/adversarial/modules/module-undefined-export.svelte.js	lint.txt
+4:10 4:17 no-undef "'missing' is not defined."
+
+=== 0 pattern/adversarial/modules/module-undefined-export.svelte.ts	lint.txt
+
 === 136 pattern/adversarial/modules/module-with-only-runes.svelte.js	lint.txt
 5:11 5:47 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
 
@@ -29851,6 +29856,18 @@ Rule: "svelte/consistent-selector-style"
 17:1 17:25 svelte/button-has-type "Missing an explicit type attribute for button."
 17:9 17:24 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
+=== 705 pattern/literal-member-object.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+4:6 4:7 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
+4:32 4:33 svelte/valid-compile "This reference only captures the initial value of `x`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
+=== 41 pattern/literal-member-object.svelte.js	lint.txt
+4:11 4:12 no-undef "'s' is not defined."
+
 === 829 pattern/matrix/const-shadow/await-then-body.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -30441,6 +30458,8 @@ Rule: "svelte/consistent-selector-style"
 
 === 89 pattern/module-legacy-octal-escape-in-a-script.svelte.ts	lint.txt
 1:1 - - "Parsing error: Octal escape sequences are not allowed. Use the syntax '\\x01'."
+
+=== 0 pattern/module-optional-chain-assertion.svelte.ts	lint.txt
 
 === 141 pattern/module-prologue-script.svelte.js	lint.txt
 2:5 2:6 no-unused-vars "'a' is assigned a value but never used."

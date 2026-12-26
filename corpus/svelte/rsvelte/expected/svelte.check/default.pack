@@ -11198,6 +11198,9 @@
 === 3 pattern/legacy-state-member-local-shadow.svelte	json
 []
 
+=== 3 pattern/literal-member-object.svelte	json
+[]
+
 === 3 pattern/matrix/const-shadow/await-then-body.svelte	json
 []
 

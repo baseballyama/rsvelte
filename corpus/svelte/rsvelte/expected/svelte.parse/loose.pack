@@ -9411,6 +9411,9 @@ bc1d0d12dd65497438f856f2d49e3733abad338972fe26cf1c0330360bab91ca
 === 65 pattern/legacy-state-member-local-shadow.svelte	ast.sha256
 9332a1e84def77b0d4e963f2f83d6886a40fce169175ed708ebd5d109e2b3d68
 
+=== 65 pattern/literal-member-object.svelte	ast.sha256
+3a41175099d3d8eca9c3cb96010bb77d77974600d1bbdca364224389940755dc
+
 === 65 pattern/matrix/const-shadow/await-then-body.svelte	ast.sha256
 e5f4c4ca99c68ecd02b6aa0d957343a477ad7bab7f9a30c26917bb28f1e58cbe
 
