@@ -28,6 +28,7 @@ use tower_lsp_server::jsonrpc::Result;
 mod colors;
 mod compiled;
 mod completion;
+mod extract;
 mod file_references;
 mod file_rename;
 mod ignore;
@@ -60,6 +61,7 @@ pub(super) const METHODS: &[&str] = &[
     compiled::METHOD,
     file_references::METHOD,
     sveltekit_files::METHOD,
+    extract::METHOD,
 ];
 
 /// The capabilities that tell the editor the server answers [`METHODS`].

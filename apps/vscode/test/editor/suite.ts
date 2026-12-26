@@ -158,4 +158,18 @@ export async function run(): Promise<void> {
 	const page = vscode.Uri.joinPath(folder.uri, 'src/routes/about/+page.svelte');
 	const written = new TextDecoder().decode(await vscode.workspace.fs.readFile(page));
 	assert.match(written, /let \{ data \}/);
+
+	// The selected markup moves to a new component, which the component then imports.
+	const extracting = await vscode.window.showTextDocument(format);
+	const bold = format.getText().indexOf('<b></b>');
+	extracting.selection = new vscode.Selection(format.positionAt(bold), format.positionAt(bold + 7));
+	await vscode.commands.executeCommand('rsvelte.extractComponent', 'Bold');
+	await until('the extracted component', () =>
+		format.getText().includes('<Bold></Bold>') ? true : undefined,
+	);
+	assert.match(format.getText(), /import Bold from '\.\/Bold\.svelte';/);
+	const extracted = vscode.Uri.joinPath(folder.uri, 'src/Bold.svelte');
+	const component = (await vscode.workspace.openTextDocument(extracted)).getText();
+	assert.ok(component.startsWith('<script>'), component);
+	assert.ok(component.includes('<b></b>'), component);
 }
