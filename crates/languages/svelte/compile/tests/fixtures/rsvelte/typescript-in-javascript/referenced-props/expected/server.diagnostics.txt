@@ -1,2 +1,2 @@
-error js_parse_error 2:14-2:14 Expected `,` but found `:`
+error js_parse_error 2:14-2:14 Expected `,` but found `:` (did you forget to add `lang="ts"`?)
     https://svelte.dev/e/js_parse_error

@@ -141,6 +141,8 @@
 
 === 0 errors/js_parse_error_return_outside_function_typescript.svelte	colors.txt
 
+=== 0 errors/js_parse_error_suggests_lang_ts.svelte	colors.txt
+
 === 0 errors/js_parse_error_unassignable_target_with_inner_error.svelte	colors.txt
 
 === 0 errors/props_invalid_identifier.svelte	colors.txt

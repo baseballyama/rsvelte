@@ -26,6 +26,7 @@ mod snippet;
 mod tag;
 mod template;
 mod token;
+mod typescript_suggestion;
 mod whitespace;
 
 pub use checked_scripts::{CheckedScripts, Languages, checked_scripts};
@@ -208,9 +209,25 @@ fn parse_with(
     markup: Markup,
     recording: Recording,
 ) -> Result<Component, ParseError> {
-    rsvelte_markup_syntax::script_language::parse_guessing_typescript(source_text, |typescript| {
-        parse_as(source_text, scripts, markup, recording, typescript)
-    })
+    let mut typescript_read = false;
+    let parsed = rsvelte_markup_syntax::script_language::parse_guessing_typescript(
+        source_text,
+        |typescript| {
+            typescript_read = typescript;
+            parse_as(source_text, scripts, markup, recording, typescript)
+        },
+    );
+    match parsed {
+        Err(error)
+            if !typescript_read && scripts == Scripts::Read && markup == Markup::Compiler =>
+        {
+            Err(typescript_suggestion::suggest_typescript(
+                source_text,
+                error,
+            ))
+        }
+        parsed => parsed,
+    }
 }
 
 /// The component, its expressions read as TypeScript or not, and the language its first script
