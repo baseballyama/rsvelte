@@ -46394,6 +46394,16 @@ class C {
 console.log(C);
 </script>
 
+=== 160 pattern/type-keyword-declaration-names.svelte	svelte
+<script lang="ts">
+class any {}
+const C = class never {};
+interface unknown {}
+type object = 1;
+function f<symbol>() {}
+console.log(new any(), C, f);
+</script>
+
 === 500 pattern/typescript-assertion-write-targets.svelte	svelte
 <script lang="ts">
 import { writable } from 'svelte/store';

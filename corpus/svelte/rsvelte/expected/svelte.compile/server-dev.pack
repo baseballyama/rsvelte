@@ -132558,6 +132558,31 @@ Ts_class_generator_method_signature.render = function () {
 };
 
 export default Ts_class_generator_method_signature;
+=== 679 pattern/type-keyword-declaration-names.svelte	js
+Type_keyword_declaration_names[$.FILENAME] = 'pattern/type-keyword-declaration-names.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Type_keyword_declaration_names($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class any {}
+
+			const C = class never {};
+
+			function f() {}
+
+			console.log(new any(), C, f);
+		},
+		Type_keyword_declaration_names
+	);
+}
+
+Type_keyword_declaration_names.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Type_keyword_declaration_names;
 === 1299 pattern/typescript-assertion-write-targets.svelte	js
 Typescript_assertion_write_targets[$.FILENAME] = 'pattern/typescript-assertion-write-targets.svelte';
 

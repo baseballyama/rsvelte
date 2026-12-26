@@ -6339,5 +6339,7 @@
 
 === 0 pattern/ts-class-generator-method-signature.svelte	colors.txt
 
+=== 0 pattern/type-keyword-declaration-names.svelte	colors.txt
+
 === 0 pattern/typescript-assertion-write-targets.svelte	colors.txt
 

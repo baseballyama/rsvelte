@@ -49501,6 +49501,14 @@ if (!ready) {
 }
 return ready;
 
+=== 143 pattern/module-type-keyword-declaration-names.svelte.ts	svelte-module-ts	runes	-
+class any {}
+export const C = class never {};
+interface unknown {}
+type object = 1;
+export function f<symbol>() {}
+export const a = new any();
+
 === 339 pattern/nested-derived-shadows-prop.svelte	svelte	runes	runes
 <script>
 	let { ref = $bindable() } = $props();
@@ -49756,6 +49764,16 @@ x";
 		*m();
 	}
 	console.log(C);
+</script>
+
+=== 166 pattern/type-keyword-declaration-names.svelte	svelte	runes	neutral
+<script lang="ts">
+	class any {}
+	const C = class never {};
+	interface unknown {}
+	type object = 1;
+	function f<symbol>() {}
+	console.log(new any(), C, f);
 </script>
 
 === 493 pattern/typescript-assertion-write-targets.svelte	svelte	runes	runes

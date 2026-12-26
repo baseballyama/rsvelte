@@ -33678,6 +33678,12 @@ https://svelte.dev/e/block_unclosed
 0:14 0 0 e3b0c44298fc1c14
 5:2 127 0 0916492d8e24cee2
 
+=== 107 pattern/type-keyword-declaration-names.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+
 === 193 pattern/typescript-assertion-write-targets.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
 0:8 259 0 b696ece9927ed8b1
