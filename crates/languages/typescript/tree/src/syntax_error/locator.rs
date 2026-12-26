@@ -32,8 +32,10 @@ pub struct Locator {
 pub(super) struct Head {
     pub(super) span: oxc_span::Span,
     pub(super) of: Of,
-    /// Whether the field it is before has an initializer.
+    /// Whether the field it is before has an initializer and a public name.
     pub(super) initialized: bool,
+    /// Whether the field it is before has a type annotation.
+    pub(super) typed: bool,
 }
 
 /// What a head is before.
@@ -352,30 +354,29 @@ fn head(kind: AstKind<'_>) -> Option<Head> {
             .last()
             .map_or(start, |decorator| decorator.span.end)
     };
-    let (start, end, of, initialized) = match kind {
+    let field = |key: &oxc_ast::ast::PropertyKey<'_>, value: bool, typed: bool| {
+        (Of::Field, value && !key.is_private_identifier(), typed)
+    };
+    let (start, end, (of, initialized, typed)) = match kind {
         AstKind::MethodDefinition(it) => (
             after(&it.decorators, it.span.start),
             it.key.span(),
-            Of::Method,
-            false,
+            (Of::Method, false, false),
         ),
         AstKind::PropertyDefinition(it) => (
             after(&it.decorators, it.span.start),
             it.key.span(),
-            Of::Field,
-            it.value.is_some(),
+            field(&it.key, it.value.is_some(), it.type_annotation.is_some()),
         ),
         AstKind::AccessorProperty(it) => (
             after(&it.decorators, it.span.start),
             it.key.span(),
-            Of::Field,
-            it.value.is_some(),
+            field(&it.key, it.value.is_some(), it.type_annotation.is_some()),
         ),
         AstKind::FormalParameter(it) => (
             after(&it.decorators, it.span.start),
             it.pattern.span(),
-            Of::Parameter,
-            false,
+            (Of::Parameter, false, false),
         ),
         _ => return None,
     };
@@ -383,6 +384,7 @@ fn head(kind: AstKind<'_>) -> Option<Head> {
         span: oxc_span::Span::new(start, end.start),
         of,
         initialized,
+        typed,
     })
 }
 

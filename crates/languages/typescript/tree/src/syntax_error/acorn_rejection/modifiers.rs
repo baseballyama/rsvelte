@@ -87,8 +87,10 @@ pub(super) fn accepted(
     }
     match reader {
         TypeScriptReader::AcornTypescript => {
-            // acorn-typescript refuses an initializer in an ambient context.
-            let ambient_value = head.initialized && words.contains(&Kind::Declare);
+            // acorn-typescript refuses an ambient field's initializer, unless the field is
+            // `readonly` without a type.
+            let constant = words.contains(&Kind::Readonly) && !head.typed;
+            let ambient_value = head.initialized && words.contains(&Kind::Declare) && !constant;
             head.of != Of::Parameter && !ambient_value && acorn_typescript(&words, head.of)
         }
         TypeScriptReader::Erasing => {

@@ -26,6 +26,8 @@ fn acorn_typescript_reads_the_modifiers_in_the_orders_it_allows() {
         "abstract async m(): void;",
         "protected abstract m(): void;",
         "declare accessor x: number;",
+        "declare accessor readonly x = 1;",
+        "accessor declare readonly x = 1;",
     ] {
         let text = format!("abstract class C {{ {member} }}");
         assert!(
@@ -50,6 +52,7 @@ fn acorn_typescript_rejects_the_modifiers_in_the_orders_it_does_not_allow() {
         "accessor declare x = 1;",
         "public declare accessor x = 1;",
         "static declare accessor x = 1;",
+        "declare accessor readonly x: number = 1;",
     ] {
         let text = format!("abstract class C extends B {{ {member} }}");
         assert!(
