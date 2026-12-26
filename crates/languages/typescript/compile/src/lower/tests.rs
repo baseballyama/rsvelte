@@ -300,3 +300,30 @@ fn an_exported_destructuring_reads_what_its_namespace_exports() {
         ),
     );
 }
+
+#[test]
+fn an_enum_member_reads_a_constant_as_typescript_resolves_its_name() {
+    assert_emits(&[
+        // A function runs later, so a constant declared after it is read.
+        (
+            "export function f() { enum E { A = c, B } return E; }\nconst c = 1;",
+            "export function f() { let E; (function (E) { E[E['A'] = 1] = 'A'; E[E['B'] = 2] = \
+                'B'; })(E || (E = {})); return E; } const c = 1;",
+        ),
+        // Another declaration of a merged namespace exports it, before a name outside.
+        (
+            "const k = 9; namespace M { export const k = 3; }\nnamespace M { export enum E { A = \
+                k, B } }",
+            "'use strict'; const k = 9; var M; (function (M) { M.k = 3; })(M || (M = {})); \
+                (function (M) { let E; (function (E) { E[E['A'] = 3] = 'A'; E[E['B'] = 4] = 'B'; \
+                })(E = M.E || (M.E = {})); })(M || (M = {}));",
+        ),
+        // What it does not export stays its own.
+        (
+            "namespace M { const k = 3; }\nnamespace M { export enum E { A = k, B } }",
+            "'use strict'; var M; (function (M) { const k = 3; })(M || (M = {})); (function (M) { \
+                let E; (function (E) { E[E['A'] = k] = 'A'; E[E['B'] = void 0] = 'B'; })(E = M.E \
+                || (M.E = {})); })(M || (M = {}));",
+        ),
+    ]);
+}

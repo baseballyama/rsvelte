@@ -47,7 +47,6 @@ pub(super) fn member_values(semantic: &Semantic<'_>) -> FxHashMap<SymbolId, Eval
         scoping: semantic.scoping(),
         values: FxHashMap::default(),
         started: FxHashSet::default(),
-        current: None,
     };
     for node in semantic.nodes().iter() {
         if let AstKind::TSEnumDeclaration(declaration) = node.kind() {
@@ -63,9 +62,13 @@ struct Evaluator<'s, 'a> {
     values: FxHashMap<SymbolId, Evaluated>,
     /// The enum bodies whose members are evaluated or being evaluated.
     started: FxHashSet<ScopeId>,
-    /// The enum whose members are being evaluated, whose other declarations' members a bare name
-    /// reads first.
-    current: Option<SymbolId>,
+}
+
+/// Where an expression is evaluated: the member or declarator it initializes, and its scope.
+#[derive(Clone, Copy)]
+struct Location {
+    span: Span,
+    scope: ScopeId,
 }
 
 impl<'a> Evaluator<'_, 'a> {
@@ -75,7 +78,6 @@ impl<'a> Evaluator<'_, 'a> {
         if declaration.declare || !self.started.insert(scope) {
             return;
         }
-        let outer = std::mem::replace(&mut self.current, declaration.id.symbol_id.get());
         let mut auto = Some(0.0);
         for member in &declaration.body.members {
             let evaluated = member.initializer.as_ref().map_or_else(
@@ -83,7 +85,13 @@ impl<'a> Evaluator<'_, 'a> {
                     value: auto.map(Constant::Number),
                     syntactically_string: false,
                 },
-                |initializer| self.evaluate(initializer, member.span),
+                |initializer| {
+                    let location = Location {
+                        span: member.span,
+                        scope,
+                    };
+                    self.evaluate(initializer, location)
+                },
             );
             auto = match evaluated.value {
                 Some(Constant::Number(n)) => Some(n + 1.0),
@@ -96,11 +104,10 @@ impl<'a> Evaluator<'_, 'a> {
                 self.values.insert(symbol, evaluated);
             }
         }
-        self.current = outer;
     }
 
     /// `evaluate`, of `expression` at `location`, which what it reads must be declared before.
-    fn evaluate(&mut self, expression: &Expression<'a>, location: Span) -> Evaluated {
+    fn evaluate(&mut self, expression: &Expression<'a>, location: Location) -> Evaluated {
         let mut syntactically_string = false;
         let value = match expression.without_parentheses() {
             Expression::NumericLiteral(n) => Some(Constant::Number(n.value)),
@@ -185,10 +192,10 @@ impl<'a> Evaluator<'_, 'a> {
 
     /// `evaluateEntityNameExpression` and `evaluateElementAccessExpression`: a member of an enum,
     /// a constant, `NaN` or `Infinity`.
-    fn entity(&mut self, expression: &Expression<'a>, location: Span) -> Evaluated {
+    fn entity(&mut self, expression: &Expression<'a>, location: Location) -> Evaluated {
         if let Expression::Identifier(id) = expression
             && (id.name == "NaN" || id.name == "Infinity")
-            && self.resolve(expression).is_none()
+            && self.resolve(expression, location.scope).is_none()
         {
             return Evaluated::number(if id.name == "NaN" {
                 f64::NAN
@@ -196,7 +203,7 @@ impl<'a> Evaluator<'_, 'a> {
                 f64::INFINITY
             });
         }
-        let Some(symbol) = self.resolve(expression) else {
+        let Some(symbol) = self.resolve(expression, location.scope) else {
             return Evaluated::default();
         };
         let flags = self.scoping.symbol_flags(symbol);
@@ -204,10 +211,10 @@ impl<'a> Evaluator<'_, 'a> {
         if flags.contains(SymbolFlags::EnumMember) {
             let member = self.nodes.kind(declaration).span();
             // A member reads itself as nothing, and one declared after it as zero.
-            if member == location {
+            if member == location.span {
                 return Evaluated::default();
             }
-            if member.end > location.start {
+            if member.end > location.span.start {
                 return Evaluated::number(0.0);
             }
             if !self.values.contains_key(&symbol)
@@ -223,30 +230,24 @@ impl<'a> Evaluator<'_, 'a> {
             && let AstKind::VariableDeclarator(declarator) = self.nodes.kind(declaration)
             && declarator.id.get_binding_identifier().is_some()
             && declarator.type_annotation.is_none()
-            && declarator.span.end <= location.start
+            && self.declared_before(declarator.span, symbol, location)
             && let Some(init) = &declarator.init
         {
-            // The initializer reads its own scope, not the enum's members.
-            let outer = self.current.take();
-            let evaluated = self.evaluate(init, declarator.span);
-            self.current = outer;
-            return evaluated;
+            let location = Location {
+                span: declarator.span,
+                scope: self.scoping.symbol_scope_id(symbol),
+            };
+            return self.evaluate(init, location);
         }
         Evaluated::default()
     }
 
     /// The symbol an entity name such as `a`, `E.A`, `N.E.A` or `E["A"]` reads.
-    fn resolve(&self, expression: &Expression<'a>) -> Option<SymbolId> {
+    fn resolve(&self, expression: &Expression<'a>, scope: ScopeId) -> Option<SymbolId> {
         match expression.without_parentheses() {
-            Expression::Identifier(id) => {
-                let merged = self.current.and_then(|e| self.member_in(e, &id.name));
-                merged.or_else(|| {
-                    let reference = self.scoping.get_reference(id.reference_id.get()?);
-                    reference.symbol_id()
-                })
-            }
+            Expression::Identifier(id) => self.lookup(&id.name, scope),
             Expression::StaticMemberExpression(member) => {
-                self.member_in(self.resolve(&member.object)?, &member.property.name)
+                self.member_in(self.resolve(&member.object, scope)?, &member.property.name)
             }
             Expression::ComputedMemberExpression(member) => {
                 let name = match &member.expression {
@@ -257,7 +258,7 @@ impl<'a> Evaluator<'_, 'a> {
                     _ => return None,
                 };
                 // Only an enum is read by element access.
-                let symbol = self.resolve(&member.object)?;
+                let symbol = self.resolve(&member.object, scope)?;
                 let enumeration = self
                     .scoping
                     .symbol_flags(symbol)
@@ -266,6 +267,51 @@ impl<'a> Evaluator<'_, 'a> {
             }
             _ => None,
         }
+    }
+
+    /// TypeScript's name resolution from `scope` outwards: a scope's own names, then what the
+    /// other declarations of the enum or namespace whose body it is export.
+    fn lookup(&self, name: &str, scope: ScopeId) -> Option<SymbolId> {
+        self.scoping.scope_ancestors(scope).find_map(|scope| {
+            if let Some(symbol) = self.scoping.get_binding(scope, name.into()) {
+                return Some(symbol);
+            }
+            let container = match self.nodes.kind(self.scoping.get_node_id(scope)) {
+                AstKind::TSEnumBody(_) => {
+                    match self.nodes.parent_kind(self.scoping.get_node_id(scope)) {
+                        AstKind::TSEnumDeclaration(e) => e.id.symbol_id.get(),
+                        _ => None,
+                    }
+                }
+                AstKind::TSNamespaceDeclaration(n) => n.id.symbol_id.get(),
+                _ => None,
+            }?;
+            self.member_in(container, name)
+                .filter(|&member| self.is_member(member))
+        })
+    }
+
+    /// Whether another declaration of a merged enum or namespace shares `symbol`: an enum member,
+    /// or what a namespace exports.
+    fn is_member(&self, symbol: SymbolId) -> bool {
+        let declaration = self.scoping.symbol_declaration(symbol);
+        self.scoping
+            .symbol_flags(symbol)
+            .contains(SymbolFlags::EnumMember)
+            || (self.nodes.ancestor_kinds(declaration).take(2))
+                .any(|kind| matches!(kind, AstKind::ExportDeclaration(_)))
+    }
+
+    /// `isBlockScopedNameDeclaredBeforeUse`: `declaration` comes before the use, or the use is in
+    /// a function inside the scope that declares `symbol`, which runs later.
+    fn declared_before(&self, declaration: Span, symbol: SymbolId, location: Location) -> bool {
+        if declaration.end <= location.span.start {
+            return true;
+        }
+        let declared_in = self.scoping.symbol_scope_id(symbol);
+        (self.scoping.scope_ancestors(location.scope))
+            .take_while(|&scope| scope != declared_in)
+            .any(|scope| self.scoping.scope_flags(scope).is_function())
     }
 
     /// The member `name` of the enum or namespace `symbol`, from any of its declarations.
