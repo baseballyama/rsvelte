@@ -384,3 +384,19 @@ fn arguments_in_a_function_inside_a_class_static_block_is_left_to_svelte() {
         ),
     ]);
 }
+
+#[test]
+fn a_reserved_word_that_names_a_type_is_read_without_a_check() {
+    // svelte 5.62.0: acorn-typescript reads the names in a type without a check, and one in a
+    // type parameter's name with it.
+    super::outcomes::assert_component_outcomes(&[
+        (
+            "<script lang=\"ts\">let v: yield = 1; function f(x: await) {} let w = [] as Array<package>;</script>",
+            None,
+        ),
+        (
+            "<script lang=\"ts\">function f<yield>() {}</script>",
+            Some(("js_parse_error", "The keyword 'yield' is reserved", 29)),
+        ),
+    ]);
+}

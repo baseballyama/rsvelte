@@ -91,6 +91,10 @@ pub(super) enum Find {
     /// Where acorn reads the name the label is: the innermost function, class static block or
     /// class field initializer around it.
     Home,
+    /// The type around the label that acorn-typescript reads without checking its names: an
+    /// annotation, type arguments, an assertion's type or an `implements` clause, and with
+    /// `parameters`, type parameters.
+    InType { parameters: bool },
 }
 
 impl Locator {
@@ -231,6 +235,16 @@ impl Locator {
         if matches!(self.find, Find::Home) {
             return self.enter_home(kind);
         }
+        if let Find::InType { parameters } = self.find {
+            let held = match kind {
+                AstKind::TSTypeParameterDeclaration(it) if parameters => Some(it.span),
+                _ => unchecked_type(kind),
+            };
+            if self.found.is_none() && held.is_some_and(|t| t.contains_inclusive(self.label)) {
+                self.found = Some((kind.span().start, kind.ty()));
+            }
+            return;
+        }
         if matches!(self.find, Find::BodilessParameter) {
             if let Some((parameters, _)) = parameter_list(kind)
                 && parameters.contains_inclusive(self.label)
@@ -287,6 +301,19 @@ impl Locator {
         };
         self.found = Some((found, kind.ty()));
     }
+}
+
+/// The type `kind` holds whose names acorn-typescript reads without a check, where it holds one.
+fn unchecked_type(kind: AstKind<'_>) -> Option<oxc_span::Span> {
+    Some(match kind {
+        AstKind::TSTypeAnnotation(it) => it.span,
+        AstKind::TSTypeParameterInstantiation(it) => it.span,
+        AstKind::TSAsExpression(it) => it.type_annotation.span(),
+        AstKind::TSSatisfiesExpression(it) => it.type_annotation.span(),
+        AstKind::TSTypeAssertion(it) => it.type_annotation.span(),
+        AstKind::TSClassImplements(it) => it.span,
+        _ => return None,
+    })
 }
 
 /// Whether acorn checks the names of the parameters `kind` holds, where it holds any.

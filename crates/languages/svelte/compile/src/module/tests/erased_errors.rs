@@ -39,6 +39,12 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         "export declare function await(): void;",
         "declare namespace N { class C { x = await f(); } }",
         "declare enum arguments { A }",
+        "declare let await: number;",
+        "declare function f(await: number): void;",
+        "async function f() { var v: await; }",
+        "function f(x: yield) {}",
+        "function f<await>() {}",
+        "let v = [] as Array<await>;",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }
@@ -75,6 +81,29 @@ fn a_typescript_module_reports_an_error_in_what_its_emit_keeps() {
             "class C { x = await f(); }",
             "Cannot use keyword 'await' outside an async function",
         ),
+        // svelte reads the emit as a module, so a module's rules hold without an import or an
+        // export too.
+        (
+            "let await: number = 1;",
+            "Cannot use keyword 'await' outside an async function",
+        ),
+        (
+            "const x = 1;\nclass await {}",
+            "Cannot use keyword 'await' outside an async function",
+        ),
+        ("let yield: number = 1;", "The keyword 'yield' is reserved"),
+        (
+            "let package: string = \"x\";",
+            "The keyword 'package' is reserved",
+        ),
+        (
+            "let implements: string = \"x\";",
+            "The keyword 'implements' is reserved",
+        ),
+        (
+            "let x: number = 1; delete x;",
+            "Deleting local variable in strict mode",
+        ),
     ] {
         let expected = Some(("js_parse_error".to_owned(), String::new()));
         assert_eq!(
@@ -100,6 +129,8 @@ fn a_typescript_module_that_oxc_cannot_read_fails_where_typescript_reads_on() {
             "declare let enum: number;",
             "The keyword 'enum' is reserved",
         ),
+        // TypeScript reads `<!-- x` as `--x`, which svelte 5.62.0 compiles.
+        ("const a = 1;\n<!-- x\n", "compiles"),
     ] {
         let expected = Some(("js_parse_error".to_owned(), String::new()));
         assert_eq!(
