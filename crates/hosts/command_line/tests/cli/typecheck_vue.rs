@@ -4,7 +4,7 @@
 
 use rsvelte_test_harness::NodePackages;
 
-use crate::typecheck::{Project, text};
+use crate::typecheck::{Project, text, typescript};
 
 const TYPESCRIPT: &str =
     "<script setup lang=\"ts\">\nconst a = 1;\n</script>\n\n<template>{{ a }}</template>\n";
@@ -47,12 +47,14 @@ fn findings_of_use(project: &Project, arguments: &[&str]) -> serde_json::Value {
         .args(arguments)
         .output()
         .expect("run rsvelte-dev");
-    let stdout = text(&output.stdout);
+    // On Windows the report keeps a message's path whole, as TypeScript writes it.
+    let root = format!("{}/", typescript(&project.0.0));
+    let stdout = text(&output.stdout).replace(&root, "");
     let section = stdout
         .split("// ")
         .find_map(|section| {
             let (header, rest) = section.split_once('\n')?;
-            header
+            (header.replace('\\', "/"))
                 .ends_with("src/use.ts ts.check/default json")
                 .then_some(rest)
         })
