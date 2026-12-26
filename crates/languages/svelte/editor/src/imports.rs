@@ -175,7 +175,7 @@ fn stem_of(name: &str) -> &str {
 }
 
 /// `to` from the folder `from`, with `/` between the names; `None` where they share no root.
-fn relative_path(from: &Path, to: &Path) -> Option<String> {
+pub(crate) fn relative_path(from: &Path, to: &Path) -> Option<String> {
     let from: Vec<_> = from.components().collect();
     let to: Vec<_> = to.components().collect();
     let shared = from.iter().zip(&to).take_while(|(a, b)| a == b).count();
