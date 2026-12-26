@@ -53,7 +53,9 @@
 			<td><code>crates/languages/&lt;language&gt;/</code></td>
 			<td>
 				Each language's parser and analysis, and its tools: <code>compile</code>, <code>lint</code>,
-				<code>format</code> and <code>check</code>.
+				<code>format</code> and <code>check</code>. Svelte also has <code>editor</code>, for what an
+				editor shows. The Vue tools run in the development command, <code>rsvelte-dev</code>, and
+				not in <code>rsvelte</code>.
 			</td>
 		</tr>
 		<tr>
@@ -67,9 +69,11 @@
 		<tr>
 			<td><code>crates/hosts/</code></td>
 			<td>
-				Programs that combine plugins and run them: the <code>rsvelte</code> command (<code
-					>command_line</code
-				>) and the WebAssembly build (<code>browser</code>).
+				Programs that combine plugins and run them. <code>command_line</code> is the
+				<code>rsvelte</code> command and its language server. <code>node</code> is the native addon
+				of
+				<code>@rsvelte/rsvelte</code>. <code>browser</code> is the WebAssembly build of its compiler
+				and of the playground.
 			</td>
 		</tr>
 	</tbody>
@@ -77,8 +81,8 @@
 
 <p>
 	Each tool is a crate that registers its tasks, such as <code>svelte.compile/client</code>.
-	<code>rsvelte format</code> is the one command without tasks: it runs oxfmt's file handling, which
-	calls the Svelte formatter.
+	<code>rsvelte lint</code> and <code>rsvelte format</code> leave file handling to oxlint and oxfmt,
+	which call the Svelte linter and formatter.
 </p>
 
 <h2 id="typecheck">Type checking</h2>

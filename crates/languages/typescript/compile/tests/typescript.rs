@@ -462,16 +462,17 @@ fn an_ambient_enum_is_erased_and_instantiates_its_namespace() {
         assert_eq!(erase(typescript), javascript(erased), "{typescript}");
     }
     // TypeScript emits a namespace that holds an enum or a value, `declare` or not, here or in a
-    // nested namespace, which erasing types cannot.
+    // nested namespace, with an empty body.
     for typescript in [
         "namespace N { declare enum E { A } }",
         "namespace N { export declare const enum E { A } }",
         "namespace N { declare const x: number; }",
         "namespace N { declare namespace M { enum E { A } } }",
     ] {
+        assert_eq!(erasure_feature(typescript), None, "{typescript}");
         assert_eq!(
-            erasure_feature(typescript),
-            Some((Feature::NamespaceWithValues, typescript.to_owned())),
+            emitted_file(typescript),
+            emitted_file("\"use strict\";\nvar N;\n(function (N) {})(N || (N = {}));"),
             "{typescript}"
         );
     }
@@ -503,29 +504,39 @@ fn a_namespace_whose_export_list_names_only_types_is_erased() {
         };
         assert_eq!(erase(typescript), javascript(erased), "{typescript}");
     }
-    // It emits the namespace for a name that is a value or that no list declares.
-    for (typescript, namespace) in [
+    // It emits the namespace for a name that is a value or that no list declares, without the
+    // list.
+    for (typescript, javascript) in [
         (
             "namespace N { export { U }; }\nexport const x = 1;",
-            "namespace N { export { U }; }",
+            "var N;\n(function (N) {})(N || (N = {}));\nexport const x = 1;",
         ),
         (
             "declare const v: number;\nnamespace N { export { v }; }",
-            "namespace N { export { v }; }",
+            "\"use strict\";\nvar N;\n(function (N) {})(N || (N = {}));",
         ),
         (
             "namespace N { type T = 1; const T = 2; export { T }; }",
-            "namespace N { type T = 1; const T = 2; export { T }; }",
+            "\"use strict\";\nvar N;\n(function (N) { const T = 2; })(N || (N = {}));",
         ),
         (
             "{ namespace N { export const a = 1; } }",
-            "namespace N { export const a = 1; }",
+            "\"use strict\";\n{ let N; (function (N) { N.a = 1; })(N || (N = {})); }",
         ),
     ] {
+        assert_eq!(erasure_feature(typescript), None, "{typescript}");
         assert_eq!(
-            erasure_feature(typescript),
-            Some((Feature::NamespaceWithValues, namespace.to_owned())),
+            emitted_file(typescript),
+            emitted_file(javascript),
             "{typescript}"
         );
     }
+}
+
+/// What the emit writes the file `written` as.
+fn emitted_file(written: &str) -> String {
+    let allocator = Allocator::default();
+    let parsed = Parser::new(&allocator, written, SourceType::ts()).parse();
+    assert!(parsed.diagnostics.is_empty(), "{:?}", parsed.diagnostics);
+    emit(&parsed.program)
 }

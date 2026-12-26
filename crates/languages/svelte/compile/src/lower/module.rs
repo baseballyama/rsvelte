@@ -93,9 +93,9 @@ pub(crate) fn lower_module<'o>(
     Ok(out)
 }
 
-/// TypeScript's emit of a `.svelte.ts` module, which upstream reads instead of the module: oxc's
-/// transform erases the types as `verbatimModuleSyntax` does and lowers parameter properties
-/// and enums, and a script is strict.
+/// TypeScript's emit of a `.svelte.ts` module, which upstream reads instead of the module: enums
+/// and namespaces lowered as `ts.compile` lowers them, then oxc's transform erases the types as
+/// `verbatimModuleSyntax` does and lowers parameter properties, and a script is strict.
 fn typescript_emit<'o>(
     b: &Builder<'o>,
     allocator: &'o Allocator,
@@ -104,6 +104,7 @@ fn typescript_emit<'o>(
     out: &mut Program<'o>,
 ) -> Result<(), Diagnostic> {
     out.source_type = SourceType::ts();
+    rsvelte_typescript_compile::lower::lower(allocator, out);
     let scoping = (SemanticBuilder::new()
         .with_build_jsdoc(false)
         .with_enum_eval(true))

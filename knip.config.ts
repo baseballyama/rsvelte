@@ -44,6 +44,10 @@ export default {
 			// The extension host loads the bundle of the first, and VS Code the bundle of the last.
 			entry: ['src/extension.ts', 'test/editor/suite.ts'],
 		},
+		'tools/oxc-fork': {
+			// What oxlint's JavaScript imports, bundled from the fork's checkout.
+			ignoreDependencies: ['@typescript-eslint/scope-manager', 'ajv', 'eslint', 'esquery'],
+		},
 		'tools/writing': {
 			// The spelling rule loads the dictionary by its language name.
 			ignoreDependencies: ['dictionary-en'],

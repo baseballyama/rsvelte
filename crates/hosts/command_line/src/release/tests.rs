@@ -16,9 +16,9 @@ fn the_installed_plugins_run_every_command_and_no_other_language() {
     assert_eq!(reg.check_task_identifiers(TYPECHECK), Ok(()));
     let plugins: Vec<_> = reg.plugins().map(|plugin| plugin.identifier).collect();
     assert!(
-        plugins
+        plugins.iter().all(|p| ["svelte.", "typescript.", "vue."]
             .iter()
-            .all(|p| p.starts_with("svelte.") || p.starts_with("typescript.")),
+            .any(|language| p.starts_with(language))),
         "{plugins:?}"
     );
 }

@@ -8,7 +8,7 @@
 use napi::bindgen_prelude::AsyncTask;
 use napi_derive::napi;
 
-use crate::{check, command, compiler, format};
+use crate::{check, command, compiler, format, lint};
 
 /// The version of the official compiler whose output this compiler reproduces.
 #[napi]
@@ -51,15 +51,19 @@ pub fn format(file_name: String, source: String, options: String) -> format::For
     format::format(&file_name, source, &options)
 }
 
-/// Lints `source` as the file `file_name` with `configuration`, the text of an `.oxlintrc.json`,
-/// and returns the diagnostics `rsvelte lint --format json` prints, as JSON text.
+/// Lints `source` as the file `file_name` with `configuration`, the text of an `.oxlintrc.json`.
 ///
-/// # Errors
-/// A configuration that does not parse, or names a rule or option the linter does not know.
-#[napi]
-pub fn lint(file_name: String, source: String, configuration: String) -> napi::Result<String> {
-    rsvelte_command_line::lint_document(file_name.as_ref(), &source, &configuration)
-        .map_err(|e| napi::Error::from_reason(e.to_string()))
+/// It runs off the JavaScript thread and resolves to the diagnostics `rsvelte lint --format json`
+/// prints, as JSON text. It rejects a configuration that does not parse, names a rule or option the
+/// linter does not know, or names a JS plugin that does not load.
+#[napi(ts_return_type = "Promise<string>")]
+#[must_use]
+pub fn lint(file_name: String, source: String, configuration: String) -> AsyncTask<lint::Lint> {
+    AsyncTask::new(lint::Lint {
+        file_name,
+        source,
+        configuration,
+    })
 }
 
 /// Checks the project in `directory` with `source` in place of the file `file_name`.
