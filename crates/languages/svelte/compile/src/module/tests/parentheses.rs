@@ -57,3 +57,46 @@ fn a_function_class_or_object_operand_and_await_s_unary_operand_print_in_parenth
         assert!(compiled.ends_with(expected), "{path}: {compiled}");
     }
 }
+
+#[test]
+fn parentheses_follow_esrap_s_table_and_not_the_source() {
+    // svelte 5.62.0's `compileModule`: esrap drops a function's own pair where its table needs
+    // none, wraps every sequence, and wraps a statement or arrow body that opens with `{`,
+    // `function` or `class` whole.
+    for path in ["a.svelte.js", "a.svelte.ts"] {
+        let compiled = compile(
+            path,
+            "(function () {})();\n(function () {}).x;\n(async function () {})();\n\
+             (function* () {}).call({});\nexport const g = () => (function () {})();\n\
+             export const h = [!(function () {}), f((function () {})), [(() => 1)], \
+             `${(() => 1)}${(a, b)}`, c ? (() => 1) : 2, class extends a?.b {}];\na, b;\n\
+             ({} + 1);\n(function () {} + 1);\n(class {} + 1);\n\
+             export const k = () => ({} ? 1 : 2);\nexport function r() { return a, b; }\n",
+            Target::Client,
+        );
+        for line in [
+            "\n(function() {})();\n",
+            "\n(function() {}).x;\n",
+            "\n(async function() {})();\n",
+            "\n(function* () {}).call({});\n",
+            "export const g = () => (function() {})();\n",
+            "\t!function() {},\n\tf(function() {}),\n\t[() => 1],\n",
+            "\t`${() => 1}${(a, b)}`,\n\tc ? () => 1 : 2,\n\tclass extends a?.b {}\n",
+            "\n(a, b);\n",
+            "\n({} + 1);\n(function() {} + 1);\n(class {} + 1);\n",
+            "export const k = () => ({} ? 1 : 2);\n",
+            "\treturn (a, b);\n",
+        ] {
+            assert!(compiled.contains(line), "{path}: {line:?} in {compiled}");
+        }
+    }
+    let compiled = compile(
+        "a.svelte.js",
+        "export default (function () {})();\n",
+        Target::Client,
+    );
+    assert!(
+        compiled.ends_with("export default (function() {})();\n"),
+        "{compiled}"
+    );
+}

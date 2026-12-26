@@ -246,7 +246,12 @@ impl<'a> Lowering<'a, '_> {
                 if !assignments.is_empty() {
                     // At the declaration's span, so its comments print before it as TypeScript's
                     // `setTextRange` keeps them.
-                    let assignments = self.b.sequence(assignments);
+                    // One assignment is no sequence, which esrap would print in parentheses.
+                    let assignments = if assignments.len() == 1 {
+                        assignments.swap_remove(0)
+                    } else {
+                        self.b.sequence(assignments)
+                    };
                     out.push(Statement::new_expression_statement(
                         span,
                         assignments,

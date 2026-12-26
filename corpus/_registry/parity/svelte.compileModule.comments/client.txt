@@ -1,4 +1,4 @@
-# svelte.compileModule.comments/client: 5353 match
+# svelte.compileModule.comments/client: 5359 match
 svelte/bits-ui/packages/bits-ui/src/lib/bits/menu/menu.svelte.ts	unexpected
 svelte/kite-public/src/lib/hooks/usePageHelpers.svelte.ts	unexpected
 svelte/kite-public/src/lib/stores/categories.svelte.ts	unexpected
@@ -31,7 +31,6 @@ svelte/rsvelte-tests-core-1/class_field_tag_label_2021/anonymous_class_falls_bac
 svelte/rsvelte-tests-core-1/compiler/phases/phase3_transform/client/tests/compile_module_class_derived_only_rehomes_the_first_public_field_jsdoc/f0a10ed386748e2c.svelte.js	mismatch
 svelte/rsvelte-tests-core-1/compiler/phases/phase3_transform/client/tests/module_async_derived_instruments_its_thunk_in_dev/a70e89098f9b811a.svelte.js	official-rejected
 svelte/rsvelte-tests-core-1/compiler/phases/phase3_transform/client/tests/module_async_derived_prelude_does_not_reorder_console_analysis/aa33996234c562fd.svelte.js	official-rejected
-svelte/rsvelte-tests-core-1/compiler/phases/phase3_transform/client/tests/module_return_jsdoc_cast_parenthesizes_its_arrow/3a701e1687e0fbba.svelte.js	mismatch
 svelte/rsvelte-tests-core-1/compiler/phases/phase3_transform/client/tests/server_compile_module_dev_inspect_keeps_trailing_comments_on_the_argument/5778823f9d4e96b1.svelte.js	mismatch
 svelte/rsvelte-tests-core-1/compiler/phases/phase3_transform/client/tests/server_compile_module_dev_inspect_keeps_trailing_comments_on_the_argument/edf4d4057dd64cf8.svelte.js	mismatch
 svelte/rsvelte-tests-core-2/dev_for_await_reactivity_loss/iterable_comments_land_inside_the_wrapper/5156ac5b7dbab400.svelte.js	missing
@@ -104,7 +103,6 @@ svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/compile_module_rejects
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/compile_module_rejects_a_typescript_class_member_modifier/cf264aeeeeab371c.svelte.js	official-rejected
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/compile_module_rejects_a_typescript_class_member_modifier/f40983c9a64ebd32.svelte.js	official-rejected
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/compile_module_rejects_a_typescript_class_member_modifier/f42022ec0db4692c.svelte.js	official-rejected
-svelte/rsvelte-tests-core-2/paren_leading_comment_break/a_cast_comment_before_a_wrapped_arrow_keeps_its_line_break/3dca8646d6ab35fd.svelte.js	mismatch
 svelte/rsvelte-tests-core-2/paren_leading_comment_break/an_unparenthesized_argument_comment_was_already_broken/931a74d2dce911c7.svelte.js	mismatch
 svelte/rsvelte-tests-core-2/plain_js_typescript_diagnostics_3304/compile_module_uses_plain_acorn_diagnostics_for_a_svelte_js_module/23721d800577f5ba.svelte.js	official-rejected
 svelte/rsvelte-tests-core-2/plain_js_typescript_diagnostics_3304/compile_module_uses_plain_acorn_diagnostics_for_a_svelte_js_module/30e95871f15ba0df.svelte.js	official-rejected
@@ -181,13 +179,11 @@ svelte/rsvelte/pattern/adversarial/modules/module-default-class-tail.svelte.js	s
 svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.js	official-rejected
 svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.ts	official-rejected
 svelte/rsvelte/pattern/issues/3069-export-default-class-semicolon.svelte.js	skipped
-svelte/rsvelte/pattern/issues/4060-logical-assign-private-state-jsdoc-members.svelte.js	mismatch
 svelte/rsvelte/pattern/issues/4079-annotated-private-read-comment-placement.svelte.js	mismatch
 svelte/rsvelte/pattern/module-duplicate-export-after-erasure.svelte.ts	official-rejected
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	official-rejected
 svelte/rsvelte/pattern/module-script-is-strict-module-code.svelte.ts	official-rejected
 svelte/rsvelte/pattern/module-top-level-return.svelte.ts	official-rejected
-svelte/rsvelte/pattern/return-jsdoc-cast.svelte.js	mismatch
 svelte/runed/packages/runed/src/lib/utilities/resource/resource.svelte.ts	unexpected
 svelte/runed/packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts	mismatch
 svelte/shadcn-svelte-extras/src/lib/components/ui/rename/rename.svelte.ts	unexpected
@@ -679,7 +675,6 @@ svelte/typescript/expressions/binaryOperators/inOperator/inOperatorWithInvalidOp
 svelte/typescript/expressions/binaryOperators/logicalAndOperator/logicalAndOperatorWithEveryType.svelte.ts	skipped
 svelte/typescript/expressions/binaryOperators/logicalOrOperator/logicalOrOperatorWithEveryType.svelte.ts	skipped
 svelte/typescript/expressions/binaryOperators/logicalOrOperator/logicalOrOperatorWithTypeParameters.svelte.ts	unexpected
-svelte/typescript/expressions/commaOperator/commaOperatorWithSecondOperandObjectType.svelte.ts	mismatch
 svelte/typescript/expressions/contextualTyping/functionExpressionContextualTyping1.svelte.ts	skipped
 svelte/typescript/expressions/elementAccess/letIdentifierInElementAccess01.svelte.ts	official-rejected
 svelte/typescript/expressions/elementAccess/stringEnumInElementAccess01.svelte.ts	skipped
@@ -771,7 +766,6 @@ svelte/typescript/functions/functionNameConflicts.svelte.ts	official-rejected
 svelte/typescript/functions/functionOverloadErrors.svelte.ts	skipped
 svelte/typescript/functions/functionWithUseStrictAndSimpleParameterList_es2016.svelte.ts	official-rejected
 svelte/typescript/functions/parameterInitializersForwardReferencing1.svelte.ts	unexpected
-svelte/typescript/generators/generatorImplicitAny.svelte.ts	mismatch
 svelte/typescript/interfaces/declarationMerging/mergeThreeInterfaces2.svelte.ts	skipped
 svelte/typescript/interfaces/declarationMerging/mergedInterfacesWithInheritedPrivates2.svelte.ts	unexpected
 svelte/typescript/interfaces/declarationMerging/mergedInterfacesWithMultipleBases2.svelte.ts	skipped

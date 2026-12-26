@@ -30,7 +30,7 @@ export default function Each_store_destructured($$anchor, $$props) {
 		var text_1 = $.only_child(button);
 		$.template_effect(() => $.set_text(text_1, `${a() ?? ""}${b() ?? ""}`));
 		$.delegated("click", button, () => {
-			a().x = 1, $.invalidate_store($$stores, "$items");
+			(a().x = 1, $.invalidate_store($$stores, "$items"));
 		});
 		$.append($$anchor, button);
 	});

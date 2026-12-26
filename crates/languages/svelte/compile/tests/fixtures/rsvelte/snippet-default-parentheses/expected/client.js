@@ -23,7 +23,7 @@ const litp = ($$anchor, $$arg0) => {
 	$.append($$anchor, span_8);
 };
 const arrowp = ($$anchor, $$arg0) => {
-	let p = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => (() => 1), true));
+	let p = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => () => 1, true));
 	var span_9 = root();
 	var text_9 = $.only_child(span_9, true);
 	$.template_effect(() => $.set_text(text_9, $.get(p)));
