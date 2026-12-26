@@ -135,8 +135,8 @@ impl SvelteRule for MarkupSelfClosing {
                     fix.push(component.node(child).span(), "");
                 }
                 fix.push(Span::new(end - 1, end - 1), "/");
-                let end_tag = component
-                    .tokens
+                let end_tag = file
+                    .tokens()
                     .within(Span::new(end, span.end_offset))
                     .iter()
                     .rfind(|token| token.kind == TokenType::EndTagOpen);

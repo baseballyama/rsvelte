@@ -53,7 +53,7 @@ struct MaxAttributesPerLine {
 impl SvelteRule for MaxAttributesPerLine {
     fn check(&self, file: &File<'_>, reporter: &mut Reporter<'_>) {
         let component = file.component().expect("a component rule");
-        let tokens = &component.tokens;
+        let tokens = file.tokens();
         let source = file.source();
         let lines = file.context.lines(LineBreaks::Ecmascript);
         let line = |offset: u32| lines.line(offset);
@@ -84,7 +84,7 @@ impl SvelteRule for MaxAttributesPerLine {
                 .fix(Fix::replace(gap, "\n")),
             );
         };
-        for tag in start_tags(component) {
+        for tag in start_tags(component, tokens) {
             if line(tag.span.start_offset) == line(tag.span.end_offset) {
                 if let Some(attribute) = tag.attributes(tokens).nth(self.singleline) {
                     report(attribute);

@@ -32,8 +32,8 @@ impl SvelteRule for NoAtConstTags {
                 continue;
             };
             // `{@const` or `{ @const`: either way the block token ends with `@const`.
-            let marker = component
-                .tokens
+            let marker = file
+                .tokens()
                 .within(span)
                 .iter()
                 .find(|token| token.kind == TokenType::BlockOpen)

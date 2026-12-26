@@ -38,6 +38,7 @@ oxc_transformer.workspace = true
 [dev-dependencies]
 libc.workspace = true
 rsvelte_test_harness.workspace = true
+serde_json.workspace = true
 
 [[test]]
 name = "fixtures"

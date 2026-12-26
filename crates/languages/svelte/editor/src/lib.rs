@@ -7,6 +7,7 @@ use rsvelte_svelte_syntax::syntax_tree::{Range, TemplateNode};
 mod asked;
 pub mod completion;
 mod elements;
+pub mod extract;
 pub mod folding;
 pub mod hover;
 pub mod ignore;
@@ -18,6 +19,7 @@ mod outline;
 pub mod selection;
 pub mod snippets;
 pub mod stylesheet;
+pub mod sveltekit_files;
 pub mod symbols;
 pub mod tag_close;
 

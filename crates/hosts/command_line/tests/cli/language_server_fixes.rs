@@ -1,4 +1,5 @@
-//! The quick fixes of `rsvelte lsp` that the official Svelte language server offers too.
+//! The quick fixes and refactorings of `rsvelte lsp` that the official Svelte language server
+//! offers too.
 
 use serde_json::json;
 
@@ -48,5 +49,39 @@ fn a_compiler_warning_is_ignored_with_a_comment_as_the_official_language_server_
                  "context": { "diagnostics": [error], "only": ["quickfix"] } }),
     );
     assert_eq!(none, json!(null));
+    client.exit();
+}
+
+#[test]
+fn selected_markup_is_extracted_to_a_component_as_the_official_language_server_does() {
+    const APP: &str = "<script>\n\timport A from './A.svelte';\n</script>\n\n<A />\n<p>a</p>\n";
+    let root = Scratch::new(&[("src/App.svelte", APP)]);
+    let (mut client, _) = Client::start_with(&root, false, &["--no-typescript"]);
+    let app = root.join("src/App.svelte");
+    client.open(&app, APP);
+    let range = json!({ "start": { "line": 5, "character": 0 },
+                        "end": { "line": 5, "character": 8 } });
+    let edit = client.request(
+        "$/extractComponent",
+        &json!({ "uri": uri(&app), "range": range, "filePath": "parts/Para" }),
+    );
+    let created = uri(&root.join("src/parts/Para.svelte"));
+    let start = json!({ "line": 0, "character": 0 });
+    let import = json!({ "line": 0, "character": 8 });
+    assert_eq!(
+        edit,
+        json!({ "documentChanges": [
+            { "textDocument": { "uri": uri(&app), "version": null },
+              "edits": [
+                  { "range": range, "newText": "<Para></Para>" },
+                  { "range": { "start": import, "end": import },
+                    "newText": "\n  import Para from './parts/Para.svelte';\n" },
+              ] },
+            { "kind": "create", "uri": created, "options": { "overwrite": true } },
+            { "textDocument": { "uri": created, "version": null },
+              "edits": [{ "range": { "start": start, "end": start },
+                          "newText": "<script>\n\timport A from '../A.svelte';\n</script>\n\n<p>a</p>\n\n" }] },
+        ] }),
+    );
     client.exit();
 }
