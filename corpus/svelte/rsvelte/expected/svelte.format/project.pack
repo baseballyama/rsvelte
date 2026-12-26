@@ -33288,6 +33288,17 @@ let a = $state({ b: '' });
 
 <input bind:a.b />
 
+=== 236 pattern/class-abstract-modifier-orders.svelte	svelte
+<script lang="ts">
+abstract class Shape {
+	protected abstract area(): number;
+	public abstract name(): string;
+	protected abstract get sides(): number;
+	private abstract reset(): void;
+	abstract async load(): Promise<void>;
+}
+</script>
+
 === 72 pattern/class-member-name.svelte	svelte
 <script>
 let a = $state({ b: true });

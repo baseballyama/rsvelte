@@ -9,9 +9,11 @@ use super::word::{Home, home};
 
 mod arguments;
 mod lexer;
+mod modifiers;
 mod number;
 use arguments::{ARGUMENTS_IN_STATIC_BLOCK, in_static_block};
 pub(crate) use lexer::lexer_failure;
+pub(crate) use modifiers::accepted as modifiers_accepted;
 pub(crate) use number::shorter_number;
 use number::stops_after_number;
 

@@ -60119,6 +60119,8 @@ https://svelte.dev/e/global_reference_invalid
 `bind:a.b` is not a valid binding
 https://svelte.dev/e/bind_invalid_name
 
+=== 0 pattern/class-abstract-modifier-orders.svelte	selection.txt
+
 === 174 pattern/class-member-name.svelte	selection.txt
 2:9 2:9-4:0
 4:0 2:9-4:0

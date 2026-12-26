@@ -23,6 +23,23 @@ pub struct Locator {
     parameters_checked: Option<bool>,
     /// Whether the walk took in any node: a part oxc could not read has no tree.
     pub(super) walked: bool,
+    /// For [`Find::Head`], the head the label is in.
+    pub(super) head: Option<Head>,
+}
+
+/// What comes before a class member's name or a parameter's pattern, after its decorators.
+#[derive(Clone, Copy, Debug)]
+pub(super) struct Head {
+    pub(super) span: oxc_span::Span,
+    pub(super) of: Of,
+}
+
+/// What a head is before.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Of {
+    Method,
+    Field,
+    Parameter,
 }
 
 /// The span of a class member's key, where it is a public name.
@@ -91,6 +108,8 @@ pub(super) enum Find {
     /// Where acorn reads the name the label is: the innermost function, class static block or
     /// class field initializer around it.
     Home,
+    /// The head of the innermost class member or parameter whose head holds the label.
+    Head,
 }
 
 impl Locator {
@@ -103,6 +122,7 @@ impl Locator {
             home: None,
             parameters_checked: None,
             walked: false,
+            head: None,
             rest: AroundRest {
                 ambient: false,
                 reading: Reading::Binding,
@@ -231,6 +251,15 @@ impl Locator {
         if matches!(self.find, Find::Home) {
             return self.enter_home(kind);
         }
+        if matches!(self.find, Find::Head) {
+            if let Some(head) = head(kind)
+                && head.span.start <= self.label.start
+                && self.label.start < head.span.end
+            {
+                self.head = Some(head);
+            }
+            return;
+        }
         if matches!(self.find, Find::BodilessParameter) {
             if let Some((parameters, _)) = parameter_list(kind)
                 && parameters.contains_inclusive(self.label)
@@ -287,6 +316,42 @@ impl Locator {
         };
         self.found = Some((found, kind.ty()));
     }
+}
+
+/// The head of `kind`, where it is a class member with a name or a parameter.
+fn head(kind: AstKind<'_>) -> Option<Head> {
+    let after = |decorators: &[oxc_ast::ast::Decorator<'_>], start: u32| {
+        decorators
+            .last()
+            .map_or(start, |decorator| decorator.span.end)
+    };
+    let (start, end, of) = match kind {
+        AstKind::MethodDefinition(it) => (
+            after(&it.decorators, it.span.start),
+            it.key.span(),
+            Of::Method,
+        ),
+        AstKind::PropertyDefinition(it) => (
+            after(&it.decorators, it.span.start),
+            it.key.span(),
+            Of::Field,
+        ),
+        AstKind::AccessorProperty(it) => (
+            after(&it.decorators, it.span.start),
+            it.key.span(),
+            Of::Field,
+        ),
+        AstKind::FormalParameter(it) => (
+            after(&it.decorators, it.span.start),
+            it.pattern.span(),
+            Of::Parameter,
+        ),
+        _ => return None,
+    };
+    Some(Head {
+        span: oxc_span::Span::new(start, end.start),
+        of,
+    })
 }
 
 /// Whether acorn checks the names of the parameters `kind` holds, where it holds any.

@@ -58014,6 +58014,12 @@ export default function Type_only_imports_and_exports($$renderer, $$props) {
 	}
 }
 
+=== 132 pattern/class-abstract-modifier-orders.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Class_abstract_modifier_orders($$renderer) {
+	class Shape {}
+}
 === 203 pattern/class-member-name.svelte	js
 import * as $ from 'svelte/internal/server';
 

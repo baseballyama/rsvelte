@@ -94,7 +94,9 @@ impl SyntaxError {
 }
 
 mod acorn_rejection;
-pub(crate) use acorn_rejection::{acorn_stop, lexer_failure, reported, shorter_number};
+pub(crate) use acorn_rejection::{
+    acorn_stop, lexer_failure, modifiers_accepted, reported, shorter_number,
+};
 mod locator;
 mod readers;
 mod unreserved;

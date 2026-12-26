@@ -97749,6 +97749,25 @@ export default Type_only_imports_and_exports;
 	}
 }
 
+=== 597 pattern/class-abstract-modifier-orders.svelte	js
+Class_abstract_modifier_orders[$.FILENAME] = 'pattern/class-abstract-modifier-orders.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Class_abstract_modifier_orders($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class Shape {}
+		},
+		Class_abstract_modifier_orders
+	);
+}
+
+Class_abstract_modifier_orders.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Class_abstract_modifier_orders;
 === 693 pattern/class-member-name.svelte	js
 Class_member_name[$.FILENAME] = 'pattern/class-member-name.svelte';
 
