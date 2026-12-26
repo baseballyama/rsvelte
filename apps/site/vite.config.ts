@@ -7,8 +7,8 @@ import { highlight } from './scripts/highlight.ts';
 export default defineConfig({
 	// The playground's worker loads WebAssembly, which needs a module.
 	worker: { format: 'es' },
-	// It finds its WebAssembly beside its own file.
-	optimizeDeps: { exclude: ['@tsrs/wasm'] },
+	// They find their WebAssembly beside their own files.
+	optimizeDeps: { exclude: ['@rsvelte/rsvelte', '@tsrs/wasm'] },
 	plugins: [
 		sveltekit({
 			adapter: adapter(),

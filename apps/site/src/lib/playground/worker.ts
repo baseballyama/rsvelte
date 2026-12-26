@@ -1,9 +1,8 @@
-// Runs rsvelte's WebAssembly build off the page's thread.
+// Compiles off the page's thread, and formats, with a module that loads on the first use.
 
 import runtime from '#generated/runtime.json';
-import initialize, * as bindings from '#generated/wasm/rsvelte_browser.js';
-import { Builder, type Build, type ProjectFile } from './project.ts';
 import type { Runtime } from './link.ts';
+import type { Build, ProjectFile } from './project.ts';
 
 export type Request =
 	| { id: number; kind: 'build'; files: ProjectFile[] }
@@ -17,17 +16,26 @@ export type Response =
 // oxlint-disable-next-line unicorn/require-post-message-target-origin -- a worker's has no origin
 const send = (response: Response) => self.postMessage(response);
 
-const ready = initialize().then(() => {
-	send({ kind: 'loaded', runtime, version: bindings.version() });
-	return new Builder(bindings, runtime);
-});
+async function load() {
+	// Imported here, so that a module that does not load is reported to the page.
+	const [{ VERSION }, { Builder }] = await Promise.all([
+		import('@rsvelte/rsvelte/compiler'),
+		import('./builder.ts'),
+	]);
+	send({ kind: 'loaded', runtime, version: VERSION });
+	return new Builder(runtime);
+}
+
+const ready = load();
 ready.catch((error: unknown) => send({ kind: 'failed', message: String(error) }));
 
 self.addEventListener('message', async ({ data }: MessageEvent<Request>) => {
 	const builder = await ready;
 	try {
 		const value =
-			data.kind === 'build' ? await builder.build(data.files) : builder.format(data.file);
+			data.kind === 'build'
+				? await builder.build(data.files)
+				: await (await import('./format.ts')).formatFile(data.file);
 		send({ kind: 'answer', id: data.id, value });
 	} catch (error) {
 		send({

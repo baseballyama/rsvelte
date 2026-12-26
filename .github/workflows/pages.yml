@@ -13,7 +13,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 15
     # A newer push replaces a build that has not finished; a deployment is never interrupted.
     concurrency:
       group: pages-build
@@ -30,17 +30,6 @@ jobs:
           node-version: 26.15.1
           package-manager-cache: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      # No job caches a release-profile WebAssembly build, so this one starts cold. It saves no
-      # cache: another entry would push the repository past its cache limit.
-      - uses: ./.github/actions/rust
-        with:
-          targets: wasm32-unknown-unknown
-          save: 'false'
-      - run: cargo install wasm-pack --version 0.15.1 --locked
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/.wasm-pack
-          key: wasm-pack-${{ runner.os }}-0.15.1-${{ hashFiles('Cargo.lock') }}
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
         env:

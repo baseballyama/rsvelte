@@ -9,14 +9,14 @@
 	import Split from '#lib/playground/Split.svelte';
 	import StatusBar from '#lib/playground/StatusBar.svelte';
 	import Toolbar from '#lib/playground/Toolbar.svelte';
+	import { Checker, type Report } from '#lib/playground/checker.ts';
 	import { Compiler } from '#lib/playground/compiler.ts';
 	import { examples } from '#lib/playground/examples.ts';
 	import type { FrameInput } from '#lib/playground/frame.ts';
 	import type { Runtime } from '#lib/playground/link.ts';
-	import { mergeProblems, type Position } from '#lib/playground/problems.ts';
+	import { mergeProblems, type Position, type Problem } from '#lib/playground/problems.ts';
 	import { ENTRY, type Build, type ProjectFile } from '#lib/playground/project.ts';
 	import { decodeProject, encodeProject } from '#lib/playground/share.ts';
-	import { TypeChecker, type TypeReport } from '#lib/playground/type-checker.ts';
 
 	const outputs = [
 		{ id: 'preview', label: 'Preview' },
@@ -38,12 +38,12 @@
 	let compiler: Compiler | undefined = $state.raw();
 	let loaded: { runtime: Runtime; version: string } | undefined = $state.raw();
 	let build: Build | undefined = $state.raw();
-	let typeChecker: TypeChecker | undefined;
-	let types: TypeReport | undefined = $state.raw();
+	let checker: Checker | undefined;
+	let reports: { lint?: Report; types?: Report } = $state.raw({});
 	let input: FrameInput | undefined = $state.raw();
 	let pulse = $state(0);
 	let failure = $state('');
-	let typeFailure = $state('');
+	let checkFailure = $state('');
 	let notice: { text: string; undo?: () => void } | undefined = $state();
 
 	let editor: Code | undefined = $state();
@@ -53,17 +53,22 @@
 
 	const file = $derived(files.find(({ name }) => name === current) ?? files[0]!);
 	const result = $derived(build?.files[current]);
-	const problems = $derived(
-		Object.fromEntries(
-			Object.entries(build?.files ?? {}).map(([name, found]) => [
-				name,
-				// A build with an error starts no type check.
-				build?.modules
-					? mergeProblems([...found.problems, ...(types?.files[name]?.problems ?? [])])
-					: found.problems,
-			]),
-		),
-	);
+	const hasError = (reported: Problem[]) => reported.some(({ severity }) => severity === 'error');
+
+	/** What the tools found in a file; `text` leaves out a report about an older text. */
+	function problemsOf(name: string, text?: string): Problem[] {
+		const compiled = build?.files[name]?.problems ?? [];
+		// After an error, no check runs, and the last reports are out of date.
+		const checks = [
+			hasError(compiled) ? undefined : reports.lint,
+			build?.modules ? reports.types : undefined,
+		]
+			.map((report) => report?.files[name])
+			.filter((checked) => text === undefined || checked?.text === text);
+		return mergeProblems([...compiled, ...checks.flatMap((checked) => checked?.problems ?? [])]);
+	}
+
+	const problems = $derived(Object.fromEntries(files.map(({ name }) => [name, problemsOf(name)])));
 	const listed = $derived(
 		files.flatMap(({ name }) => (problems[name] ?? []).map((problem) => ({ name, problem }))),
 	);
@@ -74,26 +79,23 @@
 			: undefined,
 	);
 	/** What the tools found in the text the editor shows. */
-	const marked = $derived.by(() => {
-		if (result?.text !== file.text) return undefined;
-		return types?.files[current]?.text === file.text ? problems[current] : result.problems;
-	});
+	const marked = $derived(result?.text === file.text ? problemsOf(current, file.text) : undefined);
 	const outputText = $derived(output === 'preview' ? undefined : result?.[output]);
 
 	onMount(() => {
 		const started = new Compiler();
-		typeChecker = new TypeChecker(
-			(report) => {
-				types = report;
-				typeFailure = '';
+		checker = new Checker({
+			report(kind, report) {
+				reports = { ...reports, [kind]: report };
+				checkFailure = '';
 			},
-			(message) => (typeFailure = `The type check stopped: ${message}`),
-		);
+			failure: (message) => (checkFailure = `The checks stopped: ${message}`),
+		});
 		void load(started);
 		void openAddress();
 		return () => {
 			started.stop();
-			typeChecker?.stop();
+			checker?.stop();
 		};
 	});
 
@@ -111,7 +113,7 @@
 	function open(next: ProjectFile[]) {
 		files = copy(next);
 		current = ENTRY;
-		types = undefined;
+		reports = {};
 		notice = undefined;
 		project++;
 	}
@@ -146,9 +148,11 @@
 					if (stale) return;
 					failure = '';
 					build = next;
-					if (!next.modules) return;
-					run(next.modules);
-					typeChecker?.check(sources);
+					if (next.modules) run(next.modules);
+					checker?.check({
+						lint: sources.filter(({ name }) => !hasError(next.files[name]?.problems ?? [])),
+						types: next.modules && sources,
+					});
 				} catch (error) {
 					if (!stale) failure = `rsvelte stopped: ${describe(error)}`;
 				}
@@ -306,7 +310,7 @@
 					<ProblemList
 						{listed}
 						loading={!build}
-						checking={!types && !typeFailure}
+						checking={!(reports.lint && reports.types) && !checkFailure}
 						onselect={show}
 					/>
 				</div>
@@ -391,10 +395,11 @@
 	</div>
 
 	<StatusBar
-		failure={failure || typeFailure}
+		failure={failure || checkFailure}
 		{notice}
 		{build}
-		typeTime={types?.time}
+		lintTime={reports.lint?.time}
+		typeTime={reports.types?.time}
 		version={loaded?.version}
 	/>
 </div>

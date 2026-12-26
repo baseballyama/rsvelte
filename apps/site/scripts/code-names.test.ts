@@ -70,6 +70,7 @@ test('rejects shortened script declarations while allowing external property nam
 		['src'],
 	);
 	assert.deepEqual(scriptFindings('const { params: parameters } = request;', 'example.ts'), []);
+	assert.deepEqual(scriptFindings("compile(source, { css: 'injected' });", 'example.ts'), []);
 });
 
 const declared = (source: string) =>
