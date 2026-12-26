@@ -1,7 +1,7 @@
 use std::borrow::Cow;
 
-use oxc_ast::ast::{BindingPattern, Expression, PropertyKey};
-use oxc_semantic::SymbolId;
+use oxc_ast::ast::{BindingPattern, ChainElement, Expression, PropertyKey};
+use oxc_semantic::{NodeId, SymbolId};
 use rsvelte_svelte_syntax::syntax_tree::{Component, TemplateNode};
 use rsvelte_typescript_semantic::static_value::StaticValues;
 use rsvelte_typescript_tree::Tree;
@@ -75,6 +75,30 @@ pub(super) fn each_items<'a>(
         }
     }
     items
+}
+
+/// What the `{@render}` tags of `component` call, sorted.
+pub(super) fn rendered_snippets(component: &Component, tree: &Tree) -> Vec<NodeId> {
+    let mut snippets: Vec<NodeId> = component
+        .nodes
+        .iter()
+        .filter_map(|node| {
+            let &TemplateNode::Render { expression, .. } = node else {
+                return None;
+            };
+            let call = match tree.get_expression(expression) {
+                Expression::CallExpression(call) => call,
+                Expression::ChainExpression(chain) => match &chain.expression {
+                    ChainElement::CallExpression(call) => call,
+                    _ => return None,
+                },
+                _ => return None,
+            };
+            Some(call.callee.node_id())
+        })
+        .collect();
+    snippets.sort_unstable();
+    snippets
 }
 
 /// A property's name, as `getPropertyName` gives it: written, or a computed key's known value.

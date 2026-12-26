@@ -504,8 +504,8 @@ below is in a `+page.svelte` of a Kit 2 project whose `<script>` imports `resolv
 
 Upstream reads the value a variable starts with, whatever the code writes to it later, so the
 first three miss `/x`. This crate reads a literal only when nothing reassigns the variable, writes
-through a member or passes it to a call other than a navigation or `resolve()`. Upstream marks
-each identifier node it resolves and never resolves it again in the same link address.
+through a member or passes it to a call other than a navigation, `resolve()` or a rune. Upstream
+marks each identifier node it resolves and never resolves it again in the same link address.
 So upstream does not resolve a value it reaches twice, as through both branches of the
 conditional, the second time. It also takes a canonical index only on an array literal, rejects
 a spread in the array an `{#each}` iterates and does not resolve an `{#each}` item's members.
