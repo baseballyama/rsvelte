@@ -18,14 +18,7 @@ const binary = path.join(CARGO_TARGET, 'debug/rsvelte-content-mapper');
 before(() => {
 	const built = spawnSync(
 		'cargo',
-		[
-			'build',
-			'--offline',
-			'-p',
-			'rsvelte_content_mapper',
-			'--bin',
-			'rsvelte-content-mapper',
-		],
+		['build', '--offline', '-p', 'rsvelte_content_mapper', '--bin', 'rsvelte-content-mapper'],
 		{ cwd: repository, encoding: 'utf8' },
 	);
 	assert.equal(built.status, 0, built.stderr);
