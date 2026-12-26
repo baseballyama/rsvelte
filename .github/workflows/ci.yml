@@ -107,7 +107,7 @@ jobs:
       - run: pnpm install --frozen-lockfile --filter @rsvelte-experimental/oracle... --filter @rsvelte/rsvelte...
       # The tests that type check run these programs, and cargo builds a program only for its own
       # package's tests: the store-only mapper, and the mapper `rsvelte` ships.
-      - run: cargo build --offline -p rsvelte_typescript_content_mapper -p rsvelte_svelte_typescript_projection --bins
+      - run: cargo build --offline -p rsvelte_typescript_content_mapper -p rsvelte_content_mapper --bins
       - env:
           PACKAGES: ${{ matrix.packages }}
         run: cargo test --offline $PACKAGES

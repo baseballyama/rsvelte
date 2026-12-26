@@ -16,7 +16,7 @@ runs it on x86_64 Linux, three jobs per project, and writes the report to the ru
 The workflow pins every version. Every arm reports TypeScript diagnostics only
 (`--diagnostic-sources js`); rsvelte's check runs no compiler or CSS diagnostics either. The rsvelte
 arms find their own files: the checker selects them from the project's `tsconfig.json`, and
-`rsvelte-svelte-content-mapper` projects any other component the program reads, such as a
+`rsvelte-content-mapper` projects any other component the program reads, such as a
 package's. The report counts the components of the program that tsgo builds with the official
 mapper.
 
@@ -33,7 +33,7 @@ mapper.
 W=tools/performance/workloads/check-versus-svelte-check
 node $W/prepare.ts synthetic-100 <work>
 node $W/measure.ts --id synthetic-100 --project <work>/synthetic-100 --tsconfig tsconfig.json \
-  --language-tools <language-tools> --tools <tools> --rsvelte <rsvelte> --mapper <rsvelte-svelte-content-mapper> \
+  --language-tools <language-tools> --tools <tools> --rsvelte <rsvelte> --mapper <rsvelte-content-mapper> \
   --expect-synthetic 100 --out <results>/synthetic-100.json
 node $W/report.ts <results> report.md report.json
 ```

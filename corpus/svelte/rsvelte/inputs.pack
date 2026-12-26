@@ -1418,6 +1418,21 @@ $effect(() => {
 === 22 errors/js_parse_error_bad_unicode_escape.svelte	svelte	runes	rejected
 <script>\u00</script>
 
+=== 67 errors/js_parse_error_class_expression_named_arguments.svelte	svelte	runes	rejected
+<script>
+	function f() {
+		return class arguments {};
+	}
+</script>
+
+=== 45 errors/js_parse_error_class_expression_named_eval.svelte	svelte	runes	rejected
+<script>
+	const C = class eval {};
+</script>
+
+=== 32 errors/js_parse_error_class_expression_named_eval.svelte.js	svelte-module-js	runes	rejected
+export const C = class eval {};
+
 === 34 errors/js_parse_error_combining_mark_at_name_start.svelte	svelte	runes	rejected
 <script>
 	let ೳa = 1;

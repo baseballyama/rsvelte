@@ -117,6 +117,10 @@
 
 === 0 errors/js_parse_error_bad_unicode_escape.svelte	colors.txt
 
+=== 0 errors/js_parse_error_class_expression_named_arguments.svelte	colors.txt
+
+=== 0 errors/js_parse_error_class_expression_named_eval.svelte	colors.txt
+
 === 0 errors/js_parse_error_combining_mark_at_name_start.svelte	colors.txt
 
 === 0 errors/js_parse_error_name_statement.svelte	colors.txt

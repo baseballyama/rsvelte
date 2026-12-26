@@ -5,7 +5,7 @@ packages:
   - apps/vscode
   - tools/*
 allowBuilds:
-  # vsce signs only on publish, which this repository does not run from an install.
+  # vsce signs only with --sign-tool, which the release does not pass.
   '@vscode/vsce-sign': false
   esbuild: true
   workerd: true

@@ -113,6 +113,10 @@
 [{"startLine":0,"endLine":5}]
 === 2 errors/js_parse_error_bad_unicode_escape.svelte	folding.json
 []
+=== 29 errors/js_parse_error_class_expression_named_arguments.svelte	folding.json
+[{"startLine":0,"endLine":3}]
+=== 29 errors/js_parse_error_class_expression_named_eval.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 29 errors/js_parse_error_combining_mark_at_name_start.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 errors/js_parse_error_name_statement.svelte	folding.json
