@@ -22,6 +22,7 @@ impl SvelteRule for NoDupeUseDirectives {
         // The whole key, modifiers included: `use:action|modifier`.
         report_duplicates(
             component,
+            file.tokens(),
             source,
             reporter,
             |attribute| (attribute.kind == AttributeKind::Use).then(|| attribute.name.text(source)),

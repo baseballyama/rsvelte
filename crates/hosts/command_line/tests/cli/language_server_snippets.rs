@@ -1,4 +1,5 @@
-//! The snippets of the official Svelte extension that `rsvelte lsp` serves.
+//! The snippets and the `SvelteKit` route files of the official Svelte extension, which `rsvelte
+//! lsp` serves.
 
 use serde_json::json;
 
@@ -81,5 +82,37 @@ fn a_block_surrounds_a_selection_in_markup_as_the_official_extensions_snippet() 
     );
     // In the script, nothing.
     assert_eq!(actions(&mut client, [1, 1], [1, 6]), json!(null));
+    client.exit();
+}
+
+#[test]
+fn route_files_are_created_with_the_text_the_official_extension_writes() {
+    let root = Scratch::new(&[
+        ("tsconfig.json", "{}"),
+        (
+            "package.json",
+            r#"{ "devDependencies": { "@sveltejs/kit": "^2.20.0" } }"#,
+        ),
+        ("src/routes/about/+page.svelte", "<p>kept</p>\n"),
+    ]);
+    let (mut client, _) = Client::start_with(&root, false, &["--no-typescript"]);
+    let about = root.join("src/routes/about");
+    let edit = client.request(
+        "$/createSvelteKitFiles",
+        &json!({ "directory": uri(&about), "files": ["page", "pageServerLoad"] }),
+    );
+    // The page exists, so only the server's load is created, in TypeScript with `satisfies`.
+    let created = uri(&about.join("+page.server.ts"));
+    let start = json!({ "line": 0, "character": 0 });
+    assert_eq!(
+        edit,
+        json!({ "documentChanges": [
+            { "kind": "create", "uri": created,
+              "options": { "overwrite": false, "ignoreIfExists": true } },
+            { "textDocument": { "uri": created, "version": null },
+              "edits": [{ "range": { "start": start, "end": start },
+                          "newText": "import type { PageServerLoad } from './$types';\n\nexport const load = (async () => {\n    return {};\n}) satisfies PageServerLoad;" }] },
+        ] }),
+    );
     client.exit();
 }

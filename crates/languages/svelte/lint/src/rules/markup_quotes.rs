@@ -1,6 +1,6 @@
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_kernel::source::tokens::Token;
+use rsvelte_kernel::source::tokens::{Token, Tokens};
 use rsvelte_lint_runner::catalog::Category;
 use rsvelte_lint_runner::finding::Fix;
 use rsvelte_lint_runner::rule::{Report, Reporter};
@@ -89,13 +89,13 @@ impl SvelteRule for MarkupQuotes {
     fn check(&self, file: &File<'_>, reporter: &mut Reporter<'_>) {
         let component = file.component().expect("a component rule");
         let source = file.source();
-        let tokens = &component.tokens;
-        for tag in start_tags(component) {
+        let tokens = file.tokens();
+        for tag in start_tags(component, tokens) {
             match tag.attributes {
                 Attributes::Template(attributes) => {
                     for attribute in attributes {
                         if let Some((prefer, value)) =
-                            self.template_value(component, source, attribute)
+                            self.template_value(component, tokens, source, attribute)
                         {
                             Self::verify(source, prefer, value, reporter);
                         }
@@ -150,6 +150,7 @@ impl MarkupQuotes {
     fn template_value(
         &self,
         component: &Component,
+        tokens: &Tokens<TokenType>,
         source: &str,
         attribute: &Attribute,
     ) -> Option<(Quote, Value)> {
@@ -181,10 +182,7 @@ impl MarkupQuotes {
         if start == end {
             return None;
         }
-        let value = Value::new(
-            quote_before(&component.tokens, start),
-            Span::new(start, end),
-        );
+        let value = Value::new(quote_before(tokens, start), Span::new(start, end));
         if !dynamic {
             return Some((self.prefer, value));
         }

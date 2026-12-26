@@ -1,6 +1,6 @@
 //! Upstream's errors of `{#snippet}` and `{@render}`.
 
-use oxc_ast::ast::{Argument, Expression, ModuleExportName, Statement};
+use oxc_ast::ast::{Argument, ModuleExportName, Statement};
 use oxc_semantic::{ScopeId, SymbolId};
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
@@ -46,16 +46,6 @@ pub(super) fn errors(input: &CompileInput<'_>, res: &Resolution) -> Vec<(Raised,
                     out.push((
                         at,
                         error("render_tag_invalid_spread_argument", message, spread),
-                    ));
-                } else if let Expression::StaticMemberExpression(member) =
-                    call.callee.get_inner_expression()
-                    && matches!(member.property.name.as_str(), "bind" | "apply" | "call")
-                {
-                    let message =
-                        "Calling a snippet function using apply, bind or call is not allowed";
-                    out.push((
-                        at,
-                        error("render_tag_invalid_call_expression", message, node.span),
                     ));
                 }
             }

@@ -286,8 +286,8 @@ fn lint_does_not_register_type_services() {
     );
 }
 
-/// The markup layout rules read the surface tree and its tokens only, even on a component where
-/// each of them reports.
+/// The markup layout rules read the surface tree and its tokens split into words only, even on a
+/// component where each of them reports.
 #[test]
 fn markup_layout_rules_request_only_the_surface_tree() {
     let mut registry = Registry::new();
@@ -316,7 +316,7 @@ fn markup_layout_rules_request_only_the_surface_tree() {
     let configured: Vec<_> = rules.iter().map(|rule| (*rule, Severity::Error)).collect();
     let findings =
         rsvelte_svelte_lint::lint(&context, &configuration(&configured)).expect("source parses");
-    assert_eq!(context.computed(), ["svelte.parse"]);
+    assert_eq!(context.computed(), ["svelte.parse", "svelte.lint.words"]);
     for rule in rules {
         assert!(
             findings.iter().any(|f| f.diagnostic.code == rule),

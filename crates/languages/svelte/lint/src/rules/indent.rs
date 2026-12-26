@@ -77,7 +77,7 @@ impl SvelteRule for Indent {
         }
         let component = file.component().expect("a component rule");
         let tokens = Tokens::new(
-            component,
+            file.tokens(),
             file.source(),
             file.context.lines(LineBreaks::Ecmascript),
         );

@@ -202,7 +202,7 @@ impl Parser<'_> {
     /// is not whitespace, a comment, a combinator or the end of the selector.
     fn adjacent(&self, inside_pseudo: bool) -> bool {
         match self.peek() {
-            Some(c) if c.is_ascii_whitespace() => false,
+            Some(_) if self.space(self.position) > 0 => false,
             Some(b'>' | b'+' | b'~' | b',') => false,
             Some(b'{') => inside_pseudo,
             Some(b')') => !inside_pseudo,
@@ -371,9 +371,10 @@ impl Parser<'_> {
             return Ok(Span::new(value.start_offset + 1, value.end_offset - 1));
         }
         let start = self.position;
-        self.ident();
+        // An identifier character that is whitespace ends the value.
+        self.word(|p, at| if p.space(at) > 0 { 0 } else { p.ident_char(at) });
         while let Some(c) = self.peek() {
-            if c.is_ascii_whitespace() || c == b']' {
+            if c == b']' || self.space(self.position) > 0 {
                 break;
             }
             self.position += if c == b'\\' { 2 } else { 1 }.min(self.end - self.position);
@@ -448,15 +449,17 @@ impl Parser<'_> {
     /// The length of an `An+B` and of the `of` after it, when the selector ends there or an
     /// `of` selector list follows.
     fn nth(&self) -> Option<usize> {
-        let rest = &self.b[self.position..self.end];
-        let length = an_plus_b(rest)?;
-        if rest
-            .get(length)
-            .is_some_and(|c| self.ident_char(self.position + length) > 0 || *c == b'\\')
+        let start = self.position;
+        let rest = &self.b[start..self.end];
+        let length = self.an_plus_b()?;
+        if self.space(start + length) == 0
+            && rest
+                .get(length)
+                .is_some_and(|c| self.ident_char(start + length) > 0 || *c == b'\\')
         {
             return None;
         }
-        let spaces = trivia(rest, length);
+        let spaces = self.trivia(start + length);
         let after = length + spaces;
         if matches!(rest.get(after), Some(b',' | b')')) {
             return Some(length);
@@ -464,45 +467,59 @@ impl Parser<'_> {
         let of = rest
             .get(after..after + 2)
             .is_some_and(|of| of.eq_ignore_ascii_case(b"of"));
-        (spaces > 0 && of && self.ident_char(self.position + after + 2) == 0).then_some(after + 2)
+        let end = start + after + 2;
+        (spaces > 0 && of && (self.space(end) > 0 || self.ident_char(end) == 0))
+            .then_some(after + 2)
     }
-}
 
-/// The length of `odd`, `even`, `B`, `An` or `An+B` as CSS Syntax 3 spells them.
-fn an_plus_b(rest: &[u8]) -> Option<usize> {
-    let word = |word: &[u8]| {
-        rest.get(..word.len())
-            .is_some_and(|w| w.eq_ignore_ascii_case(word))
-            .then_some(word.len())
-    };
-    word(b"odd").or_else(|| word(b"even")).or_else(|| {
-        let sign = usize::from(matches!(rest.first(), Some(b'+' | b'-')));
-        let a = count(rest, sign, u8::is_ascii_digit);
-        if !matches!(rest.get(sign + a), Some(b'n' | b'N')) {
-            return (a > 0).then_some(sign + a);
-        }
-        let n = sign + a + 1;
-        let operator = n + count(rest, n, u8::is_ascii_whitespace);
-        if !matches!(rest.get(operator), Some(b'+' | b'-')) {
-            return Some(n);
-        }
-        let b = operator + 1 + count(rest, operator + 1, u8::is_ascii_whitespace);
-        let digits = count(rest, b, u8::is_ascii_digit);
-        Some(if digits > 0 { b + digits } else { n })
-    })
-}
+    /// The length of `odd`, `even`, `B`, `An` or `An+B` as CSS Syntax 3 spells them.
+    fn an_plus_b(&self) -> Option<usize> {
+        let rest = &self.b[self.position..self.end];
+        let word = |word: &[u8]| {
+            rest.get(..word.len())
+                .is_some_and(|w| w.eq_ignore_ascii_case(word))
+                .then_some(word.len())
+        };
+        word(b"odd").or_else(|| word(b"even")).or_else(|| {
+            let sign = usize::from(matches!(rest.first(), Some(b'+' | b'-')));
+            let a = count(rest, sign, u8::is_ascii_digit);
+            if !matches!(rest.get(sign + a), Some(b'n' | b'N')) {
+                return (a > 0).then_some(sign + a);
+            }
+            let n = sign + a + 1;
+            let operator = n + self.spaces(self.position + n);
+            if !matches!(rest.get(operator), Some(b'+' | b'-')) {
+                return Some(n);
+            }
+            let b = operator + 1 + self.spaces(self.position + operator + 1);
+            let digits = count(rest, b, u8::is_ascii_digit);
+            Some(if digits > 0 { b + digits } else { n })
+        })
+    }
 
-/// The length of the whitespace and comments at `from`.
-fn trivia(rest: &[u8], from: usize) -> usize {
-    let mut at = from;
-    loop {
-        at += count(rest, at, u8::is_ascii_whitespace);
-        if !rest.get(at..).is_some_and(|rest| rest.starts_with(b"/*")) {
-            return at - from;
+    /// The length of the whitespace at `from`.
+    fn spaces(&self, from: usize) -> usize {
+        let mut at = from;
+        loop {
+            match self.space(at) {
+                0 => return at - from,
+                length => at += length,
+            }
         }
-        match rest[at + 2..].windows(2).position(|w| w == b"*/") {
-            Some(i) => at += i + 4,
-            None => return at - from,
+    }
+
+    /// The length of the whitespace and comments at `from`.
+    fn trivia(&self, from: usize) -> usize {
+        let mut at = from;
+        loop {
+            at += self.spaces(at);
+            if !self.b[at..self.end].starts_with(b"/*") {
+                return at - from;
+            }
+            match self.b[at + 2..self.end].windows(2).position(|w| w == b"*/") {
+                Some(i) => at += i + 4,
+                None => return at - from,
+            }
         }
     }
 }

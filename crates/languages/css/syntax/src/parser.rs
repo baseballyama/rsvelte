@@ -2,6 +2,7 @@
 //! either a block of rules or a block of declarations. Anything else is a [`ParseError`].
 
 use rsvelte_kernel::index::TypedIndex;
+use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::interning::{Atom, Interner};
 use rsvelte_kernel::source::positions::Span;
 use rustc_hash::FxHashMap;
@@ -186,10 +187,37 @@ impl Parser<'_> {
         Span::new(start_offset as u32, self.position as u32)
     }
 
+    /// Whether `c` is whitespace: JavaScript's `\s` as Svelte reads it, or `PostCSS`'s ASCII
+    /// whitespace in [`parse_for_lint`].
+    const fn is_space(&self, c: char) -> bool {
+        if self.tolerant {
+            c.is_ascii_whitespace()
+        } else {
+            is_ecmascript_whitespace(c)
+        }
+    }
+
+    /// The length of the whitespace character at `at`, or 0.
+    fn space(&self, at: usize) -> usize {
+        match self.b.get(at) {
+            Some(c) if c.is_ascii() => usize::from(at < self.end && self.is_space(char::from(*c))),
+            _ => self
+                .source_text
+                .get(at..self.end)
+                .and_then(|rest| rest.chars().next())
+                .filter(|c| self.is_space(*c))
+                .map_or(0, char::len_utf8),
+        }
+    }
+
     fn whitespace(&mut self) {
         let start = self.position;
-        while self.peek().is_some_and(|c| c.is_ascii_whitespace()) {
-            self.position += 1;
+        loop {
+            let length = self.space(self.position);
+            if length == 0 {
+                break;
+            }
+            self.position += length;
         }
         if self.position != start {
             self.whitespace.push(self.span(start));
@@ -238,7 +266,7 @@ impl Parser<'_> {
             if depth == 0 && stops.contains(&c) {
                 return Ok(());
             }
-            if c.is_ascii_whitespace() {
+            if self.space(self.position) > 0 {
                 self.whitespace();
                 continue;
             }
@@ -276,7 +304,7 @@ impl Parser<'_> {
             self.position = if end == start { end + 1 } else { end };
             return Ok(None);
         }
-        if trim(self.source_text, Span::new(start as u32, end as u32)).is_empty() {
+        if self.trim(Span::new(start as u32, end as u32)).is_empty() {
             self.position = end + 1;
             self.skip_balanced_until(b"}")?;
             self.expect(b'}')?;
@@ -404,7 +432,7 @@ impl Parser<'_> {
         };
         let prelude_start_offset = self.position;
         self.skip_balanced_until(b"{;}")?;
-        let prelude = trim(self.source_text, self.span(prelude_start_offset));
+        let prelude = self.trim(self.span(prelude_start_offset));
         let keyframes =
             crate::properties::without_browser_prefix(name.text(self.source_text)) == "keyframes";
         match self.peek() {
@@ -449,6 +477,15 @@ impl Parser<'_> {
             }
             _ => Err(self.expected_token(";")),
         }
+    }
+
+    fn trim(&self, s: Span) -> Span {
+        let t = s.text(self.source_text);
+        let rest = t.trim_start_matches(|c| self.is_space(c));
+        let lead = t.len() - rest.len();
+        // Measured on what the leading trim left, so an all-whitespace span is not trimmed twice.
+        let trail = rest.len() - rest.trim_end_matches(|c| self.is_space(c)).len();
+        Span::new(s.start_offset + lead as u32, s.end_offset - trail as u32)
     }
 
     fn expect(&mut self, c: u8) -> R<()> {
@@ -530,15 +567,6 @@ impl Parser<'_> {
             );
         }
     }
-}
-
-fn trim(source_text: &str, s: Span) -> Span {
-    let t = s.text(source_text);
-    let rest = t.trim_start();
-    let lead = t.len() - rest.len();
-    // Measured on what the leading trim left, so an all-whitespace span is not trimmed twice.
-    let trail = rest.len() - rest.trim_end().len();
-    Span::new(s.start_offset + lead as u32, s.end_offset - trail as u32)
 }
 
 fn push<T>(values: &mut Vec<T>, value: T) {
