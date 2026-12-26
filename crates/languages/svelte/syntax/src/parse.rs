@@ -44,6 +44,7 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::{Tree, TreeBuilder, TypeScriptReader};
 use rustc_hash::FxHashSet;
 use template::Template;
+pub(crate) use token::split_words;
 
 use crate::syntax_tree::{Component, Range, TemplateNode, TemplateNodeIdentifier, TokenType};
 
@@ -83,7 +84,7 @@ pub fn parse(source_text: &str) -> Result<Component, ParseError> {
         source_text,
         Scripts::Read,
         Markup::Compiler,
-        Recording::Words,
+        Recording::Text,
     )
 }
 
@@ -95,7 +96,7 @@ pub fn parse(source_text: &str) -> Result<Component, ParseError> {
 ///
 /// As [`parse`], at what even the loose parser refuses, such as a script's syntax error.
 pub fn parse_loose(source_text: &str) -> Result<Component, ParseError> {
-    parse_with(source_text, Scripts::Read, Markup::Loose, Recording::Words)
+    parse_with(source_text, Scripts::Read, Markup::Loose, Recording::Text)
 }
 
 /// The component as an editor reads it while a tag is typed.

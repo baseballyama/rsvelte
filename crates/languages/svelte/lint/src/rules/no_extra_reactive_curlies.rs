@@ -21,7 +21,6 @@ struct NoExtraReactiveCurlies;
 
 impl SvelteRule for NoExtraReactiveCurlies {
     fn check(&self, file: &File<'_>, reporter: &mut Reporter<'_>) {
-        let component = file.component().expect("a component rule");
         for (_, body) in reactive_statements(file) {
             let Statement::BlockStatement(block) = body else {
                 continue;
@@ -36,7 +35,7 @@ impl SvelteRule for NoExtraReactiveCurlies {
             );
             // The tokens and comments of the block: `{`, the first after it, the last before
             // `}`, and `}`.
-            let mut tokens = between(&component.tokens, block.start_offset, block.end_offset)
+            let mut tokens = between(file.tokens(), block.start_offset, block.end_offset)
                 .filter(|token| token.kind != TokenType::Whitespace)
                 .map(|token| token.span);
             let (open, second) = (tokens.next(), tokens.next());

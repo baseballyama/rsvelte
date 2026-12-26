@@ -270,8 +270,8 @@ struct CodeTokens(Vec<Recorded>);
 
 impl CodeTokens {
     fn of(file: &File<'_>, span: Span) -> Self {
-        if let Some(component) = file.component() {
-            let tokens = component.tokens.within(span).iter();
+        if file.is_component() {
+            let tokens = file.tokens().within(span).iter();
             return Self(
                 tokens
                     .filter_map(|token| {

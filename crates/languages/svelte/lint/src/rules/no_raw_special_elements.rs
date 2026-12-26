@@ -1,8 +1,9 @@
 use rsvelte_kernel::source::positions::Span;
+use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_lint_runner::catalog::Category;
 use rsvelte_lint_runner::finding::Fix;
 use rsvelte_lint_runner::rule::{Report, Reporter};
-use rsvelte_svelte_syntax::syntax_tree::{Component, TemplateNode, TokenType};
+use rsvelte_svelte_syntax::syntax_tree::{TemplateNode, TokenType};
 
 use crate::rule::{File, Files, RuleDefinition, SvelteRule, without_options};
 
@@ -46,7 +47,8 @@ impl SvelteRule for NoRawSpecialElements {
                     .map_or(name.end_offset, |&child| {
                         component.node(child).span().end_offset
                     });
-                if let Some(end_name) = end_tag_name(component, source, span, content_end, text) {
+                if let Some(end_name) = end_tag_name(file.tokens(), source, span, content_end, text)
+                {
                     fix.push(Span::new(end_name, end_name), "svelte:");
                 }
             }
@@ -66,13 +68,12 @@ impl SvelteRule for NoRawSpecialElements {
 /// Where the name of the element's end tag starts: `</name>` closes the element after its
 /// content, unless the end tag was omitted.
 fn end_tag_name(
-    component: &Component,
+    tokens: &Tokens<TokenType>,
     source: &str,
     element: Span,
     content_end: u32,
     name: &str,
 ) -> Option<u32> {
-    let tokens = &component.tokens;
     let close = tokens.get(tokens.before(element.end_offset)?);
     let tag_name = tokens.get(tokens.before(close.span.start_offset)?);
     let open = tokens.get(tokens.before(tag_name.span.start_offset)?);

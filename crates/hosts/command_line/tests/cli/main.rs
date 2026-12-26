@@ -55,6 +55,7 @@ mod typecheck_stores;
 mod typecheck_stylesheet;
 mod typecheck_untyped;
 mod typecheck_untyped_packages;
+mod typecheck_vue;
 mod unit_names;
 
 /// The variables, of those `apps/oxlint/src` and `crates/oxc_diagnostics/src` read at the oxc fork

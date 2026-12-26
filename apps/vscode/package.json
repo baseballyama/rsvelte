@@ -1,7 +1,7 @@
 {
 	"name": "rsvelte",
 	"displayName": "rsvelte",
-	"version": "0.1.0",
+	"version": "0.7.15",
 	"private": true,
 	"description": "Lint, fix, format and type check Svelte 5, TypeScript and JavaScript files with the rsvelte a project installs",
 	"categories": [
@@ -9,15 +9,29 @@
 		"Linters",
 		"Programming Languages"
 	],
+	"keywords": [
+		"formatter",
+		"language-server",
+		"linter",
+		"svelte",
+		"sveltekit"
+	],
+	"homepage": "https://github.com/baseballyama/rsvelte/tree/main/apps/vscode#readme",
+	"bugs": {
+		"url": "https://github.com/baseballyama/rsvelte/issues"
+	},
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/baseballyama/rsvelte"
+		"url": "https://github.com/baseballyama/rsvelte",
+		"directory": "apps/vscode"
 	},
-	"publisher": "rsvelte",
+	"publisher": "baseballyama",
 	"files": [
+		"CHANGELOG.md",
 		"LICENSE",
 		"dist/extension.cjs",
+		"icon.png",
 		"upstream/LICENSE",
 		"upstream/language-configuration*.json",
 		"upstream/syntaxes/*.json"
@@ -26,7 +40,7 @@
 	"main": "./dist/extension.cjs",
 	"scripts": {
 		"build": "node build.ts",
-		"package": "node build.ts && vsce package --no-dependencies --out dist/rsvelte.vsix",
+		"package": "node build.ts && vsce package --no-dependencies --baseContentUrl https://github.com/baseballyama/rsvelte/blob/HEAD/apps/vscode --baseImagesUrl https://github.com/baseballyama/rsvelte/raw/HEAD/apps/vscode --out dist/rsvelte.vsix",
 		"test": "node --test 'src/*.test.ts' && node --run test:grammar",
 		"test:editor": "node build.ts && node test/editor/run.ts",
 		"typecheck": "node ../../node_modules/typescript-7/bin/tsc -p .",
@@ -361,6 +375,7 @@
 	"extensionKind": [
 		"workspace"
 	],
+	"icon": "icon.png",
 	"engines": {
 		"vscode": "^1.91.0"
 	},

@@ -3,6 +3,7 @@ use std::borrow::Cow;
 use oxc_ast::ast::Expression;
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
+use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_lint_runner::catalog::Category;
 use rsvelte_lint_runner::finding::Fix;
 use rsvelte_lint_runner::rule::{Report, Reporter};
@@ -51,7 +52,7 @@ impl SvelteRule for NoUselessMustaches {
         let component = file.component().expect("a component rule");
         let source = file.source();
         for_each_mustache(component, source, |mustache| {
-            self.verify(component, source, mustache, reporter);
+            self.verify(component, file.tokens(), source, mustache, reporter);
         });
     }
 }
@@ -60,6 +61,7 @@ impl NoUselessMustaches {
     fn verify(
         &self,
         component: &Component,
+        tokens: &Tokens<TokenType>,
         source: &str,
         mustache: Mustache<'_>,
         reporter: &mut Reporter<'_>,
@@ -82,7 +84,7 @@ impl NoUselessMustaches {
             }
             _ => return,
         };
-        let comment = has_comment(component, mustache.span);
+        let comment = has_comment(tokens, mustache.span);
         if self.ignore_includes_comment && comment {
             return;
         }
@@ -97,7 +99,7 @@ impl NoUselessMustaches {
             None
         } else {
             literal_value(expression)
-                .and_then(|value| fix(component, source, mustache, text, &value))
+                .and_then(|value| fix(component, tokens, source, mustache, text, &value))
         };
         let report = Report::range(
             "Unexpected mustache interpolation with a string literal value.",
@@ -114,6 +116,7 @@ impl NoUselessMustaches {
 /// `None` when the markup would not decode to the literal's value.
 fn fix(
     component: &Component,
+    tokens: &Tokens<TokenType>,
     source: &str,
     mustache: Mustache<'_>,
     text: &str,
@@ -137,7 +140,7 @@ fn fix(
         Holder::Text | Holder::Raw => {
             let replacement = unescaped.replace('<', "&lt;").replace('>', "&gt;");
             return decodes_to(
-                component,
+                tokens,
                 source,
                 mustache.span,
                 &replacement,
@@ -147,14 +150,14 @@ fn fix(
             .then(|| Fix::replace(mustache.span, replacement));
         }
     };
-    let quote = quote(component, source, attribute);
+    let quote = quote(component, tokens, source, attribute);
     let replacement = if quote == Some("'") {
         unescaped.replace('\'', "&apos;")
     } else {
         unescaped.replace('"', "&quot;")
     };
     if !decodes_to(
-        component,
+        tokens,
         source,
         mustache.span,
         &replacement,
@@ -179,14 +182,13 @@ fn fix(
 /// markup text next to it: `&amp;` is `&`, and `&am{'p;'}` is not `&amp;`. A character reference
 /// that the next mustache could complete counts as not decoding.
 fn decodes_to(
-    component: &Component,
+    tokens: &Tokens<TokenType>,
     source: &str,
     span: Span,
     replacement: &str,
     value: &str,
     decode: fn(&str) -> Cow<'_, str>,
 ) -> bool {
-    let tokens = &component.tokens;
     let is_text = |kind| matches!(kind, TokenType::Text | TokenType::AttributeText);
     let before = tokens
         .within(Span::new(0, span.start_offset))
