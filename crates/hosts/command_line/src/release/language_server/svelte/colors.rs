@@ -11,6 +11,7 @@ use tower_lsp_server::{ClientSocket, LspService};
 
 use super::Svelte;
 use crate::release::language_server::convert;
+use crate::release::language_server::plugins::Current;
 
 /// Each method of the protocol and the name the server answers it under.
 const RENAMED: [(&str, &str); 2] = [
@@ -24,8 +25,8 @@ const RENAMED: [(&str, &str); 2] = [
 /// The server, with the color requests renamed on their way in.
 pub(in crate::release) type Renaming = MapRequest<LspService<Svelte>, fn(Request) -> Request>;
 
-pub(in crate::release) fn service() -> (Renaming, ClientSocket) {
-    let (service, socket) = LspService::build(|_| Svelte::default())
+pub(in crate::release::language_server) fn service(plugins: Current) -> (Renaming, ClientSocket) {
+    let (service, socket) = LspService::build(|_| Svelte::new(plugins))
         .custom_method(RENAMED[0].1, Svelte::exact_colors)
         .custom_method(RENAMED[1].1, Svelte::exact_presentations)
         .custom_method(super::tag_close::METHOD, Svelte::tag_close)
@@ -93,6 +94,9 @@ impl Svelte {
         &self,
         DocumentColorParameters { text_document }: DocumentColorParameters,
     ) -> impl Future<Output = Result<Vec<ColorInformation>>> + Send {
+        if !self.plugins.borrow().stylesheet.document_colors.enable {
+            return std::future::ready(Ok(Vec::new()));
+        }
         let found = self.answer(&text_document.uri, |component, text| {
             let Some(sheet) = stylesheet::of(component, text).ok().flatten() else {
                 return Vec::new();
@@ -121,6 +125,9 @@ impl Svelte {
             range,
         }: ColorPresentationParameters,
     ) -> impl Future<Output = Result<Vec<ColorPresentation>>> + Send {
+        if !self.plugins.borrow().stylesheet.color_presentations.enable {
+            return std::future::ready(Ok(Vec::new()));
+        }
         let in_sheet = self.answer(&text_document.uri, |component, text| {
             let Some(sheet) = stylesheet::of(component, text).ok().flatten() else {
                 return false;

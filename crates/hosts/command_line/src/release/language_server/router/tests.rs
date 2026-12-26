@@ -4,7 +4,7 @@ use serde_json::{Value, json};
 use tokio::io::{BufReader, DuplexStream, ReadHalf, WriteHalf};
 
 use super::{Answers, COMPLETE, Server, serve};
-use crate::release::language_server::rpc;
+use crate::release::language_server::{plugins, rpc};
 
 /// One side of a transport, as a test drives it.
 struct Peer {
@@ -66,7 +66,7 @@ fn routed_with(answers: Vec<Answers>) -> (Peer, Vec<Peer>, tokio::task::JoinHand
         });
         servers.push(peer(server));
     }
-    let routing = tokio::spawn(serve(editor_input, editor_output, ends));
+    let routing = tokio::spawn(serve(editor_input, editor_output, ends, plugins::feed().0));
     (peer(editor), servers, routing)
 }
 
@@ -251,7 +251,7 @@ fn hovers() -> Answers {
     Answers::Features {
         methods: &["textDocument/hover"],
         capabilities: &["hoverProvider"],
-        documents: |_, uri| uri.ends_with(".svelte"),
+        documents: Box::new(|_, uri| uri.ends_with(".svelte")),
     }
 }
 
@@ -369,7 +369,7 @@ fn completions() -> Answers {
     Answers::Features {
         methods: &["textDocument/completion"],
         capabilities: &["completionProvider"],
-        documents: |_, uri| uri.ends_with(".svelte"),
+        documents: Box::new(|_, uri| uri.ends_with(".svelte")),
     }
 }
 
