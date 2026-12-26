@@ -80,14 +80,14 @@ impl Writer<'_> {
     }
 
     /// Gives the nodes of the part written from the token `start` on the comments `attached`
-    /// to them, the `parentheses` around them, and the first, a program, the HTML comment
-    /// `program_comment`.
+    /// to them, the `parentheses` around them, and the first, a program, the HTML comments
+    /// `program_comments`.
     pub(super) fn splice(
         &mut self,
         start: usize,
         attached: Option<&Attached>,
         parentheses: &[(u32, Vec<[u32; 2]>)],
-        program_comment: Option<&str>,
+        program_comments: &[(rsvelte_kernel::source::positions::Span, &str)],
     ) {
         let mut insertions = Vec::new();
         let none = Vec::new();
@@ -102,9 +102,9 @@ impl Writer<'_> {
                     attached.map_or(&none, |attached| &attached.trailing[index]),
                 ),
             ];
-            let comment = program_comment.filter(|_| index == 0);
+            let comments = if index == 0 { program_comments } else { &[] };
             if placed.at == GONE
-                || comment.is_none() && lists.iter().all(|(_, list)| list.is_empty())
+                || comments.is_empty() && lists.iter().all(|(_, list)| list.is_empty())
             {
                 continue;
             }
@@ -120,8 +120,8 @@ impl Writer<'_> {
                 }
                 self.end();
             }
-            if let Some(comment) = comment {
-                self.program_comment(comment);
+            if !comments.is_empty() {
+                self.program_comments(comments);
             }
             let shape = self.out.close_reopened();
             self.out.reshape(placed.at, shape);
