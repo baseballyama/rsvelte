@@ -20,8 +20,10 @@ pub(super) type Current = watch::Receiver<Arc<Plugins>>;
 #[serde(default)]
 pub(super) struct Plugins {
     pub(super) typescript: TypeScript,
-    pub(super) css: Css,
-    pub(super) html: Html,
+    #[serde(rename = "css")]
+    pub(super) stylesheet: Stylesheet,
+    #[serde(rename = "html")]
+    pub(super) markup: Markup,
     pub(super) svelte: Svelte,
 }
 
@@ -68,7 +70,7 @@ part!(TypeScript {
     signature_help,
     semantic_tokens,
 });
-part!(Css {
+part!(Stylesheet {
     diagnostics,
     hover,
     completions,
@@ -77,7 +79,7 @@ part!(Css {
     document_symbols,
     selection_range,
 });
-part!(Html {
+part!(Markup {
     hover,
     completions,
     tag_complete,
@@ -114,8 +116,8 @@ impl Plugins {
             }
         };
         read.typescript.settle();
-        read.css.settle();
-        read.html.settle();
+        read.stylesheet.settle();
+        read.markup.settle();
         read.svelte.settle();
         Some(read)
     }

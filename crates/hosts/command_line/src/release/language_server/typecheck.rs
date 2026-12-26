@@ -278,7 +278,7 @@ fn shown_as(found: &Found, plugins: &Plugins) -> Option<Severity> {
         let level = plugins.svelte.compiler_warnings.get(&*found.code);
         (plugins.svelte.diagnostics, level)
     } else {
-        (plugins.css.diagnostics, None)
+        (plugins.stylesheet.diagnostics, None)
     };
     match level {
         _ if !enabled.enable => None,

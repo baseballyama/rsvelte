@@ -15,7 +15,7 @@ impl Svelte {
             position,
         }: &TextDocumentPositionParams,
     ) -> Option<LinkedEditingRanges> {
-        if !self.plugins.borrow().html.linked_editing.enable {
+        if !self.plugins.borrow().markup.linked_editing.enable {
             return None;
         }
         self.answer(&text_document.uri, |component, text| {

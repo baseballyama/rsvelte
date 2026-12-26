@@ -15,9 +15,9 @@ fn read(settings: &serde_json::Value) -> Plugins {
 #[test]
 fn a_part_that_is_off_turns_off_each_of_its_features_and_no_other_part() {
     let plugins = read(&json!({ "css": { "enable": false, "hover": { "enable": true } } }));
-    assert!(!plugins.css.hover.enable);
-    assert!(!plugins.css.completions.enable);
-    assert!(plugins.html.hover.enable);
+    assert!(!plugins.stylesheet.hover.enable);
+    assert!(!plugins.stylesheet.completions.enable);
+    assert!(plugins.markup.hover.enable);
 }
 
 #[test]
@@ -46,7 +46,7 @@ fn settings_given_unasked_are_read_and_others_leave_them() {
         } } } },
     } }),
     ));
-    assert!(!current.borrow().html.hover.enable);
+    assert!(!current.borrow().markup.hover.enable);
     // Without the capabilities, the editor is asked nothing.
     assert!(feed.question().is_none() && feed.registration().is_none());
     let change = |settings| {
@@ -54,9 +54,9 @@ fn settings_given_unasked_are_read_and_others_leave_them() {
                          "params": { "settings": settings } }))
     };
     feed.given(&change(json!({ "typescript": {} })));
-    assert!(!current.borrow().html.hover.enable);
+    assert!(!current.borrow().markup.hover.enable);
     feed.given(&change(json!({ "svelte": { "plugin": {} } })));
-    assert!(current.borrow().html.hover.enable);
+    assert!(current.borrow().markup.hover.enable);
 }
 
 #[test]
@@ -72,9 +72,9 @@ fn an_editor_that_answers_with_no_settings_keeps_those_it_started_with() {
     ));
     let answer = |section| message(&json!({ "id": 2, "result": [section] }));
     feed.answered(&answer(json!(null)));
-    assert!(!current.borrow().css.hover.enable);
+    assert!(!current.borrow().stylesheet.hover.enable);
     feed.answered(&answer(json!({})));
-    assert!(current.borrow().css.hover.enable);
+    assert!(current.borrow().stylesheet.hover.enable);
     feed.answered(&answer(json!(null)));
-    assert!(!current.borrow().css.hover.enable);
+    assert!(!current.borrow().stylesheet.hover.enable);
 }

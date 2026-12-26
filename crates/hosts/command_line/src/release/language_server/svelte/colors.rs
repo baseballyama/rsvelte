@@ -94,7 +94,7 @@ impl Svelte {
         &self,
         DocumentColorParameters { text_document }: DocumentColorParameters,
     ) -> impl Future<Output = Result<Vec<ColorInformation>>> + Send {
-        if !self.plugins.borrow().css.document_colors.enable {
+        if !self.plugins.borrow().stylesheet.document_colors.enable {
             return std::future::ready(Ok(Vec::new()));
         }
         let found = self.answer(&text_document.uri, |component, text| {
@@ -125,7 +125,7 @@ impl Svelte {
             range,
         }: ColorPresentationParameters,
     ) -> impl Future<Output = Result<Vec<ColorPresentation>>> + Send {
-        if !self.plugins.borrow().css.color_presentations.enable {
+        if !self.plugins.borrow().stylesheet.color_presentations.enable {
             return std::future::ready(Ok(Vec::new()));
         }
         let in_sheet = self.answer(&text_document.uri, |component, text| {

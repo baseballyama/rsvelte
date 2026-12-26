@@ -28,7 +28,7 @@ impl Svelte {
         self.answer(&at.text_document.uri, |component, text| {
             let lines = convert::lines(text);
             let offset = lines.offset(at.position.line + 1, at.position.character)?;
-            let items = plugins.html.completions.enable.then(|| {
+            let items = plugins.markup.completions.enable.then(|| {
                 let markup = Markup::new(component, text);
                 completion::completions(&markup, text, offset, markdown)
             });
@@ -37,7 +37,7 @@ impl Svelte {
                 .collect();
             // The official server lists its HTML part's completions, then its CSS part's.
             let sheet = (stylesheet::of(component, text).ok().flatten())
-                .filter(|_| plugins.css.completions.enable);
+                .filter(|_| plugins.stylesheet.completions.enable);
             let style = sheet.and_then(|sheet| {
                 stylesheet::completion::completions(sheet, text, offset, markdown)
             });

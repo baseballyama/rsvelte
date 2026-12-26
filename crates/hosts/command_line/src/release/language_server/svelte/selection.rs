@@ -24,7 +24,7 @@ impl Svelte {
                     // The markup's part answers first, and nothing in the style sheet.
                     let markup = selection::ranges(component, text, offset)
                         .filter(|_| plugins.svelte.selection_range.enable);
-                    let sheet = sheet.filter(|_| plugins.css.selection_range.enable);
+                    let sheet = sheet.filter(|_| plugins.stylesheet.selection_range.enable);
                     let ranges = markup.or_else(|| {
                         sheet.and_then(|sheet| stylesheet::selection::ranges(sheet, text, offset))
                     })?;

@@ -21,7 +21,7 @@ impl Svelte {
             position,
         }: TextDocumentPositionParams,
     ) -> impl Future<Output = Result<Option<String>>> + Send {
-        if !self.plugins.borrow().html.tag_complete.enable {
+        if !self.plugins.borrow().markup.tag_complete.enable {
             return std::future::ready(Ok(None));
         }
         let snippet = self.answer(&text_document.uri, |component, text| {

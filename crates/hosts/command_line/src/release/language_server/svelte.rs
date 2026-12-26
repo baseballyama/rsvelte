@@ -303,7 +303,7 @@ impl LanguageServer for Svelte {
         let uri = &text_document.uri;
         let plugins = self.plugins.borrow().clone();
         let symbols = self.answer(uri, |component, text| {
-            let markup = if plugins.html.document_symbols.enable {
+            let markup = if plugins.markup.document_symbols.enable {
                 symbols::symbols(component, text)
             } else {
                 Vec::new()
@@ -311,7 +311,7 @@ impl LanguageServer for Svelte {
             let style = stylesheet::of(component, text)
                 .ok()
                 .flatten()
-                .filter(|_| plugins.css.document_symbols.enable)
+                .filter(|_| plugins.stylesheet.document_symbols.enable)
                 .map(|sheet| stylesheet::symbols::symbols(sheet, text));
             let lines = super::convert::lines(text);
             if nested {
@@ -438,14 +438,14 @@ impl Svelte {
             let lines = super::convert::lines(text);
             let offset = lines.offset(at.position.line + 1, at.position.character)?;
             // The official server asks its HTML part first, then its CSS part.
-            let markup = (plugins.html.hover.enable)
+            let markup = (plugins.markup.hover.enable)
                 .then(|| hover::hover(&Markup::new(component, text), text, offset, markdown))
                 .flatten();
             let (contents, span) = if let Some(found) = markup {
                 (markup_contents(found.contents), found.span)
             } else {
                 let sheet = (stylesheet::of(component, text).ok().flatten())
-                    .filter(|_| plugins.css.hover.enable)?;
+                    .filter(|_| plugins.stylesheet.hover.enable)?;
                 let found = stylesheet::hover::hover(sheet, text, offset, markdown)?;
                 (stylesheet_contents(found.contents), found.span)
             };
