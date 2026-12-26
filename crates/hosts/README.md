@@ -79,7 +79,8 @@ package manager. Before it reads any file,
 the CLI runs `<checker> --version`; `benchmark` and `performance` record each program and its
 version in `tools`. `svelte.check` also needs the svelte package, by default the project's, and the content mapper,
 by default `rsvelte-content-mapper` beside the running program. `vue.check` needs the
-vue package. `rsvelte typecheck` gives both check plugins empty options when nothing configures
+vue package and the same content mapper, through which the checker reads every language's
+documents. `rsvelte typecheck` gives both check plugins empty options when nothing configures
 them, so a project needs no configuration.
 
 ```sh

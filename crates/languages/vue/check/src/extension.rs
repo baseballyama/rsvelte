@@ -18,6 +18,10 @@ const TASK: &str = "vue.check/default";
 struct Options {
     /// The installed `vue` package directory.
     vue: PathBuf,
+    /// The content mapper executable; by default the one rsvelte ships
+    /// ([`rsvelte_typescript_check::content_mapper`]).
+    #[serde(default, rename = "contentMapper")]
+    content_mapper: Option<String>,
 }
 
 fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallError> {
@@ -25,11 +29,20 @@ fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallE
     let tsc = rsvelte_typescript_check::type_checker(settings, runs)?;
     let options = settings.options::<Options>(EXTENSION.identifier)?;
     let check = match (tsc, options) {
-        (Some(tsc), Some(options)) => Some(TypeCheckConfiguration {
-            tsc,
-            vue: std::path::absolute(options.base.join(options.value.vue))
-                .map_err(|e| CallError(format!("options of `vue.check`: {e}")))?,
-        }),
+        (Some(tsc), Some(options)) => {
+            let error = |e: std::io::Error| CallError(format!("options of `vue.check`: {e}"));
+            let named = options.value.content_mapper.as_deref();
+            Some(TypeCheckConfiguration {
+                tsc,
+                vue: std::path::absolute(options.base.join(options.value.vue)).map_err(error)?,
+                content_mapper: rsvelte_typescript_check::content_mapper(
+                    settings,
+                    named,
+                    &options.base,
+                )
+                .map_err(error)?,
+            })
+        }
         (None, _) if runs => {
             return Err(settings.missing(TASK, rsvelte_typescript_check::NEEDS_TYPE_CHECKER));
         }
