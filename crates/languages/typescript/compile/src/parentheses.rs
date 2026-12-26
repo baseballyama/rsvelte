@@ -23,7 +23,7 @@ use no_asi::NoAsi;
 /// That is one whose expression, through more pairs, is an `as`, a `<T>` or a `satisfies`
 /// (`src/compiler/transformers/ts.ts:1691-1720`). An optional chain a pair was dropped around joins
 /// an optional link after it, as `parenthesizeLeftSideOfAccess` adds no pair there; that is all it
-/// does to a tree parsed without parentheses. It keeps a pair that [`NoAsi`] puts back. It runs
+/// does to a tree parsed without parentheses. It keeps a pair that `NoAsi` puts back. It runs
 /// before the types go, as it reads them.
 pub struct AroundAssertions<'a> {
     allocator: &'a Allocator,
