@@ -74,3 +74,31 @@ fn a_role_is_checked_token_by_token() {
         ]
     );
 }
+
+#[test]
+fn media_that_autoplays_must_be_muted() {
+    let found = |source: &str| {
+        (messages(source).iter()).any(|(code, message)| {
+            assert!(code != "a11y_autoplay" || message.contains("should not autoplay"));
+            code == "a11y_autoplay"
+        })
+    };
+    for (attributes, warns) in [
+        ("autoplay", true),
+        ("autoplay muted={false}", true),
+        ("autoplay muted", false),
+        ("autoplay={false}", false),
+        // Upstream does not guess what a spread or an unknown value gives.
+        ("autoplay {...rest}", false),
+        ("autoplay muted={unknown}", false),
+    ] {
+        for tag in ["audio", "video"] {
+            assert_eq!(
+                found(&format!("<{tag} src=\"x\" {attributes}></{tag}>")),
+                warns,
+                "{tag} {attributes}"
+            );
+        }
+    }
+    assert!(!found("<div autoplay></div>"));
+}

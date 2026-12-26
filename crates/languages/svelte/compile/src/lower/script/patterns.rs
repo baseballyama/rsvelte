@@ -1,14 +1,16 @@
 //! Upstream `visit_assignment_expression` of a destructuring assignment: one assignment per path,
 //! each through the transforms a plain assignment takes.
 
-use oxc_allocator::{CloneIn, GetAllocator, TakeIn};
+use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::{
     ArrowFunctionExpression, AssignmentOperator, AssignmentTarget, AssignmentTargetMaybeDefault,
-    AssignmentTargetProperty, AwaitExpression, Class, Expression, ForStatementInit, Function,
-    PropertyKey, SimpleAssignmentTarget, Statement,
+    AssignmentTargetProperty, AssignmentTargetPropertyIdentifier, AwaitExpression, BindingPattern,
+    Class, Expression, Function, IdentifierReference, ObjectMethodKind, PropertyKey,
+    SimpleAssignmentTarget, Statement,
 };
 use oxc_ast_visit::{Visit, VisitMut, walk_mut};
 use oxc_syntax::scope::ScopeFlags;
+use rsvelte_svelte_semantic::resolve::BindingKind;
 
 use super::ScriptRewrite;
 use super::writes::mutates_signal;
@@ -40,7 +42,19 @@ impl<'o> ScriptRewrite<'_, 'o> {
         let b = self.b;
         let mut value = assignment.right.clone_in_with_semantic_ids(b.allocator());
         self.visit_expression(&mut value);
-        let cached = !matches!(value, Expression::Identifier(_));
+        // A computed key may yield, which only the generator itself can.
+        if self.within.generator && writes_only_names(&assignment.left) {
+            let mut left = assignment.left.clone_in_with_semantic_ids(b.allocator());
+            self.set_through_setters(&mut left);
+            self.visit_assignment_target(&mut left);
+            return Some(b.assign(AssignmentOperator::Assign, left, value));
+        }
+        let cached = match &value {
+            Expression::Identifier(name) => {
+                (self.res.symbol(name)).is_some_and(|symbol| self.res.reassigned(symbol))
+            }
+            _ => true,
+        };
         let rhs = if cached {
             b.id("$$value")
         } else {
@@ -50,46 +64,43 @@ impl<'o> ScriptRewrite<'_, 'o> {
         let mut extract = Extract {
             b,
             names,
-            inserts: Vec::new(),
-            paths: Vec::new(),
+            steps: Vec::new(),
         };
         extract.target(left, rhs.clone_in(b.allocator()));
-        let Extract { inserts, paths, .. } = extract;
+        let steps = extract.steps;
+        let in_block = cached || steps.iter().any(|s| matches!(s, Step::Temporary(..)));
+        let mut asynchronous = is_expression_async(&value);
         let mut changed = false;
-        let assignments: Vec<Expression<'o>> = (paths.into_iter())
-            .map(|(target, value)| {
-                let mut e = b.assign(AssignmentOperator::Assign, target, value);
-                let mutates = self.target == Target::Client
-                    && matches!(&e, Expression::AssignmentExpression(a)
-                    if a.left.as_member_expression().is_some_and(|m| {
-                        mutates_signal(self.res, self.accessors, m.object())
-                    }));
-                let rewritten = (self.class_assign(&mut e))
-                    .or_else(|| self.store_assign(&mut e))
-                    .or_else(|| self.assign(&mut e));
-                changed |= mutates || rewritten.is_some();
-                rewritten.unwrap_or_else(|| {
-                    self.holding(&mut e, walk_mut::walk_expression);
-                    e
-                })
-            })
-            .collect();
+        let mut statements = Vec::new();
+        let mut assignments = Vec::new();
+        for step in steps {
+            match step {
+                Step::Temporary(name, mut value) => {
+                    self.visit_expression(&mut value);
+                    asynchronous |= is_expression_async(&value);
+                    statements.push(b.var(&name, value));
+                }
+                Step::Write(target, value) => {
+                    let (write, transformed) = self.pattern_write(target, value);
+                    changed |= transformed;
+                    asynchronous |= is_expression_async(&write);
+                    if in_block {
+                        statements.push(b.statement(write));
+                    } else {
+                        assignments.push(write);
+                    }
+                }
+            }
+        }
         if !changed {
             return None;
         }
-        if inserts.is_empty() && !cached {
-            let mut expressions = assignments;
+        if !in_block {
             if !standalone {
-                expressions.push(rhs);
+                assignments.push(rhs);
             }
-            return Some(b.sequence(expressions));
+            return Some(b.sequence(assignments));
         }
-        let asynchronous =
-            is_expression_async(&value) || assignments.iter().any(is_expression_async);
-        let mut statements: Vec<Statement<'o>> = (inserts.into_iter())
-            .map(|(name, value)| b.var(&name, value))
-            .chain(assignments.into_iter().map(|a| b.statement(a)))
-            .collect();
         if !standalone {
             statements.push(b.return_(Some(rhs.clone_in(b.allocator()))));
         }
@@ -108,45 +119,176 @@ impl<'o> ScriptRewrite<'_, 'o> {
             call
         })
     }
+
+    /// The rewritten write of one path, and whether a transform took part in it.
+    fn pattern_write(
+        &mut self,
+        target: AssignmentTarget<'o>,
+        value: Expression<'o>,
+    ) -> (Expression<'o>, bool) {
+        let mut e = self.b.assign(AssignmentOperator::Assign, target, value);
+        let mutates = self.target == Target::Client
+            && matches!(&e, Expression::AssignmentExpression(a)
+            if a.left.as_member_expression().is_some_and(|m| {
+                mutates_signal(self.res, self.accessors, m.object())
+            }));
+        let rewritten = (self.class_assign(&mut e))
+            .or_else(|| self.store_assign(&mut e))
+            .or_else(|| self.assign(&mut e));
+        if let Some(rewritten) = rewritten {
+            return (rewritten, true);
+        }
+        self.holding(&mut e, walk_mut::walk_expression);
+        (e, mutates)
+    }
+
+    /// Upstream `with_setters`: native destructuring that writes each name with a transform
+    /// through a setter, whose body takes the usual one.
+    fn set_through_setters(&self, target: &mut AssignmentTarget<'o>) {
+        let b = self.b;
+        match target {
+            AssignmentTarget::AssignmentTargetIdentifier(name) => {
+                if self.writes_plainly(name) {
+                    return;
+                }
+                let name =
+                    SimpleAssignmentTarget::AssignmentTargetIdentifier(oxc_allocator::Box::new_in(
+                        name.clone_in_with_semantic_ids(b.allocator()).unbox(),
+                        b,
+                    ));
+                let write = b.assign(AssignmentOperator::Assign, name.into(), b.id("$$value"));
+                let setter = b.accessor(
+                    ObjectMethodKind::Set,
+                    "value",
+                    b.parameters(["$$value"]),
+                    [b.statement(write)],
+                );
+                let member = b
+                    .member(b.object([setter]), "value")
+                    .into_member_expression();
+                *target = SimpleAssignmentTarget::from(member).into();
+            }
+            AssignmentTarget::ArrayAssignmentTarget(array) => {
+                for element in array
+                    .elements
+                    .iter_mut()
+                    .filter_map(|e| e.as_assignment_target_maybe_default_mut())
+                {
+                    self.set_element_through_setters(element);
+                }
+                if let Some(rest) = &mut array.rest {
+                    self.set_through_setters(&mut rest.target);
+                }
+            }
+            AssignmentTarget::ObjectAssignmentTarget(object) => {
+                for property in &mut object.properties {
+                    if let AssignmentTargetProperty::AssignmentTargetPropertyIdentifier(p) =
+                        property
+                        && !self.writes_plainly(&p.binding)
+                    {
+                        *property = spelled_out(b, p);
+                    }
+                    if let AssignmentTargetProperty::AssignmentTargetPropertyProperty(p) = property
+                    {
+                        self.set_element_through_setters(&mut p.binding);
+                    }
+                }
+                if let Some(rest) = &mut object.rest {
+                    self.set_through_setters(&mut rest.target);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// Whether a write of `name` has no transform.
+    fn writes_plainly(&self, name: &IdentifierReference<'_>) -> bool {
+        (self.res.symbol(name))
+            .is_some_and(|symbol| self.res.binding(symbol).kind == BindingKind::Normal)
+    }
+
+    fn set_element_through_setters(&self, element: &mut AssignmentTargetMaybeDefault<'o>) {
+        if let AssignmentTargetMaybeDefault::AssignmentTargetWithDefault(d) = element {
+            self.set_through_setters(&mut d.binding);
+        } else if let Some(target) = element.as_assignment_target_mut() {
+            self.set_through_setters(target);
+        }
+    }
+}
+
+/// `{ name = init }` as `{ name: name = init }`.
+fn spelled_out<'o>(
+    b: &Builder<'o>,
+    p: &AssignmentTargetPropertyIdentifier<'o>,
+) -> AssignmentTargetProperty<'o> {
+    let name = SimpleAssignmentTarget::AssignmentTargetIdentifier(oxc_allocator::Box::new_in(
+        p.binding.clone_in_with_semantic_ids(b.allocator()),
+        b,
+    ));
+    let target = AssignmentTarget::from(name);
+    let binding = match &p.init {
+        Some(init) => AssignmentTargetMaybeDefault::new_assignment_target_with_default(
+            oxc_span::SPAN,
+            target,
+            init.clone_in_with_semantic_ids(b.allocator()),
+            b,
+        ),
+        None => AssignmentTargetMaybeDefault::from(target),
+    };
+    let key = PropertyKey::new_static_identifier(p.binding.span, p.binding.name, b);
+    AssignmentTargetProperty::new_assignment_target_property_property(
+        oxc_span::SPAN,
+        key,
+        binding,
+        b,
+    )
+}
+
+/// Whether every target `target` writes is a name.
+fn writes_only_names(target: &AssignmentTarget<'_>) -> bool {
+    let element = |element: &AssignmentTargetMaybeDefault<'_>| match element {
+        AssignmentTargetMaybeDefault::AssignmentTargetWithDefault(d) => {
+            writes_only_names(&d.binding)
+        }
+        element => element.as_assignment_target().is_none_or(writes_only_names),
+    };
+    match target {
+        AssignmentTarget::AssignmentTargetIdentifier(_) => true,
+        AssignmentTarget::ArrayAssignmentTarget(array) => {
+            (array.elements.iter())
+                .filter_map(|e| e.as_assignment_target_maybe_default())
+                .all(element)
+                && (array.rest.as_ref()).is_none_or(|rest| writes_only_names(&rest.target))
+        }
+        AssignmentTarget::ObjectAssignmentTarget(object) => {
+            object.properties.iter().all(|property| match property {
+                AssignmentTargetProperty::AssignmentTargetPropertyIdentifier(_) => true,
+                AssignmentTargetProperty::AssignmentTargetPropertyProperty(p) => {
+                    element(&p.binding)
+                }
+            }) && (object.rest.as_ref()).is_none_or(|rest| writes_only_names(&rest.target))
+        }
+        _ => false,
+    }
 }
 
 impl<'o> ScriptRewrite<'_, 'o> {
-    /// `it`, walked; a destructuring assignment it holds directly is one upstream's
-    /// `is_standalone` sees as a statement's child.
+    /// `it`, walked; upstream's `is_standalone` asks whether a destructuring assignment is an
+    /// expression statement's own.
     pub(super) fn statement_patterns(&mut self, it: &mut Statement<'o>) {
-        let b = self.b;
-        // Each pattern is rewritten once, so it sits out the walk of the rest.
-        let mut kept: Vec<(usize, Expression<'o>)> = Vec::new();
-        let mut index = 0;
-        each_direct(it, &mut |slot| {
-            index += 1;
-            if !is_pattern_assignment(slot.get_inner_expression()) {
-                return;
-            }
-            let pattern = self.holding(slot.without_parentheses_mut(), |rw, e| {
-                let pattern = rw.pattern_assign(e, true);
-                if pattern.is_none() {
-                    walk_mut::walk_expression(rw, e);
-                }
-                pattern
-            });
-            if let Some(e) = pattern {
-                *slot = e;
-            }
-            kept.push((index, slot.take_in(b)));
-        });
-        walk_mut::walk_statement(self, it);
-        if kept.is_empty() {
+        if let Statement::ExpressionStatement(statement) = it
+            && is_pattern_assignment(statement.expression.get_inner_expression())
+        {
+            self.holding(
+                statement.expression.without_parentheses_mut(),
+                |rw, e| match rw.pattern_assign(e, true) {
+                    Some(assigned) => *e = assigned,
+                    None => walk_mut::walk_expression(rw, e),
+                },
+            );
             return;
         }
-        let mut kept = kept.into_iter().peekable();
-        let mut index = 0;
-        each_direct(it, &mut |slot| {
-            index += 1;
-            if let Some((_, e)) = kept.next_if(|&(at, _)| at == index) {
-                *slot = e;
-            }
-        });
+        walk_mut::walk_statement(self, it);
     }
 }
 
@@ -157,43 +299,29 @@ fn is_pattern_assignment(e: &Expression<'_>) -> bool {
     ))
 }
 
-/// The expressions `statement` holds as its own children, in order.
-fn each_direct<'o>(statement: &mut Statement<'o>, f: &mut impl FnMut(&mut Expression<'o>)) {
-    match statement {
-        Statement::ExpressionStatement(s) => f(&mut s.expression),
-        Statement::ReturnStatement(s) => s.argument.iter_mut().for_each(f),
-        Statement::ThrowStatement(s) => f(&mut s.argument),
-        Statement::IfStatement(s) => f(&mut s.test),
-        Statement::WhileStatement(s) => f(&mut s.test),
-        Statement::DoWhileStatement(s) => f(&mut s.test),
-        Statement::SwitchStatement(s) => f(&mut s.discriminant),
-        Statement::ForInStatement(s) => f(&mut s.right),
-        Statement::ForOfStatement(s) => f(&mut s.right),
-        Statement::ForStatement(s) => {
-            if let Some(init) = s
-                .init
-                .as_mut()
-                .and_then(ForStatementInit::as_expression_mut)
-            {
-                f(init);
-            }
-            s.test.iter_mut().for_each(&mut *f);
-            s.update.iter_mut().for_each(f);
-        }
-        _ => {}
-    }
+/// What a destructuring assignment does, in the order its pattern binds.
+enum Step<'o> {
+    /// Declares a `$$array`, or a `$$object` for a default value an object pattern destructures.
+    Temporary(String, Expression<'o>),
+    /// Writes the value a path reads.
+    Write(AssignmentTarget<'o>, Expression<'o>),
 }
 
-/// Upstream `extract_paths` of an assignment's pattern: each written target with the value it
-/// reads from the right-hand side, and the `$$array`s that hold its array patterns.
+/// Upstream `extract_paths_in_order` of an assignment's pattern: each written target with the
+/// value it reads from the right-hand side.
 struct Extract<'b, 'r, 'o> {
     b: &'b Builder<'o>,
     names: &'r Names<'r>,
-    inserts: Vec<(String, Expression<'o>)>,
-    paths: Vec<(AssignmentTarget<'o>, Expression<'o>)>,
+    steps: Vec<Step<'o>>,
 }
 
 impl<'o> Extract<'_, '_, 'o> {
+    fn temporary(&mut self, name: &str, value: Expression<'o>) -> String {
+        let name = self.names.generate(name);
+        self.steps.push(Step::Temporary(name.clone(), value));
+        name
+    }
+
     fn target(&mut self, target: AssignmentTarget<'o>, value: Expression<'o>) {
         let b = self.b;
         match target {
@@ -206,9 +334,7 @@ impl<'o> Extract<'_, '_, 'o> {
                     arguments.push(length(array.elements.len()));
                 }
                 // Upstream names each array as it meets it, even one it then leaves as written.
-                let name = self.names.generate("$$array");
-                self.inserts
-                    .push((name.clone(), b.runtime("to_array", arguments)));
+                let name = self.temporary("$$array", b.runtime("to_array", arguments));
                 let count = array.elements.len();
                 for (index, element) in array.elements.into_iter().enumerate() {
                     if let Ok(element) = AssignmentTargetMaybeDefault::try_from(element) {
@@ -241,7 +367,7 @@ impl<'o> Extract<'_, '_, 'o> {
                             let name = SimpleAssignmentTarget::AssignmentTargetIdentifier(
                                 oxc_allocator::Box::new_in(p.binding, b),
                             );
-                            self.paths.push((name.into(), read));
+                            self.steps.push(Step::Write(name.into(), read));
                         }
                         AssignmentTargetProperty::AssignmentTargetPropertyProperty(p) => {
                             let p = p.unbox();
@@ -260,7 +386,7 @@ impl<'o> Extract<'_, '_, 'o> {
                     self.target(rest.unbox().target, value);
                 }
             }
-            target => self.paths.push((target, value)),
+            target => self.steps.push(Step::Write(target, value)),
         }
     }
 
@@ -268,7 +394,11 @@ impl<'o> Extract<'_, '_, 'o> {
         match element {
             AssignmentTargetMaybeDefault::AssignmentTargetWithDefault(d) => {
                 let d = d.unbox();
-                let value = fallback(self.b, value, d.init);
+                let mut value = fallback(self.b, value, d.init);
+                // All properties share one evaluation of the default value.
+                if matches!(d.binding, AssignmentTarget::ObjectAssignmentTarget(_)) {
+                    value = self.b.id(&self.temporary("$$object", value));
+                }
                 self.target(d.binding, value);
             }
             element => self.target(element.into_assignment_target(), value),
@@ -345,20 +475,29 @@ fn fallback<'o>(
 /// Upstream `is_expression_async`: an `await` outside any function `e` holds.
 #[must_use]
 pub fn is_expression_async(e: &Expression<'_>) -> bool {
-    #[derive(Default)]
-    struct Finds(bool);
-    impl<'a> Visit<'a> for Finds {
-        fn visit_await_expression(&mut self, _: &AwaitExpression<'a>) {
-            self.0 = true;
-        }
-
-        fn visit_function(&mut self, _: &Function<'a>, _: ScopeFlags) {}
-
-        fn visit_arrow_function_expression(&mut self, _: &ArrowFunctionExpression<'a>) {}
-
-        fn visit_class(&mut self, _: &Class<'a>) {}
-    }
-    let mut finds = Finds::default();
+    let mut finds = FindsAwait::default();
     finds.visit_expression(e);
     finds.0
+}
+
+/// Upstream `has_await_expression` of a pattern a declaration or a block binds.
+pub(in crate::lower) fn awaits_in_pattern(pattern: &BindingPattern<'_>) -> bool {
+    let mut finds = FindsAwait::default();
+    finds.visit_binding_pattern(pattern);
+    finds.0
+}
+
+#[derive(Default)]
+struct FindsAwait(bool);
+
+impl<'a> Visit<'a> for FindsAwait {
+    fn visit_await_expression(&mut self, _: &AwaitExpression<'a>) {
+        self.0 = true;
+    }
+
+    fn visit_function(&mut self, _: &Function<'a>, _: ScopeFlags) {}
+
+    fn visit_arrow_function_expression(&mut self, _: &ArrowFunctionExpression<'a>) {}
+
+    fn visit_class(&mut self, _: &Class<'a>) {}
 }

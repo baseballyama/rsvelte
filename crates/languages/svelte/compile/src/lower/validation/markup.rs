@@ -28,6 +28,7 @@ pub(in crate::lower) use slot_snippets::slot_snippet_conflict;
 use crate::input::CompileInput;
 use crate::lower::attributes::is_directive;
 use crate::lower::invalid;
+use crate::lower::script::awaits_in_pattern;
 use crate::render_plan::is_template_whitespace;
 
 /// The nearest component, `<svelte:element>` or custom element above a node, which decides where a
@@ -99,6 +100,14 @@ fn walk<'a>(
                 lets::placement(el, attributes).map_err(|e| (e.span.start_offset, e))?;
                 lets::snippet_conflict(input, el, attributes).map_err(here)?;
                 entered
+            }
+            kind if let Some(pattern) = awaiting_pattern(input.component.javascript, kind) => {
+                return invalid(
+                    "block_invalid_await",
+                    "Cannot use `await` in a block binding pattern",
+                    pattern,
+                )
+                .map_err(here);
             }
             NodeKind::Each(each) if let Some(rune) = each_rune(input, each) => {
                 return super::state_invalid_placement(rune, node.span).map_err(here);
@@ -181,6 +190,19 @@ pub(in crate::lower) fn each_key(javascript: &Tree, each: &Each) -> Result<EachK
             document_span(key),
         )
     })
+}
+
+/// Where a block's binding pattern that awaits stands.
+fn awaiting_pattern(javascript: &Tree, kind: &NodeKind) -> Option<Span> {
+    let patterns = match kind {
+        NodeKind::Each(each) => [each.context, None],
+        NodeKind::Await(block) => [block.value, block.error],
+        _ => return None,
+    };
+    (patterns.into_iter().flatten())
+        .map(|pattern| &javascript.get_pattern(pattern).pattern)
+        .find(|pattern| awaits_in_pattern(pattern))
+        .map(|pattern| document_span(oxc_span::GetSpan::span(pattern)))
 }
 
 /// Upstream's `EachBlock` refuses a context named `$state` or `$derived`.

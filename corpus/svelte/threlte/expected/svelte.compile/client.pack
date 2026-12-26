@@ -23071,7 +23071,7 @@ export default function Settings($$anchor, $$props) {
 
 	$.pop();
 }
-=== 5399 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	js
+=== 5410 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -23178,7 +23178,7 @@ export default function TreeSpriteAtlas($$anchor, $$props) {
 				var node_1 = $.first_child(fragment_2);
 
 				$.each(node_1, 17, () => points, $.index, ($$anchor, $$item, i) => {
-					var $$array = $.derived(() => $.to_array($.get($$item), 2));
+					let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 					let x = () => $.get($$array)[0];
 					let z = () => $.get($$array)[1];
 					var fragment_3 = $.comment();
@@ -28266,7 +28266,7 @@ export default function Scene($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
-=== 5118 apps/docs/src/examples/extras/sky/App.svelte	js
+=== 5129 apps/docs/src/examples/extras/sky/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -28453,7 +28453,7 @@ export default function App($$anchor, $$props) {
 					var node_10 = $.first_child(fragment_2);
 
 					$.each(node_10, 17, () => entries, $.index, ($$anchor, $$item) => {
-						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let title = () => $.get($$array)[0];
 						let preset = () => $.get($$array)[1];
 
@@ -32765,7 +32765,7 @@ export default function Character($$anchor, $$props) {
     background: rgba(74, 144, 217, 0.8);
   }
 
-=== 10303 apps/docs/src/examples/extras/use-follow/Scene.svelte	js
+=== 10314 apps/docs/src/examples/extras/use-follow/Scene.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -33042,7 +33042,7 @@ export default function Scene($$anchor, $$props) {
 	var node_8 = $.sibling(node_5, 2);
 
 	$.each(node_8, 17, () => pillars, $.index, ($$anchor, $$item, i) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let x = () => $.get($$array)[0];
 		let z = () => $.get($$array)[1];
 		var fragment_2 = $.comment();
@@ -48335,7 +48335,7 @@ export default function GoblinSprites($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
-=== 5491 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	js
+=== 5502 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -48442,7 +48442,7 @@ export default function TreeSpriteAtlas($$anchor, $$props) {
 				var node_1 = $.first_child(fragment_2);
 
 				$.each(node_1, 17, () => points, $.index, ($$anchor, $$item, i) => {
-					var $$array = $.derived(() => $.to_array($.get($$item), 2));
+					let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 					let x = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 0));
 					let z = $.derived_safe_equal(() => $.fallback($.get($$array)[1], 0));
 					var fragment_3 = $.comment();
@@ -94526,7 +94526,7 @@ export default function Space($$anchor, $$props) {
     color: var(--lbl-fg);
   }
 
-=== 7214 packages/studio/src/lib/extensions/static-state/StaticState.svelte	js
+=== 7225 packages/studio/src/lib/extensions/static-state/StaticState.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -94697,7 +94697,7 @@ export default function StaticState_1($$anchor, $$props) {
 								var node_3 = $.first_child(fragment_5);
 
 								$.each(node_3, 17, () => StaticState[instances].entries(), ([constructor, ix]) => constructor.name, ($$anchor, $$item) => {
-									var $$array = $.derived(() => $.to_array($.get($$item), 2));
+									let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 									let constructor = () => $.get($$array)[0];
 									let ix = () => $.get($$array)[1];
 									var fragment_6 = $.comment();

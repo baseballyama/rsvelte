@@ -15,6 +15,7 @@ fn warned(code: &str) -> Vec<String> {
     let options = Options {
         runes: Some(true),
         custom_element: false,
+        server: false,
     };
     let found = warnings(
         context.get::<Parsed>().as_ref().expect("parses"),

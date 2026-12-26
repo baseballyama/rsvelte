@@ -1,0 +1,1 @@
+{#each foo as { a = await 1 }}{a}{/each}

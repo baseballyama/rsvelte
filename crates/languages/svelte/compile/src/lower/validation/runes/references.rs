@@ -44,7 +44,7 @@ impl RuneWalk<'_> {
         let name = reference.name.as_str();
         if !is_rune(name)
             || self.res.symbol(reference).is_some()
-            || self.res.is_store_subscription(name)
+            || self.res.subscribes(name, reference.span)
         {
             return Ok(());
         }
@@ -87,7 +87,9 @@ impl RuneWalk<'_> {
                 return invalid_name(&name, at.unwrap_or(current), at.is_some());
             }
         }
-        if matches!(parent, Some(AstKind::CallExpression(_))) {
+        if let Some(AstKind::CallExpression(call)) = parent
+            && node_span(call.callee.get_inner_expression()) == current
+        {
             return Ok(());
         }
         invalid(

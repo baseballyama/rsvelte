@@ -12,7 +12,7 @@ use oxc_span::GetSpan;
 use rsvelte_svelte_syntax::syntax_tree::Script;
 use rsvelte_typescript_tree::{document_span, node_span};
 
-use super::contract::Edit;
+use super::contract::{Edit, reads_store};
 use super::hoistable::{Hoisted, hoisted};
 use super::{Buffer, Builder, Node, NodeIdentifier, Range, Refusal, Result, Span, refuse};
 use crate::syntax_tree::{Instance, TypeParameters};
@@ -311,7 +311,7 @@ impl Builder<'_> {
         let stores: Vec<&str> = (self.resolution)().map_or_default(|resolution| {
             resolution
                 .unresolved_names()
-                .filter(|name| resolution.is_store_subscription(name))
+                .filter(|name| reads_store(resolution, name))
                 .map(|name| &name[1..])
                 .collect()
         });

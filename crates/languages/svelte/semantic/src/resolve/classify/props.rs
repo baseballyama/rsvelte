@@ -22,6 +22,7 @@ pub(super) fn classify_props<'a>(
         kind: BindingKind::RestProperty,
         is_function: false,
         initial: None,
+        deep: false,
         prop_key: None,
     };
     match pattern {
@@ -54,6 +55,7 @@ pub(super) fn classify_props<'a>(
                             Some((_, argument)) => argument,
                             None => default.map(|d| crate::typescript::without_typescript(d)),
                         },
+                        deep: false,
                         prop_key: Some(key),
                     },
                 );

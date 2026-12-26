@@ -2,6 +2,9 @@ use oxc_allocator::{CloneIn, GetAllocator, TakeIn};
 use oxc_ast::ast::{BindingPattern, Expression, VariableDeclaration, VariableDeclarator};
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_span::{GetSpan, Span};
+use rsvelte_svelte_semantic::resolve::{
+    derives_expression, is_derived_rune, is_state_rune, proxies,
+};
 use rsvelte_typescript_tree::node_span;
 
 use super::{ScriptRewrite, should_proxy_read};
@@ -10,10 +13,10 @@ use crate::lower::builder::Runtime;
 use crate::lower::derived::{Created, callback, keeps_callee};
 use crate::lower::javascript::into_without_typescript;
 use crate::lower::names::Names;
-use crate::lower::paths::{Destructure, Paths};
+use crate::lower::paths::{Destructure, Path, Paths, Temporary};
 
-/// Lowers a `$state`, `$state.raw`, `$derived` or `$derived.by` declarator at any depth in
-/// place; `false` when `d` is none of them.
+/// Lowers a declarator of a state or a derived rune at any depth in place; `false` when `d` is none
+/// of them.
 pub(super) fn lower_value_declarator<'o>(
     rw: &mut ScriptRewrite<'_, 'o>,
     d: &mut VariableDeclarator<'o>,
@@ -38,17 +41,18 @@ pub(super) fn lower_value_declarator<'o>(
         d.init = Some(value);
         return true;
     }
-    if !matches!(rune, "$state" | "$state.raw" | "$derived" | "$derived.by") {
+    if !is_state_rune(rune) && !is_derived_rune(rune) {
         return false;
     }
     // What the value is decided on is the argument as written, before the rewrite reads it.
     let argument = argument.map(Expression::get_inner_expression);
-    let proxy =
-        rune == "$state" && argument.is_some_and(|a| should_proxy_read(rw.res, a, rw.client_dev()));
-    let keeps = rune == "$derived" && keeps_callee(rw.res, argument, Created::Script(node_span(d)));
+    let compared = rw.client_dev() && is_state_rune(rune);
+    let proxy = proxies(rune) && argument.is_some_and(|a| should_proxy_read(rw.res, a, compared));
+    let keeps =
+        derives_expression(rune) && keeps_callee(rw.res, argument, Created::Script(node_span(d)));
     let callee = rune_callee(d);
     let mut value = rune_argument(rw, d);
-    if rune == "$derived" {
+    if derives_expression(rune) {
         rw.outside_async(|rw| rw.visit_expression(&mut value));
     } else {
         rw.visit_expression(&mut value);
@@ -78,11 +82,8 @@ pub(super) fn lower_destructured_declaration<'o>(
             return None;
         }
         let init = d.init.as_ref()?;
-        match rw.res.rune(init.get_inner_expression())? {
-            ("$derived" | "$derived.by", _) => Some(false),
-            ("$state" | "$state.raw", _) => Some(true),
-            _ => None,
-        }
+        let (rune, _) = rw.res.rune(init.get_inner_expression())?;
+        (is_state_rune(rune) || is_derived_rune(rune)).then(|| is_state_rune(rune))
     };
     let Some(names) = rw.names else {
         return false;
@@ -107,8 +108,8 @@ pub(super) fn lower_destructured_declaration<'o>(
     true
 }
 
-/// Upstream's destructured `$state` or `$state.raw`: the value in a `temporary`, each array the
-/// pattern holds in a derived on the client, then each name, a state where it is reassigned.
+/// Upstream's destructured state rune: the value in a `temporary`, then each name, a state where
+/// it is reassigned, with what the pattern needs declared between them.
 pub(super) fn lower_destructured_state<'o>(
     rw: &mut ScriptRewrite<'_, 'o>,
     d: &VariableDeclarator<'_>,
@@ -126,46 +127,73 @@ pub(super) fn lower_destructured_state<'o>(
         |argument| rw.expression(argument.get_inner_expression()),
     );
     out.push(b.declarator(b.binding(&temporary), Some(value)));
-    let client = rw.target == Target::Client;
-    let mut paths = Vec::new();
-    {
-        let hooks = Hooks {
-            rw: &mut *rw,
-            names,
-            array: "$$array",
-            out: &mut *out,
-            derived: client,
-            label: if d.id.is_array_pattern() {
-                "[$state iterable]"
-            } else {
-                "[$state object]"
-            },
-        };
-        let mut walker = Paths {
-            b,
-            hooks,
-            reserved: Vec::new(),
-        };
-        walker.extract(&d.id, b.id(&temporary), false, &mut paths);
+    let hooks = StatePaths {
+        rw,
+        names,
+        out,
+        rune,
+        callee: rune_callee(d),
+    };
+    Paths::new(b, hooks).extract(&d.id, b.id(&temporary));
+}
+
+struct StatePaths<'w, 'r, 'o> {
+    rw: &'w mut ScriptRewrite<'r, 'o>,
+    names: &'w Names<'w>,
+    out: &'w mut Vec<VariableDeclarator<'o>>,
+    rune: &'static str,
+    callee: Span,
+}
+
+impl<'a, 'o> Destructure<'a, 'o> for StatePaths<'_, '_, 'o> {
+    const IN_ORDER: bool = true;
+
+    fn rewrite(&mut self, e: &'a Expression<'a>) -> Expression<'o> {
+        self.rw.expression(e)
     }
-    for path in paths {
+
+    fn reads_props(&self, object: &Expression<'o>, key: &str) -> bool {
+        self.rw.reads_rest_prop(object, key)
+    }
+
+    fn temporary_name(&mut self, kind: Temporary) -> String {
+        self.names.generate(match kind {
+            Temporary::Array => "$$array",
+            Temporary::Object => "$$object",
+        })
+    }
+
+    fn temporary(&mut self, name: &str, value: Expression<'o>) -> Expression<'o> {
+        let b = self.rw.b;
+        self.out.push(b.declarator(b.binding(name), Some(value)));
+        b.id(name)
+    }
+
+    fn path(&mut self, path: Path<'a, 'o>) {
+        let b = self.rw.b;
         let binding = path.binding.clone_in_with_semantic_ids(b.allocator());
-        let signal = (binding.symbol_id.get())
-            .is_some_and(|symbol| rw.res.is_state_source(symbol, rw.accessors));
-        // Upstream proxies each path, as none is a value `should_proxy` keeps.
-        let storage = RuneStorage {
-            proxy: rune == "$state",
-            signal,
-            keeps: false,
-        };
-        let value = if client {
+        let value = if self.rw.target == Target::Client {
+            // Upstream proxies each path, as none is a value `should_proxy` keeps.
+            let storage = RuneStorage {
+                proxy: proxies(self.rune),
+                signal: (binding.symbol_id.get())
+                    .is_some_and(|symbol| self.rw.res.is_state_source(symbol, self.rw.accessors)),
+                keeps: false,
+            };
             let label = Some(binding.name.as_str());
-            rune_value(rw, rune, rune_callee(d), Some(path.value), storage, label)
+            rune_value(
+                self.rw,
+                self.rune,
+                self.callee,
+                Some(path.value),
+                storage,
+                label,
+            )
         } else {
             path.value
         };
         let pattern = BindingPattern::BindingIdentifier(oxc_allocator::Box::new_in(binding, b));
-        out.push(b.declarator(pattern, Some(value)));
+        self.out.push(b.declarator(pattern, Some(value)));
     }
 }
 
@@ -194,17 +222,16 @@ fn rune_argument<'o>(rw: &ScriptRewrite<'_, 'o>, d: &mut VariableDeclarator<'o>)
 /// How a declaration lowers its state or derived rune.
 #[derive(Clone, Copy)]
 pub(super) struct RuneStorage {
-    /// `$state` makes a deep proxy of its value.
+    /// The client makes a deep proxy of the value.
     pub proxy: bool,
     /// The client keeps the state in a signal, not as its plain value.
     pub signal: bool,
-    /// `$derived(f())` may pass `f` itself.
+    /// A derived of `f()` may pass `f` itself.
     pub keeps: bool,
 }
 
-/// Upstream's value of `$state`, `$state.raw`, `$derived` or `$derived.by` where it declares a
-/// variable or a class field; `value` is the argument, already rewritten, and `callee` where the
-/// rune is named.
+/// Upstream's value of a state or a derived rune where it declares a variable or a class field;
+/// `value` is the argument, already rewritten, and `callee` where the rune is named.
 pub(super) fn rune_value<'o>(
     rw: &ScriptRewrite<'_, 'o>,
     rune: &str,
@@ -221,7 +248,7 @@ pub(super) fn rune_value<'o>(
         None => value,
     };
     match rune {
-        "$state" | "$state.raw" if rw.target == Target::Client => {
+        rune if is_state_rune(rune) && rw.target == Target::Client => {
             let value = if storage.proxy {
                 value.map(|v| {
                     let proxy = b.runtime("proxy", [v]);
@@ -239,9 +266,12 @@ pub(super) fn rune_value<'o>(
                 value => tag("tag", b.runtime_at("state", callee, value)),
             }
         }
-        "$state" | "$state.raw" => value.unwrap_or_else(|| b.void0()),
-        "$derived" => {
-            let value = value.expect("validation keeps a derived's argument");
+        rune if is_state_rune(rune) => value.unwrap_or_else(|| b.void0()),
+        rune if derives_expression(rune) => {
+            let mut value = value.expect("validation keeps a derived's argument");
+            if storage.proxy && rw.target == Target::Client {
+                value = b.runtime("proxy", [value]);
+            }
             let callback = b.arrow(b.parameters([]), value);
             let callback = if storage.keeps {
                 crate::lower::builder::unthunk(callback)
@@ -254,7 +284,7 @@ pub(super) fn rune_value<'o>(
     }
 }
 
-/// Upstream's destructured `$derived`: one derived of the whole value, unless it is a name
+/// Upstream's destructured derived rune: one derived of the whole value, unless it is a name
 /// `$derived` reads, then a derived of each array the pattern holds, then one of each name.
 pub(super) fn lower_destructured_derived<'o>(
     rw: &mut ScriptRewrite<'_, 'o>,
@@ -270,16 +300,16 @@ pub(super) fn lower_destructured_derived<'o>(
     let argument = argument
         .expect("validation keeps a destructured derived's argument")
         .get_inner_expression();
-    let value = if rune == "$derived" && matches!(argument, Expression::Identifier(_)) {
+    let value = if derives_expression(rune) && matches!(argument, Expression::Identifier(_)) {
         rw.expression(argument)
     } else {
         let name = names.generate("$$d");
-        let value = if rune == "$derived" {
+        let value = if derives_expression(rune) {
             rw.outside_async(|rw| rw.expression(argument))
         } else {
             rw.expression(argument)
         };
-        let value = if rune == "$derived" {
+        let value = if derives_expression(rune) {
             let created = Created::Script(node_span(d));
             callback(b, rw.res, Some(argument), value, created)
         } else {
@@ -293,28 +323,28 @@ pub(super) fn lower_destructured_derived<'o>(
         Target::Server => "$$derived_array",
     };
     let mut paths = Vec::new();
-    let mut walker = Paths {
-        b,
-        hooks: Hooks {
-            rw,
-            names,
-            array,
-            out,
-            derived: true,
-            label: if d.id.is_array_pattern() {
-                "[$derived iterable]"
-            } else {
-                "[$derived object]"
-            },
+    let hooks = DerivedPaths {
+        rw: &mut *rw,
+        names,
+        array,
+        out: &mut *out,
+        paths: &mut paths,
+        label: if d.id.is_array_pattern() {
+            "[$derived iterable]"
+        } else {
+            "[$derived object]"
         },
-        reserved: Vec::new(),
     };
-    walker.extract(&d.id, value, false, &mut paths);
-    let dev = rw.dev && rw.target == Target::Client;
+    Paths::new(b, hooks).extract(&d.id, value);
+    let client = rw.target == Target::Client;
     for path in paths {
         let binding = path.binding.clone_in_with_semantic_ids(b.allocator());
-        let mut derived = b.runtime("derived", [b.thunk(path.value)]);
-        if dev {
+        let mut value = path.value;
+        if client && rune == "$derived.deep" {
+            value = b.runtime("proxy", [value]);
+        }
+        let mut derived = b.runtime("derived", [b.thunk(value)]);
+        if rw.dev && client {
             derived = b.runtime("tag", [derived, b.string(&binding.name)]);
         }
         let pattern = BindingPattern::BindingIdentifier(oxc_allocator::Box::new_in(binding, b));
@@ -322,19 +352,21 @@ pub(super) fn lower_destructured_derived<'o>(
     }
 }
 
-/// A destructured derived keeps each array in a derived of its own.
-struct Hooks<'w, 'r, 'o> {
+/// A destructured derived declares a derived of each array before those of the names, so an
+/// object pattern repeats its default value: upstream cannot move one that may read a name.
+struct DerivedPaths<'w, 'r, 'a, 'o> {
     rw: &'w mut ScriptRewrite<'r, 'o>,
     names: &'w Names<'w>,
     array: &'static str,
     out: &'w mut Vec<VariableDeclarator<'o>>,
-    /// Each array is a derived; the server's destructured state keeps plain values.
-    derived: bool,
+    paths: &'w mut Vec<Path<'a, 'o>>,
     /// What a development build names each array's derived.
     label: &'static str,
 }
 
-impl<'a, 'o> Destructure<'a, 'o> for Hooks<'_, '_, 'o> {
+impl<'a, 'o> Destructure<'a, 'o> for DerivedPaths<'_, '_, 'a, 'o> {
+    const IN_ORDER: bool = false;
+
     fn rewrite(&mut self, e: &'a Expression<'a>) -> Expression<'o> {
         self.rw.expression(e)
     }
@@ -343,22 +375,22 @@ impl<'a, 'o> Destructure<'a, 'o> for Hooks<'_, '_, 'o> {
         self.rw.reads_rest_prop(object, key)
     }
 
-    fn array_name(&mut self) -> String {
+    fn temporary_name(&mut self, _: Temporary) -> String {
         self.names.generate(self.array)
     }
 
-    fn array(&mut self, name: &str, value: Expression<'o>) -> Expression<'o> {
+    fn temporary(&mut self, name: &str, value: Expression<'o>) -> Expression<'o> {
         let b = self.rw.b;
-        if !self.derived {
-            self.out.push(b.declarator(b.binding(name), Some(value)));
-            return b.id(name);
-        }
         let mut derived = b.runtime("derived", [b.arrow(b.parameters([]), value)]);
         if self.rw.dev && self.rw.target == Target::Client {
             derived = b.runtime("tag", [derived, b.string(self.label)]);
         }
         self.out.push(b.declarator(b.binding(name), Some(derived)));
         read_derived(self.rw, name)
+    }
+
+    fn path(&mut self, path: Path<'a, 'o>) {
+        self.paths.push(path);
     }
 }
 

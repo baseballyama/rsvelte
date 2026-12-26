@@ -2636,7 +2636,7 @@ export default function Pin_input($$anchor, $$props) {
 		transform: scale(1);
 	}
 
-=== 5174 docs/src/previews/popover-multiple-triggers.svelte	js
+=== 5185 docs/src/previews/popover-multiple-triggers.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -2694,7 +2694,7 @@ export default function Popover_multiple_triggers($$anchor, $$props) {
 			var div_1 = $.child(div);
 
 			$.each(div_1, 21, () => objectEntries(triggerData), $.index, ($$anchor, $$item) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 2));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 				let key = () => $.get($$array)[0];
 				let data = () => $.get($$array)[1];
 				var button = root();

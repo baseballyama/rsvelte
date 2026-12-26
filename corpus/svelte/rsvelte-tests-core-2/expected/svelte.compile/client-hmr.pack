@@ -1487,7 +1487,7 @@ if (import.meta.hot) {
 }
 
 export default _12814f574b00777;
-=== 1412 declaration_tag_destructured_state/a_component_without_a_script_lays_out_and_numbers_its_temps_like_official/0776ce162b60bcee.svelte	js
+=== 1353 declaration_tag_destructured_state/a_component_without_a_script_lays_out_and_numbers_its_temps_like_official/0776ce162b60bcee.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1504,9 +1504,9 @@ function _776ce162b60bcee($$anchor, $$props) {
 	var $$exports = { ...$.legacy_api() };
 
 	let tmp = [1, 2],
-		$$array = $.tag($.derived(() => $.to_array(tmp, 2)), '[$state iterable]'),
-		a = $.tag_proxy($.proxy($.get($$array)[0]), 'a'),
-		b = $.tag_proxy($.proxy($.get($$array)[1]), 'b');
+		$$array = $.to_array(tmp, 2),
+		a = $.tag_proxy($.proxy($$array[0]), 'a'),
+		b = $.tag_proxy($.proxy($$array[1]), 'b');
 
 	let tmp_1 = { c: 3, d: 4 },
 		c = $.tag_proxy($.proxy(tmp_1.c), 'c'),
@@ -1621,7 +1621,7 @@ $.delegate(['click']);
 	}
 ]
 
-=== 1512 declaration_tag_destructured_state/a_destructured_tag_beside_another_declarator_stays_one_declaration/91359d3abe6edd84.svelte	js
+=== 1460 declaration_tag_destructured_state/a_destructured_tag_beside_another_declarator_stays_one_declaration/91359d3abe6edd84.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1638,8 +1638,8 @@ function _1359d3abe6edd84($$anchor, $$props) {
 	var $$exports = { ...$.legacy_api() };
 
 	let tmp = [1],
-		$$array = $.tag($.derived(() => $.to_array(tmp, 1)), '[$state iterable]'),
-		a = $.tag($.state($.proxy($.get($$array)[0])), 'a'),
+		$$array = $.to_array(tmp, 1),
+		a = $.tag($.state($.proxy($$array[0])), 'a'),
 		b = $.tag($.state(2), 'b'),
 		$$d = $.derived(() => ({ c: $.get(a) + $.get(b) })),
 		c = $.tag($.derived(() => $.get($$d).c), 'c');
@@ -1675,7 +1675,7 @@ if (import.meta.hot) {
 export default _1359d3abe6edd84;
 
 $.delegate(['click']);
-=== 1714 declaration_tag_destructured_state/a_destructured_tag_name_shadows_an_outer_constant_on_the_server/5355894055dcd607.svelte	js
+=== 1662 declaration_tag_destructured_state/a_destructured_tag_name_shadows_an_outer_constant_on_the_server/5355894055dcd607.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1698,8 +1698,8 @@ function _355894055dcd607($$anchor, $$props) {
 	{
 		var consequent = ($$anchor) => {
 			let tmp = [5],
-				$$array = $.tag($.derived(() => $.to_array(tmp, 1)), '[$state iterable]'),
-				n = $.tag($.state($.proxy($.get($$array)[0])), 'n');
+				$$array = $.to_array(tmp, 1),
+				n = $.tag($.state($.proxy($$array[0])), 'n');
 
 			var fragment_1 = root();
 			var p = $.first_child(fragment_1);
@@ -1745,7 +1745,7 @@ if (import.meta.hot) {
 export default _355894055dcd607;
 
 $.delegate(['click']);
-=== 1249 declaration_tag_destructured_state/temp_numbering_does_not_carry_over_from_an_earlier_compile_on_the_thread/2532e2a1992b7fa2.svelte	js
+=== 1197 declaration_tag_destructured_state/temp_numbering_does_not_carry_over_from_an_earlier_compile_on_the_thread/2532e2a1992b7fa2.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1758,8 +1758,8 @@ function _532e2a1992b7fa2($$anchor, $$props) {
 	$.push($$props, true, _532e2a1992b7fa2);
 
 	let tmp = [1],
-		$$array = $.tag($.derived(() => $.to_array(tmp, 1)), '[$state iterable]'),
-		x = $.tag_proxy($.proxy($.get($$array)[0]), 'x');
+		$$array = $.to_array(tmp, 1),
+		x = $.tag_proxy($.proxy($$array[0]), 'x');
 
 	let tmp_1 = { y: 2 },
 		y = $.tag_proxy($.proxy(tmp_1.y), 'y');
@@ -7609,7 +7609,7 @@ if (import.meta.hot) {
 }
 
 export default _6461bf47d0329cb;
-=== 1126 destructure_tag_labels_2021/production_emits_no_labels/89780357236aaf45.svelte	js
+=== 1067 destructure_tag_labels_2021/production_emits_no_labels/89780357236aaf45.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -7624,9 +7624,9 @@ function _9780357236aaf45($$anchor, $$props) {
 	$.push($$props, true, _9780357236aaf45);
 
 	let tmp = [1, 2],
-		$$array = $.tag($.derived(() => $.to_array(tmp, 2)), '[$state iterable]'),
-		x = $.tag_proxy($.proxy($.get($$array)[0]), 'x'),
-		y = $.tag_proxy($.proxy($.get($$array)[1]), 'y');
+		$$array = $.to_array(tmp, 2),
+		x = $.tag_proxy($.proxy($$array[0]), 'x'),
+		y = $.tag_proxy($.proxy($$array[1]), 'y');
 
 	var $$exports = { ...$.legacy_api() };
 	var p = root();
@@ -26827,7 +26827,7 @@ if (import.meta.hot) {
 }
 
 export default _ba996a92e55740c;
-=== 1400 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/117d1319e2798875.svelte	js
+=== 1411 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/117d1319e2798875.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -26849,7 +26849,7 @@ function _17d1319e2798875($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 17, () => items, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 1));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 			let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], () => 'a'));
 
 			$.get(a);
@@ -26883,7 +26883,7 @@ if (import.meta.hot) {
 }
 
 export default _17d1319e2798875;
-=== 1407 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/1f9cb89204d7c821.svelte	js
+=== 1418 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/1f9cb89204d7c821.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -26905,7 +26905,7 @@ function _f9cb89204d7c821($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 17, () => items, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 1));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 			let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], () => ({ a: 1 })));
 
 			$.get(a);
@@ -27042,7 +27042,7 @@ if (import.meta.hot) {
 }
 
 export default _0bc4b6ce1fb9693;
-=== 1404 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/2a877a39917acff5.svelte	js
+=== 1415 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/2a877a39917acff5.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27064,7 +27064,7 @@ function _a877a39917acff5($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 17, () => items, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 1));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 			let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], () => () => 1));
 
 			$.get(a);
@@ -27153,7 +27153,7 @@ if (import.meta.hot) {
 }
 
 export default _ab56b8dfc57856d;
-=== 1398 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/30dbcdfccb79dd4a.svelte	js
+=== 1409 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/30dbcdfccb79dd4a.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27175,7 +27175,7 @@ function _0dbcdfccb79dd4a($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 17, () => items, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 1));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 			let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], () => 1));
 
 			$.get(a);
@@ -27209,7 +27209,7 @@ if (import.meta.hot) {
 }
 
 export default _0dbcdfccb79dd4a;
-=== 1404 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/40851a36fdaf82ea.svelte	js
+=== 1415 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/40851a36fdaf82ea.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27231,7 +27231,7 @@ function _0851a36fdaf82ea($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 17, () => items, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 1));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 			let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], async () => 1));
 
 			$.get(a);
@@ -27265,7 +27265,7 @@ if (import.meta.hot) {
 }
 
 export default _0851a36fdaf82ea;
-=== 1399 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/54e20e13987938f7.svelte	js
+=== 1410 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/54e20e13987938f7.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27287,7 +27287,7 @@ function _4e20e13987938f7($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 17, () => items, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 1));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 			let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], (z) => z));
 
 			$.get(a);
@@ -27781,7 +27781,7 @@ if (import.meta.hot) {
 }
 
 export default Bf42a4ddd55e7558;
-=== 1400 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/cb90df42507496ff.svelte	js
+=== 1411 each_destructure_concise_arrow_default_4417/a_concise_body_stays_concise/cb90df42507496ff.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27803,7 +27803,7 @@ function Cb90df42507496ff($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 17, () => items, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 1));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 			let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], () => f()));
 
 			$.get(a);
@@ -28049,7 +28049,7 @@ if (import.meta.hot) {
 }
 
 export default _a3caefcea643e68;
-=== 1394 each_destructure_concise_arrow_default_4417/a_real_block_body_is_untouched/a15db98931f7d9f6.svelte	js
+=== 1405 each_destructure_concise_arrow_default_4417/a_real_block_body_is_untouched/a15db98931f7d9f6.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -28071,7 +28071,7 @@ function A15db98931f7d9f6($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 17, () => items, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 1));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 			let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 1));
 
 			$.get(a);
@@ -28153,7 +28153,7 @@ if (import.meta.hot) {
 }
 
 export default B2a77ab19e0fa07f;
-=== 1426 each_destructure_concise_arrow_default_4417/a_real_block_body_is_untouched/b4c57791a9fe7f98.svelte	js
+=== 1437 each_destructure_concise_arrow_default_4417/a_real_block_body_is_untouched/b4c57791a9fe7f98.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -28175,7 +28175,7 @@ function B4c57791a9fe7f98($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 17, () => items, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 1));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 
 			let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], function () {
 				return 1;
@@ -28212,7 +28212,7 @@ if (import.meta.hot) {
 }
 
 export default B4c57791a9fe7f98;
-=== 1420 each_destructure_concise_arrow_default_4417/a_real_block_body_is_untouched/d1eefd084ebcd66f.svelte	js
+=== 1431 each_destructure_concise_arrow_default_4417/a_real_block_body_is_untouched/d1eefd084ebcd66f.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -28234,7 +28234,7 @@ function D1eefd084ebcd66f($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 17, () => items, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 1));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 
 			let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], () => {
 				return 1;
@@ -42885,7 +42885,7 @@ if (import.meta.hot) {
 }
 
 export default A98602aa3629d4c6;
-=== 1138 expression_slot_classification_3350/a_pattern_slot_still_accepts_every_legal_shape/bd587b15fbed2dc9.svelte	js
+=== 1149 expression_slot_classification_3350/a_pattern_slot_still_accepts_every_legal_shape/bd587b15fbed2dc9.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -42903,7 +42903,7 @@ function Bd587b15fbed2dc9($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 16, () => a, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($$item, 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($$item, 2));
 			let b = () => $.get($$array)[0];
 
 			b();
@@ -75908,7 +75908,7 @@ if (import.meta.hot) {
 }
 
 export default _29f3f968f6ed13f;
-=== 1365 malformed_snippet_header/balanced_literals_and_comments_in_a_header_compile/86694d4fc5f9bbf9.svelte	js
+=== 1412 malformed_snippet_header/balanced_literals_and_comments_in_a_header_compile/86694d4fc5f9bbf9.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -75919,11 +75919,12 @@ import * as $ from 'svelte/internal/client';
 const row = $.wrap_snippet(_6694d4fc5f9bbf9, function ($$anchor, $$arg0) {
 	$.validate_snippet_args(...arguments);
 
-	var $$array = $.derived(() => $.to_array($.fallback($$arg0?.(), () => ({}), true).b, 1));
-	let a = $.derived_safe_equal(() => $.fallback($.fallback($$arg0?.(), () => ({}), true).a, 1));
+	let $$object = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => ({}), true));
+	let a = $.derived_safe_equal(() => $.fallback($.get($$object).a, 1));
 
 	$.get(a);
 
+	let $$array = $.derived_safe_equal(() => $.to_array($.get($$object).b, 1));
 	let c = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 2));
 
 	$.get(c);
@@ -75958,7 +75959,7 @@ if (import.meta.hot) {
 }
 
 export default _6694d4fc5f9bbf9;
-=== 1365 malformed_snippet_header/balanced_literals_and_comments_in_a_header_compile/877d2d02e603fddb.svelte	js
+=== 1412 malformed_snippet_header/balanced_literals_and_comments_in_a_header_compile/877d2d02e603fddb.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -75969,11 +75970,12 @@ import * as $ from 'svelte/internal/client';
 const row = $.wrap_snippet(_77d2d02e603fddb, function ($$anchor, $$arg0) {
 	$.validate_snippet_args(...arguments);
 
-	var $$array = $.derived(() => $.to_array($.fallback($$arg0?.(), () => ({}), true).b, 1));
-	let a = $.derived_safe_equal(() => $.fallback($.fallback($$arg0?.(), () => ({}), true).a, 1));
+	let $$object = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => ({}), true));
+	let a = $.derived_safe_equal(() => $.fallback($.get($$object).a, 1));
 
 	$.get(a);
 
+	let $$array = $.derived_safe_equal(() => $.to_array($.get($$object).b, 1));
 	let c = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 2));
 
 	$.get(c);
@@ -82594,7 +82596,7 @@ if (import.meta.hot) {
 export default E632cca0a77a8852;
 
 $.delegate(['click']);
-=== 1150 nested_assignment_destructure_2186/defaults_nest_on_both_sides/5d1d047d44253b76.svelte	js
+=== 1203 nested_assignment_destructure_2186/defaults_nest_on_both_sides/5d1d047d44253b76.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -82612,7 +82614,11 @@ function _d1d047d44253b76($$anchor, $$props) {
 	const src = {};
 
 	function go() {
-		($.set(b, $.fallback(src.a, () => ({ b: 3 }), true).b, true));
+		((src) => {
+			var $$object = $.fallback(src.a, () => ({ b: 3 }), true);
+
+			$.set(b, $$object.b, true);
+		})(src);
 	}
 
 	var $$exports = { ...$.legacy_api() };
@@ -82686,7 +82692,7 @@ if (import.meta.hot) {
 export default C000696f340529c0;
 
 $.delegate(['click']);
-=== 1355 nested_assignment_destructure_2186/elisions_and_trailing_commas_keep_upstream_arity/3be5d2be743d53ad.svelte	js
+=== 1357 nested_assignment_destructure_2186/elisions_and_trailing_commas_keep_upstream_arity/3be5d2be743d53ad.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -82707,9 +82713,11 @@ function _be5d2be743d53ad($$anchor, $$props) {
 	function go() {
 		((src) => {
 			var $$array = $.to_array(src, 4);
-			var $$array_1 = $.to_array($$array[3], 1);
 
 			$.set(a, $$array[1].a, true);
+
+			var $$array_1 = $.to_array($$array[3], 1);
+
 			$.set(b, $$array_1[0], true);
 		})(src);
 	}
@@ -82789,7 +82797,7 @@ if (import.meta.hot) {
 export default Baffd58338c4ddd8;
 
 $.delegate(['click']);
-=== 1443 nested_assignment_destructure_2186/nested_array_helpers_are_hoisted_before_the_assignments/9a5634b63ed2c895.svelte	js
+=== 1445 nested_assignment_destructure_2186/nested_array_helpers_are_hoisted_before_the_assignments/9a5634b63ed2c895.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -82811,9 +82819,11 @@ function _a5634b63ed2c895($$anchor, $$props) {
 	function go() {
 		((src) => {
 			var $$array = $.to_array(src.x, 2);
-			var $$array_1 = $.to_array($$array[1], 2);
 
 			$.set(a, $$array[0], true);
+
+			var $$array_1 = $.to_array($$array[1], 2);
+
 			$.set(b, $$array_1[0], true);
 			$.set(c, $$array_1[1], true);
 		})(src);
@@ -102228,7 +102238,7 @@ if (import.meta.hot) {
 }
 
 export default Ee3c1b5186352320;
-=== 814 private_state_logical_assignment/a_constructor_body_short_circuits_and_keeps_the_proxy_flag/e782731023141af4.svelte	js
+=== 819 private_state_logical_assignment/a_constructor_body_short_circuits_and_keeps_the_proxy_flag/e782731023141af4.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -102244,7 +102254,7 @@ function E782731023141af4($$anchor, $$props) {
 		#a = $.tag($.state(), 'C.#a');
 
 		constructor() {
-			this.#a.v || $.set(this.#a, { val: 0 }, true);
+			$.get(this.#a) || $.set(this.#a, { val: 0 }, true);
 		}
 	}
 

@@ -67,6 +67,11 @@ fn acorn_accepts(
         // acorn reads a default value in the parameters of a function without a body, and
         // rejects one in a signature in its own words.
         "2371" => locate(start, end, Find::BodilessParameter, visit).is_some(),
+        // Svelte reads a block's binding pattern as the target of an assignment, which may await.
+        "2524" => matches!(
+            locate(start, end, Find::BlockPattern, visit),
+            Some((_, AstType::FormalParameter))
+        ),
         // acorn-typescript reads a class accessor without a body as a signature.
         "1005" => locate(start, end, Find::BodilessAccessor, visit).is_some(),
         // acorn checks a parameter's name only where its function has a body; acorn-typescript
