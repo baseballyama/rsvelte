@@ -4113,6 +4113,8 @@
 [{"startLine":0,"endLine":1}]
 === 29 pattern/class-member-name.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 86 pattern/const-read-by-a-snippet-in-component-content.svelte	folding.json
+[{"startLine":0,"endLine":1},{"startLine":7,"endLine":9},{"startLine":4,"endLine":14}]
 === 29 pattern/css/a-markup-comment-in-a-block.svelte	folding.json
 [{"startLine":2,"endLine":5}]
 === 29 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	folding.json

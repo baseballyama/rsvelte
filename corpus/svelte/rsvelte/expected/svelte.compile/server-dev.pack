@@ -97928,6 +97928,90 @@ export default Class_member_name;
 	}
 ]
 
+=== 1811 pattern/const-read-by-a-snippet-in-component-content.svelte	js
+Const_read_by_a_snippet_in_component_content[$.FILENAME] = 'pattern/const-read-by-a-snippet-in-component-content.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Const_read_by_a_snippet_in_component_content($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { C, v } = $$props;
+
+			if (C) {
+				$$renderer.push('<!--[-->');
+
+				C($$renderer, {
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						const x = $.derived(() => v + 1);
+						const y = v + 2;
+
+						$.prevent_snippet_stringification(s);
+
+						function s($$renderer) {
+							$.validate_snippet_args($$renderer);
+							$$renderer.push(`<!---->${$.escape(x())}${$.escape(y)}`);
+						}
+
+						$$renderer.push(`<div>`);
+						$.push_element($$renderer, 'div', 8, 1);
+						s($$renderer);
+						$$renderer.push(`<!----></div>`);
+						$.pop_element();
+						$$renderer.push(` `);
+
+						if (v) {
+							$$renderer.push('<!--[0-->');
+							$.prevent_snippet_stringification(t);
+
+							function t($$renderer) {
+								$.validate_snippet_args($$renderer);
+								$$renderer.push(`<!---->${$.escape(x())}${$.escape(y)}`);
+							}
+
+							t($$renderer);
+						} else {
+							$$renderer.push('<!--[-1-->');
+						}
+
+						$$renderer.push(`<!--]-->`);
+					}),
+					$$slots: { default: true }
+				});
+
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+		},
+		Const_read_by_a_snippet_in_component_content
+	);
+}
+
+Const_read_by_a_snippet_in_component_content.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Const_read_by_a_snippet_in_component_content;
+=== 374 pattern/const-read-by-a-snippet-in-component-content.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 7,
+			"column": 1,
+			"character": 80
+		},
+		"end": {
+			"line": 7,
+			"column": 19,
+			"character": 98
+		}
+	}
+]
+
 === 47 pattern/css/a-markup-comment-in-a-block.svelte	css
 
 	.a.svelte-dtjh6n {

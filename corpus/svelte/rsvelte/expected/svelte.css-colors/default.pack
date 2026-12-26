@@ -4457,6 +4457,8 @@
 
 === 0 pattern/class-member-name.svelte	colors.txt
 
+=== 0 pattern/const-read-by-a-snippet-in-component-content.svelte	colors.txt
+
 === 0 pattern/css/a-markup-comment-in-a-block.svelte	colors.txt
 
 === 0 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	colors.txt

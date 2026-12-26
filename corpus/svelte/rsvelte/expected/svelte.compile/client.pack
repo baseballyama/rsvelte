@@ -85648,6 +85648,90 @@ export default function Class_member_name($$anchor) {
 	}
 ]
 
+=== 1531 pattern/const-read-by-a-snippet-in-component-content.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<div><!></div> <!>`, 1);
+
+export default function Const_read_by_a_snippet_in_component_content($$anchor, $$props) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.component(node, () => $$props.C, ($$anchor, C_1) => {
+		C_1($$anchor, {
+			children: ($$anchor, $$slotProps) => {
+				const x = $.derived(() => $$props.v + 1);
+				const y = $.derived(() => $$props.v + 2);
+				var fragment_1 = root();
+				var div = $.first_child(fragment_1);
+
+				{
+					const s = ($$anchor) => {
+						$.next();
+
+						var text = $.text();
+
+						$.template_effect(() => $.set_text(text, `${$.get(x) ?? ''}${$.get(y) ?? ''}`));
+						$.append($$anchor, text);
+					};
+
+					const x = $.derived(() => $$props.v + 1);
+					const y = $.derived(() => $$props.v + 2);
+					var node_1 = $.child(div);
+
+					s(node_1);
+					$.reset(div);
+				}
+
+				var node_2 = $.sibling(div, 2);
+
+				{
+					var consequent = ($$anchor) => {
+						const t = ($$anchor) => {
+							$.next();
+
+							var text_1 = $.text();
+
+							$.template_effect(() => $.set_text(text_1, `${$.get(x) ?? ''}${$.get(y) ?? ''}`));
+							$.append($$anchor, text_1);
+						};
+
+						t($$anchor);
+					};
+
+					$.if(node_2, ($$render) => {
+						if ($$props.v) $$render(consequent);
+					});
+				}
+
+				$.append($$anchor, fragment_1);
+			},
+			$$slots: { default: true }
+		});
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 374 pattern/const-read-by-a-snippet-in-component-content.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 7,
+			"column": 1,
+			"character": 80
+		},
+		"end": {
+			"line": 7,
+			"column": 19,
+			"character": 98
+		}
+	}
+]
+
 === 47 pattern/css/a-markup-comment-in-a-block.svelte	css
 
 	.a.svelte-dtjh6n {

@@ -6497,6 +6497,9 @@ fcf546b9a7490fb28e408bbc2c875c8d6a853fe4fa948dda646324c6987700c7
 === 65 pattern/class-member-name.svelte	ast.sha256
 8c571089b2ae81701ed13836fc137e8db22cf692dda7fda80458dfd66ec04f6f
 
+=== 65 pattern/const-read-by-a-snippet-in-component-content.svelte	ast.sha256
+71fd29db95dfa9fd04954958e4170372411bf88593d5e7925b19ffdd2830189d
+
 === 65 pattern/css/a-markup-comment-in-a-block.svelte	ast.sha256
 a8e44fb838cf3870941872ef9f75df4af327e0c92cf019d1da8cb7c5965de4aa
 

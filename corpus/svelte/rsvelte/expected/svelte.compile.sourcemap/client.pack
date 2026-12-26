@@ -5147,6 +5147,9 @@
 === 142 pattern/class-member-name.svelte	js.map
 {"version":3,"mappings":";;;;;;oDAAA,CAAC;CACA,GAAG,CAAC,CAAC,WAAU,EAAE,CAAC,EAAE,IAAI,EAAE,EAAE;KAG5B,GAAG;;aAAH,GAAG;oBAAH,GAAG;AAFI,CAAC"}
 
+=== 371 pattern/const-read-by-a-snippet-in-component-content.svelte	js.map
+{"version":3,"mappings":";;;;;;wFAAA,CAAC;;;;;EAIA,GAAC;;IACA,KAAK,CAAC,CAAC,mBAAY,YAAI,CAAC,EAAC;UAClB,CAAC,mBAAG,YAAI,CAAC;;QAChB,GAAG;;;WACO,CAAC;;;;;wDAAI,CAAC,gBAAE,CAAC;;;;KAHnB,KAAK,CAAC,CAAC,mBAAY,YAAI,CAAC,EAAC;WAClB,CAAC,mBAAG,YAAI,CAAC;0BAChB,GAAG;;KAEM,CAAC;aAFV,GAAG;;;2BAAH,GAAG;;;;YAKO,CAAC;;;;;2DAAI,CAAC,gBAAE,CAAC;;;;MACV,CAAC;;;;;;;;;;;;;;;AAXJ,CAAC"}
+
 === 57 pattern/css/a-markup-comment-in-a-block.svelte	js.map
 {"version":3,"mappings":";;;;;;;KAAC,CAAC;;oBAAD,CAAC;"}
 

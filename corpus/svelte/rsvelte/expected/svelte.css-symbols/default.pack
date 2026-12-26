@@ -4117,6 +4117,8 @@
 []
 === 2 pattern/class-member-name.svelte	symbols.json
 []
+=== 2 pattern/const-read-by-a-snippet-in-component-content.svelte	symbols.json
+[]
 === 114 pattern/css/a-markup-comment-in-a-block.svelte	symbols.json
 [{"name":".a","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":4,"character":18}}}]
 === 125 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	symbols.json
