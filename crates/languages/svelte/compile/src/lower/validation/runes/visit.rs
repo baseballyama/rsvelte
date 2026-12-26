@@ -16,6 +16,7 @@ use rsvelte_typescript_compile::strip::exports_only_types;
 use super::places::place_of;
 use super::{Frame, RuneWalk};
 use crate::lower::class_fields::{ClassFields, class_fields};
+use crate::lower::validation::Unit;
 
 impl<'a> Visit<'a> for RuneWalk<'a> {
     fn enter_node(&mut self, kind: AstKind<'a>) {
@@ -139,8 +140,13 @@ impl<'a> Visit<'a> for RuneWalk<'a> {
         }
     }
 
-    // TSModuleDeclaration: every namespace, module and global, once a value in one is refused.
-    fn visit_ts_namespace_declaration(&mut self, _: &TSNamespaceDeclaration<'a>) {}
+    // TSModuleDeclaration: every namespace, module and global, once a value in one is refused. A
+    // module's namespace is TypeScript's emit of it instead.
+    fn visit_ts_namespace_declaration(&mut self, it: &TSNamespaceDeclaration<'a>) {
+        if self.unit == Unit::Module && !it.declare {
+            walk::walk_ts_namespace_declaration(self, it);
+        }
+    }
 
     fn visit_ts_external_module_declaration(&mut self, _: &TSExternalModuleDeclaration<'a>) {}
 

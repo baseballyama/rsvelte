@@ -1,4 +1,4 @@
-# svelte.compileModule/client: 5658 match
+# svelte.compileModule/client: 5661 match
 svelte/bits-ui/docs/src/lib/utils/use-toc.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/utils/key.svelte.ts	mismatch
 svelte/networking-toolbox/src/lib/composables/useValidation.svelte.ts	mismatch
@@ -106,7 +106,6 @@ svelte/rsvelte/errors/js_parse_error_parenthesized_statement.svelte.js	js-equiva
 svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte.js	js-equivalent
 svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.js	js-equivalent
 svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.ts	js-equivalent
-svelte/rsvelte/pattern/adversarial/typescript/ts-enum-namespace-module.svelte.ts	mismatch
 svelte/rsvelte/pattern/module-duplicate-export-after-erasure.svelte.ts	js-equivalent
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	js-equivalent
 svelte/rsvelte/pattern/module-script-is-strict-module-code.svelte.ts	js-equivalent

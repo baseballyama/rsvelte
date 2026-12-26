@@ -482,15 +482,25 @@ fn a_typescript_module_is_erased_before_it_is_analyzed() {
     ] {
         assert_eq!(body(source, Target::Client), client, "{source:?}");
     }
-    // oxc names a namespace's parameter and emits its enum in its own way.
+    // Nothing binds the name the import would have, so acorn refuses the export.
+    for source in [
+        "import A = require('x'); export { A };",
+        "export import A = require('x'); export { A };",
+        "import type A = require('x'); export { A };",
+    ] {
+        let output = output("a.svelte.ts", source, Target::Client);
+        let codes: Vec<_> = output.diagnostics.iter().map(|d| &*d.code).collect();
+        assert_eq!(codes, ["js_parse_error"], "{source:?}");
+    }
+    // A namespace and an enum in TypeScript's form; an import of a module in a namespace goes.
     for (source, client) in [
         (
             "namespace N { import A = require('x'); export const b = A; } export const y = N.b;",
-            "letN;(function(_N){constb=_N.b=A;})(N||(N={}));exportconsty=N.b;",
+            "varN;(function(N){N.b=A;})(N||(N={}));exportconsty=N.b;",
         ),
         (
             "export enum E { A = 'a' }",
-            "exportletE=/*@__PURE__*/function(E){E[\"A\"]=\"a\";returnE;}({});",
+            "exportvarE;(function(E){E[\"A\"]=\"a\";})(E||(E={}));",
         ),
     ] {
         assert_eq!(body(source, Target::Client), client, "{source:?}");

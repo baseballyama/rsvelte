@@ -6,12 +6,13 @@ The rsvelte site, a static SvelteKit app. GitHub Pages serves it at
 | Route           | Purpose                                                                        |
 | --------------- | ------------------------------------------------------------------------------ |
 | `/`             | What rsvelte is, and how to start                                              |
-| `/guide`        | The user guide: install, the three commands, configuration, exit codes         |
+| `/guide`        | The user guide: the commands, the compiler, the functions and editors          |
 | `/rules`        | The rules of `rsvelte lint`, read from `apps/rsvelte/eslint-plugin/rules.json` |
 | `/playground`   | Compile, format and lint a component with the WebAssembly build in a page      |
 | `/architecture` | How the toolchain works, for contributors                                      |
 
-The guide repeats [the user guide of `@rsvelte/cli`](../cli/README.md); change both together.
+The guide repeats the user guides of [`@rsvelte/cli`](../cli/README.md) and
+[`@rsvelte/rsvelte`](../rsvelte/README.md); change them together.
 The playground runs the [browser host](../../crates/hosts/README.md#browser--webassembly).
 
 ## Local development
