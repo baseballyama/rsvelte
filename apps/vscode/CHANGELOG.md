@@ -1,5 +1,11 @@
 # rsvelte
 
+## 0.8.1
+
+### Patch Changes
+
+- 8f2787e: The extension keeps the display name "rsvelte Language Tools", because the Visual Studio Marketplace rejects "rsvelte" as taken.
+
 ## 0.8.0
 
 ### Minor Changes
