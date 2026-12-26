@@ -68,15 +68,19 @@ pub fn of_document(
 
 /// [`rsvelte_svelte_syntax::fully_parsed`], whose error is the one upstream raises first.
 ///
-/// Acorn throws in a part as the parser reads it: before the parser stops, and before the style
-/// sheet's error when the part comes before the sheet.
+/// Acorn throws in a part as the parser reads it: before the parser stops, before the style
+/// sheet's error when the part comes before the sheet, and at what oxc's parser leaves to its
+/// checker, which [`parse_error`] finds in a component that parsed.
 ///
 /// # Errors
 ///
 /// The first error upstream's parser raises.
 pub fn fully_parsed<'a>(context: &'a DocumentContext<'_>) -> Result<&'a Component, Diagnostic> {
     let error = match rsvelte_svelte_syntax::fully_parsed(context) {
-        Ok(component) => return Ok(component),
+        Ok(component) => {
+            let res = context.get::<Resolved>().as_ref();
+            return res.and_then(parse_error).map_or(Ok(component), Err);
+        }
         Err(error) => error,
     };
     // A parsed component's error is its style sheet's; [`of_document`] knows where the parser
@@ -118,9 +122,8 @@ fn first_of<'s>(
 ) -> Option<SyntaxError> {
     let analyzed = semantics.into_iter().flat_map(|semantic| {
         // Every error: one upstream raises later than parsing can hide the next.
-        let checked = semantic
-            .javascript_syntax_errors()
-            .iter()
+        let checked = (semantic.javascript_syntax_errors().iter())
+            .filter(|error| !tree.unread_by_acorn(error.reported_at()))
             .map(move |error| {
                 let redeclared = error.typescript_code == Some(2300);
                 (error.clone(), redeclared.then_some(semantic))

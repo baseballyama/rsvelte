@@ -421,6 +421,19 @@ fn first_error_if_any(source: &str) -> Option<(String, String, u32)> {
 mod parse_rejections;
 
 #[test]
+fn a_component_that_parses_is_not_fully_parsed_where_acorn_throws() {
+    // Svelte 5.62.0's `parse` rejects each, as its `compile` does.
+    for source in [
+        "<script>class A { static { arguments; } }</script>",
+        "<script>class A { x = arguments }</script>",
+        "<script>let a = yield;</script>",
+        "<script>\nlet o = {};\n(class { static { await 0 } });\n</script>",
+    ] {
+        assert_eq!(first_error(source), javascript(), "{source}");
+    }
+}
+
+#[test]
 fn acorn_does_not_read_a_script_s_generics() {
     // Svelte 5.59.1 parses each: it only strips `generics`.
     for generics in ["T extends\u{85}string", "T extends '\\01'", "T extends 08"] {
