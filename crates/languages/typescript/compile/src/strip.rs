@@ -108,7 +108,8 @@ fn is_type_only_declaration(declaration: &Declaration<'_>) -> bool {
         Declaration::VariableDeclaration(d) => d.declare,
         Declaration::FunctionDeclaration(f) => f.declare || f.body.is_none(),
         Declaration::ClassDeclaration(c) => c.declare,
-        Declaration::TSEnumDeclaration(_) | Declaration::TSImportEqualsDeclaration(_) => false,
+        Declaration::TSImportEqualsDeclaration(d) => d.import_kind.is_type(),
+        Declaration::TSEnumDeclaration(_) => false,
     }
 }
 

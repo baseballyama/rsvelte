@@ -39,6 +39,9 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         "export declare function await(): void;",
         "declare namespace N { class C { x = await f(); } }",
         "declare enum arguments { A }",
+        // svelte 5.62.0 compiles each.
+        "import type A = B.C;",
+        "export import type A = B.C;",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }

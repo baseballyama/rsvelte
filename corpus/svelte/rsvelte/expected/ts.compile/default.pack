@@ -355,3 +355,6 @@ console.log(a);
 let a = $state(1);
 console.log(a);
 
+=== 20 pattern/module-type-only-import-alias.svelte.ts	js
+export const x = 1;
+
