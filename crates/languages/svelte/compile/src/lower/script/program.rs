@@ -69,7 +69,7 @@ pub(in crate::lower) fn lower_script<'t, 'o>(
     // Upstream's parser reads a prologue as statements, which it keeps where they are.
     out.extend((program.directives.iter()).map(|d| {
         let string = rw.b.alloc(d.expression.clone_in(rw.b.allocator()));
-        rw.b.moved_directive(Expression::StringLiteral(string))
+        rw.b.moved_directive(d.span, Expression::StringLiteral(string))
     }));
     for statement in &program.body {
         // Upstream erases the types before it analyzes the component.

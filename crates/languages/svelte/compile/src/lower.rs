@@ -58,6 +58,21 @@ pub(crate) use validation::{
 use crate::input::{CompileInput, Target};
 use crate::render_plan::RenderPlan;
 
+/// A lowered module, and the directives upstream's printer prints bare in it.
+#[derive(Debug)]
+pub struct Output<'o> {
+    pub program: Program<'o>,
+    pub directives: rsvelte_typescript_compile::print::Directives<'o>,
+}
+
+impl<'o> Output<'o> {
+    /// How upstream's printer lays the module out.
+    #[must_use]
+    pub const fn layout(&self) -> rsvelte_typescript_compile::print::Layout<'o> {
+        rsvelte_typescript_compile::print::Layout::Esrap(self.directives)
+    }
+}
+
 /// `plan` must be built from this input and its whitespace option.
 ///
 /// # Errors
@@ -69,7 +84,7 @@ pub fn lower_with_plan<'o>(
     target: Target,
     plan: &RenderPlan,
     allocator: &'o Allocator,
-) -> Result<Program<'o>, Diagnostic> {
+) -> Result<Output<'o>, Diagnostic> {
     let validated = validate(input, res)?;
     let identity = crate::OutputIdentity::build(&input.component);
     let stylesheet = if validated.embeds_stylesheet(target) {
@@ -104,7 +119,7 @@ pub(crate) fn lower_with_facts<'o>(
     facts: LoweringFacts<'_, 'o>,
     target: Target,
     allocator: &'o Allocator,
-) -> Result<Program<'o>, Diagnostic> {
+) -> Result<Output<'o>, Diagnostic> {
     let b = Builder::new(allocator);
     let component = &facts.input.component;
     let tracker = dev::Tracker::new(component.source_text, component.filename, facts.ignores);
@@ -153,7 +168,10 @@ pub(crate) fn lower_with_facts<'o>(
     if let Some(mut unlocate) = shorthand_names::Unlocate::of(component) {
         unlocate.visit_program(&mut program);
     }
-    Ok(program)
+    Ok(Output {
+        program,
+        directives: b.directives(),
+    })
 }
 
 #[derive(Clone, Copy)]

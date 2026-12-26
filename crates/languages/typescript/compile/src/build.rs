@@ -20,6 +20,8 @@ mod statements;
 /// A thin layer over [`DummyAstBuilder`] for the nodes compilers write most.
 pub struct Builder<'o> {
     nodes: DummyAstBuilder<'o>,
+    /// The statements [`Builder::moved_directive`] built, see [`crate::print::Directives`].
+    directives: std::cell::RefCell<Vec<usize>>,
 }
 
 impl std::fmt::Debug for Builder<'_> {
@@ -47,7 +49,22 @@ impl<'o> Builder<'o> {
     pub fn new(allocator: &'o Allocator) -> Self {
         Self {
             nodes: DummyAstBuilder::new(allocator),
+            directives: std::cell::RefCell::default(),
         }
+    }
+
+    /// Marks `statement`, a string statement of the output, as one upstream's parser read as a
+    /// directive.
+    pub fn mark_directive(&self, statement: &ast::ExpressionStatement<'o>) {
+        self.directives
+            .borrow_mut()
+            .push(crate::print::address(statement));
+    }
+
+    /// The directives marked so far, for [`crate::print::Layout::Esrap`].
+    #[must_use]
+    pub fn directives(&self) -> crate::print::Directives<'o> {
+        crate::print::Directives::new(self.allocator(), &self.directives.borrow())
     }
 
     #[must_use]

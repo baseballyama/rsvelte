@@ -101,6 +101,45 @@ fn a_directive_prints_bare_where_the_component_function_puts_it() {
     }
 }
 
+// svelte 5.62.0 keeps a moved directive's comments around it and maps it.
+#[test]
+fn a_moved_directive_keeps_its_comments_and_its_mapping() {
+    let source =
+        "<script>\n\t// lead\n\t\"use strict\"; // t\n\tlet { x } = $props();\n</script>\n{x}\n";
+    for (generate, expected) in [
+        (
+            Target::Client,
+            "\t// lead\n\t\"use strict\"; // t\n\t$.next();\n",
+        ),
+        (
+            Target::Server,
+            "\t// lead\n\t\"use strict\"; // t\n\tlet { x } = $$props;\n",
+        ),
+    ] {
+        let options = rsvelte_svelte_compile::CompileOptions {
+            filename: "App.svelte".to_owned(),
+            generate,
+            ..rsvelte_svelte_compile::CompileOptions::default()
+        };
+        let js = rsvelte_svelte_compile::compile(source, &options)
+            .expect("compiles")
+            .js;
+        assert!(js.code.contains(expected), "{generate:?}:\n{}", js.code);
+        let line = js
+            .code
+            .lines()
+            .position(|l| l.contains("\"use strict\""))
+            .expect("printed");
+        let mappings = js.map.split("\"mappings\":\"").nth(1).expect("a map");
+        let segments = mappings.split(';').nth(line).expect("the line");
+        assert!(
+            !segments.is_empty(),
+            "{generate:?}: the directive maps: {}",
+            js.map
+        );
+    }
+}
+
 // The directives acorn reads at the start of the component function in svelte 5.59.1's output,
 // client then server: a string statement is one only where the script's prologue put it.
 #[test]

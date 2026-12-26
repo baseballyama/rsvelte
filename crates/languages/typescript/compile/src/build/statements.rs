@@ -22,15 +22,19 @@ impl<'o> Builder<'o> {
         Statement::new_expression_statement(SPAN, expression, self)
     }
 
-    /// A directive moved out of its prologue, which esrap prints bare wherever it stands: the
-    /// statement has no span of its own, which [`crate::print::Layout::Esrap`] reads.
+    /// A directive moved out of its prologue, which esrap prints bare wherever it stands; `span` is
+    /// the directive's, or empty for one the lowering adds.
     #[must_use]
-    pub fn moved_directive(&self, string: Expression<'o>) -> Statement<'o> {
+    pub fn moved_directive(&self, span: Span, string: Expression<'o>) -> Statement<'o> {
         debug_assert!(
             matches!(string, Expression::StringLiteral(_)),
             "a directive is a string"
         );
-        Statement::new_expression_statement(SPAN, string, self)
+        let statement = Statement::new_expression_statement(span, string, self);
+        if let Statement::ExpressionStatement(moved) = &statement {
+            self.mark_directive(moved);
+        }
+        statement
     }
 
     pub fn block(&self, body: impl IntoIterator<Item = Statement<'o>>) -> Statement<'o> {
