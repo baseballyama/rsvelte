@@ -6109,6 +6109,8 @@
 
 === 0 pattern/legacy-state-member-local-shadow.svelte	colors.txt
 
+=== 0 pattern/literal-member-object.svelte	colors.txt
+
 === 0 pattern/matrix/const-shadow/await-then-body.svelte	colors.txt
 
 === 0 pattern/matrix/const-shadow/boundary-children.svelte	colors.txt

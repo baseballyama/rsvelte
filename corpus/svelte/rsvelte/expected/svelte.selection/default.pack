@@ -74503,6 +74503,16 @@ https://svelte.dev/e/js_parse_error
 16:51 16:39-16:51 16:0-16:60
 16:60 16:0-16:60
 
+=== 159 pattern/literal-member-object.svelte	selection.txt
+6:9 6:9-8:0
+8:0 6:9-8:0
+8:3 8:3-8:6 8:0-8:13
+8:4 8:4-8:5 8:3-8:6 8:0-8:13
+8:6 8:3-8:6 8:0-8:13
+8:7 8:7-8:8 8:6-8:9 8:0-8:13
+8:9 8:6-8:9 8:0-8:13
+8:13 8:0-8:13
+
 === 678 pattern/matrix/const-shadow/await-then-body.svelte	selection.txt
 3:9 3:9-5:0
 5:0 3:9-5:0

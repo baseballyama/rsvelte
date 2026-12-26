@@ -5479,6 +5479,8 @@
 []
 === 2 pattern/legacy-state-member-local-shadow.svelte	folding.json
 []
+=== 2 pattern/literal-member-object.svelte	folding.json
+[]
 === 2 pattern/matrix/const-shadow/await-then-body.svelte	folding.json
 []
 === 2 pattern/matrix/const-shadow/boundary-children.svelte	folding.json

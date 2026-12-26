@@ -78874,6 +78874,38 @@ export default function Legacy_state_member_local_shadow($$renderer) {
 	}
 ]
 
+=== 339 pattern/literal-member-object.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Literal_member_object($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		"use strict";
+
+		let { x } = $$props;
+		let a = ("a").length + (/a/).test(x) + (1).toFixed();
+
+		("not a directive");
+		$$renderer.push(`<p>${$.escape(x)}${$.escape(a)}</p>`);
+	});
+}
+=== 362 pattern/literal-member-object.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `x`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 4,
+			"column": 31,
+			"character": 78
+		},
+		"end": {
+			"line": 4,
+			"column": 32,
+			"character": 79
+		}
+	}
+]
+
 === 381 pattern/matrix/const-shadow/await-then-body.svelte	js
 import * as $ from 'svelte/internal/server';
 

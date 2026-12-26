@@ -1,4 +1,4 @@
-# ts.compile/default: 9910 match
+# ts.compile/default: 9913 match
 svelte/appwrite-console/src/lib/actions/analytics.ts	refused
 svelte/appwrite-console/src/lib/charts/config.ts	refused
 svelte/appwrite-console/src/lib/components/filters/store.ts	refused
@@ -652,7 +652,6 @@ svelte/typescript/expressions/unaryOperators/voidOperator/voidOperatorWithNumber
 svelte/typescript/expressions/unaryOperators/voidOperator/voidOperatorWithStringType.svelte.ts	refused
 svelte/typescript/expressions/valuesAndReferences/assignmentToParenthesizedIdentifiers.svelte.ts	refused
 svelte/typescript/expressions/valuesAndReferences/assignments.svelte.ts	refused
-svelte/typescript/externalModules/asiPreventsParsingAsAmbientExternalModule01.svelte.ts	mismatch
 svelte/typescript/externalModules/es6/es6modulekindWithES5Target10.svelte.ts	refused
 svelte/typescript/externalModules/es6/es6modulekindWithES5Target12.svelte.ts	refused
 svelte/typescript/externalModules/esnext/esnextmodulekindWithES5Target10.svelte.ts	refused
@@ -784,7 +783,6 @@ svelte/typescript/statements/forStatements/forStatements.svelte.ts	refused
 svelte/typescript/statements/forStatements/forStatementsMultipleInvalidDecl.svelte.ts	refused
 svelte/typescript/statements/forStatements/forStatementsMultipleValidDecl.svelte.ts	mismatch
 svelte/typescript/statements/ifDoWhileStatements/ifDoWhileStatements.svelte.ts	refused
-svelte/typescript/statements/returnStatements/returnStatementNoAsiAfterTransform.svelte.ts	mismatch
 svelte/typescript/statements/switchStatements/switchStatements.svelte.ts	refused
 svelte/typescript/statements/throwStatements/throwStatements.svelte.ts	refused
 svelte/typescript/types/any/assignAnyToEveryType.svelte.ts	refused
