@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
 	import Code from '#lib/Code.svelte';
 	import { example, load, operations, view, type Operation, type Result } from '#lib/playground.ts';
 
@@ -36,9 +37,9 @@
 <h1>Playground</h1>
 
 <p>
-	Write a Svelte component to see rsvelte lint, format and compile it. rsvelte also has a Svelte
-	compiler, which the <code>rsvelte</code> command does not include yet. Type checking does not run
-	in a browser.
+	Write a Svelte component to see rsvelte lint, format and compile it. rsvelte runs in this page as
+	WebAssembly. Type checking does not run in a browser. To compile your own project, see the
+	<a href={resolve('/guide') + '#compiler'}>guide</a>.
 </p>
 
 <div class="operations" role="radiogroup" aria-label="Operation">
