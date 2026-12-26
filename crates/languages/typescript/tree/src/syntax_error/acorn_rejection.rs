@@ -60,7 +60,9 @@ fn acorn_accepts(
         "1308" => home(start, end, std::iter::empty(), visit).is_some_and(Home::awaits),
         // acorn-typescript reads any statement in an ambient namespace, which upstream then
         // refuses as a namespace with values, and checks the body of a function declaration only.
-        "1036" => true,
+        // Nor does it check a declaration's name against the type keywords, such as `class any {}`;
+        // the emit erases all such declarations but a class.
+        "1036" | "2368" | "2414" | "2427" | "2457" => true,
         "1183" => locate(start, end, Find::Implementation, visit).is_none(),
         // acorn reads a default value in the parameters of a function without a body, and
         // rejects one in a signature in its own words.

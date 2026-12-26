@@ -448,3 +448,18 @@ fn acorn_does_not_read_a_script_s_generics() {
         assert!(super::fully_parsed(&context).is_ok(), "{source:?}");
     }
 }
+
+#[test]
+fn acorn_typescript_reads_a_type_keyword_as_a_declaration_s_name() {
+    // Svelte 5.62.0 compiles each.
+    for declaration in [
+        "class any {}",
+        "const C = class never {};",
+        "interface unknown {}",
+        "type object = 1;",
+        "function f<symbol>() {}",
+    ] {
+        let source = format!("<script lang=\"ts\">{declaration}</script>");
+        assert_eq!(first_error_if_any(&source), None, "{source}");
+    }
+}
