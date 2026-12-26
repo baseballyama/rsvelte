@@ -19359,7 +19359,7 @@ export default function _page($$anchor) {
 		$$slots: { default: true }
 	});
 }
-=== 6595 playgrounds/skeleton-svelte/src/routes/components/combobox/+page.svelte	js
+=== 6606 playgrounds/skeleton-svelte/src/routes/components/combobox/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -19466,7 +19466,7 @@ export default function _page($$anchor, $$props) {
 											var node_7 = $.first_child(fragment_5);
 
 											$.each(node_7, 17, () => $.get(collection).group(), ([type, items]) => type, ($$anchor, $$item, $$index_1, $$array) => {
-												var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+												let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 												let type = () => $.get($$array_1)[0];
 												let items = () => $.get($$array_1)[1];
 												var fragment_6 = $.comment();
@@ -20659,7 +20659,7 @@ export default function _page($$anchor) {
 		$$slots: { default: true }
 	});
 }
-=== 4488 playgrounds/skeleton-svelte/src/routes/components/listbox/+page.svelte	js
+=== 4499 playgrounds/skeleton-svelte/src/routes/components/listbox/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -20717,7 +20717,7 @@ export default function _page($$anchor, $$props) {
 						var node_2 = $.first_child(fragment_2);
 
 						$.each(node_2, 17, () => $.get(collection).group(), ([type, items]) => type, ($$anchor, $$item) => {
-							var $$array = $.derived(() => $.to_array($.get($$item), 2));
+							let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 							let type = () => $.get($$array)[0];
 							let items = () => $.get($$array)[1];
 							var fragment_3 = $.comment();
@@ -21143,7 +21143,7 @@ export default function _page($$anchor) {
 		$$slots: { default: true }
 	});
 }
-=== 22207 playgrounds/skeleton-svelte/src/routes/components/navigation/+page.svelte	js
+=== 22218 playgrounds/skeleton-svelte/src/routes/components/navigation/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -21507,7 +21507,7 @@ export default function _page($$anchor) {
 						var node_26 = $.sibling(node_21, 2);
 
 						$.each(node_26, 17, () => Object.entries(linksSidebar), $.index, ($$anchor, $$item, $$index_3, $$array) => {
-							var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+							let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 							let category = () => $.get($$array_1)[0];
 							let links = () => $.get($$array_1)[1];
 							var fragment_20 = $.comment();
@@ -25028,7 +25028,7 @@ export default function Decor_stripes($$anchor, $$props) {
 	$.template_effect(() => $.set_class(section, 1, $.clsx(['stripes', $$props.class]), 'svelte-1kmb2yx'));
 	$.append($$anchor, section);
 }
-=== 5060 sites/plus.skeleton.dev/src/lib/components/layout/footer.svelte	js
+=== 5071 sites/plus.skeleton.dev/src/lib/components/layout/footer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -25067,7 +25067,7 @@ export default function Footer($$anchor, $$props) {
 			var node_1 = $.first_child(fragment);
 
 			$.each(node_1, 17, () => Object.entries(navColuns), ([section, items]) => section, ($$anchor, $$item) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 2));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 				let section = () => $.get($$array)[0];
 				let items = () => $.get($$array)[1];
 				var nav = root_1();
@@ -31603,7 +31603,7 @@ export default function Disabled_item($$anchor, $$props) {
 
 	$.pop();
 }
-=== 6304 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/group.svelte	js
+=== 6315 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/group.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -31700,7 +31700,7 @@ export default function Group($$anchor, $$props) {
 											var node_6 = $.first_child(fragment_5);
 
 											$.each(node_6, 17, () => $.get(collection).group(), ([type, items]) => type, ($$anchor, $$item, $$index_1, $$array) => {
-												var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+												let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 												let type = () => $.get($$array_1)[0];
 												let items = () => $.get($$array_1)[1];
 												var fragment_6 = $.comment();
@@ -40153,7 +40153,7 @@ export default function Disabled($$anchor, $$props) {
 
 	$.pop();
 }
-=== 4158 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/group.svelte	js
+=== 4169 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/group.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -40197,7 +40197,7 @@ export default function Group($$anchor, $$props) {
 						var node_1 = $.first_child(fragment_2);
 
 						$.each(node_1, 17, () => collection.group(), ([type, items]) => type, ($$anchor, $$item) => {
-							var $$array = $.derived(() => $.to_array($.get($$item), 2));
+							let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 							let type = () => $.get($$array)[0];
 							let items = () => $.get($$array)[1];
 							var fragment_3 = $.comment();
@@ -42265,7 +42265,7 @@ export default function Rail($$anchor) {
 	}
 ]
 
-=== 9665 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/sidebar.svelte	js
+=== 9676 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/sidebar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -42396,7 +42396,7 @@ export default function Sidebar($$anchor) {
 						var node_9 = $.sibling(node_4, 2);
 
 						$.each(node_9, 17, () => Object.entries(linksSidebar), $.index, ($$anchor, $$item) => {
-							var $$array = $.derived(() => $.to_array($.get($$item), 2));
+							let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 							let category = () => $.get($$array)[0];
 							let links = () => $.get($$array)[1];
 							var fragment_5 = $.comment();
@@ -55215,7 +55215,7 @@ export default function Default($$anchor, $$props) {
 	$.append($$anchor, img);
 	$.pop();
 }
-=== 33259 sites/skeleton.dev/src/components/landing-page/component-grid.svelte	js
+=== 33270 sites/skeleton.dev/src/components/landing-page/component-grid.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -55296,7 +55296,7 @@ export default function Component_grid($$anchor, $$props) {
 	var section = $.sibling($.child(div_3), 2);
 
 	$.each(section, 23, () => Object.entries(notifications), ([key, value]) => key, ($$anchor, $$item, i) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let key = () => $.get($$array)[0];
 		let value = () => $.get($$array)[1];
 		var fragment = root_2();
@@ -56071,7 +56071,7 @@ export default function Component_grid($$anchor, $$props) {
 	$.append($$anchor, div);
 	$.pop();
 }
-=== 11759 sites/skeleton.dev/src/components/landing-page/design-system.svelte	js
+=== 11770 sites/skeleton.dev/src/components/landing-page/design-system.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import SkeletonFigmaUIKit from '@/assets/landing-page/skeleton-figma-ui-kit.png';
@@ -56151,7 +56151,7 @@ export default function Design_system($$anchor, $$props) {
 	var nav = $.sibling($.child(div_1), 2);
 
 	$.each(nav, 21, () => Object.entries(steps), ([key, step]) => key, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let key = () => $.get($$array)[0];
 		let step = () => $.get($$array)[1];
 		var button = root_1();
@@ -58316,7 +58316,7 @@ export default function Open_in_stackblitz($$anchor, $$props) {
 	$.append($$anchor, button);
 	$.pop();
 }
-=== 11892 sites/skeleton.dev/src/components/ui/preview.svelte	js
+=== 11914 sites/skeleton.dev/src/components/ui/preview.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -58620,7 +58620,7 @@ export default function Preview($$anchor, $$props) {
 											var node_15 = $.first_child(fragment_11);
 
 											$.each(node_15, 17, () => $.get(fileEntries), ([file]) => file, ($$anchor, $$item) => {
-												var $$array = $.derived(() => $.to_array($.get($$item), 1));
+												let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 												let file = () => $.get($$array)[0];
 												var fragment_12 = $.comment();
 												var node_16 = $.first_child(fragment_12);
@@ -58677,7 +58677,7 @@ export default function Preview($$anchor, $$props) {
 				var node_18 = $.sibling(node_12, 2);
 
 				$.each(node_18, 17, () => $.get(fileEntries), ([file, content]) => file, ($$anchor, $$item) => {
-					var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+					let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 					let file = () => $.get($$array_1)[0];
 					let content = () => $.get($$array_1)[1];
 					var fragment_14 = $.comment();

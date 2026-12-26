@@ -7,7 +7,8 @@ import compileTask from './svelte-compile.ts';
 const task: Task = {
 	id: 'svelte.compile.sourcemap',
 	oracles: ['svelte'],
-	variants: compileTask.variants,
+	// The corpus reads the maps of the production builds only.
+	variants: compileTask.variants.filter(({ id }) => id === 'client' || id === 'server'),
 	appliesTo: compileTask.appliesTo,
 	run: (unit, src, variant): Record<string, Artifact> => {
 		let mappings: string;

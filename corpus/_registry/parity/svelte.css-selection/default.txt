@@ -1,4 +1,4 @@
-# svelte.css-selection/default: 35570 match
+# svelte.css-selection/default: 35614 match
 svelte/appwrite-console/src/lib/components/code.svelte	refused
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	refused
 svelte/appwrite-console/src/lib/components/csvExportBox.svelte	refused

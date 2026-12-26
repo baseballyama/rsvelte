@@ -4139,6 +4139,92 @@
 [{"name":".a","containerName":"style","range":{"start":{"line":4,"character":1},"end":{"line":4,"character":19}}}]
 === 2 pattern/declared-legacy-props.svelte	symbols.json
 []
+=== 2 pattern/deep-runes-and-patterns/assign-pattern.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/await-state-in-default.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/bind-this-member.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/catch-await.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/class-chain.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/class-writes.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/const-tag-decl.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/deep-const.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/deep-decl.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/deep-expr.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/deep-refs.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/derived-async-default.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/derived-destructure.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-async-default.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-await.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-deep.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-rune.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-state-in-default.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-store.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/focused-bindings.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/media-autoplay.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/media-track-kinds.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/needs-context-await.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/needs-context.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/nested-destructure.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/rune-as-argument.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/snippet-defaults.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/snippet-rune.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/state-in-order.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/then-await.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/ts-deep.svelte	symbols.json
+[]
 === 2 pattern/deferred-interface-body-error.svelte	symbols.json
 []
 === 2 pattern/destructure-iife-comment-cursor.svelte	symbols.json
@@ -5690,6 +5776,8 @@
 === 2 pattern/ts-class-generator-method-overload.svelte	symbols.json
 []
 === 2 pattern/ts-class-generator-method-signature.svelte	symbols.json
+[]
+=== 2 pattern/type-keyword-declaration-names.svelte	symbols.json
 []
 === 2 pattern/typescript-assertion-write-targets.svelte	symbols.json
 []

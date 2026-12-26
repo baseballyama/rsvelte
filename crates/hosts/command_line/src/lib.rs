@@ -50,7 +50,7 @@ use rsvelte_plugin_interface::{Extension, Selection};
 // The allocation counters need the counting allocator, so mimalloc only serves the plain build.
 #[cfg(not(feature = "metrics"))]
 #[global_allocator]
-static MIMALLOC: mimalloc::MiMalloc = mimalloc::MiMalloc;
+static MIMALLOC: mimalloc_safe::MiMalloc = mimalloc_safe::MiMalloc;
 
 #[cfg(feature = "metrics")]
 #[global_allocator]

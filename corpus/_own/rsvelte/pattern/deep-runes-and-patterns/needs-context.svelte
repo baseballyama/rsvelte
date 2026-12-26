@@ -1,0 +1,1 @@
+{#each foo as { a = bar() }}{a}{/each}

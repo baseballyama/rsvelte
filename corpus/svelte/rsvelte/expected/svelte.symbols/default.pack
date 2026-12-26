@@ -4135,6 +4135,92 @@
 [{"name":"p.a","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":18}}},{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":10,"character":8}}}]
 === 219 pattern/declared-legacy-props.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":18}}}]
+=== 113 pattern/deep-runes-and-patterns/assign-pattern.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":15,"character":9}}}]
+=== 224 pattern/deep-runes-and-patterns/await-state-in-default.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":37}}}]
+=== 442 pattern/deep-runes-and-patterns/bind-this-member.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":29}}},{"name":"Foo","containerName":"","range":{"start":{"line":4,"character":29},"end":{"line":4,"character":57}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":79},"end":{"line":4,"character":111}}}]
+=== 2 pattern/deep-runes-and-patterns/catch-await.svelte	symbols.json
+[]
+=== 113 pattern/deep-runes-and-patterns/class-chain.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":16,"character":9}}}]
+=== 112 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":9}}}]
+=== 112 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 112 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":9,"character":9}}}]
+=== 112 pattern/deep-runes-and-patterns/class-writes.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":9,"character":9}}}]
+=== 116 pattern/deep-runes-and-patterns/const-tag-decl.svelte	symbols.json
+[{"name":"button","containerName":"","range":{"start":{"line":0,"character":104},"end":{"line":0,"character":166}}}]
+=== 2 pattern/deep-runes-and-patterns/deep-const.svelte	symbols.json
+[]
+=== 226 pattern/deep-runes-and-patterns/deep-decl.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":9,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":10,"character":0},"end":{"line":10,"character":54}}}]
+=== 340 pattern/deep-runes-and-patterns/deep-expr.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":12,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":13,"character":0},"end":{"line":13,"character":84}}},{"name":"Foo","containerName":"","range":{"start":{"line":13,"character":84},"end":{"line":13,"character":151}}}]
+=== 112 pattern/deep-runes-and-patterns/deep-refs.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":8,"character":9}}}]
+=== 112 pattern/deep-runes-and-patterns/derived-async-default.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 pattern/deep-runes-and-patterns/derived-destructure.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":9}}}]
+=== 223 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"script","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":7,"character":9}}}]
+=== 2 pattern/deep-runes-and-patterns/each-async-default.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-await.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-deep.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-rune.svelte	symbols.json
+[]
+=== 224 pattern/deep-runes-and-patterns/each-state-in-default.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":37}}}]
+=== 112 pattern/deep-runes-and-patterns/each-store.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 350 pattern/deep-runes-and-patterns/focused-bindings.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"svelte:window","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":36}}},{"name":"svelte:body","containerName":"","range":{"start":{"line":3,"character":36},"end":{"line":3,"character":117}}}]
+=== 4963 pattern/deep-runes-and-patterns/media-autoplay.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"audio","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":32}}},{"name":"audio","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":38}}},{"name":"audio","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":7,"character":41}}},{"name":"audio","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":8,"character":35}}},{"name":"audio","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":9,"character":39}}},{"name":"audio","containerName":"","range":{"start":{"line":10,"character":0},"end":{"line":10,"character":40}}},{"name":"audio","containerName":"","range":{"start":{"line":11,"character":0},"end":{"line":11,"character":36}}},{"name":"audio","containerName":"","range":{"start":{"line":12,"character":0},"end":{"line":12,"character":36}}},{"name":"audio","containerName":"","range":{"start":{"line":13,"character":0},"end":{"line":13,"character":38}}},{"name":"audio","containerName":"","range":{"start":{"line":14,"character":0},"end":{"line":14,"character":36}}},{"name":"audio","containerName":"","range":{"start":{"line":15,"character":0},"end":{"line":15,"character":42}}},{"name":"audio","containerName":"","range":{"start":{"line":16,"character":0},"end":{"line":16,"character":46}}},{"name":"audio","containerName":"","range":{"start":{"line":17,"character":0},"end":{"line":17,"character":42}}},{"name":"audio","containerName":"","range":{"start":{"line":18,"character":0},"end":{"line":18,"character":39}}},{"name":"audio","containerName":"","range":{"start":{"line":19,"character":0},"end":{"line":19,"character":47}}},{"name":"audio","containerName":"","range":{"start":{"line":20,"character":0},"end":{"line":20,"character":32}}},{"name":"audio","containerName":"","range":{"start":{"line":21,"character":0},"end":{"line":21,"character":41}}},{"name":"audio","containerName":"","range":{"start":{"line":22,"character":0},"end":{"line":22,"character":39}}},{"name":"audio","containerName":"","range":{"start":{"line":23,"character":0},"end":{"line":23,"character":45}}},{"name":"audio","containerName":"","range":{"start":{"line":24,"character":0},"end":{"line":24,"character":46}}},{"name":"audio","containerName":"","range":{"start":{"line":25,"character":0},"end":{"line":25,"character":51}}},{"name":"video","containerName":"","range":{"start":{"line":26,"character":0},"end":{"line":26,"character":32}}},{"name":"video","containerName":"","range":{"start":{"line":27,"character":0},"end":{"line":27,"character":38}}},{"name":"video","containerName":"","range":{"start":{"line":28,"character":0},"end":{"line":28,"character":41}}},{"name":"video","containerName":"","range":{"start":{"line":29,"character":0},"end":{"line":29,"character":35}}},{"name":"video","containerName":"","range":{"start":{"line":30,"character":0},"end":{"line":30,"character":39}}},{"name":"video","containerName":"","range":{"start":{"line":31,"character":0},"end":{"line":31,"character":40}}},{"name":"video","containerName":"","range":{"start":{"line":32,"character":0},"end":{"line":32,"character":36}}},{"name":"video","containerName":"","range":{"start":{"line":33,"character":0},"end":{"line":33,"character":36}}},{"name":"video","containerName":"","range":{"start":{"line":34,"character":0},"end":{"line":34,"character":38}}},{"name":"video","containerName":"","range":{"start":{"line":35,"character":0},"end":{"line":35,"character":36}}},{"name":"video","containerName":"","range":{"start":{"line":36,"character":0},"end":{"line":36,"character":42}}},{"name":"video","containerName":"","range":{"start":{"line":37,"character":0},"end":{"line":37,"character":46}}},{"name":"video","containerName":"","range":{"start":{"line":38,"character":0},"end":{"line":38,"character":42}}},{"name":"video","containerName":"","range":{"start":{"line":39,"character":0},"end":{"line":39,"character":39}}},{"name":"video","containerName":"","range":{"start":{"line":40,"character":0},"end":{"line":40,"character":47}}},{"name":"video","containerName":"","range":{"start":{"line":41,"character":0},"end":{"line":41,"character":32}}},{"name":"video","containerName":"","range":{"start":{"line":42,"character":0},"end":{"line":42,"character":41}}},{"name":"video","containerName":"","range":{"start":{"line":43,"character":0},"end":{"line":43,"character":39}}},{"name":"video","containerName":"","range":{"start":{"line":44,"character":0},"end":{"line":44,"character":45}}},{"name":"video","containerName":"","range":{"start":{"line":45,"character":0},"end":{"line":45,"character":46}}},{"name":"video","containerName":"","range":{"start":{"line":46,"character":0},"end":{"line":46,"character":51}}},{"name":"button","containerName":"","range":{"start":{"line":46,"character":51},"end":{"line":46,"character":93}}}]
+=== 1147 pattern/deep-runes-and-patterns/media-track-kinds.svelte	symbols.json
+[{"name":"video","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":70}}},{"name":"track","containerName":"video","range":{"start":{"line":0,"character":15},"end":{"line":0,"character":39}}},{"name":"track","containerName":"video","range":{"start":{"line":0,"character":39},"end":{"line":0,"character":62}}},{"name":"video","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":37}}},{"name":"track","containerName":"video","range":{"start":{"line":1,"character":15},"end":{"line":1,"character":29}}},{"name":"video","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":54}}},{"name":"track","containerName":"video","range":{"start":{"line":2,"character":15},"end":{"line":2,"character":39}}},{"name":"track","containerName":"video","range":{"start":{"line":2,"character":39},"end":{"line":2,"character":46}}},{"name":"video","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":37}}},{"name":"track","containerName":"video","range":{"start":{"line":3,"character":15},"end":{"line":3,"character":29}}}]
+=== 2 pattern/deep-runes-and-patterns/needs-context-await.svelte	symbols.json
+[]
+=== 2 pattern/deep-runes-and-patterns/needs-context.svelte	symbols.json
+[]
+=== 112 pattern/deep-runes-and-patterns/nested-destructure.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 2 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	symbols.json
+[]
+=== 112 pattern/deep-runes-and-patterns/rune-as-argument.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 224 pattern/deep-runes-and-patterns/snippet-defaults.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":37}}}]
+=== 2 pattern/deep-runes-and-patterns/snippet-rune.svelte	symbols.json
+[]
+=== 112 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 224 pattern/deep-runes-and-patterns/state-in-order.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":53}}}]
+=== 223 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"script","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":8,"character":9}}}]
+=== 223 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"script","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":9}}}]
+=== 2 pattern/deep-runes-and-patterns/then-await.svelte	symbols.json
+[]
+=== 112 pattern/deep-runes-and-patterns/ts-deep.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":6,"character":9}}}]
 === 2 pattern/deferred-interface-body-error.svelte	symbols.json
 []
 === 113 pattern/destructure-iife-comment-cursor.svelte	symbols.json
@@ -5691,5 +5777,7 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":8,"character":9}}}]
 === 112 pattern/ts-class-generator-method-signature.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":9}}}]
+=== 112 pattern/type-keyword-declaration-names.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":9}}}]
 === 227 pattern/typescript-assertion-write-targets.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":14,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":15,"character":0},"end":{"line":15,"character":62}}}]

@@ -18615,6 +18615,270 @@
 4:1 4:2 4:1-4:2 4:16-4:17
 4:16 4:17 4:1-4:2 4:16-4:17
 
+=== 54 pattern/deep-runes-and-patterns/assign-pattern.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 15:2-15:8
+15:2 15:8 0:1-0:7 15:2-15:8
+
+=== 102 pattern/deep-runes-and-patterns/await-state-in-default.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+3:1 3:7 3:1-3:7 3:30-3:36
+3:30 3:36 3:1-3:7 3:30-3:36
+
+=== 168 pattern/deep-runes-and-patterns/bind-this-member.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+4:1 4:4 4:1-4:4 4:25-4:28
+4:25 4:28 4:1-4:4 4:25-4:28
+4:80 4:83 4:80-4:83 4:107-4:110
+4:107 4:110 4:80-4:83 4:107-4:110
+
+=== 0 pattern/deep-runes-and-patterns/catch-await.svelte	linked-editing.txt
+
+=== 54 pattern/deep-runes-and-patterns/class-chain.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 16:2-16:8
+16:2 16:8 0:1-0:7 16:2-16:8
+
+=== 48 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+
+=== 48 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+
+=== 48 pattern/deep-runes-and-patterns/class-writes.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+
+=== 72 pattern/deep-runes-and-patterns/const-tag-decl.svelte	linked-editing.txt
+0:105 0:111 0:105-0:111 0:159-0:165
+0:159 0:165 0:105-0:111 0:159-0:165
+
+=== 0 pattern/deep-runes-and-patterns/deep-const.svelte	linked-editing.txt
+
+=== 114 pattern/deep-runes-and-patterns/deep-decl.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+10:1 10:7 10:1-10:7 10:47-10:53
+10:47 10:53 10:1-10:7 10:47-10:53
+
+=== 120 pattern/deep-runes-and-patterns/deep-expr.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 12:2-12:8
+12:2 12:8 0:1-0:7 12:2-12:8
+13:1 13:7 13:1-13:7 13:77-13:83
+13:77 13:83 13:1-13:7 13:77-13:83
+
+=== 48 pattern/deep-runes-and-patterns/deep-refs.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 8:2-8:8
+8:2 8:8 0:1-0:7 8:2-8:8
+
+=== 48 pattern/deep-runes-and-patterns/derived-async-default.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 pattern/deep-runes-and-patterns/derived-destructure.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 96 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+4:1 4:7 4:1-4:7 7:2-7:8
+7:2 7:8 4:1-4:7 7:2-7:8
+
+=== 0 pattern/deep-runes-and-patterns/each-async-default.svelte	linked-editing.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-await.svelte	linked-editing.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-deep.svelte	linked-editing.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-rune.svelte	linked-editing.txt
+
+=== 102 pattern/deep-runes-and-patterns/each-state-in-default.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+4:1 4:7 4:1-4:7 4:30-4:36
+4:30 4:36 4:1-4:7 4:30-4:36
+
+=== 48 pattern/deep-runes-and-patterns/each-store.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 pattern/deep-runes-and-patterns/focused-bindings.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 2832 pattern/deep-runes-and-patterns/media-autoplay.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+5:1 5:6 5:1-5:6 5:26-5:31
+5:26 5:31 5:1-5:6 5:26-5:31
+6:1 6:6 6:1-6:6 6:32-6:37
+6:32 6:37 6:1-6:6 6:32-6:37
+7:1 7:6 7:1-7:6 7:35-7:40
+7:35 7:40 7:1-7:6 7:35-7:40
+8:1 8:6 8:1-8:6 8:29-8:34
+8:29 8:34 8:1-8:6 8:29-8:34
+9:1 9:6 9:1-9:6 9:33-9:38
+9:33 9:38 9:1-9:6 9:33-9:38
+10:1 10:6 10:1-10:6 10:34-10:39
+10:34 10:39 10:1-10:6 10:34-10:39
+11:1 11:6 11:1-11:6 11:30-11:35
+11:30 11:35 11:1-11:6 11:30-11:35
+12:1 12:6 12:1-12:6 12:30-12:35
+12:30 12:35 12:1-12:6 12:30-12:35
+13:1 13:6 13:1-13:6 13:32-13:37
+13:32 13:37 13:1-13:6 13:32-13:37
+14:1 14:6 14:1-14:6 14:30-14:35
+14:30 14:35 14:1-14:6 14:30-14:35
+15:1 15:6 15:1-15:6 15:36-15:41
+15:36 15:41 15:1-15:6 15:36-15:41
+16:1 16:6 16:1-16:6 16:40-16:45
+16:40 16:45 16:1-16:6 16:40-16:45
+17:1 17:6 17:1-17:6 17:36-17:41
+17:36 17:41 17:1-17:6 17:36-17:41
+18:1 18:6 18:1-18:6 18:33-18:38
+18:33 18:38 18:1-18:6 18:33-18:38
+19:1 19:6 19:1-19:6 19:41-19:46
+19:41 19:46 19:1-19:6 19:41-19:46
+20:1 20:6 20:1-20:6 20:26-20:31
+20:26 20:31 20:1-20:6 20:26-20:31
+21:1 21:6 21:1-21:6 21:35-21:40
+21:35 21:40 21:1-21:6 21:35-21:40
+22:1 22:6 22:1-22:6 22:33-22:38
+22:33 22:38 22:1-22:6 22:33-22:38
+23:1 23:6 23:1-23:6 23:39-23:44
+23:39 23:44 23:1-23:6 23:39-23:44
+24:1 24:6 24:1-24:6 24:40-24:45
+24:40 24:45 24:1-24:6 24:40-24:45
+25:1 25:6 25:1-25:6 25:45-25:50
+25:45 25:50 25:1-25:6 25:45-25:50
+26:1 26:6 26:1-26:6 26:26-26:31
+26:26 26:31 26:1-26:6 26:26-26:31
+27:1 27:6 27:1-27:6 27:32-27:37
+27:32 27:37 27:1-27:6 27:32-27:37
+28:1 28:6 28:1-28:6 28:35-28:40
+28:35 28:40 28:1-28:6 28:35-28:40
+29:1 29:6 29:1-29:6 29:29-29:34
+29:29 29:34 29:1-29:6 29:29-29:34
+30:1 30:6 30:1-30:6 30:33-30:38
+30:33 30:38 30:1-30:6 30:33-30:38
+31:1 31:6 31:1-31:6 31:34-31:39
+31:34 31:39 31:1-31:6 31:34-31:39
+32:1 32:6 32:1-32:6 32:30-32:35
+32:30 32:35 32:1-32:6 32:30-32:35
+33:1 33:6 33:1-33:6 33:30-33:35
+33:30 33:35 33:1-33:6 33:30-33:35
+34:1 34:6 34:1-34:6 34:32-34:37
+34:32 34:37 34:1-34:6 34:32-34:37
+35:1 35:6 35:1-35:6 35:30-35:35
+35:30 35:35 35:1-35:6 35:30-35:35
+36:1 36:6 36:1-36:6 36:36-36:41
+36:36 36:41 36:1-36:6 36:36-36:41
+37:1 37:6 37:1-37:6 37:40-37:45
+37:40 37:45 37:1-37:6 37:40-37:45
+38:1 38:6 38:1-38:6 38:36-38:41
+38:36 38:41 38:1-38:6 38:36-38:41
+39:1 39:6 39:1-39:6 39:33-39:38
+39:33 39:38 39:1-39:6 39:33-39:38
+40:1 40:6 40:1-40:6 40:41-40:46
+40:41 40:46 40:1-40:6 40:41-40:46
+41:1 41:6 41:1-41:6 41:26-41:31
+41:26 41:31 41:1-41:6 41:26-41:31
+42:1 42:6 42:1-42:6 42:35-42:40
+42:35 42:40 42:1-42:6 42:35-42:40
+43:1 43:6 43:1-43:6 43:33-43:38
+43:33 43:38 43:1-43:6 43:33-43:38
+44:1 44:6 44:1-44:6 44:39-44:44
+44:39 44:44 44:1-44:6 44:39-44:44
+45:1 45:6 45:1-45:6 45:40-45:45
+45:40 45:45 45:1-45:6 45:40-45:45
+46:1 46:6 46:1-46:6 46:45-46:50
+46:45 46:50 46:1-46:6 46:45-46:50
+46:52 46:58 46:52-46:58 46:86-46:92
+46:86 46:92 46:52-46:58 46:86-46:92
+
+=== 216 pattern/deep-runes-and-patterns/media-track-kinds.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 0:64-0:69
+0:64 0:69 0:1-0:6 0:64-0:69
+1:1 1:6 1:1-1:6 1:31-1:36
+1:31 1:36 1:1-1:6 1:31-1:36
+2:1 2:6 2:1-2:6 2:48-2:53
+2:48 2:53 2:1-2:6 2:48-2:53
+3:1 3:6 3:1-3:6 3:31-3:36
+3:31 3:36 3:1-3:6 3:31-3:36
+
+=== 0 pattern/deep-runes-and-patterns/needs-context-await.svelte	linked-editing.txt
+
+=== 0 pattern/deep-runes-and-patterns/needs-context.svelte	linked-editing.txt
+
+=== 48 pattern/deep-runes-and-patterns/nested-destructure.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 0 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	linked-editing.txt
+
+=== 48 pattern/deep-runes-and-patterns/rune-as-argument.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 102 pattern/deep-runes-and-patterns/snippet-defaults.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+3:1 3:7 3:1-3:7 3:30-3:36
+3:30 3:36 3:1-3:7 3:30-3:36
+
+=== 0 pattern/deep-runes-and-patterns/snippet-rune.svelte	linked-editing.txt
+
+=== 48 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 102 pattern/deep-runes-and-patterns/state-in-order.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+5:1 5:7 5:1-5:7 5:46-5:52
+5:46 5:52 5:1-5:7 5:46-5:52
+
+=== 96 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+5:1 5:7 5:1-5:7 8:2-8:8
+8:2 8:8 5:1-5:7 8:2-8:8
+
+=== 96 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+4:1 4:7 4:1-4:7 6:2-6:8
+6:2 6:8 4:1-4:7 6:2-6:8
+
+=== 0 pattern/deep-runes-and-patterns/then-await.svelte	linked-editing.txt
+
+=== 48 pattern/deep-runes-and-patterns/ts-deep.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+
 === 0 pattern/deferred-interface-body-error.svelte	linked-editing.txt
 
 === 54 pattern/destructure-iife-comment-cursor.svelte	linked-editing.txt
@@ -24766,6 +25030,10 @@
 === 48 pattern/ts-class-generator-method-signature.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 5:2-5:8
 5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 48 pattern/type-keyword-declaration-names.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
 
 === 120 pattern/typescript-assertion-write-targets.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 14:2-14:8

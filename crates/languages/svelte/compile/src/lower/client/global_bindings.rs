@@ -73,7 +73,14 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             }
             GlobalBinding::Online => b.runtime("bind_online", [set]),
             GlobalBinding::ActiveElement => b.runtime("bind_active_element", [set]),
-            GlobalBinding::Focused => b.runtime("bind_focused", [global(), set]),
+            GlobalBinding::Focused => b.runtime(
+                match tag {
+                    MetadataTag::Window => "bind_window_focused",
+                    MetadataTag::Document => "bind_document_focused",
+                    _ => "bind_body_focused",
+                },
+                [set],
+            ),
             GlobalBinding::Property(event) => b.runtime(
                 "bind_property",
                 [b.string(name), b.string(event), global(), set],

@@ -113,7 +113,7 @@ impl<'r, 'walk, const COLLECT_METADATA: bool> MetadataWalker<'r, 'walk, COLLECT_
     /// Whether an unbound reference is upstream's synthetic `store_sub` binding.
     fn is_store_subscription(&self, identifier: &IdentifierReference<'_>) -> bool {
         self.res.symbol(identifier).is_none()
-            && self.res.is_store_subscription(identifier.name.as_str())
+            && (self.res).subscribes(identifier.name.as_str(), identifier.span)
     }
 
     fn reference(&mut self, identifier: &IdentifierReference<'_>) {
@@ -247,8 +247,11 @@ impl<'r, 'walk, const COLLECT_METADATA: bool> MetadataWalker<'r, 'walk, COLLECT_
             self.meta.has_state = true;
         }
         // Upstream asks this of every call, a rune's too: a rune's callee is pure, but for
-        // `$effect.tracking`, and state read around it still makes it a call.
-        let impure = chain || rune == Some("$effect.tracking") || !self.is_pure(&call.callee);
+        // `$effect.tracking` and the fresh proxy of `$state.deep`, and state read around it still
+        // makes it a call.
+        let impure = chain
+            || matches!(rune, Some("$effect.tracking" | "$state.deep"))
+            || !self.is_pure(&call.callee);
         if COLLECT_METADATA && (impure || self.deps > 0) {
             self.meta.has_call = true;
             self.meta.has_state = true;

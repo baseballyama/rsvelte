@@ -215,7 +215,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             .get_inner_expression()
             && let [_, set] = s.expressions.as_slice()
         {
-            return self.rewrite(set);
+            return self.callback(set, Exempt::BINDING);
         }
         let b = self.b;
         let assignment = self.binding_assignment(expression, primitive, Bound::Directive);

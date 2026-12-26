@@ -135,7 +135,15 @@ fn a_rune_is_called_by_a_name_svelte_knows() {
             ),
             None,
         ),
-        ("<script>let a = f($state);</script>", None),
+        (
+            "<script>let a = f($state);</script>",
+            Some(("rune_missing_parentheses", (18, 24))),
+        ),
+        ("<script>let a = f($state.deep({}));</script>", None),
+        (
+            "<script>let a = f($derived.deep({}));</script>",
+            Some(("state_invalid_placement", (18, 35))),
+        ),
         ("<script>let a = ($state)(1);</script>", None),
         (
             "<script>import { state } from \"./s\"; let a = $state;</script>",
@@ -178,6 +186,30 @@ fn a_rune_is_called_by_a_name_svelte_knows() {
         (
             "<script>let a = $state.is(1);</script>",
             Some(("rune_removed", (16, 28))),
+        ),
+    ]);
+}
+
+#[test]
+fn a_block_or_derived_pattern_that_awaits_is_refused() {
+    let block = "block_invalid_await";
+    assert_outcomes(&[
+        (
+            "{#each a as { b = await 1 }}{b}{/each}",
+            Some((block, (12, 27))),
+        ),
+        (
+            "{#await a then [b = await 1]}{b}{/await}",
+            Some((block, (15, 28))),
+        ),
+        (
+            "{#await a}{:catch { b = await 1 }}{b}{/await}",
+            Some((block, (18, 33))),
+        ),
+        ("{#each a as { b = async () => await 1 }}{b}{/each}", None),
+        (
+            "<script>let { b = await 1 } = $derived(a);</script>",
+            Some(("derived_invalid_await", (12, 27))),
         ),
     ]);
 }

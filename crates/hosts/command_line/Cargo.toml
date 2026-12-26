@@ -23,7 +23,7 @@ test = false
 metrics = ["rsvelte_kernel/metrics"]
 
 [dependencies]
-mimalloc.workspace = true
+mimalloc-safe.workspace = true
 oxc_diagnostics.workspace = true
 oxc_allocator = { workspace = true, features = ["fixed_size"] }
 oxc_linter.workspace = true
@@ -100,3 +100,7 @@ harness = false
 
 [lints]
 workspace = true
+
+# mimalloc builds for ARMv8.1 atomics on arm64 by default, which ARMv8.0 Linux machines lack.
+[target.'cfg(all(target_os = "linux", target_arch = "aarch64"))'.dependencies]
+mimalloc-safe = { workspace = true, features = ["no_opt_arch"] }

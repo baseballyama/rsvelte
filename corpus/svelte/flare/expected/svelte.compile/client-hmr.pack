@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 7485 src/lib/components/AiSettingsView.svelte	js
+=== 7496 src/lib/components/AiSettingsView.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -199,7 +199,7 @@ function AiSettingsView($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(div_6, 21, () => Object.entries($.get(modelAssociations)), ([raycastModel, openRouterModel]) => raycastModel, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let raycastModel = () => $.get($$array)[0];
 
 			raycastModel();

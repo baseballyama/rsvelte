@@ -7760,7 +7760,7 @@ $.delegate(['click', 'keyup']);
         }
     }
 
-=== 12914 src/lib/components/csvExportBox.svelte	js
+=== 12925 src/lib/components/csvExportBox.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8017,7 +8017,7 @@ function CsvExportBox($$anchor, $$props) {
 
 							$.add_svelte_meta(
 								() => $.each(div, 21, () => [...$.get(exportItems).entries()], ([key, value]) => key, ($$anchor, $$item) => {
-									var $$array = $.derived(() => $.to_array($.get($$item), 2));
+									let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 									let key = () => $.get($$array)[0];
 
 									key();
@@ -8330,7 +8330,7 @@ $.delegate(['click']);
         }
     }
 
-=== 17562 src/lib/components/csvImportBox.svelte	js
+=== 17573 src/lib/components/csvImportBox.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8621,7 +8621,7 @@ function CsvImportBox($$anchor, $$props) {
 
 							$.add_svelte_meta(
 								() => $.each(div, 21, () => [...$.get(importItems).entries()], ([key, value]) => key, ($$anchor, $$item) => {
-									var $$array = $.derived(() => $.to_array($.get($$item), 2));
+									let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 									let key = () => $.get($$array)[0];
 
 									key();
@@ -128958,7 +128958,7 @@ if (import.meta.hot) {
 }
 
 export default Create;
-=== 5488 src/routes/(console)/project-[region]-[project]/messaging/createMessageDropdown.svelte	js
+=== 5499 src/routes/(console)/project-[region]-[project]/messaging/createMessageDropdown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -129075,7 +129075,7 @@ function CreateMessageDropdown($$anchor, $$props) {
 
 									$.add_svelte_meta(
 										() => $.each(node_5, 17, () => Object.entries(providers), $.index, ($$anchor, $$item) => {
-											var $$array = $.derived(() => $.to_array($.get($$item), 2));
+											let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 											let type = () => $.get($$array)[0];
 
 											type();
@@ -131280,7 +131280,7 @@ export default Create;
 	}
 ]
 
-=== 4965 src/routes/(console)/project-[region]-[project]/messaging/providers/createProviderDropdown.svelte	js
+=== 4976 src/routes/(console)/project-[region]-[project]/messaging/providers/createProviderDropdown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -131356,7 +131356,7 @@ function CreateProviderDropdown($$anchor, $$props) {
 
 									$.add_svelte_meta(
 										() => $.each(node_3, 17, () => Object.entries(providers), $.index, ($$anchor, $$item) => {
-											var $$array = $.derived(() => $.to_array($.get($$item), 2));
+											let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 											let type = () => $.get($$array)[0];
 
 											type();
@@ -143227,7 +143227,7 @@ export default CreateAndroid;
         }
     }
 
-=== 44060 src/routes/(console)/project-[region]-[project]/overview/platforms/createApple.svelte	js
+=== 44071 src/routes/(console)/project-[region]-[project]/overview/platforms/createApple.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -143463,7 +143463,7 @@ APPWRITE_PUBLIC_ENDPOINT: "${sdk.forProject(page.params.region, page.params.proj
 
 																				$.add_svelte_meta(
 																					() => $.each(node_5, 17, () => Object.entries(platforms), $.index, ($$anchor, $$item) => {
-																						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+																						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 																						let key = () => $.get($$array)[0];
 
 																						key();
@@ -144548,7 +144548,7 @@ export default CreateApple;
         }
     }
 
-=== 54469 src/routes/(console)/project-[region]-[project]/overview/platforms/createFlutter.svelte	js
+=== 54480 src/routes/(console)/project-[region]-[project]/overview/platforms/createFlutter.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -144894,7 +144894,7 @@ client.ping();
 
 																				$.add_svelte_meta(
 																					() => $.each(node_5, 17, () => Object.entries(platforms), $.index, ($$anchor, $$item) => {
-																						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+																						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 																						let key = () => $.get($$array)[0];
 
 																						key();
@@ -146138,7 +146138,7 @@ export default CreateFlutter;
         }
     }
 
-=== 46943 src/routes/(console)/project-[region]-[project]/overview/platforms/createReactNative.svelte	js
+=== 46954 src/routes/(console)/project-[region]-[project]/overview/platforms/createReactNative.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -146387,7 +146387,7 @@ EXPO_PUBLIC_APPWRITE_ENDPOINT=${sdk.forProject(page.params.region, page.params.p
 
 																				$.add_svelte_meta(
 																					() => $.each(node_5, 17, () => Object.entries(platforms), $.index, ($$anchor, $$item) => {
-																						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+																						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 																						let key = () => $.get($$array)[0];
 
 																						key();

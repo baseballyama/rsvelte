@@ -4,7 +4,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte": "5.62.0",
+			"svelte": "5.63.0",
 			"svelte-check": "4.7.8",
 			"typescript": "6.0.3"
 		}
@@ -14,7 +14,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte": "5.62.0"
+			"svelte": "5.63.0"
 		}
 	},
 	"svelte.compile.sourcemap": {
@@ -22,7 +22,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte": "5.62.0"
+			"svelte": "5.63.0"
 		}
 	},
 	"svelte.compileModule": {
@@ -30,7 +30,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte": "5.62.0",
+			"svelte": "5.63.0",
 			"typescript": "6.0.3"
 		}
 	},
@@ -303,7 +303,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte": "5.62.0"
+			"svelte": "5.63.0"
 		}
 	},
 	"svelte.selection": {
@@ -714,7 +714,7 @@
 		},
 		"oracles": {
 			"jsdom": "31.3.0",
-			"svelte": "5.62.0"
+			"svelte": "5.63.0"
 		}
 	}
 }
