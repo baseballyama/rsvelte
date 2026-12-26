@@ -2,7 +2,7 @@
 
 use oxc_parser::Kind;
 use rsvelte_kernel::source::positions::{LineIndex, Span};
-use rsvelte_svelte_syntax::syntax_tree::{Component, TokenType};
+use rsvelte_svelte_syntax::syntax_tree::TokenType;
 
 /// The index of a token in [`Tokens`].
 pub(super) type Token = u32;
@@ -16,9 +16,12 @@ pub(super) struct Tokens<'a> {
 }
 
 impl<'a> Tokens<'a> {
-    pub(super) fn new(component: &Component, source: &'a str, lines: &'a LineIndex) -> Self {
-        let (spans, kinds) = component
-            .tokens
+    pub(super) fn new(
+        tokens: &rsvelte_kernel::source::tokens::Tokens<TokenType>,
+        source: &'a str,
+        lines: &'a LineIndex,
+    ) -> Self {
+        let (spans, kinds) = tokens
             .iter()
             .filter(|t| t.kind != TokenType::Whitespace)
             .map(|t| (t.span, t.kind))

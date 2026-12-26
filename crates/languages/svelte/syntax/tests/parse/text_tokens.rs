@@ -1,7 +1,9 @@
 //! The formatter's parse records no token in a component without comments, and else each text and
 //! each script as one token; it reads each script as TypeScript; the rest of the tree and every
-//! other token are the compiler's and lint's.
+//! other token are the compiler's and lint's. The compiler's parse records each text as one token,
+//! which `Component::words` splits into the words lint reads.
 
+use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_svelte_syntax::parse::{
     parse, parse_for_formatter, parse_reading_scripts_as_typescript,
 };
@@ -106,12 +108,54 @@ fn the_formatter_records_no_token_in_a_component_without_comments() {
 }
 
 #[test]
-fn lint_and_the_compiler_still_read_words() {
-    let source = "<p class=\"a b\">one two</p>";
+fn the_compiler_reads_each_text_whole_and_words_splits_it_as_lint_reads_it() {
+    for &source in SOURCES {
+        let compiler = parse(source).expect(source);
+        let lint = parse_reading_scripts_as_typescript(source).expect(source);
+        assert_eq!(tree(&compiler), tree(&lint), "{source}");
+        compiler.tokens.check_lossless(source).expect(source);
+        let words = compiler.words(source);
+        assert_eq!(
+            words.iter().collect::<Vec<_>>(),
+            lint.tokens.iter().collect::<Vec<_>>(),
+            "{source}"
+        );
+        assert!(compiler.tokens.len() < words.len(), "{source}");
+    }
+
+    let source = "<p class=\"a b\">one two</p><p> </p>";
     let c = parse(source).expect("parses");
-    let words: Vec<&str> = (c.tokens.iter())
-        .filter(|t| is_text(t.kind))
-        .map(|t| t.span.text(source))
-        .collect();
-    assert_eq!(words, ["a", "b", "one", "two"]);
+    let texts = |tokens: &Tokens<TokenType>| -> Vec<(TokenType, &str)> {
+        (tokens.iter())
+            .filter(|t| is_text(t.kind) || t.kind == TokenType::Whitespace)
+            .map(|t| (t.kind, t.span.text(source)))
+            .collect()
+    };
+    let (text, value, blank) = (
+        TokenType::Text,
+        TokenType::AttributeText,
+        TokenType::Whitespace,
+    );
+    assert_eq!(
+        texts(&c.tokens),
+        [
+            (blank, " "),
+            (value, "a b"),
+            (text, "one two"),
+            (blank, " ")
+        ]
+    );
+    assert_eq!(
+        texts(&c.words(source)),
+        [
+            (blank, " "),
+            (value, "a"),
+            (blank, " "),
+            (value, "b"),
+            (text, "one"),
+            (blank, " "),
+            (text, "two"),
+            (blank, " ")
+        ]
+    );
 }

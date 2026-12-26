@@ -21,8 +21,7 @@ struct NoReactiveFunctions;
 
 impl SvelteRule for NoReactiveFunctions {
     fn check(&self, file: &File<'_>, reporter: &mut Reporter<'_>) {
-        let component = file.component().expect("a component rule");
-        let tokens = &component.tokens;
+        let tokens = file.tokens();
         for (statement, body) in reactive_statements(file) {
             let Statement::ExpressionStatement(expression) = body else {
                 continue;
