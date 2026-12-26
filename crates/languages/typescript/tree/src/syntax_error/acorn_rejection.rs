@@ -6,6 +6,7 @@ use oxc_parser::{Kind, Token};
 
 use super::locator::{Find, Holder, Locator, Reading, locate};
 use super::word::{Home, home};
+use crate::TypeScriptReader;
 
 mod arguments;
 mod lexer;
@@ -18,35 +19,45 @@ pub(crate) use number::shorter_number;
 use number::stops_after_number;
 
 /// Whether a host reports `error`, in the part whose tree `visit` walks: not when its code is one
-/// of `unchecked`, the rules the host's parser does not check, nor, for a host that reads
-/// `as_acorn`, where acorn reads the text oxc rejects.
+/// of `unchecked`, the rules the host's parser does not check, nor, for a host that reads as
+/// acorn, with `reader` reading its TypeScript, where acorn reads the text oxc rejects.
 pub(crate) fn reported(
     error: &OxcDiagnostic,
     unchecked: &[&str],
-    as_acorn: bool,
+    reader: Option<TypeScriptReader>,
     visit: impl FnOnce(&mut Locator),
 ) -> bool {
     let number = (error.code.scope.as_deref() == Some("TS"))
         .then(|| error.code.number.as_deref())
         .flatten();
     if number.is_none() && error.message == ARGUMENTS_IN_STATIC_BLOCK {
-        return !as_acorn || in_static_block(error, visit);
+        return reader.is_none() || in_static_block(error, visit);
     }
     number.is_none_or(|number| {
-        let accepted = as_acorn && acorn_accepts(error, number, visit);
+        let accepted = reader.is_some_and(|reader| acorn_accepts(error, number, reader, visit));
         !(unchecked.contains(&number) || accepted)
     })
 }
 
 /// Whether acorn reads the text oxc rejects with `error`, whose code is `number`, without failing.
 #[cold]
-fn acorn_accepts(error: &OxcDiagnostic, number: &str, visit: impl FnOnce(&mut Locator)) -> bool {
+fn acorn_accepts(
+    error: &OxcDiagnostic,
+    number: &str,
+    reader: TypeScriptReader,
+    visit: impl FnOnce(&mut Locator),
+) -> bool {
     let Some(label) = error.labels.first() else {
         return false;
     };
     let (start, end) = (label.offset(), label.offset() + label.len());
     match number {
         "1047" => optional_rest(start, end, visit),
+        // A reserved word that names a type, or a type parameter the emit erases.
+        "1212" => {
+            let parameters = reader == TypeScriptReader::Erasing;
+            locate(start, end, Find::InType { parameters }, visit).is_some()
+        }
         // An `await` where acorn reads it as the keyword: an enum at the top level is one.
         "1308" => home(start, end, std::iter::empty(), visit).is_some_and(Home::awaits),
         // acorn-typescript reads any statement in an ambient namespace, which upstream then
@@ -58,8 +69,8 @@ fn acorn_accepts(error: &OxcDiagnostic, number: &str, visit: impl FnOnce(&mut Lo
         "2371" => locate(start, end, Find::BodilessParameter, visit).is_some(),
         // acorn-typescript reads a class accessor without a body as a signature.
         "1005" => locate(start, end, Find::BodilessAccessor, visit).is_some(),
-        // acorn checks a class's name only where the class is a declaration, and a parameter's
-        // only where its function has a body; acorn-typescript checks no type parameter's.
+        // acorn checks a parameter's name only where its function has a body; acorn-typescript
+        // checks no type parameter's.
         "1100" => locate(start, end, Find::UncheckedName, visit).is_some(),
         // In an ambient context acorn-typescript checks a variable's initializer once it has read
         // the declaration, as the tree's walk does, and a class field's only where its name is

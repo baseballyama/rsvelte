@@ -110,8 +110,10 @@ fn stop(
     typescript: Option<TypeScriptReader>,
     tokens: &[Token],
 ) -> Option<(u32, Rejection)> {
-    let javascript = typescript.is_none();
     let rules = typescript == Some(TypeScriptReader::AcornTypescript);
+    // Plain acorn reads it: a JavaScript part, or what an erasing compiler keeps of a TypeScript
+    // one.
+    let javascript = !rules;
     let unexpected = |at: Option<u32>| at.map(|at| (at, Rejection::Unexpected));
     match kind {
         // `using x` and `await using x`: acorn reads `using` as a name and stops at the binding.
@@ -145,8 +147,9 @@ fn stop(
             let braces = tokens.partition_point(|token| token.start() < clause.span.start);
             unexpected(braces.checked_sub(1).map(|keyword| tokens[keyword].start()))
         }
-        // Decorators and `accessor` fields are acorn-typescript's alone. acorn stops at the `@`,
-        // and reads `accessor` as the field's name and stops at the token after it.
+        // Decorators and `accessor` fields are acorn-typescript's alone, and TypeScript's emit
+        // keeps both. acorn stops at the `@`, and reads `accessor` as the field's name and stops
+        // at the token after it.
         AstKind::Decorator(decorator) if javascript => Some((decorator.span.start, Rejection::At)),
         AstKind::AccessorProperty(property) if javascript => {
             let first = tokens.partition_point(|token| token.start() < property.span.start);
@@ -296,7 +299,9 @@ impl<'a> Visit<'a> for Unsupported<'_> {
     }
 
     fn enter_node(&mut self, kind: AstKind<'a>) {
+        // acorn-typescript reads the names in a type without a check.
         let mut found = (self.unreserved.enter(kind))
+            .filter(|_| self.types == 0)
             .map(|(at, why)| (at, Rejection::Unreserved(why)))
             .or_else(|| stop(kind, self.typescript, self.tokens))
             .map(|(at, why)| Stop::at(at, why))

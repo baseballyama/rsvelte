@@ -17,7 +17,7 @@ export const PLATFORMS = [
 ] as const;
 
 /** The programs each platform package holds: the command, and the content mapper it starts. */
-export const PROGRAMS = ['rsvelte', 'rsvelte-svelte-content-mapper'] as const;
+export const PROGRAMS = ['rsvelte', 'rsvelte-content-mapper'] as const;
 
 /** The tsrs releases `rsvelte typecheck` is tested with. */
 export const TSRS = '>=7.1.0-beta.tsrs2 <7.2.0';
@@ -197,7 +197,7 @@ function stageApi(
 	for (const platform of PLATFORMS) {
 		const directory = path.join(out, `rsvelte-${platform.suffix}`);
 		// The addon starts the content mapper from its own directory.
-		const mapper = `rsvelte-svelte-content-mapper${platform.os === 'win32' ? '.exe' : ''}`;
+		const mapper = `rsvelte-content-mapper${platform.os === 'win32' ? '.exe' : ''}`;
 		write(directory, {
 			name: bindingName(platform),
 			version,

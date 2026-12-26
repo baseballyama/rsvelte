@@ -26,6 +26,7 @@ mod snippet;
 mod tag;
 mod template;
 mod token;
+mod typescript_suggestion;
 mod whitespace;
 
 pub use checked_scripts::{CheckedScripts, Languages, checked_scripts};
@@ -41,8 +42,8 @@ use rsvelte_kernel::performance::buffer_pool;
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::{Tree, TreeBuilder, TypeScriptReader};
-use rustc_hash::FxHashSet;
 use template::Template;
+pub(crate) use token::split_words;
 
 use crate::syntax_tree::{Component, Range, TemplateNode, TemplateNodeIdentifier, TokenType};
 
@@ -82,7 +83,7 @@ pub fn parse(source_text: &str) -> Result<Component, ParseError> {
         source_text,
         Scripts::Read,
         Markup::Compiler,
-        Recording::Words,
+        Recording::Text,
     )
 }
 
@@ -94,7 +95,7 @@ pub fn parse(source_text: &str) -> Result<Component, ParseError> {
 ///
 /// As [`parse`], at what even the loose parser refuses, such as a script's syntax error.
 pub fn parse_loose(source_text: &str) -> Result<Component, ParseError> {
-    parse_with(source_text, Scripts::Read, Markup::Loose, Recording::Words)
+    parse_with(source_text, Scripts::Read, Markup::Loose, Recording::Text)
 }
 
 /// The component as an editor reads it while a tag is typed.
@@ -208,9 +209,25 @@ fn parse_with(
     markup: Markup,
     recording: Recording,
 ) -> Result<Component, ParseError> {
-    rsvelte_markup_syntax::script_language::parse_guessing_typescript(source_text, |typescript| {
-        parse_as(source_text, scripts, markup, recording, typescript)
-    })
+    let mut typescript_read = false;
+    let parsed = rsvelte_markup_syntax::script_language::parse_guessing_typescript(
+        source_text,
+        |typescript| {
+            typescript_read = typescript;
+            parse_as(source_text, scripts, markup, recording, typescript)
+        },
+    );
+    match parsed {
+        Err(error)
+            if !typescript_read && scripts == Scripts::Read && markup == Markup::Compiler =>
+        {
+            Err(typescript_suggestion::suggest_typescript(
+                source_text,
+                error,
+            ))
+        }
+        parsed => parsed,
+    }
 }
 
 /// The component, its expressions read as TypeScript or not, and the language its first script
@@ -240,7 +257,7 @@ fn parse_as(
             typescript,
             lang_read: None,
             pending_children: buffer_pool::take_keyed::<Parser<'static, 'static>, _>(),
-            unique_names: FxHashSet::default(),
+            unique_names: attribute::unique_names::UniqueNames::default(),
             meta_tags: 0,
             depth: 0,
             scripts,
@@ -405,7 +422,7 @@ struct Parser<'a, 'b> {
     lang_read: Option<bool>,
     pending_children: Vec<TemplateNodeIdentifier>,
     /// Upstream's `unique_names` for the start tag being read.
-    unique_names: FxHashSet<(attribute::Unique, &'a str)>,
+    unique_names: attribute::unique_names::UniqueNames<'a>,
     /// The root-only meta tags read so far, one bit each; upstream allows each once.
     meta_tags: u8,
     /// How many fragments are open.

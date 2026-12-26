@@ -38,8 +38,8 @@ Run `rsvelte help <command>` for what a command reads, prints and exits with.
 pub(super) const TYPECHECK: &str = "\
 Usage: rsvelte typecheck [--fail-on-warnings] [options]
 
-Type checks a project and prints the errors that svelte-check reports, one per line, as
-tsc --pretty false prints them. It takes no paths: the project's tsconfig.json selects the
+Type checks a project and prints the errors that svelte-check and vue-tsc report, one per line,
+as tsc --pretty false prints them. It takes no paths: the project's tsconfig.json selects the
 files. That is the tsconfig.json in the current directory, or, when rsvelte.config gives
 typescript.check options, the one next to rsvelte.config.
 
@@ -71,6 +71,8 @@ tokens, from the type checker rsvelte typecheck runs, with the editor's TypeScri
 answers the official Svelte server's $/getCompiledCode with the code an open component compiles
 to, its $/getFileReferences with the module names in the workspace that name a file, and its
 $/getComponentReferences with the imports of a component and where the checker finds them used.
+The editor's svelte.plugin settings, named as the official Svelte extension names them, turn single
+features off.
 --stdio, which language clients add, is accepted.
 
 Options:

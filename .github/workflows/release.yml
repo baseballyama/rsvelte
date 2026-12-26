@@ -5,6 +5,8 @@
 # the Node.js addon, one job builds the WebAssembly module, one job writes the npm packages
 # (tools/release) and publishes them, the platform packages first, and then the GitHub release
 # `v<version>` with the programs, which also makes the tag.
+# The Visual Studio Code extension follows, once npm has the @rsvelte/cli it runs, when the
+# Marketplace or Open VSX lacks its version.
 name: Release
 
 on:
@@ -119,7 +121,7 @@ jobs:
           extension=""
           if [ "$RUNNER_OS" = Windows ]; then extension=.exe; fi
           mkdir -p "artifacts/$TARGET"
-          for program in rsvelte rsvelte-svelte-content-mapper; do
+          for program in rsvelte rsvelte-content-mapper; do
             cp "target/$TARGET/dist/$program$extension" "artifacts/$TARGET/"
           done
           "artifacts/$TARGET/rsvelte$extension" --version
@@ -263,3 +265,51 @@ jobs:
           node tools/release/release.ts notes > notes.md
           gh release create "v$VERSION" archives/* --target "$GITHUB_SHA" --title "v$VERSION" \
             --notes-file notes.md
+
+  extension:
+    needs: [plan, publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PUBLISH: ${{ needs.plan.outputs.release == 'true' || inputs.publish }}
+    defaults:
+      run:
+        working-directory: apps/vscode
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - run: pnpm install --frozen-lockfile --filter rsvelte
+      - id: package
+        run: node --run package
+      - name: Publish to the Visual Studio Marketplace
+        if: env.PUBLISH == 'true'
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          latest=$(pnpm exec vsce show baseballyama.rsvelte --json | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).versions[0].version")
+          if [ "$latest" = "$version" ]; then
+            echo "rsvelte $version is already on the Marketplace"
+            exit 0
+          fi
+          pnpm exec vsce publish --packagePath dist/rsvelte.vsix
+      # A store that rejects the package must not keep it from the other.
+      - name: Publish to Open VSX
+        if: ${{ !cancelled() && steps.package.outcome == 'success' && env.PUBLISH == 'true' }}
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if curl --silent --fail --output /dev/null "https://open-vsx.org/api/baseballyama/rsvelte/$version"; then
+            echo "rsvelte $version is already on Open VSX"
+            exit 0
+          fi
+          curl --silent --show-error --fail-with-body --request POST \
+            --header 'Content-Type: application/octet-stream' --data-binary @dist/rsvelte.vsix \
+            "https://open-vsx.org/api/-/publish?token=$OVSX_PAT"

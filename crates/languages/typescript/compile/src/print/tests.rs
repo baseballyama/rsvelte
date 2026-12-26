@@ -4,7 +4,7 @@ use oxc_parser::Parser;
 use oxc_span::SourceType;
 use rsvelte_kernel::source::positions::{LineBreaks, LineIndex};
 
-use super::{Comments, emit_after, emit_with, print};
+use super::{Layout, emit_after, emit_with, print};
 
 /// The generated offset of every token the printer maps, by an index of the printed text.
 fn indexed(source: &str) -> (Vec<u32>, Vec<u32>) {
@@ -12,7 +12,7 @@ fn indexed(source: &str) -> (Vec<u32>, Vec<u32>) {
     let program = Parser::new(&allocator, source, SourceType::mjs())
         .parse()
         .program;
-    let emitter = emit_with(&program, Some(&LineIndex::new(source)), Comments::Attached);
+    let emitter = emit_with(&program, Some(&LineIndex::new(source)), Layout::Oxc);
     let printed = Codegen::new()
         .with_options(CodegenOptions {
             source_map_path: Some("source".into()),
@@ -94,9 +94,9 @@ fn a_head_is_written_before_the_program_and_moves_every_mapping_past_it() {
         .parse()
         .program;
     let lines = LineIndex::new(source);
-    let bare = emit_with(&program, Some(&lines), Comments::Attached);
+    let bare = emit_with(&program, Some(&lines), Layout::Oxc);
     let head = ["/* a", " */\n"];
-    let headed = emit_after(&head, &program, Some(&lines), Comments::Attached);
+    let headed = emit_after(&head, &program, Some(&lines), Layout::Oxc);
     assert_eq!(headed.out, format!("/* a */\n{}", bare.out));
     assert!(!bare.mappings.is_empty());
     let moved = |e: &rsvelte_kernel::output::emitter::Emitter| -> Vec<(u32, u32)> {
@@ -106,6 +106,6 @@ fn a_head_is_written_before_the_program_and_moves_every_mapping_past_it() {
     };
     let expected: Vec<_> = moved(&bare).into_iter().map(|(g, s)| (g + 8, s)).collect();
     assert_eq!(moved(&headed), expected);
-    let unmapped = emit_after(&head, &program, None, Comments::Attached);
+    let unmapped = emit_after(&head, &program, None, Layout::Oxc);
     assert_eq!(unmapped.out, headed.out);
 }

@@ -3,8 +3,9 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { rustDeclarations } from './rust-declarations.ts';
 import { contentRange } from './prose.ts';
-import typescript from 'typescript';
 import { parse } from 'svelte/compiler';
+import { isIdentifier, isImportSpecifier, isPropertyAccessExpression, type Node } from 'tsrs/ast';
+import { syntaxTree } from './syntax-tree.ts';
 
 type Finding = { name: string; abbreviation: string; line: number };
 type UpstreamEntry = { file: string; name: string; upstream: string };
@@ -217,20 +218,15 @@ export function scriptFindings(source: string, filename: string) {
 		: [{ text: source, offset: 0 }];
 	const findings: Finding[] = [];
 	for (const script of scripts) {
-		const tree = typescript.createSourceFile(
-			filename + '.ts',
-			script.text,
-			typescript.ScriptTarget.Latest,
-			true,
-		);
+		const tree = syntaxTree(script.text);
 		const firstLine = source.slice(0, script.offset).split('\n').length;
-		const visit = (node: typescript.Node) => {
+		const visit = (node: Node) => {
 			if (
-				typescript.isIdentifier(node) &&
+				isIdentifier(node) &&
 				'name' in node.parent &&
 				node.parent.name === node &&
-				!typescript.isPropertyAccessExpression(node.parent) &&
-				!(typescript.isImportSpecifier(node.parent) && !node.parent.propertyName)
+				!isPropertyAccessExpression(node.parent) &&
+				!(isImportSpecifier(node.parent) && !node.parent.propertyName)
 			) {
 				for (const abbreviation of nameFindings(node.text))
 					findings.push({
@@ -239,7 +235,7 @@ export function scriptFindings(source: string, filename: string) {
 						line: firstLine + tree.getLineAndCharacterOfPosition(node.getStart(tree)).line,
 					});
 			}
-			typescript.forEachChild(node, visit);
+			node.forEachChild(visit);
 		};
 		visit(tree);
 	}

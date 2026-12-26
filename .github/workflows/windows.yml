@@ -55,5 +55,5 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - run: pnpm install --frozen-lockfile --filter @rsvelte-experimental/oracle...
       # The tests run these programs, and cargo builds a program only for its own package's tests.
-      - run: cargo build --offline -p rsvelte_typescript_content_mapper -p rsvelte_svelte_typescript_projection --bins
+      - run: cargo build --offline -p rsvelte_typescript_content_mapper -p rsvelte_content_mapper --bins
       - run: cargo test --offline -p rsvelte_command_line --test cli typecheck

@@ -32,11 +32,15 @@ impl<'a> TreeBuilder<'a> {
         );
         let as_acorn = self.as_acorn.is_some();
         let outside_programs = !matches!(part, Part::Program(_));
+        // A program acorn never reads is a script its host keeps apart, and checks on its own.
+        if as_acorn && self.unread_by_acorn && outside_programs {
+            (self.unread_by_acorn_parts).push(oxc_span::Span::sized(shift, text.len() as u32));
+        }
         let unrecorded = self.acorn_rejection.is_none()
             || (outside_programs && self.acorn_rejection_outside_programs.is_none());
         let reader = self.typescript_reader(source_type);
         let first = (diagnostics.iter()).position(|error| {
-            reported(error, self.unchecked, as_acorn, visit)
+            reported(error, self.unchecked, self.as_acorn, visit)
                 && !typescript_code(error)
                     .zip(reader)
                     .is_some_and(|(number, reader)| {

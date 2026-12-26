@@ -254,7 +254,7 @@ fn both_targets_keep_the_oracle_checked_whitespace_modules() {
             let module =
                 lower::lower_with_plan(&input, resolution, analysis, target, &plan, &allocator)
                     .expect("lowers");
-            let actual = rsvelte_typescript_compile::print::print(&module);
+            let actual = rsvelte_typescript_compile::print::print(&module.program);
             assert_eq!(actual, reprinted(expected), "{target:?}");
         }
     })

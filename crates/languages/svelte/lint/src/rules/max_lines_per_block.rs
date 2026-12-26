@@ -1,5 +1,6 @@
 use rsvelte_kernel::source::characters::trim_ecmascript;
 use rsvelte_kernel::source::positions::{LineBreaks, LineIndex, Span};
+use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_lint_runner::catalog::Category;
 use rsvelte_lint_runner::rule::Reporter;
 use rsvelte_svelte_syntax::syntax_tree::{Component, TemplateNode, TokenType};
@@ -44,7 +45,7 @@ impl SvelteRule for MaxLinesPerBlock {
             source: file.source(),
             index: file.context.lines(LineBreaks::Ecmascript),
         };
-        check(component, &lines, &self.0, reporter);
+        check(component, file.tokens(), &lines, &self.0, reporter);
     }
 }
 
@@ -95,8 +96,8 @@ impl Lines<'_> {
 }
 
 /// The JavaScript comments, and with `markup` the HTML comments, in document order.
-fn comments(component: &Component, markup: bool) -> impl Iterator<Item = Span> + '_ {
-    component.tokens.iter().filter_map(move |token| {
+fn comments(tokens: &Tokens<TokenType>, markup: bool) -> impl Iterator<Item = Span> + '_ {
+    tokens.iter().filter_map(move |token| {
         (token.kind == TokenType::JavaScriptComment
             || (markup && token.kind == TokenType::MarkupComment))
             .then_some(token.span)
@@ -133,7 +134,13 @@ fn count_inner(
         .count() as u32
 }
 
-fn check(component: &Component, lines: &Lines<'_>, options: &Options, reporter: &mut Reporter<'_>) {
+fn check(
+    component: &Component,
+    tokens: &Tokens<TokenType>,
+    lines: &Lines<'_>,
+    options: &Options,
+    reporter: &mut Reporter<'_>,
+) {
     let report = |reporter: &mut Reporter<'_>, block: &str, count: u32, max: u32, span: Span| {
         if count > max {
             reporter.range(
@@ -149,7 +156,7 @@ fn check(component: &Component, lines: &Lines<'_>, options: &Options, reporter: 
                 lines.line(script.span.end_offset) - 1,
             );
             let comment_lines = if options.skip_comments {
-                full_comment_lines(lines, comments(component, false), |line| {
+                full_comment_lines(lines, comments(tokens, false), |line| {
                     (first..=last).contains(&line)
                 })
             } else {
@@ -173,7 +180,7 @@ fn check(component: &Component, lines: &Lines<'_>, options: &Options, reporter: 
         report(reporter, "<style>", count, max, style.span);
     }
     if let Some(max) = options.template {
-        check_template(component, lines, options, max, reporter, report);
+        check_template(component, tokens, lines, options, max, reporter, report);
     }
 }
 
@@ -201,6 +208,7 @@ fn stylesheet_comment_only(lines: &Lines<'_>, comments: &[Span], line: u32) -> b
 
 fn check_template(
     component: &Component,
+    tokens: &Tokens<TokenType>,
     lines: &Lines<'_>,
     options: &Options,
     max: u32,
@@ -229,7 +237,7 @@ fn check_template(
             .any(|&(first, last)| first <= line && line <= last)
     };
     let comment_lines = if options.skip_comments {
-        full_comment_lines(lines, comments(component, true), |line| !is_excluded(line))
+        full_comment_lines(lines, comments(tokens, true), |line| !is_excluded(line))
     } else {
         Vec::new()
     };

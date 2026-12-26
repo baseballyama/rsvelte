@@ -72,32 +72,30 @@ TypeScript reads on past some syntax errors in a `.svelte.ts` module: a reserved
   numeric literals". TypeScript writes `export const a = 08n;` as `export const a = 8, n;`, a
   `const` with no value, which Svelte rejects with "Unexpected token" at the `;`, and rsvelte
   fails with "Invalid number" at the number. `07e1` gives the same pair.
+- rsvelte reads the module as module code, as acorn reads the emit, so an HTML comment such as
+  `<!-- x` fails with "HTML comments are not allowed in modules". TypeScript reads it as
+  `--x`, which Svelte 5.62.0 compiles.
 - Test: `a_typescript_module_that_oxc_cannot_read_fails_where_typescript_reads_on` in
   `src/module/tests/erased_errors.rs`.
 - The report is [#5347](https://github.com/baseballyama/rsvelte/issues/5347).
 
 ## TypeScript emit in a `.svelte.ts` module
 
-Svelte 5.59.1 compiles TypeScript 6.0.3's emit of a `.svelte.ts` module, and rsvelte compiles
-oxc's (`typescript_emit` in [`module.rs`](src/lower/module.rs)). The two write enums and
-namespaces in their own ways.
+Svelte 5.62.0 compiles TypeScript 6.0.3's emit of a `.svelte.ts` module. rsvelte lowers enums
+and namespaces as `ts.compile` does (`lower` in the TypeScript crate's
+[`lower.rs`](../../typescript/compile/src/lower.rs)), then erases the rest with oxc's transform
+(`typescript_emit` in [`module.rs`](src/lower/module.rs)). The differences come from that
+lowering, listed in the TypeScript crate's [DIVERGENCES.md](../../typescript/compile/DIVERGENCES.md),
+and from oxc's transform:
 
-- TypeScript writes an enum or a namespace as `var E;` and then
-  `(function (E) { … })(E || (E = {}));`.
-- oxc writes an enum as `var E = (function (E) { …; return E; })(E || {});`, and an exported one
-  as `export let E = (function (E) { … })({});`. It writes a namespace as `let N;` and then
-  `(function (_N) { … })(N || (N = {}));`, with the parameter renamed. An import alias in a
-  namespace stays a `var`.
-- TypeScript keeps a module's `export {};`, and rsvelte drops it. oxc also drops a const enum that
-  is the body of an `if` with no braces.
-- TypeScript emits a namespace that exports a `var` or a `let`, as in
-  `namespace D { export var y = 1; }`. oxc's transform refuses it, and so does rsvelte, with
-  `typescript_transform` and oxc's message "Namespaces exporting non-const are not supported". See oxc's
-  [partial namespace support](https://oxc.rs/docs/guide/usage/transformer/typescript.html#partial-namespace-support).
+- TypeScript keeps a module's `export {};`, and rsvelte drops it.
+- In a development build, svelte writes the emit's assignment of a value that is not a literal to
+  a member as `$.assign(A, 'B', '=', {}, location)`. Examples are `A.B = {}` in
+  `B = A.B || (A.B = {})` for a dotted namespace, and `E["A"] = f()` for an enum member. rsvelte
+  lowers enums and namespaces after svelte's own lowering and keeps the plain assignment, which
+  assigns the same value.
 - TypeScript writes `export { type T } from "./b";` as `export {} from "./b";`, which still
   loads `./b`. oxc drops the request and writes `export {};`, so `./b` no longer runs.
-- A decorator on a constructor is a TypeScript error. TypeScript's emit drops it, and oxc keeps
-  it, which leaves JavaScript that does not parse.
 - rsvelte keeps oxc's emit. Writing TypeScript's text would patch oxc's transform at each of these
   places.
 

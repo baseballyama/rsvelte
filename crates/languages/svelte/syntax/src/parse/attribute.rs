@@ -46,7 +46,7 @@ impl Parser<'_, '_> {
     /// Upstream raises `attribute_duplicate` as it reads a start tag; `this` may repeat.
     pub(super) fn unique(&mut self, namespace: Unique, name: Span, span: Span) -> ParseResult<()> {
         let name = name.text(self.source_text);
-        if self.unique_names.contains(&(namespace, name)) {
+        if self.unique_names.contains((namespace, name)) {
             return Self::err_at(span, "attribute_duplicate", "Attributes need to be unique");
         }
         if name != "this" {
@@ -364,6 +364,8 @@ pub(super) const fn quote_token(q: u8) -> TokenType {
         TokenType::SingleQuote
     }
 }
+
+pub(super) mod unique_names;
 
 #[cfg(test)]
 mod tests;

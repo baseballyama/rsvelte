@@ -16,6 +16,8 @@ use rsvelte_typescript_tree::{
     ProgramIdentifier, SyntaxError, Tree, TypeParametersIdentifier,
 };
 
+use crate::parse::split_words;
+
 pub type TemplateNodeIdentifier = u32;
 
 /// A slice of one of the side vectors (`children`, `attributes`, `parts`, `modifiers`,
@@ -377,8 +379,10 @@ pub struct Component {
     pub script_typescript_errors: Vec<SyntaxError>,
     /// The whole document as tokens: markup, the JavaScript parser's tokens and comments, and the
     /// whitespace between them. The style sheet is one [`TokenType::Stylesheet`] token. Read by
-    /// [`crate::parse::parse_for_formatter`], a script is one [`TokenType::Script`] token, and a
-    /// component without JavaScript comments outside its scripts has no tokens.
+    /// [`crate::parse::parse`] and [`crate::parse::parse_loose`], a text is one token, which
+    /// [`Self::words`] splits. Read by [`crate::parse::parse_for_formatter`], a text and a script
+    /// are one token each, and a component without JavaScript comments outside its scripts has no
+    /// tokens.
     pub tokens: Tokens<TokenType>,
 }
 
@@ -388,6 +392,7 @@ pub struct Component {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TokenType {
     /// A word of text; the whitespace between words is [`TokenType::Whitespace`]. Read by
+    /// [`crate::parse::parse`], [`crate::parse::parse_loose`] and
     /// [`crate::parse::parse_for_formatter`], the whole text.
     Text,
     MarkupComment,
@@ -421,6 +426,8 @@ pub enum TokenType {
     Whitespace,
     /// A style sheet's content, until the CSS parser records its own tokens.
     Stylesheet,
+    /// A snippet's type parameter list, `<T>`, which Svelte skips without reading it.
+    TypeParameters,
     /// A script's content, for a reader that takes its tokens and comments from its program.
     Script,
     /// A leading U+FEFF, which belongs to no node.
@@ -447,6 +454,23 @@ impl Drop for Component {
 }
 
 impl Component {
+    /// [`Self::tokens`] with each text split into words and the whitespace between them, as a
+    /// reader that asks which word starts a line wants it. Read by [`crate::parse::parse`] and
+    /// [`crate::parse::parse_loose`], a text is one token; the other readings split it already.
+    #[must_use]
+    pub fn words(&self, source_text: &str) -> Tokens<TokenType> {
+        let mut words = Tokens::with_capacity(self.tokens.len());
+        for token in self.tokens.iter() {
+            if matches!(token.kind, TokenType::Text | TokenType::AttributeText) {
+                let text = token.span.text(source_text);
+                split_words(text, token.span.start_offset, token.kind, &mut words);
+            } else {
+                words.push(token.kind, token.span);
+            }
+        }
+        words
+    }
+
     /// Whether svelte2tsx reads the component as TypeScript, and svelte-check's checker its
     /// output: either script's `lang`, or its `type` without one, names TypeScript. The
     /// compiler's rule, which reads the whole text, differs.

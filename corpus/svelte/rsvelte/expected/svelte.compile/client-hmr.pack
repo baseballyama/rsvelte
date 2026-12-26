@@ -389,6 +389,118 @@ if (import.meta.hot) {
 }
 
 export default Selection_menu;
+=== 1121 check/generic-conditional-inference/project/src/Generic.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Generic[$.FILENAME] = 'check/generic-conditional-inference/project/src/Generic.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p> </p>`), Generic[$.FILENAME], [[6, 1]]);
+
+function Generic($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Generic);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.each(node, 19, () => $$props.rows, (row, index) => $$props.getRowKey(row, index), ($$anchor, row, index) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(index)));
+			root.hydrate_assign_locations(p);
+			$.append($$anchor, p);
+		}),
+		'each',
+		Generic,
+		5,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Generic = $.hmr(Generic);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Generic[$.HMR].update(module.default);
+	});
+}
+
+export default Generic;
+=== 751 check/generic-conditional-inference/project/src/Use.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Use[$.FILENAME] = 'check/generic-conditional-inference/project/src/Use.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Generic from './Generic.svelte';
+
+function Use($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Use);
+	$$props.render(Generic, { rows: [1], getRowKey: (_row, index) => String(index) });
+	$$props.render(Generic, { rows: 1, getRowKey: (_row, index) => String(index) });
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Use = $.hmr(Use);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Use[$.HMR].update(module.default);
+	});
+}
+
+export default Use;
+=== 719 check/generic-conditional-inference/project/src/Use.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `render`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 16,
+			"column": 1,
+			"character": 396
+		},
+		"end": {
+			"line": 16,
+			"column": 7,
+			"character": 402
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `render`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 17,
+			"column": 1,
+			"character": 472
+		},
+		"end": {
+			"line": 17,
+			"column": 7,
+			"character": 478
+		}
+	}
+]
+
 === 805 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -2746,6 +2858,38 @@ export default A11y_incorrect_aria_attribute_type_idlist;
 	}
 }
 
+=== 239 errors/js_parse_error_class_expression_named_arguments.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Binding arguments in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 3,
+		"column": 15,
+		"character": 40
+	},
+	"end": {
+		"line": 3,
+		"column": 15,
+		"character": 40
+	}
+}
+
+=== 234 errors/js_parse_error_class_expression_named_eval.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Binding eval in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 17,
+		"character": 26
+	},
+	"end": {
+		"line": 2,
+		"column": 17,
+		"character": 26
+	}
+}
+
 === 231 errors/js_parse_error_combining_mark_at_name_start.svelte	error.json
 {
 	"code": "js_parse_error",
@@ -2871,6 +3015,22 @@ export default A11y_incorrect_aria_attribute_type_idlist;
 		"line": 2,
 		"column": 8,
 		"character": 27
+	}
+}
+
+=== 262 errors/js_parse_error_suggests_lang_ts.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	},
+	"end": {
+		"line": 1,
+		"column": 10,
+		"character": 10
 	}
 }
 
@@ -178496,6 +178656,66 @@ export default Legacy_state_member_local_shadow;
 			"line": 17,
 			"column": 23,
 			"character": 246
+		}
+	}
+]
+
+=== 1052 pattern/literal-member-object.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Literal_member_object[$.FILENAME] = 'pattern/literal-member-object.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p> </p>`), Literal_member_object[$.FILENAME], [[9, 0]]);
+
+function Literal_member_object($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Literal_member_object);
+	"use strict";
+
+	let a = ("a").length + (/a/).test($$props.x) + (1).toFixed();
+
+	("not a directive");
+	$.user_effect(() => {});
+
+	var $$exports = { ...$.legacy_api() };
+	var p = root();
+	var text = $.only_child(p);
+
+	$.template_effect(() => $.set_text(text, `${$$props.x ?? ''}${a}`));
+	root.hydrate_assign_locations(p);
+	$.append($$anchor, p);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Literal_member_object = $.hmr(Literal_member_object);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Literal_member_object[$.HMR].update(module.default);
+	});
+}
+
+export default Literal_member_object;
+=== 362 pattern/literal-member-object.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `x`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 4,
+			"column": 31,
+			"character": 78
+		},
+		"end": {
+			"line": 4,
+			"column": 32,
+			"character": 79
 		}
 	}
 ]

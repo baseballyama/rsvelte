@@ -102,6 +102,40 @@
   <Input onChange={search.onChange} />
 {/if}
 
+=== 229 check/generic-conditional-inference/project/src/Generic.svelte	svelte
+<script lang="ts" generics="T">
+  let {
+    rows,
+    getRowKey,
+  }: { rows: T[]; getRowKey: (row: T, index: number) => string } = $props();
+</script>
+
+{#each rows as row, index (getRowKey(row, index))}
+  <p>{index}</p>
+{/each}
+
+=== 583 check/generic-conditional-inference/project/src/Use.svelte	svelte
+<script lang="ts">
+  import type { Component, ComponentProps, SvelteComponent } from "svelte";
+  import Generic from "./Generic.svelte";
+
+  type ComponentType<C> = C extends SvelteComponent
+    ? new (...args: any[]) => C
+    : C;
+
+  let {
+    render,
+  }: {
+    render: <C extends Component<any> | SvelteComponent<any>>(
+      component: ComponentType<C>,
+      props: ComponentProps<C>,
+    ) => void;
+  } = $props();
+
+  render(Generic, { rows: [1], getRowKey: (_row, index) => String(index) });
+  render(Generic, { rows: 1, getRowKey: (_row, index) => String(index) });
+</script>
+
 === 92 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	svelte
 <script lang="ts">
   let { label }: { label: string } = $props();
@@ -656,6 +690,18 @@ https://svelte.dev/e/expected_token
 \u00
 </script>
 
+=== 71 errors/js_parse_error_class_expression_named_arguments.svelte	svelte
+<script>
+  function f() {
+    return class arguments {};
+  }
+</script>
+
+=== 46 errors/js_parse_error_class_expression_named_eval.svelte	svelte
+<script>
+  const C = class eval {};
+</script>
+
 === 34 errors/js_parse_error_combining_mark_at_name_start.svelte	svelte
 <script>
 	let ೳa = 1;
@@ -695,6 +741,13 @@ let a = 1 0b12;
 <script lang="ts">
 	if (a) return )
 </script>
+
+=== 144 errors/js_parse_error_suggests_lang_ts.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
+> 1 | <p>{value as string}</p>
+    |          ^
+  2 |
 
 === 75 errors/js_parse_error_unassignable_target_with_inner_error.svelte	svelte
 <script>
@@ -45837,6 +45890,17 @@ unknown node type: UnaryExpression
 </script>
 
 <button on:click={move}>{options.top}: {fitted.top}</button>
+
+=== 170 pattern/literal-member-object.svelte	svelte
+<script>
+  "use strict";
+  let { x } = $props();
+  let a = "a".length + /a/.test(x) + (1).toFixed();
+  ("not a directive");
+  $effect(() => {});
+</script>
+
+<p>{x}{a}</p>
 
 === 218 pattern/matrix/const-shadow/await-then-body.svelte	svelte
 <script>

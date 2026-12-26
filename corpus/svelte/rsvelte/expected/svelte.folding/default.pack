@@ -17,6 +17,10 @@
 [{"startLine":0,"endLine":5}]
 === 30 check/external-self-alias/project/pkg-libs/components/selection-menu.svelte	folding.json
 [{"startLine":0,"endLine":11}]
+=== 29 check/generic-conditional-inference/project/src/Generic.svelte	folding.json
+[{"startLine":0,"endLine":1}]
+=== 30 check/generic-conditional-inference/project/src/Use.svelte	folding.json
+[{"startLine":0,"endLine":16}]
 === 29 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	folding.json
@@ -113,6 +117,10 @@
 [{"startLine":0,"endLine":5}]
 === 2 errors/js_parse_error_bad_unicode_escape.svelte	folding.json
 []
+=== 29 errors/js_parse_error_class_expression_named_arguments.svelte	folding.json
+[{"startLine":0,"endLine":3}]
+=== 29 errors/js_parse_error_class_expression_named_eval.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 29 errors/js_parse_error_combining_mark_at_name_start.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 errors/js_parse_error_name_statement.svelte	folding.json
@@ -129,6 +137,8 @@
 [{"startLine":0,"endLine":1}]
 === 29 errors/js_parse_error_return_outside_function_typescript.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 2 errors/js_parse_error_suggests_lang_ts.svelte	folding.json
+[]
 === 29 errors/js_parse_error_unassignable_target_with_inner_error.svelte	folding.json
 [{"startLine":0,"endLine":4}]
 === 29 errors/props_invalid_identifier.svelte	folding.json
@@ -5467,6 +5477,8 @@
 [{"startLine":0,"endLine":9},{"startLine":16,"endLine":19}]
 === 30 pattern/legacy-state-member-local-shadow.svelte	folding.json
 [{"startLine":0,"endLine":13}]
+=== 29 pattern/literal-member-object.svelte	folding.json
+[{"startLine":0,"endLine":5}]
 === 29 pattern/matrix/const-shadow/await-then-body.svelte	folding.json
 [{"startLine":0,"endLine":2}]
 === 57 pattern/matrix/const-shadow/boundary-children.svelte	folding.json

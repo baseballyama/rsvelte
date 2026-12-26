@@ -127,6 +127,39 @@ fn the_emit_keeps_the_parentheses_typescript_keeps() {
     }
 }
 
+/// `parenthesizeExpressionForNoAsi`: after `return`, `throw` and `yield`, TypeScript keeps a pair
+/// it would drop where a line comment, or a comment on a later line, opens it.
+#[test]
+fn the_emit_keeps_a_pair_a_comment_ending_a_line_opens_after_return_throw_and_yield() {
+    for (written, typescript) in [
+        ("return (//c\n x.y as any)?.z;", "return (x.y)?.z;"),
+        ("return (//c\n x as any);", "return (x);"),
+        ("return (//c\n x as any)();", "return (x)();"),
+        ("return (//c\n 1 as any).x;", "return (1).x;"),
+        ("return (//c\n x?.y as any)?.z;", "return (x?.y)?.z;"),
+        ("throw (//c\n x as any).y;", "throw (x).y;"),
+        ("return (\n /*c*/ x as any).y;", "return (x).y;"),
+        ("return ( /*a*/ //c\n x as any).y;", "return (x).y;"),
+        ("return (//c\n x as any) ? 1 : 2;", "return (x) ? 1 : 2;"),
+        ("return ((//c\n x as any));", "return (x);"),
+        ("return (//c\n (x as any));", "return (x);"),
+        ("return ( /*c*/ x as any).y;", "return x.y;"),
+        ("return ( /*c*/\n x as any).y;", "return x.y;"),
+        ("return ( /*c\n*/ x as any).y;", "return x.y;"),
+        ("return ( /*a\nb*/ /*c*/ x as any).y;", "return x.y;"),
+        ("return (\n x as any).y;", "return x.y;"),
+        ("return a + (//c\n x as any);", "return a + x;"),
+        ("const g = () => (//c\n x as any);", "const g = () => x;"),
+    ] {
+        let source_text = format!("export function f(x: any) {{ {written} }}\n");
+        let expected = tree(&format!("export function f(x) {{ {typescript} }}\n"));
+        assert_eq!(tree(&emitted(&source_text)), expected, "{written}");
+    }
+    let source_text = "export function* f(x: any) { yield (//c\n x as any); }\n";
+    let expected = tree("export function* f(x) { yield (x); }\n");
+    assert_eq!(tree(&emitted(source_text)), expected);
+}
+
 /// The shapes `DIVERGENCES.md` lists: TypeScript keeps a pair the tree cannot hold. oxc's parser
 /// drops the pair around an assignment target on either side, so only the text shows it.
 #[test]

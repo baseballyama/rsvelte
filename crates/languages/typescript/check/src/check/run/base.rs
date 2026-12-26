@@ -49,29 +49,21 @@ pub(super) fn base_project(
         return Ok(BaseProject::default());
     };
     let root = base.parent().ok_or("a tsconfig has a directory")?;
-    // Without a content-mapped document the tsconfig's own project is the selection's.
-    let selection = (req.env.content_mapper.is_some() && !req.mapped_extensions().is_empty())
-        .then(|| selection::config(req, root, base, store));
-    layer.files.extend(selection.iter().cloned());
+    let selection = selection::config(req, root, base, store);
+    layer.files.extend([selection.clone()]);
     let probe = (!javascript.is_empty()).then(|| untyped::probe(root, overlay, base));
     layer.files.extend(probe.iter().flatten().cloned());
-    let mut configs = vec![base];
-    configs.extend(selection.iter().map(|(config, _)| config.as_path()));
+    let mut configs = vec![selection.0.as_path()];
     configs.extend(probe.iter().map(|[.., (config, _)]| config.as_path()));
-    // One snapshot holds every project.
+    // One snapshot holds both projects.
     let mut projects = session.open(&configs, layer)?.into_iter();
     let project = projects.next().ok_or("the checker opened no project")?;
-    let selection = match selection {
-        Some(_) => Some(projects.next().ok_or("the checker opened no selection")?),
-        None => None,
-    };
     let untyped = match projects.next() {
         Some(probe) => untyped::reported(session, &probe, overlay)?,
         None => UntypedJavaScript::None,
     };
     let ask = (untyped == UntypedJavaScript::Packages).then_some(javascript);
-    let selection_project = selection.as_ref().unwrap_or(&project);
-    let mut selected = selection::selected(session, selection_project, ask)?;
+    let mut selected = selection::selected(session, &project, ask)?;
     let packaged = untyped::packaged(req, &selected.reached, javascript);
     // The probe is opened only where a JavaScript file may be imported.
     let untyped = if probe.is_none() && !packaged.is_empty() {
@@ -90,25 +82,25 @@ pub(super) fn base_project(
     // it, as the probe says.
     if untyped != UntypedJavaScript::None {
         for path in packaged {
-            if session.from_external_library(selection_project, &path)? == Some(true) {
+            if session.from_external_library(&project, &path)? == Some(true) {
                 selected.external.insert(path);
             }
         }
     }
     if untyped == UntypedJavaScript::None {
         let documents = (&selected, paths, javascript);
-        let beyond = beyond_depth(req, session, (&project, selection_project), documents)?;
+        let beyond = beyond_depth(req, session, &project, documents)?;
         selected.external.extend(beyond);
     }
     let resolve = (req, paths, javascript);
     let modules = if selected.external.is_empty() {
         None
     } else {
-        resolved(session, selection_project, &selected, resolve)?
+        resolved(session, &project, &selected, resolve)?
     };
     session.release(project.snapshot)?;
     Ok(BaseProject {
-        roots: selection.map_or(project.root_files, |selection| selection.root_files),
+        roots: project.root_files,
         paths: project.paths,
         untyped,
         node_resolution: project.node_resolution,
@@ -119,11 +111,11 @@ pub(super) fn base_project(
 }
 
 /// The JavaScript documents of packages, among those `selected` reached, that TypeScript finds
-/// beyond the `base` project's `maxNodeModuleJsDepth`, where `allowJs` loads JavaScript.
+/// beyond the `maxNodeModuleJsDepth` of `project`, where `allowJs` loads JavaScript.
 fn beyond_depth(
     req: &CheckRequest<'_>,
     session: &mut Session,
-    (base, project): (&Project, &Project),
+    project: &Project,
     (selected, paths, javascript): (&Selected, &[PathBuf], &HashSet<PathBuf>),
 ) -> Result<HashSet<PathBuf>, String> {
     let mut external = HashSet::new();
@@ -139,7 +131,7 @@ fn beyond_depth(
         return Ok(external);
     }
     let roots: HashSet<&Path> = project.root_files.iter().map(PathBuf::as_path).collect();
-    let depth = (&external, base.node_module_javascript_depth);
+    let depth = (&external, project.node_module_javascript_depth);
     untyped::beyond_depth(req, (session, project), paths, &roots, depth)
 }
 

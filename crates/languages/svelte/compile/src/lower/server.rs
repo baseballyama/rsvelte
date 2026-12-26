@@ -212,7 +212,6 @@ pub(super) fn lower_prepared<'c, 'o>(
     }
     let parameters = b.parameters(parameters);
     let function = b.function_declaration_at(body_span, &component_name, parameters, body, false);
-    let function = super::script::with_prologue(b, function, input.component);
     let mut program = Vec::new();
     let file = input.component.filename;
     program.extend(dev.then(|| super::dev::filename(b, &component_name, file)));

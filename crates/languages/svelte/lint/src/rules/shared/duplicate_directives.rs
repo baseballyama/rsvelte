@@ -2,8 +2,9 @@
 //! both without one.
 
 use rsvelte_kernel::source::positions::{LineBreaks, LineIndex, Span};
+use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_lint_runner::rule::{Report, Reporter};
-use rsvelte_svelte_syntax::syntax_tree::{Attribute, Component, Part, TemplateNode};
+use rsvelte_svelte_syntax::syntax_tree::{Attribute, Component, Part, TemplateNode, TokenType};
 use rsvelte_typescript_tree::node_span;
 
 use super::expressions::equal_tokens;
@@ -14,6 +15,7 @@ use super::markup::parts;
 /// `message(key, line)` names the key and the line of the first other copy.
 pub(crate) fn report_duplicates<'s>(
     component: &Component,
+    tokens: &Tokens<TokenType>,
     source: &'s str,
     reporter: &mut Reporter<'_>,
     key: impl Fn(&Attribute) -> Option<&'s str>,
@@ -40,7 +42,7 @@ pub(crate) fn report_duplicates<'s>(
             let same = groups.iter_mut().find(|(other, other_expression, _)| {
                 *other == key
                     && match (*other_expression, expression) {
-                        (Some(a), Some(b)) => equal_tokens(component, source, a, b),
+                        (Some(a), Some(b)) => equal_tokens(tokens, source, a, b),
                         (a, b) => a.is_none() && b.is_none(),
                     }
             });

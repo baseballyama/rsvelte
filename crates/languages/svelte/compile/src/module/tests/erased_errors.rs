@@ -39,6 +39,17 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         "export declare function await(): void;",
         "declare namespace N { class C { x = await f(); } }",
         "declare enum arguments { A }",
+        "declare let await: number;",
+        "declare function f(await: number): void;",
+        "export function f(a: number): void;\nexport function f(a: unknown) {}",
+        "export interface A {}\nexport const A = 1;",
+        "export type { B as A } from \"b\";\nexport const A = 1;",
+        "export default function f();\nexport default function f(...args: any[]) {}",
+        "export default interface I {}\nexport default 1;",
+        "async function f() { var v: await; }",
+        "function f(x: yield) {}",
+        "function f<await>() {}",
+        "let v = [] as Array<await>;",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }
@@ -75,6 +86,38 @@ fn a_typescript_module_reports_an_error_in_what_its_emit_keeps() {
             "class C { x = await f(); }",
             "Cannot use keyword 'await' outside an async function",
         ),
+        // svelte reads the emit as a module, so a module's rules hold without an import or an
+        // export too.
+        (
+            "let await: number = 1;",
+            "Cannot use keyword 'await' outside an async function",
+        ),
+        (
+            "const x = 1;\nclass await {}",
+            "Cannot use keyword 'await' outside an async function",
+        ),
+        ("let yield: number = 1;", "The keyword 'yield' is reserved"),
+        (
+            "let package: string = \"x\";",
+            "The keyword 'package' is reserved",
+        ),
+        (
+            "let implements: string = \"x\";",
+            "The keyword 'implements' is reserved",
+        ),
+        (
+            "let x: number = 1; delete x;",
+            "Deleting local variable in strict mode",
+        ),
+        // oxc's parser checks no duplicate export in TypeScript.
+        (
+            "export const a = 1; const b = 2; export { b as a };",
+            "Duplicate export 'a'",
+        ),
+        (
+            "declare const a: number; export { a }; export const a = 1;",
+            "Duplicate export 'a'",
+        ),
     ] {
         let expected = Some(("js_parse_error".to_owned(), String::new()));
         assert_eq!(
@@ -100,6 +143,8 @@ fn a_typescript_module_that_oxc_cannot_read_fails_where_typescript_reads_on() {
             "declare let enum: number;",
             "The keyword 'enum' is reserved",
         ),
+        // TypeScript reads `<!-- x` as `--x`, which svelte 5.62.0 compiles.
+        ("const a = 1;\n<!-- x\n", "compiles"),
     ] {
         let expected = Some(("js_parse_error".to_owned(), String::new()));
         assert_eq!(
@@ -107,5 +152,29 @@ fn a_typescript_module_that_oxc_cannot_read_fails_where_typescript_reads_on() {
             expected,
             "{source:?}: svelte says {message}"
         );
+    }
+}
+
+#[test]
+fn a_typescript_module_rejects_the_decorators_and_accessors_its_emit_keeps() {
+    // TypeScript 6.0.3's emit keeps them, and svelte 5.62.0's acorn does not read them.
+    let rejected = Some(("js_parse_error".to_owned(), String::new()));
+    for source in [
+        "export class C { accessor a = 1; }",
+        "export class C { static accessor a = 1; }",
+        "function d(a: any, b: any) {}\nexport class C { @d m() {} }",
+        "function d(a: any, b: any) {}\nexport class C { m(@d a: number) {} }",
+        "function d(a: any) {}\n@d export class C {}",
+    ] {
+        assert_eq!(first_error(source), rejected, "{source:?}");
+    }
+    // The emit drops these.
+    for source in [
+        "export abstract class C { abstract accessor a: number; }",
+        "declare class D { accessor a: number; }\nexport const x = 1;",
+        "function d(a: any, b: any) {}\nexport class C { @d constructor() {} }",
+        "function d(a: any, b: any) {}\nexport class C { @d m(): void; m() {} }",
+    ] {
+        assert_eq!(first_error(source), None, "{source:?}");
     }
 }

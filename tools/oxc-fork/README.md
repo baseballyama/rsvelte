@@ -27,3 +27,11 @@ of oxc, and `--skip-tests` only checks that the patches apply.
 Monday. While the patches are behind, it keeps one issue open with the latest report. It closes
 the issue once rsvelte pins a revision on the latest release. It does not push, because pushing
 needs write access to the fork.
+
+`node tools/oxc-fork/oxc-fork.ts js-plugins` bundles the JavaScript that runs oxlint's JS plugins
+from the pinned revision, with the npm packages it uses, into
+[`oxlint-js-plugins.js`](../../crates/hosts/command_line/vendor/oxlint-js-plugins.js).
+`rsvelte lint` embeds that file. The JavaScript reads oxc's trees from memory, and the fork's
+layout is not oxlint's, so run the command each time you pin another revision. When oxlint moves to
+another version of one of the packages, move it here too. CI runs it with `--check`, which fails when
+the bundle is not the pinned revision's.

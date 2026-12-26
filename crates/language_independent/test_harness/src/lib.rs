@@ -44,7 +44,7 @@ pub fn content_mapper() -> PathBuf {
     )
 }
 
-/// `rsvelte-svelte-content-mapper`, the content mapper `rsvelte` ships, which projects a
+/// `rsvelte-content-mapper`, the content mapper `rsvelte` ships, which projects a
 /// component no store holds, such as one the checker finds through an import. Built as
 /// [`content_mapper`] is.
 ///
@@ -52,11 +52,8 @@ pub fn content_mapper() -> PathBuf {
 ///
 /// If it is not built.
 #[must_use]
-pub fn svelte_content_mapper() -> PathBuf {
-    built(
-        "rsvelte-svelte-content-mapper",
-        "rsvelte_svelte_typescript_projection",
-    )
+pub fn shipped_content_mapper() -> PathBuf {
+    built("rsvelte-content-mapper", "rsvelte_content_mapper")
 }
 
 /// Cargo writes executables to the profile directory and a test to a directory below it, whose

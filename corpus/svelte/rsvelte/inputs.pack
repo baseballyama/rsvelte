@@ -105,6 +105,35 @@ export const thing = 1;
 	<Input onChange={search.onChange} />
 {/if}
 
+=== 216 check/generic-conditional-inference/project/src/Generic.svelte	svelte	runes	runes
+<script lang="ts" generics="T">
+	let { rows, getRowKey }: { rows: T[]; getRowKey: (row: T, index: number) => string } = $props();
+</script>
+
+{#each rows as row, index (getRowKey(row, index))}
+	<p>{index}</p>
+{/each}
+
+=== 555 check/generic-conditional-inference/project/src/Use.svelte	svelte	runes	runes
+<script lang="ts">
+	import type { Component, ComponentProps, SvelteComponent } from 'svelte';
+	import Generic from './Generic.svelte';
+
+	type ComponentType<C> = C extends SvelteComponent ? new (...args: any[]) => C : C;
+
+	let {
+		render,
+	}: {
+		render: <C extends Component<any> | SvelteComponent<any>>(
+			component: ComponentType<C>,
+			props: ComponentProps<C>,
+		) => void;
+	} = $props();
+
+	render(Generic, { rows: [1], getRowKey: (_row, index) => String(index) });
+	render(Generic, { rows: 1, getRowKey: (_row, index) => String(index) });
+</script>
+
 === 91 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	svelte	runes	runes
 <script lang="ts">
 	let { label }: { label: string } = $props();
@@ -1418,6 +1447,21 @@ $effect(() => {
 === 22 errors/js_parse_error_bad_unicode_escape.svelte	svelte	runes	rejected
 <script>\u00</script>
 
+=== 67 errors/js_parse_error_class_expression_named_arguments.svelte	svelte	runes	rejected
+<script>
+	function f() {
+		return class arguments {};
+	}
+</script>
+
+=== 45 errors/js_parse_error_class_expression_named_eval.svelte	svelte	runes	rejected
+<script>
+	const C = class eval {};
+</script>
+
+=== 32 errors/js_parse_error_class_expression_named_eval.svelte.js	svelte-module-js	runes	rejected
+export const C = class eval {};
+
 === 34 errors/js_parse_error_combining_mark_at_name_start.svelte	svelte	runes	rejected
 <script>
 	let ೳa = 1;
@@ -1461,6 +1505,9 @@ return 1 /* c */ 2
 <script lang="ts">
 	if (a) return )
 </script>
+
+=== 25 errors/js_parse_error_suggests_lang_ts.svelte	svelte	runes	rejected
+<p>{value as string}</p>
 
 === 75 errors/js_parse_error_unassignable_target_with_inner_error.svelte	svelte	runes	rejected
 <script>
@@ -30888,6 +30935,20 @@ export class Store<T extends Item = Item> {
 
 export const totals = (): number => total;
 
+=== 62 pattern/adversarial/modules/module-undefined-export.svelte.js	svelte-module-js	runes	rejected
+let count = $state(0);
+count = 1;
+
+export { missing, count };
+
+=== 82 pattern/adversarial/modules/module-undefined-export.svelte.ts	svelte-module-ts	runes	-
+import A = require("x");
+
+let count = $state(0);
+count = 1;
+
+export { A, count };
+
 === 260 pattern/adversarial/modules/module-with-only-runes.svelte.js	svelte-module-js	runes	-
 let a = $state(1);
 let b = $state.raw({ list: [] });
@@ -35802,6 +35863,40 @@ plain text with no script, no markup elements and no expressions
 
 <p>{i.label}{i.describe()}{m.id}{c}{t}{n ?? 0}</p>
 
+=== 300 pattern/adversarial/typescript/ts-enum-constant-read-before-declaration.svelte.ts	svelte-module-ts	runes	-
+export const now = (() => {
+	enum E {
+		A = c,
+		B,
+	}
+	return E;
+})();
+
+export const later = () => {
+	enum E {
+		A = c,
+		B,
+	}
+	return E;
+};
+
+export class K {
+	static s = (() => {
+		enum E {
+			A = c,
+		}
+		return E;
+	})();
+	x = (() => {
+		enum E {
+			A = c,
+		}
+		return E;
+	})();
+}
+
+const c = 1;
+
 === 157 pattern/adversarial/typescript/ts-enum-namespace-module.svelte.ts	svelte-module-ts	runes	-
 export enum Level {
 	Low = 1,
@@ -35954,6 +36049,23 @@ export function raise(): void {
 
 <button onclick={() => bump()}>{index}</button>
 
+=== 54 pattern/adversarial/typescript/ts-module-accessor-field.svelte.ts	svelte-module-ts	runes	-
+export class Counter {
+	accessor count = $state(0);
+}
+
+=== 143 pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	svelte-module-ts	runes	-
+function logged(value: unknown, context: unknown) {
+	return value;
+}
+
+export class Counter {
+	count = $state(0);
+
+	@logged
+	constructor() {}
+}
+
 === 266 pattern/adversarial/typescript/ts-module-runes.svelte.ts	svelte-module-ts	runes	-
 let count = $state(0);
 const doubled = $derived(count * 2);
@@ -35972,6 +36084,65 @@ export const view = {
 };
 
 export const pair = $state({ a: 1, b: "two" });
+
+=== 408 pattern/adversarial/typescript/ts-namespace-emit-shape.svelte.ts	svelte-module-ts	runes	-
+export namespace N {
+	export const b = 1;
+}
+
+namespace P {
+	declare const a: number;
+	export const b = 1;
+	export let c: number;
+	c = 2;
+	export var d = c;
+}
+
+namespace A.B {
+	export const x = 1;
+}
+
+namespace Q {
+	const v = 1;
+	export { v };
+}
+
+namespace R {
+	type T = 1;
+	export { T };
+}
+
+namespace S {
+	export const S = 1;
+}
+
+enum E {
+	X,
+	Y = 5,
+	Z,
+	W = 'w',
+}
+
+export const y = P.b + A.B.x + E.Z + S.S;
+
+=== 220 pattern/adversarial/typescript/ts-namespace-import-require.svelte.ts	svelte-module-ts	runes	-
+namespace N {
+	import A = require('x');
+	export const b = A;
+}
+
+namespace M {
+	export import A = require('x');
+}
+
+namespace O {
+	namespace P {
+		import A = require('x');
+		export const b = A;
+	}
+}
+
+export const y = N.b;
 
 === 322 pattern/adversarial/typescript/ts-non-null-and-optional-chains.svelte	svelte	runes	runes
 <script lang="ts">
@@ -48297,6 +48468,34 @@ export function unbraced(cond) {
 
 <button on:click={move}>{options.top}: {fitted.top}</button>
 
+=== 163 pattern/literal-member-object.svelte	svelte	runes	runes
+<script>
+	"use strict";
+	let { x } = $props();
+	let a = "a".length + /a/.test(x) + (1).toFixed();
+	"not a directive";
+	$effect(() => {});
+</script>
+
+<p>{x}{a}</p>
+
+=== 178 pattern/literal-member-object.svelte.js	svelte-module-js	runes	-
+export const a = [
+	"a".length,
+	"a"[0],
+	/a/.test(s),
+	true.toString(),
+	null?.x,
+	1n.x,
+	1 .x,
+	`t`.length,
+	"a"(),
+	new ("a")(),
+	"a"`t`,
+	class extends ("a") {},
+	2 ** 3,
+];
+
 === 214 pattern/matrix/const-shadow/await-then-body.svelte	svelte	runes	runes
 <script>
 	let value = $state(0);
@@ -49274,10 +49473,27 @@ export const y = $state(1);
 let a: number = $state(1);
 console.log(a);
 
+=== 59 pattern/module-duplicate-export-after-erasure.svelte.ts	svelte-module-ts	runes	-
+declare const a: number;
+export { a };
+export const a = 1;
+
 === 42 pattern/module-legacy-octal-escape-in-a-script.svelte.ts	svelte-module-ts	runes	-
 "\01";
 let a: number = 1;
 console.log(a);
+
+=== 191 pattern/module-optional-chain-assertion.svelte.ts	svelte-module-ts	runes	-
+declare const x: any;
+export const a = [
+	(x?.y as any)?.(),
+	(x?.y as any)?.z,
+	((x?.y) as any)?.(),
+	(x?.y as any).z,
+	((x?.y as unknown) as any)?.z,
+	(x?.y! as any)?.z,
+	1 .toString(),
+];
 
 === 31 pattern/module-prologue-script.svelte.js	svelte-module-js	runes	-
 'use strict'
@@ -49293,6 +49509,10 @@ console.log(a);
 "other";
 import { x } from "y";
 export const a = $state(x);
+
+=== 29 pattern/module-script-is-strict-module-code.svelte.ts	svelte-module-ts	runes	-
+let x: number = 1;
+delete x;
 
 === 81 pattern/module-top-level-return.svelte.ts	svelte-module-ts	runes	-
 const ready = true;

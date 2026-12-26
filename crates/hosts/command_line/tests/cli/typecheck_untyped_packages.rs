@@ -8,7 +8,7 @@ use crate::typecheck::{Native, Project, link, text, typecheck_config, typescript
 /// them, `app/other/Loose.svelte` and `dep/more/Unreached.svelte` are JavaScript components that
 /// the tsconfig does not select and nothing imports.
 fn project(options: &str) -> Project {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let annotated = "<script>\n\tlet { n }: { n: number } = $props();\n</script>\n\n{n}\n";
     let tsconfig = format!(
         r#"{{"compilerOptions":{{"strict":true,"module":"esnext","moduleResolution":"bundler",
@@ -44,7 +44,8 @@ fn project(options: &str) -> Project {
 /// own parser does where svelte-check reports acorn's at 2:11, then TypeScript's. The compiler
 /// checks no file outside the project's directory, as svelte-check finds none there.
 const LOCAL: &str = "src/Annotated.svelte(2,6): error js_parse_error: Missing initializer in \
-                     destructuring declaration\nhttps://svelte.dev/e/js_parse_error\n\
+                     destructuring declaration (did you forget to add `lang=\"ts\"`?)\n\
+                     https://svelte.dev/e/js_parse_error\n\
                      src/Annotated.svelte(2,12): error TS8008: Type aliases can only be used in \
                      TypeScript files.\n";
 const TYPED: &str = "src/Page.svelte(7,24): error TS2322: Type 'string' is not assignable to type \
@@ -255,7 +256,7 @@ fn typecheck_loads_a_project_javascript_component_where_javascript_is_allowed() 
 /// TypeScript component there stays typed. The expected lines are svelte-check 4.7.8's.
 #[test]
 fn typecheck_reads_a_javascript_component_inside_node_modules_as_untyped() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let page = "<script lang=\"ts\">\n\timport Plain from \"dep/src/Plain.svelte\";\n</script>\n\n\
                 <Plain n=\"s\" />\n";
     let javascript = "<script>\n\tlet { n } = $props();\n</script>\n\n{n}\n";
@@ -314,7 +315,7 @@ fn typecheck_reads_a_javascript_component_inside_node_modules_as_untyped() {
 /// TS7016.
 #[test]
 fn typecheck_does_not_check_what_only_an_untyped_package_component_imports() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let project = Project::new(&[
         ("app/rsvelte.config.json", &config),
         (
@@ -359,7 +360,7 @@ fn typecheck_does_not_check_what_only_an_untyped_package_component_imports() {
 /// deeper: that one is not checked. svelte-check 4.7.8 reports nothing.
 #[test]
 fn typecheck_does_not_check_a_javascript_component_beyond_the_node_module_javascript_depth() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let project = Project::new(&[
         ("app/rsvelte.config.json", &config),
         (
@@ -396,5 +397,53 @@ fn typecheck_does_not_check_a_javascript_component_beyond_the_node_module_javasc
     assert_eq!(
         format!("{}{}", text(&output.stdout), text(&output.stderr)),
         ""
+    );
+}
+
+/// A package that ships `Icon.svelte.d.ts` beside its JavaScript component: an import that reaches
+/// the declaration is typed, also where the program holds the component, here because the page
+/// imports it by its path. The checker names the modules of both files alike.
+#[test]
+fn typecheck_reads_a_package_component_by_the_declaration_its_import_reaches() {
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
+    let project = Project::new(&[
+        ("rsvelte.config.json", &config),
+        (
+            "tsconfig.json",
+            r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
+"types":[],"allowJs":true},"include":["src"]}"#,
+        ),
+        (
+            "src/Page.svelte",
+            "<script lang=\"ts\">\n\timport { size } from \"icons\";\n\
+             \timport Component from \"icons/component\";\n\
+             \tconst n: string = size;\n</script>\n\n{n}<Component size={1} />\n",
+        ),
+        (
+            "node_modules/icons/package.json",
+            r#"{"name":"icons","type":"module","exports":{".":{"types":"./dist/Icon.svelte.d.ts"},
+"./component":"./dist/Icon.svelte"}}"#,
+        ),
+        (
+            "node_modules/icons/dist/Icon.svelte",
+            "<script>\n\tlet { size } = $props();\n</script>\n\n{size}\n",
+        ),
+        (
+            "node_modules/icons/dist/Icon.svelte.d.ts",
+            "export declare const size: number;\n",
+        ),
+    ]);
+    let output = project.rsvelte_in("", &["typecheck"]);
+    let component = project.0.join("node_modules/icons/dist/Icon.svelte");
+    assert_eq!(
+        format!("{}{}", text(&output.stdout), text(&output.stderr)),
+        format!(
+            "src/Page.svelte(3,24): error TS7016: Could not find a declaration file for module \
+             'icons/component'. '{}' implicitly has an 'any' type.\n\
+             src/Page.svelte(4,8): error TS2322: Type 'number' is not assignable to type \
+             'string'.\n\nFound 2 errors in 1 file.\n",
+            typescript(&component)
+        )
+        .native()
     );
 }

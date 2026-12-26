@@ -62,6 +62,19 @@
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 12:2 12:2-12:8 markdown a8665280a436c6a6
 
+=== 235 check/generic-conditional-inference/project/src/Generic.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:18 0:18-0:26 markdown 01422748f0240682
+2:2 2:2-2:8 markdown a8665280a436c6a6
+5:2 5:2-5:3 markdown d23d57b2c55694f8
+5:13 5:13-5:14 markdown d23d57b2c55694f8
+
+=== 118 check/generic-conditional-inference/project/src/Use.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+
 === 194 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
@@ -401,6 +414,14 @@ https://svelte.dev/e/js_parse_error
 Bad character escape sequence
 https://svelte.dev/e/js_parse_error
 
+=== 69 errors/js_parse_error_class_expression_named_arguments.svelte	error.txt
+Binding arguments in strict mode
+https://svelte.dev/e/js_parse_error
+
+=== 64 errors/js_parse_error_class_expression_named_eval.svelte	error.txt
+Binding eval in strict mode
+https://svelte.dev/e/js_parse_error
+
 === 63 errors/js_parse_error_combining_mark_at_name_start.svelte	error.txt
 Unexpected character 'ೳ'
 https://svelte.dev/e/js_parse_error
@@ -431,6 +452,10 @@ https://svelte.dev/e/js_parse_error
 
 === 65 errors/js_parse_error_return_outside_function_typescript.svelte	error.txt
 'return' outside of function
+https://svelte.dev/e/js_parse_error
+
+=== 90 errors/js_parse_error_suggests_lang_ts.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 68 errors/js_parse_error_unassignable_target_with_inner_error.svelte	error.txt
@@ -27020,6 +27045,12 @@ https://svelte.dev/e/js_parse_error
 16:1 16:1-16:7 markdown 600c68a0ae85886c
 16:8 16:8-16:16 markdown b928462069533b30
 16:53 16:53-16:59 markdown 600c68a0ae85886c
+
+=== 155 pattern/literal-member-object.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+8:1 8:1-8:2 markdown d23d57b2c55694f8
+8:11 8:11-8:12 markdown d23d57b2c55694f8
 
 === 273 pattern/matrix/const-shadow/await-then-body.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6

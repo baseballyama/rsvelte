@@ -1,5 +1,86 @@
 # @rsvelte/cli
 
+## 0.11.0
+
+### Minor Changes
+
+- 497b2c8: `rsvelte lint`, `rsvelte lsp` and `lint()` now run the JS plugins of `jsPlugins` with `node`, as oxlint does. Before, they ignored the option without a word. A plugin that does not load fails the run. So does a plugin named `svelte`, the name of the built-in rules: give it an alias.
+
+  The rules of oxlint now read a `<script lang="ts">` without an import or export as a module, as Svelte does.
+
+### Patch Changes
+
+- 9ee9e26: `compileModule` now reads a `.svelte.ts` module with no import or export as module code, as Svelte does, so it rejects `let await`, `let yield` and `delete x` there. It also rejects a name that the module exports twice in the JavaScript left after erasing its types.
+- 052b075: The content mapper the packages ship is now `rsvelte-content-mapper`, in place of `rsvelte-svelte-content-mapper`. Native TypeScript reads the documents of every language rsvelte checks through this one program. A configuration that names the old program in the `contentMapper` option of `svelte.check` needs the new name.
+- 5d510bf: `rsvelte typecheck` gives a generic component the constructor svelte-check gives it, which makes a `SvelteComponent`. TypeScript now infers the props of `render(GenericComponent, { ... })` from `@testing-library/svelte`, where it reported TS7006 before.
+- 5e6c489: `rsvelte typecheck` checks the Vue components of a project that installs `vue`, as `vue-tsc` does, with nothing to configure. The `vue` option of `vue.check` now defaults to the project's package.
+- de9a0e1: `ts.compile` now lowers enums and namespaces instead of refusing them, and a `.svelte.ts` module writes them as TypeScript does: `var E;` then `(function (E) { … })(E || (E = {}));`, with a namespace's exports assigned to its parameter.
+- 5e7397c: The Vue type check reads each component through the content mapper, as `vue-tsc` reads it through its language plugin. A project check now selects the `.vue` files its `tsconfig.json` includes. The check reads a JavaScript component as JavaScript: an import of one reports TS7016 without `allowJs`, and reads its typed default export with it.
+
+## 0.10.0
+
+### Minor Changes
+
+- bafdd72: `compile` in `@rsvelte/rsvelte/compiler` now takes `css: 'injected'`, which puts the stylesheet in the module as `svelte/compiler` does, and the `svelte.compile` plugin of `rsvelte` takes `css` too.
+- c5f12e1: `compile` in `@rsvelte/rsvelte/compiler` now returns the source map of the stylesheet as `css.map`, the one `svelte/compiler` returns, with a preprocessor's map merged under it. `rsvelte lsp` gives it in its answer to `$/getCompiledCode`.
+- 913d9a4: The Visual Studio Code extension moves selected markup to a new component, as the Extract Component command of the official Svelte extension does. `rsvelte lsp` writes the new component and its import.
+- 7c41d9c: `rsvelte lsp` now shows the call hierarchy of a function in a component: the functions it calls, and the functions of the component that call it.
+- a29d4d1: `rsvelte lsp` now shows TypeScript's code lenses in components, which count the references and implementations of a name, and the Visual Studio Code extension shows those places when you click one.
+- fe21aff: `rsvelte lsp` now answers `$/getCompiledCode` with the JavaScript and the style sheet an open component compiles to, and the Visual Studio Code extension's "rsvelte: Show the compiled code" opens that JavaScript beside the component.
+- e7dd6b4: `rsvelte lsp` now answers `$/getComponentReferences` with the imports of a component in the workspace and the places that use them, from the type checker. The Visual Studio Code extension's "rsvelte: Find the places that use this component" lists them.
+- 991330f: `rsvelte lsp` now answers `$/getFileReferences` with the imports, exports and `import()` calls in the workspace that name a file, and the Visual Studio Code extension's "rsvelte: Find the places that import this file" lists them.
+- 0a1db60: `rsvelte lsp` now shows TypeScript's inlay hints in components and follows the editor's TypeScript settings, such as `typescript.inlayHints.parameterNames.enabled` and the quote style of an added import.
+- 5bb934e: `rsvelte lsp` now colors the names in components by what TypeScript knows of them, in the script and the markup.
+- ebb22d2: `rsvelte lsp` now serves the snippets of the official Svelte extension. Code actions surround the selected markup with a block, and `kitLoad` and the other SvelteKit snippets complete in JavaScript and TypeScript files.
+- 90313e7: `rsvelte lsp` now offers a quick fix that silences a Svelte compiler warning. It writes a `svelte-ignore` comment before the element, block or statement that holds the warning, as the official server does.
+- 0cfb446: The Visual Studio Code extension creates SvelteKit route files from the explorer, as the official Svelte extension does. `rsvelte lsp` writes their text for the project, in JavaScript or TypeScript, for the installed SvelteKit.
+- ab96b31: `rsvelte typecheck --fail-on-warnings` exits with 1 when it finds a warning, as `svelte-check --fail-on-warnings` does.
+
+### Patch Changes
+
+- d71bc91: `compile` and `rsvelte lint` decide faster that an element is static when no interactivity schema names it, such as a `div`.
+- ea743a8: The compiler now rejects a class expression named `eval` or `arguments`, such as `const C = class eval {};`, with `js_parse_error`, as svelte 5.62.0 does.
+- 6b39418: The `svelte.compile` plugin of `rsvelte` takes a function for `css`, which gets `{ filename }` and returns `'injected'` or `'external'` for each component.
+- 7dcd46e: `rsvelte` reads a `.svelte.js` or `.svelte.ts` module once for all the `compileModule` targets and builds it runs, not once for each of them.
+- db4ae62: `@rsvelte/rsvelte/compiler` now loads its addon or WebAssembly module in a server build that bundles the package, as Vite's `ssr.noExternal` does, from the installed package.
+- 1ede1ae: The compiler reads U+2028, U+00A0, the byte order mark and the other spaces of JavaScript's `\s` as whitespace in a `<style>`, as Svelte does. It used to reject such a sheet or read the space as part of a name. A declaration value that holds a character from U+0080 to U+009F no longer crashes the compiler.
+- ffaee85: `compile` in `@rsvelte/rsvelte/compiler` now leaves out an `{:else}` of `{#each}` that renders nothing, such as one of only whitespace, as `svelte/compiler` does. The client then creates no empty fallback effect.
+- add89b7: `parse` in `@rsvelte/rsvelte/compiler` is faster again. The compiler writes each script's tree in one pass instead of two, and keeps the shapes of objects from one component to the next.
+- e1a9d79: `parse` in `@rsvelte/rsvelte/compiler` is faster: it revives the values JSON cannot hold only in a tree that has them, and writes the tree's JSON with less work.
+- 91ec358: The compiler reads a snippet's parameters and type parameters with the JavaScript parser, as Svelte 5.62 does. A parenthesis or an angle bracket inside a string, a template, a regular expression or a comment no longer ends the list, so `{#snippet row(a = ')')}` compiles. A list that runs to the end of the input reports `unexpected_eof`.
+- 20490e3: The compiler reads a `<!--` or `-->` in a `<style>` as a CSS token, as Svelte 5.62 does. A `</style>` after a `<!--` now ends the style sheet, and a rule between the two applies.
+- f44cb3d: `compile` keeps each text of a component as one token, and `rsvelte lint` splits it into words only when a rule reads them.
+- 0776751: The compiler reports a template literal that never closes where Svelte does. The error now points one character after the `` ` `` or `}` where the unfinished part starts.
+- efc764a: A `:has(...)` that holds only `:global(...)` selectors, such as `.a:has(:global(.b))`, now counts as used when its element has no element inside it, as in Svelte. It no longer gets the `css_unused_selector` warning.
+- 0d85ed6: `rsvelte format` formats Svelte files faster. The layout of a start tag's attributes is now written in a form the printer can measure and print in one step, instead of element by element. The output does not change.
+- a6b2e90: `rsvelte format` formats Svelte files a little faster. The parse now records which elements are Svelte's regular elements, so the formatter no longer works that out from each name again. It also no longer copies the whole output to put a byte order mark in front. The output does not change.
+- 123fbca: `rsvelte format` formats Svelte files a little faster. It places the layout oxc builds for each script, style sheet and expression in the document as one piece, instead of copying it element by element. The output does not change.
+- c6837b6: `rsvelte format` formats Svelte files a little faster. It checks each script and template expression for the errors Prettier's parsers throw without first building a table of every node, which only a part with such an error needs. Reading a Svelte file also copies the tokens of its scripts and expressions with less work. The output does not change.
+- 5b5c938: `rsvelte format` formats Svelte files a little faster. It checks each script and template expression for the errors Prettier's parsers throw. That check no longer records each place a script reads or writes a name, since none of those errors needs it. The output does not change.
+- b783efd: `rsvelte format` now keeps a block that is a component's only markup on one line where it fits, such as `{#if open} <p>open</p> {/if}`, as prettier-plugin-svelte does.
+- cb14602: `rsvelte format` formats Svelte files a little faster. Its parse no longer records tokens for a component without JavaScript comments in its markup, since the formatter reads tokens only around those comments. The output does not change.
+- b8a4c19: `rsvelte format` now refuses a `<svelte:element>` without a `this` value, with svelte's `svelte_element_missing_this` error, as prettier-plugin-svelte does. The parser raises the error, so compile, check and lint report it where svelte's parser does, and the language server still folds the document and lists its symbols.
+- e5cf058: `rsvelte format` formats Svelte files a little faster. The parse no longer copies each token of a script into the component's token list, since the formatter reads a script's tokens from its program. The output does not change.
+- b442138: `rsvelte format` formats Svelte files a little faster. It reads a script without `lang="ts"` as TypeScript once, as Prettier's `babel-ts` parser does, instead of reading it as JavaScript and then again as TypeScript. The output does not change.
+- a9388d7: `rsvelte format` formats Svelte files a little faster. It no longer checks each script the way Svelte's parser reads it, since Prettier's Svelte plugin takes the scripts out before Svelte parses a component. The output and the files it refuses do not change.
+- f22dc42: `rsvelte format` is faster on small components: it no longer analyzes the template's expressions when the template has none.
+- a605e93: `rsvelte format` ends a `<style>` where Prettier's Svelte plugin does: at the first `</style>`, even inside a CSS string or comment. It no longer parses the sheet twice. A component with a `</style>` inside its sheet now reports Prettier's error, where the formatter refused it before.
+- c4de512: `rsvelte format` formats Svelte files a little faster. It writes a component's layout straight into the elements oxc's printer reads, instead of building a document first and converting it. The output does not change.
+- ff77c6c: `rsvelte format` formats Vue files a little faster. It writes a component's layout straight into the elements oxc's printer reads, as it does for Svelte. The output does not change.
+- 5f4bf12: `rsvelte format` is faster. It no longer analyzes the scopes and bindings of a whole component. It checks each script and each template expression alone for the errors Prettier's parsers throw, as prettier-plugin-svelte and Svelte's parser read them.
+- 74d93cf: The first import that a TypeScript fix of `rsvelte lsp` adds to a component's script is now indented as the script's other lines, as the official Svelte language server indents it.
+- 8ec59e7: `rsvelte lint` reads the Svelte options that `vite.config.*` passes to `sveltekit(...)` or `svelte(...)`, and a `svelte.config.cjs` or `.mjs`, as `rsvelte typecheck` does.
+- a9e02b9: `rsvelte format` is about 5% faster on 16 threads. It now uses the same memory library version as oxfmt.
+- 64bba4c: Parsing a Svelte component is a little faster: the check for an attribute given twice keeps a tag's first eight names in place instead of hashing them.
+- 9650760: `rsvelte format` and `rsvelte lint` are faster. The release builds the programs and the addon for Node with profile-guided optimization, trained on format, lint and typecheck.
+- 8f07ddd: The compiler follows three more changes of Svelte 5.62. `parse` gives a script every HTML comment before it, with its position. A TypeScript class may declare a method's overloads beside a field of the same name. `{@render}` may call a snippet through `apply`, `bind` or `call`.
+- e5b6ef6: `rsvelte format` reads a component with fewer instructions: the parser no longer calls a function for each token it does not record.
+- c0bc84d: `rsvelte typecheck` types the instance `bind:this` assigns from a component as svelte-check does, a `SvelteComponent` with the component's exports, so a variable typed `SvelteComponent` accepts it.
+- 3988de4: `rsvelte typecheck` reports the parse errors svelte-check reports in a `<style>` read as CSS, such as `{ expected`, also in a sheet the Svelte parser rejects.
+- 7314cab: `rsvelte typecheck` reports the parse errors and linting warnings svelte-check reports in a `<style lang="scss">` or `<style lang="less">`, read with the language service's own parsers for those languages.
+- 01f8c8a: `rsvelte typecheck` reads the Svelte options that `vite.config.*` passes to `sveltekit(...)` or `svelte(...)`, as svelte-check does.
+- f446547: A TypeScript import of a Vue component with a TypeScript `<script setup>` now reads the component's default export, as `vue-tsc` does. It no longer reports that the component is not a module. `vue-tsc` exports a generic component differently, and so it does with the macros `defineEmits`, `defineExpose`, `defineModel` and `defineSlots`. The type check does not support those components yet.
+
 ## 0.9.0
 
 ### Minor Changes

@@ -285,5 +285,8 @@ fn native_package(native: &Native) -> Option<String> {
     Some(format!("{}{platform}-{arch}{libc}", native.prefix))
 }
 
+mod mapper;
+pub use mapper::content_mapper;
+
 #[cfg(test)]
 mod tests;

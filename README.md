@@ -1,39 +1,51 @@
 # rsvelte (experimental)
 
-A native toolchain for Svelte 5 (and Vue), written in Rust: compile, lint, format
-and type check. It reads each file once and keeps immutable trees and a database of facts derived
-from them. A task computes only what it needs, one file per thread. The old port it replaced is
-only a diff oracle and a performance baseline.
+A native toolchain for Svelte 5, written in Rust: compile, lint, format and type check. It reads each
+file once and keeps immutable trees and a database of facts derived from them. A task computes
+only what it needs, one file per thread.
 
-![ESLint, then `rsvelte lint` with the same rules, on a large open-source Svelte project](.github/assets/lint.gif)
+![ESLint on one thread, ESLint with `--concurrency=auto` and `rsvelte lint`, with the same rules on a large open-source Svelte project: 23.5 s, 6.7 s and 0.09 s](.github/assets/lint.gif)
+
+All three lint [`shadcn-svelte`](https://github.com/huntabyte/shadcn-svelte). Each ran alone, and the video plays them in real time.
+ESLint uses one thread by default. The memory is the peak of all the processes that a command starts.
 
 ## Use
 
 ```sh
 npx @rsvelte/cli lint
 npx @rsvelte/cli format --check
-npx @rsvelte/cli typecheck
+npx @rsvelte/cli typecheck   # needs a type checker: npm install --save-dev tsrs
 ```
 
-[The package's README](apps/cli/README.md) is the user guide.
+| To                                                               | Use                                                                                              |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Lint, format and type check in a terminal                        | [`@rsvelte/cli`](apps/cli/README.md)                                                             |
+| Compile in Vite, SvelteKit or a browser (WebAssembly)            | [`@rsvelte/rsvelte`](apps/rsvelte/README.md), which also has each tool as a JavaScript function  |
+| See problems and get TypeScript's features in Visual Studio Code | [The extension](apps/vscode/README.md); other editors can run its language server, `rsvelte lsp` |
+| Run ESLint after `rsvelte lint` without duplicates               | [`@rsvelte/eslint-plugin`](apps/rsvelte/eslint-plugin/README.md)                                 |
+
+The [site's guide](https://baseballyama.github.io/rsvelte/guide) explains each one, and the
+[playground](https://baseballyama.github.io/rsvelte/playground) runs rsvelte in your browser.
 
 rsvelte supports Svelte 5 components in runes mode only. It does not support Svelte 4 projects
 or components in legacy mode, such as those that use `export let` or `$:`. On them, `typecheck`
 gives wrong results. The compiler rejects legacy syntax, as the official compiler does with
-`runes: true`, and refuses `<svelte:options runes={false} />` as unsupported. The user guide lists what each command does with
-legacy components. For Svelte 4, use the official tools.
+`runes: true`, and refuses `<svelte:options runes={false} />` as unsupported. The
+[README of `@rsvelte/cli`](apps/cli/README.md) lists what each command does with legacy
+components. For Svelte 4, use the official tools.
 
 ## Layout
 
-| Directory                           | What it holds                                                                                                                                     |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`crates/`](crates/README.md)       | The Rust toolchain                                                                                                                                |
-| [`examples/`](examples/)            | An example plugin; it builds and is tested with the workspace                                                                                     |
-| [`corpus/`](corpus/README.md)       | Real files from open-source projects, and the official tools' output for them                                                                     |
-| [`tools/`](tools/README.md)         | TypeScript tools: the fixture runner, the performance gate, …                                                                                     |
-| [`apps/cli/`](apps/cli/README.md)   | The `@rsvelte/cli` npm package: its user guide, command and changelog                                                                             |
-| [`apps/rsvelte/`](apps/rsvelte/)    | The `@rsvelte/rsvelte` npm package: the JavaScript API, the `rsvelte` command, and the ESLint plugin that turns off the rules `rsvelte lint` runs |
-| [`apps/site/`](apps/site/README.md) | The project site, built with SvelteKit                                                                                                            |
+| Directory                               | What it holds                                                                                                                             |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| [`crates/`](crates/README.md)           | The Rust toolchain. Its Vue tools run only in the development command, `rsvelte-dev`                                                      |
+| [`examples/`](examples/)                | An example plugin; it builds and is tested with the workspace                                                                             |
+| [`corpus/`](corpus/README.md)           | Real files from open-source projects, files written for this one, and the official tools' output for them                                 |
+| [`tools/`](tools/README.md)             | TypeScript tools: the fixture runner, the performance gate, …                                                                             |
+| [`apps/cli/`](apps/cli/README.md)       | The `@rsvelte/cli` npm package: its user guide, command and changelog                                                                     |
+| [`apps/rsvelte/`](apps/rsvelte/)        | The `@rsvelte/rsvelte` npm package: the JavaScript API and the `rsvelte` command. Also the source of the `@rsvelte/eslint-plugin` package |
+| [`apps/vscode/`](apps/vscode/README.md) | The Visual Studio Code extension                                                                                                          |
+| [`apps/site/`](apps/site/README.md)     | The project site, built with SvelteKit                                                                                                    |
 
 ## How it works
 
@@ -43,17 +55,17 @@ legacy components. For Svelte 4, use the official tools.
   document printer are parts that lint and format tasks may use; any other task needs neither.
 - A language's **syntax** crate holds its trees and parser; its **semantic** crate analyses those
   trees. Each registers its work as artifacts.
-- Each **tool** (compile, lint, format, check) is its own crate. It registers one task, which
-  reads the artifacts it needs. Syntax and semantic never depend on a tool, so tools share one
-  parse.
-- A **host** (the `rsvelte` and `rsvelte-dev` command lines, the browser build) chooses which
-  tools to register and runs them.
+- Each **tool** (compile, lint, format, check) is its own crate. It registers its tasks, which read
+  the artifacts they need. Syntax and semantic never depend on a tool, so tools share one parse.
+- A **host** (the `rsvelte` and `rsvelte-dev` command lines, the Node addon, the
+  WebAssembly build) chooses which tools to register and runs them.
 
 ## Correctness and speed
 
 The expected output for the files in `corpus/` comes from the official tools, such as `svelte`,
-`prettier`, `eslint` and `svelte-check`. rsvelte must match it. The performance gate compares
-allocation and instruction counts with `tools/performance/baseline.json`.
+`prettier`, `eslint` and `svelte-check`. A ledger records which files rsvelte matches,
+and a change in it fails the tests. The performance gate compares allocation and instruction
+counts with `tools/performance/baseline.json`.
 
 ## Commands
 

@@ -88,6 +88,10 @@ enum Parent {
     PropsValue,
     /// The default of a `$props()` property.
     PropsDefault,
+    /// A statement of a module's namespace, which TypeScript's emit runs in a function, and a
+    /// declaration it exports, whose names the emit assigns to the namespace's object.
+    NamespaceBody,
+    NamespaceExport,
 }
 
 /// The function whose block body a statement stands in.

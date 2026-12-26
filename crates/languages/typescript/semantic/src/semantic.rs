@@ -201,6 +201,7 @@ impl Drop for Semantic {
     }
 }
 
+mod acorn_exports;
 mod acorn_scope;
 mod parts;
 pub use parts::empty_program;

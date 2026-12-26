@@ -1,5 +1,6 @@
 //! Vue check.
 
+pub mod content_mapper;
 pub(crate) mod project;
 
 mod configuration;

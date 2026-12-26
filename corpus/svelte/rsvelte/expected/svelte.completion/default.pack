@@ -79,6 +79,22 @@
 15:2 0 0 e3b0c44298fc1c14
 15:8 0 0 e3b0c44298fc1c14
 
+=== 216 check/generic-conditional-inference/project/src/Generic.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 258 0 d2a83b44e668ac72
+0:14 0 0 e3b0c44298fc1c14
+0:18 258 0 93370b2f94f8bf5a
+0:28 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+5:2 131 0 67528c4ef798f8da
+5:13 127 0 e0a176e349f44467
+
+=== 108 check/generic-conditional-inference/project/src/Use.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+17:2 127 0 3f79df28789bc2dc
+
 === 162 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
 0:8 259 0 b696ece9927ed8b1
@@ -501,6 +517,14 @@ https://svelte.dev/e/js_parse_error
 Bad character escape sequence
 https://svelte.dev/e/js_parse_error
 
+=== 69 errors/js_parse_error_class_expression_named_arguments.svelte	error.txt
+Binding arguments in strict mode
+https://svelte.dev/e/js_parse_error
+
+=== 64 errors/js_parse_error_class_expression_named_eval.svelte	error.txt
+Binding eval in strict mode
+https://svelte.dev/e/js_parse_error
+
 === 63 errors/js_parse_error_combining_mark_at_name_start.svelte	error.txt
 Unexpected character 'ೳ'
 https://svelte.dev/e/js_parse_error
@@ -531,6 +555,10 @@ https://svelte.dev/e/js_parse_error
 
 === 65 errors/js_parse_error_return_outside_function_typescript.svelte	error.txt
 'return' outside of function
+https://svelte.dev/e/js_parse_error
+
+=== 90 errors/js_parse_error_suggests_lang_ts.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 68 errors/js_parse_error_unassignable_target_with_inner_error.svelte	error.txt
@@ -32843,6 +32871,12 @@ https://svelte.dev/e/js_parse_error
 16:1 131 0 fceb0bd3f236ea8e
 16:8 261 0 48b0cb2c8b5e1de7
 16:53 127 0 84c4d3c2617623c6
+
+=== 109 pattern/literal-member-object.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+6:2 127 0 01f0e27f3ae630d6
+8:1 131 0 e18293251f5655d2
+8:11 127 0 8e03e96fc4294173
 
 === 191 pattern/matrix/const-shadow/await-then-body.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb

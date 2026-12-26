@@ -12,7 +12,7 @@ use crate::typecheck::{Native, Project, link, text, typecheck_config, typescript
 /// svelte-check reports acorn's "Complex binding patterns require an initialization value" at 2:11.
 #[test]
 fn typecheck_reads_a_javascript_component_as_untyped_javascript() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let annotated = "<script>\n\tlet { n }: { n: number } = $props();\n</script>\n\n{n}\n";
     let page = |from: &str| {
         format!(
@@ -58,7 +58,8 @@ fn typecheck_reads_a_javascript_component_as_untyped_javascript() {
         format!("{}{}", text(&output.stdout), text(&output.stderr)),
         format!(
             "src/Annotated.svelte(2,6): error js_parse_error: Missing initializer in destructuring \
-             declaration\nhttps://svelte.dev/e/js_parse_error\n\
+             declaration (did you forget to add `lang=\"ts\"`?)\n\
+             https://svelte.dev/e/js_parse_error\n\
              src/Annotated.svelte(2,12): error TS8008: Type aliases can only be used in \
              TypeScript files.\n\
              src/DepPage.svelte(2,24): {}\n\
@@ -80,7 +81,7 @@ fn typecheck_reads_a_javascript_component_as_untyped_javascript() {
 /// relative path, is not checked. The expected lines are svelte-check 4.7.8's.
 #[test]
 fn typecheck_does_not_check_a_javascript_component_only_javascript_reaches() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let annotated = "<script>\n\tlet { n }: { n: number } = $props();\n</script>\n\n{n}\n";
     let importing = |from: &str| {
         format!("<script>\n\timport Annotated from \"{from}\";\n</script>\n\n<Annotated />\n")
@@ -129,7 +130,7 @@ fn typecheck_does_not_check_a_javascript_component_only_javascript_reaches() {
 /// svelte-check 4.7.8 prints it.
 #[test]
 fn typecheck_names_an_untyped_javascript_module_by_its_absolute_path() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let project = Project::new(&[
         ("app/rsvelte.config.json", &config),
         (
@@ -163,7 +164,7 @@ fn typecheck_names_an_untyped_javascript_module_by_its_absolute_path() {
 #[cfg(unix)]
 #[test]
 fn typecheck_reads_a_javascript_component_it_does_not_check_as_untyped() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let project = Project::new(&[
         ("app/rsvelte.config.json", &config),
         (
@@ -229,7 +230,7 @@ fn typecheck_reads_a_javascript_component_it_does_not_check_as_untyped() {
 #[cfg(unix)]
 #[test]
 fn typecheck_reads_a_package_component_it_does_not_check_as_untyped() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let project = Project::new(&[
         ("app/rsvelte.config.json", &config),
         (
@@ -270,7 +271,7 @@ fn typecheck_reads_a_package_component_it_does_not_check_as_untyped() {
 /// `allowJs`"). A name the component does not export is not reported at its import.
 #[test]
 fn typecheck_types_a_named_import_of_a_javascript_component() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let project = Project::new(&[
         ("rsvelte.config.json", &config),
         (

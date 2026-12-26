@@ -9,12 +9,13 @@ use rsvelte_kernel::computation::database::DocumentContext;
 use rsvelte_kernel::computation::file_facts::FileFacts;
 use rsvelte_kernel::computation::registry::Contribution;
 use rsvelte_kernel::diagnostics::Diagnostic;
+use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_lint_runner::catalog::Category;
 use rsvelte_lint_runner::rule::Reporter;
 use rsvelte_svelte_semantic::compiler_syntax_tree::CompilerSyntaxTree;
 use rsvelte_svelte_semantic::resolve::Resolution;
 use rsvelte_svelte_semantic::warnings::CompileWarnings;
-use rsvelte_svelte_syntax::syntax_tree::Component;
+use rsvelte_svelte_syntax::syntax_tree::{Component, TokenType};
 use rsvelte_typescript_semantic::globals::Declared;
 use rsvelte_typescript_semantic::semantic::Semantic;
 use rsvelte_typescript_tree::{ProgramIdentifier, Script, Tree};
@@ -227,6 +228,19 @@ impl<'a> File<'a> {
         match self.parsed {
             Source::Component(linted) => Some(linted.component),
             Source::Module(_) => None,
+        }
+    }
+
+    /// The component's tokens, each text split into words and the whitespace between them.
+    ///
+    /// # Panics
+    ///
+    /// For a module.
+    #[must_use]
+    pub fn tokens(&self) -> &'a Tokens<TokenType> {
+        match self.parsed {
+            Source::Component(linted) => linted.words(),
+            Source::Module(_) => panic!("a module has no component tokens"),
         }
     }
 

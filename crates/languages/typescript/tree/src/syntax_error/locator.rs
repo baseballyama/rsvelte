@@ -87,9 +87,9 @@ pub(super) enum Find {
     OptionalRest,
     /// The class accessor without a body whose key is the label.
     BodilessAccessor,
-    /// The node that declares the label as a name acorn reads without checking it: a class
-    /// expression's, a type parameter's, a mapped type's key, or a parameter of a signature or
-    /// of a function without a body.
+    /// The node that declares the label as a name acorn reads without checking it: a type
+    /// parameter's, a mapped type's key, or a parameter of a signature or of a function without
+    /// a body.
     UncheckedName,
     /// The function declaration whose body is the label, which acorn-typescript reports an
     /// implementation in an ambient context at; it reads a method's body without a check.
@@ -110,6 +110,10 @@ pub(super) enum Find {
     Home,
     /// The head of the innermost class member or parameter whose head holds the label.
     Head,
+    /// The type around the label that acorn-typescript reads without checking its names: an
+    /// annotation, type arguments, an assertion's type or an `implements` clause, and with
+    /// `parameters`, type parameters.
+    InType { parameters: bool },
 }
 
 impl Locator {
@@ -219,7 +223,6 @@ impl Locator {
             self.parameters_checked = parameters.contains_inclusive(self.label).then_some(checked);
         }
         let name = match kind {
-            AstKind::Class(it) if it.is_expression() => it.id.as_ref().map(|id| id.span),
             AstKind::TSTypeParameter(it) => Some(it.name.span),
             AstKind::TSMappedType(it) => Some(it.key.span),
             AstKind::BindingIdentifier(it) if self.parameters_checked == Some(false) => {
@@ -257,6 +260,16 @@ impl Locator {
                 && self.label.start < head.span.end
             {
                 self.head = Some(head);
+            }
+            return;
+        }
+        if let Find::InType { parameters } = self.find {
+            let held = match kind {
+                AstKind::TSTypeParameterDeclaration(it) if parameters => Some(it.span),
+                _ => unchecked_type(kind),
+            };
+            if self.found.is_none() && held.is_some_and(|t| t.contains_inclusive(self.label)) {
+                self.found = Some((kind.span().start, kind.ty()));
             }
             return;
         }
@@ -351,6 +364,19 @@ fn head(kind: AstKind<'_>) -> Option<Head> {
     Some(Head {
         span: oxc_span::Span::new(start, end.start),
         of,
+    })
+}
+
+/// The type `kind` holds whose names acorn-typescript reads without a check, where it holds one.
+fn unchecked_type(kind: AstKind<'_>) -> Option<oxc_span::Span> {
+    Some(match kind {
+        AstKind::TSTypeAnnotation(it) => it.span,
+        AstKind::TSTypeParameterInstantiation(it) => it.span,
+        AstKind::TSAsExpression(it) => it.type_annotation.span(),
+        AstKind::TSSatisfiesExpression(it) => it.type_annotation.span(),
+        AstKind::TSTypeAssertion(it) => it.type_annotation.span(),
+        AstKind::TSClassImplements(it) => it.span,
+        _ => return None,
     })
 }
 
