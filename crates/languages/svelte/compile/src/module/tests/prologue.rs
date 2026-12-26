@@ -97,7 +97,8 @@ fn a_string_that_opens_a_list_once_the_emit_erased_types_is_a_directive() {
             "export function f() {\n\t\"x\";\n\treturn 1;\n}\n",
         ),
         (
-            "export class A {\n\tdeclare x: number;\n\tm() {\n\t\ttype T = 1;\n\t\t\"s\";\n\t}\n}\n",
+            "export class A {\n\tdeclare x: number;\n\tm() {\n\t\ttype T = 1;\n\t\t\"s\";\n\t}\n\
+             }\n",
             "export class A {\n\tm() {\n\t\t\"s\";\n\t}\n}\n",
         ),
         // A string after what the emit keeps, or in parentheses, is none.

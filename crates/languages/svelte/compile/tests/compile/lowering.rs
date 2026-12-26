@@ -121,21 +121,29 @@ fn a_moved_directive_keeps_its_comments_and_its_mapping() {
             generate,
             ..rsvelte_svelte_compile::CompileOptions::default()
         };
-        let js = rsvelte_svelte_compile::compile(source, &options)
+        let javascript = rsvelte_svelte_compile::compile(source, &options)
             .expect("compiles")
             .js;
-        assert!(js.code.contains(expected), "{generate:?}:\n{}", js.code);
-        let line = js
+        assert!(
+            javascript.code.contains(expected),
+            "{generate:?}:\n{}",
+            javascript.code
+        );
+        let line = javascript
             .code
             .lines()
-            .position(|l| l.contains("\"use strict\""))
+            .position(|line| line.contains("\"use strict\""))
             .expect("printed");
-        let mappings = js.map.split("\"mappings\":\"").nth(1).expect("a map");
+        let mappings = javascript
+            .map
+            .split("\"mappings\":\"")
+            .nth(1)
+            .expect("a map");
         let segments = mappings.split(';').nth(line).expect("the line");
         assert!(
             !segments.is_empty(),
             "{generate:?}: the directive maps: {}",
-            js.map
+            javascript.map
         );
     }
 }
