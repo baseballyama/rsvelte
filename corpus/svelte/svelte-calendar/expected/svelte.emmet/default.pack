@@ -1,0 +1,67 @@
+# rsvelte pack 1
+=== 8 src/lib/components/calendar/Calendar.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/generic/ViewTransitionEffect.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/generic/crossfade/CrossfadeBoundary.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/generic/crossfade/CrossfadeProvider.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/docs/JSONEditorModal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/docs/NavBar.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/docs/SvgThing.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/docs/examples/CustomTheme.svelte	emmet.txt
+7 words
+
+=== 33 src/lib/docs/examples/CustomTrigger.svelte	emmet.txt
+3 words
+12:9 20 ed04bc975b8e59ef
+
+=== 8 src/lib/docs/examples/DarkTheme.svelte	emmet.txt
+7 words
+
+=== 33 src/lib/docs/examples/Formatting.svelte	emmet.txt
+5 words
+11:84 3 90696b8c36e09638
+
+=== 8 src/lib/docs/examples/InlineCalendar.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/docs/examples/QuickStart.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/docs/examples/StartAndEnd.svelte	emmet.txt
+0 words
+
+=== 84 src/lib/docs/examples/Store.svelte	emmet.txt
+8 words
+29:10 1 ccdb94657a59ab56
+29:26 1 8c5224b3e1eb733f
+29:34 38 c7ded97ae38c0931
+
+=== 8 src/routes/docs/examples.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/docs/props.svelte	emmet.txt
+0 words
+
+=== 59 src/routes/docs/quick-start.svelte	emmet.txt
+13 words
+22:31 1 f435746652e5b4d1
+27:99 3 984cee9fe24452ed
+
+=== 59 src/routes/index.svelte	emmet.txt
+4 words
+20:15 45 3e3d1cb391757c42
+20:34 1 7e5ef029b1d340cd
+

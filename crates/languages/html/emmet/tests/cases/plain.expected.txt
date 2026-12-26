@@ -1,0 +1,30 @@
+a
+	"a" "0-1" "" "" "<a href=\"${1}\">${0}</a>" "<a href=\"|\">|</a>"
+	"address" "0-1" "" "" "<address>${0}</address>" "<address>|</address>"
+	"article" "0-1" "" "" "<article>${0}</article>" "<article>|</article>"
+	"aside" "0-1" "" "" "<aside>${0}</aside>" "<aside>|</aside>"
+	"applet" "0-1" "" "" "<applet>${0}</applet>" "<applet>|</applet>"
+	"abbr" "0-1" "" "" "<abbr title=\"${1}\">${0}</abbr>" "<abbr title=\"|\">|</abbr>"
+	"acronym" "0-1" "" "" "<acronym title=\"${1}\">${0}</acronym>" "<acronym title=\"|\">|</acronym>"
+	"area" "0-1" "" "" "<area shape=\"${1}\" coords=\"${2}\" href=\"${3}\" alt=\"${0}\">" "<area shape=\"|\" coords=\"|\" href=\"|\" alt=\"|\">"
+ul>li
+	"ul>li" "0-5" "" "" "<ul>\n\t<li>${0}</li>\n</ul>" "<ul>\n\t<li>|</li>\n</ul>"
+	"link" "0-5" "" "" "<ul>\n\t<link rel=\"stylesheet\" href=\"${0}\">\n</ul>" "<ul>\n\t<link rel=\"stylesheet\" href=\"|\">\n</ul>"
+foo
+	"footer" "0-3" "" "" "<footer>${0}</footer>" "<footer>|</footer>"
+ul>l
+	"ul>l" "0-4" "" "" "<ul>\n\t<l>${0}</l>\n</ul>" "<ul>\n\t<l>|</l>\n</ul>"
+	"label" "0-4" "" "" "<ul><label for=\"${1}\">${0}</label></ul>" "<ul><label for=\"|\">|</label></ul>"
+	"legend" "0-4" "" "" "<ul>\n\t<legend>${0}</legend>\n</ul>" "<ul>\n\t<legend>|</legend>\n</ul>"
+	"li" "0-4" "" "" "<ul>\n\t<li>${0}</li>\n</ul>" "<ul>\n\t<li>|</li>\n</ul>"
+	"link" "0-4" "" "" "<ul>\n\t<link rel=\"stylesheet\" href=\"${0}\">\n</ul>" "<ul>\n\t<link rel=\"stylesheet\" href=\"|\">\n</ul>"
+	"lorem" "0-4" "" "" "<ul>Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro, tenetur assumenda, illum error, quo corrupti ipsa impedit dignissimos aspernatur ex nihil minima excepturi voluptate! Iste nostrum velit blanditiis quis officia.</ul>" "<ul>Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro, tenetur assumenda, illum error, quo corrupti ipsa impedit dignissimos aspernatur ex nihil minima excepturi voluptate! Iste nostrum velit blanditiis quis officia.</ul>"
+lorem
+	"lorem" "0-5" "" "" "Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro, tenetur assumenda, illum error, quo corrupti ipsa impedit dignissimos aspernatur ex nihil minima excepturi voluptate! Iste nostrum velit blanditiis quis officia." "Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro, tenetur assumenda, illum error, quo corrupti ipsa impedit dignissimos aspernatur ex nihil minima excepturi voluptate! Iste nostrum velit blanditiis quis officia."
+a:l
+	"a:l" "0-3" "" "" "<a:l>${0}</a:l>" "<a:l>|</a:l>"
+btn
+	"btn" "0-3" "" "" "<button>${0}</button>" "<button>|</button>"
+x:y
+	"x:y" "0-3" "" "" "<x:y>${0}</x:y>" "<x:y>|</x:y>"
+x:

@@ -28,6 +28,7 @@ export const acronyms = [
 	'TSX',
 	'UTF',
 	'VSX',
+	'Emmet',
 	'YAML',
 ];
 

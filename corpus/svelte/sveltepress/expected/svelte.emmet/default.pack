@@ -1,0 +1,502 @@
+# rsvelte pack 1
+=== 8 packages/create/template-js/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/create/template-ts/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/docs-site-bn/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/docs-site-bn/src/routes/guide/markdown/svelte-in-markdown/Counter.svelte	emmet.txt
+4 words
+
+=== 8 packages/docs-site-zh/src/routes/guide/markdown/svelte-in-markdown/Counter.svelte	emmet.txt
+2 words
+
+=== 8 packages/docs-site/src/routes/guide/markdown/svelte-in-markdown/Counter.svelte	emmet.txt
+3 words
+
+=== 8 packages/docsearch/src/Search.svelte	emmet.txt
+0 words
+
+=== 8 packages/example-blog/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/example-blog/src/routes/categories/[cat]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/example-blog/src/routes/posts/[slug]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/example-blog/src/routes/tags/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/example-blog/src/routes/tags/[tag]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/example-blog/src/routes/timeline/+page.svelte	emmet.txt
+0 words
+
+=== 34 packages/meilisearch/src/Search.svelte	emmet.txt
+5 words
+154:61 3 9060cd09150023b3
+
+=== 8 packages/theme-blog/src/components/AuthorCard.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-blog/src/components/AuthorProfile.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-blog/src/components/GiscusComments.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-blog/src/components/GlobalLayout.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-blog/src/components/MasonryGrid.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-blog/src/components/PageLayout.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-blog/src/components/Pagination.svelte	emmet.txt
+2 words
+
+=== 8 packages/theme-blog/src/components/PostCardFeatured.svelte	emmet.txt
+2 words
+
+=== 8 packages/theme-blog/src/components/PostCardLarge.svelte	emmet.txt
+2 words
+
+=== 8 packages/theme-blog/src/components/PostCardSmall.svelte	emmet.txt
+2 words
+
+=== 8 packages/theme-blog/src/components/PostHero.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-blog/src/components/PostLayout.svelte	emmet.txt
+1 words
+
+=== 8 packages/theme-blog/src/components/PostMeta.svelte	emmet.txt
+3 words
+
+=== 8 packages/theme-blog/src/components/PostNav.svelte	emmet.txt
+2 words
+
+=== 8 packages/theme-blog/src/components/ReadingProgress.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-blog/src/components/RelatedPosts.svelte	emmet.txt
+1 words
+
+=== 8 packages/theme-blog/src/components/SearchModal.svelte	emmet.txt
+2 words
+
+=== 8 packages/theme-blog/src/components/SideRail.svelte	emmet.txt
+3 words
+
+=== 8 packages/theme-blog/src/components/Sidebar.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-blog/src/components/TableOfContents.svelte	emmet.txt
+2 words
+
+=== 8 packages/theme-blog/src/components/TaxonomyHeader.svelte	emmet.txt
+1 words
+
+=== 8 packages/theme-blog/src/components/ThemeToggle.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-blog/src/components/Timeline.svelte	emmet.txt
+2 words
+
+=== 8 packages/theme-default/.sveltepress/live-code/LiveCode49474281849.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/.sveltepress/live-code/LiveCode5666bdf98c2.svelte	emmet.txt
+3 words
+
+=== 8 packages/theme-default/.sveltepress/live-code/LiveCode7bf64e1cddc.svelte	emmet.txt
+3 words
+
+=== 81 packages/theme-default/.sveltepress/live-code/LiveCode89fef1a4d71.svelte	emmet.txt
+6 words
+0:11 1 a2a46c6ee02d9e7b
+0:13 20 8221d41ac1da197c
+0:36 1 4102e682c4cfe67f
+
+=== 81 packages/theme-default/.sveltepress/live-code/LiveCodebaa49804eec.svelte	emmet.txt
+6 words
+0:11 1 a2a46c6ee02d9e7b
+0:13 20 8221d41ac1da197c
+0:36 1 4102e682c4cfe67f
+
+=== 8 packages/theme-default/__tests__/test.svelte	emmet.txt
+2 words
+
+=== 8 packages/theme-default/src/components/ActionButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/AjaxBar.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/Backdrop.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/CodeBlock.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/CopyCode.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/EditPage.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/Error.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/Expansion.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/GlobalLayout.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/GoogleAnalytics.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/Home.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/IconifyIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/InstallPkg.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/LastUpdate.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/Link.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/Logo.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/MobileSubNav.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/NavItem.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/Navbar.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/NavbarMobile.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/PageLayout.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/PageSwitcher.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/Sidebar.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/SidebarGroup.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/TabPanel.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/Tabs.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/Toc.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/ToggleDark.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/home/Feature.svelte	emmet.txt
+0 words
+
+=== 33 packages/theme-default/src/components/home/HeroCode.svelte	emmet.txt
+5 words
+22:9 36 2077e2bd715c9ea0
+
+=== 8 packages/theme-default/src/components/home/HeroImage.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/ActionLeft.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/ActionRight.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Apple.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/ArrowDown.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Banana.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Close.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Copy.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/CopyDone.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Discord.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Edit.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/External.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Github.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Grapes.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Home.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Markdown.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Menu.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/MenuOpen.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Moon.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/More.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/NavArrowDown.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Next.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Peach.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/PointLeft.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/PointRight.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Prev.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Refresh.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Sun.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Svelte.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/SvelteWithColor.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/SystemDefault.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/TocClose.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/TocMenu.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Tomato.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Up.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/Watermelon.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/logos/Bun.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/logos/BunWithColor.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/logos/Npm.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/logos/NpmWithColor.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/logos/Pnpm.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/logos/PnpmWithColor.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/logos/Yarn.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/icons/logos/YarnWithColor.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/pwa/Btn.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/pwa/Prompt.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/pwa/Pwa.svelte	emmet.txt
+0 words
+
+=== 8 packages/theme-default/src/components/pwa/ReloadPrompt.svelte	emmet.txt
+0 words
+
+=== 1129 packages/twoslash/__tests__/test-result.svelte	emmet.txt
+278 words
+1:1523 20 0eff5ac9ab9db4e5
+1:1542 1 85fbbfcbbcbb9890
+1:1550 1 4fc930f8f6066701
+1:1554 1 13ae8b56707f478d
+1:1588 1 9c4a8e25bba72f56
+2:32 1 e6f04bc46ee49108
+3:31 1 7aa6cf67d9546967
+3:43 38 6a49a46fe5f2c725
+3:63 9 065504cff4f52ac6
+3:71 19 0f934d29e0024efa
+3:104 1 f98f10e10812b04a
+4:6 1 12342290950d4233
+4:45 2 4449b30d69dacc8a
+4:47 20 d6464b55f7064732
+4:59 1 16803c0c8466b6ff
+5:26 1 4d45d36bba6fef05
+5:39 1 99eae9666137dcae
+6:36 1 1bda5b2f998b278e
+9:168 1 e15a04bb07c2ee38
+9:181 20 fe310977906aed6f
+12:168 1 41ef80cba230d2d5
+12:181 20 c8265b6f8bdaa81a
+20:323 1 a3f6a4d23cbf9f59
+24:323 1 e366d670a1ac1456
+26:1021 20 f6f83d507b43b77b
+26:1040 1 3fee7a0cea8e7276
+26:1048 1 43473a623a6d5f23
+26:1052 1 a152489bff5e05e4
+26:1086 1 abd0e04076253517
+27:32 1 d6d1a35e28e43427
+28:31 1 62198bead0092b4d
+28:43 38 fb9a949a01354b56
+28:63 9 b216b94d96c66c76
+28:71 19 4d687da1d0266c26
+28:104 1 c9ac2e0b00320242
+29:6 1 aecd300afb802cc8
+29:45 2 8dbd2f83cb306209
+29:47 20 e5620692f24fc362
+29:59 1 3fe526eb7825744e
+30:26 1 22e42652075208ae
+30:39 1 4a157773487628a5
+31:36 1 aaefb4cc343fa510
+32:863 20 9f1363c5d53ab046
+32:878 1 54cd6a0ec4390cd9
+
+=== 8 packages/twoslash/__tests__/test-ts.svelte	emmet.txt
+4 words
+
+=== 8 packages/twoslash/__tests__/test.svelte	emmet.txt
+3 words
+
+=== 8 packages/twoslash/src/components/Floating.svelte	emmet.txt
+0 words
+
+=== 8 packages/twoslash/src/components/FloatingWrapper.svelte	emmet.txt
+0 words
+
+=== 1812 packages/vite/__tests__/real-world.svelte	emmet.txt
+496 words
+1:13 1 a3a650e32da9a899
+1:29 1 5520965693f98977
+20:1483 1 b60af9d9576f615a
+21:9 20 a6e768674cfc2fec
+23:15 20 561d1d2f8eb5a92f
+24:3 1 582db0e839e59f3c
+24:23 20 9a8dcecf6488215f
+28:1676 1 7172fcb78964db1a
+29:9 20 fc54fc845526c050
+31:15 20 b48df62ae326f736
+32:3 1 62b194188c13dc87
+32:23 20 06bfb4d53de8430c
+64:197 1 c727db652d4aebaf
+66:197 2 604f7d535fc1672f
+67:135 20 1f70865db393665f
+68:135 25 3c6158890b9b5a04
+86:197 1 2feaf148c5b6c950
+86:378 1 d316b50b8a094a6f
+88:195 20 3f86abc0fa13ac5a
+119:80 1 41b4950f1d9f0ca8
+138:46 1 a90eab76b7898c07
+149:498 1 50769a4450d0e2ab
+158:17 1 d9b8ec2cb71a3c8a
+168:625 1 7caa5f8d17c7d8b5
+170:498 1 dc1f89ba95cf2e7e
+179:16 3 ffea45ee3f909072
+186:1577 20 315ead1711157766
+186:1596 1 55db1d01005b04fe
+186:1604 1 641ea068cdb6e57b
+186:1608 1 0c783cf370eba7d1
+186:1642 1 c4c059b48cdaee77
+187:32 1 99593a475574dcd3
+188:31 1 7b952eaa8e01f74e
+188:43 38 f4eb3db5509c7ff7
+188:63 9 e3c369caf1be16dd
+188:71 19 a5bdcc27de86717f
+188:104 1 98a7205b5eb98cf3
+189:6 1 6656154bd34894f6
+189:45 2 bf7b1b12c7dd253c
+189:47 20 1745dc48c88e4fdf
+189:59 1 a0835d4514db83d7
+190:26 1 8ba71aec3bb10c61
+190:39 1 a8121e114806751a
+191:36 1 272350448d0ae556
+194:166 1 b7f89d78ad2c2523
+194:179 20 18455f2b3e8a20ca
+197:166 1 8feb5198ad24b644
+197:179 20 16ce1bec56d14b84
+205:323 1 53b1322c09d6d462
+209:323 1 168be922ec160ea6
+211:1143 20 4bf4ade25f41b618
+211:1162 1 320ae54ebe3fb393
+211:1170 1 88f80dcc4f150f4c
+211:1174 1 01f4eb3e04d7f0b8
+211:1208 1 3936b3984c9669c6
+212:32 1 17c69a25057852e9
+213:31 1 038ae46579f63e0a
+213:43 38 f51a09efeb6fc032
+213:63 9 23d0dfcefe16549e
+213:71 19 176e74c470845dfa
+213:104 1 833714e5867a8a2c
+214:6 1 4b12f6b438186ac5
+214:45 2 fb0e74b0c05cf7d6
+214:47 20 dd4c3f29a2d4c4a8
+214:59 1 c6424cd28be3db5a
+215:26 1 fda8f8acd047022d
+215:39 1 c154b36ca7b17c64
+216:36 1 4ad41f696c81e4ba
+

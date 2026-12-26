@@ -10,7 +10,7 @@ runtime functions they name. Node is optional.
 | Host            | Who uses it                                                    | Interface                                          |
 | --------------- | -------------------------------------------------------------- | -------------------------------------------------- |
 | `command_line/` | People running rsvelte in a terminal, and toolchain developers | The native `rsvelte` and `rsvelte-dev` executables |
-| `browser/`      | `rsvelte/compiler` in a browser, and the site's playground     | JavaScript bindings to WebAssembly                 |
+| `browser/`      | The npm package in a browser, and the site's playground        | JavaScript bindings to WebAssembly                 |
 
 A host knows no language. It installs the plugins' extensions and runs their tasks; a page
 installs them without a file system, and shows each artifact a task computed through the
@@ -96,11 +96,19 @@ registers its tools. See [the corpus guide](../../corpus/README.md) for oracle c
 
 ## Browser / WebAssembly
 
-The browser host exposes Rust functions to JavaScript through `wasm-bindgen`. Built without its
-default `playground` feature, the host becomes the WebAssembly module of the npm package's
-`rsvelte/compiler`. Its `compile` and `compileModule` return the result of the package's native
-module as JSON. A browser build imports the package's browser entry, which runs
-the WebAssembly module; in Node, the package runs it where the native module does not load.
+The browser host exposes Rust functions to JavaScript through `wasm-bindgen`. The npm package
+builds three WebAssembly modules from it, without the default `playground` feature:
+
+- With the `compiler` feature, the module of `@rsvelte/rsvelte/compiler`. In Node, the package also
+  runs it where the native module does not load.
+- With the `tools` feature, the module of `@rsvelte/rsvelte/format` and `@rsvelte/rsvelte/lint`:
+  oxfmt and oxlint with [the Svelte formatter and linter](oxc_extension/src/lib.rs), as in the
+  command line. It has no Node, so it runs no JS plugin and sorts no Tailwind CSS class.
+- With the `check` feature, the module of `@rsvelte/rsvelte/check-files`. It projects the components
+  to TypeScript for the checker `@tsrs/wasm`, and maps the checker's diagnostics back.
+
+The functions return the results of the package's native module as JSON. A browser build imports the
+package's browser entries, which run the modules.
 `node --run generate -- --dev` from `apps/rsvelte/` builds it, and `node --run test:wasm` and
 `node --run test:browser` test it.
 

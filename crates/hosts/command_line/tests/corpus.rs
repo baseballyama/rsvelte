@@ -516,6 +516,7 @@ fn compared(conformance: rsvelte_corpus::Conformance) -> rsvelte_corpus::Conform
         .compare("svelte.format/project")
         .compare("svelte.folding/default")
         .compare("svelte.completion/default")
+        .compare("svelte.emmet/default")
         .compare("svelte.css-colors/default")
         .compare("svelte.css-folding/default")
         .compare("svelte.css-highlight/default")

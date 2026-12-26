@@ -1,0 +1,591 @@
+# rsvelte pack 1
+=== 104 demos/plaintext-editor/src/App.svelte	emmet.txt
+8 words
+7:14 1 b845ab799cc5d66a
+7:19 4 5b4442d288cc21ab
+7:29 1 a9ed88dd578d8247
+9:20 1 e539a7f8bab0f8f3
+
+=== 8 demos/plaintext-editor/src/PlainTextComposer.svelte	emmet.txt
+0 words
+
+=== 333 demos/playground-lite/src/App.svelte	emmet.txt
+39 words
+24:11 1 3c59f894fd5de229
+24:15 1 6ed7ab4fae75975d
+24:36 1 ec0ae41606d36d1a
+26:20 1 4fe081f12d7b1b43
+32:22 1 61071056e553c6a8
+35:6 1 4fe159ceca37ab15
+35:23 3 0a58e2083d660646
+35:28 1 2814852b3c846b2b
+38:31 1 08d78e7d6238c4f3
+38:47 1 e07db02aa4134ede
+38:62 1 3c0bcdbf72436984
+38:76 3 15727e002221001c
+39:22 1 0d4ddfafaafbfcd8
+
+=== 8 demos/playground-lite/src/InsertImageDialog.svelte	emmet.txt
+4 words
+
+=== 8 demos/playground-lite/src/RichTextComposer.svelte	emmet.txt
+0 words
+
+=== 8 demos/playground-lite/src/ToolbarPlayground.svelte	emmet.txt
+0 words
+
+=== 8 demos/playground-lite/src/settings/Settings.svelte	emmet.txt
+0 words
+
+=== 8 demos/playground-lite/src/ui/Switch.svelte	emmet.txt
+0 words
+
+=== 209 demos/playground/src/App.svelte	emmet.txt
+22 words
+24:11 1 3c59f894fd5de229
+24:15 1 6ed7ab4fae75975d
+25:20 1 27335f32aae2f447
+30:31 1 fcda0fe3939e6bb9
+30:47 1 9eb37806a9e5e3f6
+30:62 1 4689da7c986f26ce
+30:76 3 f0f543396380dfe2
+31:22 1 a23c5d408e9c93fc
+
+=== 8 demos/playground/src/RichTextComposer.svelte	emmet.txt
+0 words
+
+=== 8 demos/playground/src/ToolbarPlayground.svelte	emmet.txt
+0 words
+
+=== 8 demos/playground/src/settings/Settings.svelte	emmet.txt
+0 words
+
+=== 83 demos/qalam/src/App.svelte	emmet.txt
+9 words
+24:31 1 a8474f0bef788d0e
+24:41 4 1798e0f444ee69f1
+24:52 3 42447f9c5431f272
+
+=== 8 demos/qalam/src/lib/Editor.svelte	emmet.txt
+1 words
+
+=== 34 demos/qalam/src/lib/InsertImageDialog.svelte	emmet.txt
+6 words
+173:66 4 cc4f2d227e2f19c1
+
+=== 8 demos/qalam/src/lib/Settings.svelte	emmet.txt
+2 words
+
+=== 34 demos/qalam/src/lib/Sidebar.svelte	emmet.txt
+12 words
+75:10 2 99b1551e864de0cf
+
+=== 8 demos/qalam/src/lib/Toolbar.svelte	emmet.txt
+0 words
+
+=== 81 demos/richtext-editor/src/App.svelte	emmet.txt
+8 words
+9:20 4 f5f4d5cf41ffdc07
+9:30 1 8fbb35b4b6ca55e4
+11:22 1 cebf7a3f96fba729
+
+=== 8 demos/sveltekit/src/RichTextComposer.svelte	emmet.txt
+0 words
+
+=== 32 demos/sveltekit/src/routes/+page.svelte	emmet.txt
+6 words
+9:20 1 e539a7f8bab0f8f3
+
+=== 8 packages/svelte-lexical/src/lib/components/actionbar/ActionBar.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/actionbar/ExportButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/actionbar/ImportButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/actionbar/ReadonlyButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/button/CloseCircleButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPicker.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPickerDialog.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPickerDropDown.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/colorpicker/MoveWrapper.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/contextmenu/ContextMenu.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/contextmenu/TypeAheadMenu.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/dialog/ModalDialog.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDown.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItem.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItems.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/input/FileInput.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/input/NumberInput.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/input/TextInput.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/portal/Portal.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/generic/theme/ThemeImage.svelte	emmet.txt
+0 words
+
+=== 9 packages/svelte-lexical/src/lib/components/generic/theme/ThemeSelector.svelte	emmet.txt
+30 words
+
+=== 33 packages/svelte-lexical/src/lib/components/richtext/RichTextComposer.svelte	emmet.txt
+2 words
+59:41 1 c1aa8732131d6c22
+
+=== 8 packages/svelte-lexical/src/lib/components/richtext/ToolbarRichText.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BlockFormatDropDown.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BulletDropDrownItem.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CheckDropDrownItem.svelte	emmet.txt
+1 words
+
+=== 33 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CodeDropDrownItem.svelte	emmet.txt
+1 words
+20:33 1 61d62e58c002455a
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/HeadingDropDownItem.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/NumberDropDrownItem.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/ParagraphDropDownItem.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/QuoteDropDrownItem.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/BoldButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/CodeLanguageDropDown.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/CodeThemeShikiDropDown.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/Divider.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/DropDownAlign.svelte	emmet.txt
+4 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/DropDownBackColorPicker.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/DropDownTextColorPicker.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/FontFamilyDropDown.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/FontSizeDropDown.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/FontSizeEntry.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/FormatCodeButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertBlueskyDropDownItem.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertColumnLayoutDropDownItem.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertDropDown.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertHRDropDownItem.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertImageDropDownItem.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertTableDropDownItem.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertTweetDropDownItem.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertYoutubeDropDownItem.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/InsertLink.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/ItalicButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/ClearFormattingDropDownItem.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/MoreStylesDropDown.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/StrikethroughDropDownItem.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SubscriptDropDownItem.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SuperscriptDropDownItem.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/RedoButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/ShortcutsPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/StateStoreRichTextUpdator.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/StrikethroughButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/Toolbar.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/UnderlineButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/UndoButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	emmet.txt
+3 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertColumnsDialog.svelte	emmet.txt
+3 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageDialog.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageUploadedDialogBody.svelte	emmet.txt
+2 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageUriDialogBody.svelte	emmet.txt
+2 words
+
+=== 33 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	emmet.txt
+2 words
+54:41 1 b8b2a5dd1ef0d8c5
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	emmet.txt
+2 words
+
+=== 8 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	emmet.txt
+3 words
+
+=== 8 packages/svelte-lexical/src/lib/core/Composer.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/ContentEditable.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/Decorator.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/NestedComposer.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/AutoFocusPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPluginCore.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/BlockWithAlignableContents.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/CheckListPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/CodeActionMenuPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/CopyButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/PrettierButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeHighlightPrismPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeHighlightShikiPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/ColumnsLayout/ColumnLayoutPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuItem.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuPlugin.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/HashtagPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/HistoryPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/HorizontalRuleComponent.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/HorizontalRulePlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorCollaborationPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorHistoryPlugin.svelte	emmet.txt
+0 words
+
+=== 34 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	emmet.txt
+4 words
+380:30 1 23921887fadbcbeb
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/Image/ImagePlugin.svelte	emmet.txt
+0 words
+
+=== 59 packages/svelte-lexical/src/lib/core/plugins/Image/ImageResizer.svelte	emmet.txt
+2 words
+265:9 1 b7e3dc3edc6b7c2f
+265:17 1 f8c2890fca92bb86
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/KeywordPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/ListPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/MarkdownShortcut/MarkdownShortcutPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/OnChangePlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/PlaceHolder.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/PlainTextPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/RichTextPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/SharedHistoryPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/TabIndentationPlugin.svelte	emmet.txt
+0 words
+
+=== 87 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenu.svelte	emmet.txt
+29 words
+609:37 1 262b85891c47c993
+622:18 1 4089a0f5fabbe07d
+635:21 1 704ba8e62f2eb61b
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenuPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/Table/TableCellResizerPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/Table/TableHoverActionPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/Table/TablePlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/TreeView/CommandsLog.svelte	emmet.txt
+0 words
+
+=== 35 packages/svelte-lexical/src/lib/core/plugins/TreeView/TreeView.svelte	emmet.txt
+14 words
+664:44 1 5e2998fe0b44beb8
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/TreeView/TreeViewPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsCollaboration.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsFocusTracking.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsHistory.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditor.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditorPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/link/LinkPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/twitter/TweetComponent.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/twitter/TwitterPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/youtube/YouTubeComponent.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/lib/core/plugins/youtube/YoutubePlugin.svelte	emmet.txt
+0 words
+
+=== 108 packages/svelte-lexical/src/routes/+page.svelte	emmet.txt
+17 words
+22:7 20 dc4bc6445e3f1581
+22:17 4 d1a94b2ceb88bf09
+22:28 3 16d3b35036926486
+26:5 1 ef37afe9294fdf6c
+
+=== 8 packages/svelte-lexical/src/routes/GitHubButton.svelte	emmet.txt
+3 words
+
+=== 8 packages/svelte-lexical/src/routes/PlaygroundButton.svelte	emmet.txt
+2 words
+
+=== 8 packages/svelte-lexical/src/routes/RichTextComposer.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/routes/RichTextToolbar.svelte	emmet.txt
+0 words
+
+=== 1011 packages/svelte-lexical/src/routes/examples/+page.svelte	emmet.txt
+159 words
+13:20 1 04c91cd81a925a47
+21:20 1 ed02ba45912d002e
+21:25 4 4a5663ed96ea4256
+23:23 4 ca6398ec41e16a87
+25:27 1 f3f43734a89db79f
+25:78 1 740ae455df5ec053
+34:24 4 0a5207e3b9d8d95d
+35:28 4 0ef738ec32430d2e
+35:43 2 4d5cad6139000b50
+41:24 4 ea03cc89ec81aa67
+43:22 4 f78f8b4b29fd0eb2
+43:38 1 82f5069fc110df6d
+54:50 3 cae42f8908405c8a
+54:55 4 76aaab769f6e5d24
+54:70 4 3378c3a72dc06754
+63:24 4 630453f54bc02cc9
+66:21 4 74a9a9fd2016c5a5
+69:50 1 7cfe3a04f2ee489f
+76:24 4 f506a59e2624c216
+76:41 1 f090d066cfb6508d
+79:21 4 dfc087fad8540934
+79:45 3 3efccb8c2da3853f
+79:50 1 14617d71e442ca35
+79:76 1 a52b3325f1b3142b
+80:40 1 5e287ebb7bcabc9e
+80:70 9 3747f3af8a0ba175
+81:27 9 24df65a6a2c35316
+81:31 3 47cedc48492d843f
+83:50 1 50d22337a0cf403b
+85:20 1 ff05988bb114090b
+85:29 1 74180364a5e6a84f
+85:38 20 25f45d3020d7c97c
+85:43 1 ff55f0ff0c01f9f5
+85:54 1 81827507092373f8
+86:15 3 6bad9d56fa7ad924
+86:54 4 f8e26b52f512eeae
+89:15 1 773192aa25f4aadc
+89:20 1 3275cc89ebaed00c
+89:38 1 1d05c556cc2b2d6f
+89:57 1 d1552f6756048c3d
+
+=== 8 packages/svelte-lexical/src/routes/examples/Composer1PlainText.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/routes/examples/Composer1Toolbar.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/routes/examples/Composer2RichTextBasic.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/routes/examples/Composer2Toolbar.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/routes/examples/Composer3RichTextAdv.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/routes/examples/Composer3Toolbar.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/routes/examples/Composer4RTLinks.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/routes/examples/Composer4Toolbar.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/routes/examples/Composer5Code.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte-lexical/src/routes/examples/Composer5Toolbar.svelte	emmet.txt
+0 words
+
+=== 33 packages/svelte-lexical/src/routes/examples/html/+page.svelte	emmet.txt
+2 words
+30:15 1 9d9ba602b7aa4cd0
+
+=== 8 packages/svelte-lexical/src/routes/examples/html/RichTextComposer.svelte	emmet.txt
+0 words
+

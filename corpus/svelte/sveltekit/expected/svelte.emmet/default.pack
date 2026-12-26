@@ -1,0 +1,1790 @@
+# rsvelte pack 1
+=== 8 packages/adapter-netlify/test/apps/basic/src/routes/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/adapter-netlify/test/apps/basic/src/routes/greeting/[name]/+page.svelte	emmet.txt
+0 words
+
+=== 57 packages/adapter-netlify/test/apps/edge/src/routes/treeshake-server/+page.svelte	emmet.txt
+7 words
+0:30 36 60669164271ffaca
+0:34 1 980a32f14723f82c
+
+=== 8 packages/adapter-netlify/test/apps/split/src/routes/+error.svelte	emmet.txt
+3 words
+
+=== 8 packages/adapter-netlify/test/apps/split/src/routes/dynamic/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/adapter-node/test/apps/basic/src/routes/+page.svelte	emmet.txt
+1 words
+
+=== 56 packages/adapter-static/test/apps/prerendered/src/routes/public-env/+page.svelte	emmet.txt
+5 words
+5:17 1 e0758dd08951065d
+8:26 1 6c2fc3723c4da3d3
+
+=== 8 packages/adapter-static/test/apps/spa/src/routes/+error.svelte	emmet.txt
+0 words
+
+=== 8 packages/adapter-static/test/apps/spa/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/adapter-static/test/apps/spa/src/routes/+page.svelte	emmet.txt
+4 words
+
+=== 8 packages/adapter-static/test/apps/spa/src/routes/about/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/adapter-static/test/apps/spa/src/routes/fallback/[...rest]/+page.svelte	emmet.txt
+4 words
+
+=== 32 packages/adapter-vercel/test/apps/basic/src/routes/+page.svelte	emmet.txt
+7 words
+3:35 1 08041e9b31608b24
+
+=== 8 packages/adapter-vercel/test/apps/basic/src/routes/deep/nested/route/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/adapter-vercel/test/apps/basic/src/routes/isr/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/adapter-vercel/test/apps/basic/src/routes/isr/[slug]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/adapter-vercel/test/apps/basic/src/routes/prerendered/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/adapter-vercel/test/apps/basic/src/routes/server-data/+page.svelte	emmet.txt
+0 words
+
+=== 33 packages/adapter-vercel/test/apps/split/src/routes/+page.svelte	emmet.txt
+7 words
+3:27 20 9254d12344fbc3ba
+
+=== 58 packages/adapter-vercel/test/apps/split/src/routes/a/+page.svelte	emmet.txt
+14 words
+0:33 20 3937bfa8ff15a540
+0:71 1 6b4799fa7606bc09
+
+=== 8 packages/enhanced-img/test/Input.svelte	emmet.txt
+0 words
+
+=== 9 packages/enhanced-img/test/Output.svelte	emmet.txt
+18 words
+
+=== 8 packages/enhanced-img/test/apps/basics/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/enhanced-img/test/apps/basics/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/enhanced-img/test/apps/basics/src/routes/image.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/src/core/sync/create_manifest_data/test/samples/named-layouts/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/src/core/sync/create_manifest_data/test/samples/prerendered-dual-route/x/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/src/core/sync/write_types/test/slugs-layout-not-all-pages-have-load/+layout.svelte	emmet.txt
+4 words
+
+=== 8 packages/kit/src/runtime/components/error.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/src/runtime/components/layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/src/runtime/components/root.svelte	emmet.txt
+0 words
+
+=== 33 packages/kit/test/apps/async/src/routes/+error.svelte	emmet.txt
+9 words
+12:23 1 471c7e276f1d6ac3
+
+=== 8 packages/kit/test/apps/async/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/fork/+page.svelte	emmet.txt
+5 words
+
+=== 8 packages/kit/test/apps/async/src/routes/plain-lib/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/batch-redirect/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/dev/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/error-hydration/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/as-value/Form.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/file-upload/+page.svelte	emmet.txt
+4 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/for-duplicate/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/imperative/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/native-result/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/preflight-for/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/preflight-pending/+page.svelte	emmet.txt
+5 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/destination/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/requested/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/reset-id/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/reset-on-redirect/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/select-untouched/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/set-ssr/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/skip-submit/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/snapshot/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/page2/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/submitter/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+error.svelte	emmet.txt
+6 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/touched/+page.svelte	emmet.txt
+7 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/form/underscore/+page.svelte	emmet.txt
+0 words
+
+=== 9 packages/kit/test/apps/async/src/routes/remote/form/validate/+page.svelte	emmet.txt
+10 words
+
+=== 155 packages/kit/test/apps/async/src/routes/remote/form/value/+page.svelte	emmet.txt
+23 words
+4:15 3 1bac2bad5fe9e65e
+13:8 1 d8a12810eb4309a8
+18:8 1 9d97f12a0710900e
+22:8 1 5fcba003d7ccc977
+38:13 3 4045aeb483716b5f
+41:17 1 a97da584fb677036
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/isomorphic-caching/+page.svelte	emmet.txt
+4 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/live-error-seed/[key]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/live-ssr-value/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/live-terminal/+page.svelte	emmet.txt
+4 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/live-terminal/target/+page.svelte	emmet.txt
+0 words
+
+=== 35 packages/kit/test/apps/async/src/routes/remote/live/+page.svelte	emmet.txt
+18 words
+107:70 1 b4ac052d53b8b487
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/prerender/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/prerender/functions-only/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/private-query/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/query-redirect/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/redirected/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/query-runtime-errors/not-tracked/+page.svelte	emmet.txt
+6 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/redirect-external/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/requested-limit/[key]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/reserved/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/server-action/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/server-endpoint/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/server-load-command/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/remote/transport-status/+page.svelte	emmet.txt
+3 words
+
+=== 34 packages/kit/test/apps/async/src/routes/remote/validation/+page.svelte	emmet.txt
+21 words
+91:21 2 eb1238203e7a776e
+
+=== 8 packages/kit/test/apps/async/src/routes/server-error-boundary/+layout.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/async/src/routes/server-error-boundary/+page.svelte	emmet.txt
+4 words
+
+=== 8 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+error.svelte	emmet.txt
+5 words
+
+=== 8 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+page.svelte	emmet.txt
+5 words
+
+=== 8 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+error.svelte	emmet.txt
+4 words
+
+=== 8 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+page.svelte	emmet.txt
+6 words
+
+=== 33 packages/kit/test/apps/basics/src/routes/+error.svelte	emmet.txt
+9 words
+10:23 1 489947048738369f
+
+=== 33 packages/kit/test/apps/basics/src/routes/accessibility/+layout.svelte	emmet.txt
+1 words
+0:16 15 d0ee5cd0a076cf87
+
+=== 8 packages/kit/test/apps/basics/src/routes/accessibility/a/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/b/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/accessibility/b/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/other/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/page-with-input/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/accessibility/c/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/actions/cross-page/destination/+error.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/actions/cross-page/redirected/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+error.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+error.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte	emmet.txt
+0 words
+
+=== 33 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/+page.svelte	emmet.txt
+5 words
+0:16 20 c041495eaba61c24
+
+=== 85 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-afternavigate/+page.svelte	emmet.txt
+10 words
+9:77 1 8c869ffca3a8c79d
+11:48 15 c1e8f57ae7c61459
+16:85 15 a220c6b3cb03cc02
+
+=== 59 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-onmount/+page.svelte	emmet.txt
+9 words
+10:77 1 b892c81bf8736d9c
+12:48 15 bdc90b6ed1891640
+
+=== 34 packages/kit/test/apps/basics/src/routes/anchor/+page.svelte	emmet.txt
+26 words
+0:16 20 c041495eaba61c24
+
+=== 134 packages/kit/test/apps/basics/src/routes/anchor/anchor/+page.svelte	emmet.txt
+21 words
+0:77 1 beb8e8a7c1aaf93c
+2:48 15 160b0df0ec52f8f9
+5:48 15 645b52ddbd0a3561
+8:67 15 d06f74accf019299
+11:81 15 c3bbbdbf172b8778
+
+=== 8 packages/kit/test/apps/basics/src/routes/app-environment/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/app-manifest/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/asset-import/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/asset-preload/+page.svelte	emmet.txt
+0 words
+
+=== 32 packages/kit/test/apps/basics/src/routes/caching/+page.svelte	emmet.txt
+7 words
+0:32 3 166926ffa5b6df30
+
+=== 57 packages/kit/test/apps/basics/src/routes/caching/server-data/+page.svelte	emmet.txt
+8 words
+0:15 38 3d59995b90b45ffe
+0:46 3 1f583841e4fd8108
+
+=== 8 packages/kit/test/apps/basics/src/routes/cookies/collect-without-re-escaping/+page.svelte	emmet.txt
+0 words
+
+=== 33 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag-multiple/+page.svelte	emmet.txt
+6 words
+23:30 1 2f566f8360c94f48
+
+=== 33 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag/+page.svelte	emmet.txt
+6 words
+17:30 1 3d83873a38ea4710
+
+=== 205 packages/kit/test/apps/basics/src/routes/css/+page.svelte	emmet.txt
+12 words
+7:29 4 eff9fe87f3515eac
+7:32 1 1099c6eb3fdac375
+9:34 4 a70a460a697ad2bd
+9:37 1 2d6fa02fe5316d32
+11:33 4 3988c46a5f4e28ac
+11:36 1 93f96f5dd69281c4
+13:26 4 46ce91a0802435f7
+13:29 1 aaaa71d5bcb55941
+
+=== 8 packages/kit/test/apps/basics/src/routes/css/dynamic/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/css/dynamic/Dynamic.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/css/encöded/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/css/other/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/cyclical-dynamic-import/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-code/+page.svelte	emmet.txt
+0 words
+
+=== 108 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/+page.svelte	emmet.txt
+7 words
+19:44 3 f5745f396f639878
+19:49 1 757b31f56832dca4
+19:62 3 f840c420d76a01bb
+19:67 2 b7881f252e706d16
+
+=== 8 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/slow-navigation/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/target/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+page.svelte	emmet.txt
+0 words
+
+=== 33 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/target/+page.svelte	emmet.txt
+8 words
+0:36 36 1d708ba6c9b8dcbb
+
+=== 33 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/target/+page.svelte	emmet.txt
+8 words
+0:37 36 f6e2960f0529367e
+
+=== 8 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/new/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/target/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/data-sveltekit/replacestate/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/target/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/delete-route/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/encoded/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/encoded/@[username]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+82d7]/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+d83e][u+dd2a]/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+23]/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+25]/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+2f]/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3a]-[x+29]/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3c]/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3f]/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x][x+3c][y]/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/encoded/苗条/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/endpoint-output/actions-with-endpoint/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/endpoint-output/fallback-with-page/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/endpoint-output/post-only-with-page/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/env/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/clientside/+page.svelte	emmet.txt
+0 words
+
+=== 32 packages/kit/test/apps/basics/src/routes/errors/endpoint-shadow-not-ok/+page.svelte	emmet.txt
+4 words
+0:13 4 7de41891226d6ddf
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/error-html/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/error-in-handle/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/invalid-load-response/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/kind/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/load-error-page-options/+error.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/module-scope-client/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/module-scope-server/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+error.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/nope/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+error.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+page.svelte	emmet.txt
+4 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/get-explicit/+page.svelte	emmet.txt
+6 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/serverside/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/errors/stack-trace/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/get-request-event/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/get-request-event/with-error/+error.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/get-request-event/with-message/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/goto/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/goto/no-such-route/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/goto/testentry/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/goto/testfinish/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/goto/teststart/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/headers/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/iframes/+page.svelte	emmet.txt
+0 words
+
+=== 32 packages/kit/test/apps/basics/src/routes/iframes/nested/child/+page.svelte	emmet.txt
+3 words
+0:18 1 0ee132b17762db2e
+
+=== 8 packages/kit/test/apps/basics/src/routes/iframes/nested/parent/+page.svelte	emmet.txt
+0 words
+
+=== 106 packages/kit/test/apps/basics/src/routes/ignored-files/+page.svelte	emmet.txt
+14 words
+1:67 1 6e11bad1d617bb15
+1:70 36 c2a7df22059147cb
+1:74 1 1eb4164e3a6aa967
+1:87 5 cb3a37531db5f14c
+
+=== 8 packages/kit/test/apps/basics/src/routes/init-hooks/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/init-hooks/navigate/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/interactivity/toggle-element/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/keepfocus/+page.svelte	emmet.txt
+0 words
+
+=== 56 packages/kit/test/apps/basics/src/routes/load/accumulated/+page.svelte	emmet.txt
+4 words
+0:57 2 eefccade8e1b45c8
+1:63 2 67f1672d539404cb
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/devalue/+page.svelte	emmet.txt
+0 words
+
+=== 56 packages/kit/test/apps/basics/src/routes/load/dynamic-import-styles/_/Thing.svelte	emmet.txt
+3 words
+0:23 4 9b2638c8b8d62122
+0:26 1 5f08eb60e6082d59
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/fetch-cache-control/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/fetch-external-non-canonical/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/fetch-no-body/+page.svelte	emmet.txt
+0 words
+
+=== 58 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+layout.svelte	emmet.txt
+2 words
+13:11 1 14f8ff8e1e1851e9
+20:11 1 9180f0010820db0c
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/+layout.svelte	emmet.txt
+4 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/redirect/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/[b]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/a/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/b/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/invalidation/route/shared/[x]/+page.svelte	emmet.txt
+0 words
+
+=== 33 packages/kit/test/apps/basics/src/routes/load/mutated-url/+page.svelte	emmet.txt
+1 words
+16:35 1 609e16276b986853
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/no-server-load/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/no-server-load/a/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/no-server-load/b/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/parent/server/[x]/[y]/[z]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/raw-body/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-collision/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-object/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/unchanged-parent/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/unchanged/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/url-query-param/+page.svelte	emmet.txt
+1 words
+
+=== 33 packages/kit/test/apps/basics/src/routes/load/url-to-string/+page.svelte	emmet.txt
+2 words
+0:12 19 4e783e78a07b1814
+
+=== 8 packages/kit/test/apps/basics/src/routes/load/window-fetch/outside-load/+page.svelte	emmet.txt
+0 words
+
+=== 211 packages/kit/test/apps/basics/src/routes/load/window-fetch/patching-server-load/+page.svelte	emmet.txt
+38 words
+13:4 1 07ad70471aa383b2
+13:33 1 2fe9fe10cfccf0e2
+13:44 20 ce89b07a69999a45
+13:90 1 bae88fa788cf8403
+14:16 1 6eb14f956f0ded1c
+14:21 11 38e47ba31d2610ea
+14:46 1 71f5f9b8a910a4ee
+14:63 20 3466791fba4e9a14
+
+=== 8 packages/kit/test/apps/basics/src/routes/match/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/match/load/foo/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/match/slug/[slug]/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/a/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/b/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/a/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/b/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/complete/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/event/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/hash-links/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/prevent-navigation/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/on-navigate/[x]/+page.svelte	emmet.txt
+0 words
+
+=== 60 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/a/+page.svelte	emmet.txt
+3 words
+37:10 20 a130bc4a2b952014
+41:64 25 958d5af30e81af5f
+
+=== 60 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/b/+page.svelte	emmet.txt
+3 words
+37:10 25 e25bed13ea1d7d92
+41:64 20 edfb0393147773ed
+
+=== 57 packages/kit/test/apps/basics/src/routes/nested-layout/+layout.svelte	emmet.txt
+5 words
+1:22 1 2725cd6d1605eb33
+1:24 20 58e8065a615235a0
+
+=== 32 packages/kit/test/apps/basics/src/routes/nested-layout/+page.svelte	emmet.txt
+6 words
+0:25 1 131bfef77f5cd7e9
+
+=== 8 packages/kit/test/apps/basics/src/routes/nested-layout/error/+page.svelte	emmet.txt
+1 words
+
+=== 32 packages/kit/test/apps/basics/src/routes/nested-layout/foo/+layout.svelte	emmet.txt
+2 words
+1:36 1 63bbf0dd77d090f4
+
+=== 8 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+error.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+layout.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/nested-layout/foo/baz/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+layout@.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/no-ssr/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/no-ssr/after-navigate/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/no-ssr/browser-only-global/+page.svelte	emmet.txt
+0 words
+
+=== 80 packages/kit/test/apps/basics/src/routes/no-ssr/margin/+page.svelte	emmet.txt
+8 words
+1:16 1 06779dd8a054ec3d
+1:24 1 1210fcef028f7305
+1:35 1 abbf80900bb7aa4b
+
+=== 33 packages/kit/test/apps/basics/src/routes/no-ssr/ssr-page-config/layout/overwrite/+page.svelte	emmet.txt
+3 words
+6:16 19 5f2d8cab3fe04661
+
+=== 8 packages/kit/test/apps/basics/src/routes/origin/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/params-prop/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/params-prop/[x]/+page.svelte	emmet.txt
+0 words
+
+=== 32 packages/kit/test/apps/basics/src/routes/preload-code-on-load/+page.svelte	emmet.txt
+3 words
+0:16 1 783a5cdd58cfa879
+
+=== 8 packages/kit/test/apps/basics/src/routes/prerendering/+error.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/prerendering/env/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/prerendering/env/dynamic/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/prerendering/env/prerendered/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/prerendering/log-url/+page.svelte	emmet.txt
+0 words
+
+=== 33 packages/kit/test/apps/basics/src/routes/prerendering/mutative-endpoint/+page.svelte	emmet.txt
+4 words
+0:12 20 1b9f3e1e5c96ebb7
+
+=== 8 packages/kit/test/apps/basics/src/routes/prerendering/no-ssr/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/prerendering/prerendered-endpoint/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/query/echo/+page.svelte	emmet.txt
+0 words
+
+=== 34 packages/kit/test/apps/basics/src/routes/redirect-on-load/+page.svelte	emmet.txt
+10 words
+1:16 19 1229091c172c5693
+
+=== 8 packages/kit/test/apps/basics/src/routes/redirect-on-load/redirected/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/redirect/+page.svelte	emmet.txt
+7 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/redirect/c/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/redirect/in-handle/+page.svelte	emmet.txt
+0 words
+
+=== 9 packages/kit/test/apps/basics/src/routes/reroute/async/+page.svelte	emmet.txt
+18 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/reroute/async/a/+page.svelte	emmet.txt
+4 words
+
+=== 32 packages/kit/test/apps/basics/src/routes/reroute/async/b/+page.svelte	emmet.txt
+6 words
+4:52 4 980a7b9f585e5ed3
+
+=== 8 packages/kit/test/apps/basics/src/routes/reroute/basic/+page.svelte	emmet.txt
+6 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/reroute/basic/a/+page.svelte	emmet.txt
+4 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/a/+page.svelte	emmet.txt
+4 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/b/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/reroute/error-handling/+page.svelte	emmet.txt
+6 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error-rewritten/+page.svelte	emmet.txt
+1 words
+
+=== 106 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error/+page.svelte	emmet.txt
+17 words
+1:4 1 3e8fed8faf7ca933
+1:40 36 dd89bbc74fbf3776
+1:44 1 113963680507719f
+1:63 20 2896cc4f28d4b443
+
+=== 8 packages/kit/test/apps/basics/src/routes/reroute/error-handling/server-error/+page.svelte	emmet.txt
+5 words
+
+=== 33 packages/kit/test/apps/basics/src/routes/reroute/external/+page.svelte	emmet.txt
+4 words
+1:76 11 0db15c7093730312
+
+=== 8 packages/kit/test/apps/basics/src/routes/reroute/preload-data/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/reroute/prerendered/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/reroute/prerendered/destination/+page.svelte	emmet.txt
+6 words
+
+=== 82 packages/kit/test/apps/basics/src/routes/reset-focus/+page.svelte	emmet.txt
+9 words
+0:41 20 6d03a81d4e5bc585
+0:54 9 00730d61bce3b301
+0:56 45 474247ed0dbb2894
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/[slug]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/cancellation/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/cancellation/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/cancellation/a/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/client/bar/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/clobbered-node-name/+page.svelte	emmet.txt
+0 words
+
+=== 56 packages/kit/test/apps/basics/src/routes/routing/const/+page.svelte	emmet.txt
+5 words
+0:22 5 9b353f52497c4e38
+0:30 1 55392b210730f935
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/[a]/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/[b]/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/external-popstate/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/focus/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/focus/a/+page.svelte	emmet.txt
+5 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/form-get/+page.svelte	emmet.txt
+0 words
+
+=== 56 packages/kit/test/apps/basics/src/routes/routing/form-target-blank/+page.svelte	emmet.txt
+2 words
+1:20 3 c953c7a76a179aad
+6:55 3 4758890ba1a699f5
+
+=== 33 packages/kit/test/apps/basics/src/routes/routing/hashes/a/+page.svelte	emmet.txt
+2 words
+1:32 11 f8a8f6013ca12c87
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/hashes/b/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/hashes/base/a/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/hashes/focus/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/hashes/pagestate/+page.svelte	emmet.txt
+4 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/hashes/target/+page.svelte	emmet.txt
+6 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/source/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/target/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/long-navigation/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/matched/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/matched/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/matched/[fallback]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=lowercase]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=uppercase]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/matched/[number=numeric]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/missing-href/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/next-paint/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/preloading/error/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/preloading/hash-route/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/deep/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/[dynamic]-bar/[...rest]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/rest/path/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/route-id/+page.svelte	emmet.txt
+0 words
+
+=== 58 packages/kit/test/apps/basics/src/routes/routing/route-id/[x]/+page.svelte	emmet.txt
+4 words
+7:15 36 6e254eb3ee676831
+8:15 36 5e75045ed252f462
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/shadow-dom/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/slashes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/split-params/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/split-params/[a]-[b]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/symlink-to/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/trailing-slash-server/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/routing/trailing-slash/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/scroll/cross-document/a/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/scroll/cross-document/b/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/scroll/push-state/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/scroll/push-state/a/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/scroll/top/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/selection/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/serialization-basic/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/serialization-basic/child/+page.svelte	emmet.txt
+0 words
+
+=== 33 packages/kit/test/apps/basics/src/routes/serialization-form-enhanced/+page.svelte	emmet.txt
+2 words
+14:44 3 048417dbb65636c9
+
+=== 33 packages/kit/test/apps/basics/src/routes/serialization-form-non-enhanced/+page.svelte	emmet.txt
+2 words
+10:44 3 eb53eecffff6792c
+
+=== 8 packages/kit/test/apps/basics/src/routes/shadowed/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/shadowed/error-get/+page.svelte	emmet.txt
+4 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/shadowed/error-post/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/shadowed/missing-get/+page.svelte	emmet.txt
+2 words
+
+=== 33 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/+page.svelte	emmet.txt
+1 words
+1:17 15 88899b6f3eec4e76
+
+=== 8 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/redirected/+page.svelte	emmet.txt
+2 words
+
+=== 33 packages/kit/test/apps/basics/src/routes/shadowed/redirect/+page.svelte	emmet.txt
+2 words
+0:44 14 521a6e981da48156
+
+=== 8 packages/kit/test/apps/basics/src/routes/shadowed/redirect/[a]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/shadowed/redirect/b/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/shadowed/same-render-entry/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+layout.svelte	emmet.txt
+0 words
+
+=== 9 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+page.svelte	emmet.txt
+25 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/[param]/+page.svelte	emmet.txt
+1 words
+
+=== 34 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/a/+page.svelte	emmet.txt
+2 words
+16:18 25 6a82badb6825d67d
+
+=== 8 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/b/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/effect/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/foo/+page.svelte	emmet.txt
+5 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/shallow-routing/refresh/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+layout.svelte	emmet.txt
+0 words
+
+=== 9 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+page.svelte	emmet.txt
+10 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/a/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/effect/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/snapshot/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/snapshot/a/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/snapshot/helper/+layout.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/snapshot/helper/+page.svelte	emmet.txt
+5 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/snapshot/helper/b/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/snapshot/order/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/snapshot/stale/Stale.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/snapshot/stale/a/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/snapshot/stale/b/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/state/client-access/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/state/data/+error.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/state/data/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/state/data/state-update/+layout.svelte	emmet.txt
+3 words
+
+=== 32 packages/kit/test/apps/basics/src/routes/state/data/state-update/a/+page.svelte	emmet.txt
+2 words
+0:6 20 0b7e4a306b64716f
+
+=== 32 packages/kit/test/apps/basics/src/routes/state/data/state-update/b/+page.svelte	emmet.txt
+2 words
+0:6 25 2a6c7fa9d54c8344
+
+=== 8 packages/kit/test/apps/basics/src/routes/state/navigating/+layout.svelte	emmet.txt
+6 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/state/navigating/a/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/state/navigating/b/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/state/navigating/c/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/state/url/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/streaming/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/tracing/http-error/+page.svelte	emmet.txt
+7 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/tracing/one/two/three/[...four]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/treeshaking/browser/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/basics/src/routes/treeshaking/dev/+page.svelte	emmet.txt
+0 words
+
+=== 33 packages/kit/test/apps/basics/src/routes/use-action/+page.svelte	emmet.txt
+7 words
+0:16 20 c041495eaba61c24
+
+=== 59 packages/kit/test/apps/basics/src/routes/use-action/focus-and-scroll/+page.svelte	emmet.txt
+6 words
+11:24 15 ebf0aca1dc3e8903
+11:37 1 42590128f3b4834c
+
+=== 8 packages/kit/test/apps/basics/src/routes/xss/[path]/+page.svelte	emmet.txt
+0 words
+
+=== 32 packages/kit/test/apps/basics/src/routes/xss/query-tracking/+page.svelte	emmet.txt
+1 words
+0:21 1 485d49343ae821f2
+
+=== 8 packages/kit/test/apps/basics/src/routes/xss/query/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/dev-only/src/routes/+error.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/dev-only/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/dev-only/src/routes/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/dev-only/src/routes/illegal-imports/app-server/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/dev-only/src/routes/illegal-imports/env/private/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/path-top-level/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/relative-nested/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-modules/static-import/+page.svelte	emmet.txt
+0 words
+
+=== 33 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+error.svelte	emmet.txt
+6 words
+8:25 20 af2c3299c944a99e
+
+=== 33 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+layout.svelte	emmet.txt
+5 words
+8:21 20 c9e5b9d31b6aeeeb
+
+=== 33 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+page.svelte	emmet.txt
+5 words
+6:19 20 d8cac1b0956fda77
+
+=== 8 packages/kit/test/apps/dev-only/src/routes/request-abort/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/embed/src/routes/embed/a/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/embed/src/routes/embed/b/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/hash-based-routing/src/routes/+layout.svelte	emmet.txt
+4 words
+
+=== 8 packages/kit/test/apps/hash-based-routing/src/routes/a/+page.svelte	emmet.txt
+0 words
+
+=== 32 packages/kit/test/apps/hash-based-routing/src/routes/anchor/+page.svelte	emmet.txt
+2 words
+0:27 1 5ea73b4c9b6ed6f9
+
+=== 8 packages/kit/test/apps/hash-based-routing/src/routes/b/[slug]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/hash-based-routing/src/routes/focus/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/hash-based-routing/src/routes/rerouted/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/hash-based-routing/src/routes/resolve/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/no-csr/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/no-csr/src/routes/assets/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/no-ssr/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/no-ssr/src/routes/root-layout-error/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/no-ssr/src/routes/styles/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/apps/no-ssr/src/routes/styles/prerendered/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/apps/options-2/src/routes/+error.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/options-2/src/routes/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/apps/options-2/src/routes/asset-preload/prerendered/+page.svelte	emmet.txt
+0 words
+
+=== 33 packages/kit/test/apps/options-2/src/routes/csp-trusted-types/+page.svelte	emmet.txt
+11 words
+0:60 1 3d129b5cce25840e
+
+=== 8 packages/kit/test/apps/options-2/src/routes/deeply/nested/page/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/options-2/src/routes/env/+page.svelte	emmet.txt
+5 words
+
+=== 8 packages/kit/test/apps/options-2/src/routes/env/import-all/+page.svelte	emmet.txt
+0 words
+
+=== 106 packages/kit/test/apps/options-2/src/routes/env/prerendered/+page.svelte	emmet.txt
+15 words
+1:42 1 1be3e4b298617c38
+1:51 1 0a106d168731feeb
+1:55 1 0481d0a5fce2c01c
+1:62 20 0cb69f00260ed92e
+
+=== 8 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/[...rest]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/static/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/apps/options-2/src/routes/hello/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/options-2/src/routes/remote/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/prerender/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/options-3/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/options-3/src/routes/app-manifest/+page.svelte	emmet.txt
+0 words
+
+=== 57 packages/kit/test/apps/options/source/components/Message.svelte	emmet.txt
+4 words
+4:17 1 f193e3e5fabfe75b
+4:52 36 c2efab7282af7ab5
+
+=== 108 packages/kit/test/apps/options/source/components/SharedCSS.svelte	emmet.txt
+17 words
+1:18 1 8d67a96f8d0b9645
+1:30 36 dfbd9f658c532199
+1:76 36 f6075b2e9eeb5d59
+1:78 20 bc7978d9473c75a4
+
+=== 8 packages/kit/test/apps/options/source/components/SvelteLogo.svelte	emmet.txt
+0 words
+
+=== 32 packages/kit/test/apps/options/source/pages/+page.svelte	emmet.txt
+2 words
+4:25 1 b13517b4ac06b869
+
+=== 8 packages/kit/test/apps/options/source/pages/base/[slug]/+page.svelte	emmet.txt
+0 words
+
+=== 58 packages/kit/test/apps/options/source/pages/csp-trusted-types/+page.svelte	emmet.txt
+14 words
+0:52 1 03dbdabaf7ae3aff
+0:72 20 aed1cf9ff335cf19
+
+=== 8 packages/kit/test/apps/options/source/pages/csp/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/options/source/pages/custom-extensions/+layout.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/apps/options/source/pages/custom-extensions/unsafe-replacement/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/options/source/pages/error/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/options/source/pages/fetch/link-outside-base/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/options/source/pages/fetch/link-root/+page.svelte	emmet.txt
+3 words
+
+=== 131 packages/kit/test/apps/options/source/pages/inline-style/+page.svelte	emmet.txt
+16 words
+7:14 1 043592def4078340
+7:28 1 cd3eb12e8c8eb944
+7:60 1 7c746c21915a0e3f
+7:74 36 f3655ab33eb9e104
+7:92 19 4e0217ad80bd90b5
+
+=== 32 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/+page.svelte	emmet.txt
+4 words
+6:23 1 2fdc25490d64f8e1
+
+=== 32 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/Component.svelte	emmet.txt
+3 words
+0:29 1 e04c2396a82ae905
+
+=== 8 packages/kit/test/apps/options/source/pages/inline-style/dynamic-import/Thing.svelte	emmet.txt
+2 words
+
+=== 106 packages/kit/test/apps/options/source/pages/inline-style/import-meta/+page.svelte	emmet.txt
+13 words
+0:17 1 b9771db5d48943ff
+0:35 9 69bb6d64d5e891b8
+0:46 1 12291577c92696b1
+0:64 20 01802b7bebed4dc4
+
+=== 83 packages/kit/test/apps/options/source/pages/inline-style/static-dir/+page.svelte	emmet.txt
+26 words
+3:18 36 1185fc1de5306b24
+3:22 1 34100f9b3b2b7a15
+4:65 38 a0ba9427e322a210
+
+=== 130 packages/kit/test/apps/options/source/pages/inline-style/url-encoded/+page.svelte	emmet.txt
+16 words
+0:13 2 3fc3bf462e9809c5
+0:34 1 980a32f14723f82c
+0:47 36 a1e658a2db49f4f5
+0:51 1 64cac539e97ae071
+0:58 2 48e5281ba5332598
+
+=== 8 packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte	emmet.txt
+0 words
+
+=== 33 packages/kit/test/apps/options/source/pages/on-navigate/a/+page.svelte	emmet.txt
+1 words
+0:10 20 edef29fda7203cfb
+
+=== 177 packages/kit/test/apps/options/source/pages/performance/+page.svelte	emmet.txt
+19 words
+5:9 1 2eaafc37eff4478e
+5:26 1 e136d8e389782b50
+5:33 9 f452755e847a16a9
+5:70 3 e01d015ad9b3cab4
+5:89 36 ba78b2a4022c9f49
+5:93 1 f5dc461e6ee7679b
+6:12 1 93c3728a36073b84
+
+=== 58 packages/kit/test/apps/options/source/pages/preloading/+page.svelte	emmet.txt
+3 words
+0:78 15 4499ce98b45e998c
+1:73 15 f83193c2bbda12e9
+
+=== 32 packages/kit/test/apps/options/source/pages/preloading/code/+page.svelte	emmet.txt
+3 words
+0:26 1 c5815f094ea30bd9
+
+=== 8 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/source/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/target/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/apps/options/source/pages/slash/+page.svelte	emmet.txt
+0 words
+
+=== 32 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+error.svelte	emmet.txt
+5 words
+0:10 1 9476564f8022d3d3
+
+=== 8 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 56 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+page.svelte	emmet.txt
+17 words
+1:9 1 c372cdf3781a785d
+1:38 1 0b430a9ee10e2499
+
+=== 34 packages/kit/test/apps/writes/src/routes/double-mount/+page.svelte	emmet.txt
+1 words
+20:54 15 ed3f2e3f3b9773d2
+
+=== 8 packages/kit/test/apps/writes/src/routes/new-route/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/build-errors/apps/env-private-dynamic/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/build-errors/apps/env-private-service-worker/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/build-errors/apps/prerender-entry-generator-mismatch/src/routes/[slug]/specific/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/kit/test/build-errors/apps/prerender-remote-function-error/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/foo/+page.svelte	emmet.txt
+0 words
+
+=== 106 packages/kit/test/build-errors/apps/prerenderable-not-prerendered/src/routes/+page.svelte	emmet.txt
+10 words
+0:27 1 07260dcf8b6da922
+0:47 9 3ce0c6cbc513b1f6
+0:57 11 b49be16fa27447db
+0:60 1 c8e473471e3e936b
+
+=== 8 packages/kit/test/build-errors/apps/remote-function-without-flag/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/build-errors/apps/removed-lib-import/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/build-errors/apps/removed-service-worker-import/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/build-errors/apps/server-only-folder-dynamic-import/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/build-errors/apps/server-only-folder/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/build-errors/apps/server-only-module-dynamic-import/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/build-errors/apps/server-only-module/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/build-errors/apps/server-only-shared/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 60 packages/kit/test/build-errors/apps/syntax-error/src/routes/+page.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 8 packages/kit/test/prerendering/basics/src/routes/(grouped)/grouped/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/prerendering/basics/src/routes/content-type-charset/+page.svelte	emmet.txt
+2 words
+
+=== 106 packages/kit/test/prerendering/basics/src/routes/content-type-charset/[dynamic]/+page.svelte	emmet.txt
+16 words
+1:37 2 e6a1ae78bba9fac3
+1:62 1 c9114fbc81f58ce1
+1:68 20 289f56dfa1a50f04
+1:90 5 47fd0db19d7f774a
+
+=== 8 packages/kit/test/prerendering/basics/src/routes/encoding/[path]/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/prerendering/basics/src/routes/encöded-hash-link/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/prerendering/basics/src/routes/fetch-image/+page.svelte	emmet.txt
+0 words
+
+=== 32 packages/kit/test/prerendering/basics/src/routes/max-age/+page.svelte	emmet.txt
+7 words
+0:32 3 166926ffa5b6df30
+
+=== 58 packages/kit/test/prerendering/basics/src/routes/missing-id/+page.svelte	emmet.txt
+2 words
+0:30 11 0b7c5b7ddc4de010
+1:23 11 58b2088ac44e31fb
+
+=== 8 packages/kit/test/prerendering/basics/src/routes/optional-params/[[optional]]/+page.svelte	emmet.txt
+2 words
+
+=== 8 packages/kit/test/prerendering/basics/src/routes/origin/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/prerendering/basics/src/routes/prerender-origin/+page.svelte	emmet.txt
+2 words
+
+=== 81 packages/kit/test/prerendering/basics/src/routes/prerender-origin/[dynamic]/+page.svelte	emmet.txt
+15 words
+1:37 2 e6a1ae78bba9fac3
+1:88 1 357637e3b0a41e08
+1:92 5 ae3b34758ae608da
+
+=== 8 packages/kit/test/prerendering/basics/src/routes/prerendering-true/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/lv2/+page.svelte	emmet.txt
+1 words
+
+=== 33 packages/kit/test/prerendering/basics/src/routes/spa-shell/+page.svelte	emmet.txt
+3 words
+0:14 19 3ae24e7b6d661705
+
+=== 56 packages/kit/test/prerendering/basics/src/routes/初めまして/+page.svelte	emmet.txt
+9 words
+0:11 3 840c16a4c4ac3c06
+0:49 1 8b2c1238eece6939
+
+=== 57 packages/kit/test/prerendering/options/src/routes/(group)/+page.svelte	emmet.txt
+5 words
+4:67 20 a03730b7ab8c6982
+4:77 1 389c1da7d5598d32
+
+=== 8 packages/kit/test/prerendering/options/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/prerendering/options/src/routes/nested/+page.svelte	emmet.txt
+1 words
+
+=== 57 packages/kit/test/prerendering/options/src/routes/non-prerendered-page-and-endpoint/+page.svelte	emmet.txt
+5 words
+0:15 20 879ed8eddef70fdc
+0:25 1 6f4bb5fe93904363
+
+=== 33 packages/kit/test/prerendering/paths-base/src/routes/+page.svelte	emmet.txt
+2 words
+2:29 11 1ae8a35e33cc18bc
+
+=== 8 packages/kit/test/prerendering/paths-base/src/routes/a/b/c/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/prerendering/paths-base/src/routes/a/b/d/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/prerendering/paths-base/src/routes/assets/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/kit/test/prerendering/paths-base/src/routes/assets/emitted/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/package/test/fixtures/emitTypes-false/expected/Test.svelte	emmet.txt
+0 words
+
+=== 8 packages/package/test/fixtures/svelte-3-types/expected/Test.svelte	emmet.txt
+0 words
+
+=== 8 packages/package/test/fixtures/svelte-3-types/src/lib/Test.svelte	emmet.txt
+0 words
+
+=== 8 packages/package/test/fixtures/typescript-declaration-map/expected/Test.svelte	emmet.txt
+0 words
+
+=== 8 packages/package/test/fixtures/typescript-declaration-map/src/lib/Test.svelte	emmet.txt
+0 words
+
+=== 8 packages/package/test/fixtures/typescript-ts-extension-rewrites/expected/Demo.svelte	emmet.txt
+0 words
+
+=== 8 packages/package/test/fixtures/typescript-ts-extension-rewrites/src/lib/Demo.svelte	emmet.txt
+0 words
+
+=== 33 packages/package/test/watch/expected/post-error.svelte	emmet.txt
+1 words
+0:31 15 6b42f4967922f46f
+
+=== 8 playgrounds/basic/src/routes/+page.svelte	emmet.txt
+0 words
+

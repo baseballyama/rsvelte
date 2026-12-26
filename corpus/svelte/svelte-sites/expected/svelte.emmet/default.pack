@@ -1,0 +1,62 @@
+# rsvelte pack 1
+=== 8 sites/hn.svelte.dev/src/lib/Nav.svelte	emmet.txt
+0 words
+
+=== 8 sites/hn.svelte.dev/src/lib/PreloadingIndicator.svelte	emmet.txt
+0 words
+
+=== 8 sites/hn.svelte.dev/src/lib/SubsetHTML.svelte	emmet.txt
+0 words
+
+=== 8 sites/hn.svelte.dev/src/lib/ThemeToggler.svelte	emmet.txt
+2 words
+
+=== 8 sites/hn.svelte.dev/src/routes/+error.svelte	emmet.txt
+0 words
+
+=== 8 sites/hn.svelte.dev/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 58 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/+page.svelte	emmet.txt
+6 words
+35:21 1 340af582b6932248
+35:29 1 3f4305490c299342
+
+=== 8 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte	emmet.txt
+2 words
+
+=== 9 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/NullItem.svelte	emmet.txt
+11 words
+
+=== 480 sites/hn.svelte.dev/src/routes/about/+page.svelte	emmet.txt
+73 words
+7:8 1 9230805e35354bd8
+7:10 20 85f9580705bbfbb5
+9:32 3 ab7974df12ec3f2d
+13:10 1 b62bc46bf8dbf731
+13:12 20 34616261da70cfe0
+14:32 1 05c967034da05183
+14:48 1 d35cf72926c451e1
+14:56 1 c9b0b3ddd76fd952
+14:76 1 b5f08f7cd946b354
+15:3 36 912581a5af8e55da
+15:7 1 119c868128a0e14a
+19:14 20 f3e0cffeecc8ed64
+19:33 1 3fc05f8a2056b904
+22:8 1 df86bfc48bf32d11
+23:3 1 97fc0b6c4be455bd
+23:5 20 a4aea40bfc159068
+23:18 1 569c5f0c08b3cf26
+23:22 1 e63769c8891793a4
+23:25 1 4a27790b1c0fb018
+
+=== 8 sites/hn.svelte.dev/src/routes/item/[id=numeric]/+page.svelte	emmet.txt
+6 words
+
+=== 8 sites/hn.svelte.dev/src/routes/item/[id=numeric]/Comment.svelte	emmet.txt
+0 words
+
+=== 34 sites/hn.svelte.dev/src/routes/user/[name]/+page.svelte	emmet.txt
+10 words
+17:11 1 ffa050259d67a73b
+

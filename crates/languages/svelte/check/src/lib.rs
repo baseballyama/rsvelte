@@ -6,4 +6,4 @@ mod extension;
 pub use configuration::{Configuration, TypeCheckConfiguration};
 pub use extension::EXTENSION;
 mod registration;
-pub use registration::{TASK, register};
+pub use registration::{TASK, register, register_in_memory};

@@ -9,7 +9,9 @@ fn message(value: &serde_json::Value) -> Message {
 
 fn read(settings: &serde_json::Value) -> Plugins {
     let section = serde_json::value::to_raw_value(settings).expect("JSON");
-    Plugins::read(&section).expect("settings")
+    let mut plugins = Plugins::default();
+    plugins.set_plugin(&section);
+    plugins
 }
 
 #[test]
@@ -70,11 +72,35 @@ fn an_editor_that_answers_with_no_settings_keeps_those_it_started_with() {
         } } } },
     } }),
     ));
-    let answer = |section| message(&json!({ "id": 2, "result": [section] }));
+    let answer = |section| message(&json!({ "id": 2, "result": [section, null] }));
     feed.answered(&answer(json!(null)));
     assert!(!current.borrow().stylesheet.hover.enable);
     feed.answered(&answer(json!({})));
     assert!(current.borrow().stylesheet.hover.enable);
     feed.answered(&answer(json!(null)));
     assert!(!current.borrow().stylesheet.hover.enable);
+}
+
+#[test]
+fn the_emmet_settings_are_read_beside_the_others() {
+    let (feed, current) = feed();
+    assert!(current.borrow().emmet.markup.is_some());
+    let answer = |emmet| message(&json!({ "id": 2, "result": [{}, emmet] }));
+    feed.answered(&answer(json!({
+        "showAbbreviationSuggestions": true,
+        "showSuggestionsAsSnippets": true,
+        "triggerExpansionOnTab": false,
+        "excludeLanguages": ["markdown"],
+    })));
+    let emmet = current.borrow().emmet.clone();
+    assert!(emmet.as_snippets && emmet.markup.is_some_and(|markup| markup.suggest_snippets));
+    for off in [
+        json!({ "showExpandedAbbreviation": "never" }),
+        json!({ "excludeLanguages": ["svelte"] }),
+    ] {
+        feed.answered(&answer(off));
+        assert!(current.borrow().emmet.markup.is_none());
+        feed.answered(&answer(json!(null)));
+        assert!(current.borrow().emmet.markup.is_some());
+    }
 }
