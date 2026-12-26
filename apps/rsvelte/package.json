@@ -20,6 +20,8 @@
 		"compiler.d.ts",
 		"check.js",
 		"check.d.ts",
+		"check-files.browser.js",
+		"check-files.d.ts",
 		"format.js",
 		"format.browser.js",
 		"format.d.ts",
@@ -37,12 +39,15 @@
 		"eslint-plugin/rules.json",
 		"generated/wasm/rsvelte.js",
 		"generated/wasm/rsvelte_bg.wasm",
+		"generated/wasm/rsvelte_check.js",
+		"generated/wasm/rsvelte_check_bg.wasm",
 		"generated/wasm/rsvelte_tools.js",
 		"generated/wasm/rsvelte_tools_bg.wasm"
 	],
 	"type": "module",
 	"imports": {
 		"#wasm": "./generated/wasm/rsvelte.js",
+		"#wasm-check": "./generated/wasm/rsvelte_check.js",
 		"#wasm-tools": "./generated/wasm/rsvelte_tools.js"
 	},
 	"exports": {
@@ -54,6 +59,10 @@
 		"./check": {
 			"types": "./check.d.ts",
 			"default": "./check.js"
+		},
+		"./check-files": {
+			"types": "./check-files.d.ts",
+			"browser": "./check-files.browser.js"
 		},
 		"./format": {
 			"types": "./format.d.ts",
@@ -82,7 +91,7 @@
 	"scripts": {
 		"generate": "node scripts/generate.ts",
 		"test:wasm": "node --test compiler-api.test.ts compiler.test.ts bundle.test.ts",
-		"test:browser": "node --conditions=browser --import ./browser.ts --test compiler.test.ts tools.browser.test.ts",
+		"test:browser": "node --conditions=browser --import ./browser.ts --test compiler.test.ts tools.browser.test.ts check-files.browser.test.ts",
 		"typecheck": "rsvelte typecheck",
 		"test:eslint-plugin": "node --test eslint-plugin/*.test.ts"
 	},
@@ -91,6 +100,7 @@
 	},
 	"devDependencies": {
 		"@jridgewell/trace-mapping": "0.3.31",
+		"@tsrs/wasm": "7.1.0",
 		"@types/node": "26.6.12",
 		"@typescript-eslint/eslint-plugin": "8.76.0",
 		"acorn": "8.19.2",

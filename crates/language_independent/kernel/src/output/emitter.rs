@@ -186,6 +186,23 @@ impl Emitter {
         Some(Span::new(start_offset, end_offset.max(start_offset)))
     }
 
+    /// [`Emitter::lookup_span`] for a range that may start at an atom and end in the output's own
+    /// text: it then ends with the last copied text it touches.
+    #[must_use]
+    pub fn lookup_span_or_overlap(&self, span: Span) -> Option<Span> {
+        if let Some(atom) = self.atom_around(span) {
+            return Some(atom.original);
+        }
+        let first = Span::new(span.start_offset, span.start_offset + 1);
+        let start_offset = (self.atom_around(first))
+            .map(|atom| atom.original.start_offset)
+            .or_else(|| self.lookup(span.start_offset));
+        let overlap = || self.lookup_overlap(span);
+        let start_offset = start_offset.or_else(|| Some(overlap()?.start_offset))?;
+        let end_offset = (self.lookup(span.end_offset)).or_else(|| Some(overlap()?.end_offset))?;
+        Some(Span::new(start_offset, end_offset.max(start_offset)))
+    }
+
     /// The original range of the copied characters inside `span`, as Volar maps a diagnostic back:
     /// inserted text maps to nothing, so `__VLS_context.x` maps to `x`. An empty `span` maps where
     /// a copy contains it (its end included). `None` when no copied character is inside.

@@ -9,8 +9,7 @@ use rsvelte_kernel::computation::pipeline::{self, DocumentResult, RunOptions, Sh
 use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_kernel::diagnostics::{Diagnostic, Severity};
 use rsvelte_kernel::source::document::Document;
-use rsvelte_kernel::source::positions::{LineColumn, LineIndex};
-use rsvelte_typescript_check::reported_lines;
+use rsvelte_typescript_check::placement;
 
 use super::{files, print_report};
 use crate::usage;
@@ -176,15 +175,6 @@ fn relative(path: &Path, here: &Path) -> PathBuf {
         .map(|_| Component::ParentDir)
         .chain(path.components().skip(shared))
         .collect()
-}
-
-/// The line and column a report gives a byte offset of `text`, the text of the file `path`.
-pub(crate) fn placement(path: &Path, text: &str) -> impl Fn(u32) -> LineColumn {
-    // TypeScript and svelte-check count positions after a byte order mark; a span counts it.
-    let after_mark = text.strip_prefix('\u{feff}').unwrap_or(text);
-    let mark = (text.len() - after_mark.len()) as u32;
-    let lines = LineIndex::with_breaks(after_mark, reported_lines(path));
-    move |at| lines.line_column(at.saturating_sub(mark))
 }
 
 struct Report<'h> {

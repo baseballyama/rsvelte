@@ -29,6 +29,11 @@ The preview is an isolated frame without the site's origin, so a shared project 
 site's data. Each edit starts a new frame, which replaces the last one after it mounts. The part of
 the address after `#` holds the whole project.
 
+After a build without errors, a second worker type checks the project as `rsvelte typecheck` does,
+with `@tsrs/wasm`, TypeScript as a WebAssembly module. The problems list has the type errors, which
+do not stop the preview. An import of a package other than `svelte` is `any`, since the page has no
+types for it.
+
 ## Local development
 
 Use the repository's pinned Rust toolchain, the Node and pnpm versions in `mise.toml`, and

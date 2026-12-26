@@ -73,6 +73,27 @@ In a browser, `lint()` rejects a configuration with `jsPlugins`, and `format()` 
 where `sortTailwindcss` would sort classes: both need Node. `@rsvelte/rsvelte/check` runs only
 in Node.
 
+To type check in a browser, use `@rsvelte/rsvelte/check-files`, which runs only there. Install
+`@tsrs/wasm`, TypeScript as a WebAssembly module, beside it. `checkFiles()` takes the whole project
+as texts by absolute path, and resolves to the findings of `rsvelte typecheck` in each file:
+
+```js
+import { checkFiles } from '@rsvelte/rsvelte/check-files';
+
+const findings = await checkFiles({
+  '/tsconfig.json': '{ "compilerOptions": { "strict": true } }',
+  '/src/App.svelte': source,
+  ...declarations,
+});
+for (const { code, message, start } of findings['/src/App.svelte'] ?? []) {
+  console.log(start, code, message);
+}
+```
+
+`declarations` are the `package.json` and `.d.ts` files of the packages the project uses, such as
+`/node_modules/svelte/package.json`. The check needs those of `svelte`. It blocks its thread, so run
+it in a worker.
+
 ## The functions
 
 In these examples, `source` is the text of the file. `@rsvelte/rsvelte/compiler` has the API of

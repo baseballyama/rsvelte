@@ -13,9 +13,10 @@
 	import { examples } from '#lib/playground/examples.ts';
 	import type { FrameInput } from '#lib/playground/frame.ts';
 	import type { Runtime } from '#lib/playground/link.ts';
-	import type { Position } from '#lib/playground/problems.ts';
+	import { mergeProblems, type Position } from '#lib/playground/problems.ts';
 	import { ENTRY, type Build, type ProjectFile } from '#lib/playground/project.ts';
 	import { decodeProject, encodeProject } from '#lib/playground/share.ts';
+	import { TypeChecker, type TypeReport } from '#lib/playground/type-checker.ts';
 
 	const outputs = [
 		{ id: 'preview', label: 'Preview' },
@@ -37,9 +38,12 @@
 	let compiler: Compiler | undefined = $state.raw();
 	let loaded: { runtime: Runtime; version: string } | undefined = $state.raw();
 	let build: Build | undefined = $state.raw();
+	let typeChecker: TypeChecker | undefined;
+	let types: TypeReport | undefined = $state.raw();
 	let input: FrameInput | undefined = $state.raw();
 	let pulse = $state(0);
 	let failure = $state('');
+	let typeFailure = $state('');
 	let notice: { text: string; undo?: () => void } | undefined = $state();
 
 	let editor: Code | undefined = $state();
@@ -51,20 +55,46 @@
 	const result = $derived(build?.files[current]);
 	const problems = $derived(
 		Object.fromEntries(
-			Object.entries(build?.files ?? {}).map(([name, found]) => [name, found.problems]),
+			Object.entries(build?.files ?? {}).map(([name, found]) => [
+				name,
+				// A build with an error starts no type check.
+				build?.modules
+					? mergeProblems([...found.problems, ...(types?.files[name]?.problems ?? [])])
+					: found.problems,
+			]),
 		),
 	);
 	const listed = $derived(
 		files.flatMap(({ name }) => (problems[name] ?? []).map((problem) => ({ name, problem }))),
 	);
-	const firstError = $derived(listed.find(({ problem }) => problem.severity === 'error'));
+	/** The error that keeps the preview from running, which a type error does not. */
+	const firstError = $derived(
+		build && !build.modules
+			? listed.find(({ problem }) => problem.severity === 'error')
+			: undefined,
+	);
+	/** What the tools found in the text the editor shows. */
+	const marked = $derived.by(() => {
+		if (result?.text !== file.text) return undefined;
+		return types?.files[current]?.text === file.text ? problems[current] : result.problems;
+	});
 	const outputText = $derived(output === 'preview' ? undefined : result?.[output]);
 
 	onMount(() => {
 		const started = new Compiler();
+		typeChecker = new TypeChecker(
+			(report) => {
+				types = report;
+				typeFailure = '';
+			},
+			(message) => (typeFailure = `The type check stopped: ${message}`),
+		);
 		void load(started);
 		void openAddress();
-		return () => started.stop();
+		return () => {
+			started.stop();
+			typeChecker?.stop();
+		};
 	});
 
 	async function load(started: Compiler) {
@@ -81,6 +111,7 @@
 	function open(next: ProjectFile[]) {
 		files = copy(next);
 		current = ENTRY;
+		types = undefined;
 		notice = undefined;
 		project++;
 	}
@@ -115,7 +146,9 @@
 					if (stale) return;
 					failure = '';
 					build = next;
-					if (next.modules) run(next.modules);
+					if (!next.modules) return;
+					run(next.modules);
+					typeChecker?.check(sources);
 				} catch (error) {
 					if (!stale) failure = `rsvelte stopped: ${describe(error)}`;
 				}
@@ -212,7 +245,7 @@
 	<title>Playground · rsvelte</title>
 	<meta
 		name="description"
-		content="Write a Svelte 5 project in the browser. rsvelte compiles, lints and formats it as you type."
+		content="Write a Svelte 5 project in the browser. rsvelte compiles, lints and type checks it as you type."
 	/>
 </svelte:head>
 
@@ -266,11 +299,16 @@
 								bind:value={file.text}
 								file={file.name}
 								label="Source of {file.name}"
-								problems={result?.text === file.text ? result.problems : undefined}
+								problems={marked}
 							/>
 						{/key}
 					</div>
-					<ProblemList {listed} loading={!build} onselect={show} />
+					<ProblemList
+						{listed}
+						loading={!build}
+						checking={!types && !typeFailure}
+						onselect={show}
+					/>
 				</div>
 			{/snippet}
 
@@ -352,7 +390,13 @@
 		</Split>
 	</div>
 
-	<StatusBar {failure} {notice} {build} version={loaded?.version} />
+	<StatusBar
+		failure={failure || typeFailure}
+		{notice}
+		{build}
+		typeTime={types?.time}
+		version={loaded?.version}
+	/>
 </div>
 
 <style>

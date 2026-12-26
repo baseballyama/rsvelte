@@ -1,8 +1,9 @@
 // Bundles the browser build of the installed `svelte` package for the playground's preview, which
 // runs in a sandboxed frame that cannot load modules from the site.
 
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import path from 'node:path';
 import { init, parse } from 'es-module-lexer';
 import { build } from 'vite';
 import { rewriteImports } from '../src/lib/playground/link.ts';
@@ -19,6 +20,17 @@ function entryPoints(): string[] {
 		.filter(([, target]) => typeof target === 'object' && 'default' in target)
 		.map(([key]) => `svelte${key.slice(1)}`)
 		.filter((name) => !/^svelte\/(compiler|server|internal|internal\/server)$/.test(name));
+}
+
+/** The types of `svelte` for the playground's type check, by the path they have in a project. */
+export function svelteDeclarations(): Record<string, string> {
+	const root = path.dirname(require.resolve('svelte/package.json'));
+	return Object.fromEntries(
+		['package.json', ...globSync(['*.d.ts', 'types/index.d.ts'], { cwd: root })].map((file) => [
+			`/node_modules/svelte/${file.replaceAll('\\', '/')}`,
+			readFileSync(path.join(root, file), 'utf8'),
+		]),
+	);
 }
 
 const address = (file: string) => `svelte-runtime:/${file}`;

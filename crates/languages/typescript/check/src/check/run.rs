@@ -458,7 +458,7 @@ fn path_index(paths: &[PathBuf]) -> HashMap<&Path, usize> {
 
 /// The document and byte range of a diagnostic in the document `index` names, whose texts
 /// `lines` index as TypeScript counts lines.
-fn located(
+pub(super) fn located(
     d: &rsvelte_typescript_api::Diagnostic,
     index: &HashMap<&Path, usize>,
     lines: &[LineIndex],
