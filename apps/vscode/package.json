@@ -222,6 +222,12 @@
 				"enablement": "editorLangId == svelte"
 			},
 			{
+				"command": "rsvelte.showCompiledCss",
+				"title": "Show the compiled CSS",
+				"category": "rsvelte",
+				"enablement": "editorLangId == svelte"
+			},
+			{
 				"command": "rsvelte.findFileReferences",
 				"title": "Find the places that import this file",
 				"category": "rsvelte"
