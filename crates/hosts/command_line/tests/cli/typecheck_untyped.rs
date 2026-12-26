@@ -58,7 +58,8 @@ fn typecheck_reads_a_javascript_component_as_untyped_javascript() {
         format!("{}{}", text(&output.stdout), text(&output.stderr)),
         format!(
             "src/Annotated.svelte(2,6): error js_parse_error: Missing initializer in destructuring \
-             declaration (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error\n\
+             declaration (did you forget to add `lang=\"ts\"`?)\n\
+             https://svelte.dev/e/js_parse_error\n\
              src/Annotated.svelte(2,12): error TS8008: Type aliases can only be used in \
              TypeScript files.\n\
              src/DepPage.svelte(2,24): {}\n\
