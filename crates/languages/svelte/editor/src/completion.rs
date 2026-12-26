@@ -42,25 +42,21 @@ pub struct Completion {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
 pub enum Kind {
-    Function,
-    Property,
-    Unit,
-    Value,
-    Keyword,
+    Function = 3,
+    Property = 10,
+    Unit = 11,
+    Value = 12,
+    Keyword = 14,
+    Snippet = 15,
 }
 
 impl Kind {
     /// The number the protocol gives it.
     #[must_use]
     pub const fn number(self) -> u8 {
-        match self {
-            Self::Function => 3,
-            Self::Property => 10,
-            Self::Unit => 11,
-            Self::Value => 12,
-            Self::Keyword => 14,
-        }
+        self as u8
     }
 }
 

@@ -105,7 +105,7 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
             answers: router::Answers::Features {
                 methods: svelte::METHODS,
                 capabilities: svelte::CAPABILITIES,
-                documents: typescript::components,
+                documents: svelte::documents,
             },
             input: Box::new(input),
             output: Box::new(output),
@@ -121,7 +121,7 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
                 answers: router::Answers::Features {
                     methods: typescript::METHODS,
                     capabilities: typescript::CAPABILITIES,
-                    documents: typescript::components,
+                    documents: |_, uri| typescript::components(uri),
                 },
                 input: Box::new(input),
                 output: Box::new(output),
