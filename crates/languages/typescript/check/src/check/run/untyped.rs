@@ -13,7 +13,7 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_api::{DiagnosticKind, Project, Session};
 
 use super::TypeScriptDiagnostic;
-use super::mapped::normalized;
+use super::mapped::{normalized, write_no_mappers};
 use crate::check::findings::byte_order_mark;
 use crate::check::{CheckRequest, CheckedDocument, Import};
 
@@ -349,7 +349,9 @@ pub(super) fn probe(root: &Path, overlay: &Path, base: &Path) -> [(PathBuf, Stri
         .begin_object()
         .key("noEmit")
         .write_boolean(true)
-        .end_object()
+        .end_object();
+    write_no_mappers(&mut config);
+    config
         .key("include")
         .begin_array()
         .end_array()

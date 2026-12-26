@@ -338,3 +338,32 @@ fn an_enum_member_reads_a_constant_as_typescript_resolves_its_name() {
         ),
     ]);
 }
+
+#[test]
+fn an_enum_member_reads_a_later_constant_only_from_code_that_runs_later() {
+    assert_emits(&[
+        // A function called where it is written runs before the constant is declared.
+        (
+            "export const g = (() => { enum E { A = c, B } return E; })();\nconst c = 1;",
+            "export const g = (() => { let E; (function (E) { E[E['A'] = c] = 'A'; E[E['B'] = \
+                void 0] = 'B'; })(E || (E = {})); return E; })(); const c = 1;",
+        ),
+        (
+            "export class K { static { enum E { A = c, B } } }\nconst c = 1;",
+            "export class K { static { let E; (function (E) { E[E['A'] = c] = 'A'; E[E['B'] = \
+                void 0] = 'B'; })(E || (E = {})); } } const c = 1;",
+        ),
+        // An instance property's initializer runs when the class is constructed.
+        (
+            "export class K { x = (() => { enum E { A = c, B } return E; })(); }\nconst c = 1;",
+            "export class K { x = (() => { let E; (function (E) { E[E['A'] = 1] = 'A'; E[E['B'] \
+                = 2] = 'B'; })(E || (E = {})); return E; })(); } const c = 1;",
+        ),
+        // A function that the called one returns runs later.
+        (
+            "export const g = (() => () => { enum E { A = c, B } return E; })();\nconst c = 1;",
+            "export const g = (() => () => { let E; (function (E) { E[E['A'] = 1] = 'A'; \
+                E[E['B'] = 2] = 'B'; })(E || (E = {})); return E; })(); const c = 1;",
+        ),
+    ]);
+}

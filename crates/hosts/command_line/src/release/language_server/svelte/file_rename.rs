@@ -41,6 +41,9 @@ impl Svelte {
     /// The new module names of the components below the workspace folders, for their paths before
     /// the move, as the old paths still resolve; `None` where no name changes.
     pub(super) fn renamed(&self, files: &[FileRename]) -> Option<WorkspaceEdit> {
+        if !self.plugins.borrow().svelte.rename.enable {
+            return None;
+        }
         let moves: Vec<(PathBuf, PathBuf)> = (files.iter())
             .filter_map(|file| {
                 let from = uri_to_file_path(&file.old_uri)?.into_owned();

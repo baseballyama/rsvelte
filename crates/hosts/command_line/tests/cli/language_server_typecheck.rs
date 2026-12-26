@@ -20,7 +20,7 @@ const RIGHT: &str = "<script lang=\"ts\">\n\tconst s = '😀'; const n: string =
 
 /// A project that `rsvelte typecheck` checks with the test checker, with `component` saved as
 /// `src/App.svelte` and an error in `src/wrong.ts`, which the editor does not open.
-fn project(component: &str) -> Scratch {
+pub(crate) fn project(component: &str) -> Scratch {
     let config = typecheck_config(&rsvelte_test_harness::content_mapper());
     Scratch::new(&[
         ("rsvelte.config.json", &config),
@@ -77,7 +77,11 @@ fn of(source: &str, diagnostics: &[Value]) -> Vec<(u64, u64, Value, String)> {
 }
 
 /// The diagnostics of the next publication for `uri` that `done` accepts.
-fn published(client: &mut Client, uri: &str, done: impl Fn(&[Value]) -> bool) -> Vec<Value> {
+pub(crate) fn published(
+    client: &mut Client,
+    uri: &str,
+    done: impl Fn(&[Value]) -> bool,
+) -> Vec<Value> {
     loop {
         let parameters = client.notification("textDocument/publishDiagnostics");
         let diagnostics = parameters["diagnostics"].as_array().expect("diagnostics");

@@ -22403,6 +22403,8 @@ Rule: "svelte/valid-compile"
 1:1 21:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 19:17 19:21 svelte/valid-compile "This reference only captures the initial value of `rows`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
+=== 0 pattern/adversarial/typescript/ts-enum-constant-read-before-declaration.svelte.ts	lint.txt
+
 === 0 pattern/adversarial/typescript/ts-enum-namespace-module.svelte.ts	lint.txt
 
 === 90 pattern/adversarial/typescript/ts-erasure-surface.svelte	lint.txt
@@ -22467,6 +22469,11 @@ Rule: "svelte/valid-compile"
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
 14:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 20:1 20:32 svelte/button-has-type "Missing an explicit type attribute for button."
+
+=== 0 pattern/adversarial/typescript/ts-module-accessor-field.svelte.ts	lint.txt
+
+=== 56 pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	lint.txt
+8:1 - - "Parsing error: Decorators are not valid here."
 
 === 0 pattern/adversarial/typescript/ts-module-runes.svelte.ts	lint.txt
 

@@ -1,4 +1,4 @@
-# ts.compile/default: 10137 match
+# ts.compile/default: 10138 match
 svelte/appwrite-console/src/lib/helpers/backups.ts	mismatch
 svelte/appwrite-console/src/lib/helpers/files.ts	mismatch
 svelte/appwrite-console/src/lib/helpers/onboarding.ts	mismatch
@@ -275,6 +275,7 @@ svelte/networking-toolbox/tests/fixtures/nav-data.ts	mismatch
 svelte/networking-toolbox/tests/unit/utils/ip-family-conversions.test.ts	mismatch
 svelte/originui-svelte/src/lib/data/api/helpers/RequestClient.ts	refused
 svelte/primo/src/lib/builder/components/CodeEditor/theme.ts	mismatch
+svelte/rsvelte/pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	refused
 svelte/rsvelte/pattern/adversarial/typescript/ts-namespace-import-require.svelte.ts	refused
 svelte/runed/packages/runed/src/lib/internal/utils/dom.test.ts	refused
 svelte/runed/packages/runed/src/lib/utilities/active-element/active-element.test.svelte.ts	mismatch

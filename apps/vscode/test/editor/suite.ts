@@ -115,6 +115,22 @@ export async function run(): Promise<void> {
 		hovered.join('\n'),
 	);
 
+	// The server follows a changed setting without a restart, though VS Code tells only that one
+	// changed.
+	const settings = vscode.workspace.getConfiguration('svelte.plugin', typed.uri);
+	const hovers = async () =>
+		(
+			await vscode.commands.executeCommand<vscode.Hover[]>(
+				'vscode.executeHoverProvider',
+				typed.uri,
+				used,
+			)
+		).length;
+	await settings.update('typescript.hover.enable', false);
+	await until('no hover', async () => ((await hovers()) === 0 ? true : undefined));
+	await settings.update('typescript.hover.enable', undefined);
+	await until('the hover again', async () => ((await hovers()) > 0 ? true : undefined));
+
 	const format = await open('src/Format.svelte');
 	const edits = await vscode.commands.executeCommand<vscode.TextEdit[]>(
 		'vscode.executeFormatDocumentProvider',

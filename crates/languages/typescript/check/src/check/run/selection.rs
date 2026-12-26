@@ -22,8 +22,8 @@ pub(super) struct Selected {
 }
 
 /// The tsconfig of a project that extends the project's `base`, in its directory `root`, with the
-/// content mappers of `req`, so that its root files are those the tsconfig selects, components
-/// included.
+/// content mappers of `req` only, so that its root files are those the tsconfig selects,
+/// components included.
 pub(super) fn config(
     req: &CheckRequest<'_>,
     root: &Path,
