@@ -192,6 +192,74 @@ export default function Selection_menu($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
+=== 613 check/generic-conditional-inference/project/src/Generic.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+
+export default function Generic($$anchor, $$props) {
+	$.push($$props, true);
+
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.each(node, 19, () => $$props.rows, (row, index) => $$props.getRowKey(row, index), ($$anchor, row, index) => {
+		var p = root();
+		var text = $.only_child(p, true);
+
+		$.template_effect(() => $.set_text(text, $.get(index)));
+		$.append($$anchor, p);
+	});
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 421 check/generic-conditional-inference/project/src/Use.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+import Generic from './Generic.svelte';
+
+export default function Use($$anchor, $$props) {
+	$.push($$props, true);
+	$$props.render(Generic, { rows: [1], getRowKey: (_row, index) => String(index) });
+	$$props.render(Generic, { rows: 1, getRowKey: (_row, index) => String(index) });
+	$.pop();
+}
+=== 719 check/generic-conditional-inference/project/src/Use.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `render`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 16,
+			"column": 1,
+			"character": 396
+		},
+		"end": {
+			"line": 16,
+			"column": 7,
+			"character": 402
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `render`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 17,
+			"column": 1,
+			"character": 472
+		},
+		"end": {
+			"line": 17,
+			"column": 7,
+			"character": 478
+		}
+	}
+]
+
 === 354 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -112955,6 +113023,47 @@ export default function Legacy_state_member_local_shadow($$anchor) {
 			"line": 17,
 			"column": 23,
 			"character": 246
+		}
+	}
+]
+
+=== 540 pattern/literal-member-object.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+
+export default function Literal_member_object($$anchor, $$props) {
+	$.push($$props, true);
+	"use strict";
+
+	let a = ("a").length + (/a/).test($$props.x) + (1).toFixed();
+
+	("not a directive");
+	$.user_effect(() => {});
+
+	var p = root();
+	var text = $.only_child(p);
+
+	$.template_effect(() => $.set_text(text, `${$$props.x ?? ''}${a}`));
+	$.append($$anchor, p);
+	$.pop();
+}
+=== 362 pattern/literal-member-object.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `x`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 4,
+			"column": 31,
+			"character": 78
+		},
+		"end": {
+			"line": 4,
+			"column": 32,
+			"character": 79
 		}
 	}
 ]

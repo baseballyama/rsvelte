@@ -34,7 +34,7 @@ leaves that pin alone (`bumpVersionsWithWorkspaceProtocolOnly` in
 yet, so neither `pnpm-lock.yaml` nor a frozen install could resolve it. Renovate moves the pin
 once npm has the version.
 
-Each platform builds `rsvelte`, `rsvelte-svelte-content-mapper` and the Node addon
+Each platform builds `rsvelte`, `rsvelte-content-mapper` and the Node addon
 (`crates/hosts/node`), and one job builds the WebAssembly module. Then
 `node tools/release/release.ts stage` writes the packages:
 

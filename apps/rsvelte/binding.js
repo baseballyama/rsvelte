@@ -22,7 +22,7 @@ function platformPackage() {
  *   run(argv: string[], programs: string): number,
  *   format(fileName: string, sourceText: string, options: string): import('./format.d.ts').FormatResult,
  *   check(directory: string, fileName: string, sourceText: string, programs: string): Promise<string>,
- *   lint(fileName: string, sourceText: string, configuration: string): string,
+ *   lint(fileName: string, sourceText: string, configuration: string): Promise<string>,
  * }} Binding
  */
 

@@ -95,6 +95,32 @@ fn an_href_whose_values_are_not_all_known_to_come_from_resolve_is_reported() {
     assert_eq!(reported_lines(links, template), [5]);
 }
 
+#[test]
+fn a_rune_keeps_the_values_it_is_given() {
+    let template = "{#each nav.links as link}<a href={link.href}>x</a>{/each}";
+    let nav = "\tconst nav = { teams: [{ name: 'x' }], links: [{ href: resolve('/') }] };\n";
+    for rune in ["$state", "$state.raw", "$derived"] {
+        let declarations = format!("{nav}\tlet team = {rune}(nav.teams[0]);");
+        assert_eq!(reported_lines(&declarations, template), NONE, "{rune}");
+    }
+    let shadowed = format!("\timport {{ $state }} from './change';\n{nav}\t$state(nav);");
+    assert_eq!(reported_lines(&shadowed, template), [7]);
+}
+
+#[test]
+fn a_rendered_snippet_changes_nothing_in_the_object_that_holds_it() {
+    let links = "\tconst links = [{ href: resolve('/'), icon }];";
+    for (tag, lines) in [
+        ("{@render link.icon()}", NONE.to_vec()),
+        ("{@render link.icon?.()}", NONE.to_vec()),
+        ("{@render show(link)}", vec![5]),
+        ("{link.icon()}", vec![5]),
+    ] {
+        let template = format!("{{#each links as link}}<a href={{link.href}}>{tag}</a>{{/each}}");
+        assert_eq!(reported_lines(links, &template), lines, "{tag}");
+    }
+}
+
 /// What upstream reports without type information stays reported.
 #[test]
 fn hrefs_without_resolve_are_reported() {

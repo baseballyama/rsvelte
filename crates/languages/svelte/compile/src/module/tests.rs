@@ -5,6 +5,7 @@ use super::*;
 use crate::compiler::VERSION;
 
 mod numbers;
+mod parentheses;
 mod prologue;
 
 /// What the task writes for `path` after the banner, or its diagnostics when it writes nothing.
@@ -84,11 +85,11 @@ fn a_typescript_module_keeps_what_typescript_emits() {
         "import * as $ from \"svelte/internal/client\";\nexport class A {\n\tx;\n\tconstructor(x) \
          {\n\t\tthis.x = x;\n\t}\n}\n"
     );
-    // A script is strict. TypeScript's directive lands after the import, where it is none, so it
-    // prints as a string statement does.
+    // A script is strict. TypeScript's directive lands after the import, where it is none, and
+    // esrap prints it bare, as it read it as a directive.
     assert_eq!(
         compiled("let a: number = 1;\n"),
-        "import * as $ from \"svelte/internal/client\";\n(\"use strict\");\nlet a = 1;\n"
+        "import * as $ from \"svelte/internal/client\";\n\"use strict\";\nlet a = 1;\n"
     );
 }
 
@@ -492,15 +493,15 @@ fn a_typescript_module_is_erased_before_it_is_analyzed() {
         let codes: Vec<_> = output.diagnostics.iter().map(|d| &*d.code).collect();
         assert_eq!(codes, ["export_undefined"], "{source:?}");
     }
-    // oxc names a namespace's parameter and emits its enum in its own way.
+    // A namespace and an enum in TypeScript's form; an import of a module in a namespace goes.
     for (source, client) in [
         (
             "namespace N { import A = require('x'); export const b = A; } export const y = N.b;",
-            "letN;(function(_N){constb=_N.b=A;})(N||(N={}));exportconsty=N.b;",
+            "varN;(function(N){N.b=A;})(N||(N={}));exportconsty=N.b;",
         ),
         (
             "export enum E { A = 'a' }",
-            "exportletE=/*@__PURE__*/function(E){E[\"A\"]=\"a\";returnE;}({});",
+            "exportvarE;(function(E){E[\"A\"]=\"a\";})(E||(E={}));",
         ),
     ] {
         assert_eq!(body(source, Target::Client), client, "{source:?}");
@@ -580,10 +581,10 @@ fn a_typescript_module_is_analyzed_with_what_its_emit_lowers() {
         };
         assert_eq!(found, [expected], "{source:?}");
     }
-    // A script keeps its legacy octals. rsvelte parenthesizes the directive TypeScript adds.
+    // A script keeps its legacy octals.
     for (source, client) in [
-        ("let x = 08;", "(\"usestrict\");letx=8;"),
-        ("let x = 010;", "(\"usestrict\");letx=8;"),
+        ("let x = 08;", "\"usestrict\";letx=8;"),
+        ("let x = 010;", "\"usestrict\";letx=8;"),
     ] {
         assert_eq!(body(source, Target::Client), client, "{source:?}");
     }

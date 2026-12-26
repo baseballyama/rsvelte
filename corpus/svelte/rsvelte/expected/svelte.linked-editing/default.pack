@@ -49,6 +49,16 @@
 0:1 0:7 0:1-0:7 12:2-12:8
 12:2 12:8 0:1-0:7 12:2-12:8
 
+=== 102 check/generic-conditional-inference/project/src/Generic.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+5:2 5:3 5:2-5:3 5:13-5:14
+5:13 5:14 5:2-5:3 5:13-5:14
+
+=== 54 check/generic-conditional-inference/project/src/Use.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 17:2-17:8
+17:2 17:8 0:1-0:7 17:2-17:8
+
 === 102 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 2:2-2:8
 2:2 2:8 0:1-0:7 2:2-2:8
@@ -24030,6 +24040,12 @@
 14:2 14:8 0:1-0:7 14:2-14:8
 16:1 16:7 16:1-16:7 16:53-16:59
 16:53 16:59 16:1-16:7 16:53-16:59
+
+=== 102 pattern/literal-member-object.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+8:1 8:2 8:1-8:2 8:11-8:12
+8:11 8:12 8:1-8:2 8:11-8:12
 
 === 156 pattern/matrix/const-shadow/await-then-body.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 3:2-3:8

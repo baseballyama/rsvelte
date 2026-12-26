@@ -121,7 +121,7 @@ jobs:
           extension=""
           if [ "$RUNNER_OS" = Windows ]; then extension=.exe; fi
           mkdir -p "artifacts/$TARGET"
-          for program in rsvelte rsvelte-svelte-content-mapper; do
+          for program in rsvelte rsvelte-content-mapper; do
             cp "target/$TARGET/dist/$program$extension" "artifacts/$TARGET/"
           done
           "artifacts/$TARGET/rsvelte$extension" --version
@@ -285,7 +285,8 @@ jobs:
           package-manager-cache: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - run: pnpm install --frozen-lockfile --filter rsvelte
-      - run: node --run package
+      - id: package
+        run: node --run package
       - name: Publish to the Visual Studio Marketplace
         if: env.PUBLISH == 'true'
         env:
@@ -298,8 +299,9 @@ jobs:
             exit 0
           fi
           pnpm exec vsce publish --packagePath dist/rsvelte.vsix
+      # A store that rejects the package must not keep it from the other.
       - name: Publish to Open VSX
-        if: env.PUBLISH == 'true'
+        if: ${{ !cancelled() && steps.package.outcome == 'success' && env.PUBLISH == 'true' }}
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
         run: |

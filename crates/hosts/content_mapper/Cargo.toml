@@ -1,0 +1,20 @@
+[package]
+name = "rsvelte_content_mapper"
+description = "The content mapper `rsvelte` ships: native TypeScript reads each language's documents through it"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "rsvelte-content-mapper"
+path = "src/main.rs"
+test = false
+
+[dependencies]
+rsvelte_svelte_typescript_projection.workspace = true
+rsvelte_typescript_content_mapper.workspace = true
+rsvelte_vue_check.workspace = true
+
+[lints]
+workspace = true

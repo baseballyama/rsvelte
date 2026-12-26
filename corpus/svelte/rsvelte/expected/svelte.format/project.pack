@@ -102,6 +102,35 @@ let { search }: Props = $props();
 	<Input onChange={search.onChange} />
 {/if}
 
+=== 215 check/generic-conditional-inference/project/src/Generic.svelte	svelte
+<script lang="ts" generics="T">
+let { rows, getRowKey }: { rows: T[]; getRowKey: (row: T, index: number) => string } = $props();
+</script>
+
+{#each rows as row, index (getRowKey(row, index))}
+	<p>{index}</p>
+{/each}
+
+=== 540 check/generic-conditional-inference/project/src/Use.svelte	svelte
+<script lang="ts">
+import type { Component, ComponentProps, SvelteComponent } from 'svelte';
+import Generic from './Generic.svelte';
+
+type ComponentType<C> = C extends SvelteComponent ? new (...args: any[]) => C : C;
+
+let {
+	render
+}: {
+	render: <C extends Component<any> | SvelteComponent<any>>(
+		component: ComponentType<C>,
+		props: ComponentProps<C>
+	) => void;
+} = $props();
+
+render(Generic, { rows: [1], getRowKey: (_row, index) => String(index) });
+render(Generic, { rows: 1, getRowKey: (_row, index) => String(index) });
+</script>
+
 === 90 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	svelte
 <script lang="ts">
 let { label }: { label: string } = $props();
@@ -45136,6 +45165,17 @@ const fitted = fit();
 </script>
 
 <button on:click={move}>{options.top}: {fitted.top}</button>
+
+=== 160 pattern/literal-member-object.svelte	svelte
+<script>
+'use strict';
+let { x } = $props();
+let a = 'a'.length + /a/.test(x) + (1).toFixed();
+('not a directive');
+$effect(() => {});
+</script>
+
+<p>{x}{a}</p>
 
 === 212 pattern/matrix/const-shadow/await-then-body.svelte	svelte
 <script>

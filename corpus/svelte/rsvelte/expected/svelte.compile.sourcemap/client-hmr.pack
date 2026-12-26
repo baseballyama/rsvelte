@@ -23,6 +23,12 @@
 === 171 check/external-self-alias/project/pkg-libs/components/selection-menu.svelte	js.map
 {"version":3,"mappings":";;;;;;AAEC,MAAM,CAAC,KAAK,MAAM,+BAA+B,CAAC;;2CAFnD,CAAC;;;;;;;;;;;;;;UAeC,KAAK;;aAAW,eAAO,QAAQ;;;;;;;;;;;;;;;;;;;;;;;;;;;AAHzB,CAAC;;;;;;;;;;;;"}
 
+=== 196 check/generic-conditional-inference/project/src/Generic.svelte	js.map
+{"version":3,"mappings":";;;;;;;;;oCAAA,CAAC;;;;;;;;;8CAIc,GAAG,YAAS,kBAAU,GAAG,EAAE,KAAK,CAAC,aAAjC,GAAG;OAChB,CAAC;2BAAD,CAAC;;kDAAE,KAAK;iCAAR,CAAC;sBAAD,CAAC;;;;;;;;;;;AAHK,CAAC;;;;;;;;;;;;"}
+
+=== 353 check/generic-conditional-inference/project/src/Use.svelte	js.map
+{"version":3,"mappings":";;;;;;AAEC,MAAM,CAAC,OAAO,MAAM,kBAAkB,CAAC;;gCAFxC,CAAC;;;CAeA,eAAO,OAAO,EAAE,EAAE,IAAI,EAAE,CAAC,CAAC,CAAC,EAAE,SAAS,EAAE,CAAC,IAAI,EAAE,KAAK,KAAK,MAAM,CAAC,KAAK,CAAC,EAAE,CAAC,CAAC;CAC1E,eAAO,OAAO,EAAE,EAAE,IAAI,EAAE,CAAC,EAAE,SAAS,EAAE,CAAC,IAAI,EAAE,KAAK,KAAK,MAAM,CAAC,KAAK,CAAC,EAAE,CAAC,CAAC;;;;;AACjE,CAAC;;;;;;;;;;;;"}
+
 === 120 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	js.map
 {"version":3,"mappings":";;;;;;;;;gCAAA,CAAC;;;;;KAIA,CAAC;yBAAD,CAAC;;;+BAAD,CAAC;oBAAD,CAAC;;;AAFM,CAAC;;;;;;;;;;;;"}
 
@@ -6484,6 +6490,9 @@
 
 === 511 pattern/legacy-state-member-local-shadow.svelte	js.map
 {"version":3,"mappings":";;;;;;;;;6DAAA,CAAC;;;;CACA,GAAG,CAAC,OAAO,GAAG,EAAE,GAAG,EAAE,OAAO,EAAE,CAAC;;CAE/B,SAAS,GAAG,GAAG,CAAC;EACf,KAAK,CAAC,OAAO,GAAG,EAAE,GAAG,EAAE,EAAE,EAAE,CAAC;;EAC5B,OAAO,CAAC,GAAG,GAAG,OAAO,CAAC;;EACtB,MAAM,CAAC,OAAO,CAAC;CAChB,CAAC;;CAED,SAAS,IAAI,GAAG,CAAC;EAChB,OAAO,CAAC,GAAG,GAAG,SAAS,CAAC;CACzB,CAAC;;CAED,KAAK,CAAC,MAAM,GAAG,GAAG,EAAE,CAAC;;KAGrB,MAAM;yBAAN,MAAM;;6CAAkB,OAAO,CAAC,GAAG,WAAI,MAAM,CAAC,GAAG;kBAAjD,MAAM,EAAW,IAAI;+BAArB,MAAM;oBAAN,MAAM;;;AAFC,CAAC;;;;;;;;;;;;"}
+
+=== 342 pattern/literal-member-object.svelte	js.map
+{"version":3,"mappings":";;;;;;;;;kDAAA,CAAC;;;CACA,YAAY,CAAC;;CAEb,GAAG,CAAC,CAAC,GAAG,CAAA,GAAG,CAAA,CAAC,MAAM,GAAG,CAAA,GAAG,CAAA,CAAC,IAAI,WAAG,GAAG,AAAC,CAAA,CAAC,CAAA,CAAE,OAAO,EAAE,CAAC;;CACjD,CAAA,iBAAiB,CAAA,CAAC;CAClB,aAAO,CAAC,MAAM,CAAC,CAAC,EAAE;;;KAGlB,CAAC;yBAAD,CAAC;;+DAAK,CAAC;+BAAP,CAAC;oBAAD,CAAC;;;AAFM,CAAC;;;;;;;;;;;;"}
 
 === 390 pattern/matrix/const-shadow/await-then-body.svelte	js.map
 {"version":3,"mappings":";;;;;;;;;;4CAAA,CAAC;;;;CACA,GAAG,CAAC,KAAK,SAAG,OAAM,CAAC,CAAC,YAAE;CACtB,GAAG,CAAC,OAAO,GAAG,OAAO,CAAC,OAAO,CAAC,CAAC,CAAC,CAAC;;;KAGjC,MAAM;yBAAN,MAAM;sBAAN,MAAM;;;4BAEC,OAAO,mBAAM,MAAM;SAClB,KAAK,yBAAG,YAAM,MAAM,CAAA;;SAApB,KAAK;;OACZ,CAAC;;GAAD,CAAC,qBAAE,KAAK;iCAAR,CAAC;sBAAD,CAAC;;;;;;;;gDAJ8B,KAAK;;sBAArC,MAAM;kBAAgB,KAAK;;;;;;;AAFpB,CAAC;;;;;;;;;;;;;;"}

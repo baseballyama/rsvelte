@@ -11,7 +11,7 @@ mod extension;
 mod imports;
 pub use imports::imports;
 mod kit;
-pub use extension::{EXTENSION, NEEDS_TYPE_CHECKER, TASK, type_checker};
+pub use extension::{EXTENSION, NEEDS_TYPE_CHECKER, TASK, content_mapper, type_checker};
 mod registration;
 mod type_checker;
 pub use registration::{register, register_service};

@@ -17,6 +17,10 @@
 
 === 0 check/external-self-alias/project/pkg-libs/components/selection-menu.svelte	colors.txt
 
+=== 0 check/generic-conditional-inference/project/src/Generic.svelte	colors.txt
+
+=== 0 check/generic-conditional-inference/project/src/Use.svelte	colors.txt
+
 === 0 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	colors.txt
 
 === 0 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	colors.txt
@@ -6108,6 +6112,8 @@
 === 0 pattern/legacy-invalidate-inner-signals-site.svelte	colors.txt
 
 === 0 pattern/legacy-state-member-local-shadow.svelte	colors.txt
+
+=== 0 pattern/literal-member-object.svelte	colors.txt
 
 === 0 pattern/matrix/const-shadow/await-then-body.svelte	colors.txt
 

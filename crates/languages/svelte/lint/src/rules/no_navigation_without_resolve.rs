@@ -20,7 +20,7 @@ mod tests;
 mod value;
 
 use declared::Declared;
-use each::each_items;
+use each::{each_items, rendered_snippets};
 use module::Imported;
 use value::{Check, Visited};
 
@@ -70,11 +70,15 @@ impl SvelteRule for NoNavigationWithoutResolve {
         let items = file
             .component()
             .map_or_default(|component| each_items(component, script.tree, &statics));
+        let snippets = file
+            .component()
+            .map_or_default(|component| rendered_snippets(component, script.tree));
         let imported = Imported(file);
         let check = Check {
             script: &script,
             resolve: &resolve,
             navigations: &navigations,
+            snippets: &snippets,
             resolution: file.resolution(),
             statics,
             items,

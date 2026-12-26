@@ -1,5 +1,35 @@
 # rsvelte
 
+## 0.8.1
+
+### Patch Changes
+
+- 8f2787e: The extension keeps the display name "rsvelte Language Tools", because the Visual Studio Marketplace rejects "rsvelte" as taken.
+
+## 0.8.0
+
+### Minor Changes
+
+- 913d9a4: The Visual Studio Code extension moves selected markup to a new component, as the Extract Component command of the official Svelte extension does. `rsvelte lsp` writes the new component and its import.
+- 7c41d9c: `rsvelte lsp` now shows the call hierarchy of a function in a component: the functions it calls, and the functions of the component that call it.
+- a29d4d1: `rsvelte lsp` now shows TypeScript's code lenses in components, which count the references and implementations of a name, and the Visual Studio Code extension shows those places when you click one.
+- fe21aff: `rsvelte lsp` now answers `$/getCompiledCode` with the JavaScript and the style sheet an open component compiles to, and the Visual Studio Code extension's "rsvelte: Show the compiled code" opens that JavaScript beside the component.
+- e7dd6b4: `rsvelte lsp` now answers `$/getComponentReferences` with the imports of a component in the workspace and the places that use them, from the type checker. The Visual Studio Code extension's "rsvelte: Find the places that use this component" lists them.
+- 991330f: `rsvelte lsp` now answers `$/getFileReferences` with the imports, exports and `import()` calls in the workspace that name a file, and the Visual Studio Code extension's "rsvelte: Find the places that import this file" lists them.
+- 0a1db60: `rsvelte lsp` now shows TypeScript's inlay hints in components and follows the editor's TypeScript settings, such as `typescript.inlayHints.parameterNames.enabled` and the quote style of an added import.
+- 5bb934e: `rsvelte lsp` now colors the names in components by what TypeScript knows of them, in the script and the markup.
+- ebb22d2: `rsvelte lsp` now serves the snippets of the official Svelte extension. Code actions surround the selected markup with a block, and `kitLoad` and the other SvelteKit snippets complete in JavaScript and TypeScript files.
+- 90313e7: `rsvelte lsp` now offers a quick fix that silences a Svelte compiler warning. It writes a `svelte-ignore` comment before the element, block or statement that holds the warning, as the official server does.
+- 0cfb446: The Visual Studio Code extension creates SvelteKit route files from the explorer, as the official Svelte extension does. `rsvelte lsp` writes their text for the project, in JavaScript or TypeScript, for the installed SvelteKit.
+- 73ea1c2: The Visual Studio Code extension has a command that shows the scoped style sheet a component compiles to, as the official Svelte extension does.
+- be44278: The Visual Studio Code extension now highlights Svelte components and Svelte code blocks in Markdown, with the grammar of the official Svelte extension. It also indents, comments and closes brackets in components as that extension does.
+- 3043bd3: The extension replaces rsvelte Language Tools 0.7 on the Visual Studio Marketplace and Open VSX. It no longer bundles a language server: it runs `rsvelte lsp` from the `@rsvelte/cli` that each workspace folder installs. The settings of 0.7, such as `rsvelte.languageServer.path` and `svelte.plugin.*`, no longer apply.
+- 30176b2: The Visual Studio Code extension now replaces the official Svelte extension rather than yielding to it. `rsvelte.typescript` takes `on` or `off`; the old default `auto`, which left the TypeScript features to that extension, no longer exists. The extension warns when you also have the Svelte extension.
+
+### Patch Changes
+
+- 74d93cf: The first import that a TypeScript fix of `rsvelte lsp` adds to a component's script is now indented as the script's other lines, as the official Svelte language server indents it.
+
 ## 0.1.0
 
 ### Minor Changes

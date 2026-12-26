@@ -30,10 +30,10 @@ export function cargoInvocation(
 ): { args: string[]; env: NodeJS.ProcessEnv } {
 	const packages =
 		which === 'programs'
-			? ['-p', 'rsvelte_command_line', '-p', 'rsvelte_svelte_typescript_projection']
+			? ['-p', 'rsvelte_command_line', '-p', 'rsvelte_content_mapper']
 			: ['-p', 'rsvelte_node', '--lib'];
 	const binaries =
-		which === 'programs' ? ['--bin', 'rsvelte', '--bin', 'rsvelte-svelte-content-mapper'] : [];
+		which === 'programs' ? ['--bin', 'rsvelte', '--bin', 'rsvelte-content-mapper'] : [];
 	return {
 		args: ['build', '--profile', 'dist', '--locked', '--target', target, ...packages, ...binaries],
 		env: { ...environment, RUSTFLAGS: rustflags },

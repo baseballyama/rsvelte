@@ -4,13 +4,14 @@
 use rsvelte_test_harness::NodePackages;
 
 use crate::typecheck::{Native, Project, link, text, typecheck_config};
+use crate::typecheck_events::check;
 
 /// svelte2tsx's ignore start keeps a `generics` list that begins with `/` from reading as `</`,
 /// a closing tag, in its `.tsx` code. With a list that comments out the rest of its line, the
 /// script's own code follows the type parameters; these four lines are svelte-check 4.7.8's.
 #[test]
 fn typecheck_reads_a_javascript_generics_list_after_the_ignore_start() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let output = Project::new(&[
         ("rsvelte.config.json", config.as_str()),
         (
@@ -53,7 +54,7 @@ fn typecheck_reads_a_javascript_generics_list_after_the_ignore_start() {
 /// closes a comment the list leaves open. The expected lines are svelte-check 4.7.8's.
 #[test]
 fn typecheck_hides_what_starts_in_the_ignored_generics_of_a_javascript_component() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let lists = [
         "T extends (",
         "T>U",
@@ -136,11 +137,43 @@ fn typecheck_reads_a_generics_list_that_closes_the_render_function() {
         NodePackages::locate().package("svelte"),
         project.0.join("node_modules/svelte"),
     );
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     std::fs::write(project.0.join("rsvelte.config.json"), config).expect("config");
     let output = project.rsvelte(&["typecheck"]);
     assert_eq!(
         format!("{}{}", text(&output.stdout), text(&output.stderr)),
         ""
+    );
+}
+
+/// A conditional type that reads a component's constructor, as `@testing-library/svelte`'s
+/// `render` does, infers a generic component's props from the instance it constructs, which is
+/// svelte2tsx's: a `SvelteComponent` with the component's bindings and exports. svelte-check 4.8.1
+/// reports these lines.
+#[test]
+fn typecheck_infers_a_generic_component_from_the_instance_it_constructs() {
+    let generic = "<script lang=\"ts\" generics=\"T\">\n\tlet { rows, pick, value = $bindable() }: \
+        { rows: T[]; pick: (row: T) => T; value?: T } = $props();\n\
+        \texport function first(): T { return pick(rows[0]); }\n</script>\n{value}\n";
+    let uses = "import type { Component, ComponentProps, SvelteComponent } from 'svelte';\n\
+        import Generic from './Generic.svelte';\n\
+        type ComponentType<C> = C extends SvelteComponent ? new (...args: any[]) => C : C;\n\
+        declare function render<C extends Component<any> | SvelteComponent<any>>(\n\
+        \tcomponent: ComponentType<C>, props: ComponentProps<C>): void;\n\
+        render(Generic, { rows: [1], pick: (row) => row });\n\
+        render(Generic, { rows: 1, pick: (row) => row });\n\
+        const target = {} as HTMLElement;\n\
+        const props = { rows: [1], pick: (row: number) => row };\n\
+        const made = new Generic({ target, props, intro: true });\n\
+        export const component: SvelteComponent = made;\n\
+        export const instance: number = made;\n";
+    let report = check(&[("src/Generic.svelte", generic), ("src/uses.ts", uses)]);
+    assert_eq!(
+        report,
+        "src/uses.ts(7,19): error TS2322: Type 'number' is not assignable to type 'unknown[]'.\n\
+         src/uses.ts(12,14): error TS2322: Type 'SvelteComponent<$$ComponentProps, {}, {}> & \
+         { $$bindings?: \"value\" | undefined; } & { first: () => number; }' is not assignable to \
+         type 'number'.\n\nFound 2 errors in 1 file.\n"
+            .native()
     );
 }

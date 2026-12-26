@@ -27,6 +27,8 @@ pub(super) struct Check<'s, 'a> {
     pub(super) resolve: &'s [NodeId],
     /// The calls of `goto`, `pushState` and `replaceState`, sorted.
     pub(super) navigations: &'s [NodeId],
+    /// What the `{@render}` tags call, sorted.
+    pub(super) snippets: &'s [NodeId],
     /// What counts writes; a module has none, so its values are never known.
     pub(super) resolution: Option<&'a Resolution>,
     pub(super) statics: StaticValues<'a>,
@@ -95,7 +97,8 @@ impl<'a> Check<'_, 'a> {
 
     /// Nothing changes what `symbol` holds: it is never written, written through a member, or
     /// reached by a call, as a callee's object (`links.push()`) or as an argument, other than a
-    /// navigation or a `resolve()`, which keep what they are given.
+    /// navigation, a `resolve()` or a rune, which keep what they are given. `{@render nav.icon()}`
+    /// changes nothing in `nav`, because a snippet has no `this`.
     fn sealed(&self, symbol: SymbolId) -> bool {
         let Some(resolution) = self.resolution else {
             return false;
@@ -108,17 +111,21 @@ impl<'a> Check<'_, 'a> {
             .scoping()
             .get_resolved_references(symbol)
             .all(|reference| {
-                let outermost = nodes.ancestor_ids(reference.node_id()).find(|&id| {
-                    !matches!(
-                        nodes.kind(id),
-                        AstKind::StaticMemberExpression(_) | AstKind::ComputedMemberExpression(_)
-                    )
-                });
-                !outermost.is_some_and(|id| match nodes.kind(id) {
-                    AstKind::CallExpression(call) => !self.keeps_arguments(call),
-                    AstKind::NewExpression(_) => true,
-                    _ => false,
-                })
+                let mut read = reference.node_id();
+                for id in nodes.ancestor_ids(read) {
+                    match nodes.kind(id) {
+                        AstKind::StaticMemberExpression(_)
+                        | AstKind::ComputedMemberExpression(_) => read = id,
+                        AstKind::CallExpression(call) => {
+                            return self.keeps_arguments(call)
+                                || resolution.rune_of_call(call).is_some()
+                                || self.snippets.binary_search(&read).is_ok();
+                        }
+                        AstKind::NewExpression(_) => return false,
+                        _ => return true,
+                    }
+                }
+                true
             })
     }
 

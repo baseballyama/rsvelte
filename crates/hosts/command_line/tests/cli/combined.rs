@@ -56,7 +56,8 @@ fn assert_same(actual: &(Option<i32>, String), expected: &(Option<i32>, String),
 /// in `other` that only lint reads. The components' styles do not parse, and lint names the file
 /// in that message.
 fn project() -> Scratch {
-    let config = crate::typecheck::typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config =
+        crate::typecheck::typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     Scratch::new(&[
         ("rsvelte.config.json", &config),
         (

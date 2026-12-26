@@ -78,6 +78,31 @@
 12:1 12:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
+=== 417 check/generic-conditional-inference/project/src/Generic.svelte	lint.txt
+1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+1:19 1:31 svelte/max-attributes-per-line "'generics=\"T\"' should be on a new line."
+1:19 1:31 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
+=== 1604 check/generic-conditional-inference/project/src/Use.svelte	lint.txt
+1:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+8:1 8:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:1 10:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+11:1 11:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
+12:1 12:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
+13:1 13:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+16:2 16:8 svelte/valid-compile "This reference only captures the initial value of `render`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+17:1 17:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+17:2 17:8 svelte/valid-compile "This reference only captures the initial value of `render`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+
 === 170 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -22437,6 +22462,17 @@ Rule: "svelte/valid-compile"
 
 === 0 pattern/adversarial/typescript/ts-module-runes.svelte.ts	lint.txt
 
+=== 221 pattern/adversarial/typescript/ts-namespace-emit-shape.svelte.ts	lint.txt
+6:16 6:17 no-unused-vars "'a' is defined but never used."
+17:11 17:12 no-unused-vars "'Q' is defined but never used."
+22:11 22:12 no-unused-vars "'R' is defined but never used."
+38:24 38:25 no-undef "'A' is not defined."
+
+=== 178 pattern/adversarial/typescript/ts-namespace-import-require.svelte.ts	lint.txt
+6:11 6:12 no-unused-vars "'M' is defined but never used."
+10:11 10:12 no-unused-vars "'O' is defined but never used."
+11:12 11:13 no-unused-vars "'P' is defined but never used."
+
 === 648 pattern/adversarial/typescript/ts-non-null-and-optional-chains.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -29812,6 +29848,18 @@ Rule: "svelte/consistent-selector-style"
 17:1 17:25 svelte/button-has-type "Missing an explicit type attribute for button."
 17:9 17:24 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
+=== 705 pattern/literal-member-object.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+4:6 4:7 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
+4:32 4:33 svelte/valid-compile "This reference only captures the initial value of `x`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
+=== 41 pattern/literal-member-object.svelte.js	lint.txt
+4:11 4:12 no-undef "'s' is not defined."
+
 === 829 pattern/matrix/const-shadow/await-then-body.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -30397,8 +30445,13 @@ Rule: "svelte/consistent-selector-style"
 3:5 3:14 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 4:1 4:8 no-undef "'console' is not defined."
 
+=== 49 pattern/module-duplicate-export-after-erasure.svelte.ts	lint.txt
+3:14 3:15 no-redeclare "'a' is already defined."
+
 === 89 pattern/module-legacy-octal-escape-in-a-script.svelte.ts	lint.txt
 1:1 - - "Parsing error: Octal escape sequences are not allowed. Use the syntax '\\x01'."
+
+=== 0 pattern/module-optional-chain-assertion.svelte.ts	lint.txt
 
 === 141 pattern/module-prologue-script.svelte.js	lint.txt
 2:5 2:6 no-unused-vars "'a' is assigned a value but never used."
@@ -30409,6 +30462,10 @@ Rule: "svelte/consistent-selector-style"
 3:1 3:8 no-undef "'console' is not defined."
 
 === 0 pattern/module-prologue.svelte.js	lint.txt
+
+=== 134 pattern/module-script-is-strict-module-code.svelte.ts	lint.txt
+1:5 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
+2:1 2:9 no-delete-var "Variables should not be deleted."
 
 === 0 pattern/module-top-level-return.svelte.ts	lint.txt
 

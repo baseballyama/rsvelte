@@ -17,6 +17,10 @@
 []
 === 2 check/external-self-alias/project/pkg-libs/components/selection-menu.svelte	symbols.json
 []
+=== 2 check/generic-conditional-inference/project/src/Generic.svelte	symbols.json
+[]
+=== 2 check/generic-conditional-inference/project/src/Use.svelte	symbols.json
+[]
 === 2 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	symbols.json
 []
 === 2 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	symbols.json
@@ -5460,6 +5464,8 @@
 === 2 pattern/legacy-invalidate-inner-signals-site.svelte	symbols.json
 []
 === 2 pattern/legacy-state-member-local-shadow.svelte	symbols.json
+[]
+=== 2 pattern/literal-member-object.svelte	symbols.json
 []
 === 2 pattern/matrix/const-shadow/await-then-body.svelte	symbols.json
 []

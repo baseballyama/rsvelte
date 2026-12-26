@@ -1,6 +1,6 @@
 {
 	"name": "@rsvelte/rsvelte",
-	"version": "0.9.0",
+	"version": "0.11.0",
 	"private": true,
 	"description": "rsvelte's JavaScript API and command: rsvelte/compiler, the official svelte/compiler API over rsvelte's compiler, and the rsvelte command",
 	"bin": {

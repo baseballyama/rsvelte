@@ -1,7 +1,7 @@
 type __rsvelte_each_value<T> = 0 extends (1 & T) ? T : T extends ArrayLike<infer Value> ? Value : T extends Iterable<infer Value> ? Value : never;
 declare function __rsvelte_each<T extends ArrayLike<unknown> | Iterable<unknown>>(values: T | null | undefined): Iterable<__rsvelte_each_value<T>>;
 // svelte2tsx's `__sveltets_2_ensureComponent`: a class component, as Svelte 4 types declare one, stays itself, so that `new $$_C({ target, props })` infers its generics; a component takes its props as such a constructor and constructs a `SvelteComponent` with its exports and bindings; a component's members besides its call stay; `any` stays `any`.
-declare function __rsvelte_component<C extends ConstructorOfATypedSvelteComponent | import('svelte').Component<any, any, any> | null | undefined>(component: C): NonNullable<C extends { __rsvelte_instance: any } ? C : C extends (new (options: any) => { $$prop_def: any }) ? C : C extends import('svelte').Component<infer Props extends Record<string, any>, infer Exports extends Record<string, any>, infer Bindings extends string> ? (new (options: { target: any; props: Props }) => import('svelte').SvelteComponent<Props, Props['$$events'], Props['$$slots']> & Exports & { $$bindings: Bindings }) & Pick<C, keyof C> : never>;
+declare function __rsvelte_component<C extends ConstructorOfATypedSvelteComponent | import('svelte').Component<any, any, any> | null | undefined>(component: C): NonNullable<C extends (new (options: any) => { $$prop_def: any }) ? C : C extends import('svelte').Component<infer Props extends Record<string, any>, infer Exports extends Record<string, any>, infer Bindings extends string> ? (new (options: { target: any; props: Props }) => import('svelte').SvelteComponent<Props, Props['$$events'], Props['$$slots']> & Exports & { $$bindings: Bindings }) & Pick<C, keyof C> : never>;
 declare const __rsvelte_children: () => any;
 declare const __rsvelte_any_component: any;
 // The node of a directive on a component, which the compiler rejects; svelte2tsx passes `undefined.mapElementTag('undefined')`.
@@ -11,9 +11,7 @@ declare const __rsvelte_snippet_return: any;
 declare function __rsvelte_slot_flags<Key extends string>(): Record<Key, boolean>;
 declare function __rsvelte_component_props<C extends new (options: any) => unknown>(component: C): NonNullable<ConstructorParameters<C>[0]['props']> & Record<string, any>;
 // The instance svelte2tsx constructs; a class component reaches here as the call `__rsvelte_component` makes of it, and a generic one's generics are their constraints, as svelte2tsx infers them.
-declare function __rsvelte_instance<C>(component: C): C extends { __rsvelte_instance: new (...args: any) => infer Instance } ? Instance : C extends ConstructorOfATypedSvelteComponent ? InstanceType<C> : C extends (new (...args: any) => infer Instance extends ATypedSvelteComponent) ? Instance : C extends (new (options: { target: any; props: infer Props extends Record<string, any> }) => any) ? import('svelte').SvelteComponent<Props, Props['$$events'], Props['$$slots']> : C extends import('svelte').Component<infer Props extends Record<string, any>, any, any> ? import('svelte').SvelteComponent<Props, Props['$$events'], Props['$$slots']> : any;
-// The instance `$on` reads: a generic component's call constructs it for the generics the props infer.
-declare function __rsvelte_constructed<C, Constructed>(component: C, constructed: Constructed): C extends { __rsvelte_instance: any } ? Constructed : ReturnType<typeof __rsvelte_instance<C>>;
+declare function __rsvelte_instance<C>(component: C): C extends ConstructorOfATypedSvelteComponent ? InstanceType<C> : C extends (new (...args: any) => infer Instance extends ATypedSvelteComponent) ? Instance : C extends (new (options: { target: any; props: infer Props extends Record<string, any> }) => any) ? import('svelte').SvelteComponent<Props, Props['$$events'], Props['$$slots']> : C extends import('svelte').Component<infer Props extends Record<string, any>, any, any> ? import('svelte').SvelteComponent<Props, Props['$$events'], Props['$$slots']> : any;
 // The props a component lets `bind:` pass, as svelte2tsx's `$$bindings`; a class component allows any.
 declare function __rsvelte_bindings<C>(component: C): { $$bindings: C extends { z_$$bindings?: infer Bindings extends string } ? Bindings : string };
 declare function __rsvelte_target(): any;
@@ -41,8 +39,6 @@ type __rsvelte_unrendered_component = import('svelte').Component<Record<string, 
 type __rsvelte_unrendered_generic = import('svelte').Component<any, any, any> & { __rsvelte_bindings?: any; __rsvelte_exports?: any; __rsvelte_events?: any; __rsvelte_slots?: any };
 type __rsvelte_unrendered_isomorphic = __sveltets_2_IsomorphicComponent<Record<string, any>, Record<string, any>, Record<string, any>, Record<string, any>, string>;
 declare function __rsvelte_value<T>(): T;
-// What `bind:this` assigns: a generic component's instance, or else what constructing it returns.
-declare function __rsvelte_bind_this<C>(component: C): C extends { __rsvelte_instance: infer Instance } ? Instance : C;
 // `__rsvelte_exports`: the exports without the `$on` and `$set` a call adds, as svelte2tsx's `exports()`.
 declare function __rsvelte_export_generic<Props extends Record<string, any>, Exports extends Record<string, any>, Bindings>(): <Events extends Record<string, any>, Slots>(events: Events, slots: Slots) => import('svelte').Component<Props, Exports, any> & { __rsvelte_bindings?: Bindings; __rsvelte_exports?: Exports; __rsvelte_events?: Events; __rsvelte_slots?: Slots };
 declare function __rsvelte_untyped_prop(): any;
