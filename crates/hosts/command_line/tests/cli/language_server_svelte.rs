@@ -5,7 +5,7 @@ use serde_json::json;
 use crate::Scratch;
 use crate::language_server::{Client, uri};
 
-const APP: &str = concat!(
+pub(crate) const APP: &str = concat!(
     "<script>\n\tlet a = 1;\n</script>\n\n<!--\n\tnote\n-->\n<p>\n\t{a}\n</p>\n\n",
     "<style>\n\tp {\n\t\tcolor: red;\n\t}\n</style>\n",
 );

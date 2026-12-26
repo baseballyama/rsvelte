@@ -3,13 +3,14 @@
 import path from 'node:path';
 import * as vscode from 'vscode';
 import { LanguageClient } from 'vscode-languageclient/node';
-import { showCompiledCode } from './compiled.ts';
+import { showCompiled } from './compiled.ts';
+import { extractComponent } from './extract.ts';
 import { outermost } from './folders.ts';
 import { SHOW_LOCATIONS, showLocations } from './locations.ts';
 import { findProgram } from './program.ts';
 import { findComponentReferences, findFileReferences } from './references.ts';
+import { createSvelteKitFiles } from './sveltekit.ts';
 import { closeTags } from './tags.ts';
-import { typescriptArguments, type Setting } from './typescript.ts';
 
 /** The languages `rsvelte lsp` lints and formats. */
 const LANGUAGES = ['svelte', 'javascript', 'javascriptreact', 'typescript', 'typescriptreact'];
@@ -26,13 +27,12 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 		vscode.commands.registerCommand('rsvelte.restartServer', restart),
 		vscode.commands.registerCommand('rsvelte.showOutputChannel', () => output.show()),
 		vscode.commands.registerCommand(SHOW_LOCATIONS, showLocations),
-		showCompiledCode(clientOf),
+		showCompiled(clientOf),
 		findFileReferences(clientOf),
 		findComponentReferences(clientOf),
-		// The Svelte extension closes tags itself, and both would write the end tag.
-		...(vscode.extensions.getExtension('svelte.svelte-vscode') === undefined
-			? [closeTags(clientOf)]
-			: []),
+		closeTags(clientOf),
+		createSvelteKitFiles(clientOf),
+		extractComponent(clientOf),
 		vscode.workspace.onDidChangeWorkspaceFolders(restart),
 		vscode.workspace.onDidChangeConfiguration((event) => {
 			if (
@@ -43,6 +43,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 				void restart();
 		}),
 	);
+	if (vscode.extensions.getExtension('svelte.svelte-vscode') !== undefined)
+		void vscode.window.showWarningMessage(
+			'rsvelte offers what the Svelte extension does. Disable the Svelte extension, or each hover, completion and problem shows twice.',
+		);
 	await restart();
 }
 
@@ -62,10 +66,11 @@ function restart(): Promise<void> {
 }
 
 /** The running client whose folder holds `document`. */
-function clientOf(document: vscode.TextDocument): LanguageClient | undefined {
+/** The client of the folder that holds `resource`, or that it is. */
+function clientOf(resource: { uri: vscode.Uri }): LanguageClient | undefined {
 	return clients.find((client) => {
 		const folder = client.clientOptions.workspaceFolder?.uri.fsPath;
-		return folder !== undefined && document.uri.fsPath.startsWith(folder + path.sep);
+		return folder !== undefined && (resource.uri.fsPath + path.sep).startsWith(folder + path.sep);
 	});
 }
 
@@ -95,16 +100,15 @@ async function serve({
 	folder: vscode.WorkspaceFolder;
 	program: string;
 }): Promise<LanguageClient | undefined> {
-	const setting = vscode.workspace
+	const typescript = vscode.workspace
 		.getConfiguration('rsvelte', folder)
-		.get<Setting>('typescript', 'auto');
-	const svelte = vscode.extensions.getExtension('svelte.svelte-vscode') !== undefined;
+		.get<'on' | 'off'>('typescript', 'on');
 	const client = new LanguageClient(
 		'rsvelte',
 		`rsvelte (${folder.name})`,
 		{
 			command: program,
-			args: ['lsp', ...typescriptArguments(setting, svelte)],
+			args: ['lsp', ...(typescript === 'off' ? ['--no-typescript'] : [])],
 			options: { cwd: folder.uri.fsPath },
 		},
 		{
