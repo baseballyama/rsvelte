@@ -24,7 +24,7 @@ const APP: &str = "<script lang=\"ts\">\n\
 /// A Svelte project that `rsvelte typecheck` checks with the test checker, and with the content
 /// mapper a release installs, which projects the components the editor opens.
 fn project() -> Scratch {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     Scratch::new(&[
         ("rsvelte.config.json", &config),
         ("tsconfig.json", TSCONFIG),
@@ -476,7 +476,7 @@ fn a_component_lists_its_imports_and_their_uses_but_no_end_tag() {
                {#if Button}<p>{double(1)}</p>{/if}\n";
     let aliased = "<script>\n\timport Button from '$lib/Button.svelte';\n</script>\n\n<Button />\n";
     let main = "import Button from './lib/Button.svelte';\nexport const b = Button;\n";
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let root = Scratch::new(&[
         ("rsvelte.config.json", &config),
         ("tsconfig.json", tsconfig),

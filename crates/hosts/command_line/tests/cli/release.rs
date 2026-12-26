@@ -348,7 +348,8 @@ fn version_names_the_oracles_of_the_corpus_and_the_type_checker() {
     }
     let oracles = include_str!("../../../../../corpus/_registry/oracles.json");
     let tasks: std::collections::BTreeMap<String, Task> = serde_json::from_str(oracles).unwrap();
-    let config = crate::typecheck::typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config =
+        crate::typecheck::typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let project = Project::new(&[("rsvelte.config.json", &config)]);
     let output = project.rsvelte(&["version"]);
     assert_eq!(output.status.code(), Some(0), "{}", text(&output.stderr));

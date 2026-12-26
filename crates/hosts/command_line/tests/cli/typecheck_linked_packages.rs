@@ -8,7 +8,7 @@ use crate::typecheck::{Native, Project, link, text, typecheck_config, typescript
 /// `app`, whose tsconfig has `compilerOptions` `options` and selects `src`, beside `dep`, which
 /// `app/node_modules/dep` links to, with `files` added to both.
 pub(crate) fn linked(options: &str, files: &[(&str, &str)]) -> Project {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let tsconfig = format!(
         r#"{{"compilerOptions":{{"strict":true,"noEmit":true,"target":"es2022","module":"esnext",
 "moduleResolution":"bundler"{options}}},"include":["src"]}}"#

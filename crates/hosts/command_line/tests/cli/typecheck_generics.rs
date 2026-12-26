@@ -10,7 +10,7 @@ use crate::typecheck::{Native, Project, link, text, typecheck_config};
 /// script's own code follows the type parameters; these four lines are svelte-check 4.7.8's.
 #[test]
 fn typecheck_reads_a_javascript_generics_list_after_the_ignore_start() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let output = Project::new(&[
         ("rsvelte.config.json", config.as_str()),
         (
@@ -53,7 +53,7 @@ fn typecheck_reads_a_javascript_generics_list_after_the_ignore_start() {
 /// closes a comment the list leaves open. The expected lines are svelte-check 4.7.8's.
 #[test]
 fn typecheck_hides_what_starts_in_the_ignored_generics_of_a_javascript_component() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let lists = [
         "T extends (",
         "T>U",
@@ -136,7 +136,7 @@ fn typecheck_reads_a_generics_list_that_closes_the_render_function() {
         NodePackages::locate().package("svelte"),
         project.0.join("node_modules/svelte"),
     );
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     std::fs::write(project.0.join("rsvelte.config.json"), config).expect("config");
     let output = project.rsvelte(&["typecheck"]);
     assert_eq!(

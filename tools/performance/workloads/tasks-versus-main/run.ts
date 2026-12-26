@@ -120,13 +120,13 @@ timed('build', () => {
 		'-p',
 		'rsvelte_command_line',
 		'-p',
-		'rsvelte_svelte_typescript_projection',
+		'rsvelte_content_mapper',
 		'--bin',
 		'rsvelte-dev',
 		'--bin',
-		'rsvelte-svelte-content-mapper',
+		'rsvelte-content-mapper',
 	]);
-	for (const name of ['rsvelte-dev', 'rsvelte-svelte-content-mapper'])
+	for (const name of ['rsvelte-dev', 'rsvelte-content-mapper'])
 		fs.copyFileSync(path.join(experimentalTarget, 'release', name), path.join(bin, name));
 	const mainTarget = at('target-main-workspace');
 	run(
@@ -307,7 +307,7 @@ timed('check', () => {
 			'--rsvelte',
 			path.join(bin, 'rsvelte-dev'),
 			'--mapper',
-			path.join(bin, 'rsvelte-svelte-content-mapper'),
+			path.join(bin, 'rsvelte-content-mapper'),
 			'--main-check',
 			path.join(bin, 'svelte_check'),
 			'--arms',
