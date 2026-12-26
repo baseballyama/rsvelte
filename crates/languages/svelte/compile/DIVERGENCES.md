@@ -72,6 +72,9 @@ TypeScript reads on past some syntax errors in a `.svelte.ts` module: a reserved
   numeric literals". TypeScript writes `export const a = 08n;` as `export const a = 8, n;`, a
   `const` with no value, which Svelte rejects with "Unexpected token" at the `;`, and rsvelte
   fails with "Invalid number" at the number. `07e1` gives the same pair.
+- rsvelte reads the module as module code, as acorn reads the emit, so an HTML comment such as
+  `<!-- x` fails with "HTML comments are not allowed in modules". TypeScript reads it as
+  `--x`, which Svelte 5.62.0 compiles.
 - Test: `a_typescript_module_that_oxc_cannot_read_fails_where_typescript_reads_on` in
   `src/module/tests/erased_errors.rs`.
 - The report is [#5347](https://github.com/baseballyama/rsvelte/issues/5347).

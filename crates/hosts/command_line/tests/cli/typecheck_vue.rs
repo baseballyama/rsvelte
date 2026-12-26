@@ -198,7 +198,7 @@ fn typecheck_checks_the_components_of_a_project_that_installs_vue() {
         project.0.join("node_modules/vue"),
     );
     let output = project.rsvelte(&["typecheck"]);
-    let component = crate::typecheck::typescript(&project.0.join("src/Comp.vue"));
+    let component = typescript(&project.0.join("src/Comp.vue"));
     assert_eq!(
         format!("{}{}", text(&output.stdout), text(&output.stderr)),
         format!(
