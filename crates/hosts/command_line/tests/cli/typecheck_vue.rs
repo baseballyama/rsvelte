@@ -4,7 +4,7 @@
 
 use rsvelte_test_harness::NodePackages;
 
-use crate::typecheck::{Project, text, typescript};
+use crate::typecheck::{Native, Project, text, typescript};
 
 const TYPESCRIPT: &str =
     "<script setup lang=\"ts\">\nconst a = 1;\n</script>\n\n<template>{{ a }}</template>\n";
@@ -206,6 +206,7 @@ fn typecheck_checks_the_components_of_a_project_that_installs_vue() {
              './Comp.vue'. '{component}' implicitly has an 'any' type.\n\nFound 1 error in 1 \
              file.\n"
         )
+        .native()
     );
     assert_eq!(output.status.code(), Some(1));
 }

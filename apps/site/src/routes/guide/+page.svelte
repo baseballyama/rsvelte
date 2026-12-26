@@ -115,7 +115,8 @@
 	<code>typecheck</code> type checks the files that a <code>tsconfig.json</code> selects, and
 	reports what svelte-check reports: the Svelte compiler's errors and warnings, then TypeScript's
 	errors. It takes no paths. It prints one problem per line, as <code>tsc --pretty false</code>
-	does. In a project that installs <code>vue</code>, it also reports what vue-tsc reports for the
+	does. In a project that installs <code>vue</code>, it also reports what <code>vue-tsc</code>
+	reports for the
 	<code>.vue</code> files the <code>tsconfig.json</code> selects.
 </p>
 
