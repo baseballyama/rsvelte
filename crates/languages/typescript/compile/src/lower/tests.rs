@@ -95,7 +95,8 @@ fn a_namespace_is_declared_once_per_statement_list_with_var_only_in_the_file() {
         (
             "namespace N {} namespace N { export const a = 1; } namespace N { export const b = a; \
                 }",
-            "\"use strict\"; var N; (function (N) { N.a = 1; })(N || (N = {})); (function (N) { N.b \
+            "\"use strict\"; \
+             var N; (function (N) { N.a = 1; })(N || (N = {})); (function (N) { N.b \
                 = N.a; })(N || (N = {}));",
         ),
         (
@@ -129,7 +130,8 @@ fn a_namespace_that_declares_its_own_name_inside_renames_its_parameter() {
         ),
         (
             "namespace N { function g() { const N = 1; } export const a = 1; }",
-            "\"use strict\"; var N; (function (N_1) { function g() { const N = 1; } N_1.a = 1; })(N \
+            "\"use strict\"; \
+             var N; (function (N_1) { function g() { const N = 1; } N_1.a = 1; })(N \
                 || (N = {}));",
         ),
         (
@@ -177,7 +179,8 @@ fn an_enum_writes_each_value_its_members_evaluate_to() {
         ),
         (
             "enum E { A = f(() => { const E = 1; return E; }) }",
-            "\"use strict\"; var E; (function (E) { E[E['A'] = f(() => { const E = 1; return E; })] \
+            "\"use strict\"; \
+             var E; (function (E) { E[E['A'] = f(() => { const E = 1; return E; })] \
                 = 'A'; })(E || (E = {}));",
         ),
     ]);
@@ -193,7 +196,8 @@ fn an_enum_member_reads_a_constant_and_the_next_one_counts_on_from_it() {
         ),
         (
             "namespace N { export const k = 2; export enum E { A = k, B } }",
-            "\"use strict\"; var N; (function (N) { N.k = 2; let E; (function (E) { E[E['A'] = 2] = \
+            "\"use strict\"; \
+             var N; (function (N) { N.k = 2; let E; (function (E) { E[E['A'] = 2] = \
                 'A'; E[E['B'] = 3] = 'B'; })(E = N.E || (N.E = {})); })(N || (N = {}));",
         ),
         (
@@ -207,7 +211,8 @@ fn an_enum_member_reads_a_constant_and_the_next_one_counts_on_from_it() {
         ),
         (
             "enum F { X = 3 } const c = F.X + 1; enum E { A = c, B = F['X'] * 2, C }",
-            "\"use strict\"; var F; (function (F) { F[F['X'] = 3] = 'X'; })(F || (F = {})); const c \
+            "\"use strict\"; \
+             var F; (function (F) { F[F['X'] = 3] = 'X'; })(F || (F = {})); const c \
                 = F.X + 1; var E; (function (E) { E[E['A'] = 4] = 'A'; E[E['B'] = 6] = 'B'; \
                 E[E['C'] = 7] = 'C'; })(E || (E = {}));",
         ),
@@ -219,7 +224,8 @@ fn an_enum_member_reads_a_constant_and_the_next_one_counts_on_from_it() {
         ),
         (
             "let a = 1; enum E { A = a, B }",
-            "\"use strict\"; let a = 1; var E; (function (E) { E[E['A'] = a] = 'A'; E[E['B'] = void \
+            "\"use strict\"; \
+             let a = 1; var E; (function (E) { E[E['A'] = a] = 'A'; E[E['B'] = void \
                 0] = 'B'; })(E || (E = {}));",
         ),
         (
@@ -235,7 +241,8 @@ fn an_enum_member_evaluates_as_javascript_computes() {
     assert_emits(&[
         (
             "enum E { A = 1 << 31, B = ~0, C = -0, D = 2 ** 0.5, E = 7 % -3, F = 0 * -1 }",
-            "\"use strict\"; var E; (function (E) { E[E['A'] = -2147483648] = 'A'; E[E['B'] = -1] = \
+            "\"use strict\"; \
+             var E; (function (E) { E[E['A'] = -2147483648] = 'A'; E[E['B'] = -1] = \
                 'B'; E[E['C'] = 0] = 'C'; E[E['D'] = 1.4142135623730951] = 'D'; E[E['E'] = 1] = \
                 'E'; E[E['F'] = 0] = 'F'; })(E || (E = {}));",
         ),
@@ -258,7 +265,8 @@ fn a_merged_namespace_reads_through_its_object_only_what_another_declaration_exp
         ),
         (
             "const I = 5; namespace N { export interface I {} } namespace N { console.log(I); }",
-            "\"use strict\"; const I = 5; var N; (function (N) { console.log(I); })(N || (N = {}));",
+            "\"use strict\"; \
+             const I = 5; var N; (function (N) { console.log(I); })(N || (N = {}));",
         ),
     ]);
 }
@@ -276,7 +284,8 @@ fn a_namespace_keeps_its_name_beside_a_name_that_is_no_local_of_it() {
         ),
         (
             "namespace N { enum E { N } export const v = E.N; }",
-            "\"use strict\"; var N; (function (N) { let E; (function (E) { E[E['N'] = 0] = 'N'; })(E \
+            "\"use strict\"; \
+             var N; (function (N) { let E; (function (E) { E[E['N'] = 0] = 'N'; })(E \
                 || (E = {})); N.v = E.N; })(N || (N = {}));",
         ),
         (
@@ -295,7 +304,8 @@ fn an_exported_destructuring_reads_what_its_namespace_exports() {
             "namespace N { export const v = 1; export const { a = v, [v]: b = v } = {} as any; }"
         ),
         printed(
-            "\"use strict\"; var N; (function (N) { N.v = 1; const { a = N.v, [N.v]: b = N.v } = {}; \
+            "\"use strict\"; \
+             var N; (function (N) { N.v = 1; const { a = N.v, [N.v]: b = N.v } = {}; \
                 N.a = a, N.b = b; })(N || (N = {}));"
         ),
     );
@@ -321,7 +331,8 @@ fn an_enum_member_reads_a_constant_as_typescript_resolves_its_name() {
         // What it does not export stays its own.
         (
             "namespace M { const k = 3; }\nnamespace M { export enum E { A = k, B } }",
-            "\"use strict\"; var M; (function (M) { const k = 3; })(M || (M = {})); (function (M) { \
+            "\"use strict\"; \
+             var M; (function (M) { const k = 3; })(M || (M = {})); (function (M) { \
                 let E; (function (E) { E[E['A'] = k] = 'A'; E[E['B'] = void 0] = 'B'; })(E = M.E \
                 || (M.E = {})); })(M || (M = {}));",
         ),
