@@ -13,13 +13,13 @@ function $$render() {
   async () => {
     {
       const __rsvelte_component_0 = __rsvelte_component(C);
-      const __rsvelte_element0 = new (__rsvelte_bind_this(__rsvelte_component_0))({
+      const __rsvelte_element0 = new (__rsvelte_component_0)({
         target: __rsvelte_target(),
         props: {
           children: __rsvelte_children,
         },
       });
-      const $$_C0 = __rsvelte_constructed(__rsvelte_component_0, __rsvelte_element0);
+      const $$_C0 = __rsvelte_element0;
       {
         const {
           x,

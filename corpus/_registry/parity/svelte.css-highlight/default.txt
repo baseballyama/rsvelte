@@ -1,4 +1,4 @@
-# svelte.css-highlight/default: 35570 match
+# svelte.css-highlight/default: 35572 match
 svelte/appwrite-console/src/lib/components/code.svelte	refused
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	refused
 svelte/appwrite-console/src/lib/components/csvExportBox.svelte	refused
