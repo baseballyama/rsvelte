@@ -12,9 +12,10 @@ impl Parser<'_> {
             Some(c) if at < self.end && (c.is_ascii_alphanumeric() || matches!(c, b'_' | b'-')) => {
                 1
             }
-            Some(c) if at < self.end && *c >= 0x80 => self.source_text[at..]
-                .chars()
-                .next()
+            Some(c) if at < self.end && *c >= 0x80 => self
+                .source_text
+                .get(at..)
+                .and_then(|rest| rest.chars().next())
                 .filter(|c| *c >= '\u{a0}')
                 .map_or(0, char::len_utf8),
             _ => 0,
@@ -44,6 +45,11 @@ impl Parser<'_> {
     }
 
     pub(super) fn ident(&mut self) -> Span {
+        self.word(Self::ident_char)
+    }
+
+    /// The identifier characters from here that `char_at` measures, with their escapes decoded.
+    pub(super) fn word(&mut self, char_at: fn(&Self, usize) -> usize) -> Span {
         let start = self.position;
         let mut decoded = None::<String>;
         let mut plain = start;
@@ -55,7 +61,7 @@ impl Parser<'_> {
                 text.push(self.escape());
                 plain = self.position;
             } else {
-                let length = self.ident_char(self.position);
+                let length = char_at(self, self.position);
                 if length == 0 {
                     break;
                 }
@@ -81,13 +87,11 @@ impl Parser<'_> {
             self.position += 1;
         }
         if self.position > start {
-            if self.peek().is_some_and(|b| b.is_ascii_whitespace()) {
-                let cr = self.peek() == Some(b'\r');
-                self.position += 1;
-                if cr && self.peek() == Some(b'\n') {
-                    self.position += 1;
-                }
-            }
+            self.position += if self.b[self.position..self.end].starts_with(b"\r\n") {
+                2
+            } else {
+                self.space(self.position)
+            };
             return char::from_u32(value).filter(|c| *c != '\0').unwrap_or('�');
         }
         let Some(c) = self.source_text[self.position..self.end].chars().next() else {

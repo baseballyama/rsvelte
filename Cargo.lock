@@ -2533,6 +2533,7 @@ dependencies = [
  "rsvelte_typescript_tree",
  "rustc-hash",
  "serde",
+ "serde_json",
 ]
 
 [[package]]
