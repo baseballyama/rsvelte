@@ -8,6 +8,7 @@ crates/
 │   ├── kernel/                documents, spans, diagnostics, generated text, the artifact database, task scheduling
 │   ├── plugin_interface/      what a host gives a plugin: options, the tasks that run, functions
 │   ├── lint_runner/           rule running and ESLint-style reports, for any linter
+│   ├── emmet/                 what the Emmet crates share: tab stops and settings
 │   ├── document_printer/      layout instructions and a printer, for any formatter
 │   ├── test_harness/          runs each crate's tasks over its tests/fixtures/
 │   └── corpus/                runs every task over the shared corpus/ and compares with the official tools
@@ -17,7 +18,7 @@ crates/
 │   ├── compile/               compile tasks, or what compilers share (css: scoping)
 │   ├── format/                format tasks
 │   ├── lint/                  lint tasks, or what linters share (html: button types)
-│   ├── emmet/                 Emmet abbreviations (html)
+│   ├── emmet/                 Emmet abbreviations (css, html)
 │   ├── check/                 type check tasks (svelte, typescript, vue)
 │   └── editor/                what an editor shows, such as folds and hovers (svelte)
 ├── languages/svelte/typescript_projection/  Svelte to TypeScript, for type checks

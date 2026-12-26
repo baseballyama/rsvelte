@@ -1,0 +1,53 @@
+# rsvelte pack 1
+=== 0 src/components/Counter.svelte	emmet.txt
+
+=== 0 src/components/Features.svelte	emmet.txt
+
+=== 0 src/components/Hero.svelte	emmet.txt
+
+=== 0 src/components/KeyboardShortcut.svelte	emmet.txt
+
+=== 0 src/components/Navbar.svelte	emmet.txt
+
+=== 0 src/components/Sidebar.svelte	emmet.txt
+
+=== 0 src/lib/components/CommandPalette.svelte	emmet.txt
+
+=== 0 src/lib/components/KeyboardButton.svelte	emmet.txt
+
+=== 0 src/lib/components/Portal.svelte	emmet.txt
+
+=== 0 src/lib/components/Result.svelte	emmet.txt
+
+=== 0 src/lib/components/ResultPanel.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+
+=== 0 src/routes/+page.svelte	emmet.txt
+
+=== 0 src/routes/docs/+layout.svelte	emmet.txt
+
+=== 0 src/routes/docs/+page.svelte	emmet.txt
+
+=== 0 src/routes/docs/command-palette-api/+page.svelte	emmet.txt
+
+=== 0 src/routes/docs/custom-components/+page.svelte	emmet.txt
+
+=== 0 src/routes/docs/define-actions-api/+page.svelte	emmet.txt
+
+=== 0 src/routes/docs/define-actions/+page.svelte	emmet.txt
+
+=== 0 src/routes/docs/installation/+page.svelte	emmet.txt
+
+=== 0 src/routes/docs/palette-store/+page.svelte	emmet.txt
+
+=== 0 src/routes/docs/quick-start/+page.svelte	emmet.txt
+
+=== 0 src/routes/docs/shortcuts/+page.svelte	emmet.txt
+
+=== 0 src/routes/docs/store-methods-api/+page.svelte	emmet.txt
+
+=== 0 src/routes/docs/styling/+page.svelte	emmet.txt
+
+=== 0 src/routes/docs/theming/+page.svelte	emmet.txt
+

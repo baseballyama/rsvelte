@@ -2,18 +2,23 @@
 
 use std::path::{Path, PathBuf};
 
-use rsvelte_markup_emmet::configuration::{Configuration, Files};
-use rsvelte_markup_emmet::settings::Settings;
+use rsvelte_emmet::configuration::Common;
+use rsvelte_markup_emmet as markup;
+use rsvelte_stylesheet_emmet as stylesheet;
+use rsvelte_stylesheet_emmet::settings::Language;
+use serde::Deserialize;
 use serde_json::value::RawValue;
 
 /// The section the router asks the editor for.
 pub(super) const SECTION: &str = "emmet";
 
 /// How the editor wants abbreviations.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub(super) struct Emmet {
     /// How abbreviations of markup are offered; `None` where they are not.
-    pub(super) markup: Option<Settings>,
+    pub(super) markup: Option<markup::settings::Settings>,
+    /// How abbreviations of each style sheet language they are offered in are.
+    stylesheets: Vec<(Language, stylesheet::settings::Settings)>,
     /// Whether the editor lists what is offered as snippets.
     pub(super) as_snippets: bool,
 }
@@ -24,12 +29,47 @@ impl Default for Emmet {
     }
 }
 
+/// The settings as the editor gives them, for all that read them.
+#[derive(Default, Deserialize)]
+struct Configuration {
+    #[serde(flatten)]
+    common: Common,
+    #[serde(flatten)]
+    markup: markup::configuration::Configuration,
+    #[serde(flatten)]
+    stylesheet: stylesheet::configuration::Configuration,
+}
+
+/// The user's files, for each that reads them.
+#[derive(Default)]
+struct Files {
+    markup: markup::configuration::Files,
+    stylesheet: stylesheet::configuration::Files,
+}
+
 impl Emmet {
     fn new(configuration: &Configuration, folder: Option<&Path>) -> Self {
+        let Configuration {
+            common,
+            markup,
+            stylesheet,
+        } = configuration;
+        let files = files(common, folder);
         Self {
-            markup: configuration.settings(files(configuration, folder)),
-            as_snippets: configuration.show_suggestions_as_snippets,
+            markup: (common.offers("html")).then(|| markup.settings(files.markup)),
+            stylesheets: (Language::ALL.into_iter())
+                .filter(|language| common.offers(language.name()))
+                .map(|language| (language, stylesheet.settings(&files.stylesheet, language)))
+                .collect(),
+            as_snippets: common.show_suggestions_as_snippets,
         }
+    }
+
+    /// How abbreviations of `language` are offered; `None` where they are not.
+    pub(super) fn stylesheet(&self, language: Language) -> Option<&stylesheet::settings::Settings> {
+        (self.stylesheets.iter())
+            .find(|(of, _)| *of == language)
+            .map(|(_, settings)| settings)
     }
 
     /// The settings of `section` in the workspace `folder`, where it reads as them.
@@ -44,10 +84,10 @@ impl Emmet {
     }
 }
 
-/// The user's files in the directories `configuration` names; one that does not read is left out.
-fn files(configuration: &Configuration, folder: Option<&Path>) -> Files {
+/// The user's files in the directories `common` names; one that does not read is left out.
+fn files(common: &Common, folder: Option<&Path>) -> Files {
     let mut files = Files::default();
-    for directory in configuration.extensions_path.iter() {
+    for directory in common.extensions_path.iter() {
         let Some(directory) = resolved(directory, folder) else {
             continue;
         };
@@ -64,8 +104,13 @@ fn files(configuration: &Configuration, folder: Option<&Path>) -> Files {
                 eprintln!("rsvelte lsp: {} does not read: {error}", path.display());
             }
         };
-        add("snippets.json", Files::add_snippets);
-        add("syntaxProfiles.json", Files::add_profiles);
+        add("snippets.json", |files, text| {
+            files.markup.add_snippets(text)?;
+            files.stylesheet.add_snippets(text)
+        });
+        add("syntaxProfiles.json", |files, text| {
+            files.markup.add_profiles(text)
+        });
     }
     files
 }

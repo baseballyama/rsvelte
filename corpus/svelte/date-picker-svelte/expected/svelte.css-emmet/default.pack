@@ -1,0 +1,42 @@
+# rsvelte pack 1
+=== 77 src/lib/DateInput.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/lib/DatePicker.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/lib/TimePicker.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/routes/+layout.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 25 src/routes/+page.svelte	emmet.txt
+123:3 1 a5420ac7ae6deaef
+
+=== 0 src/routes/404/+page.svelte	emmet.txt
+
+=== 0 src/routes/DemoDateInput.svelte	emmet.txt
+
+=== 0 src/routes/DemoDatePicker.svelte	emmet.txt
+
+=== 0 src/routes/bug/+page.svelte	emmet.txt
+
+=== 0 src/routes/bug/isdisableddate/+page.svelte	emmet.txt
+
+=== 0 src/routes/bug/timeprecision/+page.svelte	emmet.txt
+
+=== 0 src/routes/demo/+page.svelte	emmet.txt
+
+=== 77 src/routes/prop.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/routes/split.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+

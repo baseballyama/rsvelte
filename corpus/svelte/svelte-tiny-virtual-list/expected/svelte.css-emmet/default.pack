@@ -1,0 +1,21 @@
+# rsvelte pack 1
+=== 0 src/lib/VirtualList.svelte	emmet.txt
+
+=== 0 src/lib/VirtualList.test.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+
+=== 0 src/routes/+page.svelte	emmet.txt
+
+=== 0 src/routes/demos/hacker-news/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/controlled-scroll-offset/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/elements-of-equal-height/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/horizontal-list/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/scroll-to-index/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/variable-heights/+page.svelte	emmet.txt
+

@@ -1,0 +1,1509 @@
+# rsvelte pack 1
+=== 0 src/lib/components/base/APITable.svelte	emmet.txt
+
+=== 0 src/lib/components/base/ComponentDocPage.svelte	emmet.txt
+
+=== 0 src/lib/components/base/InfoPopover.svelte	emmet.txt
+
+=== 0 src/lib/components/base/InstallComponent.svelte	emmet.txt
+
+=== 0 src/lib/components/base/PackageBadges.svelte	emmet.txt
+
+=== 0 src/lib/components/base/TableOfContents.svelte	emmet.txt
+
+=== 0 src/lib/components/base/toc/toc.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/login/github-icon.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/login/google-icon.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/login/login-01.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/login/login-02.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/login/login-03.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/login/login-04.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/login/login-05.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/login/login-06.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/login/login-07.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/login/login-08.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/login/login-09.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/login/logo-icon.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-01.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-02.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-03.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-04.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-05.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-06.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-07.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-09.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-13.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-14.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-15.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/comparator/comparator-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/contact/contact-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/contact/contact-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/content/content-five.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/content/content-four.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/content/content-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/content/content-seven.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/content/content-six.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/content/content-three.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/content/content-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/cta/cta-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/cta/cta-three.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/cta/cta-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/faq/faq-four.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/faq/faq-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/faq/faq-three.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/faq/faq-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/card-decorator.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-card.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-eight.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-eleven.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-five.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-four.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-fourteen.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-nine.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-seven.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-six.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-ten.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-thirteen.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-three.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-twelve.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/feature/feature-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/footer/footer-five.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/footer/footer-four.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/footer/footer-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/footer/footer-three.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/footer/footer-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/forgot-password/forgot-password-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/forgot-password/forgot-password-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/header/hero-header-eight.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/header/hero-header-nine.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/header/hero-header-seven.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/hero/hero-eight.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/hero/hero-five.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/hero/hero-four.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/hero/hero-nine.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/hero/hero-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/hero/hero-seven.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/hero/hero-six.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/hero/hero-three.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/hero/hero-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-card.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv2.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv4.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv5.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv7.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv8.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/integration/integration-eight.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/integration/integration-five.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/integration/integration-four.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/integration/integration-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/integration/integration-seven.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/integration/integration-six.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/integration/integration-three.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/integration/integration-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/login/login-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/login/login-three.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/login/login-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/logocloud/logocloud-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/logocloud/logocloud-three.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/logocloud/logocloud-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/logos/Gemini.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/logos/GooglePaLM.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/logos/MagicUI.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/logos/MediaWiki.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/logos/Replit.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/logos/VSCodium.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-five.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-four.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-three.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/signup/signup-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/signup/signup-three.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/signup/signup-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/stats/stats-four.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/stats/stats-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/stats/stats-three.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/stats/stats-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/team/team-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/team/team-two.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-five.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-four.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-one.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-six.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-three.svelte	emmet.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-two.svelte	emmet.txt
+
+=== 0 src/lib/components/icons/code.svelte	emmet.txt
+
+=== 0 src/lib/components/icons/css.svelte	emmet.txt
+
+=== 0 src/lib/components/icons/github.svelte	emmet.txt
+
+=== 0 src/lib/components/icons/linkedin.svelte	emmet.txt
+
+=== 0 src/lib/components/icons/markdown.svelte	emmet.txt
+
+=== 0 src/lib/components/icons/mcp.svelte	emmet.txt
+
+=== 0 src/lib/components/icons/svelte.svelte	emmet.txt
+
+=== 0 src/lib/components/icons/terminal.svelte	emmet.txt
+
+=== 0 src/lib/components/icons/twitter.svelte	emmet.txt
+
+=== 0 src/lib/components/icons/typescript.svelte	emmet.txt
+
+=== 0 src/lib/components/icons/youtube.svelte	emmet.txt
+
+=== 0 src/lib/components/layout/DocsPageShell.svelte	emmet.txt
+
+=== 0 src/lib/components/layout/DocsSidebar.svelte	emmet.txt
+
+=== 0 src/lib/components/layout/nav-main.svelte	emmet.txt
+
+=== 0 src/lib/components/layout/nav-projects.svelte	emmet.txt
+
+=== 0 src/lib/components/layout/nav-secondary.svelte	emmet.txt
+
+=== 0 src/lib/components/layout/nav-user.svelte	emmet.txt
+
+=== 0 src/lib/components/logos/azure-devops.svelte	emmet.txt
+
+=== 0 src/lib/components/logos/bitbucket.svelte	emmet.txt
+
+=== 0 src/lib/components/logos/bun.svelte	emmet.txt
+
+=== 0 src/lib/components/logos/github.svelte	emmet.txt
+
+=== 0 src/lib/components/logos/gitlab.svelte	emmet.txt
+
+=== 0 src/lib/components/logos/npm.svelte	emmet.txt
+
+=== 0 src/lib/components/logos/pnpm.svelte	emmet.txt
+
+=== 0 src/lib/components/logos/registry-kit.svelte	emmet.txt
+
+=== 0 src/lib/components/logos/yarn.svelte	emmet.txt
+
+=== 0 src/lib/components/magic/CompareImgBlock.svelte	emmet.txt
+
+=== 0 src/lib/components/magic/Marquee.svelte	emmet.txt
+
+=== 0 src/lib/components/magic/ProgressiveBlur.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/Blockquote.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/Divider.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/H1.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/H2.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/H3.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/Link.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/ListItem.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/OrderedList.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/Paragraph.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/Step.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/Steps.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/Strong.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/Table.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/Tbody.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/Td.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/Th.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/Thead.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/Tr.svelte	emmet.txt
+
+=== 0 src/lib/components/markdown/UnorderedList.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mcomparator/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mcontact/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mcontent/four.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mcontent/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mcontent/three.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mcontent/two.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mcta/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mcta/three.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mcta/two.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfeature/eight.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfeature/eleven.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfeature/feature-table.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfeature/five.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfeature/four.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfeature/nine.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfeature/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfeature/seven.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfeature/six.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfeature/ten.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfeature/three.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfeature/two.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfooter/four.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfooter/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfooter/three.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mfooter/two.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mforgot-password/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mhero/five/hero-five.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mhero/four/header.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mhero/four/hero-four.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mhero/one/header.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mhero/one/hero-one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mhero/six/hero-six.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mhero/three/hero-three.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mhero/two/header.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mhero/two/hero-two.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mintegration/integration-card.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mintegration/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mintegration/three.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mintegration/two.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mlogin/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mlogocloud/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mlogocloud/two.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mpricing/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mpricing/two.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/msignup/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mstats/four.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mstats/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mstats/three.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mstats/two.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mteam/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mteam/two.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mtestimonial/five.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mtestimonial/four.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mtestimonial/one.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mtestimonial/three.svelte	emmet.txt
+
+=== 0 src/lib/components/mist/mtestimonial/two.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-trigger.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/add/add-agent-logo.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/add/add-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-agent-option.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-copy-init.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-docs-link.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-registry-option.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/add/add-group-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/add/add-group.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/add/add-provider.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/add/add-registry-logo.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/add/add.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-fallback.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-image.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/avatar/avatar.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/badge/badge.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-ellipsis.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-link.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-list.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-page.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/button/animated-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/button/button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/card/card-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/card/card-description.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/card/card-footer.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/card/card-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/card/card-title.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/card/card.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/checkbox/checkbox.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/code/code-copy-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/code/code-overflow.svelte	emmet.txt
+
+=== 193 src/lib/components/ui/code/code.svelte	emmet.txt
+54:3 1 8a95c780192a2cdf
+60:3 1 986d5617dcd6f167
+65:3 1 0e5334934a66d563
+85:3 1 c86aca6c39d0d75f
+89:3 1 66a5930fad04cacf
+93:3 1 ee2689880f463876
+97:3 1 acbfe3b023085369
+101:3 1 313adec5cdef5df6
+
+=== 0 src/lib/components/ui/code/multiple-code.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/code/single-code-filename.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-dialog.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-empty.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-group.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-input.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-link-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-list.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-shortcut.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/copy-button/copy-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-description.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-footer.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-overlay.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-title.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/frame/frame-description.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/frame/frame-footer.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/frame/frame-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/frame/frame-panel.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/frame/frame-title.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/frame/frame.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/hover-card/hover-card-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/input/input.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/label/label.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/mist/button/button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/mist/card/card-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/mist/card/card-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/mist/card/card.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/mist/textarea/textarea.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/pm-command/pm-command.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/preview-component/preview-component.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/preview-component/preview-frame.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/progress/progress.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/scroll-area/scroll-area-scrollbar.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/scroll-area/scroll-area.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-group-heading.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-down-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-up-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-trigger.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/separator/separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-description.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-footer.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-overlay.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-title.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-footer.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-action.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-label.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-input.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-inset.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-action.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-skeleton.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-provider.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-rail.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-trigger.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/skeleton/skeleton.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table-body.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table-caption.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table-cell.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table-footer.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table-head.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table-row.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-list.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-trigger.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/toggle-group/toggle-group-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/toggle-group/toggle-group.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/toggle/toggle.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-provider.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-trigger.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/veil/button/button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/veil/card/card-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/veil/card/card.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/veil/input/input.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/veil/textarea/textarea.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/call-to-action/call-to-action-four.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/call-to-action/call-to-action-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/call-to-action/call-to-action-three.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/call-to-action/call-to-action-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/comparator/comparator-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/comparator/comparator-three.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/comparator/comparator-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/contact/contact-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/contact/contact-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/content/content-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/content/content-three.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/content/content-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/faqs/faqs-four.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/faqs/faqs-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/faqs/faqs-three.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/faqs/faqs-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/features/features-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/features/features-three.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/features/features-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/footer/footer-five.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/footer/footer-four.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/footer/footer-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/footer/footer-six.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/footer/footer-three.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/footer/footer-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/footer/social-media-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/footer/theme-switcher.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/forgot-password/forgot-password-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/forgot-password/forgot-password-three.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/forgot-password/forgot-password-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/header/header-four.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/header/header-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/header/header-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/hero/hero-five.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/hero/hero-four.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/hero/hero-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/hero/hero-three.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/hero/hero-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/integration/integration-illustration-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/integration/integration-illustration.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/integration/integration-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/integration/integration-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/login/login-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/login/login-three.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/login/login-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/logo-cloud/logo-cloud-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/logo-cloud/logo-cloud-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/pricing/pricing-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/pricing/pricing-three.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/pricing/pricing-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/signup/signup-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/signup/signup-three.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/signup/signup-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/stats/stats-four.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/stats/stats-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/stats/stats-three.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/stats/stats-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/team/team-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/team/team-two.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/testimonial/testimonial-four.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/testimonial/testimonial-one.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/testimonial/testimonial-three.svelte	emmet.txt
+
+=== 0 src/lib/components/veil/testimonial/testimonial-two.svelte	emmet.txt
+
+=== 0 src/lib/components/web/BlockPreview.svelte	emmet.txt
+
+=== 0 src/lib/components/web/CodeEditor.svelte	emmet.txt
+
+=== 0 src/lib/components/web/Logo.svelte	emmet.txt
+
+=== 0 src/lib/components/web/MistBlockPreview.svelte	emmet.txt
+
+=== 0 src/lib/components/web/PreviewInstallAdd.svelte	emmet.txt
+
+=== 0 src/lib/seo/SEO.svelte	emmet.txt
+
+=== 0 src/lib/svgs/beacon.svelte	emmet.txt
+
+=== 0 src/lib/svgs/bolt.svelte	emmet.txt
+
+=== 0 src/lib/svgs/cisco.svelte	emmet.txt
+
+=== 0 src/lib/svgs/claude.svelte	emmet.txt
+
+=== 0 src/lib/svgs/clerk.svelte	emmet.txt
+
+=== 0 src/lib/svgs/figma.svelte	emmet.txt
+
+=== 0 src/lib/svgs/firebase-full.svelte	emmet.txt
+
+=== 0 src/lib/svgs/firebase.svelte	emmet.txt
+
+=== 0 src/lib/svgs/hulu.svelte	emmet.txt
+
+=== 0 src/lib/svgs/linear.svelte	emmet.txt
+
+=== 0 src/lib/svgs/send-feedback.svelte	emmet.txt
+
+=== 0 src/lib/svgs/slack.svelte	emmet.txt
+
+=== 0 src/lib/svgs/sponsor-project.svelte	emmet.txt
+
+=== 0 src/lib/svgs/spotify.svelte	emmet.txt
+
+=== 0 src/lib/svgs/supabase-full.svelte	emmet.txt
+
+=== 0 src/lib/svgs/supabase.svelte	emmet.txt
+
+=== 0 src/lib/svgs/svelte.svelte	emmet.txt
+
+=== 0 src/lib/svgs/twilio.svelte	emmet.txt
+
+=== 0 src/lib/svgs/vercel-full.svelte	emmet.txt
+
+=== 0 src/lib/svgs/vercel.svelte	emmet.txt
+
+=== 0 src/lib/web/docs/DocsCodeBlock.svelte	emmet.txt
+
+=== 0 src/lib/web/docs/Sidebar.svelte	emmet.txt
+
+=== 0 src/lib/web/layouts/BlocksCards.svelte	emmet.txt
+
+=== 0 src/lib/web/layouts/CategoryNavigation.svelte	emmet.txt
+
+=== 0 src/lib/web/layouts/FeatureSection.svelte	emmet.txt
+
+=== 0 src/lib/web/layouts/FeatureSectionTwo.svelte	emmet.txt
+
+=== 0 src/lib/web/layouts/Header.svelte	emmet.txt
+
+=== 0 src/lib/web/layouts/Logo.svelte	emmet.txt
+
+=== 0 src/lib/web/layouts/MCPDialog.svelte	emmet.txt
+
+=== 0 src/lib/web/layouts/MistCategoryNav.svelte	emmet.txt
+
+=== 0 src/lib/web/layouts/SearchComponent.svelte	emmet.txt
+
+=== 0 src/lib/web/layouts/SiteFooter.svelte	emmet.txt
+
+=== 0 src/lib/web/layouts/SiteHero.svelte	emmet.txt
+
+=== 0 src/lib/web/layouts/ThemeToggle.svelte	emmet.txt
+
+=== 0 src/lib/web/layouts/VeilCategoryNav.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/comparator/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/contact/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/content/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/cta/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/faq/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/feature/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/footer/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/forgot-password/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/hero/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/integration/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/login/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/logocloud/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/pricing/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/signup/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/stats/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/team/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/(comps)/testimonial/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(app)/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/docs/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(app)/docs/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/docs/installation/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/docs/mcp/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/docs/sponsors/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/comparator/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/contact/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/content/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/cta/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/feature/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/footer/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/forgot-password/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/hero/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/integrations/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/login/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/logocloud/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/pricing/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/signup/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/stats/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/team/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/mist/testimonials/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/templates/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/v2-docs/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(app)/v2-docs/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/v2-docs/installation/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/v2-docs/mcp/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/v2-docs/mist-theme/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/v2-docs/sponsors/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/v2-docs/veil-theme/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/call-to-action/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/comparator/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/contact/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/content/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/faqs/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/features/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/footer/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/forgot-password/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/header/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/hero/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/integration/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/login/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/logo-cloud/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/pricing/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/signup/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/stats/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/team/+page.svelte	emmet.txt
+
+=== 0 src/routes/(app)/veil/testimonial/+page.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+
+=== 0 src/routes/preview/+layout.svelte	emmet.txt
+
+=== 0 src/routes/preview/comparator/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/contact/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/contact/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/content/five/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/content/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/content/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/content/seven/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/content/six/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/content/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/content/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/cta/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/cta/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/cta/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/faq/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/faq/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/faq/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/faq/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/feature/eight/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/feature/eleven/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/feature/five/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/feature/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/feature/fourteen/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/feature/nine/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/feature/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/feature/seven/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/feature/six/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/feature/ten/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/feature/thirteen/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/feature/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/feature/twelve/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/feature/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/footer/five/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/footer/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/footer/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/footer/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/footer/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/forgot-password/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/forgot-password/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/hero/eight/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/hero/five/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/hero/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/hero/nine/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/hero/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/hero/seven/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/hero/six/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/hero/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/hero/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/integration/eight/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/integration/five/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/integration/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/integration/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/integration/seven/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/integration/six/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/integration/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/integration/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/login/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/login/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/login/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/logocloud/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/logocloud/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/logocloud/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/comparator/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/contact/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/content/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/content/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/content/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/content/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/cta/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/cta/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/cta/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/feature/eight/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/feature/eleven/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/feature/five/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/feature/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/feature/nine/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/feature/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/feature/seven/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/feature/six/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/feature/ten/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/feature/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/feature/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/footer/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/footer/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/footer/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/footer/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/forgot-password/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/hero/five/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/hero/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/hero/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/hero/six/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/hero/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/hero/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/integration/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/integration/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/integration/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/login/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/logocloud/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/logocloud/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/pricing/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/pricing/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/signup/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/stats/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/stats/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/stats/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/stats/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/team/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/team/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/testimonial/five/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/testimonial/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/testimonial/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/testimonial/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/mist/testimonial/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/pricing/five/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/pricing/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/pricing/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/pricing/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/pricing/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/signup/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/signup/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/signup/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/stats/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/stats/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/stats/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/stats/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/team/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/team/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/testimonial/five/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/testimonial/four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/testimonial/one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/testimonial/six/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/testimonial/three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/testimonial/two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/call-to-action/call-to-action-four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/call-to-action/call-to-action-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/call-to-action/call-to-action-three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/call-to-action/call-to-action-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/comparator/comparator-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/comparator/comparator-three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/comparator/comparator-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/contact/contact-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/contact/contact-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/content/content-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/content/content-three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/content/content-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/faqs/faqs-four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/faqs/faqs-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/faqs/faqs-three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/faqs/faqs-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/features/features-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/features/features-three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/features/features-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/footer/footer-five/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/footer/footer-four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/footer/footer-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/footer/footer-six/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/footer/footer-three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/footer/footer-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/forgot-password/forgot-password-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/forgot-password/forgot-password-three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/forgot-password/forgot-password-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/header/header-four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/header/header-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/header/header-three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/header/header-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/hero/hero-five/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/hero/hero-four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/hero/hero-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/hero/hero-three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/hero/hero-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/integration/integration-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/integration/integration-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/login/login-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/login/login-three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/login/login-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/logo-cloud/logo-cloud-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/logo-cloud/logo-cloud-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/pricing/pricing-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/pricing/pricing-three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/pricing/pricing-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/signup/signup-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/signup/signup-three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/signup/signup-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/stats/stats-four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/stats/stats-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/stats/stats-three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/stats/stats-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/team/team-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/team/team-two/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/testimonial/testimonial-four/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/testimonial/testimonial-one/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/testimonial/testimonial-three/+page.svelte	emmet.txt
+
+=== 0 src/routes/preview/veil/testimonial/testimonial-two/+page.svelte	emmet.txt
+

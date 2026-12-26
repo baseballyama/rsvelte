@@ -271,6 +271,12 @@
 					"scope": "resource",
 					"description": "Offer completions in style sheets."
 				},
+				"svelte.plugin.css.completions.emmet": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Expand Emmet abbreviations in style sheets."
+				},
 				"svelte.plugin.css.documentColors.enable": {
 					"type": "boolean",
 					"default": true,

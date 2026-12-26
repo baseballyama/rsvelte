@@ -1,0 +1,12 @@
+{
+	"preferences": {
+		"css.intUnit": "pt",
+		"css.floatUnit": "rem",
+		"css.unitAliases": "z:zoll, e:EM",
+		"css.color.short": false,
+		"css.fuzzySearchMinScore": 0.5,
+		"css.valueSeparator": " = ",
+		"scss.valueSeparator": " : ",
+		"scss.propertyEnd": ""
+	}
+}

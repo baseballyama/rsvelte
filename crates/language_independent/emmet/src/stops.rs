@@ -2,14 +2,16 @@
 
 use std::ops::Range;
 
-struct Stop<'a> {
-    range: Range<usize>,
-    number: &'a str,
-    name: &'a str,
+/// A tab stop: where it is written, its number and its name, or an empty one.
+#[derive(Debug)]
+pub struct Stop<'a> {
+    pub range: Range<usize>,
+    pub number: &'a str,
+    pub name: &'a str,
 }
 
 /// Each tab stop of `text` in order.
-fn stops(text: &str) -> impl Iterator<Item = Stop<'_>> {
+pub fn stops(text: &str) -> impl Iterator<Item = Stop<'_>> {
     let mut from = 0;
     std::iter::from_fn(move || {
         while let Some(found) = text[from..].find("${") {
@@ -20,7 +22,7 @@ fn stops(text: &str) -> impl Iterator<Item = Stop<'_>> {
                 .take_while(|byte| byte.is_ascii_digit())
                 .count();
             let after = inner + digits;
-            let Some(length) = text[after..].find('}') else {
+            let Some(length) = length_to_end(&text[after..]) else {
                 continue;
             };
             let name = &text[after..after + length];
@@ -39,12 +41,28 @@ fn stops(text: &str) -> impl Iterator<Item = Stop<'_>> {
     })
 }
 
+/// How long `text` is up to the `}` that no `{` in it opens.
+fn length_to_end(text: &str) -> Option<usize> {
+    let mut open = 0_usize;
+    text.bytes().position(|byte| {
+        match byte {
+            b'{' => open += 1,
+            b'}' if open == 0 => return true,
+            b'}' => open -= 1,
+            _ => {}
+        }
+        false
+    })
+}
+
 /// `text` with its last tab stop as `${0}`, where the editor ends, unless it has a name.
-pub(crate) fn with_last(text: &str) -> String {
+#[must_use]
+pub fn with_last(text: &str) -> String {
     let mut last: Option<(u32, bool)> = None;
     for stop in stops(text) {
         let number = stop.number.parse().unwrap_or(u32::MAX);
-        if number == 0 {
+        // A name may hold a tab stop of its own.
+        if number == 0 || stop.name.contains("${0") {
             return text.to_owned();
         }
         if last.is_none_or(|(largest, _)| number > largest) {
@@ -63,17 +81,25 @@ pub(crate) fn with_last(text: &str) -> String {
 }
 
 /// `text` as it looks once it is in: a tab stop as its name, or as `|` where it has none.
-pub(crate) fn shown(text: &str) -> String {
+#[must_use]
+pub fn shown(text: &str) -> String {
     replaced(text, |stop| {
         Some(match stop.name {
             "" => "|".to_owned(),
-            name => name.to_owned(),
+            name => shown(name),
         })
     })
 }
 
+/// `text` without its tab stops, but with their names.
+#[must_use]
+pub fn removed(text: &str) -> String {
+    replaced(text, |stop| Some(removed(stop.name)))
+}
+
 /// `text` with each `$` that starts no tab stop escaped, so that an editor writes it.
-pub(crate) fn escaped(text: &str) -> String {
+#[must_use]
+pub fn escaped(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for (at, c) in text.char_indices() {
         if c == '$' && !text[at + 1..].starts_with('{') && !text[..at].ends_with('\\') {

@@ -145,21 +145,27 @@ export async function run(): Promise<void> {
 	await apply(format, [vscode.TextEdit.insert(end, '<b>')]);
 	await until('the end tag', () => (format.getText().endsWith('<b></b>') ? true : undefined));
 
-	// An abbreviation in the markup expands from the completion list.
+	// An abbreviation in the markup or a style sheet expands from the completion list.
 	const last = format.positionAt(format.getText().length);
-	await apply(format, [vscode.TextEdit.insert(last, '\nul>li*2')]);
-	const expansion = await until('the expansion', async () => {
-		const list = await vscode.commands.executeCommand<vscode.CompletionList>(
-			'vscode.executeCompletionItemProvider',
-			format.uri,
-			format.positionAt(format.getText().length),
-		);
-		return list.items.find((item) => item.label === 'ul>li*2');
-	});
-	assert.ok(expansion.insertText instanceof vscode.SnippetString);
-	assert.equal(expansion.insertText.value, '<ul>\n\t<li>${1}</li>\n\t<li>${0}</li>\n</ul>');
-	const typedAbbreviation = new vscode.Range(last, format.positionAt(format.getText().length));
-	await apply(format, [vscode.TextEdit.delete(typedAbbreviation)]);
+	for (const [before, after, label, snippet] of [
+		['\nul>li*2', '', 'ul>li*2', '<ul>\n\t<li>${1}</li>\n\t<li>${0}</li>\n</ul>'],
+		['\n<style>p { m10', ' }</style>', 'margin: 10px;', 'margin: 10px;'],
+	] as const) {
+		await apply(format, [vscode.TextEdit.insert(last, before + after)]);
+		const cursor = format.positionAt(format.getText().length - after.length);
+		const expansion = await until(`the expansion of ${label}`, async () => {
+			const list = await vscode.commands.executeCommand<vscode.CompletionList>(
+				'vscode.executeCompletionItemProvider',
+				format.uri,
+				cursor,
+			);
+			return list.items.find((item) => item.label === label);
+		});
+		assert.ok(expansion.insertText instanceof vscode.SnippetString);
+		assert.equal(expansion.insertText.value, snippet);
+		const typedAbbreviation = new vscode.Range(last, format.positionAt(format.getText().length));
+		await apply(format, [vscode.TextEdit.delete(typedAbbreviation)]);
+	}
 
 	// A selected element takes a block around it, with its tab stops, as the Svelte extension's
 	// snippets give it.

@@ -1,0 +1,210 @@
+# rsvelte pack 1
+=== 0 posts/entry-and-exit-css-transitions/examples/Dialog.svelte	emmet.txt
+
+=== 0 posts/entry-and-exit-css-transitions/examples/Discrete.svelte	emmet.txt
+
+=== 0 posts/entry-and-exit-css-transitions/examples/KeyframeToggle.svelte	emmet.txt
+
+=== 0 posts/entry-and-exit-css-transitions/examples/Keyframes.svelte	emmet.txt
+
+=== 0 posts/entry-and-exit-css-transitions/examples/TransitionToggle.svelte	emmet.txt
+
+=== 0 posts/entry-and-exit-css-transitions/examples/Transitions.svelte	emmet.txt
+
+=== 0 posts/entry-and-exit-css-transitions/examples/ViewTransition.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/accordion.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/accordion/accordion-item.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/accordion/accordion.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/attachment.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/attributes.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/counter.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/crossfade-flip.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/crossfade.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/custom-transition.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/derived-by.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/derived.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/dynamic-classes.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/editor.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/example-loader.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/expressions.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/fade-transition.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/global-transitions.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/gsap-box.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/gsap-flip.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/input-binding.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/mouse-position.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/pokemon-search.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/reactive-events.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/reactive-map.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/readonly-bindings.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/scramble-text.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/single-file-component.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/spongebob-case.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/spring.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/svg-grid.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/todo-list.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/tween.svelte	emmet.txt
+
+=== 0 posts/learn-svelte/examples/video-bindings.svelte	emmet.txt
+
+=== 0 src/lib/components/card.svelte	emmet.txt
+
+=== 0 src/lib/components/embed.svelte	emmet.txt
+
+=== 0 src/lib/components/image.svelte	emmet.txt
+
+=== 0 src/lib/components/video.svelte	emmet.txt
+
+=== 0 src/lib/components/youtube.svelte	emmet.txt
+
+=== 0 src/lib/embed/youtube.svelte	emmet.txt
+
+=== 0 src/lib/icons/arrow-right.svelte	emmet.txt
+
+=== 0 src/lib/icons/bluesky.svelte	emmet.txt
+
+=== 0 src/lib/icons/chevron-double-left.svelte	emmet.txt
+
+=== 0 src/lib/icons/chevron-double-right.svelte	emmet.txt
+
+=== 0 src/lib/icons/cog.svelte	emmet.txt
+
+=== 0 src/lib/icons/envelope.svelte	emmet.txt
+
+=== 0 src/lib/icons/eye.svelte	emmet.txt
+
+=== 0 src/lib/icons/github.svelte	emmet.txt
+
+=== 0 src/lib/icons/heart.svelte	emmet.txt
+
+=== 0 src/lib/icons/mail.svelte	emmet.txt
+
+=== 0 src/lib/icons/menu.svelte	emmet.txt
+
+=== 0 src/lib/icons/pencil-square.svelte	emmet.txt
+
+=== 0 src/lib/icons/rss.svelte	emmet.txt
+
+=== 0 src/lib/icons/x.svelte	emmet.txt
+
+=== 0 src/lib/icons/youtube.svelte	emmet.txt
+
+=== 96 src/lib/ui/footer.svelte	emmet.txt
+66:3 1 4c48a6216ae4f46c
+72:3 1 7eba20d14db34bc0
+85:7 1 b935277a5c3ba421
+92:6 1 69742b31cdb57fe1
+
+=== 48 src/lib/ui/header/header.svelte	emmet.txt
+67:4 1 4a455be695a621d1
+71:4 1 a8eab3fa52f3e811
+
+=== 0 src/lib/ui/header/logo.svelte	emmet.txt
+
+=== 48 src/lib/ui/header/menu.svelte	emmet.txt
+55:3 1 c79eb269be454694
+72:4 1 2a6b37dd570ad0b7
+
+=== 0 src/lib/ui/header/preferences/dyslexic.svelte	emmet.txt
+
+=== 48 src/lib/ui/header/preferences/index.svelte	emmet.txt
+61:3 1 c40b9f1870c7060d
+84:6 1 d692190d85537c1d
+
+=== 0 src/lib/ui/header/preferences/reading.svelte	emmet.txt
+
+=== 0 src/lib/ui/header/preferences/reset.svelte	emmet.txt
+
+=== 0 src/lib/ui/header/preferences/themes.svelte	emmet.txt
+
+=== 0 src/lib/ui/header/search/search-icon.svelte	emmet.txt
+
+=== 75 src/lib/ui/header/search/search.svelte	emmet.txt
+148:4 1 bc504af96ef82c23
+152:4 1 6bcdb5b90c03deff
+158:3 1 c2f9eef3c4dc9f6e
+
+=== 24 src/lib/ui/header/socials.svelte	emmet.txt
+24:3 1 05247f2c30c97afd
+
+=== 24 src/lib/ui/heading.svelte	emmet.txt
+16:3 1 e079f4c7c7212100
+
+=== 48 src/lib/ui/newsletter.svelte	emmet.txt
+90:4 1 85042ba9f871bce2
+99:5 1 71c48554764654c9
+
+=== 24 src/lib/ui/posts.svelte	emmet.txt
+54:3 1 edc4479a7b359429
+
+=== 24 src/routes/+error.svelte	emmet.txt
+14:4 1 10e6b14df3f733e7
+
+=== 48 src/routes/+layout.svelte	emmet.txt
+41:3 1 c8bd242bfaabc8d8
+45:3 1 309d99596fc6901a
+
+=== 122 src/routes/+page.svelte	emmet.txt
+71:3 1 dc440b8e1b8a07a6
+81:4 1 2d59706f9d2c8371
+92:3 1 78fa6e2ab45e130b
+113:3 1 a61d231f847168ac
+120:3 1 f439c94b54db0bfd
+
+=== 0 src/routes/[slug]/+page.svelte	emmet.txt
+
+=== 0 src/routes/[slug]/card.svelte	emmet.txt
+
+=== 0 src/routes/[slug]/clipboard.svelte	emmet.txt
+
+=== 50 src/routes/[slug]/toc.svelte	emmet.txt
+130:4 1 54957d125b572ef5
+139:3 1 4d2ee17ae58c572f
+
+=== 0 src/routes/about/+page.svelte	emmet.txt
+
+=== 24 src/routes/archive/+page.svelte	emmet.txt
+63:3 1 70d3384a35a221a2
+
+=== 0 src/routes/categories/[category]/+page.svelte	emmet.txt
+
+=== 24 src/routes/drafts/+page.svelte	emmet.txt
+61:3 1 6360ea54a7b4e304
+
+=== 0 src/routes/drafts/[slug]/+page.svelte	emmet.txt
+
+=== 24 src/routes/newsletter/+page.svelte	emmet.txt
+24:3 1 05247f2c30c97afd
+

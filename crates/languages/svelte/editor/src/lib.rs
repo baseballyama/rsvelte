@@ -42,7 +42,8 @@ pub fn register(registry: &mut Registry) {
     registry.task(stylesheet::folding::StylesheetFolding);
     registry.task(stylesheet::highlight::StylesheetHighlights);
     registry.task(stylesheet::hover::StylesheetHovers);
-    registry.task(stylesheet::completion::StylesheetCompletions);
+    registry.task(stylesheet::completion::task::StylesheetCompletions);
+    registry.task(stylesheet::emmet::StylesheetExpansions);
     registry.task(stylesheet::selection::StylesheetSelections);
     registry.task(stylesheet::symbols::StylesheetSymbols);
     registry.task(folding::Folding);

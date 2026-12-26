@@ -1,0 +1,35 @@
+# rsvelte pack 1
+=== 0 src/lib/Components/CustomJs.svelte	emmet.txt
+
+=== 0 src/lib/Components/Loader.svelte	emmet.txt
+
+=== 0 src/lib/Drawer/AppearanceButton.svelte	emmet.txt
+
+=== 0 src/lib/Drawer/CodeButton.svelte	emmet.txt
+
+=== 0 src/lib/Drawer/SayButton.svelte	emmet.txt
+
+=== 0 src/lib/Drawer/Separator.svelte	emmet.txt
+
+=== 0 src/lib/Drawer/SidebarButton.svelte	emmet.txt
+
+=== 0 src/lib/Drawer/ViewButton.svelte	emmet.txt
+
+=== 0 src/lib/Main/Camera/Broken.svelte	emmet.txt
+
+=== 0 src/lib/Main/DragIndicator.svelte	emmet.txt
+
+=== 0 src/lib/Modal/LightModal.svelte	emmet.txt
+
+=== 0 src/lib/Modal/PictureElements/HelpOverlay.svelte	emmet.txt
+
+=== 0 src/lib/Settings/CustomJs.svelte	emmet.txt
+
+=== 0 src/lib/Settings/Logout.svelte	emmet.txt
+
+=== 0 src/lib/Settings/Token.svelte	emmet.txt
+
+=== 0 src/lib/Settings/Version.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+

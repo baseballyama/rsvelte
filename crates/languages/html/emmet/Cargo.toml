@@ -11,6 +11,7 @@ doctest = false
 
 [dependencies]
 regress.workspace = true
+rsvelte_emmet.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 

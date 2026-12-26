@@ -4,26 +4,11 @@ use std::ops::Range;
 use std::sync::LazyLock;
 
 use regress::Regex;
+use rsvelte_emmet::{Completion, TAGS};
 
 use crate::lorem::Random;
 use crate::settings::{Filters, Settings};
-use crate::vendor::data;
-use crate::{expand, extract, stops};
-
-/// An expansion an editor offers.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Completion {
-    pub label: String,
-    /// The bytes of the line it replaces.
-    pub replaced: Range<usize>,
-    /// The markup, with tab stops such as `${1}`.
-    pub snippet: String,
-    /// The markup as it looks, with a `|` for a tab stop.
-    pub documentation: String,
-    pub sort_text: Option<String>,
-    /// What an editor matches the typed text against, when not the label.
-    pub filter_text: Option<String>,
-}
+use crate::{expand, extract};
 
 /// The expansions of the abbreviation of `line` that ends at byte `offset`, and of the elements
 /// and snippets that start with its last name.
@@ -56,7 +41,7 @@ pub fn complete(
         whole.label.push_str(suffix);
     }
     let name = last_name(abbreviation);
-    let elements = offer.starting_with(name, data::TAGS.iter().copied().chain(["lorem"]));
+    let elements = offer.starting_with(name, TAGS.iter().copied().chain(["lorem"]));
     let others =
         (settings.snippets.names()).filter(|name| settings.suggest_snippets && !is_element(name));
     let mut snippets = offer.starting_with(name, others);
@@ -118,14 +103,7 @@ impl Offer<'_> {
     }
 
     fn completion(&self, label: String, expansion: &str) -> Completion {
-        Completion {
-            label,
-            replaced: self.replaced.clone(),
-            snippet: stops::escaped(&stops::with_last(expansion)),
-            documentation: stops::shown(expansion),
-            sort_text: None,
-            filter_text: None,
-        }
+        Completion::new(label, self.replaced.clone(), expansion)
     }
 
     /// The expansion of the whole abbreviation, unless it reads as a word of a text.
@@ -174,14 +152,14 @@ impl Offer<'_> {
         if let Some(word) = abbreviation.strip_suffix('.')
             && word.bytes().all(|b| b.is_ascii_alphanumeric() || b == b',')
         {
-            return !word.is_empty() && !data::TAGS.contains(&word);
+            return !word.is_empty() && !TAGS.contains(&word);
         }
         expansion.to_lowercase() == format!("<{lower}>${{1}}</{lower}>")
     }
 }
 
 fn is_element(name: &str) -> bool {
-    name == "lorem" || data::TAGS.contains(&name)
+    name == "lorem" || TAGS.contains(&name)
 }
 
 /// The last name of `abbreviation`, after a `>` or a `+`, or all of it.

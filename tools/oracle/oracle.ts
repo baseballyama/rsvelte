@@ -13,7 +13,7 @@
 //   html-data                                                 vendor the HTML data the Svelte language server describes
 //   stylesheet-data                                           vendor the CSS data the Svelte language server describes
 //   emmet-data                                                vendor the Emmet snippets the Svelte language server expands
-//   emmet-cases [<dir>]                                       write what Emmet offers for the Emmet crate's own cases
+//   emmet-cases                                               write what Emmet offers for the cases of the Emmet crates
 //   vscode-grammar <checkout>                                 vendor the Svelte extension's grammars into apps/vscode
 //   semantic --report <file> [--inputs <dir>] [--projector <binary>] [--filter <text>] [--limit <n>]
 //                                                             compare the TypeScript projection's semantics

@@ -1,0 +1,66 @@
+# rsvelte pack 1
+=== 0 examples/example-svelte/src/App.svelte	emmet.txt
+
+=== 0 examples/example-svelte/src/routes/Dependencies.svelte	emmet.txt
+
+=== 0 examples/example-svelte/src/routes/Events.svelte	emmet.txt
+
+=== 0 examples/example-svelte/src/routes/External.svelte	emmet.txt
+
+=== 0 examples/example-svelte/src/routes/LargeDataset.svelte	emmet.txt
+
+=== 0 examples/example-svelte/src/routes/Tree.svelte	emmet.txt
+
+=== 0 examples/example-sveltekit/src/routes/+layout.svelte	emmet.txt
+
+=== 0 packages/demo/src/routes/+layout.svelte	emmet.txt
+
+=== 0 packages/demo/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/docs-mdsvex/src/lib/icons/CloseIcon.svelte	emmet.txt
+
+=== 0 packages/docs-mdsvex/src/lib/icons/GithubIcon.svelte	emmet.txt
+
+=== 0 packages/docs-mdsvex/src/lib/icons/MenuIcon.svelte	emmet.txt
+
+=== 0 packages/docs-mdsvex/src/lib/icons/MoonIcon.svelte	emmet.txt
+
+=== 0 packages/docs-mdsvex/src/lib/icons/SunIcon.svelte	emmet.txt
+
+=== 0 packages/docs-mdsvex/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/docs-mdsvex/src/routes/FeatureCard.svelte	emmet.txt
+
+=== 24 packages/docs-mdsvex/src/routes/docs/data/rows/RowsExample.svelte	emmet.txt
+19:9 1 5fe1f18528ff8047
+
+=== 0 packages/docs-mdsvex/src/routes/docs/data/rows/TreeExample.svelte	emmet.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/data/tasks/TaskComponentExample.svelte	emmet.txt
+
+=== 48 packages/docs-mdsvex/src/routes/docs/data/tasks/TasksExample.svelte	emmet.txt
+30:9 1 14c939706e3386c6
+33:9 1 ae4be7462c4c4d63
+
+=== 48 packages/docs-mdsvex/src/routes/docs/data/time-ranges/TimeRangesExample.svelte	emmet.txt
+41:3 1 c8bd242bfaabc8d8
+45:3 1 309d99596fc6901a
+
+=== 0 packages/docs-mdsvex/src/routes/docs/layout.svelte	emmet.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/modules/create-tasks/CreateTasksExample.svelte	emmet.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/modules/external/ExternalExample.svelte	emmet.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/modules/table/TableExample.svelte	emmet.txt
+
+=== 72 packages/docs-mdsvex/src/routes/docs/options/layout/LayoutExample.svelte	emmet.txt
+46:3 1 4da39c2bad58d63b
+49:3 1 7781ea1ee31bf74b
+52:3 1 1cca0d9953b48c9d
+
+=== 75 packages/docs-mdsvex/src/routes/docs/options/zoom/ZoomExample.svelte	emmet.txt
+112:3 1 2c9c3500a6245c19
+115:3 1 b76492cb17c148b6
+118:3 1 484d97b0e3151321
+

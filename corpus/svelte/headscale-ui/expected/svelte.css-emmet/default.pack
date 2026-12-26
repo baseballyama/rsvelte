@@ -1,0 +1,38 @@
+# rsvelte pack 1
+=== 0 src/lib/common/Stores.svelte	emmet.txt
+
+=== 0 src/lib/common/apiFunctions.svelte	emmet.txt
+
+=== 24 src/lib/common/nav.svelte	emmet.txt
+94:3 1 ee034dd2b07d72aa
+
+=== 0 src/lib/common/searching.svelte	emmet.txt
+
+=== 0 src/lib/common/sorting.svelte	emmet.txt
+
+=== 0 src/lib/devices/DeviceCard/DeviceRoutes/DeviceRouteAPI.svelte	emmet.txt
+
+=== 0 src/lib/devices/SortDevices.svelte	emmet.txt
+
+=== 0 src/lib/settings/DevSettings.svelte	emmet.txt
+
+=== 0 src/lib/settings/ServerSettings.svelte	emmet.txt
+
+=== 0 src/lib/settings/ServerSettings/APIKeyTimeLeft.svelte	emmet.txt
+
+=== 0 src/lib/settings/ThemeSettings.svelte	emmet.txt
+
+=== 0 src/lib/users/SortUsers.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+
+=== 0 src/routes/+page.svelte	emmet.txt
+
+=== 0 src/routes/devices.html/+page.svelte	emmet.txt
+
+=== 0 src/routes/groups.html/+page.svelte	emmet.txt
+
+=== 0 src/routes/settings.html/+page.svelte	emmet.txt
+
+=== 0 src/routes/users.html/+page.svelte	emmet.txt
+

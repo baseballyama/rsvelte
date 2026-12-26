@@ -1,0 +1,379 @@
+# rsvelte pack 1
+=== 0 apps/docs/src/components/Inspect.svelte	emmet.txt
+
+=== 0 apps/docs/src/components/editor/CodeEditor.svelte	emmet.txt
+
+=== 25 apps/docs/src/components/global-opts/GlobalOptionsList.svelte	emmet.txt
+266:7 1 871cf27aecf769bf
+
+=== 0 apps/docs/src/components/global-opts/OptionToggleCheck.svelte	emmet.txt
+
+=== 0 apps/docs/src/components/global-opts/ScrollToButton.svelte	emmet.txt
+
+=== 0 apps/docs/src/components/theming/DefineTheme.svelte	emmet.txt
+
+=== 0 apps/docs/src/components/theming/HexString.svelte	emmet.txt
+
+=== 0 apps/docs/src/components/theming/Theming.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/BasicEditable.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/BuiltIns.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/Classes.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/EmbedMedia.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/Functions.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/Generic.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/GettersAndSetters.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/GettingStarted.svelte	emmet.txt
+
+=== 25 apps/docs/src/examples/HTMLElements.svelte	emmet.txt
+120:6 1 4c261e63bd416e9c
+
+=== 0 apps/docs/src/examples/Iterators.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/KeyboardNavDemo.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/PackageInfo.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/Promises.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/Stores.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/Themes.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/config/Animation.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/config/ExpandLevel.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/config/PreviewSettings.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/config/RenderIf.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/config/VisibilityToggles.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/custom/AdvancedExample.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/custom/CustomNumber.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/custom/ErrorHandling.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/custom/ErrorOnHover.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/custom/ExpandableNumber.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/custom/HexString.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/custom/MinimalExample.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/panel/PanelExample.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/panel/Todo.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/search/Narrowing.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/values/ConfiguredExample.svelte	emmet.txt
+
+=== 0 apps/docs/src/examples/values/MinimalExampleValues.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/Ace.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/Code.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/DocSearch.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/Editor.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/Stack.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/AllTypes.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/BasicEditable.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/Classes.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/ConfiguredExample.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/EmbedMedia.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/Functions.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/GettersAndSetters.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/HTMLElements.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/Iterators.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/MapAndSet.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/MinimalExample.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/MinimalExampleValues.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/MultiCode.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/MultiLineStrings.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/Other.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/Promises.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/Stores.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/SymbolKeys.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/examples/Urls.svelte	emmet.txt
+
+=== 0 packages/svelte/src/doclib/icons/Copy.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/CollapseStateProvider.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/CustomExpandable.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/CustomLine.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/Inspect.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/InspectOptionsProvider.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/InspectValues.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/Panel.svelte	emmet.txt
+
+=== 25 packages/svelte/src/lib/PanelToolbar.svelte	emmet.txt
+126:5 1 49463064d1bf7ca7
+
+=== 0 packages/svelte/src/lib/PanelValue.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/Resize.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/Wrapper.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/ArrayView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Bullet.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/ClassView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/CollapseButton.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Count.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/DateView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Default.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/DevOnly.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Entry.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/ErrorView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Expandable.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/FunctionBody.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/FunctionView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/GetterSetter.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/HTMLImageElementView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/HTMLValue.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/HTMLView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/HTMLViewFull.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/HTMLViewSimple.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Highlight.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Input.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/InspectErrorView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/IteratorView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Key.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/MapEntryView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/MapView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Node.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/NodeActionButton.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/NodeIconButton.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/NodeNote.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/ObjectView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/OneLineView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Options.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Preview.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/PromiseView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/PropertyList.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/RegexpView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Row.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Search.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Select.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/SetView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/StringValue.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/StringView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/SvelteStoreView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Tools.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/Type.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/TypedArrayView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/URLSearchParamsView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/URLView.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/icons/AndOrIcon.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/icons/Caret.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/icons/CircleSolid.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/icons/ClipBoardIcon.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/icons/CloseIcon.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/icons/Console.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/icons/ExpandCollapseIcon.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/icons/Fullscreen.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/icons/FullscreenExit.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/icons/LinkIcon.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/icons/OpacityIcon.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/icons/PanelValueIcon.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/icons/ResetResizeIcon.svelte	emmet.txt
+
+=== 0 packages/svelte/src/lib/components/icons/SearchIcon.svelte	emmet.txt
+
+=== 25 packages/svelte/src/routes/(app)/+layout.svelte	emmet.txt
+421:8 1 b661b9f4da7fc21a
+
+=== 0 packages/svelte/src/routes/(app)/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/Expandroute.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/GlobalOptions.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/ToggleButton.svelte	emmet.txt
+
+=== 49 packages/svelte/src/routes/(app)/docs/+layout.svelte	emmet.txt
+74:5 1 a4f8ada6cef48851
+78:11 1 266fc4031b322a3d
+
+=== 0 packages/svelte/src/routes/(app)/docs/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/docs/[...file]/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/docs/functions/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/docs/functions/[slug]/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/docs/types/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/docs/types/[slug]/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/docs/variables/[slug]/+page.svelte	emmet.txt
+
+=== 25 packages/svelte/src/routes/(app)/playground/[...example]/+page.svelte	emmet.txt
+114:5 1 60557e769dde09e0
+
+=== 0 packages/svelte/src/routes/(app)/reference/+layout.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/custom/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/custom/CustomNumber.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/custom/ErrorOnHover.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/custom/ExpandableNumber.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/custom/HexString.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/examples/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/getting-started/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/panel/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/panel/PanelExample.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/panel/Todo.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/values/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/releases/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/alltypes/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/expand/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/global/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/plain/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/screenshot/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/search/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/with-options/+page.svelte	emmet.txt
+
+=== 26 packages/svelte/src/routes/(app)/theming/define/+page.svelte	emmet.txt
+347:15 1 c4f92cb41d9ce4d7
+
+=== 0 packages/svelte/src/routes/(app)/theming/define/HueRotate.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/theming/define/Theming.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/theming/themes/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/theming/vars/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/usage/hotkeys/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(app)/usage/search/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(nostyles)/nostyles/+layout.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/(nostyles)/nostyles/+page.svelte	emmet.txt
+
+=== 0 packages/svelte/src/routes/+layout.svelte	emmet.txt
+
