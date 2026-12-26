@@ -8,7 +8,7 @@ use oxc_ast::ast::{
     ExportNamedDeclaration, ExportSpecifier, Expression, FormalParameter, FormalParameterRest,
     Function, FunctionBody, FunctionType, ImportDeclaration, ImportDeclarationSpecifier,
     MethodDefinition, MethodDefinitionKind, MethodDefinitionType, NewExpression, Program,
-    PropertyDefinition, PropertyDefinitionType, SimpleAssignmentTarget, Statement,
+    PropertyDefinition, PropertyDefinitionType, SimpleAssignmentTarget, Statement, TSModuleBlock,
     TSModuleReference, TaggedTemplateExpression, VariableDeclarator,
 };
 use oxc_ast::builder::DummyAstBuilder;
@@ -238,6 +238,12 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
     fn visit_function_body(&mut self, it: &mut FunctionBody<'a>) {
         walk_mut::walk_function_body(self, it);
         self.open_prologue(&mut it.directives, &mut it.statements);
+    }
+
+    /// A namespace's body becomes a function's in the emit.
+    fn visit_ts_module_block(&mut self, it: &mut TSModuleBlock<'a>) {
+        walk_mut::walk_ts_module_block(self, it);
+        self.open_prologue(&mut it.directives, &mut it.body);
     }
 
     /// What makes an emitted namespace emitted stays in it, so that the lowering emits it too.
