@@ -277,7 +277,7 @@ svelte/originui-svelte/src/lib/data/api/helpers/RequestClient.ts	refused
 svelte/primo/src/lib/builder/components/CodeEditor/theme.ts	mismatch
 svelte/rsvelte/pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	refused
 svelte/rsvelte/pattern/adversarial/typescript/ts-namespace-import-require.svelte.ts	refused
-svelte/rsvelte/pattern/module-class-modifier-orders.svelte.ts	refused
+svelte/rsvelte/pattern/module-type-keyword-declaration-names.svelte.ts	refused
 svelte/runed/packages/runed/src/lib/internal/utils/dom.test.ts	refused
 svelte/runed/packages/runed/src/lib/utilities/active-element/active-element.test.svelte.ts	mismatch
 svelte/runed/packages/runed/src/lib/utilities/use-debounce/use-debounce.svelte.ts	mismatch

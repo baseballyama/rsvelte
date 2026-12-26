@@ -142,7 +142,7 @@ impl<'o> ScriptRewrite<'_, 'o> {
             return None;
         };
         if !self.client_dev()
-            || !self.in_async
+            || !self.within.awaits
             || self.ignored(awaited.span, "await_reactivity_loss")
         {
             return None;
@@ -156,9 +156,9 @@ impl<'o> ScriptRewrite<'_, 'o> {
 
     /// `f` outside any async function, as upstream visits a `$derived`'s argument.
     pub(super) fn outside_async<T>(&mut self, f: impl FnOnce(&mut Self) -> T) -> T {
-        let in_async = std::mem::replace(&mut self.in_async, false);
+        let awaits = std::mem::replace(&mut self.within.awaits, false);
         let out = f(self);
-        self.in_async = in_async;
+        self.within.awaits = awaits;
         out
     }
 

@@ -2226,7 +2226,7 @@ export default function Reactive_events($$anchor, $$props) {
 		}
 	}
 
-=== 2324 posts/learn-svelte/examples/reactive-map.svelte	js
+=== 2335 posts/learn-svelte/examples/reactive-map.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -2271,7 +2271,7 @@ export default function Reactive_map($$anchor, $$props) {
 	var div_2 = $.sibling(input, 2);
 
 	$.each(div_2, 21, () => pokemon, $.index, ($$anchor, $$item, $$index, $$array) => {
-		var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let name = () => $.get($$array_1)[0];
 		let details = () => $.get($$array_1)[1];
 		var details_1 = root();
@@ -3846,7 +3846,7 @@ export default function Logo($$anchor) {
 		}
 	}
 
-=== 2669 src/lib/ui/header/menu.svelte	js
+=== 2680 src/lib/ui/header/menu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -3889,7 +3889,7 @@ export default function Menu_1($$anchor, $$props) {
 			var ul = $.sibling(div_1, 4);
 
 			$.each(ul, 21, () => Object.entries(config.categories), $.index, ($$anchor, $$item) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 2));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 				let slug = () => $.get($$array)[0];
 				let category = () => $.get($$array)[1];
 				var li = root();
@@ -4535,7 +4535,7 @@ $.delegate(['click']);
 		}
 	}
 
-=== 4202 src/lib/ui/header/preferences/themes.svelte	js
+=== 4213 src/lib/ui/header/preferences/themes.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -4643,7 +4643,7 @@ export default function Themes($$anchor, $$props) {
 			var div_1 = root_1();
 
 			$.each(div_1, 21, () => Object.entries(themes), ([key, theme]) => key, ($$anchor, $$item) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 2));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 				let key = () => $.get($$array)[0];
 				let theme = () => $.get($$array)[1];
 				var div_2 = root();

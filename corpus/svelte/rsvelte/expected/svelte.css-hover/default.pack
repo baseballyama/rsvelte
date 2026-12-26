@@ -6541,6 +6541,92 @@ https://svelte.dev/e/element_invalid_closing_tag
 
 === 0 pattern/declared-legacy-props.svelte	hover.txt
 
+=== 0 pattern/deep-runes-and-patterns/assign-pattern.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/await-state-in-default.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/bind-this-member.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/catch-await.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-chain.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-writes.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/const-tag-decl.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-const.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-decl.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-expr.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-refs.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-async-default.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-destructure.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-async-default.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-await.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-deep.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-rune.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-state-in-default.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-store.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/focused-bindings.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/media-autoplay.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/media-track-kinds.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/needs-context-await.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/needs-context.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/nested-destructure.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/rune-as-argument.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/snippet-defaults.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/snippet-rune.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/state-in-order.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/then-await.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/ts-deep.svelte	hover.txt
+
 === 53 pattern/deferred-interface-body-error.svelte	error.txt
 Expected token }
 https://svelte.dev/e/expected_token
@@ -9826,6 +9912,8 @@ https://svelte.dev/e/block_unclosed
 === 0 pattern/ts-class-generator-method-overload.svelte	hover.txt
 
 === 0 pattern/ts-class-generator-method-signature.svelte	hover.txt
+
+=== 0 pattern/type-keyword-declaration-names.svelte	hover.txt
 
 === 0 pattern/typescript-assertion-write-targets.svelte	hover.txt
 

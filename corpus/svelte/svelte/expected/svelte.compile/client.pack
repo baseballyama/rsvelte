@@ -26967,7 +26967,7 @@ export default function Input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 1684 packages/svelte/tests/parser-modern/samples/each-block-object-pattern/input.svelte	js
+=== 1728 packages/svelte/tests/parser-modern/samples/each-block-object-pattern/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -26975,7 +26975,9 @@ import * as $ from 'svelte/internal/client';
 var root = $.from_html(`<p> </p>`);
 var root_1 = $.from_html(`<!> <!> <!>`, 1);
 
-export default function Input($$anchor) {
+export default function Input($$anchor, $$props) {
+	$.push($$props, true);
+
 	var fragment = root_1();
 	var node = $.first_child(fragment);
 
@@ -27021,6 +27023,7 @@ export default function Input($$anchor) {
 	});
 
 	$.append($$anchor, fragment);
+	$.pop();
 }
 === 685 packages/svelte/tests/parser-modern/samples/if-block-elseif/input.svelte	js
 import 'svelte/internal/init-operations';
@@ -27070,7 +27073,7 @@ export default function Input($$anchor) {
 	}
 }
 
-=== 746 packages/svelte/tests/parser-modern/samples/loose-valid-each-as/input.svelte	js
+=== 757 packages/svelte/tests/parser-modern/samples/loose-valid-each-as/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -27083,7 +27086,7 @@ export default function Input($$anchor) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 17, () => arr, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let key = () => $.get($$array)[0];
 		let value = $.derived_safe_equal(() => $.fallback($.get($$array)[1], 'default'));
 		var div = root();
@@ -35956,7 +35959,7 @@ export default function Main($$anchor) {
 	}
 ]
 
-=== 1737 packages/svelte/tests/runtime-legacy/samples/binding-input-group-each-14/main.svelte	js
+=== 1748 packages/svelte/tests/runtime-legacy/samples/binding-input-group-each-14/main.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -35973,7 +35976,7 @@ export default function Main($$anchor) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 17, () => options, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let prefix = () => $.get($$array)[0];
 		let arr = () => $.get($$array)[1];
 
@@ -48191,7 +48194,7 @@ export default function Svg($$anchor, $$props) {
 	}
 ]
 
-=== 1920 packages/svelte/tests/runtime-legacy/samples/dynamic-element-svg-inherit-namespace/main.svelte	js
+=== 1931 packages/svelte/tests/runtime-legacy/samples/dynamic-element-svg-inherit-namespace/main.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -48205,7 +48208,7 @@ export default function Main($$anchor) {
 	var svg = $.first_child(fragment);
 
 	$.each(svg, 21, () => iconNode, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let tag = () => $.get($$array)[0];
 		let attrs = () => $.get($$array)[1];
 		var fragment_1 = $.comment();
@@ -54924,7 +54927,7 @@ export default function Main($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 2101 packages/svelte/tests/runtime-legacy/samples/select-lazy-options/main.svelte	js
+=== 2123 packages/svelte/tests/runtime-legacy/samples/select-lazy-options/main.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -54945,7 +54948,7 @@ export default function Main($$anchor) {
 	var select = $.first_child(fragment);
 
 	$.each(select, 21, () => Object.entries(options), ([key, value]) => key, ($$anchor, $$item, $$index, $$array) => {
-		var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let key = () => $.get($$array_1)[0];
 		let value = () => $.get($$array_1)[1];
 		var option = root();
@@ -54975,7 +54978,7 @@ export default function Main($$anchor) {
 	var select_1 = $.sibling(select, 2);
 
 	$.each(select_1, 21, () => Object.entries(options), ([key, value]) => key, ($$anchor, $$item, $$index_1, $$array_2) => {
-		var $$array_3 = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array_3 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let key = () => $.get($$array_3)[0];
 		let value = () => $.get($$array_3)[1];
 		var option_1 = root();
@@ -66532,7 +66535,7 @@ export default function Main($$anchor, $$props) {
 
 	$.pop();
 }
-=== 1724 packages/svelte/tests/runtime-runes/samples/class-private-fields-assignment-shorthand/main.svelte	js
+=== 1739 packages/svelte/tests/runtime-runes/samples/class-private-fields-assignment-shorthand/main.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -66549,9 +66552,9 @@ export default function Main($$anchor, $$props) {
 		#c = $.state();
 
 		constructor() {
-			this.#a.v || $.set(this.#a, { val: 0 }, true);
-			this.#b.v && $.set(this.#b, { val: 0 }, true);
-			this.#c.v ?? $.set(this.#c, { val: 0 }, true);
+			$.get(this.#a) || $.set(this.#a, { val: 0 }, true);
+			$.get(this.#b) && $.set(this.#b, { val: 0 }, true);
+			$.get(this.#c) ?? $.set(this.#c, { val: 0 }, true);
 		}
 
 		inc() {
@@ -72749,7 +72752,7 @@ export default function Main($$anchor, $$props) {
 	$.append($$anchor, p);
 	$.pop();
 }
-=== 7589 packages/svelte/tests/runtime-runes/samples/destructure-async-assignments/main.svelte	js
+=== 7590 packages/svelte/tests/runtime-runes/samples/destructure-async-assignments/main.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -72913,9 +72916,10 @@ export default function Main($$anchor, $$props) {
 		})([await Promise.resolve(19)])));
 
 		await (async ($$value) => {
+			$.set(v, $$value.v, true);
+
 			var $$array_10 = $.to_array($$value.rest, 1);
 
-			$.set(v, $$value.v, true);
 			$.set(w, $$array_10[0], true);
 		})(await get_vwx());
 
@@ -85594,7 +85598,7 @@ export default function Main($$anchor, $$props) {
 	;;
 	$.pop();
 }
-=== 852 packages/svelte/tests/runtime-runes/samples/inspect-derived-2/main.svelte	js
+=== 726 packages/svelte/tests/runtime-runes/samples/inspect-derived-2/main.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -85612,9 +85616,6 @@ const state = {
 var root = $.from_html(`<button>update</button> `, 1);
 
 export default function Main($$anchor) {
-	const $state = () => $.store_get(state, '$state', $$stores);
-	const [$$stores, $$cleanup] = $.setup_stores();
-
 	data.list.length = 0;
 	;;
 
@@ -85625,28 +85626,9 @@ export default function Main($$anchor) {
 	$.template_effect(() => $.set_text(text, ` ${state.data.list ?? ''}`));
 	$.delegated('click', button, () => state.data.list.push(1));
 	$.append($$anchor, fragment);
-	$$cleanup();
 }
 
 $.delegate(['click']);
-=== 451 packages/svelte/tests/runtime-runes/samples/inspect-derived-2/main.svelte	warnings.json
-[
-	{
-		"code": "store_rune_conflict",
-		"message": "It looks like you're using the `$state` rune, but there is a local binding called `state`. Referencing a local variable with a `$` prefix will create a store subscription. Please rename `state` to avoid the ambiguity\nhttps://svelte.dev/e/store_rune_conflict",
-		"start": {
-			"line": 2,
-			"column": 14,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"column": 20,
-			"character": 36
-		}
-	}
-]
-
 === 671 packages/svelte/tests/runtime-runes/samples/inspect-derived-3/Item.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -85988,7 +85970,7 @@ export default function Component($$anchor, $$props) {
 	$.append($$anchor, p);
 	$.pop();
 }
-=== 1170 packages/svelte/tests/runtime-runes/samples/inspect-exception/main.svelte	js
+=== 1181 packages/svelte/tests/runtime-runes/samples/inspect-exception/main.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -86008,7 +85990,7 @@ export default function Main($$anchor) {
 			var node_1 = $.first_child(fragment_1);
 
 			$.each(node_1, 17, () => Object.entries($.get(s).a), $.index, ($$anchor, $$item) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 2));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 				let k = () => $.get($$array)[0];
 				let v = () => $.get($$array)[1];
 
@@ -88468,7 +88450,7 @@ export default function Main($$anchor, $$props) {
 }
 
 $.delegate(['click']);
-=== 1901 packages/svelte/tests/runtime-runes/samples/nested-destructure-assignment/main.svelte	js
+=== 1902 packages/svelte/tests/runtime-runes/samples/nested-destructure-assignment/main.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -88485,10 +88467,11 @@ export default function Main($$anchor) {
 
 	function change() {
 		(($$value) => {
-			var $$array_1 = $.to_array($$value.g, 2);
-
 			$.set(d, $$value.d, true);
 			$.set(e, $$value.e, true);
+
+			var $$array_1 = $.to_array($$value.g, 2);
+
 			f.w = $$array_1[0];
 			f.v = $$array_1[1];
 		})({
@@ -92991,7 +92974,7 @@ export default function Main($$anchor) {
 }
 
 $.delegate(['click']);
-=== 1597 packages/svelte/tests/runtime-runes/samples/reactive-map/main.svelte	js
+=== 1608 packages/svelte/tests/runtime-runes/samples/reactive-map/main.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -93013,7 +92996,7 @@ export default function Main($$anchor, $$props) {
 	var node = $.sibling(button_4, 2);
 
 	$.each(node, 17, () => state, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let key = () => $.get($$array)[0];
 		let value = () => $.get($$array)[1];
 		var div = root();
@@ -95992,13 +95975,13 @@ export default function Main($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
-=== 495 packages/svelte/tests/runtime-runes/samples/snippet-destructure-array/main.svelte	js
+=== 506 packages/svelte/tests/runtime-runes/samples/snippet-destructure-array/main.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
 const content = ($$anchor, $$arg0) => {
-	var $$array = $.derived(() => $.to_array($$arg0?.(), 1));
+	let $$array = $.derived_safe_equal(() => $.to_array($$arg0?.(), 1));
 	let x = () => $.get($$array)[0];
 
 	$.next();
@@ -104408,7 +104391,7 @@ export default function Main($$anchor) {
 
 	$.append($$anchor, div);
 }
-=== 530 packages/svelte/tests/server-side-rendering/samples/destructure-state-iterable/main.svelte	js
+=== 499 packages/svelte/tests/server-side-rendering/samples/destructure-state-iterable/main.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -104423,9 +104406,9 @@ export default function Main($$anchor) {
 	}
 
 	let tmp = test(),
-		$$array = $.derived(() => $.to_array(tmp, 2)),
-		one = $.proxy($.get($$array)[0]),
-		two = $.proxy($.get($$array)[1]);
+		$$array = $.to_array(tmp, 2),
+		one = $.proxy($$array[0]),
+		two = $.proxy($$array[1]);
 
 	$.next();
 
@@ -104434,16 +104417,16 @@ export default function Main($$anchor) {
 	$.template_effect(() => $.set_text(text, `${one ?? ''}, ${two ?? ''}`));
 	$.append($$anchor, text);
 }
-=== 467 packages/svelte/tests/server-side-rendering/samples/destructure-state/main.svelte	js
+=== 436 packages/svelte/tests/server-side-rendering/samples/destructure-state/main.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
 export default function Main($$anchor) {
 	let tmp = [10, "Admin"],
-		$$array = $.derived(() => $.to_array(tmp, 2)),
-		level = $.proxy($.get($$array)[0]),
-		custom = $.proxy($.get($$array)[1]);
+		$$array = $.to_array(tmp, 2),
+		level = $.proxy($$array[0]),
+		custom = $.proxy($$array[1]);
 
 	$.next();
 
@@ -121305,7 +121288,7 @@ export default function Input($$anchor, $$props) {
 
 	$.pop();
 }
-=== 910 packages/svelte/tests/validator/samples/rest-eachblock-binding-2/input.svelte	js
+=== 921 packages/svelte/tests/validator/samples/rest-eachblock-binding-2/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -121318,7 +121301,7 @@ export default function Input($$anchor) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 17, () => objArray, ([id, ...rest]) => id, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item)));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item)));
 		let id = () => $.get($$array)[0];
 		let rest = () => $.get($$array).slice(1);
 		var fragment_1 = root();

@@ -1,0 +1,1 @@
+{#each foo as { a = $derived(1) }}{a}{/each}

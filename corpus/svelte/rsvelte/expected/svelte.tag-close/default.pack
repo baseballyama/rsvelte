@@ -11598,6 +11598,132 @@
 0:18 $0</script>
 4:3 $0</p>
 
+=== 16 pattern/deep-runes-and-patterns/assign-pattern.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/await-state-in-default.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/bind-this-member.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 pattern/deep-runes-and-patterns/catch-await.svelte	tag-close.txt
+
+=== 16 pattern/deep-runes-and-patterns/class-chain.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/class-writes.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 pattern/deep-runes-and-patterns/const-tag-decl.svelte	tag-close.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-const.svelte	tag-close.txt
+
+=== 34 pattern/deep-runes-and-patterns/deep-decl.svelte	tag-close.txt
+0:8 $0</script>
+10:21 $0</button>
+
+=== 34 pattern/deep-runes-and-patterns/deep-expr.svelte	tag-close.txt
+0:8 $0</script>
+13:44 $0</button>
+
+=== 16 pattern/deep-runes-and-patterns/deep-refs.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/derived-async-default.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/derived-destructure.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 33 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	tag-close.txt
+0:15 $0</script>
+4:8 $0</script>
+
+=== 0 pattern/deep-runes-and-patterns/each-async-default.svelte	tag-close.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-await.svelte	tag-close.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-deep.svelte	tag-close.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-rune.svelte	tag-close.txt
+
+=== 16 pattern/deep-runes-and-patterns/each-state-in-default.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/each-store.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/focused-bindings.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/media-autoplay.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 64 pattern/deep-runes-and-patterns/media-track-kinds.svelte	tag-close.txt
+0:15 $0</video>
+1:15 $0</video>
+2:15 $0</video>
+3:15 $0</video>
+
+=== 0 pattern/deep-runes-and-patterns/needs-context-await.svelte	tag-close.txt
+
+=== 0 pattern/deep-runes-and-patterns/needs-context.svelte	tag-close.txt
+
+=== 16 pattern/deep-runes-and-patterns/nested-destructure.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	tag-close.txt
+
+=== 16 pattern/deep-runes-and-patterns/rune-as-argument.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/deep-runes-and-patterns/snippet-defaults.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 pattern/deep-runes-and-patterns/snippet-rune.svelte	tag-close.txt
+
+=== 16 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 33 pattern/deep-runes-and-patterns/state-in-order.svelte	tag-close.txt
+0:8 $0</script>
+5:21 $0</button>
+
+=== 33 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	tag-close.txt
+0:15 $0</script>
+5:8 $0</script>
+
+=== 33 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	tag-close.txt
+0:15 $0</script>
+4:8 $0</script>
+
+=== 0 pattern/deep-runes-and-patterns/then-await.svelte	tag-close.txt
+
+=== 17 pattern/deep-runes-and-patterns/ts-deep.svelte	tag-close.txt
+0:18 $0</script>
+
 === 0 pattern/deferred-interface-body-error.svelte	tag-close.txt
 
 === 16 pattern/destructure-iife-comment-cursor.svelte	tag-close.txt
@@ -15472,6 +15598,9 @@
 0:18 $0</script>
 
 === 17 pattern/ts-class-generator-method-signature.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 pattern/type-keyword-declaration-names.svelte	tag-close.txt
 0:18 $0</script>
 
 === 17 pattern/typescript-assertion-write-targets.svelte	tag-close.txt

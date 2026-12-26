@@ -83205,7 +83205,7 @@ if (import.meta.hot) {
 }
 
 export default _8e6e6da5a72dff0;
-=== 1333 markup_patterns/each_array_destructuring_with_rest/4202f22441e1fb47.svelte	js
+=== 1344 markup_patterns/each_array_destructuring_with_rest/4202f22441e1fb47.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -83225,7 +83225,7 @@ function _202f22441e1fb47($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 16, () => pairs, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($$item));
+			let $$array = $.derived_safe_equal(() => $.to_array($$item));
 			let first = () => $.get($$array)[0];
 
 			first();
@@ -83369,7 +83369,7 @@ if (import.meta.hot) {
 }
 
 export default _e7c0915eb313114;
-=== 1411 markup_patterns/each_index_separator_after_a_destructuring_pattern/ecc11ba607706fb8.svelte	js
+=== 1422 markup_patterns/each_index_separator_after_a_destructuring_pattern/ecc11ba607706fb8.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -83389,7 +83389,7 @@ function Ecc11ba607706fb8($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 16, () => rows, $.index, ($$anchor, $$item, i) => {
-			var $$array = $.derived(() => $.to_array($$item));
+			let $$array = $.derived_safe_equal(() => $.to_array($$item));
 			let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 1));
 
 			$.get(a);

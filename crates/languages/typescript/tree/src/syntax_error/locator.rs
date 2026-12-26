@@ -105,6 +105,9 @@ pub(super) enum Find {
     /// the label, or the parameter list around it or the signature or function without a body
     /// that holds it, where the label redeclares the name the span is.
     Redeclared(oxc_span::Span),
+    /// The binding pattern of a template's block that holds the label, outside any function's
+    /// parameters.
+    BlockPattern,
     /// Where acorn reads the name the label is: the innermost function, class static block or
     /// class field initializer around it.
     Home,
@@ -200,6 +203,15 @@ impl Locator {
         }
     }
 
+    fn enter_head(&mut self, kind: AstKind<'_>) {
+        if let Some(head) = head(kind)
+            && head.span.start <= self.label.start
+            && self.label.start < head.span.end
+        {
+            self.head = Some(head);
+        }
+    }
+
     fn enter_home(&mut self, kind: AstKind<'_>) {
         if let Some((governs, home)) = governed(kind)
             && governs.contains_inclusive(self.label)
@@ -255,13 +267,7 @@ impl Locator {
             return self.enter_home(kind);
         }
         if matches!(self.find, Find::Head) {
-            if let Some(head) = head(kind)
-                && head.span.start <= self.label.start
-                && self.label.start < head.span.end
-            {
-                self.head = Some(head);
-            }
-            return;
+            return self.enter_head(kind);
         }
         if let Find::InType { parameters } = self.find {
             let held = match kind {
@@ -269,6 +275,17 @@ impl Locator {
                 _ => unchecked_type(kind),
             };
             if self.found.is_none() && held.is_some_and(|t| t.contains_inclusive(self.label)) {
+                self.found = Some((kind.span().start, kind.ty()));
+            }
+            return;
+        }
+        if matches!(self.find, Find::BlockPattern) {
+            let holds = match kind {
+                AstKind::FormalParameters(_) => true,
+                AstKind::FormalParameter(_) => self.found.is_none(),
+                _ => false,
+            };
+            if around && holds {
                 self.found = Some((kind.span().start, kind.ty()));
             }
             return;

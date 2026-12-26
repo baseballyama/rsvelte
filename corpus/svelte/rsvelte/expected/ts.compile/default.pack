@@ -471,3 +471,11 @@ export const a = [
 let a = $state(1);
 console.log(a);
 
+=== 100 pattern/module-type-keyword-declaration-names.svelte.ts	js
+class any {
+}
+export const C = class never {
+};
+export function f() { }
+export const a = new any();
+

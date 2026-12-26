@@ -5125,83 +5125,213 @@ https://svelte.dev/e/js_parse_error
 2:12 2:3-2:12 2:0-2:16
 2:16 2:0-2:16
 
-=== 53 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/09511e45c2f398d2.svelte	error.txt
-BigInts have no unsigned right shift, use >> instead
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/09511e45c2f398d2.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:14 2:0-2:18
+2:4 2:4-2:6 2:4-2:13 2:3-2:14 2:0-2:18
+2:14 2:3-2:14 2:0-2:18
+2:18 2:0-2:18
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/0e3abc198418bc74.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/0e3abc198418bc74.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:13 2:0-2:17
+2:4 2:4-2:7 2:4-2:12 2:3-2:13 2:0-2:17
+2:13 2:3-2:13 2:0-2:17
+2:17 2:0-2:17
 
-=== 17 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/1c753cd80489c8fb.svelte	error.txt
-Division by zero
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/1c753cd80489c8fb.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:12 2:0-2:16
+2:4 2:4-2:6 2:4-2:11 2:3-2:12 2:0-2:16
+2:12 2:3-2:12 2:0-2:16
+2:16 2:0-2:16
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/2618d0bc377704a3.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/2618d0bc377704a3.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:12 2:0-2:16
+2:4 2:4-2:6 2:4-2:11 2:3-2:12 2:0-2:16
+2:12 2:3-2:12 2:0-2:16
+2:16 2:0-2:16
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/42ac82a706464018.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/42ac82a706464018.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:11 2:0-2:15
+2:4 2:4-2:6 2:4-2:10 2:3-2:11 2:0-2:15
+2:11 2:3-2:11 2:0-2:15
+2:15 2:0-2:15
 
-=== 53 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/45399919d09d6ede.svelte	error.txt
-BigInts have no unsigned right shift, use >> instead
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/45399919d09d6ede.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:14 2:0-2:18
+2:4 2:4-2:6 2:4-2:13 2:3-2:14 2:0-2:18
+2:14 2:3-2:14 2:0-2:18
+2:18 2:0-2:18
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/5692964a76de3f52.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/5692964a76de3f52.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:11 2:0-2:15
+2:4 2:4-2:6 2:4-2:10 2:3-2:11 2:0-2:15
+2:11 2:3-2:11 2:0-2:15
+2:15 2:0-2:15
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/66376f67124b4d81.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/66376f67124b4d81.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:11 2:0-2:15
+2:4 2:4-2:6 2:4-2:10 2:3-2:11 2:0-2:15
+2:11 2:3-2:11 2:0-2:15
+2:15 2:0-2:15
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/68629d53c79fcf5a.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/68629d53c79fcf5a.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:11 2:0-2:15
+2:4 2:4-2:6 2:4-2:10 2:3-2:11 2:0-2:15
+2:11 2:3-2:11 2:0-2:15
+2:15 2:0-2:15
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6974a5a87fbd5b68.svelte	error.txt
-Cannot convert a BigInt value to a number
+=== 131 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6974a5a87fbd5b68.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:18 2:0-2:22
+2:4 2:4-2:8 2:4-2:12 2:4-2:17 2:3-2:18 2:0-2:22
+2:18 2:3-2:18 2:0-2:22
+2:22 2:0-2:22
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6a936932e986470d.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6a936932e986470d.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:14 2:0-2:18
+2:4 2:4-2:6 2:4-2:13 2:3-2:14 2:0-2:18
+2:14 2:3-2:14 2:0-2:18
+2:18 2:0-2:18
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6fd16479e929dc6d.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6fd16479e929dc6d.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:14 2:0-2:18
+2:4 2:4-2:6 2:4-2:13 2:3-2:14 2:0-2:18
+2:14 2:3-2:14 2:0-2:18
+2:18 2:0-2:18
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/85ddd8c637dd1099.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/85ddd8c637dd1099.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:11 2:0-2:15
+2:4 2:4-2:6 2:4-2:10 2:3-2:11 2:0-2:15
+2:11 2:3-2:11 2:0-2:15
+2:15 2:0-2:15
 
-=== 17 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/87e34b3a689f9448.svelte	error.txt
-Division by zero
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/87e34b3a689f9448.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:12 2:0-2:16
+2:4 2:4-2:6 2:4-2:11 2:3-2:12 2:0-2:16
+2:12 2:3-2:12 2:0-2:16
+2:16 2:0-2:16
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/966796ac4d297f6f.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/966796ac4d297f6f.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:11 2:0-2:15
+2:4 2:4-2:6 2:4-2:10 2:3-2:11 2:0-2:15
+2:11 2:3-2:11 2:0-2:15
+2:15 2:0-2:15
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/9de45e3b32fb9351.svelte	error.txt
-Cannot convert a BigInt value to a number
+=== 109 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/9de45e3b32fb9351.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:8 2:0-2:12
+2:4 2:4-2:7 2:3-2:8 2:0-2:12
+2:8 2:3-2:8 2:0-2:12
+2:12 2:0-2:12
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a13c53ad2b76b622.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a13c53ad2b76b622.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:11 2:0-2:15
+2:4 2:4-2:6 2:4-2:10 2:3-2:11 2:0-2:15
+2:11 2:3-2:11 2:0-2:15
+2:15 2:0-2:15
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a241a352683b3e49.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a241a352683b3e49.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:12 2:0-2:16
+2:4 2:4-2:6 2:4-2:11 2:3-2:12 2:0-2:16
+2:12 2:3-2:12 2:0-2:16
+2:16 2:0-2:16
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ab9c47ba37e79731.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ab9c47ba37e79731.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:11 2:0-2:15
+2:4 2:4-2:6 2:4-2:10 2:3-2:11 2:0-2:15
+2:11 2:3-2:11 2:0-2:15
+2:15 2:0-2:15
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ad07f339dcdf112d.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ad07f339dcdf112d.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:13 2:0-2:17
+2:4 2:4-2:6 2:4-2:12 2:3-2:13 2:0-2:17
+2:13 2:3-2:13 2:0-2:17
+2:17 2:0-2:17
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d19c15ef72770620.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d19c15ef72770620.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:19 2:0-2:23
+2:4 2:4-2:6 2:4-2:18 2:3-2:19 2:0-2:23
+2:19 2:3-2:19 2:0-2:23
+2:23 2:0-2:23
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d53f03b5f885c454.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d53f03b5f885c454.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:12 2:0-2:16
+2:4 2:4-2:6 2:4-2:11 2:3-2:12 2:0-2:16
+2:12 2:3-2:12 2:0-2:16
+2:16 2:0-2:16
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f33536cb7a64911a.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f33536cb7a64911a.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:11 2:0-2:15
+2:4 2:4-2:5 2:4-2:10 2:3-2:11 2:0-2:15
+2:11 2:3-2:11 2:0-2:15
+2:15 2:0-2:15
 
-=== 26 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f38d296e65efce2f.svelte	error.txt
-Exponent must be positive
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f38d296e65efce2f.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:14 2:0-2:18
+2:4 2:4-2:6 2:4-2:13 2:3-2:14 2:0-2:18
+2:14 2:3-2:14 2:0-2:18
+2:18 2:0-2:18
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/faf95531bc451aa2.svelte	error.txt
-Cannot convert a BigInt value to a number
+=== 131 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/faf95531bc451aa2.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:19 2:0-2:23
+2:4 2:4-2:8 2:4-2:14 2:4-2:18 2:3-2:19 2:0-2:23
+2:19 2:3-2:19 2:0-2:23
+2:23 2:0-2:23
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/fb93c1f8400ba356.svelte	error.txt
-Cannot convert a BigInt value to a number
+=== 131 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/fb93c1f8400ba356.svelte	selection.txt
+1:9 1:9-2:0
+2:0 1:9-2:0
+2:3 2:3-2:21 2:0-2:25
+2:4 2:4-2:8 2:4-2:12 2:4-2:20 2:3-2:21 2:0-2:25
+2:21 2:3-2:21 2:0-2:25
+2:25 2:0-2:25
 
 === 122 bigint_constant_fold_3539/the_non_bigint_folds_are_unchanged/019ac59230992ac1.svelte	selection.txt
 1:9 1:9-2:0

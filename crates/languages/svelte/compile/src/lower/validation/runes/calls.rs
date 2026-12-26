@@ -3,6 +3,7 @@
 use oxc_ast::AstKind;
 use oxc_ast::ast::{Argument, CallExpression, Expression};
 use rsvelte_kernel::diagnostics::Diagnostic;
+use rsvelte_svelte_semantic::resolve::{is_derived_rune, is_state_rune};
 use rsvelte_typescript_tree::node_span;
 
 use super::{Body, Parent, Place, RuneWalk};
@@ -88,11 +89,13 @@ impl RuneWalk<'_> {
                     return Ok(());
                 }
             }
-            "$state" | "$state.raw" | "$derived" | "$derived.by"
-                if !matches!(
+            // `$state.deep` is a value anywhere, a proxy of its argument.
+            _ if rune != "$state.deep"
+                && (is_state_rune(rune) || is_derived_rune(rune))
+                && (!matches!(
                     parent,
                     Parent::Initializer { .. } | Parent::ClassField | Parent::ConstructorAssignment
-                ) || self.in_const_tag() && self.frames.len() == 2 =>
+                ) || self.in_const_tag() && self.frames.len() == 2) =>
             {
                 return state_invalid_placement(rune, node_span(call));
             }
@@ -152,29 +155,25 @@ impl RuneWalk<'_> {
     ) {
         // Upstream splits a destructured state or derived into one declaration per path.
         let destructured = match place.parent {
-            Parent::Initializer { named: false, .. } => match rune {
-                // Only a script's rewrite, or a declaration tag's at its top level, has the names
-                // its `tmp`, `$$d` and arrays take.
-                "$state" | "$state.raw" | "$derived" | "$derived.by" => {
-                    !match self.frames.as_slice() {
-                        [first, ..] if matches!(first.kind, AstKind::Program(_)) => true,
-                        [tag, _] => {
-                            !self.in_const_tag()
-                                && matches!(tag.kind, AstKind::VariableDeclaration(_))
-                        }
-                        _ => false,
-                    }
+            // Only a script's rewrite, or a declaration tag's at its top level, has the names its
+            // `tmp`, `$$d` and temporaries take. A `{@const}` tag declares no state.
+            Parent::Initializer { named: false, .. }
+                if is_state_rune(rune) || is_derived_rune(rune) =>
+            {
+                !match self.frames.as_slice() {
+                    [first, ..] if matches!(first.kind, AstKind::Program(_)) => true,
+                    [tag, _] => matches!(tag.kind, AstKind::VariableDeclaration(_)),
+                    _ => false,
                 }
-                _ => false,
-            },
+            }
             _ => false,
         };
         let supported = lowered
             && !destructured
             && match rune {
-                "$state" | "$state.raw" | "$derived" | "$derived.by" | "$props" | "$props.id"
-                | "$bindable" | "$effect.pending" | "$effect.tracking" | "$effect.root"
-                | "$state.eager" | "$state.snapshot" => true,
+                "$state" | "$state.raw" | "$state.deep" | "$derived" | "$derived.by"
+                | "$derived.deep" | "$props" | "$props.id" | "$bindable" | "$effect.pending"
+                | "$effect.tracking" | "$effect.root" | "$state.eager" | "$state.snapshot" => true,
                 "$host" => self.custom_element,
                 "$effect" | "$effect.pre" => {
                     matches!(place.parent, Parent::Statement(_) | Parent::LoneExpression)
@@ -231,13 +230,13 @@ fn check_rune_arguments(
                 node_span(call),
             );
         }
-        "$derived" | "$derived.by" | "$effect" | "$effect.pre" | "$effect.root"
-        | "$inspect().with" | "$state.eager" | "$state.snapshot"
+        "$derived" | "$derived.by" | "$derived.deep" | "$effect" | "$effect.pre"
+        | "$effect.root" | "$inspect().with" | "$state.eager" | "$state.snapshot"
             if count != 1 =>
         {
             "exactly one argument"
         }
-        "$bindable" | "$state" | "$state.raw" | "$inspect.trace" if count > 1 => {
+        "$bindable" | "$state" | "$state.raw" | "$state.deep" | "$inspect.trace" if count > 1 => {
             "zero or one arguments"
         }
         "$inspect" if count < 1 => "one or more arguments",

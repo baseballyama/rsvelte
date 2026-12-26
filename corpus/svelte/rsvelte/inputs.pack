@@ -36499,6 +36499,324 @@ export const y = N.b;
 
 <p>{$$props.b}</p>
 
+=== 488 pattern/deep-runes-and-patterns/assign-pattern.svelte	svelte	runes	runes
+<script>
+let a = $state(0);
+let b = $state();
+let c;
+function f(o) {
+ ({ a, b = a } = o);
+ [a, b] = [b, a];
+ ({ x: { a } = {}, y: [b = a] = [] } = o);
+ const r = ({ a } = o);
+ if (({ a } = o)) {}
+ return [a, c] = o;
+}
+function g(o) { o = 1; ({ a } = o); ({ c } = o); }
+function* h(o) { ({ [yield]: a, c, b = a } = o); ({ a, b: [b], ...c } = o); [o.x, a] = o; const k = () => { ({ a } = o); }; }
+async function i(o) { ({ a = await 1 } = o); ({ x: { a } = await 2 } = o); }
+</script>
+{a}{b}
+=== 178 pattern/deep-runes-and-patterns/await-state-in-default.svelte	svelte	runes	runes
+<script>
+let n = $state(0);
+</script>
+<button onclick={() => n++}></button>{#await foo then { a = n, b = a, c: { d } = {} }}{a}{b}{d}{:catch { e = n, f: [g] = [] }}{e}{g}{/await}
+=== 176 pattern/deep-runes-and-patterns/bind-this-member.svelte	svelte	runes	runes
+<script>
+let o = $state({ a: {} });
+let p = {};
+</script>
+<div bind:this={o.a.b}></div><Foo bind:this={p.x[o.i]} />{#each o.l as item, i}<div bind:this={p.y[i].z}></div>{/each}
+=== 57 pattern/deep-runes-and-patterns/catch-await.svelte	svelte	runes	rejected
+{#await foo then b}{b}{:catch { a = await 1 }}{a}{/await}
+=== 500 pattern/deep-runes-and-patterns/class-chain.svelte	svelte	runes	runes
+<script>
+class A {
+ #a = $state(0);
+ #b = $derived(this.#a);
+ #_a = 1;
+ #r = $state.raw({});
+ d = $derived(later());
+ e = $derived.deep({});
+ f = $state.deep([]);
+ static s = $state.deep({});
+ static t = $state.deep();
+ constructor(o) { this.x = $state.deep(o); this.#c = $derived.deep({ o }); this.v = $derived(later()); o?.#a; o?.#a.y; this.#a?.z; o?.#b; }
+ #c;
+ m(o) { o?.#a; o?.#a.b; o?.x.#a; o.y?.().#b; (o?.x).#a; this.#a?.#r; o?.#b(); o?.#r?.q; return o?.#a; }
+}
+function later() {}
+</script>
+
+=== 128 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	svelte	runes	rejected
+<script>
+class A {
+ constructor($state) { this.x = $state(1); }
+}
+class B {
+ constructor() { this.x += $state(1); }
+}
+</script>
+
+=== 76 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	svelte	runes	neutral
+<script>
+class A {
+ constructor($state) { this.x = $state(1); }
+}
+</script>
+
+=== 184 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	svelte	runes	runes
+<script>
+let s = $state(new Map());
+let p = $derived(s);
+class A {
+ #a = $state(0);
+ #d = $derived(1);
+ m() { s.#a += 1; p.#d += 1; s.#a++; p.#d; }
+}
+function up() { s = 1 }
+</script>
+
+=== 578 pattern/deep-runes-and-patterns/class-writes.svelte	svelte	runes	runes
+<script>
+class A {
+ #a = $state(0);
+ #r = $state.raw();
+ #d = $derived(1);
+ #e = $derived.deep({});
+ constructor(o) { this.#a += 1; this.#a ||= {}; o.#a = {}; o.p.#a++; this.#a++; this.#d = 2; [this.#a, this.#d] = o; }
+ m(o, k) { this.#a = {}; this.#a += {}; this.#a ??= {}; o.#a = 1; o.#a -= 1; o.f().#a += 1; o.f().#a ??= {}; o.f().#r ??= {}; o.f().#d = 1; o.f().#d += 1; o.f().#d ||= k(); this.#d = null; this.#d += 1; this.#d ??= k(); this.#d++; --o.f().#d; o.f().#a++; --o.#a; o.#e = {}; o.#e &&= {}; o.f().#e &&= {}; ({ x: o.f().#a, y: this.#d = k() } = o); }
+}
+</script>
+
+=== 171 pattern/deep-runes-and-patterns/const-tag-decl.svelte	svelte	runes	runes
+{#if x}{let { a, b: { c } = {} } = $state(foo())}{let d = $state.deep({})}{let { e } = $derived.deep(a)}<button onclick={() => { a = 1; d = 2 }}>{a}{c}{d}{e}</button>{/if}
+=== 107 pattern/deep-runes-and-patterns/deep-const.svelte	svelte	runes	runes
+{#each items as item}{@const x = $state.deep({ item })}{@const { y } = $state.deep(item)}{x.item}{y}{/each}
+=== 362 pattern/deep-runes-and-patterns/deep-decl.svelte	svelte	runes	runes
+<script>
+let a = $state.deep({});
+let b = $state.deep(1);
+let c = $state.deep();
+let d = $derived.deep({ a });
+let e = $derived.deep(1);
+let f = $derived.deep(a);
+const { g, h = g } = $state.deep({ g: 1 });
+function up() { a = {}; b = 2; c = 3; d = {}; d += 1; d ??= []; e = foo; f = 3; d.x = 1; }
+</script>
+<button onclick={up}>{a}{b}{c}{d}{e}{f}{g}{h}</button>
+=== 553 pattern/deep-runes-and-patterns/deep-expr.svelte	svelte	runes	runes
+<script>
+let a = $state(0);
+let x = foo($state.deep({ a }), $state.deep(1), $state.deep());
+$state.deep(foo)();
+$state.deep(foo.bar)(1);
+$state.deep('x')();
+$state.deep(foo.bar)`x`;
+delete $state.deep(foo.x);
+delete $state.deep((1, 2));
+let y = $state.raw($state.deep([]));
+let z = $derived($state.deep({ a }));
+function up() { a++; y = 1; x = $state.deep(a); }
+</script>
+<button onclick={up} title={$state.deep(1)}>{x}{y}{z}{$state.deep({ a }).a}</button><Foo p={$state.deep({})} q={$state.deep(1)} {...$state.deep({})} />{@render foo($state.deep({}))}
+=== 182 pattern/deep-runes-and-patterns/deep-refs.svelte	svelte	runes	runes
+<script>
+let a = $state.deep({});
+let b = $derived.deep(a);
+let c = $state.deep(a);
+let d = $state(0);
+let e = $state.deep(d);
+foo(d, b);
+function up(){ d++; }
+</script>
+{a}{b}{c}{e}
+=== 71 pattern/deep-runes-and-patterns/derived-async-default.svelte	svelte	runes	runes
+<script>
+let { a = async () => await 1 } = $derived(foo);
+</script>
+{a}
+=== 56 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	svelte	runes	rejected
+<script>
+let { a = await 1 } = $derived(foo);
+</script>
+
+=== 39 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	svelte	runes	rejected
+<script>
+foo($derived.deep);
+</script>
+
+=== 44 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	svelte	runes	rejected
+<script>
+let a = $derived.deep();
+</script>
+
+=== 42 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	svelte	runes	rejected
+<script>
+foo($derived.deep(1));
+</script>
+
+=== 242 pattern/deep-runes-and-patterns/derived-destructure.svelte	svelte	runes	runes
+<script>
+let { a: { b = 1, c = b } = {}, d: [e, f = e] = [] } = $derived(foo());
+let { x, y: [z] } = $derived.by(() => foo());
+let { p, q: [r] = [1] } = $derived.deep(foo());
+let { s } = $derived.deep(p);
+</script>
+{b}{c}{e}{f}{x}{z}{p}{r}{s}
+=== 161 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	svelte	runes	runes
+<script module>
+const a = $derived.deep(1);
+export const b = () => a;
+</script>
+<script>
+import { derived } from './x';
+let c = $derived;
+</script>
+{$derived}{c}
+=== 52 pattern/deep-runes-and-patterns/each-async-default.svelte	svelte	runes	neutral
+{#each foo as { a = async () => await 1 }}{a}{/each}
+=== 40 pattern/deep-runes-and-patterns/each-await.svelte	svelte	runes	rejected
+{#each foo as { a = await 1 }}{a}{/each}
+=== 174 pattern/deep-runes-and-patterns/each-deep.svelte	svelte	runes	runes
+{#each foo as { a = $state.deep({}) }}{a}{/each}{#await foo then { b = $state.deep({}) }}{b}{/await}{#snippet s({ c = $state.deep({}) }, d = $state.deep({}))}{c}{d}{/snippet}
+=== 44 pattern/deep-runes-and-patterns/each-rune.svelte	svelte	runes	rejected
+{#each foo as { a = $derived(1) }}{a}{/each}
+=== 192 pattern/deep-runes-and-patterns/each-state-in-default.svelte	svelte	runes	runes
+<script>
+let n = $state(0);
+let m = $derived(n);
+</script>
+<button onclick={() => n++}></button>{#each foo as { a = n, b = a, c: { d = m } = {}, e: [g = b] = [] }, i (a)}{a}{b}{d}{g}{i}{/each}
+=== 93 pattern/deep-runes-and-patterns/each-store.svelte	svelte	runes	neutral
+<script>
+import { w } from './x';
+</script>
+{#each $w as { a = 1, b: [c] = [] }}{a}{c}{/each}
+=== 156 pattern/deep-runes-and-patterns/focused-bindings.svelte	svelte	runes	runes
+<script>
+let o = $state({});
+</script>
+<svelte:window bind:focused={o.a} /><svelte:body bind:focused={() => o.c, (v) => (o.c = v)} bind:clientWidth={o.w} />
+=== 1867 pattern/deep-runes-and-patterns/media-autoplay.svelte	svelte	runes	runes
+<script>
+let { m, o } = $props();
+const t = true, f = false, e = '';
+let s = $state(false);
+</script>
+<audio src="x" autoplay></audio>
+<audio src="x" autoplay muted></audio>
+<audio src="x" autoplay muted=""></audio>
+<audio src="x" autoplay=""></audio>
+<audio src="x" autoplay={true}></audio>
+<audio src="x" autoplay={false}></audio>
+<audio src="x" autoplay={f}></audio>
+<audio src="x" autoplay={e}></audio>
+<audio src="x" autoplay="{t}"></audio>
+<audio src="x" autoplay={m}></audio>
+<audio src="x" autoplay muted={m}></audio>
+<audio src="x" autoplay muted={false}></audio>
+<audio src="x" autoplay muted={e}></audio>
+<audio src="x" autoplay {...o}></audio>
+<audio src="x" autoplay bind:muted={s}></audio>
+<audio src="x" AutoPlay></audio>
+<audio src="x" autoplay MUTED=""></audio>
+<audio src="x" autoplay="a{m}"></audio>
+<audio src="x" autoplay muted="a{m}"></audio>
+<audio src="x" autoplay muted="false"></audio>
+<audio src="x" autoplay aria-hidden="true"></audio>
+<video src="x" autoplay></video>
+<video src="x" autoplay muted></video>
+<video src="x" autoplay muted=""></video>
+<video src="x" autoplay=""></video>
+<video src="x" autoplay={true}></video>
+<video src="x" autoplay={false}></video>
+<video src="x" autoplay={f}></video>
+<video src="x" autoplay={e}></video>
+<video src="x" autoplay="{t}"></video>
+<video src="x" autoplay={m}></video>
+<video src="x" autoplay muted={m}></video>
+<video src="x" autoplay muted={false}></video>
+<video src="x" autoplay muted={e}></video>
+<video src="x" autoplay {...o}></video>
+<video src="x" autoplay bind:muted={s}></video>
+<video src="x" AutoPlay></video>
+<video src="x" autoplay MUTED=""></video>
+<video src="x" autoplay="a{m}"></video>
+<video src="x" autoplay muted="a{m}"></video>
+<video src="x" autoplay muted="false"></video>
+<video src="x" autoplay aria-hidden="true"></video><button onclick={() => s = true}></button>
+=== 201 pattern/deep-runes-and-patterns/media-track-kinds.svelte	svelte	runes	neutral
+<video src="x"><track kind="subtitles"><track kind="CAPTIONS"></video>
+<video src="x"><track {...a}></video>
+<video src="x"><track kind="subtitles"><track></video>
+<video src="x"><track {kind}></video>
+=== 44 pattern/deep-runes-and-patterns/needs-context-await.svelte	svelte	runes	neutral
+{#await foo then { a = bar.baz }}{a}{/await}
+=== 38 pattern/deep-runes-and-patterns/needs-context.svelte	svelte	runes	neutral
+{#each foo as { a = bar() }}{a}{/each}
+=== 166 pattern/deep-runes-and-patterns/nested-destructure.svelte	svelte	runes	runes
+<script>
+function f() { let { a, b: { c } = {} } = $state(foo()); let [d, e = d] = $derived.deep(foo()); a = 1; c = 2; d = {}; return () => [a, c, d, e]; }
+</script>
+
+=== 13 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	svelte	runes	rejected
+{foo($state)}
+=== 32 pattern/deep-runes-and-patterns/rune-as-argument.svelte	svelte	runes	rejected
+<script>
+foo($state);
+</script>
+
+=== 205 pattern/deep-runes-and-patterns/snippet-defaults.svelte	svelte	runes	runes
+<script>
+let n = $state(0);
+</script>
+<button onclick={() => n++}></button>{#snippet s({ a = n, b = a } = {}, [c, { d } = { d: c }] = [], e = n, { f: { g } = {} })}{a}{b}{c}{d}{e}{g}{/snippet}{@render s()}
+=== 40 pattern/deep-runes-and-patterns/snippet-rune.svelte	svelte	runes	rejected
+{#snippet s(a = $state(1))}{a}{/snippet}
+=== 46 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	svelte	runes	rejected
+<script>
+let a = $state.deep(1, 2);
+</script>
+
+=== 240 pattern/deep-runes-and-patterns/state-in-order.svelte	svelte	runes	runes
+<script>
+let { a: { b = 1, c = b } = {}, d: [e, f = e] = [], ...g } = $state(foo());
+let [h, { i } = { i: h }] = $state.raw(bar());
+function up() { b++; e = 2; h = 3; i = {}; }
+</script>
+<button onclick={up}>{b}{c}{e}{f}{h}{i}{g.x}</button>
+=== 158 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	svelte	runes	runes
+<script module>
+const a = $state(1);
+const b = $state.raw(1);
+export { a, b };
+</script>
+<script>
+import { state } from './x';
+foo($state);
+</script>
+{$state}
+=== 108 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	svelte	runes	rejected
+<script module>
+const a = $state(1);
+foo($state);
+</script>
+<script>
+import { state } from './x';
+</script>
+
+=== 44 pattern/deep-runes-and-patterns/then-await.svelte	svelte	runes	rejected
+{#await foo then { a = await 1 }}{a}{/await}
+=== 297 pattern/deep-runes-and-patterns/ts-deep.svelte	svelte	runes	runes
+<script lang="ts">
+let a = $state.deep<{ x: number }>({ x: 1 } as any);
+class A { #x = $state<number>(1); m(o?: A) { return (o as A)?.#x! + o!?.y!.#x; } }
+let b = ($state.deep(a) as any)!;
+($state.deep(foo) as any)();
+let { c = 1, d: { e } = {} as any }: any = $derived.deep(a);
+</script>{b}{c}{e}
 === 43 pattern/deferred-interface-body-error.svelte	svelte	runes	rejected
 export interface Config {
   src: string;
@@ -49521,6 +49839,14 @@ if (!ready) {
 }
 return ready;
 
+=== 143 pattern/module-type-keyword-declaration-names.svelte.ts	svelte-module-ts	runes	-
+class any {}
+export const C = class never {};
+interface unknown {}
+type object = 1;
+export function f<symbol>() {}
+export const a = new any();
+
 === 339 pattern/nested-derived-shadows-prop.svelte	svelte	runes	runes
 <script>
 	let { ref = $bindable() } = $props();
@@ -49776,6 +50102,16 @@ x";
 		*m();
 	}
 	console.log(C);
+</script>
+
+=== 166 pattern/type-keyword-declaration-names.svelte	svelte	runes	neutral
+<script lang="ts">
+	class any {}
+	const C = class never {};
+	interface unknown {}
+	type object = 1;
+	function f<symbol>() {}
+	console.log(new any(), C, f);
 </script>
 
 === 493 pattern/typescript-assertion-write-targets.svelte	svelte	runes	runes
