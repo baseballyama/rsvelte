@@ -56,8 +56,26 @@ fn a_typescript_module_drops_the_comments_its_emit_does_not_print() {
             vec!["/* one line */"],
         ),
         ("if (x) { // block\n\ty();\n}\n", vec!["// block"]),
-        // Before a class's closing brace.
+        (
+            "export class S {\n\tstatic { // static\n\t\tS.x = 1;\n\t}\n}\n",
+            vec![],
+        ),
+        // Before a class's closing brace on its own line, but not after a member on its line.
         ("export class C {\n\tm() {}\n\t// end\n}\n", vec![]),
+        ("export class C {\n\tx = 1;\n\t/* end */ }\n", vec![]),
+        ("export class C { /* empty */ }\n", vec![]),
+        ("export class C { x = 1; /* c */ }\n", vec!["/* c */"]),
+        ("export class C { m() {} /* c */ }\n", vec!["/* c */"]),
+        ("export class C {\n\tx = 1; /* c */ }\n", vec!["/* c */"]),
+        ("export class C { x = 1 /* c */ }\n", vec!["/* c */"]),
+        (
+            "export const k = class { x = 1; /* c */ };\n",
+            vec!["/* c */"],
+        ),
+        (
+            "export class C { x: number = 1; /* c */ }\n",
+            vec!["/* c */"],
+        ),
         ("export class C {\n\t// only\n}\n", vec![]),
         (
             "export function f() {\n\treturn 1;\n\t// end\n}\n",
