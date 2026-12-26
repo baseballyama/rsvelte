@@ -1,4 +1,4 @@
-# ts.compile.comments/default: 8974 match
+# ts.compile.comments/default: 8975 match
 svelte/appwrite-console/e2e/steps/free-project.ts	missing
 svelte/appwrite-console/e2e/steps/pro-project.ts	missing
 svelte/appwrite-console/src/lib/commandCenter/searchers/topics.ts	missing
@@ -860,12 +860,15 @@ svelte/primo/src/lib/builder/components/CodeEditor/theme.ts	mismatch
 svelte/primo/src/lib/builder/stores/app/misc.ts	missing
 svelte/primo/src/lib/builder/utils.ts	missing
 svelte/primo/src/lib/workers/Publish.svelte.ts	missing
+svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.ts	skipped
+svelte/rsvelte/pattern/adversarial/typescript/ts-module-accessor-field.svelte.ts	skipped
+svelte/rsvelte/pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	refused
 svelte/rsvelte/pattern/adversarial/typescript/ts-namespace-import-require.svelte.ts	refused
 svelte/rsvelte/pattern/module-duplicate-export-after-erasure.svelte.ts	skipped
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	skipped
 svelte/rsvelte/pattern/module-script-is-strict-module-code.svelte.ts	skipped
 svelte/rsvelte/pattern/module-top-level-return.svelte.ts	skipped
-svelte/rsvelte/pattern/module-type-only-import-alias.svelte.ts	refused
+svelte/rsvelte/pattern/module-type-keyword-declaration-names.svelte.ts	refused
 svelte/runed/packages/runed/src/lib/internal/utils/dom.test.ts	refused
 svelte/runed/packages/runed/src/lib/utilities/debounced/debounced.svelte.ts	missing
 svelte/runed/packages/runed/src/lib/utilities/finite-state-machine/finite-state-machine.test.svelte.ts	missing

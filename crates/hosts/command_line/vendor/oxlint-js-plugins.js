@@ -1,4 +1,4 @@
-// oxlint's JS plugins, from https://github.com/baseballyama/oxc/tree/45527818b2f205adfc0bac6a9ceec500183bddde/apps/oxlint/src-js
+// oxlint's JS plugins, from https://github.com/baseballyama/oxc/tree/b0706c9a773242880124fdc9c7191901208d87ae/apps/oxlint/src-js
 // Written by `node tools/oxc-fork/oxc-fork.ts js-plugins`; do not edit.
 /*
 oxc

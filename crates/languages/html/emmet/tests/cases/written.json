@@ -1,0 +1,13 @@
+{
+	"syntaxProfiles": {
+		"html": {
+			"tag_case": "upper",
+			"attr_case": "lower",
+			"attr_quotes": "single",
+			"self_closing_tag": true,
+			"compact_bool": true,
+			"inline_break": 2,
+			"filters": "bem, c"
+		}
+	}
+}

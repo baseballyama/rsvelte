@@ -115,6 +115,22 @@ export async function run(): Promise<void> {
 		hovered.join('\n'),
 	);
 
+	// The server follows a changed setting without a restart, though VS Code tells only that one
+	// changed.
+	const settings = vscode.workspace.getConfiguration('svelte.plugin', typed.uri);
+	const hovers = async () =>
+		(
+			await vscode.commands.executeCommand<vscode.Hover[]>(
+				'vscode.executeHoverProvider',
+				typed.uri,
+				used,
+			)
+		).length;
+	await settings.update('typescript.hover.enable', false);
+	await until('no hover', async () => ((await hovers()) === 0 ? true : undefined));
+	await settings.update('typescript.hover.enable', undefined);
+	await until('the hover again', async () => ((await hovers()) > 0 ? true : undefined));
+
 	const format = await open('src/Format.svelte');
 	const edits = await vscode.commands.executeCommand<vscode.TextEdit[]>(
 		'vscode.executeFormatDocumentProvider',
@@ -128,6 +144,22 @@ export async function run(): Promise<void> {
 	const end = format.positionAt(format.getText().length);
 	await apply(format, [vscode.TextEdit.insert(end, '<b>')]);
 	await until('the end tag', () => (format.getText().endsWith('<b></b>') ? true : undefined));
+
+	// An abbreviation in the markup expands from the completion list.
+	const last = format.positionAt(format.getText().length);
+	await apply(format, [vscode.TextEdit.insert(last, '\nul>li*2')]);
+	const expansion = await until('the expansion', async () => {
+		const list = await vscode.commands.executeCommand<vscode.CompletionList>(
+			'vscode.executeCompletionItemProvider',
+			format.uri,
+			format.positionAt(format.getText().length),
+		);
+		return list.items.find((item) => item.label === 'ul>li*2');
+	});
+	assert.ok(expansion.insertText instanceof vscode.SnippetString);
+	assert.equal(expansion.insertText.value, '<ul>\n\t<li>${1}</li>\n\t<li>${0}</li>\n</ul>');
+	const typedAbbreviation = new vscode.Range(last, format.positionAt(format.getText().length));
+	await apply(format, [vscode.TextEdit.delete(typedAbbreviation)]);
 
 	// A selected element takes a block around it, with its tab stops, as the Svelte extension's
 	// snippets give it.
@@ -169,7 +201,14 @@ export async function run(): Promise<void> {
 	);
 	assert.match(format.getText(), /import Bold from '\.\/Bold\.svelte';/);
 	const extracted = vscode.Uri.joinPath(folder.uri, 'src/Bold.svelte');
-	const component = (await vscode.workspace.openTextDocument(extracted)).getText();
+	// VS Code does not wait for a text editor command, so the file may come after its import.
+	const component = await until('the text of the new component', async () => {
+		try {
+			return (await vscode.workspace.openTextDocument(extracted)).getText() || undefined;
+		} catch {
+			return undefined;
+		}
+	});
 	assert.ok(component.startsWith('<script>'), component);
 	assert.ok(component.includes('<b></b>'), component);
 }

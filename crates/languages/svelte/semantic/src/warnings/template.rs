@@ -29,6 +29,8 @@ pub(super) struct Context<'a> {
     pub(super) runes: bool,
     /// Upstream `analysis.custom_element`: `<svelte:options customElement>` or the option.
     pub(super) custom_element: bool,
+    /// See [`super::Options::server`].
+    pub(super) server: bool,
     /// The component's name and file name, which `<svelte:self>`'s warning suggests.
     pub(super) name: &'a str,
     pub(super) basename: &'a str,

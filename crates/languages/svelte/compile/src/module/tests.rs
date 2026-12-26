@@ -203,15 +203,15 @@ fn a_destructuring_assignment_writes_each_path_through_its_transform() {
     assert!(
         compiled.contains(
             "return $.set(a, x.a, true), o.b = $.fallback(x.b, 2), o.c = \
-             $.exclude_from_object(x, [\"a\", \"b\"]);"
+             $.exclude_from_object(x, [\"a\", \"b\"]), x;"
         ),
         "{compiled}"
     );
     assert!(
         compiled.contains(
-            "(($$value) => {\n\t\tvar $$array = $.to_array($$value, 2);\n\t\tvar $$array_1 = \
-             $.to_array($$array[1], 1);\n\t\t$.set(a, $$array[0], true);\n\t\to.d = \
-             $$array_1[0];\n\t})([1, [2]]);\n\t[o.e] = x;"
+            "(($$value) => {\n\t\tvar $$array = $.to_array($$value, 2);\n\t\t$.set(a, $$array[0], \
+             true);\n\t\tvar $$array_1 = $.to_array($$array[1], 1);\n\t\to.d = $$array_1[0];\n\t})\
+             ([1, [2]]);\n\t[o.e] = x;"
         ),
         "{compiled}"
     );
@@ -483,7 +483,7 @@ fn a_typescript_module_is_erased_before_it_is_analyzed() {
     ] {
         assert_eq!(body(source, Target::Client), client, "{source:?}");
     }
-    // Nothing binds the name the import would have.
+    // Nothing binds the name the import would have, so acorn refuses the export.
     for source in [
         "import A = require('x'); export { A };",
         "export import A = require('x'); export { A };",
@@ -491,7 +491,7 @@ fn a_typescript_module_is_erased_before_it_is_analyzed() {
     ] {
         let output = output("a.svelte.ts", source, Target::Client);
         let codes: Vec<_> = output.diagnostics.iter().map(|d| &*d.code).collect();
-        assert_eq!(codes, ["export_undefined"], "{source:?}");
+        assert_eq!(codes, ["js_parse_error"], "{source:?}");
     }
     // A namespace and an enum in TypeScript's form; an import of a module in a namespace goes.
     for (source, client) in [
@@ -594,3 +594,4 @@ mod acorn_typescript;
 mod ambient_enums;
 mod erased_errors;
 mod namespace_exports;
+mod undefined_exports;

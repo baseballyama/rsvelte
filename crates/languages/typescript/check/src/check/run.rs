@@ -398,8 +398,9 @@ fn in_temporary_directory<T>(
 
 /// Each process parses the whole program again, so a few documents are not worth one more.
 const FILES_PER_PROCESS: usize = 50;
-/// Each process opens the project again, so more of them cost more than they save.
-const MOST_PROCESSES: usize = 4;
+/// Each process holds the whole program in memory: on two large projects, four took over 60% more
+/// memory than two and were at most 0.3 s faster.
+const MOST_PROCESSES: usize = 2;
 
 /// The files the checker reads over the disk: the documents' texts, the stand-ins, the
 /// declarations and the content mapper's package, which serves the store it returns. It also
@@ -457,7 +458,7 @@ fn path_index(paths: &[PathBuf]) -> HashMap<&Path, usize> {
 
 /// The document and byte range of a diagnostic in the document `index` names, whose texts
 /// `lines` index as TypeScript counts lines.
-fn located(
+pub(super) fn located(
     d: &rsvelte_typescript_api::Diagnostic,
     index: &HashMap<&Path, usize>,
     lines: &[LineIndex],

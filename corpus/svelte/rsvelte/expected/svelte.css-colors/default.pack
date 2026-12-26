@@ -141,6 +141,8 @@
 
 === 0 errors/js_parse_error_return_outside_function_typescript.svelte	colors.txt
 
+=== 0 errors/js_parse_error_suggests_lang_ts.svelte	colors.txt
+
 === 0 errors/js_parse_error_unassignable_target_with_inner_error.svelte	colors.txt
 
 === 0 errors/props_invalid_identifier.svelte	colors.txt
@@ -4498,6 +4500,92 @@
 
 === 0 pattern/declared-legacy-props.svelte	colors.txt
 
+=== 0 pattern/deep-runes-and-patterns/assign-pattern.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/await-state-in-default.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/bind-this-member.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/catch-await.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-chain.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-writes.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/const-tag-decl.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-const.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-decl.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-expr.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-refs.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-async-default.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-destructure.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-async-default.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-await.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-deep.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-rune.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-state-in-default.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-store.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/focused-bindings.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/media-autoplay.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/media-track-kinds.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/needs-context-await.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/needs-context.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/nested-destructure.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/rune-as-argument.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/snippet-defaults.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/snippet-rune.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/state-in-order.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/then-await.svelte	colors.txt
+
+=== 0 pattern/deep-runes-and-patterns/ts-deep.svelte	colors.txt
+
 === 0 pattern/deferred-interface-body-error.svelte	colors.txt
 
 === 0 pattern/destructure-iife-comment-cursor.svelte	colors.txt
@@ -6336,6 +6424,8 @@
 === 0 pattern/ts-class-generator-method-overload.svelte	colors.txt
 
 === 0 pattern/ts-class-generator-method-signature.svelte	colors.txt
+
+=== 0 pattern/type-keyword-declaration-names.svelte	colors.txt
 
 === 0 pattern/typescript-assertion-write-targets.svelte	colors.txt
 

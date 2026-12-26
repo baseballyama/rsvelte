@@ -22,6 +22,9 @@ export const PROGRAMS = ['rsvelte', 'rsvelte-content-mapper'] as const;
 /** The tsrs releases `rsvelte typecheck` is tested with. */
 export const TSRS = '>=7.1.0-beta.tsrs2 <7.2.0';
 
+/** The `@tsrs/wasm` releases `checkFiles()` is tested with. */
+const TSRS_WASM = '~7.1.0';
+
 const REPOSITORY = { type: 'git', url: 'git+https://github.com/baseballyama/rsvelte.git' };
 const DESCRIPTION = 'Lint, format and type check Svelte and TypeScript, fast';
 
@@ -234,8 +237,8 @@ function stageApi(
 		engines: workspace.engines,
 		dependencies: workspace.dependencies,
 		optionalDependencies: Object.fromEntries(PLATFORMS.map((p) => [bindingName(p), version])),
-		peerDependencies: { ...workspace.peerDependencies, tsrs: TSRS },
-		peerDependenciesMeta: { tsrs: { optional: true } },
+		peerDependencies: { ...workspace.peerDependencies, '@tsrs/wasm': TSRS_WASM, tsrs: TSRS },
+		peerDependenciesMeta: { '@tsrs/wasm': { optional: true }, tsrs: { optional: true } },
 	});
 	for (const file of [...workspace.files, ...changelog, 'README.md']) {
 		const source = file.startsWith(WASM)

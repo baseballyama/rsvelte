@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { cargoInvocation, missingProfiles } from './pgo.ts';
+import { cargoInvocation, missingProfiles, run } from './pgo.ts';
 
 test('the instrumented and the optimized build differ only in RUSTFLAGS', () => {
 	const environment = {
@@ -45,4 +45,14 @@ const missing = (name: string) =>
 test('a build that missed the profile is counted', () => {
 	assert.equal(missingProfiles(`${missing('a')}${missing('b')}Finished\n`), 2);
 	assert.equal(missingProfiles('Finished\n'), 0);
+});
+
+const exit = (status: number, accepted?: number) =>
+	run(process.execPath, ['-e', `process.exit(${status})`], {}, accepted);
+
+test('a command fails on any exit status above the accepted one', () => {
+	assert.equal(exit(0), '');
+	assert.equal(exit(2, 2), '');
+	assert.throws(() => exit(1));
+	assert.throws(() => exit(3, 2));
 });

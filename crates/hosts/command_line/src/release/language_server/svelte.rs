@@ -42,6 +42,7 @@ mod tag_close;
 pub(super) use colors::service;
 use outline::{flatten, list, nest};
 
+use super::plugins::Current;
 use super::workspace;
 
 /// The requests this server answers, on the documents [`documents`] takes.
@@ -97,10 +98,12 @@ fn asks_for(only: Option<&[CodeActionKind]>, kind: &CodeActionKind) -> bool {
 }
 
 /// The characters the official server's HTML part completes after.
-const TRIGGER_CHARACTERS: &[&str] = &[".", ":", "<", "\"", "=", "/"];
+const MARKUP_TRIGGERS: &[&str] = &[".", ":", "<", "\"", "=", "/"];
+/// The other characters an abbreviation goes on after.
+const EMMET_TRIGGERS: &[&str] = &[">", "*", "#", "$", "+", "^", "(", "[", "@", "-", "|"];
 
-#[derive(Default)]
 pub(in crate::release) struct Svelte {
+    plugins: Current,
     /// The editor's text of each open document.
     open: Mutex<HashMap<Uri, Arc<str>>>,
     /// The editor shows symbols in the symbols they are in, rather than in a list.
@@ -114,6 +117,18 @@ pub(in crate::release) struct Svelte {
 }
 
 impl Svelte {
+    fn new(plugins: Current) -> Self {
+        Self {
+            plugins,
+            open: Mutex::default(),
+            nested_symbols: AtomicBool::default(),
+            markdown_hover: AtomicBool::default(),
+            markdown_completion: AtomicBool::default(),
+            snippet_edits: AtomicBool::default(),
+            folders: Mutex::default(),
+        }
+    }
+
     fn edited(&self, uri: Uri, text: Option<String>) {
         let mut open = self.open.lock().unwrap_or_else(PoisonError::into_inner);
         match text {
@@ -207,7 +222,9 @@ impl LanguageServer for Svelte {
                 workspace: Some(file_rename::capability()),
                 completion_provider: Some(CompletionOptions {
                     trigger_characters: Some(
-                        TRIGGER_CHARACTERS.iter().map(|&c| c.to_owned()).collect(),
+                        (MARKUP_TRIGGERS.iter().chain(EMMET_TRIGGERS))
+                            .map(|&c| c.to_owned())
+                            .collect(),
                     ),
                     resolve_provider: Some(true),
                     ..CompletionOptions::default()
@@ -288,11 +305,17 @@ impl LanguageServer for Svelte {
     ) -> impl Future<Output = Result<Option<DocumentSymbolResponse>>> + Send {
         let nested = self.nested_symbols.load(Ordering::Relaxed);
         let uri = &text_document.uri;
+        let plugins = self.plugins.borrow().clone();
         let symbols = self.answer(uri, |component, text| {
-            let markup = symbols::symbols(component, text);
+            let markup = if plugins.markup.document_symbols.enable {
+                symbols::symbols(component, text)
+            } else {
+                Vec::new()
+            };
             let style = stylesheet::of(component, text)
                 .ok()
                 .flatten()
+                .filter(|_| plugins.stylesheet.document_symbols.enable)
                 .map(|sheet| stylesheet::symbols::symbols(sheet, text));
             let lines = super::convert::lines(text);
             if nested {
@@ -331,10 +354,12 @@ impl LanguageServer for Svelte {
         &self,
         CompletionParams {
             text_document_position_params: at,
+            context,
             ..
         }: CompletionParams,
     ) -> impl Future<Output = Result<Option<CompletionResponse>>> + Send {
-        std::future::ready(Ok(self.completion_at(&at)))
+        let trigger = context.and_then(|context| context.trigger_character);
+        std::future::ready(Ok(self.completion_at(&at, trigger.as_deref())))
     }
 
     fn code_action(
@@ -384,6 +409,9 @@ impl LanguageServer for Svelte {
             ..
         }: DocumentHighlightParams,
     ) -> impl Future<Output = Result<Option<Vec<DocumentHighlight>>>> + Send {
+        if !self.plugins.borrow().svelte.document_highlight.enable {
+            return std::future::ready(Ok(None));
+        }
         // Outside the style sheet the next server answers, as the official server's next plugin.
         let found = self.answer(&at.text_document.uri, |component, text| {
             let lines = super::convert::lines(text);
@@ -411,15 +439,19 @@ impl Svelte {
     fn hover_at(&self, at: &TextDocumentPositionParams) -> Option<Hover> {
         let markdown = self.markdown_hover.load(Ordering::Relaxed);
         let uri = &at.text_document.uri;
+        let plugins = self.plugins.borrow().clone();
         self.answer(uri, |component, text| {
             let lines = super::convert::lines(text);
             let offset = lines.offset(at.position.line + 1, at.position.character)?;
             // The official server asks its HTML part first, then its CSS part.
-            let markup = hover::hover(&Markup::new(component, text), text, offset, markdown);
+            let markup = (plugins.markup.hover.enable)
+                .then(|| hover::hover(&Markup::new(component, text), text, offset, markdown))
+                .flatten();
             let (contents, span) = if let Some(found) = markup {
                 (markup_contents(found.contents), found.span)
             } else {
-                let sheet = stylesheet::of(component, text).ok().flatten()?;
+                let sheet = (stylesheet::of(component, text).ok().flatten())
+                    .filter(|_| plugins.stylesheet.hover.enable)?;
                 let found = stylesheet::hover::hover(sheet, text, offset, markdown)?;
                 (stylesheet_contents(found.contents), found.span)
             };

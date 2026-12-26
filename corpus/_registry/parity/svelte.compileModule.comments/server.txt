@@ -1,4 +1,4 @@
-# svelte.compileModule.comments/server: 5077 match
+# svelte.compileModule.comments/server: 5083 match
 svelte/bits-ui/packages/bits-ui/src/lib/bits/menu/menu.svelte.ts	unexpected
 svelte/kite-public/src/lib/hooks/usePageHelpers.svelte.ts	unexpected
 svelte/kite-public/src/lib/stores/categories.svelte.ts	unexpected
@@ -453,6 +453,9 @@ svelte/rsvelte/lint/prefer-derived-over-derived-by/21-module-js.svelte.js	offici
 svelte/rsvelte/lint/prefer-destructured-store-props/20-module-surface.svelte.js	official-rejected
 svelte/rsvelte/pattern/adversarial/modules/module-class-expressions.svelte.js	skipped
 svelte/rsvelte/pattern/adversarial/modules/module-default-class-tail.svelte.js	skipped
+svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.js	official-rejected
+svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.ts	official-rejected
+svelte/rsvelte/pattern/adversarial/typescript/ts-module-accessor-field.svelte.ts	official-rejected
 svelte/rsvelte/pattern/issues/3069-export-default-class-semicolon.svelte.js	skipped
 svelte/rsvelte/pattern/issues/3180-snapshot-position.svelte.js	skipped
 svelte/rsvelte/pattern/issues/4060-logical-assign-private-state-jsdoc-members.svelte.js	mismatch
@@ -732,7 +735,6 @@ svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExte
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendsItselfIndirectly2.svelte.ts	skipped
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendsShadowedConstructorFunction.svelte.ts	skipped
 svelte/typescript/classes/classDeclarations/classImplementsMergedClassInterface.svelte.ts	unexpected
-svelte/typescript/classes/classDeclarations/classWithPredefinedTypesAsNames.svelte.ts	refused
 svelte/typescript/classes/classExpression.svelte.ts	skipped
 svelte/typescript/classes/classStaticBlock/classStaticBlock20.svelte.ts	refused
 svelte/typescript/classes/classStaticBlock/classStaticBlock7.svelte.ts	official-rejected
@@ -1090,7 +1092,6 @@ svelte/typescript/override/override7.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors10.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors7.svelte.ts	official-rejected
 svelte/typescript/parser/ecmascript5/ArrowFunctionExpressions/parserArrowFunctionExpression1.svelte.ts	refused
-svelte/typescript/parser/ecmascript5/ClassDeclarations/parserClassDeclaration24.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ClassDeclarations/parserClassDeclaration3.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ComputedPropertyNames/parserES5ComputedPropertyName6.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ConstructorDeclarations/parserConstructorDeclaration10.svelte.ts	official-rejected
@@ -1262,7 +1263,6 @@ svelte/typescript/types/primitives/void/invalidAssignmentsToVoid.svelte.ts	skipp
 svelte/typescript/types/primitives/void/invalidVoidAssignments.svelte.ts	skipped
 svelte/typescript/types/primitives/void/invalidVoidValues.svelte.ts	skipped
 svelte/typescript/types/rest/objectRestPropertyMustBeLast.svelte.ts	official-rejected
-svelte/typescript/types/specifyingTypes/predefinedTypes/objectTypesWithPredefinedTypesAsName.svelte.ts	refused
 svelte/typescript/types/specifyingTypes/typeQueries/typeofANonExportedType.svelte.ts	official-rejected
 svelte/typescript/types/specifyingTypes/typeQueries/typeofAnExportedType.svelte.ts	official-rejected
 svelte/typescript/types/specifyingTypes/typeReferences/genericTypeReferenceWithoutTypeArgument.svelte.ts	skipped

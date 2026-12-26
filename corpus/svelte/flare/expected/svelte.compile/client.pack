@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 5400 src/lib/components/AiSettingsView.svelte	js
+=== 5411 src/lib/components/AiSettingsView.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -149,7 +149,7 @@ export default function AiSettingsView($$anchor, $$props) {
 	var div_6 = $.sibling($.child(div_5), 4);
 
 	$.each(div_6, 21, () => Object.entries($.get(modelAssociations)), ([raycastModel, openRouterModel]) => raycastModel, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let raycastModel = () => $.get($$array)[0];
 		let openRouterModel = () => $.get($$array)[1];
 		var fragment_1 = root();

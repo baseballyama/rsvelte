@@ -1,0 +1,169 @@
+<script lang="ts">
+	import { examples } from './examples.ts';
+	import type { ProjectFile } from './project.ts';
+
+	let {
+		view = $bindable(),
+		ready,
+		onopen,
+		onformat,
+		onshare,
+	}: {
+		/** The pane a narrow window shows. */
+		view: 'left' | 'right';
+		/** Whether the formatter has loaded. */
+		ready: boolean;
+		onopen: (files: ProjectFile[]) => void;
+		onformat: () => void;
+		onshare: () => void;
+	} = $props();
+
+	function open(event: Event & { currentTarget: HTMLSelectElement }) {
+		const example = examples[Number(event.currentTarget.value)];
+		event.currentTarget.value = '';
+		if (example) onopen(example.files);
+	}
+</script>
+
+<div class="toolbar">
+	<div class="examples">
+		<select aria-label="Open an example" onchange={open}>
+			<option value="">Examples</option>
+			{#each examples as example, i (example.label)}
+				<option value={i}>{example.label}</option>
+			{/each}
+		</select>
+		<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" /></svg>
+	</div>
+
+	<div class="views" role="group" aria-label="Pane">
+		<button type="button" aria-pressed={view === 'left'} onclick={() => (view = 'left')}>
+			Code
+		</button>
+		<button type="button" aria-pressed={view === 'right'} onclick={() => (view = 'right')}>
+			Result
+		</button>
+	</div>
+
+	<div class="actions">
+		<button
+			type="button"
+			title="Control+S, or Command+S on a Mac"
+			disabled={!ready}
+			onclick={onformat}
+		>
+			Format
+		</button>
+		<button type="button" class="primary" onclick={onshare}>Copy link</button>
+	</div>
+</div>
+
+<style>
+	button {
+		border: 0;
+		color: inherit;
+		background: none;
+		font: inherit;
+		cursor: pointer;
+
+		&:disabled {
+			opacity: 0.5;
+			cursor: default;
+		}
+	}
+
+	.toolbar {
+		display: flex;
+		gap: 0.5rem;
+		align-items: center;
+		padding: 0.5rem 0.75rem;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.toolbar select,
+	.actions button {
+		height: 2rem;
+		padding: 0 0.8rem;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		color: var(--fg);
+		background: var(--bg);
+		font: inherit;
+		font-size: 0.85rem;
+	}
+
+	.toolbar select:hover,
+	.actions button:hover:enabled {
+		border-color: var(--faint);
+	}
+
+	.examples {
+		position: relative;
+
+		select {
+			/* The browser's own arrow and inset do not match the buttons. */
+			appearance: none;
+			width: 7.5rem;
+			margin: 0;
+			padding-right: 2rem;
+			line-height: 1;
+			text-overflow: ellipsis;
+			cursor: pointer;
+		}
+
+		svg {
+			position: absolute;
+			top: 50%;
+			right: 0.7rem;
+			width: 0.75rem;
+			height: 0.75rem;
+			translate: 0 -50%;
+			fill: none;
+			stroke: var(--muted);
+			stroke-width: 1.5;
+			pointer-events: none;
+		}
+	}
+
+	.actions {
+		display: flex;
+		gap: 0.5rem;
+		margin-left: auto;
+	}
+
+	.actions .primary {
+		border-color: var(--accent);
+		color: #fff;
+		background: var(--accent);
+
+		&:hover:enabled {
+			border-color: var(--accent-strong);
+			background: var(--accent-strong);
+		}
+	}
+
+	.views {
+		display: none;
+		overflow: hidden;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+
+		button {
+			height: calc(2rem - 2px);
+			padding: 0 0.8rem;
+			color: var(--muted);
+			font-size: 0.85rem;
+		}
+
+		[aria-pressed='true'] {
+			color: var(--fg);
+			background: var(--bg);
+		}
+	}
+
+	@media (max-width: 50rem) {
+		.views {
+			display: flex;
+		}
+	}
+</style>

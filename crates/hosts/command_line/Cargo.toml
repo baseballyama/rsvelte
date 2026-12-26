@@ -23,7 +23,7 @@ test = false
 metrics = ["rsvelte_kernel/metrics"]
 
 [dependencies]
-mimalloc.workspace = true
+mimalloc-safe.workspace = true
 oxc_diagnostics.workspace = true
 oxc_allocator = { workspace = true, features = ["fixed_size"] }
 oxc_linter.workspace = true
@@ -32,12 +32,11 @@ oxc_resolver.workspace = true
 oxc_span.workspace = true
 oxlint = { workspace = true, features = ["lsp"] }
 rsvelte_configuration_loading.workspace = true
+rsvelte_oxc_extension.workspace = true
 rsvelte_plugin_interface.workspace = true
 serde.workspace = true
-rustc-hash.workspace = true
 serde_json.workspace = true
-javascript-globals.workspace = true
-rsvelte_typescript_semantic.workspace = true
+json-strip-comments.workspace = true
 rsvelte_svelte_syntax.workspace = true
 rsvelte_vue_lint.workspace = true
 rsvelte_vue_format.workspace = true
@@ -54,6 +53,7 @@ rsvelte_typescript_format.workspace = true
 rsvelte_typescript_compile.workspace = true
 rsvelte_typescript_check.workspace = true
 rsvelte_kernel.workspace = true
+rsvelte_markup_emmet.workspace = true
 rsvelte_lint_runner.workspace = true
 rsvelte_corpus.workspace = true
 rsvelte_vue_to_svelte.workspace = true
@@ -98,3 +98,7 @@ harness = false
 
 [lints]
 workspace = true
+
+# mimalloc builds for ARMv8.1 atomics on arm64 by default, which ARMv8.0 Linux machines lack.
+[target.'cfg(all(target_os = "linux", target_arch = "aarch64"))'.dependencies]
+mimalloc-safe = { workspace = true, features = ["no_opt_arch"] }

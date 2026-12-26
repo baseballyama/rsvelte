@@ -1,0 +1,39 @@
+# rsvelte pack 1
+=== 8 src/lib/VirtualList.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/VirtualList.test.svelte	emmet.txt
+0 words
+
+=== 9 src/routes/+layout.svelte	emmet.txt
+20 words
+
+=== 8 src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/demos/hacker-news/+page.svelte	emmet.txt
+9 words
+67:46 1 47a6c3f561cc5fc6
+
+=== 59 src/routes/examples/controlled-scroll-offset/+page.svelte	emmet.txt
+10 words
+22:59 1 552535dfc3f2b156
+30:48 1 08042fec955ef94a
+
+=== 33 src/routes/examples/elements-of-equal-height/+page.svelte	emmet.txt
+11 words
+7:59 1 7db2f6f2d0155ed7
+
+=== 32 src/routes/examples/horizontal-list/+page.svelte	emmet.txt
+6 words
+7:50 1 c9ec8701be2133ee
+
+=== 59 src/routes/examples/scroll-to-index/+page.svelte	emmet.txt
+10 words
+26:50 1 9cb9d2bb51e10fce
+34:49 1 e14146d15ba9ae44
+
+=== 33 src/routes/examples/variable-heights/+page.svelte	emmet.txt
+7 words
+20:51 1 4846791a7ac23086
+

@@ -1,4 +1,4 @@
-# svelte.format/project: 38339 match
+# svelte.format/project: 38371 match
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	refused
@@ -681,7 +681,20 @@ svelte/rsvelte/pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	mis
 svelte/rsvelte/pattern/css/a-markup-comment-right-after-a-rule.svelte	mismatch
 svelte/rsvelte/pattern/css/a-rule-between-markup-comment-tokens.svelte	mismatch
 svelte/rsvelte/pattern/css/lone-markup-comment-tokens.svelte	mismatch
+svelte/rsvelte/pattern/deep-runes-and-patterns/await-state-in-default.svelte	refused
+svelte/rsvelte/pattern/deep-runes-and-patterns/catch-await.svelte	refused
+svelte/rsvelte/pattern/deep-runes-and-patterns/each-async-default.svelte	refused
+svelte/rsvelte/pattern/deep-runes-and-patterns/each-await.svelte	refused
+svelte/rsvelte/pattern/deep-runes-and-patterns/each-deep.svelte	refused
+svelte/rsvelte/pattern/deep-runes-and-patterns/each-rune.svelte	refused
+svelte/rsvelte/pattern/deep-runes-and-patterns/each-state-in-default.svelte	refused
+svelte/rsvelte/pattern/deep-runes-and-patterns/each-store.svelte	refused
+svelte/rsvelte/pattern/deep-runes-and-patterns/needs-context-await.svelte	refused
+svelte/rsvelte/pattern/deep-runes-and-patterns/needs-context.svelte	refused
+svelte/rsvelte/pattern/deep-runes-and-patterns/then-await.svelte	refused
+svelte/rsvelte/pattern/deep-runes-and-patterns/ts-deep.svelte	mismatch
 svelte/rsvelte/pattern/issues/unary-snippet-parameter-default.svelte	refused
+svelte/rsvelte/pattern/type-keyword-declaration-names.svelte	mismatch
 svelte/svelte/packages/svelte/tests/parser-modern/samples/each-block-object-pattern-special-characters/input.svelte	refused
 svelte/svelte/packages/svelte/tests/parser-modern/samples/each-block-object-pattern/input.svelte	refused
 svelte/svelte/packages/svelte/tests/runtime-runes/samples/each-block-default-arg/main.svelte	refused

@@ -48,6 +48,19 @@ fn overlap_lookup_maps_only_the_copied_characters() {
 }
 
 #[test]
+fn a_span_from_an_atom_into_inserted_text_keeps_both_mapped_parts() {
+    let source_text = "{...a as T}";
+    let mut e = Emitter::default();
+    e.atom("...", Span::new(1, 4));
+    e.push("(");
+    e.copy(source_text, Span::new(4, 10));
+    e.push(")\n");
+    let whole = Span::new(0, e.out.len() as u32);
+    assert_eq!(e.lookup_span(whole), None);
+    assert_eq!(e.lookup_span_or_overlap(whole), Some(Span::new(1, 10)));
+}
+
+#[test]
 fn spans_map_back_through_copies_and_quotes() {
     let source_text = "<p aria-label={x}>";
     let mut e = Emitter::default();

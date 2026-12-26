@@ -355,7 +355,7 @@ export default Layer;
     pointer-events: none;
   }
 
-=== 6268 src/routes/_components/Code.svelte	js
+=== 6279 src/routes/_components/Code.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -392,7 +392,7 @@ function Code($$anchor, $$props) {
 
 			$.add_svelte_meta(
 				() => $.each(div_1, 21, files, $.index, ($$anchor, $$item, i) => {
-					var $$array = $.derived(() => $.to_array($.get($$item), 1));
+					let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 					let title = () => $.get($$array)[0];
 
 					title();
@@ -1559,7 +1559,7 @@ $.delegate(['click']);
     margin: 1.5rem 0 0.25rem;
   }
 
-=== 3072 src/routes/_components/NavMenu.svelte	js
+=== 3083 src/routes/_components/NavMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1588,7 +1588,7 @@ function NavMenu_1($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 17, () => Object.entries($$props.items), $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let title = () => $.get($$array)[0];
 
 			title();
@@ -1739,7 +1739,7 @@ export default NavMenu_1;
     fill: transparent;
   }
 
-=== 3191 src/routes/examples/canvas-svg/App.svelte	js
+=== 3202 src/routes/examples/canvas-svg/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -1810,7 +1810,7 @@ function App($$anchor, $$props) {
 
 				$.add_svelte_meta(
 					() => $.each(node_2, 17, () => $.get(centroids), $.index, ($$anchor, $$item, i) => {
-						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let x = () => $.get($$array)[0];
 
 						x();

@@ -1,0 +1,32 @@
+# rsvelte pack 1
+=== 8 example/Example1.svelte	emmet.txt
+0 words
+
+=== 429 example/Example5.svelte	emmet.txt
+74 words
+101:59 3 a05f5bf0147cda96
+102:12 3 642080e4ada44182
+105:9 1 d5e0f4e73a0d7d0b
+105:26 3 0c0f25bfa4fddfcb
+105:33 20 4e30e815e248d26c
+106:30 20 1ba4bd22a3b151b3
+106:55 1 c9d0e9e50066a662
+106:71 1 45171af59082adde
+109:55 36 d2392ba460cab428
+109:59 1 baa8fc00254e1c73
+113:9 1 9ff81bbd20a1c9b5
+113:25 3 173e25271ad5095f
+113:32 20 a58b5aadb8522561
+114:30 20 84d8c864062ed15d
+115:20 36 ab653deb8e88a462
+115:24 1 464f9d2c174d7b47
+
+=== 8 example/Example6.svelte	emmet.txt
+0 words
+
+=== 9 example/Example8.svelte	emmet.txt
+12 words
+
+=== 8 example/example6/HelpButtonComponent.svelte	emmet.txt
+0 words
+

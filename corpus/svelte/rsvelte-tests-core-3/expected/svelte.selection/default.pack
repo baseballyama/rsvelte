@@ -5069,14 +5069,32 @@ https://svelte.dev/e/experimental_async
 0:50 0:47-0:50 0:0-0:55
 0:55 0:0-0:55
 
-=== 27 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/7d852d86356c29fe.svelte	error.txt
-Invalid code point 1114112
+=== 154 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/7d852d86356c29fe.svelte	selection.txt
+0:0 0:0-0:60
+0:5 0:5-0:9 0:0-0:60
+0:10 0:10-0:52 0:0-0:60
+0:52 0:10-0:52 0:0-0:60
+0:53 0:53-0:54 0:52-0:55 0:0-0:60
+0:55 0:52-0:55 0:0-0:60
+0:60 0:0-0:60
 
-=== 23 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/aff6c094f7f09b91.svelte	error.txt
-Invalid code point 1.5
+=== 154 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/aff6c094f7f09b91.svelte	selection.txt
+0:0 0:0-0:56
+0:5 0:5-0:9 0:0-0:56
+0:10 0:10-0:48 0:0-0:56
+0:48 0:10-0:48 0:0-0:56
+0:49 0:49-0:50 0:48-0:51 0:0-0:56
+0:51 0:48-0:51 0:0-0:56
+0:56 0:0-0:56
 
-=== 22 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/f4163d314d83ab72.svelte	error.txt
-Invalid code point -1
+=== 154 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/f4163d314d83ab72.svelte	selection.txt
+0:0 0:0-0:55
+0:5 0:5-0:9 0:0-0:55
+0:10 0:10-0:47 0:0-0:55
+0:47 0:10-0:47 0:0-0:55
+0:48 0:48-0:49 0:47-0:50 0:0-0:55
+0:50 0:47-0:50 0:0-0:55
+0:55 0:0-0:55
 
 === 165 server_global_fold_fns_3388/an_unknown_argument_is_not_folded/880d36a1d28bf7c5.svelte	selection.txt
 2:9 2:9-4:0

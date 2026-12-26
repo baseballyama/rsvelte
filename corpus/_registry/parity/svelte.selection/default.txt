@@ -1,4 +1,4 @@
-# svelte.selection/default: 34647 match
+# svelte.selection/default: 34711 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	unexpected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-input.svelte	unexpected
@@ -188,32 +188,6 @@ svelte/rsvelte-tests-core-1/await_yield_in_params_2547/yield_in_a_parameter_defa
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/yield_in_a_parameter_default_is_rejected_in_every_generator_form/9666fc5ece225cde.svelte	unexpected
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/yield_in_a_parameter_default_is_rejected_in_every_generator_form/a754d908e95261a2.svelte	unexpected
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/yield_in_a_parameter_default_is_rejected_in_every_generator_form/d3aae2522a0a2145.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/09511e45c2f398d2.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/0e3abc198418bc74.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/1c753cd80489c8fb.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/2618d0bc377704a3.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/42ac82a706464018.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/45399919d09d6ede.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/5692964a76de3f52.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/66376f67124b4d81.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/68629d53c79fcf5a.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6974a5a87fbd5b68.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6a936932e986470d.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6fd16479e929dc6d.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/85ddd8c637dd1099.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/87e34b3a689f9448.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/966796ac4d297f6f.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/9de45e3b32fb9351.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a13c53ad2b76b622.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a241a352683b3e49.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ab9c47ba37e79731.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ad07f339dcdf112d.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d19c15ef72770620.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d53f03b5f885c454.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f33536cb7a64911a.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f38d296e65efce2f.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/faf95531bc451aa2.svelte	unexpected
-svelte/rsvelte-tests-core-1/bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/fb93c1f8400ba356.svelte	unexpected
 svelte/rsvelte-tests-core-1/bind_await_3242/await_in_a_get_set_pair_is_rejected_on_every_host/007dde84ab440e05.svelte	unexpected
 svelte/rsvelte-tests-core-1/bind_await_3242/await_in_a_get_set_pair_is_rejected_on_every_host/00e455d296ccb6fe.svelte	unexpected
 svelte/rsvelte-tests-core-1/bind_await_3242/await_in_a_get_set_pair_is_rejected_on_every_host/01d9578e1df8f053.svelte	unexpected
@@ -591,9 +565,6 @@ svelte/rsvelte-tests-core-2/global_block_body_not_pruned_4089/the_analyzer_still
 svelte/rsvelte-tests-core-2/global_block_body_not_pruned_4089/the_analyzer_still_rejects_what_upstream_rejects/e382ce0bb97b6c83.svelte	unexpected
 svelte/rsvelte-tests-core-2/global_block_body_not_pruned_4089/the_analyzer_still_rejects_what_upstream_rejects/e96a044dcbd46a47.svelte	unexpected
 svelte/rsvelte-tests-core-2/global_block_body_not_pruned_4089/the_analyzer_still_rejects_what_upstream_rejects/ec95fa3b3bf181e1.svelte	unexpected
-svelte/rsvelte-tests-core-2/globals_table_3617/two_shapes_stay_unfolded_on_purpose/181620c5ec25570d.svelte	unexpected
-svelte/rsvelte-tests-core-2/globals_table_3617/two_shapes_stay_unfolded_on_purpose/90b344717c29bda3.svelte	unexpected
-svelte/rsvelte-tests-core-2/globals_table_3617/two_shapes_stay_unfolded_on_purpose/f971de0d0c72cc7f.svelte	unexpected
 svelte/rsvelte-tests-core-2/import_assert_newline_3198/same_line_assert_is_unchanged/5b4535faac199c0d.svelte	unexpected
 svelte/rsvelte-tests-core-2/import_assert_newline_3198/typescript_newline_assert_compiles_and_keeps_the_clause/76ce4ca3fb098a26.svelte	refused
 svelte/rsvelte-tests-core-2/import_assert_newline_3198/typescript_newline_assert_compiles_and_keeps_the_clause/f05849b6cba14213.svelte	refused
@@ -616,7 +587,6 @@ svelte/rsvelte-tests-core-2/module_inspect_slot_3611/a_component_script_module_n
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/a_plain_script_rejects_it_at_the_same_offsets/d111151d353ae717.svelte	unexpected
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/a_plain_script_rejects_it_at_the_same_offsets/fe69a6c3d709b9e8.svelte	unexpected
 svelte/rsvelte-tests-core-2/non_runes_rune_usage_error_span/invalid_rune_initializer_in_non_runes_mode_points_at_the_call/d690c74f99e4b5b0.svelte	unexpected
-svelte/rsvelte-tests-core-2/number_of_bigint_3654/the_operators_still_refuse_a_bigint/0e1a967c0600006c.svelte	unexpected
 svelte/rsvelte-tests-core-2/options_runes_false_store_subs/an_undeclared_dollar_name_is_a_store_in_legacy_mode/c794b4da21c4f82d.svelte	unexpected
 svelte/rsvelte-tests-core-2/parse_ast_ts_type_fields/an_accessor_property_keeps_its_type_annotation/7f27ff7dfca90214.svelte	unexpected
 svelte/rsvelte-tests-core-2/parse_class_implements_4133/an_export_default_class_keeps_the_clause/3e51411dfe54fa13.svelte	unexpected
@@ -701,9 +671,6 @@ svelte/rsvelte-tests-core-3/server_async_reparse_2315/labeled_statement_is_thunk
 svelte/rsvelte-tests-core-3/server_fragment_init_order/async_attribute_element_with_declarations_keeps_its_own_block/b228058a115ad980.svelte	unexpected
 svelte/rsvelte-tests-core-3/server_fragment_init_order/async_const_let_follows_an_earlier_snippet/70ef8f9bc1150943.svelte	unexpected
 svelte/rsvelte-tests-core-3/server_fragment_init_order/element_async_const_lets_precede_its_binds/5cc38767f4cb4020.svelte	unexpected
-svelte/rsvelte-tests-core-3/server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/7d852d86356c29fe.svelte	unexpected
-svelte/rsvelte-tests-core-3/server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/aff6c094f7f09b91.svelte	unexpected
-svelte/rsvelte-tests-core-3/server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/f4163d314d83ab72.svelte	unexpected
 svelte/rsvelte-tests-core-3/snippet_conflict_error_span/snippet_conflict_points_at_the_explicit_children_snippet/f808e6e7003f3e64.svelte	unexpected
 svelte/rsvelte-tests-core-3/snippet_param_default_parens_4384/the_client_matches_the_official_compiler/4a893afa07686248.svelte	unexpected
 svelte/rsvelte-tests-core-3/snippet_param_destructuring/render_tag_async_and_call_args_share_one_counter/47d83cc5daa77c71.svelte	unexpected
@@ -1310,6 +1277,20 @@ svelte/rsvelte/pattern/adversarial/typescript/ts-class-modifiers.svelte	unexpect
 svelte/rsvelte/pattern/bind-dashed-name.svelte	unexpected
 svelte/rsvelte/pattern/bind-dollar-store-member-name.svelte	unexpected
 svelte/rsvelte/pattern/bind-member-name.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/catch-await.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/derived-await-pattern.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/derived-deep-placement.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/each-await.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/each-rune.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/rune-as-argument.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/snippet-rune.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/then-await.svelte	unexpected
 svelte/rsvelte/pattern/issues/3116-animate-inside-nested-block.svelte	unexpected
 svelte/rsvelte/pattern/issues/3124-slot-snippet-conflict-span.svelte	unexpected
 svelte/rsvelte/pattern/issues/3129-comment-between-compounds.svelte	unexpected

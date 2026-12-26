@@ -1,0 +1,75 @@
+# rsvelte pack 1
+=== 8 packages/logo/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/test-site/src/invalid.svelte	emmet.txt
+0 words
+
+=== 83 packages/test-site/src/routes/+page.svelte	emmet.txt
+11 words
+6:55 1 87253776add5fa6c
+7:63 1 b8b17a608d42a7e3
+12:67 20 c998c947582346df
+
+=== 8 packages/test-site/src/routes/hello-world/+page.svelte	emmet.txt
+0 words
+
+=== 34 packages/test-site/src/routes/hello-world/webgl/+page.svelte	emmet.txt
+5 words
+22:48 36 1bc972068a6faca7
+
+=== 34 packages/test-site/src/routes/hello-world/webgpu/+page.svelte	emmet.txt
+5 words
+24:49 36 b97b031c2ba8bce2
+
+=== 8 packages/test-site/src/routes/landing-page-bubbles/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/test-site/src/routes/landing-page-bubbles/webgl/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/test-site/src/routes/landing-page-bubbles/webgpu/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/test-site/src/routes/landing-page-halo/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/test-site/src/routes/landing-page-halo/webgl/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/test-site/src/routes/landing-page-halo/webgpu/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/test-site/src/routes/oversized-canvas/+page.svelte	emmet.txt
+0 words
+
+=== 34 packages/test-site/src/routes/oversized-canvas/webgl/+page.svelte	emmet.txt
+5 words
+22:48 36 1bc972068a6faca7
+
+=== 34 packages/test-site/src/routes/oversized-canvas/webgpu/+page.svelte	emmet.txt
+5 words
+24:49 36 b97b031c2ba8bce2
+
+=== 8 packages/test-site/src/routes/remount/+page.svelte	emmet.txt
+0 words
+
+=== 34 packages/test-site/src/routes/remount/webgl/+page.svelte	emmet.txt
+5 words
+27:52 36 c690c54d8d9902d1
+
+=== 34 packages/test-site/src/routes/remount/webgpu/+page.svelte	emmet.txt
+5 words
+29:53 36 42326812880ec90a
+
+=== 8 packages/test-site/src/routes/slider/+page.svelte	emmet.txt
+0 words
+
+=== 34 packages/test-site/src/routes/slider/webgl/+page.svelte	emmet.txt
+1 words
+10:16 15 9144f7b4a0e3399f
+
+=== 34 packages/test-site/src/routes/slider/webgpu/+page.svelte	emmet.txt
+1 words
+10:16 15 9144f7b4a0e3399f
+

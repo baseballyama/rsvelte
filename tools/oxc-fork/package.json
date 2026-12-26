@@ -6,7 +6,7 @@
 	"scripts": {
 		"oxc-fork": "node oxc-fork.ts",
 		"test": "node --test '*.test.ts' '*/*.test.ts'",
-		"typecheck": "node ../../node_modules/typescript-7/bin/tsc -p ."
+		"typecheck": "rsvelte typecheck"
 	},
 	"devDependencies": {
 		"@typescript-eslint/scope-manager": "8.75.0",

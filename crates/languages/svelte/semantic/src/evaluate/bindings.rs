@@ -75,10 +75,12 @@ impl Evaluator<'_> {
         // node.
         if let Some((rune, argument)) = self.res.rune(e) {
             match rune {
-                "$state" | "$state.raw" | "$derived" => match argument {
-                    Some(a) => self.eval_into(a, values),
-                    None => values.add(Value::Undefined),
-                },
+                "$state" | "$state.raw" | "$state.deep" | "$derived" | "$derived.deep" => {
+                    match argument {
+                        Some(a) => self.eval_into(a, values),
+                        None => values.add(Value::Undefined),
+                    }
+                }
                 "$derived.by" => match argument.and_then(expression_body) {
                     Some(body) => self.eval_into(body, values),
                     None => values.add(Value::Unknown),

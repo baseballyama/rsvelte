@@ -1,0 +1,96 @@
+# rsvelte pack 1
+=== 8 src/lib/components/Canvas.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/Layer.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Code.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Demo/Blob.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Demo/Circle.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Demo/Demo.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Demo/DemoLayer.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Demo/Rect.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Demo/Text.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Demo/Tooltip.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Example.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/_components/Layout.svelte	emmet.txt
+4 words
+32:32 1 7ad1a47558203c0b
+
+=== 8 src/routes/_components/NavMenu.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/canvas-svg/App.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/canvas-svg/Bubble.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/dvd-bounce/App.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/dvd-bounce/Background.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/dvd-bounce/Logo.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/globe/App.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/hello-world/App.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/layer-events/App.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/layer-events/Ball.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/examples/pixel-ratio/App.svelte	emmet.txt
+4 words
+23:10 1 cfc09ebcf0b230ae
+
+=== 8 src/routes/examples/reactive-render/App.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/resize/App.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/resize/ResizableLayer.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/resize/ResizableLayerHandle.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/resize/ResizableLayerSurface.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/scatterplot/App.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/scatterplot/Axis.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/scatterplot/Point.svelte	emmet.txt
+0 words
+

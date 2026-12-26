@@ -8,7 +8,7 @@ export default function Boundary_failed_array_fixed($$anchor) {
 	var node = $.first_child(fragment);
 	{
 		const failed = ($$anchor, $$arg0, reset = $.noop) => {
-			var $$array = $.derived(() => $.to_array($$arg0?.(), 3));
+			let $$array = $.derived_safe_equal(() => $.to_array($$arg0?.(), 3));
 			let first = () => $.get($$array)[0];
 			let third = () => $.get($$array)[2];
 			var p = root();

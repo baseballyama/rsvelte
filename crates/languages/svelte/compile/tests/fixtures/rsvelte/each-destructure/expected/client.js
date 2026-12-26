@@ -30,7 +30,7 @@ export default function Each_destructure($$anchor, $$props) {
 	});
 	var node_1 = $.sibling(node, 2);
 	$.each(node_1, 17, () => $$props.pairs, $.index, ($$anchor, $$item, i) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let key = () => $.get($$array)[0];
 		let value = () => $.get($$array)[1];
 		var span = root_1();
@@ -40,8 +40,8 @@ export default function Each_destructure($$anchor, $$props) {
 	});
 	var node_2 = $.sibling(node_1, 2);
 	$.each(node_2, 17, () => plain, $.index, ($$anchor, $$item) => {
-		var $$array_1 = $.derived(() => $.to_array($.get($$item).tags, 1));
 		let name = () => $.get($$item).name;
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item).tags, 1));
 		let first = $.derived_safe_equal(() => $.fallback($.get($$array_1)[0], fallback));
 		var b = root_2();
 		var text_2 = $.only_child(b);

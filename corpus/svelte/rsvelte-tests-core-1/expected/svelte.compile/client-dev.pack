@@ -533,24 +533,6 @@ export default function _bce401715573284($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 296 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/4bce401715573284.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 4,
-			"column": 8,
-			"character": 79
-		}
-	}
-]
-
 === 755 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/a77d93f5e349eac0.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -573,24 +555,6 @@ export default function A77d93f5e349eac0($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 297 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/a77d93f5e349eac0.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 1,
-			"column": 74,
-			"character": 74
-		}
-	}
-]
-
 === 791 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/d26815b2fa1dc18a.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -613,24 +577,6 @@ export default function D26815b2fa1dc18a($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 299 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/d26815b2fa1dc18a.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 1,
-			"column": 102,
-			"character": 102
-		}
-	}
-]
-
 === 767 a11y_media_first_track_3353/a_track_nested_in_a_child_element_is_not_the_first_track/37fa28587ad0ed75.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -769,24 +715,6 @@ export default function A6075769caea25c8($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 297 a11y_media_first_track_3353/only_a_spread_on_the_first_track_counts/a6075769caea25c8.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 1,
-			"column": 68,
-			"character": 68
-		}
-	}
-]
-
 === 659 a11y_media_first_track_3353/the_single_track_verdicts_are_unchanged/35c6d88168a032cf.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -27444,7 +27372,7 @@ export default function _dc0c1211e55a799($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 889 block_header_pattern_validation/legal_neighbours_still_compile/127db611de112bc3.svelte	js
+=== 900 block_header_pattern_validation/legal_neighbours_still_compile/127db611de112bc3.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27462,7 +27390,7 @@ export default function _27db611de112bc3($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 16, () => arr, $.index, ($$anchor, $$item, i) => {
-			var $$array = $.derived(() => $.to_array($$item, 1));
+			let $$array = $.derived_safe_equal(() => $.to_array($$item, 1));
 			let a = () => $.get($$array)[0];
 
 			a();
@@ -27600,7 +27528,7 @@ export default function _bf2e3c4d85bda6c($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 963 block_header_pattern_validation/legal_neighbours_still_compile/2f109a50cb7531e0.svelte	js
+=== 974 block_header_pattern_validation/legal_neighbours_still_compile/2f109a50cb7531e0.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27618,7 +27546,7 @@ export default function _f109a50cb7531e0($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 16, () => arr, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($$item));
+			let $$array = $.derived_safe_equal(() => $.to_array($$item));
 			let a = () => $.get($$array)[0];
 
 			a();
@@ -27643,7 +27571,7 @@ export default function _f109a50cb7531e0($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 960 block_header_pattern_validation/legal_neighbours_still_compile/3746316541b2f9d2.svelte	js
+=== 971 block_header_pattern_validation/legal_neighbours_still_compile/3746316541b2f9d2.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27661,7 +27589,7 @@ export default function _746316541b2f9d2($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 16, () => arr, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($$item, 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($$item, 2));
 			let a = () => $.get($$array)[0];
 
 			a();
@@ -28061,7 +27989,7 @@ export default function _48c46586a35fd17($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 914 block_header_pattern_validation/legal_neighbours_still_compile/824d2ef051f4a25f.svelte	js
+=== 925 block_header_pattern_validation/legal_neighbours_still_compile/824d2ef051f4a25f.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -28079,7 +28007,7 @@ export default function _24d2ef051f4a25f($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 16, () => arr, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($$item, 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($$item, 2));
 			let b = () => $.get($$array)[1];
 
 			b();
@@ -45535,7 +45463,7 @@ export default function _26a9770498d0402($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1050 compiler/phases/phase3_transform/server/ast/tests/array_counter_is_shared_across_declarations/1414e5f08dacf868.svelte	js
+=== 932 compiler/phases/phase3_transform/server/ast/tests/array_counter_is_shared_across_declarations/1414e5f08dacf868.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -45548,14 +45476,14 @@ export default function _414e5f08dacf868($$anchor, $$props) {
 	$.push($$props, true, _414e5f08dacf868);
 
 	let tmp = [1, 2],
-		$$array = $.tag($.derived(() => $.to_array(tmp, 2)), '[$state iterable]'),
-		a = $.tag_proxy($.proxy($.get($$array)[0]), 'a'),
-		b = $.tag_proxy($.proxy($.get($$array)[1]), 'b');
+		$$array = $.to_array(tmp, 2),
+		a = $.tag_proxy($.proxy($$array[0]), 'a'),
+		b = $.tag_proxy($.proxy($$array[1]), 'b');
 
 	let tmp_1 = [3, 4],
-		$$array_1 = $.tag($.derived(() => $.to_array(tmp_1, 2)), '[$state iterable]'),
-		c = $.tag_proxy($.proxy($.get($$array_1)[0]), 'c'),
-		d = $.tag_proxy($.proxy($.get($$array_1)[1]), 'd');
+		$$array_1 = $.to_array(tmp_1, 2),
+		c = $.tag_proxy($.proxy($$array_1[0]), 'c'),
+		d = $.tag_proxy($.proxy($$array_1[1]), 'd');
 
 	var $$exports = { ...$.legacy_api() };
 
@@ -50449,7 +50377,7 @@ export default function E2be3e0af0f21062($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 863 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_destructure_state_and_store_init/2dd4c947e55c7ea9.svelte	js
+=== 804 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_destructure_state_and_store_init/2dd4c947e55c7ea9.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -50462,9 +50390,9 @@ export default function _dd4c947e55c7ea9($$anchor, $$props) {
 	$.push($$props, true, _dd4c947e55c7ea9);
 
 	let tmp = [10, "Admin"],
-		$$array = $.tag($.derived(() => $.to_array(tmp, 2)), '[$state iterable]'),
-		level = $.tag_proxy($.proxy($.get($$array)[0]), 'level'),
-		custom = $.tag_proxy($.proxy($.get($$array)[1]), 'custom');
+		$$array = $.to_array(tmp, 2),
+		level = $.tag_proxy($.proxy($$array[0]), 'level'),
+		custom = $.tag_proxy($.proxy($$array[1]), 'custom');
 
 	var $$exports = { ...$.legacy_api() };
 
@@ -50477,7 +50405,7 @@ export default function _dd4c947e55c7ea9($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 921 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_destructure_state_and_store_init/844246b8689635e0.svelte	js
+=== 862 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_destructure_state_and_store_init/844246b8689635e0.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -50498,9 +50426,9 @@ export default function _44246b8689635e0($$anchor, $$props) {
 	}
 
 	let tmp = test(),
-		$$array = $.tag($.derived(() => $.to_array(tmp, 2)), '[$state iterable]'),
-		one = $.tag_proxy($.proxy($.get($$array)[0]), 'one'),
-		two = $.tag_proxy($.proxy($.get($$array)[1]), 'two');
+		$$array = $.to_array(tmp, 2),
+		one = $.tag_proxy($.proxy($$array[0]), 'one'),
+		two = $.tag_proxy($.proxy($$array[1]), 'two');
 
 	var $$exports = { ...$.legacy_api() };
 
@@ -55195,7 +55123,7 @@ export default function E1c694ca7c750934($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 1005 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_snippet_params_and_hoist/f659266c1b3b86fb.svelte	js
+=== 1016 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_snippet_params_and_hoist/f659266c1b3b86fb.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -55206,7 +55134,7 @@ import * as $ from 'svelte/internal/client';
 const content = $.wrap_snippet(F659266c1b3b86fb, function ($$anchor, $$arg0) {
 	$.validate_snippet_args(...arguments);
 
-	var $$array = $.derived(() => $.to_array($$arg0?.(), 1));
+	let $$array = $.derived_safe_equal(() => $.to_array($$arg0?.(), 1));
 	let x = () => $.get($$array)[0];
 
 	x();

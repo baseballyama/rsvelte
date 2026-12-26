@@ -1,7 +1,7 @@
 {
 	"name": "rsvelte",
 	"displayName": "rsvelte Language Tools",
-	"version": "0.8.1",
+	"version": "0.9.0",
 	"private": true,
 	"description": "Lint, fix, format and type check Svelte 5, TypeScript and JavaScript files with the rsvelte a project installs",
 	"categories": [
@@ -43,7 +43,7 @@
 		"package": "node build.ts && vsce package --no-dependencies --baseContentUrl https://github.com/baseballyama/rsvelte/blob/HEAD/apps/vscode --baseImagesUrl https://github.com/baseballyama/rsvelte/raw/HEAD/apps/vscode --out dist/rsvelte.vsix",
 		"test": "node --test 'src/*.test.ts' && node --run test:grammar",
 		"test:editor": "node build.ts && node test/editor/run.ts",
-		"typecheck": "node ../../node_modules/typescript-7/bin/tsc -p .",
+		"typecheck": "rsvelte typecheck",
 		"test:grammar": "textmate-grammar-snap -s source.svelte 'upstream/test/grammar/samples/**/*.svelte' -g 'upstream/syntaxes/*.json' -g 'upstream/test/grammar/dummy/*.json'"
 	},
 	"devDependencies": {
@@ -204,6 +204,193 @@
 					"default": "on",
 					"scope": "resource",
 					"description": "Offer TypeScript's hover, completion, definitions, references, renames, calls, inlay hints, code lenses and the colors of names in Svelte components, from the type checker that rsvelte typecheck runs."
+				},
+				"svelte.plugin.typescript.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Offer TypeScript's features in components."
+				},
+				"svelte.plugin.typescript.diagnostics.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Show TypeScript's errors in components."
+				},
+				"svelte.plugin.typescript.hover.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Show TypeScript's hovers in components."
+				},
+				"svelte.plugin.typescript.completions.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Offer TypeScript's completions in components."
+				},
+				"svelte.plugin.typescript.codeActions.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Offer TypeScript's code actions in components."
+				},
+				"svelte.plugin.typescript.signatureHelp.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Show a function's parameters in components."
+				},
+				"svelte.plugin.typescript.semanticTokens.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Color the names in components by what TypeScript knows of them."
+				},
+				"svelte.plugin.css.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Offer the features of a component's style sheet."
+				},
+				"svelte.plugin.css.diagnostics.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Show the problems of style sheets."
+				},
+				"svelte.plugin.css.hover.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Show hovers in style sheets."
+				},
+				"svelte.plugin.css.completions.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Offer completions in style sheets."
+				},
+				"svelte.plugin.css.documentColors.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Show the colors of style sheets."
+				},
+				"svelte.plugin.css.colorPresentations.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Offer the color picker in style sheets."
+				},
+				"svelte.plugin.css.documentSymbols.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "List the rules of style sheets in the outline."
+				},
+				"svelte.plugin.css.selectionRange.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Grow selections by the parts of style sheets."
+				},
+				"svelte.plugin.html.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Offer the HTML features of a component's markup."
+				},
+				"svelte.plugin.html.hover.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Show the documentation of elements and attributes."
+				},
+				"svelte.plugin.html.completions.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Offer completions of elements and attributes."
+				},
+				"svelte.plugin.html.completions.emmet": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Expand Emmet abbreviations in the markup of components."
+				},
+				"svelte.plugin.html.tagComplete.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Write an element's end tag as you type its start tag."
+				},
+				"svelte.plugin.html.documentSymbols.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "List the elements in the outline."
+				},
+				"svelte.plugin.html.linkedEditing.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Rename an element's start and end tag together."
+				},
+				"svelte.plugin.svelte.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Offer the Svelte features, such as the compiler's problems and the format."
+				},
+				"svelte.plugin.svelte.diagnostics.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Show the Svelte compiler's errors and warnings."
+				},
+				"svelte.plugin.svelte.compilerWarnings": {
+					"type": "object",
+					"additionalProperties": {
+						"type": "string",
+						"enum": [
+							"ignore",
+							"error"
+						]
+					},
+					"default": {},
+					"scope": "resource",
+					"description": "The Svelte compiler's warnings to ignore or to show as errors, by code, such as { \"css_unused_selector\": \"ignore\" }."
+				},
+				"svelte.plugin.svelte.format.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Format components."
+				},
+				"svelte.plugin.svelte.codeActions.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Offer the fix that ignores a compiler warning."
+				},
+				"svelte.plugin.svelte.selectionRange.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Grow selections by the parts of the markup."
+				},
+				"svelte.plugin.svelte.rename.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Rewrite the imports in components when you rename or move a file."
+				},
+				"svelte.plugin.svelte.documentHighlight.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Highlight the other uses of the name at the cursor in components."
 				},
 				"rsvelte.trace.server": {
 					"type": "string",

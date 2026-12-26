@@ -139,6 +139,8 @@
 []
 === 2 errors/js_parse_error_return_outside_function_typescript.svelte	folding.json
 []
+=== 2 errors/js_parse_error_suggests_lang_ts.svelte	folding.json
+[]
 === 2 errors/js_parse_error_unassignable_target_with_inner_error.svelte	folding.json
 []
 === 2 errors/props_invalid_identifier.svelte	folding.json
@@ -4151,6 +4153,92 @@
 [{"startLine":3,"endLine":8}]
 === 2 pattern/declared-legacy-props.svelte	folding.json
 []
+=== 2 pattern/deep-runes-and-patterns/assign-pattern.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/await-state-in-default.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/bind-this-member.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/catch-await.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/class-chain.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/class-writes.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/const-tag-decl.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/deep-const.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/deep-decl.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/deep-expr.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/deep-refs.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/derived-async-default.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/derived-destructure.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-async-default.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-await.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-deep.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-rune.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-state-in-default.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/each-store.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/focused-bindings.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/media-autoplay.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/media-track-kinds.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/needs-context-await.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/needs-context.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/nested-destructure.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/rune-as-argument.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/snippet-defaults.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/snippet-rune.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/state-in-order.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/then-await.svelte	folding.json
+[]
+=== 2 pattern/deep-runes-and-patterns/ts-deep.svelte	folding.json
+[]
 === 2 pattern/deferred-interface-body-error.svelte	folding.json
 []
 === 2 pattern/destructure-iife-comment-cursor.svelte	folding.json
@@ -5706,6 +5794,8 @@
 === 2 pattern/ts-class-generator-method-overload.svelte	folding.json
 []
 === 2 pattern/ts-class-generator-method-signature.svelte	folding.json
+[]
+=== 2 pattern/type-keyword-declaration-names.svelte	folding.json
 []
 === 2 pattern/typescript-assertion-write-targets.svelte	folding.json
 []

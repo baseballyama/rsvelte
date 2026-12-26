@@ -391,6 +391,22 @@ e8f439d693e1dfa98c6743cc7473fbdec330632d6c4feeb1cba665154274e9ea
 	}
 }
 
+=== 223 errors/js_parse_error_suggests_lang_ts.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	},
+	"end": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	}
+}
+
 === 236 errors/js_parse_error_unassignable_target_with_inner_error.svelte	error.json
 {
 	"code": "js_parse_error",
@@ -6565,6 +6581,135 @@ Cannot read properties of undefined (reading 'name')
 === 65 pattern/declared-legacy-props.svelte	ast.sha256
 ba6c95ca8357bc18d0b3c0ccda99e0d1a63d33b6faa24314577db595d32094a2
 
+=== 65 pattern/deep-runes-and-patterns/assign-pattern.svelte	ast.sha256
+22e71279e87ca8d07c1ae55ce4f029f10d448e11ce93d7fd2990f67058dc21d8
+
+=== 65 pattern/deep-runes-and-patterns/await-state-in-default.svelte	ast.sha256
+8d2e4f7272d823ae3d4f1d946a54925ba469dce22bf838dea4b6934f299d2f6c
+
+=== 65 pattern/deep-runes-and-patterns/bind-this-member.svelte	ast.sha256
+f99eb9f57f0e4f8531d910b3623e763b1e5649d0b1e8bd11e7e5bcfdd1c2435e
+
+=== 65 pattern/deep-runes-and-patterns/catch-await.svelte	ast.sha256
+39f4874153f011d306f81aff46c7be3f3979881012498217d21a83d89330ef69
+
+=== 65 pattern/deep-runes-and-patterns/class-chain.svelte	ast.sha256
+936c22df124eab25d33b4e5537356ff5f742a61cafd0ef4c42b4ee7b28f06a0a
+
+=== 65 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	ast.sha256
+c2cc83247b7248dee993663cd8a22eaf41fa587d9e4f240c9368de499152d707
+
+=== 65 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	ast.sha256
+c2d7216902f1cb325a698556bce44565fbbaca51fde954417ce277a0b193d471
+
+=== 65 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	ast.sha256
+9825648ce3b4dcc342fc0072b49e63ed797ffc11c797341ee0421eff672c2b87
+
+=== 65 pattern/deep-runes-and-patterns/class-writes.svelte	ast.sha256
+06bed6d1f8415f3c4b8867d410d32cec934109d9cd81f62fb20c5260f7233870
+
+=== 65 pattern/deep-runes-and-patterns/const-tag-decl.svelte	ast.sha256
+2d98e2b7732f7c0ed3e653f99609615dc95a3c04a1db326ab7283f77f79dbaa0
+
+=== 65 pattern/deep-runes-and-patterns/deep-const.svelte	ast.sha256
+83eb41fb1777c6db5652db92e3767ee3835b6ce00c4dce915cd3a5e441d4f044
+
+=== 65 pattern/deep-runes-and-patterns/deep-decl.svelte	ast.sha256
+9c3b28bed3a7d97abec7780c26188e9fb5c816ed100b7da6ece320a9b84ce147
+
+=== 65 pattern/deep-runes-and-patterns/deep-expr.svelte	ast.sha256
+bfc81c31396ef6efb3ad4a7542708b00ecef5ad3d6b2794fcad5bd724f29ee26
+
+=== 65 pattern/deep-runes-and-patterns/deep-refs.svelte	ast.sha256
+c64cae38c251bf40b87e77a61ea4496dc4d3d7be366d8cae193f8646d5f664c2
+
+=== 65 pattern/deep-runes-and-patterns/derived-async-default.svelte	ast.sha256
+8ad3ceaafff2d35e1923e1b9934e422c78836ed49ee41cd6be7110c76429c61d
+
+=== 65 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	ast.sha256
+53357f4ea8d8bec1be56554003e825bcd5b2c933763a77bd58d3b63eb183e2f1
+
+=== 65 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	ast.sha256
+8d5fc01c2aa3099b63c74fcb94c89bf7b11e7df51ecf6a3ec07376a523d5251a
+
+=== 65 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	ast.sha256
+321c3486518df2cd0cf4a9921357f97106145d1325fc7ed744cb625e58183a26
+
+=== 65 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	ast.sha256
+09c40ed22d433d4c3558b2182a29214b89ee79e1ddb5046b3efa01260abdf941
+
+=== 65 pattern/deep-runes-and-patterns/derived-destructure.svelte	ast.sha256
+9f6ca7fa81429d6c43627d3f72c3717cd76c448f01e2736bb96a4ce10e6aa744
+
+=== 65 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	ast.sha256
+f00f50dbcc19c22e1f75e16a86324d1030a688224d231b3e1b5b1ed348c1acee
+
+=== 65 pattern/deep-runes-and-patterns/each-async-default.svelte	ast.sha256
+8f86ebee557ab034bbf7a9c30467d1a0e6aafc1e8fba5420a9c8e1d64d986c79
+
+=== 65 pattern/deep-runes-and-patterns/each-await.svelte	ast.sha256
+aa8d00f0b0d058ff3a58191dd6b021d135f9d6d78a301e37198ba8484c679191
+
+=== 65 pattern/deep-runes-and-patterns/each-deep.svelte	ast.sha256
+ab554ebe9acadc0c3414aad4c10ac146294a9f614575acd742d17f33d57c670b
+
+=== 65 pattern/deep-runes-and-patterns/each-rune.svelte	ast.sha256
+0b1072596325810b13a826076f5e1e20ed8c32a312ac7b56fa7ccf9c2879047b
+
+=== 65 pattern/deep-runes-and-patterns/each-state-in-default.svelte	ast.sha256
+96892f6438c43fea7adaa656311f6b1c31de98077d067c93070ede4fe3107e37
+
+=== 65 pattern/deep-runes-and-patterns/each-store.svelte	ast.sha256
+83d10ff57bbeb47376b939aa1f8685535e4d286f53a1aa0f491737ceb7abfc99
+
+=== 65 pattern/deep-runes-and-patterns/focused-bindings.svelte	ast.sha256
+3321564a9898068dfbbb90acfc409b834b73f9cfac2b5fdbc312993b113ef3c1
+
+=== 65 pattern/deep-runes-and-patterns/media-autoplay.svelte	ast.sha256
+a8f68f4d215db2b7f866d2411929a19d02c276866abe75543b66a5b16b18bcd1
+
+=== 65 pattern/deep-runes-and-patterns/media-track-kinds.svelte	ast.sha256
+a1b6f01c5cef6e323271788040f8e562849f62eb8b7cfaab7a49af1e71e51141
+
+=== 65 pattern/deep-runes-and-patterns/needs-context-await.svelte	ast.sha256
+dffebbd9d3d368713510da82c0729ccfff19db6fd4b06eec16586c92349ce502
+
+=== 65 pattern/deep-runes-and-patterns/needs-context.svelte	ast.sha256
+5129423b933974ad9860d9fcc95784962e9c7f8b544190b4deb0d375b11462fb
+
+=== 65 pattern/deep-runes-and-patterns/nested-destructure.svelte	ast.sha256
+b72848a7308e39c43dd54c86d6047c0b264b331c918ff64afc2a499dd76854a4
+
+=== 65 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	ast.sha256
+303663ffaed878c6a94de426b362546938347678412595a193c8830e5d452220
+
+=== 65 pattern/deep-runes-and-patterns/rune-as-argument.svelte	ast.sha256
+2835fda86f250c70a98c9fbd34306a13b3e1346dc52edb73df5c8e01fa9def40
+
+=== 65 pattern/deep-runes-and-patterns/snippet-defaults.svelte	ast.sha256
+899ad216811e6fa24613406e4baac5e7eda8faae4e94f43d41c4093086bf7527
+
+=== 65 pattern/deep-runes-and-patterns/snippet-rune.svelte	ast.sha256
+65eb34f9b6ab6ac190bf04fd2221073c7499332f7b0ac7bbd96a4cbec65b77c8
+
+=== 65 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	ast.sha256
+5d8a49fe598c9ec9c7c78bbd0f5043e1fa5382eb9055e630aade811a99ea7350
+
+=== 65 pattern/deep-runes-and-patterns/state-in-order.svelte	ast.sha256
+f8bc7ca0774a3da77d0239567610ab57bfaa805228ce751f8255c9f6c2c2e81c
+
+=== 65 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	ast.sha256
+c65bdcc470b588da5aa54fcc06f81cb6eebb3496b4660f37e596563cd35e4de0
+
+=== 65 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	ast.sha256
+cd16af018c34804607465ec26a188cb9ee2a0c9ad784bbc6063040f17362ebb9
+
+=== 65 pattern/deep-runes-and-patterns/then-await.svelte	ast.sha256
+8fc765eae7476e6178fce1b13c116f6188195a4f26562d7e9d5d659ce468af48
+
+=== 65 pattern/deep-runes-and-patterns/ts-deep.svelte	ast.sha256
+f2edf2d5641653c7a614e1ea246954e73e5bf9fae785cb8052577e91512464db
+
 === 221 pattern/deferred-interface-body-error.svelte	error.json
 {
 	"code": "expected_token",
@@ -9808,6 +9953,9 @@ a4382fbf84bf0e6c63a400accdd3ae9d011499a623b230ff20c1456900a7512a
 
 === 65 pattern/ts-class-generator-method-signature.svelte	ast.sha256
 3b06a8cfba4202a4156f9183e7d89266252ef5dba2807048de558c0cd10b1c46
+
+=== 65 pattern/type-keyword-declaration-names.svelte	ast.sha256
+676d0852014b342766191a76e19aab3193f4ef3a8536b6307d31655061e2e159
 
 === 65 pattern/typescript-assertion-write-targets.svelte	ast.sha256
 3429cd1d39120b5ddc946e248ded95f7bce8920ecc54958433adff740e7e83b1

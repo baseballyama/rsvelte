@@ -1075,6 +1075,22 @@
 	}
 ]
 
+=== 232 errors/js_parse_error_suggests_lang_ts.svelte	json
+[
+	{
+		"code": -1,
+		"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+		"start": {
+			"line": 0,
+			"character": 10
+		},
+		"end": {
+			"line": 0,
+			"character": 10
+		}
+	}
+]
+
 === 246 errors/js_parse_error_unassignable_target_with_inner_error.svelte	json
 [
 	{
@@ -7737,6 +7753,366 @@
 	}
 ]
 
+=== 3 pattern/deep-runes-and-patterns/assign-pattern.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/await-state-in-default.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/bind-this-member.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/catch-await.svelte	json
+[]
+
+=== 2155 pattern/deep-runes-and-patterns/class-chain.svelte	json
+[
+	{
+		"code": 18030,
+		"message": "An optional chain cannot contain private identifiers.",
+		"start": {
+			"line": 11,
+			"character": 106
+		},
+		"end": {
+			"line": 11,
+			"character": 108
+		}
+	},
+	{
+		"code": 18030,
+		"message": "An optional chain cannot contain private identifiers.",
+		"start": {
+			"line": 11,
+			"character": 113
+		},
+		"end": {
+			"line": 11,
+			"character": 115
+		}
+	},
+	{
+		"code": 18030,
+		"message": "An optional chain cannot contain private identifiers.",
+		"start": {
+			"line": 11,
+			"character": 134
+		},
+		"end": {
+			"line": 11,
+			"character": 136
+		}
+	},
+	{
+		"code": 18030,
+		"message": "An optional chain cannot contain private identifiers.",
+		"start": {
+			"line": 13,
+			"character": 11
+		},
+		"end": {
+			"line": 13,
+			"character": 13
+		}
+	},
+	{
+		"code": 18030,
+		"message": "An optional chain cannot contain private identifiers.",
+		"start": {
+			"line": 13,
+			"character": 18
+		},
+		"end": {
+			"line": 13,
+			"character": 20
+		}
+	},
+	{
+		"code": 18030,
+		"message": "An optional chain cannot contain private identifiers.",
+		"start": {
+			"line": 13,
+			"character": 29
+		},
+		"end": {
+			"line": 13,
+			"character": 31
+		}
+	},
+	{
+		"code": 18030,
+		"message": "An optional chain cannot contain private identifiers.",
+		"start": {
+			"line": 13,
+			"character": 41
+		},
+		"end": {
+			"line": 13,
+			"character": 43
+		}
+	},
+	{
+		"code": 18030,
+		"message": "An optional chain cannot contain private identifiers.",
+		"start": {
+			"line": 13,
+			"character": 65
+		},
+		"end": {
+			"line": 13,
+			"character": 67
+		}
+	},
+	{
+		"code": 18030,
+		"message": "An optional chain cannot contain private identifiers.",
+		"start": {
+			"line": 13,
+			"character": 72
+		},
+		"end": {
+			"line": 13,
+			"character": 74
+		}
+	},
+	{
+		"code": 18030,
+		"message": "An optional chain cannot contain private identifiers.",
+		"start": {
+			"line": 13,
+			"character": 81
+		},
+		"end": {
+			"line": 13,
+			"character": 83
+		}
+	},
+	{
+		"code": 18030,
+		"message": "An optional chain cannot contain private identifiers.",
+		"start": {
+			"line": 13,
+			"character": 98
+		},
+		"end": {
+			"line": 13,
+			"character": 100
+		}
+	}
+]
+
+=== 3 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	json
+[]
+
+=== 790 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	json
+[
+	{
+		"code": 1111,
+		"message": "Private field '#a' must be declared in an enclosing class.",
+		"start": {
+			"line": 6,
+			"character": 9
+		},
+		"end": {
+			"line": 6,
+			"character": 11
+		}
+	},
+	{
+		"code": 1111,
+		"message": "Private field '#d' must be declared in an enclosing class.",
+		"start": {
+			"line": 6,
+			"character": 20
+		},
+		"end": {
+			"line": 6,
+			"character": 22
+		}
+	},
+	{
+		"code": 1111,
+		"message": "Private field '#a' must be declared in an enclosing class.",
+		"start": {
+			"line": 6,
+			"character": 31
+		},
+		"end": {
+			"line": 6,
+			"character": 33
+		}
+	},
+	{
+		"code": 1111,
+		"message": "Private field '#d' must be declared in an enclosing class.",
+		"start": {
+			"line": 6,
+			"character": 39
+		},
+		"end": {
+			"line": 6,
+			"character": 41
+		}
+	}
+]
+
+=== 3 pattern/deep-runes-and-patterns/class-writes.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/const-tag-decl.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/deep-const.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/deep-decl.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/deep-expr.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/deep-refs.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/derived-async-default.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/derived-destructure.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/each-async-default.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/each-await.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/each-deep.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/each-rune.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/each-state-in-default.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/each-store.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/focused-bindings.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/media-autoplay.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/media-track-kinds.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/needs-context-await.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/needs-context.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/nested-destructure.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/rune-as-argument.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/snippet-defaults.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/snippet-rune.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/state-in-order.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	json
+[]
+
+=== 3 pattern/deep-runes-and-patterns/then-await.svelte	json
+[]
+
+=== 730 pattern/deep-runes-and-patterns/ts-deep.svelte	json
+[
+	{
+		"code": 18030,
+		"message": "An optional chain cannot contain private identifiers.",
+		"start": {
+			"line": 2,
+			"character": 62
+		},
+		"end": {
+			"line": 2,
+			"character": 64
+		}
+	},
+	{
+		"code": 18030,
+		"message": "An optional chain cannot contain private identifiers.",
+		"start": {
+			"line": 2,
+			"character": 75
+		},
+		"end": {
+			"line": 2,
+			"character": 77
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'y' does not exist on type 'A'.",
+		"start": {
+			"line": 2,
+			"character": 72
+		},
+		"end": {
+			"line": 2,
+			"character": 73
+		}
+	},
+	{
+		"code": 2304,
+		"message": "Cannot find name 'foo'.",
+		"start": {
+			"line": 4,
+			"character": 13
+		},
+		"end": {
+			"line": 4,
+			"character": 16
+		}
+	}
+]
+
 === 191 pattern/deferred-interface-body-error.svelte	json
 [
 	{
@@ -11629,6 +12005,70 @@
 		"end": {
 			"line": 2,
 			"character": 4
+		}
+	}
+]
+
+=== 861 pattern/type-keyword-declaration-names.svelte	json
+[
+	{
+		"code": 2414,
+		"message": "Class name cannot be 'any'.",
+		"start": {
+			"line": 1,
+			"character": 7
+		},
+		"end": {
+			"line": 1,
+			"character": 10
+		}
+	},
+	{
+		"code": 2414,
+		"message": "Class name cannot be 'never'.",
+		"start": {
+			"line": 2,
+			"character": 17
+		},
+		"end": {
+			"line": 2,
+			"character": 22
+		}
+	},
+	{
+		"code": 2427,
+		"message": "Interface name cannot be 'unknown'.",
+		"start": {
+			"line": 3,
+			"character": 11
+		},
+		"end": {
+			"line": 3,
+			"character": 18
+		}
+	},
+	{
+		"code": 2457,
+		"message": "Type alias name cannot be 'object'.",
+		"start": {
+			"line": 4,
+			"character": 6
+		},
+		"end": {
+			"line": 4,
+			"character": 12
+		}
+	},
+	{
+		"code": 2368,
+		"message": "Type parameter name cannot be 'symbol'.",
+		"start": {
+			"line": 5,
+			"character": 12
+		},
+		"end": {
+			"line": 5,
+			"character": 18
 		}
 	}
 ]

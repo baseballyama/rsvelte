@@ -55,8 +55,11 @@ export default defineConfig({
 ## In a browser
 
 A bundler that applies the `browser` condition of `exports`, as Vite does, bundles the
-WebAssembly build of `@rsvelte/rsvelte/compiler` and emits `rsvelte_bg.wasm` beside the code.
-The bundler `esbuild` does not emit the module, so copy it beside the bundle yourself:
+WebAssembly build of what the page imports, and emits the module beside the code. The module of
+`@rsvelte/rsvelte/compiler` is `rsvelte_bg.wasm`. `@rsvelte/rsvelte/format` and
+`@rsvelte/rsvelte/lint` share `rsvelte_tools_bg.wasm`, so a page that only compiles does not
+download it. The bundler `esbuild` does not emit the modules, so copy the ones you use beside the
+bundle yourself:
 
 ```sh
 cp node_modules/@rsvelte/rsvelte/generated/wasm/rsvelte_bg.wasm dist/
@@ -65,6 +68,31 @@ cp node_modules/@rsvelte/rsvelte/generated/wasm/rsvelte_bg.wasm dist/
 Code that runs in Node loads the addon or the WebAssembly module from the installed package. A
 server build that bundles `@rsvelte/rsvelte` into its output still needs the package installed
 where it runs.
+
+In a browser, `lint()` rejects a configuration with `jsPlugins`, and `format()` reports an error
+where `sortTailwindcss` would sort classes: both need Node. `@rsvelte/rsvelte/check` runs only
+in Node.
+
+To type check in a browser, use `@rsvelte/rsvelte/check-files`, which runs only there. Install
+`@tsrs/wasm`, TypeScript as a WebAssembly module, beside it. `checkFiles()` takes the whole project
+as texts by absolute path, and resolves to the findings of `rsvelte typecheck` in each file:
+
+```js
+import { checkFiles } from '@rsvelte/rsvelte/check-files';
+
+const findings = await checkFiles({
+  '/tsconfig.json': '{ "compilerOptions": { "strict": true } }',
+  '/src/App.svelte': source,
+  ...declarations,
+});
+for (const { code, message, start } of findings['/src/App.svelte'] ?? []) {
+  console.log(start, code, message);
+}
+```
+
+`declarations` are the `package.json` and `.d.ts` files of the packages the project uses, such as
+`/node_modules/svelte/package.json`. The check needs those of `svelte`. It blocks its thread, so run
+it in a worker.
 
 ## The functions
 
