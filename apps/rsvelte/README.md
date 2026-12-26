@@ -23,8 +23,8 @@ dependency. Where the addon does not load, as in a browser, the compiler runs We
 ## With Vite and SvelteKit
 
 Vite's Svelte plugin, [`@sveltejs/vite-plugin-svelte`](https://github.com/sveltejs/vite-plugin-svelte)
-7.4.0 or later, takes a compiler in place of `svelte/compiler`. These examples pass it to
-`vite build` only:
+7.4.0 or later, takes a compiler in place of `svelte/compiler`. It uses the
+compiler for `vite build` and for the development server, hot updates included:
 
 ```js
 // vite.config.js
@@ -32,9 +32,9 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
 import * as compiler from '@rsvelte/rsvelte/compiler';
 
-export default defineConfig(({ command }) => ({
-  plugins: [svelte({ compiler: command === 'build' ? compiler : undefined })],
-}));
+export default defineConfig({
+  plugins: [svelte({ compiler })],
+});
 ```
 
 In SvelteKit 3, add the same option to the options of `sveltekit()`, which forwards it to the
@@ -47,11 +47,9 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 import * as compiler from '@rsvelte/rsvelte/compiler';
 
-export default defineConfig(({ command }) => ({
-  plugins: [
-    sveltekit({ adapter: adapter(), compiler: command === 'build' ? compiler : undefined }),
-  ],
-}));
+export default defineConfig({
+  plugins: [sveltekit({ adapter: adapter(), compiler })],
+});
 ```
 
 ## In a browser
@@ -64,13 +62,15 @@ The bundler `esbuild` does not emit the module, so copy it beside the bundle you
 cp node_modules/@rsvelte/rsvelte/generated/wasm/rsvelte_bg.wasm dist/
 ```
 
-A server build runs the addon, or the WebAssembly module where the addon does not load, from the
-installed package, also when the build bundles the package into its output.
+Code that runs in Node loads the addon or the WebAssembly module from the installed package. A
+server build that bundles `@rsvelte/rsvelte` into its output still needs the package installed
+where it runs.
 
 ## The functions
 
 In these examples, `source` is the text of the file. `@rsvelte/rsvelte/compiler` has the API of
-`svelte/compiler`. It throws on an option it does not support, such as `customElement: true`:
+`svelte/compiler`. It throws on an option it does not support, such as `customElement: true`,
+`cssHash` or `experimental`:
 
 ```js
 import { compile } from '@rsvelte/rsvelte/compiler';
