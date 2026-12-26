@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Panel from './Panel.svelte';
 	import { frameDocument, type FrameInput, type FrameMessage, type Level } from './frame.ts';
 
 	type Entry = {
@@ -23,7 +24,6 @@
 
 	let entries: Entry[] = $state([]);
 	let failure = $state('');
-	let open = $state(true);
 	let run = $state(0);
 
 	export function restart() {
@@ -120,13 +120,6 @@
 			if (next.className === 'next') next.remove();
 		};
 	}
-
-	/** Keeps the newest entry in view, unless the reader scrolled up. */
-	function follow(list: HTMLElement) {
-		void entries.length;
-		if (list.scrollHeight - list.scrollTop - list.clientHeight < 80)
-			list.scrollTop = list.scrollHeight;
-	}
 </script>
 
 {#snippet list(shown: Entry[])}
@@ -155,23 +148,12 @@
 		</div>
 	{/if}
 
-	<section class="console" aria-label="Console">
-		<div class="heading">
-			<button type="button" aria-expanded={open} onclick={() => (open = !open)}>
-				<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 8 6l-4 3.5" /></svg>
-				Console
-				{#if entries.length}<span class="count">{entries.length}</span>{/if}
-			</button>
-			{#if entries.length}
-				<button type="button" onclick={clear}>Clear</button>
-			{/if}
-		</div>
-		{#if open && entries.length}
-			<div class="entries" role="log" {@attach follow}>
-				{@render list(entries)}
-			</div>
-		{/if}
-	</section>
+	<Panel label="Console" count={entries.length} empty="Nothing logged yet.">
+		{#snippet actions()}
+			{#if entries.length}<button type="button" onclick={clear}>Clear</button>{/if}
+		{/snippet}
+		<div role="log">{@render list(entries)}</div>
+	</Panel>
 </div>
 
 <style>
@@ -224,47 +206,6 @@
 		font-size: 0.85rem;
 	}
 
-	.console {
-		flex: none;
-		border-top: 1px solid var(--line);
-	}
-
-	.heading {
-		display: flex;
-		justify-content: space-between;
-		padding: 0 0.35rem;
-		background: var(--chrome);
-
-		button {
-			display: flex;
-			gap: 0.4rem;
-			align-items: center;
-			padding: 0.35rem 0.5rem;
-			border: 0;
-			color: var(--muted);
-			background: none;
-			font: inherit;
-			font-size: 0.8rem;
-			cursor: pointer;
-
-			&:hover {
-				color: var(--fg);
-			}
-		}
-
-		svg {
-			width: 0.75rem;
-			fill: none;
-			stroke: currentColor;
-			stroke-width: 1.5;
-			transition: rotate 0.15s;
-		}
-
-		[aria-expanded='true'] svg {
-			rotate: 90deg;
-		}
-	}
-
 	.count {
 		padding: 0 0.4rem;
 		border-radius: 1rem;
@@ -272,11 +213,6 @@
 		background: var(--line);
 		font-size: 0.7rem;
 		line-height: 1.5;
-	}
-
-	.entries {
-		max-height: 13rem;
-		overflow: auto;
 	}
 
 	details.entry {
@@ -295,10 +231,10 @@
 		gap: 0.5rem;
 		align-items: baseline;
 		padding: 0.3rem 1rem;
-		border-top: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
 
 		.entry {
-			border-top: 0;
+			border-bottom: 0;
 		}
 
 		&.error {

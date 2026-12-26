@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import * as bindings from '#generated/wasm/rsvelte_browser.js';
 import runtime from '#generated/runtime.json' with { type: 'json' };
-import { examples } from './examples.ts';
+import { examples, untidy } from './examples.ts';
 import { Builder, nameProblem } from './project.ts';
 
 bindings.initSync({
@@ -13,7 +13,7 @@ bindings.initSync({
 });
 const builder = new Builder(bindings, runtime);
 
-for (const { label, files } of examples)
+for (const { label, files } of examples.filter((example) => example !== untidy))
 	test(`the example "${label}" builds without problems and is formatted`, async () => {
 		const build = await builder.build(files);
 		assert.deepEqual(
@@ -24,6 +24,15 @@ for (const { label, files } of examples)
 		for (const file of files)
 			if (!file.name.endsWith('.json')) assert.equal(builder.format(file), file.text);
 	});
+
+test('the untidy example runs, has findings and changes when formatted', async () => {
+	const [file] = untidy.files;
+	const { files, modules } = await builder.build(untidy.files);
+	const rules = files['App.svelte']!.problems.map(({ rule }) => rule);
+	assert.deepEqual(rules, ['no-unused-vars', 'svelte/button-has-type']);
+	assert.notEqual(modules, undefined);
+	assert.notEqual(builder.format(file!), file!.text);
+});
 
 test('strips types, and links a component to a stylesheet, data and a script', async () => {
 	const { modules, files } = await builder.build([

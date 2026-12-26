@@ -1,7 +1,36 @@
 import type { ProjectFile } from './project.ts';
 
-/** The projects the playground opens with. Each one lints without findings. */
-export const examples: { label: string; files: ProjectFile[] }[] = [
+type Example = { label: string; files: ProjectFile[] };
+
+/** An example with lint findings and uneven formatting, to try both tools on. */
+export const untidy: Example = {
+	label: 'Lint and format',
+	files: [
+		{
+			name: 'App.svelte',
+			text: `<script>
+    let items = $state(['Lint', "Format"])
+  let unused = 1
+</script>
+
+<ul>
+{#each items as item}
+    <li>{item}</li>
+{/each}
+</ul>
+
+<button   onclick={()=>items.push('Compile')}>Add an item</button>
+
+<style>
+ul{padding:0}
+</style>
+`,
+		},
+	],
+};
+
+/** The projects the playground opens with. Only `untidy` has findings. */
+export const examples: Example[] = [
 	{
 		label: 'Two components',
 		files: [
@@ -71,6 +100,7 @@ export const examples: { label: string; files: ProjectFile[] }[] = [
 			},
 		],
 	},
+	untidy,
 	{
 		label: 'Shared state in a module',
 		files: [

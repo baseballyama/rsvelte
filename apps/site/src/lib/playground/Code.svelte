@@ -134,7 +134,7 @@
 	const mount = (node: HTMLElement) => untrack(() => create(node));
 
 	// The states of the files that are not on show.
-	const states = new Map<string, EditorState>();
+	const states: Record<string, EditorState> = {};
 	let shown = untrack(() => file);
 
 	function createState(): EditorState {
@@ -204,8 +204,8 @@
 	$effect(() => {
 		if (!view) return;
 		if (file !== shown) {
-			states.set(shown, view.state);
-			view.setState(states.get(file) ?? createState());
+			states[shown] = view.state;
+			view.setState(states[file] ?? createState());
 			shown = file;
 		}
 		if (value !== view.state.doc.toString())

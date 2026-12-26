@@ -1,8 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { pushState, replaceState } from '$app/navigation';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import Code from '#lib/playground/Code.svelte';
 	import FileTabs from '#lib/playground/FileTabs.svelte';
+	import Panel from '#lib/playground/Panel.svelte';
 	import Preview from '#lib/playground/Preview.svelte';
 	import Split from '#lib/playground/Split.svelte';
 	import { Compiler } from '#lib/playground/compiler.ts';
@@ -97,7 +99,7 @@
 		if (!example) return;
 		address = await encodeProject(example.files);
 		// A new history entry, so Back returns to the project before.
-		pushState(`#${address}`, {});
+		await goto(resolve(`/playground#${address}`), { shallow: true });
 		open(example.files);
 	}
 
@@ -145,7 +147,7 @@
 			const untouched = !address && encoded === (await encodeProject(examples[0]!.files));
 			if (stale || untouched || encoded === address) return;
 			address = encoded;
-			replaceState(`#${encoded}`, {});
+			await goto(resolve(`/playground#${encoded}`), { shallow: true, replace: true });
 		}, 400);
 		return () => {
 			stale = true;
@@ -155,7 +157,7 @@
 
 	async function copyLink() {
 		address = await encodeProject($state.snapshot(files));
-		replaceState(`#${address}`, {});
+		await goto(resolve(`/playground#${address}`), { shallow: true, replace: true });
 		try {
 			await navigator.clipboard.writeText(location.href);
 			notice = { text: 'Link copied.' };
@@ -232,12 +234,15 @@
 	<h1>Playground</h1>
 
 	<div class="toolbar">
-		<select aria-label="Open an example" onchange={(event) => openExample(event.currentTarget)}>
-			<option value="">Examples</option>
-			{#each examples as example, i (example.label)}
-				<option value={i}>{example.label}</option>
-			{/each}
-		</select>
+		<div class="examples">
+			<select aria-label="Open an example" onchange={(event) => openExample(event.currentTarget)}>
+				<option value="">Examples</option>
+				{#each examples as example, i (example.label)}
+					<option value={i}>{example.label}</option>
+				{/each}
+			</select>
+			<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" /></svg>
+		</div>
 
 		<div class="views" role="group" aria-label="Pane">
 			<button type="button" aria-pressed={view === 'left'} onclick={() => (view = 'left')}>
@@ -293,8 +298,15 @@
 							/>
 						{/key}
 					</div>
-					{#if listed.length}
-						<ul class="problems" aria-label="Problems">
+					<Panel
+						label="Problems"
+						count={listed.length}
+						important
+						empty={build
+							? 'rsvelte lint found nothing to fix. It runs as you type.'
+							: 'Loading rsvelte…'}
+					>
+						<ul class="problems">
 							{#each listed as { name, problem }, i (i)}
 								<li>
 									<button type="button" onclick={() => show(name, problem.start)}>
@@ -306,7 +318,7 @@
 								</li>
 							{/each}
 						</ul>
-					{/if}
+					</Panel>
 				</div>
 			{/snippet}
 
@@ -395,10 +407,6 @@
 			{:else if notice}
 				{notice.text}
 				{#if notice.undo}<button type="button" onclick={notice.undo}>Undo</button>{/if}
-			{:else if build}
-				{listed.length === 0
-					? 'No problems'
-					: `${listed.length} ${listed.length === 1 ? 'problem' : 'problems'}`}
 			{/if}
 		</div>
 		{#if build && loaded}
@@ -474,8 +482,32 @@
 		border-color: var(--faint);
 	}
 
-	.toolbar select {
-		width: 8.5rem;
+	.examples {
+		position: relative;
+
+		select {
+			/* The browser's own arrow and inset do not match the buttons. */
+			appearance: none;
+			width: 7.5rem;
+			margin: 0;
+			padding-right: 2rem;
+			line-height: 1;
+			text-overflow: ellipsis;
+			cursor: pointer;
+		}
+
+		svg {
+			position: absolute;
+			top: 50%;
+			right: 0.7rem;
+			width: 0.75rem;
+			height: 0.75rem;
+			translate: 0 -50%;
+			fill: none;
+			stroke: var(--muted);
+			stroke-width: 1.5;
+			pointer-events: none;
+		}
 	}
 
 	.actions {
@@ -636,12 +668,8 @@
 	}
 
 	.problems {
-		flex: none;
-		max-height: 30%;
 		margin: 0;
-		overflow: auto;
 		padding: 0.25rem 0;
-		border-top: 1px solid var(--line);
 		font-size: 0.82rem;
 		line-height: 1.5;
 		list-style: none;
@@ -726,10 +754,6 @@
 	@media (max-width: 50rem) {
 		.views {
 			display: flex;
-		}
-
-		.toolbar select {
-			width: 6.5rem;
 		}
 
 		.version {
