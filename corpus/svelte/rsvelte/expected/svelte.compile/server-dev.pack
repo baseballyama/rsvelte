@@ -98395,6 +98395,2368 @@ export default Value_ends_outside_strings_and_urls;
 	}
 }
 
+=== 1552 pattern/deep-runes-and-patterns/assign-pattern.svelte	js
+Assign_pattern[$.FILENAME] = 'pattern/deep-runes-and-patterns/assign-pattern.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Assign_pattern($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let a = 0;
+			let b = void 0;
+			let c;
+
+			function f(o) {
+				({ a, b = a } = o);
+				[a, b] = [b, a];
+				({ x: { a } = {}, y: [b = a] = [] } = o);
+
+				const r = { a } = o;
+
+				if ({ a } = o) {}
+
+				return [a, c] = o;
+			}
+
+			function g(o) {
+				o = 1;
+				({ a } = o);
+				({ c } = o);
+			}
+
+			function* h(o) {
+				({
+					[yield]: ({
+						set value($$value) {
+							a = $$value;
+						}
+					}).value,
+					c,
+					b: ({
+						set value($$value) {
+							b = $$value;
+						}
+					}).value = a
+				} = o);
+
+				({
+					a: ({
+						set value($$value) {
+							a = $$value;
+						}
+					}).value,
+
+					b: [
+						({
+							set value($$value) {
+								b = $$value;
+							}
+						}).value
+					],
+					...c
+				} = o);
+
+				[o.x, a] = o;
+
+				const k = () => {
+					({
+						a: ({
+							set value($$value) {
+								a = $$value;
+							}
+						}).value
+					} = o);
+				};
+			}
+
+			async function i(o) {
+				({ a = await 1 } = o);
+				({ x: { a } = await 2 } = o);
+			}
+
+			$$renderer.push(`<!---->${$.escape(a)}${$.escape(b)}`);
+		},
+		Assign_pattern
+	);
+}
+
+Assign_pattern.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Assign_pattern;
+=== 887 pattern/deep-runes-and-patterns/await-state-in-default.svelte	js
+Await_state_in_default[$.FILENAME] = 'pattern/deep-runes-and-patterns/await-state-in-default.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Await_state_in_default($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let n = 0;
+
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 4, 0);
+			$$renderer.push(`</button>`);
+			$.pop_element();
+
+			$.await($$renderer, foo, () => {}, ({ a = n, b = a, c: { d } = {} }) => {
+				$$renderer.push(`${$.escape(a)}${$.escape(b)}${$.escape(d)}`);
+			});
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Await_state_in_default
+	);
+}
+
+Await_state_in_default.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Await_state_in_default;
+=== 360 pattern/deep-runes-and-patterns/await-state-in-default.svelte	warnings.json
+[
+	{
+		"code": "a11y_consider_explicit_label",
+		"message": "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 38
+		},
+		"end": {
+			"line": 4,
+			"column": 37,
+			"character": 75
+		}
+	}
+]
+
+=== 1060 pattern/deep-runes-and-patterns/bind-this-member.svelte	js
+Bind_this_member[$.FILENAME] = 'pattern/deep-runes-and-patterns/bind-this-member.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Bind_this_member($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let o = { a: {} };
+			let p = {};
+
+			$$renderer.push(`<div>`);
+			$.push_element($$renderer, 'div', 5, 0);
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			Foo($$renderer, {});
+			$$renderer.push(`<!----><!--[-->`);
+
+			const each_array = $.ensure_array_like(o.l);
+
+			for (let i = 0, $$length = each_array.length; i < $$length; i++) {
+				let item = each_array[i];
+
+				$$renderer.push(`<div>`);
+				$.push_element($$renderer, 'div', 5, 79);
+				$$renderer.push(`</div>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Bind_this_member
+	);
+}
+
+Bind_this_member.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Bind_this_member;
+=== 262 pattern/deep-runes-and-patterns/catch-await.svelte	error.json
+{
+	"code": "block_invalid_await",
+	"message": "Cannot use `await` in a block binding pattern\nhttps://svelte.dev/e/block_invalid_await",
+	"start": {
+		"line": 1,
+		"column": 30,
+		"character": 30
+	},
+	"end": {
+		"line": 1,
+		"column": 45,
+		"character": 45
+	}
+}
+
+=== 1397 pattern/deep-runes-and-patterns/class-chain.svelte	js
+Class_chain[$.FILENAME] = 'pattern/deep-runes-and-patterns/class-chain.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Class_chain($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class A {
+				#v;
+
+				get v() {
+					return this.#v();
+				}
+
+				set v($$value) {
+					return this.#v($$value);
+				}
+
+				#a = 0;
+				#b = $.derived(() => this.#a);
+				#_a = 1;
+				#r = {};
+				#d = $.derived(() => later());
+
+				get d() {
+					return this.#d();
+				}
+
+				set d($$value) {
+					return this.#d($$value);
+				}
+
+				#e = $.derived(() => ({}));
+
+				get e() {
+					return this.#e();
+				}
+
+				set e($$value) {
+					return this.#e($$value);
+				}
+
+				f = [];
+				static s = {};
+				static t = void 0;
+
+				constructor(o) {
+					this.x = o;
+					this.#c = $.derived(() => ({ o }));
+					this.#v = $.derived(() => later());
+					o?.#a;
+					o?.#a.y;
+					this.#a?.z;
+					o?.#b();
+				}
+
+				#c;
+
+				m(o) {
+					o?.#a;
+					o?.#a.b;
+					o?.x.#a;
+					o.y?.().#b();
+					(o?.x).#a;
+					this.#a?.#r;
+					o?.#b()();
+					o?.#r?.q;
+
+					return o?.#a;
+				}
+			}
+
+			function later() {}
+		},
+		Class_chain
+	);
+}
+
+Class_chain.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Class_chain;
+=== 401 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	error.json
+{
+	"code": "state_invalid_placement",
+	"message": "`$state(...)` can only be used as a variable declaration initializer, a class field declaration, or the first assignment to a class field at the top level of the constructor.\nhttps://svelte.dev/e/state_invalid_placement",
+	"start": {
+		"line": 6,
+		"column": 27,
+		"character": 103
+	},
+	"end": {
+		"line": 6,
+		"column": 36,
+		"character": 112
+	}
+}
+
+=== 702 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	js
+Class_constructor_parameter_shadow[$.FILENAME] = 'pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Class_constructor_parameter_shadow($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class A {
+				constructor($state) {
+					this.x = $state(1);
+				}
+			}
+		},
+		Class_constructor_parameter_shadow
+	);
+}
+
+Class_constructor_parameter_shadow.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Class_constructor_parameter_shadow;
+=== 970 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	js
+Class_writes_state_receiver[$.FILENAME] = 'pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Class_writes_state_receiver($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let s = new Map();
+			let p = $.derived(() => s);
+
+			class A {
+				#a = 0;
+				#d = $.derived(() => 1);
+
+				m() {
+					s.#a += 1;
+
+					({
+						source: p().#d,
+						get value() {
+							return this.source();
+						},
+
+						set value($$value) {
+							this.source($$value);
+						}
+					}).value += 1;
+
+					s.#a++;
+					p().#d();
+				}
+			}
+
+			function up() {
+				s = 1;
+			}
+		},
+		Class_writes_state_receiver
+	);
+}
+
+Class_writes_state_receiver.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Class_writes_state_receiver;
+=== 1859 pattern/deep-runes-and-patterns/class-writes.svelte	js
+Class_writes[$.FILENAME] = 'pattern/deep-runes-and-patterns/class-writes.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Class_writes($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class A {
+				#a = 0;
+				#r;
+				#d = $.derived(() => 1);
+				#e = $.derived(() => ({}));
+
+				constructor(o) {
+					this.#a += 1;
+					this.#a ||= {};
+					o.#a = {};
+					o.p.#a++;
+					this.#a++;
+					this.#d(2);
+
+					((o) => {
+						var $$array = $.to_array(o, 2);
+
+						this.#a = $$array[0];
+						this.#d($$array[1]);
+					})(o);
+				}
+
+				m(o, k) {
+					this.#a = {};
+					this.#a += {};
+					this.#a ??= {};
+					o.#a = 1;
+					o.#a -= 1;
+					o.f().#a += 1;
+					o.f().#a ??= {};
+					o.f().#r ??= {};
+					o.f().#d(1);
+
+					({
+						source: o.f().#d,
+						get value() {
+							return this.source();
+						},
+
+						set value($$value) {
+							this.source($$value);
+						}
+					}).value += 1;
+
+					({
+						source: o.f().#d,
+						get value() {
+							return this.source();
+						},
+
+						set value($$value) {
+							this.source($$value);
+						}
+					}).value ||= k();
+
+					this.#d(null);
+					this.#d(this.#d() + 1);
+					this.#d() ?? this.#d(k());
+					$.update_derived(this.#d);
+					$.update_derived_pre(o.f().#d, -1);
+					o.f().#a++;
+					--o.#a;
+					o.#e({});
+					o.#e() && o.#e({});
+
+					({
+						source: o.f().#e,
+						get value() {
+							return this.source();
+						},
+
+						set value($$value) {
+							this.source($$value);
+						}
+					}).value &&= {};
+
+					(o.f().#a = o.x, this.#d($.fallback(o.y, k, true)));
+				}
+			}
+		},
+		Class_writes
+	);
+}
+
+Class_writes.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Class_writes;
+=== 998 pattern/deep-runes-and-patterns/const-tag-decl.svelte	js
+Const_tag_decl[$.FILENAME] = 'pattern/deep-runes-and-patterns/const-tag-decl.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Const_tag_decl($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			if (x) {
+				$$renderer.push('<!--[0-->');
+
+				let tmp = foo(),
+					a = tmp.a,
+					$$object = $.fallback(tmp.b, () => ({}), true),
+					c = $$object.c;
+
+				let d = {};
+				let e = $.derived(() => a.e);
+
+				$$renderer.push(`<button>`);
+				$.push_element($$renderer, 'button', 1, 104);
+				$$renderer.push(`${$.escape(a)}${$.escape(c)}${$.escape(d)}${$.escape(e())}</button>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Const_tag_decl
+	);
+}
+
+Const_tag_decl.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Const_tag_decl;
+=== 843 pattern/deep-runes-and-patterns/deep-const.svelte	js
+Deep_const[$.FILENAME] = 'pattern/deep-runes-and-patterns/deep-const.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Deep_const($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(items);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let item = each_array[$$index];
+				const x = { item };
+				const { y } = item;
+
+				$$renderer.push(`<!---->${$.escape(x.item)}${$.escape(y)}`);
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Deep_const
+	);
+}
+
+Deep_const.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Deep_const;
+=== 747 pattern/deep-runes-and-patterns/deep-const.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 21,
+			"character": 21
+		},
+		"end": {
+			"line": 1,
+			"column": 55,
+			"character": 55
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 55,
+			"character": 55
+		},
+		"end": {
+			"line": 1,
+			"column": 89,
+			"character": 89
+		}
+	}
+]
+
+=== 1088 pattern/deep-runes-and-patterns/deep-decl.svelte	js
+Deep_decl[$.FILENAME] = 'pattern/deep-runes-and-patterns/deep-decl.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Deep_decl($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let a = {};
+			let b = 1;
+			let c = void 0;
+			let d = $.derived(() => ({ a }));
+			let e = $.derived(() => 1);
+			let f = $.derived(() => a);
+
+			const tmp = { g: 1 },
+				g = tmp.g,
+				h = $.fallback(tmp.h, g);
+
+			function up() {
+				a = {};
+				b = 2;
+				c = 3;
+				d({});
+				d(d() + 1);
+				d(d() ?? []);
+				e(foo);
+				f(3);
+				d().x = 1;
+			}
+
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 11, 0);
+			$$renderer.push(`${$.escape(a)}${$.escape(b)}${$.escape(c)}${$.escape(d())}${$.escape(e())}${$.escape(f())}${$.escape(g)}${$.escape(h)}</button>`);
+			$.pop_element();
+		},
+		Deep_decl
+	);
+}
+
+Deep_decl.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Deep_decl;
+=== 1136 pattern/deep-runes-and-patterns/deep-expr.svelte	js
+Deep_expr[$.FILENAME] = 'pattern/deep-runes-and-patterns/deep-expr.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Deep_expr($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let a = 0;
+			let x = foo({ a }, 1, void 0);
+
+			(0, foo)();
+			(0, foo.bar)(1);
+			(0, 'x')();
+			(0, foo.bar)`x`;
+			delete (0, foo.x);
+			delete (0, (1, 2));
+
+			let y = [];
+			let z = $.derived(() => ({ a }));
+
+			function up() {
+				a++;
+				y = 1;
+				x = a;
+			}
+
+			$$renderer.push(`<button${$.attr('title', 1)}>`);
+			$.push_element($$renderer, 'button', 14, 0);
+			$$renderer.push(`${$.escape(x)}${$.escape(y)}${$.escape(z())}${$.escape(({ a }).a)}</button>`);
+			$.pop_element();
+			Foo($$renderer, $.spread_props([{ p: {}, q: 1 }, {}]));
+			$$renderer.push(`<!---->`);
+			$.validate_snippet(foo)($$renderer, {});
+			$$renderer.push(`<!---->`);
+		},
+		Deep_expr
+	);
+}
+
+Deep_expr.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Deep_expr;
+=== 701 pattern/deep-runes-and-patterns/deep-expr.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `a`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 3,
+			"column": 26,
+			"character": 54
+		},
+		"end": {
+			"line": 3,
+			"column": 27,
+			"character": 55
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`x` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 3,
+			"column": 4,
+			"character": 32
+		},
+		"end": {
+			"line": 3,
+			"column": 5,
+			"character": 33
+		}
+	}
+]
+
+=== 706 pattern/deep-runes-and-patterns/deep-refs.svelte	js
+Deep_refs[$.FILENAME] = 'pattern/deep-runes-and-patterns/deep-refs.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Deep_refs($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let a = {};
+			let b = $.derived(() => a);
+			let c = a;
+			let d = 0;
+			let e = d;
+
+			foo(d, b());
+
+			function up() {
+				d++;
+			}
+
+			$$renderer.push(`<!---->${$.escape(a)}${$.escape(b())}${$.escape(c)}${$.escape(e)}`);
+		},
+		Deep_refs
+	);
+}
+
+Deep_refs.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Deep_refs;
+=== 1066 pattern/deep-runes-and-patterns/deep-refs.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `d`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 6,
+			"column": 20,
+			"character": 123
+		},
+		"end": {
+			"line": 6,
+			"column": 21,
+			"character": 124
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `d`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 7,
+			"column": 4,
+			"character": 131
+		},
+		"end": {
+			"line": 7,
+			"column": 5,
+			"character": 132
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `b`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 7,
+			"column": 7,
+			"character": 134
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 135
+		}
+	}
+]
+
+=== 665 pattern/deep-runes-and-patterns/derived-async-default.svelte	js
+Derived_async_default[$.FILENAME] = 'pattern/deep-runes-and-patterns/derived-async-default.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Derived_async_default($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let a = $.derived(() => $.fallback(foo.a, async () => await 1));
+
+			$$renderer.push(`<!---->${$.escape(a())}`);
+		},
+		Derived_async_default
+	);
+}
+
+Derived_async_default.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Derived_async_default;
+=== 346 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	error.json
+{
+	"code": "derived_invalid_await",
+	"message": "Cannot use `await` in the destructuring pattern of a derived declaration. Move the `await` into the derived expression instead\nhttps://svelte.dev/e/derived_invalid_await",
+	"start": {
+		"line": 2,
+		"column": 4,
+		"character": 13
+	},
+	"end": {
+		"line": 2,
+		"column": 19,
+		"character": 28
+	}
+}
+
+=== 261 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	error.json
+{
+	"code": "rune_missing_parentheses",
+	"message": "Cannot use rune without parentheses\nhttps://svelte.dev/e/rune_missing_parentheses",
+	"start": {
+		"line": 2,
+		"column": 4,
+		"character": 13
+	},
+	"end": {
+		"line": 2,
+		"column": 17,
+		"character": 26
+	}
+}
+
+=== 292 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	error.json
+{
+	"code": "rune_invalid_arguments_length",
+	"message": "`$derived.deep` must be called with exactly one argument\nhttps://svelte.dev/e/rune_invalid_arguments_length",
+	"start": {
+		"line": 2,
+		"column": 8,
+		"character": 17
+	},
+	"end": {
+		"line": 2,
+		"column": 23,
+		"character": 32
+	}
+}
+
+=== 405 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	error.json
+{
+	"code": "state_invalid_placement",
+	"message": "`$derived.deep(...)` can only be used as a variable declaration initializer, a class field declaration, or the first assignment to a class field at the top level of the constructor.\nhttps://svelte.dev/e/state_invalid_placement",
+	"start": {
+		"line": 2,
+		"column": 4,
+		"character": 13
+	},
+	"end": {
+		"line": 2,
+		"column": 20,
+		"character": 29
+	}
+}
+
+=== 1565 pattern/deep-runes-and-patterns/derived-destructure.svelte	js
+Derived_destructure[$.FILENAME] = 'pattern/deep-runes-and-patterns/derived-destructure.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Derived_destructure($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let $$d = $.derived(() => foo()),
+				$$derived_array = $.derived(() => $.to_array($.fallback($$d().d, () => [], true), 2)),
+				b = $.derived(() => $.fallback($.fallback($$d().a, () => ({}), true).b, 1)),
+				c = $.derived(() => $.fallback($.fallback($$d().a, () => ({}), true).c, b())),
+				e = $.derived(() => $$derived_array()[0]),
+				f = $.derived(() => $.fallback($$derived_array()[1], e()));
+
+			let $$d_1 = $.derived(() => foo()),
+				$$derived_array_1 = $.derived(() => $.to_array($$d_1().y, 1)),
+				x = $.derived(() => $$d_1().x),
+				z = $.derived(() => $$derived_array_1()[0]);
+
+			let $$d_2 = $.derived(() => foo()),
+				$$derived_array_2 = $.derived(() => $.to_array($.fallback($$d_2().q, () => [1], true), 1)),
+				p = $.derived(() => $$d_2().p),
+				r = $.derived(() => $$derived_array_2()[0]);
+
+			let s = $.derived(() => p().s);
+
+			$$renderer.push(`<!---->${$.escape(b())}${$.escape(c())}${$.escape(e())}${$.escape(f())}${$.escape(x())}${$.escape(z())}${$.escape(p())}${$.escape(r())}${$.escape(s())}`);
+		},
+		Derived_destructure
+	);
+}
+
+Derived_destructure.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Derived_destructure;
+=== 705 pattern/deep-runes-and-patterns/derived-destructure.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `b`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 2,
+			"column": 22,
+			"character": 31
+		},
+		"end": {
+			"line": 2,
+			"column": 23,
+			"character": 32
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `e`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 2,
+			"column": 43,
+			"character": 52
+		},
+		"end": {
+			"line": 2,
+			"column": 44,
+			"character": 53
+		}
+	}
+]
+
+=== 963 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	js
+Derived_store_beside_module_rune[$.FILENAME] = 'pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { derived } from './x';
+
+const a = $.derived(() => 1);
+
+export const b = () => a();
+
+function Derived_store_beside_module_rune($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			var $$store_subs;
+			let c = $.store_get($$store_subs ??= {}, '$derived', derived);
+
+			$$renderer.push(`<!---->${$.escape($.store_get($$store_subs ??= {}, '$derived', derived))}${$.escape(c)}`);
+
+			if ($$store_subs) $.unsubscribe_stores($$store_subs);
+		},
+		Derived_store_beside_module_rune
+	);
+}
+
+Derived_store_beside_module_rune.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Derived_store_beside_module_rune;
+=== 845 pattern/deep-runes-and-patterns/each-async-default.svelte	js
+Each_async_default[$.FILENAME] = 'pattern/deep-runes-and-patterns/each-async-default.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Each_async_default($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(foo);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let { a = async () => await 1 } = each_array[$$index];
+
+				$$renderer.push(`<!---->${$.escape(a)}`);
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Each_async_default
+	);
+}
+
+Each_async_default.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Each_async_default;
+=== 262 pattern/deep-runes-and-patterns/each-await.svelte	error.json
+{
+	"code": "block_invalid_await",
+	"message": "Cannot use `await` in a block binding pattern\nhttps://svelte.dev/e/block_invalid_await",
+	"start": {
+		"line": 1,
+		"column": 14,
+		"character": 14
+	},
+	"end": {
+		"line": 1,
+		"column": 29,
+		"character": 29
+	}
+}
+
+=== 1092 pattern/deep-runes-and-patterns/each-deep.svelte	js
+Each_deep[$.FILENAME] = 'pattern/deep-runes-and-patterns/each-deep.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+$.prevent_snippet_stringification(s);
+
+function s($$renderer, { c = {} }, d = {}) {
+	$.validate_snippet_args($$renderer);
+	$$renderer.push(`<!---->${$.escape(c)}${$.escape(d)}`);
+}
+
+function Each_deep($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(foo);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let { a = {} } = each_array[$$index];
+
+				$$renderer.push(`<!---->${$.escape(a)}`);
+			}
+
+			$$renderer.push(`<!--]-->`);
+
+			$.await($$renderer, foo, () => {}, ({ b = {} }) => {
+				$$renderer.push(`${$.escape(b)}`);
+			});
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Each_deep
+	);
+}
+
+Each_deep.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Each_deep;
+=== 401 pattern/deep-runes-and-patterns/each-rune.svelte	error.json
+{
+	"code": "state_invalid_placement",
+	"message": "`$derived(...)` can only be used as a variable declaration initializer, a class field declaration, or the first assignment to a class field at the top level of the constructor.\nhttps://svelte.dev/e/state_invalid_placement",
+	"start": {
+		"line": 1,
+		"column": 20,
+		"character": 20
+	},
+	"end": {
+		"line": 1,
+		"column": 31,
+		"character": 31
+	}
+}
+
+=== 1100 pattern/deep-runes-and-patterns/each-state-in-default.svelte	js
+Each_state_in_default[$.FILENAME] = 'pattern/deep-runes-and-patterns/each-state-in-default.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Each_state_in_default($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let n = 0;
+			let m = $.derived(() => n);
+
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 5, 0);
+			$$renderer.push(`</button>`);
+			$.pop_element();
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(foo);
+
+			for (let i = 0, $$length = each_array.length; i < $$length; i++) {
+				let { a = n, b = a, c: { d = m() } = {}, e: [g = b] = [] } = each_array[i];
+
+				$$renderer.push(`<!---->${$.escape(a)}${$.escape(b)}${$.escape(d)}${$.escape(g)}${$.escape(i)}`);
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Each_state_in_default
+	);
+}
+
+Each_state_in_default.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Each_state_in_default;
+=== 360 pattern/deep-runes-and-patterns/each-state-in-default.svelte	warnings.json
+[
+	{
+		"code": "a11y_consider_explicit_label",
+		"message": "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 59
+		},
+		"end": {
+			"line": 5,
+			"column": 37,
+			"character": 96
+		}
+	}
+]
+
+=== 949 pattern/deep-runes-and-patterns/each-store.svelte	js
+Each_store[$.FILENAME] = 'pattern/deep-runes-and-patterns/each-store.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { w } from './x';
+
+function Each_store($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			var $$store_subs;
+
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like($.store_get($$store_subs ??= {}, '$w', w));
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let { a = 1, b: [c] = [] } = each_array[$$index];
+
+				$$renderer.push(`<!---->${$.escape(a)}${$.escape(c)}`);
+			}
+
+			$$renderer.push(`<!--]-->`);
+
+			if ($$store_subs) $.unsubscribe_stores($$store_subs);
+		},
+		Each_store
+	);
+}
+
+Each_store.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Each_store;
+=== 534 pattern/deep-runes-and-patterns/focused-bindings.svelte	js
+Focused_bindings[$.FILENAME] = 'pattern/deep-runes-and-patterns/focused-bindings.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Focused_bindings($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let o = {};
+		},
+		Focused_bindings
+	);
+}
+
+Focused_bindings.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Focused_bindings;
+=== 7828 pattern/deep-runes-and-patterns/media-autoplay.svelte	js
+Media_autoplay[$.FILENAME] = 'pattern/deep-runes-and-patterns/media-autoplay.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Media_autoplay($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { m, o } = $$props;
+			const t = true;
+			const f = false;
+			const e = '';
+			let s = false;
+
+			$$renderer.push(`<audio src="x" autoplay="">`);
+			$.push_element($$renderer, 'audio', 6, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x" autoplay="" muted="">`);
+			$.push_element($$renderer, 'audio', 7, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x" autoplay="" muted="">`);
+			$.push_element($$renderer, 'audio', 8, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x" autoplay="">`);
+			$.push_element($$renderer, 'audio', 9, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x"${$.attr('autoplay', true, true)}>`);
+			$.push_element($$renderer, 'audio', 10, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x"${$.attr('autoplay', false, true)}>`);
+			$.push_element($$renderer, 'audio', 11, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x"${$.attr('autoplay', f, true)}>`);
+			$.push_element($$renderer, 'audio', 12, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x"${$.attr('autoplay', e, true)}>`);
+			$.push_element($$renderer, 'audio', 13, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x"${$.attr('autoplay', t, true)}>`);
+			$.push_element($$renderer, 'audio', 14, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x"${$.attr('autoplay', m, true)}>`);
+			$.push_element($$renderer, 'audio', 15, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x" autoplay=""${$.attr('muted', m, true)}>`);
+			$.push_element($$renderer, 'audio', 16, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x" autoplay=""${$.attr('muted', false, true)}>`);
+			$.push_element($$renderer, 'audio', 17, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x" autoplay=""${$.attr('muted', e, true)}>`);
+			$.push_element($$renderer, 'audio', 18, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio${$.attributes({ src: 'x', autoplay: true, ...o })}>`);
+			$.push_element($$renderer, 'audio', 19, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x" autoplay="">`);
+			$.push_element($$renderer, 'audio', 20, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x" autoplay="">`);
+			$.push_element($$renderer, 'audio', 21, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x" autoplay="" muted="">`);
+			$.push_element($$renderer, 'audio', 22, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x"${$.attr('autoplay', `a${$.stringify(m)}`, true)}>`);
+			$.push_element($$renderer, 'audio', 23, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x" autoplay=""${$.attr('muted', `a${$.stringify(m)}`, true)}>`);
+			$.push_element($$renderer, 'audio', 24, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x" autoplay="" muted="false">`);
+			$.push_element($$renderer, 'audio', 25, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <audio src="x" autoplay="" aria-hidden="true">`);
+			$.push_element($$renderer, 'audio', 26, 0);
+			$$renderer.push(`</audio>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x" autoplay="">`);
+			$.push_element($$renderer, 'video', 27, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x" autoplay="" muted="">`);
+			$.push_element($$renderer, 'video', 28, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x" autoplay="" muted="">`);
+			$.push_element($$renderer, 'video', 29, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x" autoplay="">`);
+			$.push_element($$renderer, 'video', 30, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x"${$.attr('autoplay', true, true)}>`);
+			$.push_element($$renderer, 'video', 31, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x"${$.attr('autoplay', false, true)}>`);
+			$.push_element($$renderer, 'video', 32, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x"${$.attr('autoplay', f, true)}>`);
+			$.push_element($$renderer, 'video', 33, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x"${$.attr('autoplay', e, true)}>`);
+			$.push_element($$renderer, 'video', 34, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x"${$.attr('autoplay', t, true)}>`);
+			$.push_element($$renderer, 'video', 35, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x"${$.attr('autoplay', m, true)}>`);
+			$.push_element($$renderer, 'video', 36, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x" autoplay=""${$.attr('muted', m, true)}>`);
+			$.push_element($$renderer, 'video', 37, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x" autoplay=""${$.attr('muted', false, true)}>`);
+			$.push_element($$renderer, 'video', 38, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x" autoplay=""${$.attr('muted', e, true)}>`);
+			$.push_element($$renderer, 'video', 39, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video${$.attributes({ src: 'x', autoplay: true, ...o })}>`);
+			$.push_element($$renderer, 'video', 40, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x" autoplay="">`);
+			$.push_element($$renderer, 'video', 41, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x" autoplay="">`);
+			$.push_element($$renderer, 'video', 42, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x" autoplay="" muted="">`);
+			$.push_element($$renderer, 'video', 43, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x"${$.attr('autoplay', `a${$.stringify(m)}`, true)}>`);
+			$.push_element($$renderer, 'video', 44, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x" autoplay=""${$.attr('muted', `a${$.stringify(m)}`, true)}>`);
+			$.push_element($$renderer, 'video', 45, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x" autoplay="" muted="false">`);
+			$.push_element($$renderer, 'video', 46, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x" autoplay="" aria-hidden="true">`);
+			$.push_element($$renderer, 'video', 47, 0);
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 47, 51);
+			$$renderer.push(`</button>`);
+			$.pop_element();
+		},
+		Media_autoplay
+	);
+}
+
+Media_autoplay.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Media_autoplay;
+=== 10021 pattern/deep-runes-and-patterns/media-autoplay.svelte	warnings.json
+[
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 6,
+			"column": 0,
+			"character": 102
+		},
+		"end": {
+			"line": 6,
+			"column": 32,
+			"character": 134
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 9,
+			"column": 0,
+			"character": 216
+		},
+		"end": {
+			"line": 9,
+			"column": 35,
+			"character": 251
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 10,
+			"column": 0,
+			"character": 252
+		},
+		"end": {
+			"line": 10,
+			"column": 39,
+			"character": 291
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 13,
+			"column": 0,
+			"character": 370
+		},
+		"end": {
+			"line": 13,
+			"column": 36,
+			"character": 406
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 14,
+			"column": 0,
+			"character": 407
+		},
+		"end": {
+			"line": 14,
+			"column": 38,
+			"character": 445
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 15,
+			"column": 0,
+			"character": 446
+		},
+		"end": {
+			"line": 15,
+			"column": 36,
+			"character": 482
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 17,
+			"column": 0,
+			"character": 526
+		},
+		"end": {
+			"line": 17,
+			"column": 46,
+			"character": 572
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 20,
+			"column": 0,
+			"character": 656
+		},
+		"end": {
+			"line": 20,
+			"column": 47,
+			"character": 703
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 21,
+			"column": 0,
+			"character": 704
+		},
+		"end": {
+			"line": 21,
+			"column": 32,
+			"character": 736
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 23,
+			"column": 0,
+			"character": 779
+		},
+		"end": {
+			"line": 23,
+			"column": 39,
+			"character": 818
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 26,
+			"column": 0,
+			"character": 912
+		},
+		"end": {
+			"line": 26,
+			"column": 51,
+			"character": 963
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 27,
+			"column": 0,
+			"character": 964
+		},
+		"end": {
+			"line": 27,
+			"column": 32,
+			"character": 996
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 27,
+			"column": 0,
+			"character": 964
+		},
+		"end": {
+			"line": 27,
+			"column": 32,
+			"character": 996
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 30,
+			"column": 0,
+			"character": 1078
+		},
+		"end": {
+			"line": 30,
+			"column": 35,
+			"character": 1113
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 30,
+			"column": 0,
+			"character": 1078
+		},
+		"end": {
+			"line": 30,
+			"column": 35,
+			"character": 1113
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 31,
+			"column": 0,
+			"character": 1114
+		},
+		"end": {
+			"line": 31,
+			"column": 39,
+			"character": 1153
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 31,
+			"column": 0,
+			"character": 1114
+		},
+		"end": {
+			"line": 31,
+			"column": 39,
+			"character": 1153
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 32,
+			"column": 0,
+			"character": 1154
+		},
+		"end": {
+			"line": 32,
+			"column": 40,
+			"character": 1194
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 33,
+			"column": 0,
+			"character": 1195
+		},
+		"end": {
+			"line": 33,
+			"column": 36,
+			"character": 1231
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 34,
+			"column": 0,
+			"character": 1232
+		},
+		"end": {
+			"line": 34,
+			"column": 36,
+			"character": 1268
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 34,
+			"column": 0,
+			"character": 1232
+		},
+		"end": {
+			"line": 34,
+			"column": 36,
+			"character": 1268
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 35,
+			"column": 0,
+			"character": 1269
+		},
+		"end": {
+			"line": 35,
+			"column": 38,
+			"character": 1307
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 35,
+			"column": 0,
+			"character": 1269
+		},
+		"end": {
+			"line": 35,
+			"column": 38,
+			"character": 1307
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 36,
+			"column": 0,
+			"character": 1308
+		},
+		"end": {
+			"line": 36,
+			"column": 36,
+			"character": 1344
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 36,
+			"column": 0,
+			"character": 1308
+		},
+		"end": {
+			"line": 36,
+			"column": 36,
+			"character": 1344
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 38,
+			"column": 0,
+			"character": 1388
+		},
+		"end": {
+			"line": 38,
+			"column": 46,
+			"character": 1434
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 41,
+			"column": 0,
+			"character": 1518
+		},
+		"end": {
+			"line": 41,
+			"column": 47,
+			"character": 1565
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 41,
+			"column": 0,
+			"character": 1518
+		},
+		"end": {
+			"line": 41,
+			"column": 47,
+			"character": 1565
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 42,
+			"column": 0,
+			"character": 1566
+		},
+		"end": {
+			"line": 42,
+			"column": 32,
+			"character": 1598
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 42,
+			"column": 0,
+			"character": 1566
+		},
+		"end": {
+			"line": 42,
+			"column": 32,
+			"character": 1598
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 43,
+			"column": 0,
+			"character": 1599
+		},
+		"end": {
+			"line": 43,
+			"column": 41,
+			"character": 1640
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 44,
+			"column": 0,
+			"character": 1641
+		},
+		"end": {
+			"line": 44,
+			"column": 39,
+			"character": 1680
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 44,
+			"column": 0,
+			"character": 1641
+		},
+		"end": {
+			"line": 44,
+			"column": 39,
+			"character": 1680
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 47,
+			"column": 0,
+			"character": 1774
+		},
+		"end": {
+			"line": 47,
+			"column": 51,
+			"character": 1825
+		}
+	},
+	{
+		"code": "a11y_consider_explicit_label",
+		"message": "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label",
+		"start": {
+			"line": 47,
+			"column": 51,
+			"character": 1825
+		},
+		"end": {
+			"line": 47,
+			"column": 93,
+			"character": 1867
+		}
+	}
+]
+
+=== 1817 pattern/deep-runes-and-patterns/media-track-kinds.svelte	js
+Media_track_kinds[$.FILENAME] = 'pattern/deep-runes-and-patterns/media-track-kinds.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Media_track_kinds($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<video src="x">`);
+			$.push_element($$renderer, 'video', 1, 0);
+			$$renderer.push(`<track kind="subtitles"/>`);
+			$.push_element($$renderer, 'track', 1, 15);
+			$.pop_element();
+			$$renderer.push(`<track kind="CAPTIONS"/>`);
+			$.push_element($$renderer, 'track', 1, 39);
+			$.pop_element();
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x">`);
+			$.push_element($$renderer, 'video', 2, 0);
+			$$renderer.push(`<track${$.attributes({ ...a })} onload="this.__e=event" onerror="this.__e=event"/>`);
+			$.push_element($$renderer, 'track', 2, 15);
+			$.pop_element();
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x">`);
+			$.push_element($$renderer, 'video', 3, 0);
+			$$renderer.push(`<track kind="subtitles"/>`);
+			$.push_element($$renderer, 'track', 3, 15);
+			$.pop_element();
+			$$renderer.push(`<track/>`);
+			$.push_element($$renderer, 'track', 3, 39);
+			$.pop_element();
+			$$renderer.push(`</video>`);
+			$.pop_element();
+			$$renderer.push(` <video src="x">`);
+			$.push_element($$renderer, 'video', 4, 0);
+			$$renderer.push(`<track${$.attr('kind', kind)}/>`);
+			$.push_element($$renderer, 'track', 4, 15);
+			$.pop_element();
+			$$renderer.push(`</video>`);
+			$.pop_element();
+		},
+		Media_track_kinds
+	);
+}
+
+Media_track_kinds.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Media_track_kinds;
+=== 597 pattern/deep-runes-and-patterns/media-track-kinds.svelte	warnings.json
+[
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 3,
+			"column": 0,
+			"character": 109
+		},
+		"end": {
+			"line": 3,
+			"column": 54,
+			"character": 163
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 164
+		},
+		"end": {
+			"line": 4,
+			"column": 37,
+			"character": 201
+		}
+	}
+]
+
+=== 677 pattern/deep-runes-and-patterns/needs-context-await.svelte	js
+Needs_context_await[$.FILENAME] = 'pattern/deep-runes-and-patterns/needs-context-await.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Needs_context_await($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await($$renderer, foo, () => {}, ({ a = bar.baz }) => {
+				$$renderer.push(`${$.escape(a)}`);
+			});
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Needs_context_await
+	);
+}
+
+Needs_context_await.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Needs_context_await;
+=== 801 pattern/deep-runes-and-patterns/needs-context.svelte	js
+Needs_context[$.FILENAME] = 'pattern/deep-runes-and-patterns/needs-context.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Needs_context($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(foo);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let { a = bar() } = each_array[$$index];
+
+				$$renderer.push(`<!---->${$.escape(a)}`);
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Needs_context
+	);
+}
+
+Needs_context.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Needs_context;
+=== 949 pattern/deep-runes-and-patterns/nested-destructure.svelte	js
+Nested_destructure[$.FILENAME] = 'pattern/deep-runes-and-patterns/nested-destructure.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Nested_destructure($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			function f() {
+				let tmp = foo(),
+					a = tmp.a,
+					$$object = $.fallback(tmp.b, () => ({}), true),
+					c = $$object.c;
+
+				let $$d = $.derived(() => foo()),
+					$$derived_array = $.derived(() => $.to_array($$d(), 2)),
+					d = $.derived(() => $$derived_array()[0]),
+					e = $.derived(() => $.fallback($$derived_array()[1], d()));
+
+				a = 1;
+				c = 2;
+				d({});
+
+				return () => [a, c, d(), e()];
+			}
+		},
+		Nested_destructure
+	);
+}
+
+Nested_destructure.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Nested_destructure;
+=== 354 pattern/deep-runes-and-patterns/nested-destructure.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `d`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 2,
+			"column": 69,
+			"character": 78
+		},
+		"end": {
+			"line": 2,
+			"column": 70,
+			"character": 79
+		}
+	}
+]
+
+=== 260 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	error.json
+{
+	"code": "rune_missing_parentheses",
+	"message": "Cannot use rune without parentheses\nhttps://svelte.dev/e/rune_missing_parentheses",
+	"start": {
+		"line": 1,
+		"column": 5,
+		"character": 5
+	},
+	"end": {
+		"line": 1,
+		"column": 11,
+		"character": 11
+	}
+}
+
+=== 261 pattern/deep-runes-and-patterns/rune-as-argument.svelte	error.json
+{
+	"code": "rune_missing_parentheses",
+	"message": "Cannot use rune without parentheses\nhttps://svelte.dev/e/rune_missing_parentheses",
+	"start": {
+		"line": 2,
+		"column": 4,
+		"character": 13
+	},
+	"end": {
+		"line": 2,
+		"column": 10,
+		"character": 19
+	}
+}
+
+=== 1050 pattern/deep-runes-and-patterns/snippet-defaults.svelte	js
+Snippet_defaults[$.FILENAME] = 'pattern/deep-runes-and-patterns/snippet-defaults.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Snippet_defaults($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let n = 0;
+
+			$.prevent_snippet_stringification(s);
+
+			function s(
+				$$renderer,
+				{ a = n, b = a } = {},
+				[c, { d } = { d: c }] = [],
+				e = n,
+				{ f: { g } = {} }
+			) {
+				$.validate_snippet_args($$renderer);
+				$$renderer.push(`<!---->${$.escape(a)}${$.escape(b)}${$.escape(c)}${$.escape(d)}${$.escape(e)}${$.escape(g)}`);
+			}
+
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 4, 0);
+			$$renderer.push(`</button>`);
+			$.pop_element();
+			s($$renderer);
+			$$renderer.push(`<!---->`);
+		},
+		Snippet_defaults
+	);
+}
+
+Snippet_defaults.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Snippet_defaults;
+=== 360 pattern/deep-runes-and-patterns/snippet-defaults.svelte	warnings.json
+[
+	{
+		"code": "a11y_consider_explicit_label",
+		"message": "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 38
+		},
+		"end": {
+			"line": 4,
+			"column": 37,
+			"character": 75
+		}
+	}
+]
+
+=== 399 pattern/deep-runes-and-patterns/snippet-rune.svelte	error.json
+{
+	"code": "state_invalid_placement",
+	"message": "`$state(...)` can only be used as a variable declaration initializer, a class field declaration, or the first assignment to a class field at the top level of the constructor.\nhttps://svelte.dev/e/state_invalid_placement",
+	"start": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	},
+	"end": {
+		"line": 1,
+		"column": 25,
+		"character": 25
+	}
+}
+
+=== 291 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	error.json
+{
+	"code": "rune_invalid_arguments_length",
+	"message": "`$state.deep` must be called with zero or one arguments\nhttps://svelte.dev/e/rune_invalid_arguments_length",
+	"start": {
+		"line": 2,
+		"column": 8,
+		"character": 17
+	},
+	"end": {
+		"line": 2,
+		"column": 25,
+		"character": 34
+	}
+}
+
+=== 1289 pattern/deep-runes-and-patterns/state-in-order.svelte	js
+State_in_order[$.FILENAME] = 'pattern/deep-runes-and-patterns/state-in-order.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function State_in_order($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let tmp = foo(),
+				$$object = $.fallback(tmp.a, () => ({}), true),
+				b = $.fallback($$object.b, 1),
+				c = $.fallback($$object.c, b),
+				$$array = $.to_array($.fallback(tmp.d, () => [], true), 2),
+				e = $$array[0],
+				f = $.fallback($$array[1], e),
+				g = $.exclude_from_object(tmp, ['a', 'd']);
+
+			let tmp_1 = bar(),
+				$$array_1 = $.to_array(tmp_1, 2),
+				h = $$array_1[0],
+				$$object_1 = $.fallback($$array_1[1], () => ({ i: h }), true),
+				i = $$object_1.i;
+
+			function up() {
+				b++;
+				e = 2;
+				h = 3;
+				i = {};
+			}
+
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 6, 0);
+			$$renderer.push(`${$.escape(b)}${$.escape(c)}${$.escape(e)}${$.escape(f)}${$.escape(h)}${$.escape(i)}${$.escape(g.x)}</button>`);
+			$.pop_element();
+		},
+		State_in_order
+	);
+}
+
+State_in_order.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default State_in_order;
+=== 1058 pattern/deep-runes-and-patterns/state-in-order.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `b`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 2,
+			"column": 22,
+			"character": 31
+		},
+		"end": {
+			"line": 2,
+			"column": 23,
+			"character": 32
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `e`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 2,
+			"column": 43,
+			"character": 52
+		},
+		"end": {
+			"line": 2,
+			"column": 44,
+			"character": 53
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `h`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 3,
+			"column": 21,
+			"character": 106
+		},
+		"end": {
+			"line": 3,
+			"column": 22,
+			"character": 107
+		}
+	}
+]
+
+=== 873 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	js
+Store_beside_module_rune[$.FILENAME] = 'pattern/deep-runes-and-patterns/store-beside-module-rune.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { state } from './x';
+
+const a = 1;
+const b = 1;
+
+export { a, b };
+
+function Store_beside_module_rune($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			var $$store_subs;
+
+			foo($.store_get($$store_subs ??= {}, '$state', state));
+			$$renderer.push(`<!---->${$.escape($.store_get($$store_subs ??= {}, '$state', state))}`);
+
+			if ($$store_subs) $.unsubscribe_stores($$store_subs);
+		},
+		Store_beside_module_rune
+	);
+}
+
+Store_beside_module_rune.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Store_beside_module_rune;
+=== 452 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	warnings.json
+[
+	{
+		"code": "store_rune_conflict",
+		"message": "It looks like you're using the `$state` rune, but there is a local binding called `state`. Referencing a local variable with a `$` prefix will create a store subscription. Please rename `state` to avoid the ambiguity\nhttps://svelte.dev/e/store_rune_conflict",
+		"start": {
+			"line": 8,
+			"column": 4,
+			"character": 131
+		},
+		"end": {
+			"line": 8,
+			"column": 10,
+			"character": 137
+		}
+	}
+]
+
+=== 283 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	error.json
+{
+	"code": "store_invalid_subscription",
+	"message": "Cannot reference store value inside `<script module>`\nhttps://svelte.dev/e/store_invalid_subscription",
+	"start": {
+		"line": 3,
+		"column": 4,
+		"character": 41
+	},
+	"end": {
+		"line": 3,
+		"column": 10,
+		"character": 47
+	}
+}
+
+=== 262 pattern/deep-runes-and-patterns/then-await.svelte	error.json
+{
+	"code": "block_invalid_await",
+	"message": "Cannot use `await` in a block binding pattern\nhttps://svelte.dev/e/block_invalid_await",
+	"start": {
+		"line": 1,
+		"column": 17,
+		"character": 17
+	},
+	"end": {
+		"line": 1,
+		"column": 32,
+		"character": 32
+	}
+}
+
+=== 784 pattern/deep-runes-and-patterns/ts-deep.svelte	js
+Ts_deep[$.FILENAME] = 'pattern/deep-runes-and-patterns/ts-deep.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Ts_deep($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let a = { x: 1 };
+
+			class A {
+				#x = 1;
+
+				m(o) {
+					return o?.#x + o?.y.#x;
+				}
+			}
+
+			let b = a;
+
+			(0, foo)();
+
+			let c = $.derived(() => $.fallback(a.c, 1)),
+				e = $.derived(() => $.fallback(a.d, () => ({}), true).e);
+
+			$$renderer.push(`<!---->${$.escape(b)}${$.escape(c())}${$.escape(e())}`);
+		},
+		Ts_deep
+	);
+}
+
+Ts_deep.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Ts_deep;
 === 221 pattern/deferred-interface-body-error.svelte	error.json
 {
 	"code": "expected_token",
@@ -119019,8 +121381,8 @@ function _894_state_destructure_nested($$renderer, $$props) {
 
 			let tmp = [1, [2, { z: 3 }]],
 				$$array = $.to_array(tmp, 2),
-				$$array_1 = $.to_array($$array[1], 2),
 				x = $$array[0],
+				$$array_1 = $.to_array($$array[1], 2),
 				y = $$array_1[0],
 				z = $$array_1[1].z;
 

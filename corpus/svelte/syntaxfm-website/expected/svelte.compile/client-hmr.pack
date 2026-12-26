@@ -12886,7 +12886,7 @@ export default _page;
 		min-width: 50px;
 	}
 
-=== 5896 src/routes/(site)/admin/shows/[show_number]/Dump.svelte	js
+=== 5918 src/routes/(site)/admin/shows/[show_number]/Dump.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12974,7 +12974,7 @@ function Dump_1($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(tbody, 21, () => entries, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let key = () => $.get($$array)[0];
 
 			key();
@@ -13028,7 +13028,7 @@ function Dump_1($$anchor, $$props) {
 
 					$.add_svelte_meta(
 						() => $.each(node_4, 17, () => Object.entries(val()), $.index, ($$anchor, $$item, $$index_1, $$array_1) => {
-							var $$array_2 = $.derived(() => $.to_array($.get($$item), 2));
+							let $$array_2 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 							let key = () => $.get($$array_2)[0];
 
 							key();
@@ -17250,7 +17250,7 @@ if (import.meta.hot) {
 export default _page;
 
 $.delegate(['keydown', 'click']);
-=== 2052 src/routes/(site)/system/colors/colors-in-js.svelte	js
+=== 2063 src/routes/(site)/system/colors/colors-in-js.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -17288,7 +17288,7 @@ function Colors_in_js($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 17, colors, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let val = () => $.get($$array)[0];
 
 			val();

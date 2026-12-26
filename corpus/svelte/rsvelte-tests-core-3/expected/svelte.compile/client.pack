@@ -13240,14 +13240,134 @@ export default function D86814a826fb44a1($$anchor) {
 	}
 ]
 
-=== 27 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/7d852d86356c29fe.svelte	error.txt
-Invalid code point 1114112
+=== 572 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/7d852d86356c29fe.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
 
-=== 23 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/aff6c094f7f09b91.svelte	error.txt
-Invalid code point 1.5
+export default function _d852d86356c29fe($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
 
-=== 22 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/f4163d314d83ab72.svelte	error.txt
-Invalid code point -1
+	{
+		var consequent = ($$anchor) => {
+			const c = $.derived(() => String.fromCodePoint(1114112));
+			var text = $.text();
+
+			$.template_effect(() => $.set_text(text, $.get(c)));
+			$.append($$anchor, text);
+		};
+
+		$.if(node, ($$render) => {
+			if (true) $$render(consequent);
+		});
+	}
+
+	$.append($$anchor, fragment);
+}
+=== 375 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/7d852d86356c29fe.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 52,
+			"character": 52
+		}
+	}
+]
+
+=== 568 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/aff6c094f7f09b91.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Aff6c094f7f09b91($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			const c = $.derived(() => String.fromCodePoint(1.5));
+			var text = $.text();
+
+			$.template_effect(() => $.set_text(text, $.get(c)));
+			$.append($$anchor, text);
+		};
+
+		$.if(node, ($$render) => {
+			if (true) $$render(consequent);
+		});
+	}
+
+	$.append($$anchor, fragment);
+}
+=== 375 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/aff6c094f7f09b91.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 48,
+			"character": 48
+		}
+	}
+]
+
+=== 567 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/f4163d314d83ab72.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function F4163d314d83ab72($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			const c = $.derived(() => String.fromCodePoint(-1));
+			var text = $.text();
+
+			$.template_effect(() => $.set_text(text, $.get(c)));
+			$.append($$anchor, text);
+		};
+
+		$.if(node, ($$render) => {
+			if (true) $$render(consequent);
+		});
+	}
+
+	$.append($$anchor, fragment);
+}
+=== 375 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/f4163d314d83ab72.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 47,
+			"character": 47
+		}
+	}
+]
 
 === 582 server_global_fold_fns_3388/an_unknown_argument_is_not_folded/880d36a1d28bf7c5.svelte	js
 import 'svelte/internal/init-operations';
@@ -20801,13 +20921,13 @@ export default function Ee6e11939e921a80($$anchor) {
 
 	s($$anchor);
 }
-=== 613 snippet_param_destructuring/array_pattern_default_and_index/3c4c97a9b5cd6285.svelte	js
+=== 624 snippet_param_destructuring/array_pattern_default_and_index/3c4c97a9b5cd6285.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
 const foo = ($$anchor, $$arg0) => {
-	var $$array = $.derived(() => $.to_array($$arg0?.(), 2));
+	let $$array = $.derived_safe_equal(() => $.to_array($$arg0?.(), 2));
 	let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 1));
 	let b = () => $.get($$array)[1];
 	var p = root();
@@ -20822,13 +20942,13 @@ var root = $.from_html(`<p> </p>`);
 export default function _c4c97a9b5cd6285($$anchor) {
 	foo($$anchor, () => [undefined, 2]);
 }
-=== 567 snippet_param_destructuring/array_pattern_nested_and_rest/79bc1ca45e3a667e.svelte	js
+=== 578 snippet_param_destructuring/array_pattern_nested_and_rest/79bc1ca45e3a667e.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
 const foo = ($$anchor, $$arg0) => {
-	var $$array = $.derived(() => $.to_array($$arg0?.()));
+	let $$array = $.derived_safe_equal(() => $.to_array($$arg0?.()));
 	let id = () => $.get($$array)[0].id;
 	let rest = () => $.get($$array).slice(1);
 	var p = root();
@@ -20843,18 +20963,18 @@ var root = $.from_html(`<p> </p>`);
 export default function _9bc1ca45e3a667e($$anchor) {
 	foo($$anchor, () => [{ id: 1 }, 2, 3]);
 }
-=== 854 snippet_param_destructuring/array_temporaries_precede_every_leaf_binding/c78ff7dc64c102c9.svelte	js
+=== 894 snippet_param_destructuring/array_temporaries_precede_every_leaf_binding/c78ff7dc64c102c9.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
 const foo = ($$anchor, $$arg0) => {
-	var $$array = $.derived(() => $.to_array(($$arg0?.()).xs, 1));
-	var $$array_1 = $.derived(() => $.to_array($$array[0], 1));
-	var $$array_2 = $.derived(() => $.to_array(($$arg0?.()).ys, 1));
 	let before = () => ($$arg0?.()).before;
+	let $$array = $.derived_safe_equal(() => $.to_array(($$arg0?.()).xs, 1));
+	let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$array)[0], 1));
 	let x = () => $.get($$array_1)[0];
 	let middle = () => ($$arg0?.()).middle;
+	let $$array_2 = $.derived_safe_equal(() => $.to_array(($$arg0?.()).ys, 1));
 	let y = () => $.get($$array_2)[0];
 	var p = root();
 	var text = $.only_child(p);
@@ -20942,13 +21062,14 @@ export default function Dde5c845e63219f4($$anchor) {
 	}
 }
 
-=== 500 snippet_param_destructuring/whole_parameter_default_is_applied/2e6f03f576e7b734.svelte	js
+=== 561 snippet_param_destructuring/whole_parameter_default_is_applied/2e6f03f576e7b734.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
 const foo = ($$anchor, $$arg0) => {
-	let id = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => ({ id: 1 }), true).id);
+	let $$object = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => ({ id: 1 }), true));
+	let id = $.derived_safe_equal(() => $.get($$object).id);
 	var p = root();
 	var text = $.only_child(p, true);
 
@@ -21440,13 +21561,13 @@ export default function C78c19d07923804e($$anchor) {
 
 	s($$anchor);
 }
-=== 470 snippet_param_ts_default_4383/the_shapes_that_already_worked_are_unmoved/d3b7a62ca3bba387.svelte	js
+=== 481 snippet_param_ts_default_4383/the_shapes_that_already_worked_are_unmoved/d3b7a62ca3bba387.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
 const s = ($$anchor, $$arg0) => {
-	var $$array = $.derived(() => $.to_array($$arg0?.(), 1));
+	let $$array = $.derived_safe_equal(() => $.to_array($$arg0?.(), 1));
 	let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 1));
 
 	$.next();
@@ -24987,7 +25108,7 @@ export default function Dc4dbc49bb6770a8($$anchor) {
 		}
 	});
 }
-=== 729 state_destructure_default_2002/a_default_is_visited_after_every_array_is_named/7fffa763303d97fe.svelte	js
+=== 650 state_destructure_default_2002/a_default_is_visited_after_every_array_is_named/7fffa763303d97fe.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -24996,16 +25117,16 @@ var root = $.from_html(`<p> </p>`);
 
 export default function _fffa763303d97fe($$anchor) {
 	let tmp = [],
-		$$array = $.derived(() => $.to_array(tmp, 2)),
-		$$array_1 = $.derived(() => $.to_array($.get($$array)[1], 1)),
-		a = $.proxy($.fallback($.get($$array)[0], () => {
+		$$array = $.to_array(tmp, 2),
+		a = $.proxy($.fallback($$array[0], () => {
 			let tmp_1 = [1],
-				$$array_2 = $.derived(() => $.to_array(tmp_1, 1)),
-				x = $.proxy($.get($$array_2)[0]);
+				$$array_2 = $.to_array(tmp_1, 1),
+				x = $.proxy($$array_2[0]);
 
 			return x;
 		})),
-		b = $.proxy($.get($$array_1)[0]);
+		$$array_1 = $.to_array($$array[1], 1),
+		b = $.proxy($$array_1[0]);
 
 	var p = root();
 	var text = $.only_child(p);
@@ -25026,7 +25147,7 @@ export default function _f173bfd9048f6af($$anchor) {
 
 	$.append($$anchor, p);
 }
-=== 509 state_destructure_default_2002/array_pattern_default_becomes_a_fallback/f312c55dadf6c142.svelte	js
+=== 478 state_destructure_default_2002/array_pattern_default_becomes_a_fallback/f312c55dadf6c142.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -25035,9 +25156,9 @@ var root = $.from_html(`<p> </p>`);
 
 export default function F312c55dadf6c142($$anchor) {
 	let tmp = [],
-		$$array = $.derived(() => $.to_array(tmp, 2)),
-		a = $.proxy($.get($$array)[0]),
-		b = $.proxy($.fallback($.get($$array)[1], 5));
+		$$array = $.to_array(tmp, 2),
+		a = $.proxy($$array[0]),
+		b = $.proxy($.fallback($$array[1], 5));
 
 	var p = root();
 	var text = $.only_child(p);
@@ -28690,7 +28811,7 @@ export default function Eed1627d1b791a33($$anchor) {
 	$.append($$anchor, b);
 	$$cleanup();
 }
-=== 510 store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte	js
+=== 384 store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -28706,31 +28827,9 @@ const state = {
 };
 
 export default function _cffe17b5cfa94e5($$anchor) {
-	const $state = () => $.store_get(state, '$state', $$stores);
-	const [$$stores, $$cleanup] = $.setup_stores();
-
 	data.list.length = 0;
 	;;
-	$$cleanup();
 }
-=== 451 store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte	warnings.json
-[
-	{
-		"code": "store_rune_conflict",
-		"message": "It looks like you're using the `$state` rune, but there is a local binding called `state`. Referencing a local variable with a `$` prefix will create a store subscription. Please rename `state` to avoid the ambiguity\nhttps://svelte.dev/e/store_rune_conflict",
-		"start": {
-			"line": 2,
-			"column": 14,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"column": 20,
-			"character": 36
-		}
-	}
-]
-
 === 682 store_setter_source_read/a_bind_setter_reads_the_store_source_through_its_binding/753855e6d15d2a12.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -49168,7 +49267,7 @@ export default function _70f8f230a4c8c97($$anchor) {
 	}
 }
 
-=== 691 template_expression_ts_gate/matches_the_official_compiler/1a0f32d4ff38073e.svelte	js
+=== 735 template_expression_ts_gate/matches_the_official_compiler/1a0f32d4ff38073e.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -49177,7 +49276,9 @@ export const zz = 1;
 
 var root = $.from_html(`<p> </p>`);
 
-export default function _a0f32d4ff38073e($$anchor) {
+export default function _a0f32d4ff38073e($$anchor, $$props) {
+	$.push($$props, true);
+
 	let y = "s";
 	let act = () => {};
 	let flip = () => {};
@@ -49194,6 +49295,7 @@ export default function _a0f32d4ff38073e($$anchor) {
 	});
 
 	$.append($$anchor, fragment);
+	$.pop();
 }
 === 495 template_expression_ts_gate/matches_the_official_compiler/1b7f81de713085c1.svelte	js
 import 'svelte/internal/init-operations';
@@ -52972,14 +53074,16 @@ export default function _6f08d5d395f109e($$anchor) {
 	}
 }
 
-=== 669 template_expression_ts_gate/matches_the_official_compiler/79bd879b6935eba9.svelte	js
+=== 713 template_expression_ts_gate/matches_the_official_compiler/79bd879b6935eba9.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
 var root = $.from_html(`<p> </p>`);
 
-export default function _9bd879b6935eba9($$anchor) {
+export default function _9bd879b6935eba9($$anchor, $$props) {
+	$.push($$props, true);
+
 	let y = "s";
 	let act = () => {};
 	let flip = () => {};
@@ -52996,6 +53100,7 @@ export default function _9bd879b6935eba9($$anchor) {
 	});
 
 	$.append($$anchor, fragment);
+	$.pop();
 }
 === 260 template_expression_ts_gate/matches_the_official_compiler/7a58e54764ae034b.svelte	error.json
 {
@@ -60412,7 +60517,7 @@ export default function _f1b3031a9b2481d($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 543 template_reference_analysis/nested_snippet_defaults_are_template_references/15565e725711e5c5.svelte	js
+=== 605 template_reference_analysis/nested_snippet_defaults_are_template_references/15565e725711e5c5.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -60421,7 +60526,8 @@ var root = $.from_html(`<p> </p>`);
 
 export default function _5565e725711e5c5($$anchor) {
 	const card = ($$anchor, $$arg0) => {
-		let value = $.derived_safe_equal(() => $.fallback($.fallback($$arg0?.(), source).value, fallback));
+		let $$object = $.derived_safe_equal(() => $.fallback($$arg0?.(), source));
+		let value = $.derived_safe_equal(() => $.fallback($.get($$object).value, fallback));
 		var p = root();
 		var text = $.only_child(p, true);
 
@@ -85710,14 +85816,16 @@ export default function _880994a21b20352($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 698 unary_fallback_arm_4386/an_each_destructuring_default_takes_the_arm_upstream_takes/1fc50e9c4276207f.svelte	js
+=== 742 unary_fallback_arm_4386/an_each_destructuring_default_takes_the_arm_upstream_takes/1fc50e9c4276207f.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
 var root = $.from_html(`<span> </span>`);
 
-export default function _fc50e9c4276207f($$anchor) {
+export default function _fc50e9c4276207f($$anchor, $$props) {
+	$.push($$props, true);
+
 	let x = 1;
 	let f = () => 1;
 	let o = { k: 1 };
@@ -85735,6 +85843,7 @@ export default function _fc50e9c4276207f($$anchor) {
 	});
 
 	$.append($$anchor, fragment);
+	$.pop();
 }
 === 686 unary_fallback_arm_4386/an_each_destructuring_default_takes_the_arm_upstream_takes/2740394444b8bb8e.svelte	js
 import 'svelte/internal/init-operations';

@@ -49397,7 +49397,7 @@ Product_gallery.render = function () {
 };
 
 export default Product_gallery;
-=== 1519 src/routes/(www)/products/[slug]/components/product-gallery.svelte	warnings.json
+=== 2355 src/routes/(www)/products/[slug]/components/product-gallery.svelte	warnings.json
 [
 	{
 		"code": "const_tag_deprecated",
@@ -49411,6 +49411,20 @@ export default Product_gallery;
 			"line": 93,
 			"column": 43,
 			"character": 2898
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 119,
+			"column": 8,
+			"character": 3816
+		},
+		"end": {
+			"line": 122,
+			"column": 16,
+			"character": 3972
 		}
 	},
 	{
@@ -49442,6 +49456,20 @@ export default Product_gallery;
 		}
 	},
 	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 281,
+			"column": 9,
+			"character": 9450
+		},
+		"end": {
+			"line": 284,
+			"column": 17,
+			"character": 9613
+		}
+	},
+	{
 		"code": "const_tag_deprecated",
 		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
 		"start": {
@@ -49453,6 +49481,20 @@ export default Product_gallery;
 			"line": 299,
 			"column": 43,
 			"character": 10219
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 313,
+			"column": 7,
+			"character": 10667
+		},
+		"end": {
+			"line": 316,
+			"column": 15,
+			"character": 10828
 		}
 	}
 ]

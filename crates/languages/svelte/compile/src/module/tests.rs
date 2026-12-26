@@ -203,15 +203,15 @@ fn a_destructuring_assignment_writes_each_path_through_its_transform() {
     assert!(
         compiled.contains(
             "return ($.set(a, x.a, true), o.b = $.fallback(x.b, 2), o.c = \
-             $.exclude_from_object(x, [\"a\", \"b\"]));"
+             $.exclude_from_object(x, [\"a\", \"b\"]), x);"
         ),
         "{compiled}"
     );
     assert!(
         compiled.contains(
-            "(($$value) => {\n\t\tvar $$array = $.to_array($$value, 2);\n\t\tvar $$array_1 = \
-             $.to_array($$array[1], 1);\n\t\t$.set(a, $$array[0], true);\n\t\to.d = \
-             $$array_1[0];\n\t})([1, [2]]);\n\t[o.e] = x;"
+            "(($$value) => {\n\t\tvar $$array = $.to_array($$value, 2);\n\t\t$.set(a, $$array[0], \
+             true);\n\t\tvar $$array_1 = $.to_array($$array[1], 1);\n\t\to.d = $$array_1[0];\n\t})\
+             ([1, [2]]);\n\t[o.e] = x;"
         ),
         "{compiled}"
     );

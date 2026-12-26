@@ -18897,7 +18897,7 @@ export default function Icon($$anchor, $$props) {
     color: inherit;
   }
 
-=== 13105 packages/site/src/lib/Demo.svelte	js
+=== 13116 packages/site/src/lib/Demo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -19032,7 +19032,7 @@ export default function Demo($$anchor, $$props) {
 					var node_8 = $.first_child(fragment_3);
 
 					$.each(node_8, 17, () => Object.entries(sources), $.index, ($$anchor, $$item) => {
-						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let curFile = () => $.get($$array)[0];
 						let curSource = () => $.get($$array)[1];
 

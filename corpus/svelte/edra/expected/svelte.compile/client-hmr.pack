@@ -15193,7 +15193,7 @@ export default Lists;
 		height: 1rem;
 	}
 
-=== 41695 src/lib/edra/headless/drag-handle.svelte	js
+=== 41706 src/lib/edra/headless/drag-handle.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15550,7 +15550,7 @@ function Drag_handle($$anchor, $$props) {
 
 															$.add_svelte_meta(
 																() => $.each(node_13, 17, () => Object.entries(turnIntos), ([key, turnIntoCommands]) => key, ($$anchor, $$item) => {
-																	var $$array = $.derived(() => $.to_array($.get($$item), 2));
+																	let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 																	let key = () => $.get($$array)[0];
 
 																	key();
@@ -24895,7 +24895,7 @@ export default Lists;
 	}
 ]
 
-=== 56634 src/lib/edra/shadcn/drag-handle.svelte	js
+=== 56645 src/lib/edra/shadcn/drag-handle.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -25296,7 +25296,7 @@ function Drag_handle($$anchor, $$props) {
 
 																								$.add_svelte_meta(
 																									() => $.each(node_15, 17, () => Object.entries(turnIntos), ([key, turnIntoCommands]) => key, ($$anchor, $$item) => {
-																										var $$array = $.derived(() => $.to_array($.get($$item), 2));
+																										let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 																										let key = () => $.get($$array)[0];
 
 																										key();

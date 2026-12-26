@@ -1,0 +1,1 @@
+{#await foo then b}{b}{:catch { a = await 1 }}{a}{/await}

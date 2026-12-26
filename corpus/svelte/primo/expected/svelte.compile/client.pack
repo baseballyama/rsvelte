@@ -9390,7 +9390,7 @@ export default function Page_Sidebar($$anchor, $$props) {
 		}
 	}
 
-=== 20277 src/lib/builder/components/Sidebar/Sidebar_Symbol.svelte	js
+=== 20288 src/lib/builder/components/Sidebar/Sidebar_Symbol.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -9990,7 +9990,7 @@ export default function Sidebar_Symbol($$anchor, $$props) {
 			var node_24 = $.first_child(fragment_14);
 
 			$.each(node_24, 17, () => $.get(related_activities), $.index, ($$anchor, $$item) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 1));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 				let activity = () => $.get($$array)[0];
 				var div_7 = root_7();
 				var node_25 = $.child(div_7);
@@ -18101,7 +18101,7 @@ $.delegate(['click']);
 		border-color: var(--primo-primary-color);
 	}
 
-=== 61683 src/lib/builder/views/editor/Layout/ComponentNode.svelte	js
+=== 61694 src/lib/builder/views/editor/Layout/ComponentNode.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -19726,7 +19726,7 @@ export default function ComponentNode($$anchor, $$props) {
 			var div_1 = root_5();
 
 			$.each(div_1, 21, () => $.get(related_activities), $.index, ($$anchor, $$item) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 1));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 				let user = () => $.get($$array)[0].user;
 				let user_avatar = () => $.get($$array)[0].user_avatar;
 				var div_2 = root_4();
@@ -27825,7 +27825,7 @@ export default function LinkModal($$anchor, $$props) {
 		}
 	}
 
-=== 15187 src/lib/builder/views/modal/PageTypeModal/Item.svelte	js
+=== 15198 src/lib/builder/views/modal/PageTypeModal/Item.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -27965,7 +27965,7 @@ export default function Item($$anchor, $$props) {
 			var div_3 = $.sibling(a, 2);
 
 			$.each(div_3, 21, () => $.get(related_activities), $.index, ($$anchor, $$item) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 1));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 				let user = () => $.get($$array)[0].user;
 				let user_avatar = () => $.get($$array)[0].user_avatar;
 				var fragment_2 = $.comment();
@@ -30577,7 +30577,7 @@ export default function SiteEditor($$anchor, $$props) {
 		}
 	}
 
-=== 26517 src/lib/builder/views/modal/SitePages/Item.svelte	js
+=== 26528 src/lib/builder/views/modal/SitePages/Item.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -30890,7 +30890,7 @@ export default function Item_1($$anchor, $$props) {
 			var div_6 = $.sibling(div_5, 2);
 
 			$.each(div_6, 21, () => $.get(related_activities), $.index, ($$anchor, $$item) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 1));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 				let user = () => $.get($$array)[0].user;
 				let user_avatar = () => $.get($$array)[0].user_avatar;
 				var fragment_2 = $.comment();

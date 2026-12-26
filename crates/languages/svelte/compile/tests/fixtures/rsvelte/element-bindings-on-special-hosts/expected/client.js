@@ -29,6 +29,6 @@ export default function Element_bindings_on_special_hosts($$anchor) {
 	$.bind_element_size($.document.body, "clientWidth", ($$value) => $.set(w, $$value, true));
 	$.bind_element_size($.document.body, "offsetHeight", ($$value) => item.w = $$value);
 	$.bind_resize_observer($.document.body, "contentRect", ($$value) => $.set(w, $$value, true));
-	$.bind_focused($.document.body, ($$value) => $.set(w, $$value, true));
+	$.bind_body_focused(($$value) => $.set(w, $$value, true));
 	$.append($$anchor, fragment);
 }

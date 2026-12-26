@@ -1,0 +1,3 @@
+<script>
+foo($state);
+</script>

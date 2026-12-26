@@ -32,7 +32,8 @@ The workspace and the site run the published `@rsvelte/cli`, pinned to an exact 
 leaves that pin alone (`bumpVersionsWithWorkspaceProtocolOnly` in
 [`.changeset/config.json`](../../.changeset/config.json)): the version it writes is not on npm
 yet, so neither `pnpm-lock.yaml` nor a frozen install could resolve it. Renovate moves the pin
-once npm has the version.
+once npm has the version. The site compiles with that release, so its `svelte` is the version the
+release reproduces, and the two pins move together.
 
 Each platform builds `rsvelte`, `rsvelte-content-mapper` and the Node addon
 (`crates/hosts/node`), and one job builds the WebAssembly module. Then

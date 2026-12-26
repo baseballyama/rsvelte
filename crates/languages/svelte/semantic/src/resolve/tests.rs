@@ -1,4 +1,5 @@
 use oxc_semantic::SymbolId;
+use oxc_span::Span;
 use rsvelte_svelte_syntax::parse::parse;
 
 use super::{BindingKind, Resolution, resolve};
@@ -425,11 +426,30 @@ fn a_module_file_reads_a_rune_beside_its_store_s_name_as_the_rune() {
     let module = super::resolve_module(&tree, program);
     assert!(!module.is_store_subscription("$state"));
     assert!(!module.is_store_subscription("$effect"));
-    // A component's module script subscribes to a store of that name, as upstream's does.
+    // A component's module script reads the rune too, and may do nothing but call it.
     let empty = CompilerSyntaxTreeBuilder::new(code, 0, 0).finish(Children::default());
     let component = resolve(&tree, None, Some(program), &empty);
-    assert!(component.is_store_subscription("$state"));
-    assert!(component.is_store_subscription("$effect"));
+    for rune in ["$state", "$effect"] {
+        assert!(!component.is_store_subscription(rune), "{rune}");
+        assert!(component.shadows_rune(rune), "{rune}");
+    }
+}
+
+#[test]
+fn a_store_subscription_shadows_a_rune_outside_the_module_script_only() {
+    let source = "<script module>const data = $state({});</script>\n<script>import { state } from \
+                  './s'; let read = $state;</script>";
+    let resolution = analyze(source);
+    assert!(resolution.is_store_subscription("$state"));
+    let at = |start: usize| Span::sized(u32::try_from(start).expect("small"), 6);
+    let in_module = source.find("$state").expect("a rune");
+    let in_instance = source.rfind("$state").expect("a subscription");
+    assert!(!resolution.subscribes("$state", at(in_module)));
+    assert!(resolution.subscribes("$state", at(in_instance)));
+    assert_eq!(
+        resolution.binding(symbol(&resolution, source, "data")).kind,
+        BindingKind::State
+    );
 }
 
 #[test]

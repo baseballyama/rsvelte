@@ -17,8 +17,7 @@ pub(super) fn names(pattern: &BindingPattern<'_>) -> Vec<(SymbolId, bool)> {
 }
 
 impl<'o> ClientCompilationContext<'_, 'o> {
-    /// Upstream reads each name through a thunk, or a derived when a default applies, and keeps
-    /// an array the pattern destructures in a derived.
+    /// Declares the names `pattern` binds from the item.
     pub(super) fn destructure(
         &mut self,
         pattern: &'o BindingPattern<'o>,
@@ -35,32 +34,10 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         } else {
             item
         };
-        let mut paths = Vec::new();
-        let mut walker = Paths {
-            b,
-            hooks: Hooks {
-                context: self,
-                declarations,
-            },
-            reserved: Vec::new(),
+        let hooks = Hooks {
+            context: self,
+            declarations,
         };
-        walker.extract(pattern, item, false, &mut paths);
-        for path in paths {
-            let mut value = b.thunk(path.value);
-            if path.default {
-                value = b.runtime("derived_safe_equal", [value]);
-            }
-            declarations.push(b.let_at(&path.binding.name, path.binding.span, Some(value)));
-            // A development build reads each name at once, to throw where it is used too early.
-            if self.development.dev {
-                let name = b.id(&path.binding.name);
-                let read = if path.default {
-                    b.runtime("get", [name])
-                } else {
-                    b.call(name, [])
-                };
-                declarations.push(b.statement(read));
-            }
-        }
+        Paths::new(b, hooks).extract(pattern, item);
     }
 }
