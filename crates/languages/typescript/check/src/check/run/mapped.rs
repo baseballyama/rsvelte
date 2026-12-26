@@ -82,13 +82,17 @@ impl CheckRequest<'_> {
         extensions.into_iter().collect()
     }
 
+    /// The mapper of `package` for the extensions of the documents, in place of those the tsconfig
+    /// names.
     pub(super) fn write_mapper_config(
         &self,
         output: &mut StructuredDataWriter,
         package: &str,
         store: &Path,
     ) {
-        if self.env.content_mapper.is_none() {
+        let extensions = self.mapped_extensions();
+        if self.env.content_mapper.is_none() || extensions.is_empty() {
+            write_no_mappers(output);
             return;
         }
         output
@@ -99,7 +103,7 @@ impl CheckRequest<'_> {
             .write_string(package)
             .key("extensions")
             .begin_array();
-        for extension in self.mapped_extensions() {
+        for extension in extensions {
             output.write_string(extension);
         }
         output
@@ -112,6 +116,13 @@ impl CheckRequest<'_> {
             .end_object()
             .end_array();
     }
+}
+
+/// Turns off the content mappers of the tsconfig that a tsconfig rsvelte adds extends, such as
+/// svelte-check's `@sveltejs/ts-content-mapper`: `extends` passes them on, and the checker would
+/// run them on every component beside rsvelte's.
+pub(super) fn write_no_mappers(output: &mut StructuredDataWriter) {
+    output.key("contentMappers").begin_array().end_array();
 }
 
 /// The projection of an untyped JavaScript document: an `any` export and no import, as

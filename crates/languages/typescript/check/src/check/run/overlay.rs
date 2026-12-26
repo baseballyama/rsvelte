@@ -8,6 +8,7 @@ use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_kernel::source::paths;
 use rsvelte_typescript_api::Layer;
 
+use super::mapped::write_no_mappers;
 use super::untyped::{self, UntypedJavaScript};
 use super::{BaseProject, CheckRequest, MAPPER_PACKAGE, script_module};
 
@@ -89,8 +90,9 @@ pub(super) fn tsconfig_json(
             .end_array();
     }
     w.end_object().end_object();
-    if let Some(store) = store {
-        req.write_mapper_config(&mut w, MAPPER_PACKAGE, store);
+    match store {
+        Some(store) => req.write_mapper_config(&mut w, MAPPER_PACKAGE, store),
+        None => write_no_mappers(&mut w),
     }
     w.key("files").begin_array();
     let mut listed = HashSet::new();
