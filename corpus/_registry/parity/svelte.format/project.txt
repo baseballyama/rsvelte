@@ -1,4 +1,4 @@
-# svelte.format/project: 38336 match
+# svelte.format/project: 38340 match
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	refused

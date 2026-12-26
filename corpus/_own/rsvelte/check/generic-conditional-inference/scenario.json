@@ -1,0 +1,8 @@
+{
+	"description": "A function that infers a component through a conditional type over its constructor, as `render` of `@testing-library/svelte` does. The generic component constructs a `SvelteComponent`, so the inference types the callback in its props. The wrong `rows` proves that the props are checked.",
+	"workspace": ".",
+	"tsconfig": "tsconfig.json",
+	"issues": [
+		5674
+	]
+}

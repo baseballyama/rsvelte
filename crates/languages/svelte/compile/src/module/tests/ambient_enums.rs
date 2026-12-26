@@ -41,7 +41,7 @@ fn a_typescript_module_drops_an_ambient_enum() {
 #[test]
 fn a_typescript_module_keeps_a_namespace_that_holds_an_ambient_enum() {
     // TypeScript 6.0.3's emit writes `var N; (function (N) {})(N || (N = {}));` for each, which
-    // svelte 5.59.1 compiles; the lowering writes it in oxc's form.
+    // svelte 5.59.1 compiles.
     for source in [
         "namespace N { declare enum E { A } }\nexport const x = 1;\n",
         "namespace N { export declare const enum E { A } }\nexport const x = 1;\n",
@@ -51,7 +51,7 @@ fn a_typescript_module_keeps_a_namespace_that_holds_an_ambient_enum() {
         for target in [Target::Client, Target::Server] {
             let body = body(source, target);
             assert!(
-                body.starts_with("letN;(function(_N){})(N||(N={}));"),
+                body.starts_with("varN;(function(N){})(N||(N={}));"),
                 "{source:?}: {body}"
             );
         }

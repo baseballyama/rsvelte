@@ -25,3 +25,10 @@ fn rejects_an_unknown_rule() {
     .unwrap_err();
     assert!(error.to_string().contains("'nope' not found"), "{error}");
 }
+
+#[test]
+fn refuses_a_javascript_plugin_that_does_not_load() {
+    let configuration = r#"{ "jsPlugins": ["./missing.js"] }"#;
+    let error = lint_document(Path::new("a.ts"), "", configuration).unwrap_err();
+    assert!(error.to_string().contains("./missing.js"), "{error}");
+}

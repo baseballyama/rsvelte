@@ -12,6 +12,8 @@ export default defineConfig({
 		'corpus/**',
 		'crates/**/tests/**',
 		'tools/oracle/behaviour/tests/**',
+		// Broken on purpose: the editor test opens them.
+		'apps/vscode/test/editor/*.svelte',
 		'apps/vscode/upstream/**',
 		'**/vendor/**',
 		'**/generated/**',

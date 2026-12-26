@@ -7,7 +7,7 @@
 	<title>rsvelte</title>
 	<meta
 		name="description"
-		content="Lint, format and type check Svelte 5 with native tools in Rust"
+		content="Compile, lint, format and type check Svelte 5 with native tools in Rust"
 	/>
 </svelte:head>
 
@@ -15,7 +15,9 @@
 	<Logo size="4.5rem" />
 	<div>
 		<h1>rsvelte</h1>
-		<p class="lead">Lint, format and type check Svelte 5 with native tools written in Rust.</p>
+		<p class="lead">
+			Compile, lint, format and type check Svelte 5 with native tools written in Rust.
+		</p>
 	</div>
 </section>
 
@@ -30,7 +32,7 @@ npx @rsvelte/cli typecheck</code
 
 <p>
 	<code>typecheck</code> runs a TypeScript 7 type checker that you install, such as
-	<a href={resolve('/guide') + '#typecheck'}>tsrs</a>, a port of TypeScript to Rust.
+	<a href={resolve('/guide#typecheck')}>tsrs</a>, a port of TypeScript to Rust.
 </p>
 
 <div class="cards">
@@ -48,13 +50,38 @@ npx @rsvelte/cli typecheck</code
 	</div>
 	<div>
 		<h3><code>typecheck</code></h3>
-		<p>Reports the type errors that svelte-check reports.</p>
+		<p>
+			Reports what svelte-check reports: type errors, and the Svelte compiler's errors and warnings.
+		</p>
+	</div>
+	<div>
+		<h3>Compiler</h3>
+		<p>
+			<a href={resolve('/guide#compiler')}>Replaces <code>svelte/compiler</code></a> in Vite and
+			SvelteKit. In a browser, it runs as WebAssembly.
+		</p>
+	</div>
+	<div>
+		<h3>Editors</h3>
+		<p>
+			The <a href={resolve('/guide#editors')}>Visual Studio Code extension</a> brings the three
+			commands and TypeScript's features to your components.
+		</p>
+	</div>
+	<div>
+		<h3>JavaScript functions</h3>
+		<p>
+			<a href={resolve('/guide#functions')}>
+				Call the compiler, linter, formatter and type checker
+			</a>
+			from your own Node scripts.
+		</p>
 	</div>
 </div>
 
 <p>
 	rsvelte checks Svelte 5 components in runes mode, plus TypeScript and JavaScript files.
-	<a href={resolve('/guide') + '#legacy'}>It does not support Svelte 4.</a>
+	<a href={resolve('/guide#legacy')}>It does not support Svelte 4.</a>
 </p>
 
 <p>

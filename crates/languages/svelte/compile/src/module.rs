@@ -106,9 +106,10 @@ impl Artifact for ReadModule {
     const NAME: &'static str = "svelte.compileModule.read";
 
     fn compute(context: &DocumentContext<'_>) -> Self::Output {
-        // A bundler strips a `.svelte.ts` module's types before upstream reads it.
+        // A bundler strips a `.svelte.ts` module's types before upstream reads it, and upstream
+        // reads what is left as a module, import or not.
         let source_type = if context.document.path.ends_with(".svelte.ts") {
-            SourceType::ts()
+            SourceType::ts().with_module(true)
         } else {
             SourceType::mjs()
         };
@@ -168,9 +169,9 @@ pub(crate) fn compiled(
         let _p = measurement::phase("js.print");
         Ok::<_, Diagnostic>(print::emit_after(
             &banner,
-            &module,
+            &module.program,
             lines,
-            print::Comments::Placed,
+            module.layout(),
         ))
     })?;
     Ok(Module {

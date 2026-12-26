@@ -17,6 +17,10 @@
 []
 === 2 check/external-self-alias/project/pkg-libs/components/selection-menu.svelte	folding.json
 []
+=== 2 check/generic-conditional-inference/project/src/Generic.svelte	folding.json
+[]
+=== 2 check/generic-conditional-inference/project/src/Use.svelte	folding.json
+[]
 === 2 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	folding.json
 []
 === 2 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	folding.json
@@ -134,6 +138,8 @@
 === 2 errors/js_parse_error_return_outside_function.svelte	folding.json
 []
 === 2 errors/js_parse_error_return_outside_function_typescript.svelte	folding.json
+[]
+=== 2 errors/js_parse_error_suggests_lang_ts.svelte	folding.json
 []
 === 2 errors/js_parse_error_unassignable_target_with_inner_error.svelte	folding.json
 []
@@ -5478,6 +5484,8 @@
 === 2 pattern/legacy-invalidate-inner-signals-site.svelte	folding.json
 []
 === 2 pattern/legacy-state-member-local-shadow.svelte	folding.json
+[]
+=== 2 pattern/literal-member-object.svelte	folding.json
 []
 === 2 pattern/matrix/const-shadow/await-then-body.svelte	folding.json
 []

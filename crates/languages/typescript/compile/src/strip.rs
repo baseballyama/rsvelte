@@ -1,14 +1,14 @@
 //! Type erasure in place: what upstream's `remove_typescript_nodes` removes, on a tree that
 //! [`crate::features::first_erasure_feature`] found nothing to refuse in.
 
-use oxc_allocator::{Allocator, TakeIn, Vec as ArenaVec};
+use oxc_allocator::{Allocator, CloneIn, TakeIn, Vec as ArenaVec};
 use oxc_ast::ast::{
     ArrowFunctionExpression, CallExpression, CatchParameter, ChainElement, Class, ClassBody,
-    ClassElement, Declaration, ExportDeclaration, ExportDefaultDeclarationKind,
+    ClassElement, Declaration, Directive, ExportDeclaration, ExportDefaultDeclarationKind,
     ExportNamedDeclaration, ExportSpecifier, Expression, FormalParameter, FormalParameterRest,
     Function, FunctionBody, FunctionType, ImportDeclaration, ImportDeclarationSpecifier,
     MethodDefinition, MethodDefinitionKind, MethodDefinitionType, NewExpression, Program,
-    PropertyDefinition, PropertyDefinitionType, SimpleAssignmentTarget, Statement,
+    PropertyDefinition, PropertyDefinitionType, SimpleAssignmentTarget, Statement, TSModuleBlock,
     TSModuleReference, TaggedTemplateExpression, VariableDeclarator,
 };
 use oxc_ast::builder::DummyAstBuilder;
@@ -189,12 +189,61 @@ impl<'a> ModuleErasure<'a> {
     }
 }
 
+impl<'a> ModuleErasure<'a> {
+    /// A string statement that opens `statements` once what stood before it is gone is a directive
+    /// of the emit, as a parser reads it.
+    fn open_prologue(
+        &self,
+        directives: &mut ArenaVec<'a, Directive<'a>>,
+        statements: &mut ArenaVec<'a, Statement<'a>>,
+    ) {
+        let opening = directives.len();
+        directives.extend(statements.iter().map_while(|s| self.directive(s)));
+        statements.drain(..directives.len() - opening);
+    }
+
+    /// `statement` as a directive, if it is a string statement with its source text.
+    fn directive(&self, statement: &Statement<'a>) -> Option<Directive<'a>> {
+        let Statement::ExpressionStatement(statement) = statement else {
+            return None;
+        };
+        let Expression::StringLiteral(string) = &statement.expression else {
+            return None;
+        };
+        // A string in parentheses is none, and its statement starts at the parenthesis.
+        if string.span.start != statement.span.start {
+            return None;
+        }
+        let raw = string.raw?.as_str();
+        let text = raw.get(1..raw.len().saturating_sub(1))?;
+        let b = DummyAstBuilder::new(self.allocator);
+        Some(Directive::new(
+            statement.span,
+            (**string).clone_in(self.allocator),
+            text,
+            &b,
+        ))
+    }
+}
+
 impl<'a> VisitMut<'a> for ModuleErasure<'a> {
     /// Which namespaces are emitted is decided before anything goes, since an export list in one
     /// is resolved against the declarations around it.
     fn visit_program(&mut self, it: &mut Program<'a>) {
         self.instantiation = Instantiation::new(it);
         walk_mut::walk_program(self, it);
+        self.open_prologue(&mut it.directives, &mut it.body);
+    }
+
+    fn visit_function_body(&mut self, it: &mut FunctionBody<'a>) {
+        walk_mut::walk_function_body(self, it);
+        self.open_prologue(&mut it.directives, &mut it.statements);
+    }
+
+    /// A namespace's body becomes a function's in the emit.
+    fn visit_ts_module_block(&mut self, it: &mut TSModuleBlock<'a>) {
+        walk_mut::walk_ts_module_block(self, it);
+        self.open_prologue(&mut it.directives, &mut it.body);
     }
 
     /// What makes an emitted namespace emitted stays in it, so that the lowering emits it too.
@@ -238,6 +287,13 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
     }
 
     fn visit_method_definition(&mut self, it: &mut MethodDefinition<'a>) {
+        // A decorator on a constructor is an error that TypeScript's emit drops.
+        if it.kind == MethodDefinitionKind::Constructor {
+            if let Some(erased) = self.erased.as_mut() {
+                erased.extend(it.decorators.iter().map(|decorator| decorator.span));
+            }
+            it.decorators.clear();
+        }
         if is_bodiless_accessor(it) {
             let b = DummyAstBuilder::new(self.allocator);
             let (directives, statements) = (

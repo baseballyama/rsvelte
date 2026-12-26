@@ -16,9 +16,12 @@ use rustc_hash::FxHashMap;
 /// Lints `text` as the file `path` with `configuration`, the text of an `.oxlintrc.json`, and
 /// returns the JSON array `rsvelte lint --format json` prints as its `diagnostics`.
 ///
+/// The paths of `jsPlugins` start from the current directory.
+///
 /// # Errors
 ///
-/// The configuration does not parse or names a rule or option the linter does not know.
+/// The configuration does not parse, names a rule or option the linter does not know, or names a JS
+/// plugin that does not load.
 pub fn lint_document(
     path: &Path,
     text: &str,
@@ -29,15 +32,27 @@ pub fn lint_document(
     let mut oxlintrc = Oxlintrc::from_string(configuration)?;
     // As oxlint, which turns on its default plugins when a configuration names none.
     oxlintrc.plugins.get_or_insert_with(Default::default);
-    let mut plugins = ExternalPluginStore::new(false);
-    plugins.register_host_plugin(super::svelte());
-    let config = ConfigStoreBuilder::from_oxlintrc(false, oxlintrc, None, &mut plugins, None)
-        .and_then(|builder| builder.build(&mut plugins))
-        .map_err(|e| OxcDiagnostic::error(format!("Failed to build configuration: {e}")))?;
+    oxlintrc.set_config_dir(&cwd);
+    let svelte = super::svelte();
+    let external = super::external_linter(&svelte);
+    let mut plugins = ExternalPluginStore::new(true);
+    plugins.register_host_plugin(svelte);
+    let config =
+        ConfigStoreBuilder::from_oxlintrc(false, oxlintrc, Some(&external), &mut plugins, None)
+            .and_then(|builder| builder.build(&mut plugins))
+            .map_err(|e| OxcDiagnostic::error(format!("Failed to build configuration: {e}")))?;
+    let external = if plugins.is_empty() {
+        None
+    } else {
+        plugins
+            .setup_rule_configs(cwd.to_string_lossy().into_owned(), None, &external)
+            .map_err(OxcDiagnostic::error)?;
+        Some(external)
+    };
     let store = ConfigStore::new(config, FxHashMap::default(), plugins);
     let report_unused_directives =
         (store.report_unused_disable_directives()).filter(|severity| severity.is_warn_deny());
-    let linter = Linter::new(LintOptions::default(), store, None)
+    let linter = Linter::new(LintOptions::default(), store, external)
         .with_report_unused_directives(report_unused_directives);
     let runner = LintRunnerBuilder::new(LintServiceOptions::new(cwd.clone()), linter)
         .with_type_aware(false)

@@ -135,6 +135,70 @@ export default function Selection_menu($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
+=== 465 check/generic-conditional-inference/project/src/Generic.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Generic($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { rows, getRowKey } = $$props;
+
+		$$renderer.push(`<!--[-->`);
+
+		const each_array = $.ensure_array_like(rows);
+
+		for (let index = 0, $$length = each_array.length; index < $$length; index++) {
+			let row = each_array[index];
+
+			$$renderer.push(`<p>${$.escape(index)}</p>`);
+		}
+
+		$$renderer.push(`<!--]-->`);
+	});
+}
+=== 364 check/generic-conditional-inference/project/src/Use.svelte	js
+import * as $ from 'svelte/internal/server';
+import Generic from './Generic.svelte';
+
+export default function Use($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { render } = $$props;
+
+		render(Generic, { rows: [1], getRowKey: (_row, index) => String(index) });
+		render(Generic, { rows: 1, getRowKey: (_row, index) => String(index) });
+	});
+}
+=== 719 check/generic-conditional-inference/project/src/Use.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `render`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 16,
+			"column": 1,
+			"character": 396
+		},
+		"end": {
+			"line": 16,
+			"column": 7,
+			"character": 402
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `render`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 17,
+			"column": 1,
+			"character": 472
+		},
+		"end": {
+			"line": 17,
+			"column": 7,
+			"character": 478
+		}
+	}
+]
+
 === 172 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -1217,6 +1281,22 @@ export default function A11y_incorrect_aria_attribute_type_idlist($$renderer) {
 		"line": 2,
 		"column": 8,
 		"character": 27
+	}
+}
+
+=== 262 errors/js_parse_error_suggests_lang_ts.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	},
+	"end": {
+		"line": 1,
+		"column": 10,
+		"character": 10
 	}
 }
 
@@ -78870,6 +78950,38 @@ export default function Legacy_state_member_local_shadow($$renderer) {
 			"line": 17,
 			"column": 23,
 			"character": 246
+		}
+	}
+]
+
+=== 339 pattern/literal-member-object.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Literal_member_object($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		"use strict";
+
+		let { x } = $$props;
+		let a = ("a").length + (/a/).test(x) + (1).toFixed();
+
+		("not a directive");
+		$$renderer.push(`<p>${$.escape(x)}${$.escape(a)}</p>`);
+	});
+}
+=== 362 pattern/literal-member-object.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `x`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 4,
+			"column": 31,
+			"character": 78
+		},
+		"end": {
+			"line": 4,
+			"column": 32,
+			"character": 79
 		}
 	}
 ]

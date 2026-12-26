@@ -1,5 +1,22 @@
 # @rsvelte/cli
 
+## 0.11.0
+
+### Minor Changes
+
+- 497b2c8: `rsvelte lint`, `rsvelte lsp` and `lint()` now run the JS plugins of `jsPlugins` with `node`, as oxlint does. Before, they ignored the option without a word. A plugin that does not load fails the run. So does a plugin named `svelte`, the name of the built-in rules: give it an alias.
+
+  The rules of oxlint now read a `<script lang="ts">` without an import or export as a module, as Svelte does.
+
+### Patch Changes
+
+- 9ee9e26: `compileModule` now reads a `.svelte.ts` module with no import or export as module code, as Svelte does, so it rejects `let await`, `let yield` and `delete x` there. It also rejects a name that the module exports twice in the JavaScript left after erasing its types.
+- 052b075: The content mapper the packages ship is now `rsvelte-content-mapper`, in place of `rsvelte-svelte-content-mapper`. Native TypeScript reads the documents of every language rsvelte checks through this one program. A configuration that names the old program in the `contentMapper` option of `svelte.check` needs the new name.
+- 5d510bf: `rsvelte typecheck` gives a generic component the constructor svelte-check gives it, which makes a `SvelteComponent`. TypeScript now infers the props of `render(GenericComponent, { ... })` from `@testing-library/svelte`, where it reported TS7006 before.
+- 5e6c489: `rsvelte typecheck` checks the Vue components of a project that installs `vue`, as `vue-tsc` does, with nothing to configure. The `vue` option of `vue.check` now defaults to the project's package.
+- de9a0e1: `ts.compile` now lowers enums and namespaces instead of refusing them, and a `.svelte.ts` module writes them as TypeScript does: `var E;` then `(function (E) { … })(E || (E = {}));`, with a namespace's exports assigned to its parameter.
+- 5e7397c: The Vue type check reads each component through the content mapper, as `vue-tsc` reads it through its language plugin. A project check now selects the `.vue` files its `tsconfig.json` includes. The check reads a JavaScript component as JavaScript: an import of one reports TS7016 without `allowJs`, and reads its typed default export with it.
+
 ## 0.10.0
 
 ### Minor Changes

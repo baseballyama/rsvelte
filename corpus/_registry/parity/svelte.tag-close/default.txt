@@ -1,4 +1,4 @@
-# svelte.tag-close/default: 34124 match
+# svelte.tag-close/default: 34127 match
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte3-options-custom-element-input.svelte	refused
 svelte/flowbite-svelte/src/routes/layouts/ComponentsLayout.svelte	mismatch
 svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	refused
@@ -1960,6 +1960,7 @@ svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_validation_walk_gates/validat
 svelte/rsvelte/crates/rsvelte_core/fixtures_utf8_boundary/svelte_ignore_scan.svelte	mismatch
 svelte/rsvelte/errors/block_invalid_elseif.svelte	refused
 svelte/rsvelte/errors/expected_token_radix_number_cut_short.svelte	refused
+svelte/rsvelte/errors/js_parse_error_suggests_lang_ts.svelte	refused
 svelte/rsvelte/errors/script_invalid_attribute_value.svelte	refused
 svelte/rsvelte/errors/script_reserved_attribute.svelte	refused
 svelte/rsvelte/lint/no-nested-style-tag/06-self-closing-top.svelte	refused

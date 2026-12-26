@@ -65,7 +65,8 @@ disable that one, or each hover, completion and problem shows twice. To leave th
 features in components to another extension, set `"rsvelte.typescript": "off"`.
 
 It runs only in a trusted workspace, because it runs the workspace's program and configuration
-files. A JavaScript or TypeScript configuration needs `node` on the `PATH` that the editor sees.
+files. A JavaScript or TypeScript configuration, or one with `jsPlugins`, needs `node` on the `PATH` that
+the editor sees.
 After you upgrade `@rsvelte/cli`, or change a file that a configuration imports or a Tailwind CSS
 stylesheet, run "rsvelte: Restart the language server". A file that does not format, such as one
 that does not parse, stays unchanged; `rsvelte format` prints why.
@@ -78,6 +79,12 @@ that does not parse, stays unchanged; `rsvelte format` prints why.
 | `rsvelte.path`         |         | The program to run instead of the folder's             |
 | `rsvelte.typescript`   | `on`    | Offer TypeScript's features in Svelte components       |
 | `rsvelte.trace.server` | `off`   | Log the messages with the server in the output channel |
+
+The `svelte.plugin.*` settings of the Svelte extension turn single features off, under the same
+names: `svelte.plugin.css.hover.enable`, or `svelte.plugin.css.enable` for the whole style sheet
+part. `svelte.plugin.svelte.compilerWarnings` hides a compiler warning or shows it as an error.
+They change what the editor shows, not what `rsvelte typecheck` prints. Format options come from
+oxfmt's configuration, so `svelte.plugin.svelte.format.config.*` has no effect.
 
 The commands are "rsvelte: Restart the language server", "rsvelte: Show the output" and, in a
 Svelte component, "rsvelte: Show the compiled code", which opens the JavaScript the component

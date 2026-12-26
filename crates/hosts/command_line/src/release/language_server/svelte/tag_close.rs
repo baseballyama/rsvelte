@@ -21,6 +21,9 @@ impl Svelte {
             position,
         }: TextDocumentPositionParams,
     ) -> impl Future<Output = Result<Option<String>>> + Send {
+        if !self.plugins.borrow().markup.tag_complete.enable {
+            return std::future::ready(Ok(None));
+        }
         let snippet = self.answer(&text_document.uri, |component, text| {
             let offset = convert::lines(text).offset(position.line + 1, position.character)?;
             tag_close::completion(&Markup::new(component, text), text, offset)

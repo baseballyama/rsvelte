@@ -12,8 +12,8 @@ use crate::resolve::Resolution;
 
 /// The first error acorn throws while upstream parses the scripts.
 ///
-/// That is where it stops in syntax oxc parsed, a name it declares twice that oxc lets TypeScript
-/// declare again, or what oxc's checker rejects after the parser, whichever comes first. Where
+/// That is where it stops in syntax oxc parsed, a name it declares or exports twice that oxc lets
+/// TypeScript repeat, or what oxc's checker rejects after the parser, whichever comes first. Where
 /// acorn stops is its own verdict, so it wins over a checker's error at the same place.
 #[must_use]
 pub fn first(res: &Resolution) -> Option<SyntaxError> {
@@ -68,15 +68,19 @@ pub fn of_document(
 
 /// [`rsvelte_svelte_syntax::fully_parsed`], whose error is the one upstream raises first.
 ///
-/// Acorn throws in a part as the parser reads it: before the parser stops, and before the style
-/// sheet's error when the part comes before the sheet.
+/// Acorn throws in a part as the parser reads it: before the parser stops, before the style
+/// sheet's error when the part comes before the sheet, and at what oxc's parser leaves to its
+/// checker, which [`parse_error`] finds in a component that parsed.
 ///
 /// # Errors
 ///
 /// The first error upstream's parser raises.
 pub fn fully_parsed<'a>(context: &'a DocumentContext<'_>) -> Result<&'a Component, Diagnostic> {
     let error = match rsvelte_svelte_syntax::fully_parsed(context) {
-        Ok(component) => return Ok(component),
+        Ok(component) => {
+            let res = context.get::<Resolved>().as_ref();
+            return res.and_then(parse_error).map_or(Ok(component), Err);
+        }
         Err(error) => error,
     };
     // A parsed component's error is its style sheet's; [`of_document`] knows where the parser
@@ -118,15 +122,15 @@ fn first_of<'s>(
 ) -> Option<SyntaxError> {
     let analyzed = semantics.into_iter().flat_map(|semantic| {
         // Every error: one upstream raises later than parsing can hide the next.
-        let checked = semantic
-            .javascript_syntax_errors()
-            .iter()
+        let checked = (semantic.javascript_syntax_errors().iter())
+            .filter(|error| !tree.unread_by_acorn(error.reported_at()))
             .map(move |error| {
                 let redeclared = error.typescript_code == Some(2300);
                 (error.clone(), redeclared.then_some(semantic))
             });
         let redeclared = (semantic.acorn_redeclaration()).map(|error| (error, Some(semantic)));
-        checked.chain(redeclared)
+        let exported_again = (semantic.acorn_duplicate_export()).map(|error| (error, None));
+        checked.chain(redeclared).chain(exported_again)
     });
     // The first rejection outside the programs is kept apart, as one in a program can hide it.
     (tree.acorn_rejection().into_iter())

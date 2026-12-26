@@ -310,6 +310,41 @@ export class Store {
 }
 export const totals = () => total;
 
+=== 650 pattern/adversarial/typescript/ts-enum-constant-read-before-declaration.svelte.ts	js
+export const now = (() => {
+    let E;
+    (function (E) {
+        E[E["A"] = c] = "A";
+        E[E["B"] = void 0] = "B";
+    })(E || (E = {}));
+    return E;
+})();
+export const later = () => {
+    let E;
+    (function (E) {
+        E[E["A"] = 1] = "A";
+        E[E["B"] = 2] = "B";
+    })(E || (E = {}));
+    return E;
+};
+export class K {
+    static s = (() => {
+        let E;
+        (function (E) {
+            E[E["A"] = c] = "A";
+        })(E || (E = {}));
+        return E;
+    })();
+    x = (() => {
+        let E;
+        (function (E) {
+            E[E["A"] = 1] = "A";
+        })(E || (E = {}));
+        return E;
+    })();
+}
+const c = 1;
+
 === 250 pattern/adversarial/typescript/ts-enum-namespace-module.svelte.ts	js
 export var Level;
 (function (Level) {
@@ -319,6 +354,15 @@ export var Level;
 export const state = $state({ level: Level.Low });
 export function raise() {
     state.level = Level.High;
+}
+
+=== 124 pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	js
+function logged(value, context) {
+    return value;
+}
+export class Counter {
+    count = $state(0);
+    constructor() { }
 }
 
 === 281 pattern/adversarial/typescript/ts-module-runes.svelte.ts	js
@@ -337,6 +381,58 @@ export const view = {
 };
 export const pair = $state({ a: 1, b: "two" });
 
+=== 561 pattern/adversarial/typescript/ts-namespace-emit-shape.svelte.ts	js
+export var N;
+(function (N) {
+    N.b = 1;
+})(N || (N = {}));
+var P;
+(function (P) {
+    P.b = 1;
+    P.c = 2;
+    P.d = P.c;
+})(P || (P = {}));
+var A;
+(function (A) {
+    var B;
+    (function (B) {
+        B.x = 1;
+    })(B = A.B || (A.B = {}));
+})(A || (A = {}));
+var Q;
+(function (Q) {
+    const v = 1;
+})(Q || (Q = {}));
+var S;
+(function (S_1) {
+    S_1.S = 1;
+})(S || (S = {}));
+var E;
+(function (E) {
+    E[E["X"] = 0] = "X";
+    E[E["Y"] = 5] = "Y";
+    E[E["Z"] = 6] = "Z";
+    E["W"] = "w";
+})(E || (E = {}));
+export const y = P.b + A.B.x + E.Z + S.S;
+
+=== 232 pattern/adversarial/typescript/ts-namespace-import-require.svelte.ts	js
+var N;
+(function (N) {
+    N.b = A;
+})(N || (N = {}));
+var M;
+(function (M) {
+})(M || (M = {}));
+var O;
+(function (O) {
+    let P;
+    (function (P) {
+        P.b = A;
+    })(P || (P = {}));
+})(O || (O = {}));
+export const y = N.b;
+
 === 14 pattern/module-declare-module.svelte.ts	js
 "use strict";
 
@@ -348,6 +444,17 @@ export const pair = $state({ a: 1, b: "two" });
 "it\'s";
 let a = $state(1);
 console.log(a);
+
+=== 124 pattern/module-optional-chain-assertion.svelte.ts	js
+export const a = [
+    x?.y?.(),
+    x?.y?.z,
+    (x?.y)?.(),
+    (x?.y).z,
+    x?.y?.z,
+    x?.y?.z,
+    1..toString(),
+];
 
 === 63 pattern/module-prologue-script.svelte.ts	js
 "use strict";

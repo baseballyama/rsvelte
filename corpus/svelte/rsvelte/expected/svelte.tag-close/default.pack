@@ -33,6 +33,13 @@
 === 17 check/external-self-alias/project/pkg-libs/components/selection-menu.svelte	tag-close.txt
 0:18 $0</script>
 
+=== 28 check/generic-conditional-inference/project/src/Generic.svelte	tag-close.txt
+0:31 $0</script>
+5:4 $0</p>
+
+=== 17 check/generic-conditional-inference/project/src/Use.svelte	tag-close.txt
+0:18 $0</script>
+
 === 28 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	tag-close.txt
 0:18 $0</script>
 4:3 $0</p>
@@ -297,6 +304,9 @@
 
 === 17 errors/js_parse_error_return_outside_function_typescript.svelte	tag-close.txt
 0:18 $0</script>
+
+=== 11 errors/js_parse_error_suggests_lang_ts.svelte	tag-close.txt
+0:3 $0</p>
 
 === 16 errors/js_parse_error_unassignable_target_with_inner_error.svelte	tag-close.txt
 0:8 $0</script>
@@ -14972,6 +14982,10 @@
 === 34 pattern/legacy-state-member-local-shadow.svelte	tag-close.txt
 0:8 $0</script>
 16:24 $0</button>
+
+=== 27 pattern/literal-member-object.svelte	tag-close.txt
+0:8 $0</script>
+8:3 $0</p>
 
 === 27 pattern/matrix/const-shadow/await-then-body.svelte	tag-close.txt
 0:8 $0</script>

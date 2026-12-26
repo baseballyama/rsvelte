@@ -1,12 +1,19 @@
 {
 	"name": "@rsvelte-experimental/oxc-fork",
 	"private": true,
-	"description": "Keeps the oxc fork's patches on the latest oxlint release",
+	"description": "Keeps the oxc fork's patches on the latest oxlint release, and bundles its JS plugins",
 	"type": "module",
 	"scripts": {
 		"oxc-fork": "node oxc-fork.ts",
 		"test": "node --test '*.test.ts' '*/*.test.ts'",
-		"typecheck": "node ../../node_modules/typescript-7/bin/tsc -p ."
+		"typecheck": "rsvelte typecheck"
+	},
+	"devDependencies": {
+		"@typescript-eslint/scope-manager": "8.75.0",
+		"ajv": "6.14.0",
+		"esbuild": "0.28.2",
+		"eslint": "10.12.0",
+		"esquery": "1.7.0"
 	},
 	"engines": {
 		"node": ">=26"

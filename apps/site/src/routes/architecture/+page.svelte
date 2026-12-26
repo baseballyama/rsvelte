@@ -11,8 +11,10 @@
 <ol>
 	<li>
 		A parser reads the source and builds syntax trees. rsvelte parses JavaScript and TypeScript with <a
-			href="https://oxc.rs/">oxc</a
-		>. After parsing, nothing changes a tree, with one exception: the semantic analysis of oxc
+			href="https://oxc.rs/"
+		>
+			oxc
+		</a>. After parsing, nothing changes a tree, with one exception: the semantic analysis of oxc
 		writes scope and symbol IDs into the trees of oxc.
 	</li>
 	<li>
@@ -42,18 +44,20 @@
 		<tr>
 			<td><code>crates/language_independent/</code></td>
 			<td>
-				Code that does not depend on a language: the database and the task scheduler (<code
-					>kernel</code
-				>), and the interface between hosts and plugins (<code>plugin_interface</code>). It also
-				holds documents, positions and diagnostics, and the shared code of lint tools, formatters
-				and test runners.
+				Code that does not depend on a language: the database and the task scheduler (<code>
+					kernel
+				</code>), and the interface between hosts and plugins (<code>plugin_interface</code>). It
+				also holds documents, positions and diagnostics, and the shared code of lint tools,
+				formatters and test runners.
 			</td>
 		</tr>
 		<tr>
 			<td><code>crates/languages/&lt;language&gt;/</code></td>
 			<td>
 				Each language's parser and analysis, and its tools: <code>compile</code>, <code>lint</code>,
-				<code>format</code> and <code>check</code>.
+				<code>format</code> and <code>check</code>. Svelte also has <code>editor</code>, for what an
+				editor shows. The Vue tools run in the development command, <code>rsvelte-dev</code>, and
+				not in <code>rsvelte</code>.
 			</td>
 		</tr>
 		<tr>
@@ -67,9 +71,11 @@
 		<tr>
 			<td><code>crates/hosts/</code></td>
 			<td>
-				Programs that combine plugins and run them: the <code>rsvelte</code> command (<code
-					>command_line</code
-				>) and the WebAssembly build (<code>browser</code>).
+				Programs that combine plugins and run them. <code>command_line</code> is the
+				<code>rsvelte</code> command and its language server. <code>node</code> is the native addon
+				of
+				<code>@rsvelte/rsvelte</code>. <code>browser</code> is the WebAssembly build of its compiler
+				and of the playground.
 			</td>
 		</tr>
 	</tbody>
@@ -77,8 +83,8 @@
 
 <p>
 	Each tool is a crate that registers its tasks, such as <code>svelte.compile/client</code>.
-	<code>rsvelte format</code> is the one command without tasks: it runs oxfmt's file handling, which
-	calls the Svelte formatter.
+	<code>rsvelte lint</code> and <code>rsvelte format</code> leave file handling to oxlint and oxfmt,
+	which call the Svelte linter and formatter.
 </p>
 
 <h2 id="typecheck">Type checking</h2>
@@ -99,10 +105,10 @@
 </p>
 
 <p>
-	<code>cargo test</code> compares rsvelte's output with the expected output. A ledger (<code
-		>corpus/_registry/parity/</code
-	>) records, for each task, whether each file matches: its verdict. When a verdict changes, the
-	test fails. To accept an intended change, run it with <code>UPDATE_EXPECT=1</code>.
+	<code>cargo test</code> compares rsvelte's output with the expected output. A ledger (<code>
+		corpus/_registry/parity/
+	</code>) records, for each task, whether each file matches: its verdict. When a verdict changes,
+	the test fails. To accept an intended change, run it with <code>UPDATE_EXPECT=1</code>.
 </p>
 
 <h2 id="contribute">Contributing</h2>
@@ -116,7 +122,7 @@ pnpm install && pnpm run check                    # the TypeScript side`}</code
 <p>
 	<a href="https://github.com/baseballyama/rsvelte/blob/main/AGENTS.md"><code>AGENTS.md</code></a>
 	has the rules for contributors, and
-	<a href="https://github.com/baseballyama/rsvelte/blob/main/crates/README.md"
-		><code>crates/README.md</code></a
-	> describes the crates.
+	<a href="https://github.com/baseballyama/rsvelte/blob/main/crates/README.md">
+		<code>crates/README.md</code>
+	</a> describes the crates.
 </p>

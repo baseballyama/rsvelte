@@ -13,7 +13,7 @@ function $$render() {
 
   async () => {
     {
-      component = new (__rsvelte_bind_this(__rsvelte_component(Component)))({
+      component = new (__rsvelte_component(Component))({
         target: __rsvelte_target(),
         props: {
           "n": "no",

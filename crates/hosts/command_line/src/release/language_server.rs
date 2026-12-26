@@ -14,6 +14,7 @@ use oxc_language_server::{
 };
 use oxfmt::document::DocumentFormatter;
 use oxlint::lsp::ServerLinterBuilder;
+use tokio::io::{DuplexStream, ReadHalf, WriteHalf};
 use tower_lsp_server::gen_lsp_types::{
     CodeActionResponse, Diagnostic, DiagnosticSeverity, DocumentFormattingProvider, Message,
     Pattern, ServerCapabilities, TextEdit, Uri, WorkspaceEdit,
@@ -22,6 +23,7 @@ use tower_lsp_server::jsonrpc::ErrorCode;
 
 mod convert;
 mod folders;
+mod plugins;
 mod router;
 mod rpc;
 mod svelte;
@@ -59,84 +61,81 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
     // `OXC_LOG` names what to log on standard error, as oxlint's and oxfmt's do.
     oxfmt::cli::init_tracing();
     super::init_global_pool(None);
-    let lint = ServerLinterBuilder::default()
-        .with_hosts(vec![super::host_lint::svelte()])
+    let svelte = super::host_lint::svelte();
+    let lint = ServerLinterBuilder::new(Some(super::host_lint::external_linter(&svelte)))
+        .with_hosts(vec![svelte])
         .with_host_config_loader(super::node_configuration::Node);
+    let (settings, plugins) = plugins::feed();
     runtime.block_on(async {
-        // The lint and the format talk over a pipe in this process.
-        let (router_end, server_end) = tokio::io::duplex(1 << 20);
-        let (server_input, server_output) = tokio::io::split(server_end);
-        tokio::spawn(oxc_language_server::run_server_on(
-            server_input,
-            server_output,
-            "rsvelte".to_owned(),
-            env!("CARGO_PKG_VERSION").to_owned(),
-            WorkerManager::new(Arc::new(Builder { lint })),
-        ));
-        let (output, input) = tokio::io::split(router_end);
-        let lint = router::Server {
-            name: "lint",
-            answers: router::Answers::Rest,
-            input: Box::new(input),
-            output: Box::new(output),
+        let lint = served("lint", router::Answers::Rest, |input, output| {
+            tokio::spawn(oxc_language_server::run_server_on(
+                input,
+                output,
+                "rsvelte".to_owned(),
+                env!("CARGO_PKG_VERSION").to_owned(),
+                WorkerManager::new(Arc::new(Builder {
+                    lint,
+                    plugins: plugins.clone(),
+                })),
+            ));
+        });
+        let typecheck = served("typecheck", router::Answers::Nothing, |input, output| {
+            let (service, socket) = tower_lsp_server::LspService::new(|client| {
+                typecheck::TypeCheck::new(client, plugins.clone())
+            });
+            tokio::spawn(tower_lsp_server::Server::new(input, output, socket).serve(service));
+        });
+        let answers = router::Answers::Features {
+            methods: svelte::METHODS,
+            capabilities: svelte::CAPABILITIES,
+            documents: Box::new(svelte::documents),
         };
-        let (router_end, server_end) = tokio::io::duplex(1 << 20);
-        let (server_input, server_output) = tokio::io::split(server_end);
-        let (service, socket) = tower_lsp_server::LspService::new(typecheck::TypeCheck::new);
-        tokio::spawn(
-            tower_lsp_server::Server::new(server_input, server_output, socket).serve(service),
-        );
-        let (output, input) = tokio::io::split(router_end);
-        let typecheck = router::Server {
-            name: "typecheck",
-            answers: router::Answers::Nothing,
-            input: Box::new(input),
-            output: Box::new(output),
-        };
-        let (router_end, server_end) = tokio::io::duplex(1 << 20);
-        let (server_input, server_output) = tokio::io::split(server_end);
-        let (service, socket) = svelte::service();
-        tokio::spawn(
-            tower_lsp_server::Server::new(server_input, server_output, socket).serve(service),
-        );
-        let (output, input) = tokio::io::split(router_end);
-        let svelte = router::Server {
-            name: "Svelte",
-            answers: router::Answers::Features {
-                methods: svelte::METHODS,
-                capabilities: svelte::CAPABILITIES,
-                documents: svelte::documents,
-            },
-            input: Box::new(input),
-            output: Box::new(output),
-        };
+        let svelte = served("Svelte", answers, |input, output| {
+            let (service, socket) = svelte::service(plugins.clone());
+            tokio::spawn(tower_lsp_server::Server::new(input, output, socket).serve(service));
+        });
         let mut servers = vec![lint, typecheck, svelte];
         if with_typescript {
-            let (router_end, server_end) = tokio::io::duplex(1 << 20);
-            let (server_input, server_output) = tokio::io::split(server_end);
-            tokio::spawn(typescript::serve(server_input, server_output));
-            let (output, input) = tokio::io::split(router_end);
-            servers.push(router::Server {
-                name: "TypeScript",
-                answers: router::Answers::Features {
-                    methods: typescript::METHODS,
-                    capabilities: typescript::CAPABILITIES,
-                    documents: |_, uri| typescript::components(uri),
-                },
-                input: Box::new(input),
-                output: Box::new(output),
-            });
+            let answers = router::Answers::Features {
+                methods: typescript::METHODS,
+                capabilities: typescript::CAPABILITIES,
+                documents: Box::new(move |method, uri| {
+                    typescript::components(uri) && plugins.borrow().checker_answers(method)
+                }),
+            };
+            servers.push(served("TypeScript", answers, |input, output| {
+                tokio::spawn(typescript::serve(input, output));
+            }));
         }
-        router::serve(tokio::io::stdin(), tokio::io::stdout(), servers).await;
+        router::serve(tokio::io::stdin(), tokio::io::stdout(), servers, settings).await;
     });
     // The read of standard input that may still wait would hold a runtime that waits for it.
     runtime.shutdown_background();
     ExitCode::SUCCESS
 }
 
+/// The router's end of a server that `start` runs in this process, on the other end of a pipe.
+fn served(
+    name: &'static str,
+    answers: router::Answers,
+    start: impl FnOnce(ReadHalf<DuplexStream>, WriteHalf<DuplexStream>),
+) -> router::Server {
+    let (router_end, server_end) = tokio::io::duplex(1 << 20);
+    let (server_input, server_output) = tokio::io::split(server_end);
+    start(server_input, server_output);
+    let (output, input) = tokio::io::split(router_end);
+    router::Server {
+        name,
+        answers,
+        input: Box::new(input),
+        output: Box::new(output),
+    }
+}
+
 /// oxlint's language server, as `rsvelte lint` runs oxlint, with the formatter beside it.
 struct Builder {
     lint: ServerLinterBuilder,
+    plugins: plugins::Current,
 }
 
 impl ToolBuilder for Builder {
@@ -159,6 +158,7 @@ impl ToolBuilder for Builder {
                 lint: tool,
                 root: uri_to_file_path(root_uri).map(std::borrow::Cow::into_owned),
                 formatter: OnceLock::new(),
+                plugins: self.plugins.clone(),
             }),
             client_messages,
         }
@@ -176,6 +176,7 @@ struct Server {
     /// `None` for a root that is no directory on disk.
     root: Option<PathBuf>,
     formatter: OnceLock<Result<DocumentFormatter, String>>,
+    plugins: plugins::Current,
 }
 
 impl Server {
@@ -278,6 +279,11 @@ impl Tool for Server {
         let (Some(text), Some(path)) = (&document.text, uri_to_file_path(document.uri)) else {
             return Ok(Vec::new());
         };
+        if typescript::components(document.uri.as_str())
+            && !self.plugins.borrow().svelte.format.enable
+        {
+            return Ok(Vec::new());
+        }
         let formatted = guarded(
             |panic| Err(format!("rsvelte panicked: {panic}")),
             || self.format(&path, text),

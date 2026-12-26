@@ -25,7 +25,7 @@ metrics = ["rsvelte_kernel/metrics"]
 [dependencies]
 mimalloc-safe.workspace = true
 oxc_diagnostics.workspace = true
-oxc_allocator.workspace = true
+oxc_allocator = { workspace = true, features = ["fixed_size"] }
 oxc_linter.workspace = true
 oxc_parser.workspace = true
 oxc_resolver.workspace = true

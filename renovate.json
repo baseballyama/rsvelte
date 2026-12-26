@@ -106,7 +106,7 @@
 			"automerge": false
 		},
 		{
-			"description": "The typecheck uses a dated TypeScript 7 dev build, published daily; take one a month.",
+			"description": "The oracle and the package tests use TypeScript 7; take one a month.",
 			"matchDepNames": ["typescript-7"],
 			"groupName": "TypeScript 7 dev",
 			"schedule": ["before 9am on the first day of the month"],
@@ -136,7 +136,7 @@
 			"enabled": false
 		},
 		{
-			"description": "typescript-eslint, which the ESLint plugin and the site lint with, refuses TypeScript 7.",
+			"description": "typescript-eslint, which the ESLint plugin is tested with, refuses TypeScript 7.",
 			"matchDepNames": ["typescript"],
 			"matchUpdateTypes": ["major"],
 			"enabled": false

@@ -1,6 +1,6 @@
 {
 	"name": "@rsvelte/rsvelte",
-	"version": "0.10.0",
+	"version": "0.11.0",
 	"private": true,
 	"description": "rsvelte's JavaScript API and command: rsvelte/compiler, the official svelte/compiler API over rsvelte's compiler, and the rsvelte command",
 	"bin": {
@@ -75,7 +75,7 @@
 		"generate": "node scripts/generate.ts",
 		"test:wasm": "node --test compiler-api.test.ts compiler.test.ts bundle.test.ts",
 		"test:browser": "node --conditions=browser --import ./browser.ts --test compiler.test.ts",
-		"typecheck": "node ../../node_modules/typescript-7/bin/tsc -p .",
+		"typecheck": "rsvelte typecheck",
 		"test:eslint-plugin": "node --test eslint-plugin/*.test.ts"
 	},
 	"dependencies": {

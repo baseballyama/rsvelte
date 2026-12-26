@@ -41,6 +41,15 @@ pub struct Project {
     pub emit_declarations: bool,
 }
 
+/// What a tsconfig says, without the program of its files.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Config {
+    /// What is wrong with the tsconfig, such as an unknown option or no input files.
+    pub errors: Vec<Diagnostic>,
+    /// `compilerOptions.skipLibCheck`: TypeScript does not check declaration files.
+    pub skip_lib_check: bool,
+}
+
 /// How requests name a project: TypeScript 7.1 beta and tsrs by its `id`, later 7.1 builds by a
 /// numeric `handle`.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -105,15 +114,6 @@ fn flatten(chain: &[Diagnostic], level: usize, out: &mut String) {
         out.push_str(&link.text);
         flatten(&link.message_chain, level + 1, out);
     }
-}
-
-/// TypeScript's `SymbolFlags.ValueModule`.
-const VALUE_MODULE: u32 = 1 << 9;
-
-#[derive(Deserialize)]
-struct SymbolResponse {
-    name: String,
-    flags: u32,
 }
 
 #[derive(Deserialize)]
@@ -333,6 +333,26 @@ impl Session {
             .collect()
     }
 
+    /// The tsconfig `config` on the disk, as the checker reads it with what it extends. It builds
+    /// no program, so no content mapper the tsconfig names runs.
+    ///
+    /// # Errors
+    /// The checker fails or answers in an unknown shape.
+    pub fn parse_config(&mut self, config: &Path) -> Result<Config, String> {
+        let mut w = StructuredDataWriter::new(false);
+        w.begin_object()
+            .key("file")
+            .write_string(&paths::typescript(config))
+            .end_object();
+        let method = "parseConfigFile";
+        let response = self.request(method, w.finish().as_bytes())?;
+        let parsed: ParsedCommandLine = self.decode(method, &response)?;
+        Ok(Config {
+            skip_lib_check: parsed.options.skip_lib_check == Some(true),
+            errors: parsed.errors,
+        })
+    }
+
     /// `files`: `None` for every file of the program.
     ///
     /// # Errors
@@ -424,47 +444,6 @@ impl Session {
         Ok(metadata.map(|m| m.is_from_external_library))
     }
 
-    /// The module each of `positions` in `file` names, by its file name, such as the module an
-    /// import's specifier resolves to; `None` where the position names no module. Positions are
-    /// in UTF-16 code units.
-    ///
-    /// # Errors
-    /// The checker fails or answers in an unknown shape.
-    pub fn modules_at(
-        &mut self,
-        project: &Project,
-        file: &Path,
-        positions: &[u32],
-    ) -> Result<Vec<Option<PathBuf>>, String> {
-        let mut w = StructuredDataWriter::new(false);
-        w.begin_object()
-            .key("snapshot")
-            .write_number(project.snapshot)
-            .key("project");
-        match &project.id {
-            ProjectId::Handle(handle) => w.write_number(*handle),
-            ProjectId::Id(id) => w.write_string(id),
-        };
-        w.key("file").write_string(&paths::typescript(file));
-        w.key("positions").begin_array();
-        for &position in positions {
-            w.write_number(position);
-        }
-        w.end_array().end_object();
-        let method = "getSymbolsAtPositions";
-        let response = self.request(method, w.finish().as_bytes())?;
-        let symbols: Vec<Option<SymbolResponse>> = self.decode(method, &response)?;
-        Ok(symbols
-            .into_iter()
-            .map(|symbol| {
-                // A source file's symbol is named by its file name in quotes.
-                let symbol = symbol.filter(|s| s.flags & VALUE_MODULE != 0)?;
-                let name = symbol.name.strip_prefix('"')?.strip_suffix('"')?;
-                Some(PathBuf::from(name))
-            })
-            .collect())
-    }
-
     /// Frees a snapshot's programs in the checker.
     ///
     /// # Errors
@@ -552,6 +531,7 @@ fn case_sensitive(directory: &Path) -> bool {
     swapped == name || !Path::new(&swapped).exists()
 }
 
+mod modules;
 mod transport;
 
 #[cfg(test)]

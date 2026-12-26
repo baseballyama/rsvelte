@@ -254,6 +254,95 @@ Selection_menu.render = function () {
 };
 
 export default Selection_menu;
+=== 896 check/generic-conditional-inference/project/src/Generic.svelte	js
+Generic[$.FILENAME] = 'check/generic-conditional-inference/project/src/Generic.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Generic($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { rows, getRowKey } = $$props;
+
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(rows);
+
+			for (let index = 0, $$length = each_array.length; index < $$length; index++) {
+				let row = each_array[index];
+
+				$$renderer.push(`<p>`);
+				$.push_element($$renderer, 'p', 6, 1);
+				$$renderer.push(`${$.escape(index)}</p>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Generic
+	);
+}
+
+Generic.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Generic;
+=== 681 check/generic-conditional-inference/project/src/Use.svelte	js
+Use[$.FILENAME] = 'check/generic-conditional-inference/project/src/Use.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Generic from './Generic.svelte';
+
+function Use($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { render } = $$props;
+
+			render(Generic, { rows: [1], getRowKey: (_row, index) => String(index) });
+			render(Generic, { rows: 1, getRowKey: (_row, index) => String(index) });
+		},
+		Use
+	);
+}
+
+Use.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Use;
+=== 719 check/generic-conditional-inference/project/src/Use.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `render`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 16,
+			"column": 1,
+			"character": 396
+		},
+		"end": {
+			"line": 16,
+			"column": 7,
+			"character": 402
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `render`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 17,
+			"column": 1,
+			"character": 472
+		},
+		"end": {
+			"line": 17,
+			"column": 7,
+			"character": 478
+		}
+	}
+]
+
 === 629 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	js
 App[$.FILENAME] = 'check/js-rune-module-without-allow-js-loose/project/src/App.svelte';
 
@@ -2055,6 +2144,22 @@ export default A11y_incorrect_aria_attribute_type_idlist;
 		"line": 2,
 		"column": 8,
 		"character": 27
+	}
+}
+
+=== 262 errors/js_parse_error_suggests_lang_ts.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	},
+	"end": {
+		"line": 1,
+		"column": 10,
+		"character": 10
 	}
 }
 
@@ -128631,6 +128736,52 @@ export default Legacy_state_member_local_shadow;
 			"line": 17,
 			"column": 23,
 			"character": 246
+		}
+	}
+]
+
+=== 794 pattern/literal-member-object.svelte	js
+Literal_member_object[$.FILENAME] = 'pattern/literal-member-object.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Literal_member_object($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			"use strict";
+
+			let { x } = $$props;
+			let a = ("a").length + (/a/).test(x) + (1).toFixed();
+
+			("not a directive");
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 9, 0);
+			$$renderer.push(`${$.escape(x)}${$.escape(a)}</p>`);
+			$.pop_element();
+		},
+		Literal_member_object
+	);
+}
+
+Literal_member_object.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Literal_member_object;
+=== 362 pattern/literal-member-object.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `x`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 4,
+			"column": 31,
+			"character": 78
+		},
+		"end": {
+			"line": 4,
+			"column": 32,
+			"character": 79
 		}
 	}
 ]

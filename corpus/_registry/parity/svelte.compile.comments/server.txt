@@ -1,4 +1,4 @@
-# svelte.compile.comments/server: 31844 match
+# svelte.compile.comments/server: 31847 match
 svelte/appwrite-console/src/lib/components/filters/content.svelte	mismatch
 svelte/appwrite-console/src/lib/components/git/repositories.svelte	mismatch
 svelte/appwrite-console/src/lib/components/multiSelectTable.svelte	mismatch
@@ -3725,6 +3725,7 @@ svelte/rsvelte/errors/js_parse_error_parenthesized_statement_typescript.svelte	o
 svelte/rsvelte/errors/js_parse_error_radix_number_cut_short.svelte	official-rejected
 svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte	official-rejected
 svelte/rsvelte/errors/js_parse_error_return_outside_function_typescript.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_suggests_lang_ts.svelte	official-rejected
 svelte/rsvelte/errors/js_parse_error_unassignable_target_with_inner_error.svelte	official-rejected
 svelte/rsvelte/errors/props_invalid_identifier.svelte	official-rejected
 svelte/rsvelte/errors/render_tag_invalid_spread_argument.svelte	official-rejected

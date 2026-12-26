@@ -17,6 +17,10 @@
 
 === 0 check/external-self-alias/project/pkg-libs/components/selection-menu.svelte	hover.txt
 
+=== 0 check/generic-conditional-inference/project/src/Generic.svelte	hover.txt
+
+=== 0 check/generic-conditional-inference/project/src/Use.svelte	hover.txt
+
 === 0 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	hover.txt
 
 === 0 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	hover.txt
@@ -165,6 +169,10 @@ https://svelte.dev/e/js_parse_error
 
 === 65 errors/js_parse_error_return_outside_function_typescript.svelte	error.txt
 'return' outside of function
+https://svelte.dev/e/js_parse_error
+
+=== 90 errors/js_parse_error_suggests_lang_ts.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 68 errors/js_parse_error_unassignable_target_with_inner_error.svelte	error.txt
@@ -9578,6 +9586,8 @@ https://svelte.dev/e/js_parse_error
 === 0 pattern/legacy-invalidate-inner-signals-site.svelte	hover.txt
 
 === 0 pattern/legacy-state-member-local-shadow.svelte	hover.txt
+
+=== 0 pattern/literal-member-object.svelte	hover.txt
 
 === 0 pattern/matrix/const-shadow/await-then-body.svelte	hover.txt
 

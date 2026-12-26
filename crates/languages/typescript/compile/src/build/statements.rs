@@ -1,6 +1,5 @@
 //! The builder's statements and declarations.
 
-use oxc_ast::ast;
 use oxc_ast::ast::{
     BindingIdentifier, BindingPattern, Expression, ImportDeclarationSpecifier, ImportOrExportKind,
     ModuleExportName, Statement, StringLiteral, VariableDeclarationKind, VariableDeclarator,
@@ -23,11 +22,21 @@ impl<'o> Builder<'o> {
         Statement::new_expression_statement(SPAN, expression, self)
     }
 
-    /// The directive `'raw';`, `raw` being its text between the quotes.
+    /// A directive moved out of its prologue, which esrap prints bare wherever it stands; `span` is
+    /// the directive's, or empty for one the lowering adds.
     #[must_use]
-    pub fn directive(&self, span: Span, raw: &str) -> ast::Directive<'o> {
-        let raw = self.str(raw);
-        ast::Directive::new(span, StringLiteral::new(span, raw, None, self), raw, self)
+    pub fn moved_directive(&self, span: Span, string: Expression<'o>) -> Statement<'o> {
+        debug_assert!(
+            matches!(string, Expression::StringLiteral(_)),
+            "a directive is a string"
+        );
+        let statement = Statement::new_expression_statement(span, string, self);
+        if let Statement::ExpressionStatement(moved) = &statement {
+            self.directives
+                .borrow_mut()
+                .push(crate::print::address(moved));
+        }
+        statement
     }
 
     pub fn block(&self, body: impl IntoIterator<Item = Statement<'o>>) -> Statement<'o> {

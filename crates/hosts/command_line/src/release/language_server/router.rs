@@ -11,6 +11,7 @@ use serde_json::value::RawValue;
 use tokio::io::{AsyncRead, AsyncWrite, BufReader};
 use tokio::sync::mpsc;
 
+use super::plugins::Feed;
 use super::rpc::{self, Id, Message};
 
 /// A server behind the router: the end the router writes the server's input to, and the end it
@@ -21,6 +22,9 @@ pub(super) struct Server {
     pub(super) input: Box<dyn AsyncWrite + Send + Unpin>,
     pub(super) output: Box<dyn AsyncRead + Send + Unpin>,
 }
+
+/// Whether a server answers a method on the document of a URI, asked at each request.
+type Accepts = dyn Fn(&str, &str) -> bool + Send;
 
 /// Which of the editor's requests a server answers.
 pub(super) enum Answers {
@@ -35,7 +39,7 @@ pub(super) enum Answers {
     Features {
         methods: &'static [&'static str],
         capabilities: &'static [&'static str],
-        documents: fn(&str, &str) -> bool,
+        documents: Box<Accepts>,
     },
 }
 
@@ -47,11 +51,12 @@ enum Event {
 }
 
 /// Routes between the editor, on `input` and `output`, and `servers` until the editor or every
-/// server stops.
+/// server stops, and gives the editor's settings to `settings`.
 pub(super) async fn serve(
     input: impl AsyncRead + Send + Unpin + 'static,
     output: impl AsyncWrite + Send + Unpin + 'static,
     servers: Vec<Server>,
+    settings: Feed,
 ) {
     let (events, mut received) = mpsc::unbounded_channel();
     tokio::spawn(read_all(
@@ -73,6 +78,8 @@ pub(super) async fn serve(
         by_editor: HashMap::new(),
         server_requests: HashMap::new(),
         published: HashMap::new(),
+        settings,
+        asked_settings: None,
     };
     for (index, server) in servers.into_iter().enumerate() {
         tokio::spawn(read_all(
@@ -166,6 +173,9 @@ struct Router {
     server_requests: HashMap<Id, (usize, Id)>,
     /// The diagnostics each server published last for a document, by the server and the URI.
     published: HashMap<(usize, String), Vec<Box<RawValue>>>,
+    settings: Feed,
+    /// The id of the router's last request for the settings; an answer to an earlier one is old.
+    asked_settings: Option<Id>,
 }
 
 /// What a server's answer is for.
@@ -202,6 +212,11 @@ impl Router {
 
     fn on_editor(&mut self, mut message: Message) {
         if message.is_response() {
+            if message.id.is_some() && message.id == self.asked_settings {
+                self.asked_settings = None;
+                self.settings.answered(&message);
+                return;
+            }
             let Some((server, id)) =
                 (message.id.take()).and_then(|id| self.server_requests.remove(&id))
             else {
@@ -214,6 +229,9 @@ impl Router {
         if let Some(editor_id) = message.id.take() {
             let method = message.method.as_deref().unwrap_or_default();
             if EVERY_SERVER.contains(&method) {
+                if method == "initialize" {
+                    self.settings.initialize(&message);
+                }
                 self.ask_every_server(&editor_id, &message);
                 return;
             }
@@ -253,6 +271,30 @@ impl Router {
         }
         for server in 0..self.servers.len() {
             self.send(server, message.clone());
+        }
+        match message.method.as_deref() {
+            Some("initialized") => {
+                if let Some(mut registration) = self.settings.registration() {
+                    // Its answer says nothing, so no one waits for it.
+                    registration.id = Some(Id::Number(self.fresh()));
+                    self.to_editor(registration);
+                }
+                self.ask_settings();
+            }
+            Some("workspace/didChangeConfiguration") => {
+                self.settings.given(&message);
+                self.ask_settings();
+            }
+            _ => {}
+        }
+    }
+
+    /// Asks the editor for the settings, where it answers.
+    fn ask_settings(&mut self) {
+        if let Some(mut question) = self.settings.question() {
+            question.id = Some(Id::Number(self.fresh()));
+            self.asked_settings.clone_from(&question.id);
+            self.to_editor(question);
         }
     }
 

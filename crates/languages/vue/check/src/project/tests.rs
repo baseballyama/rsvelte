@@ -2,7 +2,7 @@ use rsvelte_vue_semantic::compiler_syntax_tree::lower;
 use rsvelte_vue_semantic::resolve::resolve;
 use rsvelte_vue_syntax::parse::parse;
 
-use super::{Projection, project};
+use super::project;
 
 fn projected(source_text: &str) -> String {
     let component = parse(source_text).expect("parses");
@@ -13,10 +13,10 @@ fn projected(source_text: &str) -> String {
         None,
         lowered.as_ref(),
     );
-    match project(&component, source_text, &resolution).expect("projects") {
-        Projection::TypeScript(emitter) => emitter.out,
-        Projection::JavaScript => panic!("not type-checked"),
-    }
+    project(&component, source_text, &resolution)
+        .expect("projects")
+        .emitter
+        .out
 }
 
 #[test]
@@ -86,4 +86,30 @@ fn refused(source_text: &str) -> &'static str {
     project(&component, source_text, &resolution)
         .expect_err("refuses")
         .what
+}
+
+#[test]
+fn a_javascript_component_writes_its_types_in_jsdoc_comments() {
+    let out = projected(
+        "<script setup>\nconst items = [1];\n</script>\n\
+         <template><p v-for=\"i in items\">{{ i }}</p></template>\n",
+    );
+    for written in [
+        "const { defineProps, defineSlots, defineEmits, defineExpose, defineModel, defineOptions, \
+         withDefaults, } = /** @type {typeof import('vue')} */ ({});\n",
+        "/** @typedef {import('vue').ShallowUnwrapRef<{\nitems: typeof items;\n}>} \
+         __VLS_SetupExposed */\n",
+        "...{} as",
+        "var __VLS_intrinsics = /** @type {import('vue/jsx-runtime').JSX.IntrinsicElements} */ \
+         ({});\n",
+        "for (const [i] of __VLS_vFor(__VLS_nonNull((__VLS_ctx.items)))) {\n",
+        "export default /** @type {__rsvelte_check_options extends { untypedJavaScript: true } ? \
+         any : typeof __VLS_export} */ ({});\n",
+    ] {
+        assert_eq!(
+            out.contains(written),
+            written != "...{} as",
+            "{written}\n---\n{out}"
+        );
+    }
 }

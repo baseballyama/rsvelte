@@ -63,6 +63,23 @@ The Svelte linter reads `settings.svelte` as eslint-plugin-svelte does, the glob
 modules, oxlint's rules read the runes, such as `$state`, as globals.
 Comments such as `// oxlint-disable-next-line` turn off a Svelte rule as they turn off one of
 oxlint's. In the markup, write them as HTML comments: `<!-- oxlint-disable-next-line -->`.
+
+`lint` runs oxlint's [JS plugins](https://oxc.rs/docs/guide/usage/linter/js-plugins), such as
+ESLint plugins, that `jsPlugins` names. It starts `node`, version 20.19, 22.12 or later, for them. They read
+the files oxlint lints and the scripts of a `.svelte` file, but not its markup. What a plugin logs
+goes to standard error. The name `svelte` belongs to the built-in rules, so give
+eslint-plugin-svelte another name:
+
+```json
+{
+  "jsPlugins": [
+    "eslint-plugin-playwright",
+    { "name": "svelte-js", "specifier": "eslint-plugin-svelte" }
+  ],
+  "rules": { "playwright/no-focused-test": "error" }
+}
+```
+
 To run ESLint after rsvelte without reporting a finding twice, use
 [`@rsvelte/eslint-plugin`](https://www.npmjs.com/package/@rsvelte/eslint-plugin).
 
@@ -89,7 +106,10 @@ regular expression (`/…/`) sorts only in a Svelte file, where the plugin match
 
 `typecheck` checks the project of `tsconfig.json` in the current directory, or next to
 `rsvelte.config` when it gives `typescript.check` options, and reports the
-type errors that svelte-check reports. It runs a TypeScript 7 type checker from the project's
+type errors that svelte-check reports. In a project that installs `vue`, it also reports those
+that `vue-tsc` reports for the `.vue` files the `tsconfig.json` selects. It does not support a Vue
+component with props, emits, slots, child components or `v-model` yet: it reports
+`check_unsupported` for a TypeScript one and nothing for a JavaScript one. It runs a TypeScript 7 type checker from the project's
 `node_modules`. Install one of these:
 
 - [tsrs](https://www.npmjs.com/package/tsrs) (recommended): `npm install --save-dev tsrs`
