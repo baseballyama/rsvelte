@@ -613,6 +613,7 @@ svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_broken_script_3232/export_is_
 svelte/rsvelte/errors/js_parse_error_bad_unicode_escape.svelte	mismatch
 svelte/rsvelte/errors/js_parse_error_class_expression_named_arguments.svelte	mismatch
 svelte/rsvelte/errors/js_parse_error_class_expression_named_eval.svelte	mismatch
+svelte/rsvelte/errors/js_parse_error_suggests_lang_ts.svelte	mismatch
 svelte/rsvelte/pattern/issues/3200-asi-reactive-block.svelte	mismatch
 svelte/rsvelte/pattern/issues/3201-template-fast-path-escape.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3201-template-fast-path-reserved.svelte	js-equivalent

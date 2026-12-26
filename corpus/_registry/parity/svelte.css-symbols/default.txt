@@ -2407,6 +2407,7 @@ svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_validation_walk_gates/validat
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_whitespace_parity_2172/style_the_parser_does_not_capture_keeps_the_whitespace_around_it/82635606e280819f.svelte	refused
 svelte/rsvelte/errors/block_invalid_elseif.svelte	refused
 svelte/rsvelte/errors/expected_token_radix_number_cut_short.svelte	refused
+svelte/rsvelte/errors/js_parse_error_suggests_lang_ts.svelte	refused
 svelte/rsvelte/errors/script_invalid_attribute_value.svelte	refused
 svelte/rsvelte/errors/script_reserved_attribute.svelte	refused
 svelte/rsvelte/lint/block-lang/03-option-ts.svelte	refused
