@@ -13,7 +13,7 @@ function $$render() {
   async () => {
     {
       const __rsvelte_component_0 = __rsvelte_component(C);
-      const __rsvelte_element0 = new (__rsvelte_bind_this(__rsvelte_component_0))({
+      const __rsvelte_element0 = new (__rsvelte_component_0)({
         target: __rsvelte_target(),
         props: {
           children: __rsvelte_children,
@@ -24,7 +24,7 @@ function $$render() {
           },
         },
       });
-      const $$_C0 = __rsvelte_constructed(__rsvelte_component_0, __rsvelte_element0);
+      const $$_C0 = __rsvelte_element0;
       const { foo } = __rsvelte_component_props(__rsvelte_component_0);
       {
         const {} = $$_C0.$$slot_def["a"];
@@ -56,11 +56,11 @@ function $$render() {
     }
     {
       const __rsvelte_component_0 = __rsvelte_component(C);
-      const __rsvelte_element0 = new (__rsvelte_bind_this(__rsvelte_component_0))({
+      const __rsvelte_element0 = new (__rsvelte_component_0)({
         target: __rsvelte_target(),
         props: {},
       });
-      const $$_C0 = __rsvelte_constructed(__rsvelte_component_0, __rsvelte_element0);
+      const $$_C0 = __rsvelte_element0;
       {
         const {} = $$_C0.$$slot_def["b"];
         {

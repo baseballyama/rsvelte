@@ -8,11 +8,10 @@ use super::attributes::{Host, Kind};
 use super::{Builder, Node, NodeIdentifier, Result, SourceExpression, refuse};
 use crate::syntax_tree::Spelling;
 
-/// A named component, the name of the call that constructs its instance, and what svelte2tsx
-/// names the instance by: the tag and how many elements enclose it.
+/// The name of the call that constructs a component's instance, and what svelte2tsx names the
+/// instance by: the tag and how many elements enclose it.
 #[derive(Clone, Copy)]
 pub(super) struct Constructed {
-    pub(super) component: NodeIdentifier,
     pub(super) call: NodeIdentifier,
     pub(super) tag: Span,
     pub(super) depth: u32,
@@ -208,15 +207,13 @@ impl Builder<'_> {
         Ok(())
     }
 
-    /// svelte2tsx's `const $$_name = …` of the instance it constructs, as
-    /// `__rsvelte_constructed(component, call)`.
+    /// svelte2tsx's `const $$_name = …` of the instance it constructs.
     pub(super) fn declare_instance(&mut self, constructed: Constructed) {
         let name = self.instance(constructed, None);
-        let callee = self.tree.push(Node::Identifier("__rsvelte_constructed"));
-        let arguments = self.tree.list(&[constructed.component, constructed.call]);
-        let value = self.tree.push(Node::Call { callee, arguments });
-        self.scratch
-            .push(self.tree.push(Node::Const { name, value }));
+        self.scratch.push(self.tree.push(Node::Const {
+            name,
+            value: constructed.call,
+        }));
     }
 
     /// The name of the instance, which a finding on it falls on at `at`.

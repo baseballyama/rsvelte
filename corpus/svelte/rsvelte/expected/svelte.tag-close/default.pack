@@ -33,6 +33,13 @@
 === 17 check/external-self-alias/project/pkg-libs/components/selection-menu.svelte	tag-close.txt
 0:18 $0</script>
 
+=== 28 check/generic-conditional-inference/project/src/Generic.svelte	tag-close.txt
+0:31 $0</script>
+5:4 $0</p>
+
+=== 17 check/generic-conditional-inference/project/src/Use.svelte	tag-close.txt
+0:18 $0</script>
+
 === 28 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	tag-close.txt
 0:18 $0</script>
 4:3 $0</p>
