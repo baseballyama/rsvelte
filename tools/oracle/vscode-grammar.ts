@@ -3,7 +3,8 @@
 // sveltejs/language-tools at the tag of the oracle's svelte-language-server, with the grammar
 // snapshot tests that check them. The YAML sources become the JSON that VS Code reads, and the
 // Svelte language configuration takes the rules the extension sets in code; every other file is
-// copied byte for byte. UPSTREAM.json records the commit.
+// copied byte for byte. sveltekit-files.json holds what the extension writes in each SvelteKit file
+// it creates, for each kind of project. UPSTREAM.json records the commit.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -14,6 +15,8 @@ const EXTENSION = 'packages/svelte-vscode';
 /** The directories copied whole, from the extension; YAML files among them become JSON. */
 const DIRECTORIES = ['syntaxes', 'snippets', 'test/grammar/samples', 'test/grammar/dummy'];
 const FILES = ['language-configuration.json', 'language-configuration-start-tag.json'];
+/** The functions that write the text of each SvelteKit file the extension creates. */
+const KIT_TEMPLATES = 'src/sveltekit/generateFiles/templates';
 
 export async function main(args: string[]): Promise<void> {
 	const [checkoutArgument] = args;
@@ -34,7 +37,7 @@ export async function main(args: string[]): Promise<void> {
 	const git = (...argv: string[]) =>
 		execFileSync('git', ['-C', checkout, ...argv], { encoding: 'utf8' }).trim();
 	const sources = [...DIRECTORIES, ...FILES].map((source) => `${EXTENSION}/${source}`);
-	if (git('status', '--porcelain', '--', ...sources) !== '')
+	if (git('status', '--porcelain', '--', ...sources, `${EXTENSION}/${KIT_TEMPLATES}`) !== '')
 		throw new Error(`${EXTENSION} has local changes in the checkout`);
 
 	const target = path.join(root, 'apps/vscode/upstream');
@@ -69,6 +72,11 @@ export async function main(args: string[]): Promise<void> {
 			fs.copyFileSync(from, path.join(target, relative));
 		}
 	}
+	fs.writeFileSync(
+		path.join(target, 'sveltekit-files.json'),
+		JSON.stringify(await kitFiles(path.join(checkout, EXTENSION, KIT_TEMPLATES)), null, '\t') +
+			'\n',
+	);
 	fs.copyFileSync(path.join(checkout, 'LICENSE'), path.join(target, 'LICENSE'));
 	const record = {
 		repository: 'https://github.com/sveltejs/language-tools',
@@ -81,6 +89,44 @@ export async function main(args: string[]): Promise<void> {
 	console.log(
 		`copied ${files.length} files from ${record.commit} to ${path.relative(root, target)}`,
 	);
+}
+
+/**
+ * The text each template in `directory` writes, by the template's name and the kind of project:
+ * TypeScript, with `satisfies`, with SvelteKit's `PageProps` types and with `$app/state`. Every
+ * kind is a runes project, as rsvelte reads only those.
+ */
+async function kitFiles(directory: string): Promise<Record<string, Record<string, string>>> {
+	const jobs: { template: string; kind: string; text: Promise<string> }[] = [];
+	for (const file of fs.readdirSync(directory).toSorted()) {
+		const { outputText } = ts.transpileModule(fs.readFileSync(path.join(directory, file), 'utf8'), {
+			compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+		});
+		// A template imports only types, which the transpiled code requires as an empty module.
+		const module = { exports: {} as { default?: (config: unknown) => Promise<string> } };
+		new Function('exports', 'require', 'module', outputText)(module.exports, () => ({}), module);
+		const generate = module.exports.default;
+		if (generate === undefined) throw new Error(`${file} exports no template`);
+		for (const withTs of [false, true])
+			for (const withSatisfies of [false, true])
+				for (const withProps of [false, true])
+					for (const withAppState of [false, true]) {
+						const kind = { withTs, withSatisfies, withRunes: true, withProps, withAppState };
+						jobs.push({
+							template: file.replace(/\.ts$/, ''),
+							kind: Object.entries(kind)
+								.filter(([name, on]) => on && name !== 'withRunes')
+								.map(([name]) => name)
+								.join(','),
+							text: generate({ kind }),
+						});
+					}
+	}
+	const written = await Promise.all(jobs.map(({ text }) => text));
+	const texts: Record<string, Record<string, string>> = {};
+	for (const [index, { template, kind }] of jobs.entries())
+		(texts[template] ??= {})[kind] = written[index]!;
+	return texts;
 }
 
 /**

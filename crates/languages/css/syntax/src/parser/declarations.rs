@@ -1,6 +1,6 @@
 use rsvelte_kernel::source::positions::Span;
 
-use super::{ParseError, Parser, R, push, trim};
+use super::{ParseError, Parser, R, push};
 use crate::syntax_tree::{Declaration, Rule};
 
 impl Parser<'_> {
@@ -25,9 +25,8 @@ impl Parser<'_> {
                         push(&mut children, self.style_rule()?);
                     } else {
                         let property_start = self.position;
-                        while self
-                            .peek()
-                            .is_some_and(|c| !c.is_ascii_whitespace() && c != b':')
+                        while self.peek().is_some_and(|c| c != b':')
+                            && self.space(self.position) == 0
                         {
                             self.position += 1;
                         }
@@ -40,11 +39,12 @@ impl Parser<'_> {
                         self.skip_trivia()?;
                         let value_start = self.position;
                         let value_end = self.value_end()?;
+                        let tokens = self.keyframe_names(property);
                         let sheet_end = std::mem::replace(&mut self.end, value_end);
-                        let tokens = self.value_tokens(property);
+                        let read = self.read_value();
                         self.end = sheet_end;
-                        let tokens = tokens?;
-                        let value = trim(self.source_text, self.span(value_start));
+                        read?;
+                        let value = self.trim(self.span(value_start));
                         if value.is_empty() && !property.text(self.source_text).starts_with("--") {
                             return Err(ParseError {
                                 code: "css_empty_declaration",
@@ -120,46 +120,55 @@ impl Parser<'_> {
         })
     }
 
-    fn value_tokens(&mut self, property: Span) -> R<std::ops::Range<u32>> {
+    /// The words Svelte reads as the names of keyframes in the value of `property`: from the
+    /// character after the property's name to the first `;` or `}`, between whitespace and `,`.
+    fn keyframe_names(&mut self, property: Span) -> std::ops::Range<u32> {
         let first = self.value_tokens.len() as u32;
-        let collect = crate::properties::names_keyframes(property.text(self.source_text));
+        if crate::properties::names_keyframes(property.text(self.source_text)) {
+            let mut at = property.end_offset as usize;
+            at += self.source_text[at..self.end]
+                .chars()
+                .next()
+                .map_or(0, char::len_utf8);
+            let mut start = at;
+            while let Some(c) = self.source_text[at..self.end].chars().next() {
+                if matches!(c, ',' | ';' | '}') || self.is_space(c) {
+                    if at > start {
+                        self.value_tokens.push(Span::new(start as u32, at as u32));
+                    }
+                    if matches!(c, ';' | '}') {
+                        break;
+                    }
+                    start = at + c.len_utf8();
+                }
+                at += c.len_utf8();
+            }
+        }
+        first..self.value_tokens.len() as u32
+    }
+
+    /// Steps over the value to its `;` or `}`, keeping its whitespace and comments.
+    fn read_value(&mut self) -> R<()> {
         while let Some(c) = self.peek() {
             match c {
-                c if c.is_ascii_whitespace() => self.whitespace(),
+                _ if self.space(self.position) > 0 => self.whitespace(),
                 b';' | b'}' => break,
                 b'/' if self.b.get(self.position + 1) == Some(&b'*') => self.skip_trivia()?,
-                b'\'' | b'"' | b'(' | b'[' => {
-                    let start = self.position;
-                    self.position += 1;
-                    if matches!(c, b'\'' | b'"') {
-                        self.position = start;
-                        self.string()?;
-                    } else {
-                        let close = if c == b'(' { b')' } else { b']' };
-                        self.skip_balanced_until(&[close])?;
-                        self.eat(close);
-                    }
-                    if collect {
-                        self.value_tokens.push(self.span(start));
-                    }
+                b'\'' | b'"' => {
+                    self.string()?;
                 }
-                _ if c == b'\\' || self.ident_char(self.position) > 0 => {
-                    let start = self.position;
+                b'(' | b'[' => {
+                    self.position += 1;
+                    let close = if c == b'(' { b')' } else { b']' };
+                    self.skip_balanced_until(&[close])?;
+                    self.eat(close);
+                }
+                b'\\' => {
                     self.ident();
-                    if self.position == start {
-                        self.position += 1;
-                    }
-                    if self.eat(b'(') {
-                        self.skip_balanced_until(b")")?;
-                        self.eat(b')');
-                    }
-                    if collect {
-                        self.value_tokens.push(self.span(start));
-                    }
                 }
                 _ => self.position += 1,
             }
         }
-        Ok(first..self.value_tokens.len() as u32)
+        Ok(())
     }
 }

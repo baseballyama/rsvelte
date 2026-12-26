@@ -57,13 +57,7 @@ impl Svelte {
         range: Range,
         only: Option<&[CodeActionKind]>,
     ) -> Option<Vec<CodeActionResponse>> {
-        let wanted = |only: &CodeActionKind| {
-            let only = only.to_string();
-            KIND.to_string()
-                .strip_prefix(&only)
-                .is_some_and(|rest| rest.is_empty() || rest.starts_with('.'))
-        };
-        if only.is_some_and(|only| !only.iter().any(wanted)) {
+        if !super::asks_for(only, &KIND) {
             return None;
         }
         let snippets = self.snippet_edits.load(Ordering::Relaxed);

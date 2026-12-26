@@ -3,7 +3,7 @@
 
 use rsvelte_svelte_compile::{CompileOptions, compile};
 
-/// Scripts svelte 5.57.3 compiles in runes mode.
+/// Scripts svelte 5.62.0 compiles in runes mode.
 const COMPILES: &[&str] = &[
     "type F = (a: number, a: number) => void;",
     "interface I { m(a: number, a: number): void }",
@@ -14,20 +14,15 @@ const COMPILES: &[&str] = &[
     "function f(a: number, a: number): void; function f() {}",
     "abstract class A { abstract m(a: number, a: number): void }",
     "let x: { m(a: number, a: number): void };",
+    "class A { m(a: number, a: number): void; m() {} }",
     "type F = ({ a }: any, a: number) => void;",
     "type F = (a: number, ...a: number[]) => void;",
     "type F = (this: any, a: number, a: number) => void;",
 ];
 
-/// Scripts svelte 5.57.3 rejects in runes mode, with the code, the first line of the message and
+/// Scripts svelte 5.62.0 rejects in runes mode, with the code, the first line of the message and
 /// where the error is in the script.
 const REJECTS: &[(&str, &str, &str, u32)] = &[
-    (
-        "class A { m(a: number, a: number): void; m() {} }",
-        "duplicate_class_field",
-        "`m` has already been declared",
-        41,
-    ),
     (
         "function f(a: number, a: number) {}",
         "js_parse_error",

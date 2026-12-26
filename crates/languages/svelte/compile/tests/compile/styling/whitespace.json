@@ -1,0 +1,790 @@
+[
+	{
+		"markup": "<p>a</p>",
+		"style": "\u0085p { color: red; }\u0085",
+		"error": "css_expected_identifier",
+		"span": [
+			15,
+			15
+		]
+	},
+	{
+		"markup": "<p>a</p>",
+		"style": "\u2028p { color: red; }\u2028",
+		"css": "\u2028p.svelte-h { color: red; }\u2028"
+	},
+	{
+		"markup": "<p>a</p>",
+		"style": "\u3000p { color: red; }\u3000",
+		"css": "\u3000p.svelte-h { color: red; }\u3000"
+	},
+	{
+		"markup": "<p>a</p>",
+		"style": "\u00a0p { color: red; }\u00a0",
+		"css": "\u00a0p.svelte-h { color: red; }\u00a0"
+	},
+	{
+		"markup": "<p>a</p>",
+		"style": "\ufeffp { color: red; }\ufeff",
+		"css": "\ufeffp.svelte-h { color: red; }\ufeff"
+	},
+	{
+		"markup": "<p>a</p>",
+		"style": "\u000bp { color: red; }\u000b",
+		"css": "\u000bp.svelte-h { color: red; }\u000b"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div\u0085p{color:red}",
+		"error": "css_expected_identifier",
+		"span": [
+			28,
+			28
+		]
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div\u2028p{color:red}",
+		"css": "/* (unused) div\u2028p{color:red}*/"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div\u3000p{color:red}",
+		"css": "/* (unused) div\u3000p{color:red}*/"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div\u00a0p{color:red}",
+		"css": "/* (unused) div\u00a0p{color:red}*/"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div\ufeffp{color:red}",
+		"css": "/* (unused) div\ufeffp{color:red}*/"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div\u000bp{color:red}",
+		"css": "div.svelte-h\u000bp:where(.svelte-h){color:red}"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div >\u0085p{color:red}",
+		"error": "css_expected_identifier",
+		"span": [
+			30,
+			30
+		]
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div >\u2028p{color:red}",
+		"css": "div.svelte-h >\u2028p:where(.svelte-h){color:red}"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div >\u3000p{color:red}",
+		"css": "div.svelte-h >\u3000p:where(.svelte-h){color:red}"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div >\u00a0p{color:red}",
+		"css": "div.svelte-h >\u00a0p:where(.svelte-h){color:red}"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div >\ufeffp{color:red}",
+		"css": "div.svelte-h >\ufeffp:where(.svelte-h){color:red}"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div >\u000bp{color:red}",
+		"css": "div.svelte-h >\u000bp:where(.svelte-h){color:red}"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div\u0085>p{color:red}",
+		"error": "css_expected_identifier",
+		"span": [
+			28,
+			28
+		]
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div\u2028>p{color:red}",
+		"css": "/* (unused) div\u2028>p{color:red}*/"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div\u3000>p{color:red}",
+		"css": "/* (unused) div\u3000>p{color:red}*/"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div\u00a0>p{color:red}",
+		"css": "/* (unused) div\u00a0>p{color:red}*/"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div\ufeff>p{color:red}",
+		"css": "/* (unused) div\ufeff>p{color:red}*/"
+	},
+	{
+		"markup": "<div><p></p></div>",
+		"style": "div\u000b>p{color:red}",
+		"css": "div.svelte-h\u000b>p:where(.svelte-h){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p\u0085{color:red}",
+		"error": "css_expected_identifier",
+		"span": [
+			15,
+			15
+		]
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p\u2028{color:red}",
+		"css": "/* (unused) p\u2028{color:red}*/"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p\u3000{color:red}",
+		"css": "/* (unused) p\u3000{color:red}*/"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p\u00a0{color:red}",
+		"css": "/* (unused) p\u00a0{color:red}*/"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p\ufeff{color:red}",
+		"css": "/* (unused) p\ufeff{color:red}*/"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p\u000b{color:red}",
+		"css": "p.svelte-h\u000b{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p,\u0085p{color:red}",
+		"error": "css_expected_identifier",
+		"span": [
+			16,
+			16
+		]
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p,\u2028p{color:red}",
+		"css": "p.svelte-h,\u2028p.svelte-h{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p,\u3000p{color:red}",
+		"css": "p.svelte-h,\u3000p.svelte-h{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p,\u00a0p{color:red}",
+		"css": "p.svelte-h,\u00a0p.svelte-h{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p,\ufeffp{color:red}",
+		"css": "p.svelte-h,\ufeffp.svelte-h{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p,\u000bp{color:red}",
+		"css": "p.svelte-h,\u000bp.svelte-h{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{color\u0085:red}",
+		"css": "p.svelte-h{color\u0085:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{color\u2028:red}",
+		"css": "p.svelte-h{color\u2028:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{color\u3000:red}",
+		"css": "p.svelte-h{color\u3000:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{color\u00a0:red}",
+		"css": "p.svelte-h{color\u00a0:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{color\ufeff:red}",
+		"css": "p.svelte-h{color\ufeff:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{color\u000b:red}",
+		"css": "p.svelte-h{color\u000b:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{color:\u0085red\u0085;}",
+		"css": "p.svelte-h{color:\u0085red\u0085;}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{color:\u2028red\u2028;}",
+		"css": "p.svelte-h{color:\u2028red\u2028;}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{color:\u3000red\u3000;}",
+		"css": "p.svelte-h{color:\u3000red\u3000;}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{color:\u00a0red\u00a0;}",
+		"css": "p.svelte-h{color:\u00a0red\u00a0;}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{color:\ufeffred\ufeff;}",
+		"css": "p.svelte-h{color:\ufeffred\ufeff;}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{color:\u000bred\u000b;}",
+		"css": "p.svelte-h{color:\u000bred\u000b;}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{\u0085color:red;\u0085}",
+		"error": "unexpected_eof",
+		"span": [
+			39,
+			39
+		]
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{\u2028color:red;\u2028}",
+		"css": "p.svelte-h{\u2028color:red;\u2028}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{\u3000color:red;\u3000}",
+		"css": "p.svelte-h{\u3000color:red;\u3000}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{\u00a0color:red;\u00a0}",
+		"css": "p.svelte-h{\u00a0color:red;\u00a0}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{\ufeffcolor:red;\ufeff}",
+		"css": "p.svelte-h{\ufeffcolor:red;\ufeff}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p{\u000bcolor:red;\u000b}",
+		"css": "p.svelte-h{\u000bcolor:red;\u000b}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[data-x=a\u0085]{color:red}",
+		"css": "/* (unused) p[data-x=a\u0085]{color:red}*/"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[data-x=a\u2028]{color:red}",
+		"css": "p[data-x=a\u2028].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[data-x=a\u3000]{color:red}",
+		"css": "p[data-x=a\u3000].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[data-x=a\u00a0]{color:red}",
+		"css": "p[data-x=a\u00a0].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[data-x=a\ufeff]{color:red}",
+		"css": "p[data-x=a\ufeff].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[data-x=a\u000b]{color:red}",
+		"css": "p[data-x=a\u000b].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[\u0085data-x=a]{color:red}",
+		"error": "css_expected_identifier",
+		"span": [
+			27,
+			27
+		]
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[\u2028data-x=a]{color:red}",
+		"css": "p[\u2028data-x=a].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[\u3000data-x=a]{color:red}",
+		"css": "p[\u3000data-x=a].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[\u00a0data-x=a]{color:red}",
+		"css": "p[\u00a0data-x=a].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[\ufeffdata-x=a]{color:red}",
+		"css": "p[\ufeffdata-x=a].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[\u000bdata-x=a]{color:red}",
+		"css": "p[\u000bdata-x=a].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[data-x=\"a\"\u0085i]{color:red}",
+		"error": "expected_token",
+		"span": [
+			37,
+			37
+		]
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[data-x=\"a\"\u2028i]{color:red}",
+		"css": "p[data-x=\"a\"\u2028i].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[data-x=\"a\"\u3000i]{color:red}",
+		"css": "p[data-x=\"a\"\u3000i].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[data-x=\"a\"\u00a0i]{color:red}",
+		"css": "p[data-x=\"a\"\u00a0i].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[data-x=\"a\"\ufeffi]{color:red}",
+		"css": "p[data-x=\"a\"\ufeffi].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p data-x=\"a\"></p>",
+		"style": "p[data-x=\"a\"\u000bi]{color:red}",
+		"css": "p[data-x=\"a\"\u000bi].svelte-h{color:red}"
+	},
+	{
+		"markup": "<p class=\"1b\"></p>",
+		"style": ".\\31\u0085b{color:red}",
+		"error": "css_expected_identifier",
+		"span": [
+			29,
+			29
+		]
+	},
+	{
+		"markup": "<p class=\"1b\"></p>",
+		"style": ".\\31\u2028b{color:red}",
+		"css": ".\\31\u2028b.svelte-h{color:red}"
+	},
+	{
+		"markup": "<p class=\"1b\"></p>",
+		"style": ".\\31\u3000b{color:red}",
+		"css": ".\\31\u3000b.svelte-h{color:red}"
+	},
+	{
+		"markup": "<p class=\"1b\"></p>",
+		"style": ".\\31\u00a0b{color:red}",
+		"css": ".\\31\u00a0b.svelte-h{color:red}"
+	},
+	{
+		"markup": "<p class=\"1b\"></p>",
+		"style": ".\\31\ufeffb{color:red}",
+		"css": ".\\31\ufeffb.svelte-h{color:red}"
+	},
+	{
+		"markup": "<p class=\"1b\"></p>",
+		"style": ".\\31\u000bb{color:red}",
+		"css": ".\\31\u000bb.svelte-h{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:nth-child(2n\u0085+\u00851){color:red}",
+		"error": "css_expected_identifier",
+		"span": [
+			26,
+			26
+		]
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:nth-child(2n\u2028+\u20281){color:red}",
+		"css": "p.svelte-h:nth-child(2n\u2028+\u20281){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:nth-child(2n\u3000+\u30001){color:red}",
+		"css": "p.svelte-h:nth-child(2n\u3000+\u30001){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:nth-child(2n\u00a0+\u00a01){color:red}",
+		"css": "p.svelte-h:nth-child(2n\u00a0+\u00a01){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:nth-child(2n\ufeff+\ufeff1){color:red}",
+		"css": "p.svelte-h:nth-child(2n\ufeff+\ufeff1){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:nth-child(2n\u000b+\u000b1){color:red}",
+		"css": "p.svelte-h:nth-child(2n\u000b+\u000b1){color:red}"
+	},
+	{
+		"markup": "<p class=\"a\"></p>",
+		"style": "p:nth-child(2n\u0085of\u0085.a){color:red}",
+		"error": "css_expected_identifier",
+		"span": [
+			36,
+			36
+		]
+	},
+	{
+		"markup": "<p class=\"a\"></p>",
+		"style": "p:nth-child(2n\u2028of\u2028.a){color:red}",
+		"css": "p.svelte-h:nth-child(2n\u2028of\u2028.a){color:red}"
+	},
+	{
+		"markup": "<p class=\"a\"></p>",
+		"style": "p:nth-child(2n\u3000of\u3000.a){color:red}",
+		"css": "p.svelte-h:nth-child(2n\u3000of\u3000.a){color:red}"
+	},
+	{
+		"markup": "<p class=\"a\"></p>",
+		"style": "p:nth-child(2n\u00a0of\u00a0.a){color:red}",
+		"css": "p.svelte-h:nth-child(2n\u00a0of\u00a0.a){color:red}"
+	},
+	{
+		"markup": "<p class=\"a\"></p>",
+		"style": "p:nth-child(2n\ufeffof\ufeff.a){color:red}",
+		"css": "p.svelte-h:nth-child(2n\ufeffof\ufeff.a){color:red}"
+	},
+	{
+		"markup": "<p class=\"a\"></p>",
+		"style": "p:nth-child(2n\u000bof\u000b.a){color:red}",
+		"css": "p.svelte-h:nth-child(2n\u000bof\u000b.a){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:nth-child(\u00852n){color:red}",
+		"error": "css_expected_identifier",
+		"span": [
+			26,
+			26
+		]
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:nth-child(\u20282n){color:red}",
+		"css": "p.svelte-h:nth-child(\u20282n){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:nth-child(\u30002n){color:red}",
+		"css": "p.svelte-h:nth-child(\u30002n){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:nth-child(\u00a02n){color:red}",
+		"css": "p.svelte-h:nth-child(\u00a02n){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:nth-child(\ufeff2n){color:red}",
+		"css": "p.svelte-h:nth-child(\ufeff2n){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:nth-child(\u000b2n){color:red}",
+		"css": "p.svelte-h:nth-child(\u000b2n){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@media\u0085screen{p{color:red}}",
+		"css": "@media\u0085screen{p.svelte-h{color:red}}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@media\u2028screen{p{color:red}}",
+		"css": "@media\u2028screen{p.svelte-h{color:red}}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@media\u3000screen{p{color:red}}",
+		"css": "@media\u3000screen{p.svelte-h{color:red}}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@media\u00a0screen{p{color:red}}",
+		"css": "@media\u00a0screen{p.svelte-h{color:red}}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@media\ufeffscreen{p{color:red}}",
+		"css": "@media\ufeffscreen{p.svelte-h{color:red}}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@media\u000bscreen{p{color:red}}",
+		"css": "@media\u000bscreen{p.svelte-h{color:red}}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@media screen\u0085{p{color:red}}",
+		"css": "@media screen\u0085{p.svelte-h{color:red}}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@media screen\u2028{p{color:red}}",
+		"css": "@media screen\u2028{p.svelte-h{color:red}}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@media screen\u3000{p{color:red}}",
+		"css": "@media screen\u3000{p.svelte-h{color:red}}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@media screen\u00a0{p{color:red}}",
+		"css": "@media screen\u00a0{p.svelte-h{color:red}}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@media screen\ufeff{p{color:red}}",
+		"css": "@media screen\ufeff{p.svelte-h{color:red}}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@media screen\u000b{p{color:red}}",
+		"css": "@media screen\u000b{p.svelte-h{color:red}}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@keyframes foo{from{opacity:0}}p{animation:foo\u00851s}",
+		"css": "@keyframes svelte-h-foo{from{opacity:0}}p.svelte-h{animation:foo\u00851s}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@keyframes foo{from{opacity:0}}p{animation:foo\u20281s}",
+		"css": "@keyframes svelte-h-foo{from{opacity:0}}p.svelte-h{animation:svelte-h-foo\u20281s}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@keyframes foo{from{opacity:0}}p{animation:foo\u30001s}",
+		"css": "@keyframes svelte-h-foo{from{opacity:0}}p.svelte-h{animation:svelte-h-foo\u30001s}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@keyframes foo{from{opacity:0}}p{animation:foo\u00a01s}",
+		"css": "@keyframes svelte-h-foo{from{opacity:0}}p.svelte-h{animation:svelte-h-foo\u00a01s}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@keyframes foo{from{opacity:0}}p{animation:foo\ufeff1s}",
+		"css": "@keyframes svelte-h-foo{from{opacity:0}}p.svelte-h{animation:svelte-h-foo\ufeff1s}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@keyframes foo{from{opacity:0}}p{animation:foo\u000b1s}",
+		"css": "@keyframes svelte-h-foo{from{opacity:0}}p.svelte-h{animation:svelte-h-foo\u000b1s}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@keyframes foo{from{opacity:0}}p{animation:1s\u0085foo}",
+		"css": "@keyframes svelte-h-foo{from{opacity:0}}p.svelte-h{animation:1s\u0085foo}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@keyframes foo{from{opacity:0}}p{animation:1s\u2028foo}",
+		"css": "@keyframes svelte-h-foo{from{opacity:0}}p.svelte-h{animation:1s\u2028svelte-h-foo}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@keyframes foo{from{opacity:0}}p{animation:1s\u3000foo}",
+		"css": "@keyframes svelte-h-foo{from{opacity:0}}p.svelte-h{animation:1s\u3000svelte-h-foo}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@keyframes foo{from{opacity:0}}p{animation:1s\u00a0foo}",
+		"css": "@keyframes svelte-h-foo{from{opacity:0}}p.svelte-h{animation:1s\u00a0svelte-h-foo}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@keyframes foo{from{opacity:0}}p{animation:1s\ufefffoo}",
+		"css": "@keyframes svelte-h-foo{from{opacity:0}}p.svelte-h{animation:1s\ufeffsvelte-h-foo}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "@keyframes foo{from{opacity:0}}p{animation:1s\u000bfoo}",
+		"css": "@keyframes svelte-h-foo{from{opacity:0}}p.svelte-h{animation:1s\u000bsvelte-h-foo}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p\u0085/*c*/\u0085{color:red}",
+		"error": "css_expected_identifier",
+		"span": [
+			15,
+			15
+		]
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p\u2028/*c*/\u2028{color:red}",
+		"css": "/* (unused) p\u2028/*c*\\/\u2028{color:red}*/"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p\u3000/*c*/\u3000{color:red}",
+		"css": "/* (unused) p\u3000/*c*\\/\u3000{color:red}*/"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p\u00a0/*c*/\u00a0{color:red}",
+		"css": "/* (unused) p\u00a0/*c*\\/\u00a0{color:red}*/"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p\ufeff/*c*/\ufeff{color:red}",
+		"css": "/* (unused) p\ufeff/*c*\\/\ufeff{color:red}*/"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p\u000b/*c*/\u000b{color:red}",
+		"css": "p.svelte-h\u000b/*c*/\u000b{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:is(\u0085p){color:red}",
+		"error": "css_expected_identifier",
+		"span": [
+			19,
+			19
+		]
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:is(\u2028p){color:red}",
+		"css": "p.svelte-h:is(\u2028p:where(.svelte-h)){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:is(\u3000p){color:red}",
+		"css": "p.svelte-h:is(\u3000p:where(.svelte-h)){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:is(\u00a0p){color:red}",
+		"css": "p.svelte-h:is(\u00a0p:where(.svelte-h)){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:is(\ufeffp){color:red}",
+		"css": "p.svelte-h:is(\ufeffp:where(.svelte-h)){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:is(\u000bp){color:red}",
+		"css": "p.svelte-h:is(\u000bp:where(.svelte-h)){color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:global(\u0085.x){color:red}",
+		"error": "css_expected_identifier",
+		"span": [
+			23,
+			23
+		]
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:global(\u2028.x){color:red}",
+		"css": "p.svelte-h\u2028.x{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:global(\u3000.x){color:red}",
+		"css": "p.svelte-h\u3000.x{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:global(\u00a0.x){color:red}",
+		"css": "p.svelte-h\u00a0.x{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:global(\ufeff.x){color:red}",
+		"css": "p.svelte-h\ufeff.x{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": "p:global(\u000b.x){color:red}",
+		"css": "p.svelte-h\u000b.x{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": ":global\u0085p{color:red}",
+		"error": "css_expected_identifier",
+		"span": [
+			21,
+			21
+		]
+	},
+	{
+		"markup": "<p></p>",
+		"style": ":global\u2028p{color:red}",
+		"css": ".svelte-h:global\u2028p{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": ":global\u3000p{color:red}",
+		"css": ".svelte-h:global\u3000p{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": ":global\u00a0p{color:red}",
+		"css": ".svelte-h:global\u00a0p{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": ":global\ufeffp{color:red}",
+		"css": ".svelte-h:global\ufeffp{color:red}"
+	},
+	{
+		"markup": "<p></p>",
+		"style": ":global\u000bp{color:red}",
+		"css": "\u000bp{color:red}"
+	}
+]

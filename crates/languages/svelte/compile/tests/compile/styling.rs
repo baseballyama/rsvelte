@@ -5,6 +5,8 @@
 
 use rsvelte_svelte_compile::{OutputIdentity, stylesheet};
 
+mod whitespace;
+
 fn scope_rules(markup: &str, rules: &str) -> String {
     let source = format!("{markup}<style>{rules}</style>");
     super::analyzed(&source, "test.svelte", |input, _, analysis| {
