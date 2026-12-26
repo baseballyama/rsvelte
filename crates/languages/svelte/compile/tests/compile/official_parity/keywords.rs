@@ -391,7 +391,8 @@ fn a_reserved_word_that_names_a_type_is_read_without_a_check() {
     // type parameter's name with it.
     super::outcomes::assert_component_outcomes(&[
         (
-            "<script lang=\"ts\">let v: yield = 1; function f(x: await) {} let w = [] as Array<package>;</script>",
+            "<script lang=\"ts\">let v: yield = 1; function f(x: await) {} \
+             let w = [] as Array<package>;</script>",
             None,
         ),
         (
