@@ -1,5 +1,8 @@
 // What the compiler and the linter report about one file.
 
+import type { Diagnostic } from '@rsvelte/rsvelte/lint';
+import type { CompileResult, Warning } from 'svelte/compiler';
+
 /** A 1-based line and column, in UTF-16 code units. */
 export type Position = { line: number; column: number };
 
@@ -11,84 +14,63 @@ export type Problem = {
 	severity: 'error' | 'warning';
 };
 
-/** The result of `runPipeline`. */
-type Step = {
-	files: { name: string; text: string }[];
-	diagnostics: {
-		code: string;
-		message: string;
-		severity: string;
-		start: Position;
-		end: Position;
-	}[];
-};
-type PipelineResult = { ok: true; steps: Step[] } | { ok: false; message: string };
-
-type LintFile = {
-	// A finding of no rule is a parse error, which has no end, or an unused directive comment.
-	findings: { rule: string | null; message: string; start: Position; end: Position | null }[];
-};
-
-/** The files a pipeline run wrote and the problems it found. */
-export function readPipeline(json: string): { files: Map<string, string>; problems: Problem[] } {
-	const result: PipelineResult = JSON.parse(json);
-	const files = new Map<string, string>();
-	if (!result.ok) {
-		const start = { line: 1, column: 1 };
-		const { message } = result;
-		return { files, problems: [{ start, end: start, rule: null, message, severity: 'error' }] };
-	}
-	const problems: Problem[] = [];
-	for (const step of result.steps) {
-		for (const { start, end, code, message, severity } of step.diagnostics)
-			problems.push({
-				start,
-				end,
-				rule: code,
-				message,
-				severity: severity === 'error' ? 'error' : 'warning',
-			});
-		for (const file of step.files) {
-			if (file.name !== 'lint.json') {
-				files.set(file.name, file.text);
-				continue;
-			}
-			const lint: LintFile = JSON.parse(file.text);
-			// `lint.json` has no severity; a finding reads as a warning.
-			for (const finding of lint.findings)
-				problems.push({ ...finding, end: finding.end ?? finding.start, severity: 'warning' });
-		}
-	}
-	return { files, problems };
+/** The place of the UTF-8 byte offset `offset` in `text`. */
+function place(text: string, offset: number): Position {
+	const before = new TextDecoder().decode(new TextEncoder().encode(text).subarray(0, offset));
+	const lines = before.split('\n');
+	return { line: lines.length, column: lines.at(-1)!.length + 1 };
 }
 
-/** A report of `compile`, whose columns start at 0. */
-type Report = { code: string; message: string; start: Position; end: Position };
+const FIRST: Position = { line: 1, column: 1 };
 
-type Compiled = { warnings: Report[] } & Record<'js', { code: string }> &
-	Record<'css', { code: string } | null>;
-type CompileOutcome = { compiled: Compiled } | { error: Report };
+/** The findings of the linter in `text`. */
+export function readLint(diagnostics: Diagnostic[], text: string): Problem[] {
+	return diagnostics.map(({ code, message, severity, labels: [label] }) => ({
+		start: label ? place(text, label.span.offset) : FIRST,
+		end: label ? place(text, label.span.offset + label.span.length) : FIRST,
+		// Such as `svelte(no-at-html-tags)` and `eslint(no-unused-vars)`, whose plugin goes unsaid in
+		// a configuration.
+		rule:
+			code?.replace(/^(\w+)\((.*)\)$/, (_, plugin, rule) =>
+				plugin === 'eslint' ? rule : plugin === 'TS' ? `TS${rule}` : `${plugin}/${rule}`,
+			) ?? null,
+		message,
+		severity: severity === 'error' ? 'error' : 'warning',
+	}));
+}
 
-export function readCompile(json: string): {
+/** A report of the compiler, whose columns start at 0. */
+type Report = Pick<Warning, 'code' | 'message' | 'start' | 'end'>;
+
+function readReport({ code, message, start, end }: Report, severity: Problem['severity']): Problem {
+	const from = start ? { line: start.line, column: start.column + 1 } : FIRST;
+	return {
+		start: from,
+		end: end ? { line: end.line, column: end.column + 1 } : from,
+		rule: code,
+		message,
+		severity,
+	};
+}
+
+/** What `compile` returns or throws. */
+export function readCompile(compile: () => CompileResult): {
 	script?: string;
 	stylesheet?: string;
 	problems: Problem[];
 } {
-	const outcome: CompileOutcome = JSON.parse(json);
-	const problem = (report: Report, severity: Problem['severity']): Problem => ({
-		start: { line: report.start.line, column: report.start.column + 1 },
-		end: { line: report.end.line, column: report.end.column + 1 },
-		rule: report.code,
-		message: report.message,
-		severity,
-	});
-	if ('error' in outcome) return { problems: [problem(outcome.error, 'error')] };
-	const { js: script, css: stylesheet, warnings } = outcome.compiled;
-	return {
-		script: script.code,
-		stylesheet: stylesheet?.code,
-		problems: warnings.map((warning) => problem(warning, 'warning')),
-	};
+	try {
+		const { js: script, css: stylesheet, warnings } = compile();
+		return {
+			script: script.code,
+			stylesheet: stylesheet?.code,
+			problems: warnings.map((warning) => readReport(warning, 'warning')),
+		};
+	} catch (error) {
+		// Any other error is a fault of rsvelte, not of the source.
+		if (!(error instanceof Error && 'code' in error && 'start' in error)) throw error;
+		return { problems: [readReport(error as unknown as Report, 'error')] };
+	}
 }
 
 const indent = (line: string) => line.length - line.trimStart().length;

@@ -11,7 +11,7 @@
 		listed: { name: string; problem: Problem }[];
 		/** Whether the first run of the linter has not ended. */
 		loading: boolean;
-		/** Whether the first type check has not ended. */
+		/** Whether the first lint run or type check has not ended. */
 		checking: boolean;
 		onselect: (name: string, position: Position) => void;
 	} = $props();
@@ -24,7 +24,7 @@
 	empty={loading
 		? 'Loading rsvelte…'
 		: checking
-			? 'Nothing to fix from lint. Checking the types…'
+			? 'The code compiles. Checking it with lint and TypeScript…'
 			: 'Nothing to fix from lint, and no type errors. Both run as you type.'}
 >
 	<ul class="problems">

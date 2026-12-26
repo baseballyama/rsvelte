@@ -12,9 +12,7 @@ export default {
 		},
 		'apps/site': {
 			entry: ['scripts/*.ts'],
-			// The Rust tool that builds the playground's WebAssembly, and the generated files, which only
-			// the site jobs build.
-			ignoreBinaries: ['wasm-pack'],
+			// The generated files, which only the site jobs build.
 			ignoreUnresolved: [/^#generated\//],
 		},
 		'tools/oracle': {

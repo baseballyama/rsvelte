@@ -10,7 +10,7 @@ runtime functions they name. Node is optional.
 | Host            | Who uses it                                                    | Interface                                          |
 | --------------- | -------------------------------------------------------------- | -------------------------------------------------- |
 | `command_line/` | People running rsvelte in a terminal, and toolchain developers | The native `rsvelte` and `rsvelte-dev` executables |
-| `browser/`      | The npm package in a browser, and the site's playground        | JavaScript bindings to WebAssembly                 |
+| `browser/`      | The npm package in a browser, and a trace of its computations  | JavaScript bindings to WebAssembly                 |
 
 A host knows no language. It installs the plugins' extensions and runs their tasks; a page
 installs them without a file system, and shows each artifact a task computed through the
@@ -112,11 +112,10 @@ package's browser entries, which run the modules.
 `node --run generate -- --dev` from `apps/rsvelte/` builds it, and `node --run test:wasm` and
 `node --run test:browser` test it.
 
-The site's playground calls the bindings of the `playground` feature.
-
-Build the bindings with `pnpm run generate` from `apps/site/`. See
-[the site setup](../../apps/site/README.md) for prerequisites and build steps. Initialize the
-generated module before you call its functions:
+The `playground` feature adds `runPipeline`, which runs the tasks of one file and returns what each
+task computed. Neither the package nor the site uses it: the site's playground runs the published
+package. Build it with `wasm-pack build crates/hosts/browser --target web --out-name rsvelte_browser`.
+Initialize the generated module before you call its functions:
 
 ```js
 import init, { runPipeline } from './rsvelte_browser.js';
@@ -137,7 +136,7 @@ selects `compile-client`, `compile-server`, `format` and `lint` in the same form
 the filename decide which tasks are available. `shared = true` lets tasks reuse derived facts;
 `false` keeps each task's computations apart, for comparison.
 
-For now this host serves the playground. It runs one source file on one thread, accepts at most
+`runPipeline` runs one source file on one thread, accepts at most
 64 KiB of source, and includes tree and analysis snapshots in its results. It has no type
 checking, because that needs an external TypeScript process. Check `ok` for request errors and
 each step's `diagnostics` for source errors.
