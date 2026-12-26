@@ -206,6 +206,9 @@ importers:
       svelte:
         specifier: 5.62.0
         version: 5.62.0(@typescript-eslint/types@8.73.0)
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
       typescript-7:
         specifier: npm:typescript@7.1.2
         version: typescript@7.1.2

@@ -53,7 +53,7 @@ CORPUS_MOVES=<file> cargo test -p rsvelte_command_line --test corpus   # every v
 CORPUS_ACTUAL=1 cargo test -p rsvelte_command_line --test corpus       # write corpus actual/
 cargo fmt && cargo clippy --all-targets -- -D warnings && cargo test
 mise run structure
-pnpm install && pnpm run check    # the site and tools/: oxfmt, oxlint, knip, tsc, the English prose lint
+pnpm install && pnpm run check    # the site and tools/: rsvelte format, lint and typecheck, knip, the English prose lint
 ```
 
 All JavaScript-side code is TypeScript that Node 26 runs directly, in one pnpm workspace:

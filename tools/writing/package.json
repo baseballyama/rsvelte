@@ -6,7 +6,7 @@
 	"scripts": {
 		"writing": "node writing.ts",
 		"test": "node --test '*.test.ts' '*/*.test.ts'",
-		"typecheck": "node ../../node_modules/typescript-7/bin/tsc -p ."
+		"typecheck": "rsvelte typecheck"
 	},
 	"devDependencies": {
 		"@textlint-rule/textlint-rule-no-invalid-control-character": "3.0.0",
