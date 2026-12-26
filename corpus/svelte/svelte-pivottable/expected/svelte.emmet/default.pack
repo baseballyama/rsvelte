@@ -1,0 +1,50 @@
+# rsvelte pack 1
+=== 8 src/lib/PivotTable.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/PivotTableUI.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/PlotlyRenderer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/ScatterRenderer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/TSVExportRenderer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/TableRenderer.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/UI/Aggregators.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/UI/DnDCell.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/UI/Draggable.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/UI/DraggableAttribute.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/UI/Dropdown.svelte	emmet.txt
+0 words
+
+=== 33 src/lib/UI/FilterBox.svelte	emmet.txt
+8 words
+70:22 3 6c09bee631c5b913
+
+=== 8 src/lib/UI/MainTable.svelte	emmet.txt
+0 words
+
+=== 33 src/lib/UI/Plotly.svelte	emmet.txt
+5 words
+23:23 1 a73bbf9c03f02afc
+
+=== 59 src/routes/+page.svelte	emmet.txt
+24 words
+81:47 1 b3ae42993573e446
+81:75 1 2eff704ca0eab532
+

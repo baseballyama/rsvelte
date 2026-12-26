@@ -1,0 +1,95 @@
+# rsvelte pack 1
+=== 8 src/comp/Button.svelte	emmet.txt
+0 words
+
+=== 8 src/comp/Contents.svelte	emmet.txt
+0 words
+
+=== 8 src/comp/ExampleArea.svelte	emmet.txt
+0 words
+
+=== 8 src/comp/Highlighted.svelte	emmet.txt
+0 words
+
+=== 8 src/comp/PrerenderedArea.svelte	emmet.txt
+0 words
+
+=== 8 src/comp/RTLToggle.svelte	emmet.txt
+1 words
+
+=== 8 src/comp/Ripple.svelte	emmet.txt
+0 words
+
+=== 8 src/comp/TextAreaAutosize.svelte	emmet.txt
+0 words
+
+=== 8 src/comp/ToggleButton.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/VirtualListNew.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/+layout.svelte	emmet.txt
+1 words
+78:27 1 14715f5d6ed83872
+
+=== 108 src/routes/+page.svelte	emmet.txt
+48 words
+4:34 1 d75126734f2a96e4
+15:37 1 bb671e258162f919
+17:37 1 1d96e464c24aad3a
+19:48 1 05287ee80e910705
+
+=== 106 src/routes/examples/events/+page.svelte	emmet.txt
+13 words
+6:27 1 0ed6963c0e5b6c2d
+6:52 1 7c366de53e3f16fb
+6:65 36 b92e24a6d0d165a6
+6:69 1 c9092c78138eb1f4
+
+=== 34 src/routes/examples/events/code.svelte	emmet.txt
+26 words
+57:19 1 dfddd52b59991831
+
+=== 8 src/routes/examples/horizontal/+page.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/examples/horizontal/code.svelte	emmet.txt
+0 words
+
+=== 81 src/routes/examples/positioning/+page.svelte	emmet.txt
+17 words
+8:5 1 2d7d2e49cb9245b2
+8:51 1 88be8b4164dbf88f
+8:86 20 1e548fbac2f8e8ee
+
+=== 35 src/routes/examples/positioning/code.svelte	emmet.txt
+21 words
+117:21 4 3b20659c10f045e2
+
+=== 8 src/routes/examples/table/+page.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/examples/table/code.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/examples/variablesizing/+page.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/examples/variablesizing/code.svelte	emmet.txt
+6 words
+
+=== 8 src/routes/examples/vertical/+page.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/examples/vertical/code.svelte	emmet.txt
+0 words
+
+=== 128 src/routes/minified-size/+page.svelte	emmet.txt
+25 words
+7:5 1 9b20acfeb342e069
+7:27 1 08d2732b41b7905a
+7:49 1 dadf953facd87aef
+7:79 5 b5d380c677fcb961
+9:18 1 9ebd7cf3380ac00c
+

@@ -1,0 +1,23 @@
+ul>li#a.b*2
+div#a>p.c|c
+.block>.-element_mod*2
+a.x[Title=Y checked]>img+br
+label>input:t
+b+i+u
+b+i
+div
+p
+html
+div>p>span
+img[alt=x]
+option[selected.]
+card
+card>p
+hero.x
+ca
+he
+raw
+br:x
+!
+p{${lang} ${foo}}
+p{$ ${mine}}

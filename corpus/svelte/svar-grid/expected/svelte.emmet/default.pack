@@ -1,0 +1,579 @@
+# rsvelte pack 1
+=== 8 site/src/Component.svelte	emmet.txt
+0 words
+
+=== 8 site/src/Demo.svelte	emmet.txt
+6 words
+
+=== 8 site/src/Main.svelte	emmet.txt
+0 words
+
+=== 8 site/src/components/AssignCell.svelte	emmet.txt
+0 words
+
+=== 8 site/src/components/CheckboxCell.svelte	emmet.txt
+0 words
+
+=== 8 site/src/components/StatusCell.svelte	emmet.txt
+0 words
+
+=== 8 site/src/components/StatusStub.svelte	emmet.txt
+0 words
+
+=== 8 site/src/components/TagsCell.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/cases/AutoConfigColumns.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/cases/BasicInit.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/cases/CollapsibleColumns.svelte	emmet.txt
+0 words
+
+=== 434 svelte/demos/cases/ColumnsToContent.svelte	emmet.txt
+44 words
+55:26 1 0bcb5f0342dbb9fe
+55:45 1 3cee77774fc3fa48
+55:50 4 1f26c2c93a0ebde9
+56:22 1 b5e16c1e1a817d6a
+56:39 2 8e7ca8cca9be7447
+57:24 1 752d01a61033747d
+57:46 2 5a676c0dc66750ef
+57:57 1 ead4bc9fbe5b98ad
+57:62 4 b972130975638326
+63:26 1 fda4967af67b78a0
+63:43 2 573f0497fc280318
+64:27 1 34548116d4f1d182
+64:46 1 20f86b9e83b3baa2
+65:21 1 71753e18a75e607f
+65:43 2 959a4f9a8c7ff302
+65:54 1 f7fbc8fdd0123745
+65:59 4 ae0001a59249baf0
+
+=== 32 svelte/demos/cases/ContextMenu.svelte	emmet.txt
+4 words
+9:17 5 f428c4d63249448d
+
+=== 8 svelte/demos/cases/CustomCells.svelte	emmet.txt
+5 words
+
+=== 33 svelte/demos/cases/CustomContextMenu.svelte	emmet.txt
+4 words
+41:17 5 d5d97e0de2bda19f
+
+=== 8 svelte/demos/cases/CustomEmbedingActions.svelte	emmet.txt
+0 words
+
+=== 34 svelte/demos/cases/CustomRowHeight.svelte	emmet.txt
+19 words
+23:17 1 0f49682b2bf16da9
+
+=== 60 svelte/demos/cases/DragFromGrid.svelte	emmet.txt
+10 words
+69:26 20 05592b749962b662
+69:39 1 7bdbcb497a0d6a17
+
+=== 141 svelte/demos/cases/DragToGrid.svelte	emmet.txt
+11 words
+113:24 20 93e8fd9140728993
+113:38 1 206a38ed4a035d88
+113:50 1 cdb9c0a10640cf6c
+113:56 1 ec51dcd28072304c
+113:58 20 d0fe90455d925847
+
+=== 85 svelte/demos/cases/DynamicData.svelte	emmet.txt
+16 words
+75:14 2 dc8471f61ee347b8
+75:17 36 6d7ae9305be86e40
+95:16 2 2df54b30ec367c42
+
+=== 8 svelte/demos/cases/EventHandling.svelte	emmet.txt
+2 words
+
+=== 8 svelte/demos/cases/ExportCSV.svelte	emmet.txt
+5 words
+
+=== 33 svelte/demos/cases/ExternalEditor.svelte	emmet.txt
+6 words
+87:21 1 d484a276507959da
+
+=== 34 svelte/demos/cases/ExternalEditorComments.svelte	emmet.txt
+8 words
+111:21 1 0a9df76afa6e05b2
+
+=== 34 svelte/demos/cases/ExternalEditorTasklist.svelte	emmet.txt
+9 words
+138:21 1 20847b3793fc586a
+
+=== 8 svelte/demos/cases/ExternalFilters.svelte	emmet.txt
+3 words
+
+=== 8 svelte/demos/cases/ExternalToolbar.svelte	emmet.txt
+0 words
+
+=== 33 svelte/demos/cases/FillspaceColumns.svelte	emmet.txt
+8 words
+16:45 1 1e359caba9cd0126
+
+=== 33 svelte/demos/cases/FilterBar.svelte	emmet.txt
+5 words
+31:21 2 b4854447c144d1ed
+
+=== 33 svelte/demos/cases/FilterBuilder.svelte	emmet.txt
+5 words
+51:21 2 ab5a9385969701e5
+
+=== 139 svelte/demos/cases/FilterQuery.svelte	emmet.txt
+29 words
+97:21 2 3dbfae7d167bfb03
+97:41 36 6ea896852860012e
+97:52 1 f38d5e8037800ce3
+112:16 36 ccb60ef176a0487a
+113:13 36 8d8e47a4a20cd114
+
+=== 33 svelte/demos/cases/FilterSimpleFilterBuilder.svelte	emmet.txt
+5 words
+44:16 2 89503edcab9ac340
+
+=== 8 svelte/demos/cases/FilterSimpleQuery.svelte	emmet.txt
+0 words
+
+=== 34 svelte/demos/cases/Filters.svelte	emmet.txt
+5 words
+168:22 1 79982d4082628a59
+
+=== 61 svelte/demos/cases/FiltersCustom.svelte	emmet.txt
+5 words
+103:34 36 12754427b1cd4989
+103:41 1 38af44175a4ebea4
+
+=== 34 svelte/demos/cases/FiltersCustomHandler.svelte	emmet.txt
+13 words
+71:21 1 a66b9bf1ca9e862e
+
+=== 58 svelte/demos/cases/FixedColumns.svelte	emmet.txt
+8 words
+11:13 1 1443b9b6a30d23f4
+11:42 1 1e26bd47a2e4c894
+
+=== 109 svelte/demos/cases/HotkeysCustom.svelte	emmet.txt
+16 words
+58:12 1 fa5ceee685bdda5c
+59:20 4 952775fb93ad219a
+59:27 1 e35719d2342235f5
+59:39 3 09415bcc59b3a0c9
+
+=== 9 svelte/demos/cases/InlineEditors.svelte	emmet.txt
+16 words
+
+=== 8 svelte/demos/cases/InlineEditorsCells.svelte	emmet.txt
+6 words
+
+=== 85 svelte/demos/cases/InlineEditorsDisabled.svelte	emmet.txt
+13 words
+53:31 36 87982bb2f2904d7c
+53:35 1 0e47a6189a265c3e
+53:61 5 6710e8efcc807eac
+
+=== 58 svelte/demos/cases/InlineEditorsHandler.svelte	emmet.txt
+8 words
+54:47 3 43963d307ab6c876
+54:51 1 ce9f1110816cf492
+
+=== 8 svelte/demos/cases/Localization.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/cases/MultilineRows.svelte	emmet.txt
+2 words
+
+=== 135 svelte/demos/cases/Overlay.svelte	emmet.txt
+6 words
+15:15 1 d6016ae6ede17ca5
+15:17 20 7a5e90b82159043c
+15:22 4 eee6144dce9c6ae2
+24:15 1 c823adb51d2560cd
+24:17 20 b34fb7332a57308d
+
+=== 8 svelte/demos/cases/Paging.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/cases/Print.svelte	emmet.txt
+6 words
+
+=== 8 svelte/demos/cases/PrintWideGrid.svelte	emmet.txt
+2 words
+
+=== 35 svelte/demos/cases/Reordering.svelte	emmet.txt
+15 words
+24:22 20 6c7e0fdbf64b49ca
+
+=== 59 svelte/demos/cases/Resize.svelte	emmet.txt
+7 words
+16:30 20 27f696b4a8a1703d
+16:52 1 f5a1f16fd29b1ae6
+
+=== 61 svelte/demos/cases/ResponsiveMode.svelte	emmet.txt
+11 words
+108:17 1 7ee45bf6958b0ba7
+108:45 3 2a4bbc5d76d31d9a
+
+=== 8 svelte/demos/cases/RestBackend.svelte	emmet.txt
+2 words
+
+=== 33 svelte/demos/cases/RowMultiSelection.svelte	emmet.txt
+6 words
+21:30 1 502ca297ad8f81bd
+
+=== 33 svelte/demos/cases/RowSelection.svelte	emmet.txt
+7 words
+21:30 1 d7c4cf90f90a9453
+
+=== 109 svelte/demos/cases/ScrollTable.svelte	emmet.txt
+29 words
+22:16 1 b50fa8ccc8fac612
+25:16 1 8a3923cb8e956d2d
+31:16 1 f66acab899b31990
+44:21 1 f6b20469f750f9a3
+
+=== 8 svelte/demos/cases/SelectionCheckboxes.svelte	emmet.txt
+7 words
+
+=== 34 svelte/demos/cases/SizeToContainer.svelte	emmet.txt
+13 words
+13:28 1 f9d66ac993102c8d
+
+=== 108 svelte/demos/cases/SizeToContent.svelte	emmet.txt
+35 words
+8:28 1 2221f16cdf8905dd
+13:28 1 f9d66ac993102c8d
+26:28 1 e51f1bd694ad359e
+31:28 1 a9450b62bbbcebdc
+
+=== 135 svelte/demos/cases/Sort.svelte	emmet.txt
+12 words
+36:21 1 fb6d646906b2b19e
+36:39 1 ebdc46c333e74fff
+36:44 2 442848db647efb02
+40:17 2 7aa2a4781f06289e
+40:33 20 a52065256b0d5c5d
+
+=== 85 svelte/demos/cases/SortCustom.svelte	emmet.txt
+18 words
+50:33 1 c1eeabde7d163156
+50:49 36 40e73b312b1c66b6
+54:27 1 845c68fcba0ded48
+
+=== 84 svelte/demos/cases/StaticData.svelte	emmet.txt
+17 words
+40:24 1 fcb5d83e53e84f79
+40:29 2 d285163654e84d19
+49:16 2 088bee06a2fdab1d
+
+=== 33 svelte/demos/cases/Styling.svelte	emmet.txt
+2 words
+21:18 1 6f69171d88258b04
+
+=== 33 svelte/demos/cases/TableAPI.svelte	emmet.txt
+3 words
+97:55 1 fb200aced75b0fc2
+
+=== 8 svelte/demos/cases/TableHeaderFooterSpans.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/cases/TableHeaderFooterVertical.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/cases/Toolbar.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/cases/ToolbarCustom.svelte	emmet.txt
+0 words
+
+=== 109 svelte/demos/cases/Tooltips.svelte	emmet.txt
+14 words
+40:17 4 57e433e79e46fb2f
+40:30 3 03d2f17daa3f34aa
+41:18 1 d8ea49f707f0db62
+41:33 3 7b24163ad54e95f7
+
+=== 8 svelte/demos/cases/TreeTable.svelte	emmet.txt
+2 words
+
+=== 8 svelte/demos/cases/UndoRedo.svelte	emmet.txt
+0 words
+
+=== 309 svelte/demos/cases/VisibilityColumns.svelte	emmet.txt
+26 words
+38:16 1 634f7dc142648a72
+38:39 1 45bc54867164139c
+38:46 1 56b366b50d4fccb1
+38:53 1 be6ede22b9bc8d12
+38:65 1 5e7b04fa7730cb33
+38:70 5 fdb4820c259fa711
+47:18 1 54926445946efcde
+47:41 1 30cb297116977aa8
+47:48 1 689b8d9d3b8dc092
+47:55 1 b371d9374dab43fd
+47:67 1 9ca0cbb771675b00
+47:72 5 459423ac981e8429
+
+=== 34 svelte/demos/common/Index.svelte	emmet.txt
+6 words
+179:23 1 26bbdb1d297cc5d8
+
+=== 8 svelte/demos/common/ListRoutes.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/custom/AvatarCell.svelte	emmet.txt
+0 words
+
+=== 33 svelte/demos/custom/ButtonCell.svelte	emmet.txt
+3 words
+19:12 1 1a671eb0e8852ecd
+
+=== 8 svelte/demos/custom/CheckboxCell.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/custom/ColorCell.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/custom/ColorEditor.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/custom/ComboCell.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/custom/CustomTooltip.svelte	emmet.txt
+1 words
+
+=== 8 svelte/demos/custom/DestinationCell.svelte	emmet.txt
+3 words
+
+=== 8 svelte/demos/custom/EditorDateCell.svelte	emmet.txt
+1 words
+
+=== 8 svelte/demos/custom/EditorDestinationsCell.svelte	emmet.txt
+3 words
+
+=== 8 svelte/demos/custom/EditorSelectCell.svelte	emmet.txt
+1 words
+
+=== 9 svelte/demos/custom/FooterTextCell.svelte	emmet.txt
+17 words
+
+=== 8 svelte/demos/custom/HeaderButtonCell.svelte	emmet.txt
+1 words
+
+=== 8 svelte/demos/custom/HeaderCheckboxCell.svelte	emmet.txt
+0 words
+
+=== 33 svelte/demos/custom/HeaderTextCell.svelte	emmet.txt
+23 words
+6:20 1 43fd68c0bf6eee56
+
+=== 8 svelte/demos/custom/IconCell.svelte	emmet.txt
+0 words
+
+=== 185 svelte/demos/custom/Overlay.svelte	emmet.txt
+11 words
+15:12 1 41cc084ef722ffbb
+15:14 20 e6926b303e9ea51d
+16:14 1 47b80935302a857b
+16:21 9 1eeb3a375726e986
+16:32 1 a933bb9331478786
+16:37 2 8f2893c1f85320db
+17:51 2 7f532edd493400a8
+
+=== 8 svelte/demos/custom/SelectEditorCell.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/custom/SelectionCheckboxBind.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/custom/SelectionCheckboxCell.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/custom/StatusCell.svelte	emmet.txt
+0 words
+
+=== 8 svelte/demos/custom/UserCell.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/Cell.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/FooterCell.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/Grid.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/HeaderCell.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/HeaderFooter.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/Layout.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/MultiSelect.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/Overlay.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/Toolbar.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/Tooltip.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/editor/Editor.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/inlineEditors/Combo.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/inlineEditors/Datepicker.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/inlineEditors/Editor.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/inlineEditors/MultiSelect.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/inlineEditors/Richselect.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/inlineEditors/Text.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/inlineFilters/DatePicker.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/inlineFilters/Filter.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/inlineFilters/MultiSelect.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/inlineFilters/Richselect.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/inlineFilters/Text.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/menus/ContextMenu.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/menus/HeaderMenu.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/menus/HeaderMenuItem.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/print/Grid.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/print/HeaderFooter.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/components/print/Print.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/themes/Material.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/themes/Willow.svelte	emmet.txt
+0 words
+
+=== 8 svelte/src/themes/WillowDark.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/Index.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/CollapsibleColumns.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/ContextMenu.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/CustomContextMenu.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/FilterBar.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/FilterQuery.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/FilterSimpleQuery.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/FixedColumns.svelte	emmet.txt
+5 words
+
+=== 159 svelte/tests/cases/FixedRightColumns.svelte	emmet.txt
+27 words
+75:13 1 23f0365b9a21eb69
+75:42 1 cb90389d0cf935cc
+85:35 1 3561aeaa00f28fbd
+85:51 1 d4b9baf2618f23f3
+89:31 1 9d0dc8371e73844c
+89:56 1 4c90971cbb8a9fa9
+
+=== 8 svelte/tests/cases/HeaderMenu.svelte	emmet.txt
+0 words
+
+=== 33 svelte/tests/cases/InlineEditors.svelte	emmet.txt
+11 words
+73:9 1 99e49414605f7710
+
+=== 8 svelte/tests/cases/LocalData.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/MenuOptions.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/PivotTableConfig.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/ReorderingBasic.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/ReorderingHandlers.svelte	emmet.txt
+0 words
+
+=== 34 svelte/tests/cases/SearchRows.svelte	emmet.txt
+5 words
+83:19 36 93a97abec795b733
+
+=== 8 svelte/tests/cases/TableHeaderFooterSpans.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/TableHeaderFooterVertical.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/TreeMode.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/headerFooterVerticalText/SpansVerticalText.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/headerFooterVerticalText/SpansVerticalTextLong.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/cases/headerFooterVerticalText/VerticalText.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/common/Index.svelte	emmet.txt
+0 words
+
+=== 8 svelte/tests/common/ListRoutes.svelte	emmet.txt
+0 words
+

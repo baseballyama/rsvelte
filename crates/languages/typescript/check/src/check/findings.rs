@@ -8,7 +8,7 @@ use rsvelte_kernel::computation::task::TaskOutput;
 use rsvelte_kernel::diagnostics::{self, Diagnostic};
 use rsvelte_kernel::output::emitter::Emitter;
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
-use rsvelte_kernel::source::positions::{LineBreaks, LineIndex, Span};
+use rsvelte_kernel::source::positions::{LineBreaks, LineColumn, LineIndex, Span};
 
 use super::run::{TypeScriptDiagnostic, VIRTUAL_CODE};
 use super::{Prepared, Report};
@@ -84,6 +84,13 @@ pub(super) fn write_findings(docs: &[Prepared], outs: Vec<&mut TaskOutput>, repo
         }
         let bom = byte_order_mark(source_text);
         let content_mapped = d.env.mapped_extension.is_some();
+        // Without a content mapper, a finding in synthesized code has a range too.
+        if !content_mapped
+            && let Some((store, reads)) = failed_store(d, source_text, f.code, span.start_offset)
+        {
+            per_doc[f.file].extend(store_findings(&f, store, reads, span.start_offset, bom));
+            continue;
+        }
         if starts_ignored(d, span, bom) {
             continue;
         }
@@ -110,14 +117,7 @@ pub(super) fn write_findings(docs: &[Prepared], outs: Vec<&mut TaskOutput>, repo
             continue;
         }
         let mapped = mapped.map(|span| missing_prop_at_name(d, f.code, &f.message, span));
-        // svelte-check's `expectedTransitionThirdArgument`: Svelte passes a transition the third
-        // argument that svelte2tsx's call leaves out.
-        if f.code == EXPECTED_ARGUMENTS
-            && (f.message.starts_with("Expected 3 arguments")
-                || f.message.starts_with("Expected 3-"))
-            && (d.projection.out.get(..generated as usize))
-                .is_some_and(|before| before.ends_with("__sveltets_2_ensureTransition("))
-        {
+        if lacks_transition_argument(d, &f, generated) {
             continue;
         }
         let message = not_bindable(&d.projection.out, generated, f.code, f.message);
@@ -140,6 +140,19 @@ pub(super) fn write_findings(docs: &[Prepared], outs: Vec<&mut TaskOutput>, repo
         }
     }
     write_outputs(docs, outs, per_doc, unmapped, (&unloaded, &root));
+}
+
+/// svelte-check's `expectedTransitionThirdArgument`: Svelte passes a transition the third argument
+/// that svelte2tsx's call leaves out.
+fn lacks_transition_argument(
+    d: &CheckedDocument,
+    f: &TypeScriptDiagnostic,
+    generated: u32,
+) -> bool {
+    f.code == EXPECTED_ARGUMENTS
+        && (f.message.starts_with("Expected 3 arguments") || f.message.starts_with("Expected 3-"))
+        && (d.projection.out.get(..generated as usize))
+            .is_some_and(|before| before.ends_with("__sveltets_2_ensureTransition("))
 }
 
 impl Hidden {
@@ -267,6 +280,49 @@ pub fn reported_lines(file: &Path) -> LineBreaks {
     } else {
         LineBreaks::Newline
     }
+}
+
+/// The line and column a report gives a byte offset of `text`, the text of the file `path`.
+pub fn placement(path: &Path, text: &str) -> impl Fn(u32) -> LineColumn {
+    // TypeScript and svelte-check count positions after a byte order mark; a span counts it.
+    let after_mark = text.strip_prefix('\u{feff}').unwrap_or(text);
+    let mark = (text.len() - after_mark.len()) as u32;
+    let lines = LineIndex::with_breaks(after_mark, reported_lines(path));
+    move |at| lines.line_column(at.saturating_sub(mark))
+}
+
+/// Writes the findings of a document with `text` at `path`, placed as `rsvelte typecheck` places
+/// them: a JSON array of each one's severity, code, message, and start and end as zero-based lines
+/// and characters.
+pub fn write_report<'d>(
+    w: &mut StructuredDataWriter,
+    path: &Path,
+    text: &str,
+    found: impl Iterator<Item = &'d Diagnostic>,
+) {
+    let place = placement(path, text);
+    w.begin_array();
+    for d in found {
+        w.begin_object()
+            .key("severity")
+            .write_string(d.severity.as_str())
+            .key("code")
+            .write_string(&d.code)
+            .key("message")
+            .write_string(&d.message);
+        for (key, at) in [("start", d.span.start_offset), ("end", d.span.end_offset)] {
+            let at = place(at);
+            w.key(key)
+                .begin_object()
+                .key("line")
+                .write_number(at.line - 1)
+                .key("character")
+                .write_number(at.column)
+                .end_object();
+        }
+        w.end_object();
+    }
+    w.end_array();
 }
 
 /// The length of a leading byte order mark. TypeScript removes it when it reads a file, so the

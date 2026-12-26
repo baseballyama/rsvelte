@@ -1,7 +1,7 @@
 {
 	"name": "rsvelte",
 	"displayName": "rsvelte Language Tools",
-	"version": "0.8.1",
+	"version": "0.9.0",
 	"private": true,
 	"description": "Lint, fix, format and type check Svelte 5, TypeScript and JavaScript files with the rsvelte a project installs",
 	"categories": [
@@ -312,6 +312,12 @@
 					"default": true,
 					"scope": "resource",
 					"description": "Offer completions of elements and attributes."
+				},
+				"svelte.plugin.html.completions.emmet": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Expand Emmet abbreviations in the markup of components."
 				},
 				"svelte.plugin.html.tagComplete.enable": {
 					"type": "boolean",

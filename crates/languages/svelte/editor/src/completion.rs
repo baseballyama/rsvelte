@@ -536,7 +536,7 @@ fn listed(component: &Component, text: &str) -> String {
 }
 
 /// The protocol's `line:character` of `offset`.
-fn position(lines: &LineIndex, offset: u32) -> String {
+pub(crate) fn position(lines: &LineIndex, offset: u32) -> String {
     let at = lines.line_column(offset);
     format!("{}:{}", at.line - 1, at.column)
 }

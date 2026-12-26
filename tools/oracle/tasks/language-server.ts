@@ -131,7 +131,14 @@ interface Documents {
 	closeDocument(uri: string): void;
 }
 
+interface Config {
+	updateClientCapabilities(capabilities: unknown): void;
+	update(config: unknown): void;
+	updateEmmetConfig(config: unknown): void;
+}
+
 interface Modules {
+	config: Config;
 	documents: Documents;
 	html: HtmlPlugin;
 	css: CssPlugin;
@@ -153,10 +160,7 @@ function server(): Modules {
 		) => Documents;
 	};
 	const { LSConfigManager } = load(path.join(SOURCE, 'ls-config.js')) as {
-		LSConfigManager: new () => {
-			updateClientCapabilities(capabilities: unknown): void;
-			update(config: unknown): void;
-		};
+		LSConfigManager: new () => Config;
 	};
 	const { HTMLPlugin } = load(path.join(SOURCE, 'plugins/html/HTMLPlugin.js')) as {
 		HTMLPlugin: new (
@@ -189,7 +193,7 @@ function server(): Modules {
 	};
 	const config = new LSConfigManager();
 	config.updateClientCapabilities(capabilities);
-	// rsvelte does not expand Emmet abbreviations.
+	// The task svelte.emmet asks for the abbreviations apart, with `withEmmet`.
 	config.update({
 		html: { completions: { emmet: false } },
 		css: { completions: { emmet: false } },
@@ -198,12 +202,25 @@ function server(): Modules {
 	const documents = new DocumentManager((item) => new Document(item.uri, item.text, true));
 	const services = createLanguageServices({ clientCapabilities: capabilities });
 	modules = {
+		config,
 		documents,
 		html: new HTMLPlugin(documents, config, undefined, []),
 		css: new CSSPlugin(documents, config, [], services),
 		svelte: new SveltePlugin(config),
 	};
 	return modules;
+}
+
+/** What `read` resolves to while the server's HTML part expands Emmet abbreviations. */
+export async function withEmmet<T>(read: () => Promise<T>): Promise<T> {
+	const { config } = server();
+	config.updateEmmetConfig({ showAbbreviationSuggestions: true });
+	config.update({ html: { completions: { emmet: true } } });
+	try {
+		return await read();
+	} finally {
+		config.update({ html: { completions: { emmet: false } } });
+	}
 }
 
 /** What `read` gets of the server's plugins on `text` opened at `filename`. */
