@@ -14,6 +14,7 @@ impl Svelte {
         uri: &Uri,
         positions: &[Position],
     ) -> Option<Vec<SelectionRange>> {
+        let plugins = self.plugins.borrow().clone();
         self.answer(uri, |component, text| {
             let sheet = stylesheet::of(component, text).ok().flatten();
             let lines = convert::lines(text);
@@ -21,7 +22,10 @@ impl Svelte {
                 .map(|at| {
                     let offset = lines.offset(at.line + 1, at.character)?;
                     // The markup's part answers first, and nothing in the style sheet.
-                    let ranges = selection::ranges(component, text, offset).or_else(|| {
+                    let markup = selection::ranges(component, text, offset)
+                        .filter(|_| plugins.svelte.selection_range.enable);
+                    let sheet = sheet.filter(|_| plugins.stylesheet.selection_range.enable);
+                    let ranges = markup.or_else(|| {
                         sheet.and_then(|sheet| stylesheet::selection::ranges(sheet, text, offset))
                     })?;
                     // Each range holds the ones inside it, so build from the outermost in.

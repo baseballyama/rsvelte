@@ -23,7 +23,7 @@ const APP: &str = "<script lang=\"ts\">\n\
 
 /// A Svelte project that `rsvelte typecheck` checks with the test checker, and with the content
 /// mapper a release installs, which projects the components the editor opens.
-fn project() -> Scratch {
+pub(crate) fn project() -> Scratch {
     let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     Scratch::new(&[
         ("rsvelte.config.json", &config),
