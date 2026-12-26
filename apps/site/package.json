@@ -45,7 +45,6 @@
 		"shiki": "4.8.2",
 		"svelte": "5.62.0",
 		"tsrs": "7.1.0",
-		"typescript": "6.0.3",
 		"vite": "8.4.6"
 	},
 	"engines": {
