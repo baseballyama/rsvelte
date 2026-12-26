@@ -4200,6 +4200,22 @@ console.log(a);
 	}
 ]
 
+=== 227 pattern/module-duplicate-export-after-erasure.svelte.ts	error.json
+{
+	"code": "js_parse_error",
+	"message": "Duplicate export 'a'\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 3,
+		"column": 13,
+		"character": 52
+	},
+	"end": {
+		"line": 3,
+		"column": 13,
+		"character": 52
+	}
+}
+
 === 231 pattern/module-legacy-octal-escape-in-a-script.svelte.ts	error.json
 {
 	"code": "js_parse_error",
@@ -4261,6 +4277,22 @@ import * as $ from 'svelte/internal/server';
 import { x } from "y";
 
 export const a = x;
+=== 243 pattern/module-script-is-strict-module-code.svelte.ts	error.json
+{
+	"code": "js_parse_error",
+	"message": "Deleting local variable in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 0,
+		"character": 19
+	},
+	"end": {
+		"line": 2,
+		"column": 0,
+		"character": 19
+	}
+}
+
 === 233 pattern/module-top-level-return.svelte.ts	error.json
 {
 	"code": "js_parse_error",

@@ -30380,6 +30380,9 @@ Rule: "svelte/consistent-selector-style"
 3:5 3:14 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 4:1 4:8 no-undef "'console' is not defined."
 
+=== 49 pattern/module-duplicate-export-after-erasure.svelte.ts	lint.txt
+3:14 3:15 no-redeclare "'a' is already defined."
+
 === 89 pattern/module-legacy-octal-escape-in-a-script.svelte.ts	lint.txt
 1:1 - - "Parsing error: Octal escape sequences are not allowed. Use the syntax '\\x01'."
 
@@ -30392,6 +30395,10 @@ Rule: "svelte/consistent-selector-style"
 3:1 3:8 no-undef "'console' is not defined."
 
 === 0 pattern/module-prologue.svelte.js	lint.txt
+
+=== 134 pattern/module-script-is-strict-module-code.svelte.ts	lint.txt
+1:5 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
+2:1 2:9 no-delete-var "Variables should not be deleted."
 
 === 0 pattern/module-top-level-return.svelte.ts	lint.txt
 
