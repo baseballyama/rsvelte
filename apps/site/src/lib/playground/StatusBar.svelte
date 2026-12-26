@@ -5,11 +5,14 @@
 		failure,
 		notice,
 		build,
+		typeTime,
 		version,
 	}: {
 		failure: string;
 		notice: { text: string; undo?: () => void } | undefined;
 		build: Build | undefined;
+		/** Milliseconds of the last type check. */
+		typeTime: number | undefined;
 		/** The version of Svelte that the compiler reproduces. */
 		version: string | undefined;
 	} = $props();
@@ -36,6 +39,12 @@
 				<dt>Lint</dt>
 				<dd>{milliseconds(build.lintTime)}</dd>
 			</div>
+			{#if typeTime !== undefined}
+				<div>
+					<dt>Types</dt>
+					<dd>{milliseconds(typeTime)}</dd>
+				</div>
+			{/if}
 			<div class="version">
 				<dt>Svelte</dt>
 				<dd>{version}</dd>

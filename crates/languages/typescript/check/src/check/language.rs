@@ -1,6 +1,6 @@
 //! The diagnostics of a document's own language, which a check reports beside TypeScript's.
 
-use std::path::{Component, Path};
+use std::path::{Component, Path, PathBuf};
 
 use rsvelte_kernel::computation::database::{DocumentContext, Facet};
 use rsvelte_kernel::diagnostics::{Diagnostic, Finding};
@@ -22,7 +22,11 @@ impl Check {
     /// The document's [`LanguageDiagnostics`] as findings about it, where the check reports them:
     /// svelte-check compiles only the files it finds under its workspace: the tsconfig's directory
     /// here, else the current one.
-    pub(super) fn language_diagnostics(&self, context: &DocumentContext<'_>) -> Vec<Finding> {
+    pub(super) fn language_diagnostics(
+        &self,
+        context: &DocumentContext<'_>,
+        workspace: impl FnOnce() -> Option<PathBuf>,
+    ) -> Vec<Finding> {
         if !self.languages {
             return Vec::new();
         }
@@ -32,13 +36,7 @@ impl Check {
         else {
             return Vec::new();
         };
-        let config = self.tsc.as_ref().and_then(|tsc| tsc.tsconfig.as_deref());
-        let root = config
-            .and_then(Path::parent)
-            .filter(|root| !root.as_os_str().is_empty());
-        let workspace =
-            rsvelte_kernel::source::paths::canonicalize(root.unwrap_or_else(|| Path::new(".")));
-        if !workspace.is_ok_and(|root| in_workspace(context.document.file_path(), &root)) {
+        if !workspace().is_some_and(|root| in_workspace(context.document.file_path(), &root)) {
             return Vec::new();
         }
         let finding = |diagnostic: &Diagnostic| Finding {
@@ -46,6 +44,15 @@ impl Check {
             fix: Vec::new(),
         };
         found.iter().map(finding).collect()
+    }
+
+    /// The directory svelte-check would run in.
+    pub(super) fn workspace(&self) -> Option<PathBuf> {
+        let config = self.tsc.as_ref().and_then(|tsc| tsc.tsconfig.as_deref());
+        let root = config
+            .and_then(Path::parent)
+            .filter(|root| !root.as_os_str().is_empty());
+        rsvelte_kernel::source::paths::canonicalize(root.unwrap_or_else(|| Path::new("."))).ok()
     }
 }
 
