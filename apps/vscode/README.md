@@ -40,7 +40,8 @@ cannot set it.
 - Snippets of the Svelte extension: select markup and pick "Surround with if block" or another
   block among the refactors. In a JavaScript or TypeScript file, `kitLoad`, `kitActions`,
   `kitEndpoint` and `kitParamMatcher` complete to SvelteKit's exports.
-- Fixes: oxlint's quick fixes and its fix of all problems. To fix on save:
+- Fixes: oxlint's quick fixes and its fix of all problems, and a fix that silences a Svelte
+  compiler warning with a `svelte-ignore` comment. To fix on save:
 
   ```json
   { "editor.codeActionsOnSave": { "source.fixAll.oxc": "explicit" } }
