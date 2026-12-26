@@ -34,7 +34,7 @@ test('the addon builds apart from the programs', () => {
 	assert.deepEqual(args.slice(-3), ['-p', 'rsvelte_node', '--lib']);
 	assert.ok(
 		cargoInvocation('programs', 'aarch64-apple-darwin', '', {}).args.includes(
-			'rsvelte-svelte-content-mapper',
+			'rsvelte-content-mapper',
 		),
 	);
 });

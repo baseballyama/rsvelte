@@ -4,7 +4,7 @@ use crate::typecheck::{Native, Project, text, typecheck_config};
 
 /// The project's JavaScript modules, under `compilerOptions` `options`.
 fn project(options: &str) -> Project {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let tsconfig = format!(
         r#"{{"compilerOptions":{{"strict":true,"module":"esnext","moduleResolution":"bundler",
 "types":[]{options}}},"include":["src"]}}"#
@@ -61,7 +61,7 @@ fn typecheck_checks_javascript_as_the_tsconfig_says() {
 /// svelte-check 4.7.8's.
 #[test]
 fn typecheck_types_a_javascript_route_component_props() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let types = "export type PageData = { a: number };\nexport type LayoutData = { a: number };\n\
                  export type ActionData = { c: number } | undefined;\n";
     let project = Project::new(&[

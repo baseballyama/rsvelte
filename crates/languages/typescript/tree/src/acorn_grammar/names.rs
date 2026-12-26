@@ -155,9 +155,7 @@ pub(super) fn strict_name(kind: AstKind<'_>, nested: bool) -> Option<Stop> {
             parameter(&it.params).or_else(|| it.id.as_ref().and_then(|id| checked(id, true)))
         }
         AstKind::ArrowFunctionExpression(it) => parameter(&it.params),
-        AstKind::Class(it) if it.is_declaration() => {
-            it.id.as_ref().and_then(|id| checked(id, true))
-        }
+        AstKind::Class(it) => it.id.as_ref().and_then(|id| checked(id, true)),
         AstKind::TSNamespaceDeclaration(it) if !nested => checked(&it.id, true),
         AstKind::TSEnumDeclaration(it) => checked(&it.id, true),
         AstKind::TSInterfaceDeclaration(it) => checked(&it.id, true),
