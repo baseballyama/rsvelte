@@ -103,6 +103,8 @@ svelte/rsvelte-tests-core-3/ts_namespace_3244/compile_module_rejects_every_names
 svelte/rsvelte-tests-core-3/with_statement_strict_mode/with_statement_in_svelte_js_module_is_rejected/bceff6930784d387.svelte.js	js-equivalent
 svelte/rsvelte/errors/js_parse_error_parenthesized_statement.svelte.js	js-equivalent
 svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte.js	js-equivalent
+svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.js	js-equivalent
+svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.ts	js-equivalent
 svelte/rsvelte/pattern/adversarial/typescript/ts-enum-namespace-module.svelte.ts	mismatch
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	js-equivalent
 svelte/rsvelte/pattern/module-top-level-return.svelte.ts	js-equivalent
@@ -358,7 +360,7 @@ svelte/typescript/externalModules/esnext/esnextmodulekindWithES5Target.svelte.ts
 svelte/typescript/externalModules/esnext/esnextmodulekindWithES5Target11.svelte.ts	unexpected
 svelte/typescript/externalModules/esnext/esnextmodulekindWithES5Target3.svelte.ts	unexpected
 svelte/typescript/externalModules/exportNonInitializedVariablesInIfThenStatementNoCrash1.svelte.ts	js-equivalent
-svelte/typescript/externalModules/exportNonLocalDeclarations.svelte.ts	mismatch
+svelte/typescript/externalModules/exportNonLocalDeclarations.svelte.ts	js-equivalent
 svelte/typescript/externalModules/multipleExportDefault3.svelte.ts	unexpected
 svelte/typescript/externalModules/multipleExportDefault6.svelte.ts	unexpected
 svelte/typescript/externalModules/topLevelAwaitErrors.2.svelte.ts	js-equivalent

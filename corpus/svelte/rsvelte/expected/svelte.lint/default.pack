@@ -20319,6 +20319,11 @@ Rule: "svelte/valid-compile"
 === 121 pattern/adversarial/modules/module-ts-runes.svelte.ts	lint.txt
 14:25 14:45 svelte/prefer-svelte-reactivity "Found a mutable instance of the built-in Map class. Use SvelteMap instead."
 
+=== 47 pattern/adversarial/modules/module-undefined-export.svelte.js	lint.txt
+4:10 4:17 no-undef "'missing' is not defined."
+
+=== 0 pattern/adversarial/modules/module-undefined-export.svelte.ts	lint.txt
+
 === 136 pattern/adversarial/modules/module-with-only-runes.svelte.js	lint.txt
 5:11 5:47 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."
 

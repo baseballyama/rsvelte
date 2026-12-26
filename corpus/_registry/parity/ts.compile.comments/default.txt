@@ -873,6 +873,7 @@ svelte/primo/src/lib/builder/components/CodeEditor/theme.ts	mismatch
 svelte/primo/src/lib/builder/stores/app/misc.ts	missing
 svelte/primo/src/lib/builder/utils.ts	missing
 svelte/primo/src/lib/workers/Publish.svelte.ts	missing
+svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.ts	skipped
 svelte/rsvelte/pattern/adversarial/typescript/ts-enum-namespace-module.svelte.ts	refused
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	skipped
 svelte/rsvelte/pattern/module-top-level-return.svelte.ts	skipped

@@ -30888,6 +30888,20 @@ export class Store<T extends Item = Item> {
 
 export const totals = (): number => total;
 
+=== 62 pattern/adversarial/modules/module-undefined-export.svelte.js	svelte-module-js	runes	rejected
+let count = $state(0);
+count = 1;
+
+export { missing, count };
+
+=== 82 pattern/adversarial/modules/module-undefined-export.svelte.ts	svelte-module-ts	runes	-
+import A = require("x");
+
+let count = $state(0);
+count = 1;
+
+export { A, count };
+
 === 260 pattern/adversarial/modules/module-with-only-runes.svelte.js	svelte-module-js	runes	-
 let a = $state(1);
 let b = $state.raw({ list: [] });

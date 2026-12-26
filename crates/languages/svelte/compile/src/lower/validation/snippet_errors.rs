@@ -1,7 +1,9 @@
 //! Upstream's errors of `{#snippet}` and `{@render}`.
 
-use oxc_ast::ast::{Argument, ModuleExportName, Statement};
-use oxc_semantic::{ScopeId, SymbolId};
+use oxc_ast::ast::{
+    Argument, ExportSpecifier, IdentifierReference, ModuleExportName, Program, Statement,
+};
+use oxc_semantic::{ScopeId, Scoping, SymbolId};
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
@@ -203,6 +205,29 @@ fn child_snippet_errors(
     }
 }
 
+/// The `export { … }` specifiers of `program` whose local name nothing at its top level declares.
+pub(super) fn undefined_exports<'p, 'a>(
+    program: &'p Program<'a>,
+    scoping: &'p Scoping,
+) -> impl Iterator<Item = (&'p ExportSpecifier<'a>, &'p IdentifierReference<'a>)> {
+    let exports = (program.body.iter()).filter_map(|statement| match statement {
+        Statement::ExportNamedDeclaration(export) => Some(export),
+        _ => None,
+    });
+    exports
+        .flat_map(|export| &export.specifiers)
+        .filter_map(move |specifier| match &specifier.local {
+            ModuleExportName::IdentifierReference(local)
+                if scoping
+                    .get_binding(scoping.root_scope_id(), local.name)
+                    .is_none() =>
+            {
+                Some((specifier, local))
+            }
+            _ => None,
+        })
+}
+
 /// Upstream `snippet_invalid_export` and `export_undefined`, which it raises after the template's
 /// walk: the module script exports a snippet that is not hoisted beside it, or a name nothing
 /// declares.
@@ -219,49 +244,38 @@ pub(super) fn check_exports(
     let scoping = res.scoping();
     // Per snippet name: whether a top-level snippet of that name is hoisted.
     let mut snippets: Option<FxHashMap<&str, bool>> = None;
-    for statement in &javascript.get_program(module).body {
-        let Statement::ExportNamedDeclaration(export) = statement else {
-            continue;
-        };
-        for specifier in &export.specifiers {
-            let ModuleExportName::IdentifierReference(local) = &specifier.local else {
-                continue;
-            };
-            if (scoping.get_binding(scoping.root_scope_id(), local.name)).is_some() {
-                continue;
+    for (specifier, local) in undefined_exports(javascript.get_program(module), scoping) {
+        let snippets = snippets.get_or_insert_with(|| {
+            let mut snippets = FxHashMap::default();
+            for (identifier, node) in tree.nodes.iter_enumerated() {
+                if let NodeKind::Snippet(snippet) = &node.kind {
+                    let hoisted = node.parent.is_none()
+                        && res
+                            .snippet(identifier)
+                            .is_some_and(|s| hoistable.contains(&s));
+                    *snippets
+                        .entry(snippet_name(javascript, snippet))
+                        .or_default() |= hoisted;
+                }
             }
-            let snippets = snippets.get_or_insert_with(|| {
-                let mut snippets = FxHashMap::default();
-                for (identifier, node) in tree.nodes.iter_enumerated() {
-                    if let NodeKind::Snippet(snippet) = &node.kind {
-                        let hoisted = node.parent.is_none()
-                            && res
-                                .snippet(identifier)
-                                .is_some_and(|s| hoistable.contains(&s));
-                        *snippets
-                            .entry(snippet_name(javascript, snippet))
-                            .or_default() |= hoisted;
-                    }
-                }
-                snippets
-            });
-            match snippets.get(local.name.as_str()) {
-                Some(true) => {}
-                Some(false) => {
-                    return invalid(
-                        "snippet_invalid_export",
-                        "An exported snippet can only reference things declared in a `<script \
-                            module>`, or other exportable snippets",
-                        node_span(specifier),
-                    );
-                }
-                None => {
-                    return invalid(
-                        "export_undefined",
-                        format!("`{}` is not defined", local.name),
-                        node_span(specifier),
-                    );
-                }
+            snippets
+        });
+        match snippets.get(local.name.as_str()) {
+            Some(true) => {}
+            Some(false) => {
+                return invalid(
+                    "snippet_invalid_export",
+                    "An exported snippet can only reference things declared in a `<script \
+                        module>`, or other exportable snippets",
+                    node_span(specifier),
+                );
+            }
+            None => {
+                return invalid(
+                    "export_undefined",
+                    format!("`{}` is not defined", local.name),
+                    node_span(specifier),
+                );
             }
         }
     }
