@@ -37,7 +37,7 @@ function $$render() {
 
   async () => {
     {
-      legacy = new (__rsvelte_bind_this(__rsvelte_component(Legacy)))({
+      legacy = new (__rsvelte_component(Legacy))({
         target: __rsvelte_target(),
         props: {
           "foo": "s",

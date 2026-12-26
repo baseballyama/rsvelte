@@ -23,6 +23,12 @@
 === 171 check/external-self-alias/project/pkg-libs/components/selection-menu.svelte	js.map
 {"version":3,"mappings":";;;;;;AAEC,MAAM,CAAC,KAAK,MAAM,+BAA+B,CAAC;;2CAFnD,CAAC;;;;;;;;;;;;;;UAeC,KAAK;;aAAW,eAAO,QAAQ;;;;;;;;;;;;;;;;;;;;;;;;;;;AAHzB,CAAC;;;;;;;;;;;;"}
 
+=== 196 check/generic-conditional-inference/project/src/Generic.svelte	js.map
+{"version":3,"mappings":";;;;;;;;;oCAAA,CAAC;;;;;;;;;8CAIc,GAAG,YAAS,kBAAU,GAAG,EAAE,KAAK,CAAC,aAAjC,GAAG;OAChB,CAAC;2BAAD,CAAC;;kDAAE,KAAK;iCAAR,CAAC;sBAAD,CAAC;;;;;;;;;;;AAHK,CAAC;;;;;;;;;;;;"}
+
+=== 353 check/generic-conditional-inference/project/src/Use.svelte	js.map
+{"version":3,"mappings":";;;;;;AAEC,MAAM,CAAC,OAAO,MAAM,kBAAkB,CAAC;;gCAFxC,CAAC;;;CAeA,eAAO,OAAO,EAAE,EAAE,IAAI,EAAE,CAAC,CAAC,CAAC,EAAE,SAAS,EAAE,CAAC,IAAI,EAAE,KAAK,KAAK,MAAM,CAAC,KAAK,CAAC,EAAE,CAAC,CAAC;CAC1E,eAAO,OAAO,EAAE,EAAE,IAAI,EAAE,CAAC,EAAE,SAAS,EAAE,CAAC,IAAI,EAAE,KAAK,KAAK,MAAM,CAAC,KAAK,CAAC,EAAE,CAAC,CAAC;;;;;AACjE,CAAC;;;;;;;;;;;;"}
+
 === 120 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	js.map
 {"version":3,"mappings":";;;;;;;;;gCAAA,CAAC;;;;;KAIA,CAAC;yBAAD,CAAC;;;+BAAD,CAAC;oBAAD,CAAC;;;AAFM,CAAC;;;;;;;;;;;;"}
 
