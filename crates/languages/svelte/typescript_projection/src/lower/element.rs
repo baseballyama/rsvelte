@@ -104,13 +104,7 @@ impl Builder<'_> {
         let snippets = self.snippet_props(children, snippet_props)?;
         let properties = self.finish_list(start);
         let properties = self.tree.push(Node::Object { properties });
-        // Only a call whose instance is read constructs it: the instance's constructor drops the
-        // type arguments an instantiation expression gives the component's call.
         let reads_by_name = is_component && self.reads_instance(&directives, children);
-        let constructs = reads_by_name
-            || bindings
-                .iter()
-                .any(|b| matches!(b, binding::Binding::This { .. }));
         let (call, named) = if is_component {
             // svelte-check reports a finding on all of a component's props at its name.
             let properties = self.tree.push(Node::Located {
@@ -123,7 +117,6 @@ impl Builder<'_> {
                 properties,
                 snippets,
                 reads_by_name || !directives.bindable.is_empty(),
-                constructs,
             )
         } else if slot {
             (
@@ -211,7 +204,6 @@ impl Builder<'_> {
         let instance = call
             .filter(|_| reads_by_name)
             .map(|call| directive::Constructed {
-                component,
                 call,
                 tag,
                 depth: self.element_depth,
