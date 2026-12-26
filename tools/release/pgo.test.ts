@@ -47,9 +47,10 @@ test('a build that missed the profile is counted', () => {
 	assert.equal(missingProfiles('Finished\n'), 0);
 });
 
+const exit = (status: number, accepted?: number) =>
+	run(process.execPath, ['-e', `process.exit(${status})`], {}, accepted);
+
 test('a command fails on any exit status above the accepted one', () => {
-	const exit = (status: number, accepted?: number) =>
-		run(process.execPath, ['-e', `process.exit(${status})`], {}, accepted);
 	assert.equal(exit(0), '');
 	assert.equal(exit(2, 2), '');
 	assert.throws(() => exit(1));
