@@ -15,7 +15,7 @@ fn format_with(
         config,
         javascript,
     };
-    Svelte(tailwind::Tailwind::default()).format(source_text, &file)
+    Svelte(WithoutTailwind).format(source_text, &file)
 }
 
 fn format(source_text: &str) -> Result<String, String> {
@@ -109,4 +109,23 @@ fn deeply_nested_text_formats_on_a_small_stack() {
         .unwrap()
         .join();
     assert!(formatted.is_ok(), "the formatter overflowed the stack");
+}
+
+#[test]
+fn sorting_tailwind_classes_without_tailwind_is_an_error() {
+    let options = serde_json::json!({ "sortTailwindcss": {} });
+    for (name, text) in [
+        ("a.svelte", "<p class=\"p-1 m-1\"></p>\n"),
+        ("a.jsx", "<p className=\"p-1 m-1\" />;\n"),
+    ] {
+        let errors = oxfmt::document::format_with_options(
+            Path::new(name),
+            text,
+            options.clone(),
+            Path::new("/"),
+            hosts(WithoutTailwind),
+        )
+        .unwrap_err();
+        assert!(errors[0].message.contains(WITHOUT_TAILWIND), "{errors:?}");
+    }
 }

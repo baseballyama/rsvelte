@@ -6,8 +6,8 @@ use std::sync::Arc;
 use oxc_allocator::Allocator;
 use oxc_diagnostics::{DiagnosticService, JSONReportHandler, OxcDiagnostic};
 use oxc_linter::{
-    ConfigStore, ConfigStoreBuilder, ExternalPluginStore, LintOptions, LintRunnerBuilder,
-    LintServiceOptions, Linter, Oxlintrc, RuntimeFileSystem,
+    ConfigStore, ConfigStoreBuilder, ExternalLinter, ExternalPluginStore, HostPlugin, LintOptions,
+    LintRunnerBuilder, LintServiceOptions, Linter, Oxlintrc, RuntimeFileSystem,
 };
 use oxc_parser::Source;
 use oxc_span::SourceType;
@@ -16,45 +16,43 @@ use rustc_hash::FxHashMap;
 /// Lints `text` as the file `path` with `configuration`, the text of an `.oxlintrc.json`, and
 /// returns the JSON array `rsvelte lint --format json` prints as its `diagnostics`.
 ///
-/// The paths of `jsPlugins` start from the current directory.
+/// The paths of `jsPlugins` start from `cwd`, and `external` runs them. `svelte` is the plugin
+/// [`super::svelte`] makes.
 ///
 /// # Errors
 ///
 /// The configuration does not parse, names a rule or option the linter does not know, or names a JS
-/// plugin that does not load.
+/// plugin that does not load, as every one does without `external`.
 pub fn lint_document(
     path: &Path,
     text: &str,
     configuration: &str,
+    cwd: &Path,
+    svelte: Arc<HostPlugin>,
+    external: Option<ExternalLinter>,
 ) -> Result<String, OxcDiagnostic> {
-    let cwd = std::env::current_dir()
-        .map_err(|e| OxcDiagnostic::error(format!("current directory: {e}")))?;
     let mut oxlintrc = Oxlintrc::from_string(configuration)?;
     // As oxlint, which turns on its default plugins when a configuration names none.
     oxlintrc.plugins.get_or_insert_with(Default::default);
-    oxlintrc.set_config_dir(&cwd);
-    let svelte = super::svelte();
-    let external = super::external_linter(&svelte);
+    oxlintrc.set_config_dir(cwd);
     let mut plugins = ExternalPluginStore::new(true);
     plugins.register_host_plugin(svelte);
     let config =
-        ConfigStoreBuilder::from_oxlintrc(false, oxlintrc, Some(&external), &mut plugins, None)
+        ConfigStoreBuilder::from_oxlintrc(false, oxlintrc, external.as_ref(), &mut plugins, None)
             .and_then(|builder| builder.build(&mut plugins))
             .map_err(|e| OxcDiagnostic::error(format!("Failed to build configuration: {e}")))?;
-    let external = if plugins.is_empty() {
-        None
-    } else {
+    let external = external.filter(|_| !plugins.is_empty());
+    if let Some(external) = &external {
         plugins
-            .setup_rule_configs(cwd.to_string_lossy().into_owned(), None, &external)
+            .setup_rule_configs(cwd.to_string_lossy().into_owned(), None, external)
             .map_err(OxcDiagnostic::error)?;
-        Some(external)
-    };
+    }
     let store = ConfigStore::new(config, FxHashMap::default(), plugins);
     let report_unused_directives =
         (store.report_unused_disable_directives()).filter(|severity| severity.is_warn_deny());
     let linter = Linter::new(LintOptions::default(), store, external)
         .with_report_unused_directives(report_unused_directives);
-    let runner = LintRunnerBuilder::new(LintServiceOptions::new(cwd.clone()), linter)
+    let runner = LintRunnerBuilder::new(LintServiceOptions::new(cwd.to_path_buf()), linter)
         .with_type_aware(false)
         .build()
         .map_err(OxcDiagnostic::error)?;
@@ -67,7 +65,7 @@ pub fn lint_document(
         .map_err(OxcDiagnostic::error)?;
     let diagnostics = messages.into_iter().map(|message| message.error).collect();
     let mut json = String::from("[");
-    for (i, diagnostic) in DiagnosticService::wrap_diagnostics(&cwd, path, text, diagnostics)
+    for (i, diagnostic) in DiagnosticService::wrap_diagnostics(cwd, path, text, diagnostics)
         .iter()
         .enumerate()
     {

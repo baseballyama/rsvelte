@@ -1,6 +1,12 @@
 use std::path::Path;
 
-use super::lint_document;
+use oxc_diagnostics::OxcDiagnostic;
+use rsvelte_svelte_lint::project::register_without_files;
+
+fn lint_document(path: &Path, text: &str, configuration: &str) -> Result<String, OxcDiagnostic> {
+    let svelte = crate::lint::svelte(register_without_files);
+    super::lint_document(path, text, configuration, Path::new("/"), svelte, None)
+}
 
 #[test]
 fn reports_a_svelte_rule_and_an_oxlint_rule_in_a_component() {
@@ -27,7 +33,7 @@ fn rejects_an_unknown_rule() {
 }
 
 #[test]
-fn refuses_a_javascript_plugin_that_does_not_load() {
+fn refuses_a_javascript_plugin_without_a_host_that_runs_it() {
     let configuration = r#"{ "jsPlugins": ["./missing.js"] }"#;
     let error = lint_document(Path::new("a.ts"), "", configuration).unwrap_err();
     assert!(error.to_string().contains("./missing.js"), "{error}");
