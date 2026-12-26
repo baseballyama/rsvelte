@@ -17,8 +17,6 @@ use super::validation::check_runes;
 use super::{Builder, Unit, builder, prepare, script, validate_unit};
 use crate::input::{CompileInput, Target};
 
-mod prologues;
-
 /// The module of one target, in `allocator`; its spans index the module's text.
 ///
 /// # Errors
@@ -147,6 +145,5 @@ fn typescript_emit<'o>(
             Statement::new_export_named_declaration(SPAN, b.vec([]), ImportOrExportKind::Value, b);
         out.body.push(nothing);
     }
-    prologues::mark(b, out);
     Ok(())
 }

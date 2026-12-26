@@ -32,7 +32,9 @@ impl<'o> Builder<'o> {
         );
         let statement = Statement::new_expression_statement(span, string, self);
         if let Statement::ExpressionStatement(moved) = &statement {
-            self.mark_directive(moved);
+            self.directives
+                .borrow_mut()
+                .push(crate::print::address(moved));
         }
         statement
     }

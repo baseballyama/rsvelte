@@ -53,15 +53,7 @@ impl<'o> Builder<'o> {
         }
     }
 
-    /// Marks `statement`, a string statement of the output, as one upstream's parser read as a
-    /// directive.
-    pub fn mark_directive(&self, statement: &ast::ExpressionStatement<'o>) {
-        self.directives
-            .borrow_mut()
-            .push(crate::print::address(statement));
-    }
-
-    /// The directives marked so far, for [`crate::print::Layout::Esrap`].
+    /// The directives moved so far, for [`crate::print::Layout::Esrap`].
     #[must_use]
     pub fn directives(&self) -> crate::print::Directives<'o> {
         crate::print::Directives::new(self.allocator(), &self.directives.borrow())
