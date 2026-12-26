@@ -1,5 +1,5 @@
 //! `rsvelte`, the command people install: `lint`, `format` and `typecheck` over the Svelte and
-//! TypeScript files of a project.
+//! TypeScript files of a project, and `typecheck` also over its Vue files.
 
 use std::path::PathBuf;
 use std::process::ExitCode;
