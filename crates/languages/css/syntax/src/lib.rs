@@ -11,3 +11,9 @@ pub(crate) mod parser;
 pub mod postcss;
 pub mod properties;
 pub mod syntax_tree;
+
+mod vendor {
+    // Printed by `oracle.ts known-properties`, one row a line.
+    #[rustfmt::skip]
+    pub(crate) mod known_properties;
+}

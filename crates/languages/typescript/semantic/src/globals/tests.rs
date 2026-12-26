@@ -1,9 +1,21 @@
-use super::{Declared, GLOBALS, Global, LIBRARY, Setting, global, library};
+use super::{Declared, Global, Setting, global, library};
+use crate::vendor::{globals, typescript_library};
 
 #[test]
 fn rows_are_sorted_and_unique_for_binary_search() {
-    assert!(GLOBALS.windows(2).all(|pair| pair[0].0 < pair[1].0));
-    assert!(LIBRARY.windows(2).all(|pair| pair[0].0 < pair[1].0));
+    let sorted = |names: Vec<&str>| names.windows(2).all(|pair| pair[0] < pair[1]);
+    assert!(sorted(
+        globals::NAMES
+            .iter()
+            .map(|row| globals::STRINGS.get(row.0))
+            .collect()
+    ));
+    let library = typescript_library::NAMES.iter();
+    assert!(sorted(
+        library
+            .map(|row| typescript_library::STRINGS.get(row.0))
+            .collect()
+    ));
 }
 
 #[test]

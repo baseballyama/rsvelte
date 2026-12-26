@@ -10,13 +10,17 @@ fn specified_attribute(text: &str) -> Cow<'_, str> {
 
 #[test]
 fn rows_are_sorted_unique_and_within_the_name_limits() {
-    assert!(NAMED.windows(2).all(|pair| pair[0].0 < pair[1].0));
-    assert_eq!(NAMED.iter().map(|row| row.0.len()).max(), Some(NAME_BYTES));
+    let name = |row: &(Text, u32, u32, bool)| STRINGS.get(row.0);
+    assert!(NAMED.windows(2).all(|pair| name(&pair[0]) < name(&pair[1])));
+    assert_eq!(
+        NAMED.iter().map(|row| name(row).len()).max(),
+        Some(NAME_BYTES)
+    );
     assert_eq!(
         NAMED
             .iter()
             .filter(|row| row.3)
-            .map(|row| row.0.len())
+            .map(|row| name(row).len())
             .max(),
         Some(LEGACY_NAME_BYTES)
     );
@@ -49,6 +53,7 @@ fn the_table_comes_from_the_versions_the_oracle_installs() {
 #[test]
 fn every_name_decodes_with_its_semicolon_and_legacy_ones_without() {
     for &(name, first, second, legacy) in NAMED {
+        let name = STRINGS.get(name);
         let decoded: String = [first, second]
             .into_iter()
             .filter(|&code| code != 0)

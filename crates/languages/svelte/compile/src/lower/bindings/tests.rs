@@ -28,6 +28,10 @@ fn a_misspelled_binding_is_matched_as_upstream_matches_it() {
         ("durationn", Some("duration")),
         ("natural", None),
     ] {
-        assert_eq!(fuzzymatch(query, &names), expected, "{query}");
+        assert_eq!(
+            fuzzymatch(query, names.iter().copied()),
+            expected,
+            "{query}"
+        );
     }
 }

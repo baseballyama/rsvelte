@@ -11,10 +11,13 @@ fn the_data_comes_from_the_server_the_oracle_installs() {
         .nth(1)
         .and_then(|rest| rest.split('"').next())
         .expect("the oracle pins svelte-language-server");
-    let header = include_str!("vendor/data.rs")
-        .lines()
-        .next()
-        .expect("a header");
+    // Read at run time: the table passes the size Clippy lets `include_str!` embed.
+    let data = std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/src/stylesheet/facts/vendor/data.rs"
+    ))
+    .expect("the vendored table");
+    let header = data.lines().next().expect("a header");
     assert_eq!(
         header
             .strip_prefix("// svelte-language-server ")
@@ -36,8 +39,8 @@ fn orders_sort_every_entry() {
             .all(|pair| names[usize::from(pair[0])] < names[usize::from(pair[1])]);
         all && by_name
     }
-    let names = |entries: &[Entry]| entries.iter().map(|e| e.name).collect::<Vec<_>>();
-    let properties: Vec<_> = data::PROPERTIES.iter().map(|p| p.entry.name).collect();
+    let names = |entries: &[Entry]| entries.iter().map(Entry::name).collect::<Vec<_>>();
+    let properties: Vec<_> = data::PROPERTIES.iter().map(|p| p.entry.name()).collect();
     assert!(sorted(data::PROPERTY_ORDER, &properties));
     assert!(sorted(data::AT_RULE_ORDER, &names(data::AT_RULES)));
     assert!(sorted(

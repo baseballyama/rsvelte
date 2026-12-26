@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 
+use rsvelte_kernel::source::packed::Text;
 use rsvelte_kernel::source::positions::Span;
 
 use super::super::facts::{self, Property};
@@ -22,18 +23,18 @@ impl<'a> Completion<'a> {
         let range = self.range(existing);
         match property {
             Some(property) => {
-                for restriction in property.restrictions {
+                for restriction in property.restrictions() {
                     self.restriction(restriction, range);
                 }
                 self.enumerated(property, range);
-                for (keyword, documentation) in facts::WIDE_KEYWORDS {
+                for (keyword, documentation) in facts::pairs(facts::WIDE_KEYWORDS) {
                     let item = self.push(keyword, ItemKind::Value, range, None);
-                    item.documentation = Some(Documentation::Text((*documentation).to_owned()));
+                    item.documentation = Some(Documentation::Text(documentation.to_owned()));
                 }
-                for (function, documentation) in facts::WIDE_FUNCTIONS {
+                for (function, documentation) in facts::pairs(facts::WIDE_FUNCTIONS) {
                     let insert = move_cursor_inside_parentheses(function);
                     let item = self.push(function, ItemKind::Function, range, insert);
-                    item.documentation = Some(Documentation::Text((*documentation).to_owned()));
+                    item.documentation = Some(Documentation::Text(documentation.to_owned()));
                     item.snippet = true;
                     item.retrigger = function.starts_with("var");
                 }
@@ -58,13 +59,13 @@ impl<'a> Completion<'a> {
     }
 
     fn restriction(&mut self, restriction: &str, range: Span) {
-        let keywords: &[(&str, &str)] = match restriction {
+        let keywords = match restriction {
             "color" => return self.colors(range),
             "position" => facts::POSITION_KEYWORDS,
             "repeat" => facts::REPEAT_STYLE_KEYWORDS,
             "line-style" => facts::LINE_STYLE_KEYWORDS,
             "line-width" => {
-                for keyword in facts::LINE_WIDTH_KEYWORDS {
+                for keyword in facts::names(facts::LINE_WIDTH_KEYWORDS) {
                     self.push(keyword, ItemKind::Value, range, None);
                 }
                 return;
@@ -76,30 +77,30 @@ impl<'a> Completion<'a> {
             "shape" => return self.functions(facts::BASIC_SHAPE_FUNCTIONS, range),
             _ => return,
         };
-        for (keyword, documentation) in keywords {
+        for (keyword, documentation) in facts::pairs(keywords) {
             let item = self.push(keyword, ItemKind::Value, range, None);
-            item.documentation = Some(Documentation::Text((*documentation).to_owned()));
+            item.documentation = Some(Documentation::Text(documentation.to_owned()));
         }
     }
 
-    fn functions(&mut self, functions: &[(&str, &str)], range: Span) {
-        for (function, documentation) in functions {
+    fn functions(&mut self, functions: &'static [(Text, Text)], range: Span) {
+        for (function, documentation) in facts::pairs(functions) {
             let insert = move_cursor_inside_parentheses(function);
             let item = self.push(function, ItemKind::Function, range, insert);
-            item.documentation = Some(Documentation::Text((*documentation).to_owned()));
+            item.documentation = Some(Documentation::Text(documentation.to_owned()));
         }
     }
 
     /// The named colors and keywords, the colors the rest of the sheet writes, and the color
     /// functions.
     fn colors(&mut self, range: Span) {
-        for (color, hex) in facts::COLORS {
+        for (color, hex) in facts::pairs(facts::COLORS) {
             let item = self.push(color, ItemKind::Color, range, None);
-            item.documentation = Some(Documentation::Text((*hex).to_owned()));
+            item.documentation = Some(Documentation::Text(hex.to_owned()));
         }
-        for (keyword, documentation) in facts::COLOR_KEYWORDS {
+        for (keyword, documentation) in facts::pairs(facts::COLOR_KEYWORDS) {
             let item = self.push(keyword, ItemKind::Value, range, None);
-            item.documentation = Some(Documentation::Text((*documentation).to_owned()));
+            item.documentation = Some(Documentation::Text(documentation.to_owned()));
         }
         let mut seen = HashSet::new();
         let written: Vec<&str> = (self.nodes.walk())
@@ -116,10 +117,10 @@ impl<'a> Completion<'a> {
         for color in written {
             self.push(color, ItemKind::Color, range, None);
         }
-        for [label, function, insert, documentation] in facts::COLOR_FUNCTIONS {
-            let item = self.push(label, ItemKind::Function, range, Some((*insert).to_owned()));
-            item.detail = Some((*function).to_owned());
-            item.documentation = Some(Documentation::Text((*documentation).to_owned()));
+        for [label, function, insert, documentation] in facts::color_functions() {
+            let item = self.push(label, ItemKind::Function, range, Some(insert.to_owned()));
+            item.detail = Some(function.to_owned());
+            item.documentation = Some(Documentation::Text(documentation.to_owned()));
         }
     }
 
@@ -137,17 +138,16 @@ impl<'a> Completion<'a> {
 
     /// The values the property's data lists.
     fn enumerated(&mut self, property: &Property, range: Span) {
-        for value in property.values {
-            let insert = value
-                .name
-                .rfind('(')
-                .filter(|_| value.name.ends_with(')'))
-                .map(|at| format!("{}$1{}", &value.name[..=at], &value.name[at + 1..]));
+        for value in property.values() {
+            let name = value.name();
+            let insert = (name.rfind('('))
+                .filter(|_| name.ends_with(')'))
+                .map(|at| format!("{}$1{}", &name[..=at], &name[at + 1..]));
             let documentation = self.documentation(value);
-            let item = self.push(value.name, ItemKind::Value, range, insert);
+            let item = self.push(name, ItemKind::Value, range, insert);
             item.documentation = documentation;
             item.deprecated = property.entry.deprecated;
-            let vendor = if value.name.starts_with('-') { "x" } else { "" };
+            let vendor = if name.starts_with('-') { "x" } else { "" };
             item.sort_text = Some(format!(" {vendor}"));
         }
     }
@@ -161,11 +161,8 @@ impl<'a> Completion<'a> {
             _ => id,
         });
         let range = self.range(existing);
-        for restriction in property.restrictions {
-            let Some((_, units)) = facts::UNITS.iter().find(|(name, _)| name == restriction) else {
-                continue;
-            };
-            for unit in *units {
+        for restriction in property.restrictions() {
+            for unit in facts::units(restriction) {
                 self.push(&format!("{number}{unit}"), ItemKind::Unit, range, None);
             }
         }
@@ -319,10 +316,6 @@ fn is_color(value: &str) -> bool {
     let hex = value.strip_prefix('#').is_some_and(|digits| {
         matches!(digits.len(), 3 | 4 | 6 | 8) && digits.bytes().all(|b| b.is_ascii_hexdigit())
     });
-    hex || facts::COLORS
-        .iter()
+    hex || (facts::pairs(facts::COLORS).chain(facts::pairs(facts::COLOR_KEYWORDS)))
         .any(|(name, _)| name.eq_ignore_ascii_case(value))
-        || facts::COLOR_KEYWORDS
-            .iter()
-            .any(|(name, _)| name.eq_ignore_ascii_case(value))
 }

@@ -22,11 +22,6 @@ mod values;
 use elements::has_content;
 
 /// An element and the attributes it must be named by: aria-query's `ARIARoleRelationConcept`.
-type Schema = (
-    &'static str,
-    &'static [(&'static str, Option<&'static str>)],
-);
-
 /// The nearest enclosing element, as Svelte's `is_parent` sees it.
 #[derive(Clone, Copy)]
 pub(super) enum Parent<'a> {
@@ -191,9 +186,9 @@ enum Interactivity {
 }
 
 /// `match_schema`: a schema compares an attribute's value only when it names one.
-fn matches_schema(name: &str, attributes: &Attributes<'_>, (tag, required): &Schema) -> bool {
-    *tag == name
-        && required.iter().all(|(attribute, value)| {
+fn matches_schema(name: &str, attributes: &Attributes<'_>, schema: tables::Schema) -> bool {
+    schema.is(name)
+        && schema.attributes().all(|(attribute, value)| {
             attributes.has(attribute)
                 && value.is_none_or(|v| attributes.text(attribute).as_deref() == Some(v))
         })
@@ -210,14 +205,15 @@ fn interactivity(name: &str, attributes: &Attributes<'_>) -> Interactivity {
             tables::NON_INTERACTIVE_ELEMENT_AX_OBJECTS,
         ]
         .into_iter()
-        .flatten()
-        .map(|&(tag, _)| tag)
+        .flat_map(tables::Schemas::iter)
+        .map(tables::Schema::tag)
         .collect()
     });
     if !named.contains(name) {
         return Interactivity::Static;
     }
-    let any = |schemas: &[Schema]| schemas.iter().any(|s| matches_schema(name, attributes, s));
+    let any =
+        |schemas: tables::Schemas| schemas.iter().any(|s| matches_schema(name, attributes, s));
     if any(tables::INTERACTIVE_ELEMENT_ROLES) {
         Interactivity::Interactive
     } else if name != "header" && any(tables::NON_INTERACTIVE_ELEMENT_ROLES) {
@@ -299,13 +295,12 @@ impl Element<'_, '_> {
         let name = self.name;
         if !a.spread
             && name != "a"
-            && let Some((_, required)) =
-                tables::REQUIRED_ATTRIBUTES.iter().find(|(t, _)| *t == name)
+            && let Some(required) = tables::REQUIRED_ATTRIBUTES.get(name)
             && !required.iter().any(|r| a.has(r))
         {
-            self.missing(name, required);
+            self.missing(name, &required.iter().collect::<Vec<_>>());
         }
-        if tables::DISTRACTING_ELEMENTS.contains(&name) {
+        if tables::DISTRACTING_ELEMENTS.contains(name) {
             let message = format!("Avoid `<{name}>` elements");
             self.warn("a11y_distracting_elements", &message, self.span);
         }
@@ -313,7 +308,7 @@ impl Element<'_, '_> {
         if !a.spread
             && !self.labelled()
             && !a.contenteditable_binding
-            && tables::REQUIRED_CONTENT.contains(&name)
+            && tables::REQUIRED_CONTENT.contains(name)
             && !has_content(self.component, self.source, self.children)
         {
             let message = format!("`<{name}>` element should contain text");
@@ -337,21 +332,22 @@ impl Element<'_, '_> {
         let element = self.name;
         let span = attribute.span;
         if let Some(property) = name.strip_prefix("aria-") {
-            if tables::INVISIBLE_ELEMENTS.contains(&element) {
+            if tables::INVISIBLE_ELEMENTS.contains(element) {
                 let message = format!("`<{element}>` should not have aria-* attributes");
                 self.warn("a11y_aria_attributes", &message, span);
             }
-            if !tables::ARIA_ATTRIBUTES.contains(&property) {
-                let message = crate::fuzzymatch::fuzzymatch(property, tables::ARIA_ATTRIBUTES)
-                    .map_or_else(
-                        || format!("Unknown aria attribute 'aria-{property}'"),
-                        |suggestion| {
-                            format!(
-                                "Unknown aria attribute 'aria-{property}'. Did you mean \
+            if !tables::ARIA_ATTRIBUTES.contains(property) {
+                let message =
+                    crate::fuzzymatch::fuzzymatch(property, tables::ARIA_ATTRIBUTES.iter())
+                        .map_or_else(
+                            || format!("Unknown aria attribute 'aria-{property}'"),
+                            |suggestion| {
+                                format!(
+                                    "Unknown aria attribute 'aria-{property}'. Did you mean \
                                     '{suggestion}'?"
-                            )
-                        },
-                    );
+                                )
+                            },
+                        );
                 self.warn("a11y_unknown_aria_attribute", &message, span);
             }
             let heading = matches!(element.as_bytes(), [b'h', b'1'..=b'6']);
@@ -360,7 +356,7 @@ impl Element<'_, '_> {
                 self.warn("a11y_hidden", &message, span);
             }
             let value = static_value(self.component, self.source, attribute);
-            if let Some(&(_, kind, allowed)) = tables::PROPERTIES.iter().find(|(p, ..)| *p == name)
+            if let Some((kind, allowed)) = tables::property(&name)
                 && let Some(found) = values::aria_value(&name, kind, allowed, &value, span)
             {
                 self.out.push(found);

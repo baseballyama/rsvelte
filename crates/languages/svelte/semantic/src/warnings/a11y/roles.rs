@@ -15,7 +15,7 @@ impl<'a> Role<'a> {
     pub(super) fn effective(value: &Cow<'a, str>) -> Self {
         let known = role_tokens(value)
             .into_iter()
-            .find(|role| tables::ARIA_ROLES.contains(&role.as_str()) && !is_abstract(role));
+            .find(|role| tables::ARIA_ROLES.contains(role.as_str()) && !is_abstract(role));
         Self(known.map_or_else(|| value.clone(), Cow::Owned))
     }
 
@@ -24,15 +24,15 @@ impl<'a> Role<'a> {
     }
 
     pub(super) fn is_presentation(&self) -> bool {
-        tables::PRESENTATION_ROLES.contains(&self.name())
+        tables::PRESENTATION_ROLES.contains(self.name())
     }
 
     pub(super) fn is_interactive(&self) -> bool {
-        tables::INTERACTIVE_ROLES.contains(&self.name())
+        tables::INTERACTIVE_ROLES.contains(self.name())
     }
 
     pub(super) fn is_non_interactive(&self) -> bool {
-        tables::NON_INTERACTIVE_ROLES.contains(&self.name())
+        tables::NON_INTERACTIVE_ROLES.contains(self.name())
     }
 
     pub(super) fn is_abstract(&self) -> bool {
@@ -41,7 +41,7 @@ impl<'a> Role<'a> {
 }
 
 fn is_abstract(role: &str) -> bool {
-    tables::ABSTRACT_ROLES.contains(&role)
+    tables::ABSTRACT_ROLES.contains(role)
 }
 
 /// `get_role_tokens`: ASCII-lowercased, split at runs of ASCII whitespace, empty ends kept.
@@ -53,37 +53,32 @@ pub(super) fn role_tokens(value: &str) -> Vec<String> {
 
 /// `get_implicit_role`.
 pub(super) fn implicit_role(name: &str, attributes: &Attributes<'_>) -> Option<&'static str> {
-    let lookup = |table: &[(&str, &'static str)], key: &str| {
-        table.iter().find(|(k, _)| *k == key).map(|(_, role)| *role)
-    };
     match name {
         "menuitem" => {
             let kind = attributes.text("type").filter(|t| !t.is_empty())?;
-            lookup(tables::MENUITEM_TYPE_TO_IMPLICIT_ROLE, &kind)
+            tables::MENUITEM_TYPE_TO_IMPLICIT_ROLE.get(&kind)
         }
         "input" => {
             let kind = attributes.text("type").filter(|t| !t.is_empty())?;
-            if attributes.has("list") && tables::COMBOBOX_IF_LIST.contains(&kind.as_ref()) {
+            if attributes.has("list") && tables::COMBOBOX_IF_LIST.contains(kind.as_ref()) {
                 return Some("combobox");
             }
-            lookup(tables::INPUT_TYPE_TO_IMPLICIT_ROLE, &kind)
+            tables::INPUT_TYPE_TO_IMPLICIT_ROLE.get(&kind)
         }
-        _ => lookup(tables::IMPLICIT_SEMANTICS, name),
+        _ => tables::IMPLICIT_SEMANTICS.get(name),
     }
 }
 
 /// `is_semantic_role_element`. A schema attribute without a value never matches, as upstream
 /// compares it with `undefined`.
 fn is_semantic_role_element(role: &str, name: &str, attributes: &Attributes<'_>) -> bool {
-    tables::SEMANTIC_ROLE_ELEMENTS
-        .iter()
-        .any(|((tag, required), roles)| {
-            *tag == name
-                && required.iter().all(|(attribute, value)| {
-                    value.is_some_and(|v| attributes.text(attribute).as_deref() == Some(v))
-                })
-                && roles.contains(&role)
-        })
+    tables::semantic_role_elements().any(|(schema, roles)| {
+        schema.is(name)
+            && schema.attributes().all(|(attribute, value)| {
+                value.is_some_and(|v| attributes.text(attribute).as_deref() == Some(v))
+            })
+            && roles.contains(role)
+    })
 }
 
 impl Element<'_, '_> {
@@ -91,7 +86,7 @@ impl Element<'_, '_> {
     pub(super) fn role_attribute(&mut self, attribute: &Attribute) {
         let element = self.name;
         let span = attribute.span;
-        if tables::INVISIBLE_ELEMENTS.contains(&element) {
+        if tables::INVISIBLE_ELEMENTS.contains(element) {
             let message = format!("`<{element}>` should not have role attribute");
             self.warn("a11y_misplaced_role", &message, span);
         }
@@ -108,11 +103,12 @@ impl Element<'_, '_> {
         if !role.is_empty() && is_abstract(role) {
             let message = format!("Abstract role '{role}' is forbidden");
             self.warn("a11y_no_abstract_role", &message, span);
-        } else if !role.is_empty() && !tables::ARIA_ROLES.contains(&role) {
-            let message = crate::fuzzymatch::fuzzymatch(role, tables::ARIA_ROLES).map_or_else(
-                || format!("Unknown role '{role}'"),
-                |suggestion| format!("Unknown role '{role}'. Did you mean '{suggestion}'?"),
-            );
+        } else if !role.is_empty() && !tables::ARIA_ROLES.contains(role) {
+            let message = crate::fuzzymatch::fuzzymatch(role, tables::ARIA_ROLES.iter())
+                .map_or_else(
+                    || format!("Unknown role '{role}'"),
+                    |suggestion| format!("Unknown role '{role}'. Did you mean '{suggestion}'?"),
+                );
             self.warn("a11y_unknown_role", &message, span);
         }
         let a = &self.attributes;
@@ -126,18 +122,18 @@ impl Element<'_, '_> {
         if !self.parent.is(&["section", "article"])
             && tables::NESTED_IMPLICIT_SEMANTICS
                 .iter()
-                .any(|(tag, nested)| *tag == element && *nested == role)
+                .any(|(tag, nested)| tag == element && nested == role)
         {
             self.redundant(role, span);
         }
         let a = &self.attributes;
         if !self.dynamic
             && !is_semantic_role_element(role, element, a)
-            && let Some((_, _, required)) = tables::ROLES.iter().find(|(r, ..)| *r == role)
+            && let Some((_, required)) = tables::role(role)
             && !a.spread
             && required
                 .iter()
-                .any(|prop| !a.list.iter().any(|x| x.name.text(self.source) == *prop))
+                .any(|prop| !a.list.iter().any(|x| x.name.text(self.source) == prop))
         {
             let props: Vec<String> = required.iter().map(|p| format!("\"{p}\"")).collect();
             let props: Vec<&str> = props.iter().map(String::as_str).collect();
@@ -149,9 +145,9 @@ impl Element<'_, '_> {
             self.warn("a11y_role_has_required_aria_props", &message, span);
         }
         let a = &self.attributes;
-        let presentation = tables::PRESENTATION_ROLES.contains(&role);
-        let interactive_role = tables::INTERACTIVE_ROLES.contains(&role);
-        let non_interactive_role = tables::NON_INTERACTIVE_ROLES.contains(&role);
+        let presentation = tables::PRESENTATION_ROLES.contains(role);
+        let interactive_role = tables::INTERACTIVE_ROLES.contains(role);
+        let non_interactive_role = tables::NON_INTERACTIVE_ROLES.contains(role);
         let disabled = a.truthy("disabled") || a.is_true("aria-disabled");
         let tabindex = a.has("tabindex");
         if !a.spread
@@ -183,8 +179,8 @@ impl Element<'_, '_> {
         }
         let a = &self.attributes;
         let excepted = tables::NON_INTERACTIVE_ELEMENT_TO_INTERACTIVE_ROLE_EXCEPTIONS
-            .iter()
-            .any(|(tag, roles)| *tag == element && roles.contains(&role));
+            .get(element)
+            .is_some_and(|roles| roles.contains(role));
         if !a.spread
             && self.interactivity == Interactivity::NonInteractive
             && interactive_role

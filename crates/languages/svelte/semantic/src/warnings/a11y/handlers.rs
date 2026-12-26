@@ -48,7 +48,7 @@ impl Element<'_, '_> {
         self.supported_props(role.is_some(), static_role.as_ref());
         let a = &self.attributes;
         let non_interactive_role = static_role.as_ref().is_some_and(Role::is_non_interactive);
-        let handles = |list: &[&str]| a.handlers.iter().any(|h| list.contains(h));
+        let handles = |list: tables::Names| a.handlers.iter().any(|h| list.contains(h));
         if !a.spread
             && !a.contenteditable_attribute
             && !hidden
@@ -124,14 +124,13 @@ impl Element<'_, '_> {
                 None => return,
             }
         };
-        let Some(&(_, props, _)) = tables::ROLES.iter().find(|(r, ..)| *r == role) else {
+        let Some((props, _)) = tables::role(role) else {
             return;
         };
         for index in 0..self.attributes.list.len() {
             let attribute = self.attributes.list[index];
             let name = attribute.name.text(self.source);
-            let unsupported =
-                tables::PROPERTIES.iter().any(|(p, ..)| *p == name) && !props.contains(&name);
+            let unsupported = tables::property(name).is_some() && !props.contains(name);
             if !unsupported {
                 continue;
             }

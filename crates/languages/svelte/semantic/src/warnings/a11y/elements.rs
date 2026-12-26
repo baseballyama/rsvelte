@@ -256,7 +256,7 @@ fn has_input_child(component: &Component, source: &str, children: Range) -> bool
                 let control = name == "svelte:element"
                     || name == "slot"
                     || is_component_name(name)
-                    || tables::LABELABLE.contains(&name);
+                    || tables::LABELABLE.contains(name);
                 control || has_input_child(component, source, children)
             }
             TemplateNode::If {

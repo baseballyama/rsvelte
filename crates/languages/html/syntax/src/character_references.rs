@@ -5,7 +5,9 @@ use std::borrow::Cow;
 
 /// Sorted by name: the name without its semicolon, the code point, a second code point (0 for
 /// none) and whether the name is also recognized without a semicolon.
-static NAMED: &[(&str, u32, u32, bool)] = &include!("vendor/entities.rs");
+use rsvelte_kernel::source::packed::Text;
+
+use crate::vendor::entities::{NAMED, STRINGS};
 /// The longest name, and the longest one recognized without a semicolon.
 const NAME_BYTES: usize = 31;
 const LEGACY_NAME_BYTES: usize = 6;
@@ -123,15 +125,13 @@ fn reference(text: &str, place: Place, rules: Rules) -> Option<(usize, [Option<c
     None
 }
 
-fn named(name: &str) -> Option<&'static (&'static str, u32, u32, bool)> {
-    NAMED
-        .binary_search_by(|row| row.0.cmp(name))
-        .ok()
-        .map(|index| &NAMED[index])
+fn named(name: &str) -> Option<&'static (Text, u32, u32, bool)> {
+    let found = STRINGS.search(NAMED, name, |row| row.0);
+    found.ok().map(|index| &NAMED[index])
 }
 
 fn characters(
-    &(_, first, second, _): &(&str, u32, u32, bool),
+    &(_, first, second, _): &(Text, u32, u32, bool),
     place: Place,
     rules: Rules,
 ) -> [Option<char>; 2] {

@@ -5,16 +5,19 @@ const GRAM_SIZES: [usize; 2] = [3, 2];
 
 /// The one of `names` that `name` most likely misspells, if it scores above upstream's 0.7.
 #[must_use]
-pub fn fuzzymatch<'n>(name: &str, names: &[&'n str]) -> Option<&'n str> {
+pub fn fuzzymatch<'n>(
+    name: &str,
+    mut names: impl Iterator<Item = &'n str> + Clone,
+) -> Option<&'n str> {
     let normalized = name.to_lowercase();
-    if let Some(&exact) = names.iter().find(|n| lowered(n).eq(normalized.chars())) {
+    if let Some(exact) = names.clone().find(|n| lowered(n).eq(normalized.chars())) {
         return Some(exact);
     }
     let query: Vec<u16> = normalized.encode_utf16().collect();
     // Every name's lowered UTF-16 units in one buffer, and where each one ends.
     let mut units = Vec::new();
-    let mut ends = Vec::with_capacity(names.len());
-    for n in names {
+    let mut ends = Vec::new();
+    for n in names.clone() {
         for c in lowered(n) {
             units.extend_from_slice(c.encode_utf16(&mut [0; 2]));
         }
@@ -28,7 +31,10 @@ pub fn fuzzymatch<'n>(name: &str, names: &[&'n str]) -> Option<&'n str> {
     let (score, index) = GRAM_SIZES
         .iter()
         .find_map(|&size| best(&query, items, size, &mut scratch))?;
-    (score > 0.7).then(|| names[index])
+    if score <= 0.7 {
+        return None;
+    }
+    names.nth(index)
 }
 
 fn lowered(n: &str) -> impl Iterator<Item = char> + '_ {

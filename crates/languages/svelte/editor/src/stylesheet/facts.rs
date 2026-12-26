@@ -4,18 +4,19 @@
 
 use std::fmt::Write as _;
 
+use rsvelte_kernel::source::packed::{Run, Text};
 use vendor::data;
 pub(crate) use vendor::data::{
-    BASIC_SHAPE_FUNCTIONS, BOX_KEYWORDS, COLOR_FUNCTIONS, COLOR_KEYWORDS, COLORS,
-    GEOMETRY_BOX_KEYWORDS, IMAGE_FUNCTIONS, LINE_STYLE_KEYWORDS, LINE_WIDTH_KEYWORDS,
-    POSITION_KEYWORDS, REPEAT_STYLE_KEYWORDS, SVG_ELEMENTS, TAG_NAMES, TIMING_FUNCTIONS, UNITS,
-    WIDE_FUNCTIONS, WIDE_KEYWORDS,
+    BASIC_SHAPE_FUNCTIONS, BOX_KEYWORDS, COLOR_KEYWORDS, COLORS, GEOMETRY_BOX_KEYWORDS,
+    IMAGE_FUNCTIONS, LINE_STYLE_KEYWORDS, LINE_WIDTH_KEYWORDS, POSITION_KEYWORDS,
+    REPEAT_STYLE_KEYWORDS, SVG_ELEMENTS, TAG_NAMES, TIMING_FUNCTIONS, WIDE_FUNCTIONS,
+    WIDE_KEYWORDS,
 };
 
 /// A property, an at-rule, a selector or a value, as the CSS data describes it.
 #[derive(Debug)]
 pub(crate) struct Entry {
-    pub(crate) name: &'static str,
+    name: Text,
     /// Nonstandard or obsolete, which an editor strikes through.
     pub(crate) deprecated: bool,
     /// The warning before the description of an entry that is not standard.
@@ -25,7 +26,8 @@ pub(crate) struct Entry {
     /// words.
     baseline: Option<(u8, u16)>,
     syntax: Option<u16>,
-    references: &'static [(&'static str, &'static str)],
+    /// Rows of [`data::REFERENCES`]: each a name and a URL.
+    references: Run,
 }
 
 /// A property, with what completes its value.
@@ -34,12 +36,28 @@ pub(crate) struct Property {
     pub(crate) entry: Entry,
     /// How likely it is used, from 0 to 99, which orders the completions.
     pub(crate) relevance: u8,
-    /// The kinds of value it takes beyond its own, such as `color` or `length`.
-    pub(crate) restrictions: &'static [&'static str],
-    pub(crate) values: &'static [Entry],
+    /// Rows of [`data::RESTRICTIONS`]: the kinds of value it takes beyond its own, such as `color`
+    /// or `length`.
+    restrictions: Run,
+    /// Rows of [`data::VALUES`].
+    values: Run,
+}
+
+impl Property {
+    pub(crate) fn restrictions(&self) -> impl Iterator<Item = &'static str> {
+        data::STRINGS.iter(self.restrictions.of(data::RESTRICTIONS))
+    }
+
+    pub(crate) fn values(&self) -> &'static [Entry] {
+        self.values.of(data::VALUES)
+    }
 }
 
 impl Entry {
+    pub(crate) fn name(&self) -> &'static str {
+        data::STRINGS.get(self.name)
+    }
+
     /// Whether the data gives it no status other than standard, as `isStandardProperty` reads it.
     pub(crate) const fn standard(&self) -> bool {
         self.warning.is_none()
@@ -49,7 +67,7 @@ impl Entry {
     /// browsers' support, the syntax and the references, apart by blank lines; `None` without a
     /// description.
     pub(crate) fn documentation(&self, markdown: bool) -> Option<String> {
-        let text = |index: u16| data::TEXTS[usize::from(index)];
+        let text = |index: u16| data::STRINGS.get(data::TEXTS[usize::from(index)]);
         let mut out = String::new();
         if let Some(warning) = self.warning {
             out.push_str(text(warning));
@@ -58,7 +76,7 @@ impl Entry {
         if let Some((image, words)) = self.baseline {
             out.push_str("\n\n");
             if markdown {
-                out.push_str(data::BASELINE_IMAGES[usize::from(image)]);
+                out.push_str(data::STRINGS.get(data::BASELINE_IMAGES[usize::from(image)]));
                 out.push_str(" _");
                 out.push_str(text(words));
                 out.push('_');
@@ -70,9 +88,11 @@ impl Entry {
             out.push_str("\n\nSyntax: ");
             push_escaped(&mut out, text(syntax), markdown);
         }
-        if !self.references.is_empty() {
+        let references = self.references.of(data::REFERENCES);
+        if !references.is_empty() {
             out.push_str("\n\n");
-            for (index, (name, url)) in self.references.iter().enumerate() {
+            for (index, (name, url)) in references.iter().enumerate() {
+                let (name, url) = (data::STRINGS.get(*name), data::STRINGS.get(*url));
                 if index > 0 {
                     out.push_str(" | ");
                 }
@@ -151,9 +171,40 @@ pub(crate) fn is_pseudo_element(name: &str) -> bool {
 }
 
 /// The index `order` holds for `name`, where `order` lists indices by the names `name_at` gives.
-fn find(order: &[u16], name: &str, name_at: impl Fn(usize) -> &'static str) -> Option<usize> {
-    let found = order.binary_search_by(|&at| name_at(usize::from(at)).cmp(name));
+fn find(order: &[u16], name: &str, name_at: impl Fn(usize) -> Text) -> Option<usize> {
+    let found = data::STRINGS.search(order, name, |&at| name_at(usize::from(at)));
     found.ok().map(|at| usize::from(order[at]))
+}
+
+/// The pairs of one of the keyword tables, such as [`WIDE_KEYWORDS`]: each a name and its text.
+pub(crate) fn pairs(
+    table: &'static [(Text, Text)],
+) -> impl Iterator<Item = (&'static str, &'static str)> {
+    table
+        .iter()
+        .map(|&(name, text)| (data::STRINGS.get(name), data::STRINGS.get(text)))
+}
+
+/// The names of one of the name tables, such as [`TAG_NAMES`].
+pub(crate) fn names(table: &'static [Text]) -> impl Iterator<Item = &'static str> + Clone {
+    data::STRINGS.iter(table)
+}
+
+/// The color functions: each a label, the function, the text it inserts and its documentation.
+pub(crate) fn color_functions() -> impl Iterator<Item = [&'static str; 4]> {
+    data::COLOR_FUNCTIONS
+        .iter()
+        .map(|row| row.map(|text| data::STRINGS.get(text)))
+}
+
+/// The units of the kind of value `restriction`, such as `length`.
+pub(crate) fn units(restriction: &str) -> impl Iterator<Item = &'static str> {
+    let units = data::UNITS
+        .iter()
+        .find(|&&(name, _)| data::STRINGS.get(name) == restriction);
+    units
+        .into_iter()
+        .flat_map(|&(_, units)| data::STRINGS.iter(units))
 }
 
 pub(crate) mod vendor {

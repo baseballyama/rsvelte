@@ -40,7 +40,7 @@ pub(super) fn split_runs(
 pub(super) fn aria_value(
     name: &str,
     kind: &str,
-    allowed: &[&str],
+    allowed: tables::Names,
     value: &Static<'_>,
     span: Span,
 ) -> Option<Diagnostic> {
@@ -77,13 +77,13 @@ pub(super) fn aria_value(
             "a11y_incorrect_aria_attribute_type_integer",
             format!("The value of '{name}' must be an integer"),
         ),
-        "token" if !allowed.contains(&value.to_lowercase().as_str()) => (
+        "token" if !allowed.contains(&value.to_lowercase()) => (
             "a11y_incorrect_aria_attribute_type_token",
             format!("The value of '{name}' must be exactly one of {}", quoted()),
         ),
         "tokenlist"
             if split_runs(&value.to_lowercase(), is_ecmascript_whitespace)
-                .any(|token| !allowed.contains(&token)) =>
+                .any(|token| !allowed.contains(token)) =>
         {
             (
                 "a11y_incorrect_aria_attribute_type_tokenlist",
@@ -119,13 +119,13 @@ pub(super) fn is_valid_autocomplete(value: &Static<'_>) -> bool {
     let tokens: Vec<&str> = split_runs(&lowered, is_ecmascript_whitespace).collect();
     let mut tokens = tokens.as_slice();
     skip(&mut tokens, &|t| t.starts_with("section-"));
-    skip(&mut tokens, &|t| tables::ADDRESS_TYPE_TOKENS.contains(&t));
+    skip(&mut tokens, &|t| tables::ADDRESS_TYPE_TOKENS.contains(t));
     if !skip(&mut tokens, &|t| {
-        tables::AUTOFILL_FIELD_NAME_TOKENS.contains(&t)
+        tables::AUTOFILL_FIELD_NAME_TOKENS.contains(t)
     }) {
-        skip(&mut tokens, &|t| tables::CONTACT_TYPE_TOKENS.contains(&t));
+        skip(&mut tokens, &|t| tables::CONTACT_TYPE_TOKENS.contains(t));
         if !skip(&mut tokens, &|t| {
-            tables::AUTOFILL_CONTACT_FIELD_NAME_TOKENS.contains(&t)
+            tables::AUTOFILL_CONTACT_FIELD_NAME_TOKENS.contains(t)
         }) {
             return false;
         }
