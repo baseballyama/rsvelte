@@ -113,3 +113,19 @@ fn a_string_that_opens_a_list_once_the_emit_erased_types_is_a_directive() {
         assert!(compiled.ends_with(expected), "{source:?}: {compiled}");
     }
 }
+
+#[test]
+fn a_function_keeps_the_quotes_of_its_directives() {
+    // svelte 5.62.0 `compileModule`: esrap prints a directive as written.
+    for path in ["a.svelte.js", "a.svelte.ts"] {
+        let compiled = compile(
+            path,
+            "export function f() {\n\t'x';\n\t\"y\";\n\treturn 1;\n}\n",
+            Target::Server,
+        );
+        assert!(
+            compiled.ends_with("export function f() {\n\t'x';\n\t\"y\";\n\treturn 1;\n}\n"),
+            "{path}: {compiled}"
+        );
+    }
+}
