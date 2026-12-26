@@ -170,7 +170,7 @@ pub(crate) fn compiled(
             &banner,
             &module,
             lines,
-            print::Comments::Placed,
+            print::Layout::Esrap,
         ))
     })?;
     Ok(Module {

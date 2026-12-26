@@ -199,7 +199,7 @@ pub(crate) fn compiled<'a>(
         Ok::<_, Diagnostic>(print::emit_with(
             &module,
             mapped.then(|| context.lines(LineBreaks::Newline)),
-            print::Comments::Placed,
+            print::Layout::Esrap,
         ))
     })?;
     let validated = context.get::<Validated>().as_ref().map_err(Clone::clone)?;
@@ -314,6 +314,6 @@ pub fn compile_to_javascript(
             lower::lower_with_plan(input, res, an, target, &plan, allocator)?
         };
         let _p = measurement::phase("js.print");
-        Ok(print::print_with(&module, print::Comments::Placed))
+        Ok(print::print_with(&module, print::Layout::Esrap))
     })
 }

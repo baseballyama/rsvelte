@@ -66,11 +66,10 @@ pub(in crate::lower) fn lower_script<'t, 'o>(
 ) -> Result<Vec<Statement<'o>>, Diagnostic> {
     let instance = matches!(context, ScriptContext::Instance { .. });
     let mut out = Vec::with_capacity(program.directives.len() + program.body.len());
-    // Upstream's parser reads a prologue as statements, which it keeps where they are; each keeps
-    // its string's span, by which `with_prologue` knows it for a directive.
+    // Upstream's parser reads a prologue as statements, which it keeps where they are.
     out.extend((program.directives.iter()).map(|d| {
-        let string = oxc_allocator::Box::new_in(d.expression.clone_in(rw.b.allocator()), rw.b);
-        Statement::new_expression_statement(oxc_span::SPAN, Expression::StringLiteral(string), rw.b)
+        let string = rw.b.alloc(d.expression.clone_in(rw.b.allocator()));
+        rw.b.moved_directive(Expression::StringLiteral(string))
     }));
     for statement in &program.body {
         // Upstream erases the types before it analyzes the component.

@@ -69,6 +69,38 @@ fn an_interpolated_attribute_decodes_references_as_an_attribute_value() {
     .expect("parses");
 }
 
+// svelte 5.62.0 prints a directive bare wherever the component function puts it, any other string
+// statement and a literal whose property is read in parentheses.
+#[test]
+fn a_directive_prints_bare_where_the_component_function_puts_it() {
+    let source = "<script>\"use strict\"; let { x } = $props(); let a = \"a\".length; \"y\"; \
+                  $effect(() => {});</script>{x}{a}";
+    for (generate, expected) in [
+        (
+            Target::Client,
+            "\t$.push($$props, true);\n\t\"use strict\";\n\tlet a = (\"a\").length;\n\t(\"y\");\n",
+        ),
+        (
+            Target::Server,
+            concat!(
+                "\t\t\"use strict\";\n\t\tlet { x } = $$props;\n",
+                "\t\tlet a = (\"a\").length;\n\t\t(\"y\");\n",
+            ),
+        ),
+    ] {
+        let options = rsvelte_svelte_compile::CompileOptions {
+            filename: "App.svelte".to_owned(),
+            generate,
+            ..rsvelte_svelte_compile::CompileOptions::default()
+        };
+        let code = rsvelte_svelte_compile::compile(source, &options)
+            .expect("compiles")
+            .js
+            .code;
+        assert!(code.contains(expected), "{generate:?}:\n{code}");
+    }
+}
+
 // The directives acorn reads at the start of the component function in svelte 5.59.1's output,
 // client then server: a string statement is one only where the script's prologue put it.
 #[test]

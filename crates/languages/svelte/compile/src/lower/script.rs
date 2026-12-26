@@ -11,8 +11,6 @@ mod exports;
 mod ownership;
 mod patterns;
 mod program;
-mod prologue;
-pub(super) use prologue::with_prologue;
 mod props;
 mod read;
 mod rest;

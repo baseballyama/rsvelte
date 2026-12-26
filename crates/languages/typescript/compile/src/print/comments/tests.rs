@@ -2,7 +2,7 @@ use oxc_allocator::Allocator;
 use oxc_parser::Parser;
 use oxc_span::SourceType;
 
-use super::super::{Comments, print_with};
+use super::super::{Layout, print_with};
 
 /// The printed text without whitespace, which is what the expected values, from esrap 2.4.0 over
 /// acorn's comments, are compared in.
@@ -11,7 +11,7 @@ fn placed(source: &str) -> String {
     let program = Parser::new(&allocator, source, SourceType::mjs())
         .parse()
         .program;
-    (print_with(&program, Comments::Placed).chars())
+    (print_with(&program, Layout::Esrap).chars())
         .filter(|c| !c.is_whitespace())
         .collect()
 }

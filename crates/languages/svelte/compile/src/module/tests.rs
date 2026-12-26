@@ -84,12 +84,29 @@ fn a_typescript_module_keeps_what_typescript_emits() {
         "import * as $ from \"svelte/internal/client\";\nexport class A {\n\tx;\n\tconstructor(x) \
          {\n\t\tthis.x = x;\n\t}\n}\n"
     );
-    // A script is strict. TypeScript's directive lands after the import, where it is none, so it
-    // prints as a string statement does.
+    // A script is strict. TypeScript's directive lands after the import, where it is none, and
+    // esrap prints it bare, as it read it as a directive.
     assert_eq!(
         compiled("let a: number = 1;\n"),
-        "import * as $ from \"svelte/internal/client\";\n(\"use strict\");\nlet a = 1;\n"
+        "import * as $ from \"svelte/internal/client\";\n\"use strict\";\nlet a = 1;\n"
     );
+}
+
+#[test]
+fn a_literal_operand_of_a_member_access_or_call_prints_in_parentheses() {
+    // svelte 5.62.0's `compileModule`: esrap ranks a literal below member and call expressions.
+    let compiled = compile(
+        "a.svelte.js",
+        "export const a = [\"a\".length, \"a\"[0], /a/.test(s), true.toString(), null?.x, 1n.x, \
+         1 .x, `t`.length, \"a\"(), new (\"a\")(), \"a\"`t`, class extends (\"a\") {}];\n",
+        Target::Client,
+    );
+    let expected = concat!(
+        "[\n\t(\"a\").length,\n\t(\"a\")[0],\n\t(/a/).test(s),\n\t(true).toString(),\n",
+        "\t(null)?.x,\n\t(1n).x,\n\t(1).x,\n\t`t`.length,\n\t(\"a\")(),\n\tnew (\"a\")(),\n",
+        "\t(\"a\")`t`,\n\tclass extends (\"a\") {}\n];\n",
+    );
+    assert!(compiled.ends_with(expected), "{compiled}");
 }
 
 #[test]
@@ -580,10 +597,10 @@ fn a_typescript_module_is_analyzed_with_what_its_emit_lowers() {
         };
         assert_eq!(found, [expected], "{source:?}");
     }
-    // A script keeps its legacy octals. rsvelte parenthesizes the directive TypeScript adds.
+    // A script keeps its legacy octals.
     for (source, client) in [
-        ("let x = 08;", "(\"usestrict\");letx=8;"),
-        ("let x = 010;", "(\"usestrict\");letx=8;"),
+        ("let x = 08;", "\"usestrict\";letx=8;"),
+        ("let x = 010;", "\"usestrict\";letx=8;"),
     ] {
         assert_eq!(body(source, Target::Client), client, "{source:?}");
     }

@@ -133,7 +133,8 @@ fn typescript_emit<'o>(
     if !module {
         // TypeScript reads a directive by its value, escapes and all.
         if !(source.directives.iter()).any(|d| d.expression.value == "use strict") {
-            out.body.insert(0, b.statement(b.string("use strict")));
+            out.body
+                .insert(0, b.moved_directive(b.string("use strict")));
         }
     } else if !out.body.iter().any(Statement::is_module_declaration) {
         let nothing =
