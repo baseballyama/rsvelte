@@ -260,7 +260,7 @@ fn typecheck_without_a_checker_says_what_to_install() {
 /// `node_modules` reaches outside the project. The expected lines are svelte-check 4.7.8's.
 #[test]
 fn typecheck_reports_every_file_of_the_program_that_svelte_check_reports() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let wrong = "const wrong: string = 2;\n";
     let component = format!("<script lang=\"ts\">\n\t{wrong}</script>\n\n{{wrong}}\n");
     let scripts = [
@@ -371,7 +371,7 @@ fn importing_svelte(lib: &str) -> (Project, String) {
     std::fs::create_dir_all(project.0.join("node_modules")).expect("node_modules");
     let svelte = NodePackages::locate().package("svelte");
     link(svelte, project.0.join("node_modules/svelte"));
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let mut config: serde_json::Value = serde_json::from_str(&config).expect("config");
     config["plugins"]["typescript.check"]["tsconfig"] =
         serde_json::json!(project.0.join("tsconfig.json"));

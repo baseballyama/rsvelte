@@ -34,7 +34,7 @@ pub(crate) fn check_with(files: &[(&str, &str)], options: &[&str]) -> (Option<i3
     std::fs::create_dir_all(project.0.join("node_modules")).expect("node_modules");
     let svelte = NodePackages::locate().package("svelte");
     link(svelte, project.0.join("node_modules/svelte"));
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     std::fs::write(project.0.join("rsvelte.config.json"), config).expect("config");
     let arguments: Vec<&str> = std::iter::once("typecheck")
         .chain(options.iter().copied())

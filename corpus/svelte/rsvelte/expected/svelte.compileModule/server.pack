@@ -582,6 +582,22 @@ export class Throttled {
 		this.#current = v;
 	}
 }
+=== 234 errors/js_parse_error_class_expression_named_eval.svelte.js	error.json
+{
+	"code": "js_parse_error",
+	"message": "Binding eval in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 23,
+		"character": 23
+	},
+	"end": {
+		"line": 1,
+		"column": 23,
+		"character": 23
+	}
+}
+
 === 219 errors/js_parse_error_parenthesized_statement.svelte.js	error.json
 {
 	"code": "js_parse_error",

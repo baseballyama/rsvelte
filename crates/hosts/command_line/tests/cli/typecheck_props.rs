@@ -74,7 +74,7 @@ fn typecheck_types_untyped_props_as_svelte2tsx_names_them() {
         NodePackages::locate().package("svelte"),
         project.0.join("node_modules/svelte"),
     );
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     std::fs::write(project.0.join("rsvelte.config.json"), config).expect("config");
     let output = project.rsvelte(&["typecheck"]);
     let missing = "error TS2741: Property 'v' is missing in type '{}' but required in type \
@@ -142,7 +142,7 @@ fn typecheck_types_props_beside_a_computed_key() {
         NodePackages::locate().package("svelte"),
         project.0.join("node_modules/svelte"),
     );
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     std::fs::write(project.0.join("rsvelte.config.json"), config).expect("config");
     let output = project.rsvelte(&["typecheck"]);
     let missing = "error TS2322: Type '{}' is not assignable to type '{ v: any; } & \

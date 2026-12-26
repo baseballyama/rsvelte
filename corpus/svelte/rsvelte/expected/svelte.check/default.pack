@@ -886,6 +886,12 @@
 	}
 ]
 
+=== 3 errors/js_parse_error_class_expression_named_arguments.svelte	json
+[]
+
+=== 3 errors/js_parse_error_class_expression_named_eval.svelte	json
+[]
+
 === 516 errors/js_parse_error_combining_mark_at_name_start.svelte	json
 [
 	{

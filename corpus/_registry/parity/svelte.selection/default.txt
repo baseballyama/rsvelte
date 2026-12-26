@@ -1210,6 +1210,8 @@ svelte/rsvelte/errors/attribute_contenteditable_dynamic.svelte	unexpected
 svelte/rsvelte/errors/attribute_contenteditable_missing.svelte	unexpected
 svelte/rsvelte/errors/inspect_trace_generator.svelte	unexpected
 svelte/rsvelte/errors/js_parse_error_arguments_in_static_block.svelte	unexpected
+svelte/rsvelte/errors/js_parse_error_class_expression_named_arguments.svelte	unexpected
+svelte/rsvelte/errors/js_parse_error_class_expression_named_eval.svelte	unexpected
 svelte/rsvelte/errors/props_invalid_identifier.svelte	unexpected
 svelte/rsvelte/errors/render_tag_invalid_spread_argument.svelte	unexpected
 svelte/rsvelte/errors/svelte_boundary_invalid_attribute_value.svelte	unexpected
