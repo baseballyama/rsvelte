@@ -136,7 +136,7 @@
 			"enabled": false
 		},
 		{
-			"description": "typescript-eslint, which the ESLint plugin and the site lint with, refuses TypeScript 7.",
+			"description": "typescript-eslint, which the ESLint plugin is tested with, refuses TypeScript 7.",
 			"matchDepNames": ["typescript"],
 			"matchUpdateTypes": ["major"],
 			"enabled": false

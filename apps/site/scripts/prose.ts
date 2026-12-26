@@ -1,9 +1,16 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parse, type AST } from 'svelte/compiler';
-import ts from 'typescript';
+import {
+	isNoSubstitutionTemplateLiteral,
+	isPropertyAssignment,
+	isStringLiteral,
+	isTemplateExpression,
+	type Node,
+} from 'tsrs/ast';
 
 import type { englishLinter } from '../../../tools/writing/linter.ts';
+import { syntaxTree } from './syntax-tree.ts';
 
 type Chunk = { text: string; line: number };
 type TemplateNode = AST.Fragment['nodes'][number];
@@ -75,29 +82,20 @@ export function extractProse(source: string, file: string): Chunk[] {
 	};
 	// A string in a script is prose when it is the value of a property the page shows.
 	function strings(sourceText: string, offset = 0) {
-		const tree = ts.createSourceFile(
-			file,
-			sourceText,
-			ts.ScriptTarget.Latest,
-			true,
-			ts.ScriptKind.TS,
-		);
-		function visit(node: ts.Node) {
+		const tree = syntaxTree(sourceText);
+		function visit(node: Node) {
 			const visible =
 				node.parent !== undefined &&
-				ts.isPropertyAssignment(node.parent) &&
+				isPropertyAssignment(node.parent) &&
 				visibleProperties.has(node.parent.name.getText(tree));
-			if (visible && ts.isTemplateExpression(node)) {
+			if (visible && isTemplateExpression(node)) {
 				const text =
 					node.head.text + node.templateSpans.map((span) => '`value`' + span.literal.text).join('');
 				add(text, offset + node.getStart(tree));
-			} else if (
-				visible &&
-				(ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node))
-			) {
+			} else if (visible && (isStringLiteral(node) || isNoSubstitutionTemplateLiteral(node))) {
 				add(node.text, offset + node.getStart(tree));
 			}
-			ts.forEachChild(node, visit);
+			node.forEachChild(visit);
 		}
 		visit(tree);
 	}
