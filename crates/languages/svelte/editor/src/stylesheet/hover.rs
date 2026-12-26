@@ -138,7 +138,7 @@ impl<'s> Search<'s> {
                     let end = if prelude.is_empty() {
                         name.end_offset
                     } else {
-                        super::without_trailing_comments(prelude, self.sheet).end_offset
+                        without_trailing_comments(prelude, self.sheet).end_offset
                     };
                     Span::new(rule.span.start_offset, end)
                 }
@@ -171,7 +171,7 @@ impl<'s> Search<'s> {
     }
 
     fn declaration_span(&self, declaration: &Declaration) -> Span {
-        let end = super::without_trailing_comments(declaration.span, self.sheet);
+        let end = without_trailing_comments(declaration.span, self.sheet);
         Span::new(declaration.span.start_offset, end.end_offset)
     }
 
@@ -378,8 +378,28 @@ fn listed(sheet: &StyleSheet, text: &str) -> String {
 
 /// `span` without the comments at either end.
 fn without_comments(span: Span, sheet: &StyleSheet) -> Span {
-    super::without_trailing_comments(super::without_leading_comments(span, sheet), sheet)
+    without_trailing_comments(super::without_leading_comments(span, sheet), sheet)
 }
 
 #[cfg(test)]
 mod tests;
+
+/// `span` to the end of its last token that is not a comment, where the server's node ends.
+fn without_trailing_comments(span: Span, sheet: &StyleSheet) -> Span {
+    let mut end = span.end_offset;
+    let last = sheet.comments.partition_point(|c| c.end_offset <= end);
+    for comment in sheet.comments[..last].iter().rev() {
+        if comment.end_offset != end || comment.start_offset < span.start_offset {
+            break;
+        }
+        end = comment.start_offset;
+        // The whitespace before the comment.
+        if let Ok(space) = sheet
+            .whitespace
+            .binary_search_by_key(&end, |w| w.end_offset)
+        {
+            end = sheet.whitespace[space].start_offset.max(span.start_offset);
+        }
+    }
+    Span::new(span.start_offset, end)
+}

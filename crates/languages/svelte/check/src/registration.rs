@@ -69,7 +69,7 @@ pub fn register(reg: &mut Registry, config: &Configuration) {
     });
     reg.provide::<LanguageDiagnostics>("svelte", rsvelte_svelte_syntax::matches, |context| {
         let mut found = context.get::<crate::compiler::Compiled>().clone();
-        found.extend(stylesheet_lint(context));
+        found.extend(stylesheet_diagnostics(context));
         found
     });
     reg.provide::<TypeScriptStandIn>("svelte", rsvelte_svelte_syntax::matches, |context| {
@@ -93,14 +93,10 @@ use view::typescript_view;
 #[cfg(test)]
 mod tests;
 
-/// What svelte-check's CSS part reports in a style sheet it reads as CSS.
-fn stylesheet_lint(context: &DocumentContext<'_>) -> Vec<Diagnostic> {
-    let text = context.source_text();
+/// What svelte-check's CSS part reports in the component's style sheet.
+fn stylesheet_diagnostics(context: &DocumentContext<'_>) -> Vec<Diagnostic> {
     let Ok(component) = context.get::<rsvelte_svelte_syntax::Parsed>() else {
         return Vec::new();
     };
-    match rsvelte_svelte_editor::stylesheet::of(component, text) {
-        Ok(Some(sheet)) => rsvelte_svelte_editor::stylesheet::lint::lint(sheet, text),
-        _ => Vec::new(),
-    }
+    rsvelte_svelte_editor::stylesheet::diagnostics(component, context.source_text())
 }

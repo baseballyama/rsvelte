@@ -122,7 +122,7 @@ impl<'x> Printer<'_, '_, 'x> {
         &mut self,
         content: Span,
         attributes: &[TagAttributes],
-    ) -> R<FormatElement<'x>> {
+    ) -> FormatElement<'x> {
         // The plugin's `embedStyle`: any language but Less and SCSS, such as `postcss`, is CSS.
         let variant = match self.language(attributes).as_ref().map(|(_, l)| &**l) {
             Some("less") => oxc_formatter_css::CssVariant::Less,
@@ -130,16 +130,8 @@ impl<'x> Printer<'_, '_, 'x> {
             _ => oxc_formatter_css::CssVariant::Css,
         };
         let text = content.text(self.source_text);
-        // The plugin ends the sheet at the first `</style\s*>` even inside a string or a comment,
-        // which leaves the rest of the sheet to the markup; this formatter does not copy that.
-        if holds_closing_tag(text) {
-            return Err(Unsupported::at(
-                "a `</style>` inside a style sheet, which prettier-plugin-svelte cuts the sheet at",
-                content,
-            ));
-        }
         if text.trim_matches(is_ecmascript_whitespace).is_empty() {
-            return Ok(self.blank_body(text));
+            return self.blank_body(text);
         }
         let core = &self.embedder.options;
         let options = oxc_formatter_css::CssFormatOptions {
@@ -170,18 +162,9 @@ impl<'x> Printer<'_, '_, 'x> {
             options,
             Some(oxc_formatter_css::CssEmbeddedIn::StyleElement),
         ) else {
-            return Ok(self.preformatted(content));
+            return self.preformatted(content);
         };
         let body = Embedding::kept(ir.ir);
-        Ok(self.indented_body(body))
+        self.indented_body(body)
     }
-}
-
-/// Whether `text` holds what prettier-plugin-svelte's `<\/style\s*>` matches.
-fn holds_closing_tag(text: &str) -> bool {
-    text.match_indices("</style").any(|(at, close)| {
-        text[at + close.len()..]
-            .trim_start_matches(is_ecmascript_whitespace)
-            .starts_with('>')
-    })
 }

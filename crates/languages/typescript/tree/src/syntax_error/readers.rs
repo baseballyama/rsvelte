@@ -4,14 +4,14 @@
 use oxc_ast::AstKind;
 use oxc_ast::ast::{Program, Statement};
 use oxc_ast_visit::Visit;
-use oxc_parser::Kind;
+use oxc_parser::{Kind, Token};
 
 use super::typescript_eslint::{checks, thrown};
 use super::{
     SyntaxError, TYPESCRIPT_ESLINT_UNCHECKED, Unreserved, UnreservedWords, typescript_eslint_check,
 };
 use crate::acorn_grammar::bodies;
-use crate::{ProgramIdentifier, Recorded, Tree};
+use crate::{ProgramIdentifier, Tree};
 
 /// A parser that reads a script oxc read.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -124,7 +124,7 @@ pub fn typescript_estree_throws(code: u32) -> bool {
 
 /// Whether `babel-ts` throws on `error`, where `tokens` are the script's: for a code that depends
 /// on a pair of modifiers, the pair in the run of modifiers that holds the error.
-fn babel_typescript_throws_on(error: &SyntaxError, tokens: &[Recorded]) -> Option<bool> {
+fn babel_typescript_throws_on(error: &SyntaxError, tokens: &[Token]) -> Option<bool> {
     // `await` outside an async function; Babel reads `await (…)` there as a call, but not
     // `for await (…)`.
     const AWAIT_OUTSIDE_ASYNC: u32 = 1308;
@@ -133,14 +133,10 @@ fn babel_typescript_throws_on(error: &SyntaxError, tokens: &[Recorded]) -> Optio
     const ABSTRACT_INITIALIZER: u32 = 1267;
     let code = error.typescript_code?;
     let at = error.diagnostic.span.start_offset;
-    let index = || {
-        tokens
-            .iter()
-            .position(|token| token.span.start_offset == at)
-    };
+    let index = || tokens.iter().position(|token| token.start() == at);
     if code == AWAIT_OUTSIDE_ASYNC {
         let index = index()?;
-        let kind = |at: Option<usize>| at.and_then(|at| tokens.get(at)).and_then(|t| t.kind);
+        let kind = |at: Option<usize>| at.and_then(|at| tokens.get(at)).map(Token::kind);
         let call = kind(Some(index + 1)) == Some(Kind::LParen)
             && kind(index.checked_sub(1)) != Some(Kind::For);
         return Some(!call);
@@ -149,7 +145,7 @@ fn babel_typescript_throws_on(error: &SyntaxError, tokens: &[Recorded]) -> Optio
         return Some(throws);
     }
     let index = index()?;
-    let modifier = |token: &Recorded| token.kind.is_some_and(Kind::is_modifier_kind);
+    let modifier = |token: &Token| token.kind().is_modifier_kind();
     let start = index
         - tokens[..index]
             .iter()
@@ -157,14 +153,11 @@ fn babel_typescript_throws_on(error: &SyntaxError, tokens: &[Recorded]) -> Optio
             .take_while(|t| modifier(t))
             .count();
     if code == ABSTRACT_INITIALIZER {
-        let accessor = (tokens[start..index].iter()).any(|t| t.kind == Some(Kind::Accessor));
+        let accessor = (tokens[start..index].iter()).any(|t| t.kind() == Kind::Accessor);
         return Some(!accessor);
     }
     let end = index + tokens[index..].iter().take_while(|t| modifier(t)).count();
-    let run: Vec<Kind> = tokens[start..end]
-        .iter()
-        .filter_map(|token| token.kind)
-        .collect();
+    let run: Vec<Kind> = tokens[start..end].iter().map(Token::kind).collect();
     let before = |a: Kind, b: Kind| {
         let position = |kind| run.iter().position(|&k| k == kind);
         position(a).zip(position(b)).is_some_and(|(a, b)| a < b)
@@ -292,15 +285,14 @@ impl Reader {
         })
     }
 
-    /// Whether it throws on `errors`, oxc's errors in `program` of `tree`, which oxc recovered
-    /// and read as `tokens`; `None` where that is not known.
+    /// Whether it throws on `errors`, oxc's errors in `program` of `tree`, which oxc recovered;
+    /// `None` where that is not known.
     #[must_use]
     pub fn throws(
         self,
         tree: &Tree,
         program: ProgramIdentifier,
         errors: &[&SyntaxError],
-        tokens: &[Recorded],
     ) -> Option<bool> {
         let mut others = Vec::new();
         for &error in errors {
@@ -329,6 +321,7 @@ impl Reader {
                 })
             }
             Self::BabelTypescript => {
+                let tokens = tree.get_program_tokens(program);
                 let verdicts: Vec<_> = (errors.iter())
                     .map(|error| babel_typescript_throws_on(error, tokens))
                     .collect();

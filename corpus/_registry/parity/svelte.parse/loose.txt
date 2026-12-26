@@ -1,4 +1,4 @@
-# svelte.parse/loose: 34748 match
+# svelte.parse/loose: 34750 match
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	mismatch
 svelte/appwrite-console/src/lib/components/id.svelte	mismatch
 svelte/appwrite-console/src/lib/components/loadingDots.svelte	mismatch
@@ -529,7 +529,6 @@ svelte/rsvelte-tests-core-2/js_whitespace_parser_2561/the_each_as_separator_acce
 svelte/rsvelte-tests-core-2/js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/4359fe0ee1f2b351.svelte	mismatch
 svelte/rsvelte-tests-core-2/js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/463aaece8157d0aa.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/4e9145d6de0541b6.svelte	js-equivalent
-svelte/rsvelte-tests-core-2/js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/a6fa49ee0ca54953.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/cb01fa3197ae685d.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/custom_element_tag_must_be_a_string_literal/0d00c068ccca4cea.svelte	mismatch
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/custom_element_tag_must_be_a_string_literal/148e1f2f7435ded8.svelte	mismatch
@@ -896,7 +895,6 @@ svelte/rsvelte-tests-core-3/with_statement_strict_mode/with_statement_in_instanc
 svelte/rsvelte-tests-core-3/with_statement_strict_mode/with_statement_in_module_script_is_rejected/9f75e28d10575f3a.svelte	unexpected
 svelte/rsvelte-tests-core-3/with_statement_strict_mode/with_statement_in_typescript_script_is_rejected/82c283be6466c763.svelte	unexpected
 svelte/rsvelte-tests-core-3/with_statement_strict_mode/with_statement_nested_in_function_is_rejected/c9f9260320cc37f2.svelte	unexpected
-svelte/rsvelte-tests-core-3/wrapper_absorbs_leftover_bracket_4387/the_residue_is_still_the_residue/b17a6f720624283f.svelte	js-equivalent
 svelte/rsvelte-tests-core-3/wrapper_absorbs_leftover_bracket_4387/the_residue_is_still_the_residue/c61a87689f5ef542.svelte	js-equivalent
 svelte/rsvelte-tests-core-3/wrapper_absorbs_leftover_bracket_4387/the_residue_is_still_the_residue/db15c02548f82f9d.svelte	js-equivalent
 svelte/rsvelte-tests-formatter/const_tag_line_comment/a_block_comment_is_not_treated_as_a_line_comment/dfd12cb86a630e8f.svelte	mismatch

@@ -275,7 +275,7 @@ fn reads_attributes_and_pseudo_class_arguments_as_the_language_service() {
         SimpleSelector 29..38 ":lang(en)"
           Pseudo 29..38 ":lang(en)"
             Identifier 30..34 "lang"
-            Node 35..37 "en"
+            SelectorList 35..37 "en"
               Selector 35..37 "en"
                 SimpleSelector 35..37 "en"
                   ElementName 35..37 "en"
@@ -293,7 +293,7 @@ fn reads_container_queries_as_the_language_service() {
         "@container (width < 400px) {}",
     );
     let expected = r#"Stylesheet 0..87 "…"
-  AtRule 0..57 "…"
+  AtRule(Container) 0..57 "…"
     Identifier 11..15 "card"
     Node 16..54 "(min-width: 410px) and style(color: b)"
       Node 16..34 "(min-width: 410px)"
@@ -310,7 +310,7 @@ fn reads_container_queries_as_the_language_service() {
                 Term 52..53 "b"
                   Identifier 52..53 "b"
     Declarations 55..57 "{}"
-  AtRule 58..87 "@container (width < 400px) {}"
+  AtRule(Container) 58..87 "@container (width < 400px) {}"
     Node 69..84 "(width < 400px)"
       Node 69..84 "(width < 400px)"
         MediaFeature 70..83 "width < 400px"
@@ -337,7 +337,7 @@ fn reads_custom_properties_in_conditions_as_the_language_service() {
               Term 16..17 "b"
                 Identifier 16..17 "b"
     Declarations 19..21 "{}"
-  AtRule 22..49 "@container style(--c: d) {}"
+  AtRule(Container) 22..49 "@container style(--c: d) {}"
     Identifier 33..38 "style"
     Node 38..46 "(--c: d)"
       Node 38..46 "(--c: d)"
@@ -354,8 +354,10 @@ fn reads_custom_properties_in_conditions_as_the_language_service() {
 fn reads_namespaces_as_the_language_service() {
     let sheet = "@namespace svg url(x); svg|circle {} *|a {}";
     let expected = r#"Stylesheet 0..43 "…"
-  AtRule 0..22 "@namespace svg url(x);"
+  AtRule(Namespace) 0..22 "@namespace svg url(x);"
     Identifier 11..14 "svg"
+    Uri 15..21 "url(x)"
+      Node 19..20 "x"
   RuleSet 23..36 "svg|circle {}"
     List 23..33 "svg|circle"
       Selector 23..33 "svg|circle"

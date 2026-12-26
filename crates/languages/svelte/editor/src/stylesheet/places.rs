@@ -3,7 +3,7 @@
 
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_stylesheet_syntax::StyleSheet;
-use rsvelte_stylesheet_syntax::language_service::{self, Kind};
+use rsvelte_stylesheet_syntax::language_service::scanner::{Scanner, TokenType};
 use rsvelte_stylesheet_syntax::syntax_tree::{Rule, RuleKind};
 
 /// The most places asked in one sheet, so a long sheet does not swell the corpus.
@@ -74,7 +74,8 @@ impl Places<'_> {
         let commented = comments
             .get(first)
             .is_some_and(|c| c.start_offset < span.end_offset);
-        let tokens = language_service::tokens(self.text, span);
-        !commented && matches!(tokens.as_slice(), [colon] if colon.kind == Kind::Colon)
+        let mut scanner = Scanner::new(self.text, span);
+        let (first, second) = (scanner.scan(), scanner.scan());
+        !commented && first.kind == TokenType::Colon && second.kind == TokenType::Eof
     }
 }
