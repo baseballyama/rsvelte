@@ -38,6 +38,7 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         "interface unknown {}",
         "type object = 1;",
         "function f<symbol>() {}",
+        "enum any { A }\nexport const z = 1;",
         "type undefined = 1;",
         "interface undefined {}",
         "export declare let await: number;",

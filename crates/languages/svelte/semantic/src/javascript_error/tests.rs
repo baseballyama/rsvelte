@@ -451,8 +451,10 @@ fn acorn_does_not_read_a_script_s_generics() {
 
 #[test]
 fn acorn_typescript_reads_a_type_keyword_as_a_declaration_s_name() {
-    // Svelte 5.62.0 compiles each.
+    // Svelte 5.62.0 compiles each but the enum, which it parses and then refuses as a TypeScript
+    // feature.
     for declaration in [
+        "enum any { A }",
         "class any {}",
         "const C = class never {};",
         "interface unknown {}",
