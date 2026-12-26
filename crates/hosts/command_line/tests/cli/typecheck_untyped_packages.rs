@@ -44,7 +44,8 @@ fn project(options: &str) -> Project {
 /// own parser does where svelte-check reports acorn's at 2:11, then TypeScript's. The compiler
 /// checks no file outside the project's directory, as svelte-check finds none there.
 const LOCAL: &str = "src/Annotated.svelte(2,6): error js_parse_error: Missing initializer in \
-                     destructuring declaration\nhttps://svelte.dev/e/js_parse_error\n\
+                     destructuring declaration (did you forget to add `lang=\"ts\"`?)\n\
+                     https://svelte.dev/e/js_parse_error\n\
                      src/Annotated.svelte(2,12): error TS8008: Type aliases can only be used in \
                      TypeScript files.\n";
 const TYPED: &str = "src/Page.svelte(7,24): error TS2322: Type 'string' is not assignable to type \

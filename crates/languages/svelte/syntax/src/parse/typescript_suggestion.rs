@@ -1,6 +1,6 @@
 //! Upstream's suggestion to add `lang="ts"` to a JavaScript component it rejects.
 
-use oxc_ast::{AstKind, AstType};
+use oxc_ast::AstKind;
 use oxc_ast_visit::Visit;
 use rsvelte_typescript_tree::Tree;
 
@@ -70,10 +70,9 @@ struct TypeScriptFinder(bool);
 
 impl<'a> Visit<'a> for TypeScriptFinder {
     fn enter_node(&mut self, kind: AstKind<'a>) {
-        // oxc numbers its TypeScript node types in one run, from `TSThisParameter` to the last
-        // before `Decorator`.
-        let ty = kind.ty() as u8;
-        self.0 |= (AstType::TSThisParameter as u8..AstType::Decorator as u8).contains(&ty);
+        // oxc names each of its TypeScript node types `TS…`; this runs only on a rejected
+        // component.
+        self.0 = self.0 || format!("{:?}", kind.ty()).starts_with("TS");
     }
 }
 
