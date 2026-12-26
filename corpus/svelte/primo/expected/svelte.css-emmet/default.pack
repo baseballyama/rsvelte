@@ -1,0 +1,410 @@
+# rsvelte pack 1
+=== 0 src/lib/builder/Primo.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/CodeEditor/CodeMirror.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/CodeEditor/MarkdownCodeMirror.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/ComponentPreview.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/Content.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/Fields/Condition.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/Fields/EntryContent.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/Fields/FieldItem.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/Fields/FieldsContent.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/Fields/ImageFieldOptions.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/Fields/PageField.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/Fields/PageFieldField.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/Fields/PageListField.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/Fields/SelectField.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/Fields/SiteFieldField.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/IFrame.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/IconPicker.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/ImageEditorOverlay.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/Sidebar/PageType_Sidebar.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/Sidebar/Page_Sidebar.svelte	emmet.txt
+
+=== 25 src/lib/builder/components/Sidebar/Sidebar_Symbol.svelte	emmet.txt
+352:6 1 4e5b540a83362380
+
+=== 0 src/lib/builder/components/buttons/PrimoButton.svelte	emmet.txt
+
+=== 0 src/lib/builder/components/buttons/SaveButton.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/Date.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/GroupField.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/IconField.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/ImageField.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/Information.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/Link.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/Markdown.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/Number.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/PageField.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/PageFieldField.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/PageList.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/RepeaterField.svelte	emmet.txt
+
+=== 26 src/lib/builder/field-types/RepeaterFieldItem.svelte	emmet.txt
+260:15 1 78f71cbb49d99686
+
+=== 0 src/lib/builder/field-types/RichText.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/SelectField.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/SiteField.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/Slider.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/Switch.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/Text.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/TextField.svelte	emmet.txt
+
+=== 0 src/lib/builder/field-types/URL.svelte	emmet.txt
+
+=== 0 src/lib/builder/ui/Button.svelte	emmet.txt
+
+=== 0 src/lib/builder/ui/Card.svelte	emmet.txt
+
+=== 0 src/lib/builder/ui/Dropdown.svelte	emmet.txt
+
+=== 0 src/lib/builder/ui/IconButton.svelte	emmet.txt
+
+=== 0 src/lib/builder/ui/LargeSwitch.svelte	emmet.txt
+
+=== 0 src/lib/builder/ui/Letter.svelte	emmet.txt
+
+=== 25 src/lib/builder/ui/Select.svelte	emmet.txt
+284:3 1 0afe93fc053d8fa8
+
+=== 0 src/lib/builder/ui/Spinner.svelte	emmet.txt
+
+=== 0 src/lib/builder/ui/Switch.svelte	emmet.txt
+
+=== 26 src/lib/builder/ui/TextInput.svelte	emmet.txt
+172:25 1 834fb276caed3530
+
+=== 0 src/lib/builder/ui/Toggle/Toggle.svelte	emmet.txt
+
+=== 0 src/lib/builder/ui/Toggle/ToggleCore.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/editor/Layout/BlockToolbar-simple.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/editor/Layout/BlockToolbar.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/editor/Layout/ComponentNode.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/editor/Layout/DropIndicator.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/editor/Layout/DropZone.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/editor/Layout/RichTextButton.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/editor/Layout/SymbolPalette.svelte	emmet.txt
+
+=== 78 src/lib/builder/views/editor/LocaleSelector.svelte	emmet.txt
+149:13 1 fad9cea471909b13
+153:34 1 d02c6477f9ece298
+157:22 1 ce1a9e4333c26c81
+
+=== 0 src/lib/builder/views/editor/Page.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/editor/PageType.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/editor/Toolbar.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/editor/ToolbarButton.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/modal/BlockEditor.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/modal/BlockPicker.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/modal/Collaboration.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/modal/LinkModal.svelte	emmet.txt
+
+=== 76 src/lib/builder/views/modal/PageTypeModal/Item.svelte	emmet.txt
+211:12 1 524fe88f25f934e6
+227:3 1 2387aa47e4213532
+227:8 1 4cd69dcc8acce2cb
+
+=== 26 src/lib/builder/views/modal/PageTypeModal/PageTypeForm.svelte	emmet.txt
+219:13 1 1a2d0ac6147d1707
+
+=== 0 src/lib/builder/views/modal/PageTypeModal/PageTypeModal.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/modal/SectionEditor/FullCodeEditor.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/modal/SectionEditor/SectionEditor.svelte	emmet.txt
+
+=== 0 src/lib/builder/views/modal/SiteEditor/SiteEditor.svelte	emmet.txt
+
+=== 25 src/lib/builder/views/modal/SitePages/Item.svelte	emmet.txt
+560:4 1 5810eff1800024bc
+
+=== 0 src/lib/builder/views/modal/SitePages/PageForm.svelte	emmet.txt
+
+=== 25 src/lib/builder/views/modal/SitePages/SitePages.svelte	emmet.txt
+201:6 1 19d42edb6e5f4729
+
+=== 0 src/lib/builder/views/modal/VideoModal.svelte	emmet.txt
+
+=== 0 src/lib/components/BlockPickerPanel.svelte	emmet.txt
+
+=== 0 src/lib/components/ConnectDomain.svelte	emmet.txt
+
+=== 0 src/lib/components/CreateSite.svelte	emmet.txt
+
+=== 0 src/lib/components/DropZone.svelte	emmet.txt
+
+=== 0 src/lib/components/EmptyState.svelte	emmet.txt
+
+=== 0 src/lib/components/LockAlert.svelte	emmet.txt
+
+=== 0 src/lib/components/MarketplaceStarterButton.svelte	emmet.txt
+
+=== 0 src/lib/components/MarketplaceSymbolButton.svelte	emmet.txt
+
+=== 0 src/lib/components/Masonry.svelte	emmet.txt
+
+=== 75 src/lib/components/Modals/Deploy/Deploy.svelte	emmet.txt
+135:3 1 c0eeaa784bc3c837
+139:3 1 4d2ee17ae58c572f
+139:9 1 07165cc43b7c9ac2
+
+=== 0 src/lib/components/SitePreview.svelte	emmet.txt
+
+=== 0 src/lib/components/Site_Symbol.svelte	emmet.txt
+
+=== 0 src/lib/components/StarterButton.svelte	emmet.txt
+
+=== 0 src/lib/components/SymbolButton.svelte	emmet.txt
+
+=== 0 src/lib/components/app-sidebar.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/Tabs.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-action.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-cancel.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-description.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-overlay.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-title.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-fallback.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-image.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/avatar/avatar.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/badge/badge.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/button/button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-description.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-overlay.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-title.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/input/input.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/label/label.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/popover/popover-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-group-heading.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-down-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-up-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-trigger.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/separator/separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-description.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-footer.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-overlay.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-title.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-footer.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-action.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-label.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-input.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-inset.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-action.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-skeleton.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-provider.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-rail.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-trigger.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/skeleton/skeleton.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sonner/sonner.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-list.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-trigger.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-content.svelte	emmet.txt
+
+=== 0 src/routes/+error.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+
+=== 0 src/routes/+page.svelte	emmet.txt
+
+=== 0 src/routes/auth/+layout.svelte	emmet.txt
+
+=== 0 src/routes/auth/+page.svelte	emmet.txt
+
+=== 25 src/routes/auth/AuthForm.svelte	emmet.txt
+197:4 1 9530f663ffa0856c
+
+=== 0 src/routes/dashboard/+layout.svelte	emmet.txt
+
+=== 0 src/routes/dashboard/+page.svelte	emmet.txt
+
+=== 0 src/routes/dashboard/library/+page.svelte	emmet.txt
+
+=== 0 src/routes/dashboard/marketplace/+page.svelte	emmet.txt
+
+=== 0 src/routes/dashboard/marketplace/blocks/+page.svelte	emmet.txt
+
+=== 0 src/routes/dashboard/marketplace/starters/+page.svelte	emmet.txt
+
+=== 0 src/routes/dashboard/sites/+page.svelte	emmet.txt
+
+=== 50 src/routes/setup/+page.svelte	emmet.txt
+157:3 1 e159cb6711ef4ee6
+179:4 1 685f372b7c190a10
+
+=== 0 src/routes/site/+layout.svelte	emmet.txt
+
+=== 0 src/routes/site/+page.svelte	emmet.txt
+
+=== 0 src/routes/site/[...page]/+page.svelte	emmet.txt
+
+=== 0 src/routes/site/page-type--[page_type]/+page.svelte	emmet.txt
+
+=== 0 src/routes/sites/[site_id]/+layout.svelte	emmet.txt
+
+=== 0 src/routes/sites/[site_id]/+page.svelte	emmet.txt
+
+=== 0 src/routes/sites/[site_id]/[...page]/+page.svelte	emmet.txt
+

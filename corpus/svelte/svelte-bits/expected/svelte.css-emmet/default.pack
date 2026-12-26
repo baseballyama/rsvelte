@@ -1,0 +1,613 @@
+# rsvelte pack 1
+=== 0 src/lib/components/common/SearchDialog.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/ComponentList.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/DocsLayout.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/Sidebar.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ASCIITextDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/AnimatedContentDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/AnimatedListDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/AntigravityDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/AuroraDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/BalatroDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/BallpitDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/BeamsDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/BlobCursorDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/BlurTextDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/BorderGlowDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/BounceCardsDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/BubbleMenuDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/CardNavDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/CardSwapDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/CarouselDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ChromaGridDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/CircularGalleryDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/CircularTextDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ClickSparkDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ColorBendsDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ComingSoon.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/CountUpDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/CounterDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/CrosshairDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/CubesDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/CursorGridDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/CurvedLoopDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/DarkVeilDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/DecayCardDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/DecryptedTextDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/DitherDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/DockDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/DomeGalleryDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/DotFieldDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/DotGridDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ElasticSliderDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ElectricBorderDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/EvilEyeDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/FadeContentDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/FallingTextDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/FaultyTerminalDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/FavoritesPage.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/FloatingLinesDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/FlowingMenuDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/FlyingPostersDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/FolderDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/FuzzyTextDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/GalaxyDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/GhostCursorDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/GlareHoverDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/GlassIconsDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/GlassSurfaceDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/GlitchTextDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/GooeyNavDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/GradientBlindsDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/GradientTextDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/GradualBlurDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/GrainientDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/GridDistortionDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/GridMotionDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/GridScanDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/HyperspeedDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ImageTrailDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/IndexPage.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/InfiniteMenuDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/Installation.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/Introduction.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/IridescenceDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/LaserFlowDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/LetterGlitchDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/LightPillarDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/LightRaysDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/LightningDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/LineWavesDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/LiquidChromeDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/LiquidEtherDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/LogoLoopDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/MagicBentoDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/MagicRingsDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/MagnetDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/MagnetLinesDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/MasonryDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/McpServer.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/MetaBallsDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/MetallicPaintDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ModelViewerDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/NoiseDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/OrbDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/OrbitImagesDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ParticlesDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/PillNavDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/PixelBlastDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/PixelCardDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/PixelSnowDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/PixelTrailDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/PixelTransitionDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/PlasmaDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/PlasmaWaveDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/PrismDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/PrismaticBurstDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ProfileCardDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/RadarDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ReflectiveCardDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/RibbonsDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/RippleGridDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/RotatingTextDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ScrambledTextDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ScrollFloatDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ScrollRevealDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ScrollStackDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ScrollVelocityDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ShapeBlurDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ShapeGridDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ShinyTextDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ShuffleDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/SilkDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/SoftAuroraDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/SplashCursorDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/SplitTextDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/SpotlightCardDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/StackDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/StaggeredMenuDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/StarBorderDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/StepperDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/StickerPeelDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/TargetCursorDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/TextCursorDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/TextPressureDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/TextTypeDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/ThreadsDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/TiltedCardDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/TrueFocusDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/VariableProximityDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/pages/WavesDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/preview/BackgroundContentToggle.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/preview/CliInstall.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/preview/CodeBlock.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/preview/Customize.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/preview/DemoCodeTab.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/preview/Dependencies.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/preview/PreviewColorPicker.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/preview/PreviewInput.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/preview/PreviewSelect.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/preview/PreviewSlider.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/preview/PreviewSwitch.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/preview/PropTable.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/preview/ReplayButton.svelte	emmet.txt
+
+=== 0 src/lib/components/docs/preview/TabsLayout.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/CTA/CTA.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/Features/AITerminal.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/Features/CategorySelector.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/Features/ComponentMarquee.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/Features/FeatureIcon.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/Features/Features.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/Features/StarCard.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/Features/VariantTabs.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/Footer/Footer.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/Hero/ColorValue.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/Hero/EditableValue.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/Hero/Hero.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/Hero/HeroBand.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/Hero/InteractiveCode.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/LandingLoader/LandingLoader.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/LiveDemo/DemoPlaceholder.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/LiveDemo/LiveDemo.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/Navbar/Navbar.svelte	emmet.txt
+
+=== 0 src/lib/components/landing/QuickStart/QuickStart.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/AnimatedContent/AnimatedContent.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/Antigravity/Antigravity.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/BlobCursor/BlobCursor.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/ClickSpark/ClickSpark.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/Crosshair/Crosshair.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/Cubes/Cubes.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/CursorGrid/CursorGrid.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/ElectricBorder/ElectricBorder.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/FadeContent/FadeContent.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/GhostCursor/GhostCursor.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/GlareHover/GlareHover.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/GradualBlur/GradualBlur.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/ImageTrail/ImageTrail.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/LaserFlow/LaserFlow.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/LogoLoop/LogoLoop.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/MagicRings/MagicRings.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/Magnet/Magnet.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/MagnetLines/MagnetLines.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/MetaBalls/MetaBalls.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/MetallicPaint/MetallicPaint.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/Noise/Noise.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/OrbitImages/OrbitImages.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/PixelTrail/PixelTrail.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/PixelTransition/PixelTransition.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/Ribbons/Ribbons.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/ShapeBlur/ShapeBlur.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/SplashCursor/SplashCursor.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/StarBorder/StarBorder.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/StickerPeel/StickerPeel.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Animations/TargetCursor/TargetCursor.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Aurora/Aurora.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Balatro/Balatro.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Ballpit/Ballpit.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Beams/Beams.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/ColorBends/ColorBends.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/DarkVeil/DarkVeil.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Dither/Dither.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/DotField/DotField.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/DotGrid/DotGrid.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/EvilEye/EvilEye.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/FaultyTerminal/FaultyTerminal.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/FloatingLines/FloatingLines.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Galaxy/Galaxy.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/GradientBlinds/GradientBlinds.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Grainient/Grainient.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/GridDistortion/GridDistortion.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/GridMotion/GridMotion.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/GridScan/GridScan.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Hyperspeed/Hyperspeed.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Iridescence/Iridescence.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/LetterGlitch/LetterGlitch.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/LightPillar/LightPillar.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/LightRays/LightRays.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Lightning/Lightning.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/LineWaves/LineWaves.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/LiquidChrome/LiquidChrome.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/LiquidEther/LiquidEther.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Orb/Orb.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Particles/Particles.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/PixelBlast/PixelBlast.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/PixelSnow/PixelSnow.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Plasma/Plasma.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/PlasmaWave/PlasmaWave.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Prism/Prism.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/PrismaticBurst/PrismaticBurst.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Radar/Radar.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/RippleGrid/RippleGrid.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/ShapeGrid/ShapeGrid.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Silk/Silk.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/SoftAurora/SoftAurora.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Threads/Threads.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Backgrounds/Waves/Waves.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/AnimatedList/AnimatedList.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/BorderGlow/BorderGlow.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/BounceCards/BounceCards.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/BubbleMenu/BubbleMenu.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/CardNav/CardNav.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/CardSwap/CardSwap.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/Carousel/Carousel.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/ChromaGrid/ChromaGrid.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/CircularGallery/CircularGallery.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/Counter/Counter.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/DecayCard/DecayCard.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/Dock/Dock.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/DomeGallery/DomeGallery.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/ElasticSlider/ElasticSlider.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/FlowingMenu/FlowingMenu.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/FlyingPosters/FlyingPosters.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/Folder/Folder.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/GlassIcons/GlassIcons.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/GlassSurface/GlassSurface.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/GooeyNav/GooeyNav.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/InfiniteMenu/InfiniteMenu.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/MagicBento/MagicBento.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/Masonry/Masonry.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/ModelViewer/ModelViewer.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/PillNav/PillNav.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/PixelCard/PixelCard.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/ProfileCard/ProfileCard.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/ReflectiveCard/ReflectiveCard.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/ScrollStack/ScrollStack.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/SpotlightCard/SpotlightCard.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/Stack/Stack.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/StaggeredMenu/StaggeredMenu.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/Stepper/Stepper.svelte	emmet.txt
+
+=== 0 src/lib/components/library/Components/TiltedCard/TiltedCard.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/ASCIIText/ASCIIText.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/BlurText/BlurText.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/CircularText/CircularText.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/CountUp/CountUp.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/CurvedLoop/CurvedLoop.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/DecryptedText/DecryptedText.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/FallingText/FallingText.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/FuzzyText/FuzzyText.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/GlitchText/GlitchText.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/GradientText/GradientText.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/RotatingText/RotatingText.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/ScrambledText/ScrambledText.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/ScrollFloat/ScrollFloat.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/ScrollReveal/ScrollReveal.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/ScrollVelocity/ScrollVelocity.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/ShinyText/ShinyText.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/Shuffle/Shuffle.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/SplitText/SplitText.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/TextCursor/TextCursor.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/TextPressure/TextPressure.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/TextType/TextType.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/TrueFocus/TrueFocus.svelte	emmet.txt
+
+=== 0 src/lib/components/library/TextAnimations/VariableProximity/VariableProximity.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+
+=== 0 src/routes/+page.svelte	emmet.txt
+
+=== 0 src/routes/[category]/+layout.svelte	emmet.txt
+
+=== 0 src/routes/[category]/[subcategory]/+page.svelte	emmet.txt
+
+=== 0 src/routes/favorites/+page.svelte	emmet.txt
+

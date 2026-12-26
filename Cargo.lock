@@ -2343,11 +2343,13 @@ dependencies = [
  "rayon",
  "rsvelte_configuration_loading",
  "rsvelte_corpus",
+ "rsvelte_emmet",
  "rsvelte_kernel",
  "rsvelte_lint_runner",
  "rsvelte_markup_emmet",
  "rsvelte_oxc_extension",
  "rsvelte_plugin_interface",
+ "rsvelte_stylesheet_emmet",
  "rsvelte_svelte_check",
  "rsvelte_svelte_compile",
  "rsvelte_svelte_editor",
@@ -2424,6 +2426,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "rsvelte_emmet"
+version = "0.12.0"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "rsvelte_example_plugin"
 version = "0.12.0"
 dependencies = [
@@ -2455,9 +2464,10 @@ dependencies = [
 
 [[package]]
 name = "rsvelte_markup_emmet"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "regress",
+ "rsvelte_emmet",
  "serde",
  "serde_json",
 ]
@@ -2528,6 +2538,15 @@ dependencies = [
  "rsvelte_stylesheet_semantic",
  "rsvelte_stylesheet_syntax",
  "rustc-hash",
+]
+
+[[package]]
+name = "rsvelte_stylesheet_emmet"
+version = "0.12.0"
+dependencies = [
+ "rsvelte_emmet",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -2607,9 +2626,11 @@ dependencies = [
  "oxc_parser",
  "oxc_span",
  "oxc_syntax",
+ "rsvelte_emmet",
  "rsvelte_kernel",
  "rsvelte_markup_emmet",
  "rsvelte_markup_syntax",
+ "rsvelte_stylesheet_emmet",
  "rsvelte_stylesheet_syntax",
  "rsvelte_svelte_syntax",
  "rsvelte_typescript_tree",

@@ -1,0 +1,338 @@
+# rsvelte pack 1
+=== 0 demos/plaintext-editor/src/App.svelte	emmet.txt
+
+=== 0 demos/plaintext-editor/src/PlainTextComposer.svelte	emmet.txt
+
+=== 0 demos/playground-lite/src/App.svelte	emmet.txt
+
+=== 0 demos/playground-lite/src/InsertImageDialog.svelte	emmet.txt
+
+=== 0 demos/playground-lite/src/RichTextComposer.svelte	emmet.txt
+
+=== 0 demos/playground-lite/src/ToolbarPlayground.svelte	emmet.txt
+
+=== 0 demos/playground-lite/src/settings/Settings.svelte	emmet.txt
+
+=== 0 demos/playground-lite/src/ui/Switch.svelte	emmet.txt
+
+=== 0 demos/playground/src/App.svelte	emmet.txt
+
+=== 0 demos/playground/src/RichTextComposer.svelte	emmet.txt
+
+=== 0 demos/playground/src/ToolbarPlayground.svelte	emmet.txt
+
+=== 0 demos/playground/src/settings/Settings.svelte	emmet.txt
+
+=== 0 demos/qalam/src/App.svelte	emmet.txt
+
+=== 0 demos/qalam/src/lib/Editor.svelte	emmet.txt
+
+=== 0 demos/qalam/src/lib/InsertImageDialog.svelte	emmet.txt
+
+=== 0 demos/qalam/src/lib/Settings.svelte	emmet.txt
+
+=== 0 demos/qalam/src/lib/Sidebar.svelte	emmet.txt
+
+=== 0 demos/qalam/src/lib/Toolbar.svelte	emmet.txt
+
+=== 0 demos/richtext-editor/src/App.svelte	emmet.txt
+
+=== 0 demos/sveltekit/src/RichTextComposer.svelte	emmet.txt
+
+=== 0 demos/sveltekit/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/actionbar/ActionBar.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/actionbar/ExportButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/actionbar/ImportButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/actionbar/ReadonlyButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/button/CloseCircleButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPicker.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPickerDialog.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPickerDropDown.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/colorpicker/MoveWrapper.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/contextmenu/ContextMenu.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/contextmenu/TypeAheadMenu.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/dialog/ModalDialog.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDown.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItems.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/input/FileInput.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/input/NumberInput.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/input/TextInput.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/portal/Portal.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/theme/ThemeImage.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/generic/theme/ThemeSelector.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/richtext/RichTextComposer.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/richtext/ToolbarRichText.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BlockFormatDropDown.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BulletDropDrownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CheckDropDrownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CodeDropDrownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/HeadingDropDownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/NumberDropDrownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/ParagraphDropDownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/QuoteDropDrownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/BoldButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/CodeLanguageDropDown.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/CodeThemeShikiDropDown.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/Divider.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/DropDownAlign.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/DropDownBackColorPicker.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/DropDownTextColorPicker.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/FontFamilyDropDown.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/FontSizeDropDown.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/FontSizeEntry.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/FormatCodeButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertBlueskyDropDownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertColumnLayoutDropDownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertDropDown.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertHRDropDownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertImageDropDownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertTableDropDownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertTweetDropDownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertYoutubeDropDownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/InsertLink.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/ItalicButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/ClearFormattingDropDownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/MoreStylesDropDown.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/StrikethroughDropDownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SubscriptDropDownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SuperscriptDropDownItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/RedoButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/ShortcutsPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/StateStoreRichTextUpdator.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/StrikethroughButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/Toolbar.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/UnderlineButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/UndoButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertColumnsDialog.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageDialog.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageUploadedDialogBody.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageUriDialogBody.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/Composer.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/ContentEditable.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/Decorator.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/NestedComposer.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/AutoFocusPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPluginCore.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/BlockWithAlignableContents.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/CheckListPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/CodeActionMenuPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/CopyButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/PrettierButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeHighlightPrismPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeHighlightShikiPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/ColumnsLayout/ColumnLayoutPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuItem.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/HashtagPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/HistoryPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/HorizontalRuleComponent.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/HorizontalRulePlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorCollaborationPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorHistoryPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/Image/ImagePlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/Image/ImageResizer.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/KeywordPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/ListPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/MarkdownShortcut/MarkdownShortcutPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/OnChangePlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/PlaceHolder.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/PlainTextPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/RichTextPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/SharedHistoryPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/TabIndentationPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenu.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenuPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/Table/TableCellResizerPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/Table/TableHoverActionPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/Table/TablePlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/TreeView/CommandsLog.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/TreeView/TreeView.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/TreeView/TreeViewPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPlugin.svelte	emmet.txt
+
+=== 72 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	emmet.txt
+42:5 1 a53fd9670460ecb0
+43:5 1 5840d8f7771c3508
+44:5 1 737fb69255bad492
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsCollaboration.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsFocusTracking.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsHistory.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditor.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditorPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/link/LinkPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/twitter/TweetComponent.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/twitter/TwitterPlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/youtube/YouTubeComponent.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/lib/core/plugins/youtube/YoutubePlugin.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/GitHubButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/PlaygroundButton.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/RichTextComposer.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/RichTextToolbar.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/examples/+page.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/examples/Composer1PlainText.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/examples/Composer1Toolbar.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/examples/Composer2RichTextBasic.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/examples/Composer2Toolbar.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/examples/Composer3RichTextAdv.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/examples/Composer3Toolbar.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/examples/Composer4RTLinks.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/examples/Composer4Toolbar.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/examples/Composer5Code.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/examples/Composer5Toolbar.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/examples/html/+page.svelte	emmet.txt
+
+=== 0 packages/svelte-lexical/src/routes/examples/html/RichTextComposer.svelte	emmet.txt
+

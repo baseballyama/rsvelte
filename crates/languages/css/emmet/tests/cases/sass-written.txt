@@ -1,0 +1,17 @@
+m10
+m.5
+m10-20!
+p10+m5
+c#f
+c#fc0
+bd1-s#0
+pos:s
+tac
+@m
+@kf
+!i
+anim
+w100p
+fz2z
+dn
+xyz10

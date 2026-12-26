@@ -1,0 +1,670 @@
+# rsvelte pack 1
+=== 0 src/lib/components/address/address-form-modal.svelte	emmet.txt
+
+=== 0 src/lib/components/address/address-form-renderer.svelte	emmet.txt
+
+=== 0 src/lib/components/address/address-list-modal.svelte	emmet.txt
+
+=== 0 src/lib/components/auth/auth-button.svelte	emmet.txt
+
+=== 0 src/lib/components/auth/auth-modal.svelte	emmet.txt
+
+=== 0 src/lib/components/auth/forgot-password-modal.svelte	emmet.txt
+
+=== 0 src/lib/components/auth/login-modal.svelte	emmet.txt
+
+=== 0 src/lib/components/auth/signup-modal.svelte	emmet.txt
+
+=== 0 src/lib/components/buttons/checkout-button.svelte	emmet.txt
+
+=== 0 src/lib/components/cart/cart-item.svelte	emmet.txt
+
+=== 0 src/lib/components/category/category-list.svelte	emmet.txt
+
+=== 0 src/lib/components/chat/conversational-shopping.svelte	emmet.txt
+
+=== 0 src/lib/components/checkout/checkout-header.svelte	emmet.txt
+
+=== 0 src/lib/components/collection/display-collections.svelte	emmet.txt
+
+=== 0 src/lib/components/common/back-button.svelte	emmet.txt
+
+=== 0 src/lib/components/common/footer-menu.svelte	emmet.txt
+
+=== 0 src/lib/components/common/footer.svelte	emmet.txt
+
+=== 0 src/lib/components/common/logo.svelte	emmet.txt
+
+=== 0 src/lib/components/common/modal.svelte	emmet.txt
+
+=== 0 src/lib/components/common/newsletter.svelte	emmet.txt
+
+=== 0 src/lib/components/common/pagination.svelte	emmet.txt
+
+=== 0 src/lib/components/common/status-cell.svelte	emmet.txt
+
+=== 0 src/lib/components/common/store-font.svelte	emmet.txt
+
+=== 0 src/lib/components/common/store-palette.svelte	emmet.txt
+
+=== 0 src/lib/components/coupon/coupons-drawer.svelte	emmet.txt
+
+=== 0 src/lib/components/form/select.svelte	emmet.txt
+
+=== 0 src/lib/components/form/textbox.svelte	emmet.txt
+
+=== 0 src/lib/components/home/banners.svelte	emmet.txt
+
+=== 0 src/lib/components/home/brands-carousel.svelte	emmet.txt
+
+=== 0 src/lib/components/home/collections.svelte	emmet.txt
+
+=== 0 src/lib/components/home/homepage-banners.svelte	emmet.txt
+
+=== 0 src/lib/components/home/homepage-category-list-with-image.svelte	emmet.txt
+
+=== 0 src/lib/components/home/slider.svelte	emmet.txt
+
+=== 0 src/lib/components/image/image-overlay.svelte	emmet.txt
+
+=== 0 src/lib/components/image/images-carousel.svelte	emmet.txt
+
+=== 0 src/lib/components/nav/bottom-nav.svelte	emmet.txt
+
+=== 0 src/lib/components/nav/cart-sidebar.svelte	emmet.txt
+
+=== 0 src/lib/components/nav/main-nav.svelte	emmet.txt
+
+=== 0 src/lib/components/nav/mega-menu.svelte	emmet.txt
+
+=== 0 src/lib/components/nav/ms-search-renderer.svelte	emmet.txt
+
+=== 0 src/lib/components/nav/ms-search.svelte	emmet.txt
+
+=== 0 src/lib/components/nav/nav.svelte	emmet.txt
+
+=== 0 src/lib/components/nav/profile-dropdown.svelte	emmet.txt
+
+=== 0 src/lib/components/order/order-timeline.svelte	emmet.txt
+
+=== 0 src/lib/components/page-blocks/blocks.svelte	emmet.txt
+
+=== 0 src/lib/components/page-blocks/blocks/banner-block.svelte	emmet.txt
+
+=== 0 src/lib/components/page-blocks/blocks/collection-carousel.svelte	emmet.txt
+
+=== 0 src/lib/components/page-blocks/blocks/collection-grid.svelte	emmet.txt
+
+=== 0 src/lib/components/page-blocks/blocks/collection.svelte	emmet.txt
+
+=== 0 src/lib/components/page-blocks/blocks/featured-categories.svelte	emmet.txt
+
+=== 0 src/lib/components/page-blocks/blocks/featured-products.svelte	emmet.txt
+
+=== 0 src/lib/components/page-blocks/blocks/image-block.svelte	emmet.txt
+
+=== 0 src/lib/components/page-blocks/blocks/rich-text-block.svelte	emmet.txt
+
+=== 0 src/lib/components/product-catalogue/desktop-filter.svelte	emmet.txt
+
+=== 0 src/lib/components/product-catalogue/featured-products-grid.svelte	emmet.txt
+
+=== 0 src/lib/components/product-catalogue/listing-grid.svelte	emmet.txt
+
+=== 0 src/lib/components/product-catalogue/listing-header.svelte	emmet.txt
+
+=== 0 src/lib/components/product-catalogue/listing-page.svelte	emmet.txt
+
+=== 0 src/lib/components/product-catalogue/listing-scehma.svelte	emmet.txt
+
+=== 0 src/lib/components/product-catalogue/mobile-filter.svelte	emmet.txt
+
+=== 0 src/lib/components/product-catalogue/pincode-check.svelte	emmet.txt
+
+=== 0 src/lib/components/product-catalogue/product-card.svelte	emmet.txt
+
+=== 0 src/lib/components/seo/canonical.svelte	emmet.txt
+
+=== 0 src/lib/components/seo/product-list-schema.svelte	emmet.txt
+
+=== 0 src/lib/components/seo/seo-header.svelte	emmet.txt
+
+=== 0 src/lib/components/seo/structured-data.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/alert/alert-description.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/alert/alert-title.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/alert/alert.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-fallback.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-image.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/avatar/avatar.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/badge/badge.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb-route.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-ellipsis.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-link.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-list.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-page.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/button/button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/card/card-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/card/card-description.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/card/card-footer.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/card/card-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/card/card-title.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/card/card.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-next.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-previous.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/carousel/carousel.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/checkbox/checkbox.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/collapsible/collapsible-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-dialog.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-empty.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-group.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-input.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-link-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-list.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command-shortcut.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/command/command.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/date-range-picker.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-description.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-footer.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-overlay.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-portal.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-title.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-group.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/form/form-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/form/form-description.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/form/form-element-field.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/form/form-field-errors.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/form/form-field.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/form/form-fieldset.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/form/form-label.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/form/form-legend.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp-group.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp-slot.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/input/input.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/label/label.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-ellipsis.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-link.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-next-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-prev-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/pagination/pagination.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/popover/popover-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-cell.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-day.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-grid-body.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-grid-head.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-grid-row.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-grid.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-head-cell.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-heading.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-months.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-next-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-prev-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/resizable/resizable-handle.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/resizable/resizable-pane-group.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/scroll-area/scroll-area-scrollbar.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/scroll-area/scroll-area.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-group-heading.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-down-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-up-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/select/select-trigger.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/separator/separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-description.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-overlay.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-title.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-footer.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-action.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-content.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-label.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-input.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-inset.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-action.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-skeleton.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub-button.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub-item.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-provider.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-rail.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-separator.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-trigger.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/skeleton/skeleton.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/sonner/sonner.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/switch/switch.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table-body.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table-caption.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table-cell.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table-footer.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table-head.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table-header.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table-row.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/table/table.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/textarea/textarea.svelte	emmet.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-content.svelte	emmet.txt
+
+=== 0 src/lib/components/vendor/vendor-card.svelte	emmet.txt
+
+=== 0 src/lib/core/components/common/loading-dots.svelte	emmet.txt
+
+=== 0 src/lib/core/components/common/theme-provider.svelte	emmet.txt
+
+=== 0 src/lib/core/components/image/empty-image.svelte	emmet.txt
+
+=== 0 src/lib/core/components/image/intersection-observer.svelte	emmet.txt
+
+=== 0 src/lib/core/components/image/lazy-img-with-zoom.svelte	emmet.txt
+
+=== 0 src/lib/core/components/image/lazy-img.svelte	emmet.txt
+
+=== 0 src/lib/core/components/plugins/enquiry-modal.svelte	emmet.txt
+
+=== 0 src/lib/core/components/plugins/klaviyo-plugin.svelte	emmet.txt
+
+=== 0 src/lib/core/components/plugins/order-trust-badges.svelte	emmet.txt
+
+=== 0 src/lib/core/components/plugins/share-button.svelte	emmet.txt
+
+=== 0 src/lib/core/components/plugins/whatsapp-chat-button.svelte	emmet.txt
+
+=== 0 src/lib/theme/ThemeSections.svelte	emmet.txt
+
+=== 0 src/lib/theme/default/DefaultHomepage.svelte	emmet.txt
+
+=== 0 src/lib/theme/default/DefaultProductCard.svelte	emmet.txt
+
+=== 0 src/lib/theme/lime/LimeFooter.svelte	emmet.txt
+
+=== 0 src/lib/theme/lime/LimeHomepage.svelte	emmet.txt
+
+=== 0 src/lib/theme/lime/LimeNav.svelte	emmet.txt
+
+=== 0 src/lib/theme/lime/LimeProductCard.svelte	emmet.txt
+
+=== 0 src/lib/theme/lime/ui/ll-button.svelte	emmet.txt
+
+=== 0 src/lib/theme/lime/ui/ll-heading.svelte	emmet.txt
+
+=== 0 src/lib/theme/lime/ui/ll-image.svelte	emmet.txt
+
+=== 0 src/lib/theme/lime/ui/ll-price.svelte	emmet.txt
+
+=== 0 src/lib/theme/lime/ui/ll-rating.svelte	emmet.txt
+
+=== 0 src/lib/theme/noor/NoorFooter.svelte	emmet.txt
+
+=== 0 src/lib/theme/noor/NoorHomepage.svelte	emmet.txt
+
+=== 0 src/lib/theme/noor/NoorNav.svelte	emmet.txt
+
+=== 0 src/lib/theme/noor/NoorProductCard.svelte	emmet.txt
+
+=== 0 src/lib/theme/organic/OrganicHomepage.svelte	emmet.txt
+
+=== 0 src/lib/theme/sections/banner.svelte	emmet.txt
+
+=== 0 src/lib/theme/sections/newsletter.svelte	emmet.txt
+
+=== 0 src/lib/theme/sections/product-grid.svelte	emmet.txt
+
+=== 0 src/lib/theme/sections/section-heading.svelte	emmet.txt
+
+=== 0 src/lib/theme/sections/tile-grid.svelte	emmet.txt
+
+=== 0 src/lib/theme/wine/WineHomepage.svelte	emmet.txt
+
+=== 0 src/routes/(legal)/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(legal)/about-us/+page.svelte	emmet.txt
+
+=== 0 src/routes/(legal)/blog/+page.svelte	emmet.txt
+
+=== 0 src/routes/(legal)/blog/[slug]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(legal)/contact-us/+page.svelte	emmet.txt
+
+=== 0 src/routes/(legal)/faqs/+page.svelte	emmet.txt
+
+=== 0 src/routes/(legal)/p/[slug]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(legal)/privacy-policy/+page.svelte	emmet.txt
+
+=== 0 src/routes/(legal)/refund-policy/+page.svelte	emmet.txt
+
+=== 0 src/routes/(legal)/shipping-policy/+page.svelte	emmet.txt
+
+=== 0 src/routes/(legal)/terms-and-conditions/+page.svelte	emmet.txt
+
+=== 25 src/routes/(my)/+layout.svelte	emmet.txt
+166:6 1 a650037fa12b10cf
+
+=== 0 src/routes/(my)/my/+page.svelte	emmet.txt
+
+=== 0 src/routes/(my)/my/addresses/+page.svelte	emmet.txt
+
+=== 0 src/routes/(my)/my/addresses/[id]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(my)/my/buy-again/+page.svelte	emmet.txt
+
+=== 0 src/routes/(my)/my/orders/+page.svelte	emmet.txt
+
+=== 0 src/routes/(my)/my/orders/[id]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(my)/my/orders/_OrderListSkeleton.svelte	emmet.txt
+
+=== 0 src/routes/(my)/my/orders/_OrderTracking.svelte	emmet.txt
+
+=== 0 src/routes/(my)/my/profile/+page.svelte	emmet.txt
+
+=== 0 src/routes/(my)/my/profile/delete/+page.svelte	emmet.txt
+
+=== 0 src/routes/(my)/my/wishlist/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/+error.svelte	emmet.txt
+
+=== 0 src/routes/(www)/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(www)/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/[slug]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/auth/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(www)/auth/change-password/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/auth/change-password/success/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/auth/forgot-password/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/auth/forgot-password/success/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/auth/join-as-vendor/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/auth/join-as-vendor/success/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/auth/reset-password/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/auth/signup/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/auth/signup/store/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/auth/signup/store/details/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/auth/signup/success/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/auth/verify/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/categories/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/categories/[slug]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/checkout/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(www)/checkout/address/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/checkout/address/address-form.svelte	emmet.txt
+
+=== 0 src/routes/(www)/checkout/cart/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/checkout/failed/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/checkout/payment/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/checkout/payment/payment.svelte	emmet.txt
+
+=== 0 src/routes/(www)/checkout/payment/review.svelte	emmet.txt
+
+=== 0 src/routes/(www)/checkout/success/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/collections/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/collections/[slug]/+error.svelte	emmet.txt
+
+=== 0 src/routes/(www)/collections/[slug]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/enquiry/success/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/messages/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/order-tracking/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/+error.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/product-aggregation.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/product-cart-and-wishlist-buttons.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/product-description.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/product-details.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/product-gallery-section.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/product-gallery.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/product-meta-data-section.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/product-pricing.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/product-reviews-section.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/product-specifications.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/product-tags.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/product-title-section.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/product-variation.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/related-products.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/size-guide-drawer.svelte	emmet.txt
+
+=== 0 src/routes/(www)/products/[slug]/components/store-check.svelte	emmet.txt
+
+=== 0 src/routes/(www)/profile/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/reels/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/store/[slug]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/subscription-success/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/vendors/+page.svelte	emmet.txt
+
+=== 0 src/routes/(www)/vendors/[slug]/+error.svelte	emmet.txt
+
+=== 0 src/routes/+error.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+

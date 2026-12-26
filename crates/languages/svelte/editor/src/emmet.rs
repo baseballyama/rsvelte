@@ -3,12 +3,13 @@
 
 use std::fmt::Write as _;
 
+use rsvelte_emmet::Completion;
 use rsvelte_kernel::computation::database::DocumentContext;
 use rsvelte_kernel::computation::task::{Task, TaskOutput};
 use rsvelte_kernel::source::document::Document;
 use rsvelte_kernel::source::positions::{LineBreaks, LineIndex, Span};
 use rsvelte_markup_emmet::settings::Settings;
-use rsvelte_markup_emmet::{Completion, Random, complete};
+use rsvelte_markup_emmet::{Random, complete};
 use rsvelte_svelte_syntax::syntax_tree::Component;
 use sha2::{Digest, Sha256};
 
@@ -114,7 +115,7 @@ fn listed(component: &Component, text: &str) -> String {
 }
 
 /// How many `items` there are, and the sha256 of the items' fields.
-fn described(lines: &LineIndex, items: &[(Span, Completion)]) -> String {
+pub(crate) fn described(lines: &LineIndex, items: &[(Span, Completion)]) -> String {
     let mut hash = Sha256::new();
     for (index, (span, item)) in items.iter().enumerate() {
         if index > 0 {

@@ -58,6 +58,14 @@
 			"svelte-language-server": "0.19.2"
 		}
 	},
+	"svelte.css-emmet": {
+		"canonicalizer": {
+			"acorn": "8.19.2"
+		},
+		"oracles": {
+			"svelte-language-server": "0.19.2"
+		}
+	},
 	"svelte.css-folding": {
 		"canonicalizer": {
 			"acorn": "8.19.2"

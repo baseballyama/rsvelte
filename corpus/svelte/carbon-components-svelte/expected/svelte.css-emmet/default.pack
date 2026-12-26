@@ -1,0 +1,1297 @@
+# rsvelte pack 1
+=== 0 docs/src/App.svelte	emmet.txt
+
+=== 0 docs/src/components/ComponentTocLabel.svelte	emmet.txt
+
+=== 0 docs/src/components/HomePageActions.svelte	emmet.txt
+
+=== 0 docs/src/pages/[...404].svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Accordion/BatchDisableAccordion.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Accordion/ExpandableAccordion.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/BadgeIndicator/FormattedCount.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Breadcrumbs/Breadcrumbs.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Breakpoint/Breakpoint.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Breakpoint/BreakpointObserver.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Button/AdjacentIconOnlyButtons.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Button/ProgrammaticFocus.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Button/SelectedIconOnlyButton.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Checkbox/CheckboxGroupReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Checkbox/CheckboxReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Checkbox/MultipleCheckboxes.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ClickableTile/ReactiveClickableTile.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetAsync.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetCustomText.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetDisabledMulti.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetExpanded.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetFeedback.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetHideButtons.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetHideCopyButton.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetHideShowMore.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetInModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetMultiLine.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetOverride.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetPortalTooltip.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetRowCounts.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetSyntaxHighlight.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetTooltipAlignment.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetTooltipPosition.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetWrapText.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/HiddenCodeSnippet.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/AllowCustomValue.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ClearFilterOnOpen.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ComboBoxClear.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ComboBoxHighlightMatch.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ComboBoxPortalMenu.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ComboBoxSlot.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/FilterableComboBox.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/FilterableComboBoxCustomLabel.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ReactiveComboBox.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ScrollEndComboBox.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/TypeaheadComboBox.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/TypeaheadCustomFilter.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/VirtualizeItemHeight.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/VirtualizeOverscan.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ComboBox/VirtualizeThreshold.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ContentSwitcher/ContentSwitcherConditional.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ContentSwitcher/ContentSwitcherReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenu.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuNested.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuOptionProps.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuPreventDefault.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuRadioGroupNested.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuSelectableNested.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuTarget.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuTargets.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonAsync.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonInModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonOverride.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonPortalTooltip.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CopyInput/CopyInputAsync.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CopyInput/CopyInputInModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/CopyInput/CopyInputPortalTooltip.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableAppendColumns.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableColumnVisibility.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableCustomCellRowState.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableEditableCells.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableEditableCellsRefreshCells.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableExpandIcon.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableExpandableZebra.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableExport.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableFilterMode.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableFooter.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableHeaderWidth.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableNonExpandableRows.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableNonSelectableRows.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTablePagination.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableRowClass.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableSortPreventDefault.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableSortProp.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/StickyHeaderMaxHeight.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/VirtualizeMaxVisibleRows.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/VirtualizeOverscan.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/VirtualizeRowHeight.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DataTable/VirtualizedDataTable.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerAllowInput.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerCalendarInstance.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerCloseOnSelect.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerCustomFormat.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerDialog.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerDisableAnimation.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerFlatpickrProps.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerLocale.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMinMax.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMonth.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMonthCustomFormat.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMonthProgrammatic.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerNonEnglishLocale.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerPopover.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerProgrammatic.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerRange.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerSingle.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerYear.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerYearProgrammatic.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Dialog/Dialog.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Dialog/DialogCloseTriggers.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Dialog/DialogPreventOutsideClick.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Dialog/ModalDialog.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Disclosure/ReactiveDisclosure.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Dropdown/DropdownPortalMenu.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Dropdown/DropdownSlot.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Dropdown/ScrollToSelected.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Dropdown/VirtualizeItemHeight.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Dropdown/VirtualizeOverscan.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Dropdown/VirtualizeThreshold.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ExpandableTile/ExpandableTileReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderClearFiles.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderDropContainerValidation.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderMaxFileSize.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderOrderFilesCustom.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderOrderFilesPrepend.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderPerFileStatus.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderPreventDuplicate.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderProgrammaticInputAccess.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalBasic.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalDialog.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalDirection.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalIntrinsicAlign.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalIntrinsicWidth.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalOverflow.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalPopover.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalSlotDirection.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/FluidForm/FluidFormModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Grid/AspectRatioColumns.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Grid/CondensedGrid.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Grid/FullWidthGrid.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Grid/Grid.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Grid/NarrowGrid.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Grid/OffsetColumns.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Grid/PaddedGrid.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Grid/ResponsiveGrid.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ImageLoader/ProgrammaticImageLoader.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/InlineNotification/InlineNotificationReusable.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Loading/Loading.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/LocalStorage/LocalStorageObject.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuBasic.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuDirection.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuIntrinsicAlign.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuIntrinsicWidth.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemDanger.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemDividers.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemIcons.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemNested.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemShortcuts.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuScrollable.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuSizeLarge.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuSizeMedium.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/MenuButton/MenuButtonKeepOpen.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/MenuButton/MenuButtonRadioGroup.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/MenuButton/MenuButtonScrollable.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/3ButtonComposedModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/3ButtonModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModalHideCloseButton.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModalPreventClose.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModalPrimaryButtonLoading.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/DangerComposedModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/DangerModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/FullWidthComposedModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/FullWidthModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/Modal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalButtonWithIcon.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalCustomFocus.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalExtraSmall.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalHideCloseButton.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalLarge.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalMultiple.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalPreventClose.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalPreventOutsideClick.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalPrimaryButtonLoading.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalScrollingContent.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalSmall.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalWithDropdowns.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalWithForm.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/PassiveModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Modal/ProgressModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectFuzzyFilter.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectHighlightMatch.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectPortalMenu.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectSelectAll.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectSlot.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectSortedItems.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/VirtualizeItemHeight.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/VirtualizeOverscan.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/VirtualizeThreshold.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueBasic.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueDeduplication.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueMax.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueOffsets.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueuePersistent.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueuePosition.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueRemove.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueUpdate.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/NumberInput/NumberInputDecimal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/NumberInput/NumberInputEmpty.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/NumberInput/NumberInputStepperEvents.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuCancelableClose.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuPortalMenu.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuPreventDefault.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuScrollable.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Pagination/PageWindow.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/PaginationNav/PaginationNavReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/PasswordInput/ResetPasswordModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/PinCodeInput/PinCodeInputBindable.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/PinCodeInput/PinCodeInputProgrammatic.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/PinCodeInput/PinCodeInputUx.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Popover/WithButton.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Portal/BasicPortal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Portal/ComposedModalPortal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Portal/CustomTagPortal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Portal/CustomTargetPortal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Portal/ModalPortal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Portal/MultiplePortals.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ProgressIndicator/ProgrammaticProgressIndicator.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/RadioButton/RadioButtonReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/RadioButton/RadioButtonStandalone.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/RadioTile/RadioTileReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/RadioTile/RadioTileReactiveOneWay.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveList.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListExpressive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListFlatArray.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListOrdered.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListOrderedNative.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListStableKeys.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Search/SearchExpandableReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Search/SearchReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/CustomFilter.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/CustomFuzzyOptions.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/CustomHighlight.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/DefaultSearchMenu.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/DisabledItems.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/GroupedResults.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/RecentSearches.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SearchInputSkeleton.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeDecoupled.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeExtraLarge.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeExtraSmall.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeLarge.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeSmall.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SkeletonState.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Select/SelectReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SelectableTile/SelectableTileReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SelectableTile/SelectableTileReactiveOneWay.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/SessionStorage/SessionStorageObject.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Stack/StackHorizontalGap.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Stack/StackVerticalGap.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/StructuredList/StructuredListMultiSelect.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsConditional.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsDismissible.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsDismissibleContainer.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsDismissibleIcons.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsNavigation.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflow.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowContainer.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowDismissible.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowIconOnly.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowTall.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsVerticalOverflow.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tag/SelectableTagIconReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tag/SelectableTagReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetCustomOverflowTooltip.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetDismissible.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetGap.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetMaxVisible.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetMultiline.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetOverflow.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Theme/Theme.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeDropdown.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeDropdownCustom.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemePersist.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeSelect.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeSelectCustom.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeToggle.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeToggleCustom.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeTokens.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/ToastNotification/ToastNotificationReusable.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Toggle/ToggleReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Toggletip/ToggletipModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Toggletip/ToggletipReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Toolbar/ToolbarSearchClear.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Toolbar/ToolbarSearchReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tooltip/TooltipModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/Tooltip/TooltipReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionEvents.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TooltipIcon/TooltipIconModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TooltipIcon/TooltipIconReactive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeView.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewActive.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewAutoCollapse.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCheckbox.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCheckboxCompact.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCheckboxIndependent.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCollapseAll.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCollapseNodes.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCompact.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewEvents.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewExpandAll.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewExpandNodes.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewExpanded.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewFilterById.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewFilterNodes.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewFlatArray.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewIcons.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewInlineEditing.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewLazyLoad.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewLinks.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewMultiselectDeep.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewMultiselectNode.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewMultiselectShallow.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewPerformance.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewShowNode.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewShowNodeOptions.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewSlot.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewVirtualizeLazy.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/Header.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderMultipleSwitcher.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNav.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavClassic.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavCustomBreakpoint.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavExternalLinks.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavFixed.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavRail.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderSearchMenu.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderSideNavItems.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderSwitcher.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderUtilities.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderWithModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderWithToast.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/PersistedHamburgerMenu.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/ProfileMenu.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/ProfileMenuDefaultAvatar.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UIShell/ProfileMenuSimple.svelte	emmet.txt
+
+=== 0 docs/src/pages/framed/UserAvatar/UserAvatarModal.svelte	emmet.txt
+
+=== 0 docs/src/pages/index.svelte	emmet.txt
+
+=== 0 e2e/fixtures/AccordionFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/AccordionNestedFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/BreadcrumbFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/BreakpointFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ButtonFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/CheckboxFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/CheckboxGroupFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ClickableTileFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ComboBoxFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ComboButtonFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ComposedModalFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ContainedListFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ContentSwitcherFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ContextMenuFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/CopyButtonFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/DataTableFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/DataTableOverflowMenuFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/DataTableVirtualFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/DatePickerFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/DatePickerTopLayerFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/DialogFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/DropdownFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ExpandableTileFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/FileUploaderAdvancedFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/FileUploaderFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/FloatingPortalDialogFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/FloatingPortalFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/FloatingPortalIntrinsicFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/FloatingPortalPopoverFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/InlineNotificationFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ItemsResyncFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/LinkFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/LocalStorageFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/MenuButtonFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ModalFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ModalWithDropdownsFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/MultiSelectFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/NotificationQueueFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/NumberInputFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/OverflowMenuFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/PaginationFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/PaginationNavFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/PasswordInputFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/PinCodeInputFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/PopoverFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/PortalFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ProgressIndicatorFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/RadioButtonGroupFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/RadioTileFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/RangeSliderFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/SearchFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/SearchMenuFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/SelectFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/SelectableTileFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/SessionStorageFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/SliderFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/StructuredListFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TabsFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TabsOverflowFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TagFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TextAreaFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TextInputFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ThemeFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TimePickerFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ToastNotificationFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/ToggleFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TooltipDefinitionFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TooltipDefinitionModalFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TooltipFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TooltipIconFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TooltipIconModalFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TooltipIconReactiveFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TooltipNarrowContainerFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TreeViewFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TreeViewMultiselectFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/TreeViewVirtualizeFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/UIShellFixture.svelte	emmet.txt
+
+=== 0 e2e/fixtures/UserAvatarGroupFixture.svelte	emmet.txt
+
+=== 0 examples/rollup/src/App.svelte	emmet.txt
+
+=== 0 examples/sveltekit/src/routes/+layout.svelte	emmet.txt
+
+=== 0 examples/sveltekit/src/routes/+page.svelte	emmet.txt
+
+=== 0 examples/vite/src/App.svelte	emmet.txt
+
+=== 0 src/ContextMenu/ContextMenuDivider.svelte	emmet.txt
+
+=== 0 src/UIShell/HeaderPanelDivider.svelte	emmet.txt
+
+=== 0 src/UIShell/HeaderPanelLinks.svelte	emmet.txt
+
+=== 0 src/UIShell/HeaderUtilities.svelte	emmet.txt
+
+=== 0 src/UIShell/ProfileMenuDivider.svelte	emmet.txt
+
+=== 0 src/UIShell/SideNavItems.svelte	emmet.txt
+
+=== 0 tests/Accordion/Accordion.disabled.test.svelte	emmet.txt
+
+=== 0 tests/Accordion/Accordion.programmatic.test.svelte	emmet.txt
+
+=== 0 tests/Accordion/Accordion.single.test.svelte	emmet.txt
+
+=== 0 tests/AspectRatio/AspectRatio.test.svelte	emmet.txt
+
+=== 0 tests/BadgeIndicator/BadgeIndicator.test.svelte	emmet.txt
+
+=== 0 tests/Box/Box.test.svelte	emmet.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.ariaCurrent.test.svelte	emmet.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.labelText.test.svelte	emmet.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.noTrailingSlash.test.svelte	emmet.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.size.test.svelte	emmet.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.skeleton-sm.test.svelte	emmet.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.skeleton.test.svelte	emmet.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.test.svelte	emmet.txt
+
+=== 0 tests/Breakpoint/Breakpoints.test.svelte	emmet.txt
+
+=== 0 tests/Button/Button.test.svelte	emmet.txt
+
+=== 0 tests/Button/ButtonPortalAdjacent.test.svelte	emmet.txt
+
+=== 0 tests/Button/HeaderGlobalActionPortal.test.svelte	emmet.txt
+
+=== 0 tests/Checkbox/Checkbox.skeleton.test.svelte	emmet.txt
+
+=== 0 tests/Checkbox/Checkbox.slot.test.svelte	emmet.txt
+
+=== 0 tests/Checkbox/CheckboxGroupStaticSelected.test.svelte	emmet.txt
+
+=== 0 tests/Checkbox/CheckboxReadonlyChange.test.svelte	emmet.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetCopyButton.test.svelte	emmet.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetCustomEvents.test.svelte	emmet.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetExpandable.test.svelte	emmet.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetExpandedByDefault.svelte	emmet.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetInline.test.svelte	emmet.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetMultiline.test.svelte	emmet.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetRestPropsButton.test.svelte	emmet.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetRestPropsSingle.test.svelte	emmet.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetRestPropsSpan.test.svelte	emmet.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetWithCustomCopyText.test.svelte	emmet.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetWithHideShowMore.test.svelte	emmet.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetWithWrapText.test.svelte	emmet.txt
+
+=== 0 tests/ComboBox/ComboBox.fluidForm.test.svelte	emmet.txt
+
+=== 0 tests/ComboBox/ComboBox.fluidSkeleton.test.svelte	emmet.txt
+
+=== 0 tests/ComboBox/ComboBox.slot.test.svelte	emmet.txt
+
+=== 0 tests/ComboBox/ComboBoxDuplicateIds.test.svelte	emmet.txt
+
+=== 0 tests/ComboBox/ComboBoxGenerics.test.svelte	emmet.txt
+
+=== 0 tests/ComboBox/ComboBoxIconSlots.test.svelte	emmet.txt
+
+=== 0 tests/ComboBox/ComboBoxItemIcon.test.svelte	emmet.txt
+
+=== 0 tests/ComboButton/ComboButton.slot.test.svelte	emmet.txt
+
+=== 0 tests/ComposedModal/ComposedModalFocusReturn.test.svelte	emmet.txt
+
+=== 0 tests/ComposedModal/ComposedModalStacked.test.svelte	emmet.txt
+
+=== 0 tests/ContainedList/ContainedList.labelChildren.test.svelte	emmet.txt
+
+=== 0 tests/ContainedList/ContainedListItem.action.test.svelte	emmet.txt
+
+=== 0 tests/ContainedList/ContainedListItem.href.test.svelte	emmet.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.custom.test.svelte	emmet.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.disabled.test.svelte	emmet.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.iconOnlyMixed.test.svelte	emmet.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.lowContrast.test.svelte	emmet.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.lowContrastIconOnly.test.svelte	emmet.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.nested.test.svelte	emmet.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.size.test.svelte	emmet.txt
+
+=== 0 tests/ContextMenu/ContextMenu.target.test.svelte	emmet.txt
+
+=== 0 tests/ContextMenu/ContextMenuOption.slot.test.svelte	emmet.txt
+
+=== 0 tests/CopyInput/CopyInput.fluidForm.test.svelte	emmet.txt
+
+=== 0 tests/CopyInput/CopyInput.fluidSkeleton.test.svelte	emmet.txt
+
+=== 0 tests/DataTable/DataTableCustomBoth.test.svelte	emmet.txt
+
+=== 0 tests/DataTable/DataTableCustomDescription.test.svelte	emmet.txt
+
+=== 0 tests/DataTable/DataTableCustomSlots.test.svelte	emmet.txt
+
+=== 0 tests/DataTable/DataTableDeepNesting.test.svelte	emmet.txt
+
+=== 0 tests/DataTable/DataTableExpandIcon.test.svelte	emmet.txt
+
+=== 0 tests/DataTable/DataTableExpandableDuplicateIds.test.svelte	emmet.txt
+
+=== 0 tests/DataTable/DataTableExplicitGenerics.test.svelte	emmet.txt
+
+=== 0 tests/DataTable/DataTableHiddenColumnSearch.test.svelte	emmet.txt
+
+=== 0 tests/DataTable/DataTableRefilterOnRowsChange.test.svelte	emmet.txt
+
+=== 0 tests/DataTable/DataTableSkeleton.test.svelte	emmet.txt
+
+=== 0 tests/DataTable/DuplicateDataTables.test.svelte	emmet.txt
+
+=== 0 tests/DataTable/ToolbarSearchGenerics.test.svelte	emmet.txt
+
+=== 0 tests/DatePicker/DatePicker.fluidForm.test.svelte	emmet.txt
+
+=== 0 tests/DatePicker/DatePickerInput.slot.test.svelte	emmet.txt
+
+=== 0 tests/Disclosure/DisclosureSummaryProp.test.svelte	emmet.txt
+
+=== 0 tests/Dropdown/Dropdown.fluidForm.test.svelte	emmet.txt
+
+=== 0 tests/Dropdown/Dropdown.fluidSkeleton.test.svelte	emmet.txt
+
+=== 0 tests/Dropdown/Dropdown.slot.test.svelte	emmet.txt
+
+=== 0 tests/Dropdown/DropdownDuplicateIds.test.svelte	emmet.txt
+
+=== 0 tests/Dropdown/DropdownGenerics.test.svelte	emmet.txt
+
+=== 0 tests/Dropdown/DropdownIconSlots.test.svelte	emmet.txt
+
+=== 0 tests/Dropdown/DropdownItemIcon.test.svelte	emmet.txt
+
+=== 0 tests/FileUploader/FileUploaderButton.slot.test.svelte	emmet.txt
+
+=== 0 tests/FileUploader/FileUploaderDropContainer.slot.test.svelte	emmet.txt
+
+=== 0 tests/Heading/Heading.test.svelte	emmet.txt
+
+=== 0 tests/IconIndicator/IconIndicator.test.svelte	emmet.txt
+
+=== 0 tests/InlineLoading/InlineLoading.test.svelte	emmet.txt
+
+=== 0 tests/InlineNotification/InlineNotificationActionHref.test.svelte	emmet.txt
+
+=== 0 tests/InlineNotification/InlineNotificationCustom.test.svelte	emmet.txt
+
+=== 0 tests/InlineNotification/InlineNotificationSubtitleSlot.test.svelte	emmet.txt
+
+=== 0 tests/InlineNotification/InlineNotificationTitleSlot.test.svelte	emmet.txt
+
+=== 0 tests/Link/Link.test.svelte	emmet.txt
+
+=== 0 tests/Link/OutboundLink.test.svelte	emmet.txt
+
+=== 0 tests/Loading/Loading.test.svelte	emmet.txt
+
+=== 0 tests/LocalStorage/LocalStorage.test.svelte	emmet.txt
+
+=== 0 tests/Menu/MenuItem.slot.test.svelte	emmet.txt
+
+=== 0 tests/Menu/MenuItem.test.svelte	emmet.txt
+
+=== 0 tests/MenuButton/MenuButton.slot.test.svelte	emmet.txt
+
+=== 0 tests/Modal/ModalFocusReturn.test.svelte	emmet.txt
+
+=== 0 tests/Modal/ModalStacked.test.svelte	emmet.txt
+
+=== 0 tests/MultiSelect/MultiSelect.fluidForm.test.svelte	emmet.txt
+
+=== 0 tests/MultiSelect/MultiSelect.fluidSkeleton.test.svelte	emmet.txt
+
+=== 0 tests/MultiSelect/MultiSelect.slot.test.svelte	emmet.txt
+
+=== 0 tests/MultiSelect/MultiSelectDuplicateIds.test.svelte	emmet.txt
+
+=== 0 tests/MultiSelect/MultiSelectGenerics.test.svelte	emmet.txt
+
+=== 0 tests/MultiSelect/MultiSelectItemToStringId.test.svelte	emmet.txt
+
+=== 0 tests/NumberInput/NumberInput.fluidSkeleton.test.svelte	emmet.txt
+
+=== 0 tests/NumberInput/NumberInputCustom.test.svelte	emmet.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.allDisabled.test.svelte	emmet.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.disabled.test.svelte	emmet.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.disabledLink.test.svelte	emmet.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.preventDefault.test.svelte	emmet.txt
+
+=== 0 tests/OverflowMenu/OverflowMenuItem.icons.test.svelte	emmet.txt
+
+=== 0 tests/OverflowMenu/OverflowMenuPrimaryFocus.test.svelte	emmet.txt
+
+=== 0 tests/PasswordInput/PasswordInput.slot.test.svelte	emmet.txt
+
+=== 0 tests/PinCodeInput/PinCodeInput.fluidForm.test.svelte	emmet.txt
+
+=== 0 tests/PinCodeInput/PinCodeInput.fluidSkeleton.test.svelte	emmet.txt
+
+=== 0 tests/Portal/Portal.multiple.test.svelte	emmet.txt
+
+=== 0 tests/ProgressBar/ProgressBar.slot.test.svelte	emmet.txt
+
+=== 0 tests/ProgressBar/ProgressBar.test.svelte	emmet.txt
+
+=== 0 tests/ProgressIndicator/ProgressStepIconSlot.test.svelte	emmet.txt
+
+=== 0 tests/ProgressIndicator/ProgressStepStandalone.test.svelte	emmet.txt
+
+=== 0 tests/RadioButton/RadioButtonCustom.test.svelte	emmet.txt
+
+=== 0 tests/RadioButton/RadioButtonReadonlyChange.test.svelte	emmet.txt
+
+=== 0 tests/RadioTile/RadioTile.group.test.svelte	emmet.txt
+
+=== 0 tests/RadioTile/RadioTile.single.test.svelte	emmet.txt
+
+=== 0 tests/RadioTile/RadioTileCustom.test.svelte	emmet.txt
+
+=== 0 tests/RecursiveList/RecursiveList.hierarchy.test.svelte	emmet.txt
+
+=== 0 tests/RecursiveList/RecursiveList.test.svelte	emmet.txt
+
+=== 0 tests/Search/Search.fluidForm.test.svelte	emmet.txt
+
+=== 0 tests/Search/Search.fluidSkeleton.test.svelte	emmet.txt
+
+=== 0 tests/Search/Search.slot.test.svelte	emmet.txt
+
+=== 0 tests/Search/SearchSkeleton.test.svelte	emmet.txt
+
+=== 0 tests/SearchMenu/SearchMenuSkeleton.test.svelte	emmet.txt
+
+=== 0 tests/Select/Select.falsy.test.svelte	emmet.txt
+
+=== 0 tests/Select/Select.fluidForm.test.svelte	emmet.txt
+
+=== 0 tests/Select/Select.fluidSkeleton.test.svelte	emmet.txt
+
+=== 0 tests/Select/Select.skeleton.test.svelte	emmet.txt
+
+=== 0 tests/Select/Select.slot.test.svelte	emmet.txt
+
+=== 0 tests/SessionStorage/SessionStorage.test.svelte	emmet.txt
+
+=== 0 tests/ShapeIndicator/ShapeIndicator.test.svelte	emmet.txt
+
+=== 0 tests/Snippets/Snippets.test.svelte	emmet.txt
+
+=== 0 tests/Stack/Stack.test.svelte	emmet.txt
+
+=== 0 tests/StructuredList/StructuredListCustom.test.svelte	emmet.txt
+
+=== 0 tests/StructuredList/StructuredListCustomIcon.test.svelte	emmet.txt
+
+=== 0 tests/StructuredList/StructuredListInputStandalone.test.svelte	emmet.txt
+
+=== 0 tests/Tabs/TabIconSecondaryLabel.test.svelte	emmet.txt
+
+=== 0 tests/Tabs/TabSecondaryLabel.test.svelte	emmet.txt
+
+=== 0 tests/Tabs/TabsAllDisabled.test.svelte	emmet.txt
+
+=== 0 tests/Tag/SelectableTag.test.svelte	emmet.txt
+
+=== 0 tests/Tag/Tag.test.svelte	emmet.txt
+
+=== 0 tests/TagSet/TagSet.customTooltip.test.svelte	emmet.txt
+
+=== 0 tests/Text/Text.test.svelte	emmet.txt
+
+=== 0 tests/TextArea/TextArea.fluidForm.test.svelte	emmet.txt
+
+=== 0 tests/TextArea/TextArea.fluidSkeleton.test.svelte	emmet.txt
+
+=== 0 tests/TextArea/TextAreaCustom.test.svelte	emmet.txt
+
+=== 0 tests/TextInput/TextInput.fluidSkeleton.test.svelte	emmet.txt
+
+=== 0 tests/TextInput/TextInputCustom.test.svelte	emmet.txt
+
+=== 0 tests/TextInput/TextInputInlineLabelChildren.test.svelte	emmet.txt
+
+=== 0 tests/Theme/ThemeDropdown.test.svelte	emmet.txt
+
+=== 0 tests/Theme/ThemeDropdownCustom.test.svelte	emmet.txt
+
+=== 0 tests/Theme/ThemeSelect.test.svelte	emmet.txt
+
+=== 0 tests/Theme/ThemeSelectCustom.test.svelte	emmet.txt
+
+=== 0 tests/Theme/ThemeSelectExported.svelte	emmet.txt
+
+=== 0 tests/Theme/ThemeToggle.test.svelte	emmet.txt
+
+=== 0 tests/Theme/ThemeToggleCustom.test.svelte	emmet.txt
+
+=== 0 tests/Tile/RadioTileStandalone.test.svelte	emmet.txt
+
+=== 0 tests/Tile/SelectableTileGroup.slot.test.svelte	emmet.txt
+
+=== 0 tests/Tile/SelectableTileStandalone.test.svelte	emmet.txt
+
+=== 0 tests/Tile/Tile.test.svelte	emmet.txt
+
+=== 0 tests/Tile/TileGroup.slot.test.svelte	emmet.txt
+
+=== 0 tests/TimePicker/TimePicker.fluidForm.test.svelte	emmet.txt
+
+=== 0 tests/TimePicker/TimePickerSelect.slot.test.svelte	emmet.txt
+
+=== 0 tests/ToastNotification/ToastNotificationCaptionSlot.test.svelte	emmet.txt
+
+=== 0 tests/ToastNotification/ToastNotificationCustom.test.svelte	emmet.txt
+
+=== 0 tests/ToastNotification/ToastNotificationSubtitleSlot.test.svelte	emmet.txt
+
+=== 0 tests/ToastNotification/ToastNotificationTitleSlot.test.svelte	emmet.txt
+
+=== 0 tests/Toggle/ToggleSkeleton.slot.test.svelte	emmet.txt
+
+=== 0 tests/Tooltip/TooltipAlignments.test.svelte	emmet.txt
+
+=== 0 tests/Tooltip/TooltipCustomContent.test.svelte	emmet.txt
+
+=== 0 tests/Tooltip/TooltipCustomIcon.test.svelte	emmet.txt
+
+=== 0 tests/Tooltip/TooltipDefault.test.svelte	emmet.txt
+
+=== 0 tests/Tooltip/TooltipDirections.test.svelte	emmet.txt
+
+=== 0 tests/Tooltip/TooltipEvents.test.svelte	emmet.txt
+
+=== 0 tests/Tooltip/TooltipFooterFocus.test.svelte	emmet.txt
+
+=== 0 tests/Tooltip/TooltipFooterStandalone.test.svelte	emmet.txt
+
+=== 0 tests/Tooltip/TooltipHideIcon.test.svelte	emmet.txt
+
+=== 0 tests/Tooltip/TooltipNoLabel.test.svelte	emmet.txt
+
+=== 0 tests/Tooltip/TooltipOpen.test.svelte	emmet.txt
+
+=== 0 tests/Tooltip/TooltipPortalDirections.test.svelte	emmet.txt
+
+=== 0 tests/Tooltip/TooltipTwoInstancesFocus.test.svelte	emmet.txt
+
+=== 0 tests/TooltipDefinition/TooltipDefinitionPortal.test.svelte	emmet.txt
+
+=== 0 tests/TooltipIcon/TooltipIconPortal.test.svelte	emmet.txt
+
+=== 0 tests/TreeView/TreeView.getNode.test.svelte	emmet.txt
+
+=== 0 tests/TreeView/TreeView.showNode.idEscape.test.svelte	emmet.txt
+
+=== 0 tests/TreeView/TreeView.slot.test.svelte	emmet.txt
+
+=== 0 tests/TreeView/TreeViewDuplicateIds.test.svelte	emmet.txt
+
+=== 0 tests/UIShell/Header.slot.test.svelte	emmet.txt
+
+=== 0 tests/UIShell/HeaderAction.slot.test.svelte	emmet.txt
+
+=== 0 tests/UIShell/HeaderGlobalAction.badge.test.svelte	emmet.txt
+
+=== 0 tests/UIShell/HeaderNavItemIcon.test.svelte	emmet.txt
+
+=== 0 tests/UIShell/HeaderNavKeyboard.test.svelte	emmet.txt
+
+=== 0 tests/UIShell/HeaderSearchIcon.test.svelte	emmet.txt
+
+=== 0 tests/UIShell/HeaderSwitcher.test.svelte	emmet.txt
+
+=== 0 tests/UIShell/HeaderUtilities.test.svelte	emmet.txt
+
+=== 0 tests/UIShell/ProfileMenuHeader.test.svelte	emmet.txt
+
+=== 0 tests/UIShell/ProfileMenuItem.test.svelte	emmet.txt
+
+=== 0 tests/UIShell/ProfileMenuList.test.svelte	emmet.txt
+
+=== 0 tests/UserAvatar/UserAvatar.test.svelte	emmet.txt
+
+=== 0 tests/UserAvatarGroup/UserAvatarGroup.test.svelte	emmet.txt
+

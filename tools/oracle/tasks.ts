@@ -8,6 +8,7 @@ import svelteCompileModule from './tasks/svelte-compile-module.ts';
 import svelteCompileSourcemap from './tasks/svelte-compile-sourcemap.ts';
 import svelteCompletion from './tasks/svelte-completion.ts';
 import svelteCssColors from './tasks/svelte-css-colors.ts';
+import svelteCssEmmet from './tasks/svelte-css-emmet.ts';
 import svelteCssFolding from './tasks/svelte-css-folding.ts';
 import svelteCssCompletion from './tasks/svelte-css-completion.ts';
 import svelteCssHighlight from './tasks/svelte-css-highlight.ts';
@@ -40,6 +41,7 @@ export const TASKS: Task[] = [
 	svelteCompileSourcemap,
 	svelteCompletion,
 	svelteCssColors,
+	svelteCssEmmet,
 	svelteCssFolding,
 	svelteCssCompletion,
 	svelteCssHighlight,

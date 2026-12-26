@@ -1,0 +1,31 @@
+# rsvelte pack 1
+=== 0 src/lib/PivotTable.svelte	emmet.txt
+
+=== 0 src/lib/PivotTableUI.svelte	emmet.txt
+
+=== 0 src/lib/PlotlyRenderer.svelte	emmet.txt
+
+=== 0 src/lib/ScatterRenderer.svelte	emmet.txt
+
+=== 0 src/lib/TSVExportRenderer.svelte	emmet.txt
+
+=== 0 src/lib/TableRenderer.svelte	emmet.txt
+
+=== 0 src/lib/UI/Aggregators.svelte	emmet.txt
+
+=== 0 src/lib/UI/DnDCell.svelte	emmet.txt
+
+=== 0 src/lib/UI/Draggable.svelte	emmet.txt
+
+=== 0 src/lib/UI/DraggableAttribute.svelte	emmet.txt
+
+=== 0 src/lib/UI/Dropdown.svelte	emmet.txt
+
+=== 0 src/lib/UI/FilterBox.svelte	emmet.txt
+
+=== 0 src/lib/UI/MainTable.svelte	emmet.txt
+
+=== 0 src/lib/UI/Plotly.svelte	emmet.txt
+
+=== 0 src/routes/+page.svelte	emmet.txt
+

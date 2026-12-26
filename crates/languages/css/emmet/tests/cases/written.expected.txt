@@ -1,0 +1,190 @@
+m10
+	"margin: 10px;" "0-3" "" "m10" "margin: 10px;" "margin: 10px;"
+m10¦ m20
+	"margin: 10px;" "0-3" "" "m10" "margin: 10px;" "margin: 10px;"
+m10-20
+	"margin: 10px 20px;" "0-6" "" "m10-20" "margin: 10px 20px;" "margin: 10px 20px;"
+m-10
+	"margin: -10px;" "0-4" "" "m-10" "margin: -10px;" "margin: -10px;"
+m-10--20
+	"margin: -10px -20px;" "0-8" "" "m-10--20" "margin: -10px -20px;" "margin: -10px -20px;"
+m10-20-30-40
+	"margin: 10px 20px 30px 40px;" "0-12" "" "m10-20-30-40" "margin: 10px 20px 30px 40px;" "margin: 10px 20px 30px 40px;"
+m0
+	"margin: 0;" "0-2" "" "m0" "margin: 0;" "margin: 0;"
+m.5
+	"margin: 0.5em;" "0-3" "" "m.5" "margin: 0.5em;" "margin: 0.5em;"
+m1.5
+	"margin: 1.5em;" "0-4" "" "m1.5" "margin: 1.5em;" "margin: 1.5em;"
+m10p
+	"margin: 10%;" "0-4" "" "m10p" "margin: 10%;" "margin: 10%;"
+m10e
+	"margin: 10em;" "0-4" "" "m10e" "margin: 10em;" "margin: 10em;"
+m10r
+	"margin: 10rem;" "0-4" "" "m10r" "margin: 10rem;" "margin: 10rem;"
+m10x
+	"margin: 10ex;" "0-4" "" "m10x" "margin: 10ex;" "margin: 10ex;"
+m10vh
+	"margin: 10vh;" "0-5" "" "m10vh" "margin: 10vh;" "margin: 10vh;"
+m10%
+	"margin: 10%;" "0-4" "" "m10%" "margin: 10%;" "margin: 10%;"
+m:10px
+	"margin: 10px;" "0-6" "" "m:10px" "margin: 10px;" "margin: 10px;"
+m:a
+	"margin: auto;" "0-3" "" "m:a" "margin: auto;" "margin: auto;"
+ma
+	"max-width: ;" "0-2" "" "ma" "max-width: ${0};" "max-width: |;"
+m10!
+	"margin: 10px !important;" "0-4" "" "m10!" "margin: 10px !important;" "margin: 10px !important;"
+m10 !
+	"!important" "4-5" "" "!" "!important" "!important"
+p10+m5
+	"padding: 10px;\nmargin: 5px;" "0-6" "" "p10+m5" "padding: 10px;\nmargin: 5px;" "padding: 10px;\nmargin: 5px;"
+p10+m5+w100p
+	"padding: 10px;\nmargin: 5px;\nwidth: 100%;" "0-12" "" "p10+m5+w100p" "padding: 10px;\nmargin: 5px;\nwidth: 100%;" "padding: 10px;\nmargin: 5px;\nwidth: 100%;"
+w100p
+	"width: 100%;" "0-5" "" "w100p" "width: 100%;" "width: 100%;"
+w100%
+	"width: 100%;" "0-5" "" "w100%" "width: 100%;" "width: 100%;"
+lh1.5
+	"line-height: 1.5;" "0-5" "" "lh1.5" "line-height: 1.5;" "line-height: 1.5;"
+z10
+	"z-index: 10;" "0-3" "" "z10" "z-index: 10;" "z-index: 10;"
+op.5
+	"opacity: 0.5;" "0-4" "" "op.5" "opacity: 0.5;" "opacity: 0.5;"
+fz12
+	"font-size: 12px;" "0-4" "" "fz12" "font-size: 12px;" "font-size: 12px;"
+fl
+	"float: left;" "0-2" "" "fl" "float: ${1:left};" "float: left;"
+fl:l
+	"float: left;" "0-4" "" "fl:l" "float: left;" "float: left;"
+fll
+	"float: left;" "0-3" "" "fll" "float: left;" "float: left;"
+flr
+	"float: right;" "0-3" "" "flr" "float: right;" "float: right;"
+c#f
+	"color: #fff;" "0-3" "" "c#f" "color: #fff;" "color: #fff;"
+c#fc
+	"color: #fcfcfc;" "0-4" "" "c#fc" "color: #fcfcfc;" "color: #fcfcfc;"
+c#fc0
+	"color: #fc0;" "0-5" "" "c#fc0" "color: #fc0;" "color: #fc0;"
+c#fc0.5
+	"color: rgba(255, 204, 0, 0.5);" "0-7" "" "c#fc0.5" "color: rgba(255, 204, 0, 0.5);" "color: rgba(255, 204, 0, 0.5);"
+c#f.5
+	"color: rgba(255, 255, 255, 0.5);" "0-5" "" "c#f.5" "color: rgba(255, 255, 255, 0.5);" "color: rgba(255, 255, 255, 0.5);"
+c#t
+c#1
+	"color: #111;" "0-3" "" "c#1" "color: #111;" "color: #111;"
+bg#f
+	"background: #fff;" "0-4" "" "bg#f" "background: #fff;" "background: #fff;"
+bd1-s#0
+	"border: 1px solid #000;" "0-7" "" "bd1-s#0" "border: 1px solid #000;" "border: 1px solid #000;"
+bd1-solid-red
+	"border: 1px solid red;" "0-13" "" "bd1-solid-red" "border: 1px solid red;" "border: 1px solid red;"
+bd+
+bxsh
+	"box-shadow: inset hoff voff blur #000;" "0-4" "" "bxsh" "box-shadow: ${1:inset }${2:hoff} ${3:voff} ${4:blur} ${5:#000};" "box-shadow: inset hoff voff blur #000;"
+d:f
+	"display: flex;" "0-3" "" "d:f" "display: flex;" "display: flex;"
+df
+	"display: flex;" "0-2" "" "df" "display: flex;" "display: flex;"
+dn
+	"display: none;" "0-2" "" "dn" "display: none;" "display: none;"
+db
+	"display: block;" "0-2" "" "db" "display: block;" "display: block;"
+posa
+	"position: absolute;" "0-4" "" "posa" "position: absolute;" "position: absolute;"
+pos:s
+	"position: static;" "0-5" "" "pos:s" "position: static;" "position: static;"
+tac
+	"text-align: center;" "0-3" "" "tac" "text-align: center;" "text-align: center;"
+ta:c
+	"text-align: center;" "0-4" "" "ta:c" "text-align: center;" "text-align: center;"
+anim
+	"animation: name duration timing-function delay iteration-count direction fill-mode;" "0-4" "" "anim" "animation: ${1:name} ${2:duration} ${3:timing-function} ${4:delay} ${5:iteration-count} ${6:direction} ${7:fill-mode};" "animation: name duration timing-function delay iteration-count direction fill-mode;"
+animn
+	"animation-name: ;" "0-5" "" "animn" "animation-name: ${0};" "animation-name: |;"
+trf
+	"transform: ;" "0-3" "" "trf" "transform: ${0};" "transform: |;"
+trs
+	"transition: prop time;" "0-3" "" "trs" "transition: ${1:prop} ${2:time};" "transition: prop time;"
+bgi
+	"background-image: url();" "0-3" "" "bgi" "background-image: url(${0});" "background-image: url(|);"
+ff:s
+	"font-family: serif;" "0-4" "" "ff:s" "font-family: serif;" "font-family: serif;"
+gtc
+	"grid-template-columns: repeat();" "0-3" "" "gtc" "grid-template-columns: repeat(${0});" "grid-template-columns: repeat(|);"
+gtcrepeat(3,1fr)
+@m
+	"@media screen {\n\t\n}" "0-2" "" "@m" "@media ${1:screen} {\n\t${0}\n}" "@media screen {\n\t|\n}"
+@media
+	"@media screen {\n\t\n}" "0-6" "" "@media" "@media ${1:screen} {\n\t${0}\n}" "@media screen {\n\t|\n}"
+@k
+	"@keyframes identifier {\n\t\n}" "0-2" "" "@k" "@keyframes ${1:identifier} {\n\t${0}\n}" "@keyframes identifier {\n\t|\n}"
+@kf
+	"@keyframes identifier {\n\t\n}" "0-3" "" "@kf" "@keyframes ${1:identifier} {\n\t${0}\n}" "@keyframes identifier {\n\t|\n}"
+@ff10
+	"@font-face {\n\tfont-family: '10';\n\tsrc: url('FileName.eot');\n\tsrc: url('FileName.eot?#iefix') format('embedded-opentype'),\n\t\t url('FileName.woff') format('woff'),\n\t\t url('FileName.ttf') format('truetype'),\n\t\t url('FileName.svg#FontName') format('svg');\n\tfont-style: normal;\n\tfont-weight: normal;\n}" "0-5" "" "@ff10" "@font-face {\n\tfont-family: '10';\n\tsrc: url('${2:FileName}.eot');\n\tsrc: url('${2:FileName}.eot?#iefix') format('embedded-opentype'),\n\t\t url('${2:FileName}.woff') format('woff'),\n\t\t url('${2:FileName}.ttf') format('truetype'),\n\t\t url('${2:FileName}.svg#${1:FontName}') format('svg');\n\tfont-style: ${3:normal};\n\tfont-weight: ${4:normal};\n}" "@font-face {\n\tfont-family: '10';\n\tsrc: url('FileName.eot');\n\tsrc: url('FileName.eot?#iefix') format('embedded-opentype'),\n\t\t url('FileName.woff') format('woff'),\n\t\t url('FileName.ttf') format('truetype'),\n\t\t url('FileName.svg#FontName') format('svg');\n\tfont-style: normal;\n\tfont-weight: normal;\n}"
+!
+	"!important" "0-1" "" "!" "!important" "!important"
+!i
+	"!important" "0-2" "" "!i" "!important" "!important"
+#
+#f
+	"#fff" "0-2" "" "#f" "#fff" "#fff"
+#fc0
+	"#fc0" "0-4" "" "#fc0" "#fc0" "#fc0"
+$
+$x
+@x
+c$x
+	"color: $x;" "0-3" "" "c$x" "color: \\$x;" "color: $x;"
+c@x
+	"color: @x;" "0-3" "" "c@x" "color: @x;" "color: @x;"
+c$x+m10
+	"color: $x;\nmargin: 10px;" "0-7" "" "c$x+m10" "color: \\$x;\nmargin: 10px;" "color: $x;\nmargin: 10px;"
+-webkit-
+w1000000000000
+	"width: 1000000000000px;" "0-14" "" "w1000000000000" "width: 1000000000000px;" "width: 1000000000000px;"
+colo
+color
+back
+background
+background-color
+marg
+xyz
+xyz10
+	"xyz: 10px;" "0-5" "" "xyz10" "xyz: 10px;" "xyz: 10px;"
+foo-bar
+foo:bar
+m10;
+m10}
+m10)
+color:red
+color: #f
+	"#fff" "7-9" "" "#f" "#fff" "#fff"
+color: red;m10
+	"margin: 10px;" "11-14" "" "m10" "margin: 10px;" "margin: 10px;"
+p { m10
+	"margin: 10px;" "4-7" "" "m10" "margin: 10px;" "margin: 10px;"
+a:hover
+	"align-self: hover;" "0-7" "" "a:hover" "align-self: hover;" "align-self: hover;"
+/* m10
+	"margin: 10px;" "3-6" "" "m10" "margin: 10px;" "margin: 10px;"
+margin-top10
+	"margin: top 10px;" "0-12" "" "margin-top10" "margin: top 10px;" "margin: top 10px;"
+日本 m10
+	"margin: 10px;" "3-6" "" "m10" "margin: 10px;" "margin: 10px;"
+m10\
+m"
+c'x'
+fz1.
+	"font-size: 1em;" "0-4" "" "fz1." "font-size: 1em;" "font-size: 1em;"
+fz..5
+	"font-size: . 0.5em;" "0-5" "" "fz..5" "font-size: . 0.5em;" "font-size: . 0.5em;"
+m1-
+	"margin: 1px;" "0-3" "" "m1-" "margin: 1px;" "margin: 1px;"
+m--1
+	"margin: --1;" "0-4" "" "m--1" "margin: --1;" "margin: --1;"
+m#
+	"margin: #000;" "0-2" "" "m#" "margin: #000;" "margin: #000;"

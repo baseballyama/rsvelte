@@ -1,0 +1,15 @@
+# rsvelte pack 1
+=== 0 src/lib/CodeMirror.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+
+=== 0 src/routes/+page.svelte	emmet.txt
+
+=== 0 src/routes/css/+page.svelte	emmet.txt
+
+=== 0 src/routes/html/+page.svelte	emmet.txt
+
+=== 0 src/routes/javascript/+page.svelte	emmet.txt
+
+=== 0 src/routes/typescript/+page.svelte	emmet.txt
+

@@ -193,11 +193,8 @@ function server(): Modules {
 	};
 	const config = new LSConfigManager();
 	config.updateClientCapabilities(capabilities);
-	// The task svelte.emmet asks for the abbreviations apart, with `withEmmet`.
-	config.update({
-		html: { completions: { emmet: false } },
-		css: { completions: { emmet: false } },
-	});
+	// The tasks svelte.emmet and svelte.css-emmet ask for the abbreviations apart, with `withEmmet`.
+	config.update(emmet(false));
 	// Without a Svelte configuration, which the server would look for beside the file.
 	const documents = new DocumentManager((item) => new Document(item.uri, item.text, true));
 	const services = createLanguageServices({ clientCapabilities: capabilities });
@@ -211,15 +208,21 @@ function server(): Modules {
 	return modules;
 }
 
-/** What `read` resolves to while the server's HTML part expands Emmet abbreviations. */
+/** The configuration that has the server's HTML and CSS parts expand Emmet abbreviations or not. */
+const emmet = (on: boolean): object => ({
+	html: { completions: { emmet: on } },
+	css: { completions: { emmet: on } },
+});
+
+/** What `read` resolves to while the server expands Emmet abbreviations. */
 export async function withEmmet<T>(read: () => Promise<T>): Promise<T> {
 	const { config } = server();
 	config.updateEmmetConfig({ showAbbreviationSuggestions: true });
-	config.update({ html: { completions: { emmet: true } } });
+	config.update(emmet(true));
 	try {
 		return await read();
 	} finally {
-		config.update({ html: { completions: { emmet: false } } });
+		config.update(emmet(false));
 	}
 }
 

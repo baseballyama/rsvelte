@@ -1,28 +1,8 @@
-import { createHash } from 'node:crypto';
 import { withFixedRandom } from '../emmet-helper.ts';
 import type { Task } from '../types.ts';
-import {
-	type CompletionItem,
-	type Position,
-	withDocumentLater,
-	withEmmet,
-} from './language-server.ts';
+import { emmetLine } from './emmet-items.ts';
+import { withDocumentLater, withEmmet } from './language-server.ts';
 import { wordEnds } from './markup-places.ts';
-
-const at = (position: Position): string => `${position.line}:${position.character}`;
-
-/** The fields of `item` that an editor reads, in a fixed order, apart by U+0001. */
-function fields(item: CompletionItem): string {
-	const { range, newText } = item.textEdit!;
-	return [
-		item.label,
-		`${at(range.start)}-${at(range.end)}`,
-		item.sortText ?? '',
-		item.filterText ?? '',
-		newText,
-		item.documentation as string,
-	].join('\u0001');
-}
 
 /**
  * The Emmet abbreviations the server expands at the end of each word of the markup's texts: how
@@ -43,11 +23,7 @@ const task: Task = {
 					const position = opened.positionAt(offset);
 					// oxlint-disable-next-line no-await-in-loop -- each place has the random numbers for itself
 					const list = await withFixedRandom(() => html.getCompletions(opened, position));
-					const items = (list?.items ?? []).filter((item) => item.detail === 'Emmet Abbreviation');
-					if (!items.length) continue;
-					const all = items.map(fields).join('\u0002');
-					const hash = createHash('sha256').update(all).digest('hex').slice(0, 16);
-					text += `${at(position)} ${items.length} ${hash}\n`;
+					text += emmetLine(position, list?.items ?? []);
 				}
 			}),
 		);

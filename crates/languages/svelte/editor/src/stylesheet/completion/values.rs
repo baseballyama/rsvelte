@@ -4,6 +4,7 @@
 use std::collections::HashSet;
 
 use rsvelte_kernel::source::positions::Span;
+use rsvelte_stylesheet_emmet::Place;
 
 use super::super::facts::{self, Property};
 use super::super::nodes::{Kind, NodeId};
@@ -13,6 +14,7 @@ impl<'a> Completion<'a> {
     /// The values of `declaration`'s property, or where the data does not know it, the values
     /// other declarations of it have; then the sheet's custom properties.
     pub(super) fn value(&mut self, declaration: NodeId) {
+        self.out.place = self.has_word.then_some(Place::Value);
         let name = self.property_name(declaration);
         let property = facts::property(name);
         let mut existing = self.child(declaration, |k| k == Kind::Expression);

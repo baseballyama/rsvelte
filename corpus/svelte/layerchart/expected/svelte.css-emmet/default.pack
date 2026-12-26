@@ -1,0 +1,2858 @@
+# rsvelte pack 1
+=== 0 docs/src/content/guides/layers/FeatureTable.svelte	emmet.txt
+
+=== 0 docs/src/content/guides/scales/DomainRangeChart.svelte	emmet.txt
+
+=== 0 docs/src/content/guides/scales/ResizableRect.svelte	emmet.txt
+
+=== 0 docs/src/content/guides/styles/color-schemes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/bar-chart.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/horizontal-placement.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/horizontal-with-range.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/sloped.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/vertical-placement.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/vertical-with-rotation.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/vertical.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/band-scale-on-axis.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/band-scale-on-value.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/line-to-point.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/link-callouts.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/on-axis-with-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/on-series-with-line-and-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/on-series-with-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/series-annotation.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/us-cities.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/world-landmarks.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/bar-chart-(multiple).svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/bar-chart-(single).svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/bar-chart-(value).svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/hide-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/horizontal-with-fill-multiple.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/horizontal-with-pattern-lower-bound.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/horizontal-with-pattern-range.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/horizontal-with-pattern-upper-bound.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/label-placement.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/vertical-with-gradient-range.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/vertical-with-pattern-lower-bound.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/vertical-with-pattern-range.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/vertical-with-pattern-upper-bound.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Arc/clock.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Arc/color-wheel.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Arc/concentric.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Arc/draggable-arc.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Arc/gauge-gradient.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Arc/gauge.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Arc/label-direction.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Arc/partial-arc.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Arc/playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Arc/segmented-arc-clip-mask.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Arc/segmented-arc.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Arc/speedometer.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Arc/tween-value-on-mount.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/color.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/gradient-with-text.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/radius-fixed.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/radius-offset.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/radius-percent.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-arc.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-individual.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-motion-spring.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-motion-tween.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-start-180.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-start-90.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-track-color.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ArcChart/series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/clip-tween-on-mount.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/clipped-area-on-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/explicit-axis-ticks-min-max.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/gradient-separate-stroke.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/gradient.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/highlight-color-based-on-value-using-color-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/highlight-color-based-on-value-using-tooltip-slot-prop.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/multiple-series-highlight-on-hover.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/multiple-series-using-overrides.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/multiple-series-with-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/multiple-series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/oscilloscope-ridgeline.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/ridgeline-kde.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/ridgeline.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/stack-with-gradient.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/stack.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/threshold-with-lineargradient-over-under.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/threshold-with-lineargradient.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/threshold-with-rectclippath-over-under.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/threshold-with-rectclippath.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/tween-on-mount.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/with-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Area/with-tooltip-and-highlight.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/all-zero.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/band-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/brush-sync.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/brush.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/curve.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/custom-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/custom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/default-series-label.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/funnel.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/gradient.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/line-annotation.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/markers.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/motion-tween.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/null-gaps.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/point-annotations.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/point-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/points.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/radial.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/range-annotation.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-individual-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-overlap.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-point-annotations.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-point-click.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-separate-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-diverging.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-expand.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-gradient.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-legend-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-legend-placement.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-legend.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-tooltip-click.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/single-axis-x.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/single-axis-y.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/sparkline.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/threshold-gradient.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/threshold.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/tooltip-external.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/tooltip-fixed-with-hide-delay.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/AreaChart/tooltip-locking.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/arrow-markers.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/axis-label-placement-left-right.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/axis-label-placement-top-bottom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/barchart-tickspacing.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/barchart-xinterval-xinset.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/explicit-ticks.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/extent-ticks-only.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/grid-dashed.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/grid.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/hide-zero-filter.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/hide-zero-format.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/inject-ticks.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/integer-only-filter.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/integer-only-format.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/labels-next-hash.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/linechart-tickspacing.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/log-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/multiline-tick-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-grid-and-rules-separate-grid.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-grid-and-rules.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-grid-with-single-rule.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-same-placement-bottom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-same-placement-right.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/override-axis-ticks-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/placement-bottom-left-rule.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/placement-bottom-left.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/placement-top-right-rule.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/placement-top-right.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/radial-grid.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/radial-rule.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/remove-tick-marks.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/rotate-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/tick-count.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/tick-label-styling.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/tick-spacing.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-auto-format-filtering.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-auto-multiline.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-auto.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-brush-multiline.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-brush.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-explicit-multiline.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-explicit.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Axis/utc-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/axis-labels-inside-bars-using-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/axis-labels-inside-bars.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/both-axis-grid-align-between.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/both-axis-grid.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/brush-band.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/brush-pan-zoom-band.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/brush-pan-zoom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/brush.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/color-bars-class.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/color-per-value.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/color-threshold.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/color-using-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/company-race.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/custom-chart.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/custom-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars-color.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars-dense-lanes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars-dense.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars-lanes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-civilization-timeline-dense.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-civilization-timeline.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-points-color.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-points.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/duration.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/dynamic-height.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/facet-stack-long-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/gradient.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/group-long-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series-bar-click.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series-horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series-series-long-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/group-stack-long-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/group-stack-series-horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/group-stack-series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/highlight-below-marks.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-date-time-count.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-date-time-interval.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-random-distribution.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-vertical.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/labels-inside-placement.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/labels-placement.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/language-race.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/legend-custom-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/legend-group-series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/legend-placement.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/legend-stack-series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/line-annotation.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/motion-tween.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/oscilloscope-frequency.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/override-axis-ticks-with-custom-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/pan-zoom-band.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/pan-zoom-domain-extent.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/pan-zoom-scale-extent.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/pan-zoom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/point-annotation.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-horizontal-color-per-value.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-horizontal-duration.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-horizontal-grid-between.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-vertical-arcpadding.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-vertical-yrange.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-vertical.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-weather.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/range-annotation-multiple.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/range-annotation-single.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/range-annotation-value.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/remove-rounding.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/scale-override.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/series-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/series-diverging.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-diverging-as-percent.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-diverging-label-gap.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-diverging-split-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-diverging.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/series-stack-separate-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/single-axis-x.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/single-axis-y.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/single-dimension.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/single-stack-with-indicator.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar-fixed-position-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar-negative-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar-within-a-paragraph-with-tooltip-and-highlight.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar-within-a-paragraph.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-long-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series-diverging.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series-expand.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series-horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series-padded.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/time-scale-interval-horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/time-scale-interval-with-inset.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/time-scale-interval.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/tooltip-click.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/vertical-default.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/vertical-fixed-width.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BarChart/waterfall.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-average-annotation-rule.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-calculated-value-domain-negative.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-calculated-value-domain-positive.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-candlestick-bars.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-click-handler.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-customize-individual-styles.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-gradient.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-grouped-and-stacked.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-grouped-stacked-or-both-transition.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-grouped.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-highlight-individual-bar-line.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-highlight-individual-bar.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-inside-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-limit-ticks-count.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-limit-ticks-second-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-multiple-diverging.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-multiple-overlapping.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-outside-labels-default.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-rounded-right-only.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-stacked-percent.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-stacked.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-stagger-tween-on-mount.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-time-scale-with-inset.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-time-scale-with-interval.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-time-scale-with-missing-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tooltip-and-bar-highlight.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tooltip-and-click-handlers-for-individual-stack-grouped-bar.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tooltip-and-clipped-highlight.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tooltip-and-highlight.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tween-on-mount.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-with-grid-on-top-mix-blend.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-with-grid-on-top.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-average-annotation-rule.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-calculated-value-domain-negative.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-calculated-value-domain-positive.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-click-handler.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-customize-individual-styles.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-fixed-width.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-gradient.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-grouped-and-stacked.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-grouped-stacked-or-both-transition.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-grouped.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-highlight-individual-bar-line.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-highlight-individual-bar.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-inside-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-limit-ticks-count.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-limit-ticks-second-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-multiple-diverging-rounded-specific.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-multiple-diverging.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-multiple-overlapping.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-outside-labels-default.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-rounded-top-only.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-stacked-percent.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-stacked.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-stagger-tween-on-mount-rounded-edge.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-stagger-tween-on-mount.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-time-scale-with-inset.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-time-scale-with-interval-months.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-time-scale-with-missing-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tooltip-and-bar-highlight.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tooltip-and-click-handlers-for-individual-stack-grouped-bar.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tooltip-and-clipped-highlight.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tooltip-and-highlight.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tween-on-mount-rounded-edge.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tween-on-mount.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-with-grid-on-top-mix-blend.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-with-grid-on-top.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BoxPlot/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BoxPlot/horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BoxPlot/pre-computed.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BoxPlot/styled.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BoxPlot/with-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BoxPlot/with-violin.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Brush/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Brush/html.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Brush/programmatic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Brush/region.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Brush/two-dimensional.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Brush/vertical.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/constant-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/flame-chart.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/handle-arrows.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/handle-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/integrated-brush-(both-axis-area).svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/integrated-brush-(x-axis).svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/integrated-brush-(y-axis).svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/max-window.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/min-max-extent.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/minimap.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/programmatic-control.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/selection.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/separate-chart-(clip-data).svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/separate-chart-(clip-data-y-axis).svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/separate-chart-(filter-data).svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/simple-styling.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/snap-to-month.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/striped-background.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/synced-brushes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/BrushContext/tooltip-interop.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Calendar/90-days.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Calendar/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Calendar/fixed-cell-size.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Calendar/html-with-padding.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Calendar/last-month.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Calendar/multiple-years.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Calendar/responsive-cell-size-default.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Calendar/rounded-cells.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Cell/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Cell/circle.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Cell/color-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Cell/punchcard.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Cell/rounded-insets.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/compound-common-scale-with-extra-marks.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/compound-dual-axis-with-single-chart-using-remapped-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/compound-dual-axis-with-stacked-charts.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/compound-separate-scales-with-stacked-charts-and-overridden-marks.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/compound-separate-scales-with-stacked-charts-with-inverted-range-top-down.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/data-chart-multi.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/data-chart-single.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/data-mark-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/data-primitive-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/data-series-chart-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/data-series-separate-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-annotation.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-bars.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush-band.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush-overview.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush-summary.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush-zoom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-color.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-composed.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-grid.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-lines.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-non-faceted-marks.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-spacing.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-two-dimensional.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-wrap.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-x.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/facet-y.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/mixed-marks-with-stack-long-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chart/mixed-marks-with-stack.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ChartGroup/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ChartGroup/coordinated-views.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ChartGroup/faceted-group.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ChartGroup/highlight-only.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ChartGroup/minimap.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ChartGroup/programmatic-control.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ChartGroup/synced-brushes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ChartGroup/synced-legend.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ChartGroup/synced-zoom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chord/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chord/directed.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chord/gradient.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chord/hover.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Chord/ticks.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Circle/color-via-ordinal-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Circle/color-via-threshold-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Circle/data-mode.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Circle/styling-using-attributes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Circle/styling-using-classes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Circle/styling-using-css-variables.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/CircleLegend/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/CircleLegend/label-placement.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/CircleLegend/scale-types.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ClipPath/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ClipPath/clip-snippet.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ClipPath/inverted.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ClipPath/use-id.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ColorRamp/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ColorRamp/pixelated.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ColorRamp/schemes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Contour/sampled-interactive.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Contour/sampled.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Contour/volcano-filled-interactive.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Contour/volcano-filled.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Contour/volcano-lines.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dagre/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dagre/software-user-flow.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dagre/tcp-state-diagram.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Density/bandwidth.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Density/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Density/stroke-only.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Density/thresholds.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Density/walmart.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dodge/anchor.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dodge/bank-failures.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dodge/beeswarm.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dodge/duration-bars-dense-lanes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dodge/grouped-horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dodge/grouped-vertical.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dodge/image-beeswarm.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dodge/penguins.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dodge/tech-layoffs.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dodge/text-beeswarm.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dodge/timeline-bidirectional.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dodge/timeline.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Dodge/variable-radius.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Ellipse/color-via-ordinal-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Ellipse/color-via-threshold-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Ellipse/data-mode.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Ellipse/styling-using-attributes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Ellipse/styling-using-classes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Ellipse/styling-using-css-variables.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/beeswarm.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/collision-detection.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/disjoint-graph.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/games-industry-layoffs.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/graph-drag.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/graph-playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/lattice.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/layoffs-by-industry.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/text.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/tree.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Frame/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Frame/border.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Frame/full.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Frame/gradient.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoCircle/earthquake-globe.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoCircle/playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoClipPath/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoLegend/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoLegend/canvas-mode.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoLegend/stacked-units.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoLegend/tick-format.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoLegend/ticks.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoLegend/variants.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/animated-globe.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/bubble-map.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/choropleth.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/eclipses-globe.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/interpolating-projections.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/paint-brush-selection.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/sketchy-globe.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/spike-map.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/submarine-cables-globe.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/timezones.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-canvas-scale-extent.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-canvas.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-globe-constrain.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-globe-inertia.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-projection.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/translucent-globe.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/us-country-map.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/us-state-with-counties.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/us-state-with-surrounding-states.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoPath/us-state.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoProjection/geojson-preview.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoProjection/satellite.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoProjection/shapefile-preview.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoProjection/topojson-preview.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoProjection/true-size-globe.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoProjection/true-size.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoRaster/globe.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoRaster/planets.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoRaster/projections.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoRaster/textures.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoRaster/tiles-globe.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoSpline/draggable-globe.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoSpline/world-map.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoTile/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoTile/clipped.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoTile/zoomable-seamless-layers.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoTile/zoomable-with-padding.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/GeoTile/zoomable.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Graticule/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Grid/band-scale-between.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Grid/band-scale-default.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Grid/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Grid/dashed-lines.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Grid/explicit-ticks.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Grid/inject-tick-value.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Grid/integer-only.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Grid/padding.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Grid/radial-linear.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Grid/radial.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Grid/tick-count-null.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Grid/tick-count.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Grid/x-only.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Grid/y-only.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Group/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Group/data-mode.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Image/country-flags.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Image/pixel-mode.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Image/planets.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Image/sports-logos.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Image/us-presidents.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Labels/voronoi-geo.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Labels/voronoi.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Layer/all-3-layers.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/chart-integration.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/chart-placement.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/children-override.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/click-handler.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/diverging-sqrt.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/diverging.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/ordinal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/quantile.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/quantize.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/responsive-swatches.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/sequential-log.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/sequential-quantile.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/sequential-sqrt.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/sequential.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/sqrt.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/square-swatch.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/styling.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/threshold.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Legend/vertical-orientation.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Line/color-via-ordinal-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Line/color-via-threshold-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Line/data-mode.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Line/styling-using-attributes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Line/styling-using-classes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Line/styling-using-css-variables.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/axis-labels-inside.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/brush-pan-zoom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/brush.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/bump-state-population-ranks.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/curve.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/custom-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/custom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/default-series-label.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/draw.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/dynamic-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/gradient-encoding.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/gradient-threshold.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/labels-with-points.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/labels-within-points.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/large-radial-series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/large-series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/legend.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/line-annotation.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/long-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/motion-tween.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/null-dashed-gaps.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/null-gaps.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/oscilloscope-time.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/override-color.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/pan-zoom-custom-constrain.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/pan-zoom-domain-extent.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/pan-zoom-with-overview.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/pan-zoom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-dimension-arrays-processed.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-dimension-arrays.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-series-arrays.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-streaming.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-wide-data-processed.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-wide-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/persist-brush-zoom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/persist-series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/point-annotations.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/points.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/radar-rounded.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/radar-series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/radar.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/range-annotation.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/series-brush.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/series-custom-highlight-point.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/series-individual-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/series-labels-hover.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/series-point-annotations.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/series-point-click.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/series-programmatic-control.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/series-separate-data-diff-length.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/series-separate-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/series-vertical.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/series-with-nulls.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/single-axis-x.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/single-axis-y.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/smart-labels-with-points.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline-fixed-position-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline-within-a-paragraph-with-tooltip-and-highlight.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline-within-a-paragraph.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline-zero-axis.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/svelte-milestones.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/threshold.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/tooltip-click.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LineChart/vertical.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LinearGradient/direction-with-custom-colors.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LinearGradient/explicit-offsets.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LinearGradient/tailwind-colors.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/LinearGradient/units.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Link/bended-arrows.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Link/curves.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Link/playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Link/types.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Marker/line.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Marker/orientation.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Marker/spline-w-thicker-stroke.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Marker/spline.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Marker/styling.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Month/90-days.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Month/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Month/custom-cell-size.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Month/multiple-years.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Month/without-day-numbers.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Month/without-month-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/MotionPath/repeat-indefinitely.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/MotionPath/rotate-object-with-path.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/MotionPath/sync-with-draw.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pack/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Partition/filterable.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Partition/flame-graph.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Partition/horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Partition/sunburst.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Partition/vertical.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Path/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pattern/circles-custom-pattern-svg-only.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pattern/circles.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pattern/lineargradient-as-pattern.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pattern/lines-custom-pattern-svg-only.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pattern/lines.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pattern/rects.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pattern/with-fill-color.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pattern/with-lineargradient.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/default-slot-render-each-arc.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/disable-sorting.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/inner-radius-negative.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/inner-radius-positive.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/labels-centroid-multiple.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/labels-centroid.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/labels-outer-radial.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/labels-outer-with-padding.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/labels-outer.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/multiple-data-prop.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/offset.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/outer-radius.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/pad-angle-with-inner-radius.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/pad-angle.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/partial-range-chart-xrange.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/partial-range-range-prop.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/placement-center.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/placement-left.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/placement-right.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/tooltip-with-arcs-slot.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Pie/tweened.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/arc-props.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/arc.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/colors-data-prop.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/colors-interpolator.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/colors-scheme.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/colors-variables.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/donut-with-text.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/donut.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/labels-callout.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-custom-label.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-placement.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-programmatic-control.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-responsive.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-with-padding.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/legend.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/motion-spring.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/motion-tween.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/offset-slice.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/placement-custom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/placement-left.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/placement-right.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/radius-fixed.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/radius-offset.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/radius-percent.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/segments.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/series-click.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/series-props.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/PieChart/tooltip-click.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Point/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Points/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Points/color-via-class.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Points/color-via-fill.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Points/color-via-ordinal-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Points/color-via-threshold-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Points/with-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Points/with-tooltip-and-highlight.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/10-point-star.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/12-point-star.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/14-point-star.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/16-point-star.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/18-point-star.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/20-point-star.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/6-point-star.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/8-point-star.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/arrow.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/color-via-ordinal-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/color-via-threshold-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/cross.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/data-mode.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/diamond.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/hexagon.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/octagon.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/parallelogram.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/pentagon.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/rectangle.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/rhombus.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/square.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/trapezoid.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Polygon/triangle.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/RadialGradient/focal-location-and-radius-with-custom-colors.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/RadialGradient/spreadmethod.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/RadialGradient/tailwind-colors.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/RadialGradient/units.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Raster/mandelbrot.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Raster/math-functions.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Raster/sampled.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Raster/volcano.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Raster/with-contour-overlay.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rect/color-via-ordinal-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rect/color-via-threshold-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rect/data-mode-edge.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rect/playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rect/styling-using-attributes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rect/styling-using-classes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rect/styling-using-css-variables.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rule/annotation-x.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rule/annotation-y.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rule/baseline-top-right.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rule/baseline-x-negative.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rule/baseline-x-y.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rule/baseline-y-negative.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rule/candlestick-open-close-line-color.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rule/candlestick-with-brushing.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rule/candlestick.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rule/data-x-band.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rule/data-x-date.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rule/data-x-range.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rule/data-y-range.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Rule/lollipop.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Sankey/complex.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Sankey/hierarchy.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Sankey/node-select.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Sankey/simple.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Sankey/tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/brush.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/custom-tooltip.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/custom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/date-series-color-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/domain-baseline.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/domain-nice.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/domain-padding.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/line-annotation.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/point-annotations.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/punchcard.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/radius-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/range-annotation-both.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/range-annotation-horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/range-annotation-vertical.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/single-axis-x.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/single-axis-y.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/single-dimension.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/ScatterChart/tooltip-click.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/basic-start-and-end-snippets.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/draw.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/end-slot-with-draw-with-value.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/end-snippet-with-draw.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/gradient-encoding.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/gradient-threshold.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/label-using-start-end-snippets.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/markers-arrows.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/math-formula.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/multiple-series-highlight-on-hover.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/multiple-series-using-overrides.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/multiple-series-with-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/multiple-series.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/parallel-coordinates-brush.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/parallel-coordinates-faceted.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/parallel-coordinates-mixed.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/parallel-coordinates.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/radial-line-with-areas.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/radial-multi-year-lines.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/radial-radar.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/stroke-grouping-with-legend.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/stroke-grouping.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/tween-on-mount.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/tweened.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/vertical.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/with-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Spline/with-tooltip-and-highlight.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Text/color-via-ordinal-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Text/color-via-threshold-scale.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Text/data-mode.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Text/playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Text/segments.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Text/truncate-axis-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Text/word-wrap-axis-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Text/word-wrap-with-explicit-newline.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Threshold/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Threshold/with-labels.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Threshold/with-tooltip-and-highlight.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/anchor-location.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/area.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/color-swatch-using-theme.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/color-swatch.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/custom-content.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/data-snapping.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/disable-motion.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/duration.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/externally-access-tooltip-data.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/invert-variant.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/multiple-overlapping-bars.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/multiple-overlapping-durations.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/multiple-tooltips-with-fixed-single-axis-scaleband.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/multiple-tooltips-with-fixed-single-axis.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/portal-overflow.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/programmatic-control.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/scatter-plot.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/simple-bars.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/single-date-time.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tooltip/stacked-area.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Trail/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Trail/curves.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Trail/playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Trail/tdf-stage.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/TransformContext/pan-zoom-axes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/TransformContext/pan-zoom-html-image.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/TransformContext/pan-zoom-svg-image.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/TransformContext/planet-distances.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/TransformContext/playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/TransformContext/scroll-activation-key.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tree/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tree/html-nodes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Tree/playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Treemap/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Treemap/complex.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Treemap/nested-filter.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Treemap/nested-zoom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Treemap/playground.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Treemap/stacked-zoom.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Vector/anchor.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Vector/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Vector/data-mode.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Vector/election-wind-map.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Vector/shapes.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Vector/wind-map.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Violin/bandwidth.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Violin/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Violin/horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Violin/with-box-median.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Voronoi/radius.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Waffle/auto-multiple.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Waffle/band-padding.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Waffle/basic.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Waffle/circular-cells.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Waffle/custom-symbol.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Waffle/horizontal.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Waffle/months.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Waffle/olympians-by-birth-year.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Waffle/olympians-by-sex.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Waffle/olympians-weight-by-sex.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Waffle/penguins.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Waffle/stacked.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Waffle/survey.svelte	emmet.txt
+
+=== 0 docs/src/examples/components/Waffle/unit-multiple.svelte	emmet.txt
+
+=== 0 docs/src/examples/utils/pivot/pivot-longer.svelte	emmet.txt
+
+=== 0 docs/src/examples/utils/pivot/pivot-wider.svelte	emmet.txt
+
+=== 0 docs/src/examples/utils/stats/compute-box-stats.svelte	emmet.txt
+
+=== 0 docs/src/examples/utils/stats/kde.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/DocsMenu.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/Example.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/Logo.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/OpenWithButton.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/PromiseExample.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/SourceExample.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/Stats.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/AnnotationRangePointLineControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/ArcControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/ArcPlaygroundControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/AreaPlaygroundControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/AxisControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/BarsControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/ColorRampControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/DagreControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/DagrePlaygroundControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/ForceGraphPlaygroundControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/ForceSimluationControls2.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/ForceSimulationControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/ForceTextControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/GeoCircleEarthquakeControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/GeoCirclePlaygroundControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/GeoContextPlaygroundControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathGlobeControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathGlobeControls2.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathProjectionControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathStatesControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathSubmarineControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathTimezonesControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/GeoPointControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/GeoTileControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/GraticuleControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/HistogramControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/LineChartControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/LinkControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/MarkerControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/MarkerControls2.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/MotionPathControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/PackControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/PartitionControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/PieChartControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/PolygonControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/PolygonPlaygroundControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/SankeyControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/SplineControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/SplineControls2.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/SunburstControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/TextPlaygroundControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/TextTruncateControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/TooltipContextControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/TooltipContextControls2.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/TrailControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/TransformContextControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/TransformContextPlaygroundControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/TreeControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/TreemapControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/VoronoiControls.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/fields/CurveMenuField.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/fields/OscilloscopeField.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/fields/PathDataMenuField.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/fields/RadialField.svelte	emmet.txt
+
+=== 0 docs/src/lib/components/controls/fields/ShowField.svelte	emmet.txt
+
+=== 0 docs/src/routes/+layout.svelte	emmet.txt
+
+=== 0 docs/src/routes/+page.svelte	emmet.txt
+
+=== 0 docs/src/routes/api/charts/area/AreaChart.svelte	emmet.txt
+
+=== 0 docs/src/routes/api/charts/bar/BarChart.svelte	emmet.txt
+
+=== 0 docs/src/routes/api/charts/geo/GeoChart.svelte	emmet.txt
+
+=== 0 docs/src/routes/api/charts/line/LineChart.svelte	emmet.txt
+
+=== 0 docs/src/routes/api/charts/sankey/SankeyChart.svelte	emmet.txt
+
+=== 0 docs/src/routes/api/charts/scatter/ScatterChart.svelte	emmet.txt
+
+=== 0 docs/src/routes/api/charts/tree/TreeChart.svelte	emmet.txt
+
+=== 0 docs/src/routes/api/charts/treemap/TreemapChart.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/+layout.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/components/[name]/+layout.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/components/[name]/+page.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/components/[name]/[example]/+page.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/components/[name]/examples/+page.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/examples/+page.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/getting-started/+layout.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/guides/[...name]/+layout.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/guides/[...name]/+page.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/playground/+page.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/playground/CodeEditor.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/playground/FileTree/FileTree.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/playground/FileTree/TreeView/TreeView.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/playground/FileTree/TreeView/TreeViewNode.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/playground/template/src/routes/+layout.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/playground/template/src/routes/+page.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/releases/+page.svelte	emmet.txt
+
+=== 216 docs/src/routes/docs/releases/ReleaseContent.svelte	emmet.txt
+12:3 1 c6aae245a8f1c606
+16:3 1 e079f4c7c7212100
+20:3 1 566d51ecdde2faa3
+24:3 1 05247f2c30c97afd
+28:3 1 b1b34b821cab1021
+32:3 1 a34e67f324d03b14
+36:3 1 2f46cf7496a5156c
+40:3 1 32d479057ea4026b
+44:3 1 2ea8cfaa16dbf8d4
+
+=== 0 docs/src/routes/docs/releases/[tag]/+page.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/screenshot/[component]/+layout@.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/screenshot/[component]/[example]/+page.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/showcase/Showcase.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/utils/[name]/+layout.svelte	emmet.txt
+
+=== 0 docs/src/routes/docs/utils/[name]/+page.svelte	emmet.txt
+
+=== 0 docs/src/routes/og/Thumbnail.svelte	emmet.txt
+
+=== 0 examples/daisyui-5/src/routes/+layout.svelte	emmet.txt
+
+=== 0 examples/daisyui-5/src/routes/+page.svelte	emmet.txt
+
+=== 0 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-container.svelte	emmet.txt
+
+=== 0 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-style.svelte	emmet.txt
+
+=== 0 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-tooltip.svelte	emmet.txt
+
+=== 0 examples/shadcn-svelte-1/src/lib/components/ui/switch/switch.svelte	emmet.txt
+
+=== 0 examples/shadcn-svelte-1/src/routes/+layout.svelte	emmet.txt
+
+=== 0 examples/shadcn-svelte-1/src/routes/container/+page.svelte	emmet.txt
+
+=== 0 examples/skeleton-3/src/routes/+layout.svelte	emmet.txt
+
+=== 0 examples/skeleton-4/src/routes/+layout.svelte	emmet.txt
+
+=== 0 examples/standalone/src/routes/+layout.svelte	emmet.txt
+
+=== 0 examples/standalone/src/routes/+page.svelte	emmet.txt
+
+=== 0 examples/svelte-ux-2/src/routes/+layout.svelte	emmet.txt
+
+=== 0 examples/unocss-1/src/routes/+layout.svelte	emmet.txt
+
+=== 0 examples/unocss-1/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/bench/ComposableLineChart.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/bench/GeoBench.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/bench/PrimitiveBench.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Arc/Arc.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Arc/Arc.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Arc/Arc.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Arc/Arc.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Area/Area.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Area/Area.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Area/Area.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Area/Area.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Axis/Axis.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Axis/Axis.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Axis/Axis.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Axis/Axis.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Axis/Axis.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Blur/Blur.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Blur/Blur.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Blur/Blur.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Blur/Blur.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Bounds.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Brush/Brush.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Brush/Brush.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Brush/Brush.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Brush/Brush.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Brush/Brush.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/BrushContext.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Calendar/Calendar.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Calendar/Calendar.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Calendar/Calendar.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Calendar/Calendar.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Calendar/Calendar.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Chart/Chart.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Chart/Chart.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Chart/Chart.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Chart/Chart.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Chart/Chart.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Chart/ChartCore.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartGroup.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Circle/Circle.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Circle/Circle.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Circle/Circle.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Circle/Circle.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/CircleLegend.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ClipPath/ClipPath.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ClipPath/ClipPath.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ClipPath/ClipPath.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ClipPath/ClipPath.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ColorRamp.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/ComputedStyles.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Contour/Contour.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Contour/Contour.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Contour/Contour.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Contour/Contour.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Density/Density.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Density/Density.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Density/Density.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Density/Density.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Dodge/Dodge.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Ellipse/Ellipse.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Ellipse/Ellipse.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Ellipse/Ellipse.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Ellipse/Ellipse.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Facet.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/FacetAxis.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/FacetPanel.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Grid/Grid.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Grid/Grid.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Grid/Grid.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Grid/Grid.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Grid/Grid.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Group/Group.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Group/Group.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Group/Group.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Group/Group.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Highlight/Highlight.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Highlight/Highlight.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Highlight/Highlight.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Highlight/Highlight.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Highlight/Highlight.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Hull/Hull.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Hull/Hull.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Hull/Hull.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Hull/Hull.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Image/Image.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Image/Image.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Image/Image.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Image/Image.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Labels/Labels.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Labels/Labels.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Labels/Labels.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Labels/Labels.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Labels/Labels.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Legend.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Line/Line.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Line/Line.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Line/Line.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Line/Line.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Link/Link.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Link/Link.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Link/Link.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Link/Link.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Marker.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/MarkerWrapper.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Month/Month.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Month/Month.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Month/Month.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Month/Month.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Month/Month.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/MonthPath.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/MotionPath.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Path/Path.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Path/Path.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Path/Path.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Pattern/Pattern.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Pattern/Pattern.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Pattern/Pattern.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Pattern/Pattern.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Pie/Pie.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Pie/Pie.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Pie/Pie.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Pie/Pie.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Point.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Polygon/Polygon.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Polygon/Polygon.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Polygon/Polygon.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Rect/Rect.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Rect/Rect.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Rect/Rect.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Rect/Rect.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Rule/Rule.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Rule/Rule.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Rule/Rule.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Rule/Rule.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Rule/Rule.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Spline/Spline.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Spline/Spline.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Spline/Spline.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Spline/Spline.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Text/Text.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Text/Text.html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Text/Text.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Text/Text.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Threshold/Threshold.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Threshold/Threshold.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Threshold/Threshold.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Threshold/Threshold.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Trail/Trail.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Trail/Trail.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Trail/Trail.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Trail/Trail.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/TransformContext.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Vector/Vector.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Vector/Vector.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Vector/Vector.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Vector/Vector.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Violin/Violin.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Violin/Violin.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Violin/Violin.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Violin/Violin.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Voronoi/Voronoi.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Voronoi/Voronoi.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Voronoi/Voronoi.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Voronoi/Voronoi.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/Waffle/Waffle.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChart/BarChart.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChart/BarChart.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChart/BarChart.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChart/BarChart.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChartFixedWidthTest.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ChartAnnotations.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/DefaultTooltip.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/LineChart/LineChart.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/LineChart/LineChart.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/LineChart/LineChart.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/LineChart/LineChart.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/PieChart/PieChart.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/PieChart/PieChart.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/PieChart/PieChart.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/PieChart/PieChart.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/__fixtures__/ArcChartTooltip.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/__fixtures__/LineChartCustomMarks.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/force/ForceSimulation.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoLegend/GeoLegend.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoProjection/GeoProjection.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoRaster/GeoRaster.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoVisible/GeoVisible.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/Graticule/Graticule.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/Graticule/Graticule.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/Graticule/Graticule.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/Graticule/Graticule.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/TileImage/TileImage.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/TileImage/TileImage.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/TileImage/TileImage.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/TileImage/TileImage.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Chord.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Dagre.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.base.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Sankey.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/hierarchy/Pack.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/hierarchy/Partition.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/hierarchy/Tree.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/hierarchy/Treemap.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/layers/Canvas.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/layers/Html.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/layers/Layer.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/layers/Svg.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/layers/WebGL.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/BarsStackTestHarness.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/BrushContextAccessHarness.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/BrushMarkHarness.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/BrushTestHarness.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/ChartCoreTestHarness.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/ChartGroupTestHarness.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/ChartWithMarkSeries.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/MixedMarksHarness.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/TestHarness.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/TooltipTestHarness.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/TransformTestHarness.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tooltip/Tooltip.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tooltip/TooltipContext.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tooltip/TooltipHeader.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tooltip/TooltipItem.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tooltip/TooltipList.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/components/tooltip/TooltipSeparator.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/server/ContextCapture.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/server/ServerChart.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/server/TestBarChart.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/server/TestLineChart.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/states/__fixtures__/ComponentNodeLifecycleChild.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/states/__fixtures__/ComponentNodeLifecycleHarness.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/lib/states/__fixtures__/ComponentNodeLifecycleParent.svelte	emmet.txt
+
+=== 0 packages/layerchart/src/routes/+page.svelte	emmet.txt
+

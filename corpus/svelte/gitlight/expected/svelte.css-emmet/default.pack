@@ -1,0 +1,124 @@
+# rsvelte pack 1
+=== 0 src/lib/components/common/DragRegion.svelte	emmet.txt
+
+=== 77 src/lib/components/common/ScrollbarContainer.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/lib/components/dashboard/Banner.svelte	emmet.txt
+
+=== 24 src/lib/components/dashboard/LoadingScreen.svelte	emmet.txt
+43:4 1 caf37d2b9bb39488
+
+=== 0 src/lib/components/dashboard/sidebar/WatchedPersons.svelte	emmet.txt
+
+=== 0 src/lib/components/dashboard/sidebar/WatchedRepos.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/accounts/Accounts.svelte	emmet.txt
+
+=== 24 src/lib/components/settings/gitlab-settings/GitlabSettings.svelte	emmet.txt
+35:3 1 922cfe6bc708cb47
+
+=== 0 src/lib/icons/AnsweredDiscussionIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/ArrowRightIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/ArrowUpIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/CheckIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/ClosedIssueIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/ClosedPullRequestIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/CommitIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/CompletedIssueIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/CrossIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/DiscussionIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/DoubleArrowIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/DoubleCheckIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/DraftPullRequestIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/ExclamationMarkIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/ExternalLinkIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/GearIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/GithubIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/GitlabIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/HeartIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/LightningIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/LinuxIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/MacosIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/MergedPullRequestIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/MuteIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/MutedIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/OpenIssueIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/OpenPullRequestIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/PersonIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/PinIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/PlusIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/PriorityDownIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/PriorityIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/PriorityUpIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/RefreshIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/ReleaseIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/RepositoryIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/RestoreIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/SearchIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/SmallArrowIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/SparklesIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/ThreeDotsIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/TrashIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/UnpinIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/UnreadIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/WindowsIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/WorkflowFailIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/WorkflowSuccessIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/XIcon.svelte	emmet.txt
+
+=== 0 src/routes/(app)/deeplink/+page.svelte	emmet.txt
+
+=== 0 src/routes/(tray)/tray/+page.svelte	emmet.txt
+
+=== 25 src/routes/+page.svelte	emmet.txt
+115:3 1 b76492cb17c148b6
+

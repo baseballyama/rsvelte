@@ -86,9 +86,10 @@ part. `svelte.plugin.svelte.compilerWarnings` hides a compiler warning or shows 
 They change what the editor shows, not what `rsvelte typecheck` prints. Format options come from
 oxfmt's configuration, so `svelte.plugin.svelte.format.config.*` has no effect.
 
-In a component's markup, an [Emmet](https://docs.emmet.io) abbreviation such as `ul>li*3` expands from the
-completion list, as the `emmet.*` settings of Visual Studio Code say.
-`svelte.plugin.html.completions.emmet` turns that off.
+An [Emmet](https://docs.emmet.io) abbreviation, such as `ul>li*3` in a component's markup or `m10` in
+its CSS, SCSS, Less or Sass, expands from the completion list, as the `emmet.*` settings of Visual
+Studio Code say. `svelte.plugin.html.completions.emmet` and `svelte.plugin.css.completions.emmet`
+turn that off.
 
 The commands are "rsvelte: Restart the language server", "rsvelte: Show the output" and, in a
 Svelte component, "rsvelte: Show the compiled code", which opens the JavaScript the component
