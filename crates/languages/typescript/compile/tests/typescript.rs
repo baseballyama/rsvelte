@@ -576,3 +576,17 @@ fn emitted_file(written: &str) -> String {
     assert!(parsed.diagnostics.is_empty(), "{:?}", parsed.diagnostics);
     emit(&parsed.program)
 }
+
+#[test]
+fn a_declare_accessor_is_erased_with_its_member() {
+    // TypeScript 6.0.3's `transpileModule` emits `export class C { b = 1; }` and reports nothing.
+    let source_text = "export class C { declare accessor a: number; b = 1; }";
+    let allocator = Allocator::default();
+    let parsed = Parser::new(&allocator, source_text, SourceType::ts()).parse();
+    // oxc reports TS1243 and keeps the modifier, so erasure can take the member.
+    assert_eq!(parsed.diagnostics.len(), 1);
+    assert_eq!(first_erasure_feature(&parsed.program), None);
+    let mut program = parsed.program;
+    Strip::new(&allocator).visit_program(&mut program);
+    assert_eq!(print(&program), javascript("export class C { b = 1; }"));
+}

@@ -56,6 +56,7 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         "function f(x: yield) {}",
         "function f<await>() {}",
         "let v = [] as Array<await>;",
+        "export class C { declare accessor a: number; }",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }
