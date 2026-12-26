@@ -35,7 +35,7 @@ fn an_optional_chain_an_assertion_drops_a_pair_around_joins_the_link_after_it() 
 
 #[test]
 fn a_function_class_or_object_operand_and_await_s_unary_operand_print_in_parentheses() {
-    // svelte 5.62.0's `compileModule`: esrap ranks function, class and object expressions below
+    // svelte 5.63.0's `compileModule`: esrap ranks function, class and object expressions below
     // member and call expressions, and unary and update expressions below `await`. It writes
     // `function ()` where this printer writes `function()`.
     for path in ["a.svelte.js", "a.svelte.ts"] {
@@ -60,7 +60,7 @@ fn a_function_class_or_object_operand_and_await_s_unary_operand_print_in_parenth
 
 #[test]
 fn parentheses_follow_esrap_s_table_and_not_the_source() {
-    // svelte 5.62.0's `compileModule`: esrap drops a function's own pair where its table needs
+    // svelte 5.63.0's `compileModule`: esrap drops a function's own pair where its table needs
     // none, wraps every sequence, and wraps a statement or arrow body that opens with `{`,
     // `function` or `class` whole.
     for path in ["a.svelte.js", "a.svelte.ts"] {
