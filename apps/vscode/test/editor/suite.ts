@@ -128,4 +128,48 @@ export async function run(): Promise<void> {
 	const end = format.positionAt(format.getText().length);
 	await apply(format, [vscode.TextEdit.insert(end, '<b>')]);
 	await until('the end tag', () => (format.getText().endsWith('<b></b>') ? true : undefined));
+
+	// A selected element takes a block around it, with its tab stops, as the Svelte extension's
+	// snippets give it.
+	const element = format.getText().indexOf('<p');
+	const selected = new vscode.Range(
+		format.positionAt(element),
+		format.positionAt(format.getText().indexOf('</p>') + 4),
+	);
+	const refactors = await vscode.commands.executeCommand<vscode.CodeAction[]>(
+		'vscode.executeCodeActionProvider',
+		format.uri,
+		selected,
+		vscode.CodeActionKind.RefactorRewrite.value,
+	);
+	const surround = refactors.find((action) => action.title === 'Surround with if block');
+	assert.ok(surround?.edit, refactors.map((action) => action.title).join('\n'));
+	await apply(format, surround.edit);
+	assert.match(
+		format.getText(),
+		/\n\{#if condition\}\n[ \t]+<p class="x">\{a\}<\/p>\n\{\/if\}\n<b>/,
+	);
+
+	// A route command creates a file in a folder below the one picked in the explorer, with the
+	// text the server writes for the project.
+	const folder = vscode.workspace.workspaceFolders?.[0];
+	assert.ok(folder);
+	await vscode.commands.executeCommand('rsvelte.sveltekit.page', folder.uri, 'src/routes/about');
+	const page = vscode.Uri.joinPath(folder.uri, 'src/routes/about/+page.svelte');
+	const written = new TextDecoder().decode(await vscode.workspace.fs.readFile(page));
+	assert.match(written, /let \{ data \}/);
+
+	// The selected markup moves to a new component, which the component then imports.
+	const extracting = await vscode.window.showTextDocument(format);
+	const bold = format.getText().indexOf('<b></b>');
+	extracting.selection = new vscode.Selection(format.positionAt(bold), format.positionAt(bold + 7));
+	await vscode.commands.executeCommand('rsvelte.extractComponent', 'Bold');
+	await until('the extracted component', () =>
+		format.getText().includes('<Bold></Bold>') ? true : undefined,
+	);
+	assert.match(format.getText(), /import Bold from '\.\/Bold\.svelte';/);
+	const extracted = vscode.Uri.joinPath(folder.uri, 'src/Bold.svelte');
+	const component = (await vscode.workspace.openTextDocument(extracted)).getText();
+	assert.ok(component.startsWith('<script>'), component);
+	assert.ok(component.includes('<b></b>'), component);
 }

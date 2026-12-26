@@ -328,7 +328,11 @@ impl Printer<'_> {
             .key("styles")
             .string(style.content.text(self.source));
         self.out.key("comment");
-        match self.comment_before(style.span.start_offset) {
+        match self
+            .comments_before(style.span.start_offset, true)
+            .first()
+            .copied()
+        {
             Some((span, data)) => {
                 self.out.object();
                 self.out.key("type").kind("Comment");

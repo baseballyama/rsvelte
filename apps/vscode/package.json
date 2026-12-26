@@ -184,16 +184,10 @@
 				"rsvelte.typescript": {
 					"type": "string",
 					"enum": [
-						"auto",
 						"on",
 						"off"
 					],
-					"enumDescriptions": [
-						"On unless the Svelte extension is installed, which offers them too.",
-						"On, also beside the Svelte extension.",
-						"Off."
-					],
-					"default": "auto",
+					"default": "on",
 					"scope": "resource",
 					"description": "Offer TypeScript's hover, completion, definitions, references, renames, calls, inlay hints, code lenses and the colors of names in Svelte components, from the type checker that rsvelte typecheck runs."
 				},
@@ -228,6 +222,12 @@
 				"enablement": "editorLangId == svelte"
 			},
 			{
+				"command": "rsvelte.showCompiledCss",
+				"title": "Show the compiled CSS",
+				"category": "rsvelte",
+				"enablement": "editorLangId == svelte"
+			},
+			{
 				"command": "rsvelte.findFileReferences",
 				"title": "Find the places that import this file",
 				"category": "rsvelte"
@@ -237,8 +237,119 @@
 				"title": "Find the places that use this component",
 				"category": "rsvelte",
 				"enablement": "editorLangId == svelte"
+			},
+			{
+				"command": "rsvelte.extractComponent",
+				"title": "Extract the selection to a component",
+				"category": "rsvelte",
+				"enablement": "editorLangId == svelte"
+			},
+			{
+				"command": "rsvelte.sveltekit.route",
+				"title": "Create a route",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.page",
+				"title": "Create +page.svelte",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.pageLoad",
+				"title": "Create +page.js/ts",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.pageServerLoad",
+				"title": "Create +page.server.js/ts",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.layout",
+				"title": "Create +layout.svelte",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.layoutLoad",
+				"title": "Create +layout.js/ts",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.layoutServerLoad",
+				"title": "Create +layout.server.js/ts",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.server",
+				"title": "Create +server.js/ts",
+				"category": "SvelteKit"
+			},
+			{
+				"command": "rsvelte.sveltekit.error",
+				"title": "Create +error.svelte",
+				"category": "SvelteKit"
 			}
-		]
+		],
+		"submenus": [
+			{
+				"id": "rsvelte.sveltekit",
+				"label": "SvelteKit Files"
+			}
+		],
+		"menus": {
+			"explorer/context": [
+				{
+					"submenu": "rsvelte.sveltekit",
+					"when": "explorerResourceIsFolder && rsvelte.svelteKit",
+					"group": "1_sveltekit"
+				}
+			],
+			"rsvelte.sveltekit": [
+				{
+					"command": "rsvelte.sveltekit.route",
+					"group": "0_route"
+				},
+				{
+					"command": "rsvelte.sveltekit.page",
+					"group": "1_page"
+				},
+				{
+					"command": "rsvelte.sveltekit.pageLoad",
+					"group": "1_page"
+				},
+				{
+					"command": "rsvelte.sveltekit.pageServerLoad",
+					"group": "1_page"
+				},
+				{
+					"command": "rsvelte.sveltekit.layout",
+					"group": "3_layout"
+				},
+				{
+					"command": "rsvelte.sveltekit.layoutLoad",
+					"group": "3_layout"
+				},
+				{
+					"command": "rsvelte.sveltekit.layoutServerLoad",
+					"group": "3_layout"
+				},
+				{
+					"command": "rsvelte.sveltekit.server",
+					"group": "2_server"
+				},
+				{
+					"command": "rsvelte.sveltekit.error",
+					"group": "4_error"
+				}
+			],
+			"editor/context": [
+				{
+					"command": "rsvelte.extractComponent",
+					"when": "editorLangId == svelte && editorHasSelection",
+					"group": "1_modification"
+				}
+			]
+		}
 	},
 	"activationEvents": [
 		"onLanguage:javascript",

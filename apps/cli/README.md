@@ -130,7 +130,11 @@ references and renames, inlay hints and code lenses, semantic tokens and more. W
 settings. A code lens that counts places runs the command the editor names in the initialization
 option `codeLensShowLocationsCommandName`. It folds the markup
 of components, lists its elements as symbols and shows the documentation of its elements,
-attributes and character references, as the official Svelte language server does. The
+attributes and character references, as the official Svelte language server does. It serves the
+snippets of the official Svelte extension: code actions that surround markup with a block, and
+completions of SvelteKit's exports in JavaScript and TypeScript files. A compiler warning that
+`typecheck` reports takes a quick fix that adds a `svelte-ignore` comment. The method
+`$/extractComponent` moves selected markup to a new component. The
 [Visual Studio Code extension](../vscode/README.md) runs the project's `rsvelte lsp`. Another editor can run
 `npx rsvelte lsp` in the project directory.
 

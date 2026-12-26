@@ -1,4 +1,4 @@
-# svelte.compile.sourcemap/server: 31865 match
+# svelte.compile.sourcemap/server: 31876 match
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	official-rejected
@@ -1173,8 +1173,6 @@ svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_wher
 svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/f91c07a7d1ceda77.svelte	official-rejected
 svelte/rsvelte-tests-core-2/early_errors_3243/the_analyze_phase_duplicate_check_is_still_reachable/1fb31d8590dd4b8b.svelte	official-rejected
 svelte/rsvelte-tests-core-2/early_errors_3243/the_analyze_phase_duplicate_check_is_still_reachable/d6fd0ea8bba6d45d.svelte	official-rejected
-svelte/rsvelte-tests-core-2/early_errors_3243/typescript_declaration_merging_still_compiles/45de1cc6ff44c062.svelte	refused
-svelte/rsvelte-tests-core-2/early_errors_3243/typescript_declaration_merging_still_compiles/489277972efabd1f.svelte	refused
 svelte/rsvelte-tests-core-2/effect_rune_pin/h121_effect_pending_lowers_in_component_scope/e5b94d7d6021b531.svelte	skipped
 svelte/rsvelte-tests-core-2/empty_expression_message_3319/a_body_with_code_in_it_keeps_its_own_message/58d0881557554d39.svelte	official-rejected
 svelte/rsvelte-tests-core-2/empty_expression_message_3319/a_body_with_code_in_it_keeps_its_own_message/5fd260838abaf22c.svelte	official-rejected
@@ -3100,13 +3098,6 @@ svelte/rsvelte-tests-core-3/ts_only_nodes_in_parse_ast_4195/an_external_module_r
 svelte/rsvelte-tests-core-3/ts_only_statements_4196/a_typescript_only_statement_compiles_on_both_targets/41c07e7c21de09d3.svelte	skipped
 svelte/rsvelte-tests-core-3/ts_only_statements_4196/a_typescript_only_statement_compiles_on_both_targets/6106b9e4c198dc24.svelte	skipped
 svelte/rsvelte-tests-core-3/ts_only_statements_4196/a_typescript_only_statement_compiles_on_both_targets/d62b10769928e1c3.svelte	skipped
-svelte/rsvelte-tests-core-3/ts_overload_signature_3421/a_bodiless_class_member_is_erased_on_every_target/29fce3f92d8e5f7d.svelte	refused
-svelte/rsvelte-tests-core-3/ts_overload_signature_3421/a_bodiless_class_member_is_erased_on_every_target/36d20f031f0a4c42.svelte	refused
-svelte/rsvelte-tests-core-3/ts_overload_signature_3421/a_bodiless_class_member_is_erased_on_every_target/5d332438c15e53d5.svelte	refused
-svelte/rsvelte-tests-core-3/ts_overload_signature_3421/a_bodiless_class_member_is_erased_on_every_target/67fda423e2104328.svelte	refused
-svelte/rsvelte-tests-core-3/ts_overload_signature_3421/a_bodiless_class_member_is_erased_on_every_target/76d6ace8dbdd9612.svelte	refused
-svelte/rsvelte-tests-core-3/ts_overload_signature_3421/a_bodiless_class_member_is_erased_on_every_target/8db59bd5da7fcdea.svelte	refused
-svelte/rsvelte-tests-core-3/ts_overload_signature_3421/the_server_instance_script_survives_with_its_neighbours/e4962b83b72b3d93.svelte	refused
 svelte/rsvelte-tests-core-3/ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/038d0dc034da5245.svelte	official-rejected
 svelte/rsvelte-tests-core-3/ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/0681114feeabb165.svelte	official-rejected
 svelte/rsvelte-tests-core-3/ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/1062231930baa241.svelte	official-rejected
@@ -3964,7 +3955,6 @@ svelte/rsvelte/pattern/self-closing-style-block.svelte	official-rejected
 svelte/rsvelte/pattern/slot-closed-by-parent-end-tag.svelte	official-rejected
 svelte/rsvelte/pattern/snippet-parameter-defaults-on-the-server.svelte	skipped
 svelte/rsvelte/pattern/svelte-options-left-open.svelte	official-rejected
-svelte/rsvelte/pattern/ts-class-generator-method-overload.svelte	refused
 svelte/runed/sites/docs/src/lib/components/demos/finite-state-machine.svelte	skipped
 svelte/shadcn-svelte-extras/src/lib/components/ui/chat/loading-dots.svelte	skipped
 svelte/shadcn-svelte/docs/src/routes/(app)/(layout)/(root)/cards/analytics-card.svelte	skipped
@@ -4119,7 +4109,6 @@ svelte/svelte/packages/svelte/tests/compiler-errors/samples/malformed-snippet/ma
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/multiple-styles/main.svelte	official-rejected
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/options-children/main.svelte	official-rejected
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/raw-mustaches-whitespace/main.svelte	official-rejected
-svelte/svelte/packages/svelte/tests/compiler-errors/samples/render-tag-invalid-call/main.svelte	refused
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/runes-before-after-update/main.svelte	official-rejected
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/runes-bindable-not-called/main.svelte	official-rejected
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/runes-duplicate-props/main.svelte	official-rejected
