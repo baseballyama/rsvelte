@@ -11476,6 +11476,8 @@ https://svelte.dev/e/js_parse_error
 
 === 0 pattern/legacy-state-member-local-shadow.svelte	highlight.txt
 
+=== 0 pattern/literal-member-object.svelte	highlight.txt
+
 === 0 pattern/matrix/const-shadow/await-then-body.svelte	highlight.txt
 
 === 0 pattern/matrix/const-shadow/boundary-children.svelte	highlight.txt

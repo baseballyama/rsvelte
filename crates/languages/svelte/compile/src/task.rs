@@ -1,5 +1,4 @@
 use oxc_allocator::Allocator;
-use oxc_ast::ast::Program;
 use rsvelte_kernel::computation::database::DocumentContext;
 use rsvelte_kernel::computation::plugins::{Dependency, Plugin};
 use rsvelte_kernel::computation::registry::Registry;
@@ -196,9 +195,9 @@ pub(crate) fn compiled<'a>(
         let module = lower_document(context, target, development, allocator)?;
         let _p = measurement::phase("js.print");
         Ok::<_, Diagnostic>(print::emit_with(
-            &module,
+            &module.program,
             mapped.then(|| context.lines(LineBreaks::Newline)),
-            print::Comments::Placed,
+            module.layout(),
         ))
     })?;
     let validated = context.get::<Validated>().as_ref().map_err(Clone::clone)?;
@@ -236,7 +235,7 @@ pub fn lower_document<'o>(
     target: Target,
     development: Development,
     allocator: &'o Allocator,
-) -> Result<Program<'o>, Diagnostic> {
+) -> Result<lower::Output<'o>, Diagnostic> {
     rsvelte_svelte_semantic::javascript_error::fully_parsed(context)?;
     let input =
         crate::computation::compile_input(context).expect("a parsed component is lowered to HIR");
@@ -313,6 +312,6 @@ pub fn compile_to_javascript(
             lower::lower_with_plan(input, res, an, target, &plan, allocator)?
         };
         let _p = measurement::phase("js.print");
-        Ok(print::print_with(&module, print::Comments::Placed))
+        Ok(print::print_with(&module.program, module.layout()))
     })
 }

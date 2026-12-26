@@ -23,7 +23,7 @@ fn a_typescript_module_prints_numbers_as_typescripts_emit_does() {
             let script = body(&format!("let x = [{written}];\n"), target);
             assert_eq!(
                 script,
-                format!("(\"usestrict\");letx=[{printed}];"),
+                format!("\"usestrict\";letx=[{printed}];"),
                 "{written} {target:?}"
             );
             let module = body(&format!("export const x = [{written}];\n"), target);
@@ -64,20 +64,20 @@ fn a_typescript_module_prints_numbers_as_typescripts_emit_does() {
     }
 }
 
-/// TypeScript 6.0.3's emit, then svelte 5.59.1's `compileModule`: the second dot is TypeScript's,
-/// which it does not write after a number in parentheses, a comment or a line break. svelte
-/// prints `(8).x` and `(8.).x`, the same trees.
+/// TypeScript 6.0.3's emit, then svelte 5.62.0's `compileModule`: the second dot is TypeScript's,
+/// which it does not write after a number in parentheses, a comment or a line break, and the
+/// parentheses are esrap's around a literal whose property is read.
 const MEMBERS: &[(&str, &str)] = &[
-    ("010 .toString()", "8..toString()"),
-    ("1_0 .x", "1_0..x"),
-    ("(010).x", "8 .x"),
-    ("010\n.x", "8 .x"),
-    ("010 /*c*/ .x", "8 .x"),
-    ("010 // c\n.x", "8 .x"),
-    ("010\t.x", "8..x"),
-    ("(1 as any).x", "1..x"),
-    ("((1) as any).x", "1 .x"),
-    ("(1!).x", "1 .x"),
-    ("(1 as any /*c*/).x", "1 .x"),
-    ("(1 as any)\n.x", "1 .x"),
+    ("010 .toString()", "(8.).toString()"),
+    ("1_0 .x", "(1_0.).x"),
+    ("(010).x", "(8).x"),
+    ("010\n.x", "(8).x"),
+    ("010 /*c*/ .x", "(8).x"),
+    ("010 // c\n.x", "(8).x"),
+    ("010\t.x", "(8.).x"),
+    ("(1 as any).x", "(1.).x"),
+    ("((1) as any).x", "(1).x"),
+    ("(1!).x", "(1).x"),
+    ("(1 as any /*c*/).x", "(1).x"),
+    ("(1 as any)\n.x", "(1).x"),
 ];
