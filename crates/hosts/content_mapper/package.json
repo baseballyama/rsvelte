@@ -1,0 +1,12 @@
+{
+	"name": "@rsvelte/content-mapper",
+	"version": "0.0.0",
+	"private": true,
+	"typescript": {
+		"contentMapper": {
+			"exec": [
+				"rsvelte-content-mapper"
+			]
+		}
+	}
+}

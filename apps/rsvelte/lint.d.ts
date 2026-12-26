@@ -33,8 +33,10 @@ export interface Diagnostic {
 
 /**
  * Lints `sourceText` as the file `fileName` with `config`, as `rsvelte lint --format json` lints
- * the file: `config` is an `.oxlintrc.json`, and no configuration or ignore file is read. It
- * rejects a configuration that does not parse or names a rule the linter does not know.
+ * the file: `config` is an `.oxlintrc.json`, and no configuration or ignore file is read. The
+ * paths of its `jsPlugins` start from the current directory, and each call loads them anew. It
+ * rejects a configuration that does not parse, names a rule the linter does not know, or names a
+ * JS plugin that does not load.
  */
 export function lint(
 	fileName: string,

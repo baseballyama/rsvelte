@@ -48,7 +48,7 @@ for (const [file, text] of Object.entries(files)) {
 fs.symlinkSync(built, path.join(workspace, 'node_modules/rsvelte-debug', executable));
 // The type check runs the content mapper beside the program, and the project's svelte and
 // TypeScript, which are this repository's.
-const mapper = `rsvelte-svelte-content-mapper${process.platform === 'win32' ? '.exe' : ''}`;
+const mapper = `rsvelte-content-mapper${process.platform === 'win32' ? '.exe' : ''}`;
 fs.symlinkSync(
 	path.join(repository, 'target/debug', mapper),
 	path.join(workspace, 'node_modules/rsvelte-debug', mapper),

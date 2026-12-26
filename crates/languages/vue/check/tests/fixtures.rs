@@ -14,6 +14,7 @@ fn main() -> ExitCode {
                 None,
             ),
             vue: packages.package("vue"),
+            content_mapper: rsvelte_test_harness::content_mapper(),
         }),
     };
     let mut registry = Registry::new();

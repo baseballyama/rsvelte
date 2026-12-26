@@ -9,7 +9,7 @@ const OPTIONS: &str = r#""compilerOptions":{"strict":true,"noEmit":true,"target"
 /// Checks the project in `app` whose tsconfig is `own`, beside `tsconfig.base.json` as `base`,
 /// where `excluded.ts` has an error, and expects no finding.
 fn check_excludes(base: &str, own: &str) {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let project = Project::new(&[
         ("tsconfig.base.json", base),
         ("app/rsvelte.config.json", &config),

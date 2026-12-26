@@ -296,7 +296,9 @@ impl<'a> Visit<'a> for Unsupported<'_> {
     }
 
     fn enter_node(&mut self, kind: AstKind<'a>) {
+        // acorn-typescript reads the names in a type without a check.
         let mut found = (self.unreserved.enter(kind))
+            .filter(|_| self.types == 0)
             .map(|(at, why)| (at, Rejection::Unreserved(why)))
             .or_else(|| stop(kind, self.typescript, self.tokens))
             .map(|(at, why)| Stop::at(at, why))

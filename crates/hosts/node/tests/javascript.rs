@@ -18,12 +18,12 @@ fn built() -> (PathBuf, PathBuf) {
         "--package",
         "rsvelte_command_line",
         "--package",
-        "rsvelte_svelte_typescript_projection",
+        "rsvelte_content_mapper",
         "--lib",
         "--bin",
         "rsvelte",
         "--bin",
-        "rsvelte-svelte-content-mapper",
+        "rsvelte-content-mapper",
         "--message-format=json-render-diagnostics",
     ]);
     if !cfg!(debug_assertions) {

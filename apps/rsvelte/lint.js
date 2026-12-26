@@ -11,5 +11,5 @@ import binding from './binding.js';
  * @returns {Promise<import('./lint.d.ts').Diagnostic[]>}
  */
 export async function lint(fileName, sourceText, config = {}) {
-	return JSON.parse(binding.lint(fileName, sourceText, JSON.stringify(config)));
+	return JSON.parse(await binding.lint(fileName, sourceText, JSON.stringify(config)));
 }
