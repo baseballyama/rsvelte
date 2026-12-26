@@ -1,4 +1,4 @@
-# svelte.compileModule/client: 5656 match
+# svelte.compileModule/client: 5659 match
 svelte/bits-ui/docs/src/lib/utils/use-toc.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/utils/key.svelte.ts	mismatch
 svelte/networking-toolbox/src/lib/composables/useValidation.svelte.ts	mismatch
@@ -103,7 +103,6 @@ svelte/rsvelte-tests-core-3/ts_namespace_3244/compile_module_rejects_every_names
 svelte/rsvelte-tests-core-3/with_statement_strict_mode/with_statement_in_svelte_js_module_is_rejected/bceff6930784d387.svelte.js	js-equivalent
 svelte/rsvelte/errors/js_parse_error_parenthesized_statement.svelte.js	js-equivalent
 svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte.js	js-equivalent
-svelte/rsvelte/pattern/adversarial/typescript/ts-enum-namespace-module.svelte.ts	mismatch
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	js-equivalent
 svelte/rsvelte/pattern/module-top-level-return.svelte.ts	js-equivalent
 svelte/shadcn-svelte/docs/src/lib/hooks/use-mutation-observer.svelte.ts	mismatch
@@ -342,11 +341,11 @@ svelte/typescript/expressions/unaryOperators/decrementOperator/decrementOperator
 svelte/typescript/expressions/unaryOperators/decrementOperator/decrementOperatorWithNumberTypeInvalidOperations.svelte.ts	js-equivalent
 svelte/typescript/expressions/unaryOperators/decrementOperator/decrementOperatorWithUnsupportedBooleanType.svelte.ts	js-equivalent
 svelte/typescript/expressions/unaryOperators/decrementOperator/decrementOperatorWithUnsupportedStringType.svelte.ts	js-equivalent
-svelte/typescript/expressions/unaryOperators/deleteOperator/deleteOperatorWithAnyOtherType.svelte.ts	mismatch
-svelte/typescript/expressions/unaryOperators/deleteOperator/deleteOperatorWithBooleanType.svelte.ts	mismatch
+svelte/typescript/expressions/unaryOperators/deleteOperator/deleteOperatorWithAnyOtherType.svelte.ts	unexpected
+svelte/typescript/expressions/unaryOperators/deleteOperator/deleteOperatorWithBooleanType.svelte.ts	unexpected
 svelte/typescript/expressions/unaryOperators/deleteOperator/deleteOperatorWithEnumType.svelte.ts	unexpected
-svelte/typescript/expressions/unaryOperators/deleteOperator/deleteOperatorWithNumberType.svelte.ts	mismatch
-svelte/typescript/expressions/unaryOperators/deleteOperator/deleteOperatorWithStringType.svelte.ts	mismatch
+svelte/typescript/expressions/unaryOperators/deleteOperator/deleteOperatorWithNumberType.svelte.ts	unexpected
+svelte/typescript/expressions/unaryOperators/deleteOperator/deleteOperatorWithStringType.svelte.ts	unexpected
 svelte/typescript/expressions/unaryOperators/incrementOperator/incrementOperatorWithEnumTypeInvalidOperations.svelte.ts	js-equivalent
 svelte/typescript/expressions/unaryOperators/incrementOperator/incrementOperatorWithNumberTypeInvalidOperations.svelte.ts	js-equivalent
 svelte/typescript/expressions/unaryOperators/incrementOperator/incrementOperatorWithUnsupportedBooleanType.svelte.ts	js-equivalent
@@ -484,7 +483,7 @@ svelte/typescript/types/objectTypeLiteral/callSignatures/restParametersOfNonArra
 svelte/typescript/types/objectTypeLiteral/methodSignatures/objectTypesWithOptionalProperties.svelte.ts	refused
 svelte/typescript/types/rest/objectRestPropertyMustBeLast.svelte.ts	js-equivalent
 svelte/typescript/types/specifyingTypes/predefinedTypes/objectTypesWithPredefinedTypesAsName.svelte.ts	refused
-svelte/typescript/types/specifyingTypes/typeQueries/typeofANonExportedType.svelte.ts	mismatch
-svelte/typescript/types/specifyingTypes/typeQueries/typeofAnExportedType.svelte.ts	mismatch
+svelte/typescript/types/specifyingTypes/typeQueries/typeofANonExportedType.svelte.ts	unexpected
+svelte/typescript/types/specifyingTypes/typeQueries/typeofAnExportedType.svelte.ts	unexpected
 svelte/typescript/types/stringLiteral/stringLiteralTypesInVariableDeclarations01.svelte.ts	js-equivalent
 svelte/typescript/types/typeParameters/typeArgumentLists/instantiationExpressions.svelte.ts	refused
