@@ -71,9 +71,9 @@ npx @rsvelte/cli typecheck</code
 	<div>
 		<h3>JavaScript functions</h3>
 		<p>
-			<a href={resolve('/guide') + '#functions'}
-				>Call the compiler, linter, formatter and type checker</a
-			>
+			<a href={resolve('/guide') + '#functions'}>
+				Call the compiler, linter, formatter and type checker
+			</a>
 			from your own Node scripts.
 		</p>
 	</div>
