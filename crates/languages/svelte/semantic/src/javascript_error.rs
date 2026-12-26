@@ -12,8 +12,8 @@ use crate::resolve::Resolution;
 
 /// The first error acorn throws while upstream parses the scripts.
 ///
-/// That is where it stops in syntax oxc parsed, a name it declares twice that oxc lets TypeScript
-/// declare again, or what oxc's checker rejects after the parser, whichever comes first. Where
+/// That is where it stops in syntax oxc parsed, a name it declares or exports twice that oxc lets
+/// TypeScript repeat, or what oxc's checker rejects after the parser, whichever comes first. Where
 /// acorn stops is its own verdict, so it wins over a checker's error at the same place.
 #[must_use]
 pub fn first(res: &Resolution) -> Option<SyntaxError> {
@@ -126,7 +126,8 @@ fn first_of<'s>(
                 (error.clone(), redeclared.then_some(semantic))
             });
         let redeclared = (semantic.acorn_redeclaration()).map(|error| (error, Some(semantic)));
-        checked.chain(redeclared)
+        let exported_again = (semantic.acorn_duplicate_export()).map(|error| (error, None));
+        checked.chain(redeclared).chain(exported_again)
     });
     // The first rejection outside the programs is kept apart, as one in a program can hide it.
     (tree.acorn_rejection().into_iter())
