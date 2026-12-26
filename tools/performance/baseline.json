@@ -1,7 +1,7 @@
 {
 	"population": {
 		"documents": 52833,
-		"source_bytes": 67298283,
+		"source_bytes": 67297872,
 		"tasks": [
 			"ts.compile/default",
 			"ts.format/default",
@@ -32,19 +32,19 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 54290969,
-	"alloc_bytes": 13418621422,
+	"allocs": 54280623,
+	"alloc_bytes": 13417620218,
 	"peak_live_growth_bytes": 5224474,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
-			"calls": 14785,
-			"allocs": 53544,
-			"alloc_bytes": 9637931
+			"calls": 14784,
+			"allocs": 53542,
+			"alloc_bytes": 9637799
 		},
 		"js.print": {
 			"calls": 248487,
-			"allocs": 1779819,
-			"alloc_bytes": 1104181146
+			"allocs": 1779913,
+			"alloc_bytes": 1104242250
 		},
 		"no-unused-vars": {
 			"calls": 35545,
@@ -98,8 +98,8 @@
 		},
 		"svelte.compileModule.read": {
 			"calls": 6378,
-			"allocs": 212254,
-			"alloc_bytes": 62965565
+			"allocs": 201925,
+			"alloc_bytes": 61942409
 		},
 		"svelte.compileModule/client": {
 			"calls": 6378,
@@ -193,13 +193,13 @@
 		},
 		"svelte.lower.client": {
 			"calls": 148194,
-			"allocs": 21276091,
-			"alloc_bytes": 1748554606
+			"allocs": 21276055,
+			"alloc_bytes": 1748547520
 		},
 		"svelte.lower.server": {
 			"calls": 114206,
-			"allocs": 9164315,
-			"alloc_bytes": 669359176
+			"allocs": 9164279,
+			"alloc_bytes": 669352090
 		},
 		"svelte.output_identity": {
 			"calls": 35053,
@@ -413,23 +413,23 @@
 		},
 		"ts.compile/default": {
 			"calls": 15066,
-			"allocs": 129039,
-			"alloc_bytes": 478896672
+			"allocs": 129034,
+			"alloc_bytes": 478879232
 		},
 		"ts.format/default": {
 			"calls": 15066,
-			"allocs": 664526,
-			"alloc_bytes": 111828314
+			"allocs": 664507,
+			"alloc_bytes": 111826242
 		},
 		"ts.lint/default": {
 			"calls": 15066,
-			"allocs": 257176,
-			"alloc_bytes": 208527596
+			"allocs": 257157,
+			"alloc_bytes": 208521820
 		},
 		"ts.tree": {
 			"calls": 15066,
-			"allocs": 73140,
-			"alloc_bytes": 17181396
+			"allocs": 73146,
+			"alloc_bytes": 17181836
 		},
 		"vuelte.check": {
 			"calls": 70360,
@@ -458,14 +458,14 @@
 		}
 	},
 	"instructions": {
-		"arm64-linux": 5832671310
+		"arm64-linux": 5831830602
 	},
 	"load_instructions": {
-		"arm64-linux": 201195105
+		"arm64-linux": 201206428
 	},
 	"instruction_sample": {
 		"every": 20,
 		"documents": 2638,
-		"source_bytes": 3018127
+		"source_bytes": 3017716
 	}
 }

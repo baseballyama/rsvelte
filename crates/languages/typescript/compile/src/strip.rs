@@ -120,7 +120,7 @@ pub(crate) fn is_type_only_element(element: &ClassElement<'_>) -> bool {
         ClassElement::PropertyDefinition(p) => {
             p.declare || p.r#type != PropertyDefinitionType::PropertyDefinition
         }
-        ClassElement::AccessorProperty(p) => p.r#type.is_abstract(),
+        ClassElement::AccessorProperty(p) => p.declare || p.r#type.is_abstract(),
         ClassElement::StaticBlock(_) => false,
     }
 }
@@ -319,6 +319,17 @@ pub(crate) fn is_erased_statement(statement: &Statement<'_>) -> bool {
     is_type_declaration(statement)
         || is_erased_module_syntax(statement)
         || is_ambient_enum(statement)
+        || is_type_only_import_alias(statement)
+}
+
+/// Whether `statement` is `import type A = B.C`, exported or not, which TypeScript's emit removes
+/// and upstream's own stripping keeps.
+fn is_type_only_import_alias(statement: &Statement<'_>) -> bool {
+    let declaration = match statement {
+        Statement::ExportDeclaration(export) => Some(&export.declaration),
+        statement => statement.as_declaration(),
+    };
+    matches!(declaration, Some(Declaration::TSImportEqualsDeclaration(it)) if it.import_kind.is_type())
 }
 
 /// Whether `statement` is an enum that `declare` makes ambient, exported or not.

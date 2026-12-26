@@ -160,8 +160,11 @@ impl<'a> Visit<'a> for Finder {
         self.found(Feature::Decorator, it.span);
     }
 
+    // A `declare` accessor is an error TypeScript's emit erases with the member.
     fn visit_accessor_property(&mut self, it: &AccessorProperty<'a>) {
-        self.found(Feature::Accessor, it.span);
+        if !it.declare {
+            self.found(Feature::Accessor, it.span);
+        }
     }
 
     fn visit_method_definition(&mut self, it: &MethodDefinition<'a>) {
