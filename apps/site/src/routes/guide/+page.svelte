@@ -36,9 +36,9 @@
 </p>
 
 <p>
-	Name more than one command to run them together, for example in continuous integration. <code
-		>format</code
-	>
+	Name more than one command to run them together, for example in continuous integration. <code>
+		format
+	</code>
 	runs first, and <code>--check</code> applies to it alone. The run exits with the worst of the
 	<a href="#exit">exit codes</a>:
 </p>
@@ -99,11 +99,11 @@
 
 <p>
 	<code>format</code> is <a href="https://oxc.rs/docs/guide/usage/formatter">oxfmt</a>, the
-	formatter of the oxc project, with a built-in Svelte formatter. It accepts oxfmt's options (<code
-		>rsvelte format --help</code
-	>). It reads its settings from <code>.oxfmtrc.json</code> or <code>oxfmt.config.ts</code>, which
-	it runs with <code>node</code>, and from <code>.editorconfig</code>. It reads the files to skip
-	from <code>.prettierignore</code>. With <code>--check</code>, it writes nothing and lists the
+	formatter of the oxc project, with a built-in Svelte formatter. It accepts oxfmt's options (<code>
+		rsvelte format --help
+	</code>). It reads its settings from <code>.oxfmtrc.json</code> or <code>oxfmt.config.ts</code>,
+	which it runs with <code>node</code>, and from <code>.editorconfig</code>. It reads the files to
+	skip from <code>.prettierignore</code>. With <code>--check</code>, it writes nothing and lists the
 	files that need formatting.
 </p>
 
@@ -114,9 +114,9 @@
 </p>
 
 <p>
-	Its Svelte formatter takes every option that oxfmt passes to prettier-plugin-svelte. It applies <code
-		>sortImports</code
-	>, <code>jsdoc</code> and <code>sortTailwindcss</code> to Svelte files as oxfmt does.
+	Its Svelte formatter takes every option that oxfmt passes to prettier-plugin-svelte. It applies <code>
+		sortImports
+	</code>, <code>jsdoc</code> and <code>sortTailwindcss</code> to Svelte files as oxfmt does.
 	<code>sortTailwindcss</code>
 	needs <code>prettier-plugin-tailwindcss</code> 0.8 or later in the project.
 	<code>"svelte": false</code>
@@ -203,8 +203,9 @@ npm install --save-dev @typescript/native-preview   # 7.1 or newer`}</code
 	unknown key is an error.
 	<a
 		href="https://github.com/baseballyama/rsvelte/blob/main/crates/hosts/configuration_loading/README.md"
-		>The configuration reference</a
-	> lists every option.
+	>
+		The configuration reference
+	</a> lists every option.
 </p>
 
 <h2 id="exit">Exit codes</h2>
@@ -254,9 +255,9 @@ npm install --save-dev @typescript/native-preview   # 7.1 or newer`}</code
 
 <p>
 	Vite's Svelte plugin,
-	<a href="https://github.com/sveltejs/vite-plugin-svelte"
-		><code>@sveltejs/vite-plugin-svelte</code></a
-	>
+	<a href="https://github.com/sveltejs/vite-plugin-svelte">
+		<code>@sveltejs/vite-plugin-svelte</code>
+	</a>
 	7.4.0 or later, takes a compiler in place of <code>svelte/compiler</code>. It uses the compiler
 	for
 	<code>vite build</code> and for the development server, hot updates included:
@@ -339,9 +340,9 @@ const typeErrors = await check('src/App.svelte', source);`}</code
 	the editor and your scripts use the same version. This section describes version 0.8 of the
 	extension. The Visual Studio Marketplace and Open VSX still have version 0.7, which has its own
 	language server. To use version 0.8,
-	<a href="https://github.com/baseballyama/rsvelte/blob/main/apps/vscode/README.md#develop"
-		>build it from the repository</a
-	>.
+	<a href="https://github.com/baseballyama/rsvelte/blob/main/apps/vscode/README.md#develop">
+		build it from the repository
+	</a>.
 </p>
 
 <p>Version 0.8 offers:</p>
@@ -364,9 +365,9 @@ const typeErrors = await check('src/App.svelte', source);`}</code
 
 <p>
 	It replaces the official Svelte extension. Disable that one, or each problem shows twice. The
-	<a href="https://github.com/baseballyama/rsvelte/blob/main/apps/vscode/README.md"
-		>extension's README</a
-	> lists its settings and commands.
+	<a href="https://github.com/baseballyama/rsvelte/blob/main/apps/vscode/README.md">
+		extension's README
+	</a> lists its settings and commands.
 </p>
 
 <p>
