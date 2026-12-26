@@ -1,7 +1,7 @@
 //! Declarations, and the values of custom properties.
 
 use super::{Body, NONE, Parsed, Parser};
-use crate::language_service::scanner::TokenType;
+use crate::language_service::scanner::{Dialect, TokenType};
 use crate::language_service::tree::{NodeId, NodeType, ParseError};
 
 impl Parser<'_> {
@@ -10,6 +10,9 @@ impl Parser<'_> {
         stop: Option<&[TokenType]>,
         standalone: bool,
     ) -> Parsed {
+        if self.dialect == Dialect::Scss {
+            return self.scss_declaration(stop);
+        }
         if let Some(custom) = self.try_parse_custom_property_declaration(stop, standalone) {
             return Some(custom);
         }
@@ -41,7 +44,7 @@ impl Parser<'_> {
         Some(self.finish(node))
     }
 
-    fn try_parse_custom_property_declaration(
+    pub(super) fn try_parse_custom_property_declaration(
         &mut self,
         stop: Option<&[TokenType]>,
         standalone: bool,
@@ -179,17 +182,24 @@ impl Parser<'_> {
         None
     }
 
-    fn parse_property(&mut self) -> Parsed {
+    pub(super) fn parse_property(&mut self) -> Parsed {
         let node = self.create(NodeType::Property);
         let mark = self.mark();
         if (self.accept_delim("*") || self.accept_delim("_")) && self.has_whitespace() {
             self.restore_at_mark(mark);
             return None;
         }
-        let identifier = self.parse_ident();
+        let identifier = self.parse_property_identifier();
         if self.tree.set(node, identifier, None) {
             return Some(self.finish(node));
         }
         None
+    }
+
+    fn parse_property_identifier(&mut self) -> Parsed {
+        if self.dialect == Dialect::Less {
+            return self.less_property_identifier(false);
+        }
+        self.parse_ident()
     }
 }

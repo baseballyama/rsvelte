@@ -1,26 +1,29 @@
-//! `vscode-css-languageservice`'s CSS `Parser`, which builds its nodes and marks its parse errors
-//! as it recovers from them. Its methods keep upstream's names and order.
+//! `vscode-css-languageservice`'s CSS `Parser`, with its `SCSSParser` and `LESSParser`, which
+//! build their nodes and mark their parse errors as they recover from them. The methods keep
+//! upstream's names and order; a method SCSS or Less overrides turns to their module first.
 
 use std::borrow::Cow;
 
 use rsvelte_kernel::source::positions::Span;
 
-use super::scanner::{Scanner, Token, TokenType};
+use super::scanner::{Dialect, Scanner, Token, TokenType};
 use super::tree::{NodeId, NodeType, ParseError, Tree};
 
 mod at_rules;
 mod conditions;
 mod declarations;
+mod less;
+mod scss;
 mod selectors;
 mod values;
 
 #[cfg(test)]
 mod tests;
 
-/// Parses `span` of `source` as a style sheet.
+/// Parses `span` of `source` as a style sheet in `dialect`.
 #[must_use]
-pub fn parse(source: &str, span: Span) -> Tree {
-    let mut scanner = Scanner::new(source, span);
+pub fn parse(source: &str, span: Span, dialect: Dialect) -> Tree {
+    let mut scanner = Scanner::new(source, span).with_dialect(dialect);
     let token = scanner.scan();
     let mut parser = Parser {
         scanner,
@@ -28,6 +31,7 @@ pub fn parse(source: &str, span: Span) -> Tree {
         prev: None,
         last_error: None,
         tree: Tree::default(),
+        dialect,
     };
     parser.parse_stylesheet();
     parser.tree
@@ -42,6 +46,7 @@ struct Parser<'a> {
     /// The token of the last error, which gets no second one.
     last_error: Option<u32>,
     tree: Tree,
+    dialect: Dialect,
 }
 
 #[derive(Clone, Copy)]
@@ -65,9 +70,23 @@ enum Body {
     Page,
     Statement,
     Container(bool),
+    /// SCSS's `@function` body.
+    Function,
+    /// A keyframe selector or a rule set's declaration: SCSS's `@include` content, Less's
+    /// detached rule set.
+    KeyframeOrRuleSet,
+    /// Less's mixin body.
+    Mixin,
 }
 
 const NONE: &[TokenType] = &[];
+
+/// `/^[\w-]/`.
+fn starts_with_word_char(text: &str) -> bool {
+    text.bytes()
+        .next()
+        .is_some_and(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+}
 
 impl<'a> Parser<'a> {
     fn text(&self) -> Cow<'a, str> {
@@ -167,6 +186,33 @@ impl<'a> Parser<'a> {
         false
     }
 
+    fn accept_keyword(&mut self, text: &str) -> bool {
+        if self.peek_keyword(text) {
+            self.consume_token();
+            return true;
+        }
+        false
+    }
+
+    /// `acceptRegexp`: accepts a token of any type whose text `matches`.
+    fn accept_matching(&mut self, matches: impl Fn(&str) -> bool) -> bool {
+        if matches(&self.text()) {
+            self.consume_token();
+            return true;
+        }
+        false
+    }
+
+    /// `try`: what `parse` gives, or none and the parser where it was.
+    fn attempt(&mut self, parse: impl FnOnce(&mut Self) -> Parsed) -> Parsed {
+        let mark = self.mark();
+        let parsed = parse(self);
+        if parsed.is_none() {
+            self.restore_at_mark(mark);
+        }
+        parsed
+    }
+
     fn accept_unquoted_string(&mut self) -> bool {
         let position = self.scanner.position();
         self.scanner.go_back_to(self.token.offset);
@@ -204,6 +250,9 @@ impl<'a> Parser<'a> {
     }
 
     fn finish(&mut self, node: NodeId) -> NodeId {
+        if self.tree.get(node).is_list {
+            return node;
+        }
         if let Some(prev) = self.prev {
             let end = i64::from(prev.end());
             let node = self.tree.get_mut(node);
@@ -234,7 +283,7 @@ impl<'a> Parser<'a> {
     }
 
     fn mark_error(&mut self, node: NodeId, error: ParseError) {
-        if self.last_error != Some(self.token.id) {
+        if self.last_error != Some(self.token.id) && !self.tree.get(node).is_list {
             let span = self.token.span();
             self.tree
                 .get_mut(node)
@@ -309,6 +358,11 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_stylesheet_statement(&mut self, nested: bool) -> Parsed {
+        match self.dialect {
+            Dialect::Standard => {}
+            Dialect::Scss => return self.scss_stylesheet_statement(nested),
+            Dialect::Less => return self.less_stylesheet_statement(nested),
+        }
         if self.peek(TokenType::AtKeyword) {
             return self.parse_stylesheet_at_statement(nested);
         }
@@ -373,6 +427,11 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_rule_set_declaration(&mut self) -> Parsed {
+        match self.dialect {
+            Dialect::Standard => {}
+            Dialect::Scss => return self.scss_rule_set_declaration(),
+            Dialect::Less => return self.less_rule_set_declaration(),
+        }
         if self.peek(TokenType::AtKeyword) {
             return self.parse_rule_set_declaration_at_statement();
         }
@@ -384,13 +443,21 @@ impl<'a> Parser<'a> {
     }
 
     fn needs_semicolon_after(&self, node: NodeId) -> bool {
-        matches!(
-            self.tree.get(node).kind,
-            NodeType::MediaQuery
-                | NodeType::Import
-                | NodeType::CustomPropertyDeclaration
-                | NodeType::Declaration
-        )
+        let node = self.tree.get(node);
+        let holds = |kind| (node.children.iter()).any(|&child| self.tree.get(child).kind == kind);
+        match node.kind {
+            NodeType::ExtendsReference
+            | NodeType::MixinContentReference
+            | NodeType::ReturnStatement
+            | NodeType::MediaQuery
+            | NodeType::Debug
+            | NodeType::Import
+            | NodeType::CustomPropertyDeclaration => true,
+            NodeType::VariableDeclaration => !node.detached,
+            NodeType::MixinReference => !holds(NodeType::MixinContentDeclaration),
+            NodeType::Declaration => !holds(NodeType::NestedProperties),
+            _ => false,
+        }
     }
 
     /// The declarations of a body, as `body` reads each.
@@ -399,6 +466,9 @@ impl<'a> Parser<'a> {
             Body::RuleSet => self.parse_rule_set_declaration(),
             Body::KeyframeSelector => self.parse_keyframe_selector(),
             Body::Declaration => self.parse_declaration(None, false),
+            Body::Media(nested) if self.dialect == Dialect::Less => {
+                self.less_media_declaration(nested)
+            }
             Body::StartingStyle(nested)
             | Body::Layer(nested)
             | Body::Supports(nested)
@@ -409,6 +479,13 @@ impl<'a> Parser<'a> {
                 .parse_page_margin_box()
                 .or_else(|| self.parse_rule_set_declaration()),
             Body::Statement => self.parse_stylesheet_statement(false),
+            Body::Function => self.scss_function_body_declaration(),
+            Body::KeyframeOrRuleSet => self
+                .try_parse_keyframe_selector()
+                .or_else(|| self.parse_rule_set_declaration()),
+            Body::Mixin => self
+                .parse_font_face()
+                .or_else(|| self.parse_rule_set_declaration()),
         }
     }
 

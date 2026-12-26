@@ -21,4 +21,5 @@ mod typescript_grammar;
 mod typescript_in_javascript;
 mod unassignable_target;
 mod unreserved_words;
+mod unterminated_template;
 mod whitespace;

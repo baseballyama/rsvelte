@@ -32,8 +32,8 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 54719400,
-	"alloc_bytes": 13486402611,
+	"allocs": 54393728,
+	"alloc_bytes": 13438193737,
 	"peak_live_growth_bytes": 5224466,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
@@ -58,13 +58,13 @@
 		},
 		"svelte.compile.sourcemap/client": {
 			"calls": 37717,
-			"allocs": 201554,
-			"alloc_bytes": 45764224
+			"allocs": 199212,
+			"alloc_bytes": 45502096
 		},
 		"svelte.compile.sourcemap/server": {
 			"calls": 37717,
-			"allocs": 202597,
-			"alloc_bytes": 42290924
+			"allocs": 200255,
+			"alloc_bytes": 42028796
 		},
 		"svelte.compile.warnings": {
 			"calls": 75434,
@@ -73,28 +73,28 @@
 		},
 		"svelte.compile/client": {
 			"calls": 37717,
-			"allocs": 136610,
-			"alloc_bytes": 26295135
+			"allocs": 134268,
+			"alloc_bytes": 26033007
 		},
 		"svelte.compile/client-dev": {
 			"calls": 37717,
-			"allocs": 140750,
-			"alloc_bytes": 27275299
+			"allocs": 138408,
+			"alloc_bytes": 27013171
 		},
 		"svelte.compile/client-hmr": {
 			"calls": 37717,
-			"allocs": 140750,
-			"alloc_bytes": 27275299
+			"allocs": 138408,
+			"alloc_bytes": 27013171
 		},
 		"svelte.compile/server": {
 			"calls": 37717,
-			"allocs": 136622,
-			"alloc_bytes": 26296351
+			"allocs": 134280,
+			"alloc_bytes": 26034223
 		},
 		"svelte.compile/server-dev": {
 			"calls": 37717,
-			"allocs": 140762,
-			"alloc_bytes": 27276515
+			"allocs": 138420,
+			"alloc_bytes": 27014387
 		},
 		"svelte.compileModule.read": {
 			"calls": 6364,
@@ -143,8 +143,8 @@
 		},
 		"svelte.format/default": {
 			"calls": 37717,
-			"allocs": 2711682,
-			"alloc_bytes": 505348734
+			"allocs": 2404746,
+			"alloc_bytes": 459236884
 		},
 		"svelte.lint.legacy_reactivity": {
 			"calls": 595,
@@ -183,8 +183,8 @@
 		},
 		"svelte.lint/default": {
 			"calls": 37717,
-			"allocs": 232450,
-			"alloc_bytes": 33342118
+			"allocs": 230108,
+			"alloc_bytes": 33079990
 		},
 		"svelte.lower.client": {
 			"calls": 147956,
@@ -453,10 +453,10 @@
 		}
 	},
 	"instructions": {
-		"arm64-linux": 5855896751
+		"arm64-linux": 5805550162
 	},
 	"load_instructions": {
-		"arm64-linux": 201346109
+		"arm64-linux": 201361194
 	},
 	"instruction_sample": {
 		"every": 20,

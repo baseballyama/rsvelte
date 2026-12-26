@@ -70,32 +70,33 @@ impl Semantic {
         tree: Tree,
         build: impl for<'a> FnOnce(&'a Tree, SemanticBuilder<'a>) -> SemanticBuilderReturn<'a>,
     ) -> Self {
-        Self::analyze(tree, true, build)
+        Self::analyze(tree, (true, true), build)
     }
 
-    /// [`Self::build`] for a reader of the errors alone, whose analysis builds the node store
-    /// only when an error or a name declared twice needs it.
+    /// [`Self::build`] for a reader of the errors alone, whose analysis records no references
+    /// and builds the node store only when an error or a name declared twice needs it.
     fn errors_of(
         tree: Tree,
         build: impl for<'a> Fn(&'a Tree, SemanticBuilder<'a>) -> SemanticBuilderReturn<'a>,
     ) -> Self {
-        let semantic = Self::analyze(tree.clone(), false, &build);
+        let semantic = Self::analyze(tree.clone(), (false, false), &build);
         if !semantic.analyzed().needs_nodes {
             return semantic;
         }
         // Gives the scoping arena back before the analysis that replaces it takes one.
         drop(semantic);
-        Self::analyze(tree, true, build)
+        Self::analyze(tree, (true, false), build)
     }
 
     fn analyze(
         tree: Tree,
-        nodes: bool,
+        (nodes, references): (bool, bool),
         build: impl for<'a> FnOnce(&'a Tree, SemanticBuilder<'a>) -> SemanticBuilderReturn<'a>,
     ) -> Self {
         Self(cell::Cell::new(tree, |tree| {
             let builder = Self::builder()
                 .with_build_nodes(nodes)
+                .with_references(references)
                 .with_scoping_allocator(SCOPINGS.take());
             let analysis = build(tree, builder);
             let needs_nodes = !nodes

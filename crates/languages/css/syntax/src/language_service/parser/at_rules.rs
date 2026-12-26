@@ -1,6 +1,6 @@
 use super::{Body, NONE, Parsed, Parser};
-use crate::language_service::scanner::TokenType;
-use crate::language_service::tree::{NodeType, ParseError};
+use crate::language_service::scanner::{Dialect, TokenType};
+use crate::language_service::tree::{NodeId, NodeType, ParseError};
 
 /// `languageFacts.pageBoxDirectives`.
 const PAGE_BOX_DIRECTIVES: [&str; 16] = [
@@ -24,35 +24,50 @@ const PAGE_BOX_DIRECTIVES: [&str; 16] = [
 
 impl Parser<'_> {
     pub(super) fn parse_import(&mut self) -> Parsed {
+        match self.dialect {
+            Dialect::Standard => {}
+            Dialect::Scss => return self.scss_import(),
+            Dialect::Less => return self.less_import(),
+        }
         if !self.peek_keyword("@import") {
             return None;
         }
         let node = self.create(NodeType::Import);
         self.consume_token();
-        let uri = self.parse_uri_literal();
-        if !self.add(node, uri) {
-            let string = self.parse_string_literal();
-            if !self.add(node, string) {
-                return Some(self.finish_error(node, ParseError::UriOrStringExpected));
-            }
+        if !self.add_uri_or_string(node) {
+            return Some(self.finish_error(node, ParseError::UriOrStringExpected));
         }
+        Some(self.complete_parse_import(node))
+    }
+
+    /// Adds the `url()` or the string at the parser to `node`.
+    pub(super) fn add_uri_or_string(&mut self, node: NodeId) -> bool {
+        let uri = self.parse_uri_literal();
+        if self.add(node, uri) {
+            return true;
+        }
+        let string = self.parse_string_literal();
+        self.add(node, string)
+    }
+
+    pub(super) fn complete_parse_import(&mut self, node: NodeId) -> NodeId {
         if self.accept_ident("layer") && self.accept(TokenType::ParenthesisL) {
             let name = self.parse_layer_name();
             if !self.add(node, name) {
-                return Some(self.finish_resync(
+                return self.finish_resync(
                     node,
                     ParseError::IdentifierExpected,
                     &[TokenType::SemiColon],
                     NONE,
-                ));
+                );
             }
             if !self.accept(TokenType::ParenthesisR) {
-                return Some(self.finish_resync(
+                return self.finish_resync(
                     node,
                     ParseError::RightParenthesisExpected,
                     &[TokenType::ParenthesisR],
                     NONE,
-                ));
+                );
             }
         }
         if self.accept_ident("supports") && self.accept(TokenType::ParenthesisL) {
@@ -61,19 +76,19 @@ impl Parser<'_> {
                 .or_else(|| Some(self.parse_supports_condition()));
             self.add(node, condition);
             if !self.accept(TokenType::ParenthesisR) {
-                return Some(self.finish_resync(
+                return self.finish_resync(
                     node,
                     ParseError::RightParenthesisExpected,
                     &[TokenType::ParenthesisR],
                     NONE,
-                ));
+                );
             }
         }
         if !self.peek(TokenType::SemiColon) && !self.peek(TokenType::Eof) {
             let list = self.parse_media_query_list();
             self.tree.set(node, Some(list), None);
         }
-        Some(self.finish(node))
+        self.finish(node)
     }
 
     pub(super) fn parse_namespace(&mut self) -> Parsed {
@@ -145,7 +160,7 @@ impl Parser<'_> {
         // Upstream's test for `@-ms-keyframes` reads the text before the parse sets it, so it
         // never marks `UnknownKeyword`.
         self.tree.set(node, Some(keyword), Some(0));
-        let identifier = self.parse_ident();
+        let identifier = self.parse_keyframe_ident();
         if !self.tree.set(node, identifier, Some(0)) {
             return Some(self.finish_resync(
                 node,
@@ -157,7 +172,25 @@ impl Parser<'_> {
         Some(self.parse_body(node, Body::KeyframeSelector))
     }
 
+    fn parse_keyframe_ident(&mut self) -> Parsed {
+        if self.dialect == Dialect::Less {
+            return self
+                .parse_ident()
+                .or_else(|| self.less_variable(false, false));
+        }
+        self.parse_ident()
+    }
+
     pub(super) fn parse_keyframe_selector(&mut self) -> Parsed {
+        match self.dialect {
+            Dialect::Standard => {}
+            Dialect::Scss => return self.scss_keyframe_selector(),
+            Dialect::Less => {
+                if let Some(mixin) = self.less_detached_rule_set_mixin() {
+                    return Some(mixin);
+                }
+            }
+        }
         let node = self.create(NodeType::KeyframeSelector);
         let mut content = false;
         let identifier = self.parse_ident();
@@ -182,6 +215,41 @@ impl Parser<'_> {
             if !content {
                 return Some(self.finish_error(node, ParseError::PercentageExpected));
             }
+        }
+        Some(self.parse_body(node, Body::RuleSet))
+    }
+
+    pub(super) fn try_parse_keyframe_selector(&mut self) -> Parsed {
+        let node = self.create(NodeType::KeyframeSelector);
+        let mark = self.mark();
+        let mut content = false;
+        let identifier = self.parse_ident();
+        if self.add(node, identifier) {
+            content = true;
+        }
+        if self.accept(TokenType::Percentage) {
+            content = true;
+        }
+        if !content {
+            return None;
+        }
+        while self.accept(TokenType::Comma) {
+            content = false;
+            let identifier = self.parse_ident();
+            if self.add(node, identifier) {
+                content = true;
+            }
+            if self.accept(TokenType::Percentage) {
+                content = true;
+            }
+            if !content {
+                self.restore_at_mark(mark);
+                return None;
+            }
+        }
+        if !self.peek(TokenType::CurlyL) {
+            self.restore_at_mark(mark);
+            return None;
         }
         Some(self.parse_body(node, Body::RuleSet))
     }
@@ -295,7 +363,7 @@ impl Parser<'_> {
         Some(self.parse_body(node, Body::Scope))
     }
 
-    fn parse_scope_limits(&mut self) -> crate::language_service::tree::NodeId {
+    fn parse_scope_limits(&mut self) -> NodeId {
         let node = self.create(NodeType::Scope);
         if self.accept(TokenType::ParenthesisL) {
             let start = self.parse_scope_selector_list();
