@@ -5142,12 +5142,20 @@
 "svelte.lint" = "upstream bug: svelte/no-unused-svelte-ignore drops the last of several codes when no separator follows it."
 
 ["svelte/rsvelte-tests-core-2/malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2cd944404c6f582d.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 ends a snippet's parameters at the first `)` after the last parameter, here one inside a line comment, so it prints the header cut there and its output does not parse"
 "svelte.check" = "upstream bug: svelte 5.57.3 ends a snippet's parameters at the first `)` it counts in the raw text, here one inside a line comment, and parses them with ` => {}` appended, so it rejects a valid header, which svelte-check reports"
 "svelte.lint" = "upstream bug: svelte 5.57.3 ends a snippet's parameters at the first `)` it counts in the raw text, here one inside a line comment, and parses them with ` => {}` appended, so it rejects a valid header, which svelte/valid-compile reports"
 
 ["svelte/rsvelte-tests-core-2/malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/c5bc4d862a4fa46e.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 ends a snippet's parameters at the first `)` after the last parameter, here one inside a line comment, so it prints the header cut there and its output does not parse"
 "svelte.check" = "upstream bug: svelte 5.57.3 ends a snippet's parameters at the first `)` it counts in the raw text, here one inside a line comment, and parses them with ` => {}` appended, so it rejects a valid header, which svelte-check reports"
 "svelte.lint" = "upstream bug: svelte 5.57.3 ends a snippet's parameters at the first `)` it counts in the raw text, here one inside a line comment, and parses them with ` => {}` appended, so it rejects a valid header, which svelte/valid-compile reports"
+
+["svelte/rsvelte-tests-core-2/malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/4e771fa40bd97617.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 ends a snippet's parameters at the first `)` after the last parameter, here one inside a block comment, so it prints the header cut there and its output does not parse"
+
+["svelte/rsvelte-tests-core-2/malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/edb4326baad78ed4.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 ends a snippet's parameters at the first `)` after the last parameter, here one inside a block comment, so it prints the header cut there and its output does not parse"
 
 ["svelte/rsvelte-tests-core-2/malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/b6bcad46807ea3c1.svelte".skip]
 "svelte.check" = "upstream bug: svelte 5.57.3 ends a snippet's parameters at the first `)` it counts in the raw text, here one inside a string, and parses them with ` => {}` appended, so it rejects a valid header, which svelte-check reports"
