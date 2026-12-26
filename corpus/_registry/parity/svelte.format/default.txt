@@ -682,6 +682,7 @@ svelte/rsvelte/pattern/css/a-markup-comment-right-after-a-rule.svelte	mismatch
 svelte/rsvelte/pattern/css/a-rule-between-markup-comment-tokens.svelte	mismatch
 svelte/rsvelte/pattern/css/lone-markup-comment-tokens.svelte	mismatch
 svelte/rsvelte/pattern/issues/unary-snippet-parameter-default.svelte	refused
+svelte/rsvelte/pattern/type-keyword-declaration-names.svelte	mismatch
 svelte/svelte/packages/svelte/tests/parser-modern/samples/each-block-object-pattern-special-characters/input.svelte	refused
 svelte/svelte/packages/svelte/tests/parser-modern/samples/each-block-object-pattern/input.svelte	refused
 svelte/svelte/packages/svelte/tests/runtime-runes/samples/each-block-default-arg/main.svelte	refused

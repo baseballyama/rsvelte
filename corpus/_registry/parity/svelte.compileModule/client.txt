@@ -1,4 +1,4 @@
-# svelte.compileModule/client: 5661 match
+# svelte.compileModule/client: 5665 match
 svelte/bits-ui/docs/src/lib/utils/use-toc.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/utils/key.svelte.ts	mismatch
 svelte/networking-toolbox/src/lib/composables/useValidation.svelte.ts	mismatch
@@ -177,7 +177,6 @@ svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractAc
 svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractMergedDeclaration.svelte.ts	js-equivalent
 svelte/typescript/classes/classDeclarations/classAndVariableWithSameName.svelte.ts	js-equivalent
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendingOptionalChain.svelte.ts	refused
-svelte/typescript/classes/classDeclarations/classWithPredefinedTypesAsNames.svelte.ts	refused
 svelte/typescript/classes/classStaticBlock/classStaticBlock20.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorParameterProperties2.svelte.ts	unexpected
 svelte/typescript/classes/constructorDeclarations/superCalls/derivedClassConstructorWithoutSuperCall.svelte.ts	js-equivalent
@@ -375,7 +374,6 @@ svelte/typescript/override/override7.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors10.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors7.svelte.ts	js-equivalent
 svelte/typescript/parser/ecmascript5/ArrowFunctionExpressions/parserArrowFunctionExpression1.svelte.ts	refused
-svelte/typescript/parser/ecmascript5/ClassDeclarations/parserClassDeclaration24.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ClassDeclarations/parserClassDeclaration3.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ComputedPropertyNames/parserES5ComputedPropertyName6.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ConstructorDeclarations/parserConstructorDeclaration10.svelte.ts	unexpected
@@ -483,7 +481,6 @@ svelte/typescript/types/objectTypeLiteral/callSignatures/constructSignatureWithA
 svelte/typescript/types/objectTypeLiteral/callSignatures/restParametersOfNonArrayTypes.svelte.ts	js-equivalent
 svelte/typescript/types/objectTypeLiteral/methodSignatures/objectTypesWithOptionalProperties.svelte.ts	refused
 svelte/typescript/types/rest/objectRestPropertyMustBeLast.svelte.ts	js-equivalent
-svelte/typescript/types/specifyingTypes/predefinedTypes/objectTypesWithPredefinedTypesAsName.svelte.ts	refused
 svelte/typescript/types/specifyingTypes/typeQueries/typeofANonExportedType.svelte.ts	js-equivalent
 svelte/typescript/types/specifyingTypes/typeQueries/typeofAnExportedType.svelte.ts	js-equivalent
 svelte/typescript/types/stringLiteral/stringLiteralTypesInVariableDeclarations01.svelte.ts	js-equivalent
