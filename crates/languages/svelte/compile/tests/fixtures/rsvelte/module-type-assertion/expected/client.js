@@ -1,7 +1,7 @@
 import "svelte/internal/init-operations";
 import "svelte/internal/disclose-version";
 import * as $ from "svelte/internal/client";
-export const wrap = (value) => (() => value);
+export const wrap = (value) => () => value;
 const n = "text";
 function f() {
 	return n;

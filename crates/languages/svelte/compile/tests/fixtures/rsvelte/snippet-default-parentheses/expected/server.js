@@ -8,7 +8,7 @@ function unary($$renderer, p = -1) {
 function litp($$renderer, p = 1) {
 	$$renderer.push(`<span>${$.escape(p)}</span>`);
 }
-function arrowp($$renderer, p = (() => 1)) {
+function arrowp($$renderer, p = () => 1) {
 	$$renderer.push(`<span>${$.escape(p)}</span>`);
 }
 function arr($$renderer, p = [1, (2, 3)]) {

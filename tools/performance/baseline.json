@@ -32,8 +32,8 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 54280524,
-	"alloc_bytes": 13417680748,
+	"allocs": 54280443,
+	"alloc_bytes": 13417587302,
 	"peak_live_growth_bytes": 5224474,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
@@ -43,8 +43,8 @@
 		},
 		"js.print": {
 			"calls": 248483,
-			"allocs": 1779982,
-			"alloc_bytes": 1104325412
+			"allocs": 1779901,
+			"alloc_bytes": 1104240478
 		},
 		"no-unused-vars": {
 			"calls": 35545,
@@ -59,12 +59,12 @@
 		"svelte.compile.sourcemap/client": {
 			"calls": 37767,
 			"allocs": 189972,
-			"alloc_bytes": 41611136
+			"alloc_bytes": 41606752
 		},
 		"svelte.compile.sourcemap/server": {
 			"calls": 37767,
 			"allocs": 191015,
-			"alloc_bytes": 38134588
+			"alloc_bytes": 38130460
 		},
 		"svelte.compile.warnings": {
 			"calls": 75534,
@@ -458,10 +458,10 @@
 		}
 	},
 	"instructions": {
-		"arm64-linux": 5805765583
+		"arm64-linux": 5831789300
 	},
 	"load_instructions": {
-		"arm64-linux": 201195794
+		"arm64-linux": 201198384
 	},
 	"instruction_sample": {
 		"every": 20,

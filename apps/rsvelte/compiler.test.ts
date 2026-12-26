@@ -76,6 +76,18 @@ test('a function for css gets the filename and decides as the official compiler 
 	}
 });
 
+test('a function for runes gets the filename, as the official compiler asks it', () => {
+	for (const answer of [true, undefined]) {
+		const asked: string[] = [];
+		const runes = ({ filename }: { filename: string }) => (asked.push(filename), answer);
+		const options = { filename: `${process.cwd()}/src/App.svelte`, runes };
+		const ours = rsvelte.compile(COMPONENT, options);
+		const theirs = official.compile(COMPONENT, options);
+		assert.equal(ast(ours.js.code), ast(theirs.js.code), String(answer));
+		assert.deepEqual(asked, [options.filename, options.filename]);
+	}
+});
+
 test('a filename below rootDir, the working directory by default, is read relative to it', () => {
 	for (const options of [
 		{ filename: `${process.cwd()}/src/App.svelte` },
