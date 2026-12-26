@@ -1,4 +1,4 @@
-# svelte.compile.comments/server: 31878 match
+# svelte.compile.comments/server: 31879 match
 svelte/appwrite-console/src/lib/components/filters/content.svelte	mismatch
 svelte/appwrite-console/src/lib/components/git/repositories.svelte	mismatch
 svelte/appwrite-console/src/lib/components/multiSelectTable.svelte	mismatch
@@ -3766,7 +3766,6 @@ svelte/rsvelte/lint/no-dynamic-slot-name/17-template-and-ternary.svelte	official
 svelte/rsvelte/lint/no-dynamic-slot-name/18-boundary-and-key.svelte	official-rejected
 svelte/rsvelte/lint/no-export-load-in-svelte-module-in-kit-pages/src/routes/08-ts-namespace/+page.svelte	official-rejected
 svelte/rsvelte/lint/no-extra-reactive-curlies/13-options-runes-shorthand.svelte	official-rejected
-svelte/rsvelte/lint/no-ignored-unsubscribe/14-callee-shapes.svelte	mismatch
 svelte/rsvelte/lint/no-inline-styles/14-svelte-special-hosts.svelte	official-rejected
 svelte/rsvelte/lint/no-inline-styles/18-transitions-allowed-default.svelte	official-rejected
 svelte/rsvelte/lint/no-inline-styles/opt-key-allow-transitions-false.svelte	official-rejected

@@ -1,4 +1,4 @@
-# svelte.compile.sourcemap/client: 31839 match
+# svelte.compile.sourcemap/client: 31859 match
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	official-rejected
@@ -210,7 +210,6 @@ svelte/language-tools/packages/svelte2tsx/test/sourcemaps/samples/event-binding/
 svelte/language-tools/packages/svelte2tsx/test/sourcemaps/samples/if-block/input.svelte	official-rejected
 svelte/language-tools/packages/svelte2tsx/test/sourcemaps/samples/import-equal/input.svelte	official-rejected
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/$store-as-directive/input.svelte	official-rejected
-svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/$store-assign/input.svelte	unexpected
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	official-rejected
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/$store-index/input.svelte	official-rejected
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/$store-inside-block-without-braces/input.svelte	official-rejected
@@ -322,7 +321,6 @@ svelte/networking-toolbox/src/routes/diagnostics/http/security/+page.svelte	offi
 svelte/networking-toolbox/src/routes/diagnostics/tls/banner/+page.svelte	missing
 svelte/originui-svelte/src/lib/components/tables/table-12.svelte	mismatch
 svelte/originui-svelte/src/lib/components/tables/table-19.svelte	mismatch
-svelte/primo/src/lib/builder/components/ComponentPreview.svelte	unexpected
 svelte/primo/src/lib/builder/views/modal/Collaboration.svelte	missing
 svelte/primo/src/lib/builder/views/modal/SitePages/Item.svelte	skipped
 svelte/primo/src/lib/builder/views/modal/SitePages/SitePages.svelte	skipped
@@ -948,10 +946,6 @@ svelte/rsvelte-tests-core-2/deferred_error_order/an_earlier_deferred_expression_
 svelte/rsvelte-tests-core-2/deferred_error_order/an_error_in_the_second_script_precedes_the_duplicate_error/f6da568b96254190.svelte	official-rejected
 svelte/rsvelte-tests-core-2/deferred_error_order/deferred_and_eager_mustaches_classify_interface_bodies_identically/463fd7925d85477b.svelte	official-rejected
 svelte/rsvelte-tests-core-2/deferred_error_order/duplicate_script_remains_the_error_without_an_earlier_expression_error/ae3161c29d3403d4.svelte	official-rejected
-svelte/rsvelte-tests-core-2/derived_destructure_nested_default/destructure_assignment_with_reactive_target_still_rewrites/49b0510f358194b2.svelte	unexpected
-svelte/rsvelte-tests-core-2/destructure_rhs_cache_reads_the_visited_value/a_destructures_right_hand_side_is_cached_from_its_visited_read/62f840ce37cd868d.svelte	unexpected
-svelte/rsvelte-tests-core-2/destructure_rhs_cache_reads_the_visited_value/a_destructures_right_hand_side_is_cached_from_its_visited_read/64bc95683031ec9b.svelte	unexpected
-svelte/rsvelte-tests-core-2/destructure_rhs_cache_reads_the_visited_value/a_destructures_right_hand_side_is_cached_from_its_visited_read/81cab6c1c1483eb6.svelte	unexpected
 svelte/rsvelte-tests-core-2/direct_component_parent_3141/a_slot_attribute_below_an_element_is_still_rejected/5d01780c621a7ffe.svelte	official-rejected
 svelte/rsvelte-tests-core-2/direct_component_parent_3141/const_tag_placement_still_separates_the_two/4538b5b50e0bf370.svelte	official-rejected
 svelte/rsvelte-tests-core-2/direct_component_parent_3141/svelte_element_is_not_a_svelte_fragment_parent/012c59bae8486be3.svelte	official-rejected
@@ -1576,8 +1570,6 @@ svelte/rsvelte-tests-core-2/js_whitespace_parser_2561/the_parser_whitespace_set_
 svelte/rsvelte-tests-core-2/js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/fea622b9fe27edd5.svelte	official-rejected
 svelte/rsvelte-tests-core-2/keyframe_percentage_scoping/a_step_under_an_at_rule_scopes_every_element/2a3cfd5ac73bdf57.svelte	skipped
 svelte/rsvelte-tests-core-2/keyframe_percentage_scoping/a_top_level_step_scopes_every_element/706368196c7e4643.svelte	skipped
-svelte/rsvelte-tests-core-2/legacy_assignment_destructure_2138/store_and_prop_targets_keep_their_setters_next_to_a_rest/2da9c798e77df476.svelte	unexpected
-svelte/rsvelte-tests-core-2/legacy_destructure_paren_2162/marker_never_leaks_into_output/210a2a0c2a7e0e6a.svelte	unexpected
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/custom_element_tag_must_be_a_string_literal/0d00c068ccca4cea.svelte	skipped
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/custom_element_tag_must_be_a_string_literal/148e1f2f7435ded8.svelte	skipped
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/custom_element_tag_must_be_a_string_literal/73a10a2fef873026.svelte	skipped
@@ -1659,10 +1651,6 @@ svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/an_optional_class_memb
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/an_optional_class_member_is_rejected_with_acorn_wording/933c43b5ecea7c0f.svelte	official-rejected
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/an_optional_class_member_is_rejected_with_acorn_wording/b611f4664876adf7.svelte	official-rejected
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/an_optional_class_member_is_rejected_with_acorn_wording/d914ca9004dacbb3.svelte	official-rejected
-svelte/rsvelte-tests-core-2/nested_assignment_destructure_2186/a_nested_rest_excludes_from_the_nested_base/cab68fe06c3112b6.svelte	unexpected
-svelte/rsvelte-tests-core-2/nested_assignment_destructure_2186/a_nested_store_target_is_lowered_in_the_sequence/071bec686be5931e.svelte	unexpected
-svelte/rsvelte-tests-core-2/nested_assignment_destructure_2186/an_identifier_rhs_lowers_to_a_sequence/38393bda2fde7ceb.svelte	unexpected
-svelte/rsvelte-tests-core-2/nested_assignment_destructure_2186/defaults_nest_on_both_sides/c000696f340529c0.svelte	unexpected
 svelte/rsvelte-tests-core-2/number_of_bigint_3654/the_operators_still_refuse_a_bigint/0e1a967c0600006c.svelte	skipped
 svelte/rsvelte-tests-core-2/on_directive_attribute_header/plain_string_event_handler_remains_invalid/5f02410e51f6b513.svelte	official-rejected
 svelte/rsvelte-tests-core-2/options_runes_false_store_subs/an_undeclared_dollar_name_is_a_store_in_legacy_mode/c794b4da21c4f82d.svelte	official-rejected
@@ -3821,7 +3809,6 @@ svelte/rsvelte/lint/prefer-derived-over-derived-by/19-template-and-blocks.svelte
 svelte/rsvelte/lint/prefer-derived-over-derived-by/20-shadowed-derived.svelte	official-rejected
 svelte/rsvelte/lint/prefer-destructured-store-props/15-legacy-rune-names.svelte	official-rejected
 svelte/rsvelte/lint/prefer-destructured-store-props/23-rune-named-store-runes.svelte	official-rejected
-svelte/rsvelte/lint/prefer-writable-derived/17-pattern-left-negative.svelte	unexpected
 svelte/rsvelte/lint/prefer-writable-derived/18-extra-arguments.svelte	official-rejected
 svelte/rsvelte/lint/require-store-reactive-access/06-directives.svelte	official-rejected
 svelte/rsvelte/lint/require-store-reactive-access/16-await-shadow.svelte	skipped
@@ -3850,7 +3837,6 @@ svelte/rsvelte/pattern/adversarial/elements/form-control-shapes.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/elements/option-and-select-value-shapes.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/events-actions-transitions/rejected-animate-placement.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/events-actions-transitions/rejected-event-and-element.svelte	official-rejected
-svelte/rsvelte/pattern/adversarial/expressions/assignment-target-shapes.svelte	unexpected
 svelte/rsvelte/pattern/adversarial/expressions/identifier-hostile-names.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/expressions/rejected-async-template.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/expressions/rejected-comment-in-open-tag.svelte	official-rejected
@@ -3861,7 +3847,6 @@ svelte/rsvelte/pattern/adversarial/legacy/rejected-slot-duplicate-name.svelte	of
 svelte/rsvelte/pattern/adversarial/legacy/store-sub-shadowed-local-binding.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/runes/class-rune-fields-exotic.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/runes/rejected-static-state-field.svelte	official-rejected
-svelte/rsvelte/pattern/adversarial/runes/state-write-through-every-operator.svelte	unexpected
 svelte/rsvelte/pattern/adversarial/snippets/rejected-slot-snippet-conflict.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/special-elements/rejected-root-svelte-fragment.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/text-and-entities/text-entity-shapes.svelte	mismatch
@@ -3875,10 +3860,8 @@ svelte/rsvelte/pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	off
 svelte/rsvelte/pattern/css/attribute-selector-value-escapes.svelte	skipped
 svelte/rsvelte/pattern/css/empty-declaration.svelte	official-rejected
 svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	official-rejected
-svelte/rsvelte/pattern/deep-runes-and-patterns/assign-pattern.svelte	unexpected
 svelte/rsvelte/pattern/deep-runes-and-patterns/catch-await.svelte	official-rejected
 svelte/rsvelte/pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	official-rejected
-svelte/rsvelte/pattern/deep-runes-and-patterns/class-writes.svelte	unexpected
 svelte/rsvelte/pattern/deep-runes-and-patterns/derived-await-pattern.svelte	official-rejected
 svelte/rsvelte/pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	official-rejected
 svelte/rsvelte/pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	official-rejected
@@ -3997,7 +3980,6 @@ svelte/rsvelte/pattern/issues/css-precheck-line-comment-precedence.svelte	offici
 svelte/rsvelte/pattern/issues/css-precheck-pseudo-class-colon.svelte	official-rejected
 svelte/rsvelte/pattern/issues/deferred-expression-before-duplicate-script.svelte	official-rejected
 svelte/rsvelte/pattern/issues/deferred-script-error-before-unclosed-block.svelte	official-rejected
-svelte/rsvelte/pattern/issues/derived-name-as-a-destructured-parameter-default.svelte	unexpected
 svelte/rsvelte/pattern/issues/destructure-in-a-statement-head-is-standalone.svelte	unexpected
 svelte/rsvelte/pattern/issues/indented-sass-error-position.svelte	official-rejected
 svelte/rsvelte/pattern/issues/script-data-lang-ts-strips.svelte	skipped
@@ -4288,11 +4270,9 @@ svelte/svelte/packages/svelte/tests/preprocess/samples/style-self-closing/input.
 svelte/svelte/packages/svelte/tests/print/samples/animate-directive/input.svelte	official-rejected
 svelte/svelte/packages/svelte/tests/print/samples/bind-directive/input.svelte	official-rejected
 svelte/svelte/packages/svelte/tests/runtime-browser/samples/selectedcontent-oninput-interfere/main.svelte	missing
-svelte/svelte/packages/svelte/tests/runtime-legacy/samples/store-assignment-updates-destructure/main.svelte	unexpected
 svelte/svelte/packages/svelte/tests/runtime-legacy/samples/store-auto-subscribe-missing-global-template/main.svelte	official-rejected
 svelte/svelte/packages/svelte/tests/runtime-runes/samples/attribute-boolean-case-insensitivity/main.svelte	mismatch
 svelte/svelte/packages/svelte/tests/runtime-runes/samples/bindings-form-reset/main.svelte	mismatch
-svelte/svelte/packages/svelte/tests/runtime-runes/samples/destructure-async-assignments/main.svelte	unexpected
 svelte/svelte/packages/svelte/tests/runtime-runes/samples/form-default-value-select/main.svelte	mismatch
 svelte/svelte/packages/svelte/tests/runtime-runes/samples/form-default-value-spread/main.svelte	missing
 svelte/svelte/packages/svelte/tests/runtime-runes/samples/form-default-value/main.svelte	missing

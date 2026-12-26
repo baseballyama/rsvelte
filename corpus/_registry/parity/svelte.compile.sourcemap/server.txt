@@ -1,4 +1,4 @@
-# svelte.compile.sourcemap/server: 31923 match
+# svelte.compile.sourcemap/server: 31927 match
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	official-rejected
@@ -203,7 +203,6 @@ svelte/language-tools/packages/svelte2tsx/test/sourcemaps/samples/event-binding/
 svelte/language-tools/packages/svelte2tsx/test/sourcemaps/samples/if-block/input.svelte	official-rejected
 svelte/language-tools/packages/svelte2tsx/test/sourcemaps/samples/import-equal/input.svelte	official-rejected
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/$store-as-directive/input.svelte	official-rejected
-svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/$store-assign/input.svelte	unexpected
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	official-rejected
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/$store-index/input.svelte	official-rejected
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/$store-inside-block-without-braces/input.svelte	official-rejected
@@ -1522,7 +1521,6 @@ svelte/rsvelte-tests-core-2/js_whitespace_parser_2561/the_parser_whitespace_set_
 svelte/rsvelte-tests-core-2/js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/fea622b9fe27edd5.svelte	official-rejected
 svelte/rsvelte-tests-core-2/keyframe_percentage_scoping/a_step_under_an_at_rule_scopes_every_element/2a3cfd5ac73bdf57.svelte	skipped
 svelte/rsvelte-tests-core-2/keyframe_percentage_scoping/a_top_level_step_scopes_every_element/706368196c7e4643.svelte	skipped
-svelte/rsvelte-tests-core-2/legacy_assignment_destructure_2138/store_and_prop_targets_keep_their_setters_next_to_a_rest/2da9c798e77df476.svelte	unexpected
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/custom_element_tag_must_be_a_string_literal/0d00c068ccca4cea.svelte	skipped
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/custom_element_tag_must_be_a_string_literal/148e1f2f7435ded8.svelte	skipped
 svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/custom_element_tag_must_be_a_string_literal/73a10a2fef873026.svelte	skipped
@@ -1603,7 +1601,6 @@ svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/an_optional_class_memb
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/an_optional_class_member_is_rejected_with_acorn_wording/933c43b5ecea7c0f.svelte	official-rejected
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/an_optional_class_member_is_rejected_with_acorn_wording/b611f4664876adf7.svelte	official-rejected
 svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/an_optional_class_member_is_rejected_with_acorn_wording/d914ca9004dacbb3.svelte	official-rejected
-svelte/rsvelte-tests-core-2/nested_assignment_destructure_2186/a_nested_store_target_is_lowered_in_the_sequence/071bec686be5931e.svelte	unexpected
 svelte/rsvelte-tests-core-2/number_of_bigint_3654/the_operators_still_refuse_a_bigint/0e1a967c0600006c.svelte	skipped
 svelte/rsvelte-tests-core-2/on_directive_attribute_header/plain_string_event_handler_remains_invalid/5f02410e51f6b513.svelte	official-rejected
 svelte/rsvelte-tests-core-2/options_runes_false_store_subs/an_undeclared_dollar_name_is_a_store_in_legacy_mode/c794b4da21c4f82d.svelte	official-rejected
@@ -4202,7 +4199,6 @@ svelte/svelte/packages/svelte/tests/preprocess/samples/style-attributes/output.s
 svelte/svelte/packages/svelte/tests/preprocess/samples/style-self-closing/input.svelte	official-rejected
 svelte/svelte/packages/svelte/tests/print/samples/animate-directive/input.svelte	official-rejected
 svelte/svelte/packages/svelte/tests/print/samples/bind-directive/input.svelte	official-rejected
-svelte/svelte/packages/svelte/tests/runtime-legacy/samples/store-assignment-updates-destructure/main.svelte	unexpected
 svelte/svelte/packages/svelte/tests/runtime-legacy/samples/store-auto-subscribe-missing-global-template/main.svelte	official-rejected
 svelte/svelte/packages/svelte/tests/runtime-runes/samples/class-state-derived-2/main.svelte	missing
 svelte/svelte/packages/svelte/tests/runtime-runes/samples/class-state-derived-3/main.svelte	missing

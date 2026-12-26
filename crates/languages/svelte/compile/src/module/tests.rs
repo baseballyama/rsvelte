@@ -202,8 +202,8 @@ fn a_destructuring_assignment_writes_each_path_through_its_transform() {
     let compiled = compile("a.svelte.js", source, Target::Client);
     assert!(
         compiled.contains(
-            "return $.set(a, x.a, true), o.b = $.fallback(x.b, 2), o.c = \
-             $.exclude_from_object(x, [\"a\", \"b\"]), x;"
+            "return ($.set(a, x.a, true), o.b = $.fallback(x.b, 2), o.c = \
+             $.exclude_from_object(x, [\"a\", \"b\"]), x);"
         ),
         "{compiled}"
     );
