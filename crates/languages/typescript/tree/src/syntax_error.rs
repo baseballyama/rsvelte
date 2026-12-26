@@ -65,7 +65,7 @@ pub fn syntax_error(
     );
     SyntaxError {
         diagnostic: Diagnostic::error("parse_error", error.message.to_string(), span),
-        acorn_stops_at: acorn_stop(&error, text, (tokens, None), |_| {}).map(|at| at + shift),
+        acorn_stops_at: acorn_stop(&error, text, (tokens, None)).map(|at| at + shift),
         typescript_code: typescript_code(&error),
         redeclared_at: (typescript_code(&error) == Some(2300))
             .then(|| error.labels.get(1).map(|label| label.offset() + shift))

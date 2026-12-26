@@ -60,7 +60,7 @@ impl<'a> TreeBuilder<'a> {
         };
         if let Some(first) = first {
             // acorn may fail at the token after the part, which the parser read to end it.
-            let stops_at = acorn_stop(&diagnostics[first], text, (tokens, next_token), visit);
+            let stops_at = acorn_stop(&diagnostics[first], text, (tokens, next_token));
             let errors = diagnostics.iter().skip(first).cloned();
             let mut error = syntax_error(errors, text, &[], fallback, shift);
             error.acorn_stops_at = stops_at.map(|at| at + shift);

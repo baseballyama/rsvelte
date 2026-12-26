@@ -85,8 +85,6 @@ pub(super) enum Holder {
 
 #[derive(Clone, Copy, Debug)]
 pub(super) enum Find {
-    /// The end of the operand of the type assertion that is the label.
-    OperandEnd,
     /// What decides how acorn reads the rest element whose `?` is the label.
     OptionalRest,
     /// The class accessor without a body whose key is the label.
@@ -299,12 +297,6 @@ impl Locator {
             return;
         }
         let found = match (self.find, kind) {
-            (Find::OperandEnd, AstKind::TSAsExpression(it)) if it.span == self.label => {
-                it.expression.span().end
-            }
-            (Find::OperandEnd, AstKind::TSSatisfiesExpression(it)) if it.span == self.label => {
-                it.expression.span().end
-            }
             (Find::BodilessAccessor, AstKind::MethodDefinition(it))
                 if it.key.span() == self.label
                     && it.kind.is_accessor()

@@ -199,7 +199,7 @@ impl<'a> TreeBuilder<'a> {
             .parse();
         if parsed.fatal_error {
             let stops_at = (parsed.diagnostics.first())
-                .and_then(|first| acorn_stop(first, text, (&parsed.tokens, None), |_| {}));
+                .and_then(|first| acorn_stop(first, text, (&parsed.tokens, None)));
             let mut error = syntax_error(parsed.diagnostics.iter().cloned(), text, &[], start, 0);
             error.acorn_stops_at = stops_at;
             let stop = (self.as_acorn.is_some())
