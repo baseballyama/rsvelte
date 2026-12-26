@@ -106,7 +106,10 @@ regular expression (`/…/`) sorts only in a Svelte file, where the plugin match
 
 `typecheck` checks the project of `tsconfig.json` in the current directory, or next to
 `rsvelte.config` when it gives `typescript.check` options, and reports the
-type errors that svelte-check reports. It runs a TypeScript 7 type checker from the project's
+type errors that svelte-check reports. In a project that installs `vue`, it also reports those
+that `vue-tsc` reports for the `.vue` files the `tsconfig.json` selects. It does not support a Vue
+component with props, emits, slots, child components or `v-model` yet: it reports
+`check_unsupported` for a TypeScript one and nothing for a JavaScript one. It runs a TypeScript 7 type checker from the project's
 `node_modules`. Install one of these:
 
 - [tsrs](https://www.npmjs.com/package/tsrs) (recommended): `npm install --save-dev tsrs`
