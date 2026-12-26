@@ -4,10 +4,10 @@ A native toolchain for Svelte 5, written in Rust: compile, lint, format and type
 file once and keeps immutable trees and a database of facts derived from them. A task computes
 only what it needs, one file per thread.
 
-![ESLint next to `rsvelte lint` with the same rules on a large open-source Svelte project: 22.6 s and 0.09 s](.github/assets/lint.gif)
+![ESLint on one thread, ESLint with `--concurrency=auto` and `rsvelte lint`, with the same rules on a large open-source Svelte project: 23.5 s, 6.7 s and 0.09 s](.github/assets/lint.gif)
 
-Both lint [`shadcn-svelte`](https://github.com/huntabyte/shadcn-svelte). Each ran alone, and the video plays them in real time.
-ESLint uses its default, one thread; with `--concurrency=auto` it took 6.7 s.
+All three lint [`shadcn-svelte`](https://github.com/huntabyte/shadcn-svelte). Each ran alone, and the video plays them in real time.
+ESLint uses one thread by default. The memory is the peak of all the processes that a command starts.
 
 ## Use
 

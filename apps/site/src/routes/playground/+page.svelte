@@ -39,7 +39,7 @@
 <p>
 	Write a Svelte component to see rsvelte lint, format and compile it. rsvelte runs in this page as
 	WebAssembly. Type checking does not run in a browser. To compile your own project, see the
-	<a href={resolve('/guide') + '#compiler'}>guide</a>.
+	<a href={resolve('/guide#compiler')}>guide</a>.
 </p>
 
 <div class="operations" role="radiogroup" aria-label="Operation">

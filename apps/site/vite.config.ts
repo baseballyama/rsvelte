@@ -1,3 +1,4 @@
+import * as compiler from '@rsvelte/rsvelte/compiler';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
@@ -7,6 +8,7 @@ export default defineConfig({
 	plugins: [
 		sveltekit({
 			adapter: adapter(),
+			compiler,
 			compilerOptions: { runes: true },
 			preprocess: [highlight()],
 			// GitHub Pages serves the site below /rsvelte (PAGES=1); a local build serves it at the root.

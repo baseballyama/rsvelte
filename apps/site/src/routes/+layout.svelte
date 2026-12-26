@@ -15,7 +15,7 @@
 </script>
 
 <!-- The playground needs the whole window for its two panes. -->
-<div class="site" class:wide={page.route.id === '/playground'}>
+<div class={['site', { wide: page.route.id === '/playground' }]}>
 	<header>
 		<a class="home" href={resolve('/')}><Logo /> rsvelte</a>
 		<nav>

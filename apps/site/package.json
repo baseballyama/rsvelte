@@ -30,19 +30,19 @@
 		"@codemirror/language": "6.13.1",
 		"@codemirror/lint": "6.9.8",
 		"@codemirror/state": "6.7.6",
-		"@codemirror/view": "6.44.3",
+		"@codemirror/view": "6.44.5",
 		"@lezer/highlight": "1.2.5",
 		"@replit/codemirror-lang-svelte": "6.0.0",
-		"@rsvelte/cli": "0.5.0",
-		"@sveltejs/adapter-static": "4.0.1",
-		"@sveltejs/kit": "3.5.3",
-		"@sveltejs/vite-plugin-svelte": "7.3.3",
+		"@rsvelte/rsvelte": "0.10.0",
+		"@sveltejs/adapter-static": "4.0.2",
+		"@sveltejs/kit": "3.7.0",
+		"@sveltejs/vite-plugin-svelte": "7.4.0",
 		"@types/node": "26.6.12",
-		"shiki": "4.6.1",
+		"shiki": "4.8.2",
 		"svelte": "5.62.0",
-		"tsrs": "7.1.0-rc.5",
+		"tsrs": "7.1.0",
 		"typescript": "6.0.3",
-		"vite": "8.4.4"
+		"vite": "8.4.6"
 	},
 	"engines": {
 		"node": ">=26"
