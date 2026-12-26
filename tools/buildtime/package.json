@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"buildtime": "node buildtime.ts",
-		"typecheck": "node ../../node_modules/typescript-7/bin/tsc -p ."
+		"typecheck": "rsvelte typecheck"
 	},
 	"engines": {
 		"node": ">=26"

@@ -407,7 +407,7 @@ export default [
 <p>
 	Each turns off the rules your <code>.oxlintrc.json</code> turns on.
 	<code>rsvelte.configs['flat/recommended']</code> instead turns off the rules of the
-	<a href={resolve('/rules') + '#correctness'}><code>correctness</code></a> category, and
+	<a href={resolve('/rules#correctness')}><code>correctness</code></a> category, and
 	<code>flat/all</code> every rule outside the <code>nursery</code> category of rules in
 	development.
 </p>
