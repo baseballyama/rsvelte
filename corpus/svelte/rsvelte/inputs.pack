@@ -49827,6 +49827,12 @@ type object = 1;
 export function f<symbol>() {}
 export const a = new any();
 
+=== 70 pattern/module-type-only-import-alias.svelte.ts	svelte-module-ts	runes	-
+export import type A = B.C;
+import type D = B.D;
+
+export const x = 1;
+
 === 339 pattern/nested-derived-shadows-prop.svelte	svelte	runes	runes
 <script>
 	let { ref = $bindable() } = $props();

@@ -470,3 +470,6 @@ export const C = class never {
 export function f() { }
 export const a = new any();
 
+=== 20 pattern/module-type-only-import-alias.svelte.ts	js
+export const x = 1;
+
