@@ -41,6 +41,15 @@ pub struct Project {
     pub emit_declarations: bool,
 }
 
+/// What a tsconfig says, without the program of its files.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Config {
+    /// What is wrong with the tsconfig, such as an unknown option or no input files.
+    pub errors: Vec<Diagnostic>,
+    /// `compilerOptions.skipLibCheck`: TypeScript does not check declaration files.
+    pub skip_lib_check: bool,
+}
+
 /// How requests name a project: TypeScript 7.1 beta and tsrs by its `id`, later 7.1 builds by a
 /// numeric `handle`.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -114,6 +123,29 @@ const VALUE_MODULE: u32 = 1 << 9;
 struct SymbolResponse {
     name: String,
     flags: u32,
+    /// `index.kind.#file.path`, the path with the case the checker compares by.
+    #[serde(rename = "valueDeclaration")]
+    declaration: Option<String>,
+}
+
+impl SymbolResponse {
+    /// The file of a source file's symbol, or the pattern of an ambient module's.
+    fn module(&self) -> Option<PathBuf> {
+        if self.flags & VALUE_MODULE == 0 {
+            return None;
+        }
+        let name = self.name.strip_prefix('"')?.strip_suffix('"')?;
+        // The name of a file's symbol leaves out its script extension, so `x.svelte.d.ts` and
+        // `x.svelte` have one name; the path of its declaration does not.
+        let declared = (self.declaration.as_deref())
+            .and_then(|handle| handle.splitn(4, '.').nth(3))
+            .map(str::to_lowercase);
+        let extension = declared
+            .as_deref()
+            .and_then(|path| path.strip_prefix(&name.to_lowercase()))
+            .unwrap_or_default();
+        Some(PathBuf::from(format!("{name}{extension}")))
+    }
 }
 
 #[derive(Deserialize)]
@@ -333,6 +365,26 @@ impl Session {
             .collect()
     }
 
+    /// The tsconfig `config` on the disk, as the checker reads it with what it extends. It builds
+    /// no program, so no content mapper the tsconfig names runs.
+    ///
+    /// # Errors
+    /// The checker fails or answers in an unknown shape.
+    pub fn parse_config(&mut self, config: &Path) -> Result<Config, String> {
+        let mut w = StructuredDataWriter::new(false);
+        w.begin_object()
+            .key("file")
+            .write_string(&paths::typescript(config))
+            .end_object();
+        let method = "parseConfigFile";
+        let response = self.request(method, w.finish().as_bytes())?;
+        let parsed: ParsedCommandLine = self.decode(method, &response)?;
+        Ok(Config {
+            skip_lib_check: parsed.options.skip_lib_check == Some(true),
+            errors: parsed.errors,
+        })
+    }
+
     /// `files`: `None` for every file of the program.
     ///
     /// # Errors
@@ -455,13 +507,8 @@ impl Session {
         let response = self.request(method, w.finish().as_bytes())?;
         let symbols: Vec<Option<SymbolResponse>> = self.decode(method, &response)?;
         Ok(symbols
-            .into_iter()
-            .map(|symbol| {
-                // A source file's symbol is named by its file name in quotes.
-                let symbol = symbol.filter(|s| s.flags & VALUE_MODULE != 0)?;
-                let name = symbol.name.strip_prefix('"')?.strip_suffix('"')?;
-                Some(PathBuf::from(name))
-            })
+            .iter()
+            .map(|symbol| symbol.as_ref().and_then(SymbolResponse::module))
             .collect())
     }
 
