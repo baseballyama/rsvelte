@@ -97,13 +97,15 @@ registers its tools. See [the corpus guide](../../corpus/README.md) for oracle c
 ## Browser / WebAssembly
 
 The browser host exposes Rust functions to JavaScript through `wasm-bindgen`. The npm package
-builds two WebAssembly modules from it, without the default `playground` feature:
+builds three WebAssembly modules from it, without the default `playground` feature:
 
 - With the `compiler` feature, the module of `@rsvelte/rsvelte/compiler`. In Node, the package also
   runs it where the native module does not load.
 - With the `tools` feature, the module of `@rsvelte/rsvelte/format` and `@rsvelte/rsvelte/lint`:
   oxfmt and oxlint with [the Svelte formatter and linter](oxc_extension/src/lib.rs), as in the
   command line. It has no Node, so it runs no JS plugin and sorts no Tailwind CSS class.
+- With the `check` feature, the module of `@rsvelte/rsvelte/check-files`. It projects the components
+  to TypeScript for the checker `@tsrs/wasm`, and maps the checker's diagnostics back.
 
 The functions return the results of the package's native module as JSON. A browser build imports the
 package's browser entries, which run the modules.

@@ -1,0 +1,1116 @@
+# rsvelte pack 1
+=== 8 src/lib/components/custom/AppSidebar.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/custom/ToggleMode.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/custom/Tooltip.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/custom/docs/CliCode.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/custom/docs/Code.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/custom/docs/Search.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/components/custom/icons/Github.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/magic/dot-pattern/dot-pattern.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/button/button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command-input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command-link-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command-shortcut.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog-footer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog-overlay.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-group/input-group-addon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-group/input-group-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-group/input-group-input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-group/input-group-text.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-group/input-group-textarea.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-group/input-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input/input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/popover/popover-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/popover/popover-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/separator/separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sheet/sheet-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sheet/sheet-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sheet/sheet-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sheet/sheet-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-inset.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-menu.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-provider.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-rail.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-separator.svelte	emmet.txt
+0 words
+
+=== 33 src/lib/components/ui/sidebar/sidebar.svelte	emmet.txt
+3 words
+51:35 1 8997ed31f46c3c24
+
+=== 8 src/lib/components/ui/skeleton/skeleton.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tabs/tabs-list.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tabs/tabs-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/textarea/textarea.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tooltip/tooltip-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tooltip/tooltip-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tooltip/tooltip.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/components/Callout.svelte	emmet.txt
+1 words
+
+=== 33 src/lib/edra/headless/components/CodeBlock.svelte	emmet.txt
+1 words
+68:40 4 aa7c9a3f3e25dbb5
+
+=== 8 src/lib/edra/headless/components/IFrame.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/components/ImageExtended.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/components/MediaExtended.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/components/MediaPlaceHolder.svelte	emmet.txt
+0 words
+
+=== 61 src/lib/edra/headless/components/Mermaid.svelte	emmet.txt
+9 words
+313:19 1 64d50387beeaacbc
+313:21 20 dbaaa83f1d240850
+
+=== 8 src/lib/edra/headless/components/SlashCommand.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/components/Toolbar.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/components/Tooltip.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/components/VideoExtended.svelte	emmet.txt
+0 words
+
+=== 60 src/lib/edra/headless/components/menu/AI.svelte	emmet.txt
+7 words
+546:46 1 1f536589fd324707
+546:57 1 a1739d67e1c5e03b
+
+=== 8 src/lib/edra/headless/components/menu/BubbleMenu.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/components/menu/Link.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/components/menu/MathBlock.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/components/menu/MathInline.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/components/menu/TableCol.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/components/menu/TableRow.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/components/tools/AlignMent.svelte	emmet.txt
+0 words
+
+=== 58 src/lib/edra/headless/components/tools/Colors.svelte	emmet.txt
+4 words
+58:6 20 86b4078fadfe09ac
+83:6 20 ed310876cf560139
+
+=== 34 src/lib/edra/headless/components/tools/Export.svelte	emmet.txt
+10 words
+70:18 1 15487c09e5749f3b
+
+=== 9 src/lib/edra/headless/components/tools/FontSize.svelte	emmet.txt
+15 words
+
+=== 8 src/lib/edra/headless/components/tools/Link.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/components/tools/Lists.svelte	emmet.txt
+0 words
+
+=== 87 src/lib/edra/headless/drag-handle.svelte	emmet.txt
+13 words
+316:20 1 201532d27840ae78
+333:20 1 4bfd35b821ac49dc
+337:20 1 c2378cc9fb941132
+
+=== 8 src/lib/edra/headless/editor.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/Popover.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/dropdown/DropdownContent.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/dropdown/DropdownItem.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/dropdown/DropdownLabel.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/dropdown/DropdownPortal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/dropdown/DropdownRoot.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/dropdown/DropdownSeparator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/dropdown/DropdownShortcut.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/dropdown/DropdownSub.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/dropdown/DropdownSubContent.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/dropdown/DropdownSubTrigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/dropdown/DropdownTrigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/tabs/TabsContent.svelte	emmet.txt
+9 words
+
+=== 8 src/lib/edra/headless/primitives/tabs/TabsList.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/tabs/TabsRoot.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/headless/primitives/tabs/TabsTrigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/Callout.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/edra/shadcn/components/CodeBlock.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/IFrame.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/ImageExtended.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/MediaExtended.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/MediaPlaceHolder.svelte	emmet.txt
+0 words
+
+=== 61 src/lib/edra/shadcn/components/Mermaid.svelte	emmet.txt
+9 words
+333:19 1 6a67f3c5235247b7
+333:21 20 3ffa47ae9fc46cda
+
+=== 8 src/lib/edra/shadcn/components/SlashCommand.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/Toolbar.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/Tooltip.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/VideoExtended.svelte	emmet.txt
+0 words
+
+=== 34 src/lib/edra/shadcn/components/menu/AI.svelte	emmet.txt
+8 words
+544:11 1 8e730c32b50291a9
+
+=== 8 src/lib/edra/shadcn/components/menu/BubbleMenu.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/menu/Link.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/menu/MathBlock.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/menu/MathInline.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/menu/TableCol.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/menu/TableRow.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/tools/AlignMent.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/tools/Colors.svelte	emmet.txt
+2 words
+
+=== 33 src/lib/edra/shadcn/components/tools/Export.svelte	emmet.txt
+1 words
+64:32 1 639ef3868389c955
+
+=== 8 src/lib/edra/shadcn/components/tools/FontSize.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/edra/shadcn/components/tools/Link.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/components/tools/Lists.svelte	emmet.txt
+0 words
+
+=== 87 src/lib/edra/shadcn/drag-handle.svelte	emmet.txt
+26 words
+340:33 1 93e713f1eb5e12dc
+352:14 1 83473d01ad184811
+356:14 1 f5f7ad333a52aefa
+
+=== 8 src/lib/edra/shadcn/editor.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/shadcn/toc.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/edra/tiptap/components/EditorContent.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/tiptap/components/MarkViewContent.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/tiptap/components/MarkViewFrame.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/tiptap/components/NodeViewContent.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/tiptap/components/NodeViewFrame.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/tiptap/components/NodeViewWrapper.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/tiptap/components/Tiptap.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/tiptap/components/TiptapContent.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/edra/tiptap/components/menus/BubbleMenu.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/vitest-examples/Welcome.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/docs/+layout.svelte	emmet.txt
+2 words
+
+=== 785 src/routes/docs/+page.svelte	emmet.txt
+214 words
+12:9 1 7bb1318e2d45d049
+12:11 20 2003ba6861d42b26
+12:52 4 18167b9c2fbbfd0a
+12:69 3 6ebabcdc85d8a568
+13:16 1 c37959a7c3cdd8bb
+18:20 4 d1948acfb87aa8d0
+18:31 1 b2b632ed93c5916b
+18:71 1 7f365319f1216a04
+20:6 20 3372574def79caaf
+20:34 1 22e42cd38a88cf29
+20:59 20 a22c85beff2cea0c
+20:88 1 47206a4485c8cea8
+21:27 1 50a5ad41daf370c7
+28:46 1 37c49310aad47236
+28:75 1 c651a8c751f32323
+32:50 1 b7878fedd1aa0698
+32:65 4 c467dc5e8968e2c5
+49:16 1 d74470f407f07692
+52:93 3 c918e75020aa2d4a
+56:62 1 881f338e998863d2
+56:74 3 e968a3a083cda1b7
+61:20 1 4f9e23d3d1b7a6d3
+63:4 2 770535170cff1a20
+63:12 5 e67d9822ff1b74fe
+63:56 1 caafea8e2b370c12
+63:96 2 08be0f90896caf04
+64:9 5 e5cd44f697001554
+64:53 1 6c061f32d25af609
+64:57 1 5beb7c7f59394988
+65:53 36 a37034c129305383
+65:57 1 9abd67694f67d28b
+
+=== 461 src/routes/docs/collaboration/+page.svelte	emmet.txt
+167 words
+16:5 1 f7c91f68347e5a35
+16:16 1 5637b37c25812703
+21:40 1 9ef48cf38b67ab4c
+28:12 1 e112bfaa2180658d
+28:45 1 1f01b3704d5b0773
+28:66 1 034c8a97f9936af9
+41:36 1 a100c1008bc3277c
+41:40 1 767392b1719235f8
+41:83 1 04a852b02309c590
+44:38 1 762e76396f4a731f
+69:5 3 5cc8694fec4125d8
+79:12 1 bad0b4ea9a645f50
+79:72 1 f653272fa32a7a03
+98:13 1 859ab5c3644a5c18
+98:86 9 d062fb83636ffbdd
+98:95 38 f45b8e2bf33114cb
+99:24 20 f23295577d207593
+106:14 2 ef555f9afc001d7c
+
+=== 1093 src/routes/docs/configuration/+page.svelte	emmet.txt
+288 words
+70:22 1 a40e61b741ec9bd9
+72:17 20 e7d679c270316f99
+72:67 20 d5d88962f7b35d6f
+73:20 38 49b38a2c8ba27913
+77:5 1 c6a5ba3b5d3f4934
+89:49 1 3db5c205de0fe3ca
+89:65 1 227194e7b6ceb692
+89:90 1 51de01f3aa27a1fc
+90:17 1 67c405c89f57e63a
+95:50 1 fc6bfaa0f21b6e4a
+96:20 1 7538287e01521093
+96:48 3 27981b5ab6392874
+102:18 1 a12b161d2719d9fd
+102:37 1 cfc40ea296ca583e
+102:71 1 a82865790162c35d
+102:90 1 0c4593f3efd48fd4
+103:10 38 29402b7d4bc13862
+108:12 20 9c35f79010763dd0
+108:54 1 091facdf28cc70e5
+108:65 5 2f1c23be7fafa94a
+113:34 20 08fdd7ebb72c864f
+113:67 36 9795bbd4c11122f6
+113:71 1 df19d5979746b736
+114:28 1 805903165143fd6a
+114:52 20 990254961cd60b22
+114:68 1 b57e2e0ca6619483
+114:83 1 54b130cdb97589a5
+115:5 1 12dbb6770945ec59
+121:5 2 251ba9882af1cd7b
+121:12 1 e1200b6eda748045
+122:7 2 69c45ad5180b528b
+122:16 3 858ebc29582966dc
+122:41 1 99749986c5ab844c
+122:65 3 e031e827ec6f941d
+122:79 1 86bcde4f377b4b26
+129:4 2 518d00dbef8354bb
+129:24 1 4da2cd60f5633704
+130:82 1 c73e1a58b238c6c5
+130:93 1 446d9376677cbe0d
+131:36 1 8c713ff085fd6d3e
+131:50 9 249a78b051d90101
+131:71 1 600901092a60ed67
+
+=== 382 src/routes/docs/customization/+page.svelte	emmet.txt
+160 words
+50:21 1 476728d2026eae68
+50:61 1 5c99005fc37bce8b
+51:57 1 7cf1c93f25c61e14
+62:5 3 0f7b7e0e76a424bf
+63:23 1 de3cd84af102bc1c
+63:42 1 74e4da4639dc3f6d
+63:56 1 caafea8e2b370c12
+85:23 1 a47677fe11837e8d
+87:4 2 1ff80f47fabc4db6
+87:12 5 3d21ed755e3989ba
+87:22 1 9f80b49d60f372df
+87:95 1 a18a5f0c91533814
+88:6 1 a9b3ed4aa17967c4
+96:73 9 cd832367205b3198
+97:17 1 7a1dce63718e5f84
+
+=== 662 src/routes/docs/customization/localization/+page.svelte	emmet.txt
+162 words
+36:34 1 c7dea1d84c56726c
+38:63 20 75be012e7ac506ef
+44:19 1 d8b874ac08228518
+46:31 1 433051150145df06
+46:43 20 404f6f0c9a173c57
+46:94 1 4642d83fb10a6f3b
+47:39 20 15a59396f5dc4152
+47:45 1 b0a0b83118a496ca
+47:63 1 e6980e8b292d8677
+47:79 1 7813156713cdf72d
+47:84 4 9bb6944999a80803
+48:5 1 3834b05a52029571
+48:14 38 04fd8c9a9b44f54b
+53:4 2 4eb66bdcc384f06b
+54:5 1 fa97a6028a8ebbb5
+54:47 1 98afda51253638aa
+64:4 2 d88c4bb915401ae5
+64:12 5 84305cabe6d80602
+64:23 20 4068cdaa8cd8784c
+64:38 1 57fce087130d1d1d
+66:69 1 331c3856f9463754
+69:89 1 7778cb4e398d2ba6
+70:46 1 91761847986b728d
+70:93 1 304b2aaf70ac80fd
+71:30 1 b4aca4e69199ed81
+71:39 38 c61aa3981a3adfd4
+
+=== 1487 src/routes/docs/customization/styling/+page.svelte	emmet.txt
+322 words
+56:3 20 7076ba9509a74d29
+56:16 1 fe9e266f7eaa7d9c
+56:65 1 69657029aac797d7
+62:11 1 caf96b4089a9b5b0
+64:57 1 65aa10df0ee6a584
+64:74 1 9cc28376967f6113
+64:96 20 0bb6198be666ca25
+65:50 3 186c219207c16ca0
+65:75 38 d0211d80a7e2fdd2
+68:4 1 74f38a3d9d717382
+68:6 20 13175245e9303986
+68:78 36 b997ae2515f7a0ce
+68:89 38 4ad42fc9feb36fc1
+74:54 1 ff61c9f79bb29561
+77:5 3 46407538b2e3762e
+77:17 36 89f247be13528446
+77:21 1 3417066797503778
+77:52 1 b09ca7d261d6cde4
+77:63 3 24d2a335416abb6e
+78:24 5 053cf3a55a70f4ce
+88:33 1 73f652db5014f9b1
+88:60 1 4e038678ef3641a9
+88:94 20 a4e0724f8d3e9e9d
+89:28 1 b87d505ab0e92c7d
+92:21 1 702a1fe889b6eec9
+92:82 5 2eb50977814551e8
+93:5 1 4a17158fe4df4102
+93:78 1 b567cad25933c37a
+93:92 1 78d245cd657985db
+94:10 1 49076ecf9164c8da
+94:22 1 d349b3344e68b5d5
+99:23 1 9314bde7a1c55fdf
+101:5 1 8d8da01eea544382
+101:25 1 cb4d94dcfd105d5d
+110:30 38 ec543d3f2bdad151
+110:84 1 08ded54abb7d97c0
+111:42 1 122a201c71009c82
+115:96 1 8d2899f15088c725
+116:16 1 84f7718e7f6f0575
+119:95 1 fe828d77a6dfc8ca
+128:23 1 5ecccdf89eebb35c
+130:5 1 f6772bb88461ad4a
+130:27 1 4ae2d8dbfd68e09e
+130:88 1 16c018c9ca58d40f
+138:9 1 bdf9713234d727f3
+138:29 1 970bab6ce0435286
+138:50 1 1e6b035692fe6401
+138:86 1 d3876a7030205eb5
+138:96 36 f72e222b4df1d91c
+139:5 1 956dddbfd73b7cb2
+169:79 4 6130423a652053d0
+182:26 4 699cb5d23cdf56ee
+195:84 4 acd9810b1cda8bf8
+245:76 1 2e71eb6f8c5e2f25
+247:84 1 0a9fcd2f3a43d8bb
+251:84 1 6525725562dea53e
+259:81 1 87cff315e202a5e5
+271:32 3 12c512f43ed73787
+
+=== 638 src/routes/docs/extensions/ai/+page.svelte	emmet.txt
+155 words
+15:16 4 87baaa0588444b7b
+15:35 36 adc45cf4acb36ba7
+22:5 1 3744d9ec0f453b5d
+22:21 1 c3c0089beea4b90c
+22:36 1 47b3e4a9fdda6a0e
+22:100 4 51f8bea97370f3da
+23:17 5 8fa7a0b9b8cf2939
+23:69 20 8113e39aa7fc7d23
+29:19 1 ac724a84982c4da2
+29:39 20 436af184d7a62095
+29:96 1 cf0e15dc71ba1927
+36:12 1 c5d5ea19a28ecb59
+44:50 1 3016e6a16a0a8ff1
+45:4 20 039454d55345d00b
+45:33 1 1d0e481a5fd288a0
+48:58 1 33aa5eab8d5185a9
+48:66 4 8dd25f2f038ba652
+49:42 1 967300b8e52660e0
+49:88 1 8d687983e942be8b
+53:45 3 df7d9b3f3d4f0a7b
+53:55 1 287f3c84282c7bde
+53:67 1 2e7ca3399fd4e850
+53:84 5 a2f709e7eba6075f
+54:27 4 23e73d38384469cf
+54:37 1 2af11cf7f27e2495
+
+=== 465 src/routes/docs/extensions/callout/+page.svelte	emmet.txt
+123 words
+22:15 1 f4868886e8f37356
+22:49 36 0deb7b8f7a9f9108
+30:5 1 e3d922a05a1dc7e6
+30:39 1 4a157773487628a5
+30:41 20 7716f413466b14e2
+30:78 20 c96813a844fa1eae
+39:66 20 e56d4974620e18e8
+39:85 1 9271ebf647531560
+47:9 1 3c86fbf7ee0caaa5
+47:28 20 08d6a5a82d5d47df
+47:39 36 f7757d29ae8c709a
+47:43 1 d2a90f8f36119e54
+48:22 20 fa09a1bc33c67585
+48:34 1 200dfd603fbca571
+48:68 1 801d2eb1f5b6441f
+56:5 1 a4b7f4853ee23937
+57:51 36 b3c9ec54fb26376f
+57:60 1 10c416feef05304e
+
+=== 687 src/routes/docs/extensions/code-block/+page.svelte	emmet.txt
+120 words
+16:45 1 6b16ed9806a45ef9
+16:68 20 f975318bac667e67
+16:86 1 9e48921873efd835
+24:5 1 b8c65b86a9afea91
+24:27 38 e4c20885eea8c159
+25:5 1 81dc7d2ced651674
+25:75 20 54fc6aafbbed4be0
+35:98 3 ed89155dbaacdb2e
+36:6 1 ff8e0ef547bec738
+36:28 20 e57a86fad4d0e2a4
+36:50 1 75a9d2bc592d1656
+39:48 1 4d7dc1ba35d05946
+39:53 1 e13fd70543cfd001
+39:59 1 be7fc0164d80ee65
+39:62 1 0b330c320e0f0bdf
+39:93 20 87853b19a2161c8f
+40:12 1 ff2f3ee6012ba132
+40:27 1 0bf140df035f629d
+40:55 1 233afd709dbc257d
+40:62 20 4f4fc640282c5150
+44:23 8 c28dea7cd2dbdc53
+44:59 9 ee0d3f3d51b32163
+44:87 1 5799cb4192156b18
+47:24 1 e370755ef94bc49c
+47:30 4 86973af8a561cfd5
+48:7 3 f20829a4a2f5c315
+48:16 1 9bf1769e7176cdac
+
+=== 687 src/routes/docs/extensions/drag-handle/+page.svelte	emmet.txt
+153 words
+14:34 3 3aa899d66c824414
+14:87 1 4738a395a6dec17e
+22:5 1 3744d9ec0f453b5d
+22:36 1 198a0d636fb437e5
+23:26 20 fd46084322f285dd
+23:47 5 3b7a82b731387122
+23:64 1 bb0f0d1969527f52
+23:74 1 6186e3b324ef2120
+24:28 1 15747e3f72f426de
+29:15 1 5dad2a9cb3e90504
+29:55 1 21977801f85ad2b5
+30:20 1 fc31eb5b3fb01c5f
+30:25 1 7d50e79813ddd175
+36:19 36 6fee611471cfd3cc
+39:61 1 9cb19b6fbe3c3714
+40:53 36 de8e09db8fde35fb
+40:57 1 7f342bade09ee8b0
+43:47 1 22348f301f6b4aad
+43:74 5 c5fc1fe9850e54b9
+43:81 1 280b6f62448af44d
+44:14 1 f97cc2c46ffb5436
+44:34 20 44e3bfeb1c902b6e
+47:57 1 e899f04a7628216c
+48:7 4 d2b8b05ecf8f5b78
+51:38 2 e040eac76fa27438
+51:56 1 c9e3b4fabff3de26
+52:18 1 f5fdee8278375348
+
+=== 361 src/routes/docs/extensions/markdown/+page.svelte	emmet.txt
+94 words
+22:57 1 ab2cd1e83177297c
+30:5 1 e3d922a05a1dc7e6
+30:54 36 23c489e1416c47a4
+31:44 1 dbff74e714525cce
+31:85 20 92e51962403bce87
+32:26 1 0ef9717b18e74814
+32:44 36 0f63d56305cd2fb4
+42:61 4 cf58c2dfa6d5fb15
+42:70 1 a29b7462521ab17d
+46:76 1 f7dc4cae01d3bbc9
+47:82 1 562502ecd09083b3
+47:93 20 8b2de7f7eee9b2df
+48:8 1 59cbba5ad916e3e7
+48:62 1 a9fc3de761b8b6cd
+
+=== 539 src/routes/docs/extensions/mathematics/+page.svelte	emmet.txt
+132 words
+27:26 1 09deecd9383f2ef7
+27:60 1 16408c8cfab3aa74
+34:5 1 40f2021b8ffdb8df
+34:71 1 53bb5c21f33354a0
+34:73 20 53a6d6122ac8487c
+34:92 1 22a9ef9c956814a7
+35:55 1 943ae16334fa2329
+35:92 1 8d346aa34394e89f
+37:34 36 9ee9a66f1e02b750
+44:18 36 0e271f55fc692841
+45:54 36 792bdda7b9ef2d5f
+48:68 1 e4561769dee3f29c
+49:19 1 0dbb7c218476a328
+49:26 1 a807776083bbf5c2
+49:53 1 86450746b4a2af67
+53:67 1 f06389846ff15ada
+53:86 1 68f9666e83294ee3
+54:24 20 071ab4a0ccb1118a
+64:58 5 4bac6fc9203a881d
+65:68 9 3624cae058526ec4
+66:4 36 4750d25693fdcb3a
+
+=== 1196 src/routes/docs/extensions/media-and-mermaid/+page.svelte	emmet.txt
+243 words
+35:5 1 3af4c4676cf66279
+42:17 20 8cf64696df9d36bb
+42:57 1 9cc850e2b54f2aad
+42:64 1 f7398d3124604c75
+42:76 20 bf33b684e84dfd9d
+43:3 20 62209411cc4ee934
+43:59 1 9d01a5d93784d97a
+43:85 20 5aa35b7d6d9f5585
+44:11 20 1e3bdc66892db54f
+44:55 1 bd88f0185c10510b
+47:29 20 9611fec36e108f62
+48:70 1 9cec240e44f6cf33
+48:85 1 c715b9ed926424eb
+49:15 1 631f7357587c9c40
+49:30 1 c8dc3725a6046e2e
+49:56 1 587e332506770769
+49:60 3 2333eeb90f80bb83
+49:64 1 538ff46a18e9a7d4
+60:40 1 0e16737baa35df9e
+71:12 5 b219979876efee65
+71:31 1 7f2b7a25b6aafbae
+71:77 1 aea4ebb01373e275
+71:80 1 f11707b40d94a8d2
+72:5 1 e28006449cbb37c9
+83:19 3 b94d1f7f6ed16345
+85:26 1 1d66872fd4bb8f40
+86:20 1 9c149ab313b9d93a
+90:76 3 274bb29140a6816d
+92:16 1 33054af2a6cf5e28
+92:25 1 3fcf46be86c501d6
+92:68 1 cb155b9d00cdad5d
+92:84 1 d3900607ef86beee
+92:93 3 25263f9a5dfbf95c
+93:8 1 8dd44b10a4ab79da
+93:13 1 510c429f71d384b8
+94:87 1 30399d0fab81b271
+95:26 1 ec3c3388053fede5
+95:43 1 ab20ec1ce25cfcbe
+95:85 20 2c47ecee5590c695
+96:9 1 72dbc630a6b02baf
+104:34 3 97092199da6242b9
+104:71 20 c348da79d7f92b82
+104:76 1 f4736cba4b167177
+104:82 1 39a1f8f6e2c9a691
+104:94 1 27e7e3793906373a
+105:89 36 3f51c34464fc1c97
+105:93 1 21f370864a182713
+
+=== 613 src/routes/docs/extensions/slash-command/+page.svelte	emmet.txt
+127 words
+36:11 20 583cfadfe035e577
+36:82 1 319137202ac9bd4f
+44:5 1 580f11286d436676
+44:19 1 04795e40561fb6a7
+44:22 1 4663c5e43ef6eabe
+44:36 1 eee15856557843b9
+44:38 20 39ed7c5417244796
+44:72 20 05bb1da9d55c5f9f
+45:34 20 fe7f841f5fe992dd
+53:31 20 8f0b2f231009209a
+53:71 1 a3dd558ef7b1820d
+56:81 1 efb9894bcc613ff3
+58:48 1 7acc0013a0b0dc27
+58:94 1 49d034a19bd93e42
+65:5 1 739d8a2551aede2e
+65:41 1 e6ad11aca52636a4
+67:12 1 3ace8752f40b2684
+67:42 1 6453cc11e234c40c
+67:66 1 53dafb48c6a5e24b
+67:87 1 5f222b110d83b8ae
+76:58 1 a0bbf7434bf5e7bb
+77:32 3 5ac3739ff36c419c
+77:44 1 5cc578f3ebca2f76
+78:36 1 1e33201b75ccafed
+
+=== 184 src/routes/docs/extensions/starter-kit/+page.svelte	emmet.txt
+84 words
+41:5 1 99a89758a3f8e228
+48:21 1 9886b743ae7fcfe6
+48:87 1 86b1435c986ecad5
+49:36 5 6c351dc82e63cf53
+58:44 3 bd081c42c02dc348
+65:84 36 00409839c666acab
+67:74 1 a2e16007c29b9252
+
+=== 717 src/routes/docs/extensions/table-of-contents/+page.svelte	emmet.txt
+119 words
+16:26 20 713b7c516ac544d4
+16:47 1 0a1da5569d241f5a
+16:61 1 b9e937c4601afe2d
+16:85 3 f3db20d4fd59c5c0
+24:15 1 6ed7ab4fae75975d
+24:88 1 47c70dc5d86269d2
+25:60 1 5334f3b670a7397d
+25:74 1 ce58b55214b7dff9
+27:25 36 fe2d6cdf88649d08
+27:29 1 e4ebb9a7747cc59e
+30:41 20 7716f413466b14e2
+30:54 1 756e3199938ffeb6
+30:94 1 1a7bba08d37f9efc
+31:13 36 c6182347ce120807
+31:37 36 1f14f7f1085df64c
+31:39 20 b3ce4fa985e906c5
+31:58 1 83ddd8e312b6b508
+38:12 1 23187326cf3dd7dc
+38:48 1 2595b94bc82be34f
+45:58 1 ec390e8a23e49cda
+45:61 1 31d39a4ecd39a8ec
+45:63 20 0d8f985e376c5b5c
+45:75 1 af5ffa6bcb494fda
+46:34 3 99e44f876ec1f40f
+46:67 1 dfb10cf1267145f2
+47:8 1 cef30961dbe8d226
+47:37 36 a1a3e679a3e9b54c
+47:41 1 41a0f6a3df1213e7
+
+=== 611 src/routes/docs/extensions/tables/+page.svelte	emmet.txt
+140 words
+19:5 1 35448ca3b511eaa0
+27:5 1 37ec9b285f704e93
+27:11 1 d083eef6e95609c1
+38:5 1 71aabd9580e6acce
+38:11 1 a013abe71f6b5873
+38:66 20 00c6b347f9076999
+38:81 1 2f610f655328b08e
+39:30 1 dd10751f1e58ebd4
+43:79 20 e336912d7ad68bae
+43:89 1 195883055c64c0bf
+43:96 1 5456a7afc0de0990
+47:60 20 cd8ebb57c3fbfc77
+47:74 1 e2d7a051f9efffa3
+47:95 1 32e270576396a64e
+50:46 1 4ddca2dc68420e0d
+51:57 20 39f9d1290e86701b
+51:80 1 b092cd3c300ef644
+52:43 1 44476d7b6c30066b
+53:45 1 fb060512ff422567
+53:59 1 47819a1100ec5dc5
+58:50 1 759a752a409e5c41
+58:92 9 54662c5e7d285f45
+59:22 1 29fd2aab195c5db9
+59:29 1 67e50da224af8e2a
+
+=== 562 src/routes/docs/extensions/tasks/+page.svelte	emmet.txt
+129 words
+22:68 1 0d630134b8db08bb
+22:93 1 6a08e9cdd244664b
+30:5 1 e3d922a05a1dc7e6
+30:18 1 7569c6bf1bf1f0ec
+31:26 5 864bc1e724208e0f
+31:62 5 549c67e7d8086888
+31:76 1 fb99b18f6f7a7534
+31:83 1 a017c68dc1b67020
+40:13 1 34f048182f01ee77
+42:35 20 c4d60b57317aab93
+42:61 1 fd1f65d0d069ad23
+43:35 1 4e310719b26a9f88
+43:69 1 03473a28654accb2
+44:23 1 4e17c77b2beff906
+44:44 1 8e922deed3b19331
+44:73 20 73a84bdd37124302
+49:67 1 5acccfebb8349bea
+49:78 3 5c75d6d5c6317f84
+49:98 5 7bec2c67f3f29d89
+50:21 36 fae92a038c1baab6
+50:61 5 d85db5f4a43e6519
+50:96 4 299ba1ed76d94c11
+
+=== 311 src/routes/docs/extensions/typography-and-colors/+page.svelte	emmet.txt
+103 words
+35:31 1 b1bc05486039c72d
+35:52 4 8d8b475f19785d1b
+42:25 5 6cc772dcf517d02e
+42:45 38 03c730ce3b4cb20e
+42:91 1 98a71de41f4bbaf3
+42:96 1 3ef7463761dfecbe
+43:49 5 ba1bbdecc063bac4
+51:14 1 48a782ddf8543ed3
+51:57 4 3542481f165e71b3
+64:59 4 fcaa67709cecd1a4
+69:15 3 014bbdd3cab8e41b
+73:20 1 73104a73cea82f5c
+
+=== 887 src/routes/docs/installation/+page.svelte	emmet.txt
+241 words
+14:38 36 e59340056c08cd09
+17:9 1 c3bd341bc06b008d
+17:24 1 a459574e3c3a27dd
+17:31 9 8cbc67f2921c0405
+17:36 1 99d02ba93581330e
+18:28 1 37801e56e97f1dc9
+18:69 1 50282a37694bed05
+29:18 20 5f6bc2489148eb2a
+29:59 20 ed976ccbafe76ee1
+35:10 1 c1027ada07c8b94b
+35:72 1 dcfec6fc69b6e106
+35:97 1 2de14f0f52435d69
+35:101 1 5db7125d154e0548
+36:30 1 d4676f02c0a36d44
+45:24 1 7ed9dba67f8a4566
+45:39 1 23794ba9b3564352
+45:54 1 57da847f1bb1b965
+53:25 1 029bb3ef549c7d04
+56:22 1 b602ca79c997b464
+56:75 1 56dfcaf90ed37485
+57:27 9 ace76812626f2298
+57:30 2 8d2bc16d26ad007d
+57:43 1 88d726491e593376
+63:82 3 10a2f5cc705e7101
+72:4 2 0bdcb85376af5f64
+72:51 19 9e9f36b0d4618088
+74:12 1 115dbf77c5dd6676
+74:46 1 b870c23870e75aed
+74:80 1 8615e63f6ee57339
+81:6 1 aba1ef17447054e9
+81:77 3 9179fa4efff41d8f
+94:25 1 cf8aa666c0a6a19d
+94:66 1 921980fb4a8ad305
+95:24 1 e50293971c1832e6
+95:77 1 89bf778fcc9210dd
+
+=== 637 src/routes/docs/usages/+page.svelte	emmet.txt
+155 words
+15:32 36 511f8d270b3db1a7
+23:17 20 8c28cee3788a52d5
+23:98 1 3894b7dae8b3c658
+24:27 1 5d2826ece9c6cad2
+24:71 1 fdf41b8c238e612f
+24:83 1 cb56bfd08b8144f4
+24:99 1 0ab0a0a3bd54803c
+25:38 1 02a40216a68ab9ec
+26:15 1 8f4fb99ed672e415
+30:5 1 e3d922a05a1dc7e6
+30:46 20 9c9f264e25e9fed4
+30:80 1 25753c0dfd51baba
+30:93 20 79095818f044d252
+31:57 1 8ef037ab56561e70
+31:75 1 aa3836aaf452b75f
+39:22 1 875a8ade22ed6fd3
+39:65 1 720cca4af49c22ac
+40:10 1 4a2e12ba6bdee9f2
+41:46 1 b773a0308c615683
+49:4 2 5dc25e098b19723b
+49:25 1 eefba352a785fb65
+50:44 36 7eab2bd1ad574e44
+50:48 1 5cec4e1859dc52ff
+51:36 1 9eaa838a7c4b886d
+63:7 1 1343cff05db2db5e
+
+=== 789 src/routes/docs/usages/serialization/+page.svelte	emmet.txt
+176 words
+31:59 36 0209842cccc9d79f
+37:5 1 42f3228c6265ba05
+37:37 38 efd8a74a442a029e
+37:48 1 401e0bbd9be4c2ce
+37:66 38 caf66c0254eadc53
+39:19 36 b2d4ea9f3eb7c0ab
+48:7 3 f20829a4a2f5c315
+48:70 1 949ebf32b7596740
+48:90 36 ddf263eefaab449b
+49:7 2 d26541d7252a412d
+49:10 2 3c8c913f3f33aee3
+49:14 1 f6e9102b7c7d3bf0
+49:32 2 37b620a09f105a59
+49:59 5 922d32bea48aa613
+50:4 20 3718fcb5fb59d0b4
+58:4 2 6ec3789da95517c8
+58:27 1 baeca3caca524159
+58:38 38 385c7f19e946fcfa
+58:49 36 f9901c4443091468
+58:72 20 c57a2ef460f830b5
+59:26 1 6f8bb4216f4cc33f
+59:35 3 78faffa22fb6e27b
+59:38 1 7c818eba94501939
+70:5 1 c530f0916f224fa3
+70:15 4 620f5bcc9efe6bd3
+70:37 1 103b3926f38dc6b0
+70:55 3 9bae65ff9003376a
+70:66 1 d8c3d4d94f07fd68
+77:60 38 51aec7064d7e0f5d
+78:26 1 728c7064c0e46fdc
+78:43 4 e60ed70409b594bf
+
+=== 8 src/routes/headless/+page.svelte	emmet.txt
+2 words
+
+=== 247 src/routes/realtime/+page.svelte	emmet.txt
+56 words
+378:10 2 b211a6cd9efdb4ac
+385:33 5 50bb15b53705268b
+385:42 36 fc1e455beb1daab8
+432:28 5 eaa16df67e474fd1
+432:54 36 7c078a60be4c43e5
+432:58 1 9c30913234896a03
+442:72 36 1c37c1742bd7909e
+499:55 5 9ce4a4d97926ae63
+499:67 36 21aa2599182450a8
+
+=== 8 src/routes/templates/ai/+page.svelte	emmet.txt
+8 words
+
+=== 8 src/routes/templates/notion/+page.svelte	emmet.txt
+5 words
+
+=== 8 src/routes/templates/simple/+page.svelte	emmet.txt
+9 words
+

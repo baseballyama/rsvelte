@@ -1,5 +1,6 @@
 // Builds the package's WebAssembly modules into generated/wasm/ (ignored by Git) from the browser
-// host: `rsvelte` is rsvelte/compiler's, and `rsvelte_tools` is rsvelte/format's and rsvelte/lint's. Run from apps/rsvelte:
+// host: `rsvelte` is rsvelte/compiler's, `rsvelte_tools` is rsvelte/format's and rsvelte/lint's, and
+// `rsvelte_check` is rsvelte/check-files's. Run from apps/rsvelte:
 // `node scripts/generate.ts [--dev]`. `--dev` builds unoptimized, for the tests.
 
 import { execFileSync } from 'node:child_process';
@@ -15,6 +16,7 @@ rmSync(out, { recursive: true, force: true });
 for (const [name, feature] of [
 	['rsvelte', 'compiler'],
 	['rsvelte_tools', 'tools'],
+	['rsvelte_check', 'check'],
 ] as const) {
 	execFileSync(
 		'wasm-pack',

@@ -40,6 +40,7 @@
 		"@sveltejs/adapter-static": "4.0.2",
 		"@sveltejs/kit": "3.7.0",
 		"@sveltejs/vite-plugin-svelte": "7.4.0",
+		"@tsrs/wasm": "7.1.0",
 		"@types/node": "26.6.12",
 		"es-module-lexer": "3.0.6",
 		"shiki": "4.8.2",

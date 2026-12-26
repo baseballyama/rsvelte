@@ -1,0 +1,148 @@
+# rsvelte pack 1
+=== 8 examples/basic-routing/src/App.svelte	emmet.txt
+5 words
+
+=== 302 examples/basic-routing/src/routes/Home.svelte	emmet.txt
+61 words
+3:39 1 e8083cfba7481c04
+4:7 1 ce3d7694e0bb2786
+4:31 1 241c919ca06ac529
+4:42 20 db0567dacd3b7548
+4:97 20 d5357fd6af6b3d17
+4:107 1 e8c75a8303cbe49f
+4:114 1 dfe594cce75b6425
+5:7 1 228b675c284b4120
+8:10 1 f5c7bea3d1732f57
+8:14 1 62d4a77107ca2bb0
+10:41 1 ae4f97b8131e6d1e
+10:78 38 38807502123f0d26
+
+=== 153 examples/basic-routing/src/routes/Name.svelte	emmet.txt
+25 words
+7:22 1 06871eb59f88aa1d
+7:81 1 dc5be8742a3dfe1e
+7:94 1 981d280ffb587e21
+8:34 1 0cccb1e0896bdbce
+8:46 1 a2b598ae1408976b
+8:62 1 3031594ac4f28c09
+
+=== 33 examples/basic-routing/src/routes/NotFound.svelte	emmet.txt
+4 words
+2:27 19 5db087d9f66b01d8
+
+=== 180 examples/basic-routing/src/routes/Wild.svelte	emmet.txt
+16 words
+2:14 36 5767d0303fdcda71
+2:18 1 9232b70f4a562e0b
+2:51 1 7b6097ef7263177d
+2:66 1 6a944f5773aaca82
+2:82 38 403b19faa515c0c4
+2:91 36 2a5883d8b5cd5a22
+2:95 1 39049de4fd569e8b
+
+=== 34 examples/dynamic-imports/src/App.svelte	emmet.txt
+17 words
+7:85 20 dcf7ef6d9705351b
+
+=== 355 examples/dynamic-imports/src/routes/Home.svelte	emmet.txt
+88 words
+3:69 5 c18c45cc0ab26726
+3:96 1 e9840d0908a15428
+3:105 1 9d2a1c85d5c14962
+4:65 1 4de3a65b2018862d
+4:108 9 91bd322196ed0256
+4:140 36 7aa52950cd21a17f
+4:144 1 6d356a04058ff1a3
+4:183 20 d9914c7f11f836a0
+4:236 1 deb116782a120427
+4:294 1 2fa53463be4411c3
+7:10 1 f87571972e31e8c8
+7:14 1 043592def4078340
+9:41 1 78725f404f63b718
+9:78 38 1a6e89099c4df69c
+
+=== 32 examples/dynamic-imports/src/routes/Loading.svelte	emmet.txt
+9 words
+2:20 1 6e8102c61792ec08
+
+=== 303 examples/dynamic-imports/src/routes/Wild.svelte	emmet.txt
+42 words
+2:14 36 5767d0303fdcda71
+2:18 1 9232b70f4a562e0b
+2:51 1 7b6097ef7263177d
+2:66 1 6a944f5773aaca82
+2:82 38 403b19faa515c0c4
+2:91 36 2a5883d8b5cd5a22
+2:95 1 39049de4fd569e8b
+6:52 3 665695335d71a269
+6:80 1 7e8da738b858cd42
+6:125 1 a73baba2915d3ae6
+6:136 1 d195c772a0c8d99a
+6:150 1 6d9da37338da8c40
+
+=== 8 src/Router.svelte	emmet.txt
+0 words
+
+=== 139 test/app/src/App.svelte	emmet.txt
+29 words
+55:88 11 fd42819940361d51
+61:28 11 ebe7ca84724e697d
+73:29 11 f139a69fb6df7693
+78:31 11 81f29eb03bc1c3ac
+80:32 11 6273127c7318c2ba
+
+=== 8 test/app/src/routes/Catalog.svelte	emmet.txt
+0 words
+
+=== 58 test/app/src/routes/Foo.svelte	emmet.txt
+12 words
+1:16 20 d1530ef776b67032
+3:36 1 ba72210bcd28dcd3
+
+=== 359 test/app/src/routes/Home.svelte	emmet.txt
+60 words
+6:32 1 b78194433468c9b8
+7:14 1 043592def4078340
+9:24 1 9c7334d92e5ebc8e
+11:11 1 7e2b0a90338f861d
+11:41 9 b0bdd7445b4038b6
+11:57 1 20a21652f657faf0
+11:79 20 a31510ebab282734
+11:91 36 d2143d50358c040a
+11:95 1 4afea0b298fe83ee
+12:39 1 efdfa4b934997424
+14:27 1 58a14a0c5f7762f4
+14:33 38 e1fc7977b955958c
+14:47 1 403583e4109d2dc5
+15:26 1 ca152da0089bd596
+
+=== 32 test/app/src/routes/Loading.svelte	emmet.txt
+2 words
+4:37 1 3a5edc4457f6a7df
+
+=== 106 test/app/src/routes/Lucky.svelte	emmet.txt
+29 words
+3:20 20 9d9c0c5a5cb42a19
+3:34 1 baecc82fe5cbe22c
+3:72 1 185d2ebf01a8908a
+4:54 1 8ee6bf91db60a4a0
+
+=== 81 test/app/src/routes/Name.svelte	emmet.txt
+13 words
+8:34 1 0cccb1e0896bdbce
+8:46 1 a2b598ae1408976b
+8:62 1 3031594ac4f28c09
+
+=== 8 test/app/src/routes/Nested.svelte	emmet.txt
+1 words
+
+=== 33 test/app/src/routes/NotFound.svelte	emmet.txt
+4 words
+2:27 19 5db087d9f66b01d8
+
+=== 8 test/app/src/routes/Regex.svelte	emmet.txt
+2 words
+
+=== 8 test/app/src/routes/Wild.svelte	emmet.txt
+2 words
+

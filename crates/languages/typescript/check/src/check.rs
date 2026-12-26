@@ -319,6 +319,7 @@ pub enum Documents {
     WithTypeScriptView,
 }
 
+#[derive(Debug)]
 struct Prepared {
     path: String,
     source_text: String,
@@ -359,58 +360,7 @@ impl FinishTask for Check {
                 env: None,
             }));
         }
-        let language = || self.language_diagnostics(context);
-        match context.facet::<TypeScriptView>()? {
-            Err(d) => {
-                out.findings.extend(language());
-                out.diagnostics.push(d.clone());
-                self.stand_in(context, false, None)
-            }
-            Ok(TypeScriptDocument::Unchecked { env }) => {
-                out.findings.extend(language());
-                out.file(
-                    "json",
-                    render_findings::<&str>(
-                        context.lines(reported_lines(context.document.file_path())),
-                        &[],
-                    ),
-                );
-                self.stand_in(context, true, env.as_ref())
-            }
-            Ok(TypeScriptDocument::Rejected {
-                message,
-                span,
-                javascript,
-                env,
-            }) => {
-                out.findings.extend(language());
-                out.file(
-                    "json",
-                    render_findings(
-                        context.lines(reported_lines(context.document.file_path())),
-                        &[(*span, -1, message.clone())],
-                    ),
-                );
-                out.findings
-                    .push(findings::finding(*span, -1, message.clone()));
-                self.stand_in(context, *javascript, env.as_ref())
-            }
-            Ok(TypeScriptDocument::Checked(_)) if self.tsc.is_none() => {
-                out.diagnostics.push(Diagnostic::error(
-                    "check_unconfigured",
-                    format!("{} needs a tsc executable", self.identifier),
-                    Span::new(0, 0),
-                ));
-                None
-            }
-            Ok(TypeScriptDocument::Checked(document)) => Some(Box::new(Prepared {
-                path: context.document.file_path().to_string_lossy().into_owned(),
-                source_text: context.source_text().to_owned(),
-                on_disk: context.document.on_disk,
-                document: Arc::clone(document),
-                language: language(),
-            })),
-        }
+        self.part(context, out, self.tsc.is_some(), || self.workspace())
     }
 
     fn finish(&self, parts: Vec<Part>, outs: Vec<&mut TaskOutput>) {
@@ -459,34 +409,6 @@ impl FinishTask for Check {
             }
         }
         check_projected(tsc, &env, &docs, stand_ins, outs);
-    }
-}
-
-impl Check {
-    /// The stand-in of a document the view does not check, `javascript` and the language's `env`
-    /// as the view says.
-    fn stand_in(
-        &self,
-        context: &DocumentContext<'_>,
-        javascript: bool,
-        env: Option<&Arc<TypeScriptEnv>>,
-    ) -> Option<Part> {
-        self.tsc.as_ref()?;
-        // A language's own stand-in serves every check, so the project-wide check resolves an
-        // unchecked component as the language's own check does.
-        let text = context
-            .facet::<TypeScriptStandIn>()
-            .and_then(Clone::clone)
-            .or_else(|| self.stand_in.map(str::to_owned))?;
-        Some(Box::new(StandInPart {
-            path: context.document.file_path().to_string_lossy().into_owned(),
-            stand_in: StandIn {
-                text,
-                javascript,
-                extension: env.and_then(|env| env.mapped_extension),
-            },
-            env: env.cloned(),
-        }))
     }
 }
 
@@ -579,11 +501,16 @@ fn check_projected(
 
 mod findings;
 pub(crate) use findings::render_findings;
-pub use findings::reported_lines;
 use findings::{byte_order_mark, write_findings};
+pub use findings::{placement, reported_lines, write_report};
+
+mod in_memory;
+pub use in_memory::InMemory;
 
 mod language;
 pub use language::LanguageDiagnostics;
+
+mod part;
 
 mod run;
 pub(crate) use run::{CheckRequest, ContentMappedInput, Report};

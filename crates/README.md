@@ -17,6 +17,7 @@ crates/
 │   ├── compile/               compile tasks, or what compilers share (css: scoping)
 │   ├── format/                format tasks
 │   ├── lint/                  lint tasks, or what linters share (html: button types)
+│   ├── emmet/                 Emmet abbreviations (html)
 │   ├── check/                 type check tasks (svelte, typescript, vue)
 │   └── editor/                what an editor shows, such as folds and hovers (svelte)
 ├── languages/svelte/typescript_projection/  Svelte to TypeScript, for type checks

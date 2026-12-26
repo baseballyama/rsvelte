@@ -1,0 +1,65 @@
+# rsvelte pack 1
+=== 8 src/lib/common/Stores.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/common/apiFunctions.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/common/nav.svelte	emmet.txt
+3 words
+
+=== 8 src/lib/common/searching.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/common/sorting.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/devices/DeviceCard/DeviceRoutes/DeviceRouteAPI.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/devices/SortDevices.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/settings/DevSettings.svelte	emmet.txt
+2 words
+
+=== 161 src/lib/settings/ServerSettings.svelte	emmet.txt
+30 words
+39:63 3 cecabebf69a0e8d6
+41:19 1 7e30b03a49eb9263
+72:75 1 3e5d164d5b6e6e44
+72:79 3 b4ff2534cbaa66a2
+74:120 1 e8cd15170e175409
+76:120 1 d9d235636bb1c99d
+
+=== 8 src/lib/settings/ServerSettings/APIKeyTimeLeft.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/settings/ThemeSettings.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/users/SortUsers.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 62 src/routes/devices.html/+page.svelte	emmet.txt
+26 words
+76:127 36 63703708b135255b
+76:131 1 5170cdb1d845e370
+
+=== 8 src/routes/groups.html/+page.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/settings.html/+page.svelte	emmet.txt
+0 words
+
+=== 62 src/routes/users.html/+page.svelte	emmet.txt
+26 words
+65:127 36 c7102b409592c7ee
+65:131 1 3ad100729a236de6
+

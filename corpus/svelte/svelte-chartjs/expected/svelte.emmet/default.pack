@@ -1,0 +1,126 @@
+# rsvelte pack 1
+=== 8 sandboxes/bar/App.svelte	emmet.txt
+0 words
+
+=== 8 sandboxes/bar/components/Chart.svelte	emmet.txt
+0 words
+
+=== 8 sandboxes/bubble/components/Chart.svelte	emmet.txt
+0 words
+
+=== 8 sandboxes/doughnut/components/Chart.svelte	emmet.txt
+0 words
+
+=== 8 sandboxes/events/components/Chart.svelte	emmet.txt
+0 words
+
+=== 8 sandboxes/line/components/Chart.svelte	emmet.txt
+0 words
+
+=== 8 sandboxes/pie/components/Chart.svelte	emmet.txt
+0 words
+
+=== 8 sandboxes/polar/components/Chart.svelte	emmet.txt
+0 words
+
+=== 8 sandboxes/radar/components/Chart.svelte	emmet.txt
+0 words
+
+=== 8 sandboxes/ref/components/Chart.svelte	emmet.txt
+0 words
+
+=== 8 sandboxes/scatter/components/Chart.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/components/Header.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/components/Sidebar.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/components/TableOfContents.svelte	emmet.txt
+2 words
+
+=== 8 sites/docs/src/lib/components/ThemeToggle.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/demos/BarDemo.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/demos/BubbleDemo.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/demos/DoughnutDemo.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/demos/EventsDemo.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/demos/GradientDemo.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/demos/HorizontalBarDemo.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/demos/LineDemo.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/demos/MultitypeDemo.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/demos/PieDemo.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/demos/PolarDemo.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/demos/RadarDemo.svelte	emmet.txt
+0 words
+
+=== 60 sites/docs/src/lib/demos/ReactiveDemo.svelte	emmet.txt
+4 words
+126:41 1 ab3ea34fb956e89f
+127:47 1 91844157638e826f
+
+=== 8 sites/docs/src/lib/demos/RefDemo.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/demos/ScatterDemo.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/demos/StackedBarDemo.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/layouts/DocPage.svelte	emmet.txt
+4 words
+
+=== 8 sites/docs/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 src/Bar.svelte	emmet.txt
+0 words
+
+=== 8 src/Bubble.svelte	emmet.txt
+0 words
+
+=== 8 src/Chart.svelte	emmet.txt
+0 words
+
+=== 8 src/Doughnut.svelte	emmet.txt
+0 words
+
+=== 8 src/Line.svelte	emmet.txt
+0 words
+
+=== 8 src/Pie.svelte	emmet.txt
+0 words
+
+=== 8 src/PolarArea.svelte	emmet.txt
+0 words
+
+=== 8 src/Radar.svelte	emmet.txt
+0 words
+
+=== 8 src/Scatter.svelte	emmet.txt
+0 words
+

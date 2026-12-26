@@ -1,0 +1,198 @@
+# rsvelte pack 1
+=== 8 src/lib/components/common/DragRegion.svelte	emmet.txt
+0 words
+
+=== 77 src/lib/components/common/ScrollbarContainer.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 58 src/lib/components/dashboard/Banner.svelte	emmet.txt
+6 words
+81:24 1 f9f79d71ec37e935
+81:36 1 774bb310338fe37a
+
+=== 81 src/lib/components/dashboard/LoadingScreen.svelte	emmet.txt
+8 words
+8:40 1 7722d75f01e2c870
+9:30 1 887cddf351ad12c3
+9:37 20 6c06ffff9ba10d32
+
+=== 8 src/lib/components/dashboard/sidebar/WatchedPersons.svelte	emmet.txt
+3 words
+
+=== 8 src/lib/components/dashboard/sidebar/WatchedRepos.svelte	emmet.txt
+3 words
+
+=== 8 src/lib/components/settings/accounts/Accounts.svelte	emmet.txt
+0 words
+
+=== 33 src/lib/components/settings/gitlab-settings/GitlabSettings.svelte	emmet.txt
+12 words
+15:8 1 a33a86a8cb861e30
+
+=== 8 src/lib/icons/AnsweredDiscussionIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/ArrowRightIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/ArrowUpIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/CheckIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/ClosedIssueIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/ClosedPullRequestIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/CommitIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/CompletedIssueIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/CrossIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/DiscussionIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/DoubleArrowIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/DoubleCheckIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/DraftPullRequestIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/ExclamationMarkIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/ExternalLinkIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/GearIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/GithubIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/GitlabIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/HeartIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/LightningIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/LinuxIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/MacosIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/MergedPullRequestIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/MuteIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/MutedIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/OpenIssueIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/OpenPullRequestIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/PersonIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/PinIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/PlusIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/PriorityDownIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/PriorityIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/PriorityUpIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/RefreshIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/ReleaseIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/RepositoryIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/RestoreIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/SearchIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/SmallArrowIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/SparklesIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/ThreeDotsIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/TrashIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/UnpinIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/UnreadIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/WindowsIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/WorkflowFailIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/WorkflowSuccessIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/XIcon.svelte	emmet.txt
+0 words
+
+=== 109 src/routes/(app)/deeplink/+page.svelte	emmet.txt
+9 words
+38:42 1 b7ce88466f54afca
+38:58 1 5260e7f6535ebfa6
+39:50 36 93848ce6acd4e522
+39:54 1 97f3b1ebc7947934
+
+=== 8 src/routes/(tray)/tray/+page.svelte	emmet.txt
+0 words
+
+=== 236 src/routes/+page.svelte	emmet.txt
+42 words
+68:16 20 b4e470fd5a9f0a43
+68:55 1 d042aaab3bb20a9f
+75:17 1 27c1f8d6ce68f1c6
+75:21 1 366f64a45551ad55
+78:44 36 c279f568e60ccc16
+78:48 1 3911a810406aef8c
+85:56 1 9e2160bcb996a71f
+89:67 9 7ea7debf7d8a1cce
+94:30 3 8b0504d314d0475c
+

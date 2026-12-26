@@ -166,7 +166,9 @@ fn an_element_completes_as_the_official_language_server_completes_it() {
     let provider = &initialized["capabilities"]["completionProvider"];
     assert_eq!(
         provider["triggerCharacters"],
-        json!([".", ":", "<", "\"", "=", "/"])
+        json!([
+            ".", ":", "<", "\"", "=", "/", ">", "*", "#", "$", "+", "^", "(", "[", "@", "-", "|"
+        ])
     );
     let app = root.join("src/App.svelte");
     let typed = root.join("src/Typed.svelte");

@@ -1,5 +1,28 @@
 # @rsvelte/cli
 
+## 0.12.0
+
+### Minor Changes
+
+- 54a86d7: `rsvelte lsp` now follows the `svelte.plugin.*` settings of the official Svelte extension, which turn single features off, such as `svelte.plugin.css.hover.enable`. `svelte.plugin.svelte.compilerWarnings` hides a compiler warning or shows it as an error. A change of these settings, or of the editor's TypeScript settings, now takes effect in Visual Studio Code without a restart.
+- 4ddd8f8: rsvelte now targets Svelte 5.63.0. The compiler reads the new `$state.deep` and `$derived.deep` runes, evaluates a destructuring pattern from left to right, and binds `focused` on `<svelte:window>`, `<svelte:document>` and `<svelte:body>`. It rejects `await` in the binding pattern of a block or a derived. `rsvelte lint` and the compiler warn about `<audio>` and `<video>` that start by themselves with sound.
+
+### Patch Changes
+
+- 0c668ba: `compile` and `ts.compile` keep the quotes of each directive, as svelte and TypeScript do. In a `.svelte.ts` module, a string that opens a namespace after the type erasure prints as a directive.
+- 4b6a5d1: `compile` prints parentheses where svelte prints them. A literal before a property access or call gets a pair, such as `("a").length`. A directive prints bare wherever it lands. Erasing a type assertion around an optional chain joins the chain to the link after it. `ts.compile` keeps a string statement as written, keeps the pair a comment needs after `return`, and puts a space before a tagged template's template.
+- 3d5fd82: An enum member inside a function that the code calls at once no longer reads a constant declared after it, as in TypeScript's emit.
+- 5c12bce: `lint` and `typecheck` use less memory. On Linux, `lint` no longer asks for 2 MB pages: on 16 threads it held 57 MiB instead of 225 MiB for `shadcn-svelte`. `typecheck` now starts at most 2 type checker processes instead of 4, which took about 40% off its peak. To use more, set `processes` in the options of `typescript.check`.
+- aaf9241: `svelte/no-navigation-without-resolve` no longer reports a safe link read from an array or object that the component also gives to a rune, as in `let team = $state(data.teams[0])`. The same holds for an object whose snippet it renders, as in `{@render item.icon?.()}`.
+- a1afb5b: Every `rsvelte` command starts and exits faster. It now manages memory with the same library version as oxfmt, which does not hand memory back when the process ends.
+- 3469fa3: A `.svelte.ts` module with a decorator or an `accessor` field now fails as Svelte does, since TypeScript's emit keeps them and Svelte's parser does not read them. rsvelte now also drops a decorator on a constructor, as TypeScript's emit does.
+- 11b1aee: A `.svelte.js` or `.svelte.ts` module that exports a name nothing declares now fails with `js_parse_error` "Export 'A' is not defined", as Svelte's parser reports it, instead of `export_undefined`.
+- 213afdd: `svelte.parse` rejects a script that acorn rejects after oxc's parser, such as `yield` as a name, as `compile` already did.
+- 479c2db: `compile` and `svelte.parse` report a `js_parse_error` that suggests `lang="ts"` where a JavaScript component parses as TypeScript, as svelte 5.62 does.
+- a487554: `compile` and `compileModule` accept a type keyword as the name of a TypeScript declaration, such as `class any {}`, as svelte does.
+- 61054b5: `typecheck` no longer reports TS7016 for an import that reaches the declaration of a package's component, such as `copy.svelte.d.ts`, when the project also reads the component itself. This affected the icons of `@tabler/icons-svelte`.
+- 61054b5: `typecheck` no longer runs the content mappers that the project's `tsconfig.json` names or inherits, such as the `@sveltejs/ts-content-mapper` that svelte-check needs with TypeScript 7.1. A project with that setting was slow to check, because the mapper read each component a second time.
+
 ## 0.11.0
 
 ### Minor Changes

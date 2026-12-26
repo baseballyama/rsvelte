@@ -7,6 +7,7 @@ use rsvelte_svelte_syntax::syntax_tree::{Range, TemplateNode};
 mod asked;
 pub mod completion;
 mod elements;
+pub mod emmet;
 pub mod extract;
 pub mod folding;
 pub mod hover;
@@ -36,6 +37,7 @@ pub fn register(registry: &mut Registry) {
     registry.plugin(&PLUGIN);
     rsvelte_svelte_syntax::register(registry);
     registry.task(completion::Completions);
+    registry.task(emmet::Expansions);
     registry.task(stylesheet::colors::StylesheetColors);
     registry.task(stylesheet::folding::StylesheetFolding);
     registry.task(stylesheet::highlight::StylesheetHighlights);

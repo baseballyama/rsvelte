@@ -40,7 +40,7 @@ export default {
 			// The Rust tool that builds the WebAssembly modules, and the modules, which only the
 			// package job builds.
 			ignoreBinaries: ['wasm-pack'],
-			ignoreUnresolved: ['#wasm', '#wasm-tools'],
+			ignoreUnresolved: ['#wasm', '#wasm-check', '#wasm-tools'],
 		},
 		'apps/vscode': {
 			// The extension host loads the bundle of the first, and VS Code the bundle of the last.

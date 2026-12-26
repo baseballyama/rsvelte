@@ -152,7 +152,8 @@ option `codeLensShowLocationsCommandName`. It folds the markup
 of components, lists its elements as symbols and shows the documentation of its elements,
 attributes and character references, as the official Svelte language server does. It serves the
 snippets of the official Svelte extension: code actions that surround markup with a block, and
-completions of SvelteKit's exports in JavaScript and TypeScript files. A compiler warning that
+completions of SvelteKit's exports in JavaScript and TypeScript files. It expands Emmet
+abbreviations such as `ul>li*3` in markup, as the editor's `emmet` settings say. A compiler warning that
 `typecheck` reports takes a quick fix that adds a `svelte-ignore` comment. The method
 `$/extractComponent` moves selected markup to a new component. The
 [Visual Studio Code extension](../vscode/README.md) runs the project's `rsvelte lsp`. Another editor can run

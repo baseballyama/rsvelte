@@ -3,10 +3,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import declarations from '#generated/declarations.json' with { type: 'json' };
 import * as bindings from '#generated/wasm/rsvelte_browser.js';
 import runtime from '#generated/runtime.json' with { type: 'json' };
 import { examples, untidy } from './examples.ts';
 import { Builder, nameProblem } from './project.ts';
+import { checkTypes } from './types.ts';
 
 bindings.initSync({
 	module: readFileSync(new URL('../../../generated/wasm/rsvelte_browser_bg.wasm', import.meta.url)),
@@ -21,6 +23,7 @@ for (const { label, files } of examples.filter((example) => example !== untidy))
 			[],
 		);
 		assert.equal(Object.keys(build.modules ?? {}).length, files.length);
+		assert.deepEqual(await checkTypes(bindings.FilesCheck, declarations, files), {});
 		for (const file of files)
 			if (!file.name.endsWith('.json')) assert.equal(builder.format(file), file.text);
 	});
@@ -57,6 +60,36 @@ test('strips types, and links a component to a stylesheet, data and a script', a
 	assert.match(modules?.['playground:/App.svelte'] ?? '', /playground:\/double\.ts/);
 	assert.doesNotMatch(modules?.['playground:/double.ts'] ?? 'number', /number/);
 	assert.equal(modules?.['playground:/data.json'], 'export default {"n":1};');
+});
+
+test('reports a type error in the file that has it, and accepts imports without types', async () => {
+	const found = await checkTypes(bindings.FilesCheck, declarations, [
+		{
+			name: 'App.svelte',
+			text: `<script lang="ts">
+  import './a.css';
+  import data from './data.json';
+  import Child from './Child.svelte';
+  import confetti from 'canvas-confetti';
+  confetti();
+</script>
+<Child count={data.n} />`,
+		},
+		{
+			name: 'Child.svelte',
+			text: `<script lang="ts">
+  let { count }: { count: number } = $props();
+</script>
+{count}`,
+		},
+		{ name: 'a.css', text: 'p { color: red }' },
+		{ name: 'data.json', text: '{ "n": "1" }' },
+	]);
+	assert.deepEqual(Object.keys(found), ['App.svelte']);
+	assert.deepEqual(
+		found['App.svelte']?.map(({ rule, severity, start }) => ({ rule, severity, start })),
+		[{ rule: 'TS2322', severity: 'error', start: { line: 8, column: 8 } }],
+	);
 });
 
 test('an error in one file withholds the modules and marks its place', async () => {

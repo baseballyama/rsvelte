@@ -24,6 +24,11 @@ fn editor(root: &Path, plugin: &Value) -> Client {
 /// Changes the settings as VS Code tells a server that registered for them, without their values.
 fn change(client: &mut Client, plugin: &Value) {
     client.settings = json!({ "svelte.plugin": plugin });
+    reread(client);
+}
+
+/// Has the server ask for the settings again, all of them in one request.
+fn reread(client: &mut Client) {
     client.notify(
         "workspace/didChangeConfiguration",
         &json!({ "settings": null }),
@@ -275,5 +280,90 @@ fn the_checker_answers_only_what_its_switches_leave_on() {
         "textDocument/definition",
         (3, 1)
     )));
+    assert_eq!(client.exit(), Some(0));
+}
+
+/// What the client is offered at the end of the first line of the component `text`, after `trigger`
+/// where one is given.
+fn offered(client: &mut Client, file: &Path, text: &str, trigger: Option<&str>) -> Value {
+    client.notify(
+        "textDocument/didChange",
+        &json!({ "textDocument": { "uri": uri(file), "version": 2 },
+                 "contentChanges": [{ "text": text }] }),
+    );
+    let character = text.lines().next().map_or(0, str::len);
+    let context = trigger.map_or_else(
+        || json!({ "triggerKind": 1 }),
+        |trigger| json!({ "triggerKind": 2, "triggerCharacter": trigger }),
+    );
+    client.request(
+        "textDocument/completion",
+        &json!({ "textDocument": { "uri": uri(file) }, "context": context,
+                 "position": { "line": 0, "character": character } }),
+    )
+}
+
+/// The abbreviations of `list`, each with the text it writes.
+fn expansions(list: &Value) -> Vec<(&str, &str)> {
+    (list["items"].as_array().into_iter().flatten())
+        .filter(|item| item["detail"] == "Emmet Abbreviation")
+        .filter_map(|item| {
+            Some((
+                item["label"].as_str()?,
+                item["textEdit"]["newText"].as_str()?,
+            ))
+        })
+        .collect()
+}
+
+#[test]
+fn abbreviations_expand_in_the_markup_as_the_editor_sets_emmet() {
+    let root = Scratch::new(&[("src/App.svelte", "")]);
+    let file = root.join("src/App.svelte");
+    let mut client = editor(&root, &json!({}));
+    client.open(&file, "");
+    let list = offered(&mut client, &file, "{a.b}", None);
+    assert_eq!(expansions(&list), Vec::new());
+    let list = offered(&mut client, &file, "ul>li*2", Some("*"));
+    assert_eq!(
+        expansions(&list),
+        [("ul>li*2", "<ul>\n\t<li>${1}</li>\n\t<li>${0}</li>\n</ul>")]
+    );
+    // Each character typed gives another abbreviation, so the editor asks again.
+    assert_eq!(list["isIncomplete"], json!(true));
+    let list = offered(&mut client, &file, "{x}br", None);
+    let range = &list["items"][0]["textEdit"]["range"];
+    assert_eq!(
+        range["start"]["character"], 3,
+        "leaves the expression: {list}"
+    );
+
+    client.settings["emmet"] = json!({
+        "showAbbreviationSuggestions": true,
+        "showSuggestionsAsSnippets": true,
+        "syntaxProfiles": { "html": "xhtml" },
+        "extensionsPath": ["emmet"],
+    });
+    std::fs::create_dir_all(root.join("emmet")).expect("a directory");
+    std::fs::write(
+        root.join("emmet/snippets.json"),
+        "{\n\t// ours\n\t\"html\": { \"snippets\": { \"brand\": \"b.brand\" } }\n}\n",
+    )
+    .expect("the user's snippets");
+    reread(&mut client);
+    let list = offered(&mut client, &file, "br", None);
+    let found = expansions(&list);
+    assert_eq!(found[0], ("br", "<br />"));
+    assert!(
+        found.contains(&("brand", "<b class=\"brand\">${0}</b>")),
+        "{found:?}"
+    );
+    assert_eq!(list["items"][0]["kind"], json!(15));
+
+    let off = json!({ "html": { "completions": { "emmet": false } } });
+    client.settings["svelte.plugin"] = off;
+    reread(&mut client);
+    let list = offered(&mut client, &file, "br", None);
+    assert_eq!(expansions(&list), Vec::new());
     assert_eq!(client.exit(), Some(0));
 }

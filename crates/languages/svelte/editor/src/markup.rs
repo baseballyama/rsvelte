@@ -17,6 +17,8 @@ pub struct Markup {
     data_attributes: Vec<Span>,
     /// Where each end tag starts and its name, empty while it is typed, in document order.
     end_tags: Vec<(u32, Span)>,
+    /// Each text between tags, blocks and expressions, in document order.
+    texts: Vec<Span>,
 }
 
 #[derive(Debug)]
@@ -52,6 +54,7 @@ impl Markup {
             roots: elements(component, text, &roots),
             data_attributes: Vec::new(),
             end_tags: end_tags(component, text),
+            texts: texts(component),
         };
         let mut seen = std::collections::HashSet::new();
         let data_attributes = (markup.walk())
@@ -68,6 +71,21 @@ impl Markup {
         let before = self.end_tags.partition_point(|(start, _)| *start < offset);
         let &(start, name) = self.end_tags.get(before.checked_sub(1)?)?;
         (offset <= name.end_offset).then_some((start, name))
+    }
+
+    /// The text that `offset` is in or at the end of, unless a script or a style sheet holds it.
+    pub(crate) fn text_at(&self, offset: u32, text: &str) -> Option<Span> {
+        let before = (self.texts).partition_point(|span| span.start_offset < offset);
+        let found = self.texts[before.checked_sub(1)?];
+        let raw = self.at(offset).is_some_and(|element| {
+            let tag = element.name.text(text);
+            tag.eq_ignore_ascii_case("script") || tag.eq_ignore_ascii_case("style")
+        });
+        (offset <= found.end_offset && !raw).then_some(found)
+    }
+
+    pub(crate) fn texts(&self) -> &[Span] {
+        &self.texts
     }
 
     pub(crate) fn data_attributes(&self) -> &[Span] {
@@ -127,6 +145,17 @@ fn elements(component: &Component, text: &str, items: &[Item<'_>]) -> Vec<Elemen
     (items.iter())
         .filter_map(|&item| element(component, text, item))
         .collect()
+}
+
+fn texts(component: &Component) -> Vec<Span> {
+    let mut texts: Vec<Span> = (component.nodes.iter())
+        .filter_map(|node| match node {
+            TemplateNode::Text { span } => Some(*span),
+            _ => None,
+        })
+        .collect();
+    texts.sort_unstable_by_key(|span| span.start_offset);
+    texts
 }
 
 fn end_tags(component: &Component, text: &str) -> Vec<(u32, Span)> {

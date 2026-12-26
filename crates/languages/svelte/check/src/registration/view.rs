@@ -72,7 +72,7 @@ pub(super) fn typescript_view(
     );
     Ok(TypeScriptDocument::Checked(Arc::new(CheckedDocument {
         projection,
-        map_back: Emitter::lookup_span,
+        map_back: Emitter::lookup_span_or_overlap,
         env: Arc::clone(env),
         extension: if typescript { ".ts" } else { ".js" },
         imports: imports(component),

@@ -15,3 +15,13 @@ declare module '#wasm-tools' {
 	export function format(fileName: string, source: string, options: string): string;
 	export function lint(fileName: string, source: string, configuration: string): string;
 }
+
+declare module '#wasm-check' {
+	export default function init(): Promise<unknown>;
+	export class FilesCheck {
+		constructor(files: string);
+		readonly tsconfig: string;
+		readonly files: string;
+		finish(diagnostics: string): string;
+	}
+}

@@ -12,7 +12,7 @@ crate-type = ["cdylib", "rlib"]
 
 [features]
 default = ["playground"]
-# The npm package builds a module from each of these two, so that a page that only compiles does not
+# The npm package builds a module from each of these three, so that a page that only compiles does not
 # download the linter: `@rsvelte/rsvelte/compiler`, and `@rsvelte/rsvelte/format` with `/lint`.
 compiler = ["dep:rsvelte_svelte_compile"]
 tools = [
@@ -22,8 +22,19 @@ tools = [
   "dep:rsvelte_svelte_lint",
   "dep:serde_json",
 ]
+# `@rsvelte/rsvelte/check-files`: the type check of files held in memory, by TypeScript as a
+# WebAssembly module.
+check = [
+  "dep:rsvelte_svelte_check",
+  "dep:rsvelte_svelte_syntax",
+  "dep:rsvelte_typescript_api",
+  "dep:rsvelte_typescript_check",
+  "dep:rsvelte_typescript_tree",
+  "dep:serde_json",
+]
 # The site's playground: every language's tasks, with the trees and facts each task computed.
 playground = [
+  "check",
   "compiler",
   "rsvelte_kernel/trace-artifacts",
   "dep:rsvelte_plugin_interface",
@@ -48,6 +59,10 @@ wasm-bindgen = "=0.2.130"
 oxc_diagnostics = { workspace = true, optional = true }
 oxfmt = { workspace = true, optional = true }
 rsvelte_oxc_extension = { workspace = true, optional = true }
+rsvelte_svelte_syntax = { workspace = true, optional = true }
+rsvelte_typescript_api = { workspace = true, optional = true }
+rsvelte_typescript_check = { workspace = true, optional = true }
+rsvelte_typescript_tree = { workspace = true, optional = true }
 serde_json = { workspace = true, optional = true }
 rsvelte_plugin_interface = { workspace = true, optional = true }
 rsvelte_typescript_compile = { workspace = true, optional = true }

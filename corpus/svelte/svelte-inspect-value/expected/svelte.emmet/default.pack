@@ -1,0 +1,921 @@
+# rsvelte pack 1
+=== 8 apps/docs/src/components/Inspect.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/editor/CodeEditor.svelte	emmet.txt
+0 words
+
+=== 9 apps/docs/src/components/global-opts/GlobalOptionsList.svelte	emmet.txt
+21 words
+
+=== 8 apps/docs/src/components/global-opts/OptionToggleCheck.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/global-opts/ScrollToButton.svelte	emmet.txt
+0 words
+
+=== 764 apps/docs/src/components/theming/DefineTheme.svelte	emmet.txt
+124 words
+153:8 1 810bfe3e8119b47c
+158:25 1 ca53e433b21e09f0
+158:29 1 0980e8f8c2e611d6
+162:23 1 6364e2274bbd8182
+166:24 1 4c676423ac848cb1
+172:8 1 1f73fc9df6645f85
+201:36 20 02b43b92fd166c97
+204:5 1 c04f7d8497deab9c
+204:34 20 e6c47338f568db38
+204:78 1 c15285c3038f429e
+204:90 1 85920f11ead0bdfc
+204:100 1 f8d9166514b9382d
+205:21 1 542f8b0bea221312
+205:28 1 3dc347c107a86999
+213:51 1 fade3425779393c4
+223:20 1 22bea56115781ef9
+223:31 5 924cc44f78c056fc
+223:58 36 68491551f754f648
+223:62 1 0f6f1698dd091db0
+228:12 1 fff73230398a4354
+228:24 1 79e91d4f83a33b37
+228:40 1 52eddb54969a26da
+228:74 1 c88f832181a3eccd
+228:91 1 965e3fca2207a606
+229:47 1 bcfce2ed68b2231f
+229:97 1 a4e8469727324090
+231:9 1 32c46dac4add7f94
+231:78 1 70e989d09ade1194
+231:87 1 2e644f118c480433
+
+=== 8 apps/docs/src/components/theming/HexString.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/theming/Theming.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/BasicEditable.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/BuiltIns.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/Classes.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/EmbedMedia.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/Functions.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/Generic.svelte	emmet.txt
+2 words
+
+=== 8 apps/docs/src/examples/GettersAndSetters.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/GettingStarted.svelte	emmet.txt
+1 words
+
+=== 8 apps/docs/src/examples/HTMLElements.svelte	emmet.txt
+5 words
+
+=== 8 apps/docs/src/examples/Iterators.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/KeyboardNavDemo.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/PackageInfo.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/Promises.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/Stores.svelte	emmet.txt
+3 words
+
+=== 8 apps/docs/src/examples/Themes.svelte	emmet.txt
+2 words
+
+=== 32 apps/docs/src/examples/config/Animation.svelte	emmet.txt
+7 words
+37:6 2 fbc1fc931a6589c6
+
+=== 8 apps/docs/src/examples/config/ExpandLevel.svelte	emmet.txt
+3 words
+
+=== 8 apps/docs/src/examples/config/PreviewSettings.svelte	emmet.txt
+2 words
+
+=== 8 apps/docs/src/examples/config/RenderIf.svelte	emmet.txt
+2 words
+
+=== 8 apps/docs/src/examples/config/VisibilityToggles.svelte	emmet.txt
+4 words
+
+=== 8 apps/docs/src/examples/custom/AdvancedExample.svelte	emmet.txt
+5 words
+
+=== 8 apps/docs/src/examples/custom/CustomNumber.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/custom/ErrorHandling.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/custom/ErrorOnHover.svelte	emmet.txt
+1 words
+
+=== 8 apps/docs/src/examples/custom/ExpandableNumber.svelte	emmet.txt
+1 words
+
+=== 8 apps/docs/src/examples/custom/HexString.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/custom/MinimalExample.svelte	emmet.txt
+0 words
+
+=== 87 apps/docs/src/examples/panel/PanelExample.svelte	emmet.txt
+12 words
+108:25 1 217e1f218e66f9d6
+109:18 1 d030c05f6bc38e58
+109:22 1 bd6c32aebbd50e9a
+
+=== 84 apps/docs/src/examples/panel/Todo.svelte	emmet.txt
+11 words
+92:23 1 f7dcac79c6549a95
+93:16 1 12ffea95107cfbe8
+93:20 1 ece5f745229e8031
+
+=== 8 apps/docs/src/examples/search/Narrowing.svelte	emmet.txt
+4 words
+
+=== 8 apps/docs/src/examples/values/ConfiguredExample.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/values/MinimalExampleValues.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/doclib/Ace.svelte	emmet.txt
+0 words
+
+=== 33 packages/svelte/src/doclib/Code.svelte	emmet.txt
+1 words
+55:11 1 31347e81fc45884d
+
+=== 8 packages/svelte/src/doclib/DocSearch.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/doclib/Editor.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/doclib/Stack.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/doclib/examples/AllTypes.svelte	emmet.txt
+3 words
+
+=== 158 packages/svelte/src/doclib/examples/BasicEditable.svelte	emmet.txt
+23 words
+59:39 3 314db74052043351
+59:52 1 906f3a29c059ddd4
+59:69 1 345c93795016f8ab
+59:81 1 c8a19f0bd9fe742a
+60:6 2 bd37b5dcfdd84ef4
+60:83 1 f43f164704035fa7
+
+=== 8 packages/svelte/src/doclib/examples/Classes.svelte	emmet.txt
+4 words
+
+=== 8 packages/svelte/src/doclib/examples/ConfiguredExample.svelte	emmet.txt
+0 words
+
+=== 335 packages/svelte/src/doclib/examples/EmbedMedia.svelte	emmet.txt
+36 words
+28:44 1 24c5e3b294d8bc37
+30:6 2 c6d88ee22114dcb3
+30:8 20 ffe6436ded566147
+30:18 1 7569c6bf1bf1f0ec
+30:20 20 e111bc1e19060bd7
+30:40 20 54bf418f653bb2f5
+30:65 3 07ef5947a08077d8
+30:93 1 61fa8f270245e87c
+30:97 1 4c0e41169c974548
+31:12 1 1cfd32bd82bf182b
+31:67 1 fe8500e16c728cf4
+36:25 1 e69436ffb3d7e279
+36:48 1 a16c747998387def
+
+=== 8 packages/svelte/src/doclib/examples/Functions.svelte	emmet.txt
+6 words
+
+=== 134 packages/svelte/src/doclib/examples/GettersAndSetters.svelte	emmet.txt
+29 words
+70:33 1 87f088c7bde8a807
+70:54 1 0c814f1e74299fb1
+71:18 5 4e0bedbe827e03c0
+72:15 1 5d9fb8ebafac75a7
+72:48 1 9c464bbadf95f178
+
+=== 8 packages/svelte/src/doclib/examples/HTMLElements.svelte	emmet.txt
+6 words
+
+=== 84 packages/svelte/src/doclib/examples/Iterators.svelte	emmet.txt
+15 words
+69:58 9 ff274256ed18ca6b
+69:79 1 9a434fcc653cf63d
+69:86 9 a91628a2fd42360b
+
+=== 33 packages/svelte/src/doclib/examples/MapAndSet.svelte	emmet.txt
+7 words
+10:37 1 2d852132cfaf9d79
+
+=== 8 packages/svelte/src/doclib/examples/MinimalExample.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/doclib/examples/MinimalExampleValues.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/doclib/examples/MultiCode.svelte	emmet.txt
+0 words
+
+=== 56 packages/svelte/src/doclib/examples/MultiLineStrings.svelte	emmet.txt
+5 words
+9:24 3 73ea8c30e84445ae
+9:35 1 95299e7a46704240
+
+=== 108 packages/svelte/src/doclib/examples/Other.svelte	emmet.txt
+32 words
+63:79 1 ed298fcbb007bc2f
+64:55 1 ad61545227934c54
+65:7 5 d3d642ddc1664a4f
+65:44 1 64fcbd051ccb39ed
+
+=== 8 packages/svelte/src/doclib/examples/Promises.svelte	emmet.txt
+0 words
+
+=== 462 packages/svelte/src/doclib/examples/Stores.svelte	emmet.txt
+59 words
+71:18 20 4c1b57bff727ed08
+71:54 5 e1088ea0f370bf66
+71:68 1 ec01e382c6f0a1d0
+71:95 1 da1a37dc88476f88
+72:40 1 3e01731bfd8910e2
+73:6 2 05f8fbf1f24963d1
+73:10 1 1cad3e6da023054a
+73:34 20 55f1147b9408c6f3
+74:87 1 1d3ff57efead67fb
+74:106 1 973cfb822d073c7c
+75:23 1 2e88826d895b66b5
+75:50 1 486c43c9b09cc5d1
+75:52 20 963dc56d9b4c2dee
+75:67 1 7279ee51b0af5b91
+75:77 1 d1688a19de208358
+75:98 1 7e745c74e5ceda4a
+81:12 1 b4b8066bc7c8d876
+81:43 1 3d5665d7a3f4e309
+
+=== 109 packages/svelte/src/doclib/examples/SymbolKeys.svelte	emmet.txt
+14 words
+15:10 1 01bfd73d240ef1d8
+15:36 5 0796c1ae717edabb
+15:48 5 1b68441537bf03a9
+15:69 5 8d541bc6fc2e6ba2
+
+=== 8 packages/svelte/src/doclib/examples/Urls.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/doclib/icons/Copy.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/CollapseStateProvider.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/CustomExpandable.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/CustomLine.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/Inspect.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte/src/lib/InspectOptionsProvider.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/InspectValues.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte/src/lib/Panel.svelte	emmet.txt
+3 words
+
+=== 8 packages/svelte/src/lib/PanelToolbar.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/PanelValue.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/Resize.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/Wrapper.svelte	emmet.txt
+4 words
+
+=== 8 packages/svelte/src/lib/components/ArrayView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Bullet.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/ClassView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/CollapseButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Count.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/DateView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Default.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/DevOnly.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Entry.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/ErrorView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Expandable.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/FunctionBody.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/FunctionView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/GetterSetter.svelte	emmet.txt
+3 words
+
+=== 8 packages/svelte/src/lib/components/HTMLImageElementView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/HTMLValue.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/HTMLView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/HTMLViewFull.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/HTMLViewSimple.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Highlight.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Input.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/InspectErrorView.svelte	emmet.txt
+4 words
+
+=== 8 packages/svelte/src/lib/components/IteratorView.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte/src/lib/components/Key.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/MapEntryView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/MapView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Node.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/NodeActionButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/NodeIconButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/NodeNote.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/ObjectView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/OneLineView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Options.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Preview.svelte	emmet.txt
+4 words
+
+=== 8 packages/svelte/src/lib/components/PromiseView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/PropertyList.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte/src/lib/components/RegexpView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Row.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Search.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Select.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/SetView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/StringValue.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/StringView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/SvelteStoreView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Tools.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/Type.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/TypedArrayView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/URLSearchParamsView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/URLView.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/icons/AndOrIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/icons/Caret.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/icons/CircleSolid.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/icons/ClipBoardIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/icons/CloseIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/icons/Console.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/icons/ExpandCollapseIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/icons/Fullscreen.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/icons/FullscreenExit.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/icons/LinkIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/icons/OpacityIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/icons/PanelValueIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/icons/ResetResizeIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/lib/components/icons/SearchIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/(app)/+layout.svelte	emmet.txt
+2 words
+
+=== 822 packages/svelte/src/routes/(app)/+page.svelte	emmet.txt
+136 words
+117:14 1 00e3999091222bbf
+119:25 1 78ca75e4901ceb25
+119:27 20 e2b179cfd6400432
+121:5 1 618da1f564ad5f37
+121:10 1 fcfe349ad392b652
+121:25 1 8c23c29777908777
+121:39 1 47725a0a05d92a0a
+121:47 20 5e1bd738a9d93fd0
+121:94 1 c1f1d5a8a54ad138
+122:18 20 7b1b05d749e3b213
+122:62 3 9e6b3274295f5b89
+122:74 1 fe80314ceb3f3e13
+122:85 20 02600246920d4492
+122:100 9 5d0c778521cb8bfb
+129:5 1 3c7ab5f93e4884c5
+129:56 1 0a631907218013c2
+129:60 1 8fdb2b970e70d320
+130:20 1 6404de0f65471675
+130:28 9 090e1203d7b06b09
+130:36 1 411e5c79517af12a
+130:38 20 33cfa74f79ced614
+130:54 1 6ce8063120425f20
+134:33 36 3d2d17083f6b5e01
+134:35 20 d9ecb7f1f471dd44
+134:45 1 fed7029be781b024
+136:15 3 bdb72922c07a3016
+141:27 3 e45bdc503bc8c907
+141:46 3 25d9df11f8244172
+143:20 2 02022f2fddb57fd4
+143:51 1 6609661c9e4ea6c8
+145:49 1 a2cd4a61fe0775df
+
+=== 8 packages/svelte/src/routes/(app)/Expandroute.svelte	emmet.txt
+0 words
+
+=== 9 packages/svelte/src/routes/(app)/GlobalOptions.svelte	emmet.txt
+22 words
+
+=== 8 packages/svelte/src/routes/(app)/ToggleButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/(app)/docs/+layout.svelte	emmet.txt
+3 words
+
+=== 8 packages/svelte/src/routes/(app)/docs/+page.svelte	emmet.txt
+3 words
+
+=== 8 packages/svelte/src/routes/(app)/docs/[...file]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/(app)/docs/functions/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte/src/routes/(app)/docs/functions/[slug]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/(app)/docs/types/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte/src/routes/(app)/docs/types/[slug]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/(app)/docs/variables/[slug]/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/(app)/playground/[...example]/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte/src/routes/(app)/reference/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/(app)/reference/+page.svelte	emmet.txt
+0 words
+
+=== 311 packages/svelte/src/routes/(app)/reference/custom/+page.svelte	emmet.txt
+77 words
+41:71 1 92c30f69a0ee128e
+41:101 1 305df3537255c7d2
+45:36 38 9728d360a40c4373
+45:38 20 3b388fa33c468a28
+66:17 3 8479314e964b1e0b
+72:26 1 486cf45d25b2d6af
+79:4 2 e3e7914b9cf34963
+79:28 1 f26e4ec5c616ba84
+79:84 20 0117199c8e809fc5
+80:17 1 cea93696209d194d
+80:49 1 57e9a274f8b4c8a1
+81:5 1 dcb046c786c5cf72
+
+=== 8 packages/svelte/src/routes/(app)/reference/custom/CustomNumber.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/(app)/reference/custom/ErrorOnHover.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte/src/routes/(app)/reference/custom/ExpandableNumber.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte/src/routes/(app)/reference/custom/HexString.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/(app)/reference/examples/+page.svelte	emmet.txt
+0 words
+
+=== 988 packages/svelte/src/routes/(app)/reference/getting-started/+page.svelte	emmet.txt
+157 words
+47:3 20 c1b3a4e1f50deea4
+47:23 3 243d0c86ed676ca5
+47:25 20 31af298c94892c1a
+47:48 1 890e40133e1b0445
+48:5 5 2298251b598fafd8
+48:30 1 295f242bfa156646
+48:69 1 ead75acf5326e70d
+51:4 2 676c87c5668681f4
+51:12 5 2aff7b8b535f67bf
+52:86 1 83312e2a4b72f80a
+52:88 20 0a2422fe9c09859d
+53:5 3 d6b4e487217d71b1
+69:38 20 02eb2e31f211a0a3
+69:64 20 2773f48adacbec90
+69:84 3 c83c9ed42dcf318c
+70:8 1 9bfcac70b6f28547
+70:27 1 4f40d09db689737c
+70:30 36 4bfa7881081533a4
+70:43 1 f4900db34e280b1c
+70:63 1 60bf4646c8b8896f
+70:75 1 2125e4b106dac7bf
+71:34 1 78be4aa17372fa2a
+71:42 1 6606eaec34d95a4b
+75:11 20 4339354ae79f55cf
+75:32 20 322842bd84c40ebf
+75:48 1 1cbc7ec8c115b7f2
+75:55 1 2a718e66b6e0fdbb
+75:80 1 842ea64d93982f9b
+75:94 2 3084dc5acd53e172
+76:17 1 0121818870affef8
+76:24 1 9f5f3be11b8efee0
+76:27 1 12de1219a9fc043e
+78:9 1 961c495da309fc61
+78:25 2 27a49334435edb1a
+78:51 36 426c26ed000bd2fb
+78:55 1 9f7d472b6f18a2c5
+78:75 1 71c8accd8bb6a692
+78:89 1 5b61c8913252bf44
+79:18 1 a224c4bd6cf332d8
+
+=== 716 packages/svelte/src/routes/(app)/reference/panel/+page.svelte	emmet.txt
+120 words
+16:31 1 d6001428374c0af7
+16:33 20 8eda25fb35adc659
+16:48 1 fad280b2c09a305d
+17:8 1 5a2b25fe15b20397
+17:63 1 4073e8dc3d59455e
+17:77 1 3d08529bd54e3b76
+18:12 20 6768c019246c020a
+26:74 20 1a3ab1a8b5f6eb88
+27:42 36 369b82ebf17c3fc6
+27:52 1 72eec052b2e55dd0
+27:68 5 8c79dc6f7d63ece8
+27:87 1 9dce5a8724244f7d
+29:17 3 d246be62e12cc923
+29:22 38 f95d918eebc94b05
+35:4 36 be19090b137715ec
+35:26 1 a0e3c66b7d3dd958
+36:39 1 5964ef7c700920a3
+36:77 1 7c1055e074d3db8a
+38:10 2 4a4c80bb7a9ff2eb
+38:82 5 a51d6d50d8c8e67b
+38:100 20 eeea7b27862771b9
+39:16 1 d7c5e9221b62bbc5
+39:20 1 fb464774e37546c3
+39:34 1 081d1cb70cc86a85
+45:11 1 16c5874104f1935d
+45:87 1 1820dc3b8c878896
+46:16 1 51aadf97beaaa931
+46:49 1 1d016d20d87f9cb9
+
+=== 8 packages/svelte/src/routes/(app)/reference/panel/PanelExample.svelte	emmet.txt
+0 words
+
+=== 33 packages/svelte/src/routes/(app)/reference/panel/Todo.svelte	emmet.txt
+5 words
+89:23 1 a570f113c6272a16
+
+=== 410 packages/svelte/src/routes/(app)/reference/values/+page.svelte	emmet.txt
+95 words
+29:32 1 938aac1f8faffdc7
+29:34 20 ef63dade7c7f53d3
+29:99 1 0a9bb35b47461fca
+30:44 1 83d94620542e3350
+43:95 1 13f4d31f795525ff
+43:97 20 7d9aa82f79bc521c
+44:35 2 3cf54de7087f7515
+44:58 1 0ab3162edc31a918
+45:9 1 4a025f42e29ed73c
+45:94 20 eebe357864d8854d
+46:16 1 0b9d4bae7f1b4706
+46:31 1 433051150145df06
+48:8 1 1f9cb2a04b15b8be
+54:57 1 087181c602ef186e
+66:3 20 ca8385868fdfd49c
+67:40 1 0bfc63a56e04b8a1
+
+=== 8 packages/svelte/src/routes/(app)/releases/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/(app)/testing/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/(app)/testing/alltypes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/(app)/testing/expand/+page.svelte	emmet.txt
+1 words
+
+=== 8 packages/svelte/src/routes/(app)/testing/global/+page.svelte	emmet.txt
+1 words
+
+=== 33 packages/svelte/src/routes/(app)/testing/plain/+page.svelte	emmet.txt
+12 words
+15:8 4 ccc0795a1d8e07b8
+
+=== 8 packages/svelte/src/routes/(app)/testing/screenshot/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/(app)/testing/search/+page.svelte	emmet.txt
+4 words
+
+=== 8 packages/svelte/src/routes/(app)/testing/with-options/+page.svelte	emmet.txt
+1 words
+
+=== 660 packages/svelte/src/routes/(app)/theming/define/+page.svelte	emmet.txt
+107 words
+171:8 1 34c5b60d7e935b2f
+176:25 1 2407df265b0f3860
+176:29 1 78f4fb9b986a1e2a
+180:23 1 5ae8378f36c52a9a
+184:24 1 14e2d63c2daa4049
+190:13 1 eba01d8a3f6181ce
+230:36 20 84908c68d9a7b5f8
+233:5 1 cf556f1627232fab
+233:34 20 149b5384676814a8
+233:78 1 5b9a6fe394b99537
+233:90 1 4176f5abf8c5cacf
+233:100 1 3007380cf8714a14
+234:21 1 fb7a090d26a4aacc
+234:28 1 82ea80df02c3b118
+242:51 1 bb7265115ec2074a
+255:12 1 872641036bed9549
+255:24 1 c87b9b4a736bb141
+255:40 1 fa49d2c49d616c8c
+255:74 1 3d005a39e7e2a75c
+255:91 1 dbb92f673a6f6d23
+256:47 1 3677c9606ff28872
+256:97 1 cc82f622ffb5720c
+258:9 1 60a38623977a3e1f
+258:78 1 ef7aa6a6f7a50ff2
+258:87 1 724f80b7f0124826
+
+=== 8 packages/svelte/src/routes/(app)/theming/define/HueRotate.svelte	emmet.txt
+2 words
+
+=== 8 packages/svelte/src/routes/(app)/theming/define/Theming.svelte	emmet.txt
+0 words
+
+=== 485 packages/svelte/src/routes/(app)/theming/themes/+page.svelte	emmet.txt
+77 words
+60:35 1 d8929e98b9745933
+60:52 1 639ff475a126f93f
+60:56 3 3d7223680cc06bee
+60:75 20 de7a8969bed4a5d5
+60:85 1 dbfe8259ef989e9b
+62:4 2 16d526d567698eb9
+63:14 1 8e4f6d540d2f3584
+64:5 1 febad9750432594a
+68:4 1 c03b660982248eb0
+68:50 9 27488292e25e69ec
+68:53 1 ae54a1c9bdbb538a
+68:75 1 326d32ead74ad18c
+68:86 36 a9e3ebee7b93054f
+75:11 1 842bb6ab110df8f3
+75:59 3 498d53ebeaa3c848
+75:82 1 2da7fca04ee4d696
+75:99 1 dbb5529cd2619283
+75:103 5 37251393c2e9caf0
+76:49 20 b8075691f29480dd
+
+=== 8 packages/svelte/src/routes/(app)/theming/vars/+page.svelte	emmet.txt
+1 words
+
+=== 801 packages/svelte/src/routes/(app)/usage/hotkeys/+page.svelte	emmet.txt
+201 words
+32:5 1 3a1f17503df43c52
+32:33 5 8665595e3020f5b0
+32:62 1 27e72ea7e215507d
+33:5 1 d09d024a0a9ee1d3
+33:85 1 1d017e9e25b2f2b9
+34:83 3 ede4d25abc315d41
+53:29 3 94ab9a55ca01854b
+53:33 2 77e1763231054cec
+65:21 1 a368e1ea348caad9
+65:24 36 02f9ca69763dc420
+65:48 1 561715206e3d956e
+65:67 1 27f8b46beba99727
+66:21 1 d3fba0949cb5ed78
+66:61 36 fd735de2b30d6779
+66:82 1 9a6dab62f19be376
+69:10 1 3c58207321262a0b
+69:40 1 bb7b1b2d70a7c7c6
+103:10 2 3847c64c87d905e9
+104:10 2 1fadead1f30ec661
+113:10 2 43abc6e9afcb6118
+114:10 2 d34a30d2dc7463c3
+136:9 20 4894a5cec8fc6c4f
+136:17 1 6a80908d6dc21326
+136:34 1 c43dac7cae85ad3f
+136:50 20 f80e3d442967c0d0
+137:3 20 73fc925a6a20a018
+137:45 20 0d740736b3af0652
+137:63 1 5f6a1d484990c0bb
+138:16 1 a21433a2bf01e40f
+138:43 1 4aca49565f94c5d9
+138:57 1 31c61044c19f932b
+
+=== 1745 packages/svelte/src/routes/(app)/usage/search/+page.svelte	emmet.txt
+281 words
+25:4 2 27a1ea08331d3f0d
+25:75 1 ccfe51e2bde152b7
+25:86 20 36f81a234f906096
+25:99 34 d44ddfce9e2f022f
+26:20 36 62c9da121c8fc2b8
+26:24 1 e655bfbb57db6c7b
+26:32 1 c222a8b33688449e
+27:10 20 90b1ea877ae994fb
+27:49 1 dc8c056f1fe6086d
+28:46 1 7ab43be132f986b1
+31:21 1 d198c6e94cda34b3
+31:65 1 a1b0518760617c0f
+34:37 1 08d430a01da59c46
+34:52 1 9309d30c453cebd7
+34:64 1 d9aa33e4b0e8bea2
+39:36 3 5e5ced08f9f2645a
+39:58 20 18d37f540bf407b9
+39:78 1 e174819b160fa55f
+44:40 20 13b160fc6b462cfe
+44:51 1 0f5d651e436e1ee5
+47:43 1 d2a90f8f36119e54
+47:53 20 bf1ffd0518267043
+47:65 1 137ee711755ba131
+53:19 36 a2525d003199217a
+53:62 20 cf2f99188f6dc94f
+60:4 2 f9db57d69294aa49
+60:23 5 4cf2abecd2388543
+60:54 20 aca489ca51f4e535
+60:68 1 d30d6fad3d8fd6ad
+61:54 1 78fa19c593e26c16
+61:71 1 d2b23a02ea36f5a6
+61:87 1 29c3260dfaa04efd
+66:5 3 20cd04417d791612
+66:52 1 570429e093c52160
+68:23 36 3291431c06ccc049
+75:5 1 7982e3f0d44003e6
+75:69 1 4fa12cda660524e2
+76:5 1 822c093e1b91fc16
+76:42 1 d6cff4c4d3f225df
+76:48 34 074871b3462fa4e0
+76:76 1 f2c33d5ef917e286
+76:89 3 3c292dd84f1f555c
+76:92 1 4afd2830ee602d26
+77:17 2 4a7227932fbe0ee7
+77:21 1 3417066797503778
+77:34 3 3d493c924e2880cc
+77:56 1 83ab089f9b5c3335
+77:79 1 5e8a3ac183ca6913
+78:21 1 4a3ea84d3d2e4707
+82:4 2 451fd6e89a611faa
+82:96 1 dd0632e336ec072a
+83:24 4 d14dd229244793d8
+84:6 4 db94450ec3096ecb
+88:19 4 69d4e92ea6b55ef5
+88:59 20 0eca89011a816728
+88:80 3 72138ea7ae411235
+88:93 1 65d38f09295b300e
+89:32 1 0bd73832cf542dbb
+92:54 9 65b0e256e8166df8
+92:62 20 5ffe47aadade67d8
+92:74 19 4bf1fedfbd972acb
+94:30 1 f023bd30805a2760
+94:44 2 45e78fe61a611bb1
+94:61 20 998e7da25c92d097
+94:70 36 43077a482a448c8e
+95:9 2 df8e10c637d5f5b2
+95:22 1 5c35c23082f74e8d
+95:56 1 e189453cfc01ab8e
+95:58 20 ff74f601ecc87d31
+
+=== 8 packages/svelte/src/routes/(nostyles)/nostyles/+layout.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/(nostyles)/nostyles/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/svelte/src/routes/+layout.svelte	emmet.txt
+0 words
+

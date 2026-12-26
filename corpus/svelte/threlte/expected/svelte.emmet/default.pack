@@ -1,0 +1,2321 @@
+# rsvelte pack 1
+=== 8 apps/docs/scripts/example-template/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/scripts/example-template/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Button/Button.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Code/CopyCodeButton.svelte	emmet.txt
+0 words
+
+=== 136 apps/docs/src/components/ContactForm/ContactForm.svelte	emmet.txt
+20 words
+57:32 20 11ca92bbc85c2a70
+57:45 9 76efe25af71693cc
+88:26 1 fe2d1898d07dc99e
+96:25 3 92504ff0e884a45c
+96:36 36 4e31c4cfee117d58
+
+=== 8 apps/docs/src/components/ContactForm/Form.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/ContactForm/fields/EmailField.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/ContactForm/fields/Field.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/ContactForm/fields/Fieldset.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/ContactForm/fields/NumberField.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/ContactForm/fields/TextAreaField.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/ContactForm/fields/TextField.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/ContactForm/toast/Toast.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/ContactForm/toast/icons/Checkmark.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/ContactForm/toast/icons/Close.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/ContactForm/toast/icons/Error.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/ContactForm/toast/icons/Warning.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Example/CodeExplorer.svelte	emmet.txt
+0 words
+
+=== 33 apps/docs/src/components/Example/CodeWrapper.svelte	emmet.txt
+1 words
+82:23 1 795292ac7b1ab0a9
+
+=== 8 apps/docs/src/components/Example/Directory.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Example/File.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Example/OpenInStackblitz.svelte	emmet.txt
+1 words
+
+=== 8 apps/docs/src/components/Example/SvelteWrapper.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Example/stackblitz-files/src/Layout.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Hero/AnimatableCube.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Hero/AnimatableStarField.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Hero/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Hero/FadeOut.svelte	emmet.txt
+0 words
+
+=== 401 apps/docs/src/components/Hero/HeroWrapper.svelte	emmet.txt
+87 words
+115:36 1 c4e707cc963cd7ff
+115:67 1 60b67b40e8fec1f6
+115:85 1 10b9c8a2b7ad8365
+116:36 38 b59dcbb798010eb8
+134:83 1 d5161cc13e83a5a2
+136:23 1 6fe2fd2d73f52272
+136:30 1 3a0ff63e3c8cd0a0
+137:50 3 f62e21e5f3af4ecc
+137:77 1 64202df1134e2a70
+137:94 3 438838f66e8b338a
+137:98 1 3cb2abf70cd74861
+157:52 3 a2cd39efd14c6427
+158:89 3 fb56650eb074583f
+158:93 1 a1c001da8ed29cd4
+158:99 20 0642ac29092d32df
+
+=== 85 apps/docs/src/components/Hero/Intro/Intro.svelte	emmet.txt
+14 words
+43:21 3 23bfdf5570d3e8fc
+43:25 1 3c00cc1004f33630
+51:80 45 1e790493b544c0c3
+
+=== 8 apps/docs/src/components/Hero/Intro/TheatreTextBox.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Hero/KeyboardControls.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Hero/PostProcessing.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Hero/Reveal.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Hero/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Hero/ScrollSheet.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Hero/StarField/StarField.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Hero/TextEffect.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Hero/Trigger.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Hero/materials/DissolveMaterial.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Icons/inline/Discord.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Icons/inline/Github.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Intro/IntroExample.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/ManualInstallGuide/InstallButton.svelte	emmet.txt
+0 words
+
+=== 421 apps/docs/src/components/ManualInstallGuide/ManualInstallGuide.svelte	emmet.txt
+86 words
+85:32 1 3ad5d5ca2bfd5333
+85:64 1 c123c3f3cc072bd8
+85:76 1 1a7456a8229e5e37
+85:78 20 911f61907cc5ee71
+103:21 1 0f378de50e7b42f6
+116:5 20 d98705d2888b0edb
+120:57 1 d12d130a5a4bb1e5
+120:81 1 9ad593ed956efb6d
+134:35 1 f4616f9a3e309736
+151:35 1 26a2a6ba54d8b542
+167:75 3 2eca2bce100e9ad2
+179:35 1 2ec6f6b660a6567b
+199:9 3 06fe1a3fdb632f74
+211:71 3 9740517f540e7da0
+211:81 1 35b903ad4df2df72
+214:14 1 5ea468e657de4fbe
+
+=== 8 apps/docs/src/components/Menu/BurgerIcon.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Menu/Details.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Menu/LeftSidebar/LeftSidebar.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Menu/LeftSidebar/LeftSidebarCategory.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/components/Menu/MobileDocsNav.svelte	emmet.txt
+3 words
+
+=== 8 apps/docs/src/components/Menu/MobileMainNav.svelte	emmet.txt
+2 words
+
+=== 8 apps/docs/src/components/Menu/MobileNav.svelte	emmet.txt
+0 words
+
+=== 35 apps/docs/src/components/Menu/RightSidebar/RightSidebar.svelte	emmet.txt
+10 words
+168:22 8 7b9c3af22b795d40
+
+=== 8 apps/docs/src/components/Search/Search.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/animating-with-theatre/step-1/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/animating-with-theatre/step-1/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/animating-with-theatre/step-2/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/animating-with-theatre/step-2/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/animating-with-theatre/step-3/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/animating-with-theatre/step-4/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/animating-with-theatre/step-5/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/animation/transitions/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/animation/transitions/Character.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/animation/transitions/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/blog/gltf/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/blog/gltf/Mesh.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/blog/gltf/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/App.svelte	emmet.txt
+3 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/Renderer.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/arcade/Lights.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/arcade/Machine.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/arcade/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/game/GUI.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/game/Renderer.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/game/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/game/objects/Arena.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/Ball.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/BallOut.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/DynamicBall.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/StaticBall.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/game/objects/Block.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/game/objects/Player.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/game/objects/ThrelteLogo.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/game/scenes/Intro.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/game/scenes/Level.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/core/three-arcade-game/game/scenes/Outro.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/align/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/align/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/animated-sprite-material/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/animated-sprite-material/Fire.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/animated-sprite-material/Player.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/animated-sprite-material/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/animated-sprite-material/ThrelteLogo.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/animated-sprite-mesh/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/animated-sprite-mesh/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/ascii-renderer/basic/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/ascii-renderer/basic/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/ascii-renderer/only-effect/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/ascii-renderer/only-effect/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/backdrop/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/backdrop/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/bake-shadows/basic/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/bake-shadows/basic/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/bake-shadows/spaceships/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/bake-shadows/spaceships/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/bake-shadows/spaceships/Spaceship.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/billboard/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/billboard/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/bounds/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/bounds/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/bvh/points/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/bvh/points/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/bvh/simple/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/bvh/simple/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/camera-controls/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/camera-controls/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/contact-shadows/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/contact-shadows/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/csm/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/csm/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/cube-camera/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/cube-camera/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/cube-environment/basic/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/cube-environment/basic/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/decal/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/decal/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/detailed/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/detailed/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/edges/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/environment/basic/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/environment/basic/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/environment/bring-your-own-texture/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/environment/ground-projection/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/environment/ground-projection/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/environment/swapping-scenes/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/environment/swapping-scenes/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/fake-glow-material/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/float/Blob.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/float/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/gizmo/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/gizmo/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/gltf/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/gradient-texture/linear/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/gradient-texture/linear/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/gradient-texture/radial/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/gradient-texture/radial/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/grid/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/grid/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/html/basic/App.svelte	emmet.txt
+0 words
+
+=== 109 apps/docs/src/examples/extras/html/basic/Scene.svelte	emmet.txt
+6 words
+72:9 19 c4636263367d960d
+72:11 20 9e9107de5a89e04e
+72:24 3 4da9a718777de3d7
+72:31 9 130ca8a05d5b73d3
+
+=== 8 apps/docs/src/examples/extras/html/phone/Geometries.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/html/phone/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/hud/simple/HudScene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/hud/simple/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/image-material/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/image-material/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/instanced-mesh/colors/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/instanced-mesh/colors/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/instanced-mesh/merged/Flower.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/instanced-mesh/merged/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/instanced-mesh/simple/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/instanced-sprite/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/instanced-sprite/DudeSprites.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/instanced-sprite/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/instanced-sprite/Settings.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/instanced-sprite/WalkingBehaviour.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/interactivity/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/mask/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/mask/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/mesh-bounds/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/mesh-bounds/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/mesh-discard-material/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/mesh-refraction-material/Diamond.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/mesh-refraction-material/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/meshline-geometry/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/meshline-geometry/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/meshline-material/alpha-map/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/meshline-material/animated/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/meshline-material/animated/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/orbit-controls/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/orbit-controls/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/orbit-controls/Settings.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/outlines/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/perf-monitor/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/perf-monitor/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/points-material/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/portals/basic/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/portals/basic/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/portals/helper/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/positional-audio/Button.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/positional-audio/Disc.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/positional-audio/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/positional-audio/Speaker.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/positional-audio/Turntable.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/resize/multiple-objects/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/resize/multiple-objects/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/resize/plugin/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/resize/plugin/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/shadow-alpha/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/shadow-alpha/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/shadow-material/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/shadow-material/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/sky/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/sky/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/soft-shadows/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/soft-shadows/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/soft-shadows/Suzanne.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/sparkles/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/sparkles/Sphere.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/stars/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/stars/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/suspense/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/suspense/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/suspense/Spaceship.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/suspense/Star.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/suspense/StarsEmitter.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/svg/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/svg/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/text-3d-geometry/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/text-3d-geometry/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/text/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/text/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/trackball-controls/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/trackball-controls/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/trackball-controls/Settings.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/transform-controls/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/transform-controls/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/transform-controls/Settings.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/transitions/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/transitions/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-cursor/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-fbo/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-follow/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-follow/Character.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-follow/Scene.svelte	emmet.txt
+4 words
+
+=== 8 apps/docs/src/examples/extras/use-gamepad/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-gamepad/Scene.svelte	emmet.txt
+2 words
+
+=== 8 apps/docs/src/examples/extras/use-gltf-animations/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-gltf-animations/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-gltf/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-input-map/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-input-map/Character.svelte	emmet.txt
+0 words
+
+=== 9 apps/docs/src/examples/extras/use-input-map/Scene.svelte	emmet.txt
+12 words
+
+=== 8 apps/docs/src/examples/extras/use-keyboard/Scene.svelte	emmet.txt
+2 words
+
+=== 8 apps/docs/src/examples/extras/use-progress/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-progress/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-trail-texture/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-trail-texture/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-trail-texture/programmatic/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-trail-texture/programmatic/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/use-viewport/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/uv-material/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/uv-material/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/view/multiple-scenes/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/view/multiple-scenes/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/view/shared-scene/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/view/shared-scene/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/virtual-environment/basic/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/virtual-environment/basic/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/virtual-environment/manual-updates/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/virtual-environment/manual-updates/RenderIndicator.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/virtual-environment/manual-updates/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/virtual-environment/mix/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/virtual-environment/mix/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/wireframe/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/wireframe/Character.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/wireframe/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/wobble/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/extras/wobble/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/first-scene/step-1/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/first-scene/step-2/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/first-scene/step-3/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/first-scene/step-4/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/first-scene/step-5/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/first-scene/step-6/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/first-scene/step-7/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/create-class-parser/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/create-class-parser/RoundedPlane.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/create-class-parser/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/Gizmo.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/Plane.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/01 - basic/Dom.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/01 - basic/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/02 - flex/Dom.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/02 - flex/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Dom.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Dom.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/05 - gap/Dom.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/05 - gap/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Dom.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/07 - auto/Dom.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/07 - auto/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Dom.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/09 - nested/Dom.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/09 - nested/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Dom.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/examples/examples/Common.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/intro/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/intro/Button.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/intro/Circle.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/intro/Label.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/intro/Matcap.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/intro/Plane.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/intro/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/flex/intro/Window.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/physics-terrain/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/physics-terrain/FallingShapes.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/physics-terrain/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/points/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/points/SceneAlternative.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/basic-random/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/basic-random/Random.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/basic-random/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/basic-random/assets/birch.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/basic-random/assets/bush.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/basic-random/assets/rock.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/basic-random/assets/tree.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/poisson-random/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/poisson-random/Random.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/poisson-random/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/poisson-random/assets/bush.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Random.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/bush.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/rock.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/tree.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/terrain/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/geometry/terrain/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/gltf/skinned-meshes/Robot.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/gltf/skinned-meshes/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/instancing/instanced-sprite-mania/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/instancing/instanced-sprite-mania/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviour.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviourHook.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/WalkingBehaviour.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/DudeSprites.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSprites.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSpritesTyped.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/GoblinSprites.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/marching-cubes/lava-lamp/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingCubes.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingPlane.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/marching-cubes/lava-lamp/Scene.svelte	emmet.txt
+0 words
+
+=== 56 apps/docs/src/examples/meshline/cursor-lines/App.svelte	emmet.txt
+4 words
+5:24 1 48117e9e7f43f544
+5:31 1 bff180c95cf4d8b2
+
+=== 8 apps/docs/src/examples/meshline/cursor-lines/CursorLine.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/meshline/cursor-lines/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/misc/gaussian-splatting/LumaSplatsThree/LumaSplatsThree.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/misc/gaussian-splatting/RenderIndicator.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/misc/gaussian-splatting/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/misc/gaussian-splatting/Splat/Splat.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/plugins/lookAt/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/postprocessing/outline/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/postprocessing/outline/CustomRenderer.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/postprocessing/outline/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/postprocessing/screen-quad/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/postprocessing/screen-quad/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/attractor/AdvancedScene.svelte	emmet.txt
+0 words
+
+=== 62 apps/docs/src/examples/rapier/attractor/App.svelte	emmet.txt
+9 words
+104:19 19 21b5eb0769f1e535
+105:15 19 0dd674a93cc94aec
+
+=== 8 apps/docs/src/examples/rapier/attractor/BasicScene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/attractor/RandomMeshes.svelte	emmet.txt
+0 words
+
+=== 60 apps/docs/src/examples/rapier/auto-colliders/App.svelte	emmet.txt
+9 words
+42:19 19 30abfb876668b4a8
+43:15 19 4c884b69691def4d
+
+=== 8 apps/docs/src/examples/rapier/auto-colliders/Ground.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/auto-colliders/Scene.svelte	emmet.txt
+0 words
+
+=== 60 apps/docs/src/examples/rapier/collider/App.svelte	emmet.txt
+9 words
+51:41 19 ec5bf0e613880561
+52:15 19 7fba1fc6026f6f75
+
+=== 186 apps/docs/src/examples/rapier/collider/AttachedCollider.svelte	emmet.txt
+29 words
+54:60 36 29a71d1e7fa81ba6
+54:62 20 c642f7e8d58d5d4a
+55:11 1 93ffd5fc1ed61cb6
+55:28 1 6d3eae56b225b9f1
+55:39 1 b2d7a093e92cfb10
+55:53 1 96b76de6dea2e48b
+55:64 1 85b46f33e7c6f04f
+
+=== 8 apps/docs/src/examples/rapier/collider/Emitter.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/collider/Particle.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/collider/Scene.svelte	emmet.txt
+0 words
+
+=== 187 apps/docs/src/examples/rapier/collider/Sensor.svelte	emmet.txt
+26 words
+52:24 1 f5f520e36536b05d
+52:34 1 a2a65d1b6aae98f0
+52:36 20 4c9ceb8304b4afb2
+52:50 1 9bed780a69f273c0
+53:26 36 0b85781e9512ed80
+53:58 1 072afa0493df6894
+54:36 36 915f54f77ed82ef5
+
+=== 237 apps/docs/src/examples/rapier/collider/StandaloneCollider.svelte	emmet.txt
+32 words
+25:24 1 069f9b8df2e2bb90
+25:30 20 422b6b61957e2113
+25:41 20 f5279a4a50fa75e6
+26:30 36 0a988fa445c3789d
+26:58 9 a2b33ae34715a014
+26:61 1 e79d230ecd8f7880
+27:16 1 2630646139423fa1
+27:30 3 df4fd0c398861d5e
+27:34 1 03d9705428986fd7
+
+=== 8 apps/docs/src/examples/rapier/collider/TestBed.svelte	emmet.txt
+0 words
+
+=== 60 apps/docs/src/examples/rapier/collision-groups/App.svelte	emmet.txt
+9 words
+30:19 19 82d93503314c1b96
+31:15 19 de8b7aca30e9c910
+
+=== 8 apps/docs/src/examples/rapier/collision-groups/Ground.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/collision-groups/Scene.svelte	emmet.txt
+0 words
+
+=== 60 apps/docs/src/examples/rapier/debug/App.svelte	emmet.txt
+9 words
+38:19 19 038cb7350f5fa8c4
+39:15 19 9e92a9eb0cc1f42b
+
+=== 8 apps/docs/src/examples/rapier/debug/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/framerate-debug/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/framerate-debug/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/framerate/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/framerate/Scene.svelte	emmet.txt
+0 words
+
+=== 60 apps/docs/src/examples/rapier/joints/fixed/basic/App.svelte	emmet.txt
+9 words
+37:19 19 f6819cd211619817
+38:15 19 c2ffebbd0a5ba406
+
+=== 8 apps/docs/src/examples/rapier/joints/fixed/basic/FixedJoint.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/joints/fixed/basic/Hammer.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/joints/fixed/basic/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/joints/fixed/basic/Tower.svelte	emmet.txt
+0 words
+
+=== 60 apps/docs/src/examples/rapier/joints/prismatic/basic/App.svelte	emmet.txt
+9 words
+37:19 19 f6819cd211619817
+38:15 19 c2ffebbd0a5ba406
+
+=== 8 apps/docs/src/examples/rapier/joints/prismatic/basic/Press.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/joints/prismatic/basic/Scene.svelte	emmet.txt
+0 words
+
+=== 60 apps/docs/src/examples/rapier/joints/revolute/basic/App.svelte	emmet.txt
+9 words
+37:19 19 f6819cd211619817
+38:15 19 c2ffebbd0a5ba406
+
+=== 8 apps/docs/src/examples/rapier/joints/revolute/basic/Pendulum.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/joints/revolute/basic/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/joints/rope/basic/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/joints/rope/basic/Rope.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/joints/rope/basic/Scene.svelte	emmet.txt
+0 words
+
+=== 60 apps/docs/src/examples/rapier/joints/spherical/basic/App.svelte	emmet.txt
+9 words
+37:19 19 f6819cd211619817
+38:15 19 c2ffebbd0a5ba406
+
+=== 8 apps/docs/src/examples/rapier/joints/spherical/basic/Chain.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/joints/spherical/basic/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/pachinko/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/pachinko/Ball.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/pachinko/Balls.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/pachinko/Cabinet.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/pachinko/ControlPanelHUD.svelte	emmet.txt
+2 words
+
+=== 8 apps/docs/src/examples/rapier/pachinko/Frame.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/pachinko/Launcher.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/pachinko/Pegs.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/pachinko/Pockets.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/pachinko/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/pachinko/Windmill.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/pachinko/Windmills.svelte	emmet.txt
+0 words
+
+=== 60 apps/docs/src/examples/rapier/rigid-body/App.svelte	emmet.txt
+9 words
+29:41 19 e181f9c3d73a57b1
+30:15 19 cd8ceda60c847fb1
+
+=== 8 apps/docs/src/examples/rapier/rigid-body/Emitter.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rigid-body/Ground.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rigid-body/Particle.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rigid-body/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rocketry/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rocketry/FollowCamera.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rocketry/Goal.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rocketry/Impulse.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rocketry/IsStatic.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rocketry/Level.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rocketry/Player.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rocketry/Rocket.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rocketry/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rocketry/Start.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rocketry/Thruster.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rocketry/ThrusterController.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rocketry/quarks/BatchedRenderer.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/rapier/rocketry/quarks/ParticleSystem.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/renderers/CSS2DRenderer/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/renderers/CSS2DRenderer/CounterLabel.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/renderers/CSS2DRenderer/CssObject.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/renderers/CSS2DRenderer/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/renderers/WebGPU/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/renderers/WebGPU/Scene.svelte	emmet.txt
+0 words
+
+=== 59 apps/docs/src/examples/renderers/on-demand-rendering/App.svelte	emmet.txt
+13 words
+15:51 1 4436d7f71b115346
+18:37 1 586016b2f6ce2547
+
+=== 8 apps/docs/src/examples/renderers/on-demand-rendering/RenderIndicator.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/renderers/on-demand-rendering/Scene.svelte	emmet.txt
+0 words
+
+=== 32 apps/docs/src/examples/shaders/interactiveShader/App.svelte	emmet.txt
+3 words
+9:84 1 2262ba6cd811b574
+
+=== 8 apps/docs/src/examples/shaders/interactiveShader/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/shaders/useFboScope/App.svelte	emmet.txt
+9 words
+
+=== 8 apps/docs/src/examples/shaders/useFboScope/Controls.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/shaders/useFboScope/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/shaders/useFboScope/scope/LensView.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/shaders/useFboScope/scope/Scope.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/shaders/useFboScope/world/Ducks.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/shaders/useFboScope/world/Water.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/shaders/webgpu/slice/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/shaders/webgpu/slice/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/shaders/webgpu/slice/SliceMaterial.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/shadows/shadow-mesh/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/shadows/shadow-mesh/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/studio/getting-started/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/studio/getting-started/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/studio/getting-started/Tour/Tour.svelte	emmet.txt
+5 words
+
+=== 8 apps/docs/src/examples/studio/getting-started/Tour/Tour/TourStop/stops/SyncTourStop/SyncInstructions.svelte	emmet.txt
+1 words
+
+=== 8 apps/docs/src/examples/studio/getting-started/Tour/Tour/instructions/instructions-types/basic/InstructionsBasic.svelte	emmet.txt
+5 words
+
+=== 8 apps/docs/src/examples/studio/static-state-gap/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/studio/static-state-gap/Box.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/studio/static-state-gap/Icosahedron.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/studio/static-state-gap/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/studio/static-state-gap/Sphere.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/studio/static-state/Box.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/studio/static-state/Icosahedron.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/studio/static-state/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/studio/static-state/Sphere.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/template/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/template/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/theatre/action-sheet-object/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/theatre/action-sheet-object/Scene.svelte	emmet.txt
+2 words
+
+=== 8 apps/docs/src/examples/theatre/action-sheet-object/icons/PauseIcon.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/theatre/action-sheet-object/icons/PlayIcon.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/theatre/sequence/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/theatre/sequence/Controller.svelte	emmet.txt
+1 words
+
+=== 8 apps/docs/src/examples/theatre/sequence/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/theatre/sheet-object/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/theatre/sheet-object/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/theatre/use-sequence/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/theatre/use-sequence/Feather.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/theatre/use-sequence/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/tutorials/animating-a-spaceship/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/tutorials/animating-a-spaceship/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/tutorials/animating-a-spaceship/Stars.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/tutorials/animating-a-spaceship/models/spaceship.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/ar-button/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/ar-button/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/ar-button/Stars.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/bonksaber/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/bonksaber/Blocks.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/bonksaber/Menu.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/bonksaber/Mountains.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/bonksaber/Sabers.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/bonksaber/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/controller/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/controller/Controller.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/controller/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/hands/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/headset/Microphone.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/headset/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/pointer-controls/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/pointer-controls/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/teleport-controls/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/teleport-controls/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/teleport-controls/Surfaces.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/touch-controls/App.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/touch-controls/Button.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/touch-controls/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/touch-controls/TouchDebug.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/use-hand-joint/Cube.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/use-hand-joint/JointBody.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/use-hand-joint/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/use-hit-test/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/vr-button/Random.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/vr-button/Scene.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/vr-button/assets/birch.svelte	emmet.txt
+0 words
+
+=== 8 apps/docs/src/examples/xr/xr-factory/Scene.svelte	emmet.txt
+0 words
+
+=== 156 apps/docs/src/examples/xr/xr-origin/App.svelte	emmet.txt
+26 words
+8:18 36 a076b54761fa667f
+8:63 20 ea4d85453731472a
+8:80 1 7a7392753a4d4c91
+9:18 36 c7f38509caecf3cf
+9:22 1 3b36fe8a305adfdd
+9:36 1 e414a2f887fcd886
+
+=== 8 apps/docs/src/examples/xr/xr-origin/Pad.svelte	emmet.txt
+0 words
+
+=== 168 apps/docs/src/examples/xr/xr-origin/Scene.svelte	emmet.txt
+34 words
+161:18 36 ad804c15cac346aa
+161:43 20 3c49ea46cab197c6
+161:52 1 d56983120fb7996f
+161:96 1 32034d6138072508
+162:35 1 55c00251cc71300f
+162:60 20 d121168945f47706
+
+=== 8 apps/docs/src/pages/examples/[...slug]/_Loader.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/Canvas.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/__tests__/__fixtures__/CanvasContext.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/Context/Context.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/Camera.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/T.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/__tests__/__fixtures__/Attach.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachChild.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachDotNotation.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/__tests__/__fixtures__/Bindable.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/__tests__/__fixtures__/BoundRefFeedback.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/__tests__/__fixtures__/Camera.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/__tests__/__fixtures__/Dispose.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeMany.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeN.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeSubtree.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/__tests__/__fixtures__/ManualCameraState.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/__tests__/__fixtures__/NestedAttach.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/__tests__/__fixtures__/Scene.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/lib/components/T/__tests__/__fixtures__/TwoCameras.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/core/src/routes/scene.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/audio/Audio/Audio.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/audio/AudioListener/AudioListener.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/audio/PositionalAudio/PositionalAudio.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Align/Align.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/AnimatedSpriteMaterial/AnimatedSpriteMaterial.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/AsciiRenderer/AsciiRenderer.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/BackdropGeometry/BackdropGeometry.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/BakeShadows/BakeShadows.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Billboard/Billboard.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Bounds/Bounds.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/CSM/CSM.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/CameraControls/CameraControls.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/ContactShadows/ContactShadows.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/CubeCamera/CubeCamera.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Decal/Decal.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Detailed/Detailed.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Edges/Edges.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/FakeGlowMaterial/FakeGlowMaterial.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Float/Float.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/GLTF/GLTF.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Gizmo/Gizmo.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/GradientTexture/linear/LinearGradientTexture.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/GradientTexture/radial/RadialGradientTexture.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Grid/Grid.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/HTML/HTML.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/HUD/HUD.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/ImageMaterial/ImageMaterial.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/InjectPlugin/InjectPlugin.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/InstancedSprite/InstancedSprite.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/InstancedSprite/SpriteInstance.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Instancing/Api.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Instancing/Instance.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Instancing/InstancedMesh.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Instancing/InstancedMeshes/InnerInstancedMeshes.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Instancing/InstancedMeshes/InstancedMeshes.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Mask/Mask.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/MeshDiscardMaterial/MeshDiscardMaterial.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/MeshLine/MeshLineGeometry.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/MeshLine/MeshLineMaterial.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/MeshRefractionMaterial/MeshRefractionMaterial.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Outlines/Outlines.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/PerfMonitor/PerfMonitor.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/PointsMaterial/PointsMaterial.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Resize/Resize.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/RoundedBoxGeometry/RoundedBoxGeometry.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/ShadowAlpha/ShadowAlpha.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/ShadowMaterial/ShadowMaterial.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Sky/Sky.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/SoftShadows/SoftShadows.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Sparkles/Sparkles.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Stars/Stars.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Svg/Svg.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Text/Text.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Text3DGeometry/Text3DGeometry.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/UvMaterial/UvMaterial.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/View/InnerView.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/View/View.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Wireframe/Wireframe.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/Wobble/Wobble.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/controls/OrbitControls/OrbitControls.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/controls/TrackballControls/TrackballControls.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/controls/TransformControls/TransformControls.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/environment/CubeEnvironment/CubeEnvironment.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/environment/Environment/Environment.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/environment/VirtualEnvironment/VirtualEnvironment.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/portals/Portal.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/components/portals/PortalTarget.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/interactivity/__tests__/__fixtures__/OverlappingScene.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/interactivity/__tests__/__fixtures__/PropagationScene.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/interactivity/__tests__/__fixtures__/Scene.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/lib/suspense/Suspense.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/routes/Gamepad.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/routes/MountedGamepad.svelte	emmet.txt
+0 words
+
+=== 8 packages/extras/src/routes/Scene.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/lib/Box/Box.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/lib/Flex/Flex.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/lib/Flex/InnerFlex.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/Gizmo.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/01 - basic/Dom.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/01 - basic/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/02 - flex/Dom.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/02 - flex/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/03 - justifyContent/Dom.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/03 - justifyContent/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/04 - alignItems/Dom.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/04 - alignItems/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/05 - gap/Dom.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/05 - gap/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/06 - height-auto/Dom.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/06 - height-auto/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/07 - auto/Dom.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/07 - auto/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/08 - tailwind/Dom.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/08 - tailwind/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/09 - nested/Dom.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/09 - nested/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/10 - deeply-nested/Dom.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/10 - deeply-nested/Threlte.svelte	emmet.txt
+0 words
+
+=== 8 packages/flex/src/routes/examples/Common.svelte	emmet.txt
+0 words
+
+=== 8 packages/rapier/src/lib/components/Attractor/Attractor.svelte	emmet.txt
+0 words
+
+=== 8 packages/rapier/src/lib/components/Colliders/AutoColliders/AutoColliders.svelte	emmet.txt
+0 words
+
+=== 8 packages/rapier/src/lib/components/Colliders/Collider/Collider.svelte	emmet.txt
+0 words
+
+=== 8 packages/rapier/src/lib/components/CollisionGroups/CollisionGroups.svelte	emmet.txt
+0 words
+
+=== 8 packages/rapier/src/lib/components/Debug/Debug.svelte	emmet.txt
+0 words
+
+=== 8 packages/rapier/src/lib/components/RigidBody/RigidBody.svelte	emmet.txt
+0 words
+
+=== 8 packages/rapier/src/lib/components/World/InnerWorld.svelte	emmet.txt
+0 words
+
+=== 8 packages/rapier/src/lib/components/World/World.svelte	emmet.txt
+0 words
+
+=== 8 packages/rapier/src/routes/+page.svelte	emmet.txt
+4 words
+
+=== 8 packages/rapier/src/routes/ReqAnim.svelte	emmet.txt
+0 words
+
+=== 8 packages/rapier/src/routes/Scene.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/components/DropDownPane.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/components/HorizontalButtonGroup.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/components/Icon.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/components/IconButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/components/NestedComponents.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/components/Portal.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/components/Studio.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/components/Toolbar.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/components/ToolbarButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/components/ToolbarItem.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/components/Tooltip.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/editor-camera/CameraControls.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/editor-camera/DefaultCamera.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/editor-camera/EditorCamera.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/grid/Grid.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/helpers/AxesHelper.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/helpers/GroupHelper.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/helpers/Helpers.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/helpers/Mounter.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/inspector/Bindings.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/inspector/Inspector.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/inspector/bindings/Camera.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/inspector/bindings/Light.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/inspector/bindings/Material.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/inspector/bindings/Object3D.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/inspector/bindings/Shadow.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/inspector/bindings/TransactionalBinding.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/inspector/bindings/TransactionalList.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/inspector/bindings/TransactionalTextureImage.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/object-selection/ObjectSelection.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/object-selection/RenderSelectedObjects.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/object-selection/SelectRect.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/object-selection/SelectTweak.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/render-modes/RenderModes.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/scene-hierarchy/SceneHierarchy.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/scene-hierarchy/Tree.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/snapping/Snapping.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/space/Space.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/static-state/StaticState.svelte	emmet.txt
+3 words
+
+=== 8 packages/studio/src/lib/extensions/studio-objects-registry/StudioObjectsRegistry.svelte	emmet.txt
+0 words
+
+=== 33 packages/studio/src/lib/extensions/transactions/Changes.svelte	emmet.txt
+4 words
+26:14 1 48b24acaa3611e69
+
+=== 8 packages/studio/src/lib/extensions/transactions/Transactions.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/transform-controls/ContainerTransform.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/transform-controls/SingleTransform.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/lib/extensions/transform-controls/TransformControls.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/studio/src/routes/Scene.svelte	emmet.txt
+0 words
+
+=== 8 packages/theatre/src/lib/project/Project.svelte	emmet.txt
+0 words
+
+=== 8 packages/theatre/src/lib/sheet/Sheet.svelte	emmet.txt
+0 words
+
+=== 8 packages/theatre/src/lib/sheetObject/SheetObject.svelte	emmet.txt
+0 words
+
+=== 8 packages/theatre/src/lib/sheetObject/declare/Declare.svelte	emmet.txt
+0 words
+
+=== 8 packages/theatre/src/lib/sheetObject/sync/Sync.svelte	emmet.txt
+0 words
+
+=== 8 packages/theatre/src/lib/sheetObject/transform/Transform.svelte	emmet.txt
+0 words
+
+=== 8 packages/theatre/src/lib/studio/InnerStudio.svelte	emmet.txt
+0 words
+
+=== 8 packages/theatre/src/lib/studio/Studio.svelte	emmet.txt
+0 words
+
+=== 8 packages/theatre/src/lib/theatre/Theatre.svelte	emmet.txt
+0 words
+
+=== 8 packages/theatre/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/theatre/src/routes/scene.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/lib/components/ARButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/lib/components/Controller.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/lib/components/Hand.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/lib/components/Headset.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/lib/components/VRButton.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/lib/components/XR.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/lib/components/XRButton.svelte	emmet.txt
+4 words
+
+=== 8 packages/xr/src/lib/components/XROrigin.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/lib/components/internal/Cursor.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/lib/components/internal/PointerCursor.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/lib/components/internal/ShortRay.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/lib/components/internal/TeleportCursor.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/lib/components/internal/TeleportRay.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/routes/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/routes/Gamepad.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/routes/Teleport.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/routes/pointer-controls/+page.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/routes/pointer-controls/Scene.svelte	emmet.txt
+0 words
+
+=== 8 packages/xr/src/routes/scene.svelte	emmet.txt
+0 words
+

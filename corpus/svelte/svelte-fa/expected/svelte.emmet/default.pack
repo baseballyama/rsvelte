@@ -1,0 +1,58 @@
+# rsvelte pack 1
+=== 8 src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 32 src/routes/+page.svelte	emmet.txt
+6 words
+6:51 3 bf7d3c270e94086c
+
+=== 261 src/routes/components/sections/additional-styling.svelte	emmet.txt
+58 words
+57:20 36 a1f57a6ca1664ea5
+57:24 1 3f9425659ed9f584
+57:41 1 576b2d3ca598d8f8
+58:14 9 d1c5afba28b3d764
+58:21 38 486a5918f545e2bb
+58:24 2 23f2948772985ab7
+58:90 1 1ab57d8561e8540b
+59:14 9 5c45bbbabac04daf
+59:44 1 b51c5a759bbb398f
+59:85 1 10ab712bb624459a
+
+=== 8 src/routes/components/sections/animating-icons.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/components/sections/basic-use.svelte	emmet.txt
+11 words
+19:8 3 acc843e7e6ab548c
+
+=== 8 src/routes/components/sections/duotone-icons.svelte	emmet.txt
+0 words
+
+=== 284 src/routes/components/sections/installation.svelte	emmet.txt
+50 words
+13:8 3 468f245bfe26a548
+17:20 3 953b03f82e805dd3
+18:25 1 9385a24a534e7b7b
+18:38 1 7556742e3b8eeb5b
+18:40 20 97c079ff96f72347
+23:15 3 fc9b20065c6483a2
+27:30 1 bd2ea6ccabec56b8
+27:54 1 8594f88747e36930
+31:71 1 e5359888d0e44538
+32:17 1 32b8f6377bbbd8cb
+32:30 1 c3d0a77fbb70f638
+
+=== 8 src/routes/components/sections/layering-and-text.svelte	emmet.txt
+3 words
+
+=== 8 src/routes/components/sections/power-transforms.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/docs.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/showcase.svelte	emmet.txt
+5 words
+75:21 3 07268756adaf4883
+

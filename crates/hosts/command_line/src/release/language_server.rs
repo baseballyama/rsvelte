@@ -22,6 +22,7 @@ use tower_lsp_server::gen_lsp_types::{
 use tower_lsp_server::jsonrpc::ErrorCode;
 
 mod convert;
+mod emmet;
 mod folders;
 mod plugins;
 mod router;
