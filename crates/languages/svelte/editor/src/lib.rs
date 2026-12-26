@@ -14,6 +14,7 @@ pub mod linked_editing;
 pub mod markup;
 mod outline;
 pub mod selection;
+pub mod snippets;
 pub mod stylesheet;
 pub mod symbols;
 pub mod tag_close;

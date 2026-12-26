@@ -1,11 +1,24 @@
 //! Values: expressions, their terms and functions.
 
 use super::{NONE, Parsed, Parser};
-use crate::language_service::scanner::TokenType;
+use crate::language_service::scanner::{Dialect, TokenType};
 use crate::language_service::tree::{NodeId, NodeType, ParseError};
 
 impl Parser<'_> {
     pub(super) fn parse_operator(&mut self) -> Parsed {
+        match self.dialect {
+            Dialect::Standard => {}
+            Dialect::Scss => {
+                if let Some(operator) = self.scss_operator() {
+                    return Some(operator);
+                }
+            }
+            Dialect::Less => {
+                if let Some(operator) = self.less_guard_operator() {
+                    return Some(operator);
+                }
+            }
+        }
         let operator = ["/", "*", "+", "-", "="].iter().any(|d| self.peek_delim(d))
             || self.peek_one(&[
                 TokenType::Dashmatch,
@@ -23,6 +36,11 @@ impl Parser<'_> {
     }
 
     fn parse_unary_operator(&mut self) -> Parsed {
+        if self.dialect == Dialect::Scss && self.peek_ident("not") {
+            let node = self.create(NodeType::Undefined);
+            self.consume_token();
+            return Some(self.finish(node));
+        }
         if !self.peek_delim("+") && !self.peek_delim("-") {
             return None;
         }
@@ -40,6 +58,10 @@ impl Parser<'_> {
             return Some(self.finish(node));
         }
         None
+    }
+
+    pub(super) fn try_parse_prio(&mut self) -> Parsed {
+        self.attempt(Self::parse_prio)
     }
 
     pub(super) fn parse_expression(&mut self, stop_on_comma: bool) -> Parsed {
@@ -126,6 +148,22 @@ impl Parser<'_> {
     }
 
     pub(super) fn parse_term_expression(&mut self) -> Parsed {
+        match self.dialect {
+            Dialect::Standard => self.parse_standard_term_expression(),
+            Dialect::Scss => self
+                .scss_module_member()
+                .or_else(|| self.scss_variable())
+                .or_else(|| self.parse_nesting_selector())
+                .or_else(|| self.parse_standard_term_expression()),
+            Dialect::Less => self
+                .less_variable(false, false)
+                .or_else(|| self.less_escaped())
+                .or_else(|| self.parse_standard_term_expression())
+                .or_else(|| self.less_try_mixin_reference(false)),
+        }
+    }
+
+    fn parse_standard_term_expression(&mut self) -> Parsed {
         self.parse_uri_literal()
             .or_else(|| self.parse_unicode_range())
             .or_else(|| self.parse_function())
@@ -143,8 +181,16 @@ impl Parser<'_> {
         }
         let node = self.create(NodeType::Undefined);
         self.consume_token();
-        let expression = self.parse_expression(false);
-        self.add(node, expression);
+        if self.dialect == Dialect::Scss {
+            while let Some(element) = self.scss_list_element()
+                && self.add(node, Some(element))
+            {
+                self.accept(TokenType::Comma);
+            }
+        } else {
+            let expression = self.parse_expression(false);
+            self.add(node, expression);
+        }
         if !self.accept(TokenType::ParenthesisR) {
             return Some(self.finish_error(node, ParseError::RightParenthesisExpected));
         }
@@ -197,9 +243,11 @@ impl Parser<'_> {
             self.restore_at_mark(mark);
             return None;
         }
+        self.scanner.in_url = true;
         self.consume_token();
         let argument = self.parse_url_argument();
         self.add(node, argument);
+        self.scanner.in_url = false;
         if !self.accept(TokenType::ParenthesisR) {
             return Some(self.finish_error(node, ParseError::RightParenthesisExpected));
         }
@@ -207,6 +255,23 @@ impl Parser<'_> {
     }
 
     fn parse_url_argument(&mut self) -> Parsed {
+        if self.dialect == Dialect::Standard {
+            return self.parse_standard_url_argument();
+        }
+        let mark = self.mark();
+        if let Some(node) = self.parse_standard_url_argument()
+            && self.peek(TokenType::ParenthesisR)
+        {
+            return Some(node);
+        }
+        self.restore_at_mark(mark);
+        let node = self.create(NodeType::Undefined);
+        let expression = self.parse_binary_expression(None, None);
+        self.add(node, expression);
+        Some(self.finish(node))
+    }
+
+    fn parse_standard_url_argument(&mut self) -> Parsed {
         let node = self.create(NodeType::Undefined);
         if !self.accept(TokenType::String)
             && !self.accept(TokenType::BadString)
@@ -218,6 +283,9 @@ impl Parser<'_> {
     }
 
     pub(super) fn parse_ident(&mut self) -> Parsed {
+        if self.dialect == Dialect::Scss {
+            return self.scss_ident();
+        }
         if !self.peek(TokenType::Ident) {
             return None;
         }
@@ -226,7 +294,10 @@ impl Parser<'_> {
         Some(self.finish(node))
     }
 
-    fn parse_function(&mut self) -> Parsed {
+    pub(super) fn parse_function(&mut self) -> Parsed {
+        if self.dialect == Dialect::Less {
+            return self.less_function();
+        }
         let mark = self.mark();
         let node = self.create(NodeType::Function);
         let branches = self.peek_ident("if");
@@ -239,12 +310,26 @@ impl Parser<'_> {
             return None;
         }
         let arguments = self.tree.list(node);
+        let mut branches = branches;
+        let argument = if branches && self.dialect == Dialect::Scss {
+            // SCSS's own `if()` takes arguments, unless they read as branches.
+            let mark = self.mark();
+            let branch = self.parse_if_branch();
+            if self.tree.is_erroneous(branch, false) {
+                self.restore_at_mark(mark);
+                branches = false;
+                self.parse_function_argument()
+            } else {
+                Some(branch)
+            }
+        } else {
+            self.parse_argument(branches)
+        };
         let separator = if branches {
             TokenType::SemiColon
         } else {
             TokenType::Comma
         };
-        let argument = self.parse_argument(branches);
         if self.add(arguments, argument) {
             while self.accept(separator) {
                 if self.peek(TokenType::ParenthesisR) {
@@ -270,7 +355,12 @@ impl Parser<'_> {
         }
     }
 
-    fn parse_function_identifier(&mut self) -> Parsed {
+    pub(super) fn parse_function_identifier(&mut self) -> Parsed {
+        if self.dialect == Dialect::Less && self.peek_delim("%") {
+            let node = self.create(NodeType::Identifier);
+            self.consume_token();
+            return Some(self.finish(node));
+        }
         if !self.peek(TokenType::Ident) {
             return None;
         }
@@ -285,7 +375,10 @@ impl Parser<'_> {
         Some(self.finish(node))
     }
 
-    fn parse_function_argument(&mut self) -> Parsed {
+    pub(super) fn parse_function_argument(&mut self) -> Parsed {
+        if self.dialect == Dialect::Scss {
+            return self.scss_function_argument();
+        }
         let node = self.create(NodeType::FunctionArgument);
         let value = self.parse_expression(true);
         if self.tree.set(node, value, Some(0)) {
@@ -294,7 +387,7 @@ impl Parser<'_> {
         None
     }
 
-    fn parse_if_branch(&mut self) -> NodeId {
+    pub(super) fn parse_if_branch(&mut self) -> NodeId {
         let node = self.create(NodeType::Undefined);
         let condition = self.parse_if_condition();
         if !self.add(node, condition) {
@@ -329,6 +422,11 @@ impl Parser<'_> {
     }
 
     pub(super) fn parse_if_test(&mut self) -> Parsed {
+        if self.dialect == Dialect::Scss
+            && let Some(test) = self.scss_if_test()
+        {
+            return Some(test);
+        }
         let node = self.create(NodeType::Undefined);
         let stop = &[TokenType::Colon];
         for word in ["supports", "media", "style"] {

@@ -318,7 +318,9 @@ pub struct Style {
     /// The text between the tags.
     pub content: Span,
     /// The CSS parser's error stays here, so a tool that does not read the style sheet still
-    /// gets the component, as `svelte-eslint-parser` does.
+    /// gets the component, as `svelte-eslint-parser` does. In
+    /// [`crate::parse::parse_for_formatter`]'s reading it is the empty sheet Svelte reads once
+    /// Prettier's plugin has taken the content out, unless no `</style>` closes it.
     pub sheet: Result<StyleSheet, Diagnostic>,
 }
 
@@ -374,7 +376,9 @@ pub struct Component {
     /// [`crate::parse::parse_as_checked`], those its language rejects. Empty otherwise.
     pub script_typescript_errors: Vec<SyntaxError>,
     /// The whole document as tokens: markup, the JavaScript parser's tokens and comments, and the
-    /// whitespace between them. The style sheet is one [`TokenType::Stylesheet`] token.
+    /// whitespace between them. The style sheet is one [`TokenType::Stylesheet`] token. Read by
+    /// [`crate::parse::parse_for_formatter`], a script is one [`TokenType::Script`] token, and a
+    /// component without JavaScript comments outside its scripts has no tokens.
     pub tokens: Tokens<TokenType>,
 }
 
@@ -417,6 +421,8 @@ pub enum TokenType {
     Whitespace,
     /// A style sheet's content, until the CSS parser records its own tokens.
     Stylesheet,
+    /// A script's content, for a reader that takes its tokens and comments from its program.
+    Script,
     /// A leading U+FEFF, which belongs to no node.
     ByteOrderMark,
 }

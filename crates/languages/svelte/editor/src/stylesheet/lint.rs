@@ -81,16 +81,17 @@ impl<'a> Lint<'a> {
     }
 
     fn keyframe(&mut self, id: NodeId) {
-        let (Some(keyword), Some(name)) =
-            (self.child(id, Kind::Node), self.child(id, Kind::Identifier))
-        else {
+        let Some(keyword) = self.child(id, Kind::Node) else {
             return;
         };
         let Some(span) = self.span(keyword) else {
             return;
         };
-        self.keyframes
-            .push((self.text_of(name), self.text_of(keyword), span));
+        // The name goes before the keyword; in Less it can be a variable.
+        let name = (self.children(id).first())
+            .filter(|&&name| name != keyword)
+            .map_or("", |&name| self.text_of(name));
+        self.keyframes.push((name, self.text_of(keyword), span));
     }
 
     /// A vendor's `@keyframes` without the standard one of its name.
@@ -148,6 +149,11 @@ impl<'a> Lint<'a> {
         }
         self.child(id, Kind::Expression)?;
         let property = self.child(id, Kind::Property)?;
+        // An SCSS or Less interpolation in the name makes it no CSS declaration.
+        let identifier = *self.children(property).first()?;
+        if !self.children(identifier).is_empty() {
+            return None;
+        }
         // The language service's parser reads no declaration without a property.
         Some(self.text_of(property)).filter(|name| !name.is_empty())
     }

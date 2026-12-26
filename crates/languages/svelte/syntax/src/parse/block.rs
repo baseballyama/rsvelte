@@ -323,16 +323,9 @@ impl<'a> Parser<'a, '_> {
         // TypeScript reads `items as item` as an assertion, also inside `a || [] as item`: the
         // `as` of the one that ends the expression is the block's (upstream's walk).
         if let Some(type_start) = trailing_assertion(first) {
-            let keyword = self
-                .component
-                .tokens
-                .since(tokens)
-                .iter()
-                .rev()
-                .find(|token| {
-                    token.kind == TokenType::JavaScript(Kind::As)
-                        && token.span.end_offset <= type_start
-                });
+            let keyword = (self.builder.recorded().iter())
+                .filter(|token| token.kind == Some(Kind::As) && token.span.end_offset <= type_start)
+                .last();
             if let Some(keyword) = keyword {
                 let keyword = keyword.span.start_offset as usize;
                 return self.each_expression_until(expression, position, tokens, mark, keyword);
@@ -362,16 +355,11 @@ impl<'a> Parser<'a, '_> {
         mark: usize,
         at: usize,
     ) -> ParseResult<ExpressionIdentifier> {
-        let read = self.component.tokens.since(tokens);
-        let before = read
-            .iter()
+        let depth = (self.builder.recorded().iter())
             .take_while(|token| token.span.end_offset as usize <= at)
-            .count();
-        let depth = read[..before]
-            .iter()
             .fold(0_i32, |depth, token| match token.kind {
-                TokenType::JavaScript(Kind::LParen) => depth + 1,
-                TokenType::JavaScript(Kind::RParen) => depth - 1,
+                Some(Kind::LParen) => depth + 1,
+                Some(Kind::RParen) => depth - 1,
                 _ => depth,
             });
         if depth == 0 {
@@ -379,7 +367,7 @@ impl<'a> Parser<'a, '_> {
         }
         // Upstream drops the parentheses and goes on inside them, where the block cannot close,
         // so this path always ends in an error.
-        self.component.tokens.truncate(tokens + before);
+        self.rewind_tokens(at as u32);
         self.position = at;
         Ok(self.builder.keep_expression(expression))
     }

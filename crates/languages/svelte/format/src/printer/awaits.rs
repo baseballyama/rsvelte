@@ -6,9 +6,9 @@ use oxc_ast::ast::{
     PropertyDefinition, StaticBlock, TSEnumMember, TSModuleBlock,
 };
 use oxc_ast_visit::{Visit, walk};
-use oxc_parser::Kind;
+use oxc_parser::{Kind, Token};
 use oxc_syntax::scope::ScopeFlags;
-use rsvelte_svelte_syntax::syntax_tree::{Component, TokenType};
+use rsvelte_svelte_syntax::syntax_tree::Component;
 use rsvelte_typescript_tree::document_span;
 
 use super::unparsed::Readings;
@@ -27,7 +27,7 @@ pub(super) fn refuse_misread_awaits(
             continue;
         }
         let mut find = Find {
-            c,
+            tokens: c.javascript.get_program_tokens(script.program),
             typescript: in_typescript(script, source_text),
             allowed: true,
             found: None,
@@ -41,7 +41,8 @@ pub(super) fn refuse_misread_awaits(
 }
 
 struct Find<'c> {
-    c: &'c Component,
+    /// The script's tokens, comments excluded.
+    tokens: &'c [Token],
     typescript: bool,
     /// Whether an `await` here is an operator: at the top of a module, in an async function and
     /// in a static block.
@@ -58,10 +59,8 @@ impl Find<'_> {
 
     /// Whether `(` follows the `await` that starts at `start`.
     fn called(&self, start: u32) -> bool {
-        let tokens = &self.c.tokens;
-        let next = (tokens.at(start))
-            .and_then(|keyword| tokens.after(tokens.get(keyword).span.end_offset));
-        next.is_some_and(|next| tokens.get(next).kind == TokenType::JavaScript(Kind::LParen))
+        let keyword = self.tokens.partition_point(|token| token.start() < start);
+        (self.tokens.get(keyword + 1)).is_some_and(|next| next.kind() == Kind::LParen)
     }
 
     fn find(&mut self, span: oxc_span::Span, reason: &'static str) {

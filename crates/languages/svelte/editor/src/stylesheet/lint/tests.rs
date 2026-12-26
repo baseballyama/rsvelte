@@ -83,3 +83,39 @@ fn reports_a_vendors_property_without_its_standard_one() {
         ]
     );
 }
+
+/// SCSS and Less sheets with what `vscode-css-languageservice` 6.3.10's `doValidation` reports in
+/// them with its default settings, as svelte-check runs it.
+const DIALECTS: &str = include_str!("dialects.json");
+
+#[test]
+fn reports_what_the_language_service_reports_in_scss_and_less() {
+    let cases: serde_json::Value = serde_json::from_str(DIALECTS).expect("JSON");
+    let mut wrong = Vec::new();
+    for case in cases.as_array().expect("cases") {
+        let (lang, sheet) = (
+            case["lang"].as_str().expect("lang"),
+            case["sheet"].as_str().expect("sheet"),
+        );
+        let open = format!("<style lang=\"{lang}\">");
+        let text = format!("{open}{sheet}</style>\n");
+        let component = rsvelte_svelte_syntax::parse::parse_reading_scripts_as_typescript(&text)
+            .expect("parses");
+        let start = open.len() as u32;
+        let found: Vec<String> = (crate::stylesheet::diagnostics(&component, &text).iter())
+            .map(|d| {
+                let (from, to) = (d.span.start_offset - start, d.span.end_offset - start);
+                format!("{from}..{to} {} {}", d.code, d.message)
+            })
+            .collect();
+        let expected: Vec<&str> = (case["diagnostics"].as_array().expect("diagnostics").iter())
+            .map(|d| d.as_str().expect("diagnostic"))
+            .collect();
+        if found != expected {
+            wrong.push(format!(
+                "{lang} {sheet:?}\n  expected {expected:?}\n  found    {found:?}"
+            ));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}

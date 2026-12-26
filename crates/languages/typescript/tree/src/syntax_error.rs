@@ -53,11 +53,14 @@ pub fn syntax_error(
             typescript_eslint_at: None,
         };
     };
+    // acorn raises an unterminated template at the part's first character, after its `` ` `` or
+    // `}`.
+    let opener = u32::from(typescript_code(&error) == Some(1160));
     let span = error.labels.first().map_or_else(
         || Span::new(fallback, fallback),
         |label| {
             let start = label.offset() + shift;
-            Span::new(start, start + label.len())
+            Span::new(start + opener, (start + label.len()).max(start + opener))
         },
     );
     SyntaxError {

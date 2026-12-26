@@ -187,9 +187,10 @@ impl StructSerializer for Node<'_, '_> {
         if self.index.is_some()
             && shaped.is_none()
             && self.kind == "Program"
-            && let Some(comment) = self.writer.program_comment.take()
+            && !self.writer.program_comments.is_empty()
         {
-            self.writer.program_comment(comment);
+            let comments = std::mem::take(&mut self.writer.program_comments);
+            self.writer.program_comments(&comments);
         }
         self.writer.end();
         if let Some(index) = shaped {
