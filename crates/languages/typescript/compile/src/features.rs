@@ -9,8 +9,6 @@ use oxc_ast::ast::{
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::Span;
 
-use crate::instantiation::Instantiation;
-
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Feature {
     Enum,
@@ -29,8 +27,9 @@ pub fn first_runtime_feature(program: &Program<'_>) -> Option<(Feature, Span)> {
     find(program, Host::Printer, |_| true)
 }
 
-/// [`first_runtime_feature`] for a caller that erases with [`crate::strip::Strip`], which removes
-/// an ambient enum as TypeScript's emit does.
+/// [`first_runtime_feature`] for a caller that lowers with [`crate::lower::lower`] and erases with
+/// [`crate::strip::Strip`]: an enum, a namespace and an import equals in one are lowered as
+/// TypeScript's emit does.
 #[must_use]
 pub fn first_erasure_feature(program: &Program<'_>) -> Option<(Feature, Span)> {
     find(program, Host::Erasure, |_| true)
@@ -52,7 +51,7 @@ pub fn first_svelte_runtime_feature_where(
 enum Host {
     /// Svelte's `remove_typescript_nodes`, which refuses any enum.
     Svelte,
-    /// [`crate::strip::Strip`], which removes an ambient enum and the namespaces that emit nothing.
+    /// [`crate::lower::lower`], then [`crate::strip::Strip`].
     Erasure,
     /// A printer that keeps what the program declares, ambient or not.
     Printer,
@@ -62,7 +61,6 @@ fn find(program: &Program<'_>, host: Host, wanted: fn(Feature) -> bool) -> Optio
     let mut finder = Finder {
         found: None,
         host,
-        instantiation: (host == Host::Erasure).then(|| Instantiation::new(program)),
         namespaces: 0,
         wanted,
     };
@@ -73,8 +71,6 @@ fn find(program: &Program<'_>, host: Host, wanted: fn(Feature) -> bool) -> Optio
 struct Finder {
     found: Option<(Feature, Span)>,
     host: Host,
-    /// The namespaces TypeScript emits, for the host that erases the others.
-    instantiation: Option<Instantiation>,
     /// How many namespace bodies the walk is in.
     namespaces: u32,
     wanted: fn(Feature) -> bool,
@@ -88,19 +84,19 @@ impl Finder {
     }
 
     /// A namespace, module or global declaration at `span`: `walk` walks what it holds, and
-    /// it is refused once that is walked if `emitted`, or else if its block holds a value.
+    /// it is refused once that is walked if its block holds a value and the host does not lower
+    /// it.
     fn namespace(
         &mut self,
         span: Span,
         block: Option<&TSModuleBlock<'_>>,
-        emitted: Option<bool>,
         walk: impl FnOnce(&mut Self),
     ) {
         self.namespaces += 1;
         walk(self);
         self.namespaces -= 1;
         let value = |s: &Statement<'_>| !crate::strip::is_type_only(s);
-        if block.is_some_and(|block| emitted.unwrap_or_else(|| block.body.iter().any(value))) {
+        if self.host != Host::Erasure && block.is_some_and(|block| block.body.iter().any(value)) {
             self.found(Feature::NamespaceWithValues, span);
         }
     }
@@ -122,9 +118,9 @@ impl<'a> Visit<'a> for Finder {
     // Upstream's visitor keeps a default export as it is, without visiting what it holds.
     fn visit_export_default_declaration(&mut self, _: &ExportDefaultDeclaration<'a>) {}
 
-    // TypeScript's emit removes an ambient enum, and Svelte's `remove_typescript_nodes` refuses it.
+    // Svelte's `remove_typescript_nodes` refuses any enum.
     fn visit_ts_enum_declaration(&mut self, it: &TSEnumDeclaration<'a>) {
-        if !it.declare || self.host != Host::Erasure {
+        if self.host != Host::Erasure {
             self.found(Feature::Enum, it.span);
         }
     }
@@ -139,16 +135,14 @@ impl<'a> Visit<'a> for Finder {
             TSNamespaceDeclarationBody::TSModuleBlock(block) => Some(&**block),
             TSNamespaceDeclarationBody::TSNamespaceDeclaration(_) => None,
         };
-        // TypeScript emits a namespace that holds an ambient value, which erasing it cannot.
-        let emitted = (self.instantiation.as_ref()).map(|instantiation| instantiation.emits(it));
-        self.namespace(it.span, block, emitted, |this| {
+        self.namespace(it.span, block, |this| {
             walk::walk_ts_namespace_declaration(this, it);
         });
     }
 
     fn visit_ts_external_module_declaration(&mut self, it: &TSExternalModuleDeclaration<'a>) {
         if self.host == Host::Svelte {
-            self.namespace(it.span, it.body.as_deref(), None, |this| {
+            self.namespace(it.span, it.body.as_deref(), |this| {
                 walk::walk_ts_external_module_declaration(this, it);
             });
         }
@@ -156,7 +150,7 @@ impl<'a> Visit<'a> for Finder {
 
     fn visit_ts_global_declaration(&mut self, it: &TSGlobalDeclaration<'a>) {
         if self.host == Host::Svelte {
-            self.namespace(it.span, Some(&it.body), None, |this| {
+            self.namespace(it.span, Some(&it.body), |this| {
                 walk::walk_ts_global_declaration(this, it);
             });
         }
@@ -181,8 +175,9 @@ impl<'a> Visit<'a> for Finder {
     }
 
     fn visit_ts_import_equals_declaration(&mut self, it: &TSImportEqualsDeclaration<'a>) {
-        // Svelte keeps it as a value, so the namespace around it is what it refuses.
-        if self.host == Host::Svelte && self.namespaces > 0 {
+        // Svelte keeps it as a value, so the namespace around it is what it refuses, and the
+        // lowering writes it in its namespace.
+        if self.host != Host::Printer && self.namespaces > 0 {
             return;
         }
         self.found(Feature::ImportEquals, it.span);
