@@ -860,6 +860,8 @@ svelte/primo/src/lib/builder/components/CodeEditor/theme.ts	mismatch
 svelte/primo/src/lib/builder/stores/app/misc.ts	missing
 svelte/primo/src/lib/builder/utils.ts	missing
 svelte/primo/src/lib/workers/Publish.svelte.ts	missing
+svelte/rsvelte/pattern/adversarial/typescript/ts-module-accessor-field.svelte.ts	skipped
+svelte/rsvelte/pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	refused
 svelte/rsvelte/pattern/adversarial/typescript/ts-namespace-import-require.svelte.ts	refused
 svelte/rsvelte/pattern/module-duplicate-export-after-erasure.svelte.ts	skipped
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	skipped
