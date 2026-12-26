@@ -1,0 +1,28 @@
+{
+	"showAbbreviationSuggestions": false,
+	"variables": {
+		"lang": "ja",
+		"foo": "bar"
+	},
+	"preferences": {
+		"bem.elementSeparator": "--",
+		"bem.modifierSeparator": "-m-",
+		"filter.commentBefore": "<!-- [#ID] -->\n",
+		"filter.commentAfter": "<!-- end [#ID][.CLASS] -->",
+		"filter.commentTrigger": [
+			"id"
+		],
+		"format.noIndentTags": [
+			"ul",
+			"html"
+		],
+		"format.forceIndentationForTags": [
+			"div",
+			"p"
+		],
+		"output.inlineBreak": 3,
+		"output.reverseAttributes": true,
+		"output.selfClosingStyle": "xhtml",
+		"profile.allowCompactBoolean": true
+	}
+}

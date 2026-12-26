@@ -1,0 +1,2191 @@
+# rsvelte pack 1
+=== 8 src/lib/commandCenter/panels/buckets.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/commandCenter/panels/databases.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/commandCenter/panels/files.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/commandCenter/panels/functions.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/commandCenter/panels/organizations.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/commandCenter/panels/projects.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/commandCenter/panels/tables.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/commandCenter/panels/teams.svelte	emmet.txt
+0 words
+
+=== 77 src/lib/commandCenter/panels/template.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 8 src/lib/commandCenter/panels/users.svelte	emmet.txt
+0 words
+
+=== 141 src/lib/components/account/sendVerificationEmailModal.svelte	emmet.txt
+29 words
+181:91 1 2e7c69e91c169086
+194:51 1 eb9d6e5c0ff62ef8
+204:38 19 fd6440fe725eb542
+204:46 1 fe23c37ec8cf67e7
+204:66 36 f1c2a37eb70f8a22
+
+=== 8 src/lib/components/apiEndpoint.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/components/backupDatabaseAlert.svelte	emmet.txt
+0 words
+
+=== 109 src/lib/components/billing/alerts/limitReached.svelte	emmet.txt
+20 words
+15:21 3 16a562fbc125f924
+15:25 1 8ff5cedaf85b3267
+15:82 1 bd46ac963d59ab95
+15:96 1 d66276202ce1b5ab
+
+=== 85 src/lib/components/billing/alerts/markedForDeletion.svelte	emmet.txt
+21 words
+10:36 36 9234246b932c2571
+10:40 1 2b264ca1c56182a1
+11:57 1 25913ef08ed19965
+
+=== 33 src/lib/components/billing/alerts/newDevUpgradePro.svelte	emmet.txt
+8 words
+32:54 3 3eb6ec86a9382e0c
+
+=== 34 src/lib/components/billing/alerts/paymentAuthRequired.svelte	emmet.txt
+20 words
+20:50 3 3754b5e6aada33be
+
+=== 83 src/lib/components/billing/alerts/paymentProcessing.svelte	emmet.txt
+20 words
+9:40 20 4f0e597b648f1a7e
+9:61 1 84e8b7412cc4b5ca
+10:19 1 e3d547dc7fba6d2a
+
+=== 134 src/lib/components/billing/alerts/projectsAtRisk.svelte	emmet.txt
+42 words
+15:86 1 b88669e6a3d7f24e
+18:77 2 1d25806857b8bd11
+18:80 2 05f37ec998151f52
+18:90 1 18d9327fe9af9be2
+27:57 1 88a27f2cb79e3671
+
+=== 85 src/lib/components/billing/emptyCardCloud.svelte	emmet.txt
+12 words
+29:59 1 2bbcba80e051a2f4
+31:28 20 61c41a7351a803f0
+31:54 1 5b6784903b5ec2d3
+
+=== 141 src/lib/components/billing/planComparisonBox.svelte	emmet.txt
+69 words
+132:38 36 17ccc67ca35b2f4b
+132:42 1 efad4dd6db7cf294
+142:38 36 ffa86e7a7b5dbb62
+142:42 1 fd568a56d453e53f
+142:46 1 7e67a989a5273baa
+
+=== 33 src/lib/components/billing/planSelection.svelte	emmet.txt
+8 words
+68:43 1 1456a699f2488dc7
+
+=== 260 src/lib/components/billing/updateStateModal.svelte	emmet.txt
+38 words
+67:32 1 84f4ba21b81f426a
+67:45 3 4c1eb32dec72a5b6
+68:16 1 725d7ea5e7612446
+74:35 36 9fe3fd96c217fd5d
+84:31 1 d61d2adf2b4b5ef1
+84:59 3 50d1a65d2197660c
+84:73 9 4bf40d4851c4f7f3
+84:80 1 be97459eda67aa67
+84:90 1 a64ee6c9b223b44a
+85:35 1 e1b19ebf1997c51c
+
+=== 8 src/lib/components/bottomModalAlert.svelte	emmet.txt
+4 words
+
+=== 8 src/lib/components/boxAvatar.svelte	emmet.txt
+0 words
+
+=== 33 src/lib/components/cardPlanLimit.svelte	emmet.txt
+6 words
+20:62 1 f34e95a7665b3215
+
+=== 8 src/lib/components/clickableList.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/code.svelte	emmet.txt
+0 words
+
+=== 77 src/lib/components/collapsibleItem.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 8 src/lib/components/columnSelector.svelte	emmet.txt
+5 words
+
+=== 71 src/lib/components/consent.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+
+=== 8 src/lib/components/copy.svelte	emmet.txt
+0 words
+
+=== 34 src/lib/components/csvExportBox.svelte	emmet.txt
+5 words
+211:60 1 16a7ff7b03a8cb05
+
+=== 34 src/lib/components/csvImportBox.svelte	emmet.txt
+9 words
+264:65 1 eef82bd3c761bfea
+
+=== 86 src/lib/components/customId.svelte	emmet.txt
+12 words
+93:27 20 c6b7c7a918edbe13
+93:61 3 a1a31ec8f6cd27e9
+93:63 20 b8d5f54e5ef8a239
+
+=== 8 src/lib/components/domains/dnsRecordsAction.svelte	emmet.txt
+2 words
+
+=== 59 src/lib/components/domains/nameserverTable.svelte	emmet.txt
+21 words
+40:11 1 c6db78e85caeb364
+40:15 1 46ab19d856726bd3
+
+=== 478 src/lib/components/domains/recordTable.svelte	emmet.txt
+134 words
+88:15 1 e0311a9cb2cd43a6
+88:19 1 66604d1ecb534cec
+136:84 1 25f5ef8515863aff
+137:29 1 ea56397034b8723e
+137:69 2 01602eb2d664a711
+139:22 2 c33e627adf1c8c87
+139:76 1 556f18c5630ab3ef
+139:85 1 d99d7e1c2e2f850e
+140:33 3 7ab988f60ab752d4
+144:84 1 3c99cc2d9dfb43bf
+145:29 1 3bedf7bd5580857b
+145:69 2 44d300f8dcb412e1
+153:37 2 8361d43a33e7fab4
+153:91 1 07a2a2820fd2f4e7
+153:100 1 50eee17afb4f193d
+154:41 3 f2c1ffabb587c0b3
+160:17 20 1211428aba3ad175
+160:71 1 46ef2fa07937a550
+
+=== 8 src/lib/components/domains/viewLogsModal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/feedback/feedbackGeneral.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/feedback/feedbackNPS.svelte	emmet.txt
+0 words
+
+=== 34 src/lib/components/filters/content.svelte	emmet.txt
+2 words
+280:19 1 b1b80dd70502e087
+
+=== 8 src/lib/components/filters/filtersBottomSheet.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/filters/parsedTagList.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/filters/quickFilters.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/git/DirectoryItem.svelte	emmet.txt
+1 words
+
+=== 33 src/lib/components/git/DirectoryPicker.svelte	emmet.txt
+2 words
+90:54 1 ff40395d0d761d9d
+
+=== 8 src/lib/components/git/IconGitea.svelte	emmet.txt
+0 words
+
+=== 61 src/lib/components/git/connectRepoModal.svelte	emmet.txt
+18 words
+94:9 20 f9ce250e53d9c62a
+147:33 20 c76b590842c1c16e
+
+=== 33 src/lib/components/git/deploymentDomains.svelte	emmet.txt
+5 words
+91:14 2 9397822e5f032488
+
+=== 109 src/lib/components/git/deploymentSource.svelte	emmet.txt
+18 words
+80:66 3 81befd108b4abb77
+81:50 1 b52e2e1745907bcf
+81:54 1 535b2720051ae255
+81:72 1 cb527b04cf8d81f8
+
+=== 34 src/lib/components/git/repositories.svelte	emmet.txt
+7 words
+312:30 2 e82c57dd513c3491
+
+=== 165 src/lib/components/git/selectRootModal.svelte	emmet.txt
+13 words
+390:14 3 934f0ba835dc745c
+390:18 1 89fc2bd2ebd4274b
+390:49 1 815d92a3e2ffb5fb
+390:52 1 574adc5df1a84c0c
+390:70 1 9c4806887a1e0bf6
+390:75 5 478a1aa432f0abd4
+
+=== 8 src/lib/components/git/skeletonRepoList.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/id.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/list.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/loadingDots.svelte	emmet.txt
+0 words
+
+=== 87 src/lib/components/logs/logsRequest.svelte	emmet.txt
+20 words
+134:46 1 e3cc27b0835cdf3e
+135:23 1 a9011237291809f0
+135:38 2 421250f89750ee18
+
+=== 348 src/lib/components/logs/logsResponse.svelte	emmet.txt
+47 words
+75:24 1 7889fc2e963c4eb0
+129:46 1 ad7d2b2349d24e07
+130:23 1 1602b0cb68036bfb
+130:38 2 23719e2920eaac83
+144:24 1 a3c30bff02e20164
+144:29 2 6a28168919c6e857
+144:32 1 a36aa7a9be6b4a0b
+144:61 3 7ea83427348862a5
+144:73 38 150774a38678ebb1
+145:32 1 aaf8ba72dc136413
+145:37 2 45b9cb0e2e38c96d
+145:40 36 96afb4b1aae2a857
+145:44 1 95834dc1daa84825
+
+=== 8 src/lib/components/menu/subMenu.svelte	emmet.txt
+0 words
+
+=== 53 src/lib/components/modalWrapper.svelte	error.txt
+Expected token ;
+https://svelte.dev/e/expected_token
+
+=== 61 src/lib/components/multiSelectTable.svelte	emmet.txt
+12 words
+221:23 5 0131cbd37334b205
+231:34 1 1669bd4e3ad394e8
+
+=== 8 src/lib/components/numericList.svelte	emmet.txt
+0 words
+
+=== 191 src/lib/components/organizationUsageLimits.svelte	emmet.txt
+64 words
+151:15 1 d604fc10f705c96c
+151:80 3 18fd7cfb02625b1f
+179:65 1 50f7758bfb42b8c5
+289:15 1 1b0b0e27809eabd9
+289:80 3 6d7ee9e5668f1749
+299:19 1 70dfff7c63fe5087
+299:61 2 4d24d4d6c96c3e39
+
+=== 8 src/lib/components/paginationWithLimit.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/paginator.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/components/permissions/row.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/components/regionCard.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/roles/base.svelte	emmet.txt
+0 words
+
+=== 107 src/lib/components/roles/default.svelte	emmet.txt
+22 words
+7:39 5 c14b820953fdc804
+7:50 20 3c338bece27a6c36
+7:102 1 c7fccab39690d92b
+8:35 1 6835f9c9af0359a2
+
+=== 8 src/lib/components/roles/roles.svelte	emmet.txt
+3 words
+
+=== 59 src/lib/components/roles/upgrade.svelte	emmet.txt
+45 words
+30:34 1 df94caf8e58c2e52
+30:73 1 f59b6e05ea53743f
+
+=== 8 src/lib/components/searchQuery.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/sortButton.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/svgIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/tiles.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/uploadBox.svelte	emmet.txt
+1 words
+
+=== 85 src/lib/components/variables/createVariableModal.svelte	emmet.txt
+20 words
+83:15 1 631246d67a53fe6f
+84:21 1 2ee23bd5c8444373
+84:31 36 3057d3ca0566184b
+
+=== 191 src/lib/components/variables/environmentVariables.svelte	emmet.txt
+53 words
+73:77 3 0a99baeb94e3d281
+97:75 1 504fd1ac0861f615
+161:64 1 baca49c8d71b6194
+161:70 19 adf944fd2c085814
+161:81 1 ec970b05b41dc3d8
+164:62 20 5a892acd1d29822e
+181:69 1 920cd2b6fd472d62
+
+=== 8 src/lib/components/variables/variableActionMenu.svelte	emmet.txt
+3 words
+
+=== 8 src/lib/components/viewSelector.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/viewToggle.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/elements/forms/Seekbar.svelte	emmet.txt
+0 words
+
+=== 77 src/lib/elements/forms/inputDateRange.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 33 src/lib/elements/forms/inputLine.svelte	emmet.txt
+2 words
+62:53 1 de147123a9f81152
+
+=== 8 src/lib/elements/forms/inputPoint.svelte	emmet.txt
+0 words
+
+=== 33 src/lib/elements/forms/inputPolygon.svelte	emmet.txt
+2 words
+54:65 1 7fa609bd7b2f39fa
+
+=== 8 src/lib/layout/alertStack.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/layout/animatedTitle.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/layout/container.svelte	emmet.txt
+0 words
+
+=== 61 src/lib/layout/createProject.svelte	emmet.txt
+31 words
+109:38 5 ea0d965998169459
+109:66 3 993a9611c7890445
+
+=== 8 src/lib/layout/displaySettingsModal.svelte	emmet.txt
+1 words
+
+=== 9 src/lib/layout/footer.svelte	emmet.txt
+11 words
+
+=== 8 src/lib/layout/notifications.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/layout/responsiveContainerHeader.svelte	emmet.txt
+0 words
+
+=== 71 src/lib/layout/unauthenticated.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+
+=== 77 src/lib/layout/wizardCover.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 8 src/lib/layout/wizardSecondaryFooter.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/mock/inputRadio.test.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/mock/wizard.container.test.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/mock/wizard.step1.test.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/mock/wizard.step2.test.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/mock/wizard.test.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(authenticated)/git/+layout.svelte	emmet.txt
+1 words
+
+=== 84 src/routes/(authenticated)/git/authorize-contributor/+page.svelte	emmet.txt
+16 words
+52:11 1 f2882b382cc7b368
+52:26 3 90adebc982a9c5dc
+53:10 1 a2b311845a9672de
+
+=== 71 src/routes/(authenticated)/mfa/+page.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+
+=== 134 src/routes/(console)/(migration-wizard)/step2.svelte	emmet.txt
+23 words
+10:14 3 aa2502f452eb4198
+10:18 1 6d090c5335d44ae7
+10:80 1 a248cb6f2416a040
+10:97 9 50a913fe8f63e574
+16:43 5 c3fa4796761fad20
+
+=== 60 src/routes/(console)/+error.svelte	emmet.txt
+13 words
+29:55 20 1fe3164d49ddf335
+55:43 1 30a6470621c67814
+
+=== 8 src/routes/(console)/account/+layout.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/account/+page.svelte	emmet.txt
+0 words
+
+=== 34 src/routes/(console)/account/deleteAccount.svelte	emmet.txt
+23 words
+12:13 1 01915fd8468ee8ab
+
+=== 89 src/routes/(console)/account/organizations/+page.svelte	emmet.txt
+17 words
+142:55 5 55b183caec61ffe3
+186:27 20 38834b115fd7baf9
+191:23 20 00e164351fb21dde
+
+=== 9 src/routes/(console)/account/payments/editPaymentModal.svelte	emmet.txt
+12 words
+
+=== 8 src/routes/(console)/account/updateEmail.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/account/updateName.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/account/updatePassword.svelte	emmet.txt
+5 words
+
+=== 113 src/routes/(console)/create-organization/+page.svelte	emmet.txt
+18 words
+239:27 3 8be34bb7332aefc3
+239:40 1 5ef3edb5274a69c2
+266:43 1 f116a56bafeca156
+275:35 1 18ef80d7fd9bcf43
+
+=== 8 src/routes/(console)/feedbackWizard.svelte	emmet.txt
+0 words
+
+=== 71 src/routes/(console)/onboarding/create-organization/+page.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+
+=== 71 src/routes/(console)/onboarding/create-project/+page.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+
+=== 115 src/routes/(console)/organization-[organization]/+page.svelte	emmet.txt
+59 words
+212:48 1 bdfead38a7c58bac
+212:83 20 f0755e07795f22e1
+239:34 1 434a98943a93efc7
+301:27 20 8c4aa1fb2e9b0412
+
+=== 8 src/routes/(console)/organization-[organization]/billing/addCreditWizard.svelte	emmet.txt
+0 words
+
+=== 110 src/routes/(console)/organization-[organization]/billing/paymentHistory.svelte	emmet.txt
+29 words
+90:27 3 47274ed1e3cdab8b
+90:68 3 a74b078fd98d4e8d
+90:81 1 caf7ac119f1893bf
+142:51 1 cdebee66fd65f3e0
+
+=== 221 src/routes/(console)/organization-[organization]/billing/paymentMethods.svelte	emmet.txt
+50 words
+261:35 1 f299aa9358d24fb7
+261:37 20 feef17096e4aa63d
+266:38 2 6f37e6e188a6d3f6
+278:58 36 ea5939c32d7fcfcf
+291:35 1 307dec8ba2cfc741
+314:58 36 afbad8ba9d835099
+327:35 1 b2311b8eed1f3907
+331:31 20 29d90f2977b64044
+
+=== 35 src/routes/(console)/organization-[organization]/billing/planSummary.svelte	emmet.txt
+39 words
+749:43 1 802209f81b4aac7f
+
+=== 60 src/routes/(console)/organization-[organization]/billing/replaceCard.svelte	emmet.txt
+8 words
+120:31 1 f8fafb9106f51d17
+120:59 3 c2e7516af072b863
+
+=== 59 src/routes/(console)/organization-[organization]/billing/taxId.svelte	emmet.txt
+9 words
+42:11 1 2a9ec7b4d53dab67
+42:13 20 5968dc638b61bde9
+
+=== 8 src/routes/(console)/organization-[organization]/createMember.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/(console)/organization-[organization]/createProjectCloud.svelte	emmet.txt
+0 words
+
+=== 59 src/routes/(console)/organization-[organization]/domains/+page.svelte	emmet.txt
+7 words
+60:19 1 246cbb541814b435
+217:27 1 d21182c8868ca2ff
+
+=== 8 src/routes/(console)/organization-[organization]/domains/add-domain/+page.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/organization-[organization]/domains/domain-[domain]/domainMetrics.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/organization-[organization]/domains/domain-[domain]/header.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/organization-[organization]/domains/domain-[domain]/settings/+page.svelte	emmet.txt
+0 words
+
+=== 109 src/routes/(console)/organization-[organization]/domains/retryDomainModal.svelte	emmet.txt
+33 words
+69:15 1 ef8193fc9450dd9b
+69:19 1 8afc5d4869812cfe
+89:9 20 4ee010fe8af996f9
+89:63 1 dd41348f67d8df70
+
+=== 8 src/routes/(console)/organization-[organization]/header.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/(console)/organization-[organization]/members/edit.svelte	emmet.txt
+0 words
+
+=== 34 src/routes/(console)/organization-[organization]/projectAccessSelector.svelte	emmet.txt
+2 words
+179:15 1 4e8bfd42761a3117
+
+=== 109 src/routes/(console)/organization-[organization]/settings/BAADisableModal.svelte	emmet.txt
+29 words
+50:11 5 6a2fb0897fbf1416
+50:44 1 d62522bddd909cbc
+50:59 1 d76d5d77a4a729c3
+50:94 1 75ea0fc0db659f98
+
+=== 142 src/routes/(console)/organization-[organization]/settings/BAAEnableModal.svelte	emmet.txt
+52 words
+122:51 1 1415547a51081fd9
+125:78 3 af545aa93b2ef139
+125:82 1 6d1d128a0513526a
+125:100 36 18c1dfa4a0ed1818
+129:57 38 b1e825ad58c7a312
+
+=== 261 src/routes/(console)/organization-[organization]/settings/downloadDPA.svelte	emmet.txt
+48 words
+18:31 1 e2585d39375aefa5
+18:65 38 f5cc192d190f74d4
+18:95 1 87a0fc2067a8fc10
+27:19 1 bb52cd7e88fde20a
+27:26 1 245f33dd6890dab6
+27:28 20 b09b0d9ab5143a19
+27:62 1 b120a6defc91b5e5
+28:32 1 658ca8293fc02469
+28:64 2 4f3bad6bd2a5b53d
+28:67 1 d889956ae18625b0
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/(providers)/googlePromptPicker.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/(providers)/oidcPromptPicker.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/+layout.svelte	emmet.txt
+2 words
+
+=== 61 src/routes/(console)/project-[region]-[project]/auth/+page.svelte	emmet.txt
+18 words
+197:30 1 fdba14b222d66e9c
+197:75 1 0f6a6fc56a5afe78
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/createTeam.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/header.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/security/+page.svelte	emmet.txt
+0 words
+
+=== 298 src/routes/(console)/project-[region]-[project]/auth/security/passwordPolicies.svelte	emmet.txt
+57 words
+132:48 1 52acfd8611674707
+133:41 1 ee08e318cfcef692
+156:44 1 192e2badda77b5c2
+157:37 1 c3d3152df20fcb2f
+157:44 38 66279f57f989c3d4
+157:62 1 115792089b176b50
+173:26 1 fc3aa1f1c403b6ea
+173:75 1 4ad93c458c993294
+173:82 38 f9f395a102a16422
+174:41 1 3d80bd9e0711a571
+174:48 38 0df033d7e47d2e3e
+
+=== 60 src/routes/(console)/project-[region]-[project]/auth/security/passwordStrengthPolicy.svelte	emmet.txt
+24 words
+65:15 1 a9b35b7d1f3504a7
+65:80 20 3cebcbde8743d339
+
+=== 160 src/routes/(console)/project-[region]-[project]/auth/security/sessionSecurity.svelte	emmet.txt
+31 words
+74:44 1 f24aa8a51c6ca55f
+74:70 1 b2456f36b74d3b74
+74:83 20 6eb24f40f9d2383b
+74:98 1 a8de779589938420
+86:44 1 8eb9451f81803fb2
+86:86 1 c71e4db05aaa2442
+
+=== 59 src/routes/(console)/project-[region]-[project]/auth/security/updateMembershipPrivacy.svelte	emmet.txt
+15 words
+63:55 1 abd2aeb1eed6ebf6
+63:72 1 baa2b5ba1fa1d15e
+
+=== 136 src/routes/(console)/project-[region]-[project]/auth/security/updateMfaFactors.svelte	emmet.txt
+22 words
+59:43 1 cb75620608a7c798
+59:61 20 39655f0cda1200be
+59:74 1 d4fc7c2643869316
+60:40 1 feb7d0092016eed0
+60:42 20 b6ed827fcc1b0b1f
+
+=== 166 src/routes/(console)/project-[region]-[project]/auth/security/updateMockNumbers.svelte	emmet.txt
+38 words
+265:99 3 7d1a51ee69fefbd7
+266:38 1 6da80c62420d3671
+266:42 1 1972eddd210206da
+463:27 1 604e800989c8d711
+475:50 20 658be19103f650e2
+490:15 5 3aa103b354754dd2
+
+=== 159 src/routes/(console)/project-[region]-[project]/auth/security/updateSessionLength.svelte	emmet.txt
+20 words
+47:6 2 6e58af0e10e39efe
+47:21 1 e8b6a518616b2d82
+47:42 5 6495d87bc3ec200c
+47:62 36 bdf2f1ac6684c139
+47:81 1 70f44df093d07e32
+47:88 1 ee5b61ef92770678
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/security/updateSessionsLimit.svelte	emmet.txt
+8 words
+
+=== 217 src/routes/(console)/project-[region]-[project]/auth/security/updateSignupEmailSecurity.svelte	emmet.txt
+63 words
+124:41 1 97939f0e53f37b3b
+124:53 3 13c9a2a8a477ccaa
+131:79 3 c8cac1d07b2885db
+145:33 1 15c7b57acd214095
+146:45 1 c9a3e1323519feb7
+146:67 3 06473c69c31c256c
+160:80 3 0dcc11feab4d92b1
+175:50 3 ddad51f7653b28d5
+
+=== 59 src/routes/(console)/project-[region]-[project]/auth/security/updateUsersLimit.svelte	emmet.txt
+26 words
+61:39 3 660fc2b97a8c60ff
+61:98 1 691ef7845a207a48
+
+=== 35 src/routes/(console)/project-[region]-[project]/auth/settings/+page.svelte	emmet.txt
+17 words
+176:26 1 93abf4eb84f3ac71
+
+=== 61 src/routes/(console)/project-[region]-[project]/auth/teams/+page.svelte	emmet.txt
+20 words
+117:30 1 52e1a6b15694fb2c
+117:75 1 aed0b5fe0a0c10b9
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/+layout.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/+page.svelte	emmet.txt
+2 words
+
+=== 84 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/dangerZone.svelte	emmet.txt
+19 words
+11:7 1 aee288cf5e2f313f
+11:60 2 19ea85e97ee6b6d7
+11:102 1 c03894a07a7c51a5
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/header.svelte	emmet.txt
+0 words
+
+=== 140 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/members/+page.svelte	emmet.txt
+28 words
+116:30 1 ea080237c2dfa9f3
+116:63 1 36ee5e79cb310eb9
+128:37 19 189fded9444eedbf
+129:28 5 caf00bad3bbab685
+129:31 2 985eb3241092aca1
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/updateName.svelte	emmet.txt
+0 words
+
+=== 62 src/routes/(console)/project-[region]-[project]/auth/templates/+page.svelte	emmet.txt
+35 words
+101:23 20 fdb2b9758136eb1b
+102:28 1 249068a410ab3389
+
+=== 86 src/routes/(console)/project-[region]-[project]/auth/templates/emailSignature.svelte	emmet.txt
+28 words
+21:42 36 3e5104396f552b8b
+56:24 20 57c9295906d5ea69
+56:54 1 3e08872167187340
+
+=== 139 src/routes/(console)/project-[region]-[project]/auth/templates/emailTemplate.svelte	emmet.txt
+23 words
+155:51 3 d32a41292f50e2dc
+155:55 1 f1661be525cf67dc
+155:62 3 62f075bd9d4b5ea6
+183:61 1 ab0b298954bf2fb6
+183:74 1 6d431ca0a3dcd8ad
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/user-[user]/header.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/user-[user]/identities/table.svelte	emmet.txt
+1 words
+
+=== 87 src/routes/(console)/project-[region]-[project]/auth/user-[user]/memberships/+page.svelte	emmet.txt
+14 words
+108:30 1 f2e920e57da3ce2f
+108:63 1 0a942da977a00229
+108:77 1 6c3b4d8e359899d9
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/user-[user]/targets/table.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateEmail.svelte	emmet.txt
+0 words
+
+=== 85 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateMfa.svelte	emmet.txt
+16 words
+46:39 1 464e03c462fe8a6f
+46:69 36 35cb3d89bb6a7edf
+60:71 1 d841d84ecdbf4898
+
+=== 8 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateName.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updatePassword.svelte	emmet.txt
+8 words
+35:9 20 4281d368b1ed211a
+
+=== 9 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updatePhone.svelte	emmet.txt
+11 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/+layout.svelte	emmet.txt
+2 words
+
+=== 61 src/routes/(console)/project-[region]-[project]/databases/+page.svelte	emmet.txt
+14 words
+146:44 1 20d632f1b9c08f44
+146:76 3 ecf2b17e0c9d6a86
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/breadcrumbs.svelte	emmet.txt
+0 words
+
+=== 87 src/routes/(console)/project-[region]-[project]/databases/create/+page.svelte	emmet.txt
+43 words
+253:49 2 18d85826f44423b1
+269:35 5 540071d38af0aa32
+274:33 2 f45ac1113aa7bd1e
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/breadcrumbs.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/create.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/failedModal.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/field/csvDisabled.svelte	emmet.txt
+5 words
+14:38 1 e0047631ead5f790
+
+=== 285 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/field/editPermissions.svelte	emmet.txt
+60 words
+76:5 20 fa896552d2d63782
+76:57 1 54bd6fea942eb166
+77:41 20 10c944444d54ca96
+77:58 2 1f4ea6b1bb302001
+77:61 2 2655b64b88aa931f
+77:77 5 8a472b715e991b5e
+77:92 2 c5bdfa4d42f113c4
+78:7 1 b3a65d0c4bb8e981
+78:18 1 dfcabbde5b535e2e
+94:61 2 2e09a629eb4ccea4
+103:10 2 3847c64c87d905e9
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/header.svelte	emmet.txt
+0 words
+
+=== 34 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/create.svelte	emmet.txt
+2 words
+326:15 1 6b527393f35b94f4
+
+=== 59 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/delete.svelte	emmet.txt
+42 words
+70:87 1 af87732d84ba06b6
+76:90 1 2e808e03b7f986d2
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/overview.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/view.svelte	emmet.txt
+3 words
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/emptySheetCards.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/sheetOptions.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/sidesheet.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/spreadsheet.svelte	emmet.txt
+0 words
+
+=== 108 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/danger.svelte	emmet.txt
+22 words
+66:7 1 222118251a4fe001
+66:61 1 f8161a59779b0310
+66:97 1 93fe8a17a92f2916
+94:15 5 9734b3bae3f041a5
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/name.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/permissions.svelte	emmet.txt
+8 words
+52:18 1 1cc9f743315062dd
+
+=== 159 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/security.svelte	emmet.txt
+34 words
+53:42 1 914f18ce4e25ae34
+54:15 3 6960998335291c92
+58:14 2 561688ead5049099
+58:40 1 018c4866201bdd6a
+58:60 1 38fbb78792f2eb3d
+59:22 2 5724bb2ddc3f84e3
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/status.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/columns.svelte	emmet.txt
+1 words
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/icon/ai.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/icon/aiForButton.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/icon/aiNotification.svelte	emmet.txt
+0 words
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/indexes.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 61 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/input.svelte	emmet.txt
+11 words
+121:38 3 64b9c4906351b185
+121:80 3 74da79b661f19759
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/options.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/+layout.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/+page.svelte	emmet.txt
+3 words
+
+=== 166 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/+page.svelte	emmet.txt
+29 words
+224:30 2 f95a02e26bb44acf
+260:26 5 ac3247eee81472db
+260:83 3 03840a019515b3e1
+260:94 2 1ad41138fd188071
+265:27 1 3a10e5538b2ffd90
+265:62 20 45098b6c6100b042
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/components/questionIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/locked.svelte	emmet.txt
+0 words
+
+=== 87 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/table.svelte	emmet.txt
+20 words
+324:11 5 7029653c895c4825
+324:43 1 c02794d4a38cffca
+327:51 1 57c78d8389ac96df
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/breadcrumbs.svelte	emmet.txt
+0 words
+
+=== 85 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/editor/embeddingModal.svelte	emmet.txt
+24 words
+56:17 1 8e85e81f73ed4d76
+56:52 20 10610b68f79da067
+72:27 5 cb479a694b38b689
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/editor/view.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/hintBadge.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/inputs/displayName.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/errorSonner.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/icons/CheckCircleDuotone.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/save.svelte	emmet.txt
+2 words
+47:75 1 f26f7c365af0efa0
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	emmet.txt
+4 words
+
+=== 298 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/+page.svelte	emmet.txt
+66 words
+375:64 36 212d5e6fe46d6e5b
+385:40 1 fc7e4ad2365751fd
+385:62 20 ccc00b82bd0c82ad
+405:72 1 e91901bdc6fcf264
+426:11 1 511316920f64b154
+426:35 3 ed04bb46c296debd
+426:49 1 7b71414a9042be12
+426:60 36 ebf9055e4477d3b4
+426:64 1 4feef50b20da16fa
+426:70 1 0b518720c82c672e
+426:79 3 1903fad6f0fae2a4
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/export/+page.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/header.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/indexes/+page.svelte	emmet.txt
+0 words
+
+=== 34 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/indexes/createIndex.svelte	emmet.txt
+2 words
+312:19 1 f71ecae66b7a2941
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/settings/+page.svelte	emmet.txt
+0 words
+
+=== 135 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/settings/displayName.svelte	emmet.txt
+15 words
+23:11 1 c41ff1adcf2e6470
+23:35 3 6a64e14417293e4b
+23:49 1 035f1352b38fac56
+23:60 36 b84f22ca1852394b
+23:64 1 bb0f0d1969527f52
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/spreadsheet.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 139 src/routes/(console)/project-[region]-[project]/databases/database-[database]/delete.svelte	emmet.txt
+45 words
+117:15 1 3c3596107a331d9b
+117:45 2 dd8cba27d3c94321
+120:15 5 8b0ca4d8106eafb9
+130:15 5 64995537ac942876
+175:94 1 602f0d902533f9fe
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/grid.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/header.svelte	emmet.txt
+0 words
+
+=== 61 src/routes/(console)/project-[region]-[project]/databases/database-[database]/settings/+page.svelte	emmet.txt
+16 words
+112:15 1 ee8f5b2af8f2b4c6
+113:50 1 7976b92a15abbdf3
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/subNavigation.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/+layout.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 9 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/+page.svelte	emmet.txt
+10 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/bigint.svelte	emmet.txt
+0 words
+
+=== 164 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/deleteColumn.svelte	emmet.txt
+33 words
+93:15 5 f9d39e68e7d2bc52
+98:15 5 42525bb8a03679e6
+107:23 1 ad0545958486ea34
+107:25 20 31e357af6ba11e45
+107:54 1 3234add706d166b7
+110:32 1 ab12291292caa4e1
+
+=== 134 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/encryptCheckbox.svelte	emmet.txt
+31 words
+66:51 2 522339ba86b99ce0
+66:61 3 3d2dfb7b2e621b53
+73:40 1 fe3a918ed87dde59
+83:22 1 2a8643e7c50f84e9
+83:52 1 9843ddde0adedfa4
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/line.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/point.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/polygon.svelte	emmet.txt
+0 words
+
+=== 86 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/requiredArrayCheckboxes.svelte	emmet.txt
+38 words
+45:50 2 74d171285b6642ec
+47:82 36 98004c4a8f195879
+47:98 20 872dca659e16b37a
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/string.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 34 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/createColumn.svelte	emmet.txt
+9 words
+209:71 2 7960893a4ff57338
+
+=== 62 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/export/+page.svelte	emmet.txt
+13 words
+188:68 36 f640b902f1d58ad9
+188:72 1 d3c08f3cf8a4962a
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/header.svelte	emmet.txt
+0 words
+
+=== 166 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/indexes/+page.svelte	emmet.txt
+16 words
+60:30 20 9104c27baf88a158
+60:50 36 e0fc4e5332041946
+60:54 1 e90eefcf8251c0e9
+105:30 20 2c2fa36fa5cdffc9
+105:50 36 13b982200ddb3b14
+105:54 1 8dcb991eebcaf5ad
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/cell/edit.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/columnForm.svelte	emmet.txt
+2 words
+
+=== 59 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/columnItem.svelte	emmet.txt
+4 words
+88:23 1 e71193815db06857
+122:23 1 f9dc7a5fc873d11a
+
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/line.svelte	emmet.txt
+4 words
+55:19 1 dd7c98bb611b6d9f
+
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/point.svelte	emmet.txt
+4 words
+46:19 1 cccf448ec673f287
+
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/polygon.svelte	emmet.txt
+4 words
+77:19 1 0368224bb993b27c
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/string.svelte	emmet.txt
+1 words
+
+=== 243 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/create.svelte	emmet.txt
+69 words
+197:87 1 d69555695eef4f1b
+198:50 1 7283ada6d900b8ab
+202:73 1 9c86d566b8bee7a8
+203:68 2 e2be4ada512cf5a9
+204:50 1 6b223cd5f4d2055f
+209:73 1 c042784d3731ea30
+210:30 2 24a7259b881555d4
+210:84 1 9a6d9bb96430f284
+211:63 1 f47a3a5b4d8ad1e9
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/edit.svelte	emmet.txt
+0 words
+
+=== 360 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/editPermissions.svelte	emmet.txt
+69 words
+67:5 20 27edccad77deb3f3
+67:57 1 4eda6d9440a1c2b1
+68:32 20 5fe8bd49b07d5258
+68:40 2 8607d4d6ffa0d539
+68:43 2 45318f65315915ec
+68:59 5 b7353f4d3656e0af
+68:74 2 34015f1fb55e796a
+68:83 1 134ab71ca18e9c34
+68:94 1 b23348909a01d0a2
+84:52 2 8ef301090973c48a
+85:36 1 c33a3852f6e4982f
+93:10 2 3af175730bdb9d95
+93:58 1 e6e266967ae08fef
+94:29 1 86c4980bb390da2b
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/editRelated.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/relatedRowColumns.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/settings/+page.svelte	emmet.txt
+0 words
+
+=== 162 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/settings/displayName.svelte	emmet.txt
+26 words
+79:14 3 1e9e9b1761c3fca5
+79:51 1 1e013fb9399c7606
+79:64 36 14d40d541a5a7956
+79:68 1 a5fdfe89b3b46c89
+80:15 36 879d3bf39c6375bd
+133:31 1 3065c78212ec5197
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/sheetOptions.svelte	emmet.txt
+0 words
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/spreadsheet.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table.svelte	emmet.txt
+0 words
+
+=== 58 src/routes/(console)/project-[region]-[project]/databases/empty.svelte	emmet.txt
+9 words
+54:53 1 d2dc3683fb9d0c07
+54:58 2 6d4c7ed7ae493673
+
+=== 85 src/routes/(console)/project-[region]-[project]/databases/grid.svelte	emmet.txt
+12 words
+49:26 2 6432d2b7c476f880
+52:35 2 8f681d7de5d290b5
+61:19 20 b460aaae383c47d4
+
+=== 8 src/routes/(console)/project-[region]-[project]/databases/header.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/(console)/project-[region]-[project]/databases/table.svelte	emmet.txt
+3 words
+89:42 2 7655509b2cfc2c43
+
+=== 8 src/routes/(console)/project-[region]-[project]/functions/+layout.svelte	emmet.txt
+2 words
+
+=== 88 src/routes/(console)/project-[region]-[project]/functions/+page.svelte	emmet.txt
+18 words
+117:40 1 462f0db6b5aaa5a0
+117:72 3 f2e807ed31e46758
+162:27 20 26e7288cdedcf3f9
+
+=== 8 src/routes/(console)/project-[region]-[project]/functions/create-function/deploy/+page.svelte	emmet.txt
+7 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/functions/create-function/template-[template]/+page.svelte	emmet.txt
+9 words
+
+=== 62 src/routes/(console)/project-[region]-[project]/functions/function-[function]/(components)/deploymentCard.svelte	emmet.txt
+11 words
+122:40 1 01ff61256cf665a0
+124:84 20 f7a1fe366a2fe21e
+
+=== 34 src/routes/(console)/project-[region]-[project]/functions/function-[function]/deployment-[deployment]/+page.svelte	emmet.txt
+5 words
+117:65 1 85657d20c736498a
+
+=== 8 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/+layout.svelte	emmet.txt
+0 words
+
+=== 162 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/+page.svelte	emmet.txt
+29 words
+49:23 1 558d58c759368c11
+54:40 1 6aabc36f16bded09
+54:77 3 a2c63d880e1b72b5
+103:35 1 a5e239fe2e97e894
+108:52 1 cb1df67b1bad6b36
+108:89 3 894847500338f1bc
+
+=== 195 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/add-domain/+page.svelte	emmet.txt
+54 words
+188:44 1 1d5e10a41d551bf1
+191:42 20 36139f8ffe1fed02
+191:61 36 5e711edc1ce1b3e6
+220:43 1 fd2d0268b894383e
+221:75 11 1d72d9e9ace2cff6
+221:77 20 2365c8f76cdfb9f4
+263:15 1 17c70aef06332a11
+
+=== 35 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/add-domain/verify-[domain]/+page.svelte	emmet.txt
+4 words
+151:37 20 aed9b16b3c6a45e7
+
+=== 35 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/retryDomainModal.svelte	emmet.txt
+4 words
+119:21 20 449f63cd30689775
+
+=== 8 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/table.svelte	emmet.txt
+7 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/+layout.svelte	emmet.txt
+0 words
+
+=== 109 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/+page.svelte	emmet.txt
+24 words
+44:60 1 52224707e03410bb
+44:63 2 e3928b9e6125615a
+80:68 1 7e853b2a2231febb
+80:71 2 e809ce7e0f84a8ac
+
+=== 8 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/table.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/functions/function-[function]/header.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/dangerZone.svelte	emmet.txt
+14 words
+13:7 1 9619e7f08446989f
+
+=== 8 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/executeFunction.svelte	emmet.txt
+0 words
+
+=== 35 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateDeploymentRetention.svelte	emmet.txt
+11 words
+100:72 5 fbea1c924e24c56c
+
+=== 8 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateName.svelte	emmet.txt
+0 words
+
+=== 85 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateSchedule.svelte	emmet.txt
+15 words
+71:13 20 4e850ee988f71b32
+71:69 3 da96b41f52c61764
+71:72 2 c201275f0e5729ec
+
+=== 134 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateScopes.svelte	emmet.txt
+22 words
+71:14 3 3d9cd4dd554b9044
+71:34 1 edfc1b7c8be17936
+71:46 1 3d8ee70454c6d771
+71:72 3 14eb8e2ddc49fed1
+71:93 1 5d9368b34ddb4b67
+
+=== 109 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateTimeout.svelte	emmet.txt
+15 words
+66:17 1 676351da46e9859f
+66:32 1 dd44a4dae939777d
+66:54 1 9b9a89b0c947d6e9
+66:71 1 ba0e70ef405238a6
+
+=== 61 src/routes/(console)/project-[region]-[project]/functions/function-[function]/table.svelte	emmet.txt
+18 words
+165:65 1 a2c0dc5ae7a65110
+218:15 5 3a763ed139e7d216
+
+=== 8 src/routes/(console)/project-[region]-[project]/functions/templates/template-[template]/header.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/get-started/+page.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/+page.svelte	emmet.txt
+8 words
+
+=== 139 src/routes/(console)/project-[region]-[project]/messaging/create-[type]/(type)/email.svelte	emmet.txt
+15 words
+126:38 1 538728c72f41b8a6
+126:43 3 d69ea60da2706adf
+126:51 2 b0971ab83b9ce84c
+126:78 3 5e938851cfde73ea
+142:72 1 95a4b8d54fa6842c
+
+=== 193 src/routes/(console)/project-[region]-[project]/messaging/create-[type]/(type)/push.svelte	emmet.txt
+30 words
+139:25 20 a4d9b19740d0e7a3
+139:35 1 096a8657497b84aa
+139:73 38 d499903ab670dddf
+140:76 1 a44faf8a9a9c7bf8
+181:35 1 4898e415c587107a
+181:40 2 d5b568e5e14ab350
+198:72 1 0e4b9ffd565caeb4
+
+=== 34 src/routes/(console)/project-[region]-[project]/messaging/create-[type]/(type)/sms.svelte	emmet.txt
+5 words
+126:72 1 ed8da2b1d5aedbb5
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/create.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/createMessageDropdown.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/header.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/message-[message]/+layout.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/message-[message]/header.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/provider.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/+page.svelte	emmet.txt
+6 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/components/apple.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/components/firebase.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/components/mailgun.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/components/msg91.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/components/resend.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/components/sendgrid.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/components/telesign.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/components/textmagic.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/components/twilio.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/components/vonage.svelte	emmet.txt
+0 words
+
+=== 35 src/routes/(console)/project-[region]-[project]/messaging/providers/create.svelte	emmet.txt
+2 words
+216:55 20 787917fd26594912
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/createProviderDropdown.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/+layout.svelte	emmet.txt
+2 words
+
+=== 84 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/dangerZone.svelte	emmet.txt
+14 words
+26:7 1 21b0ecb39274ada8
+26:18 38 02d5f3dc993a718b
+26:71 1 5b68e622b88b9a5a
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/header.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/updateName.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/updateStatus.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/providers/table.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/topics/table.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/header.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/+page.svelte	emmet.txt
+0 words
+
+=== 84 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/dangerZone.svelte	emmet.txt
+19 words
+12:11 1 113c37126428711a
+12:65 2 0e4fdd68d4b645e0
+13:17 1 ec3c02bc01687782
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/details.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/updateName.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/table.svelte	emmet.txt
+0 words
+
+=== 61 src/routes/(console)/project-[region]-[project]/messaging/topicsModal.svelte	emmet.txt
+26 words
+148:18 3 6f32c01ec99613de
+148:84 1 90d2ec21cba1dfa3
+
+=== 34 src/routes/(console)/project-[region]-[project]/messaging/wizard/step1.svelte	emmet.txt
+4 words
+42:68 36 7827fe257f187de9
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/(components)/table.svelte	emmet.txt
+3 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/+layout.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/api-keys/[key]/+page@project-[region]-[project].svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/api-keys/[key]/header.svelte	emmet.txt
+2 words
+
+=== 33 src/routes/(console)/project-[region]-[project]/overview/api-keys/action.svelte	emmet.txt
+3 words
+13:22 1 2124d0c0eea772aa
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/api-keys/create/+page.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/api-keys/scopes.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/components/ClaudeIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/components/CodexIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/components/CursorIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/components/CursorIconLarge.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/components/VSCodeIcon.svelte	emmet.txt
+0 words
+
+=== 110 src/routes/(console)/project-[region]-[project]/overview/dev-keys/+page.svelte	emmet.txt
+25 words
+13:14 1 00e3c009bbc2a5e7
+13:57 1 ab85d38fcf887dc7
+14:50 36 fff855ef0acb17a3
+14:54 1 fbfc5502c022774f
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/dev-keys/[key]/+page@project-[region]-[project].svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/dev-keys/[key]/header.svelte	emmet.txt
+0 words
+
+=== 35 src/routes/(console)/project-[region]-[project]/overview/header.svelte	emmet.txt
+16 words
+60:33 20 2e71c4d739a60fe3
+
+=== 270 src/routes/(console)/project-[region]-[project]/overview/onboard.svelte	emmet.txt
+86 words
+382:71 1 144a85b1a59fa5f1
+398:47 1 a372199ea4d02c7b
+420:55 1 d6e754c0947dc135
+423:70 1 2884e1781c4c6bdf
+424:46 1 20fa139112d0cc9d
+584:66 1 216454a96a35c2cb
+584:93 20 4f7f7a0e71b8c912
+585:74 1 08da43cc7630cfa4
+587:98 3 849f206c2c6c7012
+656:76 3 1b24f9338ff14cf2
+
+=== 34 src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	emmet.txt
+8 words
+241:37 1 8ff5fc9d348daa72
+
+=== 61 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/+page@project-[region]-[project].svelte	emmet.txt
+21 words
+117:11 1 956f6c602d10cdb2
+117:64 1 be6cc61e109f046b
+
+=== 135 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/android.svelte	emmet.txt
+13 words
+48:28 1 5d27839100f4c5c4
+48:42 1 cd451297e80f21c1
+48:59 36 e0a1e4a5874c912d
+48:74 1 ac25a882c695f09a
+48:87 1 ed5cda8bf009061a
+
+=== 187 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/appleIOS.svelte	emmet.txt
+18 words
+48:15 1 967c4e62e990951d
+48:46 36 518bb10fcc301c31
+48:50 1 e20adf77c7c93490
+48:62 1 7821cb4e0029c0a1
+48:66 3 0717e7aa58e238cf
+48:77 38 eb81cedc4debeae6
+48:95 36 ba34544644be8928
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/flutterLinux.svelte	emmet.txt
+4 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/flutterWindows.svelte	emmet.txt
+4 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/header.svelte	emmet.txt
+0 words
+
+=== 34 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/web.svelte	emmet.txt
+10 words
+43:15 1 39e3206cc69e11b9
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/platforms/components/AngularFrameworkIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/platforms/components/JavascriptFrameworkIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/platforms/components/NextjsFrameworkIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/platforms/components/NoFrameworkIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/platforms/components/NuxtFrameworkIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/platforms/components/ReactFrameworkIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/platforms/components/SvelteFrameworkIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/platforms/components/TanStackFrameworkIcon.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/overview/platforms/components/VueFrameworkIcon.svelte	emmet.txt
+0 words
+
+=== 532 src/routes/(console)/project-[region]-[project]/overview/platforms/createAndroid.svelte	emmet.txt
+72 words
+199:60 1 cbccae1f8a80a0be
+199:74 1 5c7e5455099cef0f
+199:91 36 fa314c31287d5c49
+200:49 1 72e1e482fe0d283d
+200:62 1 4c2272df9149fc6c
+250:29 2 e3ed107a457ddad3
+250:47 20 bae58c8a5fdda247
+250:68 1 7f4f22d0dfb1755b
+251:40 1 03b15739f0cc6acd
+260:36 1 9264d544ac1e9896
+261:38 1 39aec22fb0da08f0
+269:35 1 d4b652c2c4242c24
+269:39 1 558785aef4659520
+269:44 20 0a19faa447596e5b
+269:89 1 7e3278ff2358c2ee
+271:56 9 e807ead65fd377ec
+271:70 1 78df63e42671d8a5
+302:44 3 ab9f0c242bd0c618
+302:58 1 aa1ca5ac2942ba6e
+311:59 1 3739072e4cf897c5
+
+=== 586 src/routes/(console)/project-[region]-[project]/overview/platforms/createApple.svelte	emmet.txt
+75 words
+176:51 1 3568964b05022674
+176:82 36 059e1845cbcf10d1
+176:86 1 3eb002675c4b35e4
+176:98 1 5b2c7bb7ccdec0b7
+177:47 3 d11384be247d9c59
+177:58 38 892f5214ccdf8cc9
+177:76 36 5728ce47d89e8f9a
+231:29 2 13430b88c431f5f7
+231:47 20 6da6623b6a6e79db
+231:68 1 370d9e9cf8ff596c
+232:40 1 d89faaba54f2e983
+241:36 1 d078c9974e183aca
+242:27 1 b24156a3716856d3
+250:35 1 667f86de690b2040
+250:39 1 f5449b3abf35b949
+250:44 20 b890df13dd151435
+250:90 1 2718f512ea3cb691
+252:56 9 7468dc4c0bc53597
+252:70 1 3f548a99be0512d0
+282:44 3 81045905820dd4f2
+282:58 1 6cf9d76fe3cfdf8a
+291:59 1 e41f958c390a1402
+
+=== 375 src/routes/(console)/project-[region]-[project]/overview/platforms/createFlutter.svelte	emmet.txt
+59 words
+362:29 2 a1752d056db0df9b
+362:47 20 f4680f2a302a4106
+362:68 1 52f968079d8f395e
+363:40 1 506ae799175e47d7
+373:38 1 2ec684c69cb5c07c
+381:35 1 2e8213376c397cf3
+381:39 1 c8458154c52c26f2
+381:44 20 31e7326eb0d24fcf
+383:82 1 1a830a0bef2e0439
+385:56 9 210d05ff57c701ac
+385:70 1 ef66573273b745ec
+415:44 3 054bd446990bd116
+415:58 1 f3e32c0b52ba4e0c
+424:59 1 216c6e167815905a
+
+=== 401 src/routes/(console)/project-[region]-[project]/overview/platforms/createReactNative.svelte	emmet.txt
+64 words
+265:29 2 87f96561197968d5
+265:47 20 6171c603aa9385c0
+265:68 1 e6fe390428644e60
+266:40 1 b62fb3e2c21e8046
+275:31 1 d83cd5fe43581b6b
+279:45 2 82f2f40ecc8fbc50
+287:35 1 67340007a4b0da26
+287:39 1 2524fa6ff2226de5
+287:44 20 68750a8c7a06b582
+293:71 1 83e6925cf37e33a0
+295:56 9 4a294bb102e19a92
+295:70 1 c657660165024e48
+322:44 3 ef00355717ad7c0b
+322:58 1 6fb1dc40c4d1b416
+331:59 1 844f9af18a00331c
+
+=== 507 src/routes/(console)/project-[region]-[project]/overview/platforms/createWeb.svelte	emmet.txt
+91 words
+323:43 1 3cf369edbc32a66c
+323:100 1 78d673e3b9a7ab7e
+324:56 36 049e81152d80c07e
+324:99 2 b775568a71ea58c2
+360:29 2 20b42f193e502357
+360:47 20 2623411361a87d0e
+360:68 1 5a002068c34b6e66
+361:40 1 30100cda1da6e484
+377:42 1 abd5bc41abed10c9
+380:40 1 00e5780488d333f7
+382:42 1 afbacd772c311df1
+402:35 1 7b618f6441debac9
+402:55 1 3da516ffaa16ad14
+402:105 9 203a3c3e91eee6cb
+403:37 1 0cdca38d879c5699
+416:36 1 781b1772969e6611
+453:44 3 d3fe41d6ea483cbb
+453:58 1 8ac3ffaf547dfa99
+462:59 1 d9ed6c3401b67437
+
+=== 114 src/routes/(console)/project-[region]-[project]/overview/platforms/llmBanner.svelte	emmet.txt
+29 words
+114:28 1 805903165143fd6a
+114:58 36 7406714f00e8a773
+115:32 1 610f1d2cbac4e5a4
+115:81 3 2e1e0a00099f92db
+
+=== 161 src/routes/(console)/project-[region]-[project]/pausedProjectModal.svelte	emmet.txt
+58 words
+88:21 2 83a6aca61b7a5ef0
+88:24 1 2bac8c9177fa62c5
+91:38 1 f889693aee012aad
+93:78 1 b567cad25933c37a
+110:36 1 0b9fb4cac1ab0f4a
+127:40 1 7b7a84898e67c770
+
+=== 109 src/routes/(console)/project-[region]-[project]/settings/+page.svelte	emmet.txt
+13 words
+95:23 1 69ed94ee36dd0390
+95:52 9 39397561d5de3f63
+95:74 1 6f51fa43fdc40b03
+95:96 1 78d48e525685f74d
+
+=== 34 src/routes/(console)/project-[region]-[project]/settings/changeOrganization.svelte	emmet.txt
+10 words
+14:10 3 fbc80f2008e17636
+
+=== 108 src/routes/(console)/project-[region]-[project]/settings/deleteProject.svelte	emmet.txt
+40 words
+45:7 1 ffa3f3f6c401b766
+45:62 1 942fbc7b08939424
+46:18 1 7991ebb4cf01d1c5
+69:25 1 0be5f672331327df
+
+=== 8 src/routes/(console)/project-[region]-[project]/settings/domains/+layout.svelte	emmet.txt
+0 words
+
+=== 161 src/routes/(console)/project-[region]-[project]/settings/domains/+page.svelte	emmet.txt
+29 words
+45:23 1 48338b14643ff7dd
+50:40 1 f53a2b614575165c
+50:77 3 c5b8c163ebd50d4b
+97:35 1 41e518538702b408
+102:52 1 a0c39cea5894d4cb
+102:89 3 4942f31f0fc14c01
+
+=== 33 src/routes/(console)/project-[region]-[project]/settings/domains/add-domain/+page.svelte	emmet.txt
+1 words
+94:15 1 43ec9ec28009b67d
+
+=== 35 src/routes/(console)/project-[region]-[project]/settings/domains/add-domain/verify-[domain]/+page.svelte	emmet.txt
+4 words
+147:37 20 7387731ba1fdf97f
+
+=== 33 src/routes/(console)/project-[region]-[project]/settings/domains/deleteDomainModal.svelte	emmet.txt
+9 words
+43:15 5 abeb85572e02cec2
+
+=== 35 src/routes/(console)/project-[region]-[project]/settings/domains/retryDomainModal.svelte	emmet.txt
+4 words
+119:21 20 449f63cd30689775
+
+=== 8 src/routes/(console)/project-[region]-[project]/settings/domains/table.svelte	emmet.txt
+7 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/settings/header.svelte	emmet.txt
+0 words
+
+=== 109 src/routes/(console)/project-[region]-[project]/settings/premiumGeoDBDisableModal.svelte	emmet.txt
+33 words
+45:11 5 3f3fe8d80d5dbc93
+45:44 1 a0c984eea7225b0b
+45:70 1 8790bfa779455023
+46:17 1 d92437d3061201d7
+
+=== 377 src/routes/(console)/project-[region]-[project]/settings/premiumGeoDBEnableModal.svelte	emmet.txt
+91 words
+131:42 1 b457de2010fb0b4f
+134:78 3 c1e9f9149346352e
+134:82 1 5861939cc96aff68
+134:100 36 ff989994f4be7417
+139:78 3 189007e307a2ea66
+139:82 1 cfde2a2cc5806cae
+140:15 3 da456b4a521646f4
+140:19 1 88c343edf0df44b4
+140:37 36 495a26e099fe29c9
+140:65 1 f4e7a2f4e61287ee
+141:21 38 b8987b031592000c
+141:38 3 9e2e109568e50edf
+145:56 2 7b376dc3e20a3e07
+145:89 1 359b00a2a6d0e909
+
+=== 61 src/routes/(console)/project-[region]-[project]/settings/smtp/+page.svelte	emmet.txt
+19 words
+127:19 1 193f7c7ef87a9d09
+127:33 1 958dddde8f57fcb6
+
+=== 35 src/routes/(console)/project-[region]-[project]/settings/updateName.svelte	emmet.txt
+15 words
+46:49 38 b5ec47ca387fe114
+
+=== 193 src/routes/(console)/project-[region]-[project]/settings/updateOAuth2Server.svelte	emmet.txt
+70 words
+151:33 1 0ccf6afcb80f06e9
+152:11 1 ce03f56b03f6157f
+152:61 1 02fda28a8c97998b
+172:77 1 a64054abe5a1cbab
+197:35 1 f92b15a928b9cd97
+197:65 20 eb336e4012000f91
+245:72 20 df43fd24a204d382
+
+=== 61 src/routes/(console)/project-[region]-[project]/settings/updateProtocols.svelte	emmet.txt
+20 words
+133:38 1 e4a35f7041abcb60
+134:21 1 011e046398b418d6
+
+=== 140 src/routes/(console)/project-[region]-[project]/settings/updateServices.svelte	emmet.txt
+31 words
+132:53 3 d2402aeb35eca7dd
+132:57 1 6ef30625cdfb3626
+132:88 1 775fec91c42c71fb
+132:101 5 f79c0625dc6926b4
+133:37 9 92015ff1cee1063a
+
+=== 8 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/+layout.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/+page.svelte	emmet.txt
+0 words
+
+=== 58 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/dangerZone.svelte	emmet.txt
+12 words
+14:7 1 f2f0b271e7b8599f
+14:59 1 f6c3c0fd3be35d93
+
+=== 8 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/details.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/header.svelte	emmet.txt
+0 words
+
+=== 9 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateName.svelte	emmet.txt
+10 words
+
+=== 9 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateSecurity.svelte	emmet.txt
+25 words
+
+=== 84 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateSignature.svelte	emmet.txt
+25 words
+12:55 1 a81032ba7e0dcff5
+12:94 1 43e863bd2e9bbb8e
+20:26 1 5a091635d8481462
+
+=== 8 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateURL.svelte	emmet.txt
+0 words
+
+=== 58 src/routes/(console)/project-[region]-[project]/sites/(components)/logs.svelte	emmet.txt
+7 words
+81:39 3 cb0da08768e9350b
+81:57 1 96131e9915e791bc
+
+=== 8 src/routes/(console)/project-[region]-[project]/sites/(components)/logsTimer.svelte	emmet.txt
+0 words
+
+=== 34 src/routes/(console)/project-[region]-[project]/sites/(components)/openOnMobileModal.svelte	emmet.txt
+11 words
+42:37 1 593a5daf6de4e0be
+
+=== 35 src/routes/(console)/project-[region]-[project]/sites/(components)/siteCard.svelte	emmet.txt
+31 words
+212:30 8 2ddb31e26f713750
+
+=== 8 src/routes/(console)/project-[region]-[project]/sites/+layout.svelte	emmet.txt
+2 words
+
+=== 35 src/routes/(console)/project-[region]-[project]/sites/create-site/deploy/+page.svelte	emmet.txt
+18 words
+334:41 1 fe3a306bf07c3f93
+
+=== 61 src/routes/(console)/project-[region]-[project]/sites/create-site/deploying/+page.svelte	emmet.txt
+9 words
+125:47 36 008cdf0c52ac7e9b
+125:51 1 17e315d201caae0e
+
+=== 33 src/routes/(console)/project-[region]-[project]/sites/create-site/domain.svelte	emmet.txt
+1 words
+73:25 1 d835981137737a12
+
+=== 8 src/routes/(console)/project-[region]-[project]/sites/create-site/finish/(components)/check.svelte	emmet.txt
+0 words
+
+=== 115 src/routes/(console)/project-[region]-[project]/sites/create-site/finish/+page.svelte	emmet.txt
+53 words
+126:52 20 bc0047759423d14e
+152:72 1 5410a9a23989ec16
+152:74 20 9737f059d7e3297b
+192:44 1 8bb87220ed794a19
+
+=== 189 src/routes/(console)/project-[region]-[project]/sites/create-site/repositories/+page.svelte	emmet.txt
+52 words
+56:33 19 65be20e7bc459c76
+56:40 20 e7eaf7367ce9e307
+56:99 36 1b764f42201bb37a
+57:71 36 60bd0bd286f7a904
+69:37 20 53c7482608f2477d
+72:89 2 e48ffa4a165da26f
+73:98 1 25cf90a31d5cb024
+
+=== 8 src/routes/(console)/project-[region]-[project]/sites/site-[site]/+layout.svelte	emmet.txt
+2 words
+
+=== 210 src/routes/(console)/project-[region]-[project]/sites/site-[site]/+page.svelte	emmet.txt
+49 words
+62:39 1 755668f52487a6fa
+62:56 2 1ddbe5b3e24a56ec
+62:65 1 a8c0c3d3e6b3e17d
+62:67 20 01d299165092c9e1
+62:86 1 fd9ccc6059774464
+76:37 1 8fa2cd47962273fe
+77:39 1 e5510e8b80f44d9c
+90:31 1 dc525c44859be1d1
+
+=== 33 src/routes/(console)/project-[region]-[project]/sites/site-[site]/deployments/deployment-[deployment]/+page.svelte	emmet.txt
+4 words
+68:45 1 7578b5c85f2a55b1
+
+=== 8 src/routes/(console)/project-[region]-[project]/sites/site-[site]/deployments/deployment-[deployment]/header.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/sites/site-[site]/deployments/table.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/+layout.svelte	emmet.txt
+0 words
+
+=== 161 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/+page.svelte	emmet.txt
+29 words
+42:23 1 3c490508519cc4b4
+47:40 1 75904747f4fffbf6
+47:77 3 ddcbaf50fd282b96
+95:35 1 999186961ac45b7c
+100:52 1 dc53e8ef415300c9
+100:89 3 fc2c2e2f8faaa854
+
+=== 195 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/add-domain/+page.svelte	emmet.txt
+54 words
+184:44 1 23f3e380d404739d
+187:42 20 9a7d99d0b873db02
+187:61 36 9701a8f4cc5201dc
+215:43 1 4afad5c29eb6dd90
+216:75 11 769b02337288eaae
+216:77 20 d44af974bf73445d
+258:15 1 1165bca7ca3ab0cd
+
+=== 35 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/add-domain/verify-[domain]/+page.svelte	emmet.txt
+4 words
+150:37 20 f1af1c32c6cc5a3a
+
+=== 59 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/deleteDomainModal.svelte	emmet.txt
+21 words
+43:15 5 abeb85572e02cec2
+43:68 2 63a6a8d24df582fe
+
+=== 35 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/retryDomainModal.svelte	emmet.txt
+4 words
+119:21 20 449f63cd30689775
+
+=== 8 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/table.svelte	emmet.txt
+7 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/sites/site-[site]/logs/table.svelte	emmet.txt
+0 words
+
+=== 193 src/routes/(console)/project-[region]-[project]/sites/site-[site]/settings/updateBuildSettings.svelte	emmet.txt
+38 words
+210:34 5 1dbf5a1ca53adbd1
+211:11 1 069696158f9c0ad8
+211:28 2 96de0839d02b6405
+363:49 20 f2b0e5c642f1da34
+363:67 3 4861fa55cf01edb2
+364:51 36 a3de5343f7bb45d9
+364:55 1 b7529243bb0cb908
+
+=== 34 src/routes/(console)/project-[region]-[project]/sites/site-[site]/settings/updateDeploymentRetention.svelte	emmet.txt
+11 words
+95:72 5 42d416f296f18a93
+
+=== 59 src/routes/(console)/project-[region]-[project]/storage/+page.svelte	emmet.txt
+13 words
+63:44 1 f6fdaf3964798d6f
+63:74 3 e41c4169e5126533
+
+=== 61 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/+page.svelte	emmet.txt
+20 words
+331:34 1 00bc8f54f1e964c4
+331:79 1 07f07e85e3bd66f9
+
+=== 8 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/file-[file]/+layout.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/file-[file]/header.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/header.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(console)/project-[region]-[project]/storage/header.svelte	emmet.txt
+0 words
+
+=== 246 src/routes/(console)/supportWizard.svelte	emmet.txt
+55 words
+128:52 36 ca970a7ef5447167
+128:63 2 51434458cc7f9c6e
+128:93 3 612bbe52d1a18e89
+129:46 1 6f0186ba1dbd03c6
+154:40 20 ef8d2c006d5fb07d
+186:54 1 9d8a72032757c061
+188:35 20 90ee5fea16b0a5dd
+188:75 1 821ba41c481713f3
+188:82 1 d5fd57de29a22165
+
+=== 8 src/routes/(console)/verify-email/+page.svelte	emmet.txt
+3 words
+
+=== 8 src/routes/(console)/wizard/feedback/step2.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/(public)/(guest)/education/+layout.svelte	emmet.txt
+5 words
+
+=== 109 src/routes/(public)/(guest)/education/+page.svelte	emmet.txt
+29 words
+36:16 1 e886fb304d848a6c
+38:32 3 f1d0fd1cd07bf862
+38:72 1 7e30f9066a2f257a
+38:84 1 9c2137cb0885e2db
+
+=== 36 src/routes/(public)/(guest)/register/invite/[slug]/+page.svelte	emmet.txt
+29 words
+153:86 36 d3241ed88b2ab5fb
+
+=== 8 src/routes/(public)/auth/+layout.svelte	emmet.txt
+1 words
+
+=== 136 src/routes/(public)/auth/magic-url/+page.svelte	emmet.txt
+29 words
+29:32 1 938aac1f8faffdc7
+29:42 20 3fdfd49269eddc99
+29:80 1 977202f96eebbef4
+32:24 3 e8ae29114f6de877
+32:43 20 089cc4771661c781
+
+=== 77 src/routes/(public)/auth/oauth2/failure/+page.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/routes/(public)/auth/oauth2/success/+page.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 8 src/routes/(public)/auth/preview/+page.svelte	emmet.txt
+9 words
+
+=== 9 src/routes/(public)/functions/deploy/+page.svelte	emmet.txt
+15 words
+
+=== 8 src/routes/(public)/hackathon/+layout.svelte	emmet.txt
+0 words
+
+=== 210 src/routes/(public)/hackathon/+page.svelte	emmet.txt
+51 words
+25:56 1 da7c4ef675285cdc
+25:60 1 d276c1eb8c64bd3a
+28:54 1 4f2cf273ee525d37
+46:28 1 a67e93e2f0df22a0
+75:45 1 2327eaaa5453ab27
+88:53 1 8365e287c28bb003
+93:80 1 ab591a57b5fc1a7c
+100:53 1 3dc0175d5e638bcc
+
+=== 110 src/routes/(public)/invite/+page.svelte	emmet.txt
+43 words
+62:34 1 5aed362c00a63383
+62:62 20 bceaf336b0b7a3e7
+81:44 1 24b766872ce95c73
+81:73 1 6d2c5ad98673e13b
+
+=== 8 src/routes/(public)/oauth2/+layout.svelte	emmet.txt
+1 words
+
+=== 428 src/routes/(public)/oauth2/consent-card.svelte	emmet.txt
+113 words
+561:41 20 4562af7c7e8a385b
+606:44 1 278348b94014c749
+619:88 2 d73dbf18e4b03718
+620:43 1 2d972b13907dc66c
+628:56 1 224fefb0632d773a
+628:73 9 1d4f11336ece901e
+628:88 1 5be197236ad9db3d
+655:94 2 88b37881003ec2e1
+666:96 9 7fa38cf6b0d2048a
+666:98 20 76f94cbede48edd2
+667:74 1 8a44c3f956cb2d5a
+771:69 1 13e1fac5093687d7
+785:81 2 5ce34561b8463a0b
+802:74 1 685da1e2ad12a8ce
+816:86 2 0dd3b6fdaa630f04
+854:37 1 c96ca0788da4747e
+
+=== 8 src/routes/(public)/oauth2/consent/+page.svelte	emmet.txt
+8 words
+
+=== 114 src/routes/(public)/oauth2/device/+page.svelte	emmet.txt
+8 words
+131:20 20 062fa676dcc293a0
+161:62 1 4986698f579e35fa
+194:41 36 143f3b2d7a04dd7d
+194:44 1 d3c886e86925bf6d
+
+=== 60 src/routes/(public)/oauth2/outcome-card.svelte	emmet.txt
+21 words
+97:33 1 af784986eb508de2
+97:58 36 d2a0bca8b3e60429
+
+=== 8 src/routes/(public)/oauth2/resource-selector.svelte	emmet.txt
+0 words
+
+=== 35 src/routes/(public)/recover/+page.svelte	emmet.txt
+5 words
+122:71 36 021f5098fac5bf23
+
+=== 9 src/routes/(public)/sites/deploy/+page.svelte	emmet.txt
+20 words
+
+=== 8 src/routes/(public)/template-[template]/+layout.svelte	emmet.txt
+0 words
+
+=== 90 src/routes/(public)/template-[template]/+page.svelte	emmet.txt
+22 words
+252:31 36 6527ea29412adbe3
+252:43 20 107ba4fcd096b522
+258:50 36 5c5c31612f844767
+
+=== 84 src/routes/+error.svelte	emmet.txt
+9 words
+11:15 1 47ad8596f8f4b693
+11:39 3 6897242604a4b1aa
+11:47 19 7520eb2bfff7a1b5
+
+=== 71 src/routes/+layout.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+

@@ -1,0 +1,6575 @@
+# rsvelte pack 1
+=== 8 docs/src/lib/components/announcement.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/components/block-viewer-code.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/block-viewer-copy-code-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/block-viewer-file-tree.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/block-viewer-iframe.svelte	emmet.txt
+0 words
+
+=== 59 docs/src/lib/components/block-viewer-toolbar.svelte	emmet.txt
+4 words
+79:34 36 d51b95bc19ce273d
+79:42 1 3f6e03db0b7ee1c7
+
+=== 8 docs/src/lib/components/block-viewer-tree.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/block-viewer-view-mobile.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/block-viewer-view.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/block-viewer.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/blocks-nav.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/callout.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/cards/activity-goal.svelte	emmet.txt
+6 words
+
+=== 237 docs/src/lib/components/cards/appearance-settings.svelte	emmet.txt
+42 words
+58:32 1 779b3116cb3a3f9a
+58:56 3 095dda4114807f4b
+65:30 20 d5af895bc94afc69
+65:62 1 0661ecf375909e87
+65:66 1 2e2aa96ef38f5638
+76:16 20 4578fe2e7cfb52aa
+88:30 1 2530316df0cda621
+88:34 1 78bb28ae99b0f86e
+128:32 1 e0830b874d3eae5a
+
+=== 8 docs/src/lib/components/cards/calendar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/cards/cards-demo.svelte	emmet.txt
+0 words
+
+=== 89 docs/src/lib/components/cards/chat.svelte	emmet.txt
+25 words
+150:12 20 c28999298de018f1
+150:52 20 3b80f5ce0edd1ab4
+200:64 1 e9332b1443dd7b02
+
+=== 85 docs/src/lib/components/cards/cookie-settings.svelte	emmet.txt
+21 words
+17:22 5 bf7856e53c6d3bb8
+17:35 36 9c2e5b7819d7daa2
+17:52 1 fd1930166bce8acf
+
+=== 9 docs/src/lib/components/cards/create-account.svelte	emmet.txt
+15 words
+
+=== 8 docs/src/lib/components/cards/demo.svelte	emmet.txt
+1 words
+
+=== 34 docs/src/lib/components/cards/exercise-minutes.svelte	emmet.txt
+10 words
+59:45 5 c5397b9050caff2f
+
+=== 56 docs/src/lib/components/cards/field-checkbox.svelte	emmet.txt
+7 words
+9:4 45 14c07b24510b0aca
+9:17 1 bea7358e16b82ef3
+
+=== 84 docs/src/lib/components/cards/field-hear.svelte	emmet.txt
+16 words
+32:12 3 a8d49bfa58aa8aed
+32:16 1 b82371d11c81f47e
+32:23 1 f00947bb8e666a69
+
+=== 184 docs/src/lib/components/cards/forms.svelte	emmet.txt
+43 words
+31:10 5 b8d3bf17b3d99fde
+31:27 1 7118ee51784eab88
+31:53 1 f2ad888ca3387597
+31:57 1 f000f272131bed06
+67:34 1 59dbf41644de9b57
+92:8 45 1a786b62efaca19c
+92:21 1 e03cca522898b6a3
+
+=== 9 docs/src/lib/components/cards/input-demo.svelte	emmet.txt
+11 words
+
+=== 34 docs/src/lib/components/cards/input-group-button-demo.svelte	emmet.txt
+14 words
+29:45 1 e6cec398664e55c8
+
+=== 8 docs/src/lib/components/cards/nested.svelte	emmet.txt
+0 words
+
+=== 194 docs/src/lib/components/cards/notion-prompt-form.svelte	emmet.txt
+41 words
+169:32 20 3011b4125f97b45b
+250:14 3 d4fd043abe317ad2
+306:40 45 b22a5324be661114
+306:44 1 ebf56450999a378a
+348:32 1 5af0b29fe2103b57
+357:28 36 0f41e4674b8cb0ff
+357:32 1 e9f9b84317327a6c
+
+=== 58 docs/src/lib/components/cards/payments-actions-cell.svelte	emmet.txt
+7 words
+23:35 5 b80cbd286693d8a9
+35:41 1 f0a84ebb913f45e4
+
+=== 8 docs/src/lib/components/cards/payments-email-header.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/components/cards/payments.svelte	emmet.txt
+9 words
+
+=== 58 docs/src/lib/components/cards/report-issue.svelte	emmet.txt
+9 words
+62:29 5 61aaeae8a4b9f373
+62:33 5 0258de376c79f161
+
+=== 8 docs/src/lib/components/cards/root-components.svelte	emmet.txt
+1 words
+
+=== 111 docs/src/lib/components/cards/share.svelte	emmet.txt
+12 words
+52:35 1 c1ae8fc6bfada84e
+52:40 11 4c4e828509777bac
+52:44 1 e0e71133a2a0f49e
+58:68 11 4595e76c89da22dc
+
+=== 8 docs/src/lib/components/cards/stats.svelte	emmet.txt
+8 words
+
+=== 8 docs/src/lib/components/cards/team-members.svelte	emmet.txt
+8 words
+
+=== 238 docs/src/lib/components/chart-code-viewer.svelte	emmet.txt
+12 words
+61:11 1 d08909fd49b3fa1f
+77:32 1 4ac33445b4644d10
+77:37 1 1f62f3c3d8b0c1d3
+77:41 3 71487031995bacf1
+77:45 1 0e31a3762ad767d5
+101:31 1 3e82e94b604ea1e7
+101:36 1 7b47e489d69bdc79
+101:40 3 c57d0184d3d3efee
+101:44 1 600a7a0cc539a6a7
+
+=== 33 docs/src/lib/components/chart-copy-button.svelte	emmet.txt
+1 words
+40:79 1 4f8d6b2c983c6e9e
+
+=== 8 docs/src/lib/components/chart-display.svelte	emmet.txt
+0 words
+
+=== 34 docs/src/lib/components/chart-toolbar.svelte	emmet.txt
+13 words
+46:24 5 47d0ef4ba5457d53
+
+=== 8 docs/src/lib/components/chart-tooltip-demo-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/charts-nav.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/code-collapsible-wrapper.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/code-tabs.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/color-format-selector.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/color-indicator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/color-palette.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/color.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/colors-nav.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/colors/color-card.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/command-menu/command-menu-item.svelte	emmet.txt
+0 words
+
+=== 191 docs/src/lib/components/command-menu/command-menu.svelte	emmet.txt
+15 words
+154:63 1 442d1cf12d9c24c8
+164:40 1 2e9f713156b3c133
+165:33 3 f999e5efdb71c9d5
+165:35 20 d16c9255a4142267
+165:43 1 aa8499aa4e91d4be
+165:53 1 4ebecbd74c879160
+171:7 2 40b15ae984f712d4
+
+=== 8 docs/src/lib/components/component-code-viewer/component-code-viewer-code-title.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/component-code-viewer/component-code-viewer-code.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/component-code-viewer/component-code-viewer-copy-code-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/component-code-viewer/component-code-viewer-file-tree.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/component-code-viewer/component-code-viewer-tree.svelte	emmet.txt
+0 words
+
+=== 163 docs/src/lib/components/component-code-viewer/component-code-viewer.svelte	emmet.txt
+9 words
+94:18 8 95b1fac36e5c939c
+111:20 1 bd6a951e75976297
+114:12 1 c8d1636858a7d31b
+114:17 1 4350e408d023a689
+114:21 3 cc06dc436a1d7039
+114:25 1 7cd76f37a82c126c
+
+=== 59 docs/src/lib/components/component-preview-tabs.svelte	emmet.txt
+7 words
+36:15 36 45aa02129b126d2d
+83:15 1 1cc8df3db440fc32
+
+=== 8 docs/src/lib/components/component-preview.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/component-source.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/components-list.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/copy-button.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/components/cta-mobile.svelte	emmet.txt
+4 words
+23:73 9 e60598b589dece00
+
+=== 33 docs/src/lib/components/cta.svelte	emmet.txt
+4 words
+28:81 9 f38ae0616301badb
+
+=== 8 docs/src/lib/components/customizer.svelte	emmet.txt
+4 words
+
+=== 8 docs/src/lib/components/doc-tabs/doc-tabs-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/doc-tabs/doc-tabs-list.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/doc-tabs/doc-tabs-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/doc-tabs/doc-tabs.svelte	emmet.txt
+0 words
+
+=== 109 docs/src/lib/components/docs-copy-page.svelte	emmet.txt
+14 words
+63:9 1 46431364738c1d0b
+75:9 36 6bfacef30e2aa1b0
+92:9 36 008510bdc068bcb1
+109:9 36 9ab600c9cd881bd7
+
+=== 8 docs/src/lib/components/docs-figure.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/docs-sidebar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/docs-toc.svelte	emmet.txt
+5 words
+
+=== 8 docs/src/lib/components/ethical.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/examples-nav.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/github-link.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/github.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/icon-placeholder/hugeicons-icon.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/icon-placeholder/icon-placeholder.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/icon-placeholder/lucide-icon.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/icon-placeholder/phosphor-icon.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/icon-placeholder/remixicon-icon.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/icon-placeholder/tabler-icon.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/icons/bash.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/icons/css.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/icons/json.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/icons/svelte.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/icons/ts.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/install-cards.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/install-tabs.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/layout-toggle.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/components/linked-card.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/logo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/main-nav.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/a.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/blockquote.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/blueprint.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/figcaption.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/h1.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/h2.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/h3.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/h4.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/h5.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/h6.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/heading-anchor.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/components/mdsx/hr.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/img.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/li.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/ol.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/p.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/pre.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/strong.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/table.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/td.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/th.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/tr.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/mdsx/ul.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/metadata.svelte	emmet.txt
+0 words
+
+=== 58 docs/src/lib/components/mobile-nav.svelte	emmet.txt
+2 words
+66:38 5 b7fd06032383bf2d
+68:78 5 484692248d82d268
+
+=== 8 docs/src/lib/components/mode-switcher.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/components/og.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/page-header/page-actions.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/page-header/page-header-description.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/page-header/page-header-heading.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/page-header/page-header.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/page-nav.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/pm-add-comp.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/pm-block.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/pm-create.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/pm-execute.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/pm-install.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/pm-remove.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/pm-run.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/pm-upgrade.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/site-footer.svelte	emmet.txt
+9 words
+
+=== 8 docs/src/lib/components/site-header.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/components/spinner.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/step.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/steps.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/svelte-white.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/tab.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/components/tailwind-indicator.svelte	emmet.txt
+0 words
+
+=== 111 docs/src/lib/components/theme-customizer-code.svelte	emmet.txt
+17 words
+47:19 1 670dcf941a97efc2
+97:19 1 948113d3aaabefca
+151:19 1 d421186af4c60b36
+171:45 2 0eae36e3533b9274
+
+=== 165 docs/src/lib/components/theme-customizer.svelte	emmet.txt
+22 words
+267:62 1 397ba45d4cf9cc84
+276:23 1 28514736bbd07792
+276:38 1 a74b94b165232c55
+295:69 1 4ef376739d29936f
+307:23 1 ade7c34fc64eb82b
+307:38 1 ccb540c512b4ab66
+
+=== 8 docs/src/lib/components/theme-selector.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/features/design-system/components/design-system-provider.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-01.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-02.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-03.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-04.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-05.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/blocks/calendar-06.svelte	emmet.txt
+6 words
+13:78 1 38ac6a85650ebea1
+
+=== 8 docs/src/lib/registry/blocks/calendar-07.svelte	emmet.txt
+9 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-08.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/blocks/calendar-09.svelte	emmet.txt
+7 words
+20:37 1 903a93d4e05a1d90
+
+=== 34 docs/src/lib/registry/blocks/calendar-10.svelte	emmet.txt
+3 words
+12:26 20 ab61457437684cfb
+
+=== 59 docs/src/lib/registry/blocks/calendar-11.svelte	emmet.txt
+7 words
+19:62 5 625a668e61ccbe29
+19:70 36 e750fdd320aa06b1
+
+=== 8 docs/src/lib/registry/blocks/calendar-12.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-13.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-14.svelte	emmet.txt
+0 words
+
+=== 56 docs/src/lib/registry/blocks/calendar-15.svelte	emmet.txt
+7 words
+6:17 1 f119f4364eb6eb9b
+6:20 1 36cb1d01ac262c7f
+
+=== 8 docs/src/lib/registry/blocks/calendar-16.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-17.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-18.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-19.svelte	emmet.txt
+0 words
+
+=== 160 docs/src/lib/registry/blocks/calendar-20.svelte	emmet.txt
+15 words
+48:19 1 04cec57af5a960cb
+48:30 3 d0b85178adf6cd0b
+58:10 3 8e066530f23e2011
+58:12 20 336cf91c23fd3911
+58:26 1 509e5abcef3f4c80
+58:30 3 320b92fb61e258ad
+
+=== 8 docs/src/lib/registry/blocks/calendar-21.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-22.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-23.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-24.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-25.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-26.svelte	emmet.txt
+0 words
+
+=== 86 docs/src/lib/registry/blocks/calendar-27.svelte	emmet.txt
+14 words
+77:46 3 0bee6771732d1954
+142:15 3 966be8d81d0cd7f5
+142:19 1 77942cee62964394
+
+=== 8 docs/src/lib/registry/blocks/calendar-28.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/blocks/calendar-29.svelte	emmet.txt
+8 words
+
+=== 33 docs/src/lib/registry/blocks/calendar-30.svelte	emmet.txt
+4 words
+33:12 3 df004af838887d41
+
+=== 8 docs/src/lib/registry/blocks/calendar-31.svelte	emmet.txt
+1 words
+
+=== 9 docs/src/lib/registry/blocks/calendar-32.svelte	emmet.txt
+12 words
+
+=== 59 docs/src/lib/registry/blocks/chart-area-axes.svelte	emmet.txt
+20 words
+26:46 3 bfe99a276cfc34f0
+26:50 1 aa70c0708d037ab5
+
+=== 59 docs/src/lib/registry/blocks/chart-area-default.svelte	emmet.txt
+18 words
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 59 docs/src/lib/registry/blocks/chart-area-gradient.svelte	emmet.txt
+20 words
+26:46 3 bfe99a276cfc34f0
+26:50 1 aa70c0708d037ab5
+
+=== 59 docs/src/lib/registry/blocks/chart-area-icons.svelte	emmet.txt
+20 words
+27:46 3 728ca5a2fef4715a
+27:50 1 a89caa8194cc1961
+
+=== 61 docs/src/lib/registry/blocks/chart-area-interactive.svelte	emmet.txt
+16 words
+145:47 3 7d2be427c717070e
+145:51 1 c8809373fd0483b1
+
+=== 84 docs/src/lib/registry/blocks/chart-area-legend.svelte	emmet.txt
+20 words
+25:33 1 d908c87c28666768
+26:46 3 bfe99a276cfc34f0
+26:50 1 aa70c0708d037ab5
+
+=== 59 docs/src/lib/registry/blocks/chart-area-linear.svelte	emmet.txt
+20 words
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 59 docs/src/lib/registry/blocks/chart-area-stacked-expand.svelte	emmet.txt
+21 words
+27:46 3 728ca5a2fef4715a
+27:50 1 a89caa8194cc1961
+
+=== 59 docs/src/lib/registry/blocks/chart-area-stacked.svelte	emmet.txt
+20 words
+26:46 3 bfe99a276cfc34f0
+26:50 1 aa70c0708d037ab5
+
+=== 59 docs/src/lib/registry/blocks/chart-area-step.svelte	emmet.txt
+20 words
+26:46 3 bfe99a276cfc34f0
+26:50 1 aa70c0708d037ab5
+
+=== 59 docs/src/lib/registry/blocks/chart-bar-active.svelte	emmet.txt
+20 words
+94:31 3 1b43e3cc9ccb5ecc
+94:35 1 39ab6929ccf9c434
+
+=== 59 docs/src/lib/registry/blocks/chart-bar-default.svelte	emmet.txt
+18 words
+59:31 3 2baba1e7ce1e26fb
+59:35 1 28742bd1df7bb260
+
+=== 59 docs/src/lib/registry/blocks/chart-bar-horizontal.svelte	emmet.txt
+20 words
+66:31 3 e81c5c0cad4898cf
+66:35 1 477eb18a979b75b4
+
+=== 61 docs/src/lib/registry/blocks/chart-bar-interactive.svelte	emmet.txt
+10 words
+127:47 3 0739d05d964eaae5
+127:51 1 4bbd1a4559b50ff4
+
+=== 84 docs/src/lib/registry/blocks/chart-bar-label-custom.svelte	emmet.txt
+21 words
+26:38 1 baca2b08e6592ff5
+72:31 3 221243d47e28d002
+72:35 1 61668f8eb509354d
+
+=== 84 docs/src/lib/registry/blocks/chart-bar-label.svelte	emmet.txt
+20 words
+24:31 1 6734e8c69928e8af
+61:31 3 4b0e58b5f823371a
+61:35 1 560e756f3657810b
+
+=== 59 docs/src/lib/registry/blocks/chart-bar-mixed.svelte	emmet.txt
+20 words
+76:31 3 b5860cce9417178c
+76:35 1 7e9df9847eae4285
+
+=== 59 docs/src/lib/registry/blocks/chart-bar-multiple.svelte	emmet.txt
+20 words
+66:31 3 e81c5c0cad4898cf
+66:35 1 477eb18a979b75b4
+
+=== 59 docs/src/lib/registry/blocks/chart-bar-negative.svelte	emmet.txt
+20 words
+68:31 3 59ea6a9e70f1a312
+68:35 1 d0d857b1f07100e6
+
+=== 84 docs/src/lib/registry/blocks/chart-bar-stacked.svelte	emmet.txt
+22 words
+25:42 1 b7a611ec6af49863
+77:31 3 c04c526af0758d0b
+77:35 1 e03c29ae836096d6
+
+=== 59 docs/src/lib/registry/blocks/chart-line-default.svelte	emmet.txt
+18 words
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 59 docs/src/lib/registry/blocks/chart-line-dots-colors.svelte	emmet.txt
+21 words
+29:46 3 33c145329f861e17
+29:50 1 72fd1f3fb507c4b8
+
+=== 59 docs/src/lib/registry/blocks/chart-line-dots-custom.svelte	emmet.txt
+21 words
+26:46 3 bfe99a276cfc34f0
+26:50 1 aa70c0708d037ab5
+
+=== 59 docs/src/lib/registry/blocks/chart-line-dots.svelte	emmet.txt
+20 words
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 61 docs/src/lib/registry/blocks/chart-line-interactive.svelte	emmet.txt
+10 words
+127:47 3 0739d05d964eaae5
+127:51 1 4bbd1a4559b50ff4
+
+=== 84 docs/src/lib/registry/blocks/chart-line-label-custom.svelte	emmet.txt
+21 words
+28:39 1 81e02a5e3864b249
+29:46 3 33c145329f861e17
+29:50 1 72fd1f3fb507c4b8
+
+=== 84 docs/src/lib/registry/blocks/chart-line-label.svelte	emmet.txt
+20 words
+24:32 1 afdd0016ee424342
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 59 docs/src/lib/registry/blocks/chart-line-linear.svelte	emmet.txt
+20 words
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 59 docs/src/lib/registry/blocks/chart-line-multiple.svelte	emmet.txt
+20 words
+26:46 3 bfe99a276cfc34f0
+26:50 1 aa70c0708d037ab5
+
+=== 59 docs/src/lib/registry/blocks/chart-line-step.svelte	emmet.txt
+20 words
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 59 docs/src/lib/registry/blocks/chart-pie-donut-active.svelte	emmet.txt
+21 words
+77:29 3 7f9bcbc53face0ec
+77:33 1 6983f0d0a736341a
+
+=== 84 docs/src/lib/registry/blocks/chart-pie-donut-text.svelte	emmet.txt
+22 words
+28:41 4 94be74c7f5586669
+69:29 3 162eb1164496f12c
+69:33 1 64d02f777c15ae80
+
+=== 59 docs/src/lib/registry/blocks/chart-pie-donut.svelte	emmet.txt
+20 words
+51:29 3 76ddf446a786df25
+51:33 1 3ddbe79984f8b2a9
+
+=== 61 docs/src/lib/registry/blocks/chart-pie-interactive.svelte	emmet.txt
+20 words
+134:29 3 ebabcc0636005871
+134:33 1 3c5bbf195637094a
+
+=== 84 docs/src/lib/registry/blocks/chart-pie-label-custom.svelte	emmet.txt
+21 words
+26:38 1 baca2b08e6592ff5
+68:29 3 58cedda0502547ae
+68:33 1 71ca16cf165e3077
+
+=== 84 docs/src/lib/registry/blocks/chart-pie-label-list.svelte	emmet.txt
+21 words
+26:31 1 0d0d4eda1885656c
+70:29 3 6b68dde0b36f85be
+70:33 1 a1f66bc43b9e0aa4
+
+=== 84 docs/src/lib/registry/blocks/chart-pie-label.svelte	emmet.txt
+20 words
+26:31 1 0d0d4eda1885656c
+67:29 3 564122e6061c6ca0
+67:33 1 9f8a706540dff7a6
+
+=== 84 docs/src/lib/registry/blocks/chart-pie-legend.svelte	emmet.txt
+20 words
+26:32 1 60020f537d9d6b8d
+59:29 3 1acc0003fa9f3360
+59:33 1 1e49bc9f3686ad5c
+
+=== 59 docs/src/lib/registry/blocks/chart-pie-separator-none.svelte	emmet.txt
+21 words
+19:29 3 ee3338c5baba1759
+19:33 1 3fc05f8a2056b904
+
+=== 59 docs/src/lib/registry/blocks/chart-pie-simple.svelte	emmet.txt
+18 words
+54:29 3 25de3200ef58a98b
+54:33 1 cf8dd1491a313b97
+
+=== 61 docs/src/lib/registry/blocks/chart-pie-stacked.svelte	emmet.txt
+20 words
+105:29 3 addb995e59e2461a
+105:33 1 98344fa5dd149106
+
+=== 59 docs/src/lib/registry/blocks/chart-radar-default.svelte	emmet.txt
+18 words
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 59 docs/src/lib/registry/blocks/chart-radar-dots.svelte	emmet.txt
+20 words
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 59 docs/src/lib/registry/blocks/chart-radar-grid-circle-fill.svelte	emmet.txt
+22 words
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 84 docs/src/lib/registry/blocks/chart-radar-grid-circle-no-lines.svelte	emmet.txt
+24 words
+24:44 2 97d256bf34f45525
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 59 docs/src/lib/registry/blocks/chart-radar-grid-circle.svelte	emmet.txt
+21 words
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 59 docs/src/lib/registry/blocks/chart-radar-grid-custom.svelte	emmet.txt
+21 words
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 59 docs/src/lib/registry/blocks/chart-radar-grid-fill.svelte	emmet.txt
+21 words
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 59 docs/src/lib/registry/blocks/chart-radar-grid-none.svelte	emmet.txt
+21 words
+25:46 3 610644d44604773b
+25:50 1 22852b18105162a3
+
+=== 59 docs/src/lib/registry/blocks/chart-radar-icons.svelte	emmet.txt
+20 words
+28:46 3 597d08819a2b9091
+28:50 1 ce3ec9eeba1c9211
+
+=== 84 docs/src/lib/registry/blocks/chart-radar-label-custom.svelte	emmet.txt
+21 words
+25:40 1 106e47d403e776f0
+26:46 3 bfe99a276cfc34f0
+26:50 1 aa70c0708d037ab5
+
+=== 84 docs/src/lib/registry/blocks/chart-radar-legend.svelte	emmet.txt
+20 words
+25:34 1 b14beed2098a3843
+26:46 3 bfe99a276cfc34f0
+26:50 1 aa70c0708d037ab5
+
+=== 59 docs/src/lib/registry/blocks/chart-radar-lines-only.svelte	emmet.txt
+21 words
+26:46 3 bfe99a276cfc34f0
+26:50 1 aa70c0708d037ab5
+
+=== 59 docs/src/lib/registry/blocks/chart-radar-multiple.svelte	emmet.txt
+20 words
+26:46 3 bfe99a276cfc34f0
+26:50 1 aa70c0708d037ab5
+
+=== 59 docs/src/lib/registry/blocks/chart-radar-radius.svelte	emmet.txt
+21 words
+26:46 3 bfe99a276cfc34f0
+26:50 1 aa70c0708d037ab5
+
+=== 59 docs/src/lib/registry/blocks/chart-radial-grid.svelte	emmet.txt
+20 words
+27:46 3 728ca5a2fef4715a
+27:50 1 a89caa8194cc1961
+
+=== 84 docs/src/lib/registry/blocks/chart-radial-label.svelte	emmet.txt
+20 words
+26:34 1 5bc6e1b71b60d77b
+27:46 3 728ca5a2fef4715a
+27:50 1 a89caa8194cc1961
+
+=== 59 docs/src/lib/registry/blocks/chart-radial-shape.svelte	emmet.txt
+20 words
+17:46 3 9e8b9aa9f1b0c1bd
+17:50 1 eba6b0fede2ba12a
+
+=== 59 docs/src/lib/registry/blocks/chart-radial-simple.svelte	emmet.txt
+18 words
+27:46 3 728ca5a2fef4715a
+27:50 1 a89caa8194cc1961
+
+=== 59 docs/src/lib/registry/blocks/chart-radial-stacked.svelte	emmet.txt
+20 words
+62:29 3 267483a914b4be5d
+62:33 1 26708ecfb36b705f
+
+=== 84 docs/src/lib/registry/blocks/chart-radial-text.svelte	emmet.txt
+20 words
+16:33 4 5f3326f8216f30d6
+17:46 3 9e8b9aa9f1b0c1bd
+17:50 1 eba6b0fede2ba12a
+
+=== 9 docs/src/lib/registry/blocks/chart-tooltip-advanced.svelte	emmet.txt
+10 words
+
+=== 8 docs/src/lib/registry/blocks/chart-tooltip-default.svelte	emmet.txt
+5 words
+
+=== 8 docs/src/lib/registry/blocks/chart-tooltip-formatter.svelte	emmet.txt
+6 words
+
+=== 8 docs/src/lib/registry/blocks/chart-tooltip-icons.svelte	emmet.txt
+4 words
+
+=== 8 docs/src/lib/registry/blocks/chart-tooltip-indicator-line.svelte	emmet.txt
+6 words
+
+=== 58 docs/src/lib/registry/blocks/chart-tooltip-indicator-none.svelte	emmet.txt
+6 words
+24:26 2 0c25a832095491ad
+25:35 2 8c320c3e16f33d88
+
+=== 58 docs/src/lib/registry/blocks/chart-tooltip-label-custom.svelte	emmet.txt
+8 words
+25:36 1 4df60048ea4afb74
+26:45 1 6a7a44a45dd5b9f5
+
+=== 58 docs/src/lib/registry/blocks/chart-tooltip-label-formatter.svelte	emmet.txt
+6 words
+24:29 1 6d475ae5beda8777
+25:38 1 3b9587bd4025a206
+
+=== 108 docs/src/lib/registry/blocks/chart-tooltip-label-none.svelte	emmet.txt
+6 words
+24:26 2 0c25a832095491ad
+24:32 1 afdd0016ee424342
+25:35 2 8c320c3e16f33d88
+25:42 1 5d6ae81ce4fe2b66
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/+page.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/components/app-sidebar.svelte	emmet.txt
+1 words
+
+=== 61 docs/src/lib/registry/blocks/dashboard-01/components/chart-area-interactive.svelte	emmet.txt
+21 words
+144:54 3 69d9913132b4dfca
+144:58 1 dbbd8a5e29b95a69
+
+=== 59 docs/src/lib/registry/blocks/dashboard-01/components/data-table-actions.svelte	emmet.txt
+3 words
+11:35 5 5679f42775985e03
+17:27 20 60c00c51e552b1d4
+
+=== 215 docs/src/lib/registry/blocks/dashboard-01/components/data-table-cell-viewer.svelte	emmet.txt
+50 words
+55:49 3 7c224bb9c97a927d
+55:53 1 96b76de6dea2e48b
+110:32 3 06e4a7bd5eb3d273
+110:36 1 0b2d8787c4655916
+110:59 1 a54253a5f679a7d9
+110:81 4 d993d2273537e012
+110:93 1 f421940f16b21f98
+130:64 1 295336c8b41cc0ef
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/components/data-table-checkbox.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/components/data-table-drag-handle.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/components/data-table-header-limit.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/components/data-table-header-target.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/components/data-table-limit.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/components/data-table-reviewer.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/components/data-table-status.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/components/data-table-target.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/components/data-table-type.svelte	emmet.txt
+0 words
+
+=== 61 docs/src/lib/registry/blocks/dashboard-01/components/data-table.svelte	emmet.txt
+23 words
+204:46 1 e3214f0bcc1893f2
+239:11 2 9b88490764ed640e
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/components/nav-documents.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/components/nav-main.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/components/nav-secondary.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/blocks/dashboard-01/components/nav-user.svelte	emmet.txt
+5 words
+77:12 1 2a6aa45014bd698f
+
+=== 84 docs/src/lib/registry/blocks/dashboard-01/components/section-cards.svelte	emmet.txt
+37 words
+27:50 3 10eb9ee8eeed3c20
+27:54 1 61fdf8a8698d09f1
+65:10 1 72f9efbbf48a689f
+
+=== 8 docs/src/lib/registry/blocks/dashboard-01/components/site-header.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/blocks/demo-sidebar-controlled.svelte	emmet.txt
+1 words
+
+=== 33 docs/src/lib/registry/blocks/demo-sidebar-footer.svelte	emmet.txt
+2 words
+33:22 1 ee6d4a568e052ab0
+
+=== 8 docs/src/lib/registry/blocks/demo-sidebar-group-action.svelte	emmet.txt
+4 words
+
+=== 8 docs/src/lib/registry/blocks/demo-sidebar-group-collapsible.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/blocks/demo-sidebar-group.svelte	emmet.txt
+2 words
+
+=== 33 docs/src/lib/registry/blocks/demo-sidebar-header.svelte	emmet.txt
+4 words
+18:15 3 e75e6320b0da9d91
+
+=== 8 docs/src/lib/registry/blocks/demo-sidebar-menu-action.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/blocks/demo-sidebar-menu-badge.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/demo-sidebar-menu-collapsible.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/demo-sidebar-menu-sub.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/demo-sidebar-menu.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/demo-sidebar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/login-01/+page.svelte	emmet.txt
+0 words
+
+=== 35 docs/src/lib/registry/blocks/login-01/components/login-form.svelte	emmet.txt
+19 words
+40:11 19 557bcdfa68a5adff
+
+=== 8 docs/src/lib/registry/blocks/login-02/+page.svelte	emmet.txt
+2 words
+
+=== 34 docs/src/lib/registry/blocks/login-02/components/login-form.svelte	emmet.txt
+25 words
+58:9 19 fc9a7b7972c282b6
+
+=== 8 docs/src/lib/registry/blocks/login-03/+page.svelte	emmet.txt
+2 words
+
+=== 85 docs/src/lib/registry/blocks/login-03/components/login-form.svelte	emmet.txt
+35 words
+23:42 1 60f2b609e4b14a79
+36:23 1 bc63d7b6ae7a53f6
+67:12 19 189becfe727ab914
+
+=== 8 docs/src/lib/registry/blocks/login-04/+page.svelte	emmet.txt
+0 words
+
+=== 85 docs/src/lib/registry/blocks/login-04/components/login-form.svelte	emmet.txt
+34 words
+55:45 1 37b202c25bc0bf28
+73:44 9 2ec0fe7dfe6492e9
+77:11 19 52c5de4b12d356d4
+
+=== 8 docs/src/lib/registry/blocks/login-05/+page.svelte	emmet.txt
+0 words
+
+=== 60 docs/src/lib/registry/blocks/login-05/components/login-form.svelte	emmet.txt
+26 words
+35:10 19 fe066149e153d09f
+54:24 1 7e85995de1f114c6
+
+=== 58 docs/src/lib/registry/blocks/new-components-01/+page.svelte	emmet.txt
+8 words
+55:9 45 93cc617fdcd5a589
+55:22 1 4b6bd04b9f7738f3
+
+=== 262 docs/src/lib/registry/blocks/new-components-01/components/appearance-settings.svelte	emmet.txt
+47 words
+36:32 1 8f311cb5a7345293
+36:56 3 428cd5fc21cc7014
+43:30 20 50751759a3812ac7
+43:62 1 641797af964a8138
+43:66 1 98cc3512d36e31e3
+54:16 20 7a78211a3410c056
+66:33 1 03128898763574cd
+92:30 1 10faf59433828b76
+92:34 1 9651b1c346e58156
+114:32 1 020c6f6127e323cd
+
+=== 132 docs/src/lib/registry/blocks/new-components-01/components/button-group-demo.svelte	emmet.txt
+14 words
+40:13 1 42147aeb7473f9e3
+55:9 1 0fd8ae60ef8954cc
+59:9 1 9672b2cd0fbfe4d3
+64:12 1 8d7f0c364422ae97
+64:18 1 f91fb9b851e76e7e
+
+=== 8 docs/src/lib/registry/blocks/new-components-01/components/button-group-input-group.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/blocks/new-components-01/components/button-group-nested.svelte	emmet.txt
+0 words
+
+=== 163 docs/src/lib/registry/blocks/new-components-01/components/button-group-popover.svelte	emmet.txt
+27 words
+30:34 20 d2afe5f8d941a50d
+32:26 36 7eb2bc238c87e757
+32:65 36 4d9bde16054c6617
+32:69 1 4811c1ad5e2807e1
+32:91 20 7cb2e301629ddb32
+33:21 3 533a395e354a8cee
+
+=== 9 docs/src/lib/registry/blocks/new-components-01/components/empty-avatar-group.svelte	emmet.txt
+11 words
+
+=== 109 docs/src/lib/registry/blocks/new-components-01/components/empty-input-group.svelte	emmet.txt
+20 words
+11:6 1 8cb80392ab567df2
+11:30 3 af6fce5fa17a77a4
+11:38 19 9e6bee5b39415f3a
+11:63 3 3317ea97fb14739b
+
+=== 111 docs/src/lib/registry/blocks/new-components-01/components/field-choice-card.svelte	emmet.txt
+24 words
+11:32 1 7dc42b54b2149593
+11:56 3 dbd16aec4db52d38
+17:48 20 f820b2825fc9118d
+27:16 20 7818901ff6fd01df
+
+=== 158 docs/src/lib/registry/blocks/new-components-01/components/field-demo.svelte	emmet.txt
+26 words
+17:43 5 b774723946bac5f3
+80:33 1 7e11c322df527307
+82:8 1 f7e7a1b7f195b863
+82:24 1 6b8cdbacd171e9e2
+88:14 1 e0bbbaa2058479d5
+88:31 1 11e7b0b894815d0a
+
+=== 8 docs/src/lib/registry/blocks/new-components-01/components/field-slider.svelte	emmet.txt
+7 words
+
+=== 34 docs/src/lib/registry/blocks/new-components-01/components/input-group-button.svelte	emmet.txt
+14 words
+29:45 1 e6cec398664e55c8
+
+=== 85 docs/src/lib/registry/blocks/new-components-01/components/input-group-demo.svelte	emmet.txt
+7 words
+34:28 1 5356251cb315e01e
+34:39 36 a3817f7ac552fdd1
+34:41 20 e5f5da9feff290dd
+
+=== 33 docs/src/lib/registry/blocks/new-components-01/components/input-group-textarea.svelte	emmet.txt
+5 words
+28:13 1 b0699bfb0a851936
+
+=== 9 docs/src/lib/registry/blocks/new-components-01/components/item-avatar.svelte	emmet.txt
+14 words
+
+=== 8 docs/src/lib/registry/blocks/new-components-01/components/spinner-badge.svelte	emmet.txt
+3 words
+
+=== 59 docs/src/lib/registry/blocks/new-components-01/components/spinner-empty.svelte	emmet.txt
+14 words
+13:48 1 47a3b81605e31a7c
+13:64 1 a6577078b37bb713
+
+=== 8 docs/src/lib/registry/blocks/otp-01/+page.svelte	emmet.txt
+0 words
+
+=== 211 docs/src/lib/registry/blocks/otp-01/components/otp-form.svelte	emmet.txt
+21 words
+12:37 1 d0b854a4c104452e
+13:29 20 2c9f649fe0e8d3cf
+13:42 1 f0991d490eae7b84
+19:45 1 071f7510dc05a13d
+31:33 1 6c5cdc4de1e21cd4
+31:46 1 3fe6dba055b024ff
+36:12 19 f09d3b8d56450657
+36:24 1 7d7d17e8af88a5ac
+
+=== 8 docs/src/lib/registry/blocks/otp-02/+page.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/otp-03/+page.svelte	emmet.txt
+2 words
+
+=== 211 docs/src/lib/registry/blocks/otp-03/components/otp-form.svelte	emmet.txt
+22 words
+12:53 1 83659e7f221e064d
+13:29 20 2c9f649fe0e8d3cf
+13:42 1 f0991d490eae7b84
+19:61 1 5fadb697b0d45dab
+32:15 1 d0a41a09786397df
+32:28 1 9f9333149607f937
+37:11 19 9cc72e13ec6f5cf5
+37:23 1 65439e673dbc2bec
+
+=== 8 docs/src/lib/registry/blocks/otp-04/+page.svelte	emmet.txt
+0 words
+
+=== 211 docs/src/lib/registry/blocks/otp-04/components/otp-form.svelte	emmet.txt
+34 words
+17:60 1 e8e024dd386d582a
+19:16 20 939b7051a635fc67
+19:29 1 4f031f64f652346b
+23:62 1 5565848e823a29cd
+40:16 1 5f7a663b70be3fee
+40:29 1 09aa92280934867a
+46:13 19 788e898364e2e668
+46:25 1 99a7906594165be6
+
+=== 8 docs/src/lib/registry/blocks/otp-05/+page.svelte	emmet.txt
+0 words
+
+=== 186 docs/src/lib/registry/blocks/otp-05/components/otp-form.svelte	emmet.txt
+27 words
+21:57 1 5649c68f52950fcb
+22:32 20 45705ecca5b016ae
+22:45 1 7242df4dac74a732
+22:67 1 e0903d2b3d047cb6
+25:60 1 b30a3bdfa3bf6c78
+46:11 19 b01c1e01b5477845
+46:23 1 c77e126bddb64d6c
+
+=== 8 docs/src/lib/registry/blocks/sidebar-01/+page.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-01/components/app-sidebar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-01/components/search-form.svelte	emmet.txt
+0 words
+
+=== 32 docs/src/lib/registry/blocks/sidebar-01/components/version-switcher.svelte	emmet.txt
+1 words
+39:7 2 0bfb46f1731c864d
+
+=== 8 docs/src/lib/registry/blocks/sidebar-02/+page.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-02/components/app-sidebar.svelte	emmet.txt
+0 words
+
+=== 32 docs/src/lib/registry/blocks/sidebar-02/components/version-switcher.svelte	emmet.txt
+1 words
+39:7 2 0bfb46f1731c864d
+
+=== 8 docs/src/lib/registry/blocks/sidebar-03/+page.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-03/components/app-sidebar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-04/+page.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-04/components/app-sidebar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-05/+page.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-05/components/app-sidebar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-06/components/app-sidebar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-06/components/nav-main.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/blocks/sidebar-06/components/sidebar-opt-in-form.svelte	emmet.txt
+12 words
+9:64 1 c629a477f1206742
+
+=== 8 docs/src/lib/registry/blocks/sidebar-07/+page.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-07/components/app-sidebar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-07/components/nav-main.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-07/components/nav-projects.svelte	emmet.txt
+3 words
+
+=== 58 docs/src/lib/registry/blocks/sidebar-07/components/nav-user.svelte	emmet.txt
+8 words
+60:20 1 8b6b946250ebec6a
+81:12 1 0442e560bc99931e
+
+=== 8 docs/src/lib/registry/blocks/sidebar-07/components/team-switcher.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-08/+page.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-08/components/app-sidebar.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-08/components/nav-main.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-08/components/nav-projects.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-08/components/nav-secondary.svelte	emmet.txt
+0 words
+
+=== 58 docs/src/lib/registry/blocks/sidebar-08/components/nav-user.svelte	emmet.txt
+8 words
+69:20 1 5a6195bab8052142
+90:12 1 b8874a157ced3bbc
+
+=== 8 docs/src/lib/registry/blocks/sidebar-09/+page.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-09/components/app-sidebar.svelte	emmet.txt
+1 words
+
+=== 58 docs/src/lib/registry/blocks/sidebar-09/components/nav-user.svelte	emmet.txt
+8 words
+61:20 1 73ebc022379b03aa
+82:12 1 9042af03080d67e2
+
+=== 8 docs/src/lib/registry/blocks/sidebar-10/+page.svelte	emmet.txt
+5 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-10/components/app-sidebar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-10/components/nav-actions.svelte	emmet.txt
+2 words
+
+=== 85 docs/src/lib/registry/blocks/sidebar-10/components/nav-favorites.svelte	emmet.txt
+6 words
+57:22 11 111d94f06d3ff5bc
+61:20 36 db96004555b10c8d
+61:28 1 ee38516b90c68575
+
+=== 8 docs/src/lib/registry/blocks/sidebar-10/components/nav-main.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-10/components/nav-secondary.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-10/components/nav-workspaces.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-10/components/team-switcher.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-11/+page.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-11/components/app-sidebar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-12/+page.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-12/components/app-sidebar.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-12/components/calendars.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-12/components/date-picker.svelte	emmet.txt
+0 words
+
+=== 58 docs/src/lib/registry/blocks/sidebar-12/components/nav-user.svelte	emmet.txt
+8 words
+60:20 1 8b6b946250ebec6a
+81:12 1 0442e560bc99931e
+
+=== 8 docs/src/lib/registry/blocks/sidebar-13/+page.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-13/components/settings-dialog.svelte	emmet.txt
+6 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-14/+page.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-14/components/app-sidebar.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-15/+page.svelte	emmet.txt
+5 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-15/components/calendars.svelte	emmet.txt
+0 words
+
+=== 85 docs/src/lib/registry/blocks/sidebar-15/components/nav-favorites.svelte	emmet.txt
+6 words
+49:22 11 3813c9632db9be4a
+53:20 36 8b5e140f05e1834c
+53:28 1 4b17c30046c13ad2
+
+=== 8 docs/src/lib/registry/blocks/sidebar-15/components/nav-main.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-15/components/nav-secondary.svelte	emmet.txt
+0 words
+
+=== 58 docs/src/lib/registry/blocks/sidebar-15/components/nav-user.svelte	emmet.txt
+8 words
+61:20 1 73ebc022379b03aa
+82:12 1 9042af03080d67e2
+
+=== 8 docs/src/lib/registry/blocks/sidebar-15/components/nav-workspaces.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-15/components/sidebar-left.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-15/components/sidebar-right.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-15/components/team-switcher.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-16/+page.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-16/components/app-sidebar.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-16/components/nav-main.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-16/components/nav-projects.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-16/components/nav-secondary.svelte	emmet.txt
+0 words
+
+=== 58 docs/src/lib/registry/blocks/sidebar-16/components/nav-user.svelte	emmet.txt
+8 words
+68:20 1 003cbb2a516bbc68
+89:12 1 262f1b4f5dedb9af
+
+=== 8 docs/src/lib/registry/blocks/sidebar-16/components/search-form.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/blocks/sidebar-16/components/site-header.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/blocks/signup-01/+page.svelte	emmet.txt
+0 words
+
+=== 35 docs/src/lib/registry/blocks/signup-01/components/signup-form.svelte	emmet.txt
+44 words
+44:52 36 000848030d0255b2
+
+=== 8 docs/src/lib/registry/blocks/signup-02/+page.svelte	emmet.txt
+2 words
+
+=== 111 docs/src/lib/registry/blocks/signup-02/components/signup-form.svelte	emmet.txt
+49 words
+15:11 36 ad601abf5851d3de
+15:15 1 c6f26be205e67993
+15:20 3 ddf0a3ece6bcec85
+54:49 36 ac7c6bfaf07fc637
+
+=== 8 docs/src/lib/registry/blocks/signup-03/+page.svelte	emmet.txt
+2 words
+
+=== 35 docs/src/lib/registry/blocks/signup-03/components/signup-form.svelte	emmet.txt
+34 words
+44:52 36 000848030d0255b2
+
+=== 8 docs/src/lib/registry/blocks/signup-04/+page.svelte	emmet.txt
+0 words
+
+=== 85 docs/src/lib/registry/blocks/signup-04/components/signup-form.svelte	emmet.txt
+61 words
+56:47 1 9ee426d8f40af670
+74:46 9 4bf01d46cfa068bf
+78:51 36 426c26ed000bd2fb
+
+=== 8 docs/src/lib/registry/blocks/signup-05/+page.svelte	emmet.txt
+0 words
+
+=== 60 docs/src/lib/registry/blocks/signup-05/components/signup-form.svelte	emmet.txt
+27 words
+23:50 36 729cb5b0efc7463f
+42:24 1 1d7f46a4774f244a
+
+=== 336 docs/src/lib/registry/examples/accordion-demo.svelte	emmet.txt
+124 words
+9:46 1 34b8e950874ecaa5
+13:7 1 0ff77f92cb04ddf3
+14:16 3 5c66800777ab7893
+19:37 1 aff316e01d254e74
+26:18 5 b641b25a16c52d42
+26:79 36 aecea44027fa343e
+26:89 1 bb9e22a4e0b8c213
+35:39 20 82c82100773e1ed1
+35:78 2 0d0ca847be68bde4
+36:43 1 4f4d64a8dc4610e5
+36:51 36 b9783f70ada1640d
+39:19 1 a1c632264efdac5c
+40:36 1 8cf9c86d7b63c22f
+
+=== 185 docs/src/lib/registry/examples/alert-demo.svelte	emmet.txt
+40 words
+11:28 1 f3637c5f7660a4ac
+11:54 1 76ea940e06679464
+15:31 20 a2d343a5be01d062
+15:37 1 57c86eac27883edc
+15:53 2 5144329cb681aee5
+23:31 1 3ad905b7be1d5b24
+25:30 1 29ffa5e302108b49
+
+=== 8 docs/src/lib/registry/examples/alert-destructive.svelte	emmet.txt
+6 words
+
+=== 34 docs/src/lib/registry/examples/alert-dialog-demo.svelte	emmet.txt
+23 words
+13:96 2 e045c19635bf4a84
+
+=== 8 docs/src/lib/registry/examples/aspect-ratio-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/avatar-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/badge-demo.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/badge-destructive.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/badge-outline.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/badge-secondary.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/examples/breadcrumb-demo.svelte	emmet.txt
+1 words
+15:38 5 fa7253515fd20593
+
+=== 8 docs/src/lib/registry/examples/breadcrumb-dropdown.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/breadcrumb-ellipsis.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/breadcrumb-link.svelte	emmet.txt
+0 words
+
+=== 34 docs/src/lib/registry/examples/breadcrumb-responsive.svelte	emmet.txt
+6 words
+55:36 20 45aac25f977b97b4
+
+=== 8 docs/src/lib/registry/examples/breadcrumb-separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-default.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-destructive.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-ghost.svelte	emmet.txt
+0 words
+
+=== 132 docs/src/lib/registry/examples/button-group-demo.svelte	emmet.txt
+14 words
+41:13 1 2f00a49590e5df75
+56:9 1 b765e21217d03c0e
+60:9 1 d84f420cd65027e2
+65:12 1 0d86cc63bb627e8e
+65:18 1 c300a2ef508fa118
+
+=== 59 docs/src/lib/registry/examples/button-group-dropdown-menu-demo.svelte	emmet.txt
+15 words
+32:12 1 296307e44268eb0f
+40:10 1 73c5e888d77062c9
+
+=== 8 docs/src/lib/registry/examples/button-group-input-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-group-input-group-demo.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/button-group-orientation-demo.svelte	emmet.txt
+0 words
+
+=== 163 docs/src/lib/registry/examples/button-group-popover-demo.svelte	emmet.txt
+27 words
+30:34 20 d2afe5f8d941a50d
+32:26 36 7eb2bc238c87e757
+32:65 36 4d9bde16054c6617
+32:69 1 4811c1ad5e2807e1
+32:91 20 7cb2e301629ddb32
+33:21 3 533a395e354a8cee
+
+=== 8 docs/src/lib/registry/examples/button-group-select-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-group-separator-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-group-size-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-group-split-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-icon.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-link.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-loading.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/button-outline.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-rounded.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-secondary.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-size.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/button-with-icon.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/calendar-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/calendar-with-selects.svelte	emmet.txt
+0 words
+
+=== 9 docs/src/lib/registry/examples/card-demo.svelte	emmet.txt
+17 words
+
+=== 283 docs/src/lib/registry/examples/card-edge-to-edge.svelte	emmet.txt
+90 words
+8:30 1 524666cccf168166
+8:57 1 5d3d220229cd1069
+15:38 1 db1c86ff7213130c
+19:11 5 a84e4792d679a5d5
+19:27 3 df2c21e66cb99bb2
+19:31 1 80d57e34e22d540e
+19:58 3 8dfb1a21e867d88b
+19:90 1 344a9a3221fa8063
+23:39 1 43f97e714fd64a53
+23:43 1 3379f445851ee88d
+28:18 38 e66d4e783d6beaed
+
+=== 34 docs/src/lib/registry/examples/card-image.svelte	emmet.txt
+13 words
+19:4 20 e484cba8d497558b
+
+=== 9 docs/src/lib/registry/examples/card-spacing.svelte	emmet.txt
+17 words
+
+=== 59 docs/src/lib/registry/examples/card-with-form.svelte	emmet.txt
+6 words
+36:46 36 1635ce19fc7b919d
+36:57 1 e578f80f6f8d7e60
+
+=== 8 docs/src/lib/registry/examples/carousel-api.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/carousel-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/carousel-orientation.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/carousel-plugin.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/carousel-size.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/carousel-spacing.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/chart-bar-axis-tick-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/chart-bar-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/chart-bar-legend-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/chart-bar-tooltip-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/chart-tooltip-demo.svelte	emmet.txt
+0 words
+
+=== 59 docs/src/lib/registry/examples/checkbox-demo.svelte	emmet.txt
+28 words
+15:47 1 63e74910f613b744
+34:11 1 c936c9607a2d2652
+
+=== 8 docs/src/lib/registry/examples/checkbox-disabled.svelte	emmet.txt
+4 words
+
+=== 85 docs/src/lib/registry/examples/checkbox-form-multiple.svelte	emmet.txt
+10 words
+71:31 1 7f2b7a25b6aafbae
+71:60 36 ad8c49a929963f46
+71:64 1 16fc027f6e7b6b89
+
+=== 110 docs/src/lib/registry/examples/checkbox-form-single.svelte	emmet.txt
+16 words
+39:43 3 6a02222f2b0522b3
+41:13 1 c71d8e48d796f8f7
+41:49 36 7a44cbde05e0a677
+41:53 1 d6995c817a5d8957
+
+=== 9 docs/src/lib/registry/examples/checkbox-with-text.svelte	emmet.txt
+14 words
+
+=== 8 docs/src/lib/registry/examples/collapsible-demo.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/combobox-demo.svelte	emmet.txt
+2 words
+
+=== 135 docs/src/lib/registry/examples/combobox-dropdown-menu.svelte	emmet.txt
+13 words
+43:46 20 ae3c4e9eda8997e7
+58:17 1 ad90a94a69141e42
+62:20 1 2c365e78b35dcf64
+68:17 1 64c2acd976eb6523
+74:31 1 a02ca590d713a6b4
+
+=== 114 docs/src/lib/registry/examples/combobox-form.svelte	emmet.txt
+12 words
+106:27 1 380c419461e3bbbd
+106:31 1 c5d1b2de50754595
+106:61 36 b0723298aa6b8452
+106:65 1 88a5440e8eec04fd
+
+=== 8 docs/src/lib/registry/examples/combobox-popover.svelte	emmet.txt
+5 words
+
+=== 8 docs/src/lib/registry/examples/combobox-responsive.svelte	emmet.txt
+4 words
+
+=== 8 docs/src/lib/registry/examples/command-demo.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/command-dialog.svelte	emmet.txt
+4 words
+
+=== 84 docs/src/lib/registry/examples/context-menu-demo.svelte	emmet.txt
+18 words
+32:20 1 94d7f09823cb7748
+35:40 1 48a5aee299867f2f
+36:36 1 bf7b502d7d25dda4
+
+=== 8 docs/src/lib/registry/examples/create/accordion/accordion-basic.svelte	emmet.txt
+0 words
+
+=== 111 docs/src/lib/registry/examples/create/accordion/accordion-in-card.svelte	emmet.txt
+30 words
+72:39 1 160a13ed36271500
+72:60 20 a4505f42753c80a6
+73:10 20 1e5267fada0191b0
+73:36 2 1866e5e240d8f001
+
+=== 8 docs/src/lib/registry/examples/create/accordion/accordion-multiple.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/accordion/accordion-with-borders.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/accordion/accordion-with-disabled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/accordion/accordion.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-basic.svelte	emmet.txt
+21 words
+18:9 2 889b5134257cd616
+
+=== 9 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-destructive.svelte	emmet.txt
+17 words
+
+=== 84 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-in-dialog.svelte	emmet.txt
+34 words
+17:33 1 fa169a6d9f967f1c
+17:40 9 8370db25baadb097
+29:17 2 500a8d432bbe891b
+
+=== 58 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-small-with-media.svelte	emmet.txt
+18 words
+27:7 1 0c9d9231342c3ce6
+27:29 1 e4ebb9a7747cc59e
+
+=== 58 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-small.svelte	emmet.txt
+17 words
+17:7 1 274df46a079c5ae3
+17:29 1 9ef38acbf51fd15a
+
+=== 34 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-with-media.svelte	emmet.txt
+17 words
+27:67 2 f9431ee48b0c8580
+
+=== 8 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog.svelte	emmet.txt
+0 words
+
+=== 160 docs/src/lib/registry/examples/create/alert/alert-basic.svelte	emmet.txt
+26 words
+12:29 1 2fb7818dfea0140a
+12:49 1 1164c56c060c4265
+15:36 20 0970f10a3e2bfe35
+15:57 2 e49a88accbf22d0a
+15:64 1 f26cf11da18c5e11
+15:67 2 c0ea6b05a89e0d1e
+
+=== 85 docs/src/lib/registry/examples/create/alert/alert-destructive.svelte	emmet.txt
+27 words
+17:61 36 0dd396b521ffac19
+33:32 1 b87dd4b7b0fa16c0
+35:31 1 88d81e91d38f4e6d
+
+=== 185 docs/src/lib/registry/examples/create/alert/alert-with-actions.svelte	emmet.txt
+30 words
+18:55 1 e55060c14be2fbb1
+31:55 1 a366472d1b5f228b
+33:11 1 7a6501438b5afcdb
+33:13 20 20a298d497b68de3
+33:35 1 beaa633862a01a1c
+33:61 1 f341dd5d49bf4496
+33:93 4 9cd4eb4a4128135d
+
+=== 793 docs/src/lib/registry/examples/create/alert/alert-with-icons.svelte	emmet.txt
+160 words
+17:14 38 3084f7860a55040c
+17:39 1 04cba0bd80ecad53
+17:45 20 0ab92eb12faab9a0
+29:30 20 43f657ee5c87fe0b
+29:51 2 1c1dc1d6e206c316
+29:58 1 abb52e9dbd87f702
+30:29 20 503591a2edb9393a
+30:34 11 c1b0654171c8cd44
+30:44 20 989e2c6c1a35cd4b
+30:69 11 6be19eae15c02290
+43:29 1 cdb0519e5f41619b
+43:55 1 7b1f3f8a2dd90f93
+54:11 1 2c1c069f8c6f2510
+54:13 20 2aed8669df05f5dd
+54:35 1 82d5fa9dc29f0c7f
+54:61 1 9dc82f9f5ae329af
+54:93 4 e710691bd6063d8d
+67:11 1 c624312a9df04d40
+67:13 20 84c4170c6bc5b1a3
+67:67 1 a49f72603db8a1bf
+68:8 4 86311cb06bffdc15
+80:11 1 4c48fc99d2e6c72d
+80:41 1 fc46397baf8033d1
+80:90 1 ec5d1ce723ec521c
+81:89 4 87a9ee4ef4bb1c91
+85:11 1 ab2015843c85fc95
+85:84 1 4ed746cd06ffc34a
+86:17 1 8e309b476f23d177
+86:31 1 9adbf9acdd7a2958
+88:14 1 7ddb94c5f17eb264
+88:67 1 9c988f311e8f2175
+
+=== 8 docs/src/lib/registry/examples/create/alert/alert.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio-16x9.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio-1x1.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio-21x9.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio-9x16.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/avatar/avatar-group-example.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/avatar/avatar-group-with-count.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/avatar/avatar-group-with-icon-count.svelte	emmet.txt
+0 words
+
+=== 9 docs/src/lib/registry/examples/create/avatar/avatar-in-empty.svelte	emmet.txt
+11 words
+
+=== 8 docs/src/lib/registry/examples/create/avatar/avatar-sizes.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/avatar/avatar-with-badge-icon.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/avatar/avatar-with-badge.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/avatar/avatar.svelte	emmet.txt
+0 words
+
+=== 157 docs/src/lib/registry/examples/create/badge/badge-as-link.svelte	emmet.txt
+6 words
+9:7 11 32d6aa2ce821ca7a
+20:7 11 c9b2cb8202f62be4
+31:7 11 1da03bdc815c9da1
+42:7 11 632eeacb136f93f5
+53:7 11 963723c835e9f88d
+64:7 11 a371ea004c254489
+
+=== 8 docs/src/lib/registry/examples/create/badge/badge-custom-colors.svelte	emmet.txt
+2 words
+
+=== 58 docs/src/lib/registry/examples/create/badge/badge-long-text.svelte	emmet.txt
+11 words
+7:43 20 fad72ee1f8be9716
+7:55 4 6c98021dbc3df189
+
+=== 8 docs/src/lib/registry/examples/create/badge/badge-variants.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/examples/create/badge/badge-with-icon-left.svelte	emmet.txt
+6 words
+72:7 11 a307bf93acf6921a
+
+=== 33 docs/src/lib/registry/examples/create/badge/badge-with-icon-right.svelte	emmet.txt
+6 words
+64:7 11 a371ea004c254489
+
+=== 33 docs/src/lib/registry/examples/create/badge/badge-with-spinner.svelte	emmet.txt
+6 words
+30:7 11 8e8be84fd86b2759
+
+=== 8 docs/src/lib/registry/examples/create/badge/badge.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/breadcrumb/breadcrumb-basic.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/examples/create/breadcrumb/breadcrumb-with-dropdown.svelte	emmet.txt
+1 words
+20:41 5 3889e58961f0dc95
+
+=== 8 docs/src/lib/registry/examples/create/breadcrumb/breadcrumb-with-link.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/breadcrumb/breadcrumb.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/examples/create/button-group/button-group-basic.svelte	emmet.txt
+1 words
+10:43 9 cf10f77439ff7696
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group-navigation.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group-nested.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group-pagination-split.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group-pagination.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group-text-alignment.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group-vertical-nested.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group-vertical.svelte	emmet.txt
+0 words
+
+=== 59 docs/src/lib/registry/examples/create/button-group/button-group-with-dropdown.svelte	emmet.txt
+15 words
+68:14 1 cc202e1d5c453c5b
+88:12 1 304b313561b46a36
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group-with-fields.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group-with-icons.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group-with-input-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group-with-input.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group-with-like.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group-with-select-and-input.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group-with-select.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/examples/create/button-group/button-group-with-text.svelte	emmet.txt
+2 words
+12:43 9 b98ea7616e722705
+
+=== 8 docs/src/lib/registry/examples/create/button-group/button-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/button/button-examples.svelte	emmet.txt
+1 words
+
+=== 112 docs/src/lib/registry/examples/create/button/button-icon-left.svelte	emmet.txt
+24 words
+72:7 11 a307bf93acf6921a
+140:7 11 61d7b62003ef1f7c
+208:7 11 a41dfa262d716db9
+276:7 11 8ea0de3558976764
+
+=== 8 docs/src/lib/registry/examples/create/button/button-icon-only.svelte	emmet.txt
+0 words
+
+=== 112 docs/src/lib/registry/examples/create/button/button-icon-right.svelte	emmet.txt
+24 words
+64:7 11 a371ea004c254489
+132:7 11 26a2bfe25c2f32fc
+200:7 11 7d496bbc7be294bd
+268:7 11 e6f07702de9ec37e
+
+=== 8 docs/src/lib/registry/examples/create/button/button-invalid-states.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/button/button-variants-and-sizes.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/button/button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/calendar/calendar-booked-dates.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/calendar/calendar-custom-days.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/calendar/calendar-in-card.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/calendar/calendar-in-popover.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/calendar/calendar-multiple.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/calendar/calendar-range-multiple-months.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/calendar/calendar-range.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/calendar/calendar-single.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/calendar/calendar-week-numbers.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/calendar/calendar-with-presets.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/calendar/calendar-with-time.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/calendar/calendar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/calendar/date-picker-simple.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/calendar/date-picker-with-dropdowns.svelte	emmet.txt
+1 words
+
+=== 34 docs/src/lib/registry/examples/create/calendar/date-picker-with-range.svelte	emmet.txt
+6 words
+46:13 20 617b87c1f821060b
+
+=== 109 docs/src/lib/registry/examples/create/card/card-default.svelte	emmet.txt
+23 words
+10:39 1 5f9ddf9eed891eea
+14:7 1 f2f0b271e7b8599f
+14:33 20 50a3d71660b6b6a2
+14:74 3 f0d14c5f0ea22fe7
+
+=== 185 docs/src/lib/registry/examples/create/card/card-footer-with-border-small.svelte	emmet.txt
+19 words
+10:7 1 1bb32b4713c147e2
+10:14 1 ba041f53ac842201
+10:20 20 4a9b50a5199cb017
+10:29 1 2c9d9f4e331a2c4b
+10:55 20 acad4b810b31e21f
+10:85 1 8f3ab776a84c14ac
+11:14 1 a19a9b44519024e3
+
+=== 185 docs/src/lib/registry/examples/create/card/card-footer-with-border.svelte	emmet.txt
+19 words
+10:7 1 1bb32b4713c147e2
+10:14 1 ba041f53ac842201
+10:20 20 4a9b50a5199cb017
+10:29 1 2c9d9f4e331a2c4b
+10:55 20 acad4b810b31e21f
+10:85 1 8f3ab776a84c14ac
+11:14 1 a19a9b44519024e3
+
+=== 338 docs/src/lib/registry/examples/create/card/card-header-with-border-small.svelte	emmet.txt
+32 words
+10:11 1 eccc4d76bd0bb06e
+10:13 20 15ba86fbc9cd1a1d
+10:19 1 ff252b21c91f9b6a
+10:31 20 06678cab1224ec1e
+10:38 1 2f92bd42b6843a51
+10:49 20 8942d65a6647e030
+15:7 1 1b496a4b42785611
+15:14 1 8cbcd34fa187083a
+15:20 20 5c8638baa1f62b76
+15:29 1 c3a5305577e46f3c
+15:55 20 74d65d7ec08ee260
+15:85 1 84c8a205f9ef3bbd
+15:92 1 75aa9e7ba5885170
+
+=== 308 docs/src/lib/registry/examples/create/card/card-header-with-border.svelte	emmet.txt
+30 words
+9:28 1 641fba1fda17b69f
+9:30 20 d90952036bf2ffe9
+9:42 20 d28aa755b22c3aba
+9:49 1 6e0dab922697ebd2
+9:60 20 911c3214f8f0d4e1
+13:7 1 9619e7f08446989f
+13:14 1 29e1affaf11bc082
+13:20 20 e0aace95e9116d07
+13:29 1 d07fa853d238e987
+13:55 20 c57191176fe70764
+13:85 1 15086a80effd700d
+13:92 1 4d1893d76b9225b9
+
+=== 34 docs/src/lib/registry/examples/create/card/card-login.svelte	emmet.txt
+22 words
+37:9 19 d9cc7849c7e80231
+
+=== 159 docs/src/lib/registry/examples/create/card/card-meeting-notes.svelte	emmet.txt
+32 words
+12:40 1 f8e7dc26d26401c5
+12:57 1 907c629dd666255a
+29:33 3 1b77c3f8980f00da
+29:46 1 80e69d9da5efa7a8
+30:34 5 90cfd663bafbda11
+33:39 3 5ebfcebb146d2564
+
+=== 185 docs/src/lib/registry/examples/create/card/card-small.svelte	emmet.txt
+25 words
+10:39 1 5f9ddf9eed891eea
+10:45 1 864c2c967220d3c0
+14:7 1 f2f0b271e7b8599f
+14:33 20 50a3d71660b6b6a2
+14:52 1 7998a337c0bd42ae
+14:71 3 0fed364b0d4c2e19
+14:73 20 470ea4e0623befd4
+
+=== 84 docs/src/lib/registry/examples/create/card/card-with-image-small.svelte	emmet.txt
+12 words
+18:5 20 fcfddbe79bbfc78d
+18:37 1 586016b2f6ce2547
+31:10 9 472f797c3b3a2b60
+
+=== 84 docs/src/lib/registry/examples/create/card/card-with-image.svelte	emmet.txt
+12 words
+18:5 20 fcfddbe79bbfc78d
+18:37 1 586016b2f6ce2547
+31:10 9 472f797c3b3a2b60
+
+=== 8 docs/src/lib/registry/examples/create/card/card.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/carousel/carousel-basic.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/carousel/carousel-multiple.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/carousel/carousel-with-gap.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/carousel/carousel.svelte	emmet.txt
+0 words
+
+=== 59 docs/src/lib/registry/examples/create/chart/chart-area-example.svelte	emmet.txt
+18 words
+30:47 3 8eb1ddf4a40c40a8
+30:51 1 df0cc6e25a2bfe3f
+
+=== 59 docs/src/lib/registry/examples/create/chart/chart-bar-example.svelte	emmet.txt
+20 words
+87:30 3 e14595dc00b02b08
+87:34 1 cb8bbe346cb5b619
+
+=== 59 docs/src/lib/registry/examples/create/chart/chart-line-example.svelte	emmet.txt
+20 words
+89:32 3 06a2b6c151889efa
+89:36 1 5cf542bd1d76b3e3
+
+=== 59 docs/src/lib/registry/examples/create/chart/chart-radar-example.svelte	emmet.txt
+20 words
+34:47 3 f5898ca5e70a5323
+34:51 1 47767cb713708611
+
+=== 59 docs/src/lib/registry/examples/create/chart/chart-radial-example.svelte	emmet.txt
+20 words
+84:30 3 edeaf93f0031f196
+84:34 1 281002291c2896c3
+
+=== 8 docs/src/lib/registry/examples/create/chart/chart.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/chatgpt/chatgpt.svelte	emmet.txt
+0 words
+
+=== 215 docs/src/lib/registry/examples/create/chatgpt/create-project-form.svelte	emmet.txt
+70 words
+44:11 20 1e3bdc66892db54f
+44:72 36 9ef511fe7f9ec95d
+70:23 1 0633d4184b04fcbe
+80:23 1 febe885d995d1e33
+80:70 5 afe8b86da29dfff9
+91:41 19 63ad2f8852bc0805
+191:61 36 5e711edc1ce1b3e6
+191:85 3 9a6fc7fa74b43591
+
+=== 33 docs/src/lib/registry/examples/create/chatgpt/group-chat-dialog.svelte	emmet.txt
+20 words
+15:8 1 ea516be71e9d998e
+
+=== 59 docs/src/lib/registry/examples/create/chatgpt/model-selector.svelte	emmet.txt
+16 words
+28:12 1 010725829e6880c6
+52:26 3 90adebc982a9c5dc
+
+=== 137 docs/src/lib/registry/examples/create/chatgpt/prompt-form.svelte	emmet.txt
+30 words
+45:10 1 12e2d9278c16a833
+57:12 1 e8e6bc1a707cf6b0
+107:29 3 94ebe08c0605eaa8
+134:15 1 4e40b20a3c3d56df
+164:18 1 2bb9646ac5e39f58
+
+=== 8 docs/src/lib/registry/examples/create/checkbox/checkbox-basic.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/create/checkbox/checkbox-disabled.svelte	emmet.txt
+1 words
+
+=== 33 docs/src/lib/registry/examples/create/checkbox/checkbox-group.svelte	emmet.txt
+14 words
+8:38 1 bb1d7559b71c8fc3
+
+=== 8 docs/src/lib/registry/examples/create/checkbox/checkbox-in-table.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/checkbox/checkbox-invalid.svelte	emmet.txt
+3 words
+
+=== 34 docs/src/lib/registry/examples/create/checkbox/checkbox-with-description.svelte	emmet.txt
+14 words
+12:47 1 5034a1e3cd295c4f
+
+=== 59 docs/src/lib/registry/examples/create/checkbox/checkbox-with-title.svelte	emmet.txt
+20 words
+14:13 1 9773e4c236f37d10
+25:13 1 603770e41fd4b4a0
+
+=== 8 docs/src/lib/registry/examples/create/checkbox/checkbox.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/collapsible/collapsible-file-tree.svelte	emmet.txt
+0 words
+
+=== 59 docs/src/lib/registry/examples/create/collapsible/collapsible-settings.svelte	emmet.txt
+10 words
+16:28 1 2b1d7f28bf2b007e
+16:49 1 08170039a37690c9
+
+=== 8 docs/src/lib/registry/examples/create/collapsible/collapsible.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/combobox/combobox-basic.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/combobox/combobox-disabled-items.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/combobox/combobox-disabled.svelte	emmet.txt
+2 words
+
+=== 34 docs/src/lib/registry/examples/create/combobox/combobox-in-dialog.svelte	emmet.txt
+13 words
+40:45 1 be9bdfa987e7f63e
+
+=== 8 docs/src/lib/registry/examples/create/combobox/combobox-in-popup.svelte	emmet.txt
+2 words
+
+=== 61 docs/src/lib/registry/examples/create/combobox/combobox-invalid.svelte	emmet.txt
+8 words
+148:35 3 7d8c244286a246a8
+148:37 20 4304837677a82df9
+
+=== 8 docs/src/lib/registry/examples/create/combobox/combobox-large-list.svelte	emmet.txt
+2 words
+
+=== 34 docs/src/lib/registry/examples/create/combobox/combobox-multiple-invalid.svelte	emmet.txt
+9 words
+151:35 3 154516e7f26b2dd2
+
+=== 33 docs/src/lib/registry/examples/create/combobox/combobox-multiple.svelte	emmet.txt
+3 words
+54:81 1 c7b24f7233368525
+
+=== 8 docs/src/lib/registry/examples/create/combobox/combobox-with-custom-items.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/create/combobox/combobox-with-form.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/combobox/combobox-with-groups-and-separator.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/combobox/combobox-with-groups.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/combobox/combobox.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/examples/create/command/command-basic.svelte	emmet.txt
+4 words
+10:81 5 bf892ec475282715
+
+=== 8 docs/src/lib/registry/examples/create/command/command-inline.svelte	emmet.txt
+3 words
+
+=== 61 docs/src/lib/registry/examples/create/command/command-many-items.svelte	emmet.txt
+13 words
+11:81 5 22b6ffe0b609cee9
+161:19 36 7f06c1ae3db28d42
+
+=== 33 docs/src/lib/registry/examples/create/command/command-with-groups.svelte	emmet.txt
+4 words
+11:81 5 22b6ffe0b609cee9
+
+=== 33 docs/src/lib/registry/examples/create/command/command-with-shortcuts.svelte	emmet.txt
+3 words
+11:81 5 22b6ffe0b609cee9
+
+=== 8 docs/src/lib/registry/examples/create/command/command.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/context-menu/context-menu-basic.svelte	emmet.txt
+3 words
+
+=== 209 docs/src/lib/registry/examples/create/context-menu/context-menu-in-dialog.svelte	emmet.txt
+26 words
+15:30 5 bbab93ff4af7de68
+17:23 1 f1794dc84f1cdeae
+17:28 5 3ca1b6246c9844da
+17:45 1 7193e02d10e116c0
+17:59 1 880f20cd20130bf5
+64:38 1 452f852caa7eccf4
+65:44 1 69b83d00eac419a2
+66:40 1 4e7113e366f5db2c
+
+=== 8 docs/src/lib/registry/examples/create/context-menu/context-menu-with-checkboxes.svelte	emmet.txt
+9 words
+
+=== 8 docs/src/lib/registry/examples/create/context-menu/context-menu-with-destructive.svelte	emmet.txt
+7 words
+
+=== 9 docs/src/lib/registry/examples/create/context-menu/context-menu-with-groups.svelte	emmet.txt
+14 words
+
+=== 8 docs/src/lib/registry/examples/create/context-menu/context-menu-with-icons.svelte	emmet.txt
+7 words
+
+=== 59 docs/src/lib/registry/examples/create/context-menu/context-menu-with-inset.svelte	emmet.txt
+10 words
+64:36 1 5b13912eb64800b1
+65:42 1 6c5cc021b77f96f1
+
+=== 8 docs/src/lib/registry/examples/create/context-menu/context-menu-with-radio.svelte	emmet.txt
+5 words
+
+=== 33 docs/src/lib/registry/examples/create/context-menu/context-menu-with-shortcuts.svelte	emmet.txt
+9 words
+34:15 1 b2dbbb4f20595ad2
+
+=== 9 docs/src/lib/registry/examples/create/context-menu/context-menu-with-sides.svelte	emmet.txt
+12 words
+
+=== 84 docs/src/lib/registry/examples/create/context-menu/context-menu-with-submenu.svelte	emmet.txt
+10 words
+27:36 1 ec2c9256d51e321d
+28:42 1 469e6b7bc24bbbac
+29:38 1 37a7a0e6774da547
+
+=== 8 docs/src/lib/registry/examples/create/context-menu/context-menu.svelte	emmet.txt
+0 words
+
+=== 163 docs/src/lib/registry/examples/create/demo/demo.svelte	emmet.txt
+55 words
+49:70 1 87c83e6edde79eff
+49:72 20 190c437ee98de1eb
+49:87 1 f616152039f191cb
+334:12 1 7f328c9c5519756a
+334:34 1 fc371785f3d0dfd6
+363:36 1 236c2578e402772d
+
+=== 638 docs/src/lib/registry/examples/create/dialog/dialog-chat-settings.svelte	emmet.txt
+166 words
+152:15 3 f9b197ad9564a6e2
+152:36 3 cd748713031e804e
+152:40 1 6200b0c27db325dd
+152:70 2 a6af70dabbcb1ccf
+152:80 38 8957e2a496359877
+153:65 1 3d802f8dbf7f3b67
+258:36 36 bf5a58f0a4c0e265
+258:40 1 6c1fcf657c506c50
+302:30 1 9c0600b5078cac08
+302:72 2 0314c3925fedd0a3
+302:79 1 b06f96061a24497b
+303:12 20 70c45c7677b923b4
+303:23 1 47d39b68eb9f9e18
+303:54 1 6db6cf2ea3852952
+303:60 20 7de425b66e21c091
+303:69 1 8c65ad8fbb0d86c1
+303:74 1 68a836e924571d88
+312:30 1 1758df0c98717e22
+313:36 1 cb6520a57b2de357
+320:30 1 e46c4bbf9e1d4fb5
+322:32 1 1f4ed042089eb6d6
+322:62 1 4e898352b362b474
+323:36 3 b9cda901938c1eee
+323:40 1 bd336edddc258e61
+
+=== 212 docs/src/lib/registry/examples/create/dialog/dialog-no-close-button.svelte	emmet.txt
+15 words
+10:56 9 ed9ba257c7648a91
+15:33 9 dfde9c13e55acfbd
+17:29 19 d3f6b023ada73dc8
+17:36 20 b080c6fcd6a30f50
+17:49 9 50cfec5b4d13f2d7
+17:52 36 5c77b47f383ea760
+17:56 1 2f6061da096639e6
+17:66 1 92283b7ffc6e5cf8
+
+=== 213 docs/src/lib/registry/examples/create/dialog/dialog-scrollable-content.svelte	emmet.txt
+77 words
+16:31 1 d6001428374c0af7
+16:33 20 8eda25fb35adc659
+23:11 1 5a81109887048b82
+23:69 1 a3c904d18d0e16d9
+24:61 2 bd4fd4948ed8ae13
+26:14 36 1ff868a8d4bc2844
+26:31 36 4eced72c9dabdae2
+27:61 36 61b5bfbae8ede824
+
+=== 9 docs/src/lib/registry/examples/create/dialog/dialog-with-form.svelte	emmet.txt
+20 words
+
+=== 238 docs/src/lib/registry/examples/create/dialog/dialog-with-sticky-footer.svelte	emmet.txt
+77 words
+10:54 1 56e9d1308f2703ea
+16:31 1 d6001428374c0af7
+16:33 20 8eda25fb35adc659
+23:11 1 5a81109887048b82
+23:69 1 a3c904d18d0e16d9
+24:61 2 bd4fd4948ed8ae13
+26:14 36 1ff868a8d4bc2844
+26:31 36 4eced72c9dabdae2
+27:61 36 61b5bfbae8ede824
+
+=== 8 docs/src/lib/registry/examples/create/dialog/dialog.svelte	emmet.txt
+0 words
+
+=== 162 docs/src/lib/registry/examples/create/drawer/drawer-scrollable-content.svelte	emmet.txt
+75 words
+21:11 1 e24ec58e1c6f68c4
+21:69 1 7720534efd364c08
+22:61 2 6218a050feb5c85f
+24:14 36 ff9fb4e9e1b3841d
+24:31 36 f81ce8fc8e62f030
+25:61 36 7f05e6ca94166bc6
+
+=== 162 docs/src/lib/registry/examples/create/drawer/drawer-with-sides.svelte	emmet.txt
+74 words
+27:13 1 92761c88fb768536
+27:71 1 5b92988734681210
+28:63 2 c015898fb2e4dadd
+30:22 36 ebf794bb04ff4542
+30:39 36 acf3869ee95b83b2
+31:73 36 dd20187e6009131b
+
+=== 8 docs/src/lib/registry/examples/create/drawer/drawer.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-basic.svelte	emmet.txt
+1 words
+
+=== 60 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-complex.svelte	emmet.txt
+51 words
+18:67 5 ae8c24314ec18ae5
+130:18 1 058d18a885d39935
+
+=== 234 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-in-dialog.svelte	emmet.txt
+21 words
+17:31 5 8ac401c9fb3a747b
+18:33 1 707eb3ffa967aa28
+18:40 9 10f0b0e8a68c99cb
+18:57 1 17cff988e85f602d
+18:72 1 10751586f8479b83
+23:66 5 eaf98ca886438d12
+62:39 1 e7c4bc65cbc09f7a
+63:45 1 d154c668401b0373
+64:41 1 fb2f5fd78ea5d3cf
+
+=== 9 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-avatar.svelte	emmet.txt
+11 words
+
+=== 8 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-checkboxes-icons.svelte	emmet.txt
+7 words
+
+=== 8 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-checkboxes.svelte	emmet.txt
+5 words
+
+=== 8 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-destructive.svelte	emmet.txt
+4 words
+
+=== 33 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-icons.svelte	emmet.txt
+5 words
+54:11 1 bc306a06df54a4d3
+
+=== 8 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-radio-icons.svelte	emmet.txt
+8 words
+
+=== 8 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-radio.svelte	emmet.txt
+5 words
+
+=== 33 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-shortcuts.svelte	emmet.txt
+8 words
+35:11 1 50c7a22acd8adfb1
+
+=== 8 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-submenu.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu.svelte	emmet.txt
+0 words
+
+=== 34 docs/src/lib/registry/examples/create/elevenlabs/bar-visualizer-demo.svelte	emmet.txt
+13 words
+14:13 1 b7d9183b6ac1e44c
+
+=== 8 docs/src/lib/registry/examples/create/elevenlabs/bar-visualizer.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/elevenlabs/elevenlabs.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/elevenlabs/live-waveform.svelte	emmet.txt
+0 words
+
+=== 85 docs/src/lib/registry/examples/create/elevenlabs/waveform-demo.svelte	emmet.txt
+11 words
+30:13 1 5780d6a799d39a7f
+30:30 34 bf9774deb5d911df
+30:55 1 a0c42856e6525f7b
+
+=== 35 docs/src/lib/registry/examples/create/empty/empty-basic.svelte	emmet.txt
+19 words
+12:20 19 7bcb01af9ded0cc4
+
+=== 35 docs/src/lib/registry/examples/create/empty/empty-in-card.svelte	emmet.txt
+19 words
+21:20 19 d8784c267aaaeb72
+
+=== 109 docs/src/lib/registry/examples/create/empty/empty-with-border.svelte	emmet.txt
+20 words
+13:7 1 9619e7f08446989f
+13:36 3 f503ef57147a2046
+13:49 19 0202cf1750b55642
+13:74 3 0473cae0286f1f34
+
+=== 33 docs/src/lib/registry/examples/create/empty/empty-with-icon.svelte	emmet.txt
+17 words
+21:6 2 8f3454f7955fd7cd
+
+=== 109 docs/src/lib/registry/examples/create/empty/empty-with-muted-background-alt.svelte	emmet.txt
+20 words
+13:7 1 9619e7f08446989f
+13:36 3 f503ef57147a2046
+13:49 19 0202cf1750b55642
+13:74 3 0473cae0286f1f34
+
+=== 58 docs/src/lib/registry/examples/create/empty/empty-with-muted-background.svelte	emmet.txt
+16 words
+12:6 2 4fc06930118d8e09
+12:24 3 ff72bf7ce0e49c6d
+
+=== 8 docs/src/lib/registry/examples/create/empty/empty.svelte	emmet.txt
+0 words
+
+=== 59 docs/src/lib/registry/examples/create/field/field-checkbox-fields.svelte	emmet.txt
+42 words
+11:5 45 ffd50ec147826c6c
+11:18 1 49952a2ac1a74246
+
+=== 86 docs/src/lib/registry/examples/create/field/field-horizontal-fields.svelte	emmet.txt
+27 words
+35:30 20 2326fc82a871d2d3
+68:42 20 37c8deea3304358e
+77:33 1 6983f0d0a736341a
+
+=== 388 docs/src/lib/registry/examples/create/field/field-input-fields.svelte	emmet.txt
+41 words
+10:45 34 2959fb092063e841
+16:30 20 27f696b4a8a1703d
+16:50 3 0fd2acec1e2ba5fa
+19:52 1 a43f2c84722a6438
+25:18 3 1f8984ad9488563b
+28:32 3 c0ba054fb72bcada
+31:51 34 ab80527ee439bc5d
+33:32 3 0c58938903c40df1
+33:35 1 0e1ffc15f7c8b776
+37:9 34 01d0b3cbe6a831fd
+43:49 34 5f3f15cdff6b8fc7
+45:32 3 807783bf7ea3b0b6
+48:57 3 b3ed12d1ecc7ba30
+50:32 3 38384d6aea8015e0
+50:35 1 80e531d897604e68
+
+=== 234 docs/src/lib/registry/examples/create/field/field-input-otp-fields.svelte	emmet.txt
+34 words
+13:49 1 7a60fa37f57c7c19
+35:31 1 7cc3786bff705b7e
+35:44 1 21cf3593c1ece069
+54:31 1 05f0aca9369865dd
+54:36 1 166a799484c87c91
+57:38 1 e71e891756fbde0b
+80:36 3 3e3802e46ddf80dd
+93:36 3 d427859acc4cb6a4
+93:39 1 c1e60a97b5aee313
+
+=== 359 docs/src/lib/registry/examples/create/field/field-native-select-fields.svelte	emmet.txt
+59 words
+9:61 3 5be463e4902c016a
+11:50 1 3fb92309a6fc559f
+25:32 1 6fc512a1483b7584
+29:52 3 ac4617b8e331267e
+40:42 20 ab493b6f8f801eb3
+52:35 3 20d5869e0ac747ac
+52:72 1 f3c34c82edd6ce2c
+55:65 3 dd9085db9284efe8
+57:44 3 186f819b8af16eaa
+62:32 3 e74234be754daa0c
+65:65 3 dc8da94c864543de
+67:47 3 f35ec02efe363101
+72:32 3 9ccaab7d259ed562
+72:35 1 bbdf25e9e71afc2d
+
+=== 314 docs/src/lib/registry/examples/create/field/field-radio-fields.svelte	emmet.txt
+100 words
+55:87 1 50fa6b1f1b017817
+55:89 20 f0c8390af804b4ac
+56:11 1 4cc6479175652af6
+56:23 1 69a92e8a83c06e98
+77:88 1 8f77c2e7b1d38ed4
+77:90 20 a68a71e33c7a95c2
+78:17 1 f9f732761d383e99
+78:29 1 20d4392ec09b71c3
+90:54 1 3579ebd7ef247dec
+94:54 1 7159b852fef627b7
+103:56 1 24ddc5be7a17f9dd
+107:56 1 becd462f483edf08
+
+=== 213 docs/src/lib/registry/examples/create/field/field-select-fields.svelte	emmet.txt
+23 words
+57:47 3 ab84d356d7bd59b4
+81:32 1 174c295e151e8a60
+85:52 3 472801ee3295bc9c
+98:51 3 f5bc85720391c5e5
+109:32 3 1b98c3258bfe5b68
+112:58 3 d21cb7f596a76534
+123:32 3 231c7cfe07ac787e
+123:35 1 989f592257e1d156
+
+=== 34 docs/src/lib/registry/examples/create/field/field-slider-fields.svelte	emmet.txt
+27 words
+67:36 1 5d93125d36028bbd
+
+=== 34 docs/src/lib/registry/examples/create/field/field-switch-fields.svelte	emmet.txt
+40 words
+56:37 1 70c1ca0821719e87
+
+=== 285 docs/src/lib/registry/examples/create/field/field-textarea-fields.svelte	emmet.txt
+33 words
+9:51 4 c369e14af762831a
+23:47 36 7362e1014277c0f3
+23:49 20 41102bd6682ce2c2
+30:25 9 f7b3ec2eb5f844aa
+30:31 1 c199e7d967a1d9f1
+30:55 1 81d6d6ab455131e1
+34:55 4 6ac107470bd94199
+36:32 3 50a6dbf50c2a9e38
+39:60 3 42e95f274d7ee5f2
+41:32 3 dab7aecb0bd4b2f7
+41:35 1 d78ccf0aa845bde2
+
+=== 8 docs/src/lib/registry/examples/create/field/field.svelte	emmet.txt
+0 words
+
+=== 9 docs/src/lib/registry/examples/create/github/assign-issue.svelte	emmet.txt
+10 words
+
+=== 426 docs/src/lib/registry/examples/create/github/codespaces-card.svelte	emmet.txt
+85 words
+30:43 36 03dc52915aaa6547
+30:47 1 9eb37806a9e5e3f6
+47:47 20 a4dafef0fc360818
+47:65 1 890060c871e111a8
+82:30 1 6a264cee7e976489
+125:26 11 15aab6414554cc61
+135:19 5 17a3d5778bf88130
+156:22 19 e26922dc32ba1a66
+156:75 1 11395ad552f84361
+185:25 3 6fd2c1b2d90ef47f
+185:44 1 75330b27002bb96a
+185:53 3 70d68807c99471ac
+219:62 45 795593340d92b5af
+251:43 1 534f8ef8dd03b4c1
+275:33 20 ac100ea922eda827
+275:52 1 b165094566854bbc
+
+=== 9 docs/src/lib/registry/examples/create/github/contributions-activity.svelte	emmet.txt
+65 words
+
+=== 8 docs/src/lib/registry/examples/create/github/contributors.svelte	emmet.txt
+4 words
+
+=== 8 docs/src/lib/registry/examples/create/github/github.svelte	emmet.txt
+0 words
+
+=== 86 docs/src/lib/registry/examples/create/github/navbar.svelte	emmet.txt
+24 words
+23:37 5 3c76486e5b12b5fe
+298:20 1 ec1cb11e5ad2988b
+446:13 1 9bc05d500a1f42aa
+
+=== 161 docs/src/lib/registry/examples/create/github/profile.svelte	emmet.txt
+43 words
+23:69 5 7c51c8090617fad6
+23:88 1 bb4a4249b5cf673e
+34:14 1 6d1417d12f86644f
+34:49 36 84d1e35e3bc5b0bb
+42:14 1 ce744fd1a68773df
+42:74 11 2fe7085c45e0ecd9
+
+=== 166 docs/src/lib/registry/examples/create/github/repository-toolbar.svelte	emmet.txt
+38 words
+65:9 1 18e2a643ccda2f47
+147:34 20 9096a563c551cf2c
+151:67 20 4cd95751cfbc87f3
+197:34 2 cacc216ec5e43456
+200:29 5 32d4fc59e8900a27
+200:64 36 beb7143c1c567204
+
+=== 33 docs/src/lib/registry/examples/create/home/badge-examples.svelte	emmet.txt
+4 words
+22:7 11 8ff6c52bd825089e
+
+=== 295 docs/src/lib/registry/examples/create/home/button-group-examples.svelte	emmet.txt
+49 words
+56:15 1 8596ae2dbbe4b83c
+89:11 1 8d0496d5a3f4fe86
+99:11 1 a837bdf6884f9a8c
+110:14 1 bd07ed113d6341af
+110:20 1 507ebbad8ba4b861
+208:16 1 408097b4bd6f3798
+218:14 1 913ba068fb2dc7ce
+300:30 36 39893831d00bb474
+300:69 36 8822ff16e4aed379
+300:73 1 6168cee579a7f8a9
+301:15 20 02167da009f0094c
+
+=== 84 docs/src/lib/registry/examples/create/home/empty-avatar-group.svelte	emmet.txt
+49 words
+44:17 2 a66770ee606597e3
+72:10 1 6e3100ebadaefa88
+72:32 1 ebd58ec99fd63e39
+
+=== 289 docs/src/lib/registry/examples/create/home/field-examples.svelte	emmet.txt
+56 words
+33:33 1 bf65c5b4b744449c
+33:57 3 e975303892f24f3b
+40:31 20 b0f1bcabd6c3d84e
+40:63 1 72af17c6e781953e
+40:67 1 0e81e2e23b529c8d
+51:17 20 a529aa9b46d6aef7
+63:31 1 57b3d33de07c6593
+63:35 1 3948998c69753a2b
+111:33 1 3603b1b11d332138
+120:7 45 c7c2167440c707cf
+120:20 1 737fbdf2d84484ea
+
+=== 138 docs/src/lib/registry/examples/create/home/form-example.svelte	emmet.txt
+23 words
+45:41 5 8896fdf5b137fa36
+107:35 1 88fd6c24bee3a0ff
+108:44 1 629413b0989dce9f
+113:16 1 b95af5547dfb0428
+113:33 1 65443ca8e3fa8956
+
+=== 8 docs/src/lib/registry/examples/create/home/home.svelte	emmet.txt
+0 words
+
+=== 111 docs/src/lib/registry/examples/create/home/input-group-examples.svelte	emmet.txt
+22 words
+52:29 1 4fd086996efea02a
+52:40 36 dac27fbd806c6de1
+52:42 20 5b3ef6eb5ac48066
+80:48 1 2e25f9a1cc0f8766
+
+=== 9 docs/src/lib/registry/examples/create/home/item-example.svelte	emmet.txt
+11 words
+
+=== 160 docs/src/lib/registry/examples/create/home/observability-card.svelte	emmet.txt
+31 words
+18:36 1 8de3f8f6d1c0eac4
+20:17 1 418f2fcac31f2640
+20:94 2 518e197610f866d3
+21:30 1 801cb6019a5baaad
+21:34 1 484cb327ad2d39e9
+21:42 36 3e5104396f552b8b
+
+=== 162 docs/src/lib/registry/examples/create/home/sheet-example.svelte	emmet.txt
+82 words
+29:13 1 96baa9ee92302d68
+29:71 1 a7bca62834cce784
+30:63 2 f0030f8fb3adde16
+32:22 36 4d5e13a4fc1f4f5a
+32:39 36 a836ddc00c6beb24
+33:73 36 2fbafe3480dbe8d9
+
+=== 86 docs/src/lib/registry/examples/create/home/small-form-example.svelte	emmet.txt
+44 words
+55:35 36 46694718fda9248b
+55:48 1 2056cac397b38f4a
+182:21 1 667604f787b5152c
+
+=== 186 docs/src/lib/registry/examples/create/hover-card/hover-card-in-dialog.svelte	emmet.txt
+27 words
+17:38 1 c9d6163e288e414b
+17:45 9 7b96588f5f01ae08
+17:62 1 98f2a2a2a7b51d3f
+22:65 15 470482d29ab0d64a
+30:41 20 7716f413466b14e2
+30:64 1 da1e941418bf255e
+30:71 9 39f7b840be546d5e
+
+=== 59 docs/src/lib/registry/examples/create/hover-card/hover-card-sides.svelte	emmet.txt
+10 words
+24:39 1 8a62481e7409d0c9
+24:58 1 ffe3746d95547437
+
+=== 8 docs/src/lib/registry/examples/create/hover-card/hover-card.svelte	emmet.txt
+0 words
+
+=== 59 docs/src/lib/registry/examples/create/input-group/input-group-basic.svelte	emmet.txt
+4 words
+10:50 2 01e48044997fe794
+10:56 34 436fc5690ae45bc4
+
+=== 137 docs/src/lib/registry/examples/create/input-group/input-group-in-card.svelte	emmet.txt
+15 words
+12:30 34 187d9a5aceba4400
+13:28 1 0f7128c5680d553b
+13:30 20 d5f5baa127663362
+13:49 34 3f644b635fbe1e93
+18:49 1 6301bfc20778e91b
+
+=== 544 docs/src/lib/registry/examples/create/input-group/input-group-textarea-examples.svelte	emmet.txt
+46 words
+11:64 4 c6ce8a903d71372f
+11:68 2 4fa77e345ec85130
+11:74 34 bf3ea039264f228e
+19:29 1 9e5a133c6ed6d669
+19:31 20 e9c17f87677fd962
+19:50 1 2bf8ff94653c934a
+19:56 34 8c48713534e00ce6
+30:29 1 afa0fe5825b3ab3f
+30:31 20 fe3573eb4944ff4f
+30:50 1 e2885f7551fe7ed0
+30:56 34 7213fc9296d273f8
+41:29 1 307c569b81be2099
+41:31 20 9858083fb911f3ec
+41:50 1 37331f365375b2e2
+41:56 34 102dc61a16ccb53d
+48:44 1 d7a47b4cdf2f484e
+59:29 1 93d432d75ddba3a5
+59:31 20 306ac3caff15a679
+59:50 1 70efb9c85e2b6a4c
+59:56 34 bcc42d5b37363978
+111:15 1 eaea736e875370ed
+
+=== 140 docs/src/lib/registry/examples/create/input-group/input-group-with-addons.svelte	emmet.txt
+17 words
+41:60 1 340ea957f6642874
+148:29 1 86494133e4001e72
+148:31 20 ca10850715f423f4
+148:50 1 29d8468df30263b8
+148:56 34 f7b46827c72cd0ff
+
+=== 8 docs/src/lib/registry/examples/create/input-group/input-group-with-buttons.svelte	emmet.txt
+0 words
+
+=== 165 docs/src/lib/registry/examples/create/input-group/input-group-with-kbd.svelte	emmet.txt
+18 words
+12:55 1 9e6dbae0f0ac7e6f
+70:61 1 b2a7a1fd0e726c49
+142:29 1 80beb85d445df749
+142:31 20 bfb170d8ce43471f
+142:50 1 6e8ca28f124916c3
+142:56 34 2df7aaa21262c13c
+
+=== 527 docs/src/lib/registry/examples/create/input-group/input-group-with-tooltip.svelte	emmet.txt
+48 words
+34:30 1 2ba8f4a40747945b
+34:41 36 38fc32c4176ec87b
+34:43 20 aa26f72b7101e74a
+38:29 1 d2f741ade8d15a5e
+38:31 20 e29553350bd14e36
+38:50 1 debefcf4bb4def28
+38:56 34 571ba63553dda935
+68:29 1 6449fdf9e9e3b2aa
+68:31 20 b63bbc5e0082f8be
+68:50 1 3545133e9353a938
+68:56 34 6e02e93899cc3ebc
+91:62 1 26282332c5e0627d
+112:29 1 30332d88b1916243
+112:31 20 805460463d2116f7
+112:50 1 ab670f3ddfda9f20
+112:56 34 681c992aa16670b2
+132:29 1 ba24542acd988e78
+132:31 20 0246f3997f186591
+132:50 1 2fa3898ae06c3be8
+132:56 34 247b2d9433017295
+
+=== 8 docs/src/lib/registry/examples/create/input-group/input-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/input-otp/input-otp-alphanumeric.svelte	emmet.txt
+4 words
+
+=== 8 docs/src/lib/registry/examples/create/input-otp/input-otp-disabled.svelte	emmet.txt
+0 words
+
+=== 159 docs/src/lib/registry/examples/create/input-otp/input-otp-form.svelte	emmet.txt
+29 words
+14:13 1 e5768ed19417cdbb
+14:31 1 d332a4fd779b0059
+22:59 1 c3d6fa510772004c
+32:18 1 4e692593e82004a2
+55:23 2 33b4322f1686d274
+55:65 1 acc8ba9dbf136a5e
+
+=== 33 docs/src/lib/registry/examples/create/input-otp/input-otp-four-digits.svelte	emmet.txt
+5 words
+10:39 3 eb3d65441dc7693e
+
+=== 33 docs/src/lib/registry/examples/create/input-otp/input-otp-invalid.svelte	emmet.txt
+6 words
+11:40 1 ab55fe077830ecf9
+
+=== 8 docs/src/lib/registry/examples/create/input-otp/input-otp-pattern.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/create/input-otp/input-otp-simple.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/input-otp/input-otp-with-separator.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/create/input-otp/input-otp.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/input/input-basic.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/input/input-disabled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/input/input-form.svelte	emmet.txt
+8 words
+
+=== 8 docs/src/lib/registry/examples/create/input/input-invalid.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/input/input-types.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/input/input-with-button.svelte	emmet.txt
+0 words
+
+=== 59 docs/src/lib/registry/examples/create/input/input-with-description.svelte	emmet.txt
+6 words
+10:29 20 c5d02046c7f85179
+10:49 3 15f9d90153f031ea
+
+=== 8 docs/src/lib/registry/examples/create/input/input-with-label.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/input/input-with-native-select.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/input/input-with-select.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/input/input.svelte	emmet.txt
+0 words
+
+=== 110 docs/src/lib/registry/examples/create/item/item-as-child.svelte	emmet.txt
+34 words
+23:49 1 3a25ed1a60cea79f
+41:31 1 c3f157e58d1deb88
+59:31 1 c58b5a86ad97e6ae
+61:20 11 c70dbf2d8060ff6e
+
+=== 109 docs/src/lib/registry/examples/create/item/item-footer.svelte	emmet.txt
+48 words
+10:74 3 e22973a5a8a58b1a
+10:78 1 60c6581fb419d781
+32:51 3 81f3c6af2a4fa0bd
+32:55 1 040bf0681f88f26e
+
+=== 162 docs/src/lib/registry/examples/create/item/item-group.svelte	emmet.txt
+15 words
+10:35 36 988bb9b4b83c63a1
+10:39 1 5f9ddf9eed891eea
+16:36 36 284b5e24606ad7ea
+16:40 1 2f0772db9c752c4c
+22:35 36 be09bd3b05850637
+22:39 1 5453d1d0d7cda783
+
+=== 236 docs/src/lib/registry/examples/create/item/item-header-and-footer.svelte	emmet.txt
+53 words
+13:28 1 f9d66ac993102c8d
+26:25 1 d21a89f32d3640b5
+28:14 20 e5a18ffd47a2b869
+28:29 1 e8eef69295ad390c
+28:52 3 25ee04ce88a25853
+32:57 36 a79ef3a4f902bd3b
+42:16 1 acea0638cad63048
+42:33 3 b4b0b94abb2edb04
+42:57 1 09a5e559d5e8ffc7
+
+=== 84 docs/src/lib/registry/examples/create/item/item-header.svelte	emmet.txt
+35 words
+13:5 20 1dea1a57c45e31c4
+13:60 3 111cd12ab947fb5d
+35:32 3 a623934d19eac47c
+
+=== 87 docs/src/lib/registry/examples/create/item/item-muted-group.svelte	emmet.txt
+15 words
+11:35 36 b78871e5ac408ad5
+20:36 36 2641137facc01441
+29:35 36 4c054052131ea020
+
+=== 34 docs/src/lib/registry/examples/create/item/item-muted-image.svelte	emmet.txt
+20 words
+53:68 1 d8ee4ecea5bd3b3e
+
+=== 110 docs/src/lib/registry/examples/create/item/item-muted-link.svelte	emmet.txt
+34 words
+23:49 1 3a25ed1a60cea79f
+41:31 1 c3f157e58d1deb88
+59:31 1 c58b5a86ad97e6ae
+61:20 11 c70dbf2d8060ff6e
+
+=== 9 docs/src/lib/registry/examples/create/item/item-outline-group.svelte	emmet.txt
+12 words
+
+=== 8 docs/src/lib/registry/examples/create/item/item-outline-image-extra-small.svelte	emmet.txt
+2 words
+
+=== 34 docs/src/lib/registry/examples/create/item/item-outline-image-small.svelte	emmet.txt
+20 words
+53:68 1 d8ee4ecea5bd3b3e
+
+=== 34 docs/src/lib/registry/examples/create/item/item-outline-image.svelte	emmet.txt
+20 words
+53:68 1 d8ee4ecea5bd3b3e
+
+=== 110 docs/src/lib/registry/examples/create/item/item-outline-link.svelte	emmet.txt
+34 words
+23:49 1 3a25ed1a60cea79f
+41:31 1 c3f157e58d1deb88
+59:31 1 c58b5a86ad97e6ae
+61:20 11 c70dbf2d8060ff6e
+
+=== 9 docs/src/lib/registry/examples/create/item/item-separator.svelte	emmet.txt
+11 words
+
+=== 419 docs/src/lib/registry/examples/create/item/item-variants.svelte	emmet.txt
+66 words
+35:30 9 d33c48211c8b9543
+46:29 1 1c2f6dbbe9ecc43d
+46:31 20 18a5311f5ba5bec5
+51:44 9 ed1491911d50fdcd
+53:25 20 1449f7118c9657f0
+53:64 1 e666b9c85d457d5f
+73:29 1 35c60df6e1e63dc0
+87:29 1 42ba01fb0f0b2962
+87:38 9 f5ecf0ae6aebdc07
+104:29 1 2b0d6df4e07b3c6f
+119:29 1 ef9a451c35174d9d
+119:52 9 6d0b85a47009e5c6
+121:78 1 6a8a815fb18edec0
+131:58 36 b7d5f6261767f03f
+131:62 1 b08a90aaf5344016
+131:76 1 01a6b3633115a9bd
+
+=== 34 docs/src/lib/registry/examples/create/item/item-with-image.svelte	emmet.txt
+20 words
+53:68 1 d8ee4ecea5bd3b3e
+
+=== 8 docs/src/lib/registry/examples/create/item/item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/kbd/kbd-arrow-keys.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/examples/create/kbd/kbd-basic.svelte	emmet.txt
+2 words
+9:20 25 b3e9a8c296436121
+
+=== 8 docs/src/lib/registry/examples/create/kbd/kbd-group-example.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/kbd/kbd-in-input-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/kbd/kbd-in-tooltip.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/kbd/kbd-modifier-keys.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/kbd/kbd-with-icons-and-text.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/create/kbd/kbd-with-icons.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/kbd/kbd-with-samp.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/kbd/kbd.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/label/label-disabled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/label/label-with-checkbox.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/create/label/label-with-input.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/label/label-with-textarea.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/label/label.svelte	emmet.txt
+0 words
+
+=== 58 docs/src/lib/registry/examples/create/menubar/menubar-basic.svelte	emmet.txt
+9 words
+11:12 1 21b4414cba3cb581
+19:13 1 69867beea96ba5de
+
+=== 34 docs/src/lib/registry/examples/create/menubar/menubar-destructive.svelte	emmet.txt
+11 words
+76:13 1 6c0c16fd64ffab98
+
+=== 34 docs/src/lib/registry/examples/create/menubar/menubar-format.svelte	emmet.txt
+7 words
+52:31 36 751d1b6cbd47dba7
+
+=== 159 docs/src/lib/registry/examples/create/menubar/menubar-in-dialog.svelte	emmet.txt
+21 words
+18:31 1 e2585d39375aefa5
+18:56 1 5e3d8c0fb7797ec0
+18:61 5 7db4f90beb05c643
+58:34 1 b3ab8aab70bba626
+59:40 1 afed0db55c86305a
+60:36 1 b3ec400287be3966
+
+=== 58 docs/src/lib/registry/examples/create/menubar/menubar-insert.svelte	emmet.txt
+8 words
+37:9 11 20a52550834ab80e
+47:10 1 c4284743f7e44256
+
+=== 8 docs/src/lib/registry/examples/create/menubar/menubar-with-checkboxes.svelte	emmet.txt
+9 words
+
+=== 8 docs/src/lib/registry/examples/create/menubar/menubar-with-icons.svelte	emmet.txt
+8 words
+
+=== 58 docs/src/lib/registry/examples/create/menubar/menubar-with-inset.svelte	emmet.txt
+6 words
+59:33 1 9428e9de6ce13f02
+60:39 1 0c44703324b49b31
+
+=== 33 docs/src/lib/registry/examples/create/menubar/menubar-with-radio.svelte	emmet.txt
+1 words
+20:38 1 971582c187ae4ab1
+
+=== 59 docs/src/lib/registry/examples/create/menubar/menubar-with-shortcuts.svelte	emmet.txt
+10 words
+11:12 1 21b4414cba3cb581
+17:13 1 97410d79ca967732
+
+=== 59 docs/src/lib/registry/examples/create/menubar/menubar-with-submenu.svelte	emmet.txt
+6 words
+13:30 11 bd8d25724bbdc6ce
+20:13 1 f5375366d7b13c5b
+
+=== 8 docs/src/lib/registry/examples/create/menubar/menubar.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/examples/create/native-select/native-select-basic.svelte	emmet.txt
+2 words
+7:40 20 43703e62ca8b9599
+
+=== 8 docs/src/lib/registry/examples/create/native-select/native-select-disabled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/native-select/native-select-invalid.svelte	emmet.txt
+1 words
+
+=== 59 docs/src/lib/registry/examples/create/native-select/native-select-sizes.svelte	emmet.txt
+4 words
+8:41 20 079c30634aa42fcf
+14:41 20 d2cff42c7489488c
+
+=== 34 docs/src/lib/registry/examples/create/native-select/native-select-with-field.svelte	emmet.txt
+8 words
+10:41 20 4f549bbd91a1d50a
+
+=== 33 docs/src/lib/registry/examples/create/native-select/native-select-with-groups.svelte	emmet.txt
+2 words
+7:40 20 43703e62ca8b9599
+
+=== 8 docs/src/lib/registry/examples/create/native-select/native-select.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/navigation-menu/navigation-menu-with-viewport.svelte	emmet.txt
+1 words
+
+=== 110 docs/src/lib/registry/examples/create/navigation-menu/navigation-menu-without-viewport.svelte	emmet.txt
+20 words
+25:68 36 ffa2f8900be96580
+25:72 1 c4ee58e6db9b54ed
+31:64 1 2b9af1639461c480
+67:13 1 ec3b8eca966ffaf4
+
+=== 8 docs/src/lib/registry/examples/create/navigation-menu/navigation-menu.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/pagination/pagination-basic.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/pagination/pagination-simple.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/pagination/pagination-with-select.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/pagination/pagination.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/examples/create/popover/popover-alignments.svelte	emmet.txt
+6 words
+22:65 1 17129ad8b129d78a
+
+=== 83 docs/src/lib/registry/examples/create/popover/popover-basic.svelte	emmet.txt
+6 words
+16:32 1 a933bb9331478786
+16:47 3 60bd0a284091a947
+16:51 1 796fe52b36830bdf
+
+=== 186 docs/src/lib/registry/examples/create/popover/popover-in-dialog.svelte	emmet.txt
+24 words
+17:33 1 fa169a6d9f967f1c
+17:40 9 8370db25baadb097
+17:57 1 5aeca6364345f104
+27:31 36 721f148dac5c3573
+29:36 20 67afdbd6e6a073a4
+29:54 1 70a2b2fa19ed8a15
+29:61 9 354ef1eed08c8bd3
+
+=== 83 docs/src/lib/registry/examples/create/popover/popover-with-form.svelte	emmet.txt
+6 words
+18:32 1 e93054af78524037
+18:47 3 1c1e3aa326bce9d0
+18:51 1 8a32fd63fb331ff6
+
+=== 8 docs/src/lib/registry/examples/create/popover/popover.svelte	emmet.txt
+0 words
+
+=== 59 docs/src/lib/registry/examples/create/preview-02/cards/account-access.svelte	emmet.txt
+16 words
+12:63 1 0dc456a1b76ec723
+17:50 1 85e7cd4bcaaf276d
+
+=== 8 docs/src/lib/registry/examples/create/preview-02/cards/card-overview.svelte	emmet.txt
+8 words
+
+=== 109 docs/src/lib/registry/examples/create/preview-02/cards/claimable-balance.svelte	emmet.txt
+29 words
+37:20 1 88e92af4283a2ad4
+37:56 5 4e1a170095e647a8
+37:83 3 cf94ea3a9ff6b2a3
+38:22 1 90efa9cd36e0be98
+
+=== 34 docs/src/lib/registry/examples/create/preview-02/cards/contribution-history.svelte	emmet.txt
+17 words
+78:15 1 0401843038e4060b
+
+=== 34 docs/src/lib/registry/examples/create/preview-02/cards/cover-art.svelte	emmet.txt
+11 words
+20:12 1 def91926e65c544f
+
+=== 8 docs/src/lib/registry/examples/create/preview-02/cards/dividend-income.svelte	emmet.txt
+8 words
+
+=== 34 docs/src/lib/registry/examples/create/preview-02/cards/empty-connect-bank.svelte	emmet.txt
+13 words
+22:9 11 9147e62d8eb81a54
+
+=== 34 docs/src/lib/registry/examples/create/preview-02/cards/empty-distribute-track.svelte	emmet.txt
+16 words
+22:75 1 115cb6b6ec57c938
+
+=== 9 docs/src/lib/registry/examples/create/preview-02/cards/empty-explore-catalog.svelte	emmet.txt
+13 words
+
+=== 8 docs/src/lib/registry/examples/create/preview-02/cards/faq.svelte	emmet.txt
+2 words
+
+=== 32 docs/src/lib/registry/examples/create/preview-02/cards/front-door.svelte	emmet.txt
+4 words
+9:34 1 161d14e6a95cef67
+
+=== 209 docs/src/lib/registry/examples/create/preview-02/cards/index-investing.svelte	emmet.txt
+48 words
+7:34 3 1c93f821859f306c
+11:81 1 0104608d3cb783a4
+12:14 1 1d7d31079dde5ca4
+12:18 1 9a4970f90cc7dfb1
+13:52 1 211f5c9a6823e48d
+13:62 1 e75e3435f8f3a7f0
+13:64 20 f3abf5ee20c91b07
+14:23 1 b72ab6a7cc3da1b1
+
+=== 8 docs/src/lib/registry/examples/create/preview-02/cards/kitchen-island.svelte	emmet.txt
+4 words
+
+=== 8 docs/src/lib/registry/examples/create/preview-02/cards/loading-card.svelte	emmet.txt
+0 words
+
+=== 34 docs/src/lib/registry/examples/create/preview-02/cards/new-milestone.svelte	emmet.txt
+18 words
+9:19 20 b6e2c21d754679fd
+
+=== 8 docs/src/lib/registry/examples/create/preview-02/cards/notification-settings.svelte	emmet.txt
+9 words
+
+=== 86 docs/src/lib/registry/examples/create/preview-02/cards/payments.svelte	emmet.txt
+33 words
+65:48 1 f851305d8c2db17e
+92:33 20 c0db9aac7dd55d0c
+92:55 20 4e726fe7cdcd7f0e
+
+=== 85 docs/src/lib/registry/examples/create/preview-02/cards/payout-threshold.svelte	emmet.txt
+17 words
+24:11 1 105dd2a35d80ba27
+24:45 20 58548f14e3f29a7e
+24:55 1 9cd3c5355fb4a0c1
+
+=== 8 docs/src/lib/registry/examples/create/preview-02/cards/power-usage.svelte	emmet.txt
+7 words
+
+=== 9 docs/src/lib/registry/examples/create/preview-02/cards/preferences.svelte	emmet.txt
+25 words
+
+=== 110 docs/src/lib/registry/examples/create/preview-02/cards/qr-connect.svelte	emmet.txt
+19 words
+30:11 1 1e964d9ef03c5984
+30:29 1 0c20e9249efe15f5
+30:48 1 f14e7a905dc995e0
+30:56 11 09a57632b60df37c
+
+=== 9 docs/src/lib/registry/examples/create/preview-02/cards/receiving-method.svelte	emmet.txt
+14 words
+
+=== 138 docs/src/lib/registry/examples/create/preview-02/cards/recent-transactions.svelte	emmet.txt
+29 words
+58:39 1 d88d5305ea09790f
+106:39 1 aef0b7a17f5f0f8c
+154:39 1 20492db594fd5df9
+202:39 1 8b5ed6e1fb8fcaee
+250:39 1 076ecac584b9892d
+
+=== 8 docs/src/lib/registry/examples/create/preview-02/cards/release-catalog.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/preview-02/cards/roller-shades.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/preview-02/cards/savings-progress.svelte	emmet.txt
+4 words
+
+=== 135 docs/src/lib/registry/examples/create/preview-02/cards/savings-targets.svelte	emmet.txt
+44 words
+14:42 3 8b58e626f3779c42
+55:20 10 2e082c37666dd380
+55:37 3 2480922b466e6353
+81:52 1 f896ca21d25745ed
+98:14 5 0b65086a52d298bb
+
+=== 35 docs/src/lib/registry/examples/create/preview-02/cards/sidebar-nav.svelte	emmet.txt
+20 words
+223:21 1 e91a2687ac03931a
+
+=== 8 docs/src/lib/registry/examples/create/preview-02/cards/social-links.svelte	emmet.txt
+6 words
+
+=== 8 docs/src/lib/registry/examples/create/preview-02/cards/stock-performance.svelte	emmet.txt
+5 words
+
+=== 61 docs/src/lib/registry/examples/create/preview-02/cards/syncing-state.svelte	emmet.txt
+14 words
+16:26 36 90650cae9fa08445
+16:73 20 ab4584a2a860d0f5
+
+=== 9 docs/src/lib/registry/examples/create/preview-02/cards/transfer-funds.svelte	emmet.txt
+16 words
+
+=== 35 docs/src/lib/registry/examples/create/preview-02/cards/upcoming-payments.svelte	emmet.txt
+16 words
+13:28 20 cf91cfcf54d761ef
+
+=== 8 docs/src/lib/registry/examples/create/preview-02/preview-02.svelte	emmet.txt
+0 words
+
+=== 186 docs/src/lib/registry/examples/create/preview/cards/activate-agent-dialog.svelte	emmet.txt
+58 words
+15:14 1 99652ebef96cd306
+15:34 38 9d0ad0f8858e8cbe
+57:52 36 607901890d909b6f
+76:46 3 c37649a5b7c4c981
+86:7 1 803801bb748725c5
+86:25 36 db6d65ffc4a862ee
+86:55 3 69e5f732eb31db73
+
+=== 8 docs/src/lib/registry/examples/create/preview/cards/analytics-card.svelte	emmet.txt
+3 words
+
+=== 59 docs/src/lib/registry/examples/create/preview/cards/anomaly-alert.svelte	emmet.txt
+15 words
+10:32 3 1306f1bfcde868a9
+12:44 3 243bc334054f0a6f
+
+=== 9 docs/src/lib/registry/examples/create/preview/cards/assign-issue.svelte	emmet.txt
+10 words
+
+=== 33 docs/src/lib/registry/examples/create/preview/cards/bar-chart-card.svelte	emmet.txt
+9 words
+36:46 1 8561746c6d89ac8b
+
+=== 34 docs/src/lib/registry/examples/create/preview/cards/bar-visualizer-card.svelte	emmet.txt
+13 words
+12:12 1 7a3a1ea92645ab5c
+
+=== 9 docs/src/lib/registry/examples/create/preview/cards/book-appointment.svelte	emmet.txt
+19 words
+
+=== 426 docs/src/lib/registry/examples/create/preview/cards/codespaces-card.svelte	emmet.txt
+82 words
+28:42 36 5a391f871e8e0c0d
+28:46 1 7ab43be132f986b1
+45:46 20 0970a091360f3d6b
+45:64 1 5593c98119979c1b
+71:29 1 fb7f70f74327d68d
+114:25 11 08d0c99fc01a3b7e
+124:18 5 fd3956b292e91906
+145:16 19 b55053c2d15e1f80
+145:69 1 635b2da35fbffc4a
+172:24 3 57d7e2bdb2bf68dc
+172:43 1 67ac6f0080c760ea
+172:52 3 618f912c0eaff4e1
+206:61 45 d638a8e1acc8a750
+238:42 1 9317aa45bb063307
+258:32 20 c52d30d508d098ec
+258:51 1 e7245aee749842f5
+
+=== 9 docs/src/lib/registry/examples/create/preview/cards/contributions-activity.svelte	emmet.txt
+39 words
+
+=== 8 docs/src/lib/registry/examples/create/preview/cards/contributors.svelte	emmet.txt
+4 words
+
+=== 8 docs/src/lib/registry/examples/create/preview/cards/environment-variables.svelte	emmet.txt
+4 words
+
+=== 34 docs/src/lib/registry/examples/create/preview/cards/feedback-form.svelte	emmet.txt
+4 words
+15:44 20 8a88c652ac95cdf0
+
+=== 9 docs/src/lib/registry/examples/create/preview/cards/file-upload.svelte	emmet.txt
+12 words
+
+=== 161 docs/src/lib/registry/examples/create/preview/cards/github-profile.svelte	emmet.txt
+43 words
+21:68 5 d000f4b6af77914a
+21:87 1 68781e98cae65e43
+32:13 1 5bb38e8dc260723e
+32:48 36 4aee205731140eea
+40:13 1 34f048182f01ee77
+40:73 11 6611b2835ce0bf70
+
+=== 8 docs/src/lib/registry/examples/create/preview/cards/icon-preview-grid.svelte	emmet.txt
+0 words
+
+=== 59 docs/src/lib/registry/examples/create/preview/cards/invite-team.svelte	emmet.txt
+11 words
+66:6 1 f8b3a1b2d5722c1c
+70:54 11 ea686b172e4ce0e6
+
+=== 33 docs/src/lib/registry/examples/create/preview/cards/invoice.svelte	emmet.txt
+7 words
+27:31 1 0229c1cc5084ecfd
+
+=== 85 docs/src/lib/registry/examples/create/preview/cards/live-waveform.svelte	emmet.txt
+11 words
+28:12 1 9a89e6345de7a933
+28:29 34 cc8b67bcf8a90cb0
+28:54 1 3c34ce5e0ede0951
+
+=== 9 docs/src/lib/registry/examples/create/preview/cards/no-team-members.svelte	emmet.txt
+10 words
+
+=== 109 docs/src/lib/registry/examples/create/preview/cards/not-found.svelte	emmet.txt
+19 words
+15:8 1 ffbd06a3b9df8ec0
+15:32 3 4a3bbf71cef5f712
+15:40 19 8d65e798bb9f20d9
+15:65 3 0833f02ee8c9ebf4
+
+=== 160 docs/src/lib/registry/examples/create/preview/cards/observability-card.svelte	emmet.txt
+31 words
+16:35 1 1574554564081097
+18:16 1 d947b624281cfa19
+18:93 2 d956e357e753e1d7
+19:29 1 5733c9c768cd296b
+19:33 1 f3ef728c3812e652
+19:41 36 0c0d6e64071b5b1a
+
+=== 8 docs/src/lib/registry/examples/create/preview/cards/pie-chart-card.svelte	emmet.txt
+4 words
+
+=== 8 docs/src/lib/registry/examples/create/preview/cards/report-bug.svelte	emmet.txt
+9 words
+
+=== 159 docs/src/lib/registry/examples/create/preview/cards/shipping-address.svelte	emmet.txt
+12 words
+27:30 1 4ffd643fb2410c2b
+33:53 1 f0dc2a6d3f97d932
+61:45 1 df9625072cdd234a
+80:64 1 258563fe4eee7713
+80:80 1 63d35e767cc4dd86
+86:48 1 e78352e09c1184ed
+
+=== 8 docs/src/lib/registry/examples/create/preview/cards/shortcuts.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/create/preview/cards/skeleton-loading.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/preview/cards/sleep-report.svelte	emmet.txt
+5 words
+
+=== 85 docs/src/lib/registry/examples/create/preview/cards/style-overview.svelte	emmet.txt
+17 words
+32:67 1 3f9d46885ec74d41
+32:69 20 2172b09e26c3478c
+32:84 1 904823e640dd2808
+
+=== 184 docs/src/lib/registry/examples/create/preview/cards/typography-specimen.svelte	emmet.txt
+41 words
+47:4 20 5887acbbf86d57b7
+47:11 1 139a7520e288409d
+47:16 1 dc232f544d0a385d
+47:22 1 1c03c333945920c8
+47:38 1 79df4bae8f252f27
+47:72 1 c92b1f387d0bac59
+64:47 1 fd0c7842c283244d
+
+=== 86 docs/src/lib/registry/examples/create/preview/cards/ui-elements.svelte	emmet.txt
+38 words
+104:9 1 f9d822027eb3a4e9
+104:31 1 3660edb9a6d8a240
+133:33 1 12c89b6ea2407a22
+
+=== 34 docs/src/lib/registry/examples/create/preview/cards/usage-card.svelte	emmet.txt
+4 words
+17:54 36 e9c6d223fb561843
+
+=== 8 docs/src/lib/registry/examples/create/preview/cards/visitors.svelte	emmet.txt
+5 words
+
+=== 58 docs/src/lib/registry/examples/create/preview/cards/weekly-fitness-summary.svelte	emmet.txt
+8 words
+17:36 1 d2f2224663773fa4
+36:37 1 83863204ca087d0e
+
+=== 8 docs/src/lib/registry/examples/create/preview/preview.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/progress/progress-bar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/progress/progress-controlled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/progress/progress-file-upload-list.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/progress/progress-with-label.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/create/progress/progress.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/radio-group/radio-group-basic.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/radio-group/radio-group-disabled.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/create/radio-group/radio-group-grid.svelte	emmet.txt
+0 words
+
+=== 9 docs/src/lib/registry/examples/create/radio-group/radio-group-invalid.svelte	emmet.txt
+12 words
+
+=== 34 docs/src/lib/registry/examples/create/radio-group/radio-group-with-descriptions.svelte	emmet.txt
+10 words
+12:49 1 9e6c942208c42fea
+
+=== 8 docs/src/lib/registry/examples/create/radio-group/radio-group-with-field-set.svelte	emmet.txt
+5 words
+
+=== 8 docs/src/lib/registry/examples/create/radio-group/radio-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/resizable/resizable-controlled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/resizable/resizable-horizontal.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/resizable/resizable-nested.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/resizable/resizable-vertical.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/resizable/resizable-with-handle.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/resizable/resizable.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/scroll-area/scroll-area-horizontal.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/scroll-area/scroll-area-vertical.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/scroll-area/scroll-area.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/select/select-basic.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/select/select-disabled.svelte	emmet.txt
+0 words
+
+=== 84 docs/src/lib/registry/examples/create/select/select-in-dialog.svelte	emmet.txt
+9 words
+30:31 1 fcda0fe3939e6bb9
+30:38 3 c4146b9181ba21fa
+30:56 20 14da387c99b977b3
+
+=== 8 docs/src/lib/registry/examples/create/select/select-inline.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/create/select/select-invalid.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/create/select/select-item-aligned.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/select/select-large-list.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/select/select-multiple.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/select/select-plan.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/select/select-sizes.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/select/select-with-button.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/examples/create/select/select-with-field.svelte	emmet.txt
+7 words
+34:56 1 611fa5c838843d4e
+
+=== 8 docs/src/lib/registry/examples/create/select/select-with-groups.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/select/select-with-icons.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/select/select.svelte	emmet.txt
+0 words
+
+=== 83 docs/src/lib/registry/examples/create/separator/separator-horizontal.svelte	emmet.txt
+19 words
+9:56 3 d3fdbfd15f9316cc
+13:4 20 cc732c363b2b042a
+13:56 1 c6ffe2c59a641479
+
+=== 8 docs/src/lib/registry/examples/create/separator/separator-in-list.svelte	emmet.txt
+6 words
+
+=== 8 docs/src/lib/registry/examples/create/separator/separator-vertical-menu.svelte	emmet.txt
+7 words
+
+=== 8 docs/src/lib/registry/examples/create/separator/separator-vertical.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/separator/separator.svelte	emmet.txt
+0 words
+
+=== 287 docs/src/lib/registry/examples/create/sheet/sheet-no-close-button.svelte	emmet.txt
+24 words
+10:56 9 ed9ba257c7648a91
+15:32 9 403be508a126d2ed
+17:23 19 bfe12a3db2815f2e
+17:30 20 7a0aa9ddbd962efa
+17:43 9 8a780d0a8c3a23ef
+17:46 36 4e6164adacdb064b
+17:50 1 eba6b0fede2ba12a
+17:60 1 cf998a8630a210a2
+17:76 1 b1b2e0778eab8029
+18:14 1 37a9ab1011e03124
+18:21 9 e04be16ec5f6a5b7
+
+=== 9 docs/src/lib/registry/examples/create/sheet/sheet-with-form.svelte	emmet.txt
+13 words
+
+=== 162 docs/src/lib/registry/examples/create/sheet/sheet-with-sides.svelte	emmet.txt
+82 words
+29:13 1 96baa9ee92302d68
+29:71 1 a7bca62834cce784
+30:63 2 f0030f8fb3adde16
+32:22 36 4d5e13a4fc1f4f5a
+32:39 36 a836ddc00c6beb24
+33:73 36 2fbafe3480dbe8d9
+
+=== 8 docs/src/lib/registry/examples/create/sheet/sheet.svelte	emmet.txt
+0 words
+
+=== 61 docs/src/lib/registry/examples/create/sidebar-floating/sidebar-floating.svelte	emmet.txt
+13 words
+209:13 1 cc9f7bdddb4515fe
+209:51 1 7650aa58638f16e4
+
+=== 34 docs/src/lib/registry/examples/create/sidebar-icon/sidebar-icon.svelte	emmet.txt
+1 words
+324:34 1 3dd60ac252f8edc2
+
+=== 8 docs/src/lib/registry/examples/create/sidebar-inset/sidebar-inset.svelte	emmet.txt
+0 words
+
+=== 34 docs/src/lib/registry/examples/create/sidebar/sidebar.svelte	emmet.txt
+1 words
+175:10 2 ce4d7bcd109d94df
+
+=== 8 docs/src/lib/registry/examples/create/skeleton/skeleton-avatar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/skeleton/skeleton-card.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/skeleton/skeleton-form.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/skeleton/skeleton-table.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/skeleton/skeleton-text.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/skeleton/skeleton.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/slider/slider-basic.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/slider/slider-controlled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/slider/slider-disabled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/slider/slider-multiple.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/slider/slider-range.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/slider/slider-vertical.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/slider/slider.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/sonner/sonner-basic.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/sonner/sonner-with-description.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/sonner/sonner.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/spinner/spinner-basic.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/spinner/spinner-in-badges.svelte	emmet.txt
+4 words
+
+=== 8 docs/src/lib/registry/examples/create/spinner/spinner-in-buttons.svelte	emmet.txt
+3 words
+
+=== 35 docs/src/lib/registry/examples/create/spinner/spinner-in-empty.svelte	emmet.txt
+19 words
+16:20 19 e1e1b0d101cb73ee
+
+=== 8 docs/src/lib/registry/examples/create/spinner/spinner-in-input-group.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/create/spinner/spinner.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/switch/switch-basic.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/create/switch/switch-disabled.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/switch/switch-sizes.svelte	emmet.txt
+0 words
+
+=== 59 docs/src/lib/registry/examples/create/switch/switch-with-description.svelte	emmet.txt
+15 words
+12:13 1 01915fd8468ee8ab
+12:69 1 53c8d9c8352b3e78
+
+=== 8 docs/src/lib/registry/examples/create/switch/switch.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/table/table-basic.svelte	emmet.txt
+5 words
+
+=== 8 docs/src/lib/registry/examples/create/table/table-simple.svelte	emmet.txt
+3 words
+
+=== 83 docs/src/lib/registry/examples/create/table/table-with-actions.svelte	emmet.txt
+6 words
+33:40 5 f542efc66a062785
+61:40 5 c2db89ff76c2dec4
+89:40 5 56ba782dd0c0df36
+
+=== 34 docs/src/lib/registry/examples/create/table/table-with-badges.svelte	emmet.txt
+10 words
+38:8 36 1f928b384f5a6452
+
+=== 8 docs/src/lib/registry/examples/create/table/table-with-footer.svelte	emmet.txt
+5 words
+
+=== 8 docs/src/lib/registry/examples/create/table/table-with-input.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/create/table/table-with-select.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/table/table.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/tabs/tabs-basic.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/tabs/tabs-disabled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/tabs/tabs-icon-only.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/tabs/tabs-line-disabled.svelte	emmet.txt
+0 words
+
+=== 9 docs/src/lib/registry/examples/create/tabs/tabs-line-with-content.svelte	emmet.txt
+22 words
+
+=== 8 docs/src/lib/registry/examples/create/tabs/tabs-line.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/tabs/tabs-multiple.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/tabs/tabs-variants-comparison.svelte	emmet.txt
+0 words
+
+=== 86 docs/src/lib/registry/examples/create/tabs/tabs-vertical.svelte	emmet.txt
+50 words
+19:59 20 e296fe75eed62099
+19:66 1 ec9dd4bde23d45ab
+19:82 20 c8839fce224afb95
+
+=== 9 docs/src/lib/registry/examples/create/tabs/tabs-with-content.svelte	emmet.txt
+22 words
+
+=== 34 docs/src/lib/registry/examples/create/tabs/tabs-with-dropdown.svelte	emmet.txt
+20 words
+44:39 1 3421a006f2d73ece
+
+=== 32 docs/src/lib/registry/examples/create/tabs/tabs-with-icons.svelte	emmet.txt
+2 words
+27:8 1 5109c480956b2dc8
+
+=== 34 docs/src/lib/registry/examples/create/tabs/tabs-with-input-and-button.svelte	emmet.txt
+19 words
+23:39 1 1d0497c30627db0d
+
+=== 8 docs/src/lib/registry/examples/create/tabs/tabs.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/textarea/textarea-basic.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/textarea/textarea-disabled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/textarea/textarea-invalid.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/textarea/textarea-with-description.svelte	emmet.txt
+7 words
+
+=== 8 docs/src/lib/registry/examples/create/textarea/textarea-with-label.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/textarea/textarea.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group-basic.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group-date-range.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group-filter.svelte	emmet.txt
+0 words
+
+=== 58 docs/src/lib/registry/examples/create/toggle-group/toggle-group-font-weight-selector.svelte	emmet.txt
+7 words
+48:13 1 a12ec5a5596abc05
+48:18 1 a6a13b4c8acca3c1
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group-outline-with-icons.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group-outline.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group-sizes.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group-sort.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group-spacing.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group-vertical-outline-with-icons.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group-vertical-outline.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group-vertical-with-spacing.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group-vertical.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group-with-icons.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group-with-input-and-select.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle-group/toggle-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle/toggle-basic.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle/toggle-disabled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle/toggle-outline.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle/toggle-sizes.svelte	emmet.txt
+0 words
+
+=== 83 docs/src/lib/registry/examples/create/toggle/toggle-with-button-icon-text.svelte	emmet.txt
+6 words
+19:10 9 4c6bfd5d7926c54f
+42:10 9 f2b43d0576b00eae
+65:10 9 1309cb81a2ab8683
+
+=== 8 docs/src/lib/registry/examples/create/toggle/toggle-with-button-icon.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle/toggle-with-button-text.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle/toggle-with-icon.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/create/toggle/toggle.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/create/tooltip/tooltip-basic.svelte	emmet.txt
+3 words
+
+=== 33 docs/src/lib/registry/examples/create/tooltip/tooltip-disabled.svelte	emmet.txt
+4 words
+16:21 1 3ad1beaa404cc435
+
+=== 8 docs/src/lib/registry/examples/create/tooltip/tooltip-formatted.svelte	emmet.txt
+4 words
+
+=== 109 docs/src/lib/registry/examples/create/tooltip/tooltip-long-content.svelte	emmet.txt
+22 words
+14:48 1 619966a49023af01
+14:52 1 bbf460c0526b3ef5
+14:61 2 c65842d332bcf304
+15:12 1 c01257901fd60ba5
+
+=== 33 docs/src/lib/registry/examples/create/tooltip/tooltip-on-link.svelte	emmet.txt
+6 words
+20:23 1 f3f2741dcdcbbb66
+
+=== 8 docs/src/lib/registry/examples/create/tooltip/tooltip-sides.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/tooltip/tooltip-with-icon.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/create/tooltip/tooltip-with-keyboard.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/create/tooltip/tooltip.svelte	emmet.txt
+0 words
+
+=== 135 docs/src/lib/registry/examples/create/vercel/activate-agent-dialog.svelte	emmet.txt
+36 words
+42:16 1 46f7de55dc37e2af
+42:36 38 f887ed3260d56802
+89:9 1 cb735c928206fee3
+89:27 36 9d14d23aa63db1f8
+89:57 3 9429b1ea7c8cc1cc
+
+=== 8 docs/src/lib/registry/examples/create/vercel/analytics-card.svelte	emmet.txt
+3 words
+
+=== 59 docs/src/lib/registry/examples/create/vercel/anomaly-alert.svelte	emmet.txt
+15 words
+12:33 3 b96dcbc4dd78ea48
+14:45 3 f7495d51e2fd9693
+
+=== 9 docs/src/lib/registry/examples/create/vercel/billing-list.svelte	emmet.txt
+12 words
+
+=== 8 docs/src/lib/registry/examples/create/vercel/circular-gauge.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/examples/create/vercel/deployment-filter.svelte	emmet.txt
+5 words
+76:13 3 1aa64f9fe279f9ef
+
+=== 60 docs/src/lib/registry/examples/create/vercel/feedback-form.svelte	emmet.txt
+25 words
+17:45 20 0ab92eb12faab9a0
+25:13 1 6be96301cdf60a77
+
+=== 160 docs/src/lib/registry/examples/create/vercel/observability-card.svelte	emmet.txt
+31 words
+18:36 1 8de3f8f6d1c0eac4
+20:17 1 418f2fcac31f2640
+20:94 2 518e197610f866d3
+21:30 1 801cb6019a5baaad
+21:34 1 484cb327ad2d39e9
+21:42 36 3e5104396f552b8b
+
+=== 34 docs/src/lib/registry/examples/create/vercel/usage-card.svelte	emmet.txt
+4 words
+63:55 36 ce9c0c4ea77d234f
+
+=== 8 docs/src/lib/registry/examples/create/vercel/vercel.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/dark-mode-dropdown-menu.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/dark-mode-light-switch.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/data-table-demo.svelte	emmet.txt
+7 words
+
+=== 58 docs/src/lib/registry/examples/data-table/data-table-actions.svelte	emmet.txt
+7 words
+12:35 5 1691c3daf929a3f0
+26:41 1 5158cdd7ca3512f8
+
+=== 8 docs/src/lib/registry/examples/data-table/data-table-checkbox.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/data-table/data-table-email-button.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/date-picker-demo.svelte	emmet.txt
+0 words
+
+=== 34 docs/src/lib/registry/examples/date-picker-form.svelte	emmet.txt
+11 words
+86:43 1 6d51921bd3115e68
+
+=== 8 docs/src/lib/registry/examples/date-picker-with-presets.svelte	emmet.txt
+0 words
+
+=== 34 docs/src/lib/registry/examples/date-picker-with-range.svelte	emmet.txt
+4 words
+43:10 20 73f091aafee4107b
+
+=== 61 docs/src/lib/registry/examples/dialog-close-button.svelte	emmet.txt
+11 words
+11:27 11 ab7afcba5befda14
+12:47 11 e99e49cdcf483e54
+
+=== 9 docs/src/lib/registry/examples/dialog-demo.svelte	emmet.txt
+16 words
+
+=== 8 docs/src/lib/registry/examples/drawer-demo.svelte	emmet.txt
+6 words
+
+=== 9 docs/src/lib/registry/examples/drawer-dialog.svelte	emmet.txt
+28 words
+
+=== 162 docs/src/lib/registry/examples/drawer-direction.svelte	emmet.txt
+74 words
+24:12 1 48e549b59b79e46d
+24:70 1 45f3b30cb4b093c9
+25:62 2 3868b3aa700d0dba
+27:15 36 c36a290ab9cad955
+27:32 36 280440adc2de373d
+28:62 36 eea22027562a278b
+
+=== 8 docs/src/lib/registry/examples/dropdown-menu-checkboxes.svelte	emmet.txt
+3 words
+
+=== 34 docs/src/lib/registry/examples/dropdown-menu-demo.svelte	emmet.txt
+11 words
+54:10 1 90cf8b0463c158aa
+
+=== 161 docs/src/lib/registry/examples/dropdown-menu-dialog.svelte	emmet.txt
+31 words
+21:73 1 1bc22468e748b165
+33:13 20 20a298d497b68de3
+33:22 3 8dc8da3f1d2bbdb1
+53:38 1 24f375f7697b471a
+53:43 11 e6ec6711d37bcdb9
+57:36 1 6e398e97e477047f
+
+=== 8 docs/src/lib/registry/examples/dropdown-menu-radio-group.svelte	emmet.txt
+1 words
+
+=== 85 docs/src/lib/registry/examples/empty-avatar-demo.svelte	emmet.txt
+19 words
+16:15 1 db600056dbbbc42f
+16:42 1 9cb4dbba7358908f
+16:50 20 4f3efc14d5419056
+
+=== 9 docs/src/lib/registry/examples/empty-avatar-group-demo.svelte	emmet.txt
+11 words
+
+=== 9 docs/src/lib/registry/examples/empty-background-demo.svelte	emmet.txt
+10 words
+
+=== 35 docs/src/lib/registry/examples/empty-demo.svelte	emmet.txt
+19 words
+14:14 19 0b154bbc8e799b93
+
+=== 9 docs/src/lib/registry/examples/empty-outline-demo.svelte	emmet.txt
+13 words
+
+=== 131 docs/src/lib/registry/examples/field-checkbox-demo.svelte	emmet.txt
+47 words
+8:56 1 7e324d1389fa6b99
+9:32 1 65b5546ed119083d
+9:62 1 c815c9c0286d3f94
+45:41 5 8896fdf5b137fa36
+45:81 1 f8a82a7e7609031c
+
+=== 158 docs/src/lib/registry/examples/field-demo.svelte	emmet.txt
+25 words
+17:43 5 b774723946bac5f3
+82:33 1 115c7eac34131590
+84:8 1 b46c32beefa82ac3
+84:24 1 9efb72063f92a5fb
+90:14 1 90d689168fcefa84
+90:31 1 d9cbde213825ed8b
+
+=== 9 docs/src/lib/registry/examples/field-field-group-demo.svelte	emmet.txt
+27 words
+
+=== 83 docs/src/lib/registry/examples/field-field-set-demo.svelte	emmet.txt
+10 words
+8:41 1 c446201e1fb29a8b
+11:44 1 24117bc4f23db7d2
+20:39 1 b013b586628cfbdf
+
+=== 60 docs/src/lib/registry/examples/field-input-demo.svelte	emmet.txt
+12 words
+11:31 20 c4633109ee94911c
+11:51 3 08980bb2a8860417
+
+=== 60 docs/src/lib/registry/examples/field-input.svelte	emmet.txt
+12 words
+11:31 20 c4633109ee94911c
+11:51 3 08980bb2a8860417
+
+=== 9 docs/src/lib/registry/examples/field-radio-demo.svelte	emmet.txt
+10 words
+
+=== 85 docs/src/lib/registry/examples/field-responsive-layout-demo.svelte	emmet.txt
+22 words
+11:29 36 a36d96130a798820
+17:51 3 00d9cf7a206b6fb6
+26:14 1 f4efb65726976f9b
+
+=== 33 docs/src/lib/registry/examples/field-select-demo.svelte	emmet.txt
+6 words
+35:51 5 1a6661aa72fb1ba7
+
+=== 236 docs/src/lib/registry/examples/field-switch-demo.svelte	emmet.txt
+22 words
+10:23 1 c3bcfa0951b0b574
+10:42 2 00615238138b8752
+10:49 1 ac3ce25f2d8a2b25
+10:60 20 cabd4183d605df86
+10:71 1 daecd81a5ea0efd2
+10:87 1 a2d399d453a8e78e
+10:93 20 ecc5cbe4cb57d3dd
+11:12 1 3f76d8b9dbdfb8f6
+11:17 1 94d65001364fabc4
+
+=== 8 docs/src/lib/registry/examples/field-textarea-demo.svelte	emmet.txt
+5 words
+
+=== 33 docs/src/lib/registry/examples/form-demo.svelte	emmet.txt
+5 words
+38:27 1 c6f8adc88de39149
+
+=== 8 docs/src/lib/registry/examples/hover-card-demo.svelte	emmet.txt
+7 words
+
+=== 8 docs/src/lib/registry/examples/input-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/input-disabled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/input-file.svelte	emmet.txt
+0 words
+
+=== 34 docs/src/lib/registry/examples/input-group-button-demo.svelte	emmet.txt
+13 words
+44:45 1 e246197700017127
+
+=== 8 docs/src/lib/registry/examples/input-group-button-group-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/input-group-custom-input-demo.svelte	emmet.txt
+0 words
+
+=== 85 docs/src/lib/registry/examples/input-group-demo.svelte	emmet.txt
+7 words
+34:28 1 5356251cb315e01e
+34:39 36 a3817f7ac552fdd1
+34:41 20 e5f5da9feff290dd
+
+=== 33 docs/src/lib/registry/examples/input-group-dropdown-demo.svelte	emmet.txt
+5 words
+34:19 1 05f286fd6b1471ba
+
+=== 8 docs/src/lib/registry/examples/input-group-icon-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/input-group-label-demo.svelte	emmet.txt
+6 words
+
+=== 33 docs/src/lib/registry/examples/input-group-spinner-demo.svelte	emmet.txt
+1 words
+32:64 1 0e212edd6f6aabe9
+
+=== 8 docs/src/lib/registry/examples/input-group-text-demo.svelte	emmet.txt
+2 words
+
+=== 33 docs/src/lib/registry/examples/input-group-textarea-demo.svelte	emmet.txt
+5 words
+13:13 1 bf5a6eedf179cdf2
+
+=== 34 docs/src/lib/registry/examples/input-group-tooltip-demo.svelte	emmet.txt
+17 words
+55:16 3 7a422e572261a3b2
+
+=== 8 docs/src/lib/registry/examples/input-invalid.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/input-otp-controlled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/input-otp-demo.svelte	emmet.txt
+0 words
+
+=== 58 docs/src/lib/registry/examples/input-otp-form.svelte	emmet.txt
+9 words
+47:36 1 f4cdcdffa188cbee
+47:45 1 e61125a7cab9f076
+
+=== 8 docs/src/lib/registry/examples/input-otp-invalid.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/input-otp-pattern.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/input-otp-separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/input-with-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/input-with-label.svelte	emmet.txt
+0 words
+
+=== 32 docs/src/lib/registry/examples/input-with-text.svelte	emmet.txt
+3 words
+8:67 1 d98f791e61cf7941
+
+=== 34 docs/src/lib/registry/examples/item-demo.svelte	emmet.txt
+11 words
+11:45 1 251a32ced4d65c3e
+
+=== 33 docs/src/lib/registry/examples/item-dropdown-demo.svelte	emmet.txt
+1 words
+31:11 3 ba9d61cd1b0dfc89
+
+=== 8 docs/src/lib/registry/examples/item-group-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/item-header-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/item-icon-demo.svelte	emmet.txt
+6 words
+
+=== 8 docs/src/lib/registry/examples/item-image-demo.svelte	emmet.txt
+1 words
+
+=== 86 docs/src/lib/registry/examples/item-link-demo.svelte	emmet.txt
+17 words
+25:31 36 303b8b44352c9de4
+25:33 20 cf603d2ee358349d
+25:41 1 1ad4acb12a40f63b
+
+=== 59 docs/src/lib/registry/examples/item-variants-demo.svelte	emmet.txt
+25 words
+19:18 1 a784c4ec9f4533eb
+30:44 3 fa0c224fcf2ad31e
+
+=== 8 docs/src/lib/registry/examples/kbd-button-demo.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/kbd-demo.svelte	emmet.txt
+0 words
+
+=== 108 docs/src/lib/registry/examples/kbd-group-demo.svelte	emmet.txt
+10 words
+8:21 25 5cd3c2fe4e50f32e
+9:21 3 e00e4d99de4ee5b9
+11:13 1 1443b9b6a30d23f4
+11:21 1 5c7c1177bbdb57f0
+
+=== 8 docs/src/lib/registry/examples/kbd-input-group-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/kbd-tooltip-demo.svelte	emmet.txt
+4 words
+
+=== 8 docs/src/lib/registry/examples/label-demo.svelte	emmet.txt
+3 words
+
+=== 135 docs/src/lib/registry/examples/menubar-demo.svelte	emmet.txt
+26 words
+13:11 1 480161b74eb46613
+23:29 11 506ecd623fb2d1a8
+30:12 1 db39ee5ac96ec820
+47:29 1 95b86e39c2497177
+90:37 1 e2659806c5067aec
+
+=== 8 docs/src/lib/registry/examples/native-select-demo.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/native-select-disabled.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/native-select-groups.svelte	emmet.txt
+7 words
+
+=== 8 docs/src/lib/registry/examples/native-select-invalid.svelte	emmet.txt
+1 words
+
+=== 114 docs/src/lib/registry/examples/navigation-menu-demo.svelte	emmet.txt
+26 words
+145:66 36 1aaabf541894264b
+145:70 1 f579bf99fac63f96
+149:62 1 37770103d0cacd29
+184:12 1 7e5ba4cd5a346a40
+
+=== 8 docs/src/lib/registry/examples/pagination-demo.svelte	emmet.txt
+0 words
+
+=== 83 docs/src/lib/registry/examples/popover-demo.svelte	emmet.txt
+8 words
+13:52 1 b054861986709cc3
+13:67 3 6ee60110c40ccd55
+13:71 1 a074816c077ab4a9
+
+=== 8 docs/src/lib/registry/examples/progress-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/radio-group-demo.svelte	emmet.txt
+0 words
+
+=== 59 docs/src/lib/registry/examples/radio-group-form.svelte	emmet.txt
+7 words
+32:24 15 168fba3de4a6848a
+32:33 1 80e96dbcfd235b29
+
+=== 8 docs/src/lib/registry/examples/range-calendar-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/resizable-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/resizable-handle.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/resizable-vertical.svelte	emmet.txt
+0 words
+
+=== 518 docs/src/lib/registry/examples/scroll-area-both.svelte	emmet.txt
+75 words
+6:34 1 446ff8ba92ed40a3
+6:44 36 969cd38e2f5c0d07
+6:48 1 515470ba576a1a0c
+6:62 1 8ccf1674ded9adb8
+7:5 1 2094fff671f29513
+7:22 1 06871eb59f88aa1d
+7:29 38 71c495ff4dd920eb
+7:40 36 91768ed03db76e87
+7:58 36 ba0923f87ccfca18
+7:62 1 b1e3ae3c45e6a735
+7:80 1 e9ceb172fbe48f39
+8:5 9 b37e194912aac060
+8:8 2 11a9b20b26106493
+8:17 19 7061ff2352dd2b26
+8:63 1 23d21093b023e380
+8:77 1 e660f651abe1e6dd
+9:10 1 b1ef4eed08b06d2c
+9:41 9 29cbe209cc346e1a
+9:66 19 e94aebca16a4ab10
+9:75 9 eeeebf3bf40334d8
+10:33 19 711093a694a5d165
+
+=== 8 docs/src/lib/registry/examples/scroll-area-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/scroll-area-horizontal.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/select-demo.svelte	emmet.txt
+0 words
+
+=== 84 docs/src/lib/registry/examples/select-form.svelte	emmet.txt
+8 words
+48:10 1 1fac6dff9dddc27b
+48:31 1 862ea65f632307d3
+48:34 36 da091ad891fc5cc4
+
+=== 34 docs/src/lib/registry/examples/select-scrollable.svelte	emmet.txt
+90 words
+5:43 20 0ee9f11959c206d2
+
+=== 32 docs/src/lib/registry/examples/separator-demo.svelte	emmet.txt
+6 words
+7:57 1 13eddf6dce4d870b
+
+=== 9 docs/src/lib/registry/examples/sheet-demo.svelte	emmet.txt
+13 words
+
+=== 162 docs/src/lib/registry/examples/sheet-side.svelte	emmet.txt
+83 words
+29:12 1 c571f508204b8f21
+29:70 1 54810cbc6c28c7d0
+30:62 2 e56f57c94fe6b7a4
+32:15 36 c4b4cb01d6f2dcee
+32:32 36 4d6a3e36447771ac
+33:62 36 f96e7ae41df08dfe
+
+=== 8 docs/src/lib/registry/examples/skeleton-card.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/skeleton-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/slider-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/slider-multiple.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/slider-vertical.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/sonner-demo.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/sonner-types.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/spinner-badge-demo.svelte	emmet.txt
+3 words
+
+=== 32 docs/src/lib/registry/examples/spinner-button-demo.svelte	emmet.txt
+4 words
+8:12 1 fd0387fbe5cb6af7
+
+=== 8 docs/src/lib/registry/examples/spinner-color-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/spinner-custom-demo.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/examples/spinner-demo.svelte	emmet.txt
+1 words
+11:57 1 88fc49fd5bee23f7
+
+=== 59 docs/src/lib/registry/examples/spinner-empty-demo.svelte	emmet.txt
+14 words
+13:48 1 47a3b81605e31a7c
+13:64 1 a6577078b37bb713
+
+=== 33 docs/src/lib/registry/examples/spinner-input-group-demo.svelte	emmet.txt
+1 words
+16:28 1 53ab25983b1dd951
+
+=== 8 docs/src/lib/registry/examples/spinner-item-demo.svelte	emmet.txt
+4 words
+
+=== 8 docs/src/lib/registry/examples/spinner-size-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/switch-demo.svelte	emmet.txt
+1 words
+
+=== 9 docs/src/lib/registry/examples/switch-form.svelte	emmet.txt
+17 words
+
+=== 8 docs/src/lib/registry/examples/table-demo.svelte	emmet.txt
+5 words
+
+=== 9 docs/src/lib/registry/examples/tabs-demo.svelte	emmet.txt
+25 words
+
+=== 8 docs/src/lib/registry/examples/textarea-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/textarea-disabled.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/lib/registry/examples/textarea-form.svelte	emmet.txt
+6 words
+44:12 1 73790454ba91e179
+
+=== 8 docs/src/lib/registry/examples/textarea-with-button.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/textarea-with-label.svelte	emmet.txt
+1 words
+
+=== 32 docs/src/lib/registry/examples/textarea-with-text.svelte	emmet.txt
+9 words
+8:76 1 b1900c473f362752
+
+=== 8 docs/src/lib/registry/examples/toggle-demo.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/toggle-disabled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/toggle-group-demo.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/toggle-group-disabled.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/toggle-group-lg.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/toggle-group-outline.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/toggle-group-single.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/toggle-group-sm.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/toggle-group-spacing.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/toggle-lg.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/toggle-outline.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/toggle-sm.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/examples/toggle-with-text.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/tooltip-demo.svelte	emmet.txt
+2 words
+
+=== 155 docs/src/lib/registry/examples/typography-blockquote.svelte	emmet.txt
+20 words
+1:16 2 889396c55e6210ab
+1:41 20 b81561de7f318131
+1:55 9 d9b820a5bace2a28
+1:60 38 00217a044e7841a2
+1:95 3 86cdf867b14eaf47
+1:99 1 843a0406637c5a4f
+
+=== 1925 docs/src/lib/registry/examples/typography-demo.svelte	emmet.txt
+330 words
+2:22 1 b8f1cde139aaaf72
+5:13 20 adcd8dfd7026c85a
+5:22 36 e4efe4cf75c7c910
+5:24 20 155b4cfb49000e8c
+5:32 1 d08e6c4515c7d338
+5:50 20 0fe2f0e5e682daf7
+6:54 20 bf07611b121b390c
+6:67 1 48f89145c6f83a6a
+6:91 1 6051e93271b774de
+12:5 1 d07e617df073cf87
+12:17 38 c9d6d791f2b166f1
+15:5 1 063184f5473c6a4e
+17:4 20 8be38c4f9afd4618
+19:6 2 12c6f1f9c395c7a8
+19:20 1 71a892da383774a3
+19:29 36 6639756d160eee84
+19:33 1 3fc05f8a2056b904
+22:27 2 c073dd1dfad844e9
+22:57 20 ca34e1706c88d868
+22:71 9 100ab165851964ba
+22:81 38 f841fc3517e63cef
+23:21 3 03dece5f377686c6
+23:25 1 84bde6e6a2e07875
+27:5 1 37ec9b285f704e93
+27:17 38 2772a99fd3a02fde
+27:77 9 a3108426fc25e5b8
+27:81 1 63e99361071a3bdd
+32:29 1 c84f2a04e5b3b033
+35:4 1 ecfa5f804321a353
+35:6 20 2edd7013ed352286
+35:52 1 0e1f25634224f827
+35:72 20 8dd7ea1d54d9a2fe
+35:83 9 b18c920af5678474
+36:31 1 c49408b7e037b759
+36:43 38 ebafae5a33f2d3cc
+36:71 20 179b54d1410fc49b
+41:34 1 5361bbba553618fd
+41:44 36 c6771592266044b6
+41:48 1 94554d7e32daae8f
+41:62 1 e7b95d7718bc55a2
+42:5 1 957c4faa8d8d54f3
+42:22 1 680d5014447b489e
+42:34 38 982ddd66d8aa98fe
+42:45 36 38c67847893cd726
+42:63 36 6b6efa00dc325407
+42:67 1 2e03796a2c5e6eed
+42:85 1 ddedb23840396d6a
+43:14 9 ff50717393b5ac02
+43:17 2 456ca7a34c48f2f8
+43:31 19 a6b50b801b1e3a9d
+46:24 1 d51f19ab4d948927
+46:38 1 027cb5989ba5c350
+46:66 1 dc15b4e24c1efbc5
+46:97 9 3088a267c89d58ef
+47:31 19 d179186800dd1258
+47:40 9 37ea4a020e5e1e0f
+47:98 19 c18364fa39147e0f
+51:5 1 d091bc28c86b4dfd
+51:19 38 b40dd372ae97740b
+54:5 1 857ddfa2c8b8749f
+54:19 1 329c1b0559fde620
+54:52 1 295f820494ee1246
+55:21 1 b4cdce8fda4d98c2
+55:43 36 aab725be2018e799
+55:50 1 362c125db463dc89
+64:17 38 da5c463ecc8f9bc5
+69:19 38 2779ec9012c290d8
+114:5 1 1a699ecb96ca5a5a
+114:67 1 e6d68e150a1d8c5d
+115:5 1 12dbb6770945ec59
+115:39 20 a17052f689903ea3
+115:53 1 ab9ce96f20f767a6
+118:5 1 c3c6577b94102758
+118:18 1 780a00900835040c
+118:52 1 70b63448d459d0d2
+118:63 20 a69dde84c32955da
+
+=== 32 docs/src/lib/registry/examples/typography-h1.svelte	emmet.txt
+6 words
+1:21 1 ab9557e4bd7e913d
+
+=== 55 docs/src/lib/registry/examples/typography-h2.svelte	emmet.txt
+5 words
+3:4 1 ae4f7bf32da5e299
+3:18 1 c21edbbced28927b
+
+=== 8 docs/src/lib/registry/examples/typography-h3.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/lib/registry/examples/typography-h4.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/lib/registry/examples/typography-inline-code.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/examples/typography-large.svelte	emmet.txt
+4 words
+
+=== 82 docs/src/lib/registry/examples/typography-lead.svelte	emmet.txt
+14 words
+1:2 20 bb6d77c1e7512402
+1:35 1 abbf80900bb7aa4b
+1:77 20 a89642afcbf951ff
+
+=== 33 docs/src/lib/registry/examples/typography-list.svelte	emmet.txt
+19 words
+3:28 1 53e8439390b7dc5e
+
+=== 32 docs/src/lib/registry/examples/typography-muted.svelte	emmet.txt
+3 words
+0:66 1 0fde55566b2fe7cc
+
+=== 79 docs/src/lib/registry/examples/typography-p.svelte	emmet.txt
+20 words
+1:4 1 3e8fed8faf7ca933
+1:66 1 c9514e11b98bc13f
+2:4 1 7697b12ea6321077
+
+=== 32 docs/src/lib/registry/examples/typography-small.svelte	emmet.txt
+1 words
+0:61 1 c92aae5f81a9e0b1
+
+=== 60 docs/src/lib/registry/examples/typography-table.svelte	emmet.txt
+10 words
+7:11 38 89fd5f2d46e49f03
+12:13 38 778afd5f5a8e7027
+
+=== 8 docs/src/lib/registry/icons/logos/hugeicons.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/icons/logos/lucide.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/icons/logos/phosphor.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/icons/logos/remixicon.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/icons/logos/tabler.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/styles/icons/luma.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/styles/icons/lyra.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/styles/icons/maia.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/styles/icons/mira.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/styles/icons/nova.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/styles/icons/rhea.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/styles/icons/sera.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/styles/icons/vega.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/accordion/accordion-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/accordion/accordion-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/accordion/accordion-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/accordion/accordion.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert-dialog/alert-dialog-action.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert-dialog/alert-dialog-cancel.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert-dialog/alert-dialog-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert-dialog/alert-dialog-description.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert-dialog/alert-dialog-footer.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert-dialog/alert-dialog-header.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert-dialog/alert-dialog-media.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert-dialog/alert-dialog-overlay.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert-dialog/alert-dialog-portal.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert-dialog/alert-dialog-title.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert-dialog/alert-dialog-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert-dialog/alert-dialog.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert/alert-action.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert/alert-description.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert/alert-title.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/alert/alert.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/aspect-ratio/aspect-ratio.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/avatar/avatar-badge.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/avatar/avatar-fallback.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/avatar/avatar-group-count.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/avatar/avatar-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/avatar/avatar-image.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/avatar/avatar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/badge/badge.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/breadcrumb/breadcrumb-ellipsis.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/breadcrumb/breadcrumb-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/breadcrumb/breadcrumb-link.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/breadcrumb/breadcrumb-list.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/breadcrumb/breadcrumb-page.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/breadcrumb/breadcrumb-separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/breadcrumb/breadcrumb.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/button-group/button-group-separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/button-group/button-group-text.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/button-group/button-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/button/button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-caption.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-cell.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-day.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-grid-body.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-grid-head.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-grid-row.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-grid.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-head-cell.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-header.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-heading.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-month-select.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-month.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-months.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-nav.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-next-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-prev-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar-year-select.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/calendar/calendar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/card/card-action.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/card/card-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/card/card-description.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/card/card-footer.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/card/card-header.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/card/card-title.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/card/card.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/carousel/carousel-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/carousel/carousel-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/carousel/carousel-next.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/ui/carousel/carousel-previous.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/ui/carousel/carousel.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/chart/chart-container.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/chart/chart-style.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/chart/chart-tooltip.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/checkbox/checkbox.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/collapsible/collapsible-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/collapsible/collapsible-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/collapsible/collapsible.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/command/command-dialog.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/command/command-empty.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/command/command-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/command/command-input.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/command/command-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/command/command-link-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/command/command-list.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/command/command-loading.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/command/command-separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/command/command-shortcut.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/command/command.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-checkbox-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-group-heading.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-label.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-portal.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-radio-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-radio-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-shortcut.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-sub-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-sub-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-sub.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/context-menu/context-menu.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dialog/dialog-close.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dialog/dialog-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dialog/dialog-description.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dialog/dialog-footer.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dialog/dialog-header.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dialog/dialog-overlay.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dialog/dialog-portal.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dialog/dialog-title.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dialog/dialog-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dialog/dialog.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/drawer/drawer-close.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/drawer/drawer-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/drawer/drawer-description.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/drawer/drawer-footer.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/drawer/drawer-header.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/drawer/drawer-nested.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/drawer/drawer-overlay.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/drawer/drawer-portal.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/drawer/drawer-title.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/drawer/drawer-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/drawer/drawer.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-checkbox-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-group-heading.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-label.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-portal.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-radio-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-radio-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-shortcut.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-sub-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-sub.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/empty/empty-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/empty/empty-description.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/empty/empty-header.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/empty/empty-media.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/empty/empty-title.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/empty/empty.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/field/field-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/field/field-description.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/field/field-error.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/field/field-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/field/field-label.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/field/field-legend.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/field/field-separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/field/field-set.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/field/field-title.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/field/field.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/form/form-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/form/form-description.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/form/form-element-field.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/form/form-field-errors.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/form/form-field.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/form/form-fieldset.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/form/form-label.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/form/form-legend.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/hover-card/hover-card-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/hover-card/hover-card-portal.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/hover-card/hover-card-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/hover-card/hover-card.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/input-group/input-group-addon.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/input-group/input-group-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/input-group/input-group-input.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/input-group/input-group-text.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/input-group/input-group-textarea.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/input-group/input-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/input-otp/input-otp-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/input-otp/input-otp-separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/input-otp/input-otp-slot.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/input-otp/input-otp.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/input/input.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/item/item-actions.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/item/item-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/item/item-description.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/item/item-footer.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/item/item-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/item/item-header.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/item/item-media.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/item/item-separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/item/item-title.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/item/item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/kbd/kbd-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/kbd/kbd.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/label/label.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-checkbox-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-group-heading.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-label.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-menu.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-portal.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-radio-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-radio-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-shortcut.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-sub-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-sub-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-sub.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/menubar/menubar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/native-select/native-select-opt-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/native-select/native-select-option.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/native-select/native-select.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/navigation-menu/navigation-menu-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/navigation-menu/navigation-menu-indicator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/navigation-menu/navigation-menu-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/navigation-menu/navigation-menu-link.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/navigation-menu/navigation-menu-list.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/navigation-menu/navigation-menu-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/navigation-menu/navigation-menu-viewport.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/navigation-menu/navigation-menu.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/pagination/pagination-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/pagination/pagination-ellipsis.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/lib/registry/ui/pagination/pagination-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/pagination/pagination-link.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/pagination/pagination-next-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/pagination/pagination-next.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/pagination/pagination-prev-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/pagination/pagination-previous.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/pagination/pagination.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/popover/popover-close.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/popover/popover-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/popover/popover-description.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/popover/popover-header.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/popover/popover-portal.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/popover/popover-title.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/popover/popover-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/popover/popover.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/progress/progress.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/radio-group/radio-group-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/radio-group/radio-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-caption.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-cell.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-day.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-grid-body.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-grid-head.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-grid-row.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-grid.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-head-cell.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-header.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-heading.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-month-select.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-month.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-next-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-prev-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar-year-select.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/range-calendar/range-calendar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/resizable/resizable-handle.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/resizable/resizable-pane-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/scroll-area/scroll-area-scrollbar.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/scroll-area/scroll-area.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/select/select-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/select/select-group-heading.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/select/select-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/select/select-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/select/select-label.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/select/select-portal.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/select/select-scroll-down-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/select/select-scroll-up-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/select/select-separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/select/select-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/select/select.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/separator/separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sheet/sheet-close.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sheet/sheet-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sheet/sheet-description.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sheet/sheet-footer.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sheet/sheet-header.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sheet/sheet-overlay.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sheet/sheet-portal.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sheet/sheet-title.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sheet/sheet-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sheet/sheet.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-footer.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-group-action.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-group-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-group-label.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-header.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-input.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-inset.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-menu-action.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-menu-badge.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-menu-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-menu-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-menu-skeleton.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-menu-sub-button.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-menu-sub-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-menu-sub.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-menu.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-provider.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-rail.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sidebar/sidebar-trigger.svelte	emmet.txt
+1 words
+
+=== 33 docs/src/lib/registry/ui/sidebar/sidebar.svelte	emmet.txt
+3 words
+51:35 1 8997ed31f46c3c24
+
+=== 8 docs/src/lib/registry/ui/skeleton/skeleton.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/slider/slider.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/sonner/sonner.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/spinner/spinner.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/switch/switch.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/table/table-body.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/table/table-caption.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/table/table-cell.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/table/table-footer.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/table/table-head.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/table/table-header.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/table/table-row.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/table/table.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/tabs/tabs-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/tabs/tabs-list.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/tabs/tabs-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/tabs/tabs.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/textarea/textarea.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/toggle-group/toggle-group-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/toggle-group/toggle-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/toggle/toggle.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/tooltip/tooltip-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/tooltip/tooltip-portal.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/tooltip/tooltip-provider.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/tooltip/tooltip-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/lib/registry/ui/tooltip/tooltip.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/+layout@(app).svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/action-menu.svelte	emmet.txt
+2 words
+
+=== 85 docs/src/routes/(app)/(layout)/(create)/components/base-color-picker.svelte	emmet.txt
+13 words
+84:12 2 628052d2b7bb3881
+84:23 5 d2ea0b9f30797ae2
+84:40 36 e8184d889c44c245
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/chart-color-picker.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/copy-preset.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/customizer-controls.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/customizer.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/example-wrapper.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/example.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/font-picker.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/icon-library-picker.svelte	emmet.txt
+1 words
+
+=== 208 docs/src/routes/(app)/(layout)/(create)/components/initialize-dialog.svelte	emmet.txt
+30 words
+43:11 1 f8ac42f911e3437b
+43:29 1 0d4d79b82148dd08
+43:65 1 1ed4d1a02575fe50
+47:15 1 4bf5960a568dd7b4
+54:6 3 15f2196aa541cef2
+54:56 1 2ec77ffea48ae08c
+54:65 1 e2d0084a027dd8c4
+54:73 1 24649daa166171a9
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/item-explorer.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/lock-button.svelte	emmet.txt
+0 words
+
+=== 58 docs/src/routes/(app)/(layout)/(create)/components/main-menu.svelte	emmet.txt
+6 words
+47:15 1 030a70bc01d4f6a3
+55:14 1 c724a921830ede09
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/menu-accent-picker.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/menu-color-picker.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/menu-icon-default.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/menu-icon-inverted.svelte	emmet.txt
+0 words
+
+=== 111 docs/src/routes/(app)/(layout)/(create)/components/open-preset.svelte	emmet.txt
+10 words
+59:31 20 306ac3caff15a679
+59:43 1 e87a926a91918c27
+59:53 20 d24e029914b491e4
+63:63 1 824d42d670df2445
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-checkbox-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-content.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-label.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-radio-group.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-radio-item.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-separator.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-shortcut.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-trigger.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/picker/picker.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/preset-picker.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/preview-switcher.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/preview.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/routes/(app)/(layout)/(create)/components/radius-picker.svelte	emmet.txt
+4 words
+68:31 1 72fbe47fe4789497
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/random-button.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/reset-button.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/share.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/components/style-picker.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/routes/(app)/(layout)/(create)/components/theme-picker.svelte	emmet.txt
+3 words
+70:21 2 b05921e0547c7b3d
+
+=== 84 docs/src/routes/(app)/(layout)/(create)/components/welcome-dialog.svelte	emmet.txt
+25 words
+22:73 1 24675ae9a07f2041
+24:33 1 eaa746d1c8112cd5
+28:17 3 585a598435a6970e
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/create/+layout.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(create)/create/[item]/+page.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/+page.svelte	emmet.txt
+3 words
+
+=== 59 docs/src/routes/(app)/(layout)/(root)/cards/account-access.svelte	emmet.txt
+15 words
+25:62 1 d4a5232ad9084fa5
+30:49 1 30279bd884da8211
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/analytics-card.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/cards-demo.svelte	emmet.txt
+0 words
+
+=== 109 docs/src/routes/(app)/(layout)/(root)/cards/claimable-balance.svelte	emmet.txt
+33 words
+61:20 1 97cf31e8f81d53e1
+61:56 5 2c03c9c959c046a9
+61:83 3 44b82966e824841b
+62:22 1 e8f29cf8ac1a6d48
+
+=== 9 docs/src/routes/(app)/(layout)/(root)/cards/contribution-history.svelte	emmet.txt
+13 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/dividend-income.svelte	emmet.txt
+8 words
+
+=== 34 docs/src/routes/(app)/(layout)/(root)/cards/empty-distribute-track.svelte	emmet.txt
+16 words
+29:75 1 79f0ce89275bbc42
+
+=== 35 docs/src/routes/(app)/(layout)/(root)/cards/new-milestone.svelte	emmet.txt
+18 words
+16:18 20 6e53648d69d4d4dd
+
+=== 9 docs/src/routes/(app)/(layout)/(root)/cards/notification-settings.svelte	emmet.txt
+10 words
+
+=== 88 docs/src/routes/(app)/(layout)/(root)/cards/payments.svelte	emmet.txt
+27 words
+82:46 1 bdf6df54b2fbdc32
+107:31 20 a15347d17d6dcc35
+107:53 20 65de6ba0852ad70b
+
+=== 85 docs/src/routes/(app)/(layout)/(root)/cards/payout-threshold.svelte	emmet.txt
+23 words
+34:10 1 e898a51974aa72c9
+34:44 20 b6e8157f80e79f60
+34:54 1 3cf21fcdb85b13fb
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/power-usage.svelte	emmet.txt
+7 words
+
+=== 110 docs/src/routes/(app)/(layout)/(root)/cards/qr-connect.svelte	emmet.txt
+18 words
+57:11 1 1b1cb9da2f755691
+57:29 1 9ef2ffcefa1d3d76
+57:48 1 78d1a08fe133eca9
+57:56 11 373c76bba67c95ea
+
+=== 110 docs/src/routes/(app)/(layout)/(root)/cards/savings-targets.svelte	emmet.txt
+35 words
+23:24 3 94b8426b703d68aa
+23:78 5 dd5cdddb06c6159a
+63:19 10 05d7f97602e64174
+63:36 3 3398a9e828e22a9d
+
+=== 35 docs/src/routes/(app)/(layout)/(root)/cards/sidebar-nav.svelte	emmet.txt
+22 words
+143:15 1 4215d46f452afd49
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/sidebar-section.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/account-access.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/analytics-card.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/claimable-balance.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/contribution-history.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/dividend-income.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/empty-distribute-track.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/new-milestone.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/notification-settings.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/payments.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/payout-threshold.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/power-usage.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/qr-connect.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/savings-targets.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/transfer-funds.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/ui-elements.svelte	emmet.txt
+0 words
+
+=== 9 docs/src/routes/(app)/(layout)/(root)/cards/transfer-funds.svelte	emmet.txt
+19 words
+
+=== 111 docs/src/routes/(app)/(layout)/(root)/cards/ui-elements.svelte	emmet.txt
+30 words
+43:10 9 4dfb95ff1b1adc82
+107:9 1 f0a338cd7a87768b
+107:31 1 f3351259bea56970
+138:32 1 7ca5d448ecd70da4
+
+=== 8 docs/src/routes/(app)/(layout)/+layout.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/blocks/+layout.svelte	emmet.txt
+4 words
+
+=== 8 docs/src/routes/(app)/(layout)/blocks/+page.svelte	emmet.txt
+2 words
+
+=== 8 docs/src/routes/(app)/(layout)/blocks/[category]/+page.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/charts/+layout.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/routes/(app)/(layout)/charts/[t]/+page.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/routes/(app)/(layout)/colors/+layout.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/routes/(app)/(layout)/colors/+page.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/docs/+layout.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/docs/[...slug]/+page.svelte	emmet.txt
+3 words
+
+=== 9 docs/src/routes/(app)/(layout)/docs/changelog/+page.svelte	emmet.txt
+11 words
+
+=== 84 docs/src/routes/(app)/(layout)/examples/+layout.svelte	emmet.txt
+32 words
+28:38 3 72ebf33aacd64702
+30:3 20 7c835eff42c16f7d
+30:55 1 652cc1dfbcacab66
+
+=== 34 docs/src/routes/(app)/(layout)/examples/authentication/(components)/user-auth-form.svelte	emmet.txt
+8 words
+41:11 36 886f17f5ac38c52b
+
+=== 61 docs/src/routes/(app)/(layout)/examples/authentication/+page.svelte	emmet.txt
+48 words
+56:37 15 6feeefb09ec87b2b
+56:75 15 97943d40c0bda149
+
+=== 8 docs/src/routes/(app)/(layout)/examples/dashboard/+page.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/examples/dashboard/components/app-sidebar.svelte	emmet.txt
+1 words
+
+=== 61 docs/src/routes/(app)/(layout)/examples/dashboard/components/chart-area-interactive.svelte	emmet.txt
+21 words
+145:54 3 3f5d7772e25e54ce
+145:58 1 f67519802baa90af
+
+=== 8 docs/src/routes/(app)/(layout)/examples/dashboard/components/nav-documents.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/examples/dashboard/components/nav-main.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/examples/dashboard/components/nav-secondary.svelte	emmet.txt
+0 words
+
+=== 33 docs/src/routes/(app)/(layout)/examples/dashboard/components/nav-user.svelte	emmet.txt
+5 words
+84:12 1 e7a90d213ef9cd96
+
+=== 84 docs/src/routes/(app)/(layout)/examples/dashboard/components/section-cards.svelte	emmet.txt
+37 words
+27:50 3 10eb9ee8eeed3c20
+27:54 1 61fdf8a8698d09f1
+65:10 1 72f9efbbf48a689f
+
+=== 8 docs/src/routes/(app)/(layout)/examples/dashboard/components/site-header.svelte	emmet.txt
+1 words
+
+=== 233 docs/src/routes/(app)/(layout)/examples/playground/(components)/code-viewer.svelte	emmet.txt
+56 words
+6:75 1 00cde12c71f79ebe
+9:26 1 e6dc528ea63fc2ca
+11:11 1 5170d46422fb6f58
+11:19 1 711544b8ed17f372
+11:34 1 af1cf7bad06a8fc2
+39:17 1 1867e1e01dbc8b88
+39:21 1 09766bd759305593
+39:78 20 34bd56c727d6ee63
+40:39 1 d4d9c108941571ed
+
+=== 83 docs/src/routes/(app)/(layout)/examples/playground/(components)/max-length-selector.svelte	emmet.txt
+28 words
+35:6 1 48214100083b1d43
+35:57 1 2f396a997df265ba
+36:37 1 22e3da9a926adc5d
+
+=== 8 docs/src/routes/(app)/(layout)/examples/playground/(components)/model-item.svelte	emmet.txt
+0 words
+
+=== 159 docs/src/routes/(app)/(layout)/examples/playground/(components)/model-selector.svelte	emmet.txt
+23 words
+67:6 1 67b424f0ee9b8aeb
+67:36 1 5c0ae489f01a9680
+67:64 5 d152ac78ca9cf951
+67:77 3 ec6d622c684bb852
+68:30 36 b3f08082943ec442
+68:36 1 b520012393caf05c
+
+=== 260 docs/src/routes/(app)/(layout)/examples/playground/(components)/preset-actions.svelte	emmet.txt
+83 words
+31:7 1 978633797451f389
+31:33 4 e5806c6d2230e140
+31:80 38 e50e666b7243cf84
+32:32 1 21d6692228c1df4b
+40:40 20 6b601ad48e92948a
+40:64 1 3c71ad1ea2b1e76b
+42:7 20 e140f097826c0ceb
+42:72 1 df98b85af2f9cbfc
+42:83 1 c10cbb8a15bf028d
+57:53 2 b85f6da24a93c70f
+
+=== 110 docs/src/routes/(app)/(layout)/examples/playground/(components)/preset-save.svelte	emmet.txt
+20 words
+13:22 1 60e15f59162da64c
+13:50 1 ba7f2f655efd0bec
+13:52 20 8745234a4e3dbd4b
+13:73 1 b0d8b8e9e8798fed
+
+=== 8 docs/src/routes/(app)/(layout)/examples/playground/(components)/preset-selector.svelte	emmet.txt
+2 words
+
+=== 35 docs/src/routes/(app)/(layout)/examples/playground/(components)/preset-share.svelte	emmet.txt
+17 words
+14:28 11 91dc431e13bdec91
+
+=== 110 docs/src/routes/(app)/(layout)/examples/playground/(components)/temperature-selector.svelte	emmet.txt
+20 words
+35:43 36 daf544fa4bd98fff
+35:71 1 16a9d98a64c9f59e
+35:75 1 9616ff567afd70c0
+36:23 1 0d9d837fd0c95fc2
+
+=== 84 docs/src/routes/(app)/(layout)/examples/playground/(components)/top-p-selector.svelte	emmet.txt
+15 words
+15:30 7 ebf1fd1a67954606
+35:84 1 e9287cdd66242fbf
+35:96 5 177e5e4d89a1c145
+
+=== 161 docs/src/routes/(app)/(layout)/examples/playground/+page.svelte	emmet.txt
+37 words
+72:18 1 87916670768eeb4a
+72:63 1 7ce5ebce156bdbb6
+72:74 20 60006ccd0cafa299
+73:42 4 3542e5d64b59ca4d
+73:54 20 978f52bbeec96f00
+73:86 4 c189543cbe681572
+
+=== 59 docs/src/routes/(app)/(layout)/examples/tasks/+page.svelte	emmet.txt
+9 words
+14:49 20 371320404c0a7741
+14:72 3 4553c0e090c5f90a
+
+=== 8 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-cell.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-column-header.svelte	emmet.txt
+3 words
+
+=== 8 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-faceted-filter.svelte	emmet.txt
+5 words
+
+=== 8 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-priority-cell.svelte	emmet.txt
+0 words
+
+=== 59 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-row-actions.svelte	emmet.txt
+4 words
+19:35 5 776e28ae25960ed8
+25:27 20 35b29a11a374bd37
+
+=== 8 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-status-cell.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-title-cell.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-toolbar.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-view-options.svelte	emmet.txt
+2 words
+
+=== 9 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table.svelte	emmet.txt
+20 words
+
+=== 33 docs/src/routes/(app)/(layout)/examples/tasks/components/user-nav.svelte	emmet.txt
+6 words
+43:11 1 2a9e677d2348b9e6
+
+=== 8 docs/src/routes/(app)/(layout)/themes/+layout.svelte	emmet.txt
+1 words
+
+=== 8 docs/src/routes/(app)/(layout)/themes/+page.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/+layout.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(app)/preview/[item]/+page.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(view)/+layout.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/(view)/view/[view=view]/+page.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/+error.svelte	emmet.txt
+0 words
+
+=== 8 docs/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 repro/src/lib/components/ui/light-switch/light-switch.svelte	emmet.txt
+1 words
+
+=== 8 repro/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 35 repro/src/routes/+page.svelte	emmet.txt
+15 words
+12:44 20 ed5190a26b7cec98
+
+=== 8 sv-addons/registry/template/src/lib/registry/blocks/checkout-steps/checkout-steps.svelte	emmet.txt
+0 words
+
+=== 32 sv-addons/registry/template/src/lib/registry/blocks/complex-component/+page.svelte	emmet.txt
+3 words
+6:25 1 aa4b016382f398a7
+
+=== 8 sv-addons/registry/template/src/lib/registry/blocks/complex-component/components/pokemon-card.svelte	emmet.txt
+2 words
+
+=== 8 sv-addons/registry/template/src/lib/registry/blocks/complex-component/components/pokemon-image.svelte	emmet.txt
+0 words
+
+=== 34 sv-addons/registry/template/src/lib/registry/blocks/example-form/example-form.svelte	emmet.txt
+16 words
+58:22 1 a0ad382cb0b46a56
+
+=== 34 sv-addons/registry/template/src/lib/registry/blocks/example-with-css/example-card.svelte	emmet.txt
+9 words
+18:55 36 c7d5ecab50cbf6ae
+
+=== 8 sv-addons/registry/template/src/lib/registry/blocks/hello-world/hello-world.svelte	emmet.txt
+1 words
+
+=== 8 sv-addons/registry/template/src/lib/registry/ui/button/button.svelte	emmet.txt
+0 words
+
+=== 8 sv-addons/registry/template/src/lib/registry/ui/card/card-action.svelte	emmet.txt
+0 words
+
+=== 8 sv-addons/registry/template/src/lib/registry/ui/card/card-content.svelte	emmet.txt
+0 words
+
+=== 8 sv-addons/registry/template/src/lib/registry/ui/card/card-description.svelte	emmet.txt
+0 words
+
+=== 8 sv-addons/registry/template/src/lib/registry/ui/card/card-footer.svelte	emmet.txt
+0 words
+
+=== 8 sv-addons/registry/template/src/lib/registry/ui/card/card-header.svelte	emmet.txt
+0 words
+
+=== 8 sv-addons/registry/template/src/lib/registry/ui/card/card-title.svelte	emmet.txt
+0 words
+
+=== 8 sv-addons/registry/template/src/lib/registry/ui/card/card.svelte	emmet.txt
+0 words
+
+=== 8 sv-addons/registry/template/src/lib/registry/ui/input/input.svelte	emmet.txt
+0 words
+
+=== 8 sv-addons/registry/template/src/lib/registry/ui/label/label.svelte	emmet.txt
+0 words
+
+=== 8 sv-addons/registry/template/src/lib/registry/ui/stepper/stepper-item.svelte	emmet.txt
+0 words
+
+=== 8 sv-addons/registry/template/src/lib/registry/ui/stepper/stepper.svelte	emmet.txt
+0 words
+
+=== 8 sv-addons/registry/template/src/lib/registry/ui/textarea/input.svelte	emmet.txt
+0 words
+
+=== 210 sv-addons/registry/template/src/routes/+page.svelte	emmet.txt
+32 words
+14:4 20 b8b0a9628856769c
+14:24 3 dfe5898f8e8a29ca
+14:42 1 b4d96c7e86cb3f52
+14:63 1 cac49b311a996737
+29:68 3 edb8f6da56f8303c
+39:6 20 21ddabd295bf42ca
+49:66 3 d656a2defefb857e
+49:73 20 da79b4e75c318a8d
+

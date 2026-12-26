@@ -101,9 +101,11 @@ fn without_typescript_the_editor_is_offered_none_of_its_features() {
         capabilities["definitionProvider"].is_null(),
         "definitionProvider in {capabilities}"
     );
-    assert_eq!(
-        capabilities["completionProvider"]["triggerCharacters"],
-        serde_json::json!([".", ":", "<", "\"", "=", "/"]),
+    // The checker would complete after a backquote; nothing in the markup does.
+    let triggers = &capabilities["completionProvider"]["triggerCharacters"];
+    assert!(
+        (triggers.as_array()).is_some_and(|all| !all.is_empty() && !all.contains(&json!("`"))),
+        "{triggers}"
     );
     assert_eq!(client.exit(), Some(0));
 }

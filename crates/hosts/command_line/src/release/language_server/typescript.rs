@@ -10,6 +10,7 @@ use std::sync::Arc;
 
 use oxc_language_server::uri_utils::file_path_to_uri;
 use rsvelte_typescript_check::{MappedLanguages, TypeChecker, TypeCheckers};
+use serde::Deserialize;
 use serde_json::value::RawValue;
 use tokio::io::{AsyncRead, AsyncWrite, BufReader};
 use tokio::sync::mpsc;
@@ -249,6 +250,10 @@ async fn to_checker(
             }
             continue;
         }
+        if is_foreign_trigger(&message) {
+            drop(message.id.map(|id| router.send(Message::empty(id))));
+            continue;
+        }
         proxy.documents.read(&message);
         proxy.code_actions.ask(&message);
         let method = message.method.clone();
@@ -262,6 +267,29 @@ async fn to_checker(
             }
         }
     }
+}
+
+/// The characters the checker completes after.
+const TRIGGER_CHARACTERS: &[&str] = &[".", "\"", "'", "`", "/", "@", "<", "#", " ", "*"];
+
+/// Whether a completion is asked for after a character that only another server completes after.
+fn is_foreign_trigger(message: &Message) -> bool {
+    #[derive(Deserialize)]
+    struct Parameters {
+        context: Option<Context>,
+    }
+    #[derive(Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct Context {
+        trigger_character: Option<String>,
+    }
+    if message.method.as_deref() != Some("textDocument/completion") {
+        return false;
+    }
+    (message.parameters.as_deref())
+        .and_then(|given| serde_json::from_str::<Parameters>(given.get()).ok())
+        .and_then(|given| given.context?.trigger_character)
+        .is_some_and(|trigger| !TRIGGER_CHARACTERS.contains(&trigger.as_str()))
 }
 
 /// Hands the checker's answers to the router, and answers the checker's own requests: the editor
