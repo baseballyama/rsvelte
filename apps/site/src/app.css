@@ -16,6 +16,17 @@
 	--code-function: #8250df;
 	--code-type: #953800;
 	--link: #b33a26;
+	/* The playground's panes: steel around the code, and rust for what is active. */
+	--chrome: #edf0f3;
+	--faint: #98a3ae;
+	--active-line: #f3f6f9;
+	--accent: #b33a26;
+	--accent-strong: #962d1b;
+	--error: #c62828;
+	--error-soft: #fcebea;
+	--warning: #b7791f;
+	--warning-soft: #fdf5e3;
+	--code-font: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 	color-scheme: light dark;
 	font-family: system-ui, -apple-system, sans-serif;
 	line-height: 1.75;
@@ -41,6 +52,15 @@
 		--code-function: #d2a8ff;
 		--code-type: #ffa657;
 		--link: #f0866f;
+		--chrome: #232a31;
+		--faint: #64717d;
+		--active-line: #20272e;
+		--accent: #b8432e;
+		--accent-strong: #cf5139;
+		--error: #ff7a70;
+		--error-soft: #40262a;
+		--warning: #e3b04b;
+		--warning-soft: #3a3322;
 	}
 }
 
@@ -58,7 +78,7 @@ a {
 
 code,
 pre {
-	font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+	font-family: var(--code-font);
 	font-size: 0.9em;
 }
 

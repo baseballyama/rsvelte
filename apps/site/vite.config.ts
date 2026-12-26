@@ -5,6 +5,8 @@ import { defineConfig } from 'vite';
 import { highlight } from './scripts/highlight.ts';
 
 export default defineConfig({
+	// The playground's worker loads WebAssembly, which needs a module.
+	worker: { format: 'es' },
 	plugins: [
 		sveltekit({
 			adapter: adapter(),
