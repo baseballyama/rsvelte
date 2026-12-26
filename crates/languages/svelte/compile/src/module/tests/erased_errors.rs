@@ -41,6 +41,11 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         "declare enum arguments { A }",
         "declare let await: number;",
         "declare function f(await: number): void;",
+        "export function f(a: number): void;\nexport function f(a: unknown) {}",
+        "export interface A {}\nexport const A = 1;",
+        "export type { B as A } from \"b\";\nexport const A = 1;",
+        "export default function f();\nexport default function f(...args: any[]) {}",
+        "export default interface I {}\nexport default 1;",
         "async function f() { var v: await; }",
         "function f(x: yield) {}",
         "function f<await>() {}",
@@ -103,6 +108,15 @@ fn a_typescript_module_reports_an_error_in_what_its_emit_keeps() {
         (
             "let x: number = 1; delete x;",
             "Deleting local variable in strict mode",
+        ),
+        // oxc's parser checks no duplicate export in TypeScript.
+        (
+            "export const a = 1; const b = 2; export { b as a };",
+            "Duplicate export 'a'",
+        ),
+        (
+            "declare const a: number; export { a }; export const a = 1;",
+            "Duplicate export 'a'",
         ),
     ] {
         let expected = Some(("js_parse_error".to_owned(), String::new()));
