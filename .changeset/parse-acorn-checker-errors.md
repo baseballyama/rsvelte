@@ -2,4 +2,4 @@
 '@rsvelte/cli': patch
 ---
 
-`svelte.parse` rejects a component whose script acorn rejects at a word oxc's parser leaves to its checker, such as `yield` as a name or `arguments` in a class field, as `compile` already did.
+`svelte.parse` rejects a script that acorn rejects after oxc's parser, such as `yield` as a name, as `compile` already did.
