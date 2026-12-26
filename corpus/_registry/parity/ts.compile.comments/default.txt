@@ -874,6 +874,7 @@ svelte/primo/src/lib/builder/stores/app/misc.ts	missing
 svelte/primo/src/lib/builder/utils.ts	missing
 svelte/primo/src/lib/workers/Publish.svelte.ts	missing
 svelte/rsvelte/pattern/adversarial/typescript/ts-enum-namespace-module.svelte.ts	refused
+svelte/rsvelte/pattern/module-class-modifier-orders.svelte.ts	refused
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	skipped
 svelte/rsvelte/pattern/module-top-level-return.svelte.ts	skipped
 svelte/runed/packages/runed/src/lib/internal/utils/dom.test.ts	refused

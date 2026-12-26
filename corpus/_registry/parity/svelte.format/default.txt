@@ -689,6 +689,7 @@ svelte/rsvelte-tests-core-3/unary_fallback_arm_4386/an_each_destructuring_defaul
 svelte/rsvelte-tests-core-3/unary_fallback_arm_4386/an_each_destructuring_default_takes_the_arm_upstream_takes/f142ae9ec51b3baf.svelte	refused
 svelte/rsvelte-tests-core-3/unary_fallback_arm_4386/the_each_host_matches_the_official_compiler/91449ab04ce00e73.svelte	refused
 svelte/rsvelte/errors/js_parse_error_radix_number_cut_short.svelte	refused
+svelte/rsvelte/pattern/class-abstract-modifier-orders.svelte	refused
 svelte/rsvelte/pattern/css/a-markup-comment-in-a-block.svelte	mismatch
 svelte/rsvelte/pattern/css/a-markup-comment-in-an-at-rule-block.svelte	mismatch
 svelte/rsvelte/pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	mismatch
