@@ -162,7 +162,8 @@ impl<'a> Visit<'a> for Finder {
 
     // A `declare` accessor is an error TypeScript's emit erases with the member.
     fn visit_accessor_property(&mut self, it: &AccessorProperty<'a>) {
-        if !it.declare {
+        // Upstream's own stripping refuses an accessor, ambient or not.
+        if !it.declare || self.host == Host::Svelte {
             self.found(Feature::Accessor, it.span);
         }
     }

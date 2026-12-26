@@ -510,6 +510,27 @@ fn a_typescript_feature_is_refused_before_the_template_is_analyzed() {
 }
 
 #[test]
+fn an_accessor_field_is_refused_in_a_component_even_when_ambient() {
+    // Svelte 5.63.0 refuses each as a TypeScript feature; acorn-typescript reads an ambient
+    // field's initializer when the field is `readonly` without a type.
+    for member in [
+        "declare accessor x: number;",
+        "accessor declare x: number;",
+        "declare accessor readonly x = 1;",
+        "accessor readonly declare x = 1;",
+    ] {
+        for script in ["<script lang=\"ts\">", "<script module lang=\"ts\">"] {
+            let source = format!("{script}abstract class C {{ {member} }}</script>");
+            assert_eq!(
+                compile(&source, Target::Client),
+                Err("typescript_invalid_feature".to_owned()),
+                "{source}"
+            );
+        }
+    }
+}
+
+#[test]
 fn an_unknown_bind_target_under_a_cast_points_at_the_name() {
     assert_eq!(
         compile_at(
