@@ -1,7 +1,7 @@
 //! Type erasure in place: what upstream's `remove_typescript_nodes` removes, on a tree that
 //! [`crate::features::first_erasure_feature`] found nothing to refuse in.
 
-use oxc_allocator::{Allocator, CloneIn, TakeIn, Vec as ArenaVec};
+use oxc_allocator::{Allocator, TakeIn, Vec as ArenaVec};
 use oxc_ast::ast::{
     ArrowFunctionExpression, CallExpression, CatchParameter, ChainElement, Class, ClassBody,
     ClassElement, Declaration, Directive, ExportDeclaration, ExportDefaultDeclarationKind,
@@ -198,31 +198,29 @@ impl<'a> ModuleErasure<'a> {
         statements: &mut ArenaVec<'a, Statement<'a>>,
     ) {
         let opening = directives.len();
-        directives.extend(statements.iter().map_while(|s| self.directive(s)));
+        directives.extend(statements.iter_mut().map_while(|s| self.take_directive(s)));
         statements.drain(..directives.len() - opening);
     }
 
-    /// `statement` as a directive, if it is a string statement with its source text.
-    fn directive(&self, statement: &Statement<'a>) -> Option<Directive<'a>> {
+    /// `statement` as a directive, if it is a string statement with its source text: the string
+    /// moves out, and the statement is left to be dropped.
+    fn take_directive(&self, statement: &mut Statement<'a>) -> Option<Directive<'a>> {
         let Statement::ExpressionStatement(statement) = statement else {
             return None;
         };
-        let Expression::StringLiteral(string) = &statement.expression else {
+        let span = statement.span;
+        let Expression::StringLiteral(string) = &mut statement.expression else {
             return None;
         };
         // A string in parentheses is none, and its statement starts at the parenthesis.
-        if string.span.start != statement.span.start {
+        if string.span.start != span.start {
             return None;
         }
         let raw = string.raw?.as_str();
         let text = raw.get(1..raw.len().saturating_sub(1))?;
         let b = DummyAstBuilder::new(self.allocator);
-        Some(Directive::new(
-            statement.span,
-            (**string).clone_in(self.allocator),
-            text,
-            &b,
-        ))
+        let string = (**string).take_in(&self.allocator);
+        Some(Directive::new(span, string, text, &b))
     }
 }
 
