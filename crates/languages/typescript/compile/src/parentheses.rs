@@ -4,7 +4,7 @@
 //! operand whose pair was dropped would start a statement, an arrow's body or a default export with
 //! what may not start it.
 
-use oxc_allocator::{Allocator, TakeIn};
+use oxc_allocator::{Allocator, ArenaVec, TakeIn};
 use oxc_ast::ast::{
     ArrowFunctionExpression, AssignmentTarget, CallExpression, ChainElement,
     ExportDefaultDeclarationKind, Expression, ExpressionStatement, MemberExpression, Program,
@@ -34,12 +34,12 @@ pub struct AroundAssertions<'a> {
 
 impl<'a> AroundAssertions<'a> {
     #[must_use]
-    pub const fn new(allocator: &'a Allocator) -> Self {
+    pub fn new(allocator: &'a Allocator) -> Self {
         Self {
             allocator,
             no_asi: NoAsi {
                 source_text: "",
-                comments: Vec::new(),
+                comments: ArenaVec::new_in(&allocator),
             },
             kept: Vec::new(),
         }
@@ -91,8 +91,10 @@ impl std::fmt::Debug for AroundAssertions<'_> {
 impl<'a> VisitMut<'a> for AroundAssertions<'a> {
     fn visit_program(&mut self, it: &mut Program<'a>) {
         self.no_asi.source_text = it.source_text;
-        self.no_asi.comments = it.comments.to_vec();
+        // Borrowed for the walk, which does not visit comments.
+        self.no_asi.comments = it.comments.take_in(&self.allocator);
         walk_mut::walk_program(self, it);
+        it.comments = self.no_asi.comments.take_in(&self.allocator);
     }
 
     fn visit_return_statement(&mut self, it: &mut ReturnStatement<'a>) {

@@ -2,6 +2,7 @@
 //! around the operand of a `return`, a `throw` or a `yield`, where a comment it writes would end
 //! the line after the keyword and end the statement there.
 
+use oxc_allocator::ArenaVec;
 use oxc_ast::Comment;
 use oxc_ast::ast::{ChainElement, Expression, ParenthesizedExpression};
 use oxc_span::{GetSpan, Span};
@@ -12,7 +13,7 @@ use super::is_assertion;
 /// The source and its comments, in order.
 pub(super) struct NoAsi<'a> {
     pub(super) source_text: &'a str,
-    pub(super) comments: Vec<Comment>,
+    pub(super) comments: ArenaVec<'a, Comment>,
 }
 
 impl NoAsi<'_> {
