@@ -156,6 +156,12 @@
 			"enabled": false
 		},
 		{
+			"description": "vsce rejects VS Code types newer than the oldest VS Code the extension accepts, its engines.vscode.",
+			"matchFileNames": ["apps/vscode/package.json"],
+			"matchDepNames": ["@types/vscode"],
+			"enabled": false
+		},
+		{
 			"description": "The performance image reproduces the CI runner, ubuntu-24.04, so its base image moves with the runner.",
 			"matchManagers": ["dockerfile"],
 			"matchDepNames": ["ubuntu"],

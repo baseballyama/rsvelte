@@ -6522,6 +6522,12 @@ e76aa0dbf346e285aa354251fb591e6e6f7c3790215d584727ef2f4471a0e1d8
 	}
 }
 
+=== 65 pattern/css/has-global-around-a-component.svelte	ast.sha256
+afd48e215587905f72d22266e98167c558591fc63938ebdbc585090af2ccc418
+
+=== 65 pattern/css/has-global-without-element-children.svelte	ast.sha256
+69ee000ee0d57bda15710f736a91a6d757f7afd4e11fdefb5600d9a13f83ff10
+
 === 291 pattern/css/html-comment-in-a-sheet.svelte	error.json
 {
 	"code": "element_invalid_closing_tag",

@@ -1,22 +1,11 @@
 //! A component's style sheet as the official Svelte language server's CSS parser builds it: the
 //! nodes of `vscode-css-languageservice`, each with its span, parent and children, which its
 //! editor features walk.
-//!
-//! The nodes come from the compiler's tree; only the values of declarations are read again, by
-//! the language service's scanner.
 
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_stylesheet_syntax::StyleSheet;
-use rsvelte_stylesheet_syntax::language_service::{self, Kind as Token, Token as Scanned};
-use rsvelte_stylesheet_syntax::syntax_tree::{
-    Combinator, ComplexSelector, Declaration, Rule, RuleKind, Simple,
-};
-
-use super::reading::{AtRule, Body, at_rule, is_keyframes};
-
-mod expression;
-mod media;
-mod supports;
+use rsvelte_stylesheet_syntax::language_service::scanner::Dialect;
+use rsvelte_stylesheet_syntax::language_service::tree::{self, NodeType, Tree};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) struct NodeId(u32);
@@ -34,8 +23,11 @@ pub(crate) struct Node {
 pub(crate) enum Kind {
     Stylesheet,
     RuleSet,
-    /// The selectors of a rule, or the arguments of a function.
+    /// A list of nodes its parent holds as one field: a rule's selectors, or a function's
+    /// arguments.
     List,
+    /// The selectors in a pseudo-class's parentheses, or in a `@scope`'s.
+    SelectorList,
     Selector,
     /// A compound selector.
     SimpleSelector,
@@ -50,7 +42,7 @@ pub(crate) enum Kind {
     Combinator,
     Declarations,
     Declaration {
-        colon: u32,
+        colon: Option<u32>,
         semicolon: Option<u32>,
         custom: bool,
     },
@@ -78,10 +70,112 @@ pub(crate) enum Kind {
     Keyframe,
     KeyframeSelector,
     UnknownAtRule,
-    /// An at-rule the server reads, with what it reads of it.
-    AtRule,
-    /// Any other node, such as a unary operator or a value in parentheses.
+    /// Another at-rule, of the type the parser gives it.
+    AtRule(NodeType),
+    /// Another node with a type, such as a grid line's names.
+    Other(NodeType),
+    /// A node without a type, such as a unary operator or a value in parentheses.
     Node,
+}
+
+impl Kind {
+    fn of(node: &tree::Node) -> Self {
+        match node.kind {
+            NodeType::Undefined if node.is_list => Self::List,
+            NodeType::Undefined => Self::Node,
+            NodeType::Identifier => Self::Identifier,
+            NodeType::Stylesheet => Self::Stylesheet,
+            NodeType::Ruleset => Self::RuleSet,
+            NodeType::Selector => Self::Selector,
+            NodeType::SimpleSelector => Self::SimpleSelector,
+            NodeType::SelectorCombinator
+            | NodeType::SelectorCombinatorParent
+            | NodeType::SelectorCombinatorSibling
+            | NodeType::SelectorCombinatorAllSiblings
+            | NodeType::SelectorCombinatorShadowPiercingDescendant => Self::Combinator,
+            NodeType::ClassSelector => Self::Class,
+            NodeType::IdentifierSelector => Self::Id,
+            NodeType::ElementNameSelector => Self::ElementName,
+            NodeType::PseudoSelector => Self::Pseudo,
+            NodeType::AttributeSelector => Self::Attribute,
+            NodeType::Declaration | NodeType::CustomPropertyDeclaration => Self::Declaration {
+                colon: node.colon,
+                semicolon: node.semicolon,
+                custom: node.kind == NodeType::CustomPropertyDeclaration,
+            },
+            NodeType::Declarations => Self::Declarations,
+            NodeType::Property => Self::Property,
+            NodeType::Expression => Self::Expression,
+            NodeType::BinaryExpression => Self::BinaryExpression,
+            NodeType::Term => Self::Term,
+            NodeType::Operator => Self::Operator,
+            NodeType::StringLiteral => Self::StringLiteral,
+            NodeType::UriLiteral => Self::Uri,
+            NodeType::Function => Self::Function,
+            NodeType::NumericValue => Self::Numeric,
+            NodeType::HexColorValue => Self::HexColor,
+            NodeType::RatioValue => Self::RatioValue,
+            NodeType::Prio => Self::Prio,
+            NodeType::Media => Self::Media,
+            NodeType::MediaQuery => Self::MediaQuery,
+            NodeType::MediaCondition => Self::MediaCondition,
+            NodeType::MediaFeature => Self::MediaFeature,
+            NodeType::FunctionArgument => Self::FunctionArgument,
+            NodeType::KeyframeSelector => Self::KeyframeSelector,
+            NodeType::Keyframe => Self::Keyframe,
+            NodeType::Supports => Self::Supports,
+            NodeType::SupportsCondition => Self::SupportsCondition,
+            NodeType::NamespacePrefix => Self::NamespacePrefix,
+            NodeType::UnknownAtRule => Self::UnknownAtRule,
+            NodeType::SelectorList => Self::SelectorList,
+            NodeType::Page
+            | NodeType::PageBoxMarginBox
+            | NodeType::FontFace
+            | NodeType::Import
+            | NodeType::Namespace
+            | NodeType::ViewPort
+            | NodeType::Document
+            | NodeType::Layer
+            | NodeType::PropertyAtRule
+            | NodeType::Container
+            | NodeType::Scope
+            | NodeType::StartingStyleAtRule => Self::AtRule(node.kind),
+            other @ (NodeType::CustomPropertySet
+            | NodeType::GridLine
+            | NodeType::UnicodeRange
+            | NodeType::LayerNameList
+            | NodeType::LayerName
+            | NodeType::SelectorInterpolation
+            | NodeType::EscapedValue
+            | NodeType::MixinDeclaration
+            | NodeType::MixinReference
+            | NodeType::VariableName
+            | NodeType::VariableDeclaration
+            | NodeType::Interpolation
+            | NodeType::NestedProperties
+            | NodeType::ExtendsReference
+            | NodeType::SelectorPlaceholder
+            | NodeType::Debug
+            | NodeType::If
+            | NodeType::Else
+            | NodeType::For
+            | NodeType::Each
+            | NodeType::While
+            | NodeType::MixinContentReference
+            | NodeType::MixinContentDeclaration
+            | NodeType::FunctionDeclaration
+            | NodeType::ReturnStatement
+            | NodeType::FunctionParameter
+            | NodeType::ListEntry
+            | NodeType::Plugin
+            | NodeType::Use
+            | NodeType::ModuleConfiguration
+            | NodeType::Forward
+            | NodeType::ForwardVisibility
+            | NodeType::Module
+            | NodeType::ModuleConfig) => Self::Other(other),
+        }
+    }
 }
 
 #[derive(Debug)]
@@ -93,26 +187,30 @@ pub(crate) const ROOT: NodeId = NodeId(0);
 
 impl Nodes {
     pub(crate) fn new(sheet: &StyleSheet, text: &str) -> Self {
-        let mut nodes = Self { nodes: Vec::new() };
-        // The parser's sheet runs from its first token to its last, rules or not.
-        let tokens = language_service::tokens(text, sheet.content);
-        let span = match (tokens.first(), tokens.last()) {
-            (Some(first), Some(last)) => first.span.to(last.span),
-            _ => sheet.content,
-        };
-        let root = nodes.alloc(Kind::Stylesheet, Some(span));
-        let mut builder = Builder {
-            nodes: &mut nodes,
-            sheet,
+        Self::parse(text, sheet.content)
+    }
+
+    /// The nodes of the sheet in `content` of `text`.
+    pub(crate) fn parse(text: &str, content: Span) -> Self {
+        Self::from_tree(&rsvelte_stylesheet_syntax::language_service::parse(
             text,
-        };
-        builder.items(
-            root,
-            &[],
-            &sheet.rules,
-            Body::Statements,
-            sheet.content.end_offset,
-        );
+            content,
+            Dialect::Standard,
+        ))
+    }
+
+    /// The nodes of `tree` that its sheet holds.
+    pub(crate) fn from_tree(tree: &Tree) -> Self {
+        let mut nodes = Self { nodes: Vec::new() };
+        let mut stack = vec![(Tree::ROOT, None)];
+        while let Some((id, parent)) = stack.pop() {
+            let node = tree.get(id);
+            let own = nodes.alloc(Kind::of(node), node.span());
+            if let Some(parent) = parent {
+                nodes.attach(parent, own);
+            }
+            stack.extend(node.children.iter().rev().map(|&child| (child, Some(own))));
+        }
         nodes
     }
 
@@ -134,12 +232,6 @@ impl Nodes {
     fn attach(&mut self, parent: NodeId, child: NodeId) {
         self.nodes[child.0 as usize].parent = Some(parent);
         self.nodes[parent.0 as usize].children.push(child);
-    }
-
-    fn add(&mut self, parent: NodeId, kind: Kind, span: Option<Span>) -> NodeId {
-        let id = self.alloc(kind, span);
-        self.attach(parent, id);
-        id
     }
 
     /// Where `id` starts, or -1 for a list the parser places nowhere.
@@ -218,327 +310,6 @@ impl Nodes {
             stack.extend(self.get(id).children.iter().rev());
             Some(id)
         })
-    }
-}
-
-struct Builder<'a> {
-    nodes: &'a mut Nodes,
-    sheet: &'a StyleSheet,
-    text: &'a str,
-}
-
-/// What a block holds, in document order.
-enum Item<'s> {
-    Declaration(&'s Declaration),
-    Rule(&'s Rule),
-}
-
-impl Builder<'_> {
-    /// The declarations and rules of a block the parser reads as `body`, which ends at `end`.
-    fn items(
-        &mut self,
-        parent: NodeId,
-        declarations: &[Declaration],
-        rules: &[Rule],
-        body: Body,
-        end: u32,
-    ) {
-        let mut items: Vec<(u32, Item<'_>)> = (declarations.iter())
-            .map(|d| (d.span.start_offset, Item::Declaration(d)))
-            .chain(rules.iter().map(|r| (r.span.start_offset, Item::Rule(r))))
-            .collect();
-        items.sort_by_key(|(start, _)| *start);
-        for (index, (_, item)) in items.iter().enumerate() {
-            let next = items.get(index + 1).map_or(end, |(start, _)| *start);
-            match item {
-                // Where only rules are read, a declaration is no node the editor's features use.
-                Item::Declaration(_) if body == Body::Statements => {}
-                Item::Declaration(declaration) => self.declaration(parent, declaration, next),
-                Item::Rule(rule) => self.rule(parent, rule, body),
-            }
-        }
-    }
-
-    fn block(&mut self, parent: NodeId, rule: &Rule, block: Span, body: Body) {
-        let declarations = self.nodes.add(parent, Kind::Declarations, Some(block));
-        let end = block.end_offset.saturating_sub(1);
-        self.items(declarations, &rule.declarations, &rule.children, body, end);
-    }
-
-    fn rule(&mut self, parent: NodeId, rule: &Rule, body: Body) {
-        match &rule.kind {
-            RuleKind::Style { selectors, block } => {
-                let (Some(first), Some(last)) = (selectors.first(), selectors.last()) else {
-                    return;
-                };
-                let span = Span::new(first.span.start_offset, block.end_offset);
-                let set = self.nodes.add(parent, Kind::RuleSet, Some(span));
-                let covered = Span::new(first.span.start_offset, last.span.end_offset);
-                let selector_list = self.nodes.add(set, Kind::List, Some(covered));
-                for selector in selectors {
-                    self.selector(selector_list, selector);
-                }
-                self.block(set, rule, *block, Body::Declarations);
-            }
-            RuleKind::Keyframe { prelude, block } => {
-                let span = Span::new(prelude.start_offset, block.end_offset);
-                let selector = self.nodes.add(parent, Kind::KeyframeSelector, Some(span));
-                self.block(selector, rule, *block, Body::Declarations);
-            }
-            RuleKind::At {
-                name,
-                prelude,
-                block,
-                ..
-            } => self.at_rule(parent, rule, *name, *prelude, *block, body),
-        }
-    }
-
-    fn at_rule(
-        &mut self,
-        parent: NodeId,
-        rule: &Rule,
-        name: Span,
-        prelude: Span,
-        block: Option<Span>,
-        body: Body,
-    ) {
-        let start = rule.span.start_offset;
-        let name_text = name.text(self.text);
-        let without_block = || {
-            let end = if prelude.is_empty() {
-                name.end_offset
-            } else {
-                super::without_trailing_comments(prelude, self.sheet).end_offset
-            };
-            // The parser reads these three to their `;`.
-            let to_semicolon = ["charset", "namespace", "layer"]
-                .iter()
-                .any(|own| name_text.eq_ignore_ascii_case(own));
-            let semicolon =
-                (language_service::tokens(self.text, Span::new(end, rule.span.end_offset)))
-                    .first()
-                    .filter(|token| to_semicolon && token.kind == Token::Semicolon)
-                    .map(|token| token.span.end_offset);
-            Span::new(start, semicolon.unwrap_or(end))
-        };
-        match at_rule(name_text, body) {
-            AtRule::Unknown => {
-                // The parser skips the rest without a node, so the at-rule ends at its name.
-                let span = Span::new(start, name.end_offset);
-                let node = self.nodes.add(parent, Kind::UnknownAtRule, Some(span));
-                self.nodes.add(node, Kind::Node, Some(span));
-            }
-            AtRule::Opaque => {
-                let node = self.nodes.add(parent, Kind::AtRule, Some(without_block()));
-                if name_text.eq_ignore_ascii_case("namespace") {
-                    let tokens = language_service::tokens(self.text, prelude);
-                    if let Some(first) = tokens.first().filter(|token| token.kind == Token::Ident) {
-                        self.nodes.add(node, Kind::Identifier, Some(first.span));
-                    }
-                }
-            }
-            AtRule::Block { body, media } => {
-                let keyframes = is_keyframes(name_text);
-                let kind = match () {
-                    () if media => Kind::Media,
-                    () if keyframes => Kind::Keyframe,
-                    () if name_text.eq_ignore_ascii_case("supports") => Kind::Supports,
-                    () => Kind::AtRule,
-                };
-                let span = block.map_or_else(without_block, |b| Span::new(start, b.end_offset));
-                let node = self.nodes.add(parent, kind, Some(span));
-                if keyframes {
-                    self.nodes
-                        .add(node, Kind::Node, Some(Span::new(start, name.end_offset)));
-                }
-                if !prelude.is_empty() {
-                    let prelude = super::without_trailing_comments(prelude, self.sheet);
-                    if kind == Kind::Supports {
-                        let tokens = language_service::tokens(self.text, prelude);
-                        supports::condition(self.nodes, node, &tokens, self.text);
-                    } else if name_text.eq_ignore_ascii_case("container") {
-                        let tokens = language_service::tokens(self.text, prelude);
-                        media::containers(self.nodes, node, &tokens, self.text);
-                    } else if kind == Kind::Media && name_text.eq_ignore_ascii_case("media") {
-                        let list = self.nodes.add(node, Kind::Node, Some(prelude));
-                        let tokens = language_service::tokens(self.text, prelude);
-                        media::queries(self.nodes, list, &tokens, self.text);
-                    } else {
-                        let kind = if kind == Kind::Keyframe {
-                            Kind::Identifier
-                        } else {
-                            Kind::Node
-                        };
-                        self.nodes.add(node, kind, Some(prelude));
-                    }
-                }
-                if let Some(block) = block {
-                    self.block(node, rule, block, body);
-                }
-            }
-        }
-    }
-
-    fn selector(&mut self, parent: NodeId, selector: &ComplexSelector) {
-        let node = self.nodes.add(parent, Kind::Selector, Some(selector.span));
-        for part in &selector.parts {
-            match part.combinator {
-                Some(Combinator::Descendant) | None => {}
-                Some(combinator) => {
-                    let length = if combinator == Combinator::Column {
-                        2
-                    } else {
-                        1
-                    };
-                    let start = part.span.start_offset;
-                    let span = Span::new(start, start + length);
-                    self.nodes.add(node, Kind::Combinator, Some(span));
-                }
-            }
-            let first = part.simple.first().span();
-            let last = part.simple.iter().next_back().map_or(first, Simple::span);
-            let compound = Span::new(first.start_offset, last.end_offset);
-            let compound = self.nodes.add(node, Kind::SimpleSelector, Some(compound));
-            for simple in &part.simple {
-                self.simple(compound, simple);
-            }
-        }
-    }
-
-    fn simple(&mut self, parent: NodeId, simple: &Simple) {
-        let (kind, name) = match simple {
-            Simple::NamespacedType { name, .. } => {
-                let named = name.text(self.text) != "*";
-                (Kind::ElementName, named.then_some(*name))
-            }
-            Simple::Type(span) => (Kind::ElementName, Some(*span)),
-            Simple::Universal(_) => (Kind::ElementName, None),
-            Simple::Nesting(_) => (Kind::Combinator, None),
-            Simple::Nth(_) => (Kind::Node, None),
-            Simple::Class { name, .. } => (Kind::Class, Some(*name)),
-            Simple::Identifier { .. } => (Kind::Id, None),
-            Simple::Attribute { .. } => (Kind::Attribute, None),
-            Simple::PseudoClass { name, .. } | Simple::PseudoElement { name, .. } => {
-                (Kind::Pseudo, Some(*name))
-            }
-        };
-        let node = self.nodes.add(parent, kind, Some(simple.span()));
-        if let Simple::NamespacedType { span, name } = simple {
-            let prefix = Span::new(span.start_offset, name.start_offset);
-            let prefix_node = self.nodes.add(node, Kind::NamespacePrefix, Some(prefix));
-            // The prefix without its `|`, which `*` and an empty prefix leave out.
-            let tokens = language_service::tokens(self.text, prefix);
-            if let Some(first) = tokens.first().filter(|token| token.kind == Token::Ident) {
-                self.nodes
-                    .add(prefix_node, Kind::Identifier, Some(first.span));
-            }
-        }
-        if let Some(name) = name {
-            self.nodes.add(node, Kind::Identifier, Some(name));
-        }
-        match simple {
-            Simple::Attribute { span, name, .. } => self.attribute(node, *span, *name),
-            Simple::PseudoClass {
-                arguments: Some(arguments),
-                selectors,
-                ..
-            } if selectors.is_empty() => self.arguments(node, *arguments),
-            _ => {}
-        }
-        if let Simple::PseudoClass { selectors, .. } | Simple::PseudoElement { selectors, .. } =
-            simple
-            && let (Some(first), Some(last)) = (selectors.first(), selectors.last())
-        {
-            let span = Span::new(first.span.start_offset, last.span.end_offset);
-            let list = self.nodes.add(node, Kind::Node, Some(span));
-            for selector in selectors {
-                self.selector(list, selector);
-            }
-        }
-    }
-
-    /// The name, the operator and the value of the attribute selector `node`.
-    fn attribute(&mut self, node: NodeId, span: Span, name: Span) {
-        self.nodes.add(node, Kind::Identifier, Some(name));
-        let rest = Span::new(name.end_offset, span.end_offset);
-        let tokens = language_service::tokens(self.text, rest);
-        let mut at = 0;
-        if let Some(operator) = expression::operator(self.nodes, &tokens, self.text, &mut at) {
-            self.nodes.attach(node, operator);
-            if let Some(value) = expression::binary(self.nodes, &tokens, self.text, &mut at) {
-                self.nodes.attach(node, value);
-            }
-        }
-    }
-
-    /// The arguments of a pseudo-class the compiler reads no selectors in, such as `2n + 1` or
-    /// `en`: names alone the parser reads as selectors, anything else as terms.
-    fn arguments(&mut self, node: NodeId, arguments: Span) {
-        let tokens = language_service::tokens(self.text, arguments);
-        let names = (tokens.iter()).all(|token| matches!(token.kind, Token::Ident | Token::Comma));
-        if !names {
-            for read in expression::nth(self.nodes, &tokens, self.text) {
-                self.nodes.attach(node, read);
-            }
-            return;
-        }
-        let spanning = |tokens: &[Scanned]| Some(tokens.first()?.span.to(tokens.last()?.span));
-        let Some(all) = spanning(&tokens) else {
-            return;
-        };
-        let list = self.nodes.add(node, Kind::Node, Some(all));
-        for group in tokens.split(|token| token.kind == Token::Comma) {
-            let Some(span) = spanning(group) else {
-                continue;
-            };
-            let selector = self.nodes.add(list, Kind::Selector, Some(span));
-            for name in group {
-                let compound = self
-                    .nodes
-                    .add(selector, Kind::SimpleSelector, Some(name.span));
-                let element = self.nodes.add(compound, Kind::ElementName, Some(name.span));
-                self.nodes.add(element, Kind::Identifier, Some(name.span));
-            }
-        }
-    }
-
-    /// A declaration, which the next item or the end of its block follows at `next`.
-    fn declaration(&mut self, parent: NodeId, declaration: &Declaration, next: u32) {
-        let property = declaration.property;
-        let custom = property.text(self.text).starts_with("--");
-        let between = Span::new(property.end_offset, declaration.value.start_offset);
-        let colon = (language_service::tokens(self.text, between).iter())
-            .find(|token| token.kind == Token::Colon)
-            .map_or(property.end_offset, |token| token.span.start_offset);
-        let after = Span::new(
-            declaration.span.end_offset,
-            next.max(declaration.span.end_offset),
-        );
-        let semicolon = (language_service::tokens(self.text, after).first())
-            .filter(|token| token.kind == Token::Semicolon)
-            .map(|token| token.span.start_offset);
-        let kind = Kind::Declaration {
-            colon,
-            semicolon,
-            custom,
-        };
-        let node = self.nodes.alloc(kind, None);
-        self.nodes.attach(parent, node);
-        let property_node = self.nodes.add(node, Kind::Property, Some(property));
-        self.nodes
-            .add(property_node, Kind::Identifier, Some(property));
-        let tokens = language_service::tokens(self.text, declaration.value);
-        let end = expression::value(
-            self.nodes,
-            node,
-            &tokens,
-            self.text,
-            custom,
-            semicolon.is_some(),
-        )
-        .unwrap_or(colon + 1);
-        self.nodes.nodes[node.0 as usize].span = Some(Span::new(property.start_offset, end));
     }
 }
 

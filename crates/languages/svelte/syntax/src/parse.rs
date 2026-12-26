@@ -11,6 +11,7 @@ mod directive;
 mod element;
 mod element_rules;
 mod error;
+mod formatter;
 mod fragment;
 mod identifier;
 mod javascript;
@@ -30,10 +31,11 @@ mod whitespace;
 pub use checked_scripts::{CheckedScripts, Languages, checked_scripts};
 pub use element_rules::{AUTOCLOSING_CHILDREN, Autoclosing, is_void};
 pub use error::ParseError;
+pub use formatter::parse_for_formatter;
 pub use javascript::javascript_failure;
 pub use module::parse_module;
 use oxc_span::SourceType;
-use reading::{Markup, Scripts, TextTokens};
+use reading::{Markup, Recording, Scripts};
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::performance::buffer_pool;
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
@@ -80,7 +82,7 @@ pub fn parse(source_text: &str) -> Result<Component, ParseError> {
         source_text,
         Scripts::Read,
         Markup::Compiler,
-        TextTokens::Words,
+        Recording::Words,
     )
 }
 
@@ -92,7 +94,7 @@ pub fn parse(source_text: &str) -> Result<Component, ParseError> {
 ///
 /// As [`parse`], at what even the loose parser refuses, such as a script's syntax error.
 pub fn parse_loose(source_text: &str) -> Result<Component, ParseError> {
-    parse_with(source_text, Scripts::Read, Markup::Loose, TextTokens::Words)
+    parse_with(source_text, Scripts::Read, Markup::Loose, Recording::Words)
 }
 
 /// The component as an editor reads it while a tag is typed.
@@ -108,7 +110,7 @@ pub fn parse_for_editor(source_text: &str) -> Result<Component, ParseError> {
         source_text,
         Scripts::ReadAsTypeScript,
         Markup::Editor,
-        TextTokens::Words,
+        Recording::Words,
     )
 }
 
@@ -123,7 +125,7 @@ pub fn parse_without_scripts(source_text: &str) -> ParseResult<Component> {
         source_text,
         Scripts::Left,
         Markup::Compiler,
-        TextTokens::Words,
+        Recording::Words,
     )?)
 }
 
@@ -141,26 +143,8 @@ pub fn parse_reading_scripts_as_typescript(source_text: &str) -> Result<Componen
         source_text,
         Scripts::ReadAsTypeScript,
         Markup::Compiler,
-        TextTokens::Words,
+        Recording::Words,
     )
-}
-
-/// The component as [`parse_reading_scripts_as_typescript`] reads it, with each text one token,
-/// since the formatter reads no word of it.
-///
-/// Where acorn would stop in a script is not recorded, as Prettier's Svelte plugin never gives a
-/// script to acorn.
-///
-/// # Errors
-///
-/// As [`parse_reading_scripts_as_typescript`].
-pub fn parse_for_formatter(source_text: &str) -> ParseResult<Component> {
-    Ok(parse_with(
-        source_text,
-        Scripts::ReadAsPrettier,
-        Markup::Compiler,
-        TextTokens::Whole,
-    )?)
 }
 
 /// The component as svelte-check's checker reads svelte2tsx's output.
@@ -179,7 +163,7 @@ pub fn parse_as_checked(source_text: &str) -> ParseResult<Component> {
         source_text,
         Scripts::ReadAsChecked,
         Markup::Compiler,
-        TextTokens::Words,
+        Recording::Words,
     )?;
     // The compiler's language came first; svelte2tsx's can differ only by the script tags.
     let read_as = |component: &Component| {
@@ -196,7 +180,7 @@ pub fn parse_as_checked(source_text: &str) -> ParseResult<Component> {
         source_text,
         Scripts::ReadAsChecked,
         Markup::Compiler,
-        TextTokens::Words,
+        Recording::Words,
         typescript,
     )
     .0?)
@@ -214,7 +198,7 @@ pub fn parse_as_svelte_eslint_parser(source_text: &str) -> ParseResult<Component
         source_text,
         Scripts::ReadAsTypeScript,
         Markup::SelfClosingBlocks,
-        TextTokens::Words,
+        Recording::Words,
     )?)
 }
 
@@ -222,10 +206,10 @@ fn parse_with(
     source_text: &str,
     scripts: Scripts,
     markup: Markup,
-    text_tokens: TextTokens,
+    recording: Recording,
 ) -> Result<Component, ParseError> {
     rsvelte_markup_syntax::script_language::parse_guessing_typescript(source_text, |typescript| {
-        parse_as(source_text, scripts, markup, text_tokens, typescript)
+        parse_as(source_text, scripts, markup, recording, typescript)
     })
 }
 
@@ -235,7 +219,7 @@ fn parse_as(
     source_text: &str,
     scripts: Scripts,
     markup: Markup,
-    text_tokens: TextTokens,
+    recording: Recording,
     typescript: bool,
 ) -> (Result<Component, ParseError>, Option<bool>) {
     let mut lang_read = None;
@@ -252,7 +236,7 @@ fn parse_as(
                 .trim_end_matches(is_ecmascript_whitespace),
             position: 0,
             builder,
-            component: Template::new(source_text.len()),
+            component: Template::new(source_text.len(), recording),
             typescript,
             lang_read: None,
             pending_children: buffer_pool::take_keyed::<Parser<'static, 'static>, _>(),
@@ -261,7 +245,7 @@ fn parse_as(
             depth: 0,
             scripts,
             markup,
-            text_tokens,
+            recording,
             ancestry: Ancestry::default(),
             auto_closed: None,
             kept_error: None,
@@ -273,7 +257,7 @@ fn parse_as(
         let root = parser.fragment(End::Eof);
         // The trailing whitespace the parser does not read is still a token of the document.
         let read = parser.source_text.len();
-        if read < source_text.len() {
+        if read < source_text.len() && recording != Recording::None {
             (parser.component.tokens).push(
                 TokenType::Whitespace,
                 Span::new(read as u32, source_text.len() as u32),
@@ -428,7 +412,7 @@ struct Parser<'a, 'b> {
     depth: u32,
     scripts: Scripts,
     markup: Markup,
-    text_tokens: TextTokens,
+    recording: Recording,
     ancestry: Ancestry,
     /// Upstream's `last_auto_closed_tag`.
     auto_closed: Option<AutoClosed<'a>>,

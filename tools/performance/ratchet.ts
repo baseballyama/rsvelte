@@ -6,7 +6,8 @@
 //   live-heap growth. On one thread these are a function of the input and the binary, so they are
 //   compared exactly. `--no-allocations` skips them.
 // - instructions (`--instructions`, Linux with valgrind): cachegrind's instruction counts of the
-//   shipped build (the `dist` profile, no `metrics`), recorded per `<arch>-<os>` and compared within
+//   `dist` profile (no `metrics`, and without the release's profile-guided optimization), recorded
+//   per `<arch>-<os>` and compared within
 //   INSTRUCTION_TOLERANCE: one warm round, taken as the difference between `rounds=2` and
 //   `rounds=1`, and loading (`rounds=0`: start-up, reading the files and constructing the
 //   documents), which every invocation pays. cachegrind runs some fifty times slower than the

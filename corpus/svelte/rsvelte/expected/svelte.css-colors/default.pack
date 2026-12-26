@@ -4475,6 +4475,10 @@
 
 === 0 pattern/css/empty-declaration.svelte	colors.txt
 
+=== 0 pattern/css/has-global-around-a-component.svelte	colors.txt
+
+=== 0 pattern/css/has-global-without-element-children.svelte	colors.txt
+
 === 377 pattern/css/html-comment-in-a-sheet.svelte	colors.txt
 3:18-3:21 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
 5:9-5:13 0 0 1 1	rgb(0, 0, 255)	#0000ff	hsl(240, 100%, 50%)	hwb(240 0% 0%)	lab(32.3% 79.2 -107.86)	lch(32.3% 133.82 306.29)	oklab(45.202999999999996% -0.03235 -0.31162)	oklch(45.203% 0.3133 264.073)

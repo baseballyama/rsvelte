@@ -5159,6 +5159,12 @@
 === 32 pattern/css/declaration-without-property-or-colon.svelte	js.map
 {"version":3,"mappings":";;;;"}
 
+=== 89 pattern/css/has-global-around-a-component.svelte	js.map
+{"version":3,"mappings":";AACE,MAAM,CAAC,CAAC,MAAM,YAAY,CAAC;;kEAD7B,CAAC;;;;AAEO,CAAC"}
+
+=== 32 pattern/css/has-global-without-element-children.svelte	js.map
+{"version":3,"mappings":";;;;"}
+
 === 32 pattern/css/lone-markup-comment-tokens.svelte	js.map
 {"version":3,"mappings":";;;;"}
 

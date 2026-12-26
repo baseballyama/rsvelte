@@ -9,7 +9,7 @@ use rsvelte_svelte_syntax::syntax_tree::{
     Attribute, AttributeKind, AttributeValue, Component, Part, Range, decode_attribute,
 };
 use rsvelte_typescript_semantic::number::string_to_number;
-use rustc_hash::FxHashMap;
+use rustc_hash::{FxHashMap, FxHashSet};
 
 mod elements;
 mod handlers;
@@ -200,6 +200,23 @@ fn matches_schema(name: &str, attributes: &Attributes<'_>, (tag, required): &Sch
 }
 
 fn interactivity(name: &str, attributes: &Attributes<'_>) -> Interactivity {
+    // Most elements are named by no schema, and every schema below first compares the name.
+    static NAMED: std::sync::OnceLock<FxHashSet<&'static str>> = std::sync::OnceLock::new();
+    let named = NAMED.get_or_init(|| {
+        [
+            tables::INTERACTIVE_ELEMENT_ROLES,
+            tables::NON_INTERACTIVE_ELEMENT_ROLES,
+            tables::INTERACTIVE_ELEMENT_AX_OBJECTS,
+            tables::NON_INTERACTIVE_ELEMENT_AX_OBJECTS,
+        ]
+        .into_iter()
+        .flatten()
+        .map(|&(tag, _)| tag)
+        .collect()
+    });
+    if !named.contains(name) {
+        return Interactivity::Static;
+    }
     let any = |schemas: &[Schema]| schemas.iter().any(|s| matches_schema(name, attributes, s));
     if any(tables::INTERACTIVE_ELEMENT_ROLES) {
         Interactivity::Interactive

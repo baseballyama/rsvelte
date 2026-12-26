@@ -36243,6 +36243,40 @@ export const pair = $state({ a: 1, b: "two" });
 	}
 </style>
 
+=== 139 pattern/css/has-global-around-a-component.svelte	svelte	runes	neutral
+<script>
+  import X from "./X.svelte";
+</script>
+
+<div class="a"><X /></div>
+
+<style>
+  .a:has(:global(.b)) {
+    opacity: 1;
+  }
+</style>
+
+=== 293 pattern/css/has-global-without-element-children.svelte	svelte	runes	neutral
+<div class="a"></div>
+<div class="b"></div>
+<div class="c"></div>
+<div class="d"></div>
+
+<style>
+  .a:has(:global(.x)) {
+    opacity: 1;
+  }
+  .b:has(> :global(.x)) {
+    opacity: 1;
+  }
+  .c:has(+ :global(.x), .y) {
+    opacity: 1;
+  }
+  .d:has(.y :global(.x)) {
+    opacity: 1;
+  }
+</style>
+
 === 126 pattern/css/html-comment-in-a-sheet.svelte	svelte	runes	rejected
 <p class="a"><i class="b">x</i></p>
 

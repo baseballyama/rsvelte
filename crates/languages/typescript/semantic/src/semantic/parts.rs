@@ -14,8 +14,8 @@ impl Semantic {
     /// Analyzes each part of `tree` on its own, as a host's parser that reads them one at a time
     /// checks them: each program, and every other part in a scope of its own.
     ///
-    /// The analyses serve their errors and the names they declare twice: an analysis without
-    /// either has no [`Self::nodes`].
+    /// The analyses serve their errors and the names they declare twice: none records the
+    /// references, and an analysis without an error or such a name has no [`Self::nodes`].
     #[must_use]
     pub fn of_each_part(tree: &Tree) -> Vec<Self> {
         let programs = tree.programs().map(|(program, _)| {
