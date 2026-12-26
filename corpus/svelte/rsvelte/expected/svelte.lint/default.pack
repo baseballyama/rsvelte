@@ -22435,6 +22435,11 @@ Rule: "svelte/valid-compile"
 14:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 20:1 20:32 svelte/button-has-type "Missing an explicit type attribute for button."
 
+=== 0 pattern/adversarial/typescript/ts-module-accessor-field.svelte.ts	lint.txt
+
+=== 56 pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	lint.txt
+8:1 - - "Parsing error: Decorators are not valid here."
+
 === 0 pattern/adversarial/typescript/ts-module-runes.svelte.ts	lint.txt
 
 === 648 pattern/adversarial/typescript/ts-non-null-and-optional-chains.svelte	lint.txt

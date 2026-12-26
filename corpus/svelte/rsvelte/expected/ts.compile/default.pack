@@ -321,6 +321,15 @@ export function raise() {
     state.level = Level.High;
 }
 
+=== 124 pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	js
+function logged(value, context) {
+    return value;
+}
+export class Counter {
+    count = $state(0);
+    constructor() { }
+}
+
 === 281 pattern/adversarial/typescript/ts-module-runes.svelte.ts	js
 let count = $state(0);
 const doubled = $derived(count * 2);

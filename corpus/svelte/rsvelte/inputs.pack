@@ -35969,6 +35969,23 @@ export function raise(): void {
 
 <button onclick={() => bump()}>{index}</button>
 
+=== 54 pattern/adversarial/typescript/ts-module-accessor-field.svelte.ts	svelte-module-ts	runes	-
+export class Counter {
+	accessor count = $state(0);
+}
+
+=== 143 pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	svelte-module-ts	runes	-
+function logged(value: unknown, context: unknown) {
+	return value;
+}
+
+export class Counter {
+	count = $state(0);
+
+	@logged
+	constructor() {}
+}
+
 === 266 pattern/adversarial/typescript/ts-module-runes.svelte.ts	svelte-module-ts	runes	-
 let count = $state(0);
 const doubled = $derived(count * 2);

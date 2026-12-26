@@ -96,8 +96,6 @@ namespaces in their own ways.
   [partial namespace support](https://oxc.rs/docs/guide/usage/transformer/typescript.html#partial-namespace-support).
 - TypeScript writes `export { type T } from "./b";` as `export {} from "./b";`, which still
   loads `./b`. oxc drops the request and writes `export {};`, so `./b` no longer runs.
-- A decorator on a constructor is a TypeScript error. TypeScript's emit drops it, and oxc keeps
-  it, which leaves JavaScript that does not parse.
 - rsvelte keeps oxc's emit. Writing TypeScript's text would patch oxc's transform at each of these
   places.
 
