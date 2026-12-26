@@ -4,10 +4,11 @@ use oxc_span::SourceType;
 use rsvelte_kernel::computation::database::{Artifact, DocumentContext, Facet};
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
+use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_svelte_semantic::compiler_syntax_tree::CompilerSyntaxTree;
 use rsvelte_svelte_semantic::resolve::Resolution;
 use rsvelte_svelte_semantic::{Lowered, Resolved};
-use rsvelte_svelte_syntax::syntax_tree::Component;
+use rsvelte_svelte_syntax::syntax_tree::{Component, TokenType};
 use rsvelte_svelte_syntax::{Parsed, ParsedAsTypeScript};
 use rsvelte_typescript_semantic::semantic::Semantic;
 use rsvelte_typescript_tree::{Script, SyntaxError, TYPESCRIPT_ESLINT_UNCHECKED, Tree};
@@ -53,6 +54,16 @@ impl<'a> Linted<'a> {
         })
     }
 
+    /// The component's tokens with each text split into words, as `svelte-eslint-parser` gives
+    /// them, computed on first request. The compiler's parse records a text as one token.
+    pub(crate) fn words(self) -> &'a Tokens<TokenType> {
+        if self.compiler_rejected {
+            &self.component.tokens
+        } else {
+            self.context.get::<Words>()
+        }
+    }
+
     /// The template as the compiler reads it, computed on first request.
     pub(crate) fn lowered(self) -> &'a CompilerSyntaxTree {
         let lowered = if self.compiler_rejected {
@@ -71,6 +82,23 @@ impl<'a> Linted<'a> {
             self.context.get::<Resolved>()
         };
         resolution.as_ref().expect("a parsed component resolves")
+    }
+}
+
+/// [`Parsed`]'s tokens with each text split into words; none for a document it rejects.
+#[derive(Debug)]
+pub(crate) struct Words;
+
+impl Artifact for Words {
+    type Output = Tokens<TokenType>;
+
+    const NAME: &'static str = "svelte.lint.words";
+
+    fn compute(context: &DocumentContext<'_>) -> Self::Output {
+        context.get::<Parsed>().as_ref().map_or_else(
+            |_| Tokens::new(),
+            |component| component.words(context.source_text()),
+        )
     }
 }
 

@@ -37,7 +37,7 @@ impl Parser<'_, '_> {
             // parameters' read below replaces the tokens this one records.
             let inner = Span::new(self.position as u32 + 1, (self.position + len - 1) as u32);
             generics = self.builder.type_parameters(inner, self.source_type()).ok();
-            self.eat_token(TokenType::Text, len);
+            self.eat_token(TokenType::TypeParameters, len);
             self.skip_ws();
         }
         let parameters = self.snippet_parameters()?;

@@ -62,12 +62,13 @@ impl SvelteRule for NoDynamicSlotName {
                     let fix = if value.len() == 1 {
                         is_safe(&text, Some("\"")).then(|| {
                             Fix::replace(
-                                value_span(component, attribute).expect("a written value"),
+                                value_span(component, file.tokens(), attribute)
+                                    .expect("a written value"),
                                 format!("\"{text}\""),
                             )
                         })
                     } else {
-                        is_safe(&text, quote(component, source, attribute))
+                        is_safe(&text, quote(component, file.tokens(), source, attribute))
                             .then(|| Fix::replace(span, text))
                     };
                     reporter.report(match fix {

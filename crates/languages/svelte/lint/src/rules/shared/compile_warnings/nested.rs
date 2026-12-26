@@ -31,10 +31,10 @@ pub(super) struct Nested {
 
 impl Nested {
     pub(super) fn new(file: &File<'_>, ignores: &Ignores) -> Self {
-        let Some(component) = file.component() else {
+        if !file.is_component() {
             return Self::default();
-        };
-        let tokens = &component.tokens;
+        }
+        let tokens = file.tokens();
         let mut comments: Vec<Span> = ignores
             .items
             .iter()
