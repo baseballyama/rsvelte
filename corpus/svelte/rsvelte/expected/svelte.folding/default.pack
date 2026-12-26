@@ -4111,6 +4111,8 @@
 [{"startLine":0,"endLine":2}]
 === 29 pattern/bind-member-name.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 29 pattern/class-abstract-modifier-orders.svelte	folding.json
+[{"startLine":0,"endLine":7}]
 === 29 pattern/class-member-name.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 pattern/css/a-markup-comment-in-a-block.svelte	folding.json

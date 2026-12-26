@@ -137721,6 +137721,36 @@ export default Type_only_imports_and_exports;
 	}
 }
 
+=== 738 pattern/class-abstract-modifier-orders.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Class_abstract_modifier_orders[$.FILENAME] = 'pattern/class-abstract-modifier-orders.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+function Class_abstract_modifier_orders($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Class_abstract_modifier_orders);
+
+	class Shape {}
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Class_abstract_modifier_orders = $.hmr(Class_abstract_modifier_orders);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Class_abstract_modifier_orders[$.HMR].update(module.default);
+	});
+}
+
+export default Class_abstract_modifier_orders;
 === 900 pattern/class-member-name.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

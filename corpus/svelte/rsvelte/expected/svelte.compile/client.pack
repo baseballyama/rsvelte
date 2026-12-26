@@ -85616,6 +85616,14 @@ export default function Type_only_imports_and_exports($$anchor, $$props) {
 	}
 }
 
+=== 215 pattern/class-abstract-modifier-orders.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Class_abstract_modifier_orders($$anchor) {
+	class Shape {}
+}
 === 356 pattern/class-member-name.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

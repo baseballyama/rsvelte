@@ -7655,6 +7655,70 @@
 === 3 pattern/bind-member-name.svelte	json
 []
 
+=== 973 pattern/class-abstract-modifier-orders.svelte	json
+[
+	{
+		"code": 1029,
+		"message": "'protected' modifier must precede 'abstract' modifier.",
+		"start": {
+			"line": 2,
+			"character": 11
+		},
+		"end": {
+			"line": 2,
+			"character": 20
+		}
+	},
+	{
+		"code": 1029,
+		"message": "'public' modifier must precede 'abstract' modifier.",
+		"start": {
+			"line": 3,
+			"character": 11
+		},
+		"end": {
+			"line": 3,
+			"character": 17
+		}
+	},
+	{
+		"code": 1029,
+		"message": "'protected' modifier must precede 'abstract' modifier.",
+		"start": {
+			"line": 4,
+			"character": 11
+		},
+		"end": {
+			"line": 4,
+			"character": 20
+		}
+	},
+	{
+		"code": 1243,
+		"message": "'private' modifier cannot be used with 'abstract' modifier.",
+		"start": {
+			"line": 5,
+			"character": 11
+		},
+		"end": {
+			"line": 5,
+			"character": 18
+		}
+	},
+	{
+		"code": 1243,
+		"message": "'async' modifier cannot be used with 'abstract' modifier.",
+		"start": {
+			"line": 6,
+			"character": 11
+		},
+		"end": {
+			"line": 6,
+			"character": 16
+		}
+	}
+]
+
 === 3 pattern/class-member-name.svelte	json
 []
 

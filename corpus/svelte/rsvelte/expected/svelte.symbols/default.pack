@@ -4103,6 +4103,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":27}}}]
 === 223 pattern/bind-member-name.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":18}}}]
+=== 112 pattern/class-abstract-modifier-orders.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":8,"character":9}}}]
 === 221 pattern/class-member-name.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":22}}}]
 === 220 pattern/css/a-markup-comment-in-a-block.svelte	symbols.json

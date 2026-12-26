@@ -250,7 +250,8 @@ impl Tree {
     #[must_use]
     pub fn reports(&self, error: &OxcDiagnostic, visit: impl FnOnce(&mut Locator)) -> bool {
         let trees = self.0.borrow_dependent();
-        syntax_error::reported(error, trees.unchecked, trees.as_acorn, visit)
+        let heads = syntax_error::Heads::none();
+        syntax_error::reported(error, trees.unchecked, trees.as_acorn, &heads, visit)
     }
 
     /// Whether `at` is in a part the host keeps as text and never gives acorn, such as a

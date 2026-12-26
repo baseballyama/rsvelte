@@ -23,6 +23,27 @@ pub struct Locator {
     parameters_checked: Option<bool>,
     /// Whether the walk took in any node: a part oxc could not read has no tree.
     pub(super) walked: bool,
+    /// For [`Find::Heads`], every head of the tree.
+    pub(super) heads: Vec<Head>,
+}
+
+/// What comes before a class member's name or a parameter's pattern, after its decorators.
+#[derive(Clone, Copy, Debug)]
+pub(super) struct Head {
+    pub(super) span: oxc_span::Span,
+    pub(super) of: Of,
+    /// Whether the field it is before has an initializer and a public name.
+    pub(super) initialized: bool,
+    /// Whether the field it is before has a type annotation.
+    pub(super) typed: bool,
+}
+
+/// What a head is before.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Of {
+    Method,
+    Field,
+    Parameter,
 }
 
 /// The span of a class member's key, where it is a public name.
@@ -94,6 +115,8 @@ pub(super) enum Find {
     /// Where acorn reads the name the label is: the innermost function, class static block or
     /// class field initializer around it.
     Home,
+    /// The heads of every class member with a name and every parameter; it needs no label.
+    Heads,
     /// The type around the label that acorn-typescript reads without checking its names: an
     /// annotation, type arguments, an assertion's type or an `implements` clause, and with
     /// `parameters`, type parameters.
@@ -110,6 +133,7 @@ impl Locator {
             home: None,
             parameters_checked: None,
             walked: false,
+            heads: Vec::new(),
             rest: AroundRest {
                 ambient: false,
                 reading: Reading::Binding,
@@ -183,6 +207,10 @@ impl Locator {
         }
     }
 
+    fn enter_head(&mut self, kind: AstKind<'_>) {
+        self.heads.extend(head(kind));
+    }
+
     fn enter_home(&mut self, kind: AstKind<'_>) {
         if let Some((governs, home)) = governed(kind)
             && governs.contains_inclusive(self.label)
@@ -236,6 +264,9 @@ impl Locator {
         }
         if matches!(self.find, Find::Home) {
             return self.enter_home(kind);
+        }
+        if matches!(self.find, Find::Heads) {
+            return self.enter_head(kind);
         }
         if let Find::InType { parameters } = self.find {
             let held = match kind {
@@ -314,6 +345,47 @@ impl Locator {
         };
         self.found = Some((found, kind.ty()));
     }
+}
+
+/// The head of `kind`, where it is a class member with a name or a parameter.
+fn head(kind: AstKind<'_>) -> Option<Head> {
+    let after = |decorators: &[oxc_ast::ast::Decorator<'_>], start: u32| {
+        decorators
+            .last()
+            .map_or(start, |decorator| decorator.span.end)
+    };
+    let field = |key: &oxc_ast::ast::PropertyKey<'_>, value: bool, typed: bool| {
+        (Of::Field, value && !key.is_private_identifier(), typed)
+    };
+    let (start, end, (of, initialized, typed)) = match kind {
+        AstKind::MethodDefinition(it) => (
+            after(&it.decorators, it.span.start),
+            it.key.span(),
+            (Of::Method, false, false),
+        ),
+        AstKind::PropertyDefinition(it) => (
+            after(&it.decorators, it.span.start),
+            it.key.span(),
+            field(&it.key, it.value.is_some(), it.type_annotation.is_some()),
+        ),
+        AstKind::AccessorProperty(it) => (
+            after(&it.decorators, it.span.start),
+            it.key.span(),
+            field(&it.key, it.value.is_some(), it.type_annotation.is_some()),
+        ),
+        AstKind::FormalParameter(it) => (
+            after(&it.decorators, it.span.start),
+            it.pattern.span(),
+            (Of::Parameter, false, false),
+        ),
+        _ => return None,
+    };
+    Some(Head {
+        span: oxc_span::Span::new(start, end.start),
+        of,
+        initialized,
+        typed,
+    })
 }
 
 /// The type `kind` holds whose names acorn-typescript reads without a check, where it holds one.

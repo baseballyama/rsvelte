@@ -36303,6 +36303,17 @@ export const y = N.b;
 
 <input bind:a.b />
 
+=== 243 pattern/class-abstract-modifier-orders.svelte	svelte	runes	neutral
+<script lang="ts">
+	abstract class Shape {
+		abstract protected area(): number;
+		abstract public name(): string;
+		abstract protected get sides(): number;
+		abstract private reset(): void;
+		abstract async load(): Promise<void>;
+	}
+</script>
+
 === 73 pattern/class-member-name.svelte	svelte	runes	runes
 <script>
 	let a = $state({ b: true });
@@ -49746,6 +49757,15 @@ b`;
 <!-- a -->
 <!-- b -->
 <button>b</button>
+
+=== 131 pattern/module-class-modifier-orders.svelte.ts	svelte-module-ts	runes	-
+export class Counter {
+	readonly private start = 1;
+	static public create() {
+		return new Counter();
+	}
+	async public load() {}
+}
 
 === 48 pattern/module-declare-module.svelte.ts	svelte-module-ts	runes	-
 declare module "m" {
