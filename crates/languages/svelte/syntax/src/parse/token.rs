@@ -1,5 +1,6 @@
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
+use rsvelte_kernel::source::tokens::Tokens;
 
 use super::{Parser, Recording};
 use crate::syntax_tree::TokenType;
@@ -20,38 +21,26 @@ impl Parser<'_, '_> {
             .push(kind, Span::new(start_offset as u32, self.position as u32));
     }
 
-    /// Text from `start_offset` to here as words and the whitespace between them, the way
-    /// `svelte-eslint-parser` splits `HTMLText`: a rule asks which word starts a line.
+    /// Text from `start_offset` to here, as the reading records it: as words and the whitespace
+    /// between them, as [`split_words`] splits it, or as one token.
     pub(super) fn words(&mut self, kind: TokenType, start_offset: usize) {
-        if self.recording != Recording::Words {
-            self.token(kind, start_offset);
-            return;
-        }
-        let source_text = self.source_text;
-        let text = &source_text[start_offset..self.position];
-        let mut at = start_offset;
-        let mut blank = None;
-        for (i, c) in text.char_indices() {
-            let is_blank = is_ecmascript_whitespace(c);
-            if blank != Some(is_blank) {
-                let start = start_offset + i;
-                self.push_word(blank, at, start, kind);
-                at = start;
-                blank = Some(is_blank);
+        match self.recording {
+            Recording::Words => {
+                let text = &self.source_text[start_offset..self.position];
+                split_words(text, start_offset as u32, kind, &mut self.component.tokens);
             }
+            Recording::Text => {
+                let text = &self.source_text[start_offset..self.position];
+                let kind = if text.chars().all(is_ecmascript_whitespace) {
+                    TokenType::Whitespace
+                } else {
+                    kind
+                };
+                self.push_token(kind, start_offset);
+            }
+            Recording::Whole => self.push_token(kind, start_offset),
+            Recording::None => {}
         }
-        self.push_word(blank, at, self.position, kind);
-    }
-
-    fn push_word(&mut self, blank: Option<bool>, start: usize, end: usize, kind: TokenType) {
-        let kind = if blank == Some(true) {
-            TokenType::Whitespace
-        } else {
-            kind
-        };
-        self.component
-            .tokens
-            .push(kind, Span::new(start as u32, end as u32));
     }
 
     pub(super) fn eat_token(&mut self, kind: TokenType, n: usize) {
@@ -87,7 +76,7 @@ impl Parser<'_, '_> {
     /// the script's tokens and comments from its program.
     pub(super) fn script_region(&mut self, content: Span) {
         match self.recording {
-            Recording::Words => {
+            Recording::Words | Recording::Text => {
                 self.javascript_region(content.start_offset, content.end_offset);
                 return;
             }
@@ -117,4 +106,41 @@ impl Parser<'_, '_> {
         (self.component.tokens).push(TokenType::Whitespace, Span::new(at, end_offset));
         self.position = end_offset as usize;
     }
+}
+
+/// `text` at `start_offset` as words of `kind` and the whitespace between them, the way
+/// `svelte-eslint-parser` splits `HTMLText`: a rule asks which word starts a line.
+pub(crate) fn split_words(
+    text: &str,
+    start_offset: u32,
+    kind: TokenType,
+    tokens: &mut Tokens<TokenType>,
+) {
+    let mut at = 0;
+    let mut blank = None;
+    for (i, c) in text.char_indices() {
+        let is_blank = is_ecmascript_whitespace(c);
+        if blank != Some(is_blank) {
+            push_word(tokens, blank, start_offset, at, i, kind);
+            at = i;
+            blank = Some(is_blank);
+        }
+    }
+    push_word(tokens, blank, start_offset, at, text.len(), kind);
+}
+
+fn push_word(
+    tokens: &mut Tokens<TokenType>,
+    blank: Option<bool>,
+    offset: u32,
+    start: usize,
+    end: usize,
+    kind: TokenType,
+) {
+    let kind = if blank == Some(true) {
+        TokenType::Whitespace
+    } else {
+        kind
+    };
+    tokens.push(kind, Span::new(offset + start as u32, offset + end as u32));
 }

@@ -35,7 +35,7 @@ impl SvelteRule for PreferAttributeInterpolation {
             else {
                 return;
             };
-            if template.expressions.is_empty() || has_comment(component, mustache.span) {
+            if template.expressions.is_empty() || has_comment(file.tokens(), mustache.span) {
                 return;
             }
             // Text that markup would read differently: a line break, a brace, an escape.

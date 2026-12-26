@@ -36,12 +36,9 @@ impl SvelteRule for RequireEachKey {
             };
             let last = index.unwrap_or(context);
             let after = node_span(component.javascript.get_pattern(last)).end_offset;
-            let closing = component.tokens.get(
-                component
-                    .tokens
-                    .after(after)
-                    .expect("`{#each}` ends with `}`"),
-            );
+            let closing = file
+                .tokens()
+                .get(file.tokens().after(after).expect("`{#each}` ends with `}`"));
             reporter.report(Report::range(
                 "Each block should have a key",
                 Span::new(span.start_offset, closing.span.end_offset),

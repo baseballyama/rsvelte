@@ -11,7 +11,7 @@ use crate::Configuration;
 use crate::computation::{
     CompiledForLint, ConditionTypes, LintConfiguration, LoweredAsSvelteEslintParser,
     ModuleAsTypeScript, ModuleAsTypeScriptSemantic, NativeConditionTypes,
-    ParsedAsSvelteEslintParser, ResolvedAsSvelteEslintParser,
+    ParsedAsSvelteEslintParser, ResolvedAsSvelteEslintParser, Words,
 };
 use crate::project::{PostcssConfigurationOnDisk, SameNamedFileOnDisk};
 use crate::rules::shared::legacy_reactivity::LegacyReactivity;
@@ -52,6 +52,7 @@ pub fn register_artifacts(registry: &mut Registry) {
         .artifact::<StyleSheetVerdict>()
         .artifact::<LintStyleSheet>()
         .artifact::<ParsedAsSvelteEslintParser>()
+        .artifact::<Words>()
         .artifact::<LoweredAsSvelteEslintParser>()
         .artifact::<ResolvedAsSvelteEslintParser>()
         .artifact::<NativeConditionTypes>()

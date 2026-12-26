@@ -22,6 +22,7 @@ impl SvelteRule for NoDupeOnDirectives {
         // The event alone: `on:click|once` and `on:click` handle the same event.
         report_duplicates(
             component,
+            file.tokens(),
             source,
             reporter,
             |attribute| {

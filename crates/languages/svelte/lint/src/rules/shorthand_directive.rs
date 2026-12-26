@@ -1,3 +1,4 @@
+use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_lint_runner::catalog::Category;
 use rsvelte_lint_runner::finding::Fix;
 use rsvelte_lint_runner::rule::{Report, Reporter};
@@ -59,8 +60,11 @@ impl SvelteRule for ShorthandDirective {
                 continue;
             }
             reporter.report(
-                Report::range("Expected shorthand directive.", attribute.span)
-                    .fix(remove_value(component, attribute)),
+                Report::range("Expected shorthand directive.", attribute.span).fix(remove_value(
+                    component,
+                    file.tokens(),
+                    attribute,
+                )),
             );
         }
     }
@@ -76,9 +80,8 @@ fn names_itself(component: &Component, attribute: &Attribute, name: &str) -> boo
 }
 
 /// `= value`, quotes included; the whitespace around `=` stays.
-fn remove_value(component: &Component, attribute: &Attribute) -> Fix {
-    let value = value_span(component, attribute).expect("a written value");
-    let tokens = &component.tokens;
+fn remove_value(component: &Component, tokens: &Tokens<TokenType>, attribute: &Attribute) -> Fix {
+    let value = value_span(component, tokens, attribute).expect("a written value");
     let equals = tokens.get(
         tokens
             .before(value.start_offset)

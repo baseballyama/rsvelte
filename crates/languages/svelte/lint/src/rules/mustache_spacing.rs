@@ -83,7 +83,7 @@ impl SvelteRule for MustacheSpacing {
         let checker = Checker {
             component,
             source: file.source(),
-            tokens: &component.tokens,
+            tokens: file.tokens(),
             options: &self.0,
         };
         let mut braces = Vec::new();
