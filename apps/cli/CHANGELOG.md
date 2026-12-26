@@ -1,5 +1,17 @@
 # @rsvelte/cli
 
+## 0.13.0
+
+### Minor Changes
+
+- c504c6a: `rsvelte lsp` now expands Emmet abbreviations such as `ul>li*3` in a component's markup, and follows the editor's `emmet.*` settings. `svelte.plugin.html.completions.emmet` turns it off.
+
+### Patch Changes
+
+- e431237: `compile` places parentheses where svelte does, by svelte's precedence rules and not by the source. It wraps a function, class or object expression that it calls or reads from, such as `new (function () {})()` and `({}).x`. It wraps a unary or update expression after `await`, as in `await (-x)`, and it wraps every comma sequence. It drops the parentheses the source puts around a function where svelte drops them, so `(function () {})()` keeps one pair and `f((() => 1))` prints `f(() => 1)`.
+- c07e5fa: `compile` erases a `declare accessor` member from a `.svelte.ts` module, as TypeScript's emit does, and no longer reports a parse error for it.
+- 1296ce6: `compileModule` compiles a `.svelte.ts` module with `import type A = B.C`, which TypeScript's emit removes.
+
 ## 0.12.0
 
 ### Minor Changes

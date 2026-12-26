@@ -1,5 +1,13 @@
 # @rsvelte/rsvelte
 
+## 0.13.0
+
+### Patch Changes
+
+- e431237: `compile` places parentheses where svelte does, by svelte's precedence rules and not by the source. It wraps a function, class or object expression that it calls or reads from, such as `new (function () {})()` and `({}).x`. It wraps a unary or update expression after `await`, as in `await (-x)`, and it wraps every comma sequence. It drops the parentheses the source puts around a function where svelte drops them, so `(function () {})()` keeps one pair and `f((() => 1))` prints `f(() => 1)`.
+- ae588ad: `compile` in `@rsvelte/rsvelte/compiler` takes a function for `runes`. It calls the function with `{ filename }`, as `svelte/compiler` does, and takes `true` or `undefined` as the answer.
+- c07e5fa: `compile` erases a `declare accessor` member from a `.svelte.ts` module, as TypeScript's emit does, and no longer reports a parse error for it.
+
 ## 0.12.0
 
 ### Minor Changes
