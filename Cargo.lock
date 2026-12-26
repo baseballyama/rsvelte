@@ -2455,7 +2455,7 @@ dependencies = [
 
 [[package]]
 name = "rsvelte_markup_emmet"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "regress",
  "serde",
