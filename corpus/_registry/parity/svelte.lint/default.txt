@@ -606,6 +606,7 @@ svelte/rsvelte/lint/block-lang/05-case-insensitive.svelte	js-equivalent
 svelte/rsvelte/lint/no-dupe-on-directives/16-cr-only-lineno.svelte	unexpected
 svelte/rsvelte/lint/no-dupe-use-directives/11-cr-only-lineno.svelte	unexpected
 svelte/rsvelte/lint/prefer-const/23-redeclared-let.svelte	js-equivalent
+svelte/rsvelte/pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	refused
 svelte/rsvelte/pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	unexpected
 svelte/rsvelte/pattern/css/a-markup-comment-right-after-a-rule.svelte	mismatch
 svelte/rsvelte/pattern/css/a-rule-between-markup-comment-tokens.svelte	mismatch

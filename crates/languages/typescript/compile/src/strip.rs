@@ -287,6 +287,13 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
     }
 
     fn visit_method_definition(&mut self, it: &mut MethodDefinition<'a>) {
+        // A decorator on a constructor is an error that TypeScript's emit drops.
+        if it.kind == MethodDefinitionKind::Constructor {
+            if let Some(erased) = self.erased.as_mut() {
+                erased.extend(it.decorators.iter().map(|decorator| decorator.span));
+            }
+            it.decorators.clear();
+        }
         if is_bodiless_accessor(it) {
             let b = DummyAstBuilder::new(self.allocator);
             let (directives, statements) = (

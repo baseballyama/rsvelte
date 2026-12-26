@@ -160,3 +160,27 @@ fn a_typescript_module_that_oxc_cannot_read_fails_where_typescript_reads_on() {
         );
     }
 }
+
+#[test]
+fn a_typescript_module_rejects_the_decorators_and_accessors_its_emit_keeps() {
+    // TypeScript 6.0.3's emit keeps them, and svelte 5.62.0's acorn does not read them.
+    let rejected = Some(("js_parse_error".to_owned(), String::new()));
+    for source in [
+        "export class C { accessor a = 1; }",
+        "export class C { static accessor a = 1; }",
+        "function d(a: any, b: any) {}\nexport class C { @d m() {} }",
+        "function d(a: any, b: any) {}\nexport class C { m(@d a: number) {} }",
+        "function d(a: any) {}\n@d export class C {}",
+    ] {
+        assert_eq!(first_error(source), rejected, "{source:?}");
+    }
+    // The emit drops these.
+    for source in [
+        "export abstract class C { abstract accessor a: number; }",
+        "declare class D { accessor a: number; }\nexport const x = 1;",
+        "function d(a: any, b: any) {}\nexport class C { @d constructor() {} }",
+        "function d(a: any, b: any) {}\nexport class C { @d m(): void; m() {} }",
+    ] {
+        assert_eq!(first_error(source), None, "{source:?}");
+    }
+}

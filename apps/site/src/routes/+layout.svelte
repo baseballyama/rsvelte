@@ -6,6 +6,8 @@
 
 	let { children } = $props();
 
+	const application = $derived(page.route.id === '/playground');
+
 	const links = [
 		{ route: '/guide', href: resolve('/guide'), label: 'Guide' },
 		{ route: '/rules', href: resolve('/rules'), label: 'Rules' },
@@ -14,8 +16,8 @@
 	];
 </script>
 
-<!-- The playground needs the whole window for its two panes. -->
-<div class={['site', { wide: page.route.id === '/playground' }]}>
+<!-- The playground is an application that fills the window. -->
+<div class={['site', { application }]}>
 	<header>
 		<a class="home" href={resolve('/')}><Logo /> rsvelte</a>
 		<nav>
@@ -32,9 +34,11 @@
 		{@render children()}
 	</main>
 
-	<footer class="muted">
-		MIT License · <a href="https://github.com/baseballyama/rsvelte">Source on GitHub</a>
-	</footer>
+	{#if !application}
+		<footer class="muted">
+			MIT License · <a href="https://github.com/baseballyama/rsvelte">Source on GitHub</a>
+		</footer>
+	{/if}
 </div>
 
 <style>
@@ -85,8 +89,36 @@
 		--width: 60rem;
 	}
 
-	.wide {
-		--width: 100rem;
+	.application {
+		--width: none;
+		display: flex;
+		flex-direction: column;
+		height: 100dvh;
+		color: var(--fg);
+		background: var(--chrome);
+
+		header {
+			width: 100%;
+			padding: 0.55rem 0.75rem;
+			border-bottom: 1px solid var(--line);
+			font-size: 0.9rem;
+			line-height: 1.5;
+		}
+
+		main {
+			flex: 1;
+			width: 100%;
+			min-height: 0;
+			padding: 0;
+		}
+	}
+
+	@media (prefers-color-scheme: dark) {
+		.application {
+			--bg: #1a2026;
+			--line: #36414b;
+			--muted: #9eabb7;
+		}
 	}
 
 	footer {
