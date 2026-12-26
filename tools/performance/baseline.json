@@ -33,7 +33,7 @@
 		]
 	},
 	"allocs": 54239046,
-	"alloc_bytes": 13407971012,
+	"alloc_bytes": 13407971801,
 	"peak_live_growth_bytes": 5224466,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
@@ -59,42 +59,42 @@
 		"svelte.compile.sourcemap/client": {
 			"calls": 37722,
 			"allocs": 189771,
-			"alloc_bytes": 41576297
+			"alloc_bytes": 41576334
 		},
 		"svelte.compile.sourcemap/server": {
 			"calls": 37722,
 			"allocs": 190814,
-			"alloc_bytes": 38102661
+			"alloc_bytes": 38102698
 		},
 		"svelte.compile.warnings": {
 			"calls": 75444,
 			"allocs": 703995,
-			"alloc_bytes": 77290383
+			"alloc_bytes": 77290457
 		},
 		"svelte.compile/client": {
 			"calls": 37722,
 			"allocs": 124795,
-			"alloc_bytes": 22104646
+			"alloc_bytes": 22104683
 		},
 		"svelte.compile/client-dev": {
 			"calls": 37722,
 			"allocs": 128935,
-			"alloc_bytes": 23084810
+			"alloc_bytes": 23084847
 		},
 		"svelte.compile/client-hmr": {
 			"calls": 37722,
 			"allocs": 128935,
-			"alloc_bytes": 23084810
+			"alloc_bytes": 23084847
 		},
 		"svelte.compile/server": {
 			"calls": 37722,
 			"allocs": 124807,
-			"alloc_bytes": 22105862
+			"alloc_bytes": 22105899
 		},
 		"svelte.compile/server-dev": {
 			"calls": 37722,
 			"allocs": 128947,
-			"alloc_bytes": 23086026
+			"alloc_bytes": 23086063
 		},
 		"svelte.compileModule.read": {
 			"calls": 6369,
@@ -209,7 +209,7 @@
 		"svelte.parse": {
 			"calls": 37722,
 			"allocs": 419629,
-			"alloc_bytes": 99662702
+			"alloc_bytes": 99663010
 		},
 		"svelte.parse.checked": {
 			"calls": 2325,
@@ -229,7 +229,7 @@
 		"svelte.parse/modern": {
 			"calls": 37722,
 			"allocs": 1730030,
-			"alloc_bytes": 2706276622
+			"alloc_bytes": 2706276659
 		},
 		"svelte.render_plan": {
 			"calls": 35008,
@@ -434,17 +434,17 @@
 		"vuelte.check": {
 			"calls": 70284,
 			"allocs": 257524,
-			"alloc_bytes": 51590945
+			"alloc_bytes": 51590982
 		},
 		"vuelte.compile/client": {
 			"calls": 37722,
 			"allocs": 186403,
-			"alloc_bytes": 34400516
+			"alloc_bytes": 34400553
 		},
 		"vuelte.compile/server": {
 			"calls": 37722,
 			"allocs": 186403,
-			"alloc_bytes": 34400516
+			"alloc_bytes": 34400553
 		},
 		"vuelte.translate": {
 			"calls": 52612,
