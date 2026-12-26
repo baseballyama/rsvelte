@@ -8,6 +8,7 @@ use super::compile_at;
 #[test]
 fn const_tag_errors_are_raised_where_upstream_raises_them() {
     let component = "<script>import C from './C.svelte';</script>";
+    let content = |inside: &str| format!("{component}<C>{{@const foo = 1}}{inside}</C>");
     for (source, expected) in [
         // Upstream checks this outside runes mode.
         (
@@ -23,56 +24,36 @@ fn const_tag_errors_are_raised_where_upstream_raises_them() {
         // snippet directly in a component is a prop, declared outside the content, so neither it
         // nor a snippet in it reads the content's `{@const}`s.
         (
-            format!(
-                "{component}<C>{{@const foo = 1}}{{#snippet s()}}<p>{{foo}}</p>{{/snippet}}</C>"
-            ),
+            content("{#snippet s()}<p>{foo}</p>{/snippet}"),
             Some(("const_tag_invalid_reference", (81, 84))),
         ),
         (
-            format!(
-                "{component}<C>{{@const foo = 1}}{{#snippet s()}}<div>{{#snippet t()}}{{foo}}{{/snippet}}</div>{{/snippet}}</C>"
-            ),
+            content("{#snippet s()}<div>{#snippet t()}{foo}{/snippet}</div>{/snippet}"),
             Some(("const_tag_invalid_reference", (97, 100))),
         ),
         // Upstream does not check these in either mode, and the code it emits throws too.
         (
-            format!(
-                "{component}<C>{{@const foo = 1}}{{#snippet s()}}<C>{{#snippet s()}}{{foo}}{{/snippet}}</C>{{/snippet}}</C>"
-            ),
+            content("{#snippet s()}<C>{#snippet s()}{foo}{/snippet}</C>{/snippet}"),
             Some(("const_tag_invalid_reference", (95, 98))),
         ),
         (
-            format!(
-                "{component}<C>{{@const foo = 1}}{{#snippet s()}}<svelte:boundary>{{#snippet failed()}}{{foo}}{{/snippet}}</svelte:boundary>{{/snippet}}</C>"
-            ),
+            content(concat!(
+                "{#snippet s()}<svelte:boundary>{#snippet failed()}{foo}{/snippet}",
+                "</svelte:boundary>{/snippet}"
+            )),
             Some(("const_tag_invalid_reference", (114, 117))),
         ),
-        // A snippet anywhere else in the content is declared there and reads them.
-        (
-            format!(
-                "{component}<C>{{@const foo = 1}}<div>{{#snippet s()}}{{foo}}{{/snippet}}</div></C>"
-            ),
-            None,
-        ),
+        // A snippet anywhere else stays inside the content and reads them.
+        (content("<div>{#snippet s()}{foo}{/snippet}</div>"), None),
         (
             format!(
                 "{component}<C>{{const foo = 1}}<div>{{#snippet s()}}{{foo}}{{/snippet}}</div></C>"
             ),
             None,
         ),
-        (
-            format!(
-                "{component}<C>{{@const foo = 1}}{{#if foo}}{{#snippet s()}}{{foo}}{{/snippet}}{{/if}}</C>"
-            ),
-            None,
-        ),
-        (
-            format!(
-                "{component}<C>{{@const foo = 1}}<C>{{#snippet s()}}{{foo}}{{/snippet}}</C></C>"
-            ),
-            None,
-        ),
-        // Without it, upstream repeats a boundary's `{@const}`s in its `failed` snippet.
+        (content("{#if foo}{#snippet s()}{foo}{/snippet}{/if}"), None),
+        (content("<C>{#snippet s()}{foo}{/snippet}</C>"), None),
+        // Nor does it check a boundary's `failed` without `experimental.async`.
         (
             "<svelte:boundary>{@const foo = 1}{#snippet failed()}{foo}{/snippet}</svelte:boundary>"
                 .to_owned(),

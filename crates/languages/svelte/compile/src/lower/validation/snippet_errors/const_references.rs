@@ -96,9 +96,8 @@ fn innermost(
 
 /// Whether `snippet`, or a snippet around it, is hoisted out of the content whose scope is
 /// `scope`. Only a snippet directly in a component is: it becomes one of the component's props,
-/// declared outside its content. A snippet anywhere else is declared in place and reads the
-/// content's names, and so is a boundary's `failed` or `pending`, since upstream repeats the
-/// boundary's `{@const}`s in it without `experimental.async`.
+/// declared outside its content. A snippet anywhere else stays inside the content and reads its
+/// names.
 fn hoisted_out_of(
     tree: &CompilerSyntaxTree,
     res: &Resolution,
