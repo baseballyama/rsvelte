@@ -21,7 +21,9 @@ impl Svelte {
         diagnostics: &[Diagnostic],
         only: Option<&[CodeActionKind]>,
     ) -> Vec<CodeActionResponse> {
-        if !super::asks_for(only, &CodeActionKind::QuickFix) {
+        if !super::asks_for(only, &CodeActionKind::QuickFix)
+            || !self.plugins.borrow().svelte.code_actions.enable
+        {
             return Vec::new();
         }
         // `rsvelte typecheck` names the compiler's warnings by their codes, and TypeScript's by

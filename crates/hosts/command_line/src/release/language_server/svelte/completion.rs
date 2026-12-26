@@ -24,16 +24,20 @@ impl Svelte {
         if let Some(items) = self.script_completion(at) {
             return Some(items);
         }
+        let plugins = self.plugins.borrow().clone();
         self.answer(&at.text_document.uri, |component, text| {
             let lines = convert::lines(text);
             let offset = lines.offset(at.position.line + 1, at.position.character)?;
-            let markup = Markup::new(component, text);
-            let items = completion::completions(&markup, text, offset, markdown);
-            let mut items: Vec<_> = (items.into_iter())
+            let items = plugins.html.completions.enable.then(|| {
+                let markup = Markup::new(component, text);
+                completion::completions(&markup, text, offset, markdown)
+            });
+            let mut items: Vec<_> = (items.into_iter().flatten())
                 .map(|item| completion_item(&lines, item))
                 .collect();
             // The official server lists its HTML part's completions, then its CSS part's.
-            let sheet = stylesheet::of(component, text).ok().flatten();
+            let sheet = (stylesheet::of(component, text).ok().flatten())
+                .filter(|_| plugins.css.completions.enable);
             let style = sheet.and_then(|sheet| {
                 stylesheet::completion::completions(sheet, text, offset, markdown)
             });

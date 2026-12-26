@@ -21,6 +21,7 @@ use tower_lsp_server::jsonrpc::Result;
 use tower_lsp_server::{Client, LanguageServer};
 
 use super::folders::{Folder, folders, real};
+use super::plugins::{Current, Level, Plugins};
 use crate::commands::typecheck::{self, Checked};
 use crate::configuration;
 
@@ -30,6 +31,7 @@ const PAUSE: Duration = Duration::from_millis(200);
 pub(super) struct TypeCheck {
     client: Client,
     state: Arc<State>,
+    plugins: Current,
 }
 
 #[derive(Default)]
@@ -45,10 +47,11 @@ struct State {
 }
 
 impl TypeCheck {
-    pub(super) fn new(client: Client) -> Self {
+    pub(super) fn new(client: Client, plugins: Current) -> Self {
         Self {
             client,
             state: Arc::default(),
+            plugins,
         }
     }
 
@@ -95,6 +98,7 @@ impl LanguageServer for TypeCheck {
         tokio::spawn(check_on_change(
             self.client.clone(),
             Arc::clone(&self.state),
+            self.plugins.clone(),
         ));
         self.state.changed.notify_one();
     }
@@ -147,10 +151,14 @@ impl LanguageServer for TypeCheck {
     }
 }
 
-/// Checks each folder after each change, until the editor asks the server to shut down.
-async fn check_on_change(client: Client, state: Arc<State>) {
+/// Checks each folder after each change of a text or a setting, until the editor asks the server
+/// to shut down.
+async fn check_on_change(client: Client, state: Arc<State>, mut plugins: Current) {
     while !state.stopped.load(Ordering::Relaxed) {
-        state.changed.notified().await;
+        tokio::select! {
+            () = state.changed.notified() => {}
+            Ok(()) = plugins.changed() => {}
+        }
         // A change in the pause joins this check.
         tokio::time::sleep(PAUSE).await;
         if state.stopped.load(Ordering::Relaxed) {
@@ -158,9 +166,10 @@ async fn check_on_change(client: Client, state: Arc<State>) {
         }
         let folders = lock(&state.folders).clone();
         let open = lock(&state.open).clone();
+        let wanted = Arc::clone(&plugins.borrow_and_update());
         let checked = tokio::task::spawn_blocking(move || {
             (folders.iter())
-                .map(|folder| check(folder, &open))
+                .map(|folder| check(folder, &open, &wanted))
                 .collect::<Vec<_>>()
         })
         .await;
@@ -204,6 +213,7 @@ async fn check_on_change(client: Client, state: Arc<State>) {
 fn check(
     folder: &Folder,
     open: &HashMap<PathBuf, (Uri, String)>,
+    plugins: &Plugins,
 ) -> std::result::Result<HashMap<Uri, Vec<Diagnostic>>, String> {
     let installation = super::super::installation(super::super::TYPECHECK);
     let (reg, _) = crate::configured_registry(
@@ -220,15 +230,23 @@ fn check(
     match typecheck::check(&reg, super::super::TYPECHECK, &text)? {
         Checked::Files(files) => {
             for (document, result) in files {
+                let path = document.file_path();
+                let component = path.extension().is_some_and(|e| e == "svelte");
                 let diagnostics: Vec<_> = (result.outputs.iter())
                     .flat_map(|(_, output)| {
                         (output.diagnostics.iter())
                             .chain(output.findings.iter().map(|finding| &finding.diagnostic))
                     })
-                    .map(|d| diagnostic(&document.text, d))
+                    .filter_map(|d| {
+                        let severity = if component {
+                            shown_as(d, plugins)?
+                        } else {
+                            d.severity
+                        };
+                        Some(diagnostic(&document.text, d, severity))
+                    })
                     .chain(result.panic.as_deref().map(panicked))
                     .collect();
-                let path = document.file_path();
                 if let (false, Some(uri)) = (diagnostics.is_empty(), uri_of(path, folder, open)) {
                     found.insert(uri, diagnostics);
                 }
@@ -239,15 +257,35 @@ fn check(
                 let text = std::fs::read_to_string(&path)
                     .map_err(|e| format!("{}: {e}", path.display()))?;
                 if let Some(uri) = uri_of(&path, folder, open) {
-                    found
-                        .entry(uri)
-                        .or_insert_with(Vec::new)
-                        .push(diagnostic(&text, &problem));
+                    found.entry(uri).or_insert_with(Vec::new).push(diagnostic(
+                        &text,
+                        &problem,
+                        problem.severity,
+                    ));
                 }
             }
         }
     }
     Ok(found)
+}
+
+/// How the editor wants `found` in a component shown, or `None` for not at all.
+fn shown_as(found: &Found, plugins: &Plugins) -> Option<Severity> {
+    let (enabled, level) = if found.code.starts_with("TS") {
+        (plugins.typescript.diagnostics, None)
+    } else if found.code.contains('_') {
+        // The compiler's codes have words joined by `_`, and the style sheet's have none.
+        let level = plugins.svelte.compiler_warnings.get(&*found.code);
+        (plugins.svelte.diagnostics, level)
+    } else {
+        (plugins.css.diagnostics, None)
+    };
+    match level {
+        _ if !enabled.enable => None,
+        Some(Level::Ignore) if found.severity == Severity::Warning => None,
+        Some(Level::Error) => Some(Severity::Error),
+        _ => Some(found.severity),
+    }
 }
 
 /// The URI the editor knows `path` by: an open document's, else the path below the folder as the
@@ -268,7 +306,7 @@ fn uri_of(path: &Path, folder: &Folder, open: &HashMap<PathBuf, (Uri, String)>) 
 
 /// `found` in `text`, as the editor places it. TypeScript counts positions after a byte order
 /// mark, as an editor does, while a span counts it.
-fn diagnostic(text: &str, found: &Found) -> Diagnostic {
+fn diagnostic(text: &str, found: &Found, severity: Severity) -> Diagnostic {
     let after_mark = text.strip_prefix('\u{feff}').unwrap_or(text);
     let mark = (text.len() - after_mark.len()) as u32;
     let lines = super::convert::lines(after_mark);
@@ -287,7 +325,7 @@ fn diagnostic(text: &str, found: &Found) -> Diagnostic {
         );
     Diagnostic {
         range: super::convert::range(&lines, span),
-        severity: Some(match found.severity {
+        severity: Some(match severity {
             Severity::Error => DiagnosticSeverity::Error,
             Severity::Warning => DiagnosticSeverity::Warning,
         }),

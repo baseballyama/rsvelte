@@ -71,6 +71,8 @@ tokens, from the type checker rsvelte typecheck runs, with the editor's TypeScri
 answers the official Svelte server's $/getCompiledCode with the code an open component compiles
 to, its $/getFileReferences with the module names in the workspace that name a file, and its
 $/getComponentReferences with the imports of a component and where the checker finds them used.
+The editor's svelte.plugin settings, named as the official Svelte extension names them, turn single
+features off.
 --stdio, which language clients add, is accepted.
 
 Options:

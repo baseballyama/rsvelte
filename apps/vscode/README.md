@@ -80,6 +80,12 @@ that does not parse, stays unchanged; `rsvelte format` prints why.
 | `rsvelte.typescript`   | `on`    | Offer TypeScript's features in Svelte components       |
 | `rsvelte.trace.server` | `off`   | Log the messages with the server in the output channel |
 
+The `svelte.plugin.*` settings of the Svelte extension turn single features off, under the same
+names: `svelte.plugin.css.hover.enable`, or `svelte.plugin.css.enable` for the whole style sheet
+part. `svelte.plugin.svelte.compilerWarnings` hides a compiler warning or shows it as an error.
+They change what the editor shows, not what `rsvelte typecheck` prints. Format options come from
+oxfmt's configuration, so `svelte.plugin.svelte.format.config.*` has no effect.
+
 The commands are "rsvelte: Restart the language server", "rsvelte: Show the output" and, in a
 Svelte component, "rsvelte: Show the compiled code", which opens the JavaScript the component
 compiles to for the browser beside it, and "rsvelte: Show the compiled CSS", which opens its

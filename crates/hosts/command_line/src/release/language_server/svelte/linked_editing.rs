@@ -15,6 +15,9 @@ impl Svelte {
             position,
         }: &TextDocumentPositionParams,
     ) -> Option<LinkedEditingRanges> {
+        if !self.plugins.borrow().html.linked_editing.enable {
+            return None;
+        }
         self.answer(&text_document.uri, |component, text| {
             let lines = convert::lines(text);
             let offset = lines.offset(position.line + 1, position.character)?;
