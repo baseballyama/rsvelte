@@ -19,7 +19,9 @@ fn const_tag_errors_are_raised_where_upstream_raises_them() {
             "<script>let x = 1;</script>{#if x}{@const a = 1}{@const b = a}{b}{/if}".to_owned(),
             None,
         ),
-        // And this with `experimental.async`.
+        // And this with `experimental.async`, where the code it emits without it throws: a
+        // snippet directly in a component is a prop, declared outside the content, so neither it
+        // nor a snippet in it reads the content's `{@const}`s.
         (
             format!(
                 "{component}<C>{{@const foo = 1}}{{#snippet s()}}<p>{{foo}}</p>{{/snippet}}</C>"
@@ -28,9 +30,41 @@ fn const_tag_errors_are_raised_where_upstream_raises_them() {
         ),
         (
             format!(
+                "{component}<C>{{@const foo = 1}}{{#snippet s()}}<div>{{#snippet t()}}{{foo}}{{/snippet}}</div>{{/snippet}}</C>"
+            ),
+            Some(("const_tag_invalid_reference", (97, 100))),
+        ),
+        // Upstream does not check these in either mode, and the code it emits throws too.
+        (
+            format!(
+                "{component}<C>{{@const foo = 1}}{{#snippet s()}}<C>{{#snippet s()}}{{foo}}{{/snippet}}</C>{{/snippet}}</C>"
+            ),
+            Some(("const_tag_invalid_reference", (95, 98))),
+        ),
+        (
+            format!(
+                "{component}<C>{{@const foo = 1}}{{#snippet s()}}<svelte:boundary>{{#snippet failed()}}{{foo}}{{/snippet}}</svelte:boundary>{{/snippet}}</C>"
+            ),
+            Some(("const_tag_invalid_reference", (114, 117))),
+        ),
+        // A snippet anywhere else in the content is declared there and reads them.
+        (
+            format!(
                 "{component}<C>{{@const foo = 1}}<div>{{#snippet s()}}{{foo}}{{/snippet}}</div></C>"
             ),
-            Some(("const_tag_invalid_reference", (83, 86))),
+            None,
+        ),
+        (
+            format!(
+                "{component}<C>{{const foo = 1}}<div>{{#snippet s()}}{{foo}}{{/snippet}}</div></C>"
+            ),
+            None,
+        ),
+        (
+            format!(
+                "{component}<C>{{@const foo = 1}}{{#if foo}}{{#snippet s()}}{{foo}}{{/snippet}}{{/if}}</C>"
+            ),
+            None,
         ),
         (
             format!(

@@ -7591,6 +7591,8 @@ https://svelte.dev/e/attribute_duplicate
 
 === 0 pattern/class-member-name.svelte	selection.txt
 
+=== 0 pattern/const-read-by-a-snippet-in-component-content.svelte	selection.txt
+
 === 174 pattern/css/a-markup-comment-in-a-block.svelte	selection.txt
 3:1 3:1-3:3 3:1-4:18 3:1-5:2
 3:3 3:2-3:3 3:1-3:3 3:1-4:18 3:1-5:2

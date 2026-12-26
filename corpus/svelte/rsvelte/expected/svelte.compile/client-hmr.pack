@@ -137775,6 +137775,133 @@ export default Class_member_name;
 	}
 ]
 
+=== 3165 pattern/const-read-by-a-snippet-in-component-content.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Const_read_by_a_snippet_in_component_content[$.FILENAME] = 'pattern/const-read-by-a-snippet-in-component-content.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div><!></div> <!>`, 1), Const_read_by_a_snippet_in_component_content[$.FILENAME], [[8, 1]]);
+
+function Const_read_by_a_snippet_in_component_content($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Const_read_by_a_snippet_in_component_content);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.component(node, () => $$props.C, ($$anchor, C_1) => {
+			C_1($$anchor, {
+				children: $.wrap_snippet(Const_read_by_a_snippet_in_component_content, ($$anchor, $$slotProps) => {
+					const x = $.tag($.derived(() => $$props.v + 1), 'x');
+					const y = $.tag($.derived(() => $$props.v + 2), 'y');
+
+					$.get(y);
+
+					var fragment_1 = root();
+					var div = $.first_child(fragment_1);
+
+					{
+						const s = $.wrap_snippet(Const_read_by_a_snippet_in_component_content, function ($$anchor) {
+							$.validate_snippet_args(...arguments);
+							$.next();
+
+							var text = $.text();
+
+							$.template_effect(() => $.set_text(text, `${$.get(x) ?? ''}${$.get(y) ?? ''}`));
+							$.append($$anchor, text);
+						});
+
+						const x = $.tag($.derived(() => $$props.v + 1), 'x');
+						const y = $.tag($.derived(() => $$props.v + 2), 'y');
+
+						$.get(y);
+
+						var node_1 = $.child(div);
+
+						$.add_svelte_meta(() => s(node_1), 'render', Const_read_by_a_snippet_in_component_content, 10, 2, { snippetName: 's' });
+						$.reset(div);
+					}
+
+					var node_2 = $.sibling(div, 2);
+
+					{
+						var consequent = ($$anchor) => {
+							const t = $.wrap_snippet(Const_read_by_a_snippet_in_component_content, function ($$anchor) {
+								$.validate_snippet_args(...arguments);
+								$.next();
+
+								var text_1 = $.text();
+
+								$.template_effect(() => $.set_text(text_1, `${$.get(x) ?? ''}${$.get(y) ?? ''}`));
+								$.append($$anchor, text_1);
+							});
+
+							$.add_svelte_meta(() => t($$anchor), 'render', Const_read_by_a_snippet_in_component_content, 14, 2, { snippetName: 't' });
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_2, ($$render) => {
+								if ($$props.v) $$render(consequent);
+							}),
+							'if',
+							Const_read_by_a_snippet_in_component_content,
+							12,
+							1
+						);
+					}
+
+					root.hydrate_assign_locations(fragment_1);
+					$.append($$anchor, fragment_1);
+				}),
+				$$slots: { default: true }
+			});
+		}),
+		'component',
+		Const_read_by_a_snippet_in_component_content,
+		5,
+		0,
+		{ componentTag: 'C' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Const_read_by_a_snippet_in_component_content = $.hmr(Const_read_by_a_snippet_in_component_content);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Const_read_by_a_snippet_in_component_content[$.HMR].update(module.default);
+	});
+}
+
+export default Const_read_by_a_snippet_in_component_content;
+=== 374 pattern/const-read-by-a-snippet-in-component-content.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 7,
+			"column": 1,
+			"character": 80
+		},
+		"end": {
+			"line": 7,
+			"column": 19,
+			"character": 98
+		}
+	}
+]
+
 === 47 pattern/css/a-markup-comment-in-a-block.svelte	css
 
 	.a.svelte-dtjh6n {

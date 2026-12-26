@@ -5,7 +5,7 @@ use oxc_semantic::ScopeId;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
-    CompilerNodeIdentifier, CompilerSyntaxTree, ElementKind, MetadataTag, NodeKind,
+    CompilerNodeIdentifier, CompilerSyntaxTree, NodeKind,
 };
 use rsvelte_svelte_semantic::resolve::{Resolution, TemplateScope};
 use rsvelte_svelte_semantic::warnings::Raised;
@@ -13,7 +13,6 @@ use rsvelte_svelte_semantic::warnings::Raised;
 use crate::input::CompileInput;
 use crate::lower::error;
 use crate::lower::paths::bound_names;
-use crate::lower::snippets::snippet_name;
 use crate::lower::validation::raised_in_walk;
 
 /// The first reference, in document order, from a snippet to a `{@const}` or `{let}` declared
@@ -54,7 +53,7 @@ pub(super) fn invalid_reference(
                     let Some(snippet) = innermost(tree, &snippets, span.start) else {
                         continue;
                     };
-                    if hoisted_from(input, res, snippet) == Some(scope) {
+                    if hoisted_out_of(tree, res, snippet, scope) {
                         first = Some((span.start, span.end, binding.name.to_string()));
                     }
                 }
@@ -95,33 +94,28 @@ fn innermost(
     None
 }
 
-/// The scope whose `{@const}`s `snippet` cannot read: that of the first component's content
-/// around it. A boundary's `failed` or `pending`, or a snippet in one, reads them, since
-/// upstream repeats the boundary's `{@const}`s in it without `experimental.async`.
-fn hoisted_from(
-    input: &CompileInput<'_>,
+/// Whether `snippet`, or a snippet around it, is hoisted out of the content whose scope is
+/// `scope`. Only a snippet directly in a component is: it becomes one of the component's props,
+/// declared outside its content. A snippet anywhere else is declared in place and reads the
+/// content's names, and so is a boundary's `failed` or `pending`, since upstream repeats the
+/// boundary's `{@const}`s in it without `experimental.async`.
+fn hoisted_out_of(
+    tree: &CompilerSyntaxTree,
     res: &Resolution,
     snippet: CompilerNodeIdentifier,
-) -> Option<ScopeId> {
-    let tree = input.component.compiler_syntax_tree;
-    let mut name = "";
+    scope: ScopeId,
+) -> bool {
     let mut current = Some(snippet);
     while let Some(identifier) = current {
         let node = tree.node(identifier);
-        match &node.kind {
-            NodeKind::Snippet(s) => name = snippet_name(input.component.javascript, s),
-            NodeKind::Element(el) if el.kind.renders_component() => {
-                return res.template_scope(TemplateScope::Fragment(el.children));
-            }
-            NodeKind::Element(el)
-                if el.kind == ElementKind::Metadata(Some(MetadataTag::Boundary))
-                    && matches!(name, "failed" | "pending") =>
-            {
-                return None;
-            }
-            _ => {}
+        if let (NodeKind::Snippet(_), Some(parent)) = (&node.kind, node.parent)
+            && let NodeKind::Element(el) = &tree.node(parent).kind
+            && el.kind.renders_component()
+            && res.template_scope(TemplateScope::Fragment(el.children)) == Some(scope)
+        {
+            return true;
         }
         current = node.parent;
     }
-    None
+    false
 }

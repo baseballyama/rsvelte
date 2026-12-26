@@ -7591,6 +7591,8 @@ https://svelte.dev/e/attribute_duplicate
 
 === 0 pattern/class-member-name.svelte	completion.txt
 
+=== 0 pattern/const-read-by-a-snippet-in-component-content.svelte	completion.txt
+
 === 164 pattern/css/a-markup-comment-in-a-block.svelte	completion.txt
 3:1 378 0 e275cb5ede4abe34
 3:3 377 0 4041aaf7eb7b542d

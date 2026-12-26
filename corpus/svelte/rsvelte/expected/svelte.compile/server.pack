@@ -58152,6 +58152,69 @@ export default function Class_member_name($$renderer) {
 	}
 ]
 
+=== 914 pattern/const-read-by-a-snippet-in-component-content.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Const_read_by_a_snippet_in_component_content($$renderer, $$props) {
+	let { C, v } = $$props;
+
+	if (C) {
+		$$renderer.push('<!--[-->');
+
+		C($$renderer, {
+			children: ($$renderer) => {
+				const x = $.derived(() => v + 1);
+				const y = v + 2;
+
+				function s($$renderer) {
+					$$renderer.push(`<!---->${$.escape(x())}${$.escape(y)}`);
+				}
+
+				$$renderer.push(`<div>`);
+				s($$renderer);
+				$$renderer.push(`<!----></div> `);
+
+				if (v) {
+					$$renderer.push('<!--[0-->');
+
+					function t($$renderer) {
+						$$renderer.push(`<!---->${$.escape(x())}${$.escape(y)}`);
+					}
+
+					t($$renderer);
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]-->`);
+			},
+			$$slots: { default: true }
+		});
+
+		$$renderer.push('<!--]-->');
+	} else {
+		$$renderer.push('<!--[!-->');
+		$$renderer.push('<!--]-->');
+	}
+}
+=== 374 pattern/const-read-by-a-snippet-in-component-content.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 7,
+			"column": 1,
+			"character": 80
+		},
+		"end": {
+			"line": 7,
+			"column": 19,
+			"character": 98
+		}
+	}
+]
+
 === 47 pattern/css/a-markup-comment-in-a-block.svelte	css
 
 	.a.svelte-dtjh6n {

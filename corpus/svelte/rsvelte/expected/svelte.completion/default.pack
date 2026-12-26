@@ -26183,6 +26183,14 @@ https://svelte.dev/e/attribute_duplicate
 4:5 249 0 eb7707d3a677baaf
 4:18 127 0 f88ac1b687e62300
 
+=== 160 pattern/const-read-by-a-snippet-in-component-content.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+7:2 132 0 35cb513e078aa57a
+10:3 1 0 528b4f82f922942b
+15:2 127 0 e38e0fadba3a05e8
+
 === 162 pattern/css/a-markup-comment-in-a-block.svelte	completion.txt
 0:1 132 0 eeb475fe27c35a01
 0:3 248 0 d24c64aab351d7b9

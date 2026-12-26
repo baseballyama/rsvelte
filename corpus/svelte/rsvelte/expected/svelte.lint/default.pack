@@ -22536,6 +22536,21 @@ Rule: "svelte/valid-compile"
 1:1 29:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 22:8 22:17 no-unused-vars "'SelfProps' is defined but never used."
 
+=== 1246 pattern/const-read-by-a-snippet-in-component-content.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+7:2 7:20 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+7:2 7:20 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
+8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+9:1 9:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+10:1 10:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+11:1 11:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+12:1 12:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+13:1 13:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+14:1 14:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
 === 154 pattern/css/a-markup-comment-in-a-block.svelte	lint.txt
 3:1 7:9 svelte/valid-style-parse "Error parsing style element. Error message: \"pattern/css/a-markup-comment-in-a-block.svelte:3:8: Unknown word color\""
 
