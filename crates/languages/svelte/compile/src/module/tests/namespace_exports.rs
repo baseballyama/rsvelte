@@ -89,3 +89,26 @@ fn a_typescript_module_lowers_an_exported_import_and_a_dotted_namespace() {
         assert_eq!(body(source, Target::Client), client, "{source:?}");
     }
 }
+
+#[test]
+fn a_rune_a_namespace_exports_is_misplaced_as_in_typescripts_emit() {
+    // svelte 5.62.0 reads `N.count = $state(0)`, an assignment, in TypeScript 6.0.3's emit.
+    for source in [
+        "export namespace N { export let count = $state(0); }",
+        "export namespace N { export const d = $derived(1); }",
+        "export namespace N.M { export let count = $state(0); }",
+        "export enum E { A = $state(0) }",
+    ] {
+        let output = output("a.svelte.ts", source, Target::Client);
+        let codes: Vec<_> = output.diagnostics.iter().map(|d| &*d.code).collect();
+        assert_eq!(codes, ["state_invalid_placement"], "{source:?}");
+    }
+    // A name it keeps is declared in the emit's function.
+    let source =
+        "export namespace N { let count = $state(0); export function get() { return count; } }";
+    assert!(
+        output("a.svelte.ts", source, Target::Client)
+            .diagnostics
+            .is_empty()
+    );
+}
