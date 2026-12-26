@@ -61,6 +61,8 @@ pub struct TreeBuilder<'a> {
     acorn_rejection_outside_programs: Option<Stop>,
     /// Whether the part read now is one the host keeps as text and never gives acorn.
     unread_by_acorn: bool,
+    /// The text of each part read so, as it was given to oxc.
+    unread_by_acorn_parts: Vec<oxc_span::Span>,
     parentheses: Vec<(oxc_span::Span, u8)>,
     non_ecmascript_whitespace: Vec<u32>,
 }
@@ -115,6 +117,7 @@ impl<'a> TreeBuilder<'a> {
             acorn_rejection: None,
             acorn_rejection_outside_programs: None,
             unread_by_acorn: false,
+            unread_by_acorn_parts: Vec::new(),
             parentheses: Vec::new(),
             non_ecmascript_whitespace: Vec::new(),
         }
@@ -161,7 +164,8 @@ impl<'a> TreeBuilder<'a> {
             rare: (self.acorn_rejection.is_some()
                 || self.acorn_rejection_outside_programs.is_some()
                 || !self.parentheses.is_empty()
-                || !self.non_ecmascript_whitespace.is_empty())
+                || !self.non_ecmascript_whitespace.is_empty()
+                || !self.unread_by_acorn_parts.is_empty())
             .then(|| {
                 let mut parentheses = self.parentheses;
                 parentheses.sort_unstable_by_key(|&(span, _)| (span.start, span.end));
@@ -172,6 +176,7 @@ impl<'a> TreeBuilder<'a> {
                     acorn_rejection_outside_programs: self.acorn_rejection_outside_programs,
                     parentheses,
                     non_ecmascript_whitespace,
+                    unread_by_acorn_parts: self.unread_by_acorn_parts,
                 })
             }),
             unchecked: self.unchecked,

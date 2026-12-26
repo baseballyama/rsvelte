@@ -105,9 +105,8 @@ impl Task for Parse {
         let parsed = if self.loose {
             crate::parse::parse(context.source_text(), true)
         } else {
-            rsvelte_svelte_syntax::fully_parsed(context)
+            rsvelte_svelte_semantic::javascript_error::fully_parsed(context)
                 .map(|component| crate::parse::print(context.source_text(), component))
-                .map_err(Clone::clone)
         };
         match parsed {
             Ok(syntax_tree) => out.file("ast.json", syntax_tree.json()),
