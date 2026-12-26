@@ -97,8 +97,9 @@ stacker = "0.1.25"
 memchr = "2.8.3"
 itoa = "1.0.19"
 # Node loads the addon with dlopen, and initial-exec TLS would put all its thread locals in the small static TLS block.
-# mimalloc v2, as oxfmt uses: v3 made formatting on 16 threads 5% slower in wall time.
-mimalloc = { version = "0.1.52", default-features = false, features = ["local_dynamic_tls", "v2"] }
+# mimalloc 2.5, as oxfmt uses: v3 made formatting on 16 threads 5% slower in wall time, and 2.3 purged every
+# thread's segments at exit. A process that exits needs no collection.
+mimalloc-safe = { version = "0.2.0", default-features = false, features = ["local_dynamic_tls", "skip_collect_on_exit"] }
 semver = "1.0.28"
 rustc-hash = "2.1.3"
 num-bigint = "0.5.1"
