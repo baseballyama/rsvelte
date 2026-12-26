@@ -861,7 +861,9 @@ svelte/primo/src/lib/builder/stores/app/misc.ts	missing
 svelte/primo/src/lib/builder/utils.ts	missing
 svelte/primo/src/lib/workers/Publish.svelte.ts	missing
 svelte/rsvelte/pattern/adversarial/typescript/ts-namespace-import-require.svelte.ts	refused
+svelte/rsvelte/pattern/module-duplicate-export-after-erasure.svelte.ts	skipped
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	skipped
+svelte/rsvelte/pattern/module-script-is-strict-module-code.svelte.ts	skipped
 svelte/rsvelte/pattern/module-top-level-return.svelte.ts	skipped
 svelte/runed/packages/runed/src/lib/internal/utils/dom.test.ts	refused
 svelte/runed/packages/runed/src/lib/utilities/debounced/debounced.svelte.ts	missing
