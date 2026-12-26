@@ -27037,6 +27037,12 @@ https://svelte.dev/e/js_parse_error
 16:8 16:8-16:16 markdown b928462069533b30
 16:53 16:53-16:59 markdown 600c68a0ae85886c
 
+=== 155 pattern/literal-member-object.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+8:1 8:1-8:2 markdown d23d57b2c55694f8
+8:11 8:11-8:12 markdown d23d57b2c55694f8
+
 === 273 pattern/matrix/const-shadow/await-then-body.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 3:2 3:2-3:8 markdown a8665280a436c6a6

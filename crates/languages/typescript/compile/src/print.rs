@@ -1,10 +1,14 @@
 //! Printing a JavaScript tree with `oxc_codegen`.
 //!
-//! The corpus compares output as syntax trees, so the printer's layout is free.
+//! [`Layout::Oxc`] is `oxc_codegen`'s own layout; [`Layout::Esrap`] follows esrap's text where
+//! the two differ.
 
-use oxc_ast::ast::Program;
+use oxc_allocator::Allocator;
+use oxc_ast::ast::{ExpressionStatement, Program};
 pub use oxc_codegen::Expansion;
-use oxc_codegen::{Codegen, CodegenOptions, CommentOptions, LegalComment, StatementExpansion};
+use oxc_codegen::{
+    Codegen, CodegenOptions, CommentOptions, DirectiveStatements, LegalComment, StatementExpansion,
+};
 use rsvelte_kernel::output::emitter::{Emitter, Mapping};
 use rsvelte_kernel::source::positions::{LineBreaks, LineIndex};
 
@@ -14,22 +18,61 @@ mod tests;
 
 use comments::CommentCursor;
 
-/// How the program's own comments print.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Comments {
-    /// Before the node each one is attached to, as `oxc_codegen` does.
-    Attached,
-    /// Where upstream's printer puts them, by the source positions the printed nodes keep.
-    Placed,
+/// Whose layout the text follows where printers of the same tree differ.
+#[derive(Clone, Copy, Debug)]
+pub enum Layout<'o> {
+    /// `oxc_codegen`'s, with each comment before the node it is attached to.
+    Oxc,
+    /// Upstream's printer, esrap: comments where it puts them by the source positions the printed
+    /// nodes keep, a literal operand of a member access or call in parentheses, and bare the
+    /// string statements the lowering moved out of a prologue, wherever they landed.
+    Esrap(Directives<'o>),
 }
 
-fn codegen<'a>(program: &Program<'a>, options: CodegenOptions, comments: Comments) -> Codegen<'a> {
-    // Without comments both ways print the same, and the cursor would only cost allocations.
-    if comments == Comments::Attached || program.comments.is_empty() {
+/// The string statements a lowering moved out of a prologue, by their addresses in the output
+/// arena: esrap prints a statement it read as a directive bare, and any other string statement in
+/// parentheses.
+#[derive(Clone, Copy)]
+pub struct Directives<'o>(DirectiveStatements<'o>);
+
+impl<'o> Directives<'o> {
+    /// `statements` holds the address of each moved statement, see [`address`].
+    #[must_use]
+    pub fn new(allocator: &'o Allocator, statements: &[usize]) -> Self {
+        let statements: &'o [usize] = allocator.alloc_slice_copy(statements);
+        Self(allocator.alloc(move |statement: &ExpressionStatement<'_>| {
+            statements.contains(&address(statement))
+        }))
+    }
+}
+
+impl std::fmt::Debug for Directives<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Directives").finish_non_exhaustive()
+    }
+}
+
+/// What keys a statement in [`Directives`]: an arena node does not move.
+#[must_use]
+pub fn address(statement: &ExpressionStatement<'_>) -> usize {
+    std::ptr::from_ref(statement).addr()
+}
+
+fn codegen<'a>(program: &Program<'a>, options: CodegenOptions, layout: Layout<'a>) -> Codegen<'a> {
+    let Layout::Esrap(directives) = layout else {
         return Codegen::new().with_options(options);
+    };
+    let options = CodegenOptions {
+        literals_below_calls: true,
+        ..options
+    };
+    let codegen = Codegen::new().with_directive_statements(directives.0);
+    // Without comments the cursor would only cost allocations.
+    if program.comments.is_empty() {
+        return codegen.with_options(options);
     }
     let cursor = CommentCursor::new(program.source_text, &program.comments);
-    Codegen::new()
+    codegen
         .with_options(CodegenOptions {
             comments: CommentOptions {
                 normal: false,
@@ -64,23 +107,24 @@ fn printed<'a>(
 
 #[must_use]
 pub fn print(program: &Program<'_>) -> String {
-    print_with(program, Comments::Attached)
+    print_with(program, Layout::Oxc)
 }
 
 #[must_use]
-pub fn print_with(program: &Program<'_>, comments: Comments) -> String {
-    printed(codegen(program, options(), comments), program, &[]).code
+pub fn print_with<'a>(program: &Program<'a>, layout: Layout<'a>) -> String {
+    printed(codegen(program, options(), layout), program, &[]).code
 }
 
-/// [`print()`], with the parentheses the tree holds, as TypeScript's emit keeps those of its
-/// source.
+/// [`print()`] as TypeScript's emit lays it out: with the parentheses the tree holds, as it keeps
+/// those of its source, and a space before a tagged template's template.
 #[must_use]
 pub fn print_with_parentheses(program: &Program<'_>) -> String {
     let options = CodegenOptions {
         parentheses_as_written: true,
+        space_before_template: true,
         ..options()
     };
-    printed(codegen(program, options, Comments::Attached), program, &[]).code
+    printed(codegen(program, options, Layout::Oxc), program, &[]).code
 }
 
 /// [`print()`], with what `expand` returns printed in place of a statement.
@@ -104,24 +148,28 @@ fn options() -> CodegenOptions {
 /// [`print_with()`]; with `lines`, which indexes `program.source_text` by `\n`, also a point
 /// mapping wherever the printer maps a node back into the source.
 #[must_use]
-pub fn emit_with(program: &Program<'_>, lines: Option<&LineIndex>, comments: Comments) -> Emitter {
-    emit_after(&[], program, lines, comments)
+pub fn emit_with<'a>(
+    program: &Program<'a>,
+    lines: Option<&LineIndex>,
+    layout: Layout<'a>,
+) -> Emitter {
+    emit_after(&[], program, lines, layout)
 }
 
 /// [`emit_with()`], with the pieces of `head` written before the program and mapped nowhere.
 #[must_use]
-pub fn emit_after(
+pub fn emit_after<'a>(
     head: &[&str],
-    program: &Program<'_>,
+    program: &Program<'a>,
     lines: Option<&LineIndex>,
-    comments: Comments,
+    layout: Layout<'a>,
 ) -> Emitter {
     lines.map_or_else(
         || Emitter {
-            out: printed(codegen(program, options(), comments), program, head).code,
+            out: printed(codegen(program, options(), layout), program, head).code,
             ..Emitter::default()
         },
-        |lines| print_mapped_with(head, program, lines, comments),
+        |lines| print_mapped_with(head, program, lines, layout),
     )
 }
 
@@ -129,11 +177,11 @@ fn head_len(head: &[&str]) -> usize {
     head.iter().map(|piece| piece.len()).sum()
 }
 
-fn print_mapped_with(
+fn print_mapped_with<'a>(
     head: &[&str],
-    program: &Program<'_>,
+    program: &Program<'a>,
     lines: &LineIndex,
-    comments: Comments,
+    layout: Layout<'a>,
 ) -> Emitter {
     // The printer counts ECMAScript's line breaks, which differ from `\n` only at a lone CR, LS or
     // PS.
@@ -155,7 +203,7 @@ fn print_mapped_with(
         source_map_nodes_only: true,
         ..options()
     };
-    let printed = printed(codegen(program, options, comments), program, head);
+    let printed = printed(codegen(program, options, layout), program, head);
     let mut emitter = Emitter::default();
     if let Some(map) = printed.map {
         let start = head_len(head);

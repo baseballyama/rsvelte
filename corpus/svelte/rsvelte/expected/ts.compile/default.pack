@@ -436,6 +436,17 @@ export const y = N.b;
 let a = $state(1);
 console.log(a);
 
+=== 124 pattern/module-optional-chain-assertion.svelte.ts	js
+export const a = [
+    x?.y?.(),
+    x?.y?.z,
+    (x?.y)?.(),
+    (x?.y).z,
+    x?.y?.z,
+    x?.y?.z,
+    1..toString(),
+];
+
 === 63 pattern/module-prologue-script.svelte.ts	js
 "use strict";
 "use client";

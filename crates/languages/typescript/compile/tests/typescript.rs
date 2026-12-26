@@ -221,6 +221,42 @@ fn numbers_print_as_typescripts_emit_prints_them() {
 }
 
 #[test]
+fn a_string_statement_and_a_tagged_template_print_as_typescripts_emit_prints_them() {
+    // TypeScript 6.0.3's `transpileModule`: a string statement as written, a literal operand bare
+    // and a space before a tagged template's template.
+    for (written, printed) in [
+        (
+            "export const a = 1;\n\"use strict\";\n",
+            "export const a = 1;\n\"use strict\";\n",
+        ),
+        (
+            "export const a = 1;\n\"x\";\n",
+            "export const a = 1;\n\"x\";\n",
+        ),
+        ("type T = 1;\n\"x\";\nexport {};\n", "\"x\";\nexport {};\n"),
+        ("(\"x\");\nexport {};\n", "(\"x\");\nexport {};\n"),
+        (
+            "export const a = \"a\".length;\n",
+            "export const a = \"a\".length;\n",
+        ),
+        ("export const a = a`t`;\n", "export const a = a `t`;\n"),
+        (
+            "export const a = a.b<T>`t${c}`;\n",
+            "export const a = a.b `t${c}`;\n",
+        ),
+        (
+            "export const a = 1 .x`t`;\n",
+            "export const a = 1..x `t`;\n",
+        ),
+    ] {
+        let allocator = Allocator::default();
+        let parsed = Parser::new(&allocator, written, SourceType::ts()).parse();
+        assert!(parsed.diagnostics.is_empty(), "{:?}", parsed.diagnostics);
+        assert_eq!(emit(&parsed.program), printed, "{written}");
+    }
+}
+
+#[test]
 fn a_number_a_property_access_follows_prints_as_typescripts_emit_prints_it() {
     // TypeScript 6.0.3's `transpileModule`, which writes `mayNeedDotDotForPropertyAccess`'s dot.
     for (written, printed) in [

@@ -1,4 +1,4 @@
-# ts.compile/default: 10135 match
+# ts.compile/default: 10138 match
 svelte/appwrite-console/src/lib/helpers/backups.ts	mismatch
 svelte/appwrite-console/src/lib/helpers/files.ts	mismatch
 svelte/appwrite-console/src/lib/helpers/onboarding.ts	mismatch
@@ -507,7 +507,6 @@ svelte/typescript/expressions/contextualTyping/superCallParameterContextualTypin
 svelte/typescript/expressions/optionalChaining/taggedTemplateChain/taggedTemplateChain.svelte.ts	refused
 svelte/typescript/expressions/superCalls/superCalls.svelte.ts	refused
 svelte/typescript/expressions/thisKeyword/thisInInvalidContextsExternalModule.svelte.ts	refused
-svelte/typescript/externalModules/asiPreventsParsingAsAmbientExternalModule01.svelte.ts	mismatch
 svelte/typescript/externalModules/es6/es6modulekindWithES5Target10.svelte.ts	refused
 svelte/typescript/externalModules/esnext/esnextmodulekindWithES5Target10.svelte.ts	refused
 svelte/typescript/functions/functionOverloadErrors.svelte.ts	refused
@@ -601,7 +600,6 @@ svelte/typescript/scanner/ecmascript5/scannerClass2.svelte.ts	refused
 svelte/typescript/statements/forStatements/forStatements.svelte.ts	mismatch
 svelte/typescript/statements/forStatements/forStatementsMultipleInvalidDecl.svelte.ts	mismatch
 svelte/typescript/statements/forStatements/forStatementsMultipleValidDecl.svelte.ts	mismatch
-svelte/typescript/statements/returnStatements/returnStatementNoAsiAfterTransform.svelte.ts	mismatch
 svelte/typescript/types/import/importTypeNonString.svelte.ts	refused
 svelte/typescript/types/localTypes/localTypes2.svelte.ts	refused
 svelte/typescript/types/localTypes/localTypes3.svelte.ts	refused
