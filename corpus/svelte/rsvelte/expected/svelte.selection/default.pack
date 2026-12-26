@@ -810,6 +810,14 @@ https://svelte.dev/e/js_parse_error
 Bad character escape sequence
 https://svelte.dev/e/js_parse_error
 
+=== 69 errors/js_parse_error_class_expression_named_arguments.svelte	error.txt
+Binding arguments in strict mode
+https://svelte.dev/e/js_parse_error
+
+=== 64 errors/js_parse_error_class_expression_named_eval.svelte	error.txt
+Binding eval in strict mode
+https://svelte.dev/e/js_parse_error
+
 === 63 errors/js_parse_error_combining_mark_at_name_start.svelte	error.txt
 Unexpected character 'ೳ'
 https://svelte.dev/e/js_parse_error

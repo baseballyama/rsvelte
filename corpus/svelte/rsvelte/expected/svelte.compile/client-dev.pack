@@ -2130,6 +2130,38 @@ export default function A11y_incorrect_aria_attribute_type_idlist($$anchor, $$pr
 	}
 }
 
+=== 239 errors/js_parse_error_class_expression_named_arguments.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Binding arguments in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 3,
+		"column": 15,
+		"character": 40
+	},
+	"end": {
+		"line": 3,
+		"column": 15,
+		"character": 40
+	}
+}
+
+=== 234 errors/js_parse_error_class_expression_named_eval.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Binding eval in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 17,
+		"character": 26
+	},
+	"end": {
+		"line": 2,
+		"column": 17,
+		"character": 26
+	}
+}
+
 === 231 errors/js_parse_error_combining_mark_at_name_start.svelte	error.json
 {
 	"code": "js_parse_error",

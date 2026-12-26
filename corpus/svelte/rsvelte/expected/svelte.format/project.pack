@@ -647,6 +647,18 @@ function* items() {
 \u00
 </script>
 
+=== 64 errors/js_parse_error_class_expression_named_arguments.svelte	svelte
+<script>
+function f() {
+	return class arguments {};
+}
+</script>
+
+=== 44 errors/js_parse_error_class_expression_named_eval.svelte	svelte
+<script>
+const C = class eval {};
+</script>
+
 === 34 errors/js_parse_error_combining_mark_at_name_start.svelte	svelte
 <script>
 	let ೳa = 1;

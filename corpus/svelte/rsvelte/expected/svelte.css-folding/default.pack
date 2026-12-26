@@ -115,6 +115,10 @@
 []
 === 2 errors/js_parse_error_bad_unicode_escape.svelte	folding.json
 []
+=== 2 errors/js_parse_error_class_expression_named_arguments.svelte	folding.json
+[]
+=== 2 errors/js_parse_error_class_expression_named_eval.svelte	folding.json
+[]
 === 2 errors/js_parse_error_combining_mark_at_name_start.svelte	folding.json
 []
 === 2 errors/js_parse_error_name_statement.svelte	folding.json
