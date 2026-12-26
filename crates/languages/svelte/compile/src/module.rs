@@ -169,9 +169,9 @@ pub(crate) fn compiled(
         let _p = measurement::phase("js.print");
         Ok::<_, Diagnostic>(print::emit_after(
             &banner,
-            &module,
+            &module.program,
             lines,
-            print::Comments::Placed,
+            module.layout(),
         ))
     })?;
     Ok(Module {

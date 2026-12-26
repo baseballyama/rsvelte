@@ -48403,6 +48403,34 @@ export function unbraced(cond) {
 
 <button on:click={move}>{options.top}: {fitted.top}</button>
 
+=== 163 pattern/literal-member-object.svelte	svelte	runes	runes
+<script>
+	"use strict";
+	let { x } = $props();
+	let a = "a".length + /a/.test(x) + (1).toFixed();
+	"not a directive";
+	$effect(() => {});
+</script>
+
+<p>{x}{a}</p>
+
+=== 178 pattern/literal-member-object.svelte.js	svelte-module-js	runes	-
+export const a = [
+	"a".length,
+	"a"[0],
+	/a/.test(s),
+	true.toString(),
+	null?.x,
+	1n.x,
+	1 .x,
+	`t`.length,
+	"a"(),
+	new ("a")(),
+	"a"`t`,
+	class extends ("a") {},
+	2 ** 3,
+];
+
 === 214 pattern/matrix/const-shadow/await-then-body.svelte	svelte	runes	runes
 <script>
 	let value = $state(0);
@@ -49380,6 +49408,18 @@ export const a = 1;
 "\01";
 let a: number = 1;
 console.log(a);
+
+=== 191 pattern/module-optional-chain-assertion.svelte.ts	svelte-module-ts	runes	-
+declare const x: any;
+export const a = [
+	(x?.y as any)?.(),
+	(x?.y as any)?.z,
+	((x?.y) as any)?.(),
+	(x?.y as any).z,
+	((x?.y as unknown) as any)?.z,
+	(x?.y! as any)?.z,
+	1 .toString(),
+];
 
 === 31 pattern/module-prologue-script.svelte.js	svelte-module-js	runes	-
 'use strict'

@@ -1,0 +1,15 @@
+export const a = [
+	"a".length,
+	"a"[0],
+	/a/.test(s),
+	true.toString(),
+	null?.x,
+	1n.x,
+	1 .x,
+	`t`.length,
+	"a"(),
+	new ("a")(),
+	"a"`t`,
+	class extends ("a") {},
+	2 ** 3,
+];
