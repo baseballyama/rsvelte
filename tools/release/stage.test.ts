@@ -45,7 +45,8 @@ function builds(root: string, program: string): Builds {
 			);
 		write(path.join(made.bindings, platform.target, ADDON), 'not an addon');
 	}
-	for (const file of ['rsvelte.js', 'rsvelte_bg.wasm']) write(path.join(made.wasm, file), '');
+	for (const file of ['rsvelte.js', 'rsvelte_bg.wasm', 'rsvelte_tools.js', 'rsvelte_tools_bg.wasm'])
+		write(path.join(made.wasm, file), '');
 	return made;
 }
 

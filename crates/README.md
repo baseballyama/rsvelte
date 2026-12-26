@@ -29,6 +29,7 @@ crates/
 │   └── vue_to_svelte/         Vue compiled for the Svelte runtime
 └── hosts/                     run plugins: command_line, browser; see hosts/README.md
     ├── configuration_loading/ loads configuration files, for hosts only
+    ├── oxc_extension/         the Svelte formatter in oxfmt and linter in oxlint, for hosts only
     └── content_mapper/        the content mapper rsvelte ships, for every language's documents
 ```
 
