@@ -29,13 +29,13 @@
 	<code>rsvelte lint</code> is oxlint with a built-in Svelte linter. It runs
 	<a href="https://oxc.rs/docs/guide/usage/linter/rules">oxlint's rules</a>, and adds these
 	{rules.length} rules, ported from ESLint and eslint-plugin-svelte under the same names. Some of
-	them check <a href={resolve('/guide') + '#legacy'}>legacy syntax</a>, such as <code>$:</code>.
-	Each has one of oxlint's categories, and by default only <code>correctness</code> runs.
+	them check <a href={resolve('/guide#legacy')}>legacy syntax</a>, such as <code>$:</code>. Each has
+	one of oxlint's categories, and by default only <code>correctness</code> runs.
 </p>
 
 <p>
 	Turn them on and off in <code>.oxlintrc.json</code>, as oxlint's (see the
-	<a href={resolve('/guide') + '#lint'}>guide</a>). <code>no-unused-vars</code> and
+	<a href={resolve('/guide#lint')}>guide</a>). <code>no-unused-vars</code> and
 	<code>no-undef</code> are oxlint's names: in a Svelte file, rsvelte runs them instead of oxlint. A
 	<code>svelte/</code>
 	rule whose Files column includes JavaScript and TypeScript also checks <code>.jsx</code> and
@@ -52,7 +52,7 @@
 		<tbody>
 			{#each group.rules as rule (rule.name)}
 				<tr>
-					<td><a href={rule.url}><code>{rule.name}</code></a></td>
+					<td><a href={rule.url} rel="external"><code>{rule.name}</code></a></td>
 					<td class="files">{rule.files}</td>
 				</tr>
 			{/each}

@@ -43,7 +43,7 @@
 		"package": "node build.ts && vsce package --no-dependencies --baseContentUrl https://github.com/baseballyama/rsvelte/blob/HEAD/apps/vscode --baseImagesUrl https://github.com/baseballyama/rsvelte/raw/HEAD/apps/vscode --out dist/rsvelte.vsix",
 		"test": "node --test 'src/*.test.ts' && node --run test:grammar",
 		"test:editor": "node build.ts && node test/editor/run.ts",
-		"typecheck": "node ../../node_modules/typescript-7/bin/tsc -p .",
+		"typecheck": "rsvelte typecheck",
 		"test:grammar": "textmate-grammar-snap -s source.svelte 'upstream/test/grammar/samples/**/*.svelte' -g 'upstream/syntaxes/*.json' -g 'upstream/test/grammar/dummy/*.json'"
 	},
 	"devDependencies": {

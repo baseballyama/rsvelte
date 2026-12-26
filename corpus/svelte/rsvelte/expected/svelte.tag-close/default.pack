@@ -305,6 +305,9 @@
 === 17 errors/js_parse_error_return_outside_function_typescript.svelte	tag-close.txt
 0:18 $0</script>
 
+=== 11 errors/js_parse_error_suggests_lang_ts.svelte	tag-close.txt
+0:3 $0</p>
+
 === 16 errors/js_parse_error_unassignable_target_with_inner_error.svelte	tag-close.txt
 0:8 $0</script>
 

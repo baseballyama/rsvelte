@@ -6,9 +6,10 @@ use rsvelte_svelte_syntax::parse::parse;
 #[test]
 fn acorn_stops_at_typescript_only_syntax() {
     for (source, code, at) in [
-        // The template reads the operand and expects its `}` at `as`.
-        ("<p>{a as T}</p>", "expected_token", "as T"),
-        ("<p>{a satisfies T}</p>", "expected_token", "satisfies T"),
+        // The template reads the operand and stops at `as`; read as TypeScript it parses, so
+        // svelte 5.62.0 suggests `lang="ts"` there.
+        ("<p>{a as T}</p>", "js_parse_error", "as T"),
+        ("<p>{a satisfies T}</p>", "js_parse_error", "satisfies T"),
         // Inside brackets the operand alone does not parse.
         ("<p>{(a as T)}</p>", "js_parse_error", "as T)"),
         (
@@ -29,8 +30,8 @@ fn acorn_stops_at_typescript_only_syntax() {
     ] {
         let error = parse(source).expect_err(source);
         assert_eq!(error.code, code, "{source}");
-        // Where a template's expression stops is Svelte's; a JavaScript syntax error is oxc's.
-        if code != "js_parse_error" {
+        // Where a template's expression stops is Svelte's; a script's syntax error is oxc's.
+        if !source.starts_with("<script>") && !source.contains("(a as") {
             let at = source.find(at).expect("the stop") as u32;
             assert_eq!(error.span.start_offset, at, "{source}: {error:?}");
         }
@@ -67,8 +68,9 @@ fn an_each_block_reads_up_to_its_as() {
 #[test]
 fn a_parenthesized_operand_stops_at_its_keyword() {
     let source = "<p>{((a, b)) as T}</p><script>let x = (a) satisfies T;</script>";
+    // Svelte 5.62.0 suggests `lang="ts"` where the operand stops.
     let error = parse(source).expect_err(source);
-    assert_eq!(error.code, "expected_token", "{error:?}");
+    assert_eq!(error.code, "js_parse_error", "{error:?}");
     assert_eq!(
         error.span.start_offset,
         source.find("as T").expect("as") as u32

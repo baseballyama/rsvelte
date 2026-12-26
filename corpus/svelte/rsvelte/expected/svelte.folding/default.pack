@@ -137,6 +137,8 @@
 [{"startLine":0,"endLine":1}]
 === 29 errors/js_parse_error_return_outside_function_typescript.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 2 errors/js_parse_error_suggests_lang_ts.svelte	folding.json
+[]
 === 29 errors/js_parse_error_unassignable_target_with_inner_error.svelte	folding.json
 [{"startLine":0,"endLine":4}]
 === 29 errors/props_invalid_identifier.svelte	folding.json

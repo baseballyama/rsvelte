@@ -6,7 +6,7 @@
 	"scripts": {
 		"oracle": "node oracle.ts",
 		"test": "node --test '*.test.ts' '*/*.test.ts'",
-		"typecheck": "node ../../node_modules/typescript-7/bin/tsc -p ."
+		"typecheck": "rsvelte typecheck"
 	},
 	"dependencies": {
 		"@jridgewell/trace-mapping": "0.3.31",

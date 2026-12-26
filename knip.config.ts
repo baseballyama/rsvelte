@@ -7,6 +7,8 @@ export default {
 			project: ['crates/hosts/configuration_loading/src/*.ts', '.claude/skills/**/*.ts'],
 			// The root has no Svelte app; the site workspace does.
 			svelte: false,
+			// The tests of apps/rsvelte and apps/vscode link it into their projects by its installed path.
+			ignoreDependencies: ['typescript-7'],
 		},
 		'apps/site': {
 			entry: ['scripts/*.ts'],
