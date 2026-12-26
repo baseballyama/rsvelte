@@ -69,6 +69,8 @@ struct Rare {
     parentheses: Vec<(oxc_span::Span, u8)>,
     /// Where the parts hold whitespace between tokens that ECMAScript does not allow, in order.
     non_ecmascript_whitespace: Vec<u32>,
+    /// The parts the host keeps as text and never gives acorn, such as a script's `generics`.
+    unread_by_acorn_parts: Vec<oxc_span::Span>,
 }
 
 struct Trees<'a> {
@@ -249,6 +251,15 @@ impl Tree {
     pub fn reports(&self, error: &OxcDiagnostic, visit: impl FnOnce(&mut Locator)) -> bool {
         let trees = self.0.borrow_dependent();
         syntax_error::reported(error, trees.unchecked, trees.as_acorn, visit)
+    }
+
+    /// Whether `at` is in a part the host keeps as text and never gives acorn, such as a
+    /// script's `generics`.
+    #[must_use]
+    pub fn unread_by_acorn(&self, at: u32) -> bool {
+        (self.0.borrow_dependent().rare.as_ref()).is_some_and(|rare| {
+            (rare.unread_by_acorn_parts.iter()).any(|part| part.start <= at && at < part.end)
+        })
     }
 
     #[must_use]

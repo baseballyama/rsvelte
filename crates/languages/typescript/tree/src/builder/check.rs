@@ -30,6 +30,9 @@ impl<'a> TreeBuilder<'a> {
             }),
         );
         let as_acorn = self.as_acorn.is_some();
+        if as_acorn && self.unread_by_acorn {
+            (self.unread_by_acorn_parts).push(oxc_span::Span::sized(shift, text.len() as u32));
+        }
         let outside_programs = !matches!(part, Part::Program(_));
         let unrecorded = self.acorn_rejection.is_none()
             || (outside_programs && self.acorn_rejection_outside_programs.is_none());
