@@ -1,4 +1,4 @@
-# svelte.compileModule/client-dev: 5662 match
+# svelte.compileModule/client-dev: 5660 match
 svelte/bits-ui/docs/src/lib/utils/use-toc.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/utils/key.svelte.ts	mismatch
 svelte/networking-toolbox/src/lib/composables/useValidation.svelte.ts	mismatch
@@ -104,6 +104,8 @@ svelte/rsvelte-tests-core-3/with_statement_strict_mode/with_statement_in_svelte_
 svelte/rsvelte/errors/js_parse_error_class_expression_named_eval.svelte.js	js-equivalent
 svelte/rsvelte/errors/js_parse_error_parenthesized_statement.svelte.js	js-equivalent
 svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte.js	js-equivalent
+svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.js	js-equivalent
+svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.ts	js-equivalent
 svelte/rsvelte/pattern/adversarial/typescript/ts-namespace-emit-shape.svelte.ts	mismatch
 svelte/rsvelte/pattern/module-duplicate-export-after-erasure.svelte.ts	js-equivalent
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	js-equivalent
@@ -178,6 +180,7 @@ svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractAc
 svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractMergedDeclaration.svelte.ts	js-equivalent
 svelte/typescript/classes/classDeclarations/classAndVariableWithSameName.svelte.ts	js-equivalent
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendingOptionalChain.svelte.ts	refused
+svelte/typescript/classes/classDeclarations/classWithPredefinedTypesAsNames.svelte.ts	refused
 svelte/typescript/classes/classStaticBlock/classStaticBlock20.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorParameterProperties2.svelte.ts	unexpected
 svelte/typescript/classes/constructorDeclarations/superCalls/derivedClassConstructorWithoutSuperCall.svelte.ts	js-equivalent
@@ -358,7 +361,7 @@ svelte/typescript/externalModules/esnext/esnextmodulekindWithES5Target.svelte.ts
 svelte/typescript/externalModules/esnext/esnextmodulekindWithES5Target11.svelte.ts	unexpected
 svelte/typescript/externalModules/esnext/esnextmodulekindWithES5Target3.svelte.ts	unexpected
 svelte/typescript/externalModules/exportNonInitializedVariablesInIfThenStatementNoCrash1.svelte.ts	js-equivalent
-svelte/typescript/externalModules/exportNonLocalDeclarations.svelte.ts	mismatch
+svelte/typescript/externalModules/exportNonLocalDeclarations.svelte.ts	js-equivalent
 svelte/typescript/externalModules/multipleExportDefault3.svelte.ts	js-equivalent
 svelte/typescript/externalModules/multipleExportDefault6.svelte.ts	js-equivalent
 svelte/typescript/externalModules/topLevelAwaitErrors.2.svelte.ts	js-equivalent
@@ -375,6 +378,7 @@ svelte/typescript/override/override7.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors10.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors7.svelte.ts	js-equivalent
 svelte/typescript/parser/ecmascript5/ArrowFunctionExpressions/parserArrowFunctionExpression1.svelte.ts	refused
+svelte/typescript/parser/ecmascript5/ClassDeclarations/parserClassDeclaration24.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ClassDeclarations/parserClassDeclaration3.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ComputedPropertyNames/parserES5ComputedPropertyName6.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ConstructorDeclarations/parserConstructorDeclaration10.svelte.ts	unexpected
@@ -482,6 +486,7 @@ svelte/typescript/types/objectTypeLiteral/callSignatures/constructSignatureWithA
 svelte/typescript/types/objectTypeLiteral/callSignatures/restParametersOfNonArrayTypes.svelte.ts	js-equivalent
 svelte/typescript/types/objectTypeLiteral/methodSignatures/objectTypesWithOptionalProperties.svelte.ts	refused
 svelte/typescript/types/rest/objectRestPropertyMustBeLast.svelte.ts	js-equivalent
+svelte/typescript/types/specifyingTypes/predefinedTypes/objectTypesWithPredefinedTypesAsName.svelte.ts	refused
 svelte/typescript/types/specifyingTypes/typeQueries/typeofANonExportedType.svelte.ts	js-equivalent
 svelte/typescript/types/specifyingTypes/typeQueries/typeofAnExportedType.svelte.ts	js-equivalent
 svelte/typescript/types/stringLiteral/stringLiteralTypesInVariableDeclarations01.svelte.ts	js-equivalent

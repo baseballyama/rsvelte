@@ -1,4 +1,5 @@
 # Written by `oracle regen`: <unit key>	<task>/<variant>	<why the unit is skipped>
+svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.ts	ts.compile/default	TypeScript's emit does not parse as a module: Export 'A' is not defined (3:9) (typescript-emit-unparseable)
 svelte/rsvelte/pattern/module-duplicate-export-after-erasure.svelte.ts	ts.compile/default	TypeScript's emit does not parse as a module: Duplicate export 'a' (2:13) (typescript-emit-unparseable)
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	ts.compile/default	TypeScript's emit does not parse as a module: Octal literal in strict mode (2:1) (typescript-emit-unparseable)
 svelte/rsvelte/pattern/module-script-is-strict-module-code.svelte.ts	ts.compile/default	TypeScript's emit does not parse as a module: Deleting local variable in strict mode (3:0) (typescript-emit-unparseable)

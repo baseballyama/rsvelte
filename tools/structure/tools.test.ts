@@ -53,8 +53,8 @@ function violations(tool: Tool): string[] {
 	if (library && Object.hasOwn(scripts, tool.name)) fail('Commands: a library has no commands');
 	if (!library && scripts[tool.name] !== `node ${entry}`)
 		fail(`Scripts: "${tool.name}" is not "node ${entry}"`);
-	if (scripts.typecheck !== 'node ../../node_modules/typescript-7/bin/tsc -p .')
-		fail('Scripts: "typecheck" is not the shared tsc command');
+	if (scripts.typecheck !== 'rsvelte typecheck')
+		fail('Scripts: "typecheck" is not "rsvelte typecheck"');
 	const tests = tool.files.some((file) => file.endsWith('.test.ts'));
 	if (tests !== (scripts.test === "node --test '*.test.ts' '*/*.test.ts'"))
 		fail(tests ? 'Scripts: "test" is not the shared command' : 'Scripts: "test" runs no test');

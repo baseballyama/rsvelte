@@ -6,7 +6,7 @@
 	"scripts": {
 		"structure": "node structure.ts",
 		"test": "node --test '*.test.ts' '*/*.test.ts'",
-		"typecheck": "node ../../node_modules/typescript-7/bin/tsc -p ."
+		"typecheck": "rsvelte typecheck"
 	},
 	"engines": {
 		"node": ">=26"

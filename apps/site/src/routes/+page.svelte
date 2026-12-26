@@ -32,7 +32,7 @@ npx @rsvelte/cli typecheck</code
 
 <p>
 	<code>typecheck</code> runs a TypeScript 7 type checker that you install, such as
-	<a href={resolve('/guide') + '#typecheck'}>tsrs</a>, a port of TypeScript to Rust.
+	<a href={resolve('/guide#typecheck')}>tsrs</a>, a port of TypeScript to Rust.
 </p>
 
 <div class="cards">
@@ -57,23 +57,23 @@ npx @rsvelte/cli typecheck</code
 	<div>
 		<h3>Compiler</h3>
 		<p>
-			<a href={resolve('/guide') + '#compiler'}>Replaces <code>svelte/compiler</code></a> in Vite
-			and SvelteKit. In a browser, it runs as WebAssembly.
+			<a href={resolve('/guide#compiler')}>Replaces <code>svelte/compiler</code></a> in Vite and
+			SvelteKit. In a browser, it runs as WebAssembly.
 		</p>
 	</div>
 	<div>
 		<h3>Editors</h3>
 		<p>
-			The <a href={resolve('/guide') + '#editors'}>Visual Studio Code extension</a> brings the three
+			The <a href={resolve('/guide#editors')}>Visual Studio Code extension</a> brings the three
 			commands and TypeScript's features to your components.
 		</p>
 	</div>
 	<div>
 		<h3>JavaScript functions</h3>
 		<p>
-			<a href={resolve('/guide') + '#functions'}
-				>Call the compiler, linter, formatter and type checker</a
-			>
+			<a href={resolve('/guide#functions')}>
+				Call the compiler, linter, formatter and type checker
+			</a>
 			from your own Node scripts.
 		</p>
 	</div>
@@ -81,7 +81,7 @@ npx @rsvelte/cli typecheck</code
 
 <p>
 	rsvelte checks Svelte 5 components in runes mode, plus TypeScript and JavaScript files.
-	<a href={resolve('/guide') + '#legacy'}>It does not support Svelte 4.</a>
+	<a href={resolve('/guide#legacy')}>It does not support Svelte 4.</a>
 </p>
 
 <p>

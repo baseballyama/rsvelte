@@ -473,7 +473,7 @@ dependencies = [
 [[package]]
 name = "oxc_allocator"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "allocator-api2",
  "hashbrown",
@@ -486,7 +486,7 @@ dependencies = [
 [[package]]
 name = "oxc_ast"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "bitflags",
  "oxc_allocator",
@@ -503,7 +503,7 @@ dependencies = [
 [[package]]
 name = "oxc_ast_macros"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "phf",
  "proc-macro2",
@@ -514,7 +514,7 @@ dependencies = [
 [[package]]
 name = "oxc_ast_visit"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "oxc_allocator",
  "oxc_ast",
@@ -525,7 +525,7 @@ dependencies = [
 [[package]]
 name = "oxc_codegen"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "bitflags",
  "cow-utils",
@@ -547,7 +547,7 @@ dependencies = [
 [[package]]
 name = "oxc_compat"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "cow-utils",
  "oxc-browserslist",
@@ -559,12 +559,12 @@ dependencies = [
 [[package]]
 name = "oxc_data_structures"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 
 [[package]]
 name = "oxc_diagnostics"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "bytecount",
  "cow-utils",
@@ -581,7 +581,7 @@ dependencies = [
 [[package]]
 name = "oxc_ecmascript"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "itoa",
  "memchr",
@@ -599,7 +599,7 @@ dependencies = [
 [[package]]
 name = "oxc_estree"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "itoa",
  "oxc_data_structures",
@@ -619,7 +619,7 @@ dependencies = [
 [[package]]
 name = "oxc_parser"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "bitflags",
  "cow-utils",
@@ -644,7 +644,7 @@ dependencies = [
 [[package]]
 name = "oxc_regular_expression"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "bitflags",
  "oxc_allocator",
@@ -661,7 +661,7 @@ dependencies = [
 [[package]]
 name = "oxc_semantic"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "itertools",
  "memchr",
@@ -697,7 +697,7 @@ dependencies = [
 [[package]]
 name = "oxc_span"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "oxc_allocator",
  "oxc_ast_macros",
@@ -708,7 +708,7 @@ dependencies = [
 [[package]]
 name = "oxc_str"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "compact_str",
  "hashbrown",
@@ -722,7 +722,7 @@ dependencies = [
 [[package]]
 name = "oxc_syntax"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "bitflags",
  "cow-utils",
@@ -742,7 +742,7 @@ dependencies = [
 [[package]]
 name = "oxc_transformer"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "base64",
  "compact_str",
@@ -772,7 +772,7 @@ dependencies = [
 [[package]]
 name = "oxc_traverse"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c8e9a08aabeb10f4c3f377052dfff199d5c81b0b#c8e9a08aabeb10f4c3f377052dfff199d5c81b0b"
+source = "git+https://github.com/baseballyama/oxc?rev=3843eba878f5804611576ac8aa741744ad50d3d2#3843eba878f5804611576ac8aa741744ad50d3d2"
 dependencies = [
  "itoa",
  "oxc_allocator",

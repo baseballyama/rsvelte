@@ -4,7 +4,7 @@ use rsvelte_svelte_semantic::warnings::{
     Phase, Raised, Section, dollar_name_errors, rest_prop_member_errors,
 };
 use rsvelte_typescript_compile::features::{Feature, first_svelte_runtime_feature_where};
-use rsvelte_typescript_tree::document_span;
+use rsvelte_typescript_tree::{document_span, node_span};
 use rustc_hash::FxHashSet;
 
 mod awaits;
@@ -122,6 +122,23 @@ impl Unit {
     }
 }
 
+/// Acorn's check of a module's `export { … }` lists, as it finishes parsing. In a component's
+/// script upstream turns it off and raises `export_undefined` after its analysis.
+fn check_module_exports(input: &CompileInput<'_>, res: &Resolution) -> Result<(), Diagnostic> {
+    let component = input.component;
+    let program = component
+        .javascript
+        .get_program(component.module.expect("a module is one program"));
+    match snippet_errors::undefined_exports(program, res.scoping()).next() {
+        Some((_, local)) => crate::lower::invalid(
+            "js_parse_error",
+            format!("Export '{}' is not defined", local.name),
+            node_span(local),
+        ),
+        None => Ok(()),
+    }
+}
+
 pub(crate) fn validate_unit(
     input: &CompileInput<'_>,
     res: &Resolution,
@@ -133,6 +150,9 @@ pub(crate) fn validate_unit(
     }
     if res.awaits() {
         check_awaits(input)?;
+    }
+    if unit == Unit::Module {
+        check_module_exports(input, res)?;
     }
     let special_elements::SvelteOptions {
         custom_element,

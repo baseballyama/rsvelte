@@ -5473,6 +5473,8 @@
 [{"startLine":0,"endLine":9},{"startLine":16,"endLine":19}]
 === 30 pattern/legacy-state-member-local-shadow.svelte	folding.json
 [{"startLine":0,"endLine":13}]
+=== 29 pattern/literal-member-object.svelte	folding.json
+[{"startLine":0,"endLine":5}]
 === 29 pattern/matrix/const-shadow/await-then-body.svelte	folding.json
 [{"startLine":0,"endLine":2}]
 === 57 pattern/matrix/const-shadow/boundary-children.svelte	folding.json
