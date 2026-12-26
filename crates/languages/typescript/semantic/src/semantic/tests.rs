@@ -130,3 +130,10 @@ fn a_type_alias_fails_only_where_a_type_declared_its_name_before() {
         assert_eq!(rejects(text, SourceType::ts(), &[]), rejected, "{text:?}");
     }
 }
+
+#[test]
+fn a_tree_without_parts_is_analyzed_once_per_program() {
+    let document = Document::new("a.ts".to_owned(), "let a = 1;".to_owned()).expect("small");
+    let (tree, _) = Tree::program(&document, SourceType::ts()).expect("parses");
+    assert_eq!(Semantic::of_each_part(&tree).len(), tree.programs().len());
+}
