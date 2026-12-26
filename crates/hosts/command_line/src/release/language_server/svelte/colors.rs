@@ -31,6 +31,7 @@ pub(in crate::release) fn service() -> (Renaming, ClientSocket) {
         .custom_method(super::tag_close::METHOD, Svelte::tag_close)
         .custom_method(super::compiled::METHOD, Svelte::compiled)
         .custom_method(super::file_references::METHOD, Svelte::file_references)
+        .custom_method(super::sveltekit_files::METHOD, Svelte::sveltekit_files)
         .finish();
     let rename: fn(Request) -> Request = renamed;
     (service.map_request(rename), socket)

@@ -35,6 +35,7 @@ mod linked_editing;
 mod outline;
 mod selection;
 mod snippets;
+mod sveltekit_files;
 mod tag_close;
 
 pub(super) use colors::service;
@@ -58,6 +59,7 @@ pub(super) const METHODS: &[&str] = &[
     tag_close::METHOD,
     compiled::METHOD,
     file_references::METHOD,
+    sveltekit_files::METHOD,
 ];
 
 /// The capabilities that tell the editor the server answers [`METHODS`].

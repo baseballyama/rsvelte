@@ -40,6 +40,9 @@ cannot set it.
 - Snippets of the Svelte extension: select markup and pick "Surround with if block" or another
   block among the refactors. In a JavaScript or TypeScript file, `kitLoad`, `kitActions`,
   `kitEndpoint` and `kitParamMatcher` complete to SvelteKit's exports.
+- SvelteKit routes: in a project that depends on `@sveltejs/kit`, the explorer's "SvelteKit
+  Files" menu on a folder creates `+page.svelte`, `+layout.server.ts` and the other route
+  files, with the text the Svelte extension writes for a JavaScript or TypeScript project.
 - Fixes: oxlint's quick fixes and its fix of all problems, and a fix that silences a Svelte
   compiler warning with a `svelte-ignore` comment. To fix on save:
 
