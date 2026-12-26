@@ -49,7 +49,7 @@ impl SvelteRule for NoTrailingSpaces {
                 *line = true;
             }
         };
-        for token in component.tokens.iter() {
+        for token in file.tokens().iter() {
             match token.kind {
                 TokenType::JavaScript(
                     Kind::NoSubstitutionTemplate

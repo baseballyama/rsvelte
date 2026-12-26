@@ -70,9 +70,9 @@ pub(super) enum Find {
     OptionalRest,
     /// The class accessor without a body whose key is the label.
     BodilessAccessor,
-    /// The node that declares the label as a name acorn reads without checking it: a class
-    /// expression's, a type parameter's, a mapped type's key, or a parameter of a signature or
-    /// of a function without a body.
+    /// The node that declares the label as a name acorn reads without checking it: a type
+    /// parameter's, a mapped type's key, or a parameter of a signature or of a function without
+    /// a body.
     UncheckedName,
     /// The function declaration whose body is the label, which acorn-typescript reports an
     /// implementation in an ambient context at; it reads a method's body without a check.
@@ -203,7 +203,6 @@ impl Locator {
             self.parameters_checked = parameters.contains_inclusive(self.label).then_some(checked);
         }
         let name = match kind {
-            AstKind::Class(it) if it.is_expression() => it.id.as_ref().map(|id| id.span),
             AstKind::TSTypeParameter(it) => Some(it.name.span),
             AstKind::TSMappedType(it) => Some(it.key.span),
             AstKind::BindingIdentifier(it) if self.parameters_checked == Some(false) => {

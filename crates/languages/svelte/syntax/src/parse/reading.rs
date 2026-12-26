@@ -36,6 +36,9 @@ pub(super) enum Recording {
     /// Each word and the whitespace between words, as lint asks which word starts a line, and
     /// each token of a script and the whitespace between them.
     Words,
+    /// As [`Recording::Words`], with each text as one token, or as whitespace when it is blank:
+    /// [`crate::syntax_tree::Component::words`] splits it for a reader that asks for words.
+    Text,
     /// The whole text as one token of its kind, and a script as one token, for a reader that
     /// takes a script's tokens and comments from its program.
     Whole,

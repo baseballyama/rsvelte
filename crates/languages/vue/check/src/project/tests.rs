@@ -30,3 +30,60 @@ fn exposed_names_follow_the_first_read_in_the_template_once_each() {
         "{out}"
     );
 }
+
+#[test]
+fn the_component_is_exported_as_upstream_exports_one_without_macros() {
+    let out = projected(
+        "<script setup lang=\"ts\">\nconst a = 1;\n</script>\n<template>{{ a }}</template>\n",
+    );
+    assert!(
+        out.ends_with(
+            "const __VLS_export = (await import('vue')).defineComponent({\n});\nexport default {} \
+             as typeof __VLS_export;\n"
+        ),
+        "{out}"
+    );
+}
+
+#[test]
+fn a_component_upstream_exports_otherwise_is_not_projected() {
+    for (script, what) in [
+        (
+            "defineEmits<{ a: [] }>();",
+            "defineEmits in a type-checked component",
+        ),
+        (
+            "defineExpose({ x: 1 });",
+            "defineExpose in a type-checked component",
+        ),
+        (
+            "const m = defineModel<string>();",
+            "defineModel in a type-checked component",
+        ),
+        (
+            "defineSlots<{ default(): any }>();",
+            "defineSlots in a type-checked component",
+        ),
+    ] {
+        let source_text = format!("<script setup lang=\"ts\">\n{script}\n</script>\n");
+        assert_eq!(refused(&source_text), what, "{script}");
+    }
+    assert_eq!(
+        refused("<script setup lang=\"ts\" generic=\"T\">\nconst a = 1 as T;\n</script>\n"),
+        "a generic component"
+    );
+}
+
+fn refused(source_text: &str) -> &'static str {
+    let component = parse(source_text).expect("parses");
+    let lowered = lower(&component, source_text);
+    let resolution = resolve(
+        &component.javascript,
+        component.program,
+        None,
+        lowered.as_ref(),
+    );
+    project(&component, source_text, &resolution)
+        .expect_err("refuses")
+        .what
+}

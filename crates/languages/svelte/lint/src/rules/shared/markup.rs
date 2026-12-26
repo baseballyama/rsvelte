@@ -74,34 +74,42 @@ pub(crate) fn quote_before(tokens: &Tokens<TokenType>, offset: u32) -> Option<&T
 
 /// The opening quote token of a written value.
 fn opening_quote<'a>(
-    component: &'a Component,
+    component: &Component,
+    tokens: &'a Tokens<TokenType>,
     attribute: &Attribute,
 ) -> Option<&'a Token<TokenType>> {
     if !attribute.quoted {
         return None;
     }
     let first = parts(component, attribute).first()?;
-    quote_before(&component.tokens, part_span(first).start_offset)
+    quote_before(tokens, part_span(first).start_offset)
 }
 
 /// The quote around a written value: `"` or `'`.
 pub(crate) fn quote<'s>(
     component: &Component,
+    tokens: &Tokens<TokenType>,
     source: &'s str,
     attribute: &Attribute,
 ) -> Option<&'s str> {
-    opening_quote(component, attribute).map(|token| token.span.text(source))
+    opening_quote(component, tokens, attribute).map(|token| token.span.text(source))
 }
 
 /// From the opening quote, or the first part of an unquoted value, to the end of the attribute;
 /// `None` without `= value`.
-pub(crate) fn value_span(component: &Component, attribute: &Attribute) -> Option<Span> {
+pub(crate) fn value_span(
+    component: &Component,
+    tokens: &Tokens<TokenType>,
+    attribute: &Attribute,
+) -> Option<Span> {
     if attribute.shorthand {
         return None;
     }
     let first = parts(component, attribute).first()?;
     let start = if attribute.quoted {
-        opening_quote(component, attribute)?.span.start_offset
+        opening_quote(component, tokens, attribute)?
+            .span
+            .start_offset
     } else {
         part_span(first).start_offset
     };
@@ -109,9 +117,8 @@ pub(crate) fn value_span(component: &Component, attribute: &Attribute) -> Option
 }
 
 /// Whether a JavaScript comment starts inside `span`.
-pub(crate) fn has_comment(component: &Component, span: Span) -> bool {
-    component
-        .tokens
+pub(crate) fn has_comment(tokens: &Tokens<TokenType>, span: Span) -> bool {
+    tokens
         .within(span)
         .iter()
         .any(|token| token.kind == TokenType::JavaScriptComment)
@@ -244,7 +251,10 @@ impl<'a> StartTag<'a> {
 }
 
 /// Every start tag, in no particular order.
-pub(crate) fn start_tags(component: &Component) -> impl Iterator<Item = StartTag<'_>> {
+pub(crate) fn start_tags<'a>(
+    component: &'a Component,
+    tokens: &'a Tokens<TokenType>,
+) -> impl Iterator<Item = StartTag<'a>> {
     let elements = component.nodes.iter().filter_map(|node| {
         let TemplateNode::Element {
             name,
@@ -271,7 +281,7 @@ pub(crate) fn start_tags(component: &Component) -> impl Iterator<Item = StartTag
         .iter()
         .map(|style| (style.span, &*style.attributes));
     let raw = scripts.chain(style).map(|(span, attributes)| {
-        let tokens = component.tokens.from_offset(span.start_offset);
+        let tokens = tokens.from_offset(span.start_offset);
         let end = tokens
             .iter()
             .find(|token| token.kind == TokenType::TagEnd)

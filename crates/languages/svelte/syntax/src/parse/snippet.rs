@@ -31,7 +31,7 @@ impl Parser<'_, '_> {
             type_parameters = Some(Span::new(start, end));
             generics = Some(read);
             // The parameters' read replaces the tokens this one records.
-            self.eat_token(TokenType::Text, (end - start) as usize);
+            self.eat_token(TokenType::TypeParameters, (end - start) as usize);
             self.skip_ws();
         }
         let parameters = self.snippet_parameters()?;

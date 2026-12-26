@@ -61,6 +61,7 @@ pub(crate) fn project(
             document_span(p.call.span),
         ));
     }
+    unprojected_export(component, source_text, resolution)?;
     let mut p = Projector {
         component,
         source_text,
@@ -91,7 +92,56 @@ pub(crate) fn project(
     p.emitter
         .push("let __VLS_intrinsics!: import('vue/jsx-runtime').JSX.IntrinsicElements;\n");
     p.children(component.root())?;
+    p.emitter.push(EXPORT);
     Ok(Projection::TypeScript(p.emitter))
+}
+
+/// What an import of the component reads, as upstream exports a component with none of
+/// [`UNPROJECTED_MACROS`] and no `generic`.
+const EXPORT: &str = "const __VLS_export = (await import('vue')).defineComponent({\n});\nexport \
+                      default {} as typeof __VLS_export;\n";
+
+/// The macros upstream rewrites into declarations that its export names: the export would read
+/// `defineComponent({})` without them.
+const UNPROJECTED_MACROS: [(&str, &str); 4] = [
+    ("defineEmits", "defineEmits in a type-checked component"),
+    ("defineExpose", "defineExpose in a type-checked component"),
+    ("defineModel", "defineModel in a type-checked component"),
+    ("defineSlots", "defineSlots in a type-checked component"),
+];
+
+/// # Errors
+///
+/// [`Unsupported`] where upstream exports the component as something other than [`EXPORT`]: a
+/// generic component is a function, and each of [`UNPROJECTED_MACROS`] adds to the options.
+fn unprojected_export(
+    component: &SingleFileComponent,
+    source_text: &str,
+    resolution: &Resolution,
+) -> R<()> {
+    let Some(script) = &component.script else {
+        return Ok(());
+    };
+    if let Some((name, _)) =
+        (script.attributes.iter()).find(|(n, _)| n.text(source_text) == "generic")
+    {
+        return Err(Unsupported::at("a generic component", *name));
+    }
+    let (scoping, nodes) = (resolution.scoping(), resolution.semantic().nodes());
+    let content = script.content;
+    for (name, what) in UNPROJECTED_MACROS {
+        let read = (scoping
+            .root_unresolved_references()
+            .get(name)
+            .into_iter()
+            .flatten())
+        .map(|&r| nodes.kind(scoping.get_reference(r).node_id()).span())
+        .find(|at| content.start_offset <= at.start && at.end <= content.end_offset);
+        if let Some(at) = read {
+            return Err(Unsupported::at(what, document_span(at)));
+        }
+    }
+    Ok(())
 }
 
 struct Projector<'a> {

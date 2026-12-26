@@ -20,8 +20,8 @@ struct NoSpacesAroundEqualSigns;
 impl SvelteRule for NoSpacesAroundEqualSigns {
     fn check(&self, file: &File<'_>, reporter: &mut Reporter<'_>) {
         let component = file.component().expect("a component rule");
-        let tokens = &component.tokens;
-        for tag in start_tags(component) {
+        let tokens = file.tokens();
+        for tag in start_tags(component, tokens) {
             for attribute in tag.attributes(tokens) {
                 if attribute.template.is_some_and(|attribute| {
                     attribute.shorthand
