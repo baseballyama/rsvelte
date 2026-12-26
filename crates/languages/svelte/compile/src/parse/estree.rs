@@ -36,8 +36,8 @@ pub(super) struct Writer<'w> {
     placed: Vec<splice::Placed>,
     /// Counts the openings and closings of that part's nodes.
     clock: u32,
-    /// The text of the HTML comment before the script whose program is being written.
-    program_comment: Option<&'w str>,
+    /// The HTML comments before the script whose program is being written, in source order.
+    program_comments: Vec<(rsvelte_kernel::source::positions::Span, &'w str)>,
     /// The tokens of the program being written, which place the parentheses of its types.
     tokens: &'w [Token],
     /// How many nodes of the part were opened.
@@ -71,7 +71,7 @@ impl<'w> Writer<'w> {
             shape: None,
             placed: Vec::new(),
             clock: 0,
-            program_comment: None,
+            program_comments: Vec::new(),
             tokens: &[],
             seen: 0,
             slot: ("", None),
@@ -171,17 +171,21 @@ impl<'w> Writer<'w> {
         } else {
             Vec::new()
         };
-        let program_comment = self.program_comment.take();
-        self.splice(start, attached.as_ref(), &parentheses, program_comment);
+        let program_comments = std::mem::take(&mut self.program_comments);
+        self.splice(start, attached.as_ref(), &parentheses, &program_comments);
         self.placed.clear();
     }
 
-    /// The HTML comment before a script, which svelte gives its program.
-    fn program_comment(&mut self, comment: &str) {
-        self.key("leadingComments").array().object();
-        self.key("type").kind("Line");
-        self.key("value").string(comment);
-        self.end().end();
+    /// The HTML comments before a script, which svelte gives its program.
+    fn program_comments(&mut self, comments: &[(rsvelte_kernel::source::positions::Span, &str)]) {
+        self.key("leadingComments").array();
+        for (span, value) in comments {
+            self.object().key("type").kind("Line");
+            self.key("value").string(value);
+            self.position(span.start_offset, span.end_offset, false);
+            self.end();
+        }
+        self.end();
     }
 
     /// A comment as svelte attaches it to a node.
@@ -242,7 +246,7 @@ impl<'w> Writer<'w> {
         tag: rsvelte_kernel::source::positions::Span,
         content_end: u32,
         candidates: std::ops::Range<usize>,
-        markup_comment: Option<&'w str>,
+        markup_comments: Vec<(rsvelte_kernel::source::positions::Span, &'w str)>,
         tokens: &'w [Token],
     ) {
         let outer = std::mem::replace(&mut self.typescript, typescript);
@@ -252,11 +256,11 @@ impl<'w> Writer<'w> {
             tag: [tag.start_offset, tag.end_offset],
             content_end,
         });
-        self.program_comment = markup_comment;
+        self.program_comments = markup_comments;
         self.tokens = tokens;
         self.javascript(program, candidates);
         self.program = None;
-        self.program_comment = None;
+        self.program_comments.clear();
         self.tokens = &[];
         self.typescript = outer;
     }

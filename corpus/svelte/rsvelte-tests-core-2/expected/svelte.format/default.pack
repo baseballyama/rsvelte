@@ -18519,20 +18519,10 @@ https://svelte.dev/e/unexpected_eof
 === 23 malformed_markup_positions/well_formed_markup_still_compiles/f4120cad1616bb13.svelte	svelte
 <textarea>a</textarea>
 
-=== 71 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2cd944404c6f582d.svelte	svelte
-<script lang="ts"></script>
-
-{#snippet row(a // )}<p>{a}</p>{/snippet}
-
 === 73 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2e89c1157ec74951.svelte	svelte
 <script lang="ts"></script>
 
 {#snippet row(a = ")")}<p>{a}</p>{/snippet}
-
-=== 71 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/4e771fa40bd97617.svelte	svelte
-<script lang="ts"></script>
-
-{#snippet row(a /* )}<p>{a}</p>{/snippet}
 
 === 45 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/7370e3b0d921b9a6.svelte	svelte
 {#snippet row(a = /\)/)}<p>{a}</p>{/snippet}
@@ -18565,14 +18555,8 @@ https://svelte.dev/e/unexpected_eof
 
 {#snippet row(cb: (x: ")") => void)}<p>{cb}</p>{/snippet}
 
-=== 42 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/c5bc4d862a4fa46e.svelte	svelte
-{#snippet row(a // )}<p>{a}</p>{/snippet}
-
 === 44 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/cbcfea7d5e126f53.svelte	svelte
 {#snippet row(a = `)`)}<p>{a}</p>{/snippet}
-
-=== 42 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/edb4326baad78ed4.svelte	svelte
-{#snippet row(a /* )}<p>{a}</p>{/snippet}
 
 === 44 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/f3d69febbb423077.svelte	svelte
 {#snippet row(a = ")")}<p>{a}</p>{/snippet}

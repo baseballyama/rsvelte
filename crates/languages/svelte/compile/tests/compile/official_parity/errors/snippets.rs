@@ -13,15 +13,9 @@ fn a_snippet_or_render_tag_raises_upstreams_error_where_upstream_does() {
             format!("{props}{{@render a(...xs)}}"),
             Some(("render_tag_invalid_spread_argument", (59, 64))),
         ),
-        (
-            format!("{props}{{@render a.call(null)}}"),
-            Some(("render_tag_invalid_call_expression", (48, 70))),
-        ),
-        (
-            format!("{props}{{@render a?.apply(null, [])}}"),
-            Some(("render_tag_invalid_call_expression", (48, 76))),
-        ),
-        // Upstream also rejects a computed `a[call]`, which reads a variable, not `call`.
+        // svelte 5.62 renders a snippet called through `apply`, `bind` or `call`.
+        (format!("{props}{{@render a.call(null)}}"), None),
+        (format!("{props}{{@render a?.apply(null, [])}}"), None),
         (format!("{props}{{@render a[call]()}}"), None),
         (format!("{props}{{@render a[\"call\"]()}}"), None),
         (

@@ -231,40 +231,11 @@ fn in_one_fragment(component: &Component, nodes: Range, start: u32, end: u32) ->
         && !is_text(first)
         && (start, end) != (first_span.start_offset, first_span.end_offset)
     {
-        return fragments(component.node(first))
+        return crate::fragments(component.node(first))
             .any(|fragment| in_one_fragment(component, fragment, start, end));
     }
     (is_text(first) || start == first_span.start_offset)
         && (is_text(last) || end == last_span.end_offset)
-}
-
-/// The fragments directly inside `node`.
-fn fragments(node: &TemplateNode) -> impl Iterator<Item = Range> {
-    let fragments = match *node {
-        TemplateNode::Element { children, .. } => [Some(children), None, None],
-        TemplateNode::If {
-            consequent,
-            alternate,
-            ..
-        } => [Some(consequent), alternate, None],
-        TemplateNode::Each {
-            body,
-            fallback,
-            has_fallback,
-            ..
-        } => [Some(body), has_fallback.then_some(fallback), None],
-        TemplateNode::Key { body, .. } | TemplateNode::Snippet { body, .. } => {
-            [Some(body), None, None]
-        }
-        TemplateNode::Await {
-            pending,
-            then,
-            catch,
-            ..
-        } => [Some(pending), Some(then), Some(catch)],
-        _ => [None, None, None],
-    };
-    fragments.into_iter().flatten()
 }
 
 /// `selected`, whose first line starts after `indentation`, with each later line that is not blank
