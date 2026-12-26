@@ -2,9 +2,12 @@ use std::mem::discriminant;
 
 use oxc_ast::ast::Expression;
 use oxc_syntax::operator::LogicalOperator;
+use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_lint_runner::catalog::Category;
 use rsvelte_lint_runner::rule::{Report, Reporter};
-use rsvelte_svelte_syntax::syntax_tree::{Component, TemplateNode, TemplateNodeIdentifier};
+use rsvelte_svelte_syntax::syntax_tree::{
+    Component, TemplateNode, TemplateNodeIdentifier, TokenType,
+};
 use rsvelte_typescript_tree::node_span;
 
 use super::shared::expressions::equal_tokens;
@@ -24,7 +27,7 @@ impl SvelteRule for NoDupeElseIfBlocks {
     fn check(&self, file: &File<'_>, reporter: &mut Reporter<'_>) {
         let component = file.component().expect("a component rule");
         let compare = Compare {
-            component,
+            tokens: file.tokens(),
             source: file.source(),
         };
         let outer = outer_blocks(component);
@@ -94,7 +97,7 @@ fn outer_blocks(component: &Component) -> Vec<Option<TemplateNodeIdentifier>> {
 }
 
 struct Compare<'a> {
-    component: &'a Component,
+    tokens: &'a Tokens<TokenType>,
     source: &'a str,
 }
 
@@ -153,6 +156,6 @@ impl Compare<'_> {
             return (self.equal(left_a, left_b) && self.equal(right_a, right_b))
                 || (self.equal(left_a, right_b) && self.equal(right_a, left_b));
         }
-        equal_tokens(self.component, self.source, node_span(a), node_span(b))
+        equal_tokens(self.tokens, self.source, node_span(a), node_span(b))
     }
 }

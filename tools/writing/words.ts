@@ -27,6 +27,7 @@ export const acronyms = [
 	'TOML',
 	'TSX',
 	'UTF',
+	'VSX',
 	'YAML',
 ];
 

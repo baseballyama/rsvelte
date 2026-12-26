@@ -145,9 +145,9 @@ impl SvelteRule for SortAttributes {
     fn check(&self, file: &File<'_>, reporter: &mut Reporter<'_>) {
         let component = file.component().expect("a component rule");
         let source = file.source();
-        for tag in start_tags(component) {
+        for tag in start_tags(component, file.tokens()) {
             let attributes: Vec<Keyed<'_>> = tag
-                .attributes(&component.tokens)
+                .attributes(file.tokens())
                 .map(|attribute| {
                     let key = key_text(component, source, attribute);
                     let group = self.groups.iter().position(|g| g.matches(&key));

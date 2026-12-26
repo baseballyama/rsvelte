@@ -8,7 +8,7 @@ use oxc_ast_visit::{Visit, walk};
 use oxc_semantic::{AstNodes, NodeId, ReferenceId, ScopeId, Scoping, SymbolId};
 use oxc_syntax::scope::ScopeFlags;
 use rsvelte_kernel::index::TypedIndex;
-use rsvelte_kernel::source::tokens::TokenIdentifier;
+use rsvelte_kernel::source::tokens::{TokenIdentifier, Tokens};
 use rsvelte_lint_runner::catalog::Category;
 use rsvelte_lint_runner::finding::{Fix, Suggestion};
 use rsvelte_lint_runner::rule::{Report, Reporter};
@@ -230,7 +230,7 @@ fn report(
                     });
                 }
             }
-            if let Some(end_tag) = instance_end_tag(component) {
+            if let Some(end_tag) = instance_end_tag(component, file.tokens()) {
                 let local = local_name(file, top, name);
                 let mut fix = Fix::insert(
                     end_tag,
@@ -407,9 +407,8 @@ fn static_key<'t>(key: &PropertyKey<'t>) -> Option<&'t str> {
 }
 
 /// Where `</script>` of the instance script starts.
-fn instance_end_tag(component: &Component) -> Option<u32> {
+fn instance_end_tag(component: &Component, tokens: &Tokens<TokenType>) -> Option<u32> {
     let script = component.instance.as_ref()?;
-    let tokens = &component.tokens;
     let last = tokens.before(script.span.end_offset)?;
     (0..=last.index())
         .rev()

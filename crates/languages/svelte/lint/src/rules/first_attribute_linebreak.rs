@@ -45,10 +45,10 @@ struct FirstAttributeLinebreak {
 impl SvelteRule for FirstAttributeLinebreak {
     fn check(&self, file: &File<'_>, reporter: &mut Reporter<'_>) {
         let component = file.component().expect("a component rule");
-        let tokens = &component.tokens;
+        let tokens = file.tokens();
         let lines = file.context.lines(LineBreaks::Ecmascript);
         let line = |offset: u32| lines.line(offset);
-        for tag in start_tags(component) {
+        for tag in start_tags(component, tokens) {
             let mut attributes = tag.attributes(tokens);
             let Some(first) = attributes.next() else {
                 continue;

@@ -12,6 +12,7 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::index::IndexVector;
 use rsvelte_kernel::source::positions::Span;
 
+mod arrow_head;
 mod check;
 mod number;
 mod parentheses;

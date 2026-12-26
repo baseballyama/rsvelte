@@ -268,6 +268,12 @@
 === 16 errors/js_parse_error_bad_unicode_escape.svelte	tag-close.txt
 0:8 $0</script>
 
+=== 16 errors/js_parse_error_class_expression_named_arguments.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 errors/js_parse_error_class_expression_named_eval.svelte	tag-close.txt
+0:8 $0</script>
+
 === 16 errors/js_parse_error_combining_mark_at_name_start.svelte	tag-close.txt
 0:8 $0</script>
 

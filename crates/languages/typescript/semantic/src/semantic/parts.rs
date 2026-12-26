@@ -23,13 +23,23 @@ impl Semantic {
                 builder.build(tree.get_program(program))
             })
         });
-        programs
-            .chain(std::iter::once(Self::errors_of(
-                tree.clone(),
-                |tree, builder| builder.build_with_host(empty_program(tree), &Parts::new(tree)),
-            )))
-            .collect()
+        // With no part, the host's analysis visits an empty program and can report nothing.
+        let parts = has_parts(tree).then(|| {
+            Self::errors_of(tree.clone(), |tree, builder| {
+                builder.build_with_host(empty_program(tree), &Parts::new(tree))
+            })
+        });
+        programs.chain(parts).collect()
     }
+}
+
+/// Whether `tree` has a part besides its programs, which [`Parts`] analyzes.
+fn has_parts(tree: &Tree) -> bool {
+    tree.expressions().len() != 0
+        || tree.declarations().len() != 0
+        || tree.patterns().len() != 0
+        || tree.parameters().len() != 0
+        || tree.type_parameters().len() != 0
 }
 
 /// A program with no statements, at the start of `tree`, to analyze a host's parts in.
