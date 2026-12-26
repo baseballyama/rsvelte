@@ -65,10 +65,10 @@ struct MarkupClosingBracketNewLine {
 impl SvelteRule for MarkupClosingBracketNewLine {
     fn check(&self, file: &File<'_>, reporter: &mut Reporter<'_>) {
         let component = file.component().expect("a component rule");
-        let tokens = &component.tokens;
+        let tokens = file.tokens();
         let lines = file.context.lines(LineBreaks::Ecmascript);
         let line = |offset: u32| lines.line(offset);
-        let start = start_tags(component).map(|tag| {
+        let start = start_tags(component, tokens).map(|tag| {
             let values = if tag.self_closing {
                 self.self_closing
             } else {

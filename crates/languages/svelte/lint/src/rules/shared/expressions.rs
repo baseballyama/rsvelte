@@ -2,18 +2,12 @@
 //! whatever the whitespace and comments between.
 
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_kernel::source::tokens::TokenKind;
-use rsvelte_svelte_syntax::syntax_tree::Component;
+use rsvelte_kernel::source::tokens::{TokenKind, Tokens};
+use rsvelte_svelte_syntax::syntax_tree::TokenType;
 
 /// Whether the component's tokens in `a` and in `b` are the same, kind and text.
-pub(crate) fn equal_tokens(component: &Component, source: &str, a: Span, b: Span) -> bool {
-    let tokens = |span| {
-        component
-            .tokens
-            .within(span)
-            .iter()
-            .filter(|t| !t.kind.is_trivia())
-    };
+pub(crate) fn equal_tokens(tokens: &Tokens<TokenType>, source: &str, a: Span, b: Span) -> bool {
+    let tokens = |span| tokens.within(span).iter().filter(|t| !t.kind.is_trivia());
     tokens(a).count() == tokens(b).count()
         && tokens(a)
             .zip(tokens(b))

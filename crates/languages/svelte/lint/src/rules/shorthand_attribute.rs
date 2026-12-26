@@ -1,8 +1,9 @@
 use rsvelte_kernel::source::positions::Span;
+use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_lint_runner::catalog::Category;
 use rsvelte_lint_runner::finding::Fix;
 use rsvelte_lint_runner::rule::{Report, Reporter};
-use rsvelte_svelte_syntax::syntax_tree::{AttributeKind, Component, Part, TemplateNode, TokenType};
+use rsvelte_svelte_syntax::syntax_tree::{AttributeKind, Part, TemplateNode, TokenType};
 use serde::Deserialize;
 
 use super::shared::markup::{is_attribute, parts};
@@ -83,7 +84,7 @@ impl SvelteRule for ShorthandAttribute {
                 }
                 let report = Report::range("Expected shorthand attribute.", attribute.span);
                 // The shorthand holds a name alone: `{(a)}` and `{/* c */ a}` do not compile.
-                if !is_bare_name(component, span) {
+                if !is_bare_name(file.tokens(), span) {
                     reporter.report(report);
                     continue;
                 }
@@ -98,9 +99,8 @@ impl SvelteRule for ShorthandAttribute {
 }
 
 /// Whether the mustache at `span` holds one token between its braces, apart from whitespace.
-fn is_bare_name(component: &Component, span: Span) -> bool {
-    let mut tokens = component
-        .tokens
+fn is_bare_name(tokens: &Tokens<TokenType>, span: Span) -> bool {
+    let mut tokens = tokens
         .within(span)
         .iter()
         .filter(|token| token.kind != TokenType::Whitespace);

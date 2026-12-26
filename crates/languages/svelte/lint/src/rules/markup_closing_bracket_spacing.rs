@@ -52,9 +52,9 @@ struct MarkupClosingBracketSpacing {
 impl SvelteRule for MarkupClosingBracketSpacing {
     fn check(&self, file: &File<'_>, reporter: &mut Reporter<'_>) {
         let component = file.component().expect("a component rule");
-        let tokens = &component.tokens;
+        let tokens = file.tokens();
         let source = file.source();
-        let start = start_tags(component).map(|tag| {
+        let start = start_tags(component, tokens).map(|tag| {
             let value = if tag.self_closing {
                 self.self_closing
             } else {
