@@ -1,30 +1,36 @@
-//! A class's name: acorn checks it only where the class is a declaration, and upstream's
-//! `Identifier` visitor reports `arguments` outside a function wherever it stands, once
-//! `remove_typescript_nodes` has erased the types.
+//! A class's name: acorn checks it for `eval` and `arguments` in a class expression as well as in
+//! a declaration, and upstream's `Identifier` visitor reports `arguments` outside a function
+//! wherever it stands, once `remove_typescript_nodes` has erased the types.
 
 use super::outcomes::{Outcome, assert_component_outcomes};
 
 const ARGUMENTS: &str =
     "The arguments keyword cannot be used within the template or at the top level of a component";
 const EVAL: &str = "Binding eval in strict mode";
+const BOUND_ARGUMENTS: &str = "Binding arguments in strict mode";
 
-/// Each component and what svelte 5.57.3 gives for it in runes mode.
+/// Each component and what svelte 5.62.0 gives for it in runes mode.
 const CASES: &[(&str, Outcome<'_>)] = &[
-    ("<script>const C = class eval {};</script>", None),
-    ("<script>const f = (a = class eval {}) => 0;</script>", None),
-    ("<script>(class eval extends Object {});</script>", None),
+    (
+        "<script>const C = class eval {};</script>",
+        Some(("js_parse_error", EVAL, 24)),
+    ),
+    (
+        "<script>const f = (a = class eval {}) => 0;</script>",
+        Some(("js_parse_error", EVAL, 29)),
+    ),
+    (
+        "<script>(class eval extends Object {});</script>",
+        Some(("js_parse_error", EVAL, 15)),
+    ),
     (
         "<script lang=\"ts\">const C = class eval<T> {};</script>",
-        None,
+        Some(("js_parse_error", EVAL, 34)),
     ),
-    ("{class eval {}}", None),
+    ("{class eval {}}", Some(("js_parse_error", EVAL, 7))),
     (
-        "<script>const C = class eval {}; delete x;</script>",
-        Some((
-            "js_parse_error",
-            "Deleting local variable in strict mode",
-            33,
-        )),
+        "<script>export default (class eval {});</script>",
+        Some(("js_parse_error", EVAL, 30)),
     ),
     (
         "<script>class eval {}</script>",
@@ -40,28 +46,32 @@ const CASES: &[(&str, Outcome<'_>)] = &[
     ),
     (
         "<script>const C = class arguments {};</script>",
-        Some(("invalid_arguments_usage", ARGUMENTS, 24)),
+        Some(("js_parse_error", BOUND_ARGUMENTS, 24)),
     ),
     (
         "<script>const f = () => class arguments {};</script>",
-        Some(("invalid_arguments_usage", ARGUMENTS, 30)),
+        Some(("js_parse_error", BOUND_ARGUMENTS, 30)),
     ),
     (
         "{class arguments {}}",
-        Some(("invalid_arguments_usage", ARGUMENTS, 7)),
+        Some(("js_parse_error", BOUND_ARGUMENTS, 7)),
     ),
     (
         "<script>function f() { return class arguments {}; }</script>",
-        None,
+        Some(("js_parse_error", BOUND_ARGUMENTS, 36)),
     ),
     (
         "<script>const o = { m() { return class arguments {}; } };</script>",
+        Some(("js_parse_error", BOUND_ARGUMENTS, 39)),
+    ),
+    (
+        "<script lang=\"ts\">const C = class implements eval {};</script>",
         None,
     ),
 ];
 
 #[test]
-fn acorn_checks_the_name_of_a_class_declaration_only() {
+fn acorn_checks_the_name_of_every_class() {
     assert_component_outcomes(CASES);
 }
 

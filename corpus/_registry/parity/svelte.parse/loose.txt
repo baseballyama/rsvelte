@@ -1,4 +1,4 @@
-# svelte.parse/loose: 34750 match
+# svelte.parse/loose: 34752 match
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	mismatch
 svelte/appwrite-console/src/lib/components/id.svelte	mismatch
 svelte/appwrite-console/src/lib/components/loadingDots.svelte	mismatch
@@ -990,6 +990,8 @@ svelte/rsvelte/check/sibling-symlink/project/pkg-libs/src/components/survey-opti
 svelte/rsvelte/check/tsx-ambiguous-angle-brackets/project/src/Arrows.svelte	mismatch
 svelte/rsvelte/errors/js_parse_error_arguments_in_static_block.svelte	unexpected
 svelte/rsvelte/errors/js_parse_error_bad_unicode_escape.svelte	js-equivalent
+svelte/rsvelte/errors/js_parse_error_class_expression_named_arguments.svelte	unexpected
+svelte/rsvelte/errors/js_parse_error_class_expression_named_eval.svelte	unexpected
 svelte/rsvelte/errors/js_parse_error_combining_mark_at_name_start.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_parenthesized_statement.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_parenthesized_statement_typescript.svelte	js-equivalent

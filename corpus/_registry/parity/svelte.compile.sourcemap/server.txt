@@ -3689,6 +3689,8 @@ svelte/rsvelte/errors/expected_token_radix_number_cut_short.svelte	official-reje
 svelte/rsvelte/errors/inspect_trace_generator.svelte	official-rejected
 svelte/rsvelte/errors/js_parse_error_arguments_in_static_block.svelte	official-rejected
 svelte/rsvelte/errors/js_parse_error_bad_unicode_escape.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_class_expression_named_arguments.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_class_expression_named_eval.svelte	official-rejected
 svelte/rsvelte/errors/js_parse_error_combining_mark_at_name_start.svelte	official-rejected
 svelte/rsvelte/errors/js_parse_error_name_statement.svelte	official-rejected
 svelte/rsvelte/errors/js_parse_error_name_statement_typescript.svelte	official-rejected

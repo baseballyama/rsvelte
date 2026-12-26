@@ -383,6 +383,14 @@
 0:1 0:7 0:1-0:7 0:14-0:20
 0:14 0:20 0:1-0:7 0:14-0:20
 
+=== 48 errors/js_parse_error_class_expression_named_arguments.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 errors/js_parse_error_class_expression_named_eval.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
 === 48 errors/js_parse_error_combining_mark_at_name_start.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 2:2-2:8
 2:2 2:8 0:1-0:7 2:2-2:8

@@ -1,4 +1,4 @@
-# svelte.compile/client-hmr: 34850 match
+# svelte.compile/client-hmr: 34852 match
 svelte/appwrite-console/src/lib/components/filters/content.svelte	mismatch
 svelte/appwrite-console/src/lib/components/viewSelector.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/string.svelte	mismatch
@@ -994,6 +994,8 @@ svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_asy
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/e2f4f0b57b3dd8f1.svelte	js-equivalent
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/fe4798f5a87b6972.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_bad_unicode_escape.svelte	js-equivalent
+svelte/rsvelte/errors/js_parse_error_class_expression_named_arguments.svelte	js-equivalent
+svelte/rsvelte/errors/js_parse_error_class_expression_named_eval.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_combining_mark_at_name_start.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_parenthesized_statement.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_parenthesized_statement_typescript.svelte	js-equivalent
