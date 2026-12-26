@@ -156340,6 +156340,30 @@ export default function Ts_class_generator_method_signature($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
+=== 585 pattern/type-keyword-declaration-names.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Type_keyword_declaration_names[$.FILENAME] = 'pattern/type-keyword-declaration-names.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+export default function Type_keyword_declaration_names($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Type_keyword_declaration_names);
+
+	class any {}
+
+	const C = class never {};
+
+	function f() {}
+
+	console.log(...$.log_if_contains_state('log', new any(), C, f));
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
 === 1704 pattern/typescript-assertion-write-targets.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

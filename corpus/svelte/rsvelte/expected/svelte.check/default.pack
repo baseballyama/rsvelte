@@ -11649,6 +11649,70 @@
 	}
 ]
 
+=== 861 pattern/type-keyword-declaration-names.svelte	json
+[
+	{
+		"code": 2414,
+		"message": "Class name cannot be 'any'.",
+		"start": {
+			"line": 1,
+			"character": 7
+		},
+		"end": {
+			"line": 1,
+			"character": 10
+		}
+	},
+	{
+		"code": 2414,
+		"message": "Class name cannot be 'never'.",
+		"start": {
+			"line": 2,
+			"character": 17
+		},
+		"end": {
+			"line": 2,
+			"character": 22
+		}
+	},
+	{
+		"code": 2427,
+		"message": "Interface name cannot be 'unknown'.",
+		"start": {
+			"line": 3,
+			"character": 11
+		},
+		"end": {
+			"line": 3,
+			"character": 18
+		}
+	},
+	{
+		"code": 2457,
+		"message": "Type alias name cannot be 'object'.",
+		"start": {
+			"line": 4,
+			"character": 6
+		},
+		"end": {
+			"line": 4,
+			"character": 12
+		}
+	},
+	{
+		"code": 2368,
+		"message": "Type parameter name cannot be 'symbol'.",
+		"start": {
+			"line": 5,
+			"character": 12
+		},
+		"end": {
+			"line": 5,
+			"character": 18
+		}
+	}
+]
+
 === 3 pattern/typescript-assertion-write-targets.svelte	json
 []
 

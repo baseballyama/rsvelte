@@ -24767,6 +24767,10 @@
 0:1 0:7 0:1-0:7 5:2-5:8
 5:2 5:8 0:1-0:7 5:2-5:8
 
+=== 48 pattern/type-keyword-declaration-names.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+
 === 120 pattern/typescript-assertion-write-targets.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 14:2-14:8
 14:2 14:8 0:1-0:7 14:2-14:8

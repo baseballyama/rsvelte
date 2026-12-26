@@ -5691,5 +5691,7 @@
 []
 === 2 pattern/ts-class-generator-method-signature.svelte	symbols.json
 []
+=== 2 pattern/type-keyword-declaration-names.svelte	symbols.json
+[]
 === 2 pattern/typescript-assertion-write-targets.svelte	symbols.json
 []
