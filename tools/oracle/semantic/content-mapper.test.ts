@@ -13,7 +13,7 @@ import { CARGO_TARGET } from '../paths.ts';
 
 const repository = path.resolve(import.meta.dirname, '../../..');
 const tools = path.join(repository, 'tools/oracle');
-const binary = path.join(CARGO_TARGET, 'debug/rsvelte-svelte-content-mapper');
+const binary = path.join(CARGO_TARGET, 'debug/rsvelte-content-mapper');
 
 before(() => {
 	const built = spawnSync(
@@ -22,9 +22,9 @@ before(() => {
 			'build',
 			'--offline',
 			'-p',
-			'rsvelte_svelte_typescript_projection',
+			'rsvelte_content_mapper',
 			'--bin',
-			'rsvelte-svelte-content-mapper',
+			'rsvelte-content-mapper',
 		],
 		{ cwd: repository, encoding: 'utf8' },
 	);

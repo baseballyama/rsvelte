@@ -8,7 +8,7 @@ use crate::typecheck::{Native, Project, link, text, typecheck_config, typescript
 /// them, `app/other/Loose.svelte` and `dep/more/Unreached.svelte` are JavaScript components that
 /// the tsconfig does not select and nothing imports.
 fn project(options: &str) -> Project {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let annotated = "<script>\n\tlet { n }: { n: number } = $props();\n</script>\n\n{n}\n";
     let tsconfig = format!(
         r#"{{"compilerOptions":{{"strict":true,"module":"esnext","moduleResolution":"bundler",
@@ -255,7 +255,7 @@ fn typecheck_loads_a_project_javascript_component_where_javascript_is_allowed() 
 /// TypeScript component there stays typed. The expected lines are svelte-check 4.7.8's.
 #[test]
 fn typecheck_reads_a_javascript_component_inside_node_modules_as_untyped() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let page = "<script lang=\"ts\">\n\timport Plain from \"dep/src/Plain.svelte\";\n</script>\n\n\
                 <Plain n=\"s\" />\n";
     let javascript = "<script>\n\tlet { n } = $props();\n</script>\n\n{n}\n";
@@ -314,7 +314,7 @@ fn typecheck_reads_a_javascript_component_inside_node_modules_as_untyped() {
 /// TS7016.
 #[test]
 fn typecheck_does_not_check_what_only_an_untyped_package_component_imports() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let project = Project::new(&[
         ("app/rsvelte.config.json", &config),
         (
@@ -359,7 +359,7 @@ fn typecheck_does_not_check_what_only_an_untyped_package_component_imports() {
 /// deeper: that one is not checked. svelte-check 4.7.8 reports nothing.
 #[test]
 fn typecheck_does_not_check_a_javascript_component_beyond_the_node_module_javascript_depth() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let project = Project::new(&[
         ("app/rsvelte.config.json", &config),
         (

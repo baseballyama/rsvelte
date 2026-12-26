@@ -119,7 +119,7 @@ jobs:
           extension=""
           if [ "$RUNNER_OS" = Windows ]; then extension=.exe; fi
           mkdir -p "artifacts/$TARGET"
-          for program in rsvelte rsvelte-svelte-content-mapper; do
+          for program in rsvelte rsvelte-content-mapper; do
             cp "target/$TARGET/dist/$program$extension" "artifacts/$TARGET/"
           done
           "artifacts/$TARGET/rsvelte$extension" --version
