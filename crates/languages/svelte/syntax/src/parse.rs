@@ -41,7 +41,6 @@ use rsvelte_kernel::performance::buffer_pool;
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::{Tree, TreeBuilder, TypeScriptReader};
-use rustc_hash::FxHashSet;
 use template::Template;
 pub(crate) use token::split_words;
 
@@ -241,7 +240,7 @@ fn parse_as(
             typescript,
             lang_read: None,
             pending_children: buffer_pool::take_keyed::<Parser<'static, 'static>, _>(),
-            unique_names: FxHashSet::default(),
+            unique_names: attribute::unique_names::UniqueNames::default(),
             meta_tags: 0,
             depth: 0,
             scripts,
@@ -406,7 +405,7 @@ struct Parser<'a, 'b> {
     lang_read: Option<bool>,
     pending_children: Vec<TemplateNodeIdentifier>,
     /// Upstream's `unique_names` for the start tag being read.
-    unique_names: FxHashSet<(attribute::Unique, &'a str)>,
+    unique_names: attribute::unique_names::UniqueNames<'a>,
     /// The root-only meta tags read so far, one bit each; upstream allows each once.
     meta_tags: u8,
     /// How many fragments are open.
