@@ -2,41 +2,79 @@
 //! acorn-typescript checks a few of oxc's rules, and an erasure removes TypeScript's modifiers
 //! before acorn reads what is left.
 
-use oxc_diagnostics::OxcDiagnostic;
+use std::cell::OnceCell;
+
 use oxc_parser::{Kind, Token};
 
-use super::super::locator::{Find, Locator, Of};
+use super::super::locator::{Find, Head, Locator, Of};
 use crate::TypeScriptReader;
 
-/// Whether `reader` reads the modifiers oxc rejects with `error`, whose code is `number`, without
-/// failing, in the part whose tokens are `tokens` and whose tree `visit` walks.
-pub(crate) fn accepted(
-    error: &OxcDiagnostic,
-    number: &str,
-    reader: TypeScriptReader,
-    tokens: &[Token],
-    visit: impl FnOnce(&mut Locator),
-) -> bool {
-    let rules: &[&str] = match reader {
+/// The tokens of a part, and the heads of its class members and parameters, which one walk finds
+/// when an error first needs them, so that a part with many errors is walked once.
+pub(crate) struct Heads<'t> {
+    tokens: &'t [Token],
+    /// Whether the part is TypeScript, whose modifiers a reader reads past oxc's rules.
+    typescript: bool,
+    found: OnceCell<Vec<Head>>,
+}
+
+impl<'t> Heads<'t> {
+    pub(crate) const fn new(tokens: &'t [Token], typescript: bool) -> Self {
+        Self {
+            tokens,
+            typescript,
+            found: OnceCell::new(),
+        }
+    }
+
+    /// For a host that keeps no tokens, which reads no modifiers past oxc's rules.
+    pub(crate) const fn none() -> Heads<'static> {
+        Heads::new(&[], false)
+    }
+
+    /// The head that holds `at`, of the tree `visit` walks.
+    fn at(&self, at: u32, visit: impl FnOnce(&mut Locator)) -> Option<Head> {
+        let heads = self.found.get_or_init(|| {
+            let mut locator = Locator::new(0, 0, Find::Heads);
+            visit(&mut locator);
+            // A decorator's class comes after the member it decorates in the walk.
+            let mut heads = locator.heads;
+            heads.sort_unstable_by_key(|head| head.span.start);
+            heads
+        });
+        let after = heads.partition_point(|head| head.span.start <= at);
+        let head = heads[..after].last()?;
+        (at < head.span.end).then_some(*head)
+    }
+}
+
+/// The modifier rules of oxc that `reader` checks its own way.
+pub(super) const fn rules(reader: TypeScriptReader) -> &'static [&'static str] {
+    match reader {
         // The order and the pairs oxc checks; acorn-typescript checks fewer.
         TypeScriptReader::AcornTypescript => &["1029", "1243"],
         // tsc's checker raises these, and its emit drops the TypeScript modifiers they are about.
         TypeScriptReader::Erasing => &[
             "1024", "1028", "1029", "1030", "1090", "1243", "1248", "1274", "18010", "18019",
         ],
-    };
-    let Some(label) = error.labels.first() else {
-        return false;
-    };
-    if !rules.contains(&number) {
+    }
+}
+
+/// Whether `reader` reads without failing the modifiers oxc rejects with an error labelled at
+/// `at`, one of [`rules`], in a part whose heads are `heads` and whose tree `visit` walks.
+pub(super) fn accepted(
+    at: u32,
+    reader: TypeScriptReader,
+    heads: &Heads<'_>,
+    visit: impl FnOnce(&mut Locator),
+) -> bool {
+    if !heads.typescript {
         return false;
     }
-    let at = label.offset();
-    let mut locator = Locator::new(at, at + label.len(), Find::Head);
-    visit(&mut locator);
-    let Some(head) = locator.head else {
+    let Some(head) = heads.at(at, visit) else {
         return false;
     };
+    let tokens = heads.tokens;
     let first = tokens.partition_point(|token| token.start() < head.span.start);
     let last = tokens.partition_point(|token| token.start() < head.span.end);
     let mut words = tokens[first..last]
@@ -49,7 +87,9 @@ pub(crate) fn accepted(
     }
     match reader {
         TypeScriptReader::AcornTypescript => {
-            head.of != Of::Parameter && acorn_typescript(&words, head.of)
+            // acorn-typescript refuses an initializer in an ambient context.
+            let ambient_value = head.initialized && words.contains(&Kind::Declare);
+            head.of != Of::Parameter && !ambient_value && acorn_typescript(&words, head.of)
         }
         TypeScriptReader::Erasing => {
             words.retain(|kind| !is_typescript(*kind));

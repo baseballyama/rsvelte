@@ -10,8 +10,7 @@ use crate::acorn_grammar::{
     Unsupported, lexed, non_ecmascript_whitespace, read, read_before_stopping, rejection,
 };
 use crate::syntax_error::{
-    Locator, SyntaxError, acorn_stop, modifiers_accepted, reported, syntax_error,
-    typescript_eslint_at,
+    Heads, Locator, SyntaxError, acorn_stop, reported, syntax_error, typescript_eslint_at,
 };
 
 impl<'a> TreeBuilder<'a> {
@@ -38,15 +37,9 @@ impl<'a> TreeBuilder<'a> {
         }
         let unrecorded = self.acorn_rejection.is_none()
             || (outside_programs && self.acorn_rejection_outside_programs.is_none());
-        let reader = self.typescript_reader(source_type);
-        let first = (diagnostics.iter()).position(|error| {
-            reported(error, self.unchecked, self.as_acorn, visit)
-                && !typescript_code(error)
-                    .zip(reader)
-                    .is_some_and(|(number, reader)| {
-                        modifiers_accepted(error, number, reader, tokens, visit)
-                    })
-        });
+        let heads = Heads::new(tokens, source_type.is_typescript());
+        let first = (diagnostics.iter())
+            .position(|error| reported(error, self.unchecked, self.as_acorn, &heads, visit));
         let stop = if as_acorn && !self.unread_by_acorn && (first.is_some() || unrecorded) {
             let mut unsupported = Unsupported::new(self.typescript_reader(source_type), tokens);
             part.walk(&mut unsupported);
@@ -128,11 +121,4 @@ impl<'a> TreeBuilder<'a> {
             _ => syntax_error,
         }
     }
-}
-
-/// The number of a TypeScript error code.
-fn typescript_code(error: &OxcDiagnostic) -> Option<&str> {
-    (error.code.scope.as_deref() == Some("TS"))
-        .then(|| error.code.number.as_deref())
-        .flatten()
 }

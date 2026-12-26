@@ -25,6 +25,7 @@ fn acorn_typescript_reads_the_modifiers_in_the_orders_it_allows() {
         "abstract private m(): void;",
         "abstract async m(): void;",
         "protected abstract m(): void;",
+        "declare accessor x: number;",
     ] {
         let text = format!("abstract class C {{ {member} }}");
         assert!(
@@ -44,6 +45,11 @@ fn acorn_typescript_rejects_the_modifiers_in_the_orders_it_does_not_allow() {
         "async public m() {}",
         "static abstract m(): void;",
         "accessor async x = 1;",
+        // acorn-typescript refuses the initializer of an ambient field.
+        "declare accessor x = 1;",
+        "accessor declare x = 1;",
+        "public declare accessor x = 1;",
+        "static declare accessor x = 1;",
     ] {
         let text = format!("abstract class C extends B {{ {member} }}");
         assert!(
@@ -83,4 +89,12 @@ fn an_erasure_leaves_javascript_s_modifiers_for_acorn_to_reject() {
         let text = format!("class C extends B {{ {member} }}");
         assert!(rejects(TypeScriptReader::Erasing, &text), "{text:?}");
     }
+}
+
+#[test]
+fn a_part_with_many_modifier_errors_is_walked_once() {
+    // Walking the part for each error took minutes at this size.
+    let members = (0..20_000).map(|i| format!("static public m{i}() {{}}"));
+    let text = format!("class C {{ {} }}", members.collect::<String>());
+    assert!(!rejects(TypeScriptReader::Erasing, &text));
 }

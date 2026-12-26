@@ -23,8 +23,8 @@ pub struct Locator {
     parameters_checked: Option<bool>,
     /// Whether the walk took in any node: a part oxc could not read has no tree.
     pub(super) walked: bool,
-    /// For [`Find::Head`], the head the label is in.
-    pub(super) head: Option<Head>,
+    /// For [`Find::Heads`], every head of the tree.
+    pub(super) heads: Vec<Head>,
 }
 
 /// What comes before a class member's name or a parameter's pattern, after its decorators.
@@ -32,6 +32,8 @@ pub struct Locator {
 pub(super) struct Head {
     pub(super) span: oxc_span::Span,
     pub(super) of: Of,
+    /// Whether the field it is before has an initializer.
+    pub(super) initialized: bool,
 }
 
 /// What a head is before.
@@ -111,8 +113,8 @@ pub(super) enum Find {
     /// Where acorn reads the name the label is: the innermost function, class static block or
     /// class field initializer around it.
     Home,
-    /// The head of the innermost class member or parameter whose head holds the label.
-    Head,
+    /// The heads of every class member with a name and every parameter; it needs no label.
+    Heads,
     /// The type around the label that acorn-typescript reads without checking its names: an
     /// annotation, type arguments, an assertion's type or an `implements` clause, and with
     /// `parameters`, type parameters.
@@ -129,7 +131,7 @@ impl Locator {
             home: None,
             parameters_checked: None,
             walked: false,
-            head: None,
+            heads: Vec::new(),
             rest: AroundRest {
                 ambient: false,
                 reading: Reading::Binding,
@@ -204,12 +206,7 @@ impl Locator {
     }
 
     fn enter_head(&mut self, kind: AstKind<'_>) {
-        if let Some(head) = head(kind)
-            && head.span.start <= self.label.start
-            && self.label.start < head.span.end
-        {
-            self.head = Some(head);
-        }
+        self.heads.extend(head(kind));
     }
 
     fn enter_home(&mut self, kind: AstKind<'_>) {
@@ -266,7 +263,7 @@ impl Locator {
         if matches!(self.find, Find::Home) {
             return self.enter_home(kind);
         }
-        if matches!(self.find, Find::Head) {
+        if matches!(self.find, Find::Heads) {
             return self.enter_head(kind);
         }
         if let Find::InType { parameters } = self.find {
@@ -355,32 +352,37 @@ fn head(kind: AstKind<'_>) -> Option<Head> {
             .last()
             .map_or(start, |decorator| decorator.span.end)
     };
-    let (start, end, of) = match kind {
+    let (start, end, of, initialized) = match kind {
         AstKind::MethodDefinition(it) => (
             after(&it.decorators, it.span.start),
             it.key.span(),
             Of::Method,
+            false,
         ),
         AstKind::PropertyDefinition(it) => (
             after(&it.decorators, it.span.start),
             it.key.span(),
             Of::Field,
+            it.value.is_some(),
         ),
         AstKind::AccessorProperty(it) => (
             after(&it.decorators, it.span.start),
             it.key.span(),
             Of::Field,
+            it.value.is_some(),
         ),
         AstKind::FormalParameter(it) => (
             after(&it.decorators, it.span.start),
             it.pattern.span(),
             Of::Parameter,
+            false,
         ),
         _ => return None,
     };
     Some(Head {
         span: oxc_span::Span::new(start, end.start),
         of,
+        initialized,
     })
 }
 
