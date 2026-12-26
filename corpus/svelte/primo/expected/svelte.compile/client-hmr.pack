@@ -11497,7 +11497,7 @@ export default Page_Sidebar;
 		}
 	}
 
-=== 28488 src/lib/builder/components/Sidebar/Sidebar_Symbol.svelte	js
+=== 28499 src/lib/builder/components/Sidebar/Sidebar_Symbol.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -12282,7 +12282,7 @@ function Sidebar_Symbol($$anchor, $$props) {
 
 			$.add_svelte_meta(
 				() => $.each(node_27, 17, () => $.get(related_activities), $.index, ($$anchor, $$item) => {
-					var $$array = $.derived(() => $.to_array($.get($$item), 1));
+					let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 					let activity = () => $.get($$array)[0];
 
 					activity();
@@ -22625,7 +22625,7 @@ $.delegate(['click']);
 		border-color: var(--primo-primary-color);
 	}
 
-=== 73213 src/lib/builder/views/editor/Layout/ComponentNode.svelte	js
+=== 73224 src/lib/builder/views/editor/Layout/ComponentNode.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -24417,7 +24417,7 @@ function ComponentNode($$anchor, $$props) {
 
 			$.add_svelte_meta(
 				() => $.each(div_1, 21, () => $.get(related_activities), $.index, ($$anchor, $$item) => {
-					var $$array = $.derived(() => $.to_array($.get($$item), 1));
+					let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 					let user = () => $.get($$array)[0].user;
 
 					user();
@@ -34549,7 +34549,7 @@ export default LinkModal;
 		}
 	}
 
-=== 21392 src/lib/builder/views/modal/PageTypeModal/Item.svelte	js
+=== 21403 src/lib/builder/views/modal/PageTypeModal/Item.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -34733,7 +34733,7 @@ function Item($$anchor, $$props) {
 
 			$.add_svelte_meta(
 				() => $.each(div_3, 21, () => $.get(related_activities), $.index, ($$anchor, $$item) => {
-					var $$array = $.derived(() => $.to_array($.get($$item), 1));
+					let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 					let user = () => $.get($$array)[0].user;
 
 					user();

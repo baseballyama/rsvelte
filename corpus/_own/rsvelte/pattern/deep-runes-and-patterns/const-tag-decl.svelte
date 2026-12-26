@@ -1,0 +1,1 @@
+{#if x}{let { a, b: { c } = {} } = $state(foo())}{let d = $state.deep({})}{let { e } = $derived.deep(a)}<button onclick={() => { a = 1; d = 2 }}>{a}{c}{d}{e}</button>{/if}

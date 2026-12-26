@@ -20339,9 +20339,8 @@ Rule: "@typescript-eslint/no-unused-vars"
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 9:2 9:10 svelte/no-inspect "Do not use $inspect directive"
 
-=== 1362 packages/svelte/tests/runtime-runes/samples/inspect-derived-2/main.svelte	lint.txt
+=== 1049 packages/svelte/tests/runtime-runes/samples/inspect-derived-2/main.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-2:15 2:21 svelte/valid-compile "It looks like you're using the `$state` rune, but there is a local binding called `state`. Referencing a local variable with a `$` prefix will create a store subscription. Please rename `state` to avoid the ambiguity\nhttps://svelte.dev/e/store_rune_conflict(store_rune_conflict)"
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 4:1 4:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."

@@ -3,7 +3,7 @@ import "svelte/internal/disclose-version";
 import * as $ from "svelte/internal/client";
 var root = $.from_html(`<p> </p> <button>x</button>`, 1);
 export default function Declaration_tag_destructured_state($$anchor) {
-	let tmp = [1], $$array = $.derived(() => $.to_array(tmp, 1)), a = $.state($.proxy($.get($$array)[0])), b = $.state(2), $$d = $.derived(() => ({ c: $.get(a) + $.get(b) })), c = $.derived(() => $.get($$d).c);
+	let tmp = [1], $$array = $.to_array(tmp, 1), a = $.state($.proxy($$array[0])), b = $.state(2), $$d = $.derived(() => ({ c: $.get(a) + $.get(b) })), c = $.derived(() => $.get($$d).c);
 	var fragment = root();
 	var p = $.first_child(fragment);
 	var text = $.only_child(p);

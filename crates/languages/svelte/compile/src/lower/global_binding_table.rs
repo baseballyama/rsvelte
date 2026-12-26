@@ -28,11 +28,12 @@ impl GlobalBinding {
             (MetadataTag::Window, "online") => Some(Self::Online),
             (MetadataTag::Window, "devicePixelRatio") => Some(Self::Property("resize")),
             (MetadataTag::Document, "activeElement") => Some(Self::ActiveElement),
-            (MetadataTag::Window | MetadataTag::Document, "focused") => Some(Self::Focused),
+            (MetadataTag::Window | MetadataTag::Document | MetadataTag::Body, "focused") => {
+                Some(Self::Focused)
+            }
             (
                 MetadataTag::Body,
-                "focused"
-                | "clientWidth"
+                "clientWidth"
                 | "clientHeight"
                 | "offsetWidth"
                 | "offsetHeight"

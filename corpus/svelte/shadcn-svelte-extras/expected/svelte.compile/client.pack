@@ -779,7 +779,7 @@ export default function Demo_1($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
-=== 7762 src/lib/components/docs-sidebar.svelte	js
+=== 7773 src/lib/components/docs-sidebar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -831,7 +831,7 @@ export default function Docs_sidebar($$anchor, $$props) {
 								var node_2 = $.sibling($.first_child(fragment_2), 2);
 
 								$.each(node_2, 17, () => Object.entries(groupedDocs), ([groupTitle, routes]) => groupTitle, ($$anchor, $$item) => {
-									var $$array = $.derived(() => $.to_array($.get($$item), 2));
+									let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 									let groupTitle = () => $.get($$array)[0];
 									let routes = () => $.get($$array)[1];
 									var fragment_3 = $.comment();
@@ -1016,7 +1016,7 @@ export default function Code_1($$anchor, $$props) {
 
 	$.append($$anchor, fragment);
 }
-=== 4859 src/lib/components/docs/command/command.svelte	js
+=== 4870 src/lib/components/docs/command/command.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -1092,7 +1092,7 @@ export default function Command_1($$anchor, $$props) {
 													var node_6 = $.sibling(node_5, 2);
 
 													$.each(node_6, 17, () => Object.entries(groupedDocs), ([group, routes]) => group, ($$anchor, $$item) => {
-														var $$array = $.derived(() => $.to_array($.get($$item), 2));
+														let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 														let group = () => $.get($$array)[0];
 														let routes = () => $.get($$array)[1];
 														var fragment_5 = $.comment();
@@ -4976,7 +4976,7 @@ export default function Ul($$anchor, $$props) {
 	$.append($$anchor, ul);
 	$.pop();
 }
-=== 4668 src/lib/components/mobile-sheet.svelte	js
+=== 4679 src/lib/components/mobile-sheet.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -5082,7 +5082,7 @@ export default function Mobile_sheet($$anchor) {
 							var node_4 = $.sibling(div_1, 2);
 
 							$.each(node_4, 17, () => Object.entries(groupedDocs), ([groupTitle, routes]) => groupTitle, ($$anchor, $$item) => {
-								var $$array = $.derived(() => $.to_array($.get($$item), 2));
+								let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 								let groupTitle = () => $.get($$array)[0];
 								let routes = () => $.get($$array)[1];
 								var div_2 = root_2();
@@ -44821,7 +44821,7 @@ export default function Api_reference($$anchor, $$props) {
 		background-color: var(--color-popover) !important;
 	}
 
-=== 8137 src/lib/docs/api-reference/reference-table.svelte	js
+=== 8148 src/lib/docs/api-reference/reference-table.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -44922,7 +44922,7 @@ export default function Reference_table($$anchor, $$props) {
 			var tbody = $.sibling($.child(table));
 
 			$.each(tbody, 21, () => Object.entries($$props.component.props), ([prop, value]) => prop, ($$anchor, $$item) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 2));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 				let prop = () => $.get($$array)[0];
 				let value = () => $.get($$array)[1];
 				const propValue = $.derived(value);

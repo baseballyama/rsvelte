@@ -20,6 +20,12 @@ enum StoreAt {
     Start,
 }
 
+/// Whether svelte2tsx reads `$x` as a store's value: in the module script too, where the compiler
+/// keeps the rune.
+pub(in crate::lower) fn reads_store(resolution: &Resolution, name: &str) -> bool {
+    resolution.is_store_subscription(name) || resolution.shadows_rune(name)
+}
+
 /// Each store subscription `$x` whose store `x` a variable or an import of the instance binds, for
 /// which svelte2tsx declares `$x`: the name, the store's symbol, and whether an import binds it.
 fn subscribed_stores(resolution: &Resolution) -> impl Iterator<Item = (&str, SymbolId, bool)> {
@@ -27,7 +33,7 @@ fn subscribed_stores(resolution: &Resolution) -> impl Iterator<Item = (&str, Sym
     resolution
         .unresolved_names()
         .chain(declared_subscriptions(resolution).map(|symbol| scoping.symbol_name(symbol)))
-        .filter(|name| resolution.is_store_subscription(name))
+        .filter(|name| reads_store(resolution, name))
         .filter_map(move |name| {
             let symbol = scoping.find_binding(resolution.instance_scope(), name[1..].into())?;
             match resolution.declaration(symbol) {
