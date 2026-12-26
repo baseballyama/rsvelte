@@ -17,6 +17,10 @@
 []
 === 2 check/external-self-alias/project/pkg-libs/components/selection-menu.svelte	folding.json
 []
+=== 2 check/generic-conditional-inference/project/src/Generic.svelte	folding.json
+[]
+=== 2 check/generic-conditional-inference/project/src/Use.svelte	folding.json
+[]
 === 2 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	folding.json
 []
 === 2 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	folding.json

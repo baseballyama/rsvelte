@@ -23,6 +23,12 @@
 === 135 check/external-self-alias/project/pkg-libs/components/selection-menu.svelte	js.map
 {"version":3,"mappings":";;;AAEC,MAAM,CAAC,KAAK,MAAM,+BAA+B,CAAC;;0DAFnD,CAAC;;;;;;;;GAeC,KAAK;;YAAW,eAAO,QAAQ;;;;;;;;;;;;AAHzB,CAAC"}
 
+=== 161 check/generic-conditional-inference/project/src/Generic.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;;;;;;uCAIc,GAAG,YAAS,kBAAU,GAAG,EAAE,KAAK,CAAC,aAAjC,GAAG;MAChB,CAAC;0BAAD,CAAC;;iDAAE,KAAK;qBAAR,CAAC;;;;;AAHK,CAAC"}
+
+=== 334 check/generic-conditional-inference/project/src/Use.svelte	js.map
+{"version":3,"mappings":";;;AAEC,MAAM,CAAC,OAAO,MAAM,kBAAkB,CAAC;;+CAFxC,CAAC;;CAeA,eAAO,OAAO,EAAE,EAAE,IAAI,EAAE,CAAC,CAAC,CAAC,EAAE,SAAS,EAAE,CAAC,IAAI,EAAE,KAAK,KAAK,MAAM,CAAC,KAAK,CAAC,EAAE,CAAC,CAAC;CAC1E,eAAO,OAAO,EAAE,EAAE,IAAI,EAAE,CAAC,EAAE,SAAS,EAAE,CAAC,IAAI,EAAE,KAAK,KAAK,MAAM,CAAC,KAAK,CAAC,EAAE,CAAC,CAAC;;AACjE,CAAC"}
+
 === 88 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	js.map
 {"version":3,"mappings":";;;;;;+CAAA,CAAC;KAIA,CAAC;yBAAD,CAAC;;;oBAAD,CAAC;AAFM,CAAC"}
 

@@ -389,6 +389,118 @@ if (import.meta.hot) {
 }
 
 export default Selection_menu;
+=== 1121 check/generic-conditional-inference/project/src/Generic.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Generic[$.FILENAME] = 'check/generic-conditional-inference/project/src/Generic.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p> </p>`), Generic[$.FILENAME], [[6, 1]]);
+
+function Generic($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Generic);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.each(node, 19, () => $$props.rows, (row, index) => $$props.getRowKey(row, index), ($$anchor, row, index) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(index)));
+			root.hydrate_assign_locations(p);
+			$.append($$anchor, p);
+		}),
+		'each',
+		Generic,
+		5,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Generic = $.hmr(Generic);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Generic[$.HMR].update(module.default);
+	});
+}
+
+export default Generic;
+=== 751 check/generic-conditional-inference/project/src/Use.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Use[$.FILENAME] = 'check/generic-conditional-inference/project/src/Use.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Generic from './Generic.svelte';
+
+function Use($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Use);
+	$$props.render(Generic, { rows: [1], getRowKey: (_row, index) => String(index) });
+	$$props.render(Generic, { rows: 1, getRowKey: (_row, index) => String(index) });
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Use = $.hmr(Use);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Use[$.HMR].update(module.default);
+	});
+}
+
+export default Use;
+=== 719 check/generic-conditional-inference/project/src/Use.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `render`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 16,
+			"column": 1,
+			"character": 396
+		},
+		"end": {
+			"line": 16,
+			"column": 7,
+			"character": 402
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `render`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 17,
+			"column": 1,
+			"character": 472
+		},
+		"end": {
+			"line": 17,
+			"column": 7,
+			"character": 478
+		}
+	}
+]
+
 === 805 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

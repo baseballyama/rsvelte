@@ -17,6 +17,10 @@
 [{"startLine":0,"endLine":5}]
 === 30 check/external-self-alias/project/pkg-libs/components/selection-menu.svelte	folding.json
 [{"startLine":0,"endLine":11}]
+=== 29 check/generic-conditional-inference/project/src/Generic.svelte	folding.json
+[{"startLine":0,"endLine":1}]
+=== 30 check/generic-conditional-inference/project/src/Use.svelte	folding.json
+[{"startLine":0,"endLine":16}]
 === 29 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	folding.json

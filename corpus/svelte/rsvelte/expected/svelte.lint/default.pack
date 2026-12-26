@@ -78,6 +78,31 @@
 12:1 12:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
+=== 417 check/generic-conditional-inference/project/src/Generic.svelte	lint.txt
+1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+1:19 1:31 svelte/max-attributes-per-line "'generics=\"T\"' should be on a new line."
+1:19 1:31 svelte/sort-attributes "Attribute 'generics' should go before 'lang'."
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
+=== 1604 check/generic-conditional-inference/project/src/Use.svelte	lint.txt
+1:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+8:1 8:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:1 10:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+11:1 11:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
+12:1 12:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
+13:1 13:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+16:2 16:8 svelte/valid-compile "This reference only captures the initial value of `render`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+17:1 17:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+17:2 17:8 svelte/valid-compile "This reference only captures the initial value of `render`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+
 === 170 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."

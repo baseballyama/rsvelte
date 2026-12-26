@@ -57,7 +57,13 @@ impl Printer<'_> {
             arguments,
             ">['events']>, ReturnType<__rsvelte_Render<",
             arguments,
-            ">['slots']>> & ReturnType<__rsvelte_Render<",
+            ">['slots']>> & { $$bindings?: NonNullable<",
+        ] {
+            self.output.push(part);
+        }
+        self.render_result(instantiated, UNRENDERED);
+        for part in [
+            "['__rsvelte_bindings']> } & ReturnType<__rsvelte_Render<",
             arguments,
             ">['exports']> { return null as any; } }\n// @ts-ignore\n",
             "interface $$IsomorphicComponent { <",
@@ -67,22 +73,11 @@ impl Printer<'_> {
             arguments,
             ">['props']>): ReturnType<__rsvelte_Render<",
             arguments,
-            // The projection constructs a component, so that an instantiation expression's type
-            // arguments reach the props.
             ">['exports']>; new <",
             plain,
-            ">(options: { target: any; props: \
-                ReturnType<__rsvelte_Render<",
+            ">(options: import('svelte').ComponentConstructorOptions<ReturnType<__rsvelte_Render<",
             arguments,
-            ">['props']> }): ReturnType<__rsvelte_Render<",
-            arguments,
-            // svelte2tsx's construct signature, whose instance `bind:this` assigns.
-            ">['exports']>; __rsvelte_instance: new <",
-            plain,
-            ">(options: { target: any; props: \
-                ReturnType<__rsvelte_Render<",
-            arguments,
-            ">['props']> }) => ReturnType<__rsvelte_Render<",
+            ">['props']>>): ReturnType<__rsvelte_Render<",
             arguments,
             ">['instance']>; element?: typeof HTMLElement; z_$$bindings?: NonNullable<",
         ] {

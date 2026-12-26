@@ -17,6 +17,10 @@
 []
 === 2 check/external-self-alias/project/pkg-libs/components/selection-menu.svelte	symbols.json
 []
+=== 2 check/generic-conditional-inference/project/src/Generic.svelte	symbols.json
+[]
+=== 2 check/generic-conditional-inference/project/src/Use.svelte	symbols.json
+[]
 === 2 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	symbols.json
 []
 === 2 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	symbols.json

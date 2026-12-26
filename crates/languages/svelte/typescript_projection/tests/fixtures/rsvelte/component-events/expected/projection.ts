@@ -16,13 +16,13 @@ function $$render() {
   async () => {
     {
       const __rsvelte_component_0 = __rsvelte_component(C);
-      const __rsvelte_element0 = new (__rsvelte_bind_this(__rsvelte_component_0))({
+      const __rsvelte_element0 = new (__rsvelte_component_0)({
         target: __rsvelte_target(),
         props: {
           "a": n,
         },
       });
-      const $$_C0 = __rsvelte_constructed(__rsvelte_component_0, __rsvelte_element0);
+      const $$_C0 = __rsvelte_element0;
       $$_C0.$on("click", f);
       $$_C0.$on("click", () => n++);
       $$_C0.$on("hover", h);
@@ -32,11 +32,11 @@ function $$render() {
     }
     {
       const __rsvelte_component_0 = __rsvelte_component(C);
-      const __rsvelte_element0 = new (__rsvelte_bind_this(__rsvelte_component_0))({
+      const __rsvelte_element0 = new (__rsvelte_component_0)({
         target: __rsvelte_target(),
         props: {},
       });
-      const $$_tnenopmoc_etlevs0 = __rsvelte_constructed(__rsvelte_component_0, __rsvelte_element0);
+      const $$_tnenopmoc_etlevs0 = __rsvelte_element0;
       $$_tnenopmoc_etlevs0.$on("click", f);
     }
   };

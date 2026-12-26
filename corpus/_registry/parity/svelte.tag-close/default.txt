@@ -1,4 +1,4 @@
-# svelte.tag-close/default: 34125 match
+# svelte.tag-close/default: 34126 match
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte3-options-custom-element-input.svelte	refused
 svelte/flowbite-svelte/src/routes/layouts/ComponentsLayout.svelte	mismatch
 svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	refused

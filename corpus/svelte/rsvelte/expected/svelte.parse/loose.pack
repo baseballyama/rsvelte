@@ -26,6 +26,12 @@ b315a55ea9e970053656c32a3df23e2700398a00766b03fd2c5cf71118ffc4be
 === 65 check/external-self-alias/project/pkg-libs/components/selection-menu.svelte	ast.sha256
 c4fe3798f635122438635c268292cb7cbbe983528cf39de836b129ed4b9220f2
 
+=== 65 check/generic-conditional-inference/project/src/Generic.svelte	ast.sha256
+4763900aafe12e68cbe1ceae32ee61270d8cdaa3c512df018e2e9f857815ae61
+
+=== 65 check/generic-conditional-inference/project/src/Use.svelte	ast.sha256
+a9bce336674e1c42f39fc470b9c669c9b79b1d64492f55fd627b2e458e4a57c1
+
 === 65 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	ast.sha256
 6cc61923641d79e847e6e789bb55ec24663c75f6e82ed2568e1c34d5f917cc2e
 

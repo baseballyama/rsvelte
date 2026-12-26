@@ -62,6 +62,19 @@
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 12:2 12:2-12:8 markdown a8665280a436c6a6
 
+=== 235 check/generic-conditional-inference/project/src/Generic.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:18 0:18-0:26 markdown 01422748f0240682
+2:2 2:2-2:8 markdown a8665280a436c6a6
+5:2 5:2-5:3 markdown d23d57b2c55694f8
+5:13 5:13-5:14 markdown d23d57b2c55694f8
+
+=== 118 check/generic-conditional-inference/project/src/Use.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+
 === 194 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
