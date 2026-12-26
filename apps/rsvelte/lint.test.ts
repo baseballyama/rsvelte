@@ -70,3 +70,26 @@ for (const config of [{ rules: { 'svelte/nope': 'error' } }, { rules: 1 }]) {
 		await assert.rejects(lint('a.svelte', '', config));
 	});
 }
+
+test('lint() runs a JS plugin', async () => {
+	const directory = mkdtempSync(join(tmpdir(), 'rsvelte-lint-'));
+	try {
+		const plugin = join(directory, 'plugin.mjs');
+		writeFileSync(
+			plugin,
+			`export default { meta: { name: 'demo' }, rules: { program: {
+				create: (context) => ({ Program: (node) => context.report({ node, message: 'linted' }) }),
+			} } };`,
+		);
+		const diagnostics = await lint('a.svelte', '<script>\n\tlet a;\n</script>\n', {
+			jsPlugins: [plugin],
+			rules: { 'demo/program': 'error', 'no-unused-vars': 'off' },
+		});
+		assert.deepEqual(
+			diagnostics.map(({ code, message }) => [code, message]),
+			[['demo(program)', 'linted']],
+		);
+	} finally {
+		rmSync(directory, { recursive: true, force: true });
+	}
+});

@@ -1,9 +1,7 @@
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use rsvelte_kernel::computation::registry::Registry;
-use rsvelte_plugin_interface::{
-    CallError, Extension, Settings, TaskKind, installed_package, program_path,
-};
+use rsvelte_plugin_interface::{CallError, Extension, Settings, TaskKind, installed_package};
 use serde::Deserialize;
 
 use crate::registration::TASK;
@@ -14,16 +12,13 @@ pub static EXTENSION: Extension = Extension {
     install,
 };
 
-/// The content mapper that projects every component, including one a package ships.
-const MAPPER: &str = "rsvelte-content-mapper";
-
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Options {
     /// The installed `svelte` package directory; by default the one the project resolves.
     svelte: Option<PathBuf>,
-    /// The content mapper executable; by default [`MAPPER`] among the host's programs, else
-    /// looked up as a type checker is.
+    /// The content mapper executable; by default the one rsvelte ships
+    /// ([`rsvelte_typescript_check::content_mapper`]).
     #[serde(default, rename = "contentMapper")]
     content_mapper: Option<String>,
 }
@@ -36,13 +31,9 @@ fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallE
         (Some(tsc), Some(options)) => {
             let base = &options.base;
             let error = |e: std::io::Error| CallError(format!("options of `svelte.check`: {e}"));
-            let content_mapper = match options.value.content_mapper.as_deref() {
-                Some(mapper) => program_path(mapper, base).map_err(error)?,
-                None => match installed_mapper(settings.programs()) {
-                    Some(mapper) => mapper,
-                    None => program_path(MAPPER, base).map_err(error)?,
-                },
-            };
+            let named = options.value.content_mapper.as_deref();
+            let content_mapper =
+                rsvelte_typescript_check::content_mapper(settings, named, base).map_err(error)?;
             let svelte = match options.value.svelte {
                 Some(svelte) => Some(std::path::absolute(base.join(svelte)).map_err(error)?),
                 None => installed_package("svelte", base).map_err(error)?,
@@ -78,14 +69,3 @@ fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallE
     crate::register(registry, &Configuration { check });
     Ok(())
 }
-
-/// [`MAPPER`] among the programs a release installs with the host.
-fn installed_mapper(programs: Option<&Path>) -> Option<PathBuf> {
-    let mapper = programs?
-        .join(MAPPER)
-        .with_extension(std::env::consts::EXE_EXTENSION);
-    mapper.is_file().then_some(mapper)
-}
-
-#[cfg(test)]
-mod tests;

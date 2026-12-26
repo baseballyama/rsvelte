@@ -49283,6 +49283,11 @@ export const y = $state(1);
 let a: number = $state(1);
 console.log(a);
 
+=== 59 pattern/module-duplicate-export-after-erasure.svelte.ts	svelte-module-ts	runes	-
+declare const a: number;
+export { a };
+export const a = 1;
+
 === 42 pattern/module-legacy-octal-escape-in-a-script.svelte.ts	svelte-module-ts	runes	-
 "\01";
 let a: number = 1;
@@ -49302,6 +49307,10 @@ console.log(a);
 "other";
 import { x } from "y";
 export const a = $state(x);
+
+=== 29 pattern/module-script-is-strict-module-code.svelte.ts	svelte-module-ts	runes	-
+let x: number = 1;
+delete x;
 
 === 81 pattern/module-top-level-return.svelte.ts	svelte-module-ts	runes	-
 const ready = true;
