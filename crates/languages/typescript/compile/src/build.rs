@@ -324,6 +324,15 @@ impl<'o> Builder<'o> {
         Expression::new_sequence_expression(SPAN, self.vec(expressions), self)
     }
 
+    /// A sequence, or its one expression alone, as TypeScript's emit writes it: esrap prints any
+    /// sequence in parentheses.
+    pub fn comma_list(&self, mut expressions: Vec<Expression<'o>>) -> Expression<'o> {
+        if expressions.len() == 1 {
+            return expressions.swap_remove(0);
+        }
+        self.sequence(expressions)
+    }
+
     #[must_use]
     pub fn assign(
         &self,
