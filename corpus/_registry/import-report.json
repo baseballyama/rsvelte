@@ -186,8 +186,8 @@
 		"not-runes-compatible:legacy_export_invalid": 1
 	},
 	"rsvelte": {
-		"admitted": 3050,
-		"claimed": 3094,
+		"admitted": 3052,
+		"claimed": 3096,
 		"duplicate": 44,
 		"rejected:not-runes-compatible:block_unexpected_character": 1,
 		"rejected:not-runes-compatible:dollar_prefix_invalid": 2,

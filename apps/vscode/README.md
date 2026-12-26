@@ -65,7 +65,8 @@ disable that one, or each hover, completion and problem shows twice. To leave th
 features in components to another extension, set `"rsvelte.typescript": "off"`.
 
 It runs only in a trusted workspace, because it runs the workspace's program and configuration
-files. A JavaScript or TypeScript configuration needs `node` on the `PATH` that the editor sees.
+files. A JavaScript or TypeScript configuration, or one with `jsPlugins`, needs `node` on the `PATH` that
+the editor sees.
 After you upgrade `@rsvelte/cli`, or change a file that a configuration imports or a Tailwind CSS
 stylesheet, run "rsvelte: Restart the language server". A file that does not format, such as one
 that does not parse, stays unchanged; `rsvelte format` prints why.

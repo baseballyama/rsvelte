@@ -23,6 +23,7 @@ mod language_server_typecheck;
 mod language_server_typescript;
 mod lint;
 mod lint_globals;
+mod lint_javascript_plugins;
 mod project_check;
 mod release;
 mod svelte_kit;

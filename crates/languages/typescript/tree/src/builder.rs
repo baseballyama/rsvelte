@@ -177,7 +177,7 @@ impl<'a> TreeBuilder<'a> {
             unchecked: self.unchecked,
             unchecked_errors: (!self.unchecked_errors.is_empty())
                 .then(|| Box::new(self.unchecked_errors)),
-            as_acorn: self.as_acorn.is_some(),
+            as_acorn: self.as_acorn,
         }
     }
 

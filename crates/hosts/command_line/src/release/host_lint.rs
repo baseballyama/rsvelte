@@ -27,6 +27,8 @@ use serde_json::value::{RawValue, to_raw_value};
 
 mod document;
 pub use document::lint_document;
+mod javascript_plugins;
+pub(super) use javascript_plugins::external_linter;
 
 /// The prefix of the Svelte rules in oxlint's configuration.
 const PLUGIN: &str = "svelte";
@@ -52,8 +54,9 @@ pub(crate) fn lint(arguments: &[String]) -> ExitCode {
     super::init_global_pool(command.misc_options.threads);
     let mut stdout = BufWriter::new(std::io::stdout());
     let mut stderr = BufWriter::new(std::io::stderr());
-    oxlint::cli::CliRunner::new(command, None)
-        .with_hosts(vec![svelte()])
+    let svelte = svelte();
+    oxlint::cli::CliRunner::new(command, Some(external_linter(&svelte)))
+        .with_hosts(vec![svelte])
         .with_host_config_loader(super::node_configuration::Node)
         .run(&mut stdout, &mut stderr)
         .report()
@@ -133,7 +136,7 @@ impl HostLinter for Svelte {
             .map(|script| {
                 let content = script.content;
                 let source_type = if script.typescript {
-                    SourceType::ts()
+                    SourceType::ts().with_module(true)
                 } else {
                     SourceType::mjs()
                 };

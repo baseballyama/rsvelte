@@ -10,4 +10,6 @@ pub struct TypeCheckConfiguration {
     pub tsc: rsvelte_typescript_check::Tsc,
     /// The installed `vue` package: its types declare `ref`, `computed` and the rest.
     pub vue: std::path::PathBuf,
+    /// The executable through which the checker reads each component.
+    pub content_mapper: std::path::PathBuf,
 }
