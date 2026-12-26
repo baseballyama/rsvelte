@@ -115,12 +115,13 @@
 	<code>typecheck</code> type checks the files that a <code>tsconfig.json</code> selects, and
 	reports what svelte-check reports: the Svelte compiler's errors and warnings, then TypeScript's
 	errors. It takes no paths. It prints one problem per line, as <code>tsc --pretty false</code>
-	does.
+	does. In a project that installs <code>vue</code>, it also reports what vue-tsc reports for the
+	<code>.vue</code> files the <code>tsconfig.json</code> selects.
 </p>
 
 <p>
 	It runs a TypeScript 7 type checker from the project's <code>node_modules</code>. Install one of
-	these. The project also needs <code>svelte</code>.
+	these. The project also needs <code>svelte</code> or <code>vue</code>.
 </p>
 
 <pre><code class="language-sh"

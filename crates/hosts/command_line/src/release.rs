@@ -27,6 +27,7 @@ static EXTENSIONS: &[&Extension] = &[
     &rsvelte_typescript_check::EXTENSION,
     &rsvelte_svelte_typescript_projection::EXTENSION,
     &rsvelte_svelte_check::EXTENSION,
+    &rsvelte_vue_check::EXTENSION,
 ];
 
 /// The tasks of `typecheck`.
@@ -34,7 +35,7 @@ const TYPECHECK: &[&str] = &["ts.check/default"];
 
 /// The plugins `typecheck` runs with their defaults when nothing configures them, so that a
 /// project needs no configuration.
-const TYPECHECK_DEFAULTS: &[&str] = &["typescript.check", "svelte.check"];
+const TYPECHECK_DEFAULTS: &[&str] = &["typescript.check", "svelte.check", "vue.check"];
 
 /// Each command but `format` and `lint`, which take oxfmt's and oxlint's arguments: its name, its
 /// tasks and its guide.

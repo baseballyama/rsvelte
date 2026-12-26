@@ -170,3 +170,40 @@ fn a_component_of_a_package_reads_through_the_content_mapper() {
         );
     }
 }
+
+/// `rsvelte typecheck` checks the components of a project that installs `vue`, with nothing
+/// configuring `vue.check`, and prints vue-tsc's line for an import of a JavaScript one.
+#[test]
+fn typecheck_checks_the_components_of_a_project_that_installs_vue() {
+    let config =
+        crate::typecheck::typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
+    let project = Project::new(&[
+        ("rsvelte.config.json", &config),
+        (
+            "tsconfig.json",
+            r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
+"target":"esnext","types":[],"skipLibCheck":true,"noEmit":true},"include":["src"]}"#,
+        ),
+        ("src/Comp.vue", JAVASCRIPT),
+        (
+            "src/use.ts",
+            "import Comp from \"./Comp.vue\";\nexport const c: string = Comp;\n",
+        ),
+    ]);
+    std::fs::create_dir_all(project.0.join("node_modules")).expect("node_modules");
+    crate::typecheck::link(
+        NodePackages::locate().package("vue"),
+        project.0.join("node_modules/vue"),
+    );
+    let output = project.rsvelte(&["typecheck"]);
+    let component = crate::typecheck::typescript(&project.0.join("src/Comp.vue"));
+    assert_eq!(
+        format!("{}{}", text(&output.stdout), text(&output.stderr)),
+        format!(
+            "src/use.ts(1,18): error TS7016: Could not find a declaration file for module \
+             './Comp.vue'. '{component}' implicitly has an 'any' type.\n\nFound 1 error in 1 \
+             file.\n"
+        )
+    );
+    assert_eq!(output.status.code(), Some(1));
+}
