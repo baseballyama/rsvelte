@@ -313,6 +313,12 @@
 					"scope": "resource",
 					"description": "Offer completions of elements and attributes."
 				},
+				"svelte.plugin.html.completions.emmet": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Expand Emmet abbreviations in the markup of components."
+				},
 				"svelte.plugin.html.tagComplete.enable": {
 					"type": "boolean",
 					"default": true,

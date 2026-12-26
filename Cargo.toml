@@ -20,6 +20,7 @@ rsvelte_plugin_interface = { path = "crates/language_independent/plugin_interfac
 serde = { version = "1.0.229", features = ["derive"] }
 javascript-globals = "2.0.0"
 serde_json = { version = "1.0.154", features = ["raw_value"] }
+json-strip-comments = "3.1.3"
 serde-saphyr = "2.1.0"
 regress = "0.12.0"
 oxc_resolver = "11.24.3"
@@ -37,6 +38,7 @@ rsvelte_stylesheet_compile = { path = "crates/languages/css/compile" }
 rsvelte_svelte_syntax = { path = "crates/languages/svelte/syntax" }
 rsvelte_svelte_semantic = { path = "crates/languages/svelte/semantic" }
 rsvelte_markup_syntax = { path = "crates/languages/html/syntax" }
+rsvelte_markup_emmet = { path = "crates/languages/html/emmet" }
 rsvelte_markup_lint = { path = "crates/languages/html/lint" }
 rsvelte_vue_syntax = { path = "crates/languages/vue/syntax" }
 rsvelte_vue_semantic = { path = "crates/languages/vue/semantic" }

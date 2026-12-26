@@ -68,6 +68,35 @@ export function asked(text: string): number[] {
 	return [...offsets].map((offset) => offset + shift).toSorted((a, b) => a - b);
 }
 
+/**
+ * Where each word of the markup's texts ends, in document order. A word right after a tag or an
+ * expression is left out: the official server reads its abbreviation back into that markup, and
+ * replaces the tag with it.
+ */
+export function wordEnds(text: string): number[] {
+	const shift = text.startsWith('\uFEFF') ? 1 : 0;
+	const source = text.slice(shift);
+	const ast = parse(source, { modern: true }) as unknown as Record<string, unknown>;
+	const offsets: number[] = [];
+	const visit = (value: unknown): void => {
+		if (Array.isArray(value)) return value.forEach(visit);
+		if (!value || typeof value !== 'object') return;
+		const node = value as Node;
+		if (node.type === 'Text') {
+			for (const word of source.slice(node.start, node.end).matchAll(/[^ \t\n\r\f]+/g)) {
+				const start = node.start + word.index;
+				if (start === 0 || /[ \t\n\r\f]/.test(source[start - 1]!))
+					offsets.push(start + word[0].length + shift);
+			}
+		}
+		for (const [key, child] of Object.entries(node)) {
+			if (key !== 'attributes' && MARKUP.has(key)) visit(child);
+		}
+	};
+	visit(ast.fragment);
+	return offsets.toSorted((a, b) => a - b);
+}
+
 /** The fields of the markup's nodes that hold more markup nodes. */
 const MARKUP = new Set([
 	'fragment',

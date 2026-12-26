@@ -2308,6 +2308,7 @@ dependencies = [
  "bpaf",
  "ignore",
  "javascript-globals",
+ "json-strip-comments",
  "libc",
  "mimalloc",
  "oxc_allocator",
@@ -2326,6 +2327,7 @@ dependencies = [
  "rsvelte_corpus",
  "rsvelte_kernel",
  "rsvelte_lint_runner",
+ "rsvelte_markup_emmet",
  "rsvelte_plugin_interface",
  "rsvelte_svelte_check",
  "rsvelte_svelte_compile",
@@ -2429,6 +2431,15 @@ name = "rsvelte_lint_runner"
 version = "0.11.0"
 dependencies = [
  "rsvelte_kernel",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "rsvelte_markup_emmet"
+version = "0.11.0"
+dependencies = [
+ "regress",
  "serde",
  "serde_json",
 ]
@@ -2556,6 +2567,7 @@ dependencies = [
  "oxc_span",
  "oxc_syntax",
  "rsvelte_kernel",
+ "rsvelte_markup_emmet",
  "rsvelte_markup_syntax",
  "rsvelte_stylesheet_syntax",
  "rsvelte_svelte_syntax",
