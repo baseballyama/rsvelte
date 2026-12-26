@@ -3,13 +3,14 @@ use oxc_ast::ast::Program;
 use oxc_ast_visit::VisitMut;
 use oxc_span::Span;
 use rsvelte_typescript_compile::original_text::OriginalText;
+use rsvelte_typescript_compile::parentheses::AroundAssertions;
 use rsvelte_typescript_compile::prologue::{is_external_module, keep_module};
 use rsvelte_typescript_compile::strip::{ErasedComments, ModuleErasure};
 
 /// Removes from a `.svelte.ts` module what TypeScript's emit, which upstream reads instead of the
-/// module, does not keep, and writes its numbers as that emit does, which is what the module's
-/// checks then read. When `record` is true, it returns the spans of what it removed. The lowered
-/// module is emitted later.
+/// module, does not keep, and writes its numbers and optional chains as that emit does, which is
+/// what the module's checks then read. When `record` is true, it returns the spans of what it
+/// removed. The lowered module is emitted later.
 pub(super) fn erase<'a>(
     allocator: &'a Allocator,
     program: &mut Program<'a>,
@@ -27,6 +28,7 @@ pub(super) fn erase<'a>(
     } else {
         ModuleErasure::new(allocator)
     };
+    AroundAssertions::new(allocator).visit_program(program);
     OriginalText::new(allocator).visit_program(program);
     erasure.visit_program(program);
     keep_module(allocator, program, module);

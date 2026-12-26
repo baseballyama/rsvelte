@@ -110,6 +110,22 @@ fn a_literal_operand_of_a_member_access_or_call_prints_in_parentheses() {
 }
 
 #[test]
+fn an_optional_chain_an_assertion_drops_a_pair_around_joins_the_link_after_it() {
+    // TypeScript 6.0.3's emit, then svelte 5.62.0's `compileModule`: a pair around a chain is kept.
+    let compiled = compile(
+        "a.svelte.ts",
+        "export const a = [(x?.y as any)?.(), (x?.y as any)?.z, ((x?.y) as any)?.(), \
+         (x?.y as any).z, (x?.y)?.z, ((x?.y as A) as B)?.z, (x?.y! as any)?.z];\n",
+        Target::Client,
+    );
+    let expected = concat!(
+        "[\n\tx?.y?.(),\n\tx?.y?.z,\n\t(x?.y)?.(),\n\t(x?.y).z,\n\t(x?.y)?.z,\n",
+        "\tx?.y?.z,\n\tx?.y?.z\n];\n",
+    );
+    assert!(compiled.ends_with(expected), "{compiled}");
+}
+
+#[test]
 fn a_javascript_module_is_read_as_written() {
     let compiled = compile("a.svelte.js", "let a = 1;\n", Target::Client);
     assert_eq!(

@@ -7,27 +7,50 @@
 use oxc_allocator::{Allocator, TakeIn};
 use oxc_ast::ast::{
     ArrowFunctionExpression, AssignmentTarget, CallExpression, ChainElement,
-    ExportDefaultDeclarationKind, Expression, ExpressionStatement, MemberExpression,
-    SimpleAssignmentTarget,
+    ExportDefaultDeclarationKind, Expression, ExpressionStatement, MemberExpression, Program,
+    ReturnStatement, SimpleAssignmentTarget, ThrowStatement, YieldExpression,
 };
 use oxc_ast::builder::DummyAstBuilder;
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_span::GetSpan;
 
+mod no_asi;
+
+use no_asi::NoAsi;
+
 /// Drops each pair TypeScript's `visitParenthesizedExpression` drops.
 ///
 /// That is one whose expression, through more pairs, is an `as`, a `<T>` or a `satisfies`
 /// (`src/compiler/transformers/ts.ts:1691-1720`). An optional chain a pair was dropped around joins
-/// an optional link after it, as `parenthesizeLeftSideOfAccess` adds no pair there. It runs before
-/// the types go, as it reads them.
+/// an optional link after it, as `parenthesizeLeftSideOfAccess` adds no pair there; that is all it
+/// does to a tree parsed without parentheses. It keeps a pair that [`NoAsi`] puts back. It runs
+/// before the types go, as it reads them.
 pub struct AroundAssertions<'a> {
     allocator: &'a Allocator,
+    no_asi: NoAsi<'a>,
+    /// Where the pairs start that it keeps, sorted.
+    kept: Vec<u32>,
 }
 
 impl<'a> AroundAssertions<'a> {
     #[must_use]
     pub const fn new(allocator: &'a Allocator) -> Self {
-        Self { allocator }
+        Self {
+            allocator,
+            no_asi: NoAsi {
+                source_text: "",
+                comments: Vec::new(),
+            },
+            kept: Vec::new(),
+        }
+    }
+
+    fn keep_before(&mut self, operand: Option<&Expression<'a>>) {
+        if let Some(start) = operand.and_then(|operand| self.no_asi.kept_pair(operand))
+            && let Err(at) = self.kept.binary_search(&start)
+        {
+            self.kept.insert(at, start);
+        }
     }
 }
 
@@ -35,22 +58,27 @@ impl<'a> AroundAssertions<'a> {
     /// Joins the optional chain that `object`, the left side of an optional link, asserts a type
     /// of. An instantiation is no left-hand side to TypeScript, which adds a pair around it.
     fn join(&self, object: &mut Expression<'a>) {
-        let asserted = match object {
-            Expression::TSAsExpression(e) => &mut e.expression,
-            Expression::TSSatisfiesExpression(e) => &mut e.expression,
-            Expression::TSNonNullExpression(e) => &mut e.expression,
-            Expression::TSTypeAssertion(e) => &mut e.expression,
-            Expression::ChainExpression(chain) => {
-                *object = match chain.expression.take_in(&self.allocator) {
-                    ChainElement::CallExpression(call) => Expression::CallExpression(call),
-                    ChainElement::TSNonNullExpression(e) => Expression::TSNonNullExpression(e),
-                    element => element.into_member_expression().into(),
-                };
-                return;
-            }
+        let start = object.span().start;
+        let (asserted, leads) = match object {
+            Expression::TSAsExpression(e) => (&mut e.expression, true),
+            Expression::TSSatisfiesExpression(e) => (&mut e.expression, true),
+            Expression::TSNonNullExpression(e) => (&mut e.expression, true),
+            Expression::TSTypeAssertion(e) => (&mut e.expression, false),
             _ => return,
         };
-        self.join(asserted);
+        let Expression::ChainExpression(chain) = asserted else {
+            return self.join(asserted);
+        };
+        // A tree parsed without parentheses keeps a pair around the chain only as a chain that
+        // starts after the assertion that leads with it.
+        if leads && chain.span.start != start {
+            return;
+        }
+        *asserted = match chain.expression.take_in(&self.allocator) {
+            ChainElement::CallExpression(call) => Expression::CallExpression(call),
+            ChainElement::TSNonNullExpression(e) => Expression::TSNonNullExpression(e),
+            element => element.into_member_expression().into(),
+        };
     }
 }
 
@@ -61,9 +89,31 @@ impl std::fmt::Debug for AroundAssertions<'_> {
 }
 
 impl<'a> VisitMut<'a> for AroundAssertions<'a> {
+    fn visit_program(&mut self, it: &mut Program<'a>) {
+        self.no_asi.source_text = it.source_text;
+        self.no_asi.comments = it.comments.to_vec();
+        walk_mut::walk_program(self, it);
+    }
+
+    fn visit_return_statement(&mut self, it: &mut ReturnStatement<'a>) {
+        self.keep_before(it.argument.as_ref());
+        walk_mut::walk_return_statement(self, it);
+    }
+
+    fn visit_throw_statement(&mut self, it: &mut ThrowStatement<'a>) {
+        self.keep_before(Some(&it.argument));
+        walk_mut::walk_throw_statement(self, it);
+    }
+
+    fn visit_yield_expression(&mut self, it: &mut YieldExpression<'a>) {
+        self.keep_before(it.argument.as_ref());
+        walk_mut::walk_yield_expression(self, it);
+    }
+
     fn visit_expression(&mut self, it: &mut Expression<'a>) {
         while let Expression::ParenthesizedExpression(parenthesized) = it
             && is_assertion(parenthesized.expression.without_parentheses())
+            && self.kept.binary_search(&parenthesized.span.start).is_err()
         {
             *it = parenthesized.expression.take_in(&self.allocator);
         }
