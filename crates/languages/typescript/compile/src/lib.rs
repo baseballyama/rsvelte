@@ -15,6 +15,7 @@ pub mod build;
 mod erased_comments;
 pub mod features;
 pub mod instantiation;
+pub mod lower;
 pub mod original_text;
 pub mod parentheses;
 pub mod print;
@@ -43,6 +44,7 @@ pub fn emit(program: &Program<'_>) -> String {
     prologue::ensure_use_strict(&allocator, &mut program);
     parentheses::AroundAssertions::new(&allocator).visit_program(&mut program);
     OriginalText::new(&allocator).visit_program(&mut program);
+    lower::lower(&allocator, &mut program);
     Strip::verbatim(&allocator).visit_program(&mut program);
     prologue::keep_module(&allocator, &mut program, module);
     parentheses::Factory::new(&allocator).visit_program(&mut program);

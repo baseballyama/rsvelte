@@ -22437,6 +22437,17 @@ Rule: "svelte/valid-compile"
 
 === 0 pattern/adversarial/typescript/ts-module-runes.svelte.ts	lint.txt
 
+=== 221 pattern/adversarial/typescript/ts-namespace-emit-shape.svelte.ts	lint.txt
+6:16 6:17 no-unused-vars "'a' is defined but never used."
+17:11 17:12 no-unused-vars "'Q' is defined but never used."
+22:11 22:12 no-unused-vars "'R' is defined but never used."
+38:24 38:25 no-undef "'A' is not defined."
+
+=== 178 pattern/adversarial/typescript/ts-namespace-import-require.svelte.ts	lint.txt
+6:11 6:12 no-unused-vars "'M' is defined but never used."
+10:11 10:12 no-unused-vars "'O' is defined but never used."
+11:12 11:13 no-unused-vars "'P' is defined but never used."
+
 === 648 pattern/adversarial/typescript/ts-non-null-and-optional-chains.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
