@@ -75,7 +75,10 @@ export function compiler(binding, installed) {
 		 * @param {Record<string, unknown>} [options]
 		 */
 		compileModule(source, options = {}) {
-			const taking = { ...taken(options, MODULE), dev: options.dev };
+			// svelte ignores runes in a module, which is always in runes mode, and never calls it.
+			const module = { ...options };
+			delete module.runes;
+			const taking = { ...taken(module, MODULE), dev: options.dev };
 			return result(source, options, binding.compileModule(source, taking));
 		},
 		/**

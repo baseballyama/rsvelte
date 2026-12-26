@@ -50,3 +50,13 @@ test('a function for runes is asked with the filename as given, and its answer i
 	assert.throws(() => rsvelte.compile('', { runes: runes(true) }), /not compiled/);
 	assert.deepEqual(asked, [filename, filename, filename, '(unknown)']);
 });
+
+test('compileModule ignores runes and never asks a function for it, as svelte does', () => {
+	const rsvelte = compiler(binding(VERSION), VERSION);
+	let asked = 0;
+	for (const runes of [false, () => (asked++, false)]) {
+		const options = { filename: 'a.svelte.js', runes };
+		assert.throws(() => rsvelte.compileModule('', options), /not compiled/);
+	}
+	assert.equal(asked, 0);
+});
