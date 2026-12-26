@@ -4,9 +4,11 @@
 	import { resolve } from '$app/paths';
 	import Code from '#lib/playground/Code.svelte';
 	import FileTabs from '#lib/playground/FileTabs.svelte';
-	import Panel from '#lib/playground/Panel.svelte';
 	import Preview from '#lib/playground/Preview.svelte';
+	import ProblemList from '#lib/playground/ProblemList.svelte';
 	import Split from '#lib/playground/Split.svelte';
+	import StatusBar from '#lib/playground/StatusBar.svelte';
+	import Toolbar from '#lib/playground/Toolbar.svelte';
 	import { Compiler } from '#lib/playground/compiler.ts';
 	import { examples } from '#lib/playground/examples.ts';
 	import type { FrameInput } from '#lib/playground/frame.ts';
@@ -93,14 +95,11 @@
 		else notice = { text: 'This link is damaged, so the playground opened an example.' };
 	}
 
-	async function openExample(select: HTMLSelectElement) {
-		const example = examples[Number(select.value)];
-		select.value = '';
-		if (!example) return;
-		address = await encodeProject(example.files);
+	async function openExample(next: ProjectFile[]) {
+		address = await encodeProject(next);
 		// A new history entry, so Back returns to the project before.
 		await goto(resolve(`/playground#${address}`), { shallow: true });
-		open(example.files);
+		open(next);
 	}
 
 	$effect(() => {
@@ -202,8 +201,6 @@
 		setTimeout(() => editor?.reveal(position));
 	}
 
-	const milliseconds = (value: number) => `${value < 10 ? value.toFixed(1) : Math.round(value)} ms`;
-
 	$effect(() => {
 		if (!notice || notice.undo) return;
 		const timer = setTimeout(() => (notice = undefined), 4000);
@@ -233,38 +230,13 @@
 <div class="playground">
 	<h1>Playground</h1>
 
-	<div class="toolbar">
-		<div class="examples">
-			<select aria-label="Open an example" onchange={(event) => openExample(event.currentTarget)}>
-				<option value="">Examples</option>
-				{#each examples as example, i (example.label)}
-					<option value={i}>{example.label}</option>
-				{/each}
-			</select>
-			<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" /></svg>
-		</div>
-
-		<div class="views" role="group" aria-label="Pane">
-			<button type="button" aria-pressed={view === 'left'} onclick={() => (view = 'left')}>
-				Code
-			</button>
-			<button type="button" aria-pressed={view === 'right'} onclick={() => (view = 'right')}>
-				Result
-			</button>
-		</div>
-
-		<div class="actions">
-			<button
-				type="button"
-				title="Control+S, or Command+S on a Mac"
-				disabled={!compiler}
-				onclick={format}
-			>
-				Format
-			</button>
-			<button type="button" class="primary" onclick={copyLink}>Copy link</button>
-		</div>
-	</div>
+	<Toolbar
+		bind:view
+		ready={compiler !== undefined}
+		onopen={openExample}
+		onformat={format}
+		onshare={copyLink}
+	/>
 
 	<div class="workspace">
 		<Split {view} {pulse} bind:dragging>
@@ -298,27 +270,7 @@
 							/>
 						{/key}
 					</div>
-					<Panel
-						label="Problems"
-						count={listed.length}
-						important
-						empty={build
-							? 'rsvelte lint found nothing to fix. It runs as you type.'
-							: 'Loading rsvelte…'}
-					>
-						<ul class="problems">
-							{#each listed as { name, problem }, i (i)}
-								<li>
-									<button type="button" onclick={() => show(name, problem.start)}>
-										<i class={problem.severity}></i>
-										<span class="message">{problem.message}</span>
-										<span class="place">{name}:{problem.start.line}:{problem.start.column}</span>
-										{#if problem.rule}<span class="rule">{problem.rule}</span>{/if}
-									</button>
-								</li>
-							{/each}
-						</ul>
-					</Panel>
+					<ProblemList {listed} loading={!build} onselect={show} />
 				</div>
 			{/snippet}
 
@@ -400,32 +352,7 @@
 		</Split>
 	</div>
 
-	<div class="status">
-		<div aria-live="polite">
-			{#if failure}
-				<strong class="failed">{failure}</strong>
-			{:else if notice}
-				{notice.text}
-				{#if notice.undo}<button type="button" onclick={notice.undo}>Undo</button>{/if}
-			{/if}
-		</div>
-		{#if build && loaded}
-			<dl>
-				<div>
-					<dt>Compile</dt>
-					<dd>{milliseconds(build.compileTime)}</dd>
-				</div>
-				<div>
-					<dt>Lint</dt>
-					<dd>{milliseconds(build.lintTime)}</dd>
-				</div>
-				<div class="version">
-					<dt>Svelte</dt>
-					<dd>{loaded.version}</dd>
-				</div>
-			</dl>
-		{/if}
-	</div>
+	<StatusBar {failure} {notice} {build} version={loaded?.version} />
 </div>
 
 <style>
@@ -450,81 +377,6 @@
 		background: none;
 		font: inherit;
 		cursor: pointer;
-
-		&:disabled {
-			opacity: 0.5;
-			cursor: default;
-		}
-	}
-
-	.toolbar {
-		display: flex;
-		gap: 0.5rem;
-		align-items: center;
-		padding: 0.5rem 0.75rem;
-		border-bottom: 1px solid var(--line);
-	}
-
-	.toolbar select,
-	.actions button {
-		height: 2rem;
-		padding: 0 0.8rem;
-		border: 1px solid var(--line);
-		border-radius: 6px;
-		color: var(--fg);
-		background: var(--bg);
-		font: inherit;
-		font-size: 0.85rem;
-	}
-
-	.toolbar select:hover,
-	.actions button:hover:enabled {
-		border-color: var(--faint);
-	}
-
-	.examples {
-		position: relative;
-
-		select {
-			/* The browser's own arrow and inset do not match the buttons. */
-			appearance: none;
-			width: 7.5rem;
-			margin: 0;
-			padding-right: 2rem;
-			line-height: 1;
-			text-overflow: ellipsis;
-			cursor: pointer;
-		}
-
-		svg {
-			position: absolute;
-			top: 50%;
-			right: 0.7rem;
-			width: 0.75rem;
-			height: 0.75rem;
-			translate: 0 -50%;
-			fill: none;
-			stroke: var(--muted);
-			stroke-width: 1.5;
-			pointer-events: none;
-		}
-	}
-
-	.actions {
-		display: flex;
-		gap: 0.5rem;
-		margin-left: auto;
-	}
-
-	.actions .primary {
-		border-color: var(--accent);
-		color: #fff;
-		background: var(--accent);
-
-		&:hover:enabled {
-			border-color: var(--accent-strong);
-			background: var(--accent-strong);
-		}
 	}
 
 	.workspace {
@@ -551,8 +403,7 @@
 		background: var(--bg);
 	}
 
-	.outputs,
-	.views {
+	.outputs {
 		display: flex;
 	}
 
@@ -570,25 +421,6 @@
 			color: var(--fg);
 			background: var(--bg);
 			box-shadow: inset 0 2px var(--link);
-		}
-	}
-
-	.views {
-		display: none;
-		overflow: hidden;
-		border: 1px solid var(--line);
-		border-radius: 6px;
-
-		button {
-			height: calc(2rem - 2px);
-			padding: 0 0.8rem;
-			color: var(--muted);
-			font-size: 0.85rem;
-		}
-
-		[aria-pressed='true'] {
-			color: var(--fg);
-			background: var(--bg);
 		}
 	}
 
@@ -667,97 +499,11 @@
 		text-align: center;
 	}
 
-	.problems {
-		margin: 0;
-		padding: 0.25rem 0;
-		font-size: 0.82rem;
-		line-height: 1.5;
-		list-style: none;
-
-		button {
-			display: grid;
-			grid-template-columns: auto minmax(0, 1fr) auto;
-			gap: 0 0.6rem;
-			align-items: baseline;
-			width: 100%;
-			padding: 0.3rem 1rem;
-			text-align: left;
-
-			&:hover {
-				background: var(--active-line);
-			}
-		}
-
-		i {
-			width: 0.45rem;
-			height: 0.45rem;
-			border-radius: 50%;
-			background: var(--warning);
-
-			&.error {
-				background: var(--error);
-			}
-		}
-
-		.rule {
-			grid-column: 2;
-		}
-	}
-
-	.place,
-	.rule {
+	.place {
 		color: var(--muted);
 	}
 
 	.message {
 		overflow-wrap: anywhere;
-	}
-
-	.status {
-		display: flex;
-		gap: 1rem;
-		justify-content: space-between;
-		min-height: 1.9rem;
-		padding: 0.25rem 1rem;
-		border-top: 1px solid var(--line);
-		color: var(--muted);
-		font-size: 0.8rem;
-
-		button {
-			color: var(--link);
-			text-decoration: underline;
-		}
-
-		dl,
-		dl div {
-			display: flex;
-			gap: 0.35rem;
-			margin: 0;
-			white-space: nowrap;
-		}
-
-		dl {
-			gap: 1rem;
-		}
-
-		dd {
-			margin: 0;
-			color: var(--fg);
-			font-variant-numeric: tabular-nums;
-		}
-	}
-
-	.failed {
-		color: var(--error);
-	}
-
-	@media (max-width: 50rem) {
-		.views {
-			display: flex;
-		}
-
-		.version {
-			display: none !important;
-		}
 	}
 </style>
