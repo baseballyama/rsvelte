@@ -1,7 +1,7 @@
 //! Type erasure in place: what upstream's `remove_typescript_nodes` removes, on a tree that
 //! [`crate::features::first_erasure_feature`] found nothing to refuse in.
 
-use oxc_allocator::{Allocator, TakeIn, Vec as ArenaVec};
+use oxc_allocator::{Allocator, CloneIn, TakeIn, Vec as ArenaVec};
 use oxc_ast::ast::{
     ArrowFunctionExpression, CallExpression, CatchParameter, ChainElement, Class, ClassBody,
     ClassElement, Declaration, Directive, ExportDeclaration, ExportDefaultDeclarationKind,
@@ -197,31 +197,32 @@ impl<'a> ModuleErasure<'a> {
         directives: &mut ArenaVec<'a, Directive<'a>>,
         statements: &mut ArenaVec<'a, Statement<'a>>,
     ) {
-        let opening = statements
-            .iter()
-            .take_while(|statement| {
-                matches!(statement, Statement::ExpressionStatement(s)
-                    // A string in parentheses is none, and its statement starts at the parenthesis.
-                    if matches!(&s.expression, Expression::StringLiteral(string)
-                        if string.span.start == s.span.start && string.raw.is_some()))
-            })
-            .count();
-        if opening == 0 {
-            return;
+        let opening = directives.len();
+        directives.extend(statements.iter().map_while(|s| self.directive(s)));
+        statements.drain(..directives.len() - opening);
+    }
+
+    /// `statement` as a directive, if it is a string statement with its source text.
+    fn directive(&self, statement: &Statement<'a>) -> Option<Directive<'a>> {
+        let Statement::ExpressionStatement(statement) = statement else {
+            return None;
+        };
+        let Expression::StringLiteral(string) = &statement.expression else {
+            return None;
+        };
+        // A string in parentheses is none, and its statement starts at the parenthesis.
+        if string.span.start != statement.span.start {
+            return None;
         }
+        let raw = string.raw?.as_str();
+        let text = raw.get(1..raw.len().saturating_sub(1))?;
         let b = DummyAstBuilder::new(self.allocator);
-        directives.extend(statements.drain(..opening).map(|statement| {
-            let Statement::ExpressionStatement(statement) = statement else {
-                unreachable!("an opening statement is a string statement");
-            };
-            let span = statement.span;
-            let Expression::StringLiteral(string) = statement.unbox().expression else {
-                unreachable!("an opening statement is a string statement");
-            };
-            let string = string.unbox();
-            let raw = string.raw.map_or("\"\"", |raw| raw.as_str());
-            Directive::new(span, string, &raw[1..raw.len() - 1], &b)
-        }));
+        Some(Directive::new(
+            statement.span,
+            (**string).clone_in(self.allocator),
+            text,
+            &b,
+        ))
     }
 }
 
