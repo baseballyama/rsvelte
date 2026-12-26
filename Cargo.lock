@@ -2374,6 +2374,7 @@ version = "0.9.0"
 dependencies = [
  "rsvelte_svelte_typescript_projection",
  "rsvelte_typescript_content_mapper",
+ "rsvelte_vue_check",
 ]
 
 [[package]]
@@ -2845,6 +2846,7 @@ dependencies = [
  "rsvelte_plugin_interface",
  "rsvelte_test_harness",
  "rsvelte_typescript_check",
+ "rsvelte_typescript_content_mapper",
  "rsvelte_typescript_tree",
  "rsvelte_vue_semantic",
  "rsvelte_vue_syntax",
