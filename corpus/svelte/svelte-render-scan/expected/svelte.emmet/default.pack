@@ -1,0 +1,31 @@
+# rsvelte pack 1
+=== 8 src/lib/components/Logo.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/RenderScan.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/RenderScanObserver.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/+layout.svelte	emmet.txt
+2 words
+
+=== 403 src/routes/+page.svelte	emmet.txt
+112 words
+129:65 3 18f1bbe6bd0680d6
+131:34 36 0af73d60f36ce7c0
+131:45 1 e489da79710c1f81
+131:57 3 357dcaa692f0de96
+140:22 1 74be32148210317e
+170:23 36 706ebc9838800fc9
+242:49 1 9c17a378df1d22b4
+242:68 1 7fe0d25fb732b372
+242:81 36 3bcc3b0e70e92974
+264:13 1 debd50ae667edf10
+264:20 9 1f39bb943bf995b0
+272:13 1 7a50644f1edde222
+272:32 9 94f7e53dfe17d47e
+280:24 1 3bf7d1d9b4eb4cc9
+305:49 1 3593f5c2ae9e29fb
+

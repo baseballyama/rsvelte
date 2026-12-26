@@ -98,7 +98,9 @@ fn asks_for(only: Option<&[CodeActionKind]>, kind: &CodeActionKind) -> bool {
 }
 
 /// The characters the official server's HTML part completes after.
-const TRIGGER_CHARACTERS: &[&str] = &[".", ":", "<", "\"", "=", "/"];
+const MARKUP_TRIGGERS: &[&str] = &[".", ":", "<", "\"", "=", "/"];
+/// The other characters an abbreviation goes on after.
+const EMMET_TRIGGERS: &[&str] = &[">", "*", "#", "$", "+", "^", "(", "[", "@", "-", "|"];
 
 pub(in crate::release) struct Svelte {
     plugins: Current,
@@ -220,7 +222,9 @@ impl LanguageServer for Svelte {
                 workspace: Some(file_rename::capability()),
                 completion_provider: Some(CompletionOptions {
                     trigger_characters: Some(
-                        TRIGGER_CHARACTERS.iter().map(|&c| c.to_owned()).collect(),
+                        (MARKUP_TRIGGERS.iter().chain(EMMET_TRIGGERS))
+                            .map(|&c| c.to_owned())
+                            .collect(),
                     ),
                     resolve_provider: Some(true),
                     ..CompletionOptions::default()
@@ -350,10 +354,12 @@ impl LanguageServer for Svelte {
         &self,
         CompletionParams {
             text_document_position_params: at,
+            context,
             ..
         }: CompletionParams,
     ) -> impl Future<Output = Result<Option<CompletionResponse>>> + Send {
-        std::future::ready(Ok(self.completion_at(&at)))
+        let trigger = context.and_then(|context| context.trigger_character);
+        std::future::ready(Ok(self.completion_at(&at, trigger.as_deref())))
     }
 
     fn code_action(

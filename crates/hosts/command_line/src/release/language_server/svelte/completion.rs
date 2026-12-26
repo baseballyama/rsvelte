@@ -2,42 +2,65 @@
 
 use std::sync::atomic::Ordering;
 
-use rsvelte_kernel::source::positions::LineIndex;
+use rsvelte_kernel::source::positions::{LineIndex, Span};
+use rsvelte_markup_emmet::{Completion as Expansion, Random};
 use rsvelte_svelte_editor::completion::{self, Completion, Kind};
 use rsvelte_svelte_editor::hover::Contents;
 use rsvelte_svelte_editor::markup::Markup;
-use rsvelte_svelte_editor::stylesheet;
+use rsvelte_svelte_editor::{emmet, stylesheet};
 use tower_lsp_server::gen_lsp_types::{
     Command, CompletionItem, CompletionItemKind, CompletionList, CompletionResponse, Documentation,
     InsertTextFormat, MarkupContent, TextDocumentPositionParams, TextEdit,
 };
 
-use super::{Svelte, markup_kind};
+use super::{MARKUP_TRIGGERS, Svelte, markup_kind, snippets};
 use crate::release::language_server::{convert, router};
 
+/// The characters the official server's CSS part completes after.
+const STYLESHEET_TRIGGERS: &[&str] = &[".", ":", "-", "/"];
+
 impl Svelte {
+    /// What to complete at `at`, asked for after the character `trigger` or without one.
     pub(super) fn completion_at(
         &self,
         at: &TextDocumentPositionParams,
+        trigger: Option<&str>,
     ) -> Option<CompletionResponse> {
         let markdown = self.markdown_completion.load(Ordering::Relaxed);
-        if let Some(items) = self.script_completion(at) {
-            return Some(items);
+        let completes =
+            |triggers: &[&str]| trigger.is_none_or(|trigger| triggers.contains(&trigger));
+        if snippets::script(at.text_document.uri.as_str()).is_some() {
+            return self
+                .script_completion(at)
+                .filter(|_| completes(MARKUP_TRIGGERS));
         }
         let plugins = self.plugins.borrow().clone();
         self.answer(&at.text_document.uri, |component, text| {
             let lines = convert::lines(text);
             let offset = lines.offset(at.position.line + 1, at.position.character)?;
-            let items = plugins.markup.completions.enable.then(|| {
-                let markup = Markup::new(component, text);
-                completion::completions(&markup, text, offset, markdown)
-            });
-            let mut items: Vec<_> = (items.into_iter().flatten())
-                .map(|item| completion_item(&lines, item))
-                .collect();
+            let switches = plugins.markup.completions;
+            let markup = switches.enable.then(|| Markup::new(component, text));
+            let mut items = Vec::new();
+            if let Some(markup) = (markup.as_ref()).filter(|_| completes(MARKUP_TRIGGERS)) {
+                let offered = completion::completions(markup, text, offset, markdown);
+                items.extend((offered.into_iter()).map(|item| completion_item(&lines, item)));
+            }
+            let settings = (plugins.emmet.markup.as_ref()).filter(|_| switches.emmet);
+            let mut is_incomplete = false;
+            if let (Some(markup), Some(settings)) = (&markup, settings) {
+                // The same place always gets the same filler text.
+                let mut random = Random::new(offset);
+                let expanded = emmet::expansions(markup, text, offset, settings, &mut random);
+                // Each character typed gives another abbreviation.
+                is_incomplete = !expanded.is_empty();
+                items.extend((expanded.into_iter()).map(|(span, item)| {
+                    expansion_item(&lines, span, item, plugins.emmet.as_snippets)
+                }));
+            }
             // The official server lists its HTML part's completions, then its CSS part's.
-            let sheet = (stylesheet::of(component, text).ok().flatten())
-                .filter(|_| plugins.stylesheet.completions.enable);
+            let sheet = (stylesheet::of(component, text).ok().flatten()).filter(|_| {
+                plugins.stylesheet.completions.enable && completes(STYLESHEET_TRIGGERS)
+            });
             let style = sheet.and_then(|sheet| {
                 stylesheet::completion::completions(sheet, text, offset, markdown)
             });
@@ -45,7 +68,7 @@ impl Svelte {
                 (style.into_iter().flatten()).map(|item| stylesheet_completion_item(&lines, item)),
             );
             Some(CompletionResponse::from(CompletionList {
-                is_incomplete: false,
+                is_incomplete,
                 items,
                 ..CompletionList::default()
             }))
@@ -94,6 +117,33 @@ pub(super) fn completion_item(lines: &LineIndex, item: Completion) -> Completion
             command: "editor.action.triggerSuggest".to_owned(),
             ..Command::default()
         }),
+        data: Some(router::COMPLETE.into()),
+        ..CompletionItem::default()
+    }
+}
+
+/// An abbreviation's expansion `item`, which replaces `span`, as the protocol's.
+fn expansion_item(
+    lines: &LineIndex,
+    span: Span,
+    item: Expansion,
+    as_snippet: bool,
+) -> CompletionItem {
+    CompletionItem {
+        label: item.label,
+        kind: as_snippet.then_some(CompletionItemKind::Snippet),
+        detail: Some("Emmet Abbreviation".to_owned()),
+        documentation: Some(Documentation::String(item.documentation)),
+        sort_text: item.sort_text,
+        filter_text: item.filter_text,
+        insert_text_format: Some(InsertTextFormat::Snippet),
+        text_edit: Some(
+            TextEdit {
+                range: convert::range(lines, span),
+                new_text: item.snippet,
+            }
+            .into(),
+        ),
         data: Some(router::COMPLETE.into()),
         ..CompletionItem::default()
     }

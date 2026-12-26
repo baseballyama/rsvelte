@@ -1,0 +1,704 @@
+# rsvelte pack 1
+=== 8 packages/avatar/src/Avatar.svelte	emmet.txt
+0 words
+
+=== 8 packages/preprocess-markdown/src/enhance-code-block/ButtonCollapse.svelte	emmet.txt
+0 words
+
+=== 8 packages/preprocess-markdown/src/enhance-code-block/ButtonCopy.svelte	emmet.txt
+0 words
+
+=== 8 packages/preprocess-markdown/src/enhance-code-block/ButtonFullScreen.svelte	emmet.txt
+2 words
+
+=== 8 packages/preprocess-markdown/src/enhance-code-block/CodeBlock.svelte	emmet.txt
+0 words
+
+=== 8 packages/preprocess-markdown/src/enhance-code-block/CodeBlockGroup.svelte	emmet.txt
+0 words
+
+=== 8 packages/preprocess-markdown/src/enhance-code-block/FileIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/qr/src/img/QR.svelte	emmet.txt
+0 words
+
+=== 8 packages/qr/src/svg/QR.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/components/color-scheme-menu/ColorSchemeMenu.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/components/connected-list/ConnectedList.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/components/connected-list/ConnectedListItem.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/components/menu-label/MenuLabel.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/components/page-load-indicator/PageLoadIndicator.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/components/runes/Runes.svelte	emmet.txt
+8 words
+
+=== 8 sites/docs/src/lib/components/status-badge/StatusBadge.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/notifications/components/BaseNotification.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/lib/notifications/components/NotificationPortal.svelte	emmet.txt
+0 words
+
+=== 185 sites/docs/src/lib/notifications/components/Svelte5.svelte	emmet.txt
+27 words
+22:6 1 5c9ad6c48b62f440
+23:93 45 b179e3f1a09bd5bf
+24:19 1 ca78b41d0926d099
+24:27 2 3748d60f4b9507f8
+24:35 5 7e98a779e5276349
+24:62 2 ecdcc66043be7ad8
+30:17 15 b189ecfa5db6273b
+
+=== 8 sites/docs/src/lib/notifications/components/Toast.svelte	emmet.txt
+0 words
+
+=== 210 sites/docs/src/packages/async-stack/_page/examples/await.svelte	emmet.txt
+30 words
+37:7 20 e55e6937e97d5121
+44:18 1 5f9c776785e1a586
+44:41 3 6ffd8ce1dab20405
+44:70 1 6566ac232a53c834
+44:79 9 3ee651ab4462c5ca
+44:86 1 1aa742c03ed6d4aa
+45:91 1 77a4042d28fea2e3
+47:25 36 6ea4b9f267e7a3bf
+
+=== 8 sites/docs/src/packages/async-stack/_page/examples/comprehensive/Notification.svelte	emmet.txt
+3 words
+
+=== 8 sites/docs/src/packages/async-stack/_page/examples/comprehensive/NotificationPortal.svelte	emmet.txt
+0 words
+
+=== 33 sites/docs/src/packages/async-stack/_page/examples/comprehensive/usage.svelte	emmet.txt
+6 words
+9:50 20 2269c04212ffe008
+
+=== 8 sites/docs/src/packages/async-stack/_page/examples/interactive/InteractiveNotification.svelte	emmet.txt
+2 words
+
+=== 59 sites/docs/src/packages/async-stack/_page/examples/interactive/usage.svelte	emmet.txt
+18 words
+29:13 3 b9c6a6bd0bfcf697
+31:13 3 0fb23e0953c0ec23
+
+=== 8 sites/docs/src/packages/async-stack/_page/examples/modal/ConfirmationModal.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/async-stack/_page/examples/modal/ModalPortal.svelte	emmet.txt
+0 words
+
+=== 34 sites/docs/src/packages/async-stack/_page/examples/modal/usage.svelte	emmet.txt
+8 words
+15:52 19 81a5d76cd10d26d4
+
+=== 8 sites/docs/src/packages/async-stack/_page/examples/toast/Toast.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/async-stack/_page/examples/toast/ToastPortal.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/async-stack/_page/examples/toast/usage.svelte	emmet.txt
+0 words
+
+=== 53 sites/docs/src/packages/async-stack/docs.md.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 8 sites/docs/src/packages/avatar/_page/examples/custom.markup.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/avatar/_page/examples/custom.styling.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/avatar/_page/examples/direct-url.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/avatar/_page/examples/gravatar.helper.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/avatar/_page/examples/gravatar.minimal.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/avatar/_page/examples/gravatar.verbose.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/avatar/_page/examples/multiple.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/avatar/_page/examples/uiAvatar.helper.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/avatar/_page/examples/uiAvatar.minimal.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/avatar/_page/examples/uiAvatar.verbose.svelte	emmet.txt
+0 words
+
+=== 149 sites/docs/src/packages/avatar/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 134 sites/docs/src/packages/clickoutside/_page/examples/demo.svelte	emmet.txt
+37 words
+34:35 1 afb7143e27d6fadf
+34:50 3 6664946210a7017f
+42:16 1 f59941e028f48116
+46:21 1 1bcc6a45f7e0e428
+49:63 9 3ec73ba67a514ba9
+
+=== 8 sites/docs/src/packages/clickoutside/_page/examples/exclude.svelte	emmet.txt
+4 words
+
+=== 8 sites/docs/src/packages/clickoutside/_page/examples/quick-start.svelte	emmet.txt
+0 words
+
+=== 149 sites/docs/src/packages/clickoutside/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 8 sites/docs/src/packages/cloudflare-turnstile/_page/examples/quick-start.svelte	emmet.txt
+2 words
+
+=== 152 sites/docs/src/packages/cloudflare-turnstile/docs.md.svelte	error.txt
+Expected a valid element or component name. Components must have a valid variable name or dot notation expression
+https://svelte.dev/e/tag_invalid_name
+
+=== 8 sites/docs/src/packages/copy/_page/examples/custom-event.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/copy/_page/examples/custom-text.svelte	emmet.txt
+1 words
+
+=== 8 sites/docs/src/packages/copy/_page/examples/custom-trigger.svelte	emmet.txt
+1 words
+
+=== 8 sites/docs/src/packages/copy/_page/examples/no-parameters.svelte	emmet.txt
+2 words
+
+=== 8 sites/docs/src/packages/copy/_page/examples/synthetic-copy.svelte	emmet.txt
+1 words
+
+=== 53 sites/docs/src/packages/copy/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 8 sites/docs/src/packages/dragscroll/_page/examples/limitation-scroll-snap.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/dragscroll/_page/examples/no-parameters.svelte	emmet.txt
+0 words
+
+=== 33 sites/docs/src/packages/dragscroll/_page/examples/option-axis.svelte	emmet.txt
+6 words
+15:15 1 c6f26be205e67993
+
+=== 1282 sites/docs/src/packages/dragscroll/docs.md.svelte	emmet.txt
+261 words
+19:8 1 fefe2996e7bb187b
+23:8 1 f59145bdd3b5c1d2
+32:51 1 617c82d5e2818fe6
+36:8 1 96e2182c109bcfca
+36:10 20 1ff37ead52670981
+36:135 1 dcfea35574e93a18
+36:156 1 a26ada1539cc4f1a
+40:51 1 4c0c694160fcdf69
+40:80 1 2390210e06e79118
+43:17 1 bdfd1621968dcedd
+45:40 1 38df8bcb80050723
+45:88 1 f5112d1b3d1ec8c2
+45:103 1 e0777524b33823c9
+45:125 1 77597a09c3e6fb6e
+45:137 1 8778a25b7973d645
+49:49 1 c9fcdaf01327b457
+49:74 1 c1dfb743818b8e65
+54:115 1 52bca648e19de6b7
+54:174 1 526191e423574cff
+54:182 1 d83cf3a6d52942c6
+54:293 1 49f1b81eae928e62
+54:308 1 6392bfead7477745
+54:320 1 a44fa18bfc2f7acb
+56:35 1 3f258d5dae50aae5
+63:50 1 4db5d810a8f437cd
+63:59 1 b37c29e689ca9262
+63:69 1 51aec82769ffc6ad
+63:130 1 84734bfe6fa96160
+63:139 1 7d1b56e32fe28d76
+63:166 1 2647164a996fe035
+63:182 1 963683376bb122f8
+63:205 1 7ab7e00391871823
+65:36 1 1602bbfae6fd88d7
+71:8 1 9910f024f67cc703
+71:10 20 779d26bf3f8f8fd8
+71:43 1 420e06aec16aa286
+71:152 1 18dab350915d0d6c
+71:225 20 f1418f1f3feb5209
+71:265 1 28a653dddf711e70
+73:2 36 5f2627c69a636730
+73:6 1 e08d82ba2f9bd205
+73:35 1 df1c721c25988a81
+73:166 1 284e1fcd80f87417
+73:175 1 f320e26554bb0136
+73:199 1 aaf444ece8988358
+73:219 1 e35720bb7abea218
+77:2 2 a77fb722dc85e599
+77:13 20 1d29634a72ce377f
+77:43 1 72a65957daafa00b
+77:74 20 39e0b864649929c3
+
+=== 8 sites/docs/src/packages/inline-svg/_page/examples/action.svelte	emmet.txt
+0 words
+
+=== 53 sites/docs/src/packages/inline-svg/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 8 sites/docs/src/packages/intersect/_page/examples/event-intersect.svelte	emmet.txt
+1 words
+
+=== 8 sites/docs/src/packages/intersect/_page/examples/event-intersectonce.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/intersect/_page/examples/initialization-options.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/intersect/_page/examples/quick-start.svelte	emmet.txt
+0 words
+
+=== 1717 sites/docs/src/packages/intersect/docs.md.svelte	emmet.txt
+273 words
+11:25 1 e3349057af7e9107
+11:93 2 9cc98c13401c93c7
+11:101 5 45a5a5dcc99017ae
+11:113 3 db781e3f1411fe7a
+11:115 20 364427715ce07406
+11:147 1 6c5378c5c8d49573
+11:167 1 50fdd980ec97753c
+11:178 38 216f6ff2ee2a4edc
+22:8 1 d51ea9010ad65b78
+26:8 1 dbe24f2c26fe4d89
+39:8 1 c60c43473b25eaa0
+39:10 20 45d48ea237ebef8d
+39:77 1 5eb673375a6f2bab
+39:80 1 f9e9f1a74c364c51
+39:95 1 fa10e832e50ece77
+41:49 1 414b8ff4075f2bef
+41:74 1 924495a3abc5f8ce
+46:15 1 a7ee1e267eda1ca2
+46:22 20 708716d2113eec9e
+46:36 1 7d7b388382523819
+46:65 36 d8bb087de07579cc
+46:90 38 0cc43b84478e4eb3
+46:174 1 ff13a3d383c544c5
+46:204 1 2d3af0619ea74d1b
+46:208 1 fc39d8aaf3a29772
+48:60 1 34d9b2dfa946bcfc
+48:96 1 c77a2fc6c7e130ae
+55:12 3 51193a7db86de79d
+55:16 1 f29c1dd4636b22e6
+55:42 1 e8bcbea9130abb72
+55:45 1 adef626a681cad60
+55:61 1 edc9ab380430295b
+55:78 1 8ef9951b62d8dcdf
+55:96 1 769dc02ef5f3cc92
+55:121 38 3486f260d30e1cbb
+59:38 1 d977712f5880fa79
+59:101 1 bf9d6aba66e7358f
+59:109 1 fd3ab83311bf552b
+59:122 36 981ac75ff7704925
+59:126 1 8bc756977f5132c8
+59:149 1 d501732be877000a
+66:26 9 bea518e2836084ef
+66:48 36 d9861196166f7556
+66:56 1 eb48c58e78d1c77f
+66:63 1 68fc9bc79959e231
+67:18 1 fe1f5204621cb152
+67:23 4 68b1bdbf9058b8d4
+67:70 1 47a15193d48bd9f5
+72:53 1 574feaded90025d1
+72:82 1 5ba464c302a27df4
+77:13 1 491ba7152407b9c6
+77:31 1 9de209228e078c81
+77:79 1 5dad499385512c64
+77:102 1 10dc77c21dc1162b
+77:163 1 8a70e5f97490cb94
+77:167 3 570bb9cd84864e59
+77:177 1 a8598336ec0dab80
+77:201 1 e6c5dbe9e7352da5
+77:209 36 aac2a01b9f430ddc
+77:213 1 da6f682e44fd253c
+81:68 1 c5a20fab764a0bdc
+81:76 1 0123f88523f9dd4c
+85:57 1 511a65cfba2a411b
+85:91 1 fa6c3e98850ba1a4
+90:25 36 57f328b742d0ecb0
+107:23 1 3b0f6d1168e5f20e
+108:14 1 6d32a07aa459c34b
+
+=== 33 sites/docs/src/packages/lockscroll/_page/examples/quick-start.svelte	emmet.txt
+4 words
+10:83 1 88d679a0ceebd352
+
+=== 562 sites/docs/src/packages/lockscroll/_page/examples/scroll-container.svelte	emmet.txt
+100 words
+7:24 3 718a5941073da05b
+7:38 1 fac3f779b33efc90
+12:10 1 2e5480ed7d9a5133
+12:16 1 009a997bae4d26b3
+12:29 1 77fba32961144086
+12:38 1 16812b4ba8973de5
+12:56 4 19daa0b8f10e0b47
+12:63 1 16d52421bb9e5b30
+13:18 1 bf3b4c2163124a97
+13:37 1 6fdcb9ae43bb1034
+13:48 38 1707283c0277ddbd
+13:68 4 8b8e4b5f0c6d89db
+13:83 1 edc9892330e1bc1e
+14:28 20 45e2296f102d8b7a
+14:70 20 6c36411136931900
+15:40 9 5f8c5a83876d78d4
+15:49 1 1525911bcf211f5b
+16:47 36 c8a38ff21464e568
+16:51 1 796fe52b36830bdf
+16:66 1 c15547396d984e65
+17:19 1 24c15dd2e51301b5
+18:40 1 03a86c420ec5f48e
+
+=== 8 sites/docs/src/packages/lockscroll/_page/examples/svelte-rune.svelte	emmet.txt
+4 words
+
+=== 108 sites/docs/src/packages/lockscroll/docs.md.svelte	error.txt
+`<svelte:body>` tags cannot be inside elements or blocks
+https://svelte.dev/e/svelte_meta_invalid_placement
+
+=== 212 sites/docs/src/packages/modal/docs.md.svelte	emmet.txt
+61 words
+8:32 36 5d28552bcf1491de
+8:116 1 d3f8b6ae0fdef405
+8:118 20 e9770870fd98167a
+8:208 1 2e3c617d41fa07e7
+10:29 36 1800404bc97b6fef
+10:33 1 dc54fc4afd6dea2b
+10:182 1 753b34f82ce19669
+12:10 1 ac235a0072a71905
+
+=== 8 sites/docs/src/packages/movable/_page/examples/handle.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/movable/_page/examples/ignore.svelte	emmet.txt
+1 words
+
+=== 105 sites/docs/src/packages/movable/_page/examples/limit-ancestor.svelte	emmet.txt
+12 words
+7:37 1 d35fbaa3442d2de9
+7:58 9 3cbd01688f0797bc
+7:74 1 be09034995eab83e
+12:5 1 2edd8786c1e2b9e8
+
+=== 31 sites/docs/src/packages/movable/_page/examples/limit-delta.svelte	emmet.txt
+1 words
+5:4 1 32364c64881b5294
+
+=== 31 sites/docs/src/packages/movable/_page/examples/limit-screen.svelte	emmet.txt
+1 words
+8:4 1 7ad1d14dc28b51a9
+
+=== 31 sites/docs/src/packages/movable/_page/examples/limit-single-axis.svelte	emmet.txt
+1 words
+8:4 1 7ad1d14dc28b51a9
+
+=== 8 sites/docs/src/packages/movable/_page/examples/quick-start.svelte	emmet.txt
+0 words
+
+=== 53 sites/docs/src/packages/movable/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 149 sites/docs/src/packages/noti/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 32 sites/docs/src/packages/popover/_page/examples/quick-start.svelte	emmet.txt
+8 words
+7:8 15 589d72a7e14bcca7
+
+=== 8 sites/docs/src/packages/popover/_page/examples/tooltip/HintedText.svelte	emmet.txt
+0 words
+
+=== 34 sites/docs/src/packages/popover/_page/examples/tooltip/usage.svelte	emmet.txt
+15 words
+12:57 4 48876bf5ad7b80ef
+
+=== 53 sites/docs/src/packages/popover/docs.md.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 8 sites/docs/src/packages/preaction/_page/examples/demo.svelte	emmet.txt
+5 words
+
+=== 149 sites/docs/src/packages/preaction/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 53 sites/docs/src/packages/preprocess-auto-slug/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 53 sites/docs/src/packages/preprocess-external-link/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 53 sites/docs/src/packages/preprocess-inline-svg/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 8 sites/docs/src/packages/qr/_page/examples/img-action.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/qr/_page/examples/img-background-fill.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/qr/_page/examples/img-component-with-snippet.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/qr/_page/examples/img-component.svelte	emmet.txt
+0 words
+
+=== 33 sites/docs/src/packages/qr/_page/examples/img-headless.svelte	emmet.txt
+3 words
+19:61 1 2ca1bf4f37021c5c
+
+=== 8 sites/docs/src/packages/qr/_page/examples/svg-action.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/qr/_page/examples/svg-component-with-snippet.svelte	emmet.txt
+0 words
+
+=== 8 sites/docs/src/packages/qr/_page/examples/svg-component.svelte	emmet.txt
+0 words
+
+=== 33 sites/docs/src/packages/qr/_page/examples/svg-headless.svelte	emmet.txt
+3 words
+12:65 1 0294527855e2e799
+
+=== 53 sites/docs/src/packages/qr/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 9 sites/docs/src/packages/resize/_page/examples/example.svelte	emmet.txt
+11 words
+
+=== 149 sites/docs/src/packages/resize/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 149 sites/docs/src/packages/shortcut/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 8 sites/docs/src/packages/swipeable/_page/examples/demo.svelte	emmet.txt
+7 words
+
+=== 149 sites/docs/src/packages/swipeable/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 149 sites/docs/src/packages/toc/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 213 sites/docs/src/packages/tooltip/docs.md.svelte	emmet.txt
+47 words
+2:32 36 7c2b17e739a22bdb
+2:104 1 40c401a99c6bf07a
+2:106 20 25a73ae6364a645a
+2:246 36 986b91cef38f473f
+2:258 36 15e92ed8fb1fd699
+2:296 3 c226b475756e0eb5
+2:323 36 3d3266d269150ba1
+2:342 1 1cc055549fa76b8e
+
+=== 62 sites/docs/src/routes/(site)/+layout.svelte	emmet.txt
+21 words
+174:43 36 6b9b123a719fff64
+178:14 1 90099970d20bbaf4
+
+=== 668 sites/docs/src/routes/(site)/docs/+page.md.svelte	emmet.txt
+166 words
+10:11 1 e282648bcc89ff80
+10:14 1 24c09ea8ed1266da
+10:16 20 c31bba777f46b8b5
+11:56 3 dbd16aec4db52d38
+16:56 1 a0545c052d0f12ff
+16:96 1 2ac7cfba2272fd24
+16:134 3 1043b16911167e0c
+16:148 1 812bb90782e48399
+59:8 1 d6499005a65052a3
+59:18 20 4ca019c6ba4977e8
+63:9 38 3ab55de74790afda
+63:30 20 538c732232344b27
+63:37 9 be0d38b1867ce81b
+63:41 3 9b4d5457b887c9b5
+63:61 45 7e2b4bca14f23100
+63:77 45 dec3715c27dbe1c3
+63:108 36 648e795e64b25533
+64:3 45 97e3f4ef127562c2
+64:39 3 49899eb42aa126e7
+65:3 45 508c4d60f25e5c3d
+67:3 3 c1fa2f3e5289bae7
+67:20 20 8b2615353b143b66
+68:6 20 13175245e9303986
+68:65 1 5ce09ddee3e78408
+68:79 2 da4d457baf595acf
+68:91 1 8fcb7a4b61229edb
+
+=== 9 sites/docs/src/routes/(site)/docs/[id=pkg]/+page.svelte	emmet.txt
+14 words
+
+=== 961 sites/docs/src/routes/(site)/docs/architecture/+page.md.svelte	emmet.txt
+188 words
+2:19 1 e6971155bf05b78c
+2:54 1 d6d7bb3b00c34204
+2:62 1 61145be5c71814fc
+2:76 1 fff1e35de963b65a
+4:33 1 4fdb1359d378ec08
+4:53 1 98aebe48f575c439
+4:66 1 c52c39e5dc07d2fd
+4:81 20 900d12895af6c485
+4:94 1 8c965f705b9b49eb
+5:57 1 6575efdefb8a30f8
+5:65 1 8417c023adaf045d
+5:119 1 6e23361cefc6de1e
+5:157 3 7a833a3611626bda
+6:41 1 4eb94fa41815971a
+6:62 1 9facf8dad7897c24
+6:67 1 4e31841cc73435ad
+6:71 3 668e40bfee186ef7
+6:76 1 ec7558954f93f1dc
+8:14 1 62d4a77107ca2bb0
+8:57 1 5d3d220229cd1069
+8:158 1 3ac16dee22cfa486
+8:238 1 ec28297fe886a7b0
+8:269 1 98a04001a79efbcf
+10:3 1 3319ad6ab323a98d
+10:26 1 5fa56856592a7754
+10:77 20 904ece7c4849b3ac
+10:101 1 ca43ace38a196a4f
+10:104 36 ed59d88a0aafb419
+10:108 1 9876dc3d2e9837ea
+10:166 36 628e81ec1e8af18b
+10:202 15 39b6352bb05da19d
+10:219 1 ee7ead0165eb9eea
+10:255 1 cc34d014cafd5c8e
+10:267 2 38f14a10a66afe40
+10:308 45 25f0ca29606c3a95
+10:371 2 c5a285b16f19ce74
+10:373 45 7247c1ed4933c0b3
+10:387 20 d7230b84cc81945a
+
+=== 1200 sites/docs/src/routes/(site)/docs/contributing/+page.md.svelte	emmet.txt
+199 words
+2:9 4 a2056557cfff2fc8
+2:12 1 725ef667e898bb0a
+2:32 1 14f6f5a4d611db8a
+2:36 1 714e3b3ca1fd0334
+2:79 1 301621f6b3303309
+2:93 1 517e343708667b07
+4:7 1 caff92cf72e62cc5
+6:6 8 e7ce88ce904c963e
+6:11 1 500f0e57428cc4e1
+6:15 1 5948d88711d9f61f
+6:94 2 3d8eed07273ad110
+6:149 1 d6608ab51051fcbf
+6:254 20 3cb11b3047713602
+10:5 1 d6ac56067c6675b7
+10:24 3 bbdeed299b975b09
+10:35 9 ea3a3ac13328ba44
+10:42 45 132e061f0869b007
+10:179 3 212bd2113c64bd11
+12:4 20 afdcd182c6520a92
+15:25 45 4b9a25892430b67e
+15:40 19 8d65e798bb9f20d9
+15:48 45 599472e699f5706f
+15:81 3 522df58f2bdb2e70
+15:95 1 1349c50c062972a0
+15:107 9 8b2e94951aa2cc01
+15:119 1 05f02fae35b032e9
+15:122 1 7a94c88fbeb82b5b
+15:160 9 d6f7ada802b5b6c3
+15:186 1 c1bc940da43777df
+15:214 9 68ab55d7e5c952f1
+15:217 2 b9c42f510536b159
+15:252 1 d2a352a2e356eb63
+15:276 15 c98be83ffa09cb7e
+15:310 5 48622fbfa4ef1f5c
+15:351 15 440dc4b91b6ecf8f
+15:358 20 6d12345c53e62552
+17:27 1 8f353461f4d04d4b
+17:35 15 97ebd78bd9aa31b0
+17:43 1 376a092291490065
+25:2 2 409b127f38fdcd8e
+25:10 5 fa1f6745ca3cc64b
+25:19 36 ded0a1a33e90c272
+25:86 20 36f81a234f906096
+25:100 3 976bf4320b319368
+25:120 36 52e4f8d1423eb9a9
+25:135 45 fc474ddf47911822
+25:148 20 e3bec0bbb8bc419e
+
+=== 152 sites/docs/src/routes/(site)/docs/guidelines/+page.md.svelte	error.txt
+Expected a valid element or component name. Components must have a valid variable name or dot notation expression
+https://svelte.dev/e/tag_invalid_name
+
+=== 33 sites/docs/src/routes/(site)/search/+page.svelte	emmet.txt
+7 words
+45:47 9 6a2ad461caa95124
+
+=== 8 sites/docs/src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 35 sites/docs/src/routes/+page.svelte	emmet.txt
+11 words
+11:72 36 fd9d1ece1f3c19c1
+
+=== 357 sites/docs/src/routes/design/+page.svelte	emmet.txt
+31 words
+5:10 1 565fa90d9da6f9cc
+8:20 1 0a1dcdac1decd4a6
+29:7 1 3fac7e74b2d87404
+29:13 34 a1b0f68660363f81
+29:28 1 1486216c499f169b
+34:35 1 d9d836d5a4f8d86e
+42:34 1 3dc44fdc43f6175c
+42:38 9 cfb177e0be68ad3d
+51:14 1 0e034c74da7134dc
+58:14 1 56e6037d249ae1d2
+58:18 9 4a3c02a790d56f0e
+65:11 1 500c478dcf07e0f1
+73:11 1 9184cf68a841ce54
+73:15 9 04e8b1b7af9fde10
+
+=== 138 sites/docs/src/routes/design/button/+page.svelte	emmet.txt
+6 words
+31:56 15 9b533bbe9d6ef4f9
+37:22 15 9ec1d608b492b9d2
+44:56 15 c926366fb5cfd5af
+50:56 15 aa40bb71374998e9
+56:56 15 d0e1526f4981fab9
+
+=== 8 sites/docs/src/routes/design/callout/+page.svelte	emmet.txt
+0 words
+

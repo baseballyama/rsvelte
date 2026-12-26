@@ -7,7 +7,7 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_svelte_typescript_projection::{Unprojected, unprojected};
 use rsvelte_typescript_check::{
     Check, Documents, LanguageDiagnostics, MappedLanguage, MappedLanguages, TypeCheckers,
-    TypeScriptDocument, TypeScriptStandIn, TypeScriptView,
+    TypeScriptDocument, TypeScriptEnv, TypeScriptStandIn, TypeScriptView,
 };
 
 use crate::Configuration;
@@ -33,9 +33,6 @@ static PLUGIN: Plugin = Plugin {
 pub fn register(reg: &mut Registry, config: &Configuration) {
     reg.plugin(&PLUGIN);
     rsvelte_typescript_check::register_service(reg);
-    rsvelte_svelte_typescript_projection::register_artifacts(reg);
-    rsvelte_svelte_compile::register_validation(reg);
-    reg.artifact::<crate::compiler::Compiled>();
     reg.finish_task(Check {
         identifier: TASK,
         documents: Documents::Matching(rsvelte_svelte_syntax::matches),
@@ -64,6 +61,29 @@ pub fn register(reg: &mut Registry, config: &Configuration) {
             text: text.clone(),
         });
     }
+    register_views(reg, env);
+}
+
+/// Registers what [`rsvelte_typescript_check::InMemory`] reads of components.
+///
+/// Returns what they add to its project. `types` is the text of the svelte package's
+/// `types/index.d.ts`, which the project holds in `/node_modules/svelte` with the rest of the
+/// package's declarations.
+pub fn register_in_memory(reg: &mut Registry, types: String) -> Arc<TypeScriptEnv> {
+    let package = std::path::Path::new("/node_modules/svelte");
+    let env = Arc::new(environment::package_env(
+        package.join("types/index.d.ts"),
+        types,
+        Some(package.join("svelte-html.d.ts")),
+    ));
+    register_views(reg, Some(Ok(Arc::clone(&env))));
+    env
+}
+
+fn register_views(reg: &mut Registry, env: Option<Result<Arc<TypeScriptEnv>, String>>) {
+    rsvelte_svelte_typescript_projection::register_artifacts(reg);
+    rsvelte_svelte_compile::register_validation(reg);
+    reg.artifact::<crate::compiler::Compiled>();
     reg.provide::<TypeScriptView>("svelte", rsvelte_svelte_syntax::matches, move |context| {
         typescript_view(context, env.as_ref())
     });

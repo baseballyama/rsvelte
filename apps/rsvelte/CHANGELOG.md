@@ -1,5 +1,26 @@
 # @rsvelte/rsvelte
 
+## 0.12.0
+
+### Minor Changes
+
+- b2467be: `@rsvelte/rsvelte/check-files` type checks a project in a browser. `checkFiles()` takes the files of
+  the project as texts and resolves to the findings of `rsvelte typecheck`. It needs the package
+  `@tsrs/wasm`.
+- e3cfda8: `@rsvelte/rsvelte/format` and `@rsvelte/rsvelte/lint` now run in a browser. They share one
+  WebAssembly module, apart from the compiler's, so a page that only compiles downloads no more than
+  before. `jsPlugins` and `sortTailwindcss` need Node, and give an error in a browser.
+- 4ddd8f8: rsvelte now targets Svelte 5.63.0. The compiler reads the new `$state.deep` and `$derived.deep` runes, evaluates a destructuring pattern from left to right, and binds `focused` on `<svelte:window>`, `<svelte:document>` and `<svelte:body>`. It rejects `await` in the binding pattern of a block or a derived. `rsvelte lint` and the compiler warn about `<audio>` and `<video>` that start by themselves with sound.
+
+### Patch Changes
+
+- 0c668ba: `compile` and `ts.compile` keep the quotes of each directive, as svelte and TypeScript do. In a `.svelte.ts` module, a string that opens a namespace after the type erasure prints as a directive.
+- 4b6a5d1: `compile` prints parentheses where svelte prints them. A literal before a property access or call gets a pair, such as `("a").length`. A directive prints bare wherever it lands. Erasing a type assertion around an optional chain joins the chain to the link after it. `ts.compile` keeps a string statement as written, keeps the pair a comment needs after `return`, and puts a space before a tagged template's template.
+- 5c12bce: `lint` and `typecheck` use less memory. On Linux, `lint` no longer asks for 2 MB pages: on 16 threads it held 57 MiB instead of 225 MiB for `shadcn-svelte`. `typecheck` now starts at most 2 type checker processes instead of 4, which took about 40% off its peak. To use more, set `processes` in the options of `typescript.check`.
+- aaf9241: `svelte/no-navigation-without-resolve` no longer reports a safe link read from an array or object that the component also gives to a rune, as in `let team = $state(data.teams[0])`. The same holds for an object whose snippet it renders, as in `{@render item.icon?.()}`.
+- 61054b5: `typecheck` no longer reports TS7016 for an import that reaches the declaration of a package's component, such as `copy.svelte.d.ts`, when the project also reads the component itself. This affected the icons of `@tabler/icons-svelte`.
+- 61054b5: `typecheck` no longer runs the content mappers that the project's `tsconfig.json` names or inherits, such as the `@sveltejs/ts-content-mapper` that svelte-check needs with TypeScript 7.1. A project with that setting was slow to check, because the mapper read each component a second time.
+
 ## 0.11.0
 
 ### Minor Changes
