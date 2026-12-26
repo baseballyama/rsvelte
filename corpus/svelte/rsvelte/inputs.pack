@@ -35846,6 +35846,40 @@ plain text with no script, no markup elements and no expressions
 
 <p>{i.label}{i.describe()}{m.id}{c}{t}{n ?? 0}</p>
 
+=== 300 pattern/adversarial/typescript/ts-enum-constant-read-before-declaration.svelte.ts	svelte-module-ts	runes	-
+export const now = (() => {
+	enum E {
+		A = c,
+		B,
+	}
+	return E;
+})();
+
+export const later = () => {
+	enum E {
+		A = c,
+		B,
+	}
+	return E;
+};
+
+export class K {
+	static s = (() => {
+		enum E {
+			A = c,
+		}
+		return E;
+	})();
+	x = (() => {
+		enum E {
+			A = c,
+		}
+		return E;
+	})();
+}
+
+const c = 1;
+
 === 157 pattern/adversarial/typescript/ts-enum-namespace-module.svelte.ts	svelte-module-ts	runes	-
 export enum Level {
 	Low = 1,
