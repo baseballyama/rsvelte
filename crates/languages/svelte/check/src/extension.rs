@@ -15,7 +15,7 @@ pub static EXTENSION: Extension = Extension {
 };
 
 /// The content mapper that projects every component, including one a package ships.
-const MAPPER: &str = "rsvelte-svelte-content-mapper";
+const MAPPER: &str = "rsvelte-content-mapper";
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]

@@ -27,7 +27,8 @@ crates/
 │   ├── svelte_to_vue_vapor/   Svelte compiled for the Vue Vapor runtime
 │   └── vue_to_svelte/         Vue compiled for the Svelte runtime
 └── hosts/                     run plugins: command_line, browser; see hosts/README.md
-    └── configuration_loading/ loads configuration files, for hosts only
+    ├── configuration_loading/ loads configuration files, for hosts only
+    └── content_mapper/        the content mapper rsvelte ships, for every language's documents
 ```
 
 Each crate under `languages/` takes the name `rsvelte_<language>_<directory>`, with `css` spelled
