@@ -458,14 +458,14 @@
 		}
 	},
 	"instructions": {
-		"arm64-linux": 5831789300
+		"arm64-linux": 5831830602
 	},
 	"load_instructions": {
-		"arm64-linux": 201198384
+		"arm64-linux": 201206428
 	},
 	"instruction_sample": {
 		"every": 20,
-		"documents": 2637,
-		"source_bytes": 3017646
+		"documents": 2638,
+		"source_bytes": 3017716
 	}
 }
