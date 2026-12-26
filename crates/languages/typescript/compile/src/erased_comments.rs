@@ -28,8 +28,7 @@ pub struct ErasedComments {
     declarations: Vec<Span>,
     /// The starts of the erased first statements of the file and of the function bodies.
     bodies: Vec<u32>,
-    /// The erased types in kept code that no other erased type holds, and the insides of empty
-    /// class bodies.
+    /// The erased types in kept code that no other erased type holds.
     types: Vec<Span>,
     /// The ends of the opening brackets whose comment on the same line TypeScript leaves out.
     opens: Vec<u32>,
@@ -183,11 +182,6 @@ impl<'a> Visit<'a> for ErasedComments {
     fn visit_class_body(&mut self, it: &ClassBody<'a>) {
         self.opens.push(it.span.start + 1);
         self.class_ends.push(it.span.end - 1);
-        // TypeScript prints an empty class body without what lies between its braces.
-        if it.body.is_empty() {
-            self.types
-                .push(Span::new(it.span.start + 1, it.span.end - 1));
-        }
         walk::walk_class_body(self, it);
     }
 

@@ -63,7 +63,10 @@ fn a_typescript_module_drops_the_comments_its_emit_does_not_print() {
         // Before a class's closing brace on its own line, but not after a member on its line.
         ("export class C {\n\tm() {}\n\t// end\n}\n", vec![]),
         ("export class C {\n\tx = 1;\n\t/* end */ }\n", vec![]),
-        ("export class C { /* empty */ }\n", vec![]),
+        // A stray `;` leaves no trace in the tree, and TypeScript keeps a comment beside it.
+        ("export class C { ; /* c */ }\n", vec!["/* c */"]),
+        ("export class C { ; // c\n}\n", vec!["// c"]),
+        ("export class C {\n\t/* a */ ;\n}\n", vec!["/* a */"]),
         ("export class C { x = 1; /* c */ }\n", vec!["/* c */"]),
         ("export class C { m() {} /* c */ }\n", vec!["/* c */"]),
         ("export class C {\n\tx = 1; /* c */ }\n", vec!["/* c */"]),
