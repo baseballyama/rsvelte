@@ -483,7 +483,7 @@ fn a_typescript_module_is_erased_before_it_is_analyzed() {
     ] {
         assert_eq!(body(source, Target::Client), client, "{source:?}");
     }
-    // Nothing binds the name the import would have.
+    // Nothing binds the name the import would have, so acorn refuses the export.
     for source in [
         "import A = require('x'); export { A };",
         "export import A = require('x'); export { A };",
@@ -491,7 +491,7 @@ fn a_typescript_module_is_erased_before_it_is_analyzed() {
     ] {
         let output = output("a.svelte.ts", source, Target::Client);
         let codes: Vec<_> = output.diagnostics.iter().map(|d| &*d.code).collect();
-        assert_eq!(codes, ["export_undefined"], "{source:?}");
+        assert_eq!(codes, ["js_parse_error"], "{source:?}");
     }
     // A namespace and an enum in TypeScript's form; an import of a module in a namespace goes.
     for (source, client) in [
@@ -594,3 +594,4 @@ mod acorn_typescript;
 mod ambient_enums;
 mod erased_errors;
 mod namespace_exports;
+mod undefined_exports;
