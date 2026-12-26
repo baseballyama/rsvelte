@@ -163,8 +163,10 @@ impl<'a> Template<'a> {
         if matches!(tag, Tag::Regular | Tag::Dynamic) {
             self.validate_element(at, tag, name, attributes, slot_owner);
             let mut found = Vec::new();
-            a11y::check_element(
+            self.found.by_target |= a11y::check_element(
                 component,
+                self.context.resolution,
+                self.context.server,
                 source,
                 name,
                 span,

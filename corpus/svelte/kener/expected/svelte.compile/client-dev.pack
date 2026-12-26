@@ -35046,7 +35046,7 @@ export default function DocsPageNavigation($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 15974 src/routes/(docs)/docs/DocsSearch.svelte	js
+=== 15985 src/routes/(docs)/docs/DocsSearch.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -35337,7 +35337,7 @@ export default function DocsSearch($$anchor, $$props) {
 
 											$.add_svelte_meta(
 												() => $.each(node_7, 17, () => Object.entries($.get(groupedResults)), ([group, groupResults]) => group, ($$anchor, $$item) => {
-													var $$array = $.derived(() => $.to_array($.get($$item), 2));
+													let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 													let group = () => $.get($$array)[0];
 
 													group();

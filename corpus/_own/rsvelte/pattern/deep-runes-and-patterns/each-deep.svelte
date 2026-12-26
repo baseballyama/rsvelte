@@ -1,0 +1,1 @@
+{#each foo as { a = $state.deep({}) }}{a}{/each}{#await foo then { b = $state.deep({}) }}{b}{/await}{#snippet s({ c = $state.deep({}) }, d = $state.deep({}))}{c}{d}{/snippet}

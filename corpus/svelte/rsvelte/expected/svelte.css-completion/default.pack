@@ -7792,6 +7792,92 @@ https://svelte.dev/e/element_invalid_closing_tag
 
 === 0 pattern/declared-legacy-props.svelte	completion.txt
 
+=== 0 pattern/deep-runes-and-patterns/assign-pattern.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/await-state-in-default.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/bind-this-member.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/catch-await.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-chain.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-writes.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/const-tag-decl.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-const.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-decl.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-expr.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-refs.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-async-default.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-destructure.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-async-default.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-await.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-deep.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-rune.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-state-in-default.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-store.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/focused-bindings.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/media-autoplay.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/media-track-kinds.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/needs-context-await.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/needs-context.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/nested-destructure.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/rune-as-argument.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/snippet-defaults.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/snippet-rune.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/state-in-order.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/then-await.svelte	completion.txt
+
+=== 0 pattern/deep-runes-and-patterns/ts-deep.svelte	completion.txt
+
 === 53 pattern/deferred-interface-body-error.svelte	error.txt
 Expected token }
 https://svelte.dev/e/expected_token
@@ -11717,6 +11803,8 @@ https://svelte.dev/e/block_unclosed
 === 0 pattern/ts-class-generator-method-overload.svelte	completion.txt
 
 === 0 pattern/ts-class-generator-method-signature.svelte	completion.txt
+
+=== 0 pattern/type-keyword-declaration-names.svelte	completion.txt
 
 === 0 pattern/typescript-assertion-write-targets.svelte	completion.txt
 

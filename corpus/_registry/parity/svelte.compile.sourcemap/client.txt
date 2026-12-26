@@ -1,4 +1,4 @@
-# svelte.compile.sourcemap/client: 31809 match
+# svelte.compile.sourcemap/client: 31838 match
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	official-rejected
@@ -1662,7 +1662,6 @@ svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/an_optional_class_memb
 svelte/rsvelte-tests-core-2/nested_assignment_destructure_2186/a_nested_rest_excludes_from_the_nested_base/cab68fe06c3112b6.svelte	unexpected
 svelte/rsvelte-tests-core-2/nested_assignment_destructure_2186/a_nested_store_target_is_lowered_in_the_sequence/071bec686be5931e.svelte	unexpected
 svelte/rsvelte-tests-core-2/nested_assignment_destructure_2186/an_identifier_rhs_lowers_to_a_sequence/38393bda2fde7ceb.svelte	unexpected
-svelte/rsvelte-tests-core-2/nested_assignment_destructure_2186/defaults_nest_on_both_sides/5d1d047d44253b76.svelte	unexpected
 svelte/rsvelte-tests-core-2/nested_assignment_destructure_2186/defaults_nest_on_both_sides/c000696f340529c0.svelte	unexpected
 svelte/rsvelte-tests-core-2/number_of_bigint_3654/the_operators_still_refuse_a_bigint/0e1a967c0600006c.svelte	skipped
 svelte/rsvelte-tests-core-2/on_directive_attribute_header/plain_string_event_handler_remains_invalid/5f02410e51f6b513.svelte	official-rejected
@@ -3876,6 +3875,22 @@ svelte/rsvelte/pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	off
 svelte/rsvelte/pattern/css/attribute-selector-value-escapes.svelte	skipped
 svelte/rsvelte/pattern/css/empty-declaration.svelte	official-rejected
 svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte	official-rejected
+svelte/rsvelte/pattern/deep-runes-and-patterns/assign-pattern.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/catch-await.svelte	official-rejected
+svelte/rsvelte/pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	official-rejected
+svelte/rsvelte/pattern/deep-runes-and-patterns/class-writes.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/derived-await-pattern.svelte	official-rejected
+svelte/rsvelte/pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	official-rejected
+svelte/rsvelte/pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	official-rejected
+svelte/rsvelte/pattern/deep-runes-and-patterns/derived-deep-placement.svelte	official-rejected
+svelte/rsvelte/pattern/deep-runes-and-patterns/each-await.svelte	official-rejected
+svelte/rsvelte/pattern/deep-runes-and-patterns/each-rune.svelte	official-rejected
+svelte/rsvelte/pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	official-rejected
+svelte/rsvelte/pattern/deep-runes-and-patterns/rune-as-argument.svelte	official-rejected
+svelte/rsvelte/pattern/deep-runes-and-patterns/snippet-rune.svelte	official-rejected
+svelte/rsvelte/pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	official-rejected
+svelte/rsvelte/pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	official-rejected
+svelte/rsvelte/pattern/deep-runes-and-patterns/then-await.svelte	official-rejected
 svelte/rsvelte/pattern/deferred-interface-body-error.svelte	official-rejected
 svelte/rsvelte/pattern/each-comment-without-as.svelte	official-rejected
 svelte/rsvelte/pattern/each-parenthesized-without-as.svelte	official-rejected

@@ -1094,14 +1094,14 @@
 === 149 dollar_props_binding_3192/an_unrelated_dollar_dollar_name_is_untouched/8a3abe45512b2ac5.svelte	js.map
 {"version":3,"mappings":";;qDACA,CAAC;CAAO,SAAS,CAAC,CAAC,WAAW,EAAE,CAAC;EAAC,MAAM,CAAC,WAAW,CAAC;CAAC,CAAC;;gCACnD,CAAC,CAAC,CAAC,CAAC;AADuD,CAAC"}
 
-=== 71 dollar_props_binding_3192/each_item_read_is_renamed/d92b90ba1f8fb787.svelte	js.map
-{"version":3,"mappings":";;;;;wCACO,CAAC,CAAC,CAAC;;;MAAI,OAAO;;;;;;"}
+=== 62 dollar_props_binding_3192/each_item_read_is_renamed/d92b90ba1f8fb787.svelte	js.map
+{"version":3,"mappings":";;;;;wCACO,CAAC,CAAC,CAAC;;;;;;;;;"}
 
 === 131 dollar_props_binding_3192/script_parameter_and_its_read_are_renamed_on_the_client/357d807117345746.svelte	js.map
 {"version":3,"mappings":";;qDACA,CAAC;CAAO,SAAS,CAAC,oBAAU,CAAC;EAAC,MAAM,mBAAS;CAAC,CAAC;;gCAC3C,CAAC,CAAC,CAAC,CAAC;AAD+C,CAAC"}
 
-=== 74 dollar_props_binding_3192/snippet_parameter_read_is_renamed_and_not_read_wrapped/fe951f21ace861f4.svelte	js.map
-{"version":3,"mappings":";;SACU,CAAC,aAAC,OAAO;;;;;CACV,CAAC,aAAC,CAAC;"}
+=== 64 dollar_props_binding_3192/snippet_parameter_read_is_renamed_and_not_read_wrapped/fe951f21ace861f4.svelte	js.map
+{"version":3,"mappings":";;SACU,CAAC;;;;;CACF,CAAC,aAAC,CAAC;"}
 
 === 135 duplicate_clause_table_3349/a_single_clause_of_each_kind_is_accepted/026cd28296109336.svelte	js.map
 {"version":3,"mappings":";;qDAAA,CAAC;KACI,GAAG,GAAG,EAAE;KAAE,CAAC;KAAE,CAAC;;;;;;EAEN,CAAC;;;;GAAsB,CAAC;+BAAE,CAAC;;;;;AADhC,CAAC"}
@@ -2582,17 +2582,17 @@
 === 123 globals_table_3617/the_unimplemented_entries_compute/ff346e48e783afcf.svelte	js.map
 {"version":3,"mappings":";;qDAAA,CAAC;CACA,KAAK,CAAC,CAAC,GAAG,MAAM,CAAC,YAAY,CAAC,EAAE,EAAE,EAAE,CAAC,CAAC;;;AAC/B,CAAC"}
 
-=== 27 globals_table_3617/two_shapes_stay_unfolded_on_purpose/181620c5ec25570d.svelte	error.txt
-Invalid code point 1114112
+=== 123 globals_table_3617/two_shapes_stay_unfolded_on_purpose/181620c5ec25570d.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;CACA,KAAK,CAAC,CAAC,GAAG,MAAM,CAAC,aAAa,CAAC,QAAQ,CAAC,CAAC;;gCAEtC,CAAC;AADG,CAAC"}
 
-=== 22 globals_table_3617/two_shapes_stay_unfolded_on_purpose/90b344717c29bda3.svelte	error.txt
-Invalid code point -1
+=== 128 globals_table_3617/two_shapes_stay_unfolded_on_purpose/90b344717c29bda3.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;CACA,KAAK,CAAC,CAAC,GAAG,MAAM,CAAC,aAAa,CAAC,CAAC,CAAC,CAAC,CAAC;;gCAEhC,CAAC;AADG,CAAC"}
 
 === 113 globals_table_3617/two_shapes_stay_unfolded_on_purpose/b92ebc973a8bd640.svelte	js.map
 {"version":3,"mappings":";;qDAAA,CAAC;CACA,KAAK,CAAC,CAAC,GAAG,MAAM,CAAC,YAAY,CAAC,MAAM,CAAC,CAAC;;;AAC/B,CAAC"}
 
-=== 23 globals_table_3617/two_shapes_stay_unfolded_on_purpose/f971de0d0c72cc7f.svelte	error.txt
-Invalid code point 1.5
+=== 123 globals_table_3617/two_shapes_stay_unfolded_on_purpose/f971de0d0c72cc7f.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;CACA,KAAK,CAAC,CAAC,GAAG,MAAM,CAAC,aAAa,CAAC,GAAG,CAAC,CAAC;;gCAEjC,CAAC;AADG,CAAC"}
 
 === 87 handler_comment_only_body/a_capture_handler_keeps_a_comment_that_is_its_whole_body/3e4d41d028f69f44.svelte	js.map
 {"version":3,"mappings":";;qDAAA,CAAC;CACA,GAAG,CAAC,CAAC,GAAG,CAAC,CAAC;;;AACH,CAAC"}
@@ -4580,8 +4580,8 @@ Invalid code point 1.5
 === 32 number_of_bigint_3654/the_folded_value_composes/af2f23194c7e58b5.svelte	js.map
 {"version":3,"mappings":";;;;"}
 
-=== 60 number_of_bigint_3654/the_operators_still_refuse_a_bigint/0e1a967c0600006c.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 52 number_of_bigint_3654/the_operators_still_refuse_a_bigint/0e1a967c0600006c.svelte	js.map
+{"version":3,"mappings":";;;gCAAI,EAAE,GAAG,CAAC;"}
 
 === 32 on_directive_attribute_header/unicode_name_comments_and_modifiers_preserve_attribute_header/dac2e707703ddfd0.svelte	js.map
 {"version":3,"mappings":";;;;"}

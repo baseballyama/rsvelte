@@ -70547,7 +70547,7 @@ export default function _layout($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
-=== 5355 src/routes/+page.svelte	js
+=== 5366 src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -70589,7 +70589,7 @@ export default function _page($$anchor, $$props) {
 	var div_1 = $.child(div);
 
 	$.each(div_1, 21, () => Object.entries($$props.data.componentsMeta.directoriesBreakdown), ([directory, { componentCount, stateBreakdown }]) => directory, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let directory = () => $.get($$array)[0];
 		let componentCount = () => $.get($$array)[1].componentCount;
 		let stateBreakdown = () => $.get($$array)[1].stateBreakdown;

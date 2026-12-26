@@ -1,4 +1,4 @@
-# svelte.compile/server-dev: 35193 match
+# svelte.compile/server-dev: 35235 match
 svelte/appwrite-console/src/lib/components/filters/parsedTagList.svelte	mismatch
 svelte/appwrite-console/src/lib/components/viewSelector.svelte	mismatch
 svelte/bits-ui/packages/bits-ui/src/lib/bits/utilities/portal/portal.svelte	mismatch
@@ -727,6 +727,8 @@ svelte/rsvelte/pattern/adversarial/bindings/bind-input-types.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/bindings/select-and-textarea-bindings.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/elements/form-control-shapes.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/runes/derived-dependency-shapes.svelte	mismatch
+svelte/rsvelte/pattern/deep-runes-and-patterns/derived-destructure.svelte	mismatch
+svelte/rsvelte/pattern/deep-runes-and-patterns/nested-destructure.svelte	mismatch
 svelte/rsvelte/pattern/issues/3194-strict-assign-eval.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3194-strict-bind-eval.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3194-strict-delete-local.svelte	js-equivalent

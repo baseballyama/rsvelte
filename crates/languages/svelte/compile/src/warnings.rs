@@ -10,6 +10,8 @@ use rsvelte_svelte_semantic::warnings::{self, Options};
 use rsvelte_svelte_semantic::{Analyzed, Lowered, Resolved};
 use rsvelte_svelte_syntax::Parsed;
 
+use crate::Target;
+
 /// `warnings.json`: what `compile(source, { runes: true })` returns as `warnings`.
 #[derive(Debug)]
 pub struct Warn;
@@ -18,46 +20,71 @@ pub struct Warn;
 pub(crate) const OPTIONS: Options = Options {
     runes: Some(true),
     custom_element: false,
+    server: false,
 };
+
+/// The warnings `compile` shows.
+#[derive(Debug, Default)]
+pub(crate) struct Shown {
+    client: Vec<Diagnostic>,
+    /// The server's, only where the target changes them.
+    server: Option<Vec<Diagnostic>>,
+}
+
+impl Shown {
+    pub(crate) fn of(&self, target: Target) -> &[Diagnostic] {
+        match (target, &self.server) {
+            (Target::Server, Some(server)) => server,
+            _ => &self.client,
+        }
+    }
+}
 
 /// What `compile` reports besides its output: the warnings it shows, or the error that stops it.
 #[derive(Debug)]
 pub(crate) struct Warned;
 
 impl Artifact for Warned {
-    type Output = Result<Vec<Diagnostic>, Diagnostic>;
+    type Output = Result<Shown, Diagnostic>;
 
     const NAME: &'static str = "svelte.compile.warnings";
 
     fn compute(context: &DocumentContext<'_>) -> Self::Output {
         let component = (context.get::<Parsed>().as_ref()).map_err(|error| (**error).clone())?;
         let Some(resolution) = context.get::<Resolved>().as_ref() else {
-            return Ok(Vec::new());
+            return Ok(Shown::default());
         };
         // The compile fails at parse time, before any warning.
         if let Some(error) = rsvelte_svelte_semantic::javascript_error::parse_error(resolution) {
             return Err(error);
         }
         let Some(compiler_syntax_tree) = context.get::<Lowered>().as_ref() else {
-            return Ok(Vec::new());
+            return Ok(Shown::default());
         };
         let analysis = if component.style.is_some() {
             context.get::<Analyzed>().as_ref()
         } else {
             None
         };
-        let found = warnings::warnings(
-            component,
-            compiler_syntax_tree,
-            resolution,
-            analysis,
-            context.source_text(),
-            Some(&context.document.path),
-            OPTIONS,
-        );
-        found
-            .first_error(component, false)
-            .map_or_else(|| Ok(found.compiled().cloned().collect()), Err)
+        let find = |server| {
+            warnings::warnings(
+                component,
+                compiler_syntax_tree,
+                resolution,
+                analysis,
+                context.source_text(),
+                Some(&context.document.path),
+                Options { server, ..OPTIONS },
+            )
+        };
+        let found = find(false);
+        if let Some(error) = found.first_error(component, false) {
+            return Err(error);
+        }
+        Ok(Shown {
+            client: found.compiled().cloned().collect(),
+            server: (found.by_target).then(|| find(true).compiled().cloned().collect()),
+        })
     }
 }
 
@@ -72,11 +99,13 @@ impl Task for Warn {
 
     fn run(&self, context: &DocumentContext<'_>, out: &mut TaskOutput) {
         match context.get::<Warned>() {
-            Ok(shown) if shown.is_empty() => {}
-            Ok(shown) => out.file(
-                "warnings.json",
-                json(shown, context.lines(LineBreaks::Newline)),
-            ),
+            Ok(shown) => match shown.of(Target::Client) {
+                [] => {}
+                shown => out.file(
+                    "warnings.json",
+                    json(shown, context.lines(LineBreaks::Newline)),
+                ),
+            },
             Err(error) => out.diagnostics.push(error.clone()),
         }
     }

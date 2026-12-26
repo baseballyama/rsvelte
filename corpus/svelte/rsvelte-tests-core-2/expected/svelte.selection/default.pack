@@ -12982,11 +12982,21 @@ https://svelte.dev/e/css_global_block_invalid_modifier_start
 3:6 3:3-3:6 3:0-3:10
 3:10 3:0-3:10
 
-=== 27 globals_table_3617/two_shapes_stay_unfolded_on_purpose/181620c5ec25570d.svelte	error.txt
-Invalid code point 1114112
+=== 109 globals_table_3617/two_shapes_stay_unfolded_on_purpose/181620c5ec25570d.svelte	selection.txt
+2:9 2:9-3:0
+3:0 2:9-3:0
+3:3 3:3-3:6 3:0-3:10
+3:4 3:4-3:5 3:3-3:6 3:0-3:10
+3:6 3:3-3:6 3:0-3:10
+3:10 3:0-3:10
 
-=== 22 globals_table_3617/two_shapes_stay_unfolded_on_purpose/90b344717c29bda3.svelte	error.txt
-Invalid code point -1
+=== 109 globals_table_3617/two_shapes_stay_unfolded_on_purpose/90b344717c29bda3.svelte	selection.txt
+2:9 2:9-3:0
+3:0 2:9-3:0
+3:3 3:3-3:6 3:0-3:10
+3:4 3:4-3:5 3:3-3:6 3:0-3:10
+3:6 3:3-3:6 3:0-3:10
+3:10 3:0-3:10
 
 === 109 globals_table_3617/two_shapes_stay_unfolded_on_purpose/b92ebc973a8bd640.svelte	selection.txt
 2:9 2:9-3:0
@@ -12996,8 +13006,13 @@ Invalid code point -1
 3:6 3:3-3:6 3:0-3:10
 3:10 3:0-3:10
 
-=== 23 globals_table_3617/two_shapes_stay_unfolded_on_purpose/f971de0d0c72cc7f.svelte	error.txt
-Invalid code point 1.5
+=== 109 globals_table_3617/two_shapes_stay_unfolded_on_purpose/f971de0d0c72cc7f.svelte	selection.txt
+2:9 2:9-3:0
+3:0 2:9-3:0
+3:3 3:3-3:6 3:0-3:10
+3:4 3:4-3:5 3:3-3:6 3:0-3:10
+3:6 3:3-3:6 3:0-3:10
+3:10 3:0-3:10
 
 === 231 handler_comment_only_body/a_capture_handler_keeps_a_comment_that_is_its_whole_body/3e4d41d028f69f44.svelte	selection.txt
 2:9 2:9-3:0
@@ -19950,8 +19965,12 @@ https://svelte.dev/e/rune_invalid_usage
 0:21 0:3-0:21 0:0-0:25
 0:25 0:0-0:25
 
-=== 60 number_of_bigint_3654/the_operators_still_refuse_a_bigint/0e1a967c0600006c.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 111 number_of_bigint_3654/the_operators_still_refuse_a_bigint/0e1a967c0600006c.svelte	selection.txt
+0:0 0:0-0:15
+0:3 0:3-0:11 0:0-0:15
+0:4 0:4-0:6 0:4-0:10 0:3-0:11 0:0-0:15
+0:11 0:3-0:11 0:0-0:15
+0:15 0:0-0:15
 
 === 118 on_directive_attribute_header/plain_string_event_handler_remains_invalid/5f02410e51f6b513.svelte	error.txt
 Directive value must be a JavaScript expression enclosed in curly braces

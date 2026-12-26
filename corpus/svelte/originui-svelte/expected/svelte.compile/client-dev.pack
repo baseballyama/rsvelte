@@ -103035,7 +103035,7 @@ export default function _layout($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 6847 src/routes/+page.svelte	js
+=== 6858 src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -103124,7 +103124,7 @@ export default function _page($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(div_1, 21, () => Object.entries($$props.data.componentsMeta.directoriesBreakdown), ([directory, { componentCount, stateBreakdown }]) => directory, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let directory = () => $.get($$array)[0];
 
 			directory();

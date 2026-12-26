@@ -451,4 +451,5 @@ pub(super) use slot_def::SlotElement;
 mod slot_flags;
 mod stores;
 mod untyped_props;
+pub(super) use stores::reads_store;
 pub use stores::store_reads;

@@ -21283,6 +21283,363 @@ https://svelte.dev/e/element_invalid_closing_tag
 4:1 4:1-4:2 markdown d23d57b2c55694f8
 4:16 4:16-4:17 markdown d23d57b2c55694f8
 
+=== 79 pattern/deep-runes-and-patterns/assign-pattern.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+15:2 15:2-15:8 markdown a8665280a436c6a6
+
+=== 194 pattern/deep-runes-and-patterns/await-state-in-default.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+3:1 3:1-3:7 markdown 600c68a0ae85886c
+3:8 3:8-3:15 markdown b928462069533b30
+3:30 3:30-3:36 markdown 600c68a0ae85886c
+
+=== 320 pattern/deep-runes-and-patterns/bind-this-member.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+4:5 4:5-4:14 markdown fa2b1504bc7351b0
+4:25 4:25-4:28 markdown 4a87e9ccd6f2c172
+4:80 4:80-4:83 markdown 4a87e9ccd6f2c172
+4:84 4:84-4:93 markdown fa2b1504bc7351b0
+4:107 4:107-4:110 markdown 4a87e9ccd6f2c172
+
+=== 0 pattern/deep-runes-and-patterns/catch-await.svelte	hover.txt
+
+=== 79 pattern/deep-runes-and-patterns/class-chain.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+16:2 16:2-16:8 markdown a8665280a436c6a6
+
+=== 76 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 76 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 76 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 76 pattern/deep-runes-and-patterns/class-writes.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 132 pattern/deep-runes-and-patterns/const-tag-decl.svelte	hover.txt
+0:105 0:105-0:111 markdown 600c68a0ae85886c
+0:112 0:112-0:119 markdown b928462069533b30
+0:159 0:159-0:165 markdown 600c68a0ae85886c
+
+=== 0 pattern/deep-runes-and-patterns/deep-const.svelte	hover.txt
+
+=== 203 pattern/deep-runes-and-patterns/deep-decl.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+10:1 10:1-10:7 markdown 600c68a0ae85886c
+10:8 10:8-10:15 markdown b928462069533b30
+10:47 10:47-10:53 markdown 600c68a0ae85886c
+
+=== 250 pattern/deep-runes-and-patterns/deep-expr.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+12:2 12:2-12:8 markdown a8665280a436c6a6
+13:1 13:1-13:7 markdown 600c68a0ae85886c
+13:8 13:8-13:15 markdown b928462069533b30
+13:21 13:21-13:26 markdown 3916c08280b39fb7
+13:77 13:77-13:83 markdown 600c68a0ae85886c
+
+=== 76 pattern/deep-runes-and-patterns/deep-refs.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 76 pattern/deep-runes-and-patterns/derived-async-default.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 pattern/deep-runes-and-patterns/derived-destructure.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 152 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 0 pattern/deep-runes-and-patterns/each-async-default.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-await.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-deep.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-rune.svelte	hover.txt
+
+=== 194 pattern/deep-runes-and-patterns/each-state-in-default.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown 600c68a0ae85886c
+4:8 4:8-4:15 markdown b928462069533b30
+4:30 4:30-4:36 markdown 600c68a0ae85886c
+
+=== 76 pattern/deep-runes-and-patterns/each-store.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 156 pattern/deep-runes-and-patterns/focused-bindings.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+3:1 3:1-3:14 markdown a71b7aa3e22d2b8e
+3:37 3:37-3:48 markdown 20735bfc8b706d36
+
+=== 6750 pattern/deep-runes-and-patterns/media-autoplay.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+5:1 5:1-5:6 markdown f2aa231c0eb827d8
+5:7 5:7-5:10 markdown 311da3b929b64c8d
+5:15 5:15-5:23 markdown 4f217db62ed7d0a0
+5:26 5:26-5:31 markdown f2aa231c0eb827d8
+6:1 6:1-6:6 markdown f2aa231c0eb827d8
+6:7 6:7-6:10 markdown 311da3b929b64c8d
+6:15 6:15-6:23 markdown 4f217db62ed7d0a0
+6:24 6:24-6:29 markdown 93ad8ab1eeaeeed3
+6:32 6:32-6:37 markdown f2aa231c0eb827d8
+7:1 7:1-7:6 markdown f2aa231c0eb827d8
+7:7 7:7-7:10 markdown 311da3b929b64c8d
+7:15 7:15-7:23 markdown 4f217db62ed7d0a0
+7:24 7:24-7:29 markdown 93ad8ab1eeaeeed3
+7:35 7:35-7:40 markdown f2aa231c0eb827d8
+8:1 8:1-8:6 markdown f2aa231c0eb827d8
+8:7 8:7-8:10 markdown 311da3b929b64c8d
+8:15 8:15-8:23 markdown 4f217db62ed7d0a0
+8:29 8:29-8:34 markdown f2aa231c0eb827d8
+9:1 9:1-9:6 markdown f2aa231c0eb827d8
+9:7 9:7-9:10 markdown 311da3b929b64c8d
+9:15 9:15-9:23 markdown 4f217db62ed7d0a0
+9:33 9:33-9:38 markdown f2aa231c0eb827d8
+10:1 10:1-10:6 markdown f2aa231c0eb827d8
+10:7 10:7-10:10 markdown 311da3b929b64c8d
+10:15 10:15-10:23 markdown 4f217db62ed7d0a0
+10:34 10:34-10:39 markdown f2aa231c0eb827d8
+11:1 11:1-11:6 markdown f2aa231c0eb827d8
+11:7 11:7-11:10 markdown 311da3b929b64c8d
+11:15 11:15-11:23 markdown 4f217db62ed7d0a0
+11:30 11:30-11:35 markdown f2aa231c0eb827d8
+12:1 12:1-12:6 markdown f2aa231c0eb827d8
+12:7 12:7-12:10 markdown 311da3b929b64c8d
+12:15 12:15-12:23 markdown 4f217db62ed7d0a0
+12:30 12:30-12:35 markdown f2aa231c0eb827d8
+13:1 13:1-13:6 markdown f2aa231c0eb827d8
+13:7 13:7-13:10 markdown 311da3b929b64c8d
+13:15 13:15-13:23 markdown 4f217db62ed7d0a0
+13:32 13:32-13:37 markdown f2aa231c0eb827d8
+14:1 14:1-14:6 markdown f2aa231c0eb827d8
+14:7 14:7-14:10 markdown 311da3b929b64c8d
+14:15 14:15-14:23 markdown 4f217db62ed7d0a0
+14:30 14:30-14:35 markdown f2aa231c0eb827d8
+15:1 15:1-15:6 markdown f2aa231c0eb827d8
+15:7 15:7-15:10 markdown 311da3b929b64c8d
+15:15 15:15-15:23 markdown 4f217db62ed7d0a0
+15:24 15:24-15:29 markdown 93ad8ab1eeaeeed3
+15:36 15:36-15:41 markdown f2aa231c0eb827d8
+16:1 16:1-16:6 markdown f2aa231c0eb827d8
+16:7 16:7-16:10 markdown 311da3b929b64c8d
+16:15 16:15-16:23 markdown 4f217db62ed7d0a0
+16:24 16:24-16:29 markdown 93ad8ab1eeaeeed3
+16:40 16:40-16:45 markdown f2aa231c0eb827d8
+17:1 17:1-17:6 markdown f2aa231c0eb827d8
+17:7 17:7-17:10 markdown 311da3b929b64c8d
+17:15 17:15-17:23 markdown 4f217db62ed7d0a0
+17:24 17:24-17:29 markdown 93ad8ab1eeaeeed3
+17:36 17:36-17:41 markdown f2aa231c0eb827d8
+18:1 18:1-18:6 markdown f2aa231c0eb827d8
+18:7 18:7-18:10 markdown 311da3b929b64c8d
+18:15 18:15-18:23 markdown 4f217db62ed7d0a0
+18:33 18:33-18:38 markdown f2aa231c0eb827d8
+19:1 19:1-19:6 markdown f2aa231c0eb827d8
+19:7 19:7-19:10 markdown 311da3b929b64c8d
+19:15 19:15-19:23 markdown 4f217db62ed7d0a0
+19:41 19:41-19:46 markdown f2aa231c0eb827d8
+20:1 20:1-20:6 markdown f2aa231c0eb827d8
+20:7 20:7-20:10 markdown 311da3b929b64c8d
+20:26 20:26-20:31 markdown f2aa231c0eb827d8
+21:1 21:1-21:6 markdown f2aa231c0eb827d8
+21:7 21:7-21:10 markdown 311da3b929b64c8d
+21:15 21:15-21:23 markdown 4f217db62ed7d0a0
+21:35 21:35-21:40 markdown f2aa231c0eb827d8
+22:1 22:1-22:6 markdown f2aa231c0eb827d8
+22:7 22:7-22:10 markdown 311da3b929b64c8d
+22:15 22:15-22:23 markdown 4f217db62ed7d0a0
+22:33 22:33-22:38 markdown f2aa231c0eb827d8
+23:1 23:1-23:6 markdown f2aa231c0eb827d8
+23:7 23:7-23:10 markdown 311da3b929b64c8d
+23:15 23:15-23:23 markdown 4f217db62ed7d0a0
+23:24 23:24-23:29 markdown 93ad8ab1eeaeeed3
+23:39 23:39-23:44 markdown f2aa231c0eb827d8
+24:1 24:1-24:6 markdown f2aa231c0eb827d8
+24:7 24:7-24:10 markdown 311da3b929b64c8d
+24:15 24:15-24:23 markdown 4f217db62ed7d0a0
+24:24 24:24-24:29 markdown 93ad8ab1eeaeeed3
+24:40 24:40-24:45 markdown f2aa231c0eb827d8
+25:1 25:1-25:6 markdown f2aa231c0eb827d8
+25:7 25:7-25:10 markdown 311da3b929b64c8d
+25:15 25:15-25:23 markdown 4f217db62ed7d0a0
+25:24 25:24-25:35 markdown a9b7ae0b3d1cbb14
+25:45 25:45-25:50 markdown f2aa231c0eb827d8
+26:1 26:1-26:6 markdown 0f798a26609f1f48
+26:15 26:15-26:23 markdown e748a56bc5d626a2
+26:26 26:26-26:31 markdown 0f798a26609f1f48
+27:1 27:1-27:6 markdown 0f798a26609f1f48
+27:15 27:15-27:23 markdown e748a56bc5d626a2
+27:32 27:32-27:37 markdown 0f798a26609f1f48
+28:1 28:1-28:6 markdown 0f798a26609f1f48
+28:15 28:15-28:23 markdown e748a56bc5d626a2
+28:35 28:35-28:40 markdown 0f798a26609f1f48
+29:1 29:1-29:6 markdown 0f798a26609f1f48
+29:15 29:15-29:23 markdown e748a56bc5d626a2
+29:29 29:29-29:34 markdown 0f798a26609f1f48
+30:1 30:1-30:6 markdown 0f798a26609f1f48
+30:15 30:15-30:23 markdown e748a56bc5d626a2
+30:33 30:33-30:38 markdown 0f798a26609f1f48
+31:1 31:1-31:6 markdown 0f798a26609f1f48
+31:15 31:15-31:23 markdown e748a56bc5d626a2
+31:34 31:34-31:39 markdown 0f798a26609f1f48
+32:1 32:1-32:6 markdown 0f798a26609f1f48
+32:15 32:15-32:23 markdown e748a56bc5d626a2
+32:30 32:30-32:35 markdown 0f798a26609f1f48
+33:1 33:1-33:6 markdown 0f798a26609f1f48
+33:15 33:15-33:23 markdown e748a56bc5d626a2
+33:30 33:30-33:35 markdown 0f798a26609f1f48
+34:1 34:1-34:6 markdown 0f798a26609f1f48
+34:15 34:15-34:23 markdown e748a56bc5d626a2
+34:32 34:32-34:37 markdown 0f798a26609f1f48
+35:1 35:1-35:6 markdown 0f798a26609f1f48
+35:15 35:15-35:23 markdown e748a56bc5d626a2
+35:30 35:30-35:35 markdown 0f798a26609f1f48
+36:1 36:1-36:6 markdown 0f798a26609f1f48
+36:15 36:15-36:23 markdown e748a56bc5d626a2
+36:36 36:36-36:41 markdown 0f798a26609f1f48
+37:1 37:1-37:6 markdown 0f798a26609f1f48
+37:15 37:15-37:23 markdown e748a56bc5d626a2
+37:40 37:40-37:45 markdown 0f798a26609f1f48
+38:1 38:1-38:6 markdown 0f798a26609f1f48
+38:15 38:15-38:23 markdown e748a56bc5d626a2
+38:36 38:36-38:41 markdown 0f798a26609f1f48
+39:1 39:1-39:6 markdown 0f798a26609f1f48
+39:15 39:15-39:23 markdown e748a56bc5d626a2
+39:33 39:33-39:38 markdown 0f798a26609f1f48
+40:1 40:1-40:6 markdown 0f798a26609f1f48
+40:15 40:15-40:23 markdown e748a56bc5d626a2
+40:41 40:41-40:46 markdown 0f798a26609f1f48
+41:1 41:1-41:6 markdown 0f798a26609f1f48
+41:26 41:26-41:31 markdown 0f798a26609f1f48
+42:1 42:1-42:6 markdown 0f798a26609f1f48
+42:15 42:15-42:23 markdown e748a56bc5d626a2
+42:35 42:35-42:40 markdown 0f798a26609f1f48
+43:1 43:1-43:6 markdown 0f798a26609f1f48
+43:15 43:15-43:23 markdown e748a56bc5d626a2
+43:33 43:33-43:38 markdown 0f798a26609f1f48
+44:1 44:1-44:6 markdown 0f798a26609f1f48
+44:15 44:15-44:23 markdown e748a56bc5d626a2
+44:39 44:39-44:44 markdown 0f798a26609f1f48
+45:1 45:1-45:6 markdown 0f798a26609f1f48
+45:15 45:15-45:23 markdown e748a56bc5d626a2
+45:40 45:40-45:45 markdown 0f798a26609f1f48
+46:1 46:1-46:6 markdown 0f798a26609f1f48
+46:15 46:15-46:23 markdown e748a56bc5d626a2
+46:24 46:24-46:35 markdown a9b7ae0b3d1cbb14
+46:45 46:45-46:50 markdown 0f798a26609f1f48
+46:52 46:52-46:58 markdown 600c68a0ae85886c
+46:59 46:59-46:66 markdown b928462069533b30
+46:86 46:86-46:92 markdown 600c68a0ae85886c
+
+=== 685 pattern/deep-runes-and-patterns/media-track-kinds.svelte	hover.txt
+0:1 0:1-0:6 markdown 0f798a26609f1f48
+0:16 0:16-0:21 markdown 1c051b3a2dc3dc8d
+0:22 0:22-0:26 markdown 0292bbd89cd3f631
+0:40 0:40-0:45 markdown 1c051b3a2dc3dc8d
+0:46 0:46-0:50 markdown 0292bbd89cd3f631
+0:64 0:64-0:69 markdown 0f798a26609f1f48
+1:1 1:1-1:6 markdown 0f798a26609f1f48
+1:16 1:16-1:21 markdown 1c051b3a2dc3dc8d
+1:31 1:31-1:36 markdown 0f798a26609f1f48
+2:1 2:1-2:6 markdown 0f798a26609f1f48
+2:16 2:16-2:21 markdown 1c051b3a2dc3dc8d
+2:22 2:22-2:26 markdown 0292bbd89cd3f631
+2:40 2:40-2:45 markdown 1c051b3a2dc3dc8d
+2:48 2:48-2:53 markdown 0f798a26609f1f48
+3:1 3:1-3:6 markdown 0f798a26609f1f48
+3:16 3:16-3:21 markdown 1c051b3a2dc3dc8d
+3:31 3:31-3:36 markdown 0f798a26609f1f48
+
+=== 0 pattern/deep-runes-and-patterns/needs-context-await.svelte	hover.txt
+
+=== 0 pattern/deep-runes-and-patterns/needs-context.svelte	hover.txt
+
+=== 76 pattern/deep-runes-and-patterns/nested-destructure.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 0 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	hover.txt
+
+=== 76 pattern/deep-runes-and-patterns/rune-as-argument.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 194 pattern/deep-runes-and-patterns/snippet-defaults.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+3:1 3:1-3:7 markdown 600c68a0ae85886c
+3:8 3:8-3:15 markdown b928462069533b30
+3:30 3:30-3:36 markdown 600c68a0ae85886c
+
+=== 0 pattern/deep-runes-and-patterns/snippet-rune.svelte	hover.txt
+
+=== 76 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 194 pattern/deep-runes-and-patterns/state-in-order.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+5:1 5:1-5:7 markdown 600c68a0ae85886c
+5:8 5:8-5:15 markdown b928462069533b30
+5:46 5:46-5:52 markdown 600c68a0ae85886c
+
+=== 152 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+5:1 5:1-5:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 152 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 0 pattern/deep-runes-and-patterns/then-await.svelte	hover.txt
+
+=== 115 pattern/deep-runes-and-patterns/ts-deep.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
 === 53 pattern/deferred-interface-body-error.svelte	error.txt
 Expected token }
 https://svelte.dev/e/expected_token
@@ -27796,6 +28153,11 @@ https://svelte.dev/e/block_unclosed
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 115 pattern/type-keyword-declaration-names.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
 
 === 245 pattern/typescript-assertion-write-targets.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6

@@ -6871,7 +6871,7 @@ export default function Docs_md($$anchor) {
 		border-bottom: 1px solid var(--color-outline);
 	}
 
-=== 10993 sites/docs/src/routes/(site)/+layout.svelte	js
+=== 11004 sites/docs/src/routes/(site)/+layout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -7029,7 +7029,7 @@ export default function _layout($$anchor, $$props) {
 	var li_1 = $.child(ul_1);
 
 	$.each(li_1, 21, () => Object.entries(TOP_LEVEL_PATHS), $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let label = () => $.get($$array)[0];
 		let path = () => $.get($$array)[1];
 		var a_2 = root_1();
@@ -8010,7 +8010,7 @@ export default function _page($$anchor) {
 
 	$.append($$anchor, main);
 }
-=== 3385 sites/docs/src/routes/design/button/+page.svelte	js
+=== 3396 sites/docs/src/routes/design/button/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -8032,7 +8032,7 @@ export default function _page($$anchor) {
 	var tbody = $.sibling($.child(table));
 
 	$.each(tbody, 21, () => Object.entries(variant_to_css), $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let variant = () => $.get($$array)[0];
 		let css = () => $.get($$array)[1];
 		var tr = root_1();

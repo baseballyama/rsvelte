@@ -5,6 +5,7 @@
 
 mod classes;
 mod declarators;
+mod deep;
 mod development;
 pub(in crate::lower) use development::Exempt;
 mod exports;
@@ -25,15 +26,17 @@ pub(super) use classes::Classes;
 pub(super) use exports::Export;
 use oxc_allocator::{CloneIn, GetAllocator, TakeIn, Vec as ArenaVec};
 use oxc_ast::ast::{
-    Argument, ArrowFunctionExpression, BindingIdentifier, BindingPattern, ClassBody, Expression,
-    FormalParameter, Function, IdentifierReference, ImportDeclaration, MemberExpression,
-    MethodDefinition, ObjectProperty, Statement, SwitchCase, VariableDeclaration,
+    Argument, ArrowFunctionExpression, BindingIdentifier, BindingPattern, CallExpression,
+    ChainElement, ClassBody, Expression, FormalParameter, Function, IdentifierReference,
+    ImportDeclaration, MemberExpression, MethodDefinition, ObjectProperty, Statement, SwitchCase,
+    TaggedTemplateExpression, UnaryExpression, UnaryOperator, VariableDeclaration,
     VariableDeclarator, WithClause, WithClauseKeyword,
 };
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_semantic::{ReferenceId, SymbolId};
 use oxc_span::{GetSpan, SPAN, Span};
 use oxc_syntax::scope::ScopeFlags;
+pub(super) use patterns::awaits_in_pattern;
 pub use patterns::is_expression_async;
 pub(super) use program::{ScriptContext, lower_declaration_tag, lower_script, props_id};
 use rsvelte_svelte_semantic::resolve::{BindingKind, Resolution};
@@ -85,8 +88,16 @@ pub(super) struct ScriptRewrite<'r, 'o> {
     /// The member writes upstream's development `$.assign` leaves as they are: a statement's own,
     /// and the body of an element's event handler or a component's callback.
     pub unchecked: Vec<Span>,
-    /// Whether the rewrite is in an async function, outside any `$derived`'s argument.
-    pub in_async: bool,
+    pub within: Within,
+}
+
+/// What the functions around a rewrite let it hold.
+#[derive(Clone, Copy)]
+pub(super) struct Within {
+    /// Whether the innermost function is async, outside any `$derived`'s argument.
+    awaits: bool,
+    /// Whether any function is a generator.
+    generator: bool,
 }
 
 impl<'r, 'o> ScriptRewrite<'r, 'o> {
@@ -115,7 +126,10 @@ impl<'r, 'o> ScriptRewrite<'r, 'o> {
             held: Vec::new(),
             removed: Vec::new(),
             unchecked: Vec::new(),
-            in_async: false,
+            within: Within {
+                awaits: false,
+                generator: false,
+            },
         }
     }
 }
@@ -225,7 +239,7 @@ impl<'o> ScriptRewrite<'_, 'o> {
                     unreachable!("a call builds a call")
                 };
                 call.optional = true;
-                let call = oxc_ast::ast::ChainElement::CallExpression(call);
+                let call = ChainElement::CallExpression(call);
                 Some(Expression::new_chain_expression(Span::default(), call, b))
             }
             (Target::Server, BindingKind::Derived | BindingKind::DerivedBy) => {
@@ -269,6 +283,7 @@ impl<'o> ScriptRewrite<'_, 'o> {
                     Target::Server => value,
                 });
             }
+            (_, "$state.deep") => return Some(self.deep_state(it).0),
             (_, "$state.snapshot") => "snapshot",
             (_, rune @ ("$inspect" | "$inspect().with")) if self.dev => {
                 return Some(self.inspect_call(it, rune == "$inspect"));
@@ -399,6 +414,37 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
         self.rewrite_expression(it);
     }
 
+    fn visit_chain_element(&mut self, it: &mut ChainElement<'o>) {
+        if !self.class_chain_end(it) {
+            walk_mut::walk_chain_element(self, it);
+        }
+    }
+
+    fn visit_call_expression(&mut self, it: &mut CallExpression<'o>) {
+        if self.deep_state_as_value(&mut it.callee) {
+            for argument in &mut it.arguments {
+                self.visit_argument(argument);
+            }
+            return;
+        }
+        walk_mut::walk_call_expression(self, it);
+    }
+
+    fn visit_tagged_template_expression(&mut self, it: &mut TaggedTemplateExpression<'o>) {
+        if self.deep_state_as_value(&mut it.tag) {
+            self.visit_template_literal(&mut it.quasi);
+            return;
+        }
+        walk_mut::walk_tagged_template_expression(self, it);
+    }
+
+    fn visit_unary_expression(&mut self, it: &mut UnaryExpression<'o>) {
+        if it.operator == UnaryOperator::Delete && self.deep_state_as_value(&mut it.argument) {
+            return;
+        }
+        walk_mut::walk_unary_expression(self, it);
+    }
+
     fn visit_member_expression(&mut self, it: &mut MemberExpression<'o>) {
         if let MemberExpression::StaticMemberExpression(member) = it
             && self.reads_rest_prop(&member.object, &member.property.name)
@@ -483,9 +529,13 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
     fn visit_function(&mut self, it: &mut Function<'o>, flags: ScopeFlags) {
         let name = it.id.as_ref().map(|id| id.name.as_str());
         let tracing = self.tracing(it.span, name, it.body.as_deref());
-        let in_async = std::mem::replace(&mut self.in_async, it.r#async);
+        let within = self.within;
+        self.within = Within {
+            awaits: it.r#async,
+            generator: within.generator || it.generator,
+        };
         self.class_function(it, flags);
-        self.in_async = in_async;
+        self.within = within;
         if let (Some(tracing), Some(body)) = (tracing, it.body.as_deref_mut()) {
             self.traced(tracing, body, it.r#async);
         }
@@ -497,9 +547,9 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
             _ => None,
         };
         let tracing = self.tracing(it.span, None, body);
-        let in_async = std::mem::replace(&mut self.in_async, it.r#async);
+        let awaits = std::mem::replace(&mut self.within.awaits, it.r#async);
         self.class_arrow(it);
-        self.in_async = in_async;
+        self.within.awaits = awaits;
         if let (Some(tracing), oxc_ast::ast::ArrowFunctionBody::FunctionBody(body)) =
             (tracing, &mut it.body)
         {

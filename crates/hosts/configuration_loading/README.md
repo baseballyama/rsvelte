@@ -54,7 +54,7 @@ A program with a `/` starts from the configuration file. The host looks for a ba
 the `tsconfig.json` next to the file, if there is one. `processes` of `typescript.check` sets the
 number of checker processes that share the documents. By default the check adds a process only
 where it would check for as long as it takes to open the project. It uses at most one per 50
-documents and at most 4.
+documents and at most 2, since each holds the whole program in memory.
 
 ## Settings and functions
 

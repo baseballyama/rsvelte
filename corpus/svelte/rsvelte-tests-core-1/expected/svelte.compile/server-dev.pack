@@ -552,24 +552,6 @@ _bce401715573284.render = function () {
 };
 
 export default _bce401715573284;
-=== 296 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/4bce401715573284.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 4,
-			"column": 8,
-			"character": 79
-		}
-	}
-]
-
 === 950 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/a77d93f5e349eac0.svelte	js
 A77d93f5e349eac0[$.FILENAME] = 'a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/a77d93f5e349eac0.svelte';
 
@@ -598,24 +580,6 @@ A77d93f5e349eac0.render = function () {
 };
 
 export default A77d93f5e349eac0;
-=== 297 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/a77d93f5e349eac0.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 1,
-			"column": 74,
-			"character": 74
-		}
-	}
-]
-
 === 1068 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/d26815b2fa1dc18a.svelte	js
 D26815b2fa1dc18a[$.FILENAME] = 'a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/d26815b2fa1dc18a.svelte';
 
@@ -647,24 +611,6 @@ D26815b2fa1dc18a.render = function () {
 };
 
 export default D26815b2fa1dc18a;
-=== 299 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/d26815b2fa1dc18a.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 1,
-			"column": 102,
-			"character": 102
-		}
-	}
-]
-
 === 1064 a11y_media_first_track_3353/a_track_nested_in_a_child_element_is_not_the_first_track/37fa28587ad0ed75.svelte	js
 _7fa28587ad0ed75[$.FILENAME] = 'a11y_media_first_track_3353/a_track_nested_in_a_child_element_is_not_the_first_track/37fa28587ad0ed75.svelte';
 
@@ -827,24 +773,6 @@ A6075769caea25c8.render = function () {
 };
 
 export default A6075769caea25c8;
-=== 297 a11y_media_first_track_3353/only_a_spread_on_the_first_track_counts/a6075769caea25c8.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 1,
-			"column": 68,
-			"character": 68
-		}
-	}
-]
-
 === 692 a11y_media_first_track_3353/the_single_track_verdicts_are_unchanged/35c6d88168a032cf.svelte	js
 _5c6d88168a032cf[$.FILENAME] = 'a11y_media_first_track_3353/the_single_track_verdicts_are_unchanged/35c6d88168a032cf.svelte';
 
