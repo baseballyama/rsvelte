@@ -30,15 +30,14 @@ TypeScript writes `namespace N { export const { a, b: [c] } = o; }` as `N.a = o.
 flattening the pattern with a temporary when the value is not a name.
 
 - rsvelte keeps the declaration and assigns each name it binds:
-  `const { a, b: [c] } = o; N.a = a, N.c = c;`. Every later read goes through `N`, as in
-  TypeScript, so the two behave the same.
+  `const { a, b: [c] } = o; N.a = a, N.c = c;`. Its defaults and computed keys, and every later
+  read, go through `N` as in TypeScript, so the two give each name the same value.
 - Code: `export_member` in [`lower.rs`](src/lower.rs).
 
-## An enum member that reads a constant
+## A namespace or an enum as a statement's body
 
-TypeScript evaluates an enum member whose value reads a `const` with a constant value:
-`const a = 1; enum E { A = a }` gives `E[E["A"] = 1] = "A"`.
+`if (c) namespace N { … }` is an error, TS1235 for a namespace. TypeScript reports it from its
+checker, and its emit wraps the declaration in a block.
 
-- rsvelte writes the values oxc's binder evaluates, which does not follow a `const`: it keeps
-  `E[E["A"] = a] = "A"`, which gives the same value at runtime.
-- Code: `enum_members` in [`enums.rs`](src/lower/enums.rs), from oxc's `get_enum_member_value`.
+- rsvelte reports a `parse_error`: oxc's parser rejects a declaration as the body of a statement.
+  oxc reads an enum in that place, and the lowering puts it in a block as TypeScript's emit does.

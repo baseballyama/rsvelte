@@ -25,6 +25,7 @@ use crate::build::Builder;
 
 mod census;
 mod enums;
+mod evaluate;
 #[cfg(test)]
 mod tests;
 
@@ -35,11 +36,13 @@ pub fn lower<'a>(allocator: &'a Allocator, program: &mut Program<'a>) {
     if !census::has_runtime_declaration(program) {
         return;
     }
-    let scoping = (SemanticBuilder::new().with_enum_eval(true))
+    // The evaluation reads the declarations of what an initializer names.
+    let semantic = (SemanticBuilder::new().with_build_nodes(true))
         .build(program)
-        .semantic
-        .into_scoping();
-    let census = Census::new(&scoping, program);
+        .semantic;
+    let values = evaluate::member_values(&semantic);
+    let scoping = semantic.into_scoping();
+    let census = Census::new(&scoping, program, values);
     let mut lowering = Lowering {
         b: Builder::new(allocator),
         scoping: &scoping,
@@ -83,7 +86,7 @@ struct Lowering<'a, 's> {
 
 impl<'a> Lowering<'a, '_> {
     fn emits(&self, namespace: &TSNamespaceDeclaration<'a>) -> bool {
-        !namespace.declare && census::emits(self.scoping, namespace)
+        self.census.emits(namespace)
     }
 
     /// Whether `statement` holds an enum or a namespace this lowering rewrites.
@@ -224,6 +227,8 @@ impl<'a> Lowering<'a, '_> {
                         let target = self.b.member(self.b.id(parameter), &name.name);
                         assignments.push(self.b.assign_member(target, init));
                     } else {
+                        // Its defaults and computed keys read what the namespace exports too.
+                        self.visit_binding_pattern(&mut declarator.id);
                         for name in declarator.id.get_binding_identifiers() {
                             let target = self.b.member(self.b.id(parameter), &name.name);
                             let value = self.b.id(&name.name);
@@ -239,7 +244,14 @@ impl<'a> Lowering<'a, '_> {
                     out.push(Statement::VariableDeclaration(variables));
                 }
                 if !assignments.is_empty() {
-                    out.push(statement_at(&self.b, span, self.b.sequence(assignments)));
+                    // At the declaration's span, so its comments print before it as TypeScript's
+                    // `setTextRange` keeps them.
+                    let assignments = self.b.sequence(assignments);
+                    out.push(Statement::new_expression_statement(
+                        span,
+                        assignments,
+                        &self.b,
+                    ));
                 }
             }
             Declaration::FunctionDeclaration(mut function)
@@ -276,7 +288,6 @@ impl<'a> Lowering<'a, '_> {
         }
     }
 
-    /// `parameter.name = name;`
     fn member_assignment(&self, parameter: &str, name: &str) -> Statement<'a> {
         let target = self.b.member(self.b.id(parameter), name);
         self.b
@@ -302,7 +313,6 @@ impl<'a> Lowering<'a, '_> {
         Some(value)
     }
 
-    /// `A.B.C` as the member expression it reads.
     fn entity(&self, name: TSTypeName<'a>) -> Expression<'a> {
         match name {
             TSTypeName::IdentifierReference(id) => Expression::Identifier(id),
@@ -341,8 +351,7 @@ impl<'a> Lowering<'a, '_> {
         });
     }
 
-    /// `(function (parameter) { body })(object)`, where `object` is the object `name` holds or a
-    /// new one.
+    /// The call TypeScript runs a body in, which merges into the object `name` already holds.
     fn call_with_object(
         &self,
         name: &'a str,
@@ -381,7 +390,7 @@ impl<'a> Lowering<'a, '_> {
         let callee = self
             .b
             .parenthesized(Expression::FunctionExpression(function));
-        statement_at(&self.b, span, self.b.call(callee, [object]))
+        Statement::new_expression_statement(span, self.b.call(callee, [object]), &self.b)
     }
 
     fn lower_namespace(
@@ -478,16 +487,6 @@ impl<'a> Lowering<'a, '_> {
     }
 }
 
-/// An expression statement at `span`, whose comments then print before it as TypeScript's
-/// `setTextRange` keeps them.
-pub(super) fn statement_at<'a>(
-    b: &Builder<'a>,
-    span: Span,
-    expression: Expression<'a>,
-) -> Statement<'a> {
-    Statement::new_expression_statement(span, expression, b)
-}
-
 /// Records the name `declaration` declares at runtime, which TypeScript's first `var` of a merged
 /// enum or namespace then does not declare again.
 fn record<'a>(declaration: &Declaration<'a>, declared: &mut FxHashSet<&'a str>) {
@@ -549,7 +548,7 @@ impl<'a> VisitMut<'a> for Lowering<'a, '_> {
         walk_mut::walk_simple_assignment_target(self, it);
     }
 
-    /// `{ a } = o` assigns to `{ a: N.a }`.
+    /// A shorthand target names an exported variable, which lives on the object: `{ a: N.a } = o`.
     fn visit_assignment_target_property(&mut self, it: &mut AssignmentTargetProperty<'a>) {
         if let AssignmentTargetProperty::AssignmentTargetPropertyIdentifier(property) = it
             && let Some(parameter) = self.qualifier(&property.binding)
@@ -576,7 +575,7 @@ impl<'a> VisitMut<'a> for Lowering<'a, '_> {
         walk_mut::walk_assignment_target_property(self, it);
     }
 
-    /// `{ a }` reads `{ a: N.a }`.
+    /// A shorthand whose value now reads the object can no longer be written short.
     fn visit_object_property(&mut self, it: &mut ObjectProperty<'a>) {
         walk_mut::walk_object_property(self, it);
         if it.shorthand && !matches!(it.value, Expression::Identifier(_)) {

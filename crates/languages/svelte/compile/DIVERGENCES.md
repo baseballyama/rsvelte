@@ -86,10 +86,11 @@ lowering, listed in the TypeScript crate's [DIVERGENCES.md](../../typescript/com
 and from oxc's transform:
 
 - TypeScript keeps a module's `export {};`, and rsvelte drops it.
-- In a development build, svelte reads the emit's `B = A.B || (A.B = {})` for an exported or
-  dotted namespace and writes the inner assignment as `$.assign(A, 'B', '=', {}, location)`, its
-  location in the emit's text. rsvelte lowers the namespace after svelte's own lowering and keeps
-  `A.B = {}`, which assigns the same object.
+- In a development build, svelte writes the emit's assignment of a value that is not a literal to
+  a member as `$.assign(A, 'B', '=', {}, location)`. Examples are `A.B = {}` in
+  `B = A.B || (A.B = {})` for a dotted namespace, and `E["A"] = f()` for an enum member. rsvelte
+  lowers enums and namespaces after svelte's own lowering and keeps the plain assignment, which
+  assigns the same value.
 - TypeScript writes `export { type T } from "./b";` as `export {} from "./b";`, which still
   loads `./b`. oxc drops the request and writes `export {};`, so `./b` no longer runs.
 - A decorator on a constructor is a TypeScript error. TypeScript's emit drops it, and oxc keeps

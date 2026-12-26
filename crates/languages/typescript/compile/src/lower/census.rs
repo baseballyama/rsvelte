@@ -1,15 +1,18 @@
 //! What the lowering reads from the whole file before it rewrites any of it.
 
 use oxc_ast::ast::{
-    BindingIdentifier, Declaration, ExportDeclaration, IdentifierName, IdentifierReference,
-    LabelIdentifier, Program, Statement, TSEnumDeclaration, TSImportEqualsDeclaration,
-    TSNamespaceDeclaration, TSNamespaceDeclarationBody,
+    BindingIdentifier, Class, ClassType, Declaration, ExportDeclaration, Function, FunctionType,
+    IdentifierName, IdentifierReference, LabelIdentifier, Program, Statement, TSEnumDeclaration,
+    TSImportEqualsDeclaration, TSNamespaceDeclaration, TSNamespaceDeclarationBody,
 };
 use oxc_ast_visit::{Visit, walk};
 use oxc_semantic::Scoping;
-use oxc_syntax::scope::ScopeId;
+use oxc_syntax::scope::{ScopeFlags, ScopeId};
 use oxc_syntax::symbol::{SymbolFlags, SymbolId};
 use rustc_hash::{FxHashMap, FxHashSet};
+
+use super::evaluate::Evaluated;
+use crate::instantiation::Instantiation;
 
 /// Whether `program` declares an enum or a namespace outside an ambient context.
 pub(super) fn has_runtime_declaration(program: &Program<'_>) -> bool {
@@ -38,22 +41,6 @@ impl<'a> Visit<'a> for Finder {
     }
 }
 
-/// Whether TypeScript emits `namespace`, as oxc's binder decides for this declaration of its
-/// symbol: TypeScript's `getModuleInstanceState`, a const enum counting as a value since
-/// `transpileModule` preserves it.
-pub(super) fn emits(scoping: &Scoping, namespace: &TSNamespaceDeclaration<'_>) -> bool {
-    let Some(symbol) = namespace.id.symbol_id.get() else {
-        return false;
-    };
-    let flags = (scoping.symbol_redeclarations(symbol).iter())
-        .find(|declaration| declaration.span == namespace.id.span)
-        .map_or_else(
-            || scoping.symbol_flags(symbol),
-            |declaration| declaration.flags,
-        );
-    flags.contains(SymbolFlags::ValueModule) && !flags.contains(SymbolFlags::Ambient)
-}
-
 /// Whether `scope` is `ancestor` or inside it.
 pub(super) fn within(scoping: &Scoping, mut scope: ScopeId, ancestor: ScopeId) -> bool {
     loop {
@@ -67,8 +54,11 @@ pub(super) fn within(scoping: &Scoping, mut scope: ScopeId, ancestor: ScopeId) -
     }
 }
 
-#[derive(Default)]
 pub(super) struct Census<'a> {
+    /// The namespaces TypeScript emits, as the erasure decides them too.
+    instantiation: Instantiation,
+    /// The value of each enum member, by its symbol.
+    values: FxHashMap<SymbolId, Evaluated>,
     /// The variables and aliases a namespace exports, which TypeScript reads through its object.
     exported_variables: FxHashSet<SymbolId>,
     /// The object each enum and namespace body declares, by its scope.
@@ -80,10 +70,22 @@ pub(super) struct Census<'a> {
 }
 
 impl<'a> Census<'a> {
-    pub(super) fn new(scoping: &Scoping, program: &Program<'a>) -> Self {
+    pub(super) fn new(
+        scoping: &Scoping,
+        program: &Program<'a>,
+        values: FxHashMap<SymbolId, Evaluated>,
+    ) -> Self {
+        let census = Census {
+            instantiation: Instantiation::new(program),
+            values,
+            exported_variables: FxHashSet::default(),
+            objects: FxHashMap::default(),
+            merged: FxHashMap::default(),
+            renamed: FxHashMap::default(),
+        };
         let mut reader = Reader {
-            scoping,
-            census: Census::default(),
+            census,
+            expression_names: FxHashSet::default(),
             roots: FxHashMap::default(),
             members: FxHashMap::default(),
             declarations: FxHashMap::default(),
@@ -96,13 +98,23 @@ impl<'a> Census<'a> {
             mut census,
             declarations,
             namespaces,
+            expression_names,
             ..
         } = reader;
         census
             .merged
             .retain(|object, _| declarations.get(object).is_some_and(|&n| n > 1));
-        census.rename(scoping, program, &namespaces);
+        census.rename(scoping, program, &namespaces, &expression_names);
         census
+    }
+
+    /// Whether TypeScript emits `namespace`.
+    pub(super) fn emits(&self, namespace: &TSNamespaceDeclaration<'_>) -> bool {
+        !namespace.declare && self.instantiation.emits(namespace)
+    }
+
+    pub(super) fn value(&self, member: SymbolId) -> Option<&Evaluated> {
+        self.values.get(&member)
     }
 
     pub(super) fn exports_variable(&self, symbol: SymbolId) -> bool {
@@ -120,10 +132,17 @@ impl<'a> Census<'a> {
         self.renamed.get(&scope).map(String::as_str)
     }
 
-    /// TypeScript's `generateNameForModuleOrEnum`: a namespace whose body declares a value of its
-    /// own name gets `N_1`, the first such name no identifier in the file has. An enum declares
-    /// no locals, so it keeps its name.
-    fn rename(&mut self, scoping: &Scoping, program: &Program<'a>, namespaces: &[Namespace<'a>]) {
+    /// TypeScript's `generateNameForModuleOrEnum`: a namespace whose body declares a local value of
+    /// its own name gets `N_1`, the first such name no identifier in the file has. An enum
+    /// declares no locals, so it keeps its name; nor are an enum's members or the name of a
+    /// function or class expression locals.
+    fn rename(
+        &mut self,
+        scoping: &Scoping,
+        program: &Program<'a>,
+        namespaces: &[Namespace<'a>],
+        expression_names: &FxHashSet<SymbolId>,
+    ) {
         let names: FxHashSet<&str> = namespaces.iter().map(|n| n.name).collect();
         if names.is_empty() {
             return;
@@ -131,8 +150,11 @@ impl<'a> Census<'a> {
         let mut same_name: FxHashMap<&str, Vec<SymbolId>> = FxHashMap::default();
         for symbol in scoping.symbol_ids() {
             let name = scoping.symbol_name(symbol);
-            let value = SymbolFlags::Value | SymbolFlags::Import;
-            if names.contains(name) && scoping.symbol_flags(symbol).intersects(value) {
+            let flags = scoping.symbol_flags(symbol);
+            let local = flags.intersects(SymbolFlags::Value | SymbolFlags::Import)
+                && !flags.contains(SymbolFlags::EnumMember)
+                && !expression_names.contains(&symbol);
+            if names.contains(name) && local {
                 same_name.entry(name).or_default().push(symbol);
             }
         }
@@ -151,9 +173,15 @@ impl<'a> Census<'a> {
                 collector.visit_program(program);
                 collector.names
             });
+            // `makeUniqueName` adds no `_` after one.
+            let separator = if namespace.name.ends_with('_') {
+                ""
+            } else {
+                "_"
+            };
             let mut suffix = 1;
             let name = loop {
-                let name = format!("{}_{suffix}", namespace.name);
+                let name = format!("{}{separator}{suffix}", namespace.name);
                 if !identifiers.contains(name.as_str()) && !generated.contains(&name) {
                     break name;
                 }
@@ -175,9 +203,10 @@ struct Namespace<'a> {
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) struct Object(u32);
 
-struct Reader<'s, 'a> {
-    scoping: &'s Scoping,
+struct Reader<'a> {
     census: Census<'a>,
+    /// The names of function and class expressions, which their own scopes declare.
+    expression_names: FxHashSet<SymbolId>,
     roots: FxHashMap<SymbolId, Object>,
     members: FxHashMap<(Object, &'a str), Object>,
     /// How many declarations each object has.
@@ -190,7 +219,7 @@ struct Reader<'s, 'a> {
     exported: bool,
 }
 
-impl<'a> Reader<'_, 'a> {
+impl<'a> Reader<'a> {
     /// Records a declaration of `name`, whose body is `scope`, with the value names it gives.
     fn declared(
         &mut self,
@@ -220,9 +249,9 @@ impl<'a> Reader<'_, 'a> {
     }
 }
 
-impl<'a> Visit<'a> for Reader<'_, 'a> {
+impl<'a> Visit<'a> for Reader<'a> {
     fn visit_ts_namespace_declaration(&mut self, it: &TSNamespaceDeclaration<'a>) {
-        if it.declare || !emits(self.scoping, it) {
+        if !self.census.emits(it) {
             self.exported = false;
             return;
         }
@@ -248,6 +277,12 @@ impl<'a> Visit<'a> for Reader<'_, 'a> {
                     Declaration::TSImportEqualsDeclaration(import) => {
                         self.alias(import, &mut names);
                     }
+                    // TypeScript looks a merged name up as a value.
+                    Declaration::TSInterfaceDeclaration(_)
+                    | Declaration::TSTypeAliasDeclaration(_)
+                    | Declaration::TSExternalModuleDeclaration(_)
+                    | Declaration::TSGlobalDeclaration(_) => {}
+                    Declaration::TSNamespaceDeclaration(n) if !self.census.emits(n) => {}
                     declaration => names.extend(declaration.id().map(|id| id.name.as_str())),
                 }
             }
@@ -287,6 +322,20 @@ impl<'a> Visit<'a> for Reader<'_, 'a> {
         let name = it.id.name.as_str();
         self.declared(name, it.id.symbol_id.get(), it.body.scope_id(), names);
         walk::walk_ts_enum_declaration(self, it);
+    }
+
+    fn visit_function(&mut self, it: &Function<'a>, flags: ScopeFlags) {
+        if it.r#type == FunctionType::FunctionExpression {
+            (self.expression_names).extend(it.id.as_ref().and_then(|id| id.symbol_id.get()));
+        }
+        walk::walk_function(self, it, flags);
+    }
+
+    fn visit_class(&mut self, it: &Class<'a>) {
+        if it.r#type == ClassType::ClassExpression {
+            (self.expression_names).extend(it.id.as_ref().and_then(|id| id.symbol_id.get()));
+        }
+        walk::walk_class(self, it);
     }
 }
 

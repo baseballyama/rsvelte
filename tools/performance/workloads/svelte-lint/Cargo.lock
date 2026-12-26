@@ -1095,12 +1095,14 @@ dependencies = [
  "oxc_ast_visit",
  "oxc_codegen",
  "oxc_parser",
+ "oxc_semantic",
  "oxc_span",
  "oxc_str",
  "oxc_syntax",
  "rsvelte_kernel",
  "rsvelte_plugin_interface",
  "rsvelte_typescript_tree",
+ "rustc-hash",
 ]
 
 [[package]]

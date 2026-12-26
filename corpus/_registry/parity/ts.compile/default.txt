@@ -1,4 +1,4 @@
-# ts.compile/default: 10133 match
+# ts.compile/default: 10134 match
 svelte/appwrite-console/src/lib/helpers/backups.ts	mismatch
 svelte/appwrite-console/src/lib/helpers/files.ts	mismatch
 svelte/appwrite-console/src/lib/helpers/onboarding.ts	mismatch
@@ -482,7 +482,6 @@ svelte/typescript/classes/members/instanceAndStaticMembers/typeOfThisInStaticMem
 svelte/typescript/classes/propertyMemberDeclarations/defineProperty.svelte.ts	refused
 svelte/typescript/classes/staticIndexSignature/staticIndexSignature4.svelte.ts	refused
 svelte/typescript/classes/staticIndexSignature/staticIndexSignature5.svelte.ts	refused
-svelte/typescript/constEnums/constEnum2.svelte.ts	mismatch
 svelte/typescript/declarationEmit/declarationEmitWorkWithInlineComments.svelte.ts	refused
 svelte/typescript/decorators/class/constructor/decoratorOnClassConstructor1.svelte.ts	refused
 svelte/typescript/decorators/decoratorInAmbientContext.svelte.ts	refused
