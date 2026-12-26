@@ -12,14 +12,14 @@ TypeScript script projects to JavaScript, its types in `JSDoc` comments, which t
 dependencies.
 
 The checker gives the original Svelte inputs and the cached AST projections to
-`rsvelte-svelte-content-mapper`. Native TypeScript reads the projection and the span map,
+`rsvelte-content-mapper`. Native TypeScript reads the projection and the span map,
 then reports diagnostics in original coordinates. Nothing parses Svelte again for the run's
 documents; the mapper projects, when the checker asks, a component the run was not given, such
 as one a package ships. The `contentMapper` option names the executable; the default is
-`rsvelte-svelte-content-mapper` beside the running program, else on `PATH`.
+`rsvelte-content-mapper` beside the running program, else on `PATH`.
 
 ```sh
-cargo install --path crates/languages/svelte/typescript_projection
+cargo install --path crates/hosts/content_mapper
 ```
 
 The fixture test uses `rsvelte-typescript-content-mapper`, which serves only the projections the

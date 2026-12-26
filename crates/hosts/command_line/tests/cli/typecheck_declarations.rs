@@ -11,7 +11,7 @@ fn check(options: &str) -> (Option<i32>, String) {
 
 /// [`check`], with the component only when `component`.
 fn check_files(options: &str, with_component: bool) -> (Option<i32>, String) {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let tsconfig = format!(
         r#"{{"compilerOptions":{{"strict":true,"noEmit":true,"target":"es2022","module":"esnext",
 "moduleResolution":"bundler","types":[]{options}}},"include":["src"]}}"#

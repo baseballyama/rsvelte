@@ -2369,6 +2369,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "rsvelte_content_mapper"
+version = "0.9.0"
+dependencies = [
+ "rsvelte_svelte_typescript_projection",
+ "rsvelte_typescript_content_mapper",
+]
+
+[[package]]
 name = "rsvelte_corpus"
 version = "0.10.0"
 dependencies = [

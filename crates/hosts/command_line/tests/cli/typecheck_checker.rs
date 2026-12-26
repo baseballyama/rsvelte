@@ -7,7 +7,7 @@ use crate::typecheck::{Native, Project, text, typecheck_config};
 /// a call does not match. TypeScript 6.0.3 prints `{ b: string; a: number; }` and each overload.
 #[test]
 fn typecheck_prints_what_typescript_7_prints() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let project = Project::new(&[
         ("app/rsvelte.config.json", &config),
         (
@@ -45,7 +45,7 @@ fn typecheck_prints_what_typescript_7_prints() {
 /// parameter as optional and reports only TS7006.
 #[test]
 fn typecheck_checks_a_javascript_snippet_s_parameters_as_typescript_7_does() {
-    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let project = Project::new(&[
         ("app/rsvelte.config.json", &config),
         (
