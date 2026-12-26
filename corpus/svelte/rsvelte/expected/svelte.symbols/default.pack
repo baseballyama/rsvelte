@@ -113,6 +113,10 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":6,"character":9}}}]
 === 113 errors/js_parse_error_bad_unicode_escape.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":21}}}]
+=== 112 errors/js_parse_error_class_expression_named_arguments.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 112 errors/js_parse_error_class_expression_named_eval.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 112 errors/js_parse_error_combining_mark_at_name_start.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 112 errors/js_parse_error_name_statement.svelte	symbols.json

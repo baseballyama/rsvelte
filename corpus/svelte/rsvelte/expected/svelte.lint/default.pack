@@ -583,6 +583,23 @@
 === 44 errors/js_parse_error_bad_unicode_escape.svelte	lint.txt
 1:8 - - "Parsing error: Invalid character."
 
+=== 502 errors/js_parse_error_class_expression_named_arguments.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+2:11 2:12 no-unused-vars "'f' is defined but never used."
+3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+3:16 3:25 no-shadow-restricted-names "Shadowing of global property 'arguments'."
+3:16 3:16 svelte/valid-compile "Binding arguments in strict mode\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
+=== 336 errors/js_parse_error_class_expression_named_eval.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+2:8 2:9 no-unused-vars "'C' is assigned a value but never used."
+2:18 2:22 no-shadow-restricted-names "Shadowing of global property 'eval'."
+2:18 2:18 svelte/valid-compile "Binding eval in strict mode\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+
+=== 76 errors/js_parse_error_class_expression_named_eval.svelte.js	lint.txt
+1:24 1:28 no-shadow-restricted-names "Shadowing of global property 'eval'."
+
 === 44 errors/js_parse_error_combining_mark_at_name_start.svelte	lint.txt
 2:5 - - "Parsing error: Invalid character."
 

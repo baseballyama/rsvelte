@@ -5,5 +5,7 @@ svelte/rsvelte-tests-core-1/compiler/tests/typescript_is_stripped_on_the_parser_
 svelte/rsvelte-tests-core-2/import_assert_newline_3198/typescript_newline_assert_compiles_and_keeps_the_clause/76ce4ca3fb098a26.svelte	refused
 svelte/rsvelte-tests-core-2/import_assert_newline_3198/typescript_newline_assert_compiles_and_keeps_the_clause/f05849b6cba14213.svelte	refused
 svelte/rsvelte/errors/js_parse_error_arguments_in_static_block.svelte	unexpected
+svelte/rsvelte/errors/js_parse_error_class_expression_named_arguments.svelte	unexpected
+svelte/rsvelte/errors/js_parse_error_class_expression_named_eval.svelte	unexpected
 svelte/rsvelte/format/decorator-in-a-template-expression.svelte	unexpected
 svelte/rsvelte/pattern/issues/script-data-lang-ts-strips.svelte	refused
