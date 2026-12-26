@@ -4,7 +4,7 @@
 use oxc_allocator::{Allocator, TakeIn, Vec as ArenaVec};
 use oxc_ast::ast::{
     ArrowFunctionExpression, CallExpression, CatchParameter, ChainElement, Class, ClassBody,
-    ClassElement, Declaration, ExportDeclaration, ExportDefaultDeclarationKind,
+    ClassElement, Declaration, Directive, ExportDeclaration, ExportDefaultDeclarationKind,
     ExportNamedDeclaration, ExportSpecifier, Expression, FormalParameter, FormalParameterRest,
     Function, FunctionBody, FunctionType, ImportDeclaration, ImportDeclarationSpecifier,
     MethodDefinition, MethodDefinitionKind, MethodDefinitionType, NewExpression, Program,
@@ -189,12 +189,54 @@ impl<'a> ModuleErasure<'a> {
     }
 }
 
+impl<'a> ModuleErasure<'a> {
+    /// A string statement that opens `statements` once what stood before it is gone is a directive
+    /// of the emit, as a parser reads it.
+    fn open_prologue(
+        &self,
+        directives: &mut ArenaVec<'a, Directive<'a>>,
+        statements: &mut ArenaVec<'a, Statement<'a>>,
+    ) {
+        let opening = statements
+            .iter()
+            .take_while(|statement| {
+                matches!(statement, Statement::ExpressionStatement(s)
+                    // A string in parentheses is none, and its statement starts at the parenthesis.
+                    if matches!(&s.expression, Expression::StringLiteral(string)
+                        if string.span.start == s.span.start && string.raw.is_some()))
+            })
+            .count();
+        if opening == 0 {
+            return;
+        }
+        let b = DummyAstBuilder::new(self.allocator);
+        directives.extend(statements.drain(..opening).map(|statement| {
+            let Statement::ExpressionStatement(statement) = statement else {
+                unreachable!("an opening statement is a string statement");
+            };
+            let span = statement.span;
+            let Expression::StringLiteral(string) = statement.unbox().expression else {
+                unreachable!("an opening statement is a string statement");
+            };
+            let string = string.unbox();
+            let raw = string.raw.map_or("\"\"", |raw| raw.as_str());
+            Directive::new(span, string, &raw[1..raw.len() - 1], &b)
+        }));
+    }
+}
+
 impl<'a> VisitMut<'a> for ModuleErasure<'a> {
     /// Which namespaces are emitted is decided before anything goes, since an export list in one
     /// is resolved against the declarations around it.
     fn visit_program(&mut self, it: &mut Program<'a>) {
         self.instantiation = Instantiation::new(it);
         walk_mut::walk_program(self, it);
+        self.open_prologue(&mut it.directives, &mut it.body);
+    }
+
+    fn visit_function_body(&mut self, it: &mut FunctionBody<'a>) {
+        walk_mut::walk_function_body(self, it);
+        self.open_prologue(&mut it.directives, &mut it.statements);
     }
 
     /// What makes an emitted namespace emitted stays in it, so that the lowering emits it too.

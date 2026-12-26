@@ -1,4 +1,4 @@
-# svelte.css-completion/default: 35573 match
+# svelte.css-completion/default: 35574 match
 svelte/appwrite-console/src/lib/components/code.svelte	refused
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	refused
 svelte/appwrite-console/src/lib/components/csvExportBox.svelte	refused
