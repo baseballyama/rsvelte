@@ -6525,6 +6525,135 @@ https://svelte.dev/e/element_invalid_closing_tag
 === 8 pattern/declared-legacy-props.svelte	emmet.txt
 0 words
 
+=== 8 pattern/deep-runes-and-patterns/assign-pattern.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/await-state-in-default.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/bind-this-member.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/catch-await.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/class-chain.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/class-writes.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/const-tag-decl.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/deep-const.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/deep-decl.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/deep-expr.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/deep-refs.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/derived-async-default.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/derived-destructure.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/each-async-default.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/each-await.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/each-deep.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/each-rune.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/each-state-in-default.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/each-store.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/focused-bindings.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/media-autoplay.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/media-track-kinds.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/needs-context-await.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/needs-context.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/nested-destructure.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/rune-as-argument.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/snippet-defaults.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/snippet-rune.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/state-in-order.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/then-await.svelte	emmet.txt
+0 words
+
+=== 8 pattern/deep-runes-and-patterns/ts-deep.svelte	emmet.txt
+0 words
+
 === 53 pattern/deferred-interface-body-error.svelte	error.txt
 Expected token }
 https://svelte.dev/e/expected_token
@@ -8959,6 +9088,9 @@ https://svelte.dev/e/block_unclosed
 0 words
 
 === 8 pattern/ts-class-generator-method-signature.svelte	emmet.txt
+0 words
+
+=== 8 pattern/type-keyword-declaration-names.svelte	emmet.txt
 0 words
 
 === 8 pattern/typescript-assertion-write-targets.svelte	emmet.txt
