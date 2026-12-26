@@ -73,3 +73,42 @@ fn a_namespace_export_alone_does_not_make_a_module() {
     assert!(!module.contains("use strict"), "{module}");
     assert!(module.ends_with("export {};\n"), "{module}");
 }
+
+#[test]
+fn a_string_that_opens_a_list_once_the_emit_erased_types_is_a_directive() {
+    // TypeScript 6.0.3's emit, then svelte 5.62.0 `compileModule`: acorn reads the emit, where
+    // nothing stands before the string any more.
+    let import = "import * as $ from \"svelte/internal/client\";\n";
+    for (source, expected) in [
+        (
+            "import type { T } from \"y\";\n\"use client\";\nexport let a: T = 1 as T;\n",
+            "\"use client\";\nexport let a = 1;\n",
+        ),
+        (
+            "type T = 1;\n\"x\";\nlet a: T = 1;\n",
+            "\"use strict\";\n\"x\";\nlet a = 1;\n",
+        ),
+        (
+            "\"a\";\ntype T = 1;\n\"b\";\nexport const a = 1;\n",
+            "\"a\";\n\"b\";\nexport const a = 1;\n",
+        ),
+        (
+            "export function f() {\n\ttype T = 1;\n\t\"x\";\n\treturn 1;\n}\n",
+            "export function f() {\n\t\"x\";\n\treturn 1;\n}\n",
+        ),
+        (
+            "export class A {\n\tdeclare x: number;\n\tm() {\n\t\ttype T = 1;\n\t\t\"s\";\n\t}\n}\n",
+            "export class A {\n\tm() {\n\t\t\"s\";\n\t}\n}\n",
+        ),
+        // A string after what the emit keeps, or in parentheses, is none.
+        ("enum E { A }\n\"x\";\n", "(\"x\");\n"),
+        (
+            "type T = 1;\n(\"x\");\nexport const a = 1;\n",
+            "(\"x\");\nexport const a = 1;\n",
+        ),
+    ] {
+        let compiled = compile("a.svelte.ts", source, Target::Client);
+        assert!(compiled.starts_with(import), "{source:?}: {compiled}");
+        assert!(compiled.ends_with(expected), "{source:?}: {compiled}");
+    }
+}
