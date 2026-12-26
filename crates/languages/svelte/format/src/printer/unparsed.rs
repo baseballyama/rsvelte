@@ -8,8 +8,8 @@ use oxc_ast::ast::{
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::{GetSpan, SourceType};
 use oxc_syntax::scope::ScopeFlags;
-use rsvelte_svelte_syntax::syntax_tree::{Component, Script, TokenType};
-use rsvelte_typescript_tree::{Reader, Recorded, SyntaxError, holds_non_ecmascript_whitespace};
+use rsvelte_svelte_syntax::syntax_tree::{Component, Script};
+use rsvelte_typescript_tree::{Reader, SyntaxError, holds_non_ecmascript_whitespace};
 
 use super::javascript::{reads_as_jsx, script_errors};
 use super::{R, ScriptParser, Span, Unsupported, in_typescript, javascript_scripts, script_parser};
@@ -114,22 +114,9 @@ fn thrown_scripts(c: &Component, source_text: &str, read: &[Span]) -> R<Vec<Span
         };
         // Neither parser reads on from an error oxc recovered no program from.
         let recovered = recovered(c, script);
-        let tokens: Vec<Recorded> = (c.tokens.iter())
-            .filter(|token| {
-                body.start_offset <= token.span.start_offset
-                    && token.span.end_offset <= body.end_offset
-            })
-            .filter_map(|token| match token.kind {
-                TokenType::JavaScript(kind) => Some(Recorded {
-                    kind: Some(kind),
-                    span: token.span,
-                }),
-                _ => None,
-            })
-            .collect();
         let rejects = !recovered
             || reader
-                .throws(&c.javascript, script.program, &errors, &tokens)
+                .throws(&c.javascript, script.program, &errors)
                 .ok_or_else(|| {
                     Unsupported::at(
                         "a TypeScript error the plugin's parser may throw on",

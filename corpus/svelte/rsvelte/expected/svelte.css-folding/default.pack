@@ -4131,6 +4131,10 @@
 [{"startLine":3,"endLine":6}]
 === 29 pattern/css/empty-declaration.svelte	folding.json
 [{"startLine":3,"endLine":4}]
+=== 29 pattern/css/has-global-around-a-component.svelte	folding.json
+[{"startLine":7,"endLine":8}]
+=== 118 pattern/css/has-global-without-element-children.svelte	folding.json
+[{"startLine":6,"endLine":7},{"startLine":9,"endLine":10},{"startLine":12,"endLine":13},{"startLine":15,"endLine":16}]
 === 29 pattern/css/html-comment-in-a-sheet.svelte	folding.json
 [{"startLine":4,"endLine":5}]
 === 2 pattern/css/lone-markup-comment-tokens.svelte	folding.json

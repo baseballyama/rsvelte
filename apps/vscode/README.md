@@ -51,21 +51,15 @@ cannot set it.
   ```
 
 - Format: what `rsvelte format` writes when run in the workspace folder, with oxfmt's
-  configuration. The Svelte extension formats Svelte files too, so pick rsvelte:
-
-  ```json
-  { "[svelte]": { "editor.defaultFormatter": "rsvelte.rsvelte" } }
-  ```
+  configuration.
 
 It lints as oxc's extension does, with Svelte files too, so turn that one off in the
 folder: with both, each problem shows twice.
 
-The
-[Svelte extension](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode)
-can run beside it. That extension offers the TypeScript features too, so rsvelte
-leaves them to it where you install it; `"rsvelte.typescript": "on"` or `"off"` decides instead
-of `"auto"`. It reports type errors too; to see each once, set
-`svelte.plugin.typescript.diagnostics.enable` to `false`.
+It replaces the
+[Svelte extension](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode):
+disable that one, or each hover, completion and problem shows twice. To leave the TypeScript
+features in components to another extension, set `"rsvelte.typescript": "off"`.
 
 It runs only in a trusted workspace, because it runs the workspace's program and configuration
 files. A JavaScript or TypeScript configuration needs `node` on the `PATH` that the editor sees.
@@ -79,11 +73,13 @@ that does not parse, stays unchanged; `rsvelte format` prints why.
 | ---------------------- | ------- | ------------------------------------------------------ |
 | `rsvelte.enable`       | `true`  | Run rsvelte in the workspace folder                    |
 | `rsvelte.path`         |         | The program to run instead of the folder's             |
+| `rsvelte.typescript`   | `on`    | Offer TypeScript's features in Svelte components       |
 | `rsvelte.trace.server` | `off`   | Log the messages with the server in the output channel |
 
 The commands are "rsvelte: Restart the language server", "rsvelte: Show the output" and, in a
 Svelte component, "rsvelte: Show the compiled code", which opens the JavaScript the component
-compiles to for the browser beside it. "rsvelte: Find the places that import this file" lists the
+compiles to for the browser beside it, and "rsvelte: Show the compiled CSS", which opens its
+scoped style sheet. "rsvelte: Find the places that import this file" lists the
 imports, exports and `import()` calls in the workspace that name the file in the editor. "rsvelte:
 Find the places that use this component" lists the imports of the component and where they are
 used, from the type checker.

@@ -1,0 +1,177 @@
+// Builds a platform's release programs and addon with profile-guided optimization: an instrumented
+// build runs format, lint and typecheck over the corpus sources in pgo-training.json, and the
+// release build reads the merged profile.
+//
+//   node tools/release/pgo.ts build --target <triple>
+//
+// The profile matches a function only when both builds compile it identically, so the two builds
+// share one argument list and one environment, and differ in RUSTFLAGS alone.
+import { spawnSync, type SpawnSyncOptions } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+
+import { readPack } from '../oracle/pack.ts';
+import { writeSynthetic } from '../performance/workloads/check-versus-svelte-check/synthetic.ts';
+
+const ROOT = path.resolve(import.meta.dirname, '../..');
+const WORK = path.join(ROOT, 'target', 'pgo');
+
+/** A release's two cargo builds, apart so that the addon's dependencies do not change the programs' features. */
+export type Build = 'programs' | 'addon';
+
+/** The cargo command of one build; the instrumented and the optimized build differ only in `rustflags`. */
+export function cargoInvocation(
+	which: Build,
+	target: string,
+	rustflags: string,
+	environment: NodeJS.ProcessEnv,
+): { args: string[]; env: NodeJS.ProcessEnv } {
+	const packages =
+		which === 'programs'
+			? ['-p', 'rsvelte_command_line', '-p', 'rsvelte_svelte_typescript_projection']
+			: ['-p', 'rsvelte_node', '--lib'];
+	const binaries =
+		which === 'programs' ? ['--bin', 'rsvelte', '--bin', 'rsvelte-svelte-content-mapper'] : [];
+	return {
+		args: ['build', '--profile', 'dist', '--locked', '--target', target, ...packages, ...binaries],
+		env: { ...environment, RUSTFLAGS: rustflags },
+	};
+}
+
+/** A build whose cargo settings differ misses some 20,000 functions; a matching one, under 4,000. */
+const MISSING_LIMIT = 10_000;
+
+/** Below this many counted blocks, the training ran nothing. */
+const COUNT_FLOOR = 1e9;
+
+/** The "no profile data" warnings in a profile-use build's output. */
+export function missingProfiles(output: string): number {
+	return output.match(/no profile data available for function/g)?.length ?? 0;
+}
+
+function run(command: string, args: string[], options: SpawnSyncOptions = {}): string {
+	const result = spawnSync(command, args, {
+		cwd: ROOT,
+		encoding: 'utf8',
+		maxBuffer: 1 << 30,
+		...options,
+	});
+	// format, lint and typecheck exit with 1 or 2 for what they find in the corpus.
+	if (result.error || result.signal || (result.status ?? 3) > 2)
+		throw new Error(
+			`${command} ${args.join(' ')}: ${result.error ?? result.signal ?? result.status}`,
+		);
+	return `${result.stdout ?? ''}`;
+}
+
+function cargo(which: Build, target: string, rustflags: string): string {
+	const { args, env } = cargoInvocation(which, target, rustflags, process.env);
+	const result = spawnSync('cargo', args, {
+		cwd: ROOT,
+		env,
+		encoding: 'utf8',
+		maxBuffer: 1 << 30,
+	});
+	process.stderr.write(result.stderr);
+	if (result.status !== 0) throw new Error(`cargo build of the ${which} failed`);
+	return result.stderr;
+}
+
+/** Writes the training sources' units under `directory`, and a project for typecheck. */
+function writeTraining(directory: string): void {
+	const sources: string[] = JSON.parse(
+		fs.readFileSync(path.join(import.meta.dirname, 'pgo-training.json'), 'utf8'),
+	);
+	for (const source of sources) {
+		for (const entry of readPack(path.join(ROOT, 'corpus/svelte', source, 'inputs.pack'))) {
+			const file = path.join(directory, 'files', source, entry.path);
+			fs.mkdirSync(path.dirname(file), { recursive: true });
+			fs.writeFileSync(file, entry.body);
+		}
+	}
+	// A configuration that differs from every default it can, so the options' paths run as well.
+	fs.writeFileSync(
+		path.join(directory, 'options.json'),
+		JSON.stringify({ useTabs: true, printWidth: 100, singleQuote: true, semi: false }),
+	);
+	const project = path.join(directory, 'typecheck');
+	writeSynthetic(project, 200);
+	fs.mkdirSync(path.join(project, 'node_modules'));
+	for (const [name, installed] of [
+		['svelte', 'svelte'],
+		['typescript', 'typescript-7'],
+	])
+		fs.symlinkSync(
+			path.join(ROOT, 'node_modules', installed!),
+			path.join(project, 'node_modules', name!),
+			'junction',
+		);
+}
+
+function train(directory: string, programs: string, addon: string): void {
+	const commands = [
+		['format', '--threads=1', '--check', 'files'],
+		['format', '--threads=1', '--check', '-c', 'options.json', 'files'],
+		['lint', '--threads', '1', 'files'],
+	];
+	const rsvelte = path.join(programs, process.platform === 'win32' ? 'rsvelte.exe' : 'rsvelte');
+	const quiet = { cwd: directory, stdio: 'ignore' } as const;
+	for (const command of commands) run(rsvelte, command, quiet);
+	run(rsvelte, ['typecheck'], { ...quiet, cwd: path.join(directory, 'typecheck') });
+	const env = { ...process.env, RSVELTE_BINDING: addon };
+	for (const command of commands)
+		run(process.execPath, [path.join(ROOT, 'apps/rsvelte/bin.js'), ...command], { ...quiet, env });
+}
+
+function addonFile(target: string): string {
+	if (target.includes('windows')) return 'rsvelte_node.dll';
+	return target.includes('apple') ? 'librsvelte_node.dylib' : 'librsvelte_node.so';
+}
+
+function buildWithProfile(target: string): void {
+	const raw = path.join(WORK, 'raw');
+	const profile = path.join(WORK, 'merged.profdata');
+	fs.rmSync(raw, { recursive: true, force: true });
+	// Outside the repository, so that neither its ignore files nor its configuration apply.
+	const training = fs.mkdtempSync(path.join(os.tmpdir(), 'rsvelte-pgo-'));
+	writeTraining(training);
+	for (const b of ['programs', 'addon'] as const) cargo(b, target, `-Cprofile-generate=${raw}`);
+	const programs = path.join(ROOT, 'target', target, 'dist');
+	train(training, programs, path.join(programs, addonFile(target)));
+	fs.rmSync(training, { recursive: true });
+	const sysroot = run('rustc', ['--print', 'sysroot']).trim();
+	const host = /host: (\S+)/.exec(run('rustc', ['-vV']))![1]!;
+	const profdata = path.join(sysroot, 'lib/rustlib', host, 'bin', 'llvm-profdata');
+	const profiles = fs.readdirSync(raw).map((f) => path.join(raw, f));
+	run(profdata, ['merge', '-o', profile, ...profiles]);
+	const summary = run(profdata, ['show', profile]);
+	const count = Number(/Total count: (\d+)/.exec(summary)![1]);
+	console.error(`profile: ${count} counted blocks`);
+	if (count < COUNT_FLOOR)
+		throw new Error(`the training ran almost nothing (${count} counted blocks)`);
+	for (const b of ['programs', 'addon'] as const) {
+		const output = cargo(
+			b,
+			target,
+			`-Cprofile-use=${profile} -Cllvm-args=-pgo-warn-missing-function`,
+		);
+		const missing = missingProfiles(output);
+		console.error(`${b}: ${missing} functions without a profile`);
+		if (missing > MISSING_LIMIT)
+			throw new Error(`${b}: the profile does not match the build (${missing} functions miss it)`);
+	}
+}
+
+if (import.meta.main) {
+	const { positionals, values } = parseArgs({
+		allowPositionals: true,
+		options: { target: { type: 'string' } },
+	});
+	if (positionals[0] !== 'build' || !values.target) {
+		console.error('usage: node tools/release/pgo.ts build --target <triple>');
+		process.exit(2);
+	}
+	buildWithProfile(values.target);
+}
