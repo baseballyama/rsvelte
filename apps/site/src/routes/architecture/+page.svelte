@@ -11,8 +11,10 @@
 <ol>
 	<li>
 		A parser reads the source and builds syntax trees. rsvelte parses JavaScript and TypeScript with <a
-			href="https://oxc.rs/">oxc</a
-		>. After parsing, nothing changes a tree, with one exception: the semantic analysis of oxc
+			href="https://oxc.rs/"
+		>
+			oxc
+		</a>. After parsing, nothing changes a tree, with one exception: the semantic analysis of oxc
 		writes scope and symbol IDs into the trees of oxc.
 	</li>
 	<li>
@@ -42,11 +44,11 @@
 		<tr>
 			<td><code>crates/language_independent/</code></td>
 			<td>
-				Code that does not depend on a language: the database and the task scheduler (<code
-					>kernel</code
-				>), and the interface between hosts and plugins (<code>plugin_interface</code>). It also
-				holds documents, positions and diagnostics, and the shared code of lint tools, formatters
-				and test runners.
+				Code that does not depend on a language: the database and the task scheduler (<code>
+					kernel
+				</code>), and the interface between hosts and plugins (<code>plugin_interface</code>). It
+				also holds documents, positions and diagnostics, and the shared code of lint tools,
+				formatters and test runners.
 			</td>
 		</tr>
 		<tr>
@@ -103,10 +105,10 @@
 </p>
 
 <p>
-	<code>cargo test</code> compares rsvelte's output with the expected output. A ledger (<code
-		>corpus/_registry/parity/</code
-	>) records, for each task, whether each file matches: its verdict. When a verdict changes, the
-	test fails. To accept an intended change, run it with <code>UPDATE_EXPECT=1</code>.
+	<code>cargo test</code> compares rsvelte's output with the expected output. A ledger (<code>
+		corpus/_registry/parity/
+	</code>) records, for each task, whether each file matches: its verdict. When a verdict changes,
+	the test fails. To accept an intended change, run it with <code>UPDATE_EXPECT=1</code>.
 </p>
 
 <h2 id="contribute">Contributing</h2>
@@ -120,7 +122,7 @@ pnpm install && pnpm run check                    # the TypeScript side`}</code
 <p>
 	<a href="https://github.com/baseballyama/rsvelte/blob/main/AGENTS.md"><code>AGENTS.md</code></a>
 	has the rules for contributors, and
-	<a href="https://github.com/baseballyama/rsvelte/blob/main/crates/README.md"
-		><code>crates/README.md</code></a
-	> describes the crates.
+	<a href="https://github.com/baseballyama/rsvelte/blob/main/crates/README.md">
+		<code>crates/README.md</code>
+	</a> describes the crates.
 </p>

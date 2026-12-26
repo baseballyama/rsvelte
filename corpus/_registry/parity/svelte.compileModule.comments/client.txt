@@ -1,4 +1,4 @@
-# svelte.compileModule.comments/client: 5354 match
+# svelte.compileModule.comments/client: 5355 match
 svelte/bits-ui/packages/bits-ui/src/lib/bits/menu/menu.svelte.ts	unexpected
 svelte/kite-public/src/lib/hooks/usePageHelpers.svelte.ts	unexpected
 svelte/kite-public/src/lib/stores/categories.svelte.ts	unexpected
@@ -180,6 +180,7 @@ svelte/rsvelte/pattern/adversarial/modules/module-class-expressions.svelte.js	sk
 svelte/rsvelte/pattern/adversarial/modules/module-default-class-tail.svelte.js	skipped
 svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.js	official-rejected
 svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.ts	official-rejected
+svelte/rsvelte/pattern/adversarial/typescript/ts-module-accessor-field.svelte.ts	official-rejected
 svelte/rsvelte/pattern/issues/3069-export-default-class-semicolon.svelte.js	skipped
 svelte/rsvelte/pattern/issues/4060-logical-assign-private-state-jsdoc-members.svelte.js	mismatch
 svelte/rsvelte/pattern/issues/4079-annotated-private-read-comment-placement.svelte.js	mismatch

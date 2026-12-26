@@ -175,6 +175,10 @@ https://svelte.dev/e/js_parse_error
 'return' outside of function
 https://svelte.dev/e/js_parse_error
 
+=== 90 errors/js_parse_error_suggests_lang_ts.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
+
 === 68 errors/js_parse_error_unassignable_target_with_inner_error.svelte	error.txt
 The keyword 'yield' is reserved
 https://svelte.dev/e/js_parse_error

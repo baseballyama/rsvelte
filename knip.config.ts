@@ -7,13 +7,15 @@ export default {
 			project: ['crates/hosts/configuration_loading/src/*.ts', '.claude/skills/**/*.ts'],
 			// The root has no Svelte app; the site workspace does.
 			svelte: false,
+			// The tests of apps/rsvelte and apps/vscode link it into their projects by its installed path.
+			ignoreDependencies: ['typescript-7'],
 		},
 		'apps/site': {
 			entry: ['scripts/*.ts'],
-			// The Rust tool that builds the playground's WebAssembly, and its output, which only the
-			// site jobs build.
+			// The Rust tool that builds the playground's WebAssembly, and the generated files, which only
+			// the site jobs build.
 			ignoreBinaries: ['wasm-pack'],
-			ignoreUnresolved: [/^#generated\/wasm\//],
+			ignoreUnresolved: [/^#generated\//],
 		},
 		'tools/oracle': {
 			// Loaded by URL into a browser, a worker or a child process, not imported.
