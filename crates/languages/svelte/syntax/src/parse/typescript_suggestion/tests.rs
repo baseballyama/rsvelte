@@ -39,3 +39,37 @@ fn a_component_that_does_not_parse_as_typescript_keeps_its_error() {
         );
     }
 }
+
+#[test]
+fn every_kind_of_typescript_node_gets_the_suggestion() {
+    // Guards the finder's test on oxc's `TS…` names: one source per node type, from svelte
+    // 5.62.0, which suggests `lang="ts"` for each and not for `abstract`, which has no node.
+    let hint = " (did you forget to add `lang=\"ts\"`?)";
+    for (source, suggested) in [
+        ("<script>f<T>();</script>", true),
+        ("<script>const g = <T,>(x: T) => x;</script>", true),
+        ("<script>enum E { A }</script>", true),
+        ("<script>interface I {}</script>", true),
+        ("<script>type T = 1;</script>", true),
+        (
+            "<script>class C { constructor(private x) {} }</script>",
+            true,
+        ),
+        ("<script>let x!: number;</script>", true),
+        ("<script>const h = f<string>;</script>", true),
+        ("<script>declare const x: 1;</script>", true),
+        ("<script>function f(this: Window) {}</script>", true),
+        ("{#each xs as x: number}{/each}", true),
+        ("{@const y = x as number}", true),
+        ("<script>abstract class C {}</script>", false),
+    ] {
+        let error = crate::parse::parse(source).expect_err(source);
+        assert_eq!(error.code, "js_parse_error", "{source}");
+        assert_eq!(
+            error.message.contains(hint),
+            suggested,
+            "{source}: {}",
+            error.message
+        );
+    }
+}

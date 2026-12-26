@@ -70,9 +70,12 @@ struct TypeScriptFinder(bool);
 
 impl<'a> Visit<'a> for TypeScriptFinder {
     fn enter_node(&mut self, kind: AstKind<'a>) {
-        // oxc names each of its TypeScript node types `TS…`; this runs only on a rejected
+        // oxc names each of its TypeScript node types `TS…`, except a parameter property, which
+        // acorn-typescript reads as a `TSParameterProperty`; this runs only on a rejected
         // component.
-        self.0 = self.0 || format!("{:?}", kind.ty()).starts_with("TS");
+        self.0 = self.0
+            || matches!(kind, AstKind::FormalParameter(parameter) if parameter.has_modifier())
+            || format!("{:?}", kind.ty()).starts_with("TS");
     }
 }
 
