@@ -4,7 +4,7 @@
 
 use oxc_ast::AstKind;
 use oxc_ast::ast::{BinaryOperator, Expression, TSEnumDeclaration, UnaryOperator};
-use oxc_semantic::{AstNodes, Scoping, Semantic};
+use oxc_semantic::{AstNodes, NodeId, Scoping, Semantic};
 use oxc_span::{GetSpan, Span};
 use oxc_syntax::number::ToJsString;
 use oxc_syntax::scope::ScopeId;
@@ -69,6 +69,7 @@ struct Evaluator<'s, 'a> {
 struct Location {
     span: Span,
     scope: ScopeId,
+    node: NodeId,
 }
 
 impl<'a> Evaluator<'_, 'a> {
@@ -89,6 +90,7 @@ impl<'a> Evaluator<'_, 'a> {
                     let location = Location {
                         span: member.span,
                         scope,
+                        node: member.node_id.get(),
                     };
                     self.evaluate(initializer, location)
                 },
@@ -236,6 +238,7 @@ impl<'a> Evaluator<'_, 'a> {
             let location = Location {
                 span: declarator.span,
                 scope: self.scoping.symbol_scope_id(symbol),
+                node: declarator.node_id.get(),
             };
             return self.evaluate(init, location);
         }
@@ -302,16 +305,53 @@ impl<'a> Evaluator<'_, 'a> {
                 .any(|kind| matches!(kind, AstKind::ExportDeclaration(_)))
     }
 
-    /// `isBlockScopedNameDeclaredBeforeUse`: `declaration` comes before the use, or the use is in
-    /// a function inside the scope that declares `symbol`, which runs later.
+    /// `isBlockScopedNameDeclaredBeforeUse`: `declaration` comes before the use, or the use runs
+    /// later, inside the scope that declares `symbol` (`isUsedInFunctionOrInstanceProperty`).
     fn declared_before(&self, declaration: Span, symbol: SymbolId, location: Location) -> bool {
         if declaration.end <= location.span.start {
             return true;
         }
-        let declared_in = self.scoping.symbol_scope_id(symbol);
-        (self.scoping.scope_ancestors(location.scope))
-            .take_while(|&scope| scope != declared_in)
-            .any(|scope| self.scoping.scope_flags(scope).is_function())
+        let container = self
+            .scoping
+            .get_node_id(self.scoping.symbol_scope_id(symbol));
+        let mut child = location.node;
+        for id in self.nodes.ancestor_ids(location.node) {
+            if id == container {
+                return false;
+            }
+            match self.nodes.kind(id) {
+                // A function called where it is written runs at once.
+                AstKind::Function(_) | AstKind::ArrowFunctionExpression(_) if !self.invoked(id) => {
+                    return true;
+                }
+                AstKind::StaticBlock(_) => return declaration.start < location.span.start,
+                // An instance property's initializer runs when the class is constructed.
+                AstKind::PropertyDefinition(property)
+                    if !property.r#static
+                        && (property.value.as_ref())
+                            .is_some_and(|value| value.span() == self.nodes.kind(child).span()) =>
+                {
+                    return true;
+                }
+                _ => {}
+            }
+            child = id;
+        }
+        false
+    }
+
+    /// `getImmediatelyInvokedFunctionExpression`: whether `function` is called where it is
+    /// written, through parentheses.
+    fn invoked(&self, function: NodeId) -> bool {
+        let mut callee = self.nodes.kind(function).span();
+        for kind in self.nodes.ancestor_kinds(function) {
+            match kind {
+                AstKind::ParenthesizedExpression(parenthesized) => callee = parenthesized.span,
+                AstKind::CallExpression(call) => return call.callee.span() == callee,
+                _ => return false,
+            }
+        }
+        false
     }
 
     /// The member `name` of the enum or namespace `symbol`, from any of its declarations.

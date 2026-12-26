@@ -310,6 +310,41 @@ export class Store {
 }
 export const totals = () => total;
 
+=== 650 pattern/adversarial/typescript/ts-enum-constant-read-before-declaration.svelte.ts	js
+export const now = (() => {
+    let E;
+    (function (E) {
+        E[E["A"] = c] = "A";
+        E[E["B"] = void 0] = "B";
+    })(E || (E = {}));
+    return E;
+})();
+export const later = () => {
+    let E;
+    (function (E) {
+        E[E["A"] = 1] = "A";
+        E[E["B"] = 2] = "B";
+    })(E || (E = {}));
+    return E;
+};
+export class K {
+    static s = (() => {
+        let E;
+        (function (E) {
+            E[E["A"] = c] = "A";
+        })(E || (E = {}));
+        return E;
+    })();
+    x = (() => {
+        let E;
+        (function (E) {
+            E[E["A"] = 1] = "A";
+        })(E || (E = {}));
+        return E;
+    })();
+}
+const c = 1;
+
 === 250 pattern/adversarial/typescript/ts-enum-namespace-module.svelte.ts	js
 export var Level;
 (function (Level) {
