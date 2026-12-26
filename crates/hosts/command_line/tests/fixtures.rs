@@ -25,6 +25,7 @@ fn main() -> ExitCode {
         check: Some(rsvelte_vue_check::TypeCheckConfiguration {
             tsc: tsc.clone(),
             vue: packages.package("vue"),
+            content_mapper: rsvelte_test_harness::content_mapper(),
         }),
     };
     let mut registry = Registry::new();

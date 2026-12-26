@@ -29,20 +29,23 @@ use rsvelte_vue_syntax::syntax_tree::{
     TemplateNodeIdentifier,
 };
 
+/// The virtual code of a component: TypeScript, or JavaScript with its types in `JSDoc` comments
+/// where the `<script setup>` is JavaScript, as upstream writes it.
 #[derive(Debug)]
-pub(crate) enum Projection {
-    /// Not type-checked: a `<script setup>` without `lang="ts"` makes the virtual file JavaScript,
-    /// and vue-tsc reports no semantic diagnostics for it (`checkJs` is off).
-    JavaScript,
-    TypeScript(Emitter),
+pub(crate) struct Projection {
+    pub emitter: Emitter,
+    pub javascript: bool,
 }
 
 type R<T> = Result<T, Unsupported>;
 
-const PRELUDE: &str = "// @ts-ignore\ndeclare const { defineProps, defineSlots, defineEmits, \
-                       defineExpose, defineModel, defineOptions, withDefaults, }: typeof \
-                       import('vue');\n";
+const MACROS: &str = "{ defineProps, defineSlots, defineEmits, defineExpose, defineModel, \
+                      defineOptions, withDefaults, }";
 const INSTANCE: &str = "import('vue').ComponentPublicInstance";
+const INTRINSICS: &str = "import('vue/jsx-runtime').JSX.IntrinsicElements";
+/// `x!` of TypeScript, for a JavaScript projection.
+const NON_NULL: &str = "var __VLS_nonNull = /** @type {<const T>(value: T) => NonNullable<T>} */ \
+                        (/** @type {unknown} */ (0));\n";
 
 /// # Errors
 ///
@@ -52,9 +55,6 @@ pub(crate) fn project(
     source_text: &str,
     resolution: &Resolution,
 ) -> R<Projection> {
-    if component.script.is_some() && !component.typescript {
-        return Ok(Projection::JavaScript);
-    }
     if let Some(p) = resolution.define_props() {
         return Err(Unsupported::at(
             "defineProps in a type-checked component",
@@ -62,44 +62,77 @@ pub(crate) fn project(
         ));
     }
     unprojected_export(component, source_text, resolution)?;
+    let javascript = component.script.is_some() && !component.typescript;
     let mut p = Projector {
         component,
         source_text,
         resolution,
         emitter: Emitter::default(),
         chain_open: false,
+        javascript,
     };
     if let Some(script) = &component.script {
         p.emitter.copy(source_text, script.content);
         p.emitter.push("\n");
     }
-    p.emitter.push(PRELUDE);
+    p.emitter.push("// @ts-ignore\n");
+    if javascript {
+        p.emitter.push(&format!(
+            "const {MACROS} = {};\n{NON_NULL}",
+            p.cast("typeof import('vue')")
+        ));
+    } else {
+        p.emitter
+            .push(&format!("declare const {MACROS}: typeof import('vue');\n"));
+    }
     let exposed = p.exposed();
     if exposed.is_empty() {
         p.emitter
-            .push(&format!("const __VLS_ctx = {{}} as {INSTANCE};\n"));
+            .push(&format!("const __VLS_ctx = {};\n", p.cast(INSTANCE)));
     } else {
-        p.emitter
-            .push("type __VLS_SetupExposed = import('vue').ShallowUnwrapRef<{\n");
+        let mut members = String::new();
         for name in exposed {
-            p.emitter.push(&format!("{name}: typeof {name};\n"));
+            for part in [name, ": typeof ", name, ";\n"] {
+                members.push_str(part);
+            }
         }
-        p.emitter.push("}>;\nconst __VLS_ctx = {\n");
+        let exposed = format!("import('vue').ShallowUnwrapRef<{{\n{members}}}>");
+        p.emitter.push(&if javascript {
+            format!("/** @typedef {{{exposed}}} __VLS_SetupExposed */\n")
+        } else {
+            format!("type __VLS_SetupExposed = {exposed};\n")
+        });
         p.emitter.push(&format!(
-            "...{{}} as {INSTANCE},\n...{{}} as __VLS_SetupExposed,\n}};\n"
+            "const __VLS_ctx = {{\n...{},\n...{},\n}};\n",
+            p.cast(INSTANCE),
+            p.cast("__VLS_SetupExposed")
         ));
     }
-    p.emitter
-        .push("let __VLS_intrinsics!: import('vue/jsx-runtime').JSX.IntrinsicElements;\n");
+    p.emitter.push(&if javascript {
+        format!("var __VLS_intrinsics = {};\n", p.cast(INTRINSICS))
+    } else {
+        format!("let __VLS_intrinsics!: {INTRINSICS};\n")
+    });
     p.children(component.root())?;
     p.emitter.push(EXPORT);
-    Ok(Projection::TypeScript(p.emitter))
+    // The run declares `untypedJavaScript` where TypeScript reads an import of JavaScript as
+    // untyped, as it reads a JavaScript file it does not load.
+    let export = if javascript {
+        "__rsvelte_check_options extends { untypedJavaScript: true } ? any : typeof __VLS_export"
+    } else {
+        "typeof __VLS_export"
+    };
+    p.emitter
+        .push(&format!("export default {};\n", p.cast(export)));
+    Ok(Projection {
+        emitter: p.emitter,
+        javascript,
+    })
 }
 
 /// What an import of the component reads, as upstream exports a component with none of
-/// [`UNPROJECTED_MACROS`] and no `generic`.
-const EXPORT: &str = "const __VLS_export = (await import('vue')).defineComponent({\n});\nexport \
-                      default {} as typeof __VLS_export;\n";
+/// [`UNPROJECTED_MACROS`] and no `generic`: the default export is this, by its type.
+const EXPORT: &str = "const __VLS_export = (await import('vue')).defineComponent({\n});\n";
 
 /// The macros upstream rewrites into declarations that its export names: the export would read
 /// `defineComponent({})` without them.
@@ -151,9 +184,19 @@ struct Projector<'a> {
     emitter: Emitter,
     /// The last statement closed a `v-if` / `v-else-if` block, so a `v-else` may follow.
     chain_open: bool,
+    javascript: bool,
 }
 
 impl<'a> Projector<'a> {
+    /// A value of type `ty`, in the projection's language.
+    fn cast(&self, ty: &str) -> String {
+        if self.javascript {
+            format!("/** @type {{{ty}}} */ ({{}})")
+        } else {
+            format!("{{}} as {ty}")
+        }
+    }
+
     /// The script's top-level names the template reads, in the order it first reads them:
     /// upstream's `__VLS_SetupExposed`.
     fn exposed(&self) -> Vec<&'a str> {
@@ -239,10 +282,17 @@ impl<'a> Projector<'a> {
                             collect_pattern_identifiers(&param.pattern, &mut identifiers);
                             self.prefixed(identifiers, node_span(&param.pattern), false);
                         }
-                        self.emitter.push("] of __VLS_vFor((");
+                        let non_null = if self.javascript {
+                            ("__VLS_nonNull((", ")))")
+                        } else {
+                            ("(", ")!)")
+                        };
+                        self.emitter.push("] of __VLS_vFor(");
+                        self.emitter.push(non_null.0);
                         let source = javascript.get_expression(f.source);
                         self.expression(f.source, node_span(source), false);
-                        self.emitter.push(")!)) {\n");
+                        self.emitter.push(non_null.1);
+                        self.emitter.push(") {\n");
                     }
                     (None, None) => self.chain_open = false,
                 }
@@ -457,7 +507,9 @@ impl<'a> Projector<'a> {
                 self.emitter.copy(self.source_text, span);
                 self.emitter.push(": ");
             }
-            self.emitter.push("__VLS_ctx.");
+            // A finding that starts at the prefix maps to the name, as Volar maps it.
+            let name_start = Span::new(span.start_offset, span.start_offset);
+            self.emitter.atom("__VLS_ctx.", name_start);
             self.emitter.copy(self.source_text, span);
             at = span.end_offset;
         }

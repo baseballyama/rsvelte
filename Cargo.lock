@@ -2370,10 +2370,11 @@ dependencies = [
 
 [[package]]
 name = "rsvelte_content_mapper"
-version = "0.9.0"
+version = "0.10.0"
 dependencies = [
  "rsvelte_svelte_typescript_projection",
  "rsvelte_typescript_content_mapper",
+ "rsvelte_vue_check",
 ]
 
 [[package]]
@@ -2754,12 +2755,14 @@ dependencies = [
  "oxc_ast_visit",
  "oxc_codegen",
  "oxc_parser",
+ "oxc_semantic",
  "oxc_span",
  "oxc_str",
  "oxc_syntax",
  "rsvelte_kernel",
  "rsvelte_plugin_interface",
  "rsvelte_typescript_tree",
+ "rustc-hash",
 ]
 
 [[package]]
@@ -2845,6 +2848,7 @@ dependencies = [
  "rsvelte_plugin_interface",
  "rsvelte_test_harness",
  "rsvelte_typescript_check",
+ "rsvelte_typescript_content_mapper",
  "rsvelte_typescript_tree",
  "rsvelte_vue_semantic",
  "rsvelte_vue_syntax",

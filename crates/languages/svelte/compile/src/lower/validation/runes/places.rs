@@ -54,6 +54,10 @@ fn parent_of(frame: &Frame<'_>, kind: AstKind<'_>) -> Parent {
             AstKind::ExportDeclaration(_) | AstKind::ExportNamedDeclaration(_),
             Parent::InstanceBody | Parent::ModuleBody,
         ) => parent,
+        (AstKind::TSModuleBlock(_), _) => Parent::NamespaceBody,
+        (AstKind::ExportDeclaration(_), Parent::NamespaceBody)
+        | (AstKind::VariableDeclaration(_), Parent::NamespaceExport) => Parent::NamespaceExport,
+        (AstKind::VariableDeclarator(_), Parent::NamespaceExport) => Parent::Other,
         (AstKind::VariableDeclarator(d), _) if d.init.as_ref().is_some_and(|i| is(i.span())) => {
             Parent::Initializer {
                 top: parent == Parent::TopDeclarator,

@@ -36005,6 +36005,65 @@ export const view = {
 
 export const pair = $state({ a: 1, b: "two" });
 
+=== 408 pattern/adversarial/typescript/ts-namespace-emit-shape.svelte.ts	svelte-module-ts	runes	-
+export namespace N {
+	export const b = 1;
+}
+
+namespace P {
+	declare const a: number;
+	export const b = 1;
+	export let c: number;
+	c = 2;
+	export var d = c;
+}
+
+namespace A.B {
+	export const x = 1;
+}
+
+namespace Q {
+	const v = 1;
+	export { v };
+}
+
+namespace R {
+	type T = 1;
+	export { T };
+}
+
+namespace S {
+	export const S = 1;
+}
+
+enum E {
+	X,
+	Y = 5,
+	Z,
+	W = 'w',
+}
+
+export const y = P.b + A.B.x + E.Z + S.S;
+
+=== 220 pattern/adversarial/typescript/ts-namespace-import-require.svelte.ts	svelte-module-ts	runes	-
+namespace N {
+	import A = require('x');
+	export const b = A;
+}
+
+namespace M {
+	export import A = require('x');
+}
+
+namespace O {
+	namespace P {
+		import A = require('x');
+		export const b = A;
+	}
+}
+
+export const y = N.b;
+
 === 322 pattern/adversarial/typescript/ts-non-null-and-optional-chains.svelte	svelte	runes	runes
 <script lang="ts">
 	let obj = $state<{ deep?: { list?: number[] } } | null>({ deep: { list: [1] } });
@@ -49286,6 +49345,11 @@ export const y = $state(1);
 let a: number = $state(1);
 console.log(a);
 
+=== 59 pattern/module-duplicate-export-after-erasure.svelte.ts	svelte-module-ts	runes	-
+declare const a: number;
+export { a };
+export const a = 1;
+
 === 42 pattern/module-legacy-octal-escape-in-a-script.svelte.ts	svelte-module-ts	runes	-
 "\01";
 let a: number = 1;
@@ -49305,6 +49369,10 @@ console.log(a);
 "other";
 import { x } from "y";
 export const a = $state(x);
+
+=== 29 pattern/module-script-is-strict-module-code.svelte.ts	svelte-module-ts	runes	-
+let x: number = 1;
+delete x;
 
 === 81 pattern/module-top-level-return.svelte.ts	svelte-module-ts	runes	-
 const ready = true;

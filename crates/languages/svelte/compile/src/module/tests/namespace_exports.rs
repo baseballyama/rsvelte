@@ -5,12 +5,11 @@ use super::*;
 
 #[test]
 fn a_typescript_module_drops_a_namespace_re_export() {
-    // TypeScript 6.0.3's emit, then svelte 5.59.1's `compileModule`, on both targets; the emitted
-    // namespaces are in the lowering's form.
+    // TypeScript 6.0.3's emit, then svelte 5.59.1's `compileModule`, on both targets.
     let erased = "exportconstx=1;";
-    let empty = "letN;(function(_N){})(N||(N={}));exportconstx=1;";
-    let value = "letN;(function(_N){constv=1;})(N||(N={}));exportconstx=1;";
-    let outer = "constv=1;letN;(function(_N){})(N||(N={}));exportconstx=1;";
+    let empty = "varN;(function(N){})(N||(N={}));exportconstx=1;";
+    let value = "varN;(function(N){constv=1;})(N||(N={}));exportconstx=1;";
+    let outer = "constv=1;varN;(function(N){})(N||(N={}));exportconstx=1;";
     for (source, want) in [
         ("namespace N { type T = 1; export { T }; }", erased),
         ("namespace N { interface I {} export { I }; }", erased),
@@ -42,7 +41,7 @@ fn a_typescript_module_drops_a_namespace_re_export() {
         ("const v = 1;\nnamespace N { export type { v }; }", outer),
         (
             "namespace N { type T = 1; const T = 2; export { T }; }",
-            "letN;(function(_N){constT=2;})(N||(N={}));exportconstx=1;",
+            "varN;(function(N){constT=2;})(N||(N={}));exportconstx=1;",
         ),
         (
             "namespace N { declare const v: number; export { v }; }",
@@ -51,15 +50,15 @@ fn a_typescript_module_drops_a_namespace_re_export() {
         (
             "namespace A { export { B }; const v = 1; }\nnamespace B { export { A }; }",
             concat!(
-                "letA;(function(_A){constv=1;})(A||(A={}));",
-                "letB;(function(_B){})(B||(B={}));exportconstx=1;"
+                "varA;(function(A){constv=1;})(A||(A={}));",
+                "varB;(function(B){})(B||(B={}));exportconstx=1;"
             ),
         ),
         (
             "namespace B { export { A }; }\nnamespace A { export { B }; const v = 1; }",
             concat!(
-                "letB;(function(_B){})(B||(B={}));",
-                "letA;(function(_A){constv=1;})(A||(A={}));exportconstx=1;"
+                "varB;(function(B){})(B||(B={}));",
+                "varA;(function(A){constv=1;})(A||(A={}));exportconstx=1;"
             ),
         ),
         (
@@ -72,4 +71,44 @@ fn a_typescript_module_drops_a_namespace_re_export() {
             assert_eq!(body(&source, target), want, "{source:?}");
         }
     }
+}
+
+#[test]
+fn a_typescript_module_lowers_an_exported_import_and_a_dotted_namespace() {
+    // TypeScript 6.0.3's emit, then svelte 5.62.0's `compileModule`.
+    for (source, client) in [
+        (
+            "namespace N { export import A = require('x'); } export const y = N.A;",
+            "varN;(function(N){})(N||(N={}));exportconsty=N.A;",
+        ),
+        (
+            "export namespace N.M { export const a = 1; }",
+            "exportvarN;(function(N){varM;(function(M){M.a=1;})(M=N.M||(N.M={}));})(N||(N={}));",
+        ),
+    ] {
+        assert_eq!(body(source, Target::Client), client, "{source:?}");
+    }
+}
+
+#[test]
+fn a_rune_a_namespace_exports_is_misplaced_as_in_typescripts_emit() {
+    // svelte 5.62.0 reads `N.count = $state(0)`, an assignment, in TypeScript 6.0.3's emit.
+    for source in [
+        "export namespace N { export let count = $state(0); }",
+        "export namespace N { export const d = $derived(1); }",
+        "export namespace N.M { export let count = $state(0); }",
+        "export enum E { A = $state(0) }",
+    ] {
+        let output = output("a.svelte.ts", source, Target::Client);
+        let codes: Vec<_> = output.diagnostics.iter().map(|d| &*d.code).collect();
+        assert_eq!(codes, ["state_invalid_placement"], "{source:?}");
+    }
+    // A name it keeps is declared in the emit's function.
+    let source =
+        "export namespace N { let count = $state(0); export function get() { return count; } }";
+    assert!(
+        output("a.svelte.ts", source, Target::Client)
+            .diagnostics
+            .is_empty()
+    );
 }

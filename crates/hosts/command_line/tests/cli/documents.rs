@@ -101,15 +101,32 @@ fn compilation_erases_types_and_keeps_runtime_statements() {
 }
 
 #[test]
-fn compilation_refuses_types_that_need_runtime_lowering() {
-    for source in [
-        "enum Color { Red }",
-        "namespace Color { export const red = 1; }",
+fn compilation_lowers_enums_and_namespaces() {
+    for (source, compiled) in [
+        (
+            "export enum Color { Red }",
+            "export var Color;\n(function(Color) {\n\tColor[Color[\"Red\"] = 0] = \
+                \"Red\";\n})(Color || (Color = {}));\n",
+        ),
+        (
+            "export namespace Color { export const red = 1; }",
+            "export var Color;\n(function(Color) {\n\tColor.red = 1;\n})(Color || (Color = {}));\n",
+        ),
     ] {
         let output = task(source, "ts.compile/default");
-        assert!(output.files.is_empty(), "{source}");
-        assert_eq!(output.diagnostics[0].code, "compile_unsupported");
+        assert!(output.diagnostics.is_empty(), "{:?}", output.diagnostics);
+        assert_eq!(output.files[0].text, compiled, "{source}");
     }
+}
+
+#[test]
+fn compilation_refuses_types_that_need_runtime_lowering() {
+    let output = task(
+        "export class Point { constructor(public x: number) {} }",
+        "ts.compile/default",
+    );
+    assert!(output.files.is_empty());
+    assert_eq!(output.diagnostics[0].code, "compile_unsupported");
 }
 
 #[test]

@@ -14,6 +14,7 @@ test = false
 [dependencies]
 rsvelte_svelte_typescript_projection.workspace = true
 rsvelte_typescript_content_mapper.workspace = true
+rsvelte_vue_check.workspace = true
 
 [lints]
 workspace = true
