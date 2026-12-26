@@ -3,7 +3,7 @@
 	"changelog": "@changesets/cli/changelog",
 	"commit": false,
 	"access": "public",
-	"fixed": [["@rsvelte/cli", "@rsvelte/rsvelte"]],
+	"fixed": [["@rsvelte/cli", "@rsvelte/rsvelte", "rsvelte"]],
 	"baseBranch": "main",
 	"privatePackages": {
 		"version": true,

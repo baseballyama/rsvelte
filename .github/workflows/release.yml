@@ -1,10 +1,10 @@
-# On every push to main, Changesets opens or updates the pull request "Release @rsvelte/cli",
-# which takes the version from the pending changesets into apps/cli/package.json,
-# apps/rsvelte/package.json, Cargo.toml and the changelogs. Merging it leaves no changeset, so the
-# version has no tag yet and is released: each platform builds `rsvelte`, its content mapper and
-# the Node.js addon, one job builds the WebAssembly module, one job writes the npm packages
-# (tools/release) and publishes them, the platform packages first, and then the GitHub release
-# `v<version>` with the programs, which also makes the tag.
+# On every push to main, Changesets opens or updates the pull request "Release @rsvelte/cli", which
+# takes the version from the pending changesets into apps/cli/package.json,
+# apps/rsvelte/package.json, apps/vscode/package.json, Cargo.toml and the changelogs. Merging it
+# leaves no changeset, so the version has no tag yet and is released: each platform builds
+# `rsvelte`, its content mapper and the Node.js addon, one job builds the WebAssembly module, one
+# job writes the npm packages (tools/release) and publishes them, the platform packages first, and
+# then the GitHub release `v<version>` with the programs, which also makes the tag.
 # The Visual Studio Code extension follows, once npm has the @rsvelte/cli it runs, when the
 # Marketplace or Open VSX lacks its version.
 name: Release
