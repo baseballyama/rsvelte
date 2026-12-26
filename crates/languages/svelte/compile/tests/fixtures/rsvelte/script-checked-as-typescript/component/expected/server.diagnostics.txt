@@ -1,2 +1,2 @@
-error js_parse_error 2:6-2:6 Missing initializer in destructuring declaration
+error js_parse_error 2:6-2:6 Missing initializer in destructuring declaration (did you forget to add `lang="ts"`?)
     https://svelte.dev/e/js_parse_error

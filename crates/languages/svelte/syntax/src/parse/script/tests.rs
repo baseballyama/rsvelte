@@ -30,9 +30,11 @@ fn text_that_looks_like_a_lang_attribute_does_not() {
     assert!(!reads_typescript(
         r#"<script>let s = '<script lang="ts">';</script>"#
     ));
+    // Svelte 5.62.0 finds `lang="ts"` anywhere in the text and parses this; read as JavaScript,
+    // it suggests `lang="ts"` where the assertion starts.
     let source = r#"<p>{'<script lang="ts">'}</p><p>{1 as number}</p>"#;
     let error = parse(source).expect_err(source);
-    assert_eq!(error.code, "expected_token");
+    assert_eq!(error.code, "js_parse_error");
     let at = source.find("as number").expect("the `as`") as u32;
     assert_eq!(error.span.start_offset, at);
 }

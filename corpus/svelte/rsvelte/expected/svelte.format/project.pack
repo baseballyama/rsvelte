@@ -728,6 +728,13 @@ let a = 1 0b12;
 	if (a) return )
 </script>
 
+=== 144 errors/js_parse_error_suggests_lang_ts.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
+> 1 | <p>{value as string}</p>
+    |          ^
+  2 |
+
 === 75 errors/js_parse_error_unassignable_target_with_inner_error.svelte	svelte
 <script>
 	(() => yield) = 1;
