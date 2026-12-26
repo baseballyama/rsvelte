@@ -30979,6 +30979,9 @@ Rule: "svelte/consistent-selector-style"
 4:6 4:12 no-unused-vars "'object' is defined but never used."
 5:19 5:25 no-unused-vars "'symbol' is defined but never used."
 
+=== 66 pattern/module-type-only-import-alias.svelte.ts	lint.txt
+1:0 - - "Parsing error: An import alias cannot use 'import type'"
+
 === 1123 pattern/nested-derived-shadows-prop.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
