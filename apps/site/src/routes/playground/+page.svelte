@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import Code from '#lib/playground/Code.svelte';
@@ -157,7 +157,8 @@
 					if (!stale) failure = `rsvelte stopped: ${describe(error)}`;
 				}
 			},
-			build ? 120 : 0,
+			// Untracked, because a finished build must not start the next one.
+			untrack(() => build) ? 120 : 0,
 		);
 		return () => {
 			stale = true;
