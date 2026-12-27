@@ -9,7 +9,7 @@ use oxc_syntax::scope::ScopeId;
 use super::Lowering;
 use super::evaluate::Constant;
 
-impl<'a> Lowering<'a, '_> {
+impl<'a> Lowering<'a> {
     /// `E[E["A"] = 0] = "A";` for each member, or `E["A"] = "a";` for one whose value is a string.
     pub(super) fn enum_members(
         &mut self,

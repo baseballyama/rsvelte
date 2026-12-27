@@ -44,7 +44,8 @@ pub fn emit(program: &Program<'_>) -> String {
     prologue::ensure_use_strict(&allocator, &mut program);
     parentheses::AroundAssertions::new(&allocator).visit_program(&mut program);
     OriginalText::new(&allocator).visit_program(&mut program);
-    lower::lower(&allocator, &mut program);
+    // The erasure below reads no scoping, so the lowering's goes unused.
+    drop(lower::lower(&allocator, &mut program));
     Strip::verbatim(&allocator).visit_program(&mut program);
     prologue::keep_module(&allocator, &mut program, module);
     parentheses::Factory::new(&allocator).visit_program(&mut program);

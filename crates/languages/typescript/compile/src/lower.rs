@@ -7,8 +7,8 @@
 
 use oxc_allocator::{Allocator, ArenaBox, ArenaVec, TakeIn};
 use oxc_ast::ast::{
-    AssignmentTarget, AssignmentTargetMaybeDefault, AssignmentTargetProperty, Declaration,
-    ExportDefaultDeclarationKind, Expression, Function, FunctionBody, FunctionType,
+    AssignmentTarget, AssignmentTargetMaybeDefault, AssignmentTargetProperty, BlockStatement,
+    Declaration, ExportDefaultDeclarationKind, Expression, Function, FunctionBody, FunctionType,
     IdentifierReference, LogicalOperator, ObjectProperty, Program, PropertyKey,
     SimpleAssignmentTarget, Statement, TSEnumDeclaration, TSModuleReference,
     TSNamespaceDeclaration, TSNamespaceDeclarationBody, TSType, TSTypeAnnotation, TSTypeName,
@@ -17,7 +17,8 @@ use oxc_ast::ast::{
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_semantic::{Scoping, SemanticBuilder};
 use oxc_span::{SPAN, Span};
-use oxc_syntax::scope::ScopeId;
+use oxc_syntax::node::NodeId;
+use oxc_syntax::scope::{ScopeFlags, ScopeId};
 use oxc_syntax::symbol::SymbolFlags;
 use rustc_hash::FxHashSet;
 
@@ -32,9 +33,12 @@ mod tests;
 use census::Census;
 
 /// Lowers each enum and each namespace TypeScript emits in `program`, which still has its types.
-pub fn lower<'a>(allocator: &'a Allocator, program: &mut Program<'a>) {
+///
+/// Returns the scoping of the lowered program when it lowered anything, each emitted function in
+/// the scope of the body it runs, so that a later pass need not analyze the tree again.
+pub fn lower<'a>(allocator: &'a Allocator, program: &mut Program<'a>) -> Option<Scoping> {
     if !census::has_runtime_declaration(program) {
-        return;
+        return None;
     }
     // The evaluation reads the declarations of what an initializer names.
     let semantic = (SemanticBuilder::new().with_build_nodes(true))
@@ -45,13 +49,24 @@ pub fn lower<'a>(allocator: &'a Allocator, program: &mut Program<'a>) {
     let census = Census::new(&scoping, program, values);
     let mut lowering = Lowering {
         b: Builder::new(allocator),
-        scoping: &scoping,
+        scoping,
         census,
         containers: Vec::new(),
+        bodies: Vec::new(),
         top_level: false,
         kind: VariableDeclarationKind::Var,
     };
     lowering.visit_program(program);
+    let Lowering {
+        mut scoping,
+        bodies,
+        ..
+    } = lowering;
+    for scope in bodies {
+        let flags = scoping.scope_flags_mut(scope);
+        *flags = (*flags & ScopeFlags::StrictMode) | ScopeFlags::Function;
+    }
+    Some(scoping)
 }
 
 /// Where a lowered enum or namespace puts its object.
@@ -72,11 +87,13 @@ struct Container<'a> {
     is_enum: bool,
 }
 
-struct Lowering<'a, 's> {
+struct Lowering<'a> {
     b: Builder<'a>,
-    scoping: &'s Scoping,
+    scoping: Scoping,
     census: Census<'a>,
     containers: Vec<Container<'a>>,
+    /// The scopes of the enum and namespace bodies, which the emitted functions now own.
+    bodies: Vec<ScopeId>,
     /// Whether the statement list visited next is the file's, where TypeScript declares with
     /// `var`.
     top_level: bool,
@@ -84,7 +101,32 @@ struct Lowering<'a, 's> {
     kind: VariableDeclarationKind,
 }
 
-impl<'a> Lowering<'a, '_> {
+impl<'a> Lowering<'a> {
+    /// The scope of the block an enum or a namespace that is a statement's body becomes, between
+    /// its body's scope and the scope around it; a `let` of its name moves into the block, and a
+    /// `var` to the scope it hoists to.
+    fn block_scope(&mut self, statement: &Statement<'a>) -> ScopeId {
+        let (body, symbol) = match statement {
+            Statement::TSEnumDeclaration(e) => (e.body.scope_id(), e.id.symbol_id()),
+            Statement::TSNamespaceDeclaration(n) => (n.scope_id(), n.id.symbol_id()),
+            _ => unreachable!("only an enum or a namespace is lowered as a statement's body"),
+        };
+        let outer = (self.scoping.scope_parent_id(body)).expect("a body is in the program");
+        let strict = self.scoping.scope_flags(outer) & ScopeFlags::StrictMode;
+        let block = self.scoping.add_scope(Some(outer), NodeId::DUMMY, strict);
+        self.scoping.change_scope_parent_id(body, Some(block));
+        let to = match self.kind {
+            VariableDeclarationKind::Var => (self.scoping.scope_ancestors(outer))
+                .find(|&scope| self.scoping.scope_flags(scope).is_var())
+                .expect("the program is a var scope"),
+            _ => block,
+        };
+        if to != outer {
+            self.scoping.move_binding_by_symbol_id(outer, to, symbol);
+        }
+        block
+    }
+
     fn emits(&self, namespace: &TSNamespaceDeclaration<'a>) -> bool {
         self.census.emits(namespace)
     }
@@ -262,7 +304,7 @@ impl<'a> Lowering<'a, '_> {
                     .b
                     .str(name.expect("a function in a namespace is named"));
                 declared.insert(name);
-                self.visit_function(&mut function, oxc_syntax::scope::ScopeFlags::Function);
+                self.visit_function(&mut function, ScopeFlags::Function);
                 out.push(Statement::FunctionDeclaration(function));
                 out.push(self.member_assignment(parameter, name));
             }
@@ -351,13 +393,14 @@ impl<'a> Lowering<'a, '_> {
         });
     }
 
-    /// The call TypeScript runs a body in, which merges into the object `name` already holds.
+    /// The call TypeScript runs a body in, which merges into the object `name` already holds; the
+    /// function takes over `scope`, the scope of the body.
     fn call_with_object(
-        &self,
+        &mut self,
         name: &'a str,
         parameter: &'a str,
         (span, export): (Span, Export<'a>),
-        body: ArenaBox<'a, FunctionBody<'a>>,
+        (body, scope): (ArenaBox<'a, FunctionBody<'a>>, ScopeId),
     ) -> Statement<'a> {
         let empty = || self.b.object([]);
         let object = match export {
@@ -387,6 +430,8 @@ impl<'a> Lowering<'a, '_> {
             Some(body),
             &self.b,
         );
+        function.scope_id.set(Some(scope));
+        self.bodies.push(scope);
         let callee = self
             .b
             .parenthesized(Expression::FunctionExpression(function));
@@ -427,7 +472,7 @@ impl<'a> Lowering<'a, '_> {
             }
         };
         self.containers.pop();
-        out.push(self.call_with_object(name, parameter, at, body));
+        out.push(self.call_with_object(name, parameter, at, (body, scope)));
     }
 
     fn lower_enum(
@@ -452,7 +497,7 @@ impl<'a> Lowering<'a, '_> {
         let statements = self.enum_members(members, scope, parameter);
         self.containers.pop();
         let body = FunctionBody::boxed(SPAN, [], statements, &self.b);
-        out.push(self.call_with_object(name, parameter, at, body));
+        out.push(self.call_with_object(name, parameter, at, (body, scope)));
     }
 
     /// The object TypeScript reads `id` through, if `id` names what an enum or a namespace around
@@ -466,7 +511,7 @@ impl<'a> Lowering<'a, '_> {
         for container in self.containers.iter().rev() {
             if let Some(symbol) = symbol {
                 let declared_in = self.scoping.symbol_scope_id(symbol);
-                if census::within(self.scoping, declared_in, container.scope) {
+                if census::within(&self.scoping, declared_in, container.scope) {
                     let exported = declared_in == container.scope
                         && if container.is_enum {
                             self.scoping
@@ -500,7 +545,7 @@ fn record<'a>(declaration: &Declaration<'a>, declared: &mut FxHashSet<&'a str>) 
     }
 }
 
-impl<'a> VisitMut<'a> for Lowering<'a, '_> {
+impl<'a> VisitMut<'a> for Lowering<'a> {
     fn visit_program(&mut self, it: &mut Program<'a>) {
         self.top_level = true;
         self.visit_statements(&mut it.body);
@@ -521,10 +566,13 @@ impl<'a> VisitMut<'a> for Lowering<'a, '_> {
         if !self.lowers(it) {
             return walk_mut::walk_statement(self, it);
         }
+        let block_scope = self.block_scope(it);
         let statement = it.take_in(&self.b);
         let mut body = ArenaVec::new_in(&self.b);
         self.lower_statement(statement, None, &mut FxHashSet::default(), &mut body);
-        *it = self.b.block(body);
+        let block = BlockStatement::boxed(SPAN, body, &self.b);
+        block.scope_id.set(Some(block_scope));
+        *it = Statement::BlockStatement(block);
     }
 
     fn visit_expression(&mut self, it: &mut Expression<'a>) {
