@@ -312,7 +312,7 @@ impl Element<'_, '_> {
             && let Some(required) = tables::REQUIRED_ATTRIBUTES.get(name)
             && !required.iter().any(|r| a.has(r))
         {
-            self.missing(name, &required.iter().collect::<Vec<_>>());
+            self.missing(name, required.iter());
         }
         if tables::DISTRACTING_ELEMENTS.contains(name) {
             let message = format!("Avoid `<{name}>` elements");

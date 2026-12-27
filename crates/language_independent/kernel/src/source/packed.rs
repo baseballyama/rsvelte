@@ -54,7 +54,10 @@ impl Strings {
     }
 
     /// Each of `texts`, in order.
-    pub fn iter(&self, texts: &'static [Text]) -> impl Iterator<Item = &'static str> + Clone {
+    pub fn iter(
+        &self,
+        texts: &'static [Text],
+    ) -> impl ExactSizeIterator<Item = &'static str> + Clone {
         let all: &'static str = self.0;
         texts.iter().map(move |text| &all[text.range()])
     }

@@ -16,7 +16,7 @@ pub fn fuzzymatch<'n>(
     let query: Vec<u16> = normalized.encode_utf16().collect();
     // Every name's lowered UTF-16 units in one buffer, and where each one ends.
     let mut units = Vec::new();
-    let mut ends = Vec::new();
+    let mut ends = Vec::with_capacity(names.size_hint().0);
     for n in names.clone() {
         for c in lowered(n) {
             units.extend_from_slice(c.encode_utf16(&mut [0; 2]));

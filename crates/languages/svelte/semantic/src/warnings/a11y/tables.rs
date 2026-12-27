@@ -13,7 +13,7 @@ impl Names {
         STRINGS.contains(self.0.of(NAMES), name)
     }
 
-    pub(super) fn iter(self) -> impl Iterator<Item = &'static str> + Clone {
+    pub(super) fn iter(self) -> impl ExactSizeIterator<Item = &'static str> + Clone {
         STRINGS.iter(self.0.of(NAMES))
     }
 }
