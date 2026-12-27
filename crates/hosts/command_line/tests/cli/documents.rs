@@ -177,11 +177,31 @@ fn compilation_emits_past_the_checker_errors_oxc_gives_tsc_codes() {
         );
         assert_eq!(output.files[0].text, compiled, "{source}");
     }
+    // A `!` or type arguments end the tag's optional chain, which tsc prints in parentheses.
+    for (source, compiled) in [
+        ("a?.b!`c`;", "(a?.b) `c`;"),
+        ("a?.b<T>`c`;", "(a?.b) `c`;"),
+        ("a?.b!!`c`;", "(a?.b) `c`;"),
+        ("a?.[0]!`c`;", "(a?.[0]) `c`;"),
+        ("a?.b()!`c`;", "(a?.b()) `c`;"),
+        ("a?.b!.c`d`;", "(a?.b.c) `d`;"),
+        ("a?.b!\n`c`;", "(a?.b) `c`;"),
+    ] {
+        let output = task(source, "ts.compile/default");
+        assert!(
+            output.diagnostics.is_empty(),
+            "{source}: {:?}",
+            output.diagnostics
+        );
+        let compiled = format!("\"use strict\";\n{compiled}\n");
+        assert_eq!(output.files[0].text, compiled, "{source}");
+    }
     // tsc keeps the `static` and drops the decorator, which oxc's trees drop and keep.
     for source in [
         "({ static m() {} });",
         "static let x = 1;",
         "class C { @d constructor() {} }",
+        "class C { static accessor constructor = 1; }",
     ] {
         let output = task(source, "ts.compile/default");
         assert!(output.files.is_empty(), "{source}: {:?}", output.files);

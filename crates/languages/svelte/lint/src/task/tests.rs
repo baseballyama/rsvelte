@@ -288,6 +288,21 @@ fn a_check_typescript_eslint_makes_fails_the_parse() {
             3,
         ),
         (
+            "const o = { readonly a: 1 };",
+            "'readonly' modifier cannot be used here.",
+            12,
+        ),
+        (
+            "class C { static accessor constructor = 1; }",
+            "'(' expected.",
+            38,
+        ),
+        (
+            "a?.b!.c`d`;",
+            "Tagged template expressions are not permitted in an optional chain.",
+            0,
+        ),
+        (
             "public function f() {}",
             "'public' modifier cannot appear on a module or namespace element.",
             0,

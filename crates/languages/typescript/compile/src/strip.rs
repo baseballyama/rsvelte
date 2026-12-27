@@ -374,6 +374,55 @@ fn inner_or_parenthesized<'a>(
     }
 }
 
+/// The object or callee each link of a chain of members and calls reads, if `e` is a link.
+fn link_object<'e, 'a>(e: &'e Expression<'a>) -> Option<&'e Expression<'a>> {
+    Some(match e {
+        Expression::StaticMemberExpression(it) => &it.object,
+        Expression::ComputedMemberExpression(it) => &it.object,
+        Expression::PrivateFieldExpression(it) => &it.object,
+        Expression::CallExpression(it) => &it.callee,
+        Expression::TSNonNullExpression(it) => &it.expression,
+        Expression::TSInstantiationExpression(it) => &it.expression,
+        _ => return None,
+    })
+}
+
+/// Whether a chain of members and calls holds a `!` or an instantiation.
+fn links_a_type(mut e: &Expression<'_>) -> bool {
+    loop {
+        if matches!(
+            e,
+            Expression::TSNonNullExpression(_) | Expression::TSInstantiationExpression(_)
+        ) {
+            return true;
+        }
+        let Some(object) = link_object(e) else {
+            return false;
+        };
+        e = object;
+    }
+}
+
+/// Whether a chain of members and calls, outside any chain expression, has a `?.` link.
+fn links_optionally(mut e: &Expression<'_>) -> bool {
+    loop {
+        let optional = match e {
+            Expression::StaticMemberExpression(it) => it.optional,
+            Expression::ComputedMemberExpression(it) => it.optional,
+            Expression::PrivateFieldExpression(it) => it.optional,
+            Expression::CallExpression(it) => it.optional,
+            _ => false,
+        };
+        if optional {
+            return true;
+        }
+        let Some(object) = link_object(e) else {
+            return false;
+        };
+        e = object;
+    }
+}
+
 /// Whether [`Strip`] removes `statement` from the list that holds it.
 #[must_use]
 pub fn strips(statement: &Statement<'_>) -> bool {
@@ -456,8 +505,20 @@ impl<'a> VisitMut<'a> for Strip<'a> {
     }
 
     fn visit_tagged_template_expression(&mut self, it: &mut TaggedTemplateExpression<'a>) {
+        // A `!` or type arguments end the optional chain of a tag, which tsc then prints whole.
+        let ends_chain = it.type_arguments.is_some() || links_a_type(&it.tag);
         it.type_arguments = None;
         walk_mut::walk_tagged_template_expression(self, it);
+        if ends_chain && links_optionally(&it.tag) {
+            let tag = it.tag.take_in(&self.allocator);
+            let span = tag.span();
+            let element = match tag {
+                Expression::CallExpression(call) => ChainElement::CallExpression(call),
+                e => e.into_member_expression().into(),
+            };
+            let b = DummyAstBuilder::new(self.allocator);
+            it.tag = Expression::new_chain_expression(span, element, &b);
+        }
     }
 
     fn visit_variable_declarator(&mut self, it: &mut VariableDeclarator<'a>) {
