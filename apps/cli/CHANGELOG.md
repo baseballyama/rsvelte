@@ -1,5 +1,31 @@
 # @rsvelte/cli
 
+## 0.14.0
+
+### Minor Changes
+
+- 549541e: `rsvelte lsp` completes the custom properties of global style sheets in the style sheet of a component, as `var(--name)`. `svelte.plugin.css.globals` names the files, such as `src/app.css,src/theme/**/*.css`.
+- afcf7ff: `rsvelte lsp` puts an import in a new `<script>` when a component has none. Before, the import went into the markup and broke it. `svelte.plugin.svelte.defaultScriptLanguage` set to `ts` makes that script TypeScript, for "Extract Component" too.
+- 3940d01: `rsvelte lsp` completes the props of a component in its tag, and the values of a prop in quotes, as in `<Button kind="" />`.
+- 0857ddb: `rsvelte lsp` completes Svelte's blocks and tags, such as `{#if}` and `{@html}`, and shows what each does on hover. It also completes event modifiers and `@component` comments. `svelte.plugin.svelte.completions.enable` and `svelte.plugin.svelte.hover.enable` turn this off.
+
+### Patch Changes
+
+- 2b31281: `rsvelte format` uses half the memory on Linux: 13 MB instead of 28 MB for 1,681 components on 16 threads. `rsvelte lint` uses less memory too, and is up to 7% slower on one thread.
+- 273321f: `rsvelte lsp` completes in markup that does not parse yet, such as `{user.}`, `{}` or `<Butt`. Before, one unfinished tag or expression stopped the completions from TypeScript in the whole markup.
+- a2e3064: `rsvelte lsp` offers names to import at the end of a word typed in the markup, such as `{format}` or `<Button />`. Before, it offered them only inside the word.
+- 0f7d620: `rsvelte lsp` no longer hangs now and then when the editor stops it, for example right after it started.
+- e1bf36f: The compiler reads class member and parameter modifiers as svelte's reader does. A component's script takes `accessor` before a method, `declare` on a private field and the modifiers of a method's parameter. A `.svelte.ts` module keeps the body of a `declare` or `abstract` method and a constructor parameter property with `static`. A non-exported `declare class` is no longer refused.
+- ca4f550: The compiler now analyzes a `.svelte.ts` module that has an enum or a namespace once instead of twice.
+- 2a30f28: Every `rsvelte` command starts a little faster. The built-in Emmet snippets and word lists no longer hold addresses that the system must fix up each time the program loads.
+- aacea0b: The compiler now places or drops a `@__PURE__` mark by the same rule as every other comment, as Svelte's printer does.
+- 1478357: `ts.compile` now stops only at errors TypeScript's parser reports, as `transpileModule` does, and keeps decorators and `accessor` fields.
+- 01b6df7: `typecheck` reads a JavaScript component that TypeScript does not load as svelte-check does. It has the type your `declare module '*.svelte'` declares, or `any`. Checked JavaScript now reports TS7016 for such a component in a comment such as `/** @import C from "./C.svelte" */` too. JavaScript that `checkJs` does not check no longer reports it.
+- 789f7da: `typecheck` reports TS2665 for a `declare module "…"` that augments an untyped component, as svelte-check does.
+- 06a3d8c: `typecheck` loads the JavaScript components TypeScript loads. With `allowJs` a linked package's component keeps its type where the package's own files import it. Without `allowJs` and `noImplicitAny` a component outside `include` is `any`.
+- 9da722a: `typecheck` reports no TS7016 for the import of an untyped component that `@ts-ignore`, `@ts-expect-error` or `@ts-nocheck` silences.
+- b4b6e5e: `typecheck` accepts enums, namespaces, ambient modules and parameter properties in a TypeScript script that your Svelte config turns into JavaScript first. That is the case with `vitePreprocess({ script: true })`, with `svelte-preprocess`, or with no Svelte config at all.
+
 ## 0.13.0
 
 ### Minor Changes
