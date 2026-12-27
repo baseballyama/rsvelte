@@ -159,6 +159,23 @@ pub struct ModuleErasure<'a> {
     erased: Option<Vec<Span>>,
 }
 
+impl ModuleErasure<'_> {
+    /// Whether the emit keeps `statement`.
+    fn keeps(&self, statement: &Statement<'_>) -> bool {
+        !is_erased_statement(statement) || self.instantiation.instantiates(statement)
+    }
+
+    /// Records `statement` when the emit drops it.
+    fn record(&mut self, statement: &Statement<'_>, kept: bool) {
+        // A type-only alias that instantiates a namespace stays for the lowering, which drops it
+        // as the emit does.
+        let dropped = !kept || is_type_only_import_alias(statement);
+        if let (true, Some(erased)) = (dropped, self.erased.as_mut()) {
+            erased.push(statement.span());
+        }
+    }
+}
+
 impl std::fmt::Debug for ModuleErasure<'_> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("ModuleErasure").finish_non_exhaustive()
@@ -248,19 +265,29 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
 
     /// What makes an emitted namespace emitted stays in it, so that the lowering emits it too.
     fn visit_statements(&mut self, it: &mut ArenaVec<'a, Statement<'a>>) {
-        let instantiation = &self.instantiation;
-        let erased = &mut self.erased;
         it.retain(|s| {
-            let kept = !is_erased_statement(s) || instantiation.instantiates(s);
-            // A type-only alias that instantiates a namespace stays for the lowering, which drops
-            // it as the emit does.
-            let dropped = !kept || is_type_only_import_alias(s);
-            if let (true, Some(erased)) = (dropped, erased.as_mut()) {
-                erased.push(s.span());
-            }
+            let kept = self.keeps(s);
+            self.record(s, kept);
             kept
         });
         walk_mut::walk_statements(self, it);
+    }
+
+    /// A statement's body the emit removes, as in `if (a) type T = 1;`, leaves an empty one. The
+    /// emit keeps an import alias there, which acorn then refuses, and the instantiation of a
+    /// namespace there is not known, so the error that refuses one stays.
+    fn visit_statement(&mut self, it: &mut Statement<'a>) {
+        let undecided = match it {
+            Statement::TSImportEqualsDeclaration(_) => true,
+            Statement::TSNamespaceDeclaration(namespace) => !namespace.declare,
+            _ => false,
+        };
+        if undecided || self.keeps(it) {
+            return walk_mut::walk_statement(self, it);
+        }
+        self.record(it, false);
+        let b = DummyAstBuilder::new(self.allocator);
+        *it = Statement::new_empty_statement(it.span(), &b);
     }
 
     /// An import of types only is still an import.
@@ -391,14 +418,30 @@ pub fn strips(statement: &Statement<'_>) -> bool {
     is_type_only(statement) || is_ambient_enum(statement)
 }
 
+impl Strip<'_> {
+    /// Whether it removes `statement`.
+    fn removes(&self, statement: &Statement<'_>) -> bool {
+        if self.verbatim {
+            is_type_declaration(statement) || is_ambient_enum(statement)
+        } else {
+            strips(statement)
+        }
+    }
+}
+
 impl<'a> VisitMut<'a> for Strip<'a> {
     fn visit_statements(&mut self, it: &mut ArenaVec<'a, Statement<'a>>) {
-        if self.verbatim {
-            it.retain(|s| !is_type_declaration(s) && !is_ambient_enum(s));
-        } else {
-            it.retain(|s| !strips(s));
-        }
+        it.retain(|s| !self.removes(s));
         walk_mut::walk_statements(self, it);
+    }
+
+    /// A statement's body it removes, as in `if (a) type T = 1;`, leaves an empty one.
+    fn visit_statement(&mut self, it: &mut Statement<'a>) {
+        if !self.removes(it) {
+            return walk_mut::walk_statement(self, it);
+        }
+        let b = DummyAstBuilder::new(self.allocator);
+        *it = Statement::new_empty_statement(it.span(), &b);
     }
 
     fn visit_import_declaration_specifiers(

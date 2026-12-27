@@ -66,6 +66,13 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         // svelte 5.63.0 compiles each, as the emit drops the member with its decorator.
         "export class C { @d m(): void; m() {} }",
         "export abstract class C { @d abstract m(): void; }",
+        // svelte 5.63.0 compiles each, as the emit leaves an empty statement or lowers the enum.
+        "if (1) type K = 1;",
+        "while (0) interface I {}",
+        "l: declare let x;",
+        "if (1) declare namespace N {}",
+        "if (1) declare module \"m\" {}",
+        "if (1) enum E {}",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }
@@ -139,6 +146,8 @@ fn a_typescript_module_reports_an_error_in_what_its_emit_keeps() {
             "export import A = B.C; export { A };",
             "Duplicate export 'A'",
         ),
+        // svelte 5.63.0: the emit keeps a class as a statement's body, as JavaScript.
+        ("if (1) abstract class A {}", "Unexpected token"),
     ] {
         let expected = Some(("js_parse_error".to_owned(), String::new()));
         assert_eq!(
