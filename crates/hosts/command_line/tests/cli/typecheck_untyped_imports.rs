@@ -305,3 +305,13 @@ fn typecheck_reads_unloaded_javascript_as_a_type() {
     let (_project, report) = report_of(options, script, ("lib/C.svelte", RUNES));
     assert!(!report.contains("error"), "{report}");
 }
+
+/// A package's component is `any` beyond `maxNodeModuleJsDepth`, whatever else the options report.
+#[test]
+fn typecheck_reads_a_package_component_as_any_under_unused_parameter_checks() {
+    let script = "import C from \"dep/C.svelte\";\nexport const c: string = C;\n";
+    let options = r#","allowJs":true,"noImplicitAny":false,"noUnusedParameters":true"#;
+    let package = ("node_modules/dep/C.svelte", RUNES);
+    let (_project, report) = report_of(options, script, package);
+    assert!(!report.contains("error"), "{report}");
+}

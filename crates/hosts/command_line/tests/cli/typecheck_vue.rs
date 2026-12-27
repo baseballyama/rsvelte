@@ -239,3 +239,36 @@ fn typecheck_checks_the_components_of_a_project_that_installs_vue() {
     );
     assert_eq!(output.status.code(), Some(1));
 }
+
+/// Without `allowJs` and `noImplicitAny` a JavaScript component outside `include` is `any`, as
+/// vue-tsc reads it.
+#[test]
+fn typecheck_reads_an_unloaded_vue_component_as_any() {
+    let config =
+        crate::typecheck::typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
+    let project = Project::new(&[
+        ("rsvelte.config.json", &config),
+        (
+            "tsconfig.json",
+            r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
+"target":"esnext","types":[],"skipLibCheck":true,"noEmit":true,"noImplicitAny":false},
+"include":["src"]}"#,
+        ),
+        (
+            "lib/Comp.vue",
+            "<script setup>\ndefineProps([\"n\"]);\n</script>\n<template>{{ n }}</template>\n",
+        ),
+        (
+            "src/use.ts",
+            "import Comp from \"../lib/Comp.vue\";\nexport const c: string = Comp;\n",
+        ),
+    ]);
+    std::fs::create_dir_all(project.0.join("node_modules")).expect("node_modules");
+    crate::typecheck::link(
+        NodePackages::locate().package("vue"),
+        project.0.join("node_modules/vue"),
+    );
+    let output = project.rsvelte(&["typecheck"]);
+    let report = format!("{}{}", text(&output.stdout), text(&output.stderr));
+    assert!(!report.contains("error"), "{report}");
+}
