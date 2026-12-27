@@ -27,8 +27,30 @@ const files: Record<string, string> = {
 	'src/Lint.svelte': fs.readFileSync(path.join(here, 'Lint.svelte'), 'utf8'),
 	'src/Format.svelte': fs.readFileSync(path.join(here, 'Format.svelte'), 'utf8'),
 	'src/Typed.svelte': fs.readFileSync(path.join(here, 'Typed.svelte'), 'utf8'),
+	'src/Button.svelte': `<script lang="ts">
+	import { title } from './names';
+	let { label }: { label: string } = $props();
+</script>
+
+<button {title}>{label}</button>
+`,
+	'src/names.ts': "export const title = 'x';\n",
+	// A prop of a wrong type, and a name that is missing.
+	'src/main.ts': `import { mount } from 'svelte';
+import Button from './Button.svelte';
+import { title } from './names';
+
+mount(Button, { target: document.body, props: { label: title.length } });
+missing;
+`,
 	'tsconfig.json': JSON.stringify({
-		compilerOptions: { strict: true, skipLibCheck: true },
+		compilerOptions: {
+			strict: true,
+			skipLibCheck: true,
+			module: 'esnext',
+			moduleResolution: 'bundler',
+			target: 'esnext',
+		},
 		include: ['src'],
 	}),
 	'node_modules/@rsvelte/cli/package.json': '{ "name": "@rsvelte/cli", "type": "module" }',

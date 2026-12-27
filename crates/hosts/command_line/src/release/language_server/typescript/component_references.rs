@@ -5,8 +5,7 @@
 
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
-use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::Arc;
 
 use oxc_language_server::uri_utils::uri_to_file_path;
 use serde::Deserialize;
@@ -17,6 +16,7 @@ use tower_lsp_server::gen_lsp_types::{
     TextDocumentIdentifier, TextDocumentPositionParams, Uri, WorkDoneProgressParams,
 };
 
+use super::asks::Asks;
 use super::documents::Documents;
 use crate::release::language_server::convert;
 use crate::release::language_server::rpc::{Id, Message};
@@ -29,9 +29,7 @@ pub(super) const METHOD: &str = "$/getComponentReferences";
 pub(super) struct References {
     folders: Vec<PathBuf>,
     documents: Arc<Documents>,
-    /// Where the answer to each request this server asks the checker goes, by its id.
-    waiting: Mutex<HashMap<Id, oneshot::Sender<Message>>>,
-    asked: AtomicU64,
+    asks: Arc<Asks>,
 }
 
 /// A default import of the component: the file that writes it, with its text, and where its
@@ -43,26 +41,15 @@ struct Import {
 }
 
 impl References {
-    pub(super) fn new(folders: Vec<PathBuf>, documents: Arc<Documents>) -> Self {
+    pub(super) const fn new(
+        folders: Vec<PathBuf>,
+        documents: Arc<Documents>,
+        asks: Arc<Asks>,
+    ) -> Self {
         Self {
             folders,
             documents,
-            waiting: Mutex::default(),
-            asked: AtomicU64::new(0),
-        }
-    }
-
-    /// The checker's `answer`, unless it answers a request of this server, which takes it.
-    pub(super) fn answered(&self, answer: Message) -> Option<Message> {
-        let waiting = (answer.id.as_ref()).and_then(|id| {
-            (self.waiting.lock().unwrap_or_else(PoisonError::into_inner)).remove(id)
-        });
-        match waiting {
-            Some(waiting) => {
-                drop(waiting.send(answer));
-                None
-            }
-            None => Some(answer),
+            asks,
         }
     }
 
@@ -136,12 +123,6 @@ impl References {
         import: &Import,
         checker: &mpsc::UnboundedSender<Message>,
     ) -> oneshot::Receiver<Message> {
-        let id = Id::String(format!(
-            "rsvelte/references/{}",
-            self.asked.fetch_add(1, Ordering::Relaxed)
-        ));
-        let (answer, answered) = oneshot::channel();
-        (self.waiting.lock().unwrap_or_else(PoisonError::into_inner)).insert(id.clone(), answer);
         let parameters = ReferenceParams {
             text_document_position_params: TextDocumentPositionParams {
                 text_document: TextDocumentIdentifier::new(import.uri.clone()),
@@ -153,13 +134,11 @@ impl References {
                 include_declaration: true,
             },
         };
-        let mut request = Message::notification(
+        self.asks.ask(
             "textDocument/references",
             serde_json::value::to_raw_value(&parameters).ok(),
-        );
-        request.id = Some(id);
-        drop(checker.send(request));
-        answered
+            checker,
+        )
     }
 }
 
