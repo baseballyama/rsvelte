@@ -194,7 +194,15 @@ fn compilation_emits_past_the_checker_errors_oxc_gives_tsc_codes() {
         ("a?.b?.<T>()`c`;", "(a?.b?.()) `c`;"),
         ("a?.b<T>().c`d`;", "(a?.b().c) `d`;"),
         ("a?.b(x as any)`c`;", "(a?.b(x)) `c`;"),
+        ("a?.b`${x as any}`;", "(a?.b) `${x}`;"),
+        ("a?.b`${x!}`;", "(a?.b) `${x}`;"),
+        ("a?.b`${(y: T) => y}`;", "(a?.b) `${(y) => y}`;"),
+        ("a?.b(x)`${x as any}`;", "(a?.b(x)) `${x}`;"),
+        ("a?.b.c`${x as any}`;", "(a?.b.c) `${x}`;"),
         ("a?.b`c`;", "a?.b `c`;"),
+        ("a?.b`${x}`;", "a?.b `${x}`;"),
+        ("a?.b()`c`;", "a?.b() `c`;"),
+        ("a?.b(x)`c`;", "a?.b(x) `c`;"),
     ] {
         let output = task(source, "ts.compile/default");
         assert!(
