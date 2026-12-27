@@ -80,7 +80,7 @@ const BLOCKS: &[(Block, &str, &str)] = &[
 ];
 
 const TAGS: &[(&str, &str)] = &[
-    ("html", documentation::HTML),
+    ("html", documentation::RAW_MARKUP),
     ("debug", documentation::DEBUG),
     ("const", documentation::CONST),
     ("render", documentation::RENDER),

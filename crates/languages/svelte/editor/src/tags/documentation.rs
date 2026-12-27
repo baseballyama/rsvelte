@@ -59,7 +59,7 @@ Renders a snippet with the given parameters.
 https://svelte.dev/docs/svelte/@render
 ";
 
-pub(super) const HTML: &str = r"`{@html ...}`\
+pub(super) const RAW_MARKUP: &str = r"`{@html ...}`\
 In a text expression, characters like < and > are escaped; however, with HTML expressions, they're not.
 The expression should be valid standalone HTML.
 #### Caution
