@@ -17,9 +17,16 @@
 	} from '@codemirror/language';
 	import { setDiagnostics, type Diagnostic } from '@codemirror/lint';
 	import { highlightSelectionMatches, search, searchKeymap } from '@codemirror/search';
-	import { EditorState, type Extension, type Text } from '@codemirror/state';
+	import {
+		EditorState,
+		StateEffect,
+		StateField,
+		type Extension,
+		type Text,
+	} from '@codemirror/state';
 	import {
 		drawSelection,
+		Decoration,
 		EditorView,
 		highlightActiveLine,
 		highlightActiveLineGutter,
@@ -30,6 +37,7 @@
 	import { svelte } from '@replit/codemirror-lang-svelte';
 	import { untrack } from 'svelte';
 	import type { Position, Problem } from './problems.ts';
+	import type { SourceRange } from './syntax-tree.ts';
 
 	let {
 		value = $bindable(),
@@ -37,6 +45,8 @@
 		label,
 		readonly = false,
 		problems,
+		pointed,
+		selection = $bindable(),
 	}: {
 		value: string;
 		/** The file on show. Each file keeps its own cursor and undo history. */
@@ -45,6 +55,9 @@
 		readonly?: boolean;
 		/** The marks to show, or nothing while they are out of date. */
 		problems?: Problem[];
+		/** A range to light up, such as a node of the syntax tree under the pointer. */
+		pointed?: SourceRange;
+		selection?: SourceRange;
 	} = $props();
 
 	// The colors are CSS variables in app.css, so the light and dark themes both apply.
@@ -113,6 +126,7 @@
 			textUnderlineOffset: '3px',
 		},
 		'.cm-lintRange-warning': { textDecorationColor: 'var(--warning)' },
+		'.cm-pointed': { borderRadius: '2px', background: 'var(--selection)' },
 		'.cm-panels': { color: 'var(--fg)', background: 'var(--chrome)' },
 		'.cm-panels-bottom': { borderTop: '1px solid var(--line)' },
 		'.cm-textfield': { border: '1px solid var(--line)', background: 'var(--bg)' },
@@ -136,6 +150,24 @@
 	// The states of the files that are not on show.
 	const states: Record<string, EditorState> = {};
 	let shown = untrack(() => file);
+
+	const point = StateEffect.define<SourceRange | undefined>();
+	const pointedMark = Decoration.mark({ class: 'cm-pointed' });
+	const pointedField = StateField.define({
+		create: () => Decoration.none,
+		update(marks, { changes, effects, newDoc }) {
+			const effect = effects.findLast((candidate) => candidate.is(point));
+			if (!effect) return marks.map(changes);
+			const { start = 0, end = 0 } = effect.value ?? {};
+			const to = Math.min(end, newDoc.length);
+			return start < to ? Decoration.set(pointedMark.range(start, to)) : Decoration.none;
+		},
+		provide: (field) => EditorView.decorations.from(field),
+	});
+
+	function readSelection({ from, to } = view!.state.selection.main) {
+		selection = { start: from, end: to };
+	}
 
 	function createState(): EditorState {
 		return EditorState.create({
@@ -161,6 +193,7 @@
 							autocompletion(),
 							highlightActiveLine(),
 							highlightActiveLineGutter(),
+							pointedField,
 							keymap.of([
 								...closeBracketsKeymap,
 								...completionKeymap,
@@ -171,6 +204,7 @@
 							]),
 							EditorView.updateListener.of((update) => {
 								if (update.docChanged) value = update.state.doc.toString();
+								if (update.selectionSet || update.docChanged) readSelection();
 							}),
 						],
 			],
@@ -193,6 +227,12 @@
 		view.focus();
 	}
 
+	/** Selects a range and scrolls to it. */
+	export function select({ start, end }: SourceRange) {
+		view?.dispatch({ selection: { anchor: start, head: end }, scrollIntoView: true });
+		view?.focus();
+	}
+
 	// A 1-based line and column, clamped to the document.
 	function offset(doc: Text, { line, column }: Position) {
 		if (line > doc.lines) return doc.length;
@@ -207,9 +247,14 @@
 			states[shown] = view.state;
 			view.setState(states[file] ?? createState());
 			shown = file;
+			readSelection();
 		}
 		if (value !== view.state.doc.toString())
 			view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: value } });
+	});
+
+	$effect(() => {
+		view?.dispatch({ effects: point.of(pointed) });
 	});
 
 	$effect(() => {

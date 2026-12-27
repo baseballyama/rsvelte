@@ -13,13 +13,11 @@ fn labels(sheet: &str) -> Vec<Vec<String>> {
     text.push_str("</style>");
     let component =
         rsvelte_svelte_syntax::parse::parse_reading_scripts_as_typescript(&text).expect("parses");
-    let sheet = crate::stylesheet::of(&component, &text)
-        .expect("reads as CSS")
-        .expect("has a style sheet");
+    let source = Source::of(&component, &text).expect("has a style sheet");
     (offsets.iter())
         .map(|&offset| {
-            let items = completions(sheet, &text, offset, true).expect("in the sheet");
-            items
+            let items = completions(source, &text, offset, true).expect("in the sheet");
+            (items.items)
                 .iter()
                 .take(3)
                 .map(|item| item.label.clone())

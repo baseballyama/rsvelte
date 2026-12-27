@@ -22,7 +22,7 @@
 		"precheck": "pnpm run generate",
 		"check": "svelte-kit sync && rsvelte format lint typecheck --check",
 		"pretest": "pnpm run generate",
-		"test": "node --test 'scripts/*.test.ts' 'src/**/*.test.ts' && pnpm run lint"
+		"test": "node --test 'scripts/*.test.ts' && node --conditions=browser --import ./scripts/node-fetch.ts --test 'src/**/*.test.ts' && pnpm run lint"
 	},
 	"devDependencies": {
 		"@codemirror/autocomplete": "6.20.4",
@@ -36,7 +36,7 @@
 		"@codemirror/view": "6.44.5",
 		"@lezer/highlight": "1.2.5",
 		"@replit/codemirror-lang-svelte": "6.0.0",
-		"@rsvelte/rsvelte": "0.10.0",
+		"@rsvelte/rsvelte": "0.12.0",
 		"@sveltejs/adapter-static": "4.0.2",
 		"@sveltejs/kit": "3.7.0",
 		"@sveltejs/vite-plugin-svelte": "7.4.0",
@@ -44,7 +44,7 @@
 		"@types/node": "26.6.12",
 		"es-module-lexer": "3.0.6",
 		"shiki": "4.8.2",
-		"svelte": "5.62.0",
+		"svelte": "5.63.0",
 		"tsrs": "7.1.0",
 		"vite": "8.4.6"
 	},

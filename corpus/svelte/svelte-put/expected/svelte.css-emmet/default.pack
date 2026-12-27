@@ -1,0 +1,280 @@
+# rsvelte pack 1
+=== 0 packages/avatar/src/Avatar.svelte	emmet.txt
+
+=== 0 packages/preprocess-markdown/src/enhance-code-block/ButtonCollapse.svelte	emmet.txt
+
+=== 0 packages/preprocess-markdown/src/enhance-code-block/ButtonCopy.svelte	emmet.txt
+
+=== 0 packages/preprocess-markdown/src/enhance-code-block/ButtonFullScreen.svelte	emmet.txt
+
+=== 0 packages/preprocess-markdown/src/enhance-code-block/CodeBlock.svelte	emmet.txt
+
+=== 0 packages/preprocess-markdown/src/enhance-code-block/CodeBlockGroup.svelte	emmet.txt
+
+=== 0 packages/preprocess-markdown/src/enhance-code-block/FileIcon.svelte	emmet.txt
+
+=== 0 packages/qr/src/img/QR.svelte	emmet.txt
+
+=== 0 packages/qr/src/svg/QR.svelte	emmet.txt
+
+=== 0 sites/docs/src/lib/components/color-scheme-menu/ColorSchemeMenu.svelte	emmet.txt
+
+=== 0 sites/docs/src/lib/components/connected-list/ConnectedList.svelte	emmet.txt
+
+=== 0 sites/docs/src/lib/components/connected-list/ConnectedListItem.svelte	emmet.txt
+
+=== 0 sites/docs/src/lib/components/menu-label/MenuLabel.svelte	emmet.txt
+
+=== 0 sites/docs/src/lib/components/page-load-indicator/PageLoadIndicator.svelte	emmet.txt
+
+=== 0 sites/docs/src/lib/components/runes/Runes.svelte	emmet.txt
+
+=== 0 sites/docs/src/lib/components/status-badge/StatusBadge.svelte	emmet.txt
+
+=== 0 sites/docs/src/lib/notifications/components/BaseNotification.svelte	emmet.txt
+
+=== 0 sites/docs/src/lib/notifications/components/NotificationPortal.svelte	emmet.txt
+
+=== 0 sites/docs/src/lib/notifications/components/Svelte5.svelte	emmet.txt
+
+=== 0 sites/docs/src/lib/notifications/components/Toast.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/await.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/comprehensive/Notification.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/comprehensive/NotificationPortal.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/comprehensive/usage.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/interactive/InteractiveNotification.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/interactive/usage.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/modal/ConfirmationModal.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/modal/ModalPortal.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/modal/usage.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/toast/Toast.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/toast/ToastPortal.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/toast/usage.svelte	emmet.txt
+
+=== 53 sites/docs/src/packages/async-stack/docs.md.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/custom.markup.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/custom.styling.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/direct-url.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/gravatar.helper.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/gravatar.minimal.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/gravatar.verbose.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/multiple.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/uiAvatar.helper.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/uiAvatar.minimal.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/uiAvatar.verbose.svelte	emmet.txt
+
+=== 149 sites/docs/src/packages/avatar/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 0 sites/docs/src/packages/clickoutside/_page/examples/demo.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/clickoutside/_page/examples/exclude.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/clickoutside/_page/examples/quick-start.svelte	emmet.txt
+
+=== 149 sites/docs/src/packages/clickoutside/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 0 sites/docs/src/packages/cloudflare-turnstile/_page/examples/quick-start.svelte	emmet.txt
+
+=== 152 sites/docs/src/packages/cloudflare-turnstile/docs.md.svelte	error.txt
+Expected a valid element or component name. Components must have a valid variable name or dot notation expression
+https://svelte.dev/e/tag_invalid_name
+
+=== 0 sites/docs/src/packages/copy/_page/examples/custom-event.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/copy/_page/examples/custom-text.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/copy/_page/examples/custom-trigger.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/copy/_page/examples/no-parameters.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/copy/_page/examples/synthetic-copy.svelte	emmet.txt
+
+=== 53 sites/docs/src/packages/copy/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 0 sites/docs/src/packages/dragscroll/_page/examples/limitation-scroll-snap.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/dragscroll/_page/examples/no-parameters.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/dragscroll/_page/examples/option-axis.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/dragscroll/docs.md.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/inline-svg/_page/examples/action.svelte	emmet.txt
+
+=== 53 sites/docs/src/packages/inline-svg/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 0 sites/docs/src/packages/intersect/_page/examples/event-intersect.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/intersect/_page/examples/event-intersectonce.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/intersect/_page/examples/initialization-options.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/intersect/_page/examples/quick-start.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/intersect/docs.md.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/lockscroll/_page/examples/quick-start.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/lockscroll/_page/examples/scroll-container.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/lockscroll/_page/examples/svelte-rune.svelte	emmet.txt
+
+=== 108 sites/docs/src/packages/lockscroll/docs.md.svelte	error.txt
+`<svelte:body>` tags cannot be inside elements or blocks
+https://svelte.dev/e/svelte_meta_invalid_placement
+
+=== 0 sites/docs/src/packages/modal/docs.md.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/handle.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/ignore.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/limit-ancestor.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/limit-delta.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/limit-screen.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/limit-single-axis.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/quick-start.svelte	emmet.txt
+
+=== 53 sites/docs/src/packages/movable/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 149 sites/docs/src/packages/noti/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 0 sites/docs/src/packages/popover/_page/examples/quick-start.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/popover/_page/examples/tooltip/HintedText.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/popover/_page/examples/tooltip/usage.svelte	emmet.txt
+
+=== 53 sites/docs/src/packages/popover/docs.md.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 sites/docs/src/packages/preaction/_page/examples/demo.svelte	emmet.txt
+
+=== 149 sites/docs/src/packages/preaction/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 53 sites/docs/src/packages/preprocess-auto-slug/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 53 sites/docs/src/packages/preprocess-external-link/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 53 sites/docs/src/packages/preprocess-inline-svg/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-action.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-background-fill.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-component-with-snippet.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-component.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-headless.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/svg-action.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/svg-component-with-snippet.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/svg-component.svelte	emmet.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/svg-headless.svelte	emmet.txt
+
+=== 53 sites/docs/src/packages/qr/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 0 sites/docs/src/packages/resize/_page/examples/example.svelte	emmet.txt
+
+=== 149 sites/docs/src/packages/resize/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 149 sites/docs/src/packages/shortcut/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 0 sites/docs/src/packages/swipeable/_page/examples/demo.svelte	emmet.txt
+
+=== 149 sites/docs/src/packages/swipeable/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 149 sites/docs/src/packages/toc/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 0 sites/docs/src/packages/tooltip/docs.md.svelte	emmet.txt
+
+=== 25 sites/docs/src/routes/(site)/+layout.svelte	emmet.txt
+243:4 1 9afb47348016e189
+
+=== 0 sites/docs/src/routes/(site)/docs/+page.md.svelte	emmet.txt
+
+=== 0 sites/docs/src/routes/(site)/docs/[id=pkg]/+page.svelte	emmet.txt
+
+=== 0 sites/docs/src/routes/(site)/docs/architecture/+page.md.svelte	emmet.txt
+
+=== 0 sites/docs/src/routes/(site)/docs/contributing/+page.md.svelte	emmet.txt
+
+=== 152 sites/docs/src/routes/(site)/docs/guidelines/+page.md.svelte	error.txt
+Expected a valid element or component name. Components must have a valid variable name or dot notation expression
+https://svelte.dev/e/tag_invalid_name
+
+=== 0 sites/docs/src/routes/(site)/search/+page.svelte	emmet.txt
+
+=== 0 sites/docs/src/routes/+layout.svelte	emmet.txt
+
+=== 0 sites/docs/src/routes/+page.svelte	emmet.txt
+
+=== 0 sites/docs/src/routes/design/+page.svelte	emmet.txt
+
+=== 0 sites/docs/src/routes/design/button/+page.svelte	emmet.txt
+
+=== 0 sites/docs/src/routes/design/callout/+page.svelte	emmet.txt
+

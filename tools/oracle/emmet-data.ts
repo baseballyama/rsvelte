@@ -13,14 +13,23 @@ interface Vocabulary {
 interface Config {
 	snippets: Record<string, string>;
 	variables: Record<string, string>;
-	options: { inlineElements: string[]; 'output.booleanAttributes': string[] };
+	options: {
+		inlineElements: string[];
+		'output.booleanAttributes': string[];
+		'stylesheet.keywords': string[];
+		'stylesheet.unitless': string[];
+	};
 }
 
 const list = (name: string, items: string[]): string =>
 	`pub(crate) static ${name}: &[&str] = &[\n${items.map((item) => `    ${string(item)},\n`).join('')}];\n`;
 
+const header = (emmet: string, helper: string): string =>
+	`// emmet ${version(emmet)}, @vscode/emmet-helper ${version(helper)}\n`;
+
 const pairs = (name: string, items: Record<string, string>): string =>
-	`pub(crate) static ${name}: &[(&str, &str)] = &[\n${Object.entries(items)
+	// The text of a snippet may be wider than a line of code.
+	`#[rustfmt::skip]\npub(crate) static ${name}: &[(&str, &str)] = &[\n${Object.entries(items)
 		.map(([key, value]) => `    (${string(key)}, ${string(value)}),\n`)
 		.join('')}];\n`;
 
@@ -32,12 +41,14 @@ const version = (installed: string): string =>
 export async function main(): Promise<void> {
 	const helper = helperMain.slice(0, helperMain.lastIndexOf('/lib/'));
 	const load = createRequire(helperMain);
-	const { htmlData } = load(path.join(path.dirname(helperMain), 'data.js')) as {
+	const { htmlData, cssData } = load(path.join(path.dirname(helperMain), 'data.js')) as {
 		htmlData: { tags: string[] };
+		cssData: { properties: string[] };
 	};
 	const emmetMain = load.resolve('emmet');
 	const { resolveConfig } = load('emmet') as { resolveConfig(config: object): Config };
 	const { snippets, variables, options } = resolveConfig({ type: 'markup', syntax: 'html' });
+	const stylesheet = resolveConfig({ type: 'stylesheet', syntax: 'css' });
 	// The package does not export its filler words, so they are read off its source.
 	const source = readFileSync(emmetMain, 'utf8');
 	const vocabulary = (name: string): Vocabulary => {
@@ -54,19 +65,28 @@ export async function main(): Promise<void> {
 		const { common, words } = vocabulary(name!);
 		return [list(`${constant}_COMMON`, [...common]), list(`${constant}_WORDS`, [...words])];
 	});
-	const body = [
-		`// emmet ${version(emmet)}, @vscode/emmet-helper ${version(helper)}\n`,
+	const markup = [
 		pairs('SNIPPETS', snippets),
 		pairs('VARIABLES', variables),
-		list('TAGS', htmlData.tags),
 		list('INLINE_ELEMENTS', options.inlineElements),
 		list('BOOLEAN_ATTRIBUTES', options['output.booleanAttributes']),
 		...filler,
-	].join('\n');
-	const directory = path.resolve(
-		import.meta.dirname,
-		'../../crates/languages/html/emmet/src/vendor',
-	);
-	mkdirSync(directory, { recursive: true });
-	writeFileSync(path.join(directory, 'data.rs'), body);
+	];
+	const styles = [
+		pairs('SNIPPETS', stylesheet.snippets),
+		list('KEYWORDS', stylesheet.options['stylesheet.keywords']),
+		list('UNITLESS', stylesheet.options['stylesheet.unitless']),
+		list('PROPERTIES', [...new Set(cssData.properties)]),
+	];
+	const shared = list('TAGS', htmlData.tags).replace('pub(crate)', 'pub');
+	const crates = path.resolve(import.meta.dirname, '../../crates');
+	for (const [crate, items] of [
+		['language_independent/emmet', [shared]],
+		['languages/html/emmet', markup],
+		['languages/css/emmet', styles],
+	] as const) {
+		const directory = path.join(crates, crate, 'src/vendor');
+		mkdirSync(directory, { recursive: true });
+		writeFileSync(path.join(directory, 'data.rs'), [header(emmet, helper), ...items].join('\n'));
+	}
 }

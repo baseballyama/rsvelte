@@ -4,7 +4,13 @@ import path from 'node:path';
 import { rustDeclarations } from './rust-declarations.ts';
 import { contentRange } from './prose.ts';
 import { parse } from 'svelte/compiler';
-import { isIdentifier, isImportSpecifier, isPropertyAccessExpression, type Node } from 'tsrs/ast';
+import {
+	isIdentifier,
+	isImportSpecifier,
+	isPropertyAccessExpression,
+	isPropertyAssignment,
+	type Node,
+} from 'tsrs/ast';
 import { syntaxTree } from './syntax-tree.ts';
 
 type Finding = { name: string; abbreviation: string; line: number };
@@ -226,6 +232,8 @@ export function scriptFindings(source: string, filename: string) {
 				'name' in node.parent &&
 				node.parent.name === node &&
 				!isPropertyAccessExpression(node.parent) &&
+				// The type that an object literal fills declares its keys.
+				!isPropertyAssignment(node.parent) &&
 				!(isImportSpecifier(node.parent) && !node.parent.propertyName)
 			) {
 				for (const abbreviation of nameFindings(node.text))

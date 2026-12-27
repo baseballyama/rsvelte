@@ -1,0 +1,47 @@
+# rsvelte pack 1
+=== 0 packages/logo/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/test-site/src/invalid.svelte	emmet.txt
+
+=== 0 packages/test-site/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/test-site/src/routes/hello-world/+page.svelte	emmet.txt
+
+=== 0 packages/test-site/src/routes/hello-world/webgl/+page.svelte	emmet.txt
+
+=== 0 packages/test-site/src/routes/hello-world/webgpu/+page.svelte	emmet.txt
+
+=== 0 packages/test-site/src/routes/landing-page-bubbles/+page.svelte	emmet.txt
+
+=== 25 packages/test-site/src/routes/landing-page-bubbles/webgl/+page.svelte	emmet.txt
+94:10 1 65f75ea2aad49b5c
+
+=== 25 packages/test-site/src/routes/landing-page-bubbles/webgpu/+page.svelte	emmet.txt
+93:10 1 6f94ada2644fd209
+
+=== 0 packages/test-site/src/routes/landing-page-halo/+page.svelte	emmet.txt
+
+=== 25 packages/test-site/src/routes/landing-page-halo/webgl/+page.svelte	emmet.txt
+70:10 1 332031e5493734a6
+
+=== 25 packages/test-site/src/routes/landing-page-halo/webgpu/+page.svelte	emmet.txt
+72:10 1 786249b4d073566d
+
+=== 0 packages/test-site/src/routes/oversized-canvas/+page.svelte	emmet.txt
+
+=== 0 packages/test-site/src/routes/oversized-canvas/webgl/+page.svelte	emmet.txt
+
+=== 0 packages/test-site/src/routes/oversized-canvas/webgpu/+page.svelte	emmet.txt
+
+=== 0 packages/test-site/src/routes/remount/+page.svelte	emmet.txt
+
+=== 0 packages/test-site/src/routes/remount/webgl/+page.svelte	emmet.txt
+
+=== 0 packages/test-site/src/routes/remount/webgpu/+page.svelte	emmet.txt
+
+=== 0 packages/test-site/src/routes/slider/+page.svelte	emmet.txt
+
+=== 0 packages/test-site/src/routes/slider/webgl/+page.svelte	emmet.txt
+
+=== 0 packages/test-site/src/routes/slider/webgpu/+page.svelte	emmet.txt
+

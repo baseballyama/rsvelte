@@ -1,0 +1,284 @@
+# rsvelte pack 1
+=== 0 src/lib/AdminActions.svelte	emmet.txt
+
+=== 0 src/lib/AdminMenu.svelte	emmet.txt
+
+=== 0 src/lib/AdminSearch.svelte	emmet.txt
+
+=== 24 src/lib/AmsterdamBanner.svelte	emmet.txt
+69:3 1 475dd7bff4a074a1
+
+=== 85 src/lib/ComponentWindow.svelte	error.txt
+Identifier 'Component' has already been declared
+https://svelte.dev/e/js_parse_error
+
+=== 0 src/lib/DropdownMenu.svelte	emmet.txt
+
+=== 0 src/lib/FacePile.svelte	emmet.txt
+
+=== 0 src/lib/FormButton.svelte	emmet.txt
+
+=== 0 src/lib/FormWithLoader.svelte	emmet.txt
+
+=== 0 src/lib/HostsAndGuests.svelte	emmet.txt
+
+=== 0 src/lib/Icon.svelte	emmet.txt
+
+=== 0 src/lib/ListenLinks.svelte	emmet.txt
+
+=== 0 src/lib/Loading.svelte	emmet.txt
+
+=== 0 src/lib/Logo.svelte	emmet.txt
+
+=== 48 src/lib/MadCSS.svelte	emmet.txt
+60:3 1 986d5617dcd6f167
+75:3 1 888239611514f074
+
+=== 72 src/lib/Pagination.svelte	emmet.txt
+59:3 1 94b510297761f43c
+70:3 1 9d896fdbe00547fa
+77:4 1 b3cb96c44207de81
+
+=== 0 src/lib/PodcastHero.svelte	emmet.txt
+
+=== 0 src/lib/PodcastLinks.svelte	emmet.txt
+
+=== 0 src/lib/ProducedBySentry.svelte	emmet.txt
+
+=== 0 src/lib/SelectMenu.svelte	emmet.txt
+
+=== 25 src/lib/ShowCard.svelte	emmet.txt
+158:5 1 1c45ad6213cccb97
+
+=== 0 src/lib/ShowTable.svelte	emmet.txt
+
+=== 0 src/lib/Svg.svelte	emmet.txt
+
+=== 122 src/lib/Tabs.svelte	emmet.txt
+23:8 1 324342e142718d9d
+29:4 1 193becba2ebe8e72
+29:10 1 7f3b55024d9e9f99
+33:4 1 33127a5c2bce7454
+33:11 1 85e5b5a2c1ee6884
+
+=== 0 src/lib/UnderConstruction.svelte	emmet.txt
+
+=== 0 src/lib/badges/Badge.svelte	emmet.txt
+
+=== 0 src/lib/badges/Badges.svelte	emmet.txt
+
+=== 0 src/lib/forms/InlineError.svelte	emmet.txt
+
+=== 0 src/lib/forms/Input.svelte	emmet.txt
+
+=== 100 src/lib/forms/UserSubmissionForm.svelte	emmet.txt
+113:3 1 c2273341d0211443
+123:3 1 a5420ac7ae6deaef
+142:3 1 8adc3d4630ce7fcf
+156:3 1 7e7ac6b3a78db1ae
+
+=== 0 src/lib/hosts/Host.svelte	emmet.txt
+
+=== 0 src/lib/hosts/HostSocialLink.svelte	emmet.txt
+
+=== 25 src/lib/hotkeys/HotkeyDialog.svelte	emmet.txt
+110:3 1 c4dd859c47f9df55
+
+=== 0 src/lib/hotkeys/Hotkeys.svelte	emmet.txt
+
+=== 0 src/lib/meta/Meta.svelte	emmet.txt
+
+=== 50 src/lib/newsletter/NewsletterForm.svelte	emmet.txt
+105:3 1 5695bd216a4d0521
+110:4 1 463f096af2e523e0
+
+=== 0 src/lib/newsletter/NewsletterLogo.svelte	emmet.txt
+
+=== 0 src/lib/newsletter/SwaggyNewsletterForm.svelte	emmet.txt
+
+=== 0 src/lib/page_loading_indicator.svelte	emmet.txt
+
+=== 0 src/lib/player/Album.svelte	emmet.txt
+
+=== 24 src/lib/player/AlbumArt.svelte	emmet.txt
+37:3 1 976c5ed54949f6a3
+
+=== 75 src/lib/player/Player.svelte	emmet.txt
+119:3 1 0dda51262add8f29
+136:3 1 491b40745ec35d1e
+148:3 1 4afa791aa8d0b78e
+
+=== 0 src/lib/player/SaveOffline.svelte	emmet.txt
+
+=== 24 src/lib/player/Visualizer.svelte	emmet.txt
+86:3 1 fa3fefff8f6c4103
+
+=== 0 src/lib/schedule.svelte	emmet.txt
+
+=== 24 src/lib/search/Search.svelte	emmet.txt
+34:3 1 09a08a223ff5df52
+
+=== 25 src/lib/search/SearchBox.svelte	emmet.txt
+269:3 1 f4f744379f8aedf4
+
+=== 0 src/lib/search/SearchResultList.svelte	emmet.txt
+
+=== 0 src/lib/search/SearchResults.svelte	emmet.txt
+
+=== 0 src/lib/share/HairButton.svelte	emmet.txt
+
+=== 0 src/lib/share/ShareActions.svelte	emmet.txt
+
+=== 0 src/lib/share/ShareWindow.svelte	emmet.txt
+
+=== 0 src/lib/theme/ThemeToggle.svelte	emmet.txt
+
+=== 0 src/lib/transcript/Squiggle.svelte	emmet.txt
+
+=== 24 src/lib/transcript/TableOfContents.svelte	emmet.txt
+34:3 1 09a08a223ff5df52
+
+=== 25 src/lib/transcript/Transcript.svelte	emmet.txt
+227:3 1 6dc37d114159334d
+
+=== 72 src/lib/videos/PlaylistCard.svelte	emmet.txt
+49:5 1 a42d5ea9bb5a871c
+65:4 1 0103fdc0d1dd1423
+70:3 1 06956feadbef0946
+
+=== 0 src/lib/videos/PlaylistVideo.svelte	emmet.txt
+
+=== 25 src/params/ThemeMaker.svelte	emmet.txt
+116:5 1 f5b10c01fcaf4cd9
+
+=== 0 src/routes/(blank)/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(blank)/embed/[show_number]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(blank)/links/+page.svelte	emmet.txt
+
+=== 0 src/routes/(blank)/og/[show_number_or_title]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(blank)/og/[show_number_or_title]/ShowOg.svelte	emmet.txt
+
+=== 0 src/routes/(site)/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(site)/+page.svelte	emmet.txt
+
+=== 144 src/routes/(site)/Footer.svelte	emmet.txt
+71:3 1 dc440b8e1b8a07a6
+85:3 1 2f11897b07574294
+88:3 1 21febcaa6876c368
+88:9 1 fab0683b17a9ac14
+91:3 1 1a1b35e083f1addf
+91:9 1 be159442bb1d765a
+
+=== 72 src/routes/(site)/Header.svelte	emmet.txt
+48:3 1 0615ba2e5d3cedc9
+68:3 1 58257748d60140cf
+89:3 1 66a5930fad04cacf
+
+=== 48 src/routes/(site)/MobileNav.svelte	emmet.txt
+34:3 1 09a08a223ff5df52
+74:4 1 f7620b01b198ae95
+
+=== 0 src/routes/(site)/UserMenu.svelte	emmet.txt
+
+=== 50 src/routes/(site)/about/+page.svelte	emmet.txt
+245:4 1 e793da59cb528517
+250:4 1 5935878e712adfdf
+
+=== 24 src/routes/(site)/admin/+layout.svelte	emmet.txt
+50:3 1 5da4eaea5324f74e
+
+=== 0 src/routes/(site)/admin/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/admin/cache/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/admin/shows/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/admin/shows/[show_number]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/admin/shows/[show_number]/Dump.svelte	emmet.txt
+
+=== 0 src/routes/(site)/admin/submissions/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/admin/transcripts/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/admin/videos/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/admin/videos/[playlist_id]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/admin/videos/import/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/guest/[name_slug]/+page.svelte	emmet.txt
+
+=== 50 src/routes/(site)/guests/+page.svelte	emmet.txt
+111:4 1 3bb7f01cab9fa273
+147:3 1 e05a4be2fc96e3d6
+
+=== 0 src/routes/(site)/login/+page.svelte	emmet.txt
+
+=== 24 src/routes/(site)/oss/+page.svelte	emmet.txt
+57:3 1 9bfe4ec3d164437b
+
+=== 0 src/routes/(site)/pages/[page]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/potluck/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/search/+page.svelte	emmet.txt
+
+=== 125 src/routes/(site)/show/[show_number]/[slug]/+layout.svelte	emmet.txt
+181:4 1 1282bd665d1e9dfe
+208:4 1 be7cbf370829c14c
+226:4 1 24f90d866008d2c4
+229:4 1 38dca11e84f0ee22
+230:5 1 85044c210fa1188a
+
+=== 24 src/routes/(site)/show/[show_number]/[slug]/+page.svelte	emmet.txt
+76:3 1 4e04c63b2ed75860
+
+=== 0 src/routes/(site)/show/[show_number]/[slug]/transcript/+page.svelte	emmet.txt
+
+=== 25 src/routes/(site)/shows/+page.svelte	emmet.txt
+112:3 1 2c9c3500a6245c19
+
+=== 0 src/routes/(site)/sickpicks/+page.svelte	emmet.txt
+
+=== 48 src/routes/(site)/snackpack/+page.svelte	emmet.txt
+57:3 1 300ddfbb46fe295d
+60:3 1 4681980393311584
+
+=== 0 src/routes/(site)/snackpack/[issue_id]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/spooky/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/suggest/+page.svelte	emmet.txt
+
+=== 24 src/routes/(site)/system/+layout.svelte	emmet.txt
+26:4 1 fc7b5c5a1101599f
+
+=== 0 src/routes/(site)/system/colors/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/system/colors/colors-in-js.svelte	emmet.txt
+
+=== 0 src/routes/(site)/system/components/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/system/layout/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/system/theme/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/system/typography/+page.svelte	emmet.txt
+
+=== 0 src/routes/(site)/videos/+layout.svelte	emmet.txt
+
+=== 24 src/routes/(site)/videos/+page.svelte	emmet.txt
+56:3 1 ace5156ec715c395
+
+=== 24 src/routes/(site)/videos/[p_slug]/+page.svelte	emmet.txt
+27:3 1 0de73bb11b4664ea
+
+=== 0 src/routes/(site)/videos/[p_slug]/[v_slug]/+page.svelte	emmet.txt
+
+=== 0 src/routes/+error.svelte	emmet.txt
+

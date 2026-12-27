@@ -1,0 +1,40 @@
+# rsvelte pack 1
+=== 0 src/lib/components/calendar/Calendar.svelte	emmet.txt
+
+=== 0 src/lib/components/generic/ViewTransitionEffect.svelte	emmet.txt
+
+=== 0 src/lib/components/generic/crossfade/CrossfadeBoundary.svelte	emmet.txt
+
+=== 0 src/lib/components/generic/crossfade/CrossfadeProvider.svelte	emmet.txt
+
+=== 0 src/lib/docs/JSONEditorModal.svelte	emmet.txt
+
+=== 0 src/lib/docs/NavBar.svelte	emmet.txt
+
+=== 0 src/lib/docs/SvgThing.svelte	emmet.txt
+
+=== 0 src/lib/docs/examples/CustomTheme.svelte	emmet.txt
+
+=== 0 src/lib/docs/examples/CustomTrigger.svelte	emmet.txt
+
+=== 0 src/lib/docs/examples/DarkTheme.svelte	emmet.txt
+
+=== 0 src/lib/docs/examples/Formatting.svelte	emmet.txt
+
+=== 0 src/lib/docs/examples/InlineCalendar.svelte	emmet.txt
+
+=== 0 src/lib/docs/examples/QuickStart.svelte	emmet.txt
+
+=== 0 src/lib/docs/examples/StartAndEnd.svelte	emmet.txt
+
+=== 0 src/lib/docs/examples/Store.svelte	emmet.txt
+
+=== 0 src/routes/docs/examples.svelte	emmet.txt
+
+=== 0 src/routes/docs/props.svelte	emmet.txt
+
+=== 24 src/routes/docs/quick-start.svelte	emmet.txt
+46:4 1 3b8cad2b5a270d74
+
+=== 0 src/routes/index.svelte	emmet.txt
+
