@@ -41,7 +41,7 @@ pub(crate) struct Property {
 impl Default for Snippets {
     fn default() -> Self {
         static DEFAULT: LazyLock<Arc<[Snippet]>> =
-            LazyLock::new(|| read(data::SNIPPETS.iter().copied().collect()).into());
+            LazyLock::new(|| read(data::STRINGS.pairs(data::SNIPPETS).collect()).into());
         Self {
             all: Arc::clone(&DEFAULT),
             own: Vec::new(),
@@ -60,7 +60,7 @@ impl Snippets {
             (own.iter())
                 .flat_map(|(names, text)| names.split('|').map(move |name| (name, text.as_str())))
         };
-        let mut all: BTreeMap<&str, &str> = data::SNIPPETS.iter().copied().collect();
+        let mut all: BTreeMap<&str, &str> = data::STRINGS.pairs(data::SNIPPETS).collect();
         all.extend(named());
         Self {
             all: read(all).into(),
@@ -91,8 +91,8 @@ impl Snippets {
                 return Some(property.keywords[at].1.clone());
             }
         }
-        best(word, data::KEYWORDS.iter().copied(), 0.0, false)
-            .map(|at| Term::Literal(data::KEYWORDS[at].to_owned()))
+        best(word, data::STRINGS.iter(data::KEYWORDS), 0.0, false)
+            .map(|at| Term::Literal(data::STRINGS.get(data::KEYWORDS[at]).to_owned()))
     }
 }
 

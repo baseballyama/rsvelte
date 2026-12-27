@@ -180,9 +180,7 @@ fn find(order: &[u16], name: &str, name_at: impl Fn(usize) -> Text) -> Option<us
 pub(crate) fn pairs(
     table: &'static [(Text, Text)],
 ) -> impl Iterator<Item = (&'static str, &'static str)> {
-    table
-        .iter()
-        .map(|&(name, text)| (data::STRINGS.get(name), data::STRINGS.get(text)))
+    data::STRINGS.pairs(table)
 }
 
 /// The names of one of the name tables, such as [`TAG_NAMES`].

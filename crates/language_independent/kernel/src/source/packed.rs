@@ -62,6 +62,15 @@ impl Strings {
         texts.iter().map(move |text| &all[text.range()])
     }
 
+    /// Each row of `rows`, both of its texts read.
+    pub fn pairs(
+        &self,
+        rows: &'static [(Text, Text)],
+    ) -> impl ExactSizeIterator<Item = (&'static str, &'static str)> + Clone {
+        let all: &'static str = self.0;
+        (rows.iter()).map(move |&(key, value)| (&all[key.range()], &all[value.range()]))
+    }
+
     /// Whether one of `texts` is `name`.
     #[must_use]
     pub fn contains(&self, texts: &[Text], name: &str) -> bool {

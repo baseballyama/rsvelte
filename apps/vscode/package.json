@@ -380,6 +380,32 @@
 					"scope": "resource",
 					"description": "The Svelte compiler's warnings to ignore or to show as errors, by code, such as { \"css_unused_selector\": \"ignore\" }."
 				},
+				"svelte.plugin.svelte.hover.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Show what a block or a tag such as {#if} does on hover."
+				},
+				"svelte.plugin.svelte.completions.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Complete blocks, tags such as {@html}, and event modifiers."
+				},
+				"svelte.plugin.svelte.defaultScriptLanguage": {
+					"type": "string",
+					"enum": [
+						"none",
+						"ts"
+					],
+					"enumDescriptions": [
+						"JavaScript, as <script>",
+						"TypeScript, as <script lang=\"ts\">"
+					],
+					"default": "none",
+					"scope": "resource",
+					"description": "The language of the script that an import adds to a component without one."
+				},
 				"svelte.plugin.svelte.format.enable": {
 					"type": "boolean",
 					"default": true,

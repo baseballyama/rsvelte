@@ -8,10 +8,25 @@ only what it needs, one file per thread.
 
 All three lint [`shadcn-svelte`](https://github.com/huntabyte/shadcn-svelte). ESLint uses one thread by default.
 
-![Type check with `svelte-check --tsgo`, `rsvelte typecheck` with TypeScript 7 and `rsvelte typecheck` with `tsrs`, on a large open-source Svelte project: 9.1 s, 3.1 s and 2.0 s](.github/assets/typecheck.gif)
+![Format check of 1,681 components with the same options: `prettier` 11.99 s; `oxfmt` 58 ms; `tidy` 21 ms; `rsvelte format` 15 ms](.github/assets/format.gif)
 
-All three type check [`flowbite-svelte`](https://github.com/themesberg/flowbite-svelte). The time of `svelte-check` includes about 0.6 s
+All four check the Svelte files of `shadcn-svelte`. The first `rsvelte` after an install
+starts through Node and takes 48 ms. Later runs start the program itself, as the video shows.
+
+![Type check with `svelte-check` and `rsvelte typecheck`, first both on TypeScript 7, then both on `tsrs`: 9.1 s and 3.1 s, then 8.3 s and 2.0 s](.github/assets/typecheck.gif)
+
+All four type check [`flowbite-svelte`](https://github.com/themesberg/flowbite-svelte). The time of `svelte-check` includes about 0.6 s
 to generate SvelteKit's types, which `rsvelte typecheck` reads as they are.
+
+![Compile 1,678 components with `svelte/compiler` and `@rsvelte/rsvelte/compiler`: 5.25 s and 708 ms on 1 thread, 1.12 s and 58 ms on 16 threads](.github/assets/compile.gif)
+
+One script calls the `compile` of each package for every component of `shadcn-svelte`, once for the browser and once for the server.
+It measures the compile alone, without the start of Node. On 1 thread, rsvelte is 7 times as fast; on 16 threads, 19 times.
+rsvelte on 16 threads is 90 times as fast as `svelte/compiler` on its usual 1 thread.
+
+![Build with Vite, first with `svelte/compiler`, then with `@rsvelte/rsvelte/compiler`: 4.90 s and 1.87 s](.github/assets/build.gif)
+
+Vite builds an app of 697 components of `shadcn-svelte`: those that need neither SvelteKit nor a package in legacy mode.
 
 Each command ran alone, and the videos play them in real time. The memory is the peak of all the processes that a command starts.
 

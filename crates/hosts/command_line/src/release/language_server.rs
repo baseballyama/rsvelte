@@ -103,6 +103,7 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
         });
         let mut servers = vec![lint, typecheck, svelte];
         if with_typescript {
+            let followed = plugins.clone();
             let answers = router::Answers::Features {
                 methods: typescript::METHODS,
                 capabilities: typescript::CAPABILITIES,
@@ -114,7 +115,7 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
                 }),
             };
             servers.push(served("TypeScript", answers, |input, output| {
-                tokio::spawn(typescript::serve(in_scripts, input, output));
+                tokio::spawn(typescript::serve(in_scripts, followed, input, output));
             }));
         }
         router::serve(tokio::io::stdin(), tokio::io::stdout(), servers, settings).await;

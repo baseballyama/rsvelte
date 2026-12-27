@@ -45,18 +45,43 @@ jobs:
       - name: Update the versions
         id: update
         run: |
-          # npm can take some minutes to serve what it just published.
-          for attempt in $(seq 20); do
-            if svelte=$(npm view "@rsvelte/rsvelte@$VERSION" peerDependencies.svelte) && [ -n "$svelte" ] &&
+          # npm serves a new package some minutes late, and its file later than its metadata. pnpm
+          # leaves out an optional package that it does not find, and reports no error.
+          served() {
+            packages=
+            for name in @rsvelte/cli @rsvelte/rsvelte; do
+              platforms=$(npm view "$name@$VERSION" optionalDependencies --json | jq -r 'keys[]')
+              [ -n "$platforms" ] || return 1
+              packages="$packages $name $platforms"
+            done
+            for package in $packages; do
+              file=$(npm view "$package@$VERSION" dist.tarball) && [ -n "$file" ] || return 1
+              if ! curl --head --fail --silent --show-error --max-time 30 --output /dev/null "$file"; then
+                echo "npm does not serve $package yet"
+                return 1
+              fi
+            done
+          }
+          update() {
+            git checkout --quiet -- package.json apps/site/package.json pnpm-lock.yaml
+            svelte=$(npm view "@rsvelte/rsvelte@$VERSION" peerDependencies.svelte) && [ -n "$svelte" ] &&
               npm pkg set "devDependencies.@rsvelte/cli=$VERSION" &&
               npm pkg set --prefix apps/site "devDependencies.@rsvelte/rsvelte=$VERSION" "devDependencies.svelte=$svelte" &&
-              pnpm install --lockfile-only; then
-              break
-            fi
-            if [ "$attempt" = 20 ]; then
-              echo "::error::npm does not serve rsvelte $VERSION"
+              pnpm install --lockfile-only || return 1
+            for package in $packages; do
+              if ! grep --quiet --fixed-strings "'$package@$VERSION" pnpm-lock.yaml; then
+                echo "the lockfile lacks $package"
+                return 1
+              fi
+            done
+          }
+          attempt=1
+          until served && update; do
+            if [ "$attempt" = 40 ]; then
+              echo "::error::npm does not serve all of rsvelte $VERSION"
               exit 1
             fi
+            attempt=$((attempt + 1))
             sleep 30
           done
           if git diff --quiet; then

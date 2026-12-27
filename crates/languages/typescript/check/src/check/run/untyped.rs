@@ -272,18 +272,22 @@ pub(super) fn imports<'a>(
 /// else reaches it, and svelte-check reads only that import's resolution, not its link.
 pub(super) fn drop_loaded(
     req: &CheckRequest<'_>,
+    paths: &[PathBuf],
     modules: &[(usize, Vec<Option<PathBuf>>)],
     external: &mut HashSet<PathBuf>,
 ) {
+    let mut loaded = Vec::new();
     for (file, modules) in modules {
         for (CheckedImport { import, .. }, module) in req.imports[*file].iter().zip(modules) {
             if let Some(module) = module.as_deref().map(normalized)
                 && !searched(&import.specifier, &module)
+                && external.remove(&module)
             {
-                external.remove(&module);
+                loaded.push(module);
             }
         }
     }
+    drop_imported(req, paths, loaded, external);
 }
 
 /// Whether TypeScript reads an import of `specifier` that reaches `module` as a search of
@@ -421,7 +425,7 @@ pub(super) fn probe(root: &Path, overlay: &Path, base: &Path) -> [(PathBuf, Stri
         (
             probe,
             format!(
-                "import untyped from './{}';\nexport default untyped;\n",
+                "import untyped from './{}';\nexport const read: string = untyped;\n",
                 PROBE.1
             ),
         ),
@@ -430,7 +434,7 @@ pub(super) fn probe(root: &Path, overlay: &Path, base: &Path) -> [(PathBuf, Stri
             package_probe,
             format!(
                 "import untyped from '{}';\nexport const read: string = untyped;\n\
-                 export function implicit(any) {{}}\n",
+                 export function implicit(_any) {{}}\n",
                 PACKAGE_PROBE.1
             ),
         ),
@@ -451,12 +455,14 @@ pub(super) enum UntypedJavaScript {
     None,
     /// Those of JavaScript a search of `node_modules` finds, beyond `maxNodeModuleJsDepth`.
     Packages,
-    /// All: TypeScript loads no JavaScript the tsconfig does not select.
+    /// Those of JavaScript the tsconfig does not select, which TypeScript does not load.
+    Unselected,
+    /// All, the selected too: `noImplicitAny` reports an import of any JavaScript.
     All,
 }
 
-/// The JavaScript documents whose imports are untyped, by path: all of them, or those a search of
-/// `node_modules` finds.
+/// The JavaScript documents whose imports are untyped, by path: all of them, or the `external`
+/// ones, which TypeScript does not load.
 pub(super) struct UntypedDocuments {
     pub(super) all: bool,
     pub(super) javascript: HashSet<PathBuf>,
@@ -479,9 +485,8 @@ impl UntypedDocuments {
 
 /// Which imports the probes' project reads as untyped, and whether it reports an implicit `any`.
 ///
-/// Without `noImplicitAny` TypeScript loads a file imported by its path, and reads a package's
-/// beyond `maxNodeModuleJsDepth` as `any` without a TS7016. So the package's probe assigns its
-/// import, a number where it is loaded, to a string.
+/// Without `noImplicitAny` TypeScript reads the JavaScript it does not load as `any` without a
+/// TS7016. So each probe assigns its import, a number where it is loaded, to a string.
 pub(super) fn reported(
     session: &mut Session,
     project: &Project,
@@ -498,6 +503,8 @@ pub(super) fn reported(
     });
     let untyped = if file.contains(&CODE) {
         UntypedJavaScript::All
+    } else if file.is_empty() {
+        UntypedJavaScript::Unselected
     } else if package.iter().all(|&code| code == IMPLICIT_ANY) || package.contains(&CODE) {
         UntypedJavaScript::Packages
     } else {
@@ -516,6 +523,8 @@ pub(super) fn options_declaration(overlay: &Path) -> (PathBuf, String) {
 }
 
 pub(super) mod ambient;
+mod loaded;
+pub(super) use loaded::drop_imported;
 
 #[cfg(test)]
 mod tests;
