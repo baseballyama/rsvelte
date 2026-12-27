@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
@@ -59,6 +59,9 @@ impl Named {
 #[derive(Deserialize)]
 struct Store {
     files: HashMap<String, Projection>,
+    /// The files without a projection whose imports read as untyped JavaScript.
+    #[serde(default)]
+    untyped: HashSet<String>,
 }
 
 #[derive(Deserialize)]
@@ -104,8 +107,13 @@ pub fn serve_precomputed_or(
                 write_exports(&declaration, output);
                 return Ok(());
             }
-            let header = &named.header;
-            return missing(crate::Input { header, ..input }, output);
+            let input = crate::Input {
+                untyped: (named.store.as_ref())
+                    .is_some_and(|store| store.untyped.contains(input.file_name)),
+                header: &named.header,
+                ..input
+            };
+            return missing(input, output);
         };
         if projection.source != input.content {
             return Err("projection source does not match the native input".into());
