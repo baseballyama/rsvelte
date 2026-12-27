@@ -67,13 +67,20 @@ impl Projected {
         let listed = (answer.id.as_ref())
             .and_then(|id| (self.asked.lock().unwrap_or_else(PoisonError::into_inner)).remove(id));
         let kept = match (listed, answer.result.as_deref()) {
-            (Some(Listed::Completions), Some(result)) => written_completions(result),
+            (Some(Listed::Completions), Some(result)) => {
+                written_items(result, is_written_completion)
+            }
             (Some(Listed::Hints), Some(result)) => written(result, is_written_hint),
             _ => None,
         };
         if kept.is_some() {
             answer.result = kept;
         }
+        Self::renamed(answer)
+    }
+
+    /// The checker's `answer` with each component under its own name.
+    pub(super) fn renamed(mut answer: Message) -> Message {
         if let Some(result) = (answer.result.as_deref()).and_then(without_suffix) {
             answer.result = Some(result);
         }
@@ -81,12 +88,15 @@ impl Projected {
     }
 }
 
-/// The completions of `result`, a list or an object with one, without a projection's own.
-fn written_completions(result: &RawValue) -> Option<Box<RawValue>> {
+/// The completions of `result`, a list or an object with one, that are `kept`.
+pub(super) fn written_items(
+    result: &RawValue,
+    kept: impl Fn(&RawValue) -> bool,
+) -> Option<Box<RawValue>> {
     let Ok(mut list) = serde_json::from_str::<Object>(result.get()) else {
-        return written(result, is_written_completion);
+        return written(result, kept);
     };
-    let items = written(list.get("items")?, is_written_completion)?;
+    let items = written(list.get("items")?, kept)?;
     list.insert("items".to_owned(), items);
     raw(&list)
 }

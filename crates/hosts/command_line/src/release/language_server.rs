@@ -108,11 +108,11 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
                 documents: Box::new(move |method, uri| {
                     // The plugin settings are about components alone.
                     (typescript::components(uri) && plugins.borrow().checker_answers(method))
-                        || (in_scripts && typescript::scripts(uri))
+                        || typescript::scripts(uri)
                 }),
             };
             servers.push(served("TypeScript", answers, |input, output| {
-                tokio::spawn(typescript::serve(input, output));
+                tokio::spawn(typescript::serve(in_scripts, input, output));
             }));
         }
         router::serve(tokio::io::stdin(), tokio::io::stdout(), servers, settings).await;
