@@ -173,7 +173,7 @@ pub(super) fn modules(
     let script = || {
         JAVASCRIPT
             .iter()
-            .any(|js| path.to_string_lossy().ends_with(js))
+            .any(|extension| path.to_string_lossy().ends_with(extension))
     };
     if imports.is_empty()
         || javascript.is_some_and(|javascript| javascript.contains(path) || script())
@@ -201,19 +201,33 @@ pub(super) fn modules(
         .collect())
 }
 
-/// Whether the comments a projection starts with turn its errors on or off. A component's directive
-/// is the projection's first line.
+/// Whether the comments a projection starts with turn its errors on or off: the last line comment
+/// that is a directive, as TypeScript reads it. A component's directive is the projection's first
+/// line.
 fn directive(text: &str) -> Option<bool> {
-    (text.lines().map(str::trim))
-        .take_while(|line| line.is_empty() || line.starts_with("//"))
-        .filter_map(
-            |line| match line.trim_start_matches('/').split_whitespace().next() {
-                Some("@ts-check") => Some(true),
-                Some("@ts-nocheck") => Some(false),
-                _ => None,
-            },
-        )
-        .last()
+    let mut rest = text.strip_prefix('\u{feff}').unwrap_or(text);
+    if rest.starts_with("#!") {
+        rest = rest.split_once('\n').map_or("", |(_, rest)| rest);
+    }
+    let mut found = None;
+    loop {
+        rest = rest.trim_start();
+        if let Some(block) = rest.strip_prefix("/*") {
+            rest = block.split_once("*/").map_or("", |(_, rest)| rest);
+        } else if let Some(comment) = rest.strip_prefix("//") {
+            let (line, below) = comment.split_once('\n').unwrap_or((comment, ""));
+            let text = line.strip_prefix('/').unwrap_or(line).trim_start();
+            let name = text.split(|c: char| c.is_whitespace() || c == ':').next();
+            match name.map(str::to_ascii_lowercase).as_deref() {
+                Some("@ts-check") => found = Some(true),
+                Some("@ts-nocheck") => found = Some(false),
+                _ => {}
+            }
+            rest = below;
+        } else {
+            return found;
+        }
+    }
 }
 
 /// The JavaScript documents of packages among `external` that TypeScript finds only deeper than
@@ -307,10 +321,6 @@ pub(super) fn imports<'a>(
 
 /// `Unused '@ts-expect-error' directive.`
 const UNUSED_DIRECTIVE: u32 = 2578;
-/// What a name reports that is read as a type or as a namespace and is none: `'{0}' refers to a
-/// value, but is being used as a type here.`, `'{0}' only refers to a type, but is being used as a
-/// namespace here.`, `Cannot find namespace '{0}'.`, alone or with a suggestion.
-const READ_AS_ANOTHER: [u32; 4] = [2749, 2702, 2503, 2833];
 /// What a declaration reports of a module that lacks what it names, alone, with a suggestion or
 /// with a default to import instead: no such export; no default export.
 const NOT_EXPORTED: [u32; 4] = [2305, 2724, 2614, 1192];
@@ -325,8 +335,8 @@ const CONFLICT: u32 = 2440;
 /// namespace.
 const UNTYPED: &str = "__rsvelte_untyped";
 
-/// Whether `found` is one TypeScript does not report of a module that is `any`: a read of it or
-/// of a name one of `untyped` binds, or what a declaration that names it says it lacks.
+/// Whether `found` is one TypeScript does not report of a module that is `any`: a read of it as a
+/// type or a namespace, or what a declaration that names one of `untyped` reports.
 pub(super) fn hides(
     found: &TypeScriptDiagnostic,
     (untyped, reported): (&[UntypedImport<'_>], bool),
@@ -340,10 +350,6 @@ pub(super) fn hides(
     };
     let mut untyped = untyped.iter().filter(|untyped| untyped.file == found.file);
     match found.code {
-        code if READ_AS_ANOTHER.contains(&code) => {
-            let read = span.text(req.text(found.file));
-            untyped.any(|untyped| untyped.import.names.iter().any(|name| name == read))
-        }
         // The directive silences an error the checker does not know of.
         UNUSED_DIRECTIVE => untyped.any(|untyped| {
             untyped.import.silenced == Some(span)
@@ -351,12 +357,8 @@ pub(super) fn hides(
                 && !untyped.import.augments
                 && reported
         }),
-        CONFLICT => untyped.any(|untyped| {
-            let mut names = untyped.import.names.iter();
-            names.any(|name| found.message.contains(&format!("'{name}'")))
-        }),
         ONE_VALUE => untyped.any(|untyped| untyped.import.at == span),
-        code if NOT_EXPORTED.contains(&code) => {
+        code if code == CONFLICT || NOT_EXPORTED.contains(&code) => {
             // The declaration that names it: the first specifier after the name.
             let declaration = (req.imports[found.file].iter())
                 .map(|checked| &checked.import)

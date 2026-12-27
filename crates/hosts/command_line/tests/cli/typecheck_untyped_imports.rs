@@ -331,10 +331,12 @@ fn typecheck_reads_everything_of_an_untyped_module_as_any() {
                   export type A = [import(\"dep/C.svelte\").TD, C.Foo, C<string>, ns.Bar, nope];\n\
                   export const all: string[] = [C, nope, ns, ns.a, ns[\"b\"], ns()];\n\
                   export const p: Promise<{ load: number }> = import(\"dep/C.svelte\");\n\
-                  export let own: m = \"\";\n// @ts-expect-error\nexport const e = 1;\n";
+                  export let own: m = \"\";\nexport * as barrel from \"dep/C.svelte\";\n\
+                  import { barrel } from \"./use\";\nexport let b: [barrel.Foo, barrel.default];\n\
+                  // @ts-expect-error\nexport const e = 1;\n";
     let loose = r#","noImplicitAny":false"#;
     let (_project, report) = report_of(loose, script, ("node_modules/dep/C.svelte", component));
-    assert!(report.contains("use.ts(10,1): error TS2578"), "{report}");
+    assert!(report.contains("use.ts(13,1): error TS2578"), "{report}");
     assert!(report.contains("Found 1 error in 1 file."), "{report}");
 }
 
@@ -353,6 +355,11 @@ fn typecheck_reports_an_untyped_import_of_a_javascript_file_where_it_is_checked(
         (checked, "", at),
         (checked, "// @ts-nocheck\n", &[]),
         (ALLOWED, "", &[]),
+        (
+            ALLOWED,
+            "/* a license */\n// @TS-Check: on\n",
+            &["(3,15)", "(4,19)", "(7,23)"],
+        ),
     ] {
         let (project, _) = report_of(options, "export {};\n", package);
         for name in ["p.js", "q.svelte.js"] {
@@ -369,4 +376,26 @@ fn typecheck_reports_an_untyped_import_of_a_javascript_file_where_it_is_checked(
         let count = report.matches("error TS").count();
         assert_eq!(count, expected.len() * 2, "{options} {directive}\n{report}");
     }
+}
+
+/// What a JavaScript `require` of another module reports stays beside an untyped import.
+/// svelte-check 4.8.2 reports these lines.
+#[test]
+fn typecheck_keeps_the_errors_of_a_require_beside_an_untyped_import() {
+    let package = ("node_modules/dep/C.svelte", RUNES);
+    let (project, _) = report_of(ALLOWED, "export {};\n", package);
+    let write = |name: &str, text: &str| {
+        std::fs::write(project.0.join("src").join(name), text).expect("a file");
+    };
+    write("typed.ts", "export const known = 1;\n");
+    write(
+        "p.js",
+        "// @ts-check\nconst { nope } = require(\"./typed\");\n\
+         export const load = () => [nope, import(\"dep/C.svelte\")];\n",
+    );
+    let report = text(&project.rsvelte(&["typecheck"]).stdout);
+    for line in ["p.js(2,9): error TS2305", "p.js(3,41): error TS7016"] {
+        assert!(report.contains(line), "{line}\n{report}");
+    }
+    assert!(report.contains("Found 2 errors in 1 file."), "{report}");
 }

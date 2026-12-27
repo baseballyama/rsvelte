@@ -1,8 +1,9 @@
 //! The modules a script names, which the checker resolves.
 
 use oxc_ast::ast::{
-    ExportAllDeclaration, ExportFromDeclaration, Expression, ImportDeclaration, ImportExpression,
-    Program, Statement, StringLiteral, TSExternalModuleDeclaration, TSImportType,
+    CallExpression, ExportAllDeclaration, ExportFromDeclaration, Expression, ImportDeclaration,
+    ImportExpression, Program, Statement, StringLiteral, TSExternalModuleDeclaration,
+    TSImportEqualsDeclaration, TSImportType, TSModuleReference,
 };
 use oxc_ast_visit::{Visit, walk};
 use rsvelte_typescript_tree::node_span;
@@ -22,6 +23,7 @@ pub fn imports(program: &Program<'_>, source: &str) -> Vec<Import> {
     let mut found = Specifiers {
         found: Vec::new(),
         module: program.body.iter().any(Statement::is_module_declaration),
+        javascript: program.source_type.is_javascript(),
     };
     found.visit_program(program);
     if program.source_type.is_javascript() {
@@ -38,6 +40,8 @@ struct Specifiers {
     found: Vec<Import>,
     /// Whether the program is a module, where `declare module "…"` augments another.
     module: bool,
+    /// Whether it is JavaScript, where a call of `require` imports.
+    javascript: bool,
 }
 
 impl Specifiers {
@@ -83,6 +87,26 @@ impl<'a> Visit<'a> for Specifiers {
         walk::walk_ts_import_type(self, it);
     }
 
+    fn visit_ts_import_equals_declaration(&mut self, it: &TSImportEqualsDeclaration<'a>) {
+        if let TSModuleReference::ExternalModuleReference(module) = &it.module_reference {
+            self.push(
+                &module.expression,
+                vec![it.id.name.as_str().to_owned()],
+                false,
+            );
+        }
+        walk::walk_ts_import_equals_declaration(self, it);
+    }
+
+    fn visit_call_expression(&mut self, it: &CallExpression<'a>) {
+        if self.javascript
+            && let Some(source) = it.common_js_require()
+        {
+            self.push(source, Vec::new(), false);
+        }
+        walk::walk_call_expression(self, it);
+    }
+
     fn visit_ts_external_module_declaration(&mut self, it: &TSExternalModuleDeclaration<'a>) {
         if self.module {
             self.push(&it.id, Vec::new(), true);
@@ -90,3 +114,6 @@ impl<'a> Visit<'a> for Specifiers {
         walk::walk_ts_external_module_declaration(self, it);
     }
 }
+
+#[cfg(test)]
+mod tests;

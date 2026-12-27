@@ -89,11 +89,19 @@ impl<'a> Rereading<'a> {
     fn faces(&self, untyped: &UntypedDocuments, declared: &ambient::Declared) -> Faces {
         let all = (untyped.javascript.iter()).filter(|_| untyped.kind == UntypedJavaScript::All);
         let checked: HashSet<&PathBuf> = self.paths.iter().collect();
+        // Which component an augmentation names is not known before a check.
+        let augmented = (self.req.imports.iter().flatten()).any(|checked| {
+            let import = &checked.import;
+            import.augments && self.req.env.reader(Path::new(&import.specifier)).is_some()
+        });
         (untyped.external.iter())
             .chain(all.filter(|path| !checked.contains(path)))
             .map(|path| {
                 let face = declared.get(path).cloned().flatten();
-                (path.clone(), face.unwrap_or_else(untyped_face))
+                (
+                    path.clone(),
+                    face.unwrap_or_else(|| untyped_face(augmented)),
+                )
             })
             .collect()
     }
@@ -129,11 +137,16 @@ pub(in crate::check::run) fn apart(
         .collect()
 }
 
-/// The text of a module that is `any` as a whole: a value and a type.
-fn untyped_face() -> String {
+/// The text of a module that is `any` as a whole: a value, a type and a namespace. The checker
+/// refuses to augment one only where it is no namespace, so an `augmented` one is none.
+fn untyped_face(augmented: bool) -> String {
+    let namespace = if augmented {
+        String::new()
+    } else {
+        format!("declare namespace {UNTYPED} {{}}\n")
+    };
     format!(
-        "declare const {UNTYPED}: any;\ntype {UNTYPED} = any;\n\
-         export = {UNTYPED};\n"
+        "declare const {UNTYPED}: any;\ntype {UNTYPED} = any;\n{namespace}export = {UNTYPED};\n"
     )
 }
 

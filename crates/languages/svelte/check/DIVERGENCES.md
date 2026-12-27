@@ -259,7 +259,8 @@ Matching the markers would take text-level svelte2tsx compatibility, which is a 
 
 In checked JavaScript, `/** @import C from "dep/C.svelte" */` can name a component that TypeScript
 does not load. In svelte-check, TS7016 appears for the tag only if a type in that file uses `C`:
-TypeScript 6 resolves the tag only then. TypeScript 7 reports each tag, and so does rsvelte.
+TypeScript 6 resolves the tag only then. TypeScript 7 reports each tag, and so does rsvelte. The
+same holds for a type in an `@callback` or `@overload` tag that no code uses.
 
 - Test: `typecheck_reports_an_untyped_import_of_a_javascript_file_where_it_is_checked` in the
   command line crate's `tests/cli/typecheck_untyped_imports.rs` covers a tag that a type uses.

@@ -16,7 +16,6 @@ const TYPED: &[&str] = &[
     "argument",
     "augments",
     "enum",
-    "exception",
     "extends",
     "implements",
     "param",
@@ -27,7 +26,6 @@ const TYPED: &[&str] = &[
     "satisfies",
     "template",
     "this",
-    "throws",
     "type",
     "typedef",
 ];
@@ -81,12 +79,23 @@ fn in_body(body: &str, offset: u32, found: &mut Vec<Import>) {
         let (name, rest) = text.split_at(name.unwrap_or(text.len()));
         let at = offset + (end - rest.len()) as u32;
         if name == "import" {
-            parsed("import", rest, at, found);
+            // The tag may have a comment after its specifier.
+            let quotes = rest.match_indices(['"', '\'']).skip(1);
+            let known = found.len();
+            for (quote, _) in quotes {
+                parsed("import", &rest[..=quote], at, found);
+                if found.len() > known {
+                    break;
+                }
+            }
         } else if TYPED.contains(&name) {
             let braced = rest.trim_start();
             if let Some(length) = closing(braced) {
-                let at = at + (rest.len() - braced.len()) as u32 + 1;
-                parsed("type _ =", &braced[1..length], at, found);
+                // What JSDoc adds to a type: `?T`, `!T`, `...T` and `T=`.
+                let marked = braced[1..length].trim_end_matches('=');
+                let plain = marked.trim_start_matches([' ', '?', '!', '.']);
+                let before = rest.len() - braced.len() + 1 + marked.len() - plain.len();
+                parsed("type _ =", plain, at + before as u32, found);
             }
         }
     }
@@ -98,8 +107,16 @@ fn closing(text: &str) -> Option<usize> {
         return None;
     }
     let mut depth = 0_u32;
+    let mut string = None;
     text.bytes().position(|byte| {
         match byte {
+            _ if string.is_some() => {
+                if string == Some(byte) {
+                    string = None;
+                }
+                return false;
+            }
+            b'"' | b'\'' => string = Some(byte),
             b'{' => depth += 1,
             b'}' => depth -= 1,
             _ => {}
@@ -122,6 +139,7 @@ fn parsed(keyword: &str, text: &str, at: u32, found: &mut Vec<Import>) {
     let mut specifiers = Specifiers {
         found: Vec::new(),
         module: false,
+        javascript: false,
     };
     specifiers.visit_program(&program);
     let moved = |offset: u32| offset - keyword.len() as u32 + at;

@@ -22,7 +22,8 @@ fn a_type_and_an_import_tag_name_a_module() {
                   /** @type {{ a: import('one').A, b: typeof import(\"two\") }} */\nlet b;\n\
                   /**\n * Words, import(\"no\").\n \
                   * @param {import(\n *   'three').A} [x] import('no')\n \
-                  * @import { m as n } from \"four\"\n * @import * as ns\n *   from 'five'\n \
+                  * @import { m as n } from \"four\"\n * @import * as ns\n\
+                   *   from 'five' - words's\n \
                   * @see {import('no').A}\n */\nfunction f(x) {}\n\
                   // @type {import('no').A}\n\
                   /* @type {import('no').A} */\n/** @type {import('no' */\n";
