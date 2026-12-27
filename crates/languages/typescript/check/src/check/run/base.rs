@@ -85,7 +85,11 @@ pub(super) fn base_project(
     };
     // TypeScript loads a package's JavaScript only where `allowJs` and `maxNodeModuleJsDepth` let
     // it, as the probe says.
-    if untyped != UntypedJavaScript::None {
+    if untyped == UntypedJavaScript::Unselected {
+        let reached = |path: &&PathBuf| selected.reached.contains(*path);
+        let unselected = javascript.iter().chain(&packaged).filter(reached).cloned();
+        selected.external = unselected.collect();
+    } else if untyped != UntypedJavaScript::None {
         for path in packaged {
             if session.from_external_library(&project, &path)? == Some(true) {
                 selected.external.insert(path);
@@ -96,6 +100,14 @@ pub(super) fn base_project(
         let documents = (&selected, paths, javascript);
         let beyond = beyond_depth(req, session, &project, documents)?;
         selected.external.extend(beyond);
+    }
+    if matches!(
+        untyped,
+        UntypedJavaScript::None | UntypedJavaScript::Packages
+    ) {
+        let documents: HashSet<&PathBuf> = paths.iter().collect();
+        let beside = (selected.reached.iter()).filter(|file| !documents.contains(file));
+        untyped::drop_loaded_beside(beside, &mut selected.external);
     }
     let resolve = (req, paths, javascript);
     let modules = if selected.external.is_empty() {

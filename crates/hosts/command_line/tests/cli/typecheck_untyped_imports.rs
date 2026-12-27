@@ -116,45 +116,56 @@ fn typecheck_keeps_the_type_of_a_typescript_stand_in() {
     assert!(report.contains("use.ts(2,14): error TS2322"), "{report}");
 }
 
-/// A linked package's component is in the project's directory, which the check reads whole.
+/// With `allowJs` a linked package's component is `any` unless a file beside it loads it. The
+/// component is in the project's directory, which the check reads whole.
 #[test]
-fn typecheck_reads_a_stand_in_of_a_linked_package_as_any() {
+fn typecheck_reads_a_linked_package_component_as_any_unless_a_file_loads_it() {
     let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
-    let project = Project::new(&[
-        ("rsvelte.config.json", &config),
+    for (declarations, code) in [
+        ("export {};\n", "(1,15): error TS7016"),
         (
-            "tsconfig.json",
-            r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
+            "export { default as C } from \"./C.svelte\";\n",
+            "(3,14): error TS2322",
+        ),
+    ] {
+        let project = Project::new(&[
+            ("rsvelte.config.json", &config),
+            (
+                "tsconfig.json",
+                r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
 "types":[],"allowJs":true},"include":["src"]}"#,
-        ),
-        (
-            "src/use.ts",
-            "import C from \"dep/C.svelte\";\nexport const c: string = C;\n",
-        ),
-        (
-            "packages/dep/package.json",
-            r#"{"name":"dep","type":"module"}"#,
-        ),
-        ("packages/dep/C.svelte", LEGACY),
-    ]);
-    std::fs::create_dir_all(project.0.join("node_modules")).expect("node_modules");
-    link("../packages/dep", project.0.join("node_modules/dep"));
-    let report = text(&project.rsvelte(&["typecheck"]).stdout);
-    assert!(report.contains("use.ts(1,15): error TS7016"), "{report}");
-    assert!(report.contains("Found 1 error in 1 file."), "{report}");
+            ),
+            (
+                "src/use.ts",
+                "import C from \"dep/C.svelte\";\nimport \"dep\";\nexport const c: string = C;\n",
+            ),
+            (
+                "packages/dep/package.json",
+                r#"{"name":"dep","type":"module","types":"index.d.ts"}"#,
+            ),
+            ("packages/dep/index.d.ts", declarations),
+            ("packages/dep/C.svelte", LEGACY),
+        ]);
+        std::fs::create_dir_all(project.0.join("node_modules")).expect("node_modules");
+        link("../packages/dep", project.0.join("node_modules/dep"));
+        let report = text(&project.rsvelte(&["typecheck"]).stdout);
+        assert!(report.contains(code), "{report}");
+        assert!(report.contains("Found 1 error in 1 file."), "{report}");
+    }
 }
 
-/// Without `noImplicitAny` TypeScript reads a package's JavaScript as `any` and says nothing, and
-/// loads the project's own.
+/// Without `noImplicitAny` TypeScript reads the JavaScript it does not load as `any` and says
+/// nothing. It loads what the tsconfig selects and, with `allowJs`, what the project imports.
 #[test]
-fn typecheck_reads_a_package_component_as_any_without_no_implicit_any() {
+fn typecheck_reads_unloaded_javascript_as_any_without_no_implicit_any() {
     let package = ("dep/C.svelte", "node_modules/dep/C.svelte");
     let local = ("./C.svelte", "src/C.svelte");
+    let unselected = ("../lib/C.svelte", "lib/C.svelte");
     let loose = r#","noImplicitAny":false"#;
     let both = r#","noImplicitAny":false,"allowJs":true"#;
-    for options in [loose, both] {
+    for (options, loaded) in [(loose, 0), (both, 1)] {
         for component in [RUNES, LEGACY] {
-            for ((specifier, file), errors) in [(package, 0), (local, 1)] {
+            for ((specifier, file), errors) in [(package, 0), (local, 1), (unselected, loaded)] {
                 let script =
                     format!("import C from \"{specifier}\";\nexport const c: string = C;\n");
                 let (_project, report) = report_of(options, &script, (file, component));

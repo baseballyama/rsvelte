@@ -135,7 +135,7 @@ impl Tsc {
             (&overlay, &mut layer),
         );
         let mut external = std::mem::take(&mut own.selected.external);
-        let documents = (root.as_path(), paths.as_slice(), all_untyped);
+        let documents = (root.as_path(), paths.as_slice(), own.untyped);
         // Where the selection resolved the imports, the components a search of `node_modules`
         // finds read as untyped in the one check.
         let resolved = own.modules.take();
@@ -508,15 +508,18 @@ pub(super) fn located(
 
 /// Drops from `external` each component an import of a typed document loads, as `modules` say,
 /// and the store in which those left read as untyped JavaScript, where `store` does not say so;
-/// `all` JavaScript may be untyped.
+/// `kind` says which JavaScript is untyped.
 fn untyped_store(
     req: &CheckRequest<'_>,
-    (root, paths, all): (&Path, &[PathBuf], bool),
+    (root, paths, kind): (&Path, &[PathBuf], UntypedJavaScript),
     modules: &Modules,
     external: &mut HashSet<PathBuf>,
     store: &Path,
 ) -> Result<Option<PathBuf>, String> {
-    untyped::drop_loaded(req, modules, external);
+    if kind != UntypedJavaScript::Unselected {
+        untyped::drop_loaded(req, modules, external);
+    }
+    let all = kind == UntypedJavaScript::All;
     let untyped = mapped::untyped_store(req, root, paths, (external, all), store.to_owned())?;
     Ok((untyped != store).then_some(untyped))
 }
