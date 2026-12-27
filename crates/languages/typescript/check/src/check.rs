@@ -121,6 +121,8 @@ pub struct Import {
     pub imported: Vec<String>,
     /// Whether it is the name of a `declare module "…"` that augments the module.
     pub augments: bool,
+    /// The `@ts-ignore` or `@ts-expect-error` comment that silences the errors of its line.
+    pub silenced: Option<Span>,
 }
 
 /// Findings svelte-check hides: of `codes`, or of any code when it is empty, that start in `at`

@@ -190,7 +190,7 @@ impl Printer<'_> {
         });
         match name {
             Some(name) => self.output.atom("$$render", name),
-            None => self.output.push("$$render"),
+            None => self.output.atom_at("$$render", self.declared),
         }
         match type_parameters {
             Some(TypeParameters::Attribute(span)) => {

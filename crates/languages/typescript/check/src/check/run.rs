@@ -312,9 +312,9 @@ impl Tsc {
                 located(&d, index, &lines, syntactic).ok_or_else(|| unlocated(&self.checker, &d))
             })
             .filter(|found| {
-                !found
-                    .as_ref()
-                    .is_ok_and(|found| unloaded[found.file] || untyped::hides(found, untyped, req))
+                !found.as_ref().is_ok_and(|found| {
+                    unloaded[found.file] || untyped::hides(found, (untyped, reported), req)
+                })
             })
             .map(|found| {
                 found.map(|found| TypeScriptDiagnostic {
@@ -325,7 +325,7 @@ impl Tsc {
             .chain(
                 untyped
                     .iter()
-                    .filter(|import| !unloaded[import.file])
+                    .filter(|import| !unloaded[import.file] && !import.silenced(req))
                     .filter_map(|import| import.finding(reported).map(Ok)),
             )
             .collect()

@@ -54,18 +54,23 @@ pub(crate) fn checked_imports(document: &CheckedDocument, source: &str) -> Vec<C
         .filter_map(|import| {
             // Inside the string literal, which the projection copies.
             let inside = projection.generated(import.at.start_offset + 1)?;
-            let at = if mapped {
-                Span::new(
-                    import.at.start_offset.checked_sub(bom)?,
-                    import.at.end_offset - bom,
-                )
-            } else {
-                Span::new(inside - 1, inside - 1 + import.at.len())
+            let own = |span: Span, generated: u32| {
+                if mapped {
+                    let start = span.start_offset.checked_sub(bom)?;
+                    Some(Span::new(start, span.end_offset - bom))
+                } else {
+                    Some(Span::new(generated, generated + span.len()))
+                }
             };
+            let silenced = import
+                .silenced
+                .and_then(|span| own(span, projection.generated(span.start_offset)?));
+            let at = own(import.at, inside - 1)?;
             Some((
                 inside,
                 Import {
                     at,
+                    silenced,
                     ..import.clone()
                 },
             ))
@@ -96,6 +101,11 @@ pub(super) struct UntypedImport<'a> {
 }
 
 impl UntypedImport<'_> {
+    /// Whether a comment of the document silences what TypeScript reports for the import.
+    pub(super) fn silenced(&self, req: &CheckRequest<'_>) -> bool {
+        self.import.silenced.is_some() || directive(req.files[self.file]) == Some(false)
+    }
+
     /// What TypeScript reports for the import: an augmentation is an error whether or not an
     /// `implicit_any` is one.
     pub(super) fn finding(&self, implicit_any: bool) -> Option<TypeScriptDiagnostic> {
@@ -139,7 +149,9 @@ pub(super) fn modules(
     javascript: &HashSet<PathBuf>,
 ) -> Result<Vec<Option<PathBuf>>, String> {
     let imports = &req.imports[file];
-    if imports.is_empty() || javascript.contains(&paths[file]) && !checked(req.files[file], project)
+    if imports.is_empty()
+        || javascript.contains(&paths[file])
+            && !directive(req.files[file]).unwrap_or(project.check_javascript)
     {
         return Ok(Vec::new());
     }
@@ -151,14 +163,19 @@ pub(super) fn modules(
         .collect())
 }
 
-/// Whether TypeScript reports the errors of the JavaScript projection `text` in `project`. The
-/// directive of a component is the projection's first line.
-fn checked(text: &str, project: &Project) -> bool {
-    match text.lines().next() {
-        Some("// @ts-check") => true,
-        Some("// @ts-nocheck") => false,
-        _ => project.check_javascript,
-    }
+/// Whether the comments a projection starts with turn its errors on or off. A component's directive
+/// is the projection's first line.
+fn directive(text: &str) -> Option<bool> {
+    (text.lines().map(str::trim))
+        .take_while(|line| line.is_empty() || line.starts_with("//"))
+        .filter_map(
+            |line| match line.trim_start_matches('/').split_whitespace().next() {
+                Some("@ts-check") => Some(true),
+                Some("@ts-nocheck") => Some(false),
+                _ => None,
+            },
+        )
+        .last()
 }
 
 /// The JavaScript documents of packages among `external` that TypeScript finds only deeper than
@@ -279,6 +296,8 @@ fn searched(specifier: &str, module: &Path) -> bool {
     !relative || module.components().any(|c| c.as_os_str() == "node_modules")
 }
 
+/// `Unused '@ts-expect-error' directive.`
+const UNUSED_DIRECTIVE: u32 = 2578;
 /// `Value refers to a value, but is being used as a type here.`
 const VALUE_AS_TYPE: u32 = 2749;
 /// `File '{0}' is not a module.`
@@ -295,7 +314,7 @@ const NOT_EXPORTED: [u32; 4] = [2305, 2724, 2614, 1192];
 /// than the component or be no module.
 pub(super) fn hides(
     found: &TypeScriptDiagnostic,
-    untyped: &[UntypedImport<'_>],
+    (untyped, reported): (&[UntypedImport<'_>], bool),
     req: &CheckRequest<'_>,
 ) -> bool {
     let Some(span) = found.span else {
@@ -307,6 +326,10 @@ pub(super) fn hides(
         VALUE_AS_TYPE => {
             untyped.any(|untyped| untyped.import.names.iter().any(|name| name == read))
         }
+        // The directive silences an error the checker does not know of.
+        UNUSED_DIRECTIVE => untyped.any(|untyped| {
+            (reported || untyped.import.augments) && untyped.import.silenced == Some(span)
+        }),
         NOT_A_MODULE => untyped.any(|untyped| untyped.import.at == span),
         code if NOT_EXPORTED.contains(&code) => {
             // The declaration that names it: the first specifier after the name.

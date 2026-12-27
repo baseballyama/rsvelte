@@ -219,12 +219,14 @@ fn typecheck_reports_an_untyped_import_of_checked_javascript() {
 fn typecheck_reports_the_augmentation_of_an_untyped_component() {
     let augmentation = "declare module \"dep/C.svelte\" {\n\texport const extra: number;\n}\n";
     let module = format!("import C from \"dep/C.svelte\";\nexport {{ C }};\n{augmentation}");
+    let silenced = module.replace("declare", "// @ts-expect-error\ndeclare");
     let package = ("node_modules/dep/C.svelte", RUNES);
     let loose = r#","noImplicitAny":false"#;
     for (options, script, codes) in [
         ("", module.as_str(), ["TS7016", "TS2665"].as_slice()),
         (loose, module.as_str(), &["TS2665"]),
         ("", augmentation, &[]),
+        (loose, &silenced, &[]),
     ] {
         let (_project, report) = report_of(options, script, package);
         assert_eq!(report.matches("error TS").count(), codes.len(), "{report}");
@@ -232,4 +234,45 @@ fn typecheck_reports_the_augmentation_of_an_untyped_component() {
             assert!(report.contains(&format!("error {code}: ")), "{report}");
         }
     }
+}
+
+/// The directives that silence what the checker finds silence an untyped import too.
+#[test]
+fn typecheck_silences_an_untyped_import_where_a_directive_does() {
+    let package = ("node_modules/dep/C.svelte", RUNES);
+    let import = "import C from \"dep/C.svelte\";";
+    let cells = [
+        ("ts", "// @ts-ignore", import, None),
+        ("ts", "// @ts-expect-error", import, None),
+        ("ts", "/* @ts-ignore */", import, None),
+        ("ts", "let a;", import, Some("TS7016")),
+        ("ts", "// @ts-expect-error", "let b;", Some("TS2578")),
+        ("js", "// @ts-ignore", import, None),
+        ("js", "// @ts-expect-error", import, None),
+        ("js", "let a;", import, Some("TS7016")),
+    ];
+    for (language, before, line, code) in cells {
+        let options = r#","checkJs":true"#;
+        let script = format!("{before}\n{line}\nexport {{}};\n");
+        let (project, report) = if language == "ts" {
+            report_of(options, &script, package)
+        } else {
+            report_of(options, "export {};\n", package)
+        };
+        let page = format!("<script lang=\"{language}\">\n\t{before}\n\t{line}\n</script>\n");
+        std::fs::write(project.0.join("src/Page.svelte"), page).expect("a page");
+        let report = format!("{report}{}", text(&project.rsvelte(&["typecheck"]).stdout));
+        let errors = report.matches("error TS").count();
+        let expected = match (code, language) {
+            (None, _) => 0,
+            // Alone, then beside the page, which has it too.
+            (Some(_), "ts") => 3,
+            (Some(_), _) => 1,
+        };
+        assert_eq!(errors, expected, "{language} {before} {line}\n{report}");
+        assert!(code.is_none_or(|code| report.contains(code)), "{report}");
+    }
+    let script = format!("// why\n// @ts-nocheck\n{import}\nexport {{ C }};\n");
+    let (_project, report) = report_of("", &script, package);
+    assert!(!report.contains("error TS"), "{report}");
 }
