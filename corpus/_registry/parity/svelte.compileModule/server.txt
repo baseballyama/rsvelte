@@ -1,4 +1,4 @@
-# svelte.compileModule/server: 5521 match
+# svelte.compileModule/server: 5523 match
 svelte/bits-ui/docs/src/lib/utils/use-toc.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/utils/key.svelte.ts	mismatch
 svelte/networking-toolbox/src/lib/composables/useValidation.svelte.ts	mismatch
@@ -267,7 +267,6 @@ svelte/typescript/parser/ecmascript5/ComputedPropertyNames/parserES5ComputedProp
 svelte/typescript/parser/ecmascript5/ConstructorDeclarations/parserConstructorDeclaration10.svelte.ts	unexpected
 svelte/typescript/parser/ecmascript5/ConstructorDeclarations/parserConstructorDeclaration11.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ConstructorDeclarations/parserConstructorDeclaration3.svelte.ts	js-equivalent
-svelte/typescript/parser/ecmascript5/ConstructorDeclarations/parserConstructorDeclaration4.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/EnumDeclarations/parserEnum7.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ErrorRecovery/ExtendsOrImplementsClauses/parserErrorRecovery_ExtendsOrImplementsClause2.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ErrorRecovery/ExtendsOrImplementsClauses/parserErrorRecovery_ExtendsOrImplementsClause4.svelte.ts	refused
@@ -296,7 +295,6 @@ svelte/typescript/parser/ecmascript5/MemberAccessorDeclarations/parserMemberAcce
 svelte/typescript/parser/ecmascript5/MemberAccessorDeclarations/parserMemberAccessorDeclaration16.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/MemberAccessorDeclarations/parserMemberAccessorDeclaration18.svelte.ts	js-equivalent
 svelte/typescript/parser/ecmascript5/MemberFunctionDeclarations/parserMemberFunctionDeclaration4.svelte.ts	js-equivalent
-svelte/typescript/parser/ecmascript5/MemberFunctionDeclarations/parserMemberFunctionDeclaration5.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/MemberFunctionDeclarations/parserMemberFunctionDeclarationAmbiguities1.svelte.ts	mismatch
 svelte/typescript/parser/ecmascript5/MemberVariableDeclarations/parserMemberVariableDeclaration4.svelte.ts	js-equivalent
 svelte/typescript/parser/ecmascript5/ObjectTypes/parserObjectType6.svelte.ts	refused

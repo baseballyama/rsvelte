@@ -25,6 +25,12 @@ pub struct Locator {
     pub(super) walked: bool,
     /// For [`Find::Heads`], every head of the tree.
     pub(super) heads: Vec<Head>,
+    /// For [`Find::Heads`], the parameter list of the method the walk last entered, and whether
+    /// the method is a constructor.
+    method_parameters: (oxc_span::Span, bool),
+    /// For [`Find::Heads`], the parameter lists around the node the walk entered last, innermost
+    /// last, with what a parameter of each is.
+    parameter_lists: Vec<(oxc_span::Span, Of)>,
 }
 
 /// What comes before a class member's name or a parameter's pattern, after its decorators.
@@ -44,6 +50,10 @@ pub(crate) enum Of {
     Method,
     Field,
     Parameter,
+    /// A parameter of a class or object method, whose modifiers acorn-typescript reads.
+    MethodParameter,
+    /// A parameter of a constructor, which TypeScript's emit makes a property with a modifier.
+    ConstructorParameter,
 }
 
 /// The span of a class member's key, where it is a public name.
@@ -134,6 +144,8 @@ impl Locator {
             parameters_checked: None,
             walked: false,
             heads: Vec::new(),
+            method_parameters: (oxc_span::Span::new(0, 0), false),
+            parameter_lists: Vec::new(),
             rest: AroundRest {
                 ambient: false,
                 reading: Reading::Binding,
@@ -208,7 +220,47 @@ impl Locator {
     }
 
     fn enter_head(&mut self, kind: AstKind<'_>) {
-        self.heads.extend(head(kind));
+        match kind {
+            AstKind::MethodDefinition(it) => {
+                let constructor = it.kind == oxc_ast::ast::MethodDefinitionKind::Constructor;
+                self.method_parameters = (it.value.params.span, constructor);
+            }
+            AstKind::ObjectMethodProperty(it) => {
+                self.method_parameters = (it.value.params.span, false);
+            }
+            AstKind::FormalParameters(it) => {
+                let of = match self.method_parameters {
+                    (method, true) if method == it.span => Of::ConstructorParameter,
+                    (method, false) if method == it.span => Of::MethodParameter,
+                    _ => Of::Parameter,
+                };
+                self.close_parameter_lists(it.span);
+                self.parameter_lists.push((it.span, of));
+            }
+            _ => {}
+        }
+        let Some(mut head) = head(kind) else { return };
+        // A parameter belongs to the innermost list around it, not to a method's around that.
+        if head.of == Of::Parameter {
+            self.close_parameter_lists(head.span);
+            head.of = self
+                .parameter_lists
+                .last()
+                .map_or(Of::Parameter, |list| list.1);
+        }
+        self.heads.push(head);
+    }
+
+    /// Forgets the parameter lists that end before `span`, which the walk, outer nodes first, has
+    /// left.
+    fn close_parameter_lists(&mut self, span: oxc_span::Span) {
+        while self
+            .parameter_lists
+            .last()
+            .is_some_and(|list| !list.0.contains_inclusive(span))
+        {
+            self.parameter_lists.pop();
+        }
     }
 
     fn enter_home(&mut self, kind: AstKind<'_>) {
