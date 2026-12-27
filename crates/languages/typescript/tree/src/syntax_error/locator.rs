@@ -1,6 +1,6 @@
 //! The node around oxc's label that decides what acorn reports, found as the tree is walked.
 
-use oxc_ast::ast::{Declaration, Function};
+use oxc_ast::ast::{Declaration, Expression, Function};
 use oxc_ast::{AstKind, AstType};
 use oxc_ast_visit::Visit;
 use oxc_span::GetSpan;
@@ -98,6 +98,8 @@ pub(super) enum Find {
     Implementation,
     /// The initializer of the class field or accessor whose key is the label.
     Initializer,
+    /// The tagged template whose template is the label, when its tag is an optional chain.
+    OptionalTag,
     /// The function without a body whose parameter is the label, innermost, where acorn reads
     /// an initializer without a check; a signature's parameter it rejects.
     BodilessParameter,
@@ -325,6 +327,11 @@ impl Locator {
             {
                 it.span.start
             }
+            (Find::OptionalTag, AstKind::TaggedTemplateExpression(it))
+                if it.quasi.span == self.label && optional_chain(&it.tag) =>
+            {
+                it.span.start
+            }
             (Find::Initializer, AstKind::PropertyDefinition(it)) if it.key.span() == self.label => {
                 let Some(value) = &it.value else { return };
                 value.span().start
@@ -381,6 +388,24 @@ fn head(kind: AstKind<'_>) -> Option<Head> {
 }
 
 /// The type `kind` holds whose names acorn-typescript reads without a check, where it holds one.
+/// Whether `tag` is an optional chain: a member or a call with `?.` in it.
+fn optional_chain(mut tag: &Expression<'_>) -> bool {
+    loop {
+        tag = match tag {
+            Expression::StaticMemberExpression(it) if !it.optional => &it.object,
+            Expression::ComputedMemberExpression(it) if !it.optional => &it.object,
+            Expression::PrivateFieldExpression(it) if !it.optional => &it.object,
+            Expression::CallExpression(it) if !it.optional => &it.callee,
+            Expression::TSNonNullExpression(it) => &it.expression,
+            Expression::StaticMemberExpression(_)
+            | Expression::ComputedMemberExpression(_)
+            | Expression::PrivateFieldExpression(_)
+            | Expression::CallExpression(_) => return true,
+            _ => return false,
+        };
+    }
+}
+
 fn unchecked_type(kind: AstKind<'_>) -> Option<oxc_span::Span> {
     Some(match kind {
         AstKind::TSTypeAnnotation(it) => it.span,

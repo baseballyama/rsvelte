@@ -1,4 +1,4 @@
-# svelte.format/project: 38371 match
+# svelte.format/project: 38373 match
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	refused
@@ -304,9 +304,7 @@ svelte/rsvelte-format-boundary/test262/expressions/object/method-definition/asyn
 svelte/rsvelte-format-boundary/test262/expressions/object/method-definition/meth-dflt-params-rest/script.svelte	refused
 svelte/rsvelte-format-boundary/test262/expressions/object/method-definition/meth-dflt-params-rest/ts.svelte	refused
 svelte/rsvelte-format-boundary/test262/expressions/object/prop-def-invalid-async-prefix/script.svelte	refused
-svelte/rsvelte-format-boundary/test262/expressions/object/prop-def-invalid-async-prefix/ts.svelte	refused
 svelte/rsvelte-format-boundary/test262/expressions/optional-chaining/early-errors-tail-position-null-optchain-template-string-esi/script.svelte	refused
-svelte/rsvelte-format-boundary/test262/expressions/optional-chaining/early-errors-tail-position-null-optchain-template-string-esi/ts.svelte	refused
 svelte/rsvelte-format-boundary/test262/expressions/optional-chaining/early-errors-tail-position-op-template-string/script.svelte	refused
 svelte/rsvelte-format-boundary/test262/expressions/optional-chaining/early-errors-tail-position-op-template-string/ts.svelte	refused
 svelte/rsvelte-format-boundary/test262/expressions/optional-chaining/static-semantics-simple-assignment/script.svelte	refused

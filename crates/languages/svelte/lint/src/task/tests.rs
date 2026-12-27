@@ -263,6 +263,70 @@ fn a_legacy_octal_or_a_source_import_fails_the_parse() {
     }
 }
 
+/// typescript-eslint throws its own checks of these, which oxc reports with tsc's codes.
+#[test]
+fn a_check_typescript_eslint_makes_fails_the_parse() {
+    for (script, message, column) in [
+        (
+            "class C { @d constructor() {} }",
+            "Decorators are not valid here.",
+            10,
+        ),
+        (
+            "({ static m() {} });",
+            "'static' modifier cannot be used here.",
+            3,
+        ),
+        (
+            "public function f() {}",
+            "'public' modifier cannot appear on a module or namespace element.",
+            0,
+        ),
+        (
+            "class C { accessor 'constructor' = 1; }",
+            "Classes may not have a field named 'constructor'.",
+            19,
+        ),
+        (
+            "a?.b`c`;",
+            "Tagged template expressions are not permitted in an optional chain.",
+            0,
+        ),
+        (
+            "import(a, b, c);",
+            "Dynamic import requires exactly one or two arguments.",
+            13,
+        ),
+    ] {
+        let source = format!("<script lang=\"ts\">\n{script}\n</script>\n");
+        let document = Document::new("App.svelte".to_owned(), source).expect("a small document");
+        let (json, _) = lint_with("svelte/valid-compile", &document, |_| {});
+        let finding = &json["findings"][0];
+        let expected = format!("Parsing error: {message}");
+        assert_eq!(
+            finding["message"].as_str(),
+            Some(&*expected),
+            "{script}: {json}"
+        );
+        assert_eq!(
+            finding["start"]["column"].as_u64(),
+            Some(column),
+            "{script}"
+        );
+    }
+    // It checks a tag in an optional chain, and lets a template right after `?.` through.
+    let source = "<script lang=\"ts\">\na?.`b`;\n</script>\n".to_owned();
+    let document = Document::new("App.svelte".to_owned(), source).expect("a small document");
+    let (json, _) = lint_with("svelte/valid-compile", &document, |_| {});
+    let parse_error = |f: &serde_json::Value| {
+        f["message"]
+            .as_str()
+            .is_some_and(|m| m.starts_with("Parsing error"))
+    };
+    let findings = json["findings"].as_array().expect("findings");
+    assert!(!findings.iter().any(parse_error), "{json}");
+}
+
 /// typescript-eslint throws on an abstract property's initializer at the initializer.
 #[test]
 fn an_abstract_initializer_fails_the_parse_at_the_initializer() {
