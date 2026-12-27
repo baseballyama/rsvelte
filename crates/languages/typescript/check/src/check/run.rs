@@ -205,7 +205,13 @@ impl Tsc {
         .map_err(failed)?;
         // The session ends when it drops, which frees the snapshot with the process.
         let unloaded = unloaded(&paths, &files, &untyped_documents, &own.selected.reached);
-        let diagnostics = self.findings(req, checked, &path_index(&paths), &unloaded, &untyped)?;
+        let diagnostics = self.findings(
+            req,
+            checked,
+            &path_index(&paths),
+            &unloaded,
+            (&untyped, own.reports_untyped),
+        )?;
         Ok(Report {
             diagnostics,
             unloaded,
@@ -279,14 +285,15 @@ impl Tsc {
     }
 
     /// The errors of `checked`, at the lines of the documents `index` names, with the TS7016 of
-    /// each `untyped` import, but none in a document TypeScript does not load.
+    /// each `untyped` import where it is `reported`, but none in a document TypeScript does not
+    /// load.
     fn findings(
         &self,
         req: &CheckRequest<'_>,
         checked: Checked,
         index: &HashMap<&Path, usize>,
         unloaded: &[bool],
-        untyped: &[UntypedImport<'_>],
+        (untyped, reported): (&[UntypedImport<'_>], bool),
     ) -> Result<Vec<TypeScriptDiagnostic>, String> {
         let [program, syntactic, semantic] = checked.found;
         let lines: Vec<LineIndex> = (0..req.files.len())
@@ -315,7 +322,7 @@ impl Tsc {
                     ..found
                 })
             })
-            .chain(untyped.iter().map(|import| Ok(import.finding())))
+            .chain((untyped.iter().filter(|_| reported)).map(|import| Ok(import.finding())))
             .collect()
     }
 

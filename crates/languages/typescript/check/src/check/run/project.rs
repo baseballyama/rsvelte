@@ -219,6 +219,7 @@ fn own_project(
         roots: own.root_files.clone(),
         paths: own.paths.clone(),
         untyped: untyped::UntypedJavaScript::None,
+        reports_untyped: false,
         node_resolution: own.node_resolution,
         script_modules: false,
         selected: Selected {

@@ -14,6 +14,7 @@
 //   stylesheet-data                                           vendor the CSS data the Svelte language server describes
 //   emmet-data                                                vendor the Emmet snippets the Svelte language server expands
 //   emmet-cases                                               write what Emmet offers for the cases of the Emmet crates
+//   known-properties                                          vendor the CSS properties the lint oracle knows
 //   vscode-grammar <checkout>                                 vendor the Svelte extension's grammars into apps/vscode
 //   semantic --report <file> [--inputs <dir>] [--projector <binary>] [--filter <text>] [--limit <n>]
 //                                                             compare the TypeScript projection's semantics
@@ -32,6 +33,7 @@ const commands: Record<string, () => Promise<{ main(args: string[]): Promise<voi
 	'stylesheet-data': () => import('./stylesheet-data.ts'),
 	'emmet-data': () => import('./emmet-data.ts'),
 	'emmet-cases': () => import('./emmet-cases.ts'),
+	'known-properties': () => import('./known-properties.ts'),
 	'vscode-grammar': () => import('./vscode-grammar.ts'),
 	semantic: () => import('./semantic.ts'),
 };
