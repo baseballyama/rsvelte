@@ -1,6 +1,6 @@
 use std::fmt::Write as _;
 
-use rsvelte_kernel::output::emitter::Emitter;
+use rsvelte_kernel::output::emitter::{Atom, Emitter};
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_syntax::syntax_tree::Range;
 
@@ -20,9 +20,33 @@ pub fn emit(tree: &SyntaxTree, source: &str, path: &str) -> Emitter {
 }
 
 /// [`emit`], with the declaration of the default export at the start of the component, where an
-/// editor goes from a name that imports it.
+/// editor goes from a name that imports it, and a point at the end of each copy.
 pub(crate) fn emit_for_editor(tree: &SyntaxTree, source: &str, path: &str) -> Emitter {
-    print(tree, source, path, Some(Span::new(0, 0)))
+    let mut output = print(tree, source, path, Some(Span::new(0, 0)));
+    mark_ends(&mut output);
+    output
+}
+
+/// Adds a point at the end of each copy that no other segment starts at.
+///
+/// The checker reads a copy as ending before its end, and offers a name to import only where the
+/// cursor maps back to the component, so none at the end of the word being typed.
+fn mark_ends(output: &mut Emitter) {
+    let copies = || output.mappings.iter().filter(|copy| copy.len > 0);
+    let mut starts: Vec<u32> = (copies().map(|copy| copy.generated))
+        .chain(output.atoms.iter().map(|atom| atom.generated.start_offset))
+        .collect();
+    starts.sort_unstable();
+    let ends: Vec<Atom> = copies()
+        .map(|copy| (copy.generated + copy.len, copy.source_text + copy.len))
+        .filter(|(generated, _)| starts.binary_search(generated).is_err())
+        .map(|(generated, original)| Atom {
+            generated: Span::new(generated, generated),
+            original: Span::new(original, original),
+        })
+        .collect();
+    output.atoms.extend(ends);
+    output.atoms.sort_by_key(|atom| atom.generated.start_offset);
 }
 
 fn print(tree: &SyntaxTree, source: &str, path: &str, declared: Option<Span>) -> Emitter {
