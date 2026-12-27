@@ -14,8 +14,8 @@ interface Task {
 	comparisons: Comparison[];
 }
 
-const lint = { seconds: 0.089, megabytes: 57 };
-const format = { seconds: 0.015, megabytes: 28 };
+const lint = { seconds: 0.059, megabytes: 26 };
+const format = { seconds: 0.015, megabytes: 13 };
 
 /** Measured in December 2026. The README of the repository has the same table. */
 export const tasks: Task[] = [
@@ -24,12 +24,12 @@ export const tasks: Task[] = [
 		comparisons: [
 			{
 				tool: 'ESLint, 1 thread (its default)',
-				other: { seconds: 24.49, megabytes: 631 },
+				other: { seconds: 22.81, megabytes: 652 },
 				rsvelte: lint,
 			},
 			{
 				tool: 'ESLint, --concurrency=auto',
-				other: { seconds: 7.22, megabytes: 4180 },
+				other: { seconds: 7.05, megabytes: 4340 },
 				rsvelte: lint,
 			},
 		],
@@ -37,8 +37,8 @@ export const tasks: Task[] = [
 	{
 		name: 'Format check',
 		comparisons: [
-			{ tool: 'prettier', other: { seconds: 11.99, megabytes: 327 }, rsvelte: format },
-			{ tool: 'oxfmt', other: { seconds: 0.058, megabytes: 145 }, rsvelte: format },
+			{ tool: 'prettier', other: { seconds: 11.53, megabytes: 319 }, rsvelte: format },
+			{ tool: 'oxfmt', other: { seconds: 0.061, megabytes: 145 }, rsvelte: format },
 			{ tool: 'tidy', other: { seconds: 0.021, megabytes: 17 }, rsvelte: format },
 		],
 	},
@@ -47,13 +47,13 @@ export const tasks: Task[] = [
 		comparisons: [
 			{
 				tool: 'svelte-check, both on TypeScript 7',
-				other: { seconds: 9.11, megabytes: 1180 },
-				rsvelte: { seconds: 3.05, megabytes: 1240 },
+				other: { seconds: 8.67, megabytes: 1170 },
+				rsvelte: { seconds: 2.6, megabytes: 1080 },
 			},
 			{
 				tool: 'svelte-check, both on tsrs',
-				other: { seconds: 8.31, megabytes: 886 },
-				rsvelte: { seconds: 2.02, megabytes: 837 },
+				other: { seconds: 7.91, megabytes: 880 },
+				rsvelte: { seconds: 1.84, megabytes: 767 },
 			},
 		],
 	},
@@ -62,8 +62,8 @@ export const tasks: Task[] = [
 		comparisons: [
 			{
 				tool: 'svelte/compiler on 1 thread, rsvelte on 16',
-				other: { seconds: 5.25, megabytes: 283 },
-				rsvelte: { seconds: 0.058, megabytes: 356 },
+				other: { seconds: 5.25, megabytes: 277 },
+				rsvelte: { seconds: 0.058, megabytes: 363 },
 			},
 		],
 	},
@@ -72,7 +72,7 @@ export const tasks: Task[] = [
 		comparisons: [
 			{
 				tool: 'svelte/compiler',
-				other: { seconds: 4.9, megabytes: 1210 },
+				other: { seconds: 4.9, megabytes: 1200 },
 				rsvelte: { seconds: 1.87, megabytes: 574 },
 			},
 		],

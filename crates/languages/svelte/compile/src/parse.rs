@@ -14,6 +14,7 @@ use comments::Comment;
 use estree::Writer;
 use oxc_estree::ESTree;
 use rsvelte_kernel::diagnostics::Diagnostic;
+use rsvelte_kernel::performance::stack::for_text;
 use rsvelte_kernel::source::positions::{LineBreaks, LineColumn, LineIndex, Span};
 use rsvelte_svelte_syntax::syntax_tree::{
     Component, Range, Script, TemplateNode, decode_attribute, tag_attribute_end,
@@ -23,13 +24,15 @@ use rsvelte_svelte_syntax::syntax_tree::{
 #[derive(Debug)]
 pub struct SyntaxTree {
     pub transfer: transfer::Transfer,
+    /// Of the source, in bytes, which bounds how deep the tree nests.
+    source_length: usize,
 }
 
 impl SyntaxTree {
     /// The tree as the official parser's JSON.
     #[must_use]
     pub fn json(&self) -> String {
-        self.transfer.json()
+        for_text(self.source_length, || self.transfer.json())
     }
 }
 
@@ -39,6 +42,10 @@ impl SyntaxTree {
 ///
 /// What the official parser rejects.
 pub fn parse(source: &str, loose: bool) -> Result<SyntaxTree, Diagnostic> {
+    for_text(source.len(), || parse_component(source, loose))
+}
+
+fn parse_component(source: &str, loose: bool) -> Result<SyntaxTree, Diagnostic> {
     let component = if loose {
         rsvelte_svelte_syntax::parse::parse_loose(source)
     } else {

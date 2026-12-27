@@ -16,6 +16,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_component<$$ComponentProps, {}, "10" | "16" | "s">} */ (__rsvelte_export_component))();
 }
-export const BindableLiteralKeys__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const BindableLiteralKeys__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof BindableLiteralKeys__SvelteComponent_>} BindableLiteralKeys__SvelteComponent_ */
 export default BindableLiteralKeys__SvelteComponent_;

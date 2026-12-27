@@ -103,8 +103,7 @@ fn a_javascript_component_writes_its_types_in_jsdoc_comments() {
         "var __VLS_intrinsics = /** @type {import('vue/jsx-runtime').JSX.IntrinsicElements} */ \
          ({});\n",
         "for (const [i] of __VLS_vFor(__VLS_nonNull((__VLS_ctx.items)))) {\n",
-        "export default /** @type {__rsvelte_check_options extends { untypedJavaScript: true } ? \
-         any : typeof __VLS_export} */ ({});\n",
+        "export default /** @type {typeof __VLS_export} */ ({});\n",
     ] {
         assert_eq!(
             out.contains(written),

@@ -46,8 +46,7 @@ impl Printer<'_> {
     }
 
     /// svelte2tsx's default export in `JSDoc`, whose `@typedef` merges with the constant because
-    /// the constant is exported; an import of the component may read it as `any`, as the run
-    /// declares.
+    /// the constant is exported.
     pub(super) fn javascript_export(
         &mut self,
         component: NodeIdentifier,
@@ -56,10 +55,9 @@ impl Printer<'_> {
     ) {
         self.output.push("export const ");
         self.push_default_export();
-        self.output
-            .push(" = /** @type {__rsvelte_javascript_export<");
+        self.output.push(" = /** @type {");
         self.render_result(|_| {}, unrendered);
-        self.output.push(">} */ (");
+        self.output.push("} */ (");
         // What a render function closed early returns converts to its component through `unknown`.
         if self.tree.holes {
             self.output.push("/** @type {unknown} */ (");

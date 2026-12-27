@@ -11,6 +11,6 @@ function $$render() {
     id: typeof id;
   }, string>} */ (__rsvelte_export_isomorphic))()(__rsvelte_any_event({}), {});
 }
-export const PropsIdExport__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const PropsIdExport__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {InstanceType<typeof PropsIdExport__SvelteComponent_>} PropsIdExport__SvelteComponent_ */
 export default PropsIdExport__SvelteComponent_;

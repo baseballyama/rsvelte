@@ -115,15 +115,10 @@ pub(crate) fn project(
     });
     p.children(component.root())?;
     p.emitter.push(EXPORT);
-    // The run declares `untypedJavaScript` where TypeScript reads an import of JavaScript as
-    // untyped, as it reads a JavaScript file it does not load.
-    let export = if javascript {
-        "__rsvelte_check_options extends { untypedJavaScript: true } ? any : typeof __VLS_export"
-    } else {
-        "typeof __VLS_export"
-    };
-    p.emitter
-        .push(&format!("export default {};\n", p.cast(export)));
+    p.emitter.push(&format!(
+        "export default {};\n",
+        p.cast("typeof __VLS_export")
+    ));
     Ok(Projection {
         emitter: p.emitter,
         javascript,

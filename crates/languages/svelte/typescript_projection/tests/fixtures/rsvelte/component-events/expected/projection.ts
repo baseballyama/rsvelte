@@ -44,6 +44,6 @@ function $$render() {
     "bubble": __sveltets_2_bubbleEventDef(__sveltets_2_instanceOf((/** @type {typeof __rsvelte_value<typeof C>} */ (__rsvelte_value))()).$$events_def, "bubble"),
   }), {});
 }
-export const ComponentEvents__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const ComponentEvents__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {InstanceType<typeof ComponentEvents__SvelteComponent_>} ComponentEvents__SvelteComponent_ */
 export default ComponentEvents__SvelteComponent_;

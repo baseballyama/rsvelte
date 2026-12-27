@@ -27,6 +27,6 @@ function $$render() {
     swap: typeof swap;
   }, "">} */ (__rsvelte_export_component))();
 }
-export const AssignmentPatternArrayNames__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const AssignmentPatternArrayNames__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof AssignmentPatternArrayNames__SvelteComponent_>} AssignmentPatternArrayNames__SvelteComponent_ */
 export default AssignmentPatternArrayNames__SvelteComponent_;

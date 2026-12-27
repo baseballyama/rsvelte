@@ -32,6 +32,6 @@ function $$render() {
     "default": {},
   });
 }
-export const SlotsObject__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const SlotsObject__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {InstanceType<typeof SlotsObject__SvelteComponent_>} SlotsObject__SvelteComponent_ */
 export default SlotsObject__SvelteComponent_;

@@ -58,13 +58,13 @@ pub const MAX_NESTING: u32 = 1 << 16;
 /// The TypeScript grammar rules oxc checks and acorn-typescript, upstream's parser, does not.
 ///
 /// Upstream compiles each one, such as a class member without an implementation (2390, 2391),
-/// or rejects it later: as `typescript_invalid_feature` (1147, 1194, 1276), or an export nothing
-/// declares as `export_undefined` (2304). An optional rest parameter (1047) is not one: acorn
-/// checks it in some places only, nor is an `await` outside an async function (1308), which acorn
-/// reads as the keyword in an enum at the top level.
+/// or rejects it later: as `typescript_invalid_feature` (1147, 1194, 1249, 1276), or an export
+/// nothing declares as `export_undefined` (2304). An optional rest parameter (1047) is not one:
+/// acorn checks it in some places only, nor is an `await` outside an async function (1308), which
+/// acorn reads as the keyword in an enum at the top level.
 pub const ACORN_UNCHECKED_TYPESCRIPT_RULES: &[&str] = &[
     "1015", "1016", "1021", "1038", "1051", "1093", "1094", "1095", "1147", "1194", "1221", "1222",
-    "1263", "1264", "1276", "2304", "2368", "2390", "2391", "2681", "5085",
+    "1249", "1263", "1264", "1276", "2304", "2368", "2390", "2391", "2681", "5085",
 ];
 
 /// The component, as far as the parsers read it.

@@ -63,6 +63,9 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         // svelte 5.63.0 compiles each, as the emit drops the alias and keeps the namespace.
         "namespace N { export import type A = B.C; }",
         "namespace N { export import type A = require(\"x\"); }",
+        // svelte 5.63.0 compiles each, as the emit drops the member with its decorator.
+        "export class C { @d m(): void; m() {} }",
+        "export abstract class C { @d abstract m(): void; }",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }
