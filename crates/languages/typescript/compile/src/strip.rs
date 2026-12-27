@@ -20,6 +20,7 @@ pub use crate::erased_comments::ErasedComments;
 use crate::instantiation::Instantiation;
 
 mod chain;
+pub(crate) mod constructor;
 use chain::{holds_types, links_optionally};
 
 /// Erases the types of every node it visits.
@@ -240,8 +241,25 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
         self.open_prologue(&mut it.directives, &mut it.statements);
     }
 
+    /// The emit makes a constructor of a `static` method named `constructor`, as ts.compile does.
+    fn visit_class(&mut self, it: &mut Class<'a>) {
+        let erased = &mut self.erased;
+        constructor::retype_static_constructors(it, false, self.allocator, |span| {
+            if let Some(erased) = erased.as_mut() {
+                erased.push(span);
+            }
+        });
+        walk_mut::walk_class(self, it);
+    }
+
     /// A namespace's body becomes a function's in the emit.
     fn visit_ts_module_block(&mut self, it: &mut TSModuleBlock<'a>) {
+        let erased = &mut self.erased;
+        constructor::retype_exported_classes(it, self.allocator, |span| {
+            if let Some(erased) = erased.as_mut() {
+                erased.push(span);
+            }
+        });
         walk_mut::walk_ts_module_block(self, it);
         self.open_prologue(&mut it.directives, &mut it.body);
     }
