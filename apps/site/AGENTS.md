@@ -5,7 +5,8 @@ Write the site in English for frontend engineers. Follow the `docs` skill
 
 - Keep each page short. A fact belongs to one page; link to it from the others.
 - Check each fact against the code or `apps/cli/README.md`. Do not state a number that the
-  build does not compute.
+  build does not compute. The exception is `src/lib/benchmarks.ts`: measurements, which the
+  `/benchmarks` page shows with their date and conditions.
 
 ## Checks
 

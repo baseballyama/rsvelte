@@ -9,10 +9,12 @@ The rsvelte site, a static SvelteKit app. GitHub Pages serves it at
 | `/guide`        | The user guide: the commands, the compiler, the functions and editors          |
 | `/rules`        | The rules of `rsvelte lint`, read from `apps/rsvelte/eslint-plugin/rules.json` |
 | `/playground`   | Edit a project of several files, and run, lint and format it in the page       |
+| `/benchmarks`   | The time and the memory of rsvelte next to other tools                         |
 | `/architecture` | How the toolchain works, for contributors                                      |
 
 The guide repeats the user guides of [`@rsvelte/cli`](../cli/README.md) and
-[`@rsvelte/rsvelte`](../rsvelte/README.md); change them together.
+[`@rsvelte/rsvelte`](../rsvelte/README.md); change them together. The benchmarks repeat the
+[repository's README](../../README.md#speed), also to change together.
 
 ## Playground
 
