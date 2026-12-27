@@ -18,8 +18,7 @@ const API_FILES = new Set(
 /** Whether `file` goes into the programs or the npm package of a release. */
 export function ships(file: string): boolean {
 	if (API_FILES.has(file)) return true;
-	if (['apps/cli/launcher.js', 'apps/cli/program.js', 'apps/cli/README.md'].includes(file))
-		return true;
+	if (/^apps\/cli\/(command|(launcher|program|replace)\.js|README\.md)$/.test(file)) return true;
 	if (/^apps\/rsvelte\/eslint-plugin\/[^/]+$/.test(file)) return !file.endsWith('.test.ts');
 	if (!file.startsWith('crates/') || file.endsWith('.md')) return false;
 	const segments = file.split('/');

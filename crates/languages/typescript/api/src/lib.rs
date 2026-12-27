@@ -20,6 +20,10 @@ pub struct Session {
 
 /// A program the checker built from one tsconfig, in one snapshot.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "one flag per compiler option"
+)]
 pub struct Project {
     pub snapshot: u64,
     pub id: ProjectId,
@@ -36,6 +40,8 @@ pub struct Project {
     pub skip_lib_check: bool,
     /// `compilerOptions.maxNodeModuleJsDepth`: how deep in packages TypeScript loads JavaScript.
     pub node_module_javascript_depth: u32,
+    /// `compilerOptions.checkJs`: TypeScript reports errors in JavaScript.
+    pub check_javascript: bool,
     /// `declaration` or `composite`: TypeScript reports what stops it from writing the
     /// declarations, even under `noEmit`.
     pub emit_declarations: bool,
@@ -158,6 +164,8 @@ struct CompilerOptions {
     skip_lib_check: Option<bool>,
     #[serde(rename = "maxNodeModuleJsDepth")]
     node_module_javascript_depth: Option<u32>,
+    #[serde(rename = "checkJs")]
+    check_javascript: Option<bool>,
     declaration: Option<bool>,
     composite: Option<bool>,
 }
@@ -325,6 +333,7 @@ impl Session {
                             node_module_javascript_depth: options
                                 .node_module_javascript_depth
                                 .unwrap_or(0),
+                            check_javascript: options.check_javascript == Some(true),
                             emit_declarations: options.declaration == Some(true)
                                 || options.composite == Some(true),
                         })

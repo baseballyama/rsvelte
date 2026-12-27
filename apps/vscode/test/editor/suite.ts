@@ -166,6 +166,25 @@ export async function run(): Promise<void> {
 		hovered.join('\n'),
 	);
 
+	// The outline holds the names of the script, in its element.
+	const outline = await until('the outline', async () => {
+		const symbols = await vscode.commands.executeCommand<vscode.DocumentSymbol[]>(
+			'vscode.executeDocumentSymbolProvider',
+			typed.uri,
+		);
+		return symbols?.length > 0 ? symbols : undefined;
+	});
+	const script = outline.find((symbol) => symbol.name === 'script');
+	assert.deepEqual(
+		script?.children.map((symbol) => symbol.name),
+		['n'],
+	);
+	const found = await vscode.commands.executeCommand<vscode.SymbolInformation[]>(
+		'vscode.executeWorkspaceSymbolProvider',
+		'n',
+	);
+	assert.ok(found.some((symbol) => symbol.location.uri.path.endsWith('/Typed.svelte')));
+
 	// The server follows a changed setting without a restart, though VS Code tells only that one
 	// changed.
 	const settings = vscode.workspace.getConfiguration('svelte.plugin', typed.uri);

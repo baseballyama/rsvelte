@@ -5,12 +5,15 @@
 use std::path::Path;
 
 use jsdoc::{Host, Tag};
+use oxc_allocator::Allocator;
 use oxc_ast::ast::{
     ArrowFunctionExpression, BindingPattern, Declaration, Expression, FormalParameters, Function,
     Program, Statement, VariableDeclarator,
 };
-use oxc_span::GetSpan;
+use oxc_parser::Parser;
+use oxc_span::{GetSpan, SourceType};
 use rsvelte_kernel::source::paths;
+use rsvelte_plugin_interface::installed_version;
 
 mod jsdoc;
 #[cfg(test)]
@@ -18,7 +21,7 @@ mod tests;
 
 /// Text svelte2tsx inserts before source offset `at`.
 #[derive(Debug, PartialEq, Eq)]
-pub(crate) struct Insertion {
+pub struct Insertion {
     pub at: u32,
     pub text: String,
 }
@@ -43,6 +46,37 @@ const ROUTE_FILES: [&str; 5] = [
 struct Source<'s> {
     text: &'s str,
     javascript: bool,
+}
+
+/// What svelte2tsx inserts into the file at `path` with `text`, in source order; `None` where the
+/// text does not parse.
+#[must_use]
+pub fn kit_insertions(path: &Path, text: &str) -> Option<Vec<Insertion>> {
+    if !is_kit_file(path) {
+        return Some(Vec::new());
+    }
+    let javascript = path.extension().is_some_and(|extension| extension == "js");
+    let kind = if javascript {
+        SourceType::mjs()
+    } else {
+        SourceType::ts()
+    };
+    let allocator = Allocator::default();
+    let parsed = Parser::new(&allocator, text, kind).parse();
+    let hooks = || hooks_module(path);
+    (parsed.diagnostics.is_empty())
+        .then(|| insertions(path, text, &parsed.program, javascript, hooks))
+}
+
+/// Whether [`insertions`] may insert into the file at `path`.
+fn is_kit_file(path: &Path) -> bool {
+    let file = paths::typescript(path);
+    let basename = file.rsplit('/').next().unwrap_or(&file);
+    is_route_file(basename)
+        || [SERVER_HOOKS, CLIENT_HOOKS, UNIVERSAL_HOOKS]
+            .iter()
+            .any(|hooks| is_hooks_file(&file, basename, hooks))
+        || is_parameters_file(&file, basename, PARAMETERS)
 }
 
 /// What svelte2tsx inserts into the file at `path`, in source order; empty when it is no
@@ -83,6 +117,18 @@ pub(crate) fn insertions(
         add_type_to_function(&exports(), source, &mut out, "match", "string", returns);
     }
     out.0
+}
+
+/// svelte2tsx's `getKitTypeImportPath`: the module of the hook types, which `SvelteKit` 3 moved.
+pub(crate) fn hooks_module(path: &Path) -> &'static str {
+    let version = path
+        .parent()
+        .and_then(|directory| installed_version("@sveltejs/kit", directory).ok().flatten())
+        .and_then(|version| version.split('.').next()?.parse::<u32>().ok());
+    match version {
+        Some(major) if major >= 3 => "@sveltejs/kit/hooks",
+        _ => "@sveltejs/kit",
+    }
 }
 
 /// svelte2tsx's `isKitRouteFile`.

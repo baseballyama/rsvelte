@@ -1,11 +1,9 @@
-use std::path::Path;
 use std::sync::Arc;
 
 use rsvelte_kernel::computation::plugins::Plugin;
 use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_kernel::output::emitter::Emitter;
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_plugin_interface::installed_version;
 use rsvelte_typescript_tree::{Parsed, is_typescript, matches};
 
 use crate::{CheckedDocument, TypeScriptDocument, TypeScriptEnv, TypeScriptView, kit};
@@ -34,7 +32,9 @@ pub fn register(registry: &mut Registry) {
                 let program = script.tree.get_program(script.root);
                 let javascript = !is_typescript(document);
                 (
-                    kit::insertions(path, source, program, javascript, || hooks_module(path)),
+                    kit::insertions(path, source, program, javascript, || {
+                        kit::hooks_module(path)
+                    }),
                     crate::imports(program),
                 )
             },
@@ -74,17 +74,5 @@ fn next_character_end(source: &str, at: u32) -> u32 {
     match source[at as usize..].chars().next() {
         Some(c) if c != '\n' && c != '\r' => at + c.len_utf8() as u32,
         _ => at,
-    }
-}
-
-/// svelte2tsx's `getKitTypeImportPath`: the module of the hook types, which `SvelteKit` 3 moved.
-fn hooks_module(path: &Path) -> &'static str {
-    let version = path
-        .parent()
-        .and_then(|directory| installed_version("@sveltejs/kit", directory).ok().flatten())
-        .and_then(|version| version.split('.').next()?.parse::<u32>().ok());
-    match version {
-        Some(major) if major >= 3 => "@sveltejs/kit/hooks",
-        _ => "@sveltejs/kit",
     }
 }

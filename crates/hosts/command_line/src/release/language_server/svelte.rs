@@ -81,9 +81,11 @@ pub(super) const CAPABILITIES: &[&str] = &[
 
 /// Whether the server answers `method` on the document `uri`: each method on a component, and
 /// completion on a script too, where `SvelteKit`'s exports complete.
-pub(super) fn documents(method: &str, uri: &str) -> bool {
-    super::typescript::components(uri)
-        || (method == "textDocument/completion" && snippets::script(uri).is_some())
+pub(super) fn documents(method: &str, uri: Option<&str>) -> bool {
+    uri.is_none_or(|uri| {
+        super::typescript::components(uri)
+            || (method == "textDocument/completion" && snippets::script(uri).is_some())
+    })
 }
 
 /// Whether an editor that asks for code actions of the kinds `only`, or of any, takes `kind`.

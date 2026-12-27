@@ -9869,6 +9869,12 @@ b2e85b4edbf120d14b76ff340d0e8f6afb2a4b2d620e20fc1215e56eaa44a473
 === 65 pattern/select-dynamic-multiple-size-binding.svelte	ast.sha256
 d1310fbbf732954fcec165a554628db70f328a7f8cdc933bf86453eb625ea79d
 
+=== 65 pattern/select-multiple-selection.svelte	ast.sha256
+ff9ae471558495050da4bf585ce5b782eaafffb6a75c7d5dfb2b4f08a12ff090
+
+=== 65 pattern/select-spread-multiple.svelte	ast.sha256
+c84f9b9267690d6820356fd17c3705da8027cb9ead3c8e75853779b5f8d56c2a
+
 === 65 pattern/self-closing-block-in-a-string.svelte	ast.sha256
 1fc73526a64353fb71af53c2d7f4f2b2d00dc1e8f307e9ebd9d34daba8a8b4d2
 

@@ -9,6 +9,10 @@ programs built from Rust. This release is experimental.
 npm install --save-dev @rsvelte/cli
 ```
 
+The first `rsvelte` in a project starts through Node. On macOS and Linux, that run changes the
+command in `node_modules` to start the native program, so later runs start about 50 ms sooner. The
+package has no install script, so no package manager asks to allow one.
+
 ## Use
 
 ```sh
@@ -147,12 +151,14 @@ reports the errors `typecheck` finds in every file of the project, with the unsa
 components it offers TypeScript's features from the checker `typecheck` runs: hover and completion,
 references and renames, inlay hints and code lenses, semantic tokens and more. With
 `--no-typescript` it leaves them to another server. With `--typescript-files` it offers them in
-TypeScript and JavaScript files too, where an imported component has its props' types. Use it in an
-editor that runs no other TypeScript server. The checker reads the editor's TypeScript
+TypeScript and JavaScript files too, where an imported component has its props' types. There,
+the exports of a SvelteKit route file have the types `typecheck` gives them. Use it in an editor
+that runs no other TypeScript server. The checker reads the editor's TypeScript
 settings. A code lens that counts places runs the command the editor names in the initialization
-option `codeLensShowLocationsCommandName`. It folds the markup
-of components, lists its elements as symbols and shows the documentation of its elements,
-attributes and character references, as the official Svelte language server does. It serves the
+option `codeLensShowLocationsCommandName`. The symbols of a component
+are its elements and the names its scripts declare. The server folds the markup and shows the
+documentation of its elements, attributes and character references, as the official Svelte
+language server does. It serves the
 snippets of the official Svelte extension: code actions that surround markup with a block, and
 completions of SvelteKit's exports in JavaScript and TypeScript files. It expands Emmet
 abbreviations such as `ul>li*3` in markup and `m10` in style sheets, as the editor's `emmet`
