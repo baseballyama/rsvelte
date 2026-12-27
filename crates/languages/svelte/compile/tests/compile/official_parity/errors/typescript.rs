@@ -70,3 +70,17 @@ fn a_decorator_on_a_method_without_a_body_is_a_typescript_feature() {
         );
     }
 }
+
+#[test]
+fn a_component_keeps_a_static_method_named_constructor() {
+    // Svelte 5.63.0 compiles each, and its stripping keeps the method a static one.
+    for script in [
+        "class C { private static constructor() {} }",
+        "class C { static constructor(public x) {} }",
+    ] {
+        let source = format!("<script lang=\"ts\">{script}</script>");
+        let output =
+            compile(&source, Target::Client).unwrap_or_else(|code| panic!("{source}: {code}"));
+        assert!(output.contains("static constructor("), "{source}: {output}");
+    }
+}

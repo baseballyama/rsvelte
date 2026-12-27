@@ -239,6 +239,49 @@ fn compilation_emits_past_the_checker_errors_oxc_gives_tsc_codes() {
 }
 
 #[test]
+fn compilation_reads_a_static_method_named_constructor_as_tsc_does() {
+    // TypeScript 6.0.3's parser reads each as the constructor, and its emit rewrites the
+    // constructor of a class with TypeScript in it without its modifiers.
+    for (source, members) in [
+        (
+            "class C { @d static constructor() {} }",
+            "\tconstructor() {}\n",
+        ),
+        (
+            "class C { @d static \"constructor\"() {} }",
+            "\tconstructor() {}\n",
+        ),
+        (
+            "class C { private static async constructor() { await 1; } }",
+            "\tconstructor() {\n\t\tawait 1;\n\t}\n",
+        ),
+        (
+            "class C { static constructor() {} x: number = 1; }",
+            "\tconstructor() {}\n\tx = 1;\n",
+        ),
+        // A class without TypeScript, and a generator, it leaves as they are.
+        (
+            "class C { static constructor() {} }",
+            "\tstatic constructor() {}\n",
+        ),
+        (
+            "class C { @d static *constructor() {} }",
+            "\t@d static *constructor() {}\n",
+        ),
+    ] {
+        let output = task(source, "ts.compile/default");
+        let compiled = format!("\"use strict\";\nclass C {{\n{members}}}\n");
+        assert_eq!(output.files[0].text, compiled, "{source}");
+    }
+    // Its parameter property is one too.
+    let output = task(
+        "class C { static constructor(public x) {} }",
+        "ts.compile/default",
+    );
+    assert_eq!(output.diagnostics[0].code, "compile_unsupported");
+}
+
+#[test]
 fn compilation_refuses_an_assignment_target_oxc_recovers_without_its_text() {
     // oxc recovers each with a member that has no name, which would print text the file lacks.
     for source in [

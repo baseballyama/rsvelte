@@ -20,13 +20,15 @@ pub use crate::erased_comments::ErasedComments;
 use crate::instantiation::Instantiation;
 
 mod chain;
+pub(crate) mod constructor;
 use chain::{holds_types, links_optionally};
 
 /// Erases the types of every node it visits.
 pub struct Strip<'a> {
     allocator: &'a Allocator,
-    /// Whether an import or export of types only stays, emptied, as `verbatimModuleSyntax` keeps
-    /// it.
+    /// Whether it erases as TypeScript's emit does: an import or export of types only stays,
+    /// emptied, as `verbatimModuleSyntax` keeps it, and a `static` method named `constructor` may
+    /// become the constructor.
     verbatim: bool,
 }
 
@@ -45,8 +47,8 @@ impl<'a> Strip<'a> {
         }
     }
 
-    /// A [`Strip`] that keeps an import or export of types only as TypeScript's emit does under
-    /// `verbatimModuleSyntax`, without its specifiers.
+    /// A [`Strip`] that erases as TypeScript's emit does under `verbatimModuleSyntax`: it keeps an
+    /// import or export of types only, without its specifiers.
     #[must_use]
     pub const fn verbatim(allocator: &'a Allocator) -> Self {
         Self {
@@ -526,6 +528,9 @@ impl<'a> VisitMut<'a> for Strip<'a> {
     }
 
     fn visit_class(&mut self, it: &mut Class<'a>) {
+        if self.verbatim {
+            constructor::retype_static_constructors(it, self.allocator);
+        }
         it.type_parameters = None;
         it.implements.clear();
         it.r#abstract = false;
