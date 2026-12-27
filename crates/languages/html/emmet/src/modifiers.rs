@@ -89,7 +89,7 @@ impl Transform<'_> {
             "audio" | "video" => "source",
             "object" => "param",
             "map" => "area",
-            parent if data::INLINE_ELEMENTS.contains(&parent) => "span",
+            parent if data::STRINGS.contains(data::INLINE_ELEMENTS, parent) => "span",
             _ => "div",
         }
     }
