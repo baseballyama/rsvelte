@@ -2,7 +2,7 @@
 //! [`VERSION`], with the option and result names the official package uses. They run the same
 //! artifacts as the `svelte.compile` task, on one source.
 
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
 use rsvelte_kernel::computation::database::DocumentContext;
 use rsvelte_kernel::computation::registry::Registry;
@@ -114,23 +114,13 @@ pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, 
 }
 
 fn compile_component(source: &str, options: &CompileOptions) -> Result<CompileResult, Diagnostic> {
-    let mut registry = Registry::new();
-    crate::register(&mut registry);
-    let configuration = Arc::new(Configuration {
-        css_hash: options.css_hash.clone(),
-        preserve_whitespace: options.preserve_whitespace,
-        stylesheet: if options.inject_stylesheet {
-            crate::StylesheetPlacement::Injected
-        } else {
-            crate::StylesheetPlacement::External
-        },
-    });
-    // Every document of this registry is the one source, whatever its filename says.
-    registry.provide::<CompileConfiguration>(
-        "svelte",
-        |_| true,
-        move |_| Arc::clone(&configuration),
-    );
+    let (preserve_whitespace, inject_stylesheet) =
+        (options.preserve_whitespace, options.inject_stylesheet);
+    let own = (options.css_hash.clone())
+        .map(|css_hash| registry(Some(css_hash), preserve_whitespace, inject_stylesheet));
+    let registry = own
+        .as_ref()
+        .unwrap_or_else(|| shared_registry(preserve_whitespace, inject_stylesheet));
     let document = document(&options.filename, source)?;
     let context = DocumentContext::new(&document, registry.artifacts());
     let compiled = crate::task::compiled(&context, options.generate, options.development, true)?;
@@ -152,6 +142,39 @@ fn compile_component(source: &str, options: &CompileOptions) -> Result<CompileRe
         css: stylesheet,
         warnings: compiled.warnings.to_vec(),
     })
+}
+
+/// The registry that every [`compile`] with these options and the default CSS hash reads: to build
+/// one takes a fifth of a one-element component's compile.
+fn shared_registry(preserve_whitespace: bool, inject_stylesheet: bool) -> &'static Registry {
+    static REGISTRIES: [[OnceLock<Registry>; 2]; 2] = [const { [const { OnceLock::new() }; 2] }; 2];
+    REGISTRIES[usize::from(preserve_whitespace)][usize::from(inject_stylesheet)]
+        .get_or_init(|| registry(None, preserve_whitespace, inject_stylesheet))
+}
+
+fn registry(
+    css_hash: Option<Function<CssHash>>,
+    preserve_whitespace: bool,
+    inject_stylesheet: bool,
+) -> Registry {
+    let mut registry = Registry::new();
+    crate::register(&mut registry);
+    let configuration = Arc::new(Configuration {
+        css_hash,
+        preserve_whitespace,
+        stylesheet: if inject_stylesheet {
+            crate::StylesheetPlacement::Injected
+        } else {
+            crate::StylesheetPlacement::External
+        },
+    });
+    // Every document of this registry is a component, whatever its filename says.
+    registry.provide::<CompileConfiguration>(
+        "svelte",
+        |_| true,
+        move |_| Arc::clone(&configuration),
+    );
+    registry
 }
 
 /// Compiles a `.svelte.js` module, as the official `compileModule(source, options)` does. Like the
