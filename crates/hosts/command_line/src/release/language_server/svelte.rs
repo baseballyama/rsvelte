@@ -31,6 +31,7 @@ mod completion;
 mod extract;
 mod file_references;
 mod file_rename;
+mod globals;
 mod ignore;
 mod linked_editing;
 mod outline;
@@ -116,6 +117,7 @@ pub(in crate::release) struct Svelte {
     snippet_edits: AtomicBool,
     /// The workspace folders, as the editor names them.
     folders: Mutex<Vec<PathBuf>>,
+    globals: globals::Globals,
 }
 
 impl Svelte {
@@ -128,6 +130,7 @@ impl Svelte {
             markdown_completion: AtomicBool::default(),
             snippet_edits: AtomicBool::default(),
             folders: Mutex::default(),
+            globals: globals::Globals::default(),
         }
     }
 

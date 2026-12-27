@@ -105,7 +105,7 @@ part!(Stylesheet {
     color_presentations: Switch,
     document_symbols: Switch,
     selection_range: Switch,
-});
+} globals: String);
 part!(Markup {
     hover: Switch,
     completions: Completions,
