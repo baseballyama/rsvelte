@@ -229,8 +229,8 @@ pub fn compile_errors(
     };
     let transpiled;
     let validated = match context.get::<Validated>() {
-        Err(error) if erasure == Erasure::Preprocessor && error.code == TYPESCRIPT_FEATURE => {
-            transpiled = crate::lower::validate_transpiled(&input.into(), res);
+        Err(error) if erasure != Erasure::Svelte && error.code == TYPESCRIPT_FEATURE => {
+            transpiled = crate::lower::validate_erased(&input.into(), res, erasure);
             &transpiled
         }
         validated => validated,

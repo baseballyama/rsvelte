@@ -3,9 +3,10 @@
 
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{
-    ArrayExpressionElement, CallExpression, Expression, IdentifierReference,
-    ImportDeclarationSpecifier, ObjectExpression, Program, Statement,
+    ArrayExpressionElement, CallExpression, Expression, IdentifierReference, ImportDeclaration,
+    ImportDeclarationSpecifier, ImportExpression, ObjectExpression, Program, Statement,
 };
+use oxc_ast_visit::Visit;
 use oxc_parser::Parser;
 use oxc_span::SourceType;
 
@@ -28,26 +29,43 @@ const VITE_PLUGINS: [(&str, &str); 2] = [
 pub fn parse_vite(
     path: &std::path::Path,
     source: &str,
-    svelte_config: Option<&str>,
+    svelte_config: Option<(&std::path::Path, &str)>,
 ) -> Option<SvelteConfig> {
     let source_type = SourceType::from_path(path).unwrap_or_else(|_| SourceType::mjs());
     let inline = read(source, source_type, Options::VitePlugin).ok()??;
     let base = svelte_config
-        .and_then(|source| read(source, SourceType::mjs(), Options::DefaultExport).ok())
+        .and_then(|(path, source)| {
+            read(source, super::source_type(path), Options::DefaultExport).ok()
+        })
         .flatten()
         .unwrap_or_default();
     Some(inline.over(base).config())
 }
 
-/// Whether the `vite.config.*` at `path` imports a plugin that configures Svelte.
-pub(super) fn imports_plugin(path: &std::path::Path, source: &str) -> bool {
+/// Whether the `vite.config.*` at `path` may have a plugin that configures Svelte: it imports one,
+/// or a file of the project or a module at run time, which can hold one.
+pub(super) fn may_have_plugin(path: &std::path::Path, source: &str) -> bool {
     let source_type = SourceType::from_path(path).unwrap_or_else(|_| SourceType::mjs());
     let allocator = Allocator::default();
     let program = Parser::new(&allocator, source, source_type).parse().program;
-    program.body.iter().any(|statement| {
-        matches!(statement, Statement::ImportDeclaration(import)
-            if VITE_PLUGINS.iter().any(|(module, _)| import.source.value == *module))
-    })
+    let mut imports = PluginImports(false);
+    imports.visit_program(&program);
+    imports.0
+}
+
+struct PluginImports(bool);
+
+impl<'a> Visit<'a> for PluginImports {
+    fn visit_import_declaration(&mut self, it: &ImportDeclaration<'a>) {
+        self.0 |= ['.', '/', '#']
+            .iter()
+            .any(|&start| it.source.value.starts_with(start))
+            || (VITE_PLUGINS.iter()).any(|(module, _)| it.source.value == *module);
+    }
+
+    fn visit_import_expression(&mut self, _: &ImportExpression<'a>) {
+        self.0 = true;
+    }
 }
 
 impl<'a> Evaluator<'a> {
@@ -69,7 +87,7 @@ impl<'a> Evaluator<'a> {
         };
         let plugins = self.function(config, "plugins")?;
         let mut calls = Vec::new();
-        Self::calls(plugins, &mut calls, 0);
+        self.calls(plugins, &mut calls, 0);
         VITE_PLUGINS.iter().find_map(|&(module, export)| {
             calls.iter().find_map(|call| {
                 let Expression::Identifier(callee) = &call.callee else {
@@ -88,6 +106,7 @@ impl<'a> Evaluator<'a> {
 
     /// The calls in a `plugins` array, which Vite flattens, nested arrays and spreads included.
     pub(super) fn calls(
+        &self,
         node: &'a Expression<'a>,
         out: &mut Vec<&'a CallExpression<'a>>,
         depth: usize,
@@ -95,17 +114,20 @@ impl<'a> Evaluator<'a> {
         if depth > MAX_DEPTH {
             return;
         }
-        match node.without_parentheses() {
+        match self
+            .initializer(node.without_parentheses())
+            .without_parentheses()
+        {
             Expression::CallExpression(call) => out.push(call),
             Expression::ArrayExpression(array) => {
                 for element in &array.elements {
                     match element {
                         ArrayExpressionElement::SpreadElement(spread) => {
-                            Self::calls(&spread.argument, out, depth + 1);
+                            self.calls(&spread.argument, out, depth + 1);
                         }
                         element => {
                             if let Some(element) = element.as_expression() {
-                                Self::calls(element, out, depth + 1);
+                                self.calls(element, out, depth + 1);
                             }
                         }
                     }

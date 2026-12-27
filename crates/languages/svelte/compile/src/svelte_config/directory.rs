@@ -2,13 +2,16 @@
 
 use std::path::{Path, PathBuf};
 
-use super::{SvelteConfig, parse, parse_vite, vite};
+use super::{SvelteConfig, parse_file, parse_vite, vite};
 
 const VITE_EXTENSIONS: [&str; 6] = ["js", "mjs", "ts", "cjs", "mts", "cts"];
-const SVELTE_EXTENSIONS: [&str; 3] = ["js", "cjs", "mjs"];
+const SVELTE_EXTENSIONS: [&str; 5] = ["js", "cjs", "mjs", "ts", "mts"];
 
 /// The configuration of `directory`: the Svelte options its `vite.config.*` passes a plugin, else
-/// its `svelte.config.js`, `.cjs` or `.mjs`, in those orders. `None` without either file.
+/// its `svelte.config.js`, `.cjs`, `.mjs`, `.ts` or `.mts`, in those orders.
+///
+/// `None` without either file, or where the `vite.config.*` has no such plugin and so configures no
+/// Svelte.
 ///
 /// `source` reads a file, `None` when it is none. A `svelte.config.*` that does not parse is an
 /// error, which names the file, unless the `vite.config.*` gives the options.
@@ -26,19 +29,19 @@ pub fn in_directory(
     let vite = first("vite.config", &VITE_EXTENSIONS);
     let svelte: Option<(PathBuf, String)> = first("svelte.config", &SVELTE_EXTENSIONS);
     if let Some((file, text)) = &vite
-        && let Some(config) = parse_vite(file, text, svelte.as_ref().map(|(_, text)| &**text))
+        && let Some(config) = parse_vite(
+            file,
+            text,
+            svelte.as_ref().map(|(file, text)| (&**file, &**text)),
+        )
     {
         return Some(Ok(config));
     }
     match svelte {
-        Some((file, text)) => Some(parse(&text).map_err(|e| format!("{}: {e}", file.display()))),
-        // Without the plugin the file configures no Svelte.
-        None => vite.map(|(file, text)| {
-            Ok(if vite::imports_plugin(&file, &text) {
-                SvelteConfig::default()
-            } else {
-                SvelteConfig::missing()
-            })
-        }),
+        Some((file, text)) => {
+            Some(parse_file(&file, &text).map_err(|e| format!("{}: {e}", file.display())))
+        }
+        None => (vite.filter(|(file, text)| vite::may_have_plugin(file, text)))
+            .map(|_| Ok(SvelteConfig::default())),
     }
 }

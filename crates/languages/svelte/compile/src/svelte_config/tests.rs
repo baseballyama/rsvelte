@@ -148,7 +148,7 @@ fn vite_runes(source: &str) -> &'static str {
     let config = parse_vite(
         std::path::Path::new("vite.config.ts"),
         source,
-        Some(svelte_config),
+        Some((std::path::Path::new("svelte.config.js"), svelte_config)),
     );
     match config.map(|config| config.runes) {
         None => "no options",
@@ -266,6 +266,7 @@ fn a_preprocessor_that_transpiles_typescript_is_known_by_its_import() {
         (vite, "[vitePreprocess({ script: true })]", true),
         (vite, "vitePreprocess()", false),
         (vite, "vitePreprocess({ script: false })", false),
+        (vite, "vitePreprocess({ script: 1 })", false),
         ("", "vitePreprocess({ script: true })", false),
         (svelte, "pre()", true),
         (svelte, "[{ name: 'x' }, pre({ postcss: true })]", true),
@@ -278,7 +279,11 @@ fn a_preprocessor_that_transpiles_typescript_is_known_by_its_import() {
             "{imports}\nconst preprocess = {preprocess};\nconst config = {{ preprocess }};\n\
              export default config;"
         );
-        for source in [direct, named] {
+        let spread = format!(
+            "{imports}\nconst one = {preprocess};\nconst all = [one];\n\
+             export default {{ preprocess: [...all] }};"
+        );
+        for source in [direct, named, spread] {
             let config = parse(&source).expect("the file parses");
             assert_eq!(config.transpiles_typescript, expected, "{source}");
         }
@@ -286,19 +291,44 @@ fn a_preprocessor_that_transpiles_typescript_is_known_by_its_import() {
 }
 
 #[test]
-fn a_vite_config_without_a_svelte_plugin_leaves_the_configuration_missing() {
-    for (source, missing) in [
-        ("export default { plugins: [] };", true),
+fn a_vite_config_configures_svelte_only_where_it_may_have_a_svelte_plugin() {
+    for (source, configured) in [
+        ("export default { plugins: [] };", false),
+        (
+            "import a from 'a'; export default { plugins: [a()] };",
+            false,
+        ),
         (
             "import { svelte } from '@sveltejs/vite-plugin-svelte';\n\
              export default make(svelte());",
-            false,
+            true,
+        ),
+        (
+            "import { a } from './a.js'; export default { plugins: [a] };",
+            true,
+        ),
+        (
+            "export default { plugins: [(await import('a')).b()] };",
+            true,
         ),
     ] {
         let config = super::in_directory(std::path::Path::new("/d"), |file| {
             (file.file_name()? == "vite.config.js").then(|| source.to_owned())
         });
-        let config = config.expect("a config file").expect("a default");
-        assert_eq!(config.transpiles_typescript, missing, "{source}");
+        assert_eq!(config.is_some(), configured, "{source}");
+    }
+}
+
+#[test]
+fn a_svelte_config_may_be_typescript() {
+    let source = "import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';\n\
+                  const preprocess: unknown = vitePreprocess({ script: true });\n\
+                  export default { preprocess } satisfies object;";
+    for name in ["svelte.config.ts", "svelte.config.mts"] {
+        let config = super::in_directory(std::path::Path::new("/d"), |file| {
+            (file.file_name()? == name).then(|| source.to_owned())
+        });
+        let config = config.expect("a config file").expect("it parses");
+        assert!(config.transpiles_typescript, "{name}");
     }
 }

@@ -298,3 +298,31 @@ fn typecheck_refuses_only_the_typescript_a_preprocessor_leaves() {
         assert_eq!(refused(Some(&plain), script), 1, "{script}");
     }
 }
+
+/// A preprocessor takes each script by its own `lang`, and a Vite config without a Svelte plugin
+/// leaves the config above it. svelte-check 4.8.2 reports these lines.
+#[test]
+fn typecheck_transpiles_only_the_scripts_a_configured_preprocessor_takes() {
+    let script = "<script lang=\"ts\">\n\tenum E { A }\n</script>\n\n{E.A}\n";
+    let mixed = "<script module>\n\tenum E { A }\n</script>\n\n<script lang=\"ts\">\n\t\
+                 enum F { A }\n</script>\n\n{E.A}{F.A}\n";
+    let plain = "export default {};\n";
+    let cells: [(&[(&str, &str)], usize); 4] = [
+        (&[("src/A.svelte", mixed)], 1),
+        (&[("src/A.svelte", script)], 0),
+        (&[("src/A.svelte", script), ("svelte.config.ts", plain)], 1),
+        (
+            &[
+                ("src/A.svelte", script),
+                ("src/vite.config.js", plain),
+                ("svelte.config.js", plain),
+            ],
+            1,
+        ),
+    ];
+    for (files, refused) in cells {
+        let report = check(files);
+        let count = report.matches("error typescript_invalid_feature").count();
+        assert_eq!(count, refused, "{files:?}\n{report}");
+    }
+}

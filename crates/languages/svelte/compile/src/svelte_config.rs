@@ -15,6 +15,7 @@
 //! svelte-check also takes the options a `vite.config.*` passes the `SvelteKit` or Svelte plugin,
 //! which Vite resolves; [`parse_vite`] reads that argument the same static way.
 
+use std::path::Path;
 use std::sync::Arc;
 
 use oxc_ast::AstKind;
@@ -136,9 +137,24 @@ impl std::fmt::Debug for WarningHandler {
 ///
 /// The source does not parse, which makes `svelte-eslint-parser` fail on every document.
 pub fn parse(source: &str) -> Result<SvelteConfig, String> {
-    Ok(read(source, SourceType::mjs(), Options::DefaultExport)?
+    parse_file(Path::new("svelte.config.js"), source)
+}
+
+/// [`parse`] for the file at `path`, which may be TypeScript.
+fn parse_file(path: &Path, source: &str) -> Result<SvelteConfig, String> {
+    Ok(read(source, source_type(path), Options::DefaultExport)?
         .unwrap_or_default()
         .config())
+}
+
+/// How the config file at `path` reads: a `.cjs` as a module too, which some hold.
+fn source_type(path: &Path) -> SourceType {
+    let typescript = path.extension().is_some_and(|it| it == "ts" || it == "mts");
+    if typescript {
+        SourceType::ts()
+    } else {
+        SourceType::mjs()
+    }
 }
 
 /// Where a file holds the configuration object.
@@ -381,6 +397,12 @@ impl<'a> Evaluator<'a> {
                     },
                     |symbol| self.identifier(symbol, depth + 1),
                 );
+            }
+            Expression::TSAsExpression(node) => {
+                return self.expression(&node.expression, depth + 1);
+            }
+            Expression::TSSatisfiesExpression(node) => {
+                return self.expression(&node.expression, depth + 1);
             }
             _ => return None,
         })

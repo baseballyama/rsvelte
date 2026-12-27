@@ -53,7 +53,7 @@ pub use script::is_expression_async;
 pub use validation::{CompileErrors, Erasure};
 pub(crate) use validation::{
     TYPESCRIPT_FEATURE, Unit, Validation, mode_independent_errors, raised_in_parse, rune_error,
-    validate, validate_transpiled, validate_unit,
+    validate, validate_erased, validate_unit,
 };
 
 use crate::input::{CompileInput, Target};

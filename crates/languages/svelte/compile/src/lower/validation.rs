@@ -98,12 +98,13 @@ pub(crate) fn validate(
     validate_unit(input, res, Unit::Component, Erasure::Svelte)
 }
 
-/// [`validate`] for a component a preprocessor transpiled.
-pub(crate) fn validate_transpiled(
+/// [`validate`] for a component whose TypeScript `erasure` erases.
+pub(crate) fn validate_erased(
     input: &CompileInput<'_>,
     res: &Resolution,
+    erasure: Erasure,
 ) -> Result<Validation, Diagnostic> {
-    validate_unit(input, res, Unit::Component, Erasure::Preprocessor)
+    validate_unit(input, res, Unit::Component, erasure)
 }
 
 /// What erases a component's TypeScript.
@@ -111,18 +112,29 @@ pub(crate) fn validate_transpiled(
 pub enum Erasure {
     /// Svelte, which refuses each feature with a runtime value.
     Svelte,
-    /// A preprocessor, which transpiles all but the features `ESNext` may get.
-    Preprocessor,
+    /// A preprocessor, which transpiles all but the features `ESNext` may get of each script it
+    /// takes; Svelte erases the other.
+    Preprocessor { module: bool, instance: bool },
 }
 
 impl Erasure {
-    /// The features Svelte refuses once this has erased the rest.
-    const fn refused(self) -> fn(Feature) -> bool {
-        match self {
-            Self::Svelte => |feature| !port_refuses(feature),
-            Self::Preprocessor => {
-                |feature| matches!(feature, Feature::Decorator | Feature::Accessor)
+    /// The features Svelte refuses in the component's module script, or in its instance script,
+    /// once this has erased the rest.
+    const fn refused(self, of_module: bool) -> fn(Feature) -> bool {
+        let transpiled = match self {
+            Self::Svelte => false,
+            Self::Preprocessor { module, instance } => {
+                if of_module {
+                    module
+                } else {
+                    instance
+                }
             }
+        };
+        if transpiled {
+            |feature| matches!(feature, Feature::Decorator | Feature::Accessor)
+        } else {
+            |feature| !port_refuses(feature)
         }
     }
 }
@@ -406,7 +418,7 @@ fn state_invalid_placement<T>(rune: &str, span: Span) -> Result<T, Diagnostic> {
 /// Whether the scripts hold any feature [`check_typescript`] or [`refuse_typescript`] looks for,
 /// so that a component without one is walked once instead of once for each.
 pub(super) fn has_typescript_feature(input: &CompileInput<'_>) -> bool {
-    first_typescript_feature(input, |_| true).is_err()
+    first_typescript_feature(input, |_| |_| true).is_err()
 }
 
 /// Upstream's refusal of a TypeScript feature with a runtime value that `erasure` leaves, which it
@@ -415,13 +427,13 @@ pub(super) fn check_typescript(
     input: &CompileInput<'_>,
     erasure: Erasure,
 ) -> Result<(), Diagnostic> {
-    first_typescript_feature(input, erasure.refused())
+    first_typescript_feature(input, |of_module| erasure.refused(of_module))
 }
 
 /// This port's refusal of a TypeScript feature upstream keeps and prints, which waits for every
 /// error upstream raises.
 pub(super) fn refuse_typescript(input: &CompileInput<'_>) -> Result<(), Diagnostic> {
-    first_typescript_feature(input, port_refuses)
+    first_typescript_feature(input, |_| port_refuses)
 }
 
 /// What upstream keeps as it is and this compiler does not lower.
@@ -431,16 +443,19 @@ const fn port_refuses(feature: Feature) -> bool {
 
 fn first_typescript_feature(
     input: &CompileInput<'_>,
-    wanted: fn(Feature) -> bool,
+    wanted: impl Fn(bool) -> fn(Feature) -> bool,
 ) -> Result<(), Diagnostic> {
     let javascript = input.component.javascript;
-    let mut programs = [input.component.module, input.component.instance]
-        .map(|p| p.map(|p| javascript.get_program(p)));
+    let mut programs = [
+        (true, input.component.module),
+        (false, input.component.instance),
+    ]
+    .map(|(of_module, p)| p.map(|p| (of_module, javascript.get_program(p))));
     // The parser met the scripts in document order.
-    programs.sort_by_key(|p| p.map(|p| p.span.start));
-    match (programs.into_iter().flatten())
-        .find_map(|program| first_svelte_runtime_feature_where(program, wanted))
-    {
+    programs.sort_by_key(|p| p.map(|(_, p)| p.span.start));
+    match (programs.into_iter().flatten()).find_map(|(of_module, program)| {
+        first_svelte_runtime_feature_where(program, wanted(of_module))
+    }) {
         Some((feature, span)) => Err(typescript_invalid_feature(feature, document_span(span))),
         None => Ok(()),
     }

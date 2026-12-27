@@ -13,6 +13,7 @@ use rsvelte_svelte_semantic::warnings::{self, Options};
 use rsvelte_svelte_semantic::{Analyzed, Lowered, Resolved};
 use rsvelte_svelte_syntax::Parsed;
 use rsvelte_svelte_syntax::parse::{Languages, checked_scripts};
+use rsvelte_svelte_syntax::syntax_tree::Script;
 
 /// What svelte-check reports of a compile: the error that stops it, else the warnings it shows.
 #[derive(Debug)]
@@ -68,8 +69,18 @@ impl Artifact for Compiled {
         );
         let languages = checked_scripts(source).languages;
         // The preprocessors take a script only by this name of the language.
-        let erasure = if config.transpiles_typescript && languages.script == Some("ts") {
-            Erasure::Preprocessor
+        let takes = |script: Option<&Script>| {
+            script.is_some_and(|script| {
+                (script.attributes.iter()).any(|(name, value)| {
+                    name.text(source) == "lang" && value.is_some_and(|it| it.text(source) == "ts")
+                })
+            })
+        };
+        let erasure = if config.transpiles_typescript {
+            Erasure::Preprocessor {
+                module: takes(component.module.as_ref()),
+                instance: takes(component.instance.as_ref()),
+            }
         } else {
             Erasure::Svelte
         };
@@ -113,7 +124,7 @@ fn config_near(files: &FileFacts, file: &Path) -> SvelteConfig {
 }
 
 /// The configuration of a directory: the Svelte options its `vite.config.*` passes a plugin, else
-/// its `svelte.config.js`, `.cjs` or `.mjs`, in those orders; `None` without either file.
+/// its `svelte.config.*`, in those orders; `None` without either file.
 struct ConfigFile;
 
 impl FileFact for ConfigFile {
