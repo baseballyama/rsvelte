@@ -551,6 +551,7 @@ mod base;
 mod declared;
 mod mapped;
 mod overlay;
+mod package_imports;
 mod project;
 mod script_module;
 mod selection;

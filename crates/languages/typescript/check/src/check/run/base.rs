@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use rsvelte_typescript_api::{Layer, Project, Session};
 
 use super::declared;
+use super::package_imports::{self, Files, Paths};
 use super::selection::{self, Selected};
 use super::shares::Modules;
 use super::untyped::{self, UntypedJavaScript};
@@ -59,9 +60,27 @@ pub(super) fn base_project(
     configs.extend(probe.iter().map(|[.., (config, _)]| config.as_path()));
     // One snapshot holds both projects.
     let declared = |path: &Path| req.env.reads_declaration(path);
-    let with_files = |files: &[PathBuf]| selection::config(req, root, base, store, Some(files)).1;
-    let mut projects =
-        declared::open(session, &configs, layer, &declared, &with_files)?.into_iter();
+    let text = |files: &[PathBuf], paths: Option<&Paths>| {
+        selection::config(req, root, base, store, Some((files, paths))).1
+    };
+    let opened = declared::open(session, &configs, layer, &declared, &|files| {
+        text(files, None)
+    })?;
+    let importers: HashSet<&Path> = (paths.iter().zip(&req.imports))
+        .filter(|(_, imports)| {
+            (imports.iter()).any(|checked| checked.import.specifier.starts_with('#'))
+        })
+        .map(|(path, _)| path.as_path())
+        .collect();
+    let files = Files {
+        import: &|file| importers.contains(file),
+        mapped: &|file| req.env.reader(file).is_some(),
+    };
+    let (opened, crossing) =
+        package_imports::open(session, &configs, layer, opened, &files, &|files, paths| {
+            text(files, Some(paths))
+        })?;
+    let mut projects = opened.into_iter();
     let project = projects.next().ok_or("the checker opened no project")?;
     let (untyped, reports_untyped) = match projects.next() {
         Some(probe) => untyped::reported(session, &probe, overlay)?,
@@ -108,6 +127,10 @@ pub(super) fn base_project(
         untyped,
         UntypedJavaScript::None | UntypedJavaScript::Packages
     ) {
+        // An import by `imports` is no search of `node_modules`.
+        for path in &crossing {
+            selected.external.remove(path);
+        }
         let loaded = selected.reached.difference(&selected.external);
         let loaded = loaded.chain(&project.root_files).cloned().collect();
         let resolver = Some((&mut *session, &project));

@@ -175,3 +175,40 @@ fn typecheck_loads_a_component_its_linked_package_imports_by_another_name() {
         );
     }
 }
+
+/// The `imports` of `package.json` can name a component of another package. svelte-check 4.8.2
+/// gives the same types, and finds the error in the linked package's component, which nothing
+/// else imports. The declaration of a stylesheet still needs its option.
+#[test]
+fn typecheck_reads_a_component_of_another_package_that_imports_name() {
+    let component = "<script lang=\"ts\">\n\tlet { n }: { n: number } = $props();\n\tn satisfies string;\n</script>\n\n{n}\n";
+    for (imports, specifier) in [
+        (r##""#c":"dep/C.svelte""##, "#c"),
+        (r##""#dep/*":"dep/*""##, "#dep/C.svelte"),
+        (
+            r##""#c":{"node":"./none.svelte","default":"dep/C.svelte"}"##,
+            "#c",
+        ),
+    ] {
+        let manifest = format!(r#"{{"name":"app","type":"module","imports":{{{imports}}}}}"#);
+        let main = format!("import C from '{specifier}';\nexport const c: string = C;\n");
+        let files = [
+            ("app/package.json", manifest.as_str()),
+            ("app/src/use.ts", main.as_str()),
+            ("app/src/s.d.css.ts", "export const red: string;\n"),
+            ("app/src/style.ts", "export { red } from './s.css';\n"),
+            ("dep/package.json", r#"{"name":"dep","type":"module"}"#),
+            ("dep/C.svelte", component),
+        ];
+        let project = linked("", &files);
+        let report = text(&project.rsvelte_in("app", &["typecheck"]).stdout);
+        for error in [
+            "use.ts(2,14): error TS2322",
+            "C.svelte(3,4): error TS1360",
+            "style.ts(1,21): error TS6263",
+        ] {
+            assert!(report.contains(error), "{imports}\n{report}");
+        }
+        assert!(report.contains("Found 3 errors"), "{imports}\n{report}");
+    }
+}
