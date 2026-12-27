@@ -8,3 +8,6 @@ pub mod compiler;
 pub mod exports;
 pub mod format;
 pub mod lint;
+
+#[global_allocator]
+static ALLOCATOR: rsvelte_command_line::Allocator = rsvelte_command_line::Allocator;

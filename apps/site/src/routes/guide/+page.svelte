@@ -93,6 +93,15 @@
 	<code>&lt;!-- oxlint-disable-next-line --&gt;</code>.
 </p>
 
+<p>
+	A comment in a <code>&lt;script&gt;</code> covers only that <code>&lt;script&gt;</code>, as in
+	oxlint. This differs from ESLint, where <code>/* eslint-disable */</code> in a
+	<code>&lt;script&gt;</code> also covers the markup below it. To turn a rule off in the markup,
+	write a comment such as <code>&lt;!-- eslint-disable svelte/no-at-html-tags --&gt;</code> above
+	it. Both
+	<code>rsvelte lint</code> and eslint-plugin-svelte read the <code>eslint-</code> form.
+</p>
+
 <h2 id="format"><code>format</code></h2>
 
 <pre><code class="language-sh">rsvelte format [path...] [--check]</code></pre>
