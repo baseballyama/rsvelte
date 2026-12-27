@@ -9032,6 +9032,9 @@ https://svelte.dev/e/js_parse_error
 === 8 pattern/matrix/whitespace-comments/two-adjacent-root.svelte	emmet.txt
 0 words
 
+=== 8 pattern/module-script-export-of-erased-type.svelte	emmet.txt
+0 words
+
 === 8 pattern/nested-derived-shadows-prop.svelte	emmet.txt
 0 words
 

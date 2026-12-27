@@ -11904,6 +11904,9 @@
 === 3 pattern/matrix/whitespace-comments/two-adjacent-root.svelte	json
 []
 
+=== 3 pattern/module-script-export-of-erased-type.svelte	json
+[]
+
 === 3 pattern/nested-derived-shadows-prop.svelte	json
 []
 

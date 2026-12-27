@@ -6391,6 +6391,8 @@
 
 === 0 pattern/matrix/whitespace-comments/two-adjacent-root.svelte	colors.txt
 
+=== 0 pattern/module-script-export-of-erased-type.svelte	colors.txt
+
 === 0 pattern/nested-derived-shadows-prop.svelte	colors.txt
 
 === 0 pattern/optional-chain-type-boundary.svelte	colors.txt

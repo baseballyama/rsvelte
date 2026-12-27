@@ -516,6 +516,15 @@ export const a = [
     1..toString(),
 ];
 
+=== 80 pattern/module-parameter-property-duplicate-field.svelte.ts	js
+export class C {
+    x;
+    constructor(x) {
+        this.x = x;
+    }
+    x;
+}
+
 === 63 pattern/module-prologue-script.svelte.ts	js
 "use strict";
 "use client";

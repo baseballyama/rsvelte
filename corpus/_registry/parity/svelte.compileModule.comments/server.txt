@@ -456,6 +456,7 @@ svelte/rsvelte/pattern/issues/3180-snapshot-position.svelte.js	skipped
 svelte/rsvelte/pattern/issues/4079-annotated-private-read-comment-placement.svelte.js	mismatch
 svelte/rsvelte/pattern/module-duplicate-export-after-erasure.svelte.ts	official-rejected
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	official-rejected
+svelte/rsvelte/pattern/module-parameter-property-duplicate-field.svelte.ts	official-rejected
 svelte/rsvelte/pattern/module-script-is-strict-module-code.svelte.ts	official-rejected
 svelte/rsvelte/pattern/module-top-level-return.svelte.ts	official-rejected
 svelte/runed/packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts	mismatch

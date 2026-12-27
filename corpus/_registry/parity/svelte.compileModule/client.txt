@@ -1,4 +1,4 @@
-# svelte.compileModule/client: 5944 match
+# svelte.compileModule/client: 5946 match
 svelte/bits-ui/docs/src/lib/utils/use-toc.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/utils/key.svelte.ts	mismatch
 svelte/networking-toolbox/src/lib/composables/useValidation.svelte.ts	mismatch
@@ -181,7 +181,6 @@ svelte/typescript/classes/classDeclarations/classAndVariableWithSameName.svelte.
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendingOptionalChain.svelte.ts	refused
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendsItselfIndirectly2.svelte.ts	missing
 svelte/typescript/classes/classStaticBlock/classStaticBlock20.svelte.ts	refused
-svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorParameterProperties2.svelte.ts	unexpected
 svelte/typescript/classes/constructorDeclarations/superCalls/derivedClassConstructorWithoutSuperCall.svelte.ts	js-equivalent
 svelte/typescript/classes/constructorDeclarations/superCalls/superCallInConstructorWithNoBaseType.svelte.ts	js-equivalent
 svelte/typescript/classes/members/privateNames/privateNameEnum.svelte.ts	js-equivalent

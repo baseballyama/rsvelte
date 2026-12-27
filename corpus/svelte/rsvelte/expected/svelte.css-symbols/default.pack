@@ -5743,6 +5743,8 @@
 []
 === 2 pattern/matrix/whitespace-comments/two-adjacent-root.svelte	symbols.json
 []
+=== 2 pattern/module-script-export-of-erased-type.svelte	symbols.json
+[]
 === 2 pattern/nested-derived-shadows-prop.svelte	symbols.json
 []
 === 2 pattern/optional-chain-type-boundary.svelte	symbols.json
