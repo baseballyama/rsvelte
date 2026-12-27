@@ -1,5 +1,15 @@
 # @rsvelte/rsvelte
 
+## 0.14.0
+
+### Patch Changes
+
+- 01b6df7: `typecheck` reads a JavaScript component that TypeScript does not load as svelte-check does. It has the type your `declare module '*.svelte'` declares, or `any`. Checked JavaScript now reports TS7016 for such a component in a comment such as `/** @import C from "./C.svelte" */` too. JavaScript that `checkJs` does not check no longer reports it.
+- 789f7da: `typecheck` reports TS2665 for a `declare module "…"` that augments an untyped component, as svelte-check does.
+- 06a3d8c: `typecheck` loads the JavaScript components TypeScript loads. With `allowJs` a linked package's component keeps its type where the package's own files import it. Without `allowJs` and `noImplicitAny` a component outside `include` is `any`.
+- 9da722a: `typecheck` reports no TS7016 for the import of an untyped component that `@ts-ignore`, `@ts-expect-error` or `@ts-nocheck` silences.
+- b4b6e5e: `typecheck` accepts enums, namespaces, ambient modules and parameter properties in a TypeScript script that your Svelte config turns into JavaScript first. That is the case with `vitePreprocess({ script: true })`, with `svelte-preprocess`, or with no Svelte config at all.
+
 ## 0.13.0
 
 ### Patch Changes

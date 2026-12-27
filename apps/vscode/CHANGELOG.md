@@ -1,5 +1,20 @@
 # rsvelte
 
+## 0.14.0
+
+### Minor Changes
+
+- 549541e: `rsvelte lsp` completes the custom properties of global style sheets in the style sheet of a component, as `var(--name)`. `svelte.plugin.css.globals` names the files, such as `src/app.css,src/theme/**/*.css`.
+- afcf7ff: `rsvelte lsp` puts an import in a new `<script>` when a component has none. Before, the import went into the markup and broke it. `svelte.plugin.svelte.defaultScriptLanguage` set to `ts` makes that script TypeScript, for "Extract Component" too.
+- 3940d01: `rsvelte lsp` completes the props of a component in its tag, and the values of a prop in quotes, as in `<Button kind="" />`.
+- 0857ddb: `rsvelte lsp` completes Svelte's blocks and tags, such as `{#if}` and `{@html}`, and shows what each does on hover. It also completes event modifiers and `@component` comments. `svelte.plugin.svelte.completions.enable` and `svelte.plugin.svelte.hover.enable` turn this off.
+
+### Patch Changes
+
+- 273321f: `rsvelte lsp` completes in markup that does not parse yet, such as `{user.}`, `{}` or `<Butt`. Before, one unfinished tag or expression stopped the completions from TypeScript in the whole markup.
+- a2e3064: `rsvelte lsp` offers names to import at the end of a word typed in the markup, such as `{format}` or `<Button />`. Before, it offered them only inside the word.
+- 0f7d620: `rsvelte lsp` no longer hangs now and then when the editor stops it, for example right after it started.
+
 ## 0.13.0
 
 ### Minor Changes
