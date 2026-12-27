@@ -4,7 +4,7 @@ use oxc_ast::AstKind;
 use oxc_ast::ast::{
     Argument, ExportSpecifier, IdentifierReference, ModuleExportName, Program, Statement,
 };
-use oxc_semantic::{ScopeId, Scoping, SymbolId};
+use oxc_semantic::{ScopeId, Scoping, SymbolFlags, SymbolId};
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
@@ -250,12 +250,16 @@ pub(super) fn check_exports(
     // Per snippet name: whether a top-level snippet of that name is hoisted.
     let mut snippets: Option<FxHashMap<&str, bool>> = None;
     let nodes = res.semantic().nodes();
+    // Upstream's stripping removes a type, an ambient declaration and a type-only import first.
     let declares = |symbol| {
-        unit.binds_import_alias()
-            || !matches!(
-                nodes.kind(scoping.symbol_declaration(symbol)),
-                AstKind::TSImportEqualsDeclaration(_)
-            )
+        let flags = scoping.symbol_flags(symbol);
+        flags.intersects(SymbolFlags::Value | SymbolFlags::Import)
+            && !flags.contains(SymbolFlags::Ambient)
+            && (unit.binds_import_alias()
+                || !matches!(
+                    nodes.kind(scoping.symbol_declaration(symbol)),
+                    AstKind::TSImportEqualsDeclaration(_)
+                ))
     };
     for (specifier, local) in undefined_exports(javascript.get_program(module), scoping, declares) {
         let snippets = snippets.get_or_insert_with(|| {
