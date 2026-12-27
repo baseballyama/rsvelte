@@ -76,3 +76,14 @@ fn a_script_attribute_value_without_its_closing_quote_drops_its_last_character()
     assert!(json.contains(r#""value":[{"start":14,"end":15,"type":"Text","raw":"t","data":"t"}]"#));
     parse("<script lang= \"ts\"></script>", false).expect("whitespace may follow the `=`");
 }
+
+#[test]
+fn parse_has_stack_for_deep_markup() {
+    let deep = || {
+        let source = format!("{}{}", "<div>".repeat(10_000), "</div>".repeat(10_000));
+        assert!(syntax_tree(&source).starts_with('{'));
+    };
+    // Rust's default stack, whatever `RUST_MIN_STACK` says.
+    let thread = std::thread::Builder::new().stack_size(2 << 20).spawn(deep);
+    thread.expect("a thread").join().expect("no panic");
+}
