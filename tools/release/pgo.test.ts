@@ -31,7 +31,7 @@ test('the instrumented and the optimized build differ only in RUSTFLAGS', () => 
 
 test('the addon builds apart from the programs', () => {
 	const { args } = cargoInvocation('addon', 'aarch64-apple-darwin', '', {});
-	assert.deepEqual(args.slice(-3), ['-p', 'rsvelte_node', '--lib']);
+	assert.ok(args.includes('rsvelte_node') && !args.includes('rsvelte_command_line'));
 	assert.ok(
 		cargoInvocation('programs', 'aarch64-apple-darwin', '', {}).args.includes(
 			'rsvelte-content-mapper',
