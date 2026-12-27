@@ -8,6 +8,8 @@ use rsvelte_typescript_check::{TypeScriptDocument, TypeScriptView};
 use rsvelte_typescript_semantic::Resolved;
 use rsvelte_typescript_tree::Parsed;
 
+mod static_constructors;
+
 fn registry() -> Registry {
     let mut registry = Registry::new();
     rsvelte_typescript_compile::register(&mut registry);

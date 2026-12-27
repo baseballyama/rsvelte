@@ -1,4 +1,4 @@
-# ts.compile/default: 10216 match
+# ts.compile/default: 10218 match
 svelte/appwrite-console/src/lib/helpers/backups.ts	mismatch
 svelte/appwrite-console/src/lib/helpers/files.ts	mismatch
 svelte/appwrite-console/src/lib/helpers/onboarding.ts	mismatch
@@ -445,7 +445,6 @@ svelte/threlte/packages/core/src/lib/context/fragments/renderer.svelte.ts	mismat
 svelte/threlte/packages/core/src/lib/frame-scheduling/DAG.ts	mismatch
 svelte/threlte/packages/extras/src/lib/components/InstancedSprite/instancedSpriteUtils.ts	mismatch
 svelte/threlte/packages/xr/src/lib/internal/setupInputSources.ts	mismatch
-svelte/typescript/ambient/ambientErrors.svelte.ts	mismatch
 svelte/typescript/async/es2017/await_incorrectThisType.svelte.ts	refused
 svelte/typescript/async/es6/asyncInterface_es6.svelte.ts	refused
 svelte/typescript/async/es6/asyncModule_es6.svelte.ts	refused

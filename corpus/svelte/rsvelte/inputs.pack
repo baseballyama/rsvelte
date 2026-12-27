@@ -49837,6 +49837,10 @@ export class Counter {
 	async public load() {}
 }
 
+=== 45 pattern/module-declare-function-body-semicolon.svelte.ts	svelte-module-ts	runes	-
+declare function f() {};
+export const z = 1;
+
 === 48 pattern/module-declare-module.svelte.ts	svelte-module-ts	runes	-
 declare module "m" {
 	export const a: number;

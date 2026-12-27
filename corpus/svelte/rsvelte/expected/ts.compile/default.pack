@@ -459,6 +459,10 @@ export class Counter {
     async load() { }
 }
 
+=== 22 pattern/module-declare-function-body-semicolon.svelte.ts	js
+;
+export const z = 1;
+
 === 14 pattern/module-declare-module.svelte.ts	js
 "use strict";
 

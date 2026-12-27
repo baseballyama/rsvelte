@@ -30962,6 +30962,9 @@ Rule: "svelte/consistent-selector-style"
 
 === 0 pattern/module-class-modifier-orders.svelte.ts	lint.txt
 
+=== 83 pattern/module-declare-function-body-semicolon.svelte.ts	lint.txt
+1:0 - - "Parsing error: An implementation cannot be declared in ambient contexts."
+
 === 0 pattern/module-declare-module.svelte.ts	lint.txt
 
 === 58 pattern/module-declare-namespace.svelte.ts	lint.txt
