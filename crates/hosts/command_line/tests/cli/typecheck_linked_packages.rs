@@ -243,3 +243,36 @@ fn typecheck_keeps_what_a_specifier_means_in_each_package() {
     let report = text(&project.rsvelte_in("app", &["typecheck"]).stdout);
     assert!(!report.contains("use.ts"), "{report}");
 }
+
+/// The markup's `import()` loads `lib/f.ts` only until `#d` has the meaning `lib` gives it. The
+/// type of another package's module reads as before.
+#[test]
+fn typecheck_ends_where_an_import_changes_the_files_it_reaches() {
+    let project = linked(
+        "",
+        &[
+            (
+                "app/package.json",
+                r##"{"name":"app","type":"module","imports":{"#d":"./lib/f.ts","#t":"dep/t.ts"}}"##,
+            ),
+            (
+                "app/lib/package.json",
+                r##"{"name":"lib","type":"module","imports":{"#d":"dep/C.svelte"}}"##,
+            ),
+            ("app/lib/f.ts", "export { default } from '#d';\n"),
+            (
+                "app/src/App.svelte",
+                "{#await import('#d')}<p>text</p>{/await}\n",
+            ),
+            (
+                "app/src/use.ts",
+                "import type { T } from '#t';\nexport const t: T = { a: 'x' };\n",
+            ),
+            ("dep/package.json", r#"{"name":"dep","type":"module"}"#),
+            ("dep/C.svelte", "<p>text</p>\n"),
+            ("dep/t.ts", "export interface T { a: number }\n"),
+        ],
+    );
+    let report = text(&project.rsvelte_in("app", &["typecheck"]).stdout);
+    assert!(report.contains("use.ts(2,23): error TS2322"), "{report}");
+}

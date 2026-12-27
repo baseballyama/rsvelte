@@ -4,6 +4,7 @@
 
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
@@ -46,18 +47,19 @@ pub(super) fn open(
     };
     let (roots, own) = (project.root_files.clone(), project.paths.clone());
     let mut packages = Packages::default();
-    let mut ambiguous = BTreeSet::new();
+    let mut known = BTreeMap::new();
     let mut added = BTreeMap::new();
-    // A component that loads may import another one so.
+    // A component that loads may import another one so. A use stays known when `paths` makes its
+    // file leave the program, so the rounds end.
     while let Some(project) = opened.first() {
         let files = session.source_file_names(project)?;
-        let uses = packages.uses(&files, layer, reading);
-        let found = components(session, configs[0], layer, reading, &uses)?;
-        ambiguous.extend(two_meanings(&uses, &found));
-        let components: BTreeMap<String, PathBuf> = (uses.into_iter().zip(found))
-            .filter(|((specifier, _), _)| !ambiguous.contains(specifier))
-            .filter_map(|((specifier, _), path)| Some((specifier, path?)))
-            .collect();
+        let mut uses = packages.uses(&files, layer, reading);
+        uses.retain(|new| !known.contains_key(new));
+        if uses.is_empty() {
+            break;
+        }
+        known.extend(components(session, configs[0], layer, reading, uses)?);
+        let components = with_one_meaning(&known);
         if components == added {
             break;
         }
@@ -72,27 +74,25 @@ pub(super) fn open(
     Ok((opened, added.into_values().collect()))
 }
 
-/// A specifier and the directory of the package that imports it.
-type Use = (String, Rc<Path>);
+/// A specifier, and the file that asks the checker about it as the files that import it do.
+type Use = (String, PathBuf);
 
-/// The component of another package that each of `uses` reaches, as the checker says of files that
-/// import only these.
+/// The component of another package that each of `uses` reaches, if any, as the checker says of
+/// files that import only these.
 fn components(
     session: &mut Session,
     config: &Path,
     layer: &mut Layer,
     reading: &Reading<'_>,
-    uses: &BTreeSet<Use>,
-) -> Result<Vec<Option<PathBuf>>, String> {
-    if uses.is_empty() {
-        return Ok(Vec::new());
-    }
+    uses: BTreeSet<Use>,
+) -> Result<BTreeMap<Use, Option<PathBuf>>, String> {
     let mut probes: BTreeMap<PathBuf, String> = BTreeMap::new();
-    for (specifier, package) in uses {
-        let text = probes.entry(package.join(PROBE)).or_default();
+    for (specifier, probe) in &uses {
         let mut import = StructuredDataWriter::new(false);
         import.write_string(specifier);
-        text.extend(["export * from ", &import.finish(), ";\n"]);
+        // TypeScript 7 panics on an import of a value from `x.ts` by such a specifier.
+        let text = probes.entry(probe.clone()).or_default();
+        text.extend(["export type * from ", &import.finish(), ";\n"]);
     }
     let files: Vec<PathBuf> = probes.keys().cloned().collect();
     let config = config.with_file_name(PROBE_CONFIG);
@@ -109,32 +109,35 @@ fn components(
     let asked: Vec<&Path> = files.iter().map(PathBuf::as_path).collect();
     let found = session.diagnostics(project, DiagnosticKind::Semantic, Some(&asked))?;
     session.release(project.snapshot)?;
-    let reached: HashMap<(&str, &Path), &Path> = (found.iter())
-        .filter(|found| found.code == NEEDS_OPTION)
-        .filter_map(|found| {
-            let (specifier, path) = resolution(&found.text)?;
-            Some(((specifier, found.file_name.as_deref()?.parent()?), path))
-        })
-        .filter(|(_, path)| (reading.reader)(path).is_some())
-        .collect();
-    Ok((uses.iter())
-        .map(|(specifier, package)| reached.get(&(specifier.as_str(), &**package)))
-        .map(|path| path.map(|path| (*path).to_owned()))
-        .collect())
+    let mut components: BTreeMap<Use, Option<PathBuf>> =
+        uses.into_iter().map(|asked| (asked, None)).collect();
+    for found in found.into_iter().filter(|found| found.code == NEEDS_OPTION) {
+        if let Some((specifier, path)) = resolution(&found.text)
+            && let Some(probe) = found.file_name
+            && (reading.reader)(path).is_some()
+        {
+            components.insert((specifier.to_owned(), probe), Some(path.to_owned()));
+        }
+    }
+    Ok(components)
 }
 
-/// The file that imports the specifiers of a package, in its directory, and the project of these.
-const PROBE: &str = ".rsvelte.imports.ts";
+/// The start of a [`Use`]'s file name, in the directory of the package that imports.
+const PROBE: &str = ".rsvelte.imports.";
 const PROBE_CONFIG: &str = ".rsvelte.imports.json";
 
-/// The specifiers that two packages of `uses` give different files in `found`. `paths` holds for
-/// the whole project, so it can say only one of them.
-fn two_meanings(uses: &BTreeSet<Use>, found: &[Option<PathBuf>]) -> Vec<String> {
-    // The uses are in the order of their specifiers.
-    (uses.iter().zip(found))
-        .zip(uses.iter().zip(found).skip(1))
-        .filter(|(((one, _), first), ((other, _), second))| one == other && first != second)
-        .map(|(((specifier, _), _), _)| specifier.clone())
+/// The component of each specifier of `known` that reaches the same one in all its uses: `paths`
+/// holds for the whole project.
+fn with_one_meaning(known: &BTreeMap<Use, Option<PathBuf>>) -> BTreeMap<String, PathBuf> {
+    let mut meanings: BTreeMap<&str, Option<&PathBuf>> = BTreeMap::new();
+    for ((specifier, _), component) in known {
+        meanings
+            .entry(specifier)
+            .and_modify(|first| *first = first.filter(|first| Some(*first) == component.as_ref()))
+            .or_insert(component.as_ref());
+    }
+    (meanings.into_iter())
+        .filter_map(|(specifier, component)| Some((specifier.to_owned(), component?.clone())))
         .collect()
 }
 
@@ -189,10 +192,15 @@ impl Packages {
         let mut uses = BTreeSet::new();
         let mut crosses = false;
         for (file, package) in &files {
+            // `.mts` and `.cts` read their own conditions of `imports`.
+            let extension = (file.extension().and_then(OsStr::to_str))
+                .filter(|extension| ["mts", "cts"].contains(extension))
+                .unwrap_or("ts");
+            let probe = package.directory.join(format!("{PROBE}{extension}"));
             for import in imports_of(file, layer, reading) {
                 if import.specifier.starts_with('#') {
                     crosses |= package.takes_from_another(&import.specifier);
-                    uses.insert((import.specifier, Rc::clone(&package.directory)));
+                    uses.insert((import.specifier, probe.clone()));
                 }
             }
         }
@@ -226,7 +234,7 @@ fn imports_of(file: &Path, layer: &Layer, reading: &Reading<'_>) -> Vec<Import> 
 }
 
 struct Package {
-    directory: Rc<Path>,
+    directory: PathBuf,
     imports: HashMap<String, Target>,
 }
 
