@@ -21,6 +21,7 @@ mod language_server_fixes;
 mod language_server_imports;
 mod language_server_plugins;
 mod language_server_snippets;
+mod language_server_stop;
 mod language_server_svelte;
 mod language_server_sveltekit;
 mod language_server_symbols;
