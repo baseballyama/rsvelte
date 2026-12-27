@@ -517,7 +517,7 @@ fn untyped_store(
     store: &Path,
 ) -> Result<Option<PathBuf>, String> {
     if kind != UntypedJavaScript::Unselected {
-        untyped::drop_loaded(req, modules, external);
+        untyped::drop_loaded(req, paths, modules, external);
     }
     let all = kind == UntypedJavaScript::All;
     let untyped = mapped::untyped_store(req, root, paths, (external, all), store.to_owned())?;

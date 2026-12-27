@@ -20,8 +20,25 @@ pub fn reads_as_javascript(text: &str) -> bool {
     parse(text).is_ok_and(|component| component.script.is_some() && !component.typescript)
 }
 
-/// The projection of the component `source`, as the check stores one.
-pub fn write_transform(source: &str, output: &mut StructuredDataWriter) {
+/// The modules the scripts of a component with this text name.
+pub(crate) fn imports(text: &str) -> Vec<rsvelte_typescript_check::Import> {
+    parse(text).map_or_else(
+        |_| Vec::new(),
+        |component| {
+            let program = component.javascript.get_program(component.program);
+            rsvelte_typescript_check::imports(program, text)
+        },
+    )
+}
+
+/// The projection of the component `source`, as the check stores one, or an `any` export where an
+/// import of it is `untyped`.
+pub fn write_transform(source: &str, untyped: bool, output: &mut StructuredDataWriter) {
+    if untyped {
+        output.begin_object().key("extension").write_string(".js");
+        output.key("text").write_string(UNTYPED).end_object();
+        return;
+    }
     let component = match parse(source) {
         Ok(component) => component,
         Err(error) => {

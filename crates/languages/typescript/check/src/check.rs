@@ -161,10 +161,16 @@ pub struct TypeScriptEnv {
     /// JavaScript, by the extension: the run asks of a file that is no document, such as a
     /// package's.
     pub javascript: Vec<(&'static str, ReadsAsJavaScript)>,
+    /// What a file of a mapped extension with a text imports, by the extension, for the same
+    /// files.
+    pub imports: Vec<(&'static str, ReadsImports)>,
 }
 
 /// Whether a language reads a file with this text as JavaScript.
 pub type ReadsAsJavaScript = fn(&str) -> bool;
+
+/// The modules the scripts of a file with this text name.
+pub type ReadsImports = fn(&str) -> Vec<Import>;
 
 impl TypeScriptEnv {
     /// Whether an import of the file at `path` reads the declaration beside it instead.
@@ -204,12 +210,18 @@ impl TypeScriptEnv {
         merge_set(&mut self.include, &other.include);
         merge_set(&mut self.script_modules, &other.script_modules);
         merge_set(&mut self.declared, &other.declared);
-        for &(extension, reads) in &other.javascript {
-            if !self.javascript.iter().any(|&(held, _)| held == extension) {
-                self.javascript.push((extension, reads));
-            }
-        }
+        merge_first(&mut self.javascript, &other.javascript);
+        merge_first(&mut self.imports, &other.imports);
         Ok(())
+    }
+}
+
+/// Adds each entry of `other` whose key `own` lacks.
+fn merge_first<V: Copy>(own: &mut Vec<(&'static str, V)>, other: &[(&'static str, V)]) {
+    for &(key, value) in other {
+        if !own.iter().any(|&(held, _)| held == key) {
+            own.push((key, value));
+        }
     }
 }
 

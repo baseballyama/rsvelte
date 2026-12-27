@@ -105,9 +105,9 @@ pub(super) fn base_project(
         untyped,
         UntypedJavaScript::None | UntypedJavaScript::Packages
     ) {
-        let documents: HashSet<&PathBuf> = paths.iter().collect();
-        let beside = (selected.reached.iter()).filter(|file| !documents.contains(file));
-        untyped::drop_loaded_beside(beside, &mut selected.external);
+        let loaded = selected.reached.difference(&selected.external);
+        let loaded = loaded.chain(&project.root_files).cloned().collect();
+        untyped::drop_imported(req, paths, loaded, &mut selected.external);
     }
     let resolve = (req, paths, javascript);
     let modules = if selected.external.is_empty() {

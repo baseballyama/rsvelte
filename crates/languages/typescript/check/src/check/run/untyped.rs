@@ -272,18 +272,22 @@ pub(super) fn imports<'a>(
 /// else reaches it, and svelte-check reads only that import's resolution, not its link.
 pub(super) fn drop_loaded(
     req: &CheckRequest<'_>,
+    paths: &[PathBuf],
     modules: &[(usize, Vec<Option<PathBuf>>)],
     external: &mut HashSet<PathBuf>,
 ) {
+    let mut loaded = Vec::new();
     for (file, modules) in modules {
         for (CheckedImport { import, .. }, module) in req.imports[*file].iter().zip(modules) {
             if let Some(module) = module.as_deref().map(normalized)
                 && !searched(&import.specifier, &module)
+                && external.remove(&module)
             {
-                external.remove(&module);
+                loaded.push(module);
             }
         }
     }
+    drop_imported(req, paths, loaded, external);
 }
 
 /// Whether TypeScript reads an import of `specifier` that reaches `module` as a search of
@@ -430,7 +434,7 @@ pub(super) fn probe(root: &Path, overlay: &Path, base: &Path) -> [(PathBuf, Stri
             package_probe,
             format!(
                 "import untyped from '{}';\nexport const read: string = untyped;\n\
-                 export function implicit(any) {{}}\n",
+                 export function implicit(_any) {{}}\n",
                 PACKAGE_PROBE.1
             ),
         ),
@@ -520,7 +524,7 @@ pub(super) fn options_declaration(overlay: &Path) -> (PathBuf, String) {
 
 pub(super) mod ambient;
 mod loaded;
-pub(super) use loaded::drop_loaded_beside;
+pub(super) use loaded::drop_imported;
 
 #[cfg(test)]
 mod tests;
