@@ -29,6 +29,8 @@ pub struct Completion {
     pub kind: Kind,
     /// What an editor sorts it by, when not by its label.
     pub sort_text: Option<String>,
+    /// An editor chooses it in the list.
+    pub preselect: bool,
     /// What an editor matches the typed text against, when not its label.
     pub filter_text: Option<String>,
     /// Its text holds tab stops such as `$1`.
@@ -50,6 +52,7 @@ pub enum Kind {
     Value = 12,
     Keyword = 14,
     Snippet = 15,
+    Event = 23,
 }
 
 impl Kind {
@@ -393,6 +396,7 @@ fn plain(label: &str, kind: Kind, span: Span, new_text: String) -> Completion {
         label: label.to_owned(),
         kind,
         sort_text: None,
+        preselect: false,
         filter_text: None,
         snippet: false,
         span,

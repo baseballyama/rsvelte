@@ -10,7 +10,7 @@ use rsvelte_svelte_editor::folding::{self, FoldingKind};
 use rsvelte_svelte_editor::hover::{self, Contents};
 use rsvelte_svelte_editor::markup::Markup;
 use rsvelte_svelte_editor::stylesheet::hover::Marked;
-use rsvelte_svelte_editor::{stylesheet, symbols};
+use rsvelte_svelte_editor::{stylesheet, symbols, tags};
 use rsvelte_svelte_syntax::syntax_tree::Component;
 use tower_lsp_server::LanguageServer;
 use tower_lsp_server::gen_lsp_types::{
@@ -445,10 +445,17 @@ impl Svelte {
         self.answer(uri, |component, text| {
             let lines = super::convert::lines(text);
             let offset = lines.offset(at.position.line + 1, at.position.character)?;
-            // The official server asks its HTML part first, then its CSS part.
-            let markup = (plugins.markup.hover.enable)
-                .then(|| hover::hover(&Markup::new(component, text), text, offset, markdown))
-                .flatten();
+            // The official server asks its Svelte part first, then its HTML part and its CSS part.
+            let markup = (plugins.svelte.hover.enable)
+                .then(|| tags::hover(component, text, offset))
+                .flatten()
+                .or_else(|| {
+                    (plugins.markup.hover.enable)
+                        .then(|| {
+                            hover::hover(&Markup::new(component, text), text, offset, markdown)
+                        })
+                        .flatten()
+                });
             let (contents, span) = if let Some(found) = markup {
                 (markup_contents(found.contents), found.span)
             } else {
