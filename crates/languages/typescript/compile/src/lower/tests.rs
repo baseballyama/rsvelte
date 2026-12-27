@@ -367,3 +367,34 @@ fn an_enum_member_reads_a_later_constant_only_from_code_that_runs_later() {
         ),
     ]);
 }
+
+/// The scope that the lowering's scoping declares `name` in, by the flags of it and of each
+/// scope around it.
+fn declared_in(written: &str, name: &str) -> Vec<oxc_syntax::scope::ScopeFlags> {
+    let allocator = Allocator::default();
+    let mut program = Parser::new(&allocator, written, SourceType::ts())
+        .parse()
+        .program;
+    let scoping = super::lower(&allocator, &mut program).expect("an enum is lowered");
+    let symbol = (scoping.symbol_ids())
+        .find(|&symbol| scoping.symbol_name(symbol) == name)
+        .expect("the name is declared");
+    let scope = scoping.symbol_scope_id(symbol);
+    let flags = scoping.scope_ancestors(scope);
+    flags.map(|scope| scoping.scope_flags(scope)).collect()
+}
+
+#[test]
+fn an_enum_that_is_a_statement_body_is_declared_where_its_declaration_hoists_to() {
+    use oxc_syntax::scope::ScopeFlags;
+    // `var A` in the block leaves the name in the program.
+    assert_eq!(
+        declared_in("if (1) const enum A {}", "A"),
+        [ScopeFlags::Top]
+    );
+    // `let A` in the block declares it there.
+    assert_eq!(
+        declared_in("function f() { if (1) const enum A {} }", "A"),
+        [ScopeFlags::empty(), ScopeFlags::Function, ScopeFlags::Top]
+    );
+}
