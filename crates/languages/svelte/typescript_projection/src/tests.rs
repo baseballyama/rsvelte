@@ -249,6 +249,7 @@ fn a_style_sheet_error_does_not_stop_the_content_mapper() {
     crate::content_mapper::write_transform(
         "/p/App.svelte",
         "<script>let a = 1;</script><style>a { b: c; </style>",
+        false,
         &mut output,
     );
     let output = output.finish();

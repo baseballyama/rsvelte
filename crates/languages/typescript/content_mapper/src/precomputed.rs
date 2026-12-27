@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
@@ -48,6 +48,9 @@ impl Named {
 #[derive(Deserialize)]
 struct Store {
     files: HashMap<String, Projection>,
+    /// The files without a projection whose imports read as untyped JavaScript.
+    #[serde(default)]
+    untyped: HashSet<String>,
 }
 
 #[derive(Deserialize)]
@@ -93,7 +96,9 @@ pub fn serve_precomputed_or(
                 write_exports(&declaration, output);
                 return Ok(());
             }
-            return missing(input, output);
+            let untyped =
+                (named.store.as_ref()).is_some_and(|store| store.untyped.contains(input.file_name));
+            return missing(crate::Input { untyped, ..input }, output);
         };
         if projection.source != input.content {
             return Err("projection source does not match the native input".into());

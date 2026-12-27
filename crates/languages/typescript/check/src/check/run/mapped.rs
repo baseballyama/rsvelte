@@ -1,4 +1,4 @@
-use std::collections::{BTreeSet, HashSet};
+use std::collections::HashSet;
 use std::path::{Component, Path, PathBuf};
 
 use rsvelte_kernel::output::emitter::{Atom, Mapping};
@@ -144,12 +144,13 @@ pub(super) fn write_no_mappers(output: &mut StructuredDataWriter) {
 const UNTYPED: &str = "export default /** @type {any} */ (0);\n";
 
 /// The precomputed mapper's store: each content-mapped document's projection by checked path,
-/// with those at the paths of `untyped` read as untyped JavaScript.
-pub(super) fn store_json(
+/// with those at the paths of `untyped` read as untyped JavaScript, and the `packaged` components,
+/// which are no documents, that the mapper projects with an `any` default export.
+fn store_json(
     req: &CheckRequest<'_>,
     root: &Path,
     paths: &[PathBuf],
-    untyped: &HashSet<PathBuf>,
+    (untyped, packaged): (&HashSet<PathBuf>, &[&Path]),
 ) -> String {
     let mut output = StructuredDataWriter::new(false);
     output.begin_object().key("files").begin_object();
@@ -175,45 +176,44 @@ pub(super) fn store_json(
         let strings = [file.source.as_str(), text, file.generated_extension];
         entry(path, strings, &file.mappings, &file.atoms);
     }
-    let mut others: BTreeSet<&Path> = untyped.iter().map(PathBuf::as_path).collect();
-    for path in paths {
-        others.remove(path.as_path());
-    }
     // A stand-in reads as the script it is.
     for (path, StandIn { text, .. }) in req.stand_ins(root) {
-        let strings = if others.remove(path.as_path()) {
-            [text, UNTYPED, ".js"]
-        } else {
-            [text, text, ".ts"]
-        };
-        entry(&path, strings, &[], &[]);
+        entry(&path, [text, text, ".ts"], &[], &[]);
     }
-    // A component of a package is no document, and the mapper would project it as a typed one.
-    for path in others {
-        if let Ok(text) = std::fs::read_to_string(path) {
-            let source = text.strip_prefix('\u{feff}').unwrap_or(&text);
-            entry(path, [source, UNTYPED, ".js"], &[], &[]);
-        }
+    output.end_object().key("untyped").begin_array();
+    for path in packaged {
+        output.write_string(&paths::typescript(path));
     }
-    output.end_object().end_object();
+    output.end_array().end_object();
     output.finish()
 }
 
 /// The store to read where the components at the paths of `untyped` read as untyped JavaScript:
-/// `store` where there are none, else one beside it whose projections of them are
-/// [`UNTYPED`]. The mapper reads a store once per options, so this one has a name of its own.
+/// `store` where it already says so, else one beside it whose projections of the documents among
+/// them are [`UNTYPED`]. Where `all` JavaScript is untyped, the run declares it to the projections
+/// of the components that are no documents. The mapper reads a store once per options, so this one
+/// has a name of its own.
 pub(super) fn untyped_store(
     req: &CheckRequest<'_>,
     root: &Path,
     paths: &[PathBuf],
-    untyped: &HashSet<PathBuf>,
+    (untyped, all): (&HashSet<PathBuf>, bool),
     store: PathBuf,
 ) -> Result<PathBuf, String> {
-    if untyped.is_empty() {
+    let mut packaged: Vec<&Path> = Vec::new();
+    if !all && !untyped.is_empty() {
+        let stand_ins = req.stand_ins(root).map(|(path, _)| path);
+        let documents: HashSet<PathBuf> = paths.iter().cloned().chain(stand_ins).collect();
+        packaged.extend(
+            (untyped.iter().filter(|path| !documents.contains(*path))).map(PathBuf::as_path),
+        );
+        packaged.sort_unstable();
+    }
+    if packaged.is_empty() && !paths.iter().any(|path| untyped.contains(path)) {
         return Ok(store);
     }
     let path = store.with_file_name("projections-untyped.json");
-    std::fs::write(&path, store_json(req, root, paths, untyped))
+    std::fs::write(&path, store_json(req, root, paths, (untyped, &packaged)))
         .map_err(|e| format!("{}: {e}", path.display()))?;
     Ok(path)
 }
@@ -228,7 +228,7 @@ pub(super) fn write_mapper(
     root: &Path,
     paths: &[PathBuf],
 ) -> Result<PathBuf, String> {
-    std::fs::write(store, store_json(req, root, paths, &HashSet::new()))
+    std::fs::write(store, store_json(req, root, paths, (&HashSet::new(), &[])))
         .map_err(|e| format!("{}: {e}", store.display()))?;
     let package = support.join(super::MAPPER_PACKAGE);
     std::fs::create_dir_all(&package).map_err(|e| e.to_string())?;

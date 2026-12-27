@@ -80,6 +80,8 @@ pub struct Input<'a> {
     pub content: &'a str,
     /// The JSON of `contentMappers[].options` in the file's project, if any.
     pub options: Option<&'a str>,
+    /// Whether the host says an import of the file reads as untyped JavaScript.
+    pub untyped: bool,
 }
 
 /// Serves the protocol on `input` and `output` until the checker closes `input`; `transform`
@@ -115,6 +117,7 @@ fn serve_on(
                 file_name,
                 content,
                 options: options.as_deref().map(RawValue::get),
+                untyped: false,
             };
             if let Err(message) = transform(input, &mut response) {
                 response = response_to(&request.id);
