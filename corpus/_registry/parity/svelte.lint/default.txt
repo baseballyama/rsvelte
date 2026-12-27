@@ -1,4 +1,4 @@
-# svelte.lint/default: 41275 match
+# svelte.lint/default: 41290 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	js-equivalent
@@ -606,7 +606,6 @@ svelte/rsvelte/lint/block-lang/05-case-insensitive.svelte	js-equivalent
 svelte/rsvelte/lint/no-dupe-on-directives/16-cr-only-lineno.svelte	unexpected
 svelte/rsvelte/lint/no-dupe-use-directives/11-cr-only-lineno.svelte	unexpected
 svelte/rsvelte/lint/prefer-const/23-redeclared-let.svelte	js-equivalent
-svelte/rsvelte/pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	refused
 svelte/rsvelte/pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	unexpected
 svelte/rsvelte/pattern/css/a-markup-comment-right-after-a-rule.svelte	mismatch
 svelte/rsvelte/pattern/css/a-rule-between-markup-comment-tokens.svelte	mismatch
@@ -674,16 +673,10 @@ svelte/typescript/ambient/ambientErrors.svelte.ts	refused
 svelte/typescript/async/es2017/asyncArrowFunction/asyncArrowFunction5_es2017.svelte.ts	refused
 svelte/typescript/async/es2017/functionDeclarations/asyncFunctionDeclaration12_es2017.svelte.ts	refused
 svelte/typescript/async/es5/asyncArrowFunction/asyncArrowFunction5_es5.svelte.ts	refused
-svelte/typescript/async/es5/asyncClass_es5.svelte.ts	refused
 svelte/typescript/async/es5/asyncDeclare_es5.svelte.ts	mismatch
-svelte/typescript/async/es5/asyncGetter_es5.svelte.ts	refused
 svelte/typescript/async/es5/functionDeclarations/asyncFunctionDeclaration12_es5.svelte.ts	refused
 svelte/typescript/async/es6/asyncArrowFunction/asyncArrowFunction5_es6.svelte.ts	refused
 svelte/typescript/async/es6/asyncConstructor_es6.svelte.ts	refused
-svelte/typescript/async/es6/asyncEnum_es6.svelte.ts	refused
-svelte/typescript/async/es6/asyncInterface_es6.svelte.ts	refused
-svelte/typescript/async/es6/asyncModule_es6.svelte.ts	refused
-svelte/typescript/async/es6/asyncSetter_es6.svelte.ts	refused
 svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration12_es6.svelte.ts	refused
 svelte/typescript/classes/awaitAndYieldInProperty.svelte.ts	refused
 svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractAccessor.svelte.ts	refused
@@ -691,7 +684,6 @@ svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExte
 svelte/typescript/classes/classStaticBlock/classStaticBlock20.svelte.ts	refused
 svelte/typescript/classes/classStaticBlock/classStaticBlock7.svelte.ts	refused
 svelte/typescript/classes/members/privateNames/privateNameEnum.svelte.ts	refused
-svelte/typescript/decorators/class/constructor/decoratorOnClassConstructor1.svelte.ts	refused
 svelte/typescript/decorators/decoratorMetadata-jsdoc.svelte.ts	mismatch
 svelte/typescript/decorators/invalid/decoratorOnEnum.svelte.ts	refused
 svelte/typescript/decorators/invalid/decoratorOnFunctionDeclaration.svelte.ts	refused
@@ -738,11 +730,8 @@ svelte/typescript/expressions/unaryOperators/incrementOperator/incrementOperator
 svelte/typescript/expressions/unaryOperators/incrementOperator/incrementOperatorWithUnsupportedStringType.svelte.ts	refused
 svelte/typescript/externalModules/exportNonInitializedVariablesInIfThenStatementNoCrash1.svelte.ts	refused
 svelte/typescript/externalModules/topLevelAwaitErrors.2.svelte.ts	refused
-svelte/typescript/internalModules/moduleBody/invalidModuleWithStatementsOfEveryKind.svelte.ts	refused
-svelte/typescript/internalModules/moduleBody/invalidModuleWithVarStatements.svelte.ts	refused
 svelte/typescript/jsdoc/jsdocDisallowedInTypescript.svelte.ts	refused
 svelte/typescript/override/override7.svelte.ts	refused
-svelte/typescript/parser/ecmascript5/Accessors/parserAccessors10.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors5.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors6.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors7.svelte.ts	refused
@@ -770,8 +759,6 @@ svelte/typescript/parser/ecmascript5/IndexSignatures/parserIndexSignature11.svel
 svelte/typescript/parser/ecmascript5/IndexSignatures/parserIndexSignature2.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/IndexSignatures/parserIndexSignature3.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/IndexSignatures/parserIndexSignature6.svelte.ts	refused
-svelte/typescript/parser/ecmascript5/InterfaceDeclarations/parserInterfaceDeclaration3.svelte.ts	refused
-svelte/typescript/parser/ecmascript5/InterfaceDeclarations/parserInterfaceDeclaration4.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/InterfaceDeclarations/parserInterfaceDeclaration6.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/MemberAccessorDeclarations/parserMemberAccessorDeclaration10.svelte.ts	mismatch
 svelte/typescript/parser/ecmascript5/MemberAccessorDeclarations/parserMemberAccessorDeclaration12.svelte.ts	refused
@@ -783,8 +770,6 @@ svelte/typescript/parser/ecmascript5/ModuleDeclarations/parserModuleDeclaration1
 svelte/typescript/parser/ecmascript5/ObjectTypes/parserObjectType6.svelte.ts	mismatch
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList1.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList7.svelte.ts	mismatch
-svelte/typescript/parser/ecmascript5/Protected/Protected1.svelte.ts	refused
-svelte/typescript/parser/ecmascript5/Protected/Protected2.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/RegressionTests/parser509618.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Statements/parserES5ForOfStatement20.svelte.ts	mismatch
 svelte/typescript/parser/ecmascript5/Statements/parserES5ForOfStatement5.svelte.ts	mismatch

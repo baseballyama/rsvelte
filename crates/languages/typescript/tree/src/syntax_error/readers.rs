@@ -8,7 +8,8 @@ use oxc_parser::{Kind, Token};
 
 use super::typescript_eslint::{checks, thrown};
 use super::{
-    SyntaxError, TYPESCRIPT_ESLINT_UNCHECKED, Unreserved, UnreservedWords, typescript_eslint_check,
+    SyntaxError, TYPESCRIPT_ESLINT_UNCHECKED, TypescriptEslintAt, Unreserved, UnreservedWords,
+    typescript_eslint_check,
 };
 use crate::acorn_grammar::bodies;
 use crate::{ProgramIdentifier, Tree};
@@ -308,8 +309,17 @@ impl Reader {
             .collect::<Option<Vec<u32>>>()?;
         match self {
             Self::TypescriptEstree => {
-                if codes.iter().any(|&code| thrown(code)) {
+                let through = |error: &&SyntaxError| {
+                    error.typescript_eslint_at == TypescriptEslintAt::Through
+                };
+                let throws =
+                    |(error, &code): (&&SyntaxError, &u32)| !through(error) && thrown(code);
+                if errors.iter().zip(&codes).any(throws) {
                     return Some(true);
+                }
+                // It reads on with a tree that leaves out what it let through.
+                if errors.iter().any(through) {
+                    return None;
                 }
                 let passes = |code: u32| {
                     checks(code)

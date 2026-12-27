@@ -7,6 +7,7 @@ use std::sync::Arc;
 use rsvelte_kernel::computation::database::DocumentContext;
 use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_kernel::diagnostics::Diagnostic;
+use rsvelte_kernel::performance::stack::for_text;
 use rsvelte_kernel::source::document::{Document, DocumentError};
 use rsvelte_kernel::source::positions::{LineBreaks, Span};
 use rsvelte_plugin_interface::Function;
@@ -109,6 +110,10 @@ pub struct Stylesheet {
 /// The first [`Diagnostic`]: what the official compiler rejects, or what this port does not
 /// handle yet.
 pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, Diagnostic> {
+    for_text(source.len(), || compile_component(source, options))
+}
+
+fn compile_component(source: &str, options: &CompileOptions) -> Result<CompileResult, Diagnostic> {
     let mut registry = Registry::new();
     crate::register(&mut registry);
     let configuration = Arc::new(Configuration {
@@ -157,6 +162,13 @@ pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, 
 /// The first [`Diagnostic`]: what the official compiler rejects, or what this port does not
 /// handle yet.
 pub fn compile_module(
+    source: &str,
+    options: &ModuleCompileOptions,
+) -> Result<CompileResult, Diagnostic> {
+    for_text(source.len(), || compile_javascript(source, options))
+}
+
+fn compile_javascript(
     source: &str,
     options: &ModuleCompileOptions,
 ) -> Result<CompileResult, Diagnostic> {
