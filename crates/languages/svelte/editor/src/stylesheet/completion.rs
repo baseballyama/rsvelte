@@ -340,7 +340,8 @@ impl<'a> Completion<'a> {
         let end_snippet = !colon || (!semicolon && self.offset >= range.end_offset);
         for property in facts::properties() {
             let entry = &property.entry;
-            let mut insert = entry.name.to_owned();
+            let name = entry.name();
+            let mut insert = name.to_owned();
             if !colon {
                 insert.push_str(": ");
             }
@@ -348,12 +349,8 @@ impl<'a> Completion<'a> {
                 insert.push_str("$0;");
             }
             let documentation = self.documentation(entry);
-            let prefix = if entry.name.starts_with('-') {
-                'x'
-            } else {
-                'd'
-            };
-            let item = self.push(entry.name, ItemKind::Property, range, Some(insert));
+            let prefix = if name.starts_with('-') { 'x' } else { 'd' };
+            let item = self.push(name, ItemKind::Property, range, Some(insert));
             item.documentation = documentation;
             item.deprecated = entry.deprecated;
             item.retrigger = !colon;
@@ -465,7 +462,7 @@ impl<'a> Completion<'a> {
         let range = self.range(None);
         for entry in facts::at_rules() {
             let documentation = self.documentation(entry);
-            let item = self.push(entry.name, ItemKind::Keyword, range, None);
+            let item = self.push(entry.name(), ItemKind::Keyword, range, None);
             item.documentation = documentation;
             item.deprecated = entry.deprecated;
         }
@@ -495,18 +492,19 @@ impl<'a> Completion<'a> {
             (facts::pseudo_elements(), "::-"),
         ] {
             for entry in entries {
-                let insert = move_cursor_inside_parentheses(entry.name);
+                let name = entry.name();
+                let insert = move_cursor_inside_parentheses(name);
                 let documentation = self.documentation(entry);
-                let item = self.push(entry.name, ItemKind::Function, range, insert);
+                let item = self.push(name, ItemKind::Function, range, insert);
                 item.documentation = documentation;
                 item.deprecated = entry.deprecated;
-                if entry.name.starts_with(vendor) {
+                if name.starts_with(vendor) {
                     item.sort_text = Some("x".to_owned());
                 }
             }
         }
         if !nested {
-            for tag in facts::TAG_NAMES.iter().chain(facts::SVG_ELEMENTS) {
+            for tag in facts::names(facts::TAG_NAMES).chain(facts::names(facts::SVG_ELEMENTS)) {
                 self.push(tag, ItemKind::Keyword, range, None);
             }
         }

@@ -9,7 +9,7 @@ use super::{COMPLETE, Shape};
 use crate::release::language_server::rpc::{Id, Message};
 
 /// The URI of the document a request is on, if it names one.
-pub(super) fn document_of(request: &Message) -> Option<String> {
+pub(in crate::release::language_server) fn document_of(request: &Message) -> Option<String> {
     #[derive(Deserialize)]
     #[serde(rename_all = "camelCase")]
     struct On {

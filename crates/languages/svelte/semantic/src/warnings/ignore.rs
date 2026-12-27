@@ -97,7 +97,7 @@ pub(super) fn extract(
                     format!("`{word}` is no longer valid — please use `{replacement}` instead");
                 warning("legacy_code", &message, span)
             } else {
-                let message = fuzzymatch(word, codes).map_or_else(
+                let message = fuzzymatch(word, codes.iter().copied()).map_or_else(
                     || format!("`{word}` is not a recognised code"),
                     |suggestion| {
                         format!("`{word}` is not a recognised code (did you mean `{suggestion}`?)")

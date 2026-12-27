@@ -3,8 +3,22 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { Packed } from './packed.ts';
+
 const version = (installed: string): string =>
 	JSON.parse(readFileSync(path.join(installed, 'package.json'), 'utf8')).version;
+
+/** A module of one table sorted by name, `NAMES`, and the `STRINGS` its names point into. */
+const table = (header: string, type: string, rows: [string, string][]): string => {
+	const packed = new Packed();
+	const lines = rows.map(([name, value]) => `    (${packed.text(name)}, ${value}),\n`).join('');
+	return [
+		header,
+		`use rsvelte_kernel::source::packed::{Strings, Text};\n${type.startsWith('Global') ? '\nuse crate::globals::Global;\n' : ''}`,
+		`pub(crate) static NAMES: &[(Text, ${type})] = &[\n${lines}];\n`,
+		packed.strings('pub(crate)'),
+	].join('\n');
+};
 
 // `oracle globals`: vendor ESLint's builtins and `globals.browser`, which eslint-plugin-svelte's
 // tests declare, and the TypeScript library names typescript-eslint declares, from the versions
@@ -27,7 +41,11 @@ export async function main(): Promise<void> {
 	mkdirSync(directory, { recursive: true });
 	writeFileSync(
 		path.join(directory, 'globals.rs'),
-		`// eslint ${version(eslint)}, globals ${version(globals)}\n[\n${names.map((name) => `    (${JSON.stringify(name)}, ${rows.get(name)}),`).join('\n')}\n]\n`,
+		table(
+			`// eslint ${version(eslint)}, globals ${version(globals)}\n`,
+			'Global',
+			names.map((name) => [name, rows.get(name)!]),
+		),
 	);
 	// typescript-eslint's scope manager declares the library of `lib: ['esnext']`, its default
 	// without a program; the first declaration of a name decides whether it is a value too.
@@ -55,7 +73,11 @@ export async function main(): Promise<void> {
 		.toSorted(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0));
 	writeFileSync(
 		path.join(directory, 'typescript_library.rs'),
-		`// @typescript-eslint/scope-manager ${version(scopeManager)}\n[\n${library.map(([name, value]) => `    (${JSON.stringify(name)}, ${value}),`).join('\n')}\n]\n`,
+		table(
+			`// @typescript-eslint/scope-manager ${version(scopeManager)}\n`,
+			'bool',
+			library.map(([name, value]) => [name, String(value)]),
+		),
 	);
 	copyFileSync(
 		path.join(scopeManager, 'LICENSE'),

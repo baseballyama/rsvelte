@@ -5,7 +5,8 @@
 use std::collections::HashMap;
 use std::fmt::Write as _;
 
-use messages::{cancellation, cancelled, document_of, is_complete, joined, lend};
+pub(super) use messages::document_of;
+use messages::{cancellation, cancelled, is_complete, joined, lend};
 use serde::Deserialize;
 use serde_json::value::RawValue;
 use tokio::io::{AsyncRead, AsyncWrite, BufReader};
