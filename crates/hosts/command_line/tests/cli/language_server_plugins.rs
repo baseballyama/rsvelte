@@ -367,3 +367,44 @@ fn abbreviations_expand_in_the_markup_as_the_editor_sets_emmet() {
     assert_eq!(expansions(&list), Vec::new());
     assert_eq!(client.exit(), Some(0));
 }
+
+#[test]
+fn abbreviations_expand_in_a_style_sheet_that_does_not_parse_yet() {
+    let root = Scratch::new(&[("src/App.svelte", "")]);
+    let file = root.join("src/App.svelte");
+    let mut client = editor(&root, &json!({}));
+    client.open(&file, "");
+    let labels = |list: &Value| -> Vec<String> {
+        (list["items"].as_array().into_iter().flatten())
+            .filter_map(|item| Some(item["label"].as_str()?.to_owned()))
+            .collect()
+    };
+    let margin = [("margin: 10px;", "margin: 10px;")];
+    let list = offered(&mut client, &file, "<style>p { m10\n}</style>", None);
+    assert_eq!(expansions(&list), margin);
+    assert_eq!(list["isIncomplete"], json!(true));
+    let own = labels(&list);
+    assert!(own.contains(&"color".to_owned()), "{list}");
+    assert_eq!(own.last().map(String::as_str), Some("margin: 10px;"));
+    // The sheet's own completions have no such trigger, and Emmet's abbreviations do.
+    let list = offered(&mut client, &file, "<style>p { m10+\n}</style>", Some("+"));
+    assert!(!labels(&list).contains(&"color".to_owned()), "{list}");
+
+    let scss = "<style lang=\"scss\">p { m10\n}</style>";
+    let list = offered(&mut client, &file, scss, None);
+    assert_eq!(expansions(&list), margin);
+    assert_eq!(labels(&list).len(), 1, "no completion but Emmet's in SCSS");
+
+    client.settings["emmet"] = json!({ "excludeLanguages": ["scss"] });
+    reread(&mut client);
+    let list = offered(&mut client, &file, scss, None);
+    assert_eq!(expansions(&list), Vec::new());
+
+    let off = json!({ "css": { "completions": { "emmet": false } } });
+    client.settings["svelte.plugin"] = off;
+    reread(&mut client);
+    let list = offered(&mut client, &file, "<style>p { m10\n}</style>", None);
+    assert_eq!(expansions(&list), Vec::new());
+    assert!(labels(&list).contains(&"color".to_owned()), "{list}");
+    assert_eq!(client.exit(), Some(0));
+}

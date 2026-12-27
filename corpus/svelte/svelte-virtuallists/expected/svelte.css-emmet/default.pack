@@ -1,0 +1,51 @@
+# rsvelte pack 1
+=== 0 src/comp/Button.svelte	emmet.txt
+
+=== 0 src/comp/Contents.svelte	emmet.txt
+
+=== 0 src/comp/ExampleArea.svelte	emmet.txt
+
+=== 0 src/comp/Highlighted.svelte	emmet.txt
+
+=== 0 src/comp/PrerenderedArea.svelte	emmet.txt
+
+=== 0 src/comp/RTLToggle.svelte	emmet.txt
+
+=== 0 src/comp/Ripple.svelte	emmet.txt
+
+=== 0 src/comp/TextAreaAutosize.svelte	emmet.txt
+
+=== 0 src/comp/ToggleButton.svelte	emmet.txt
+
+=== 0 src/lib/VirtualListNew.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+
+=== 0 src/routes/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/events/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/events/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/horizontal/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/horizontal/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/positioning/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/positioning/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/table/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/table/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/variablesizing/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/variablesizing/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/vertical/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/vertical/code.svelte	emmet.txt
+
+=== 0 src/routes/minified-size/+page.svelte	emmet.txt
+

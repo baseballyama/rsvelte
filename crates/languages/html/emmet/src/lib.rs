@@ -12,7 +12,6 @@ mod parse;
 mod print;
 mod resolve;
 pub mod settings;
-mod stops;
 mod suggest;
 mod tokens;
 mod unroll;
@@ -22,7 +21,7 @@ mod vendor {
 
 pub use lorem::Random;
 use settings::{Filters, Settings};
-pub use suggest::{Completion, complete};
+pub use suggest::complete;
 
 /// `abbreviation` as markup with tab stops such as `${1}`; `None` where it does not read as one.
 fn expand(

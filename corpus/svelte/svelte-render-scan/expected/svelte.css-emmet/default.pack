@@ -1,0 +1,17 @@
+# rsvelte pack 1
+=== 0 src/lib/components/Logo.svelte	emmet.txt
+
+=== 0 src/lib/components/RenderScan.svelte	emmet.txt
+
+=== 0 src/lib/components/RenderScanObserver.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+
+=== 150 src/routes/+page.svelte	emmet.txt
+315:3 1 53b2955dd66f6209
+319:3 1 44e87f096ba3b0d1
+324:3 1 8fb62a80f192bdb7
+328:3 1 56623237037f4f21
+332:3 1 54ba6809651eafe8
+336:3 1 14d8f57067d0e2c1
+

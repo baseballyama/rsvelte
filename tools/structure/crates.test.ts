@@ -156,6 +156,7 @@ test('every workspace crate has a role from its path', () => {
 	assert.deepEqual(named('support'), [
 		'rsvelte_corpus',
 		'rsvelte_document_printer',
+		'rsvelte_emmet',
 		'rsvelte_lint_runner',
 		'rsvelte_plugin_interface',
 		'rsvelte_test_harness',
