@@ -25,7 +25,7 @@ pub use recorded::{Part as RecordedPart, Recorded};
 const NOTHING: &[&str] = &[];
 
 use crate::acorn_grammar::Stop;
-use crate::syntax_error::{SyntaxError, Unchecked};
+use crate::syntax_error::{SyntaxError, TypescriptEslintAt, Unchecked};
 use crate::{
     DeclarationIdentifier, ExpressionIdentifier, ParametersIdentifier, PatternIdentifier,
     ProgramIdentifier, Trees, TypeParametersIdentifier,
@@ -570,7 +570,7 @@ fn refused(message: &str, span: Span) -> SyntaxError {
         acorn_stops_at: None,
         typescript_code: None,
         redeclared_at: None,
-        typescript_eslint_at: None,
+        typescript_eslint_at: TypescriptEslintAt::Label,
     }
 }
 

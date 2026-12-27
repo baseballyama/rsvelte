@@ -6,11 +6,15 @@ use std::borrow::Cow;
 
 use oxc_diagnostics::OxcDiagnostic;
 
-use super::{Find, Locator, SyntaxError, TYPESCRIPT_PARSER_CODES, locate};
+use super::{
+    Find, Locator, SyntaxError, TYPESCRIPT_PARSER_CODES, TypescriptEslintAt, locate,
+    typescript_code,
+};
 
 /// The message of a code, where `{0}` stands for the name or token oxc's message quotes. Those of
-/// 1070, 1071, 1090, 1267, 2404, 2483 and 2499 are typescript-eslint's words, the others tsc's.
-const MESSAGES: [(u32, &str); 32] = [
+/// 1070, 1071, 1090, 1267, 1450, 2404, 2483 and 2499 are typescript-eslint's words, the others
+/// tsc's.
+const MESSAGES: [(u32, &str); 38] = [
     (1005, "'{0}' expected."),
     (
         1024,
@@ -20,6 +24,11 @@ const MESSAGES: [(u32, &str); 32] = [
     (
         1031,
         "'{0}' modifier cannot appear on class elements of this kind.",
+    ),
+    (1042, "'{0}' modifier cannot be used here."),
+    (
+        1044,
+        "'{0}' modifier cannot appear on a module or namespace element.",
     ),
     (1070, "'{0}' modifier cannot appear on a type member"),
     (1071, "'{0}' modifier cannot appear on an index signature"),
@@ -41,6 +50,7 @@ const MESSAGES: [(u32, &str); 32] = [
         1176,
         "Interface declaration cannot have 'implements' clause.",
     ),
+    (1206, "Decorators are not valid here."),
     (
         1242,
         "'abstract' modifier can only appear on a class, method, or property declaration.",
@@ -53,9 +63,17 @@ const MESSAGES: [(u32, &str); 32] = [
         1275,
         "'accessor' modifier can only appear on a property declaration.",
     ),
+    (
+        1358,
+        "Tagged template expressions are not permitted in an optional chain.",
+    ),
     (1434, "Unexpected keyword or identifier."),
     (1267, "Abstract property cannot have an initializer."),
     (1435, "Unknown keyword or identifier. Did you mean '{0}'?"),
+    (
+        1450,
+        "Dynamic import requires exactly one or two arguments.",
+    ),
     (1489, "Decimals with leading zeros are not allowed."),
     (
         2369,
@@ -77,6 +95,7 @@ const MESSAGES: [(u32, &str); 32] = [
     ),
     (17008, "JSX element '{0}' has no corresponding closing tag."),
     (17014, "JSX fragment has no corresponding closing tag."),
+    (18006, "Classes may not have a field named 'constructor'."),
 ];
 
 /// The codes of errors oxc reports that typescript-eslint does not throw from the parse.
@@ -99,6 +118,9 @@ impl SyntaxError {
     /// for an error it does not throw on, or whose message this does not know.
     #[must_use]
     pub fn typescript_eslint_message(&self) -> Option<Cow<'static, str>> {
+        if self.typescript_eslint_at == TypescriptEslintAt::Through {
+            return None;
+        }
         let code = self.typescript_code?;
         let (_, template) = MESSAGES.iter().find(|(number, _)| *number == code)?;
         if !template.contains("{0}") {
@@ -114,18 +136,29 @@ impl SyntaxError {
     }
 }
 
-/// Where typescript-eslint throws `error`, in the tree `visit` walks, when that is not where oxc
-/// labels it: it checks an abstract field's initializer itself, and reports the initializer.
+/// Where typescript-eslint throws `error`, in the tree `visit` walks, which labels sit `shift`
+/// bytes before the document's: it reports an abstract field's initializer, and an optional
+/// chain's tagged template as a whole.
 pub(crate) fn typescript_eslint_at(
     error: &OxcDiagnostic,
     visit: impl FnOnce(&mut Locator),
-) -> Option<u32> {
-    if error.code.scope.as_deref() != Some("TS") || error.code.number.as_deref() != Some("1267") {
-        return None;
-    }
-    let label = error.labels.first()?;
+    shift: u32,
+) -> TypescriptEslintAt {
+    let find = match typescript_code(error) {
+        Some(1267) => Find::Initializer,
+        Some(1358) => Find::OptionalTag,
+        _ => return TypescriptEslintAt::Label,
+    };
+    let Some(label) = error.labels.first() else {
+        return TypescriptEslintAt::Label;
+    };
     let end = label.offset() + label.len();
-    locate(label.offset(), end, Find::Initializer, visit).map(|(at, _)| at)
+    match locate(label.offset(), end, find, visit) {
+        Some((at, _)) => TypescriptEslintAt::Offset(at + shift),
+        // It checks a tag in an optional chain, not a template right after `?.`.
+        None if matches!(find, Find::OptionalTag) => TypescriptEslintAt::Through,
+        None => TypescriptEslintAt::Label,
+    }
 }
 
 /// The error of `errors`, oxc's in its order, that typescript-eslint throws.

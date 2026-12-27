@@ -20,8 +20,20 @@ pub struct SyntaxError {
     pub typescript_code: Option<u32>,
     /// For a name declared twice, where the second declaration is, which oxc labels second.
     pub redeclared_at: Option<u32>,
-    /// Where typescript-eslint throws it, when that is not where oxc labels it.
-    pub typescript_eslint_at: Option<u32>,
+    /// Where typescript-eslint throws it.
+    pub typescript_eslint_at: TypescriptEslintAt,
+}
+
+/// Where typescript-eslint throws a syntax error.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum TypescriptEslintAt {
+    /// Where oxc labels it, if typescript-eslint throws its code.
+    #[default]
+    Label,
+    /// At this offset of the document.
+    Offset(u32),
+    /// Nowhere: it lets this one through, though it throws others of its code.
+    Through,
 }
 
 impl From<SyntaxError> for Diagnostic {
@@ -50,7 +62,7 @@ pub fn syntax_error(
             acorn_stops_at: None,
             typescript_code: None,
             redeclared_at: None,
-            typescript_eslint_at: None,
+            typescript_eslint_at: TypescriptEslintAt::Label,
         };
     };
     // acorn raises an unterminated template at the part's first character, after its `` ` `` or
@@ -65,12 +77,12 @@ pub fn syntax_error(
     );
     SyntaxError {
         diagnostic: Diagnostic::error("parse_error", error.message.to_string(), span),
-        acorn_stops_at: acorn_stop(&error, text, (tokens, None), |_| {}).map(|at| at + shift),
+        acorn_stops_at: acorn_stop(&error, text, (tokens, None)).map(|at| at + shift),
         typescript_code: typescript_code(&error),
         redeclared_at: (typescript_code(&error) == Some(2300))
             .then(|| error.labels.get(1).map(|label| label.offset() + shift))
             .flatten(),
-        typescript_eslint_at: None,
+        typescript_eslint_at: TypescriptEslintAt::Label,
     }
 }
 
@@ -83,6 +95,17 @@ pub(crate) fn typescript_code(error: &OxcDiagnostic) -> Option<u32> {
 }
 
 impl SyntaxError {
+    /// Where typescript-eslint throws it, if it throws it.
+    #[must_use]
+    pub const fn typescript_eslint_offset(&self) -> u32 {
+        match self.typescript_eslint_at {
+            TypescriptEslintAt::Offset(at) => at,
+            TypescriptEslintAt::Label | TypescriptEslintAt::Through => {
+                self.diagnostic.span.start_offset
+            }
+        }
+    }
+
     /// Where the error is reported: where acorn stops, or where oxc labels it.
     #[must_use]
     pub const fn reported_at(&self) -> u32 {
@@ -106,12 +129,17 @@ impl Unchecked {
     pub(crate) fn contains(self, number: &str) -> bool {
         match self {
             Self::Rules(codes) => codes.contains(&number),
-            Self::Checker => number
-                .parse()
-                .is_ok_and(|code| !TYPESCRIPT_PARSER_CODES.contains(&code)),
+            Self::Checker => number.parse().is_ok_and(|code| {
+                !TYPESCRIPT_PARSER_CODES.contains(&code) && !TREE_DROPS_OR_MOVES.contains(&code)
+            }),
         }
     }
 }
+
+/// Checker errors whose recovered tree drops or moves what tsc prints, so no emit can match tsc's:
+/// a misplaced `static` or `async` it keeps, a constructor's decorator it drops, and a decorator it
+/// prints as written where JavaScript does not allow one.
+const TREE_DROPS_OR_MOVES: [u32; 5] = [1042, 1044, 1206, 1497, 8038];
 
 /// The codes of TypeScript 6.0.3's parser and scanner: the errors `transpileModule` reports, and
 /// whose first typescript-eslint throws before it checks anything itself.

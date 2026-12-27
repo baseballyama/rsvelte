@@ -60,7 +60,7 @@ impl<'a> TreeBuilder<'a> {
         };
         if let Some(first) = first {
             // acorn may fail at the token after the part, which the parser read to end it.
-            let stops_at = acorn_stop(&diagnostics[first], text, (tokens, next_token), visit);
+            let stops_at = acorn_stop(&diagnostics[first], text, (tokens, next_token));
             let errors = diagnostics.iter().skip(first).cloned();
             let mut error = syntax_error(errors, text, &[], fallback, shift);
             error.acorn_stops_at = stops_at.map(|at| at + shift);
@@ -71,8 +71,7 @@ impl<'a> TreeBuilder<'a> {
             };
             let reported = (diagnostics, first, tokens);
             at_shorter_number(&mut error, reported, (text, shift), (reading, source_type));
-            error.typescript_eslint_at =
-                typescript_eslint_at(&diagnostics[first], visit).map(|at| at + shift);
+            error.typescript_eslint_at = typescript_eslint_at(&diagnostics[first], visit, shift);
             // acorn throws where it stops first, before an error oxc reports later or at the same
             // place.
             return Err(match stop {

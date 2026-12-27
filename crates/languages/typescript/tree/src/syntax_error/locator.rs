@@ -1,6 +1,6 @@
 //! The node around oxc's label that decides what acorn reports, found as the tree is walked.
 
-use oxc_ast::ast::{Declaration, Function};
+use oxc_ast::ast::{Declaration, Expression, Function};
 use oxc_ast::{AstKind, AstType};
 use oxc_ast_visit::Visit;
 use oxc_span::GetSpan;
@@ -95,8 +95,6 @@ pub(super) enum Holder {
 
 #[derive(Clone, Copy, Debug)]
 pub(super) enum Find {
-    /// The end of the operand of the type assertion that is the label.
-    OperandEnd,
     /// What decides how acorn reads the rest element whose `?` is the label.
     OptionalRest,
     /// The class accessor without a body whose key is the label.
@@ -110,6 +108,8 @@ pub(super) enum Find {
     Implementation,
     /// The initializer of the class field or accessor whose key is the label.
     Initializer,
+    /// The tagged template whose template is the label, when its tag is an optional chain.
+    OptionalTag,
     /// The function without a body whose parameter is the label, innermost, where acorn reads
     /// an initializer without a check; a signature's parameter it rejects.
     BodilessParameter,
@@ -351,12 +351,6 @@ impl Locator {
             return;
         }
         let found = match (self.find, kind) {
-            (Find::OperandEnd, AstKind::TSAsExpression(it)) if it.span == self.label => {
-                it.expression.span().end
-            }
-            (Find::OperandEnd, AstKind::TSSatisfiesExpression(it)) if it.span == self.label => {
-                it.expression.span().end
-            }
             (Find::BodilessAccessor, AstKind::MethodDefinition(it))
                 if it.key.span() == self.label
                     && it.kind.is_accessor()
@@ -382,6 +376,11 @@ impl Locator {
                         .value
                         .as_ref()
                         .is_some_and(|value| value.span() == self.label) =>
+            {
+                it.span.start
+            }
+            (Find::OptionalTag, AstKind::TaggedTemplateExpression(it))
+                if it.quasi.span == self.label && optional_chain(&it.tag) =>
             {
                 it.span.start
             }
@@ -438,6 +437,32 @@ fn head(kind: AstKind<'_>) -> Option<Head> {
         initialized,
         typed,
     })
+}
+
+/// Whether `tag` is an optional chain: a member or a call with `?.` in it. A `!` that is the tag
+/// itself ends the chain; a member or a call after a `!` goes on with it.
+fn optional_chain(tag: &Expression<'_>) -> bool {
+    if matches!(
+        tag,
+        Expression::TSNonNullExpression(_) | Expression::TSInstantiationExpression(_)
+    ) {
+        return false;
+    }
+    let mut link = tag;
+    loop {
+        link = match link {
+            Expression::StaticMemberExpression(it) if !it.optional => &it.object,
+            Expression::ComputedMemberExpression(it) if !it.optional => &it.object,
+            Expression::PrivateFieldExpression(it) if !it.optional => &it.object,
+            Expression::CallExpression(it) if !it.optional => &it.callee,
+            Expression::TSNonNullExpression(it) => &it.expression,
+            Expression::StaticMemberExpression(_)
+            | Expression::ComputedMemberExpression(_)
+            | Expression::PrivateFieldExpression(_)
+            | Expression::CallExpression(_) => return true,
+            _ => return false,
+        };
+    }
 }
 
 /// The type `kind` holds whose names acorn-typescript reads without a check, where it holds one.

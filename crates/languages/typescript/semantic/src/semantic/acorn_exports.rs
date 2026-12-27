@@ -9,7 +9,7 @@ use oxc_ast::ast::{
 use oxc_span::GetSpan;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_typescript_tree::SyntaxError;
+use rsvelte_typescript_tree::{SyntaxError, TypescriptEslintAt};
 use rustc_hash::FxHashSet;
 
 use super::Semantic;
@@ -31,7 +31,7 @@ impl Semantic {
             acorn_stops_at: None,
             typescript_code: None,
             redeclared_at: None,
-            typescript_eslint_at: None,
+            typescript_eslint_at: TypescriptEslintAt::Label,
         })
     }
 }

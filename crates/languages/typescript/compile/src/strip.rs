@@ -19,6 +19,9 @@ use oxc_syntax::scope::ScopeFlags;
 pub use crate::erased_comments::ErasedComments;
 use crate::instantiation::Instantiation;
 
+mod chain;
+use chain::{holds_types, links_optionally};
+
 /// Erases the types of every node it visits.
 pub struct Strip<'a> {
     allocator: &'a Allocator,
@@ -465,8 +468,23 @@ impl<'a> VisitMut<'a> for Strip<'a> {
     }
 
     fn visit_tagged_template_expression(&mut self, it: &mut TaggedTemplateExpression<'a>) {
+        // tsc prints in parentheses a tag's optional chain once it erased any type from the
+        // tagged template.
+        let erased = it.type_arguments.is_some()
+            || holds_types(&it.tag)
+            || it.quasi.expressions.iter().any(holds_types);
         it.type_arguments = None;
         walk_mut::walk_tagged_template_expression(self, it);
+        if erased && links_optionally(&it.tag) {
+            let tag = it.tag.take_in(&self.allocator);
+            let span = tag.span();
+            let element = match tag {
+                Expression::CallExpression(call) => ChainElement::CallExpression(call),
+                e => e.into_member_expression().into(),
+            };
+            let b = DummyAstBuilder::new(self.allocator);
+            it.tag = Expression::new_chain_expression(span, element, &b);
+        }
     }
 
     fn visit_variable_declarator(&mut self, it: &mut VariableDeclarator<'a>) {

@@ -1,4 +1,4 @@
-# ts.compile/default: 10210 match
+# ts.compile/default: 10213 match
 svelte/appwrite-console/src/lib/helpers/backups.ts	mismatch
 svelte/appwrite-console/src/lib/helpers/files.ts	mismatch
 svelte/appwrite-console/src/lib/helpers/onboarding.ts	mismatch
@@ -481,13 +481,10 @@ svelte/typescript/decorators/invalid/decoratorOnInterface.svelte.ts	refused
 svelte/typescript/decorators/invalid/decoratorOnInternalModule.svelte.ts	refused
 svelte/typescript/decorators/invalid/decoratorOnTypeAlias.svelte.ts	refused
 svelte/typescript/decorators/invalid/decoratorOnVar.svelte.ts	refused
-svelte/typescript/es6/arrowFunction/disallowLineTerminatorBeforeArrow.svelte.ts	refused
 svelte/typescript/es6/classDeclaration/emitClassDeclarationWithPropertyAccessInHeritageClause1.svelte.ts	mismatch
 svelte/typescript/es6/modules/defaultExportWithOverloads01.svelte.ts	unparseable
 svelte/typescript/es6/shorthandPropertyAssignment/objectLiteralShorthandPropertiesFunctionArgument.svelte.ts	mismatch
-svelte/typescript/es7/trailingCommasInFunctionParametersAndArguments.svelte.ts	refused
 svelte/typescript/expressions/contextualTyping/superCallParameterContextualTyping2.svelte.ts	refused
-svelte/typescript/expressions/optionalChaining/taggedTemplateChain/taggedTemplateChain.svelte.ts	refused
 svelte/typescript/expressions/superCalls/superCalls.svelte.ts	refused
 svelte/typescript/expressions/thisKeyword/thisInInvalidContextsExternalModule.svelte.ts	refused
 svelte/typescript/externalModules/es6/es6modulekindWithES5Target10.svelte.ts	refused

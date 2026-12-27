@@ -12,7 +12,7 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
 
 use crate::TypeScriptReader;
-use crate::syntax_error::{SyntaxError, Unreserved, UnreservedWords};
+use crate::syntax_error::{SyntaxError, TypescriptEslintAt, Unreserved, UnreservedWords};
 
 mod ambient;
 mod names;
@@ -482,7 +482,7 @@ pub(crate) fn rejection(Stop { at, why }: Stop) -> SyntaxError {
         acorn_stops_at: None,
         typescript_code: None,
         redeclared_at: None,
-        typescript_eslint_at: None,
+        typescript_eslint_at: TypescriptEslintAt::Label,
     }
 }
 
