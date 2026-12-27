@@ -1,4 +1,4 @@
-# svelte.compileModule/server: 5523 match
+# svelte.compileModule/server: 5524 match
 svelte/bits-ui/docs/src/lib/utils/use-toc.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/utils/key.svelte.ts	mismatch
 svelte/networking-toolbox/src/lib/composables/useValidation.svelte.ts	mismatch
@@ -260,7 +260,6 @@ svelte/typescript/internalModules/moduleBody/invalidModuleWithStatementsOfEveryK
 svelte/typescript/internalModules/moduleBody/invalidModuleWithVarStatements.svelte.ts	js-equivalent
 svelte/typescript/internalModules/moduleDeclarations/invalidInstantiatedModule.svelte.ts	refused
 svelte/typescript/jsdoc/jsdocDisallowedInTypescript.svelte.ts	refused
-svelte/typescript/parser/ecmascript5/Accessors/parserAccessors10.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors7.svelte.ts	js-equivalent
 svelte/typescript/parser/ecmascript5/ClassDeclarations/parserClassDeclaration3.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ComputedPropertyNames/parserES5ComputedPropertyName6.svelte.ts	refused

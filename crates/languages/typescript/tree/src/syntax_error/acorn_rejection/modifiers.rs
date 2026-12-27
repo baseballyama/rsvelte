@@ -55,8 +55,8 @@ pub(super) const fn rules(reader: TypeScriptReader) -> &'static [&'static str] {
         TypeScriptReader::AcornTypescript => &["1029", "1090", "1243", "1275", "18019"],
         // tsc's checker raises these, and its emit drops the TypeScript modifiers they are about.
         TypeScriptReader::Erasing => &[
-            "1024", "1028", "1029", "1030", "1031", "1090", "1243", "1248", "1274", "18010",
-            "18019",
+            "1024", "1028", "1029", "1030", "1031", "1042", "1090", "1243", "1248", "1274",
+            "18010", "18019",
         ],
     }
 }
@@ -93,8 +93,9 @@ pub(super) fn accepted(
             let constant = words.contains(&Kind::Readonly) && !head.typed;
             let ambient_value = head.initialized && words.contains(&Kind::Declare) && !constant;
             match head.of {
-                // acorn reads a function's parameter without modifiers.
-                Of::Parameter => false,
+                // acorn reads a function's parameter, and an object literal's member, without
+                // modifiers.
+                Of::Parameter | Of::ObjectProperty | Of::ObjectMethod => false,
                 Of::MethodParameter | Of::ConstructorParameter => {
                     acorn_typescript(&words, head.of, is_parameter_modifier)
                 }
@@ -102,6 +103,10 @@ pub(super) fn accepted(
             }
         }
         TypeScriptReader::Erasing => {
+            // TypeScript's emit drops every modifier of an object literal's property.
+            if head.of == Of::ObjectProperty {
+                return true;
+            }
             let parameter = matches!(
                 head.of,
                 Of::Parameter | Of::MethodParameter | Of::ConstructorParameter
@@ -113,6 +118,10 @@ pub(super) fn accepted(
             words.retain(|kind| !is_typescript(*kind));
             if parameter {
                 return words.is_empty();
+            }
+            // An object literal's method keeps `static`, which acorn rejects there.
+            if head.of == Of::ObjectMethod {
+                return is_javascript_head(&words, head.of);
             }
             let words = words.strip_prefix(&[Kind::Static]).unwrap_or(&words);
             is_javascript_head(words, head.of)
@@ -141,13 +150,15 @@ const fn is_typescript(kind: Kind) -> bool {
 /// a method's `async` and `*`, `*` alone, `get` or `set`, and nothing before a field's.
 const fn is_javascript_head(words: &[Kind], of: Of) -> bool {
     match of {
-        Of::Method => matches!(
+        Of::Method | Of::ObjectMethod => matches!(
             words,
             [] | [Kind::Async | Kind::Star | Kind::Get | Kind::Set] | [Kind::Async, Kind::Star]
         ),
-        Of::Field | Of::Parameter | Of::MethodParameter | Of::ConstructorParameter => {
-            words.is_empty()
-        }
+        Of::Field
+        | Of::Parameter
+        | Of::MethodParameter
+        | Of::ConstructorParameter
+        | Of::ObjectProperty => words.is_empty(),
     }
 }
 

@@ -194,3 +194,25 @@ fn an_erasure_drops_every_modifier_of_a_parameter_with_typescript_s() {
         assert!(!rejects(TypeScriptReader::Erasing, text), "{text:?}");
     }
 }
+
+#[test]
+fn an_erasure_reads_the_modifiers_typescript_s_emit_drops_from_an_object_literal() {
+    // TypeScript 6.0.3's emit drops each modifier, and svelte 5.63.0's `compileModule` compiles it.
+    for text in [
+        "const o = { public x: 1 };",
+        "const o = { static x: 1 };",
+        "const o = { readonly [k]: 1 };",
+        "const o = { public m() {} };",
+        "const o = { public async m() {} };",
+        "class C { declare get m() { return 1; } }",
+    ] {
+        assert!(!rejects(TypeScriptReader::Erasing, text), "{text:?}");
+    }
+    // The emit keeps `static` and `accessor` on a method, which acorn rejects.
+    for text in [
+        "const o = { static m() {} };",
+        "const o = { accessor m() {} };",
+    ] {
+        assert!(rejects(TypeScriptReader::Erasing, text), "{text:?}");
+    }
+}
