@@ -4,7 +4,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{Attribute, AttributeValue, M
 use super::{ClientCompilationContext, Lists, NodeVar};
 use crate::lower::builder::Runtime;
 use crate::lower::global_binding_table::GlobalBinding;
-use crate::lower::script::{Bound, Exempt};
+use crate::lower::script::{Bound, Exempt, Held};
 
 impl<'o> ClientCompilationContext<'_, 'o> {
     pub(super) fn global_binding(
@@ -54,10 +54,10 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             return;
         }
         let (get, set) = if matches!(binding, GlobalBinding::Scroll(_)) {
-            let (get, set) = self.binding_accessors(expression, false);
+            let (get, set) = self.binding_accessors(expression, Held::Proxied);
             (Some(get), set)
         } else {
-            (None, self.binding_setter(expression, false))
+            (None, self.binding_setter(expression, Held::Proxied))
         };
         let call = match binding {
             GlobalBinding::This => unreachable!("bound above"),

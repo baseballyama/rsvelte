@@ -15554,6 +15554,44 @@
 6:9 $0</option>
 6:14 select>
 
+=== 448 pattern/select-multiple-selection.svelte	tag-close.txt
+0:8 $0</script>
+10:38 $0</select>
+10:58 $0</option>
+10:61 select>
+11:25 $0</select>
+11:45 $0</option>
+11:48 select>
+12:34 $0</select>
+12:54 $0</option>
+12:57 select>
+13:37 $0</select>
+13:57 $0</option>
+13:60 select>
+14:43 $0</select>
+14:63 $0</option>
+14:66 select>
+20:40 $0</select>
+20:60 $0</option>
+20:63 select>
+21:70 $0</option>
+21:73 select>
+22:24 $0</select>
+22:32 $0</option>
+22:35 select>
+23:25 $0</select>
+23:33 $0</option>
+23:36 select>
+
+=== 108 pattern/select-spread-multiple.svelte	tag-close.txt
+0:8 $0</script>
+4:29 $0</select>
+6:25 $0</option>
+6:35 select>
+12:5 $0</svg>
+12:25 svg>
+14:20 $0</optgroup>
+
 === 27 pattern/self-closing-block-in-a-string.svelte	tag-close.txt
 0:8 $0</script>
 4:3 $0</p>

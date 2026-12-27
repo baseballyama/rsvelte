@@ -2,12 +2,12 @@
 
 use oxc_allocator::{CloneIn, GetAllocator, TakeIn};
 use oxc_ast::ast::{
-    AssignmentOperator, AssignmentTarget, Expression, IdentifierReference, SimpleAssignmentTarget,
-    UpdateOperator,
+    AssignmentOperator, AssignmentTarget, BinaryOperator, Expression, IdentifierReference,
+    SimpleAssignmentTarget, UpdateOperator,
 };
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_semantic::SymbolId;
-use oxc_span::GetSpan;
+use oxc_span::{GetSpan, Span};
 use rsvelte_svelte_semantic::resolve::{BindingKind, Resolution};
 
 use super::ScriptRewrite;
@@ -28,34 +28,49 @@ pub(in crate::lower) enum Bound {
     SelfReference,
 }
 
+/// How state holds the `$$value` that a binding's setter writes.
+#[derive(Clone, Copy)]
+pub(in crate::lower) enum Held<'r> {
+    /// As any other assigned value: a proxy where it can be an object.
+    Proxied,
+    /// As given: the value is an element's.
+    Given,
+    /// As the `$.proxy_selection` of the element `node` while it selects several values, which
+    /// only the element knows, since a spread can hold its `type` or `multiple`.
+    Selection {
+        node: &'r str,
+        span: Span,
+        group: bool,
+    },
+}
+
 /// What the `$$value` a binding's setter writes carries over from the binding.
 #[derive(Clone, Copy)]
-pub(in crate::lower) struct Setter {
-    /// The value is an element's, which upstream never proxies.
-    pub primitive: bool,
+pub(in crate::lower) struct Setter<'r> {
+    pub held: Held<'r>,
     /// The binding sits where `svelte-ignore ownership_invalid_mutation` reaches, which upstream
     /// copies onto the assignment it builds.
     pub mutation_ignored: bool,
 }
 
-impl Setter {
+impl Setter<'_> {
     pub(in crate::lower) const NONE: Self = Self {
-        primitive: false,
+        held: Held::Proxied,
         mutation_ignored: false,
     };
 }
 
-impl<'o> ScriptRewrite<'_, 'o> {
+impl<'r, 'o> ScriptRewrite<'r, 'o> {
     /// `target = $$value`, rewritten: the setter of a binding to `target`.
     pub(in crate::lower) fn binding_assignment(
         &mut self,
         target: &Expression<'_>,
-        primitive: bool,
+        held: Held<'r>,
         bound: Bound,
     ) -> Expression<'o> {
         let b = self.b;
         let setter = Setter {
-            primitive,
+            held,
             mutation_ignored: bound == Bound::Directive
                 && self.ignored(target.span(), "ownership_invalid_mutation"),
         };
@@ -109,8 +124,7 @@ impl<'o> ScriptRewrite<'_, 'o> {
             return None;
         }
         let operator = assignment.operator;
-        let proxy = !self.setter.primitive
-            && (info.kind == BindingKind::State || info.deep)
+        let proxied = (info.kind == BindingKind::State || info.deep)
             && matches!(
                 operator,
                 AssignmentOperator::Assign
@@ -119,6 +133,13 @@ impl<'o> ScriptRewrite<'_, 'o> {
                     | AssignmentOperator::LogicalNullish
             )
             && self.res.should_proxy(&assignment.right);
+        let proxy = proxied && matches!(self.setter.held, Held::Proxied);
+        let selection = match self.setter.held {
+            Held::Selection { node, span, group } if proxied => {
+                Some((b.id_at(node, span), group, self.read(target)))
+            }
+            _ => None,
+        };
         let x = b.id_at(&target.name, target.span);
         // Upstream drops the subscription to the store a state held, which no longer holds it.
         let subscription = format!("${}", target.name);
@@ -130,9 +151,20 @@ impl<'o> ScriptRewrite<'_, 'o> {
             Some(current) => Some(current?),
             None => None,
         };
-        let value = assignment_value(b, operator, current, value);
+        let mut value = assignment_value(b, operator, current, value);
         if called {
             return Some(b.call(x, [value]));
+        }
+        if let Some((node, group, previous)) = selection {
+            let several = if group {
+                let kind = b.member(node, "type");
+                b.binary(kind, BinaryOperator::StrictEquality, b.string("checkbox"))
+            } else {
+                b.member(node, "multiple")
+            };
+            let given = value.clone_in(b.allocator());
+            let proxied = b.runtime("proxy_selection", [previous?, value]);
+            value = b.conditional(several, proxied, given);
         }
         let mut arguments = vec![x, value];
         if proxy {

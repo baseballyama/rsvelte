@@ -60,6 +60,10 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             frag.tpl.set_prop("is", Some(value));
         }
         if has_spread {
+            if is_markup && tag == "select" {
+                // The spread can hold `multiple`, which the runtime sets before the value.
+                frag.tpl.set_prop("multiple", Some(String::new()));
+            }
             self.attribute_effect(identifier, &tag, attribute_list, node, remove_defaults, l);
         } else {
             self.element_attributes(identifier, &tag, attribute_list, node, frag, l)?;

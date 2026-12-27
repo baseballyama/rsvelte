@@ -17,7 +17,7 @@ use crate::lower::component::{
     props_expression, push_accessors, push_binding, push_children,
 };
 use crate::lower::derived::{Created, callback};
-use crate::lower::script::{Bound, Exempt};
+use crate::lower::script::{Bound, Exempt, Held};
 use crate::render_plan::slot_name;
 
 impl<'o> ClientCompilationContext<'_, 'o> {
@@ -452,7 +452,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             }
             Prop::Bind(a, target) => {
                 let value = self.expression(target);
-                let setter = vec![b.statement(self.binding_assignment(target, false, bound))];
+                let setter =
+                    vec![b.statement(self.binding_assignment(target, Held::Proxied, bound))];
                 let name = a.name.text(self.source_text);
                 // A store read through a binding tells the store it is bound.
                 let store = matches!(
