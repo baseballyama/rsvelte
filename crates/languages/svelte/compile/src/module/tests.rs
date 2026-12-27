@@ -617,6 +617,15 @@ fn a_typescript_module_reads_a_static_method_named_constructor_as_its_emit_does(
             "{source}"
         );
     }
+    // A `static` field with a value makes a class declaration TypeScript's emit transforms.
+    assert!(
+        compile(
+            "a.svelte.ts",
+            "export class C { static constructor() {} static s = 1; }",
+            Target::Client
+        )
+        .contains("\tconstructor() {}\n\tstatic s = 1;")
+    );
     // A class without TypeScript keeps the method.
     assert!(
         compile(

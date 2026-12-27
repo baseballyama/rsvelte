@@ -283,6 +283,19 @@ fn compilation_reads_a_static_method_named_constructor_as_tsc_does() {
             "class C { static constructor() { function f(); function f() {} } }",
             "\tconstructor() {\n\t\tfunction f() {}\n\t}\n",
         ),
+        // A field with a computed name, or a `static` one with a value, counts in a declaration.
+        (
+            "class C { static constructor() {} static s = 1; }",
+            "\tconstructor() {}\n\tstatic s = 1;\n",
+        ),
+        (
+            "class C { static constructor() {} [\"x\"] = 1; }",
+            "\tconstructor() {}\n\t[\"x\"] = 1;\n",
+        ),
+        (
+            "class C { static constructor() {} static s; }",
+            "\tstatic constructor() {}\n\tstatic s;\n",
+        ),
         // A class without TypeScript, and a generator, it leaves as they are.
         (
             "class C { static constructor() {} }",
@@ -296,6 +309,26 @@ fn compilation_reads_a_static_method_named_constructor_as_tsc_does() {
         let output = task(source, "ts.compile/default");
         let compiled = format!("\"use strict\";\nclass C {{\n{members}}}\n");
         assert_eq!(output.files[0].text, compiled, "{source}");
+    }
+    // A class a namespace exports is transformed, and a class expression is not.
+    for (source, compiled) in [
+        (
+            "namespace N { export class C { static constructor() {} } }",
+            concat!(
+                "\"use strict\";\nvar N;\n(function(N) {\n\tclass C {\n\t\tconstructor() {}\n",
+                "\t}\n\tN.C = C;\n})(N || (N = {}));\n",
+            ),
+        ),
+        (
+            "let D = class { static constructor() {} static s = 1; };",
+            "\"use strict\";\nlet D = class {\n\tstatic constructor() {}\n\tstatic s = 1;\n};\n",
+        ),
+    ] {
+        assert_eq!(
+            task(source, "ts.compile/default").files[0].text,
+            compiled,
+            "{source}"
+        );
     }
     // Its parameter property is one too.
     let output = task(
