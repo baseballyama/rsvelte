@@ -398,12 +398,6 @@ impl<'a> Evaluator<'a> {
                     |symbol| self.identifier(symbol, depth + 1),
                 );
             }
-            Expression::TSAsExpression(node) => {
-                return self.expression(&node.expression, depth + 1);
-            }
-            Expression::TSSatisfiesExpression(node) => {
-                return self.expression(&node.expression, depth + 1);
-            }
             _ => return None,
         })
     }

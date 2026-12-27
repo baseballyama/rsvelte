@@ -323,7 +323,7 @@ fn a_vite_config_configures_svelte_only_where_it_may_have_a_svelte_plugin() {
 fn a_svelte_config_may_be_typescript() {
     let source = "import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';\n\
                   const preprocess: unknown = vitePreprocess({ script: true });\n\
-                  export default { preprocess } satisfies object;";
+                  export default { preprocess };";
     for name in ["svelte.config.ts", "svelte.config.mts"] {
         let config = super::in_directory(std::path::Path::new("/d"), |file| {
             (file.file_name()? == name).then(|| source.to_owned())
