@@ -30990,6 +30990,8 @@ Rule: "svelte/consistent-selector-style"
 
 === 0 pattern/module-optional-chain-assertion.svelte.ts	lint.txt
 
+=== 0 pattern/module-parameter-property-duplicate-field.svelte.ts	lint.txt
+
 === 141 pattern/module-prologue-script.svelte.js	lint.txt
 2:5 2:6 no-unused-vars "'a' is assigned a value but never used."
 2:5 2:6 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
@@ -31001,6 +31003,14 @@ Rule: "svelte/consistent-selector-style"
 === 0 pattern/module-prologue.svelte.js	lint.txt
 
 === 0 pattern/module-pure-mark-as-comment.svelte.js	lint.txt
+
+=== 514 pattern/module-script-export-of-erased-type.svelte	lint.txt
+1:1 4:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+1:16 1:25 svelte/max-attributes-per-line "'lang' should be on a new line."
+1:16 1:25 svelte/sort-attributes "Attribute 'lang' should go before 'module'."
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:11 3:12 svelte/valid-compile "`Q` is not defined\nhttps://svelte.dev/e/export_undefined(export_undefined)"
 
 === 134 pattern/module-script-is-strict-module-code.svelte.ts	lint.txt
 1:5 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."

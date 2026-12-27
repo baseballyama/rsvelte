@@ -5751,6 +5751,8 @@
 [{"startLine":1,"endLine":6},{"startLine":0,"endLine":7}]
 === 2 pattern/matrix/whitespace-comments/two-adjacent-root.svelte	folding.json
 []
+=== 29 pattern/module-script-export-of-erased-type.svelte	folding.json
+[{"startLine":0,"endLine":2}]
 === 30 pattern/nested-derived-shadows-prop.svelte	folding.json
 [{"startLine":0,"endLine":17}]
 === 30 pattern/optional-chain-type-boundary.svelte	folding.json

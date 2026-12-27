@@ -75,6 +75,26 @@ enum Member {
     Method(MethodDefinitionKind),
 }
 
+/// The names of the parameter properties of the constructor among `elements`, in a module:
+/// upstream's own stripping, a component's, declares no field for them.
+fn parameter_properties<'b>(
+    elements: impl Iterator<Item = &'b ClassElement<'b>>,
+    unit: Unit,
+) -> impl Iterator<Item = &'b str> {
+    elements
+        .filter(move |_| unit == Unit::Module)
+        .filter_map(|element| match element {
+            ClassElement::MethodDefinition(m) if m.kind == MethodDefinitionKind::Constructor => {
+                Some(&m.value.params.items)
+            }
+            _ => None,
+        })
+        .flatten()
+        .filter(|parameter| parameter.has_modifier())
+        .filter_map(|parameter| parameter.pattern.get_binding_identifier())
+        .map(|id| id.name.as_str())
+}
+
 /// Upstream `ClassBody`: the state fields of `body`.
 ///
 /// # Errors
@@ -96,7 +116,10 @@ pub(super) fn class_fields(
     let mut analysis = Analysis {
         res,
         fields: ClassFields::default(),
-        members: FxHashMap::default(),
+        // TypeScript's emit declares a field for each parameter property before the members.
+        members: (parameter_properties(elements(), unit))
+            .map(|name| (name.to_owned(), vec![Member::Prop]))
+            .collect(),
     };
     let mut constructor = None;
     for element in elements() {

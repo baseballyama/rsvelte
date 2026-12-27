@@ -15528,6 +15528,9 @@
 0:8 $0</header>
 3:8 $0</button>
 
+=== 17 pattern/module-script-export-of-erased-type.svelte	tag-close.txt
+0:25 $0</script>
+
 === 16 pattern/nested-derived-shadows-prop.svelte	tag-close.txt
 0:8 $0</script>
 
