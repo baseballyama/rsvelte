@@ -154,6 +154,41 @@ fn compilation_stops_only_where_typescripts_parser_does() {
 }
 
 #[test]
+fn compilation_emits_past_the_checker_errors_oxc_gives_tsc_codes() {
+    // TypeScript 6.0.3's transpileModule emits each and reports nothing.
+    for (source, compiled) in [
+        ("readonly let x = 1;", "\"use strict\";\nlet x = 1;\n"),
+        (
+            "function f(...a,) {}",
+            "\"use strict\";\nfunction f(...a) {}\n",
+        ),
+        ("let f = ()\n=> 1;", "\"use strict\";\nlet f = () => 1;\n"),
+        ("a?.`c`;", "\"use strict\";\na `c`;\n"),
+        (
+            "class C { set a(...b) {} }",
+            "\"use strict\";\nclass C {\n\tset a(...b) {}\n}\n",
+        ),
+    ] {
+        let output = task(source, "ts.compile/default");
+        assert!(
+            output.diagnostics.is_empty(),
+            "{source}: {:?}",
+            output.diagnostics
+        );
+        assert_eq!(output.files[0].text, compiled, "{source}");
+    }
+    // tsc keeps the `static` and drops the decorator, which oxc's trees drop and keep.
+    for source in [
+        "({ static m() {} });",
+        "static let x = 1;",
+        "class C { @d constructor() {} }",
+    ] {
+        let output = task(source, "ts.compile/default");
+        assert!(output.files.is_empty(), "{source}: {:?}", output.files);
+    }
+}
+
+#[test]
 fn compilation_refuses_an_assignment_target_oxc_recovers_without_its_text() {
     // oxc recovers each with a member that has no name, which would print text the file lacks.
     for source in [

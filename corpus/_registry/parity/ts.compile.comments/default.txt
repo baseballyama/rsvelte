@@ -1,4 +1,4 @@
-# ts.compile.comments/default: 9036 match
+# ts.compile.comments/default: 9039 match
 svelte/appwrite-console/e2e/steps/free-project.ts	missing
 svelte/appwrite-console/e2e/steps/pro-project.ts	missing
 svelte/appwrite-console/src/lib/commandCenter/searchers/topics.ts	missing
@@ -1469,7 +1469,6 @@ svelte/typescript/es2020/modules/exportAsNamespace_nonExistent.svelte.ts	missing
 svelte/typescript/es2023/intlNumberFormatES5UseGrouping.svelte.ts	missing
 svelte/typescript/es2026/errorIsError.svelte.ts	missing
 svelte/typescript/es5/es5DateAPIs.svelte.ts	missing
-svelte/typescript/es6/arrowFunction/disallowLineTerminatorBeforeArrow.svelte.ts	refused
 svelte/typescript/es6/arrowFunction/emitArrowFunctionWhenUsingArguments05.svelte.ts	skipped
 svelte/typescript/es6/arrowFunction/emitArrowFunctionWhenUsingArguments07_ES6.svelte.ts	skipped
 svelte/typescript/es6/arrowFunction/emitArrowFunctionWhenUsingArguments12_ES6.svelte.ts	skipped
@@ -1520,7 +1519,6 @@ svelte/typescript/es6/variableDeclarations/VariableDeclaration4_es6.svelte.ts	sk
 svelte/typescript/es6/yieldExpressions/YieldExpression20_es6.svelte.ts	skipped
 svelte/typescript/es7/exponentiationOperator/exponentiationOperatorWithNullValueAndInvalidOperands.svelte.ts	mismatch
 svelte/typescript/es7/trailingCommasInBindingPatterns.svelte.ts	skipped
-svelte/typescript/es7/trailingCommasInFunctionParametersAndArguments.svelte.ts	refused
 svelte/typescript/esDecorators/classDeclaration/accessors/esDecorators-classDeclaration-accessors-nonStatic.svelte.ts	skipped
 svelte/typescript/esDecorators/classDeclaration/accessors/esDecorators-classDeclaration-accessors-nonStaticAbstract.svelte.ts	missing
 svelte/typescript/esDecorators/classDeclaration/accessors/esDecorators-classDeclaration-accessors-nonStaticPrivate.svelte.ts	skipped
@@ -1637,7 +1635,6 @@ svelte/typescript/expressions/optionalChaining/optionalChainingInTypeAssertions.
 svelte/typescript/expressions/optionalChaining/propertyAccessChain/propertyAccessChain.2.svelte.ts	missing
 svelte/typescript/expressions/optionalChaining/propertyAccessChain/propertyAccessChain.3.svelte.ts	skipped
 svelte/typescript/expressions/optionalChaining/propertyAccessChain/propertyAccessChain.svelte.ts	missing
-svelte/typescript/expressions/optionalChaining/taggedTemplateChain/taggedTemplateChain.svelte.ts	refused
 svelte/typescript/expressions/propertyAccess/propertyAccess.svelte.ts	mismatch
 svelte/typescript/expressions/propertyAccess/propertyAccessWidening.svelte.ts	missing
 svelte/typescript/expressions/superCalls/superCalls.svelte.ts	refused
