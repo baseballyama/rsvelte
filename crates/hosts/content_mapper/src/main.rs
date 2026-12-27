@@ -10,6 +10,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             rsvelte_svelte_typescript_projection::content_mapper::write_transform(
                 input.file_name,
                 input.content,
+                input.untyped,
+                input.header,
                 output,
             );
         }

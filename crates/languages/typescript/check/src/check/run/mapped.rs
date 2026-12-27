@@ -1,17 +1,16 @@
-use std::collections::{BTreeSet, HashSet};
+use std::collections::HashSet;
 use std::path::{Component, Path, PathBuf};
 
 use rsvelte_kernel::output::emitter::{Atom, Mapping};
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_kernel::source::paths;
 
-use super::CheckRequest;
+use super::{CheckRequest, declared};
 use crate::check::StandIn;
 
 #[derive(Debug)]
 pub(crate) struct ContentMappedInput {
     pub source: String,
-    pub extension: &'static str,
     /// The extension the checker reads the projection as.
     pub generated_extension: &'static str,
     pub mappings: Vec<Mapping>,
@@ -24,10 +23,14 @@ const SCRIPT_EXTENSIONS: &[&str] = &["ts", "tsx", "mts", "cts", "js", "jsx", "mj
 impl CheckRequest<'_> {
     /// The absolute path the checker reads document `index` at: its own path for a script or a
     /// content-mapped document, and `<path>.ts` for generated TypeScript, which an import of the
-    /// document reaches as TypeScript resolves `./App.vue` to `./App.vue.ts`.
+    /// document reaches as TypeScript resolves `./App.vue` to `./App.vue.ts`. A document whose
+    /// imports read the declaration beside it has a path that no import names, since the mapper
+    /// serves the declaration at its own.
     pub(super) fn checked_path(&self, root: &Path, index: usize) -> PathBuf {
         let path = normalized(&root.join(&self.documents[index]));
-        if self.checked_at_own_path(&path, index) {
+        if self.mapped(index).is_some() && self.env.reads_declaration(&path) {
+            declared::source_path(&path)
+        } else if self.checked_at_own_path(&path, index) {
             path
         } else {
             let mut name = path.into_os_string();
@@ -48,7 +51,7 @@ impl CheckRequest<'_> {
     /// there, which the host read from it.
     pub(super) fn checked_as_on_disk(&self, root: &Path, index: usize) -> bool {
         let path = normalized(&root.join(&self.documents[index]));
-        self.on_disk[index] && self.checked_at_own_path(&path, index)
+        self.on_disk[index] && self.checked_path(root, index) == path
     }
 
     /// Document `index`'s content-mapped input, if it has one.
@@ -63,7 +66,8 @@ impl CheckRequest<'_> {
             .map_or(self.files[index], |mapped| &mapped.source)
     }
 
-    /// Where the checker reads each stand-in, and the stand-in.
+    /// Where the checker reads each stand-in, and the stand-in, but for a document whose imports
+    /// read the declaration beside it.
     pub(super) fn stand_ins<'a>(
         &'a self,
         root: &'a Path,
@@ -71,18 +75,10 @@ impl CheckRequest<'_> {
         self.stand_ins
             .iter()
             .map(move |(path, stand_in)| (normalized(&root.join(path)), stand_in))
+            .filter(|(path, _)| !self.env.reads_declaration(path))
     }
 
-    /// The extensions of the content-mapped documents and of the stand-ins, each once.
-    pub(super) fn mapped_extensions(&self) -> Vec<&'static str> {
-        let extensions: BTreeSet<_> = (self.mapped_files.iter().flatten())
-            .map(|file| file.extension)
-            .chain(self.stand_ins.iter().filter_map(|(_, s)| s.extension))
-            .collect();
-        extensions.into_iter().collect()
-    }
-
-    /// The mapper of `package` for the extensions of the documents, in place of those the tsconfig
+    /// The mapper of `package` for the extensions of the languages, in place of those the tsconfig
     /// names.
     pub(super) fn write_mapper_config(
         &self,
@@ -90,8 +86,7 @@ impl CheckRequest<'_> {
         package: &str,
         store: &Path,
     ) {
-        let extensions = self.mapped_extensions();
-        if self.env.content_mapper.is_none() || extensions.is_empty() {
+        if self.env.content_mapper.is_none() || self.mapped_extensions.is_empty() {
             write_no_mappers(output);
             return;
         }
@@ -103,7 +98,7 @@ impl CheckRequest<'_> {
             .write_string(package)
             .key("extensions")
             .begin_array();
-        for extension in extensions {
+        for extension in &self.mapped_extensions {
             output.write_string(extension);
         }
         output
@@ -111,11 +106,29 @@ impl CheckRequest<'_> {
             .key("options")
             .begin_object()
             .key("projections")
-            .write_string(&store.to_string_lossy())
-            .end_object()
-            .end_object()
-            .end_array();
+            .write_string(&store.to_string_lossy());
+        write_declared(output, &self.env.declared);
+        output.end_object().end_object().end_array();
     }
+}
+
+/// Limits a tsconfig to the root files `files`, in place of those it inherits.
+pub(super) fn write_files(output: &mut StructuredDataWriter, files: &[PathBuf]) {
+    output.key("include").begin_array().end_array();
+    output.key("files").begin_array();
+    for file in files {
+        output.write_string(&paths::typescript(file));
+    }
+    output.end_array();
+}
+
+/// Tells the mapper the extensions whose files an import reads by the declaration beside them.
+pub(super) fn write_declared(output: &mut StructuredDataWriter, extensions: &[&str]) {
+    output.key("declared").begin_array();
+    for extension in extensions {
+        output.write_string(extension);
+    }
+    output.end_array();
 }
 
 /// Turns off the content mappers of the tsconfig that a tsconfig rsvelte adds extends, such as
@@ -131,12 +144,13 @@ pub(super) fn write_no_mappers(output: &mut StructuredDataWriter) {
 const UNTYPED: &str = "export default /** @type {any} */ (0);\n";
 
 /// The precomputed mapper's store: each content-mapped document's projection by checked path,
-/// with those at the paths of `untyped` read as untyped JavaScript.
-pub(super) fn store_json(
+/// with those at the paths of `untyped` read as untyped JavaScript, and the sorted `packaged`
+/// components, which are no documents, that the mapper projects with an `any` default export.
+fn store_json(
     req: &CheckRequest<'_>,
     root: &Path,
     paths: &[PathBuf],
-    untyped: &HashSet<PathBuf>,
+    (untyped, packaged): (&HashSet<PathBuf>, &[&Path]),
 ) -> String {
     let mut output = StructuredDataWriter::new(false);
     output.begin_object().key("files").begin_object();
@@ -164,27 +178,45 @@ pub(super) fn store_json(
     }
     // A stand-in reads as the script it is.
     for (path, StandIn { text, .. }) in req.stand_ins(root) {
-        entry(&path, [text, text, ".ts"], &[], &[]);
+        if packaged.binary_search(&path.as_path()).is_err() {
+            entry(&path, [text, text, ".ts"], &[], &[]);
+        }
     }
-    output.end_object().end_object();
+    output.end_object().key("untyped").begin_array();
+    for path in packaged {
+        output.write_string(&paths::typescript(path));
+    }
+    output.end_array().end_object();
     output.finish()
 }
 
-/// The store to read where the documents at the paths of `untyped` read as untyped JavaScript:
-/// `store` where no projection is among them, else one beside it whose projections of them are
-/// [`UNTYPED`]. The mapper reads a store once per options, so this one has a name of its own.
+/// The store to read where the components at the paths of `untyped` read as untyped JavaScript:
+/// `store` where it already says so, else one beside it whose projections of the documents among
+/// them are [`UNTYPED`]. Where `all` JavaScript is untyped, the run declares it to the projections
+/// of the components that are no documents. The mapper reads a store once per options, so this one
+/// has a name of its own.
 pub(super) fn untyped_store(
     req: &CheckRequest<'_>,
     root: &Path,
     paths: &[PathBuf],
-    untyped: &HashSet<PathBuf>,
+    (untyped, all): (&HashSet<PathBuf>, bool),
     store: PathBuf,
 ) -> Result<PathBuf, String> {
-    if !paths.iter().any(|path| untyped.contains(path)) {
+    let mut packaged: Vec<&Path> = Vec::new();
+    if !all && !untyped.is_empty() {
+        let documents: HashSet<&PathBuf> = paths.iter().collect();
+        packaged.extend(
+            (untyped.iter())
+                .filter(|path| !documents.contains(path))
+                .map(PathBuf::as_path),
+        );
+        packaged.sort_unstable();
+    }
+    if packaged.is_empty() && !paths.iter().any(|path| untyped.contains(path)) {
         return Ok(store);
     }
     let path = store.with_file_name("projections-untyped.json");
-    std::fs::write(&path, store_json(req, root, paths, untyped))
+    std::fs::write(&path, store_json(req, root, paths, (untyped, &packaged)))
         .map_err(|e| format!("{}: {e}", path.display()))?;
     Ok(path)
 }
@@ -199,7 +231,7 @@ pub(super) fn write_mapper(
     root: &Path,
     paths: &[PathBuf],
 ) -> Result<PathBuf, String> {
-    std::fs::write(store, store_json(req, root, paths, &HashSet::new()))
+    std::fs::write(store, store_json(req, root, paths, (&HashSet::new(), &[])))
         .map_err(|e| format!("{}: {e}", store.display()))?;
     let package = support.join(super::MAPPER_PACKAGE);
     std::fs::create_dir_all(&package).map_err(|e| e.to_string())?;

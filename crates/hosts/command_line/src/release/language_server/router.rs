@@ -33,9 +33,9 @@ pub(super) enum Answers {
     /// Only the requests that every server answers.
     Nothing,
     /// The requests of `methods`, on a document whose URI `documents` accepts with the method, or
-    /// on none. The router answers one on another document with no result, and lends the editor
-    /// the `capabilities` of the server's answer to `initialize`. Where the server has no answer,
-    /// a later server that answers the method does.
+    /// on none. The router answers one on a document that no server accepts with no result, and
+    /// lends the editor the `capabilities` of the server's answer to `initialize`. Where the
+    /// server has no answer, a later server that answers the method does.
     Features {
         methods: &'static [&'static str],
         capabilities: &'static [&'static str],
@@ -315,18 +315,21 @@ impl Router {
     /// document.
     fn server_of(&self, request: &Message, first: usize) -> Option<usize> {
         let method = request.method.as_deref().unwrap_or_default();
+        let document = document_of(request);
+        let mut is_feature = false;
         for (server, answers) in self.answers.iter().enumerate().skip(first) {
             if let Answers::Features {
                 methods, documents, ..
             } = answers
                 && methods.contains(&method)
             {
-                return document_of(request)
-                    .is_none_or(|uri| documents(method, &uri))
-                    .then_some(server);
+                is_feature = true;
+                if (document.as_deref()).is_none_or(|uri| documents(method, uri)) {
+                    return Some(server);
+                }
             }
         }
-        (first == 0).then_some(0)
+        (first == 0 && !is_feature).then_some(0)
     }
 
     /// Every running feature server that answers `request` on its document.

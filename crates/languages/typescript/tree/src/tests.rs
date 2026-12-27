@@ -315,6 +315,21 @@ fn a_statement_that_stops_is_a_hole_up_to_the_token_it_stopped_at() {
 }
 
 #[test]
+fn a_comment_between_statements_is_recorded_once() {
+    let (statements, holes, recorded) =
+        read_with_holes("if true;\n// a\n/* b */ let y = 1; // c\nf();\n// d\n");
+    assert_eq!(statements, ["true;", "let y = 1;", "f();"]);
+    assert_eq!(holes, ["if"]);
+    assert_eq!(
+        recorded,
+        [
+            "if", "true", ";", "// a", "/* b */", "let", "y", "=", "1", ";", "// c", "f", "(", ")",
+            ";", "// d"
+        ]
+    );
+}
+
+#[test]
 fn a_token_no_statement_starts_with_is_skipped() {
     let (statements, holes, _) = read_with_holes("let n = 1;\n}\nlet z = 1;\n");
     assert_eq!(statements, ["let n = 1;", "let z = 1;"]);

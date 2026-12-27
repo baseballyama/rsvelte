@@ -1,0 +1,140 @@
+# Moves the site and the root to a published rsvelte, in a pull request that merges once its checks
+# pass. A release starts it; run it by hand to retry. A GitHub App opens and merges the pull
+# request, because what GITHUB_TOKEN pushes starts neither CI nor the site's deployment.
+name: Update the site
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The published version of rsvelte, such as 0.12.0
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    # The App's token lasts one hour.
+    timeout-minutes: 55
+    permissions:
+      contents: read
+      # The state of the pull request's workflow runs.
+      actions: read
+    env:
+      VERSION: ${{ inputs.version }}
+      BRANCH: deps/rsvelte-${{ inputs.version }}
+    steps:
+      # A release takes long enough for main to move.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      # Only the lockfile is written, so no package's code runs in this job.
+      - name: Update the versions
+        id: update
+        run: |
+          # npm can take some minutes to serve what it just published.
+          for attempt in $(seq 20); do
+            if svelte=$(npm view "@rsvelte/rsvelte@$VERSION" peerDependencies.svelte) && [ -n "$svelte" ] &&
+              npm pkg set "devDependencies.@rsvelte/cli=$VERSION" &&
+              npm pkg set --prefix apps/site "devDependencies.@rsvelte/rsvelte=$VERSION" "devDependencies.svelte=$svelte" &&
+              pnpm install --lockfile-only; then
+              break
+            fi
+            if [ "$attempt" = 20 ]; then
+              echo "::error::npm does not serve rsvelte $VERSION"
+              exit 1
+            fi
+            sleep 30
+          done
+          if git diff --quiet; then
+            echo "the site already has rsvelte $VERSION"
+            exit 0
+          fi
+          git diff -- '*package.json'
+          echo "svelte=$svelte" >> "$GITHUB_OUTPUT"
+      - id: token
+        if: steps.update.outputs.svelte
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.UPDATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.UPDATE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Open the pull request
+        id: open
+        if: steps.update.outputs.svelte
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          SVELTE: ${{ steps.update.outputs.svelte }}
+        run: |
+          gh auth setup-git
+          # Someone may have pushed a fix to it.
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            echo "::error::the branch $BRANCH exists; merge its pull request, or delete it to start again"
+            exit 1
+          fi
+          title="deps(site): update rsvelte to $VERSION"
+          body="The site compiles with the published rsvelte $VERSION, which targets Svelte $SVELTE. The repository checks itself with the same version."
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch --create "$BRANCH"
+          git commit --all --message "$title" --message "$body"
+          git push origin "$BRANCH"
+          url=$(gh pr create --base main --head "$BRANCH" --title "$title" --body "$body")
+          echo "$url"
+          {
+            echo "url=$url"
+            echo "head=$(git rev-parse HEAD)"
+            echo "title=$title"
+            echo "body=$body"
+          } >> "$GITHUB_OUTPUT"
+      - name: Wait for its checks
+        if: steps.update.outputs.svelte
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ steps.open.outputs.head }}
+        run: |
+          # The runs are named, because a run that has not started yet is missing from the
+          # pull request's list of checks.
+          for workflow in ci.yml changeset.yml; do
+            until [ "${state:-}" = "completed success" ]; do
+              sleep 20
+              # A failed request is repeated; the job's time limit ends the wait.
+              if ! state=$(gh run list --workflow "$workflow" --commit "$HEAD" --event pull_request \
+                --limit 1 --json status,conclusion --jq '.[] | "\(.status) \(.conclusion)"'); then
+                state=
+              fi
+              case "$state" in
+                "completed success") echo "$workflow passed" ;;
+                completed*)
+                  echo "::error::$workflow: $state; the pull request stays open"
+                  exit 1
+                  ;;
+              esac
+            done
+            state=
+          done
+      - name: Merge it
+        if: steps.update.outputs.svelte
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          URL: ${{ steps.open.outputs.url }}
+          HEAD: ${{ steps.open.outputs.head }}
+          TITLE: ${{ steps.open.outputs.title }}
+          BODY: ${{ steps.open.outputs.body }}
+        run: |
+          gh pr merge "$URL" --squash --match-head-commit "$HEAD" \
+            --subject "$TITLE (#${URL##*/})" --body "$BODY"

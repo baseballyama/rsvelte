@@ -1,15 +1,17 @@
-//! TypeScript's features in Svelte components, such as hover and completion, from the language
-//! server of the type checker that `rsvelte typecheck` runs. The checker reads each component
-//! through the content mapper the check reads it through, from a tsconfig that extends the
-//! folder's and exists only in the checker's memory.
+//! TypeScript's features in Svelte components, and in scripts where the editor wants them, such as
+//! hover and completion, from the language server of the type checker that `rsvelte typecheck`
+//! runs. The checker reads each component through the content mapper the check reads it through,
+//! from a tsconfig that extends the folder's and exists only in the checker's memory.
 
 use std::collections::BTreeMap;
+use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::sync::Arc;
 
 use oxc_language_server::uri_utils::file_path_to_uri;
-use rsvelte_typescript_check::{MappedLanguages, TypeChecker, TypeCheckers};
+use rsvelte_kernel::source::paths;
+use rsvelte_typescript_check::{MappedLanguages, TypeChecker, TypeCheckers, TypeScriptEnv};
 use serde::Deserialize;
 use serde_json::value::RawValue;
 use tokio::io::{AsyncRead, AsyncWrite, BufReader};
@@ -19,6 +21,7 @@ use tower_lsp_server::gen_lsp_types::InitializeParams;
 use self::code_actions::CodeActions;
 use self::component_references::References;
 use self::documents::Documents;
+use self::projected::Projected;
 use self::settings::{Route, Settings};
 use super::folders::{Folder, folders};
 use super::rpc::{self, Message};
@@ -27,6 +30,7 @@ use crate::configuration;
 mod code_actions;
 mod component_references;
 mod documents;
+mod projected;
 mod settings;
 
 /// The requests the checker answers for the editor.
@@ -75,10 +79,17 @@ pub(super) const CAPABILITIES: &[&str] = &[
 /// The requests of the checker that the editor answers, beside those for its settings.
 const TO_EDITOR: &[&str] = &["workspace/inlayHint/refresh", "workspace/codeLens/refresh"];
 
-/// Whether the checker answers for the document at `uri`: a component, since the editor's own
-/// TypeScript serves the other files.
+/// Whether the document at `uri` is a component.
 pub(super) fn components(uri: &str) -> bool {
     uri.ends_with(".svelte")
+}
+
+/// The extensions of the files TypeScript reads without a content mapper.
+const SCRIPTS: &[&str] = &["ts", "tsx", "mts", "cts", "js", "jsx", "mjs", "cjs"];
+
+/// Whether the document at `uri` is a TypeScript or JavaScript file.
+pub(super) fn scripts(uri: &str) -> bool {
+    (uri.rsplit_once('.')).is_some_and(|(_, extension)| SCRIPTS.contains(&extension))
 }
 
 /// The name of the tsconfig the checker opens in each folder. The editor opens none of this name,
@@ -149,6 +160,7 @@ pub(super) async fn serve(
                 settings: Settings::new(editor_answers),
                 references: Arc::new(References::new(given, Arc::clone(&documents))),
                 code_actions: CodeActions::new(Arc::clone(&documents)),
+                projected: Projected::default(),
                 documents,
             });
             let answering =
@@ -206,6 +218,7 @@ struct Proxy {
     documents: Arc<Documents>,
     references: Arc<References>,
     code_actions: CodeActions,
+    projected: Projected,
 }
 
 /// Hands the router's messages to the checker: `initialize` as the checker needs it, after
@@ -256,6 +269,7 @@ async fn to_checker(
         }
         proxy.documents.read(&message);
         proxy.code_actions.ask(&message);
+        proxy.projected.ask(&message);
         let method = message.method.clone();
         drop(checker.send(message));
         if method.as_deref() == Some("exit") {
@@ -306,7 +320,8 @@ async fn from_checker(
         match (&message.id, message.method.as_deref()) {
             (Some(_), None) => {
                 if let Some(answer) = proxy.references.answered(message) {
-                    drop(router.send(proxy.code_actions.answered(answer)));
+                    let answer = proxy.code_actions.answered(answer);
+                    drop(router.send(proxy.projected.answered(answer)));
                 }
             }
             (Some(id), Some("workspace/configuration")) => {
@@ -455,15 +470,20 @@ fn folder_config(folder: &Path) -> Result<Option<(TypeChecker, Option<Opened>)>,
     let package = PACKAGE
         .iter()
         .fold(folder.to_owned(), |path, part| path.join(part));
-    write_package(&package, &mapper.content_mapper)
-        .map_err(|e| format!("{}: {e}", package.display()))?;
-    let package = serde_json::to_string(&package.to_string_lossy()).map_err(|e| e.to_string())?;
+    let failed = |e: std::io::Error| format!("{}: {e}", package.display());
+    write_package(&package, &mapper.content_mapper).map_err(failed)?;
+    let environment = package.join("environment.d.ts");
+    write_environment(&environment, mapper.env.as_deref()).map_err(failed)?;
+    let quoted =
+        |path: &Path| serde_json::to_string(&paths::typescript(path)).map_err(|e| e.to_string());
     let text = format!(
         concat!(
             r#"{{"extends":"./tsconfig.json","#,
-            r#""contentMappers":[{{"package":{},"extensions":[".svelte"]}}]}}"#,
+            r#""contentMappers":[{{"package":{},"extensions":[".svelte"],"#,
+            r#""options":{{"references":[{}]}}}}]}}"#,
         ),
-        package
+        quoted(&package)?,
+        quoted(&environment)?
     );
     let uri = file_path_to_uri(folder.join(CONFIG))
         .ok_or_else(|| format!("{} is no file URI", folder.display()))?;
@@ -474,7 +494,7 @@ fn folder_config(folder: &Path) -> Result<Option<(TypeChecker, Option<Opened>)>,
     Ok(Some((checker.clone(), Some(config))))
 }
 
-/// Writes the package that tells the checker to start `mapper`, unless it says so already.
+/// Writes the package that tells the checker to start `mapper`.
 fn write_package(package: &Path, mapper: &Path) -> std::io::Result<()> {
     let mapper = serde_json::to_string(&mapper.to_string_lossy())?;
     let text = format!(
@@ -485,10 +505,32 @@ fn write_package(package: &Path, mapper: &Path) -> std::io::Result<()> {
         env!("CARGO_PKG_VERSION"),
         mapper
     );
-    let manifest = package.join("package.json");
-    if std::fs::read_to_string(&manifest).is_ok_and(|written| written == text) {
+    std::fs::create_dir_all(package)?;
+    write_changed(&package.join("package.json"), &text)
+}
+
+/// Writes at `path` what `environment` adds to a project: the declarations each component's
+/// projection reads. The projection names this file, since a `files` in the tsconfig the checker
+/// opens would replace the project's own.
+fn write_environment(path: &Path, environment: Option<&TypeScriptEnv>) -> std::io::Result<()> {
+    let mut text = String::new();
+    if let Some(environment) = environment {
+        for file in &environment.include {
+            let file = paths::typescript(file);
+            writeln!(text, "/// <reference path=\"{file}\" />").map_err(std::io::Error::other)?;
+        }
+        for (_, declarations) in &environment.declarations {
+            text.push_str(declarations);
+            text.push('\n');
+        }
+    }
+    write_changed(path, &text)
+}
+
+/// Writes `text` at `path` unless the file holds it already.
+fn write_changed(path: &Path, text: &str) -> std::io::Result<()> {
+    if std::fs::read_to_string(path).is_ok_and(|written| written == text) {
         return Ok(());
     }
-    std::fs::create_dir_all(package)?;
-    std::fs::write(manifest, text)
+    std::fs::write(path, text)
 }

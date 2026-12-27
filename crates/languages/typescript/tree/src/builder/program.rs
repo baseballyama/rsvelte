@@ -1,4 +1,5 @@
 use oxc_allocator::Allocator;
+use oxc_ast::Comment;
 use oxc_ast::ast::Program;
 use oxc_diagnostics::Diagnostics;
 use oxc_parser::config::TokensParserConfig;
@@ -138,7 +139,12 @@ impl<'a> TreeBuilder<'a> {
                 Ok(statement) => {
                     holes.extend(hole.take());
                     body.push(statement.statement);
-                    comments.extend(statement.comments);
+                    // Each read goes on to the token after its statement, so the next one reads the
+                    // comments between them again.
+                    let read_to = comments.last().map_or(at, |last: &Comment| last.span.end);
+                    let new = (statement.comments.into_iter())
+                        .skip_while(|comment| comment.span.start < read_to);
+                    comments.extend(new);
                     tokens.extend(statement.tokens);
                     at = statement.end;
                     continue;
