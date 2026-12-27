@@ -88,6 +88,7 @@ impl<'w> Writer<'w> {
     pub(super) fn finish(self) -> super::SyntaxTree {
         super::SyntaxTree {
             transfer: self.out.finish(),
+            source_length: self.source.len(),
         }
     }
 
