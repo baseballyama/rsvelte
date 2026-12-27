@@ -62,6 +62,7 @@ rsvelte_vue_to_svelte.workspace = true
 rsvelte_svelte_to_vue_vapor.workspace = true
 rayon.workspace = true
 libc.workspace = true
+fast-glob.workspace = true
 ignore.workspace = true
 oxfmt.workspace = true
 oxc_language_server.workspace = true

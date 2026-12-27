@@ -29,7 +29,7 @@ pub struct Extraction {
 }
 
 /// The extraction of `selection` from `text`, which `component` reads, into the component at
-/// `path`.
+/// `path`. `start_tag` starts the script the import gets where `text` has none.
 ///
 /// `path` is a name or a path relative to `folder`, the old component's. There is none where the
 /// selection does not start and end at a word's edge or lies in a script or the style sheet.
@@ -40,6 +40,7 @@ pub fn extract(
     folder: &Path,
     selection: Span,
     path: &str,
+    start_tag: &str,
 ) -> Option<Extraction> {
     if !selectable(component, text, selection) {
         return None;
@@ -48,7 +49,7 @@ pub fn extract(
     let import = format!("\n  import {name} from '{path}';\n");
     let import = match component.instance.as_ref().or(component.module.as_ref()) {
         Some(script) => (script.content.start_offset, import),
-        None => (0, format!("<script>\n{import}</script>")),
+        None => (0, format!("{start_tag}\n{import}</script>")),
     };
     let parent = Path::new(&path).parent().unwrap_or_else(|| Path::new(""));
     let up = imports::relative_path(&normalized(&folder.join(parent)), folder).unwrap_or_default();

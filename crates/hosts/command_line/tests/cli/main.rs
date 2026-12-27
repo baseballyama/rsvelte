@@ -18,6 +18,7 @@ mod held;
 mod language_server;
 mod language_server_completion;
 mod language_server_fixes;
+mod language_server_imports;
 mod language_server_plugins;
 mod language_server_snippets;
 mod language_server_svelte;
