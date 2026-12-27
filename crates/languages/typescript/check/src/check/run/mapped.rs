@@ -5,7 +5,7 @@ use rsvelte_kernel::output::emitter::{Atom, Mapping};
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_kernel::source::paths;
 
-use super::CheckRequest;
+use super::{CheckRequest, declared};
 use crate::check::StandIn;
 
 #[derive(Debug)]
@@ -23,10 +23,14 @@ const SCRIPT_EXTENSIONS: &[&str] = &["ts", "tsx", "mts", "cts", "js", "jsx", "mj
 impl CheckRequest<'_> {
     /// The absolute path the checker reads document `index` at: its own path for a script or a
     /// content-mapped document, and `<path>.ts` for generated TypeScript, which an import of the
-    /// document reaches as TypeScript resolves `./App.vue` to `./App.vue.ts`.
+    /// document reaches as TypeScript resolves `./App.vue` to `./App.vue.ts`. A document whose
+    /// imports read the declaration beside it has a path that no import names, since the mapper
+    /// serves the declaration at its own.
     pub(super) fn checked_path(&self, root: &Path, index: usize) -> PathBuf {
         let path = normalized(&root.join(&self.documents[index]));
-        if self.checked_at_own_path(&path, index) {
+        if self.mapped(index).is_some() && self.env.reads_declaration(&path) {
+            declared::source_path(&path)
+        } else if self.checked_at_own_path(&path, index) {
             path
         } else {
             let mut name = path.into_os_string();
@@ -47,7 +51,7 @@ impl CheckRequest<'_> {
     /// there, which the host read from it.
     pub(super) fn checked_as_on_disk(&self, root: &Path, index: usize) -> bool {
         let path = normalized(&root.join(&self.documents[index]));
-        self.on_disk[index] && self.checked_at_own_path(&path, index)
+        self.on_disk[index] && self.checked_path(root, index) == path
     }
 
     /// Document `index`'s content-mapped input, if it has one.
@@ -62,7 +66,8 @@ impl CheckRequest<'_> {
             .map_or(self.files[index], |mapped| &mapped.source)
     }
 
-    /// Where the checker reads each stand-in, and the stand-in.
+    /// Where the checker reads each stand-in, and the stand-in, but for a document whose imports
+    /// read the declaration beside it.
     pub(super) fn stand_ins<'a>(
         &'a self,
         root: &'a Path,
@@ -70,6 +75,7 @@ impl CheckRequest<'_> {
         self.stand_ins
             .iter()
             .map(move |(path, stand_in)| (normalized(&root.join(path)), stand_in))
+            .filter(|(path, _)| !self.env.reads_declaration(path))
     }
 
     /// The mapper of `package` for the extensions of the languages, in place of those the tsconfig
@@ -100,11 +106,29 @@ impl CheckRequest<'_> {
             .key("options")
             .begin_object()
             .key("projections")
-            .write_string(&store.to_string_lossy())
-            .end_object()
-            .end_object()
-            .end_array();
+            .write_string(&store.to_string_lossy());
+        write_declared(output, &self.env.declared);
+        output.end_object().end_object().end_array();
     }
+}
+
+/// Limits a tsconfig to the root files `files`, in place of those it inherits.
+pub(super) fn write_files(output: &mut StructuredDataWriter, files: &[PathBuf]) {
+    output.key("include").begin_array().end_array();
+    output.key("files").begin_array();
+    for file in files {
+        output.write_string(&paths::typescript(file));
+    }
+    output.end_array();
+}
+
+/// Tells the mapper the extensions whose files an import reads by the declaration beside them.
+pub(super) fn write_declared(output: &mut StructuredDataWriter, extensions: &[&str]) {
+    output.key("declared").begin_array();
+    for extension in extensions {
+        output.write_string(extension);
+    }
+    output.end_array();
 }
 
 /// Turns off the content mappers of the tsconfig that a tsconfig rsvelte adds extends, such as
