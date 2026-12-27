@@ -105,7 +105,7 @@ part!(Stylesheet {
     color_presentations: Switch,
     document_symbols: Switch,
     selection_range: Switch,
-});
+} globals: String);
 part!(Markup {
     hover: Switch,
     completions: Completions,
@@ -122,7 +122,26 @@ part!(Svelte {
     code_actions: Switch,
     selection_range: Switch,
     document_highlight: Switch,
-} compiler_warnings: HashMap<String, Level>);
+} compiler_warnings: HashMap<String, Level>, default_script_language: ScriptLanguage);
+
+/// The language of a script that an edit adds to a component.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize)]
+pub(super) enum ScriptLanguage {
+    #[serde(rename = "ts")]
+    TypeScript,
+    #[default]
+    #[serde(rename = "none", other)]
+    JavaScript,
+}
+
+impl ScriptLanguage {
+    pub(super) const fn start_tag(self) -> &'static str {
+        match self {
+            Self::TypeScript => "<script lang=\"ts\">",
+            Self::JavaScript => "<script>",
+        }
+    }
+}
 
 /// What the editor makes of a compiler warning.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]

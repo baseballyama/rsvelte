@@ -2325,6 +2325,7 @@ name = "rsvelte_command_line"
 version = "0.13.0"
 dependencies = [
  "bpaf",
+ "fast-glob",
  "ignore",
  "json-strip-comments",
  "libc",

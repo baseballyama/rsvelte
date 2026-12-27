@@ -265,6 +265,12 @@
 					"scope": "resource",
 					"description": "Offer the features of a component's style sheet."
 				},
+				"svelte.plugin.css.globals": {
+					"type": "string",
+					"default": "",
+					"scope": "resource",
+					"description": "Style sheets whose custom properties complete in each component, as paths or globs with commas between them, such as src/app.css,src/theme/**/*.css."
+				},
 				"svelte.plugin.css.diagnostics.enable": {
 					"type": "boolean",
 					"default": true,
@@ -391,6 +397,20 @@
 					"default": true,
 					"scope": "resource",
 					"description": "Complete blocks, tags such as {@html}, and event modifiers."
+				},
+				"svelte.plugin.svelte.defaultScriptLanguage": {
+					"type": "string",
+					"enum": [
+						"none",
+						"ts"
+					],
+					"enumDescriptions": [
+						"JavaScript, as <script>",
+						"TypeScript, as <script lang=\"ts\">"
+					],
+					"default": "none",
+					"scope": "resource",
+					"description": "The language of the script that an import adds to a component without one."
 				},
 				"svelte.plugin.svelte.format.enable": {
 					"type": "boolean",

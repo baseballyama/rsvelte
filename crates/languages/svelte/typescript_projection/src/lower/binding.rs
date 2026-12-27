@@ -100,9 +100,16 @@ const fn has_type(expression: &Expression<'_>) -> bool {
     )
 }
 
+/// Whether `expression` is what an editor's reading has for one that does not parse.
+fn is_unread(expression: &Expression<'_>) -> bool {
+    matches!(expression, Expression::Identifier(name) if name.name.is_empty())
+}
+
 /// Whether TypeScript can assign to `expression`, which Svelte rejects otherwise.
 fn assignable(expression: &Expression<'_>) -> bool {
     match expression {
+        // An editor's expression that does not parse has no name.
+        _ if is_unread(expression) => true,
         // A shorthand name prints as written: `a.b` assigns a member, `a-b` and `this` nothing.
         Expression::Identifier(name) => name.name.split('.').all(reads_as_identifier),
         Expression::StaticMemberExpression(_)
@@ -241,6 +248,8 @@ impl Builder<'_> {
         // A getter and setter declare no variable to widen.
         Ok(match get_set {
             Some(_) => Binding::Passed,
+            // A second copy would complete what is typed as the assigned value.
+            None if is_unread(self.expression(expression)) => Binding::Passed,
             None => Binding::Widened {
                 at: document_span(at),
                 typed,

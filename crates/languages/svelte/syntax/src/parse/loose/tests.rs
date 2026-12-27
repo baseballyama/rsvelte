@@ -1,3 +1,5 @@
+use oxc_span::GetSpan;
+
 use super::find_matching_bracket;
 
 #[test]
@@ -88,5 +90,34 @@ fn the_block_around_a_tag_whose_word_is_typed_still_closes() {
         };
         assert_eq!(component.node(*only).span().text(text), text);
         assert!(component.left_open.is_empty(), "{text}");
+    }
+}
+
+#[test]
+fn an_editors_expression_before_a_keyword_ends_where_it_starts_or_later() {
+    for text in [
+        "{#each as x}{/each}",
+        "{#each  as x}{/each}",
+        "{#await then x}{/await}",
+    ] {
+        let component = crate::parse::parse_for_editor(text).expect("an editor's parse reads it");
+        let [only] = component.children(component.root) else {
+            panic!("one block is at the root of {text}");
+        };
+        let (crate::syntax_tree::TemplateNode::Each { expression, .. }
+        | crate::syntax_tree::TemplateNode::Await { expression, .. }) = component.node(*only)
+        else {
+            panic!("a block is at the root of {text}");
+        };
+        let span = component.javascript.get_expression(*expression).span();
+        assert!(span.start <= span.end, "{text}: {span:?}");
+    }
+}
+
+#[test]
+fn an_editors_parse_reads_a_render_tag_before_its_call_is_typed() {
+    for text in ["{@render }", "{@render row}", "{@render rows.}"] {
+        crate::parse::parse_loose(text).unwrap_err();
+        crate::parse::parse_for_editor(text).expect("an editor's parse reads it");
     }
 }

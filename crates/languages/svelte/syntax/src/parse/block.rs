@@ -240,8 +240,7 @@ impl<'a> Parser<'a, '_> {
             && self.source_text[..self.position].ends_with(" as ")
         {
             let start = self.builder.get_expression(expression).span().start;
-            let span = oxc_span::Span::new(start, self.position as u32 - 4);
-            let unread = Expression::new_identifier(span, "", &self.builder.nodes());
+            let unread = self.unread_before(start, self.position as u32 - 4);
             expression = self.builder.keep_expression(unread);
             context = Some(self.pattern()?);
             self.skip_ws();
@@ -422,8 +421,7 @@ impl<'a> Parser<'a, '_> {
                     error = pattern;
                 }
                 first = clause;
-                let span = oxc_span::Span::new(expression.span().start, end);
-                expression = Expression::new_identifier(span, "", &self.builder.nodes());
+                expression = self.unread_before(expression.span().start, end);
             }
         }
         let expression = self.builder.keep_expression(expression);

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { speed, tasks } from '#lib/benchmarks.ts';
 	import Logo from '#lib/Logo.svelte';
 </script>
 
@@ -78,6 +79,21 @@ npx @rsvelte/cli typecheck</code
 		</p>
 	</div>
 </div>
+
+<h2 id="speed">Speed</h2>
+
+<p>
+	The <a href={resolve('/benchmarks')}>benchmarks</a> compare the time and the peak memory of
+	rsvelte with those of the official tools and other formatters.
+</p>
+
+<ul>
+	{#each tasks as { name, comparisons: [first] } (name)}
+		<li>{name}: <strong>{speed(first)}</strong> as fast as {first.tool}</li>
+	{/each}
+</ul>
+
+<h2 id="scope">What it supports</h2>
 
 <p>
 	rsvelte checks Svelte 5 components in runes mode, plus TypeScript and JavaScript files.

@@ -21,6 +21,16 @@ pub fn of_script<'t>(component: &Component, text: &'t str, offset: u32) -> Optio
     (blank && !indentation.is_empty()).then_some(indentation)
 }
 
+/// What the first indented line of `text` starts with, or a tab where none is indented.
+#[must_use]
+pub fn of_lines(text: &str) -> &str {
+    (text.lines())
+        .filter(|line| !line.trim().is_empty())
+        .map(|line| &line[..line.len() - line.trim_start_matches([' ', '\t']).len()])
+        .find(|indentation| !indentation.is_empty())
+        .unwrap_or("\t")
+}
+
 /// `inserted` with `indentation` before each line it starts that has none; its first line starts
 /// one where it is inserted at the start of a line.
 #[must_use]
