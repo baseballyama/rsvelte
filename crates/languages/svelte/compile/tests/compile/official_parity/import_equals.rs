@@ -158,3 +158,43 @@ fn a_module_script_s_export_of_what_the_stripping_removes_is_undefined() {
     ];
     assert_component_outcomes(cases);
 }
+
+#[test]
+fn a_module_script_s_export_of_a_value_merged_with_an_ambient_declaration_is_defined() {
+    // Svelte 5.63.0 strips the ambient declarations and keeps the value; a lone signature and a
+    // namespace without a value go.
+    let script = |body: &str| format!("<script module lang=\"ts\">{body}</script>");
+    let undefined = |at| Some(("export_undefined", "`X` is not defined", at));
+    for (body, expected) in [
+        (
+            "declare function X(): void;\nfunction X() {}\nexport { X };",
+            None,
+        ),
+        (
+            "function X() {}\ndeclare function X(): void;\nexport { X };",
+            None,
+        ),
+        (
+            "declare function X(): void;\nfunction X() {}\nexport { X as Y };",
+            None,
+        ),
+        (
+            "declare function X(a: number): void;\ndeclare function X(a: string): void;\n\
+             function X(a: any) {}\nexport { X };",
+            None,
+        ),
+        ("declare var X: number;\nvar X = 1;\nexport { X };", None),
+        ("var X = 1;\ndeclare var X: number;\nexport { X };", None),
+        ("function X(): void;\nexport { X };", undefined(54)),
+        (
+            "namespace X { declare const a: number; }\nexport { X };",
+            undefined(75),
+        ),
+        (
+            "namespace X { export type T = 1; }\nexport { X };",
+            undefined(69),
+        ),
+    ] {
+        assert_component_outcomes(&[(script(body).as_str(), expected)]);
+    }
+}
