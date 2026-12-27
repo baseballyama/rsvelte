@@ -16,6 +16,7 @@ mod format_options;
 mod format_tailwind;
 mod held;
 mod language_server;
+mod language_server_completion;
 mod language_server_fixes;
 mod language_server_plugins;
 mod language_server_snippets;
