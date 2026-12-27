@@ -127,6 +127,11 @@ fn typecheck_reads_a_linked_package_component_as_any_unless_a_file_loads_it() {
             "export { default as C } from \"./C.svelte\";\n",
             "(3,14): error TS2322",
         ),
+        // Through a component it loads.
+        (
+            "export { default as W } from \"./W.svelte\";\n",
+            "(3,14): error TS2322",
+        ),
     ] {
         let project = Project::new(&[
             ("rsvelte.config.json", &config),
@@ -145,6 +150,10 @@ fn typecheck_reads_a_linked_package_component_as_any_unless_a_file_loads_it() {
             ),
             ("packages/dep/index.d.ts", declarations),
             ("packages/dep/C.svelte", LEGACY),
+            (
+                "packages/dep/W.svelte",
+                "<script>\n\timport C from \"./C.svelte\";\n</script>\n\n<C n={1} />\n",
+            ),
         ]);
         std::fs::create_dir_all(project.0.join("node_modules")).expect("node_modules");
         link("../packages/dep", project.0.join("node_modules/dep"));
@@ -286,4 +295,13 @@ fn typecheck_silences_an_untyped_import_where_a_directive_does() {
     let script = format!("// why\n// @ts-nocheck\n{import}\nexport {{ C }};\n");
     let (_project, report) = report_of("", &script, package);
     assert!(!report.contains("error TS"), "{report}");
+}
+
+/// A component TypeScript does not load is `any` as a type too.
+#[test]
+fn typecheck_reads_unloaded_javascript_as_a_type() {
+    let script = "export type C = import(\"../lib/C.svelte\").default;\n";
+    let options = r#","noImplicitAny":false"#;
+    let (_project, report) = report_of(options, script, ("lib/C.svelte", RUNES));
+    assert!(!report.contains("error"), "{report}");
 }
