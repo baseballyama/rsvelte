@@ -4,13 +4,11 @@
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
-use oxc_allocator::Allocator;
-use oxc_parser::Parser;
-use oxc_span::SourceType;
 use rsvelte_typescript_api::{Project, Session};
 use serde::Deserialize;
 use serde::de::IgnoredAny;
 
+use super::super::imports_in;
 use super::super::mapped::normalized;
 use super::{is_relative, relative};
 use crate::Import;
@@ -92,7 +90,10 @@ fn mapped(project: &Project, specifier: &str) -> Option<PathBuf> {
 
 /// What the star of `pattern` stands for in `specifier`, and how much of the pattern comes before
 /// it, which orders the patterns that match.
-fn matched<'s>(pattern: &str, specifier: &'s str) -> Option<(usize, &'s str)> {
+pub(in crate::check::run) fn matched<'s>(
+    pattern: &str,
+    specifier: &'s str,
+) -> Option<(usize, &'s str)> {
     let Some((start, end)) = pattern.split_once('*') else {
         return (pattern == specifier).then_some((usize::MAX, ""));
     };
@@ -162,21 +163,15 @@ fn imports_of(req: &CheckRequest<'_>, path: &Path) -> Vec<(Import, Option<u32>)>
     let Ok(text) = std::fs::read_to_string(path) else {
         return Vec::new();
     };
-    if let Some(reader) = req.env.reader(path) {
-        let imports = (reader.imports)(&text);
-        return imports.into_iter().map(|import| (import, None)).collect();
-    }
-    let Ok(source_type) = SourceType::from_path(path) else {
-        return Vec::new();
-    };
-    let allocator = Allocator::default();
-    let program = Parser::new(&allocator, &text, source_type).parse().program;
-    (crate::imports(&program, &text).into_iter())
+    let reader = req.env.reader(path).copied();
+    (imports_in(path, &text, reader).into_iter())
         .map(|import| {
             // Inside the string literal.
-            let before = &text[..=import.at.start_offset as usize];
-            let position = before.encode_utf16().count() as u32;
-            (import, Some(position))
+            let position = reader.is_none().then(|| {
+                let before = &text[..=import.at.start_offset as usize];
+                before.encode_utf16().count() as u32
+            });
+            (import, position)
         })
         .collect()
 }
