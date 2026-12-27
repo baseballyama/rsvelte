@@ -1,6 +1,6 @@
 //! What `rsvelte typecheck` reads through an import of an untyped JavaScript component.
 
-use crate::typecheck::{Native, Project, text, typecheck_config, typescript};
+use crate::typecheck::{Native, Project, link, text, typecheck_config, typescript};
 
 /// The report of a project whose `src/use.ts` is `script`, with the component at `file`, and with
 /// `options` after its compiler options.
@@ -114,4 +114,32 @@ fn typecheck_keeps_the_type_of_a_typescript_stand_in() {
         ),
     );
     assert!(report.contains("use.ts(2,14): error TS2322"), "{report}");
+}
+
+/// A linked package's component is in the project's directory, which the check reads whole.
+#[test]
+fn typecheck_reads_a_stand_in_of_a_linked_package_as_any() {
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
+    let project = Project::new(&[
+        ("rsvelte.config.json", &config),
+        (
+            "tsconfig.json",
+            r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
+"types":[],"allowJs":true},"include":["src"]}"#,
+        ),
+        (
+            "src/use.ts",
+            "import C from \"dep/C.svelte\";\nexport const c: string = C;\n",
+        ),
+        (
+            "packages/dep/package.json",
+            r#"{"name":"dep","type":"module"}"#,
+        ),
+        ("packages/dep/C.svelte", LEGACY),
+    ]);
+    std::fs::create_dir_all(project.0.join("node_modules")).expect("node_modules");
+    link("../packages/dep", project.0.join("node_modules/dep"));
+    let report = text(&project.rsvelte(&["typecheck"]).stdout);
+    assert!(report.contains("use.ts(1,15): error TS7016"), "{report}");
+    assert!(report.contains("Found 1 error in 1 file."), "{report}");
 }

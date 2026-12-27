@@ -144,8 +144,8 @@ pub(super) fn write_no_mappers(output: &mut StructuredDataWriter) {
 const UNTYPED: &str = "export default /** @type {any} */ (0);\n";
 
 /// The precomputed mapper's store: each content-mapped document's projection by checked path,
-/// with those at the paths of `untyped` read as untyped JavaScript, and the `packaged` components,
-/// which are no documents, that the mapper projects with an `any` default export.
+/// with those at the paths of `untyped` read as untyped JavaScript, and the sorted `packaged`
+/// components, which are no documents, that the mapper projects with an `any` default export.
 fn store_json(
     req: &CheckRequest<'_>,
     root: &Path,
@@ -178,7 +178,9 @@ fn store_json(
     }
     // A stand-in reads as the script it is.
     for (path, StandIn { text, .. }) in req.stand_ins(root) {
-        entry(&path, [text, text, ".ts"], &[], &[]);
+        if packaged.binary_search(&path.as_path()).is_err() {
+            entry(&path, [text, text, ".ts"], &[], &[]);
+        }
     }
     output.end_object().key("untyped").begin_array();
     for path in packaged {
@@ -202,10 +204,11 @@ pub(super) fn untyped_store(
 ) -> Result<PathBuf, String> {
     let mut packaged: Vec<&Path> = Vec::new();
     if !all && !untyped.is_empty() {
-        let stand_ins = req.stand_ins(root).map(|(path, _)| path);
-        let documents: HashSet<PathBuf> = paths.iter().cloned().chain(stand_ins).collect();
+        let documents: HashSet<&PathBuf> = paths.iter().collect();
         packaged.extend(
-            (untyped.iter().filter(|path| !documents.contains(*path))).map(PathBuf::as_path),
+            (untyped.iter())
+                .filter(|path| !documents.contains(path))
+                .map(PathBuf::as_path),
         );
         packaged.sort_unstable();
     }
