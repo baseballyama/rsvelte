@@ -78,31 +78,43 @@ impl Artifact for ParsedForEmit {
                 .map_err(Diagnostic::from)
         })?;
         // A recovery that left a name it could not read prints text the file never held.
-        let mut placeholder = Placeholder(false);
+        let mut placeholder = Placeholder(None);
         placeholder.visit_program(tree.get_program(root));
-        if placeholder.0
-            && let Some(error) = tree.unchecked_errors().first()
-        {
-            return Err(error.diagnostic.clone());
+        if let Some(hole) = placeholder.0 {
+            let errors = tree.unchecked_errors();
+            debug_assert!(!errors.is_empty(), "only a recovery leaves a name empty");
+            // The recovery's error labels what ends where the name would be.
+            let at_hole = (errors.iter()).find(|error| error.diagnostic.span.end_offset == hole);
+            if let Some(error) = at_hole.or_else(|| errors.first()) {
+                return Err(error.diagnostic.clone());
+            }
         }
         Ok(Script { tree, root })
     }
 }
 
-/// Whether a tree holds a name with no text, which oxc puts where a recovered node has none.
-struct Placeholder(bool);
+/// Where a tree first holds a name with no text, which oxc puts where a recovered node has none.
+struct Placeholder(Option<u32>);
+
+impl Placeholder {
+    fn name(&mut self, name: &str, at: oxc_span::Span) {
+        if name.is_empty() {
+            self.0.get_or_insert(at.start);
+        }
+    }
+}
 
 impl<'a> Visit<'a> for Placeholder {
     fn visit_identifier_name(&mut self, it: &IdentifierName<'a>) {
-        self.0 |= it.name.is_empty();
+        self.name(&it.name, it.span);
     }
 
     fn visit_identifier_reference(&mut self, it: &IdentifierReference<'a>) {
-        self.0 |= it.name.is_empty();
+        self.name(&it.name, it.span);
     }
 
     fn visit_binding_identifier(&mut self, it: &BindingIdentifier<'a>) {
-        self.0 |= it.name.is_empty();
+        self.name(&it.name, it.span);
     }
 }
 

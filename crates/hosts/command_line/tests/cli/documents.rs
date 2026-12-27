@@ -167,6 +167,9 @@ fn compilation_refuses_an_assignment_target_oxc_recovers_without_its_text() {
         assert!(output.files.is_empty(), "{source}: {:?}", output.files);
         assert_eq!(output.diagnostics[0].code, "parse_error", "{source}");
     }
+    // The refusal names the target, not an error before it the emit lets pass.
+    let output = task("class any {}\n1 = 2;", "ts.compile/default");
+    assert_eq!(output.diagnostics[0].span.start_offset, 13);
 }
 
 #[test]
