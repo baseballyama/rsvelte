@@ -53,3 +53,20 @@ fn a_component_compiles_the_modifiers_acorn_typescript_reads() {
         assert_eq!(compile(&source, Target::Client).err(), None, "{source}");
     }
 }
+
+#[test]
+fn a_decorator_on_a_method_without_a_body_is_a_typescript_feature() {
+    // Svelte 5.63.0 refuses each as a TypeScript feature: acorn-typescript reads the decorator,
+    // which upstream's stripping then refuses.
+    for script in [
+        "<script lang=\"ts\">class C { @d m(): void; m() {} }</script>",
+        "<script module lang=\"ts\">class C { @d m(): void; m() {} }</script>",
+        "<script lang=\"ts\">abstract class C { @d abstract m(): void; }</script>",
+    ] {
+        assert_eq!(
+            compile(script, Target::Client),
+            Err("typescript_invalid_feature".to_owned()),
+            "{script}"
+        );
+    }
+}
