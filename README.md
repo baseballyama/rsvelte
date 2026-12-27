@@ -6,18 +6,17 @@ only what it needs, one file per thread.
 
 ## Speed
 
-| Task         | Compared with                       | Their time | rsvelte |    Speed | Peak memory, theirs → rsvelte |
-| ------------ | ----------------------------------- | ---------: | ------: | -------: | ----------------------------: |
-| Lint         | ESLint, 1 thread (its default)      |    24.49 s | 0.089 s | **280×** |                631 MB → 57 MB |
-|              | ESLint, `--concurrency=auto`        |     7.22 s | 0.089 s |  **81×** |               4.18 GB → 57 MB |
-| Format check | prettier                            |    11.99 s | 0.015 s | **800×** |                327 MB → 28 MB |
-|              | oxfmt                               |    0.058 s | 0.015 s | **3.9×** |                145 MB → 28 MB |
-|              | tidy                                |    0.021 s | 0.015 s | **1.4×** |                 17 MB → 28 MB |
-| Type check   | svelte-check, both on TypeScript 7  |     9.11 s |  3.05 s | **3.0×** |             1.18 GB → 1.24 GB |
-|              | svelte-check, both on `tsrs`        |     8.31 s |  2.02 s | **4.1×** |               886 MB → 837 MB |
-| Compile      | svelte/compiler, both on 1 thread   |     5.25 s | 0.708 s | **7.4×** |                283 MB → 38 MB |
-|              | svelte/compiler, both on 16 threads |     1.12 s | 0.058 s |  **19×** |              2.18 GB → 356 MB |
-| Vite build   | svelte/compiler                     |     4.90 s |  1.87 s | **2.6×** |              1.21 GB → 574 MB |
+| Task         | Compared with                              | Their time | rsvelte |    Speed | Peak memory, theirs → rsvelte |
+| ------------ | ------------------------------------------ | ---------: | ------: | -------: | ----------------------------: |
+| Lint         | ESLint, 1 thread (its default)             |    24.49 s | 0.089 s | **280×** |                631 MB → 57 MB |
+|              | ESLint, `--concurrency=auto`               |     7.22 s | 0.089 s |  **81×** |               4.18 GB → 57 MB |
+| Format check | prettier                                   |    11.99 s | 0.015 s | **800×** |                327 MB → 28 MB |
+|              | oxfmt                                      |    0.058 s | 0.015 s | **3.9×** |                145 MB → 28 MB |
+|              | tidy                                       |    0.021 s | 0.015 s | **1.4×** |                 17 MB → 28 MB |
+| Type check   | svelte-check, both on TypeScript 7         |     9.11 s |  3.05 s | **3.0×** |             1.18 GB → 1.24 GB |
+|              | svelte-check, both on `tsrs`               |     8.31 s |  2.02 s | **4.1×** |               886 MB → 837 MB |
+| Compile      | svelte/compiler on 1 thread, rsvelte on 16 |     5.25 s | 0.058 s |  **91×** |               283 MB → 356 MB |
+| Vite build   | svelte/compiler                            |     4.90 s |  1.87 s | **2.6×** |              1.21 GB → 574 MB |
 
 The conditions, in December 2026:
 
@@ -31,6 +30,8 @@ The conditions, in December 2026:
 - **Same work:** both linters run the same 33 rules, the formatters have the same options, and both compilers run in runes mode.
 - **Format:** the first `rsvelte` after an install starts through Node and takes 48 ms. `time` counts in milliseconds, so 800× is approximate.
 - **Compile:** the time is that of the compile alone, without the start of Node and the reading of files.
+  JavaScript runs on one thread, so `svelte/compiler` does too. rsvelte uses all 16 cores, through 16 workers of Node.
+  On one thread, as Vite calls it, rsvelte takes 0.708 s and 38 MB, and is 7.4 times as fast.
 - **Type check and build:** both sides also run the type checker or Vite itself, and the times include that.
 
 ### Videos
@@ -41,23 +42,42 @@ The videos play the runs of the table in real time.
 
 All three lint [`shadcn-svelte`](https://github.com/huntabyte/shadcn-svelte). ESLint uses one thread by default.
 
+<details>
+<summary>Format check: 11.99 s with prettier, 15 ms with rsvelte</summary>
+
 ![Format check of 1,681 components with the same options: `prettier` 11.99 s; `oxfmt` 58 ms; `tidy` 21 ms; `rsvelte format` 15 ms](.github/assets/format.gif)
 
 All four check the Svelte files of `shadcn-svelte`. This is a later run of `rsvelte`, which starts the program itself.
+
+</details>
+
+<details>
+<summary>Type check: 8.3 s with svelte-check, 2.0 s with rsvelte, both on tsrs</summary>
 
 ![Type check with `svelte-check` and `rsvelte typecheck`, first both on TypeScript 7, then both on `tsrs`: 9.1 s and 3.1 s, then 8.3 s and 2.0 s](.github/assets/typecheck.gif)
 
 All four type check [`flowbite-svelte`](https://github.com/themesberg/flowbite-svelte). The time of `svelte-check` includes about 0.6 s
 to generate SvelteKit's types, which `rsvelte typecheck` reads as they are.
 
-![Compile 1,678 components with `svelte/compiler` and `@rsvelte/rsvelte/compiler`: 5.25 s and 708 ms on 1 thread, 1.12 s and 58 ms on 16 threads](.github/assets/compile.gif)
+</details>
+
+<details>
+<summary>Compile: 5.25 s with svelte/compiler on 1 thread, 58 ms with rsvelte on 16 threads</summary>
+
+![Compile 1,678 components: `svelte/compiler` on 1 thread, 5.25 s; `@rsvelte/rsvelte/compiler` on 16 threads, 58 ms](.github/assets/compile.gif)
 
 One script calls the `compile` of each package for every component of `shadcn-svelte`, once for the browser and once for the server.
-rsvelte on 16 threads is 90 times as fast as `svelte/compiler` on its usual 1 thread.
+
+</details>
+
+<details>
+<summary>Vite build: 4.90 s with svelte/compiler, 1.87 s with rsvelte</summary>
 
 ![Build with Vite, first with `svelte/compiler`, then with `@rsvelte/rsvelte/compiler`: 4.90 s and 1.87 s](.github/assets/build.gif)
 
 Vite builds an app of 697 components of `shadcn-svelte`: those that need neither SvelteKit nor a package in legacy mode.
+
+</details>
 
 ## Use
 

@@ -61,13 +61,8 @@ export const tasks: Task[] = [
 		name: 'Compile',
 		comparisons: [
 			{
-				tool: 'svelte/compiler, both on 1 thread',
+				tool: 'svelte/compiler on 1 thread, rsvelte on 16',
 				other: { seconds: 5.25, megabytes: 283 },
-				rsvelte: { seconds: 0.708, megabytes: 38 },
-			},
-			{
-				tool: 'svelte/compiler, both on 16 threads',
-				other: { seconds: 1.12, megabytes: 2180 },
 				rsvelte: { seconds: 0.058, megabytes: 356 },
 			},
 		],

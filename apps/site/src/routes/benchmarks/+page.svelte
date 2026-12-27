@@ -118,6 +118,9 @@
 	<li>
 		<strong>Compile:</strong> the time is that of the compile alone, without the start of Node and
 		the reading of files. Each component compiles once for the browser and once for the server.
+		JavaScript runs on one thread, so <code>svelte/compiler</code> does too. rsvelte uses all 16
+		cores, through 16 workers of Node. On one thread, as Vite calls it, rsvelte takes 708 ms and 38
+		MB, and is 7.4 times as fast.
 	</li>
 	<li>
 		<strong>Type check and Vite build:</strong> both sides also run the type checker or Vite itself,
