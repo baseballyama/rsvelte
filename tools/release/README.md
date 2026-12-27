@@ -56,7 +56,8 @@ Each platform builds `rsvelte`, `rsvelte-content-mapper` and the Node addon
 - `@rsvelte/cli-<platform>` for each platform in `stage.ts`, with its two programs.
 - `@rsvelte/cli`, which depends on every platform package. npm installs only the one for the
   machine. The package's `rsvelte` command is [`apps/cli/launcher.js`](../../apps/cli/launcher.js),
-  which starts that program, and its README is [`apps/cli/README.md`](../../apps/cli/README.md).
+  which starts that program with Node. On macOS and Linux, its first run in a project makes the
+  command start the program itself ([`apps/cli/replace.js`](../../apps/cli/replace.js)). Its README is [`apps/cli/README.md`](../../apps/cli/README.md).
 - `@rsvelte/rsvelte-<platform>` for each platform, with the addon `rsvelte.node` and the
   content mapper it starts.
 - `@rsvelte/rsvelte`, from [`apps/rsvelte`](../../apps/rsvelte), with the WebAssembly module. It

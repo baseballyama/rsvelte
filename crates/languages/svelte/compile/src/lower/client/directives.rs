@@ -9,7 +9,7 @@ use rsvelte_typescript_tree::ExpressionIdentifier;
 use super::{ClientCompilationContext, Lists, NodeVar};
 use crate::lower::bindings::{BindStrategy, attribute_value, property_of};
 use crate::lower::builder::Runtime;
-use crate::lower::script::{Bound, Exempt};
+use crate::lower::script::{Bound, Exempt, Held};
 
 const TRANSITION_IN: u32 = 1;
 const TRANSITION_OUT: u32 = 1 << 1;
@@ -184,8 +184,18 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let name = attribute.name.text(self.source_text);
         let property =
             property_of(name).expect("the unsupported syntax check admits known properties");
-        // Upstream writes the value unproxied only for a regular element.
-        let (get, set) = self.binding_accessors(target, !tag.starts_with("svelte:"));
+        let selection = |group| Held::Selection {
+            node: node.name(),
+            span: node.span,
+            group,
+        };
+        let held = match property.strategy {
+            _ if tag.starts_with("svelte:") => Held::Proxied,
+            BindStrategy::Group => selection(true),
+            BindStrategy::Value if tag == "select" => selection(false),
+            _ => Held::Given,
+        };
+        let (get, set) = self.binding_accessors(target, held);
         // Upstream drops a setter that is the getter, as both are a prop's accessor.
         let same = matches!((&get, &set),
             (Expression::Identifier(g), Expression::Identifier(s)) if g.name == s.name);

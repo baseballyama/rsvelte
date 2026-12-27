@@ -161,8 +161,8 @@ export function stage(builds: Builds, out: string, version: string): string[] {
 		license: 'MIT',
 		repository: REPOSITORY,
 		type: 'module',
-		bin: { rsvelte: 'bin/rsvelte.js' },
-		files: ['bin', PLATFORMS_FILE, 'CHANGELOG.md'],
+		bin: { rsvelte: 'command/rsvelte' },
+		files: ['bin', 'command', PLATFORMS_FILE, 'CHANGELOG.md'],
 		engines: { node: '>=18' },
 		optionalDependencies: Object.fromEntries(PLATFORMS.map((p) => [packageName(p), version])),
 		peerDependencies: { tsrs: TSRS },
@@ -172,7 +172,12 @@ export function stage(builds: Builds, out: string, version: string): string[] {
 	const cli = path.join(ROOT, 'apps/cli');
 	fs.copyFileSync(path.join(cli, 'launcher.js'), path.join(command, 'bin/rsvelte.js'));
 	fs.copyFileSync(path.join(cli, 'program.js'), path.join(command, 'bin/program.js'));
-	fs.chmodSync(path.join(command, 'bin/rsvelte.js'), 0o755);
+	fs.copyFileSync(path.join(cli, 'replace.js'), path.join(command, 'bin/replace.js'));
+	// A file without an extension runs as CommonJS on every Node the package supports.
+	fs.mkdirSync(path.join(command, 'command'));
+	fs.writeFileSync(path.join(command, 'command/package.json'), '{ "type": "commonjs" }\n');
+	fs.copyFileSync(path.join(cli, 'command'), path.join(command, 'command/rsvelte'));
+	fs.chmodSync(path.join(command, 'command/rsvelte'), 0o755);
 	fs.copyFileSync(path.join(cli, 'README.md'), path.join(command, 'README.md'));
 	fs.copyFileSync(path.join(cli, 'CHANGELOG.md'), path.join(command, 'CHANGELOG.md'));
 	writePlatforms(command, packageName);

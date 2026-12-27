@@ -30,6 +30,6 @@ export default function Select_bind($$anchor) {
 	var p = $.sibling(select, 2);
 	var text_1 = $.only_child(p, true);
 	$.template_effect(() => $.set_text(text_1, $.get(choice)));
-	$.bind_select_value(select, () => $.get(choice), ($$value) => $.set(choice, $$value));
+	$.bind_select_value(select, () => $.get(choice), ($$value) => $.set(choice, select.multiple ? $.proxy_selection($.get(choice), $$value) : $$value));
 	$.append($$anchor, fragment);
 }

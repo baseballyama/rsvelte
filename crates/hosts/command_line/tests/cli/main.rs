@@ -20,6 +20,7 @@ mod language_server_fixes;
 mod language_server_plugins;
 mod language_server_snippets;
 mod language_server_svelte;
+mod language_server_sveltekit;
 mod language_server_typecheck;
 mod language_server_typescript;
 mod language_server_typescript_files;
