@@ -30,5 +30,7 @@ pub fn parse_for_formatter(source_text: &str) -> ParseResult<Component> {
     if component.javascript.comments().is_empty() && component.tag_comments.is_empty() {
         return Ok(component);
     }
+    // The second reading then takes the first one's arena.
+    drop(component);
     Ok(read(Recording::Whole)?)
 }

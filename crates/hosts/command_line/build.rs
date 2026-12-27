@@ -112,6 +112,12 @@ fn main() {
     let out = PathBuf::from(std::env::var_os("OUT_DIR").expect("set by cargo"));
     oracles(&root, &out);
     built_on(&root);
+    // At a fixed address the linker resolves the pointers in the program's tables. Otherwise the
+    // loader writes each one at startup, and every process holds a megabyte of its own for them.
+    let target = |key: &str| std::env::var(format!("CARGO_CFG_TARGET_{key}"));
+    if target("OS").as_deref() == Ok("linux") && target("ENV").as_deref() == Ok("gnu") {
+        println!("cargo:rustc-link-arg-bin=rsvelte=-no-pie");
+    }
     let status = [
         &["status", "--porcelain", "--untracked-files=normal", "--"][..],
         &INPUTS,

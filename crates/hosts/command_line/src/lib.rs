@@ -40,22 +40,18 @@ use std::process::ExitCode;
 use commands::corpus::corpus;
 use commands::run::{run_file, run_files, run_project};
 use commands::{benchmark, format, lint, performance};
+// Each program names its allocator, as `rsvelte` needs another one on Linux. The allocation
+// counters need the counting allocator, so mimalloc only serves the plain build.
+#[cfg(not(feature = "metrics"))]
+pub use mimalloc_safe::MiMalloc as Allocator;
 pub use release::{
     check_document, format_document, install_programs, lint_document, release, release_with,
 };
 use rsvelte_configuration_loading::LoadedConfiguration;
 use rsvelte_kernel::computation::registry::Registry;
-use rsvelte_plugin_interface::{Extension, Selection};
-
-// The allocation counters need the counting allocator, so mimalloc only serves the plain build.
-#[cfg(not(feature = "metrics"))]
-#[global_allocator]
-static MIMALLOC: mimalloc_safe::MiMalloc = mimalloc_safe::MiMalloc;
-
 #[cfg(feature = "metrics")]
-#[global_allocator]
-static ALLOC: rsvelte_kernel::performance::measurement::CountingAllocator =
-    rsvelte_kernel::performance::measurement::CountingAllocator;
+pub use rsvelte_kernel::performance::measurement::CountingAllocator as Allocator;
+use rsvelte_plugin_interface::{Extension, Selection};
 
 /// The directory of the programs a release installs with the command, such as the content mapper:
 /// the command's own directory, unless the host that runs the command names another.

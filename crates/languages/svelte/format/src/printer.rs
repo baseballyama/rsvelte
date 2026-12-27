@@ -15,7 +15,6 @@
 use std::borrow::Cow;
 use std::sync::Arc;
 
-use oxc_allocator::Allocator;
 use oxc_formatter::JsFormatOptions;
 use oxc_formatter_core::{
     CoreFormatOptions, FormatElement, FormatState, Formatter, IndentStyle, LineEnding,
@@ -103,9 +102,7 @@ pub(crate) fn print_component(
     awaits::refuse_misread_awaits(c, source_text, &readings)?;
 
     let core = core_options(options)?;
-    let printed = rsvelte_typescript_tree::with_scratch_arena(|allocator| {
-        print(c, options, source_text, text, core, readings, allocator)
-    })?;
+    let printed = print(c, options, source_text, text, core, readings)?;
     let eol = match options.end_of_line {
         EndOfLine::Lf => "\n",
         EndOfLine::Crlf => "\r\n",
@@ -143,7 +140,8 @@ fn guess_end_of_line(text: &str) -> EndOfLine {
     }
 }
 
-/// Prints `text`, the source without its byte order mark, with arena trees built in `allocator`.
+/// Prints `text`, the source without its byte order mark, with the layout built in the arena of the
+/// component's trees, so that a thread needs one arena.
 fn print(
     c: &Component,
     options: &Options,
@@ -151,8 +149,8 @@ fn print(
     text: &str,
     core: CoreFormatOptions,
     readings: unparsed::Readings,
-    allocator: &Allocator,
 ) -> R<String> {
+    let allocator = c.javascript.allocator();
     let sorter = (options.tailwind.as_ref()).map(crate::tailwind::Tailwind::session_sorter);
     let embedding = Embedding::with_tailwind_sorter(allocator, core, sorter);
     let mut state: FormatState<'_, DocumentContext> = embedding.state();
@@ -160,7 +158,8 @@ fn print(
         c,
         options,
         source_text,
-        out: Formatter::new(&mut state),
+        // Most components have a layout element for every five bytes.
+        out: Formatter::with_capacity(text.len() / 4, &mut state),
         printed: Vec::new(),
         embedder: javascript::Embedder {
             embedding,
