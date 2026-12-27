@@ -8,7 +8,7 @@ only what it needs, one file per thread.
 
 All three lint [`shadcn-svelte`](https://github.com/huntabyte/shadcn-svelte). ESLint uses one thread by default.
 
-![`svelte-check --tsgo`, `rsvelte typecheck` with TypeScript 7 and `rsvelte typecheck` with `tsrs`, on a large open-source Svelte project: 9.1 s, 3.1 s and 2.0 s](.github/assets/typecheck.gif)
+![Type check with `svelte-check --tsgo`, `rsvelte typecheck` with TypeScript 7 and `rsvelte typecheck` with `tsrs`, on a large open-source Svelte project: 9.1 s, 3.1 s and 2.0 s](.github/assets/typecheck.gif)
 
 All three type check [`flowbite-svelte`](https://github.com/themesberg/flowbite-svelte). The time of `svelte-check` includes about 0.6 s
 to generate SvelteKit's types, which `rsvelte typecheck` reads as they are.
