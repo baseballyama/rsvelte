@@ -3,6 +3,7 @@
 import runtime from '#generated/runtime.json';
 import type { Runtime } from './link.ts';
 import type { Build, ProjectFile } from './project.ts';
+import { retrying } from './retry.ts';
 
 export type Request =
 	| { id: number; kind: 'build'; files: ProjectFile[] }
@@ -15,6 +16,9 @@ export type Response =
 
 // oxlint-disable-next-line unicorn/require-post-message-target-origin -- a worker's has no origin
 const send = (response: Response) => self.postMessage(response);
+
+// The packages fetch their WebAssembly with the global function.
+self.fetch = retrying(self.fetch);
 
 async function load() {
 	// Imported here, so that a module that does not load is reported to the page.

@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import vm from 'node:vm';
 import { helperMain } from './emmet-helper.ts';
-import { string } from './html-data.ts';
+import { string } from './packed.ts';
 
 interface Vocabulary {
 	common: string[];

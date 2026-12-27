@@ -35,11 +35,13 @@ pub mod performance {
     pub mod parallel;
     pub mod stack;
 }
-/// Documents, character classes, real paths, source positions, names, and tokens.
+/// Documents, character classes, real paths, source positions, names, tokens, and vendored text
+/// tables.
 pub mod source {
     pub mod characters;
     pub mod document;
     pub mod interning;
+    pub mod packed;
     pub mod paths;
     pub mod positions;
     pub mod tokens;
