@@ -81,6 +81,21 @@ fn a_typescript_module_lowers_an_exported_import_and_a_dotted_namespace() {
             "namespace N { export import A = require('x'); } export const y = N.A;",
             "varN;(function(N){})(N||(N={}));exportconsty=N.A;",
         ),
+        // TypeScript reads an exported alias of a type as a member too.
+        (
+            "namespace N { export import type A = require('x'); console.log(A); } export {};",
+            "varN;(function(N){console.log(N.A);})(N||(N={}));export{};",
+        ),
+        (
+            concat!(
+                "namespace N { export import type A = B.C; }",
+                " namespace N { console.log(A); } export {};"
+            ),
+            concat!(
+                "varN;(function(N){})(N||(N={}));",
+                "(function(N){console.log(N.A);})(N||(N={}));export{};"
+            ),
+        ),
         (
             "export namespace N.M { export const a = 1; }",
             "exportvarN;(function(N){varM;(function(M){M.a=1;})(M=N.M||(N.M={}));})(N||(N={}));",

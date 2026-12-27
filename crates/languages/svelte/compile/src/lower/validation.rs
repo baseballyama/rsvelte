@@ -149,6 +149,12 @@ pub(crate) enum Unit {
 }
 
 impl Unit {
+    /// Whether upstream's analysis reads `import A = B.C` as declaring `A`: TypeScript's emit
+    /// writes it as a variable, and upstream's own stripping keeps it for its scopes to skip.
+    pub(crate) fn binds_import_alias(self) -> bool {
+        self == Self::Module
+    }
+
     /// Whether the erasure before upstream's analysis removes `element` from its class:
     /// `remove_typescript_nodes` removes an index signature, a `declare` or abstract field and a
     /// method without a body. A module's is done.
@@ -170,7 +176,7 @@ fn check_module_exports(input: &CompileInput<'_>, res: &Resolution) -> Result<()
     let program = component
         .javascript
         .get_program(component.module.expect("a module is one program"));
-    match snippet_errors::undefined_exports(program, res.scoping()).next() {
+    match snippet_errors::undefined_exports(program, res.scoping(), |_| true).next() {
         Some((_, local)) => crate::lower::invalid(
             "js_parse_error",
             format!("Export '{}' is not defined", local.name),
@@ -212,7 +218,7 @@ pub(crate) fn validate_unit(
     }
     check_analysis(input, res, &names, unit, errors, custom_element.is_some())?;
     let hoistable = hoistable(input, res, &names);
-    snippet_errors::check_exports(input, res, &hoistable)?;
+    snippet_errors::check_exports(input, res, &hoistable, unit)?;
     const_cycles::check(input, res)?;
     // A refusal waits for the scripts' errors, which the rune checks raise only later.
     let refused = (if typescript {
