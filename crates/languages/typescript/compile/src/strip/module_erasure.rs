@@ -1,0 +1,222 @@
+//! The erasure of a `.svelte.ts` module, as TypeScript's emit erases it before upstream reads
+//! the module.
+
+use oxc_allocator::{Allocator, TakeIn, Vec as ArenaVec};
+use oxc_ast::ast::{
+    ClassBody, ClassElement, Directive, ExportNamedDeclaration, Expression, FunctionBody,
+    FunctionType, ImportDeclaration, MethodDefinition, MethodDefinitionKind, MethodDefinitionType,
+    Program, Statement, TSModuleBlock,
+};
+use oxc_ast::builder::DummyAstBuilder;
+use oxc_ast_visit::{VisitMut, walk_mut};
+use oxc_span::{GetSpan, Span};
+
+use super::{
+    is_erased_statement, is_type_export, is_type_import, is_type_only_element,
+    is_type_only_import_alias,
+};
+use crate::instantiation::Instantiation;
+
+/// Removes from a module what TypeScript's emit removes, so that nothing analyzes it.
+///
+/// That is declarations and class members without a runtime meaning, `import A = require("a")` and
+/// `export =`. An expression keeps its types, and an enum, a parameter property and a namespace
+/// TypeScript emits are left to be lowered.
+pub struct ModuleErasure<'a> {
+    allocator: &'a Allocator,
+    instantiation: Instantiation,
+    /// The spans of the statements and the class members the emit removes, when it records them.
+    erased: Option<Vec<Span>>,
+}
+
+impl ModuleErasure<'_> {
+    /// Whether the emit keeps `statement`.
+    fn keeps(&self, statement: &Statement<'_>) -> bool {
+        !is_erased_statement(statement) || self.instantiation.instantiates(statement)
+    }
+
+    /// Records `statement` when the emit drops it.
+    fn record(&mut self, statement: &Statement<'_>, kept: bool) {
+        // A type-only alias that instantiates a namespace stays for the lowering, which drops it
+        // as the emit does.
+        let dropped = !kept || is_type_only_import_alias(statement);
+        if let (true, Some(erased)) = (dropped, self.erased.as_mut()) {
+            erased.push(statement.span());
+        }
+    }
+}
+
+impl std::fmt::Debug for ModuleErasure<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ModuleErasure").finish_non_exhaustive()
+    }
+}
+
+impl<'a> ModuleErasure<'a> {
+    /// An erasure of the module `instantiation` was decided on before anything went, since an
+    /// export list in a namespace is resolved against the declarations around it.
+    #[must_use]
+    pub const fn new(allocator: &'a Allocator, instantiation: Instantiation) -> Self {
+        Self {
+            allocator,
+            instantiation,
+            erased: None,
+        }
+    }
+
+    /// An erasure that records the spans of what the emit removes.
+    #[must_use]
+    pub const fn recording(allocator: &'a Allocator, instantiation: Instantiation) -> Self {
+        Self {
+            allocator,
+            instantiation,
+            erased: Some(Vec::new()),
+        }
+    }
+
+    /// The spans of what the emit removes, in the order it met them, if it recorded them.
+    #[must_use]
+    pub fn erased(self) -> Vec<Span> {
+        self.erased.unwrap_or_default()
+    }
+}
+
+impl<'a> ModuleErasure<'a> {
+    /// A string statement that opens `statements` once what stood before it is gone is a directive
+    /// of the emit, as a parser reads it.
+    fn open_prologue(
+        &self,
+        directives: &mut ArenaVec<'a, Directive<'a>>,
+        statements: &mut ArenaVec<'a, Statement<'a>>,
+    ) {
+        let opening = directives.len();
+        directives.extend(statements.iter_mut().map_while(|s| self.take_directive(s)));
+        statements.drain(..directives.len() - opening);
+    }
+
+    /// `statement` as a directive, if it is a string statement with its source text: the string
+    /// moves out, and the statement is left to be dropped.
+    fn take_directive(&self, statement: &mut Statement<'a>) -> Option<Directive<'a>> {
+        let Statement::ExpressionStatement(statement) = statement else {
+            return None;
+        };
+        let span = statement.span;
+        let Expression::StringLiteral(string) = &mut statement.expression else {
+            return None;
+        };
+        // A string in parentheses is none, and its statement starts at the parenthesis.
+        if string.span.start != span.start {
+            return None;
+        }
+        let raw = string.raw?.as_str();
+        let text = raw.get(1..raw.len().saturating_sub(1))?;
+        let b = DummyAstBuilder::new(self.allocator);
+        let string = (**string).take_in(&self.allocator);
+        Some(Directive::new(span, string, text, &b))
+    }
+}
+
+impl<'a> VisitMut<'a> for ModuleErasure<'a> {
+    fn visit_program(&mut self, it: &mut Program<'a>) {
+        walk_mut::walk_program(self, it);
+        self.open_prologue(&mut it.directives, &mut it.body);
+    }
+
+    fn visit_function_body(&mut self, it: &mut FunctionBody<'a>) {
+        walk_mut::walk_function_body(self, it);
+        self.open_prologue(&mut it.directives, &mut it.statements);
+    }
+
+    /// A namespace's body becomes a function's in the emit.
+    fn visit_ts_module_block(&mut self, it: &mut TSModuleBlock<'a>) {
+        walk_mut::walk_ts_module_block(self, it);
+        self.open_prologue(&mut it.directives, &mut it.body);
+    }
+
+    /// What makes an emitted namespace emitted stays in it, so that the lowering emits it too.
+    fn visit_statements(&mut self, it: &mut ArenaVec<'a, Statement<'a>>) {
+        it.retain(|s| {
+            let kept = self.keeps(s);
+            self.record(s, kept);
+            kept
+        });
+        walk_mut::walk_statements(self, it);
+    }
+
+    /// A statement's body the emit removes, as in `if (a) type T = 1;`, leaves an empty one. The
+    /// emit keeps an import alias there, which acorn then refuses, and the instantiation of a
+    /// namespace there is not known, so the error that refuses one stays.
+    fn visit_statement(&mut self, it: &mut Statement<'a>) {
+        let undecided = match it {
+            Statement::TSImportEqualsDeclaration(_) => true,
+            Statement::TSNamespaceDeclaration(namespace) => !namespace.declare,
+            _ => false,
+        };
+        if undecided || self.keeps(it) {
+            return walk_mut::walk_statement(self, it);
+        }
+        self.record(it, false);
+        let b = DummyAstBuilder::new(self.allocator);
+        *it = Statement::new_empty_statement(it.span(), &b);
+    }
+
+    /// An import of types only is still an import.
+    fn visit_import_declaration(&mut self, it: &mut ImportDeclaration<'a>) {
+        if let Some(specifiers) = &mut it.specifiers {
+            specifiers.retain(|s| !is_type_import(s));
+        }
+    }
+
+    /// An export of types only is still an export.
+    fn visit_export_named_declaration(&mut self, it: &mut ExportNamedDeclaration<'a>) {
+        it.specifiers.retain(|s| !is_type_export(s));
+    }
+
+    /// A member without a runtime meaning goes, and an accessor without a body gets an empty one.
+    fn visit_class_body(&mut self, it: &mut ClassBody<'a>) {
+        let erased = &mut self.erased;
+        it.body.retain(|element| {
+            let kept = !is_type_only_element(element)
+                || matches!(element, ClassElement::MethodDefinition(m) if is_bodiless_accessor(m));
+            if let (false, Some(erased)) = (kept, erased.as_mut()) {
+                erased.push(element.span());
+            }
+            kept
+        });
+        // An abstract method with a body stays, as a method, in TypeScript's emit.
+        for element in &mut it.body {
+            if let ClassElement::MethodDefinition(method) = element {
+                method.r#type = MethodDefinitionType::MethodDefinition;
+            }
+        }
+        walk_mut::walk_class_body(self, it);
+    }
+
+    fn visit_method_definition(&mut self, it: &mut MethodDefinition<'a>) {
+        // A decorator on a constructor is an error that TypeScript's emit drops.
+        if it.kind == MethodDefinitionKind::Constructor {
+            if let Some(erased) = self.erased.as_mut() {
+                erased.extend(it.decorators.iter().map(|decorator| decorator.span));
+            }
+            it.decorators.clear();
+        }
+        if is_bodiless_accessor(it) {
+            let b = DummyAstBuilder::new(self.allocator);
+            let (directives, statements) = (
+                ArenaVec::new_in(&self.allocator),
+                ArenaVec::new_in(&self.allocator),
+            );
+            it.value.r#type = FunctionType::FunctionExpression;
+            it.value.body = Some(FunctionBody::boxed(it.span, directives, statements, &b));
+        }
+        walk_mut::walk_method_definition(self, it);
+    }
+}
+
+fn is_bodiless_accessor(method: &MethodDefinition<'_>) -> bool {
+    matches!(
+        method.kind,
+        MethodDefinitionKind::Get | MethodDefinitionKind::Set
+    ) && method.value.body.is_none()
+        && !method.r#type.is_abstract()
+}
