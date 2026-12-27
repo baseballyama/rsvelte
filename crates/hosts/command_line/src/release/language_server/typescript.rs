@@ -1,7 +1,7 @@
-//! TypeScript's features in Svelte components, such as hover and completion, from the language
-//! server of the type checker that `rsvelte typecheck` runs. The checker reads each component
-//! through the content mapper the check reads it through, from a tsconfig that extends the
-//! folder's and exists only in the checker's memory.
+//! TypeScript's features in Svelte components, and in scripts where the editor wants them, such as
+//! hover and completion, from the language server of the type checker that `rsvelte typecheck`
+//! runs. The checker reads each component through the content mapper the check reads it through,
+//! from a tsconfig that extends the folder's and exists only in the checker's memory.
 
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
@@ -79,10 +79,17 @@ pub(super) const CAPABILITIES: &[&str] = &[
 /// The requests of the checker that the editor answers, beside those for its settings.
 const TO_EDITOR: &[&str] = &["workspace/inlayHint/refresh", "workspace/codeLens/refresh"];
 
-/// Whether the checker answers for the document at `uri`: a component, since the editor's own
-/// TypeScript serves the other files.
+/// Whether the document at `uri` is a component.
 pub(super) fn components(uri: &str) -> bool {
     uri.ends_with(".svelte")
+}
+
+/// The extensions of the files TypeScript reads without a content mapper.
+const SCRIPTS: &[&str] = &["ts", "tsx", "mts", "cts", "js", "jsx", "mjs", "cjs"];
+
+/// Whether the document at `uri` is a TypeScript or JavaScript file.
+pub(super) fn scripts(uri: &str) -> bool {
+    (uri.rsplit_once('.')).is_some_and(|(_, extension)| SCRIPTS.contains(&extension))
 }
 
 /// The name of the tsconfig the checker opens in each folder. The editor opens none of this name,
