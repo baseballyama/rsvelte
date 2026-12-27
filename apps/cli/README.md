@@ -9,6 +9,10 @@ programs built from Rust. This release is experimental.
 npm install --save-dev @rsvelte/cli
 ```
 
+The first `rsvelte` in a project starts through Node. On macOS and Linux, that run changes the
+command in `node_modules` to start the native program, so later runs start about 50 ms sooner. The
+package has no install script, so no package manager asks to allow one.
+
 ## Use
 
 ```sh

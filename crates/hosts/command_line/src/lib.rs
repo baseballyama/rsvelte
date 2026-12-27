@@ -62,7 +62,12 @@ static ALLOC: rsvelte_kernel::performance::measurement::CountingAllocator =
 static PROGRAMS: std::sync::OnceLock<Option<PathBuf>> = std::sync::OnceLock::new();
 
 fn programs() -> Option<PathBuf> {
-    let beside = || Some(std::env::current_exe().ok()?.parent()?.to_owned());
+    // npm starts the command through a link, and macOS names the link and not the program.
+    let beside = || {
+        let program = std::env::current_exe().ok()?;
+        let program = rsvelte_kernel::source::paths::canonicalize(&program).ok()?;
+        Some(program.parent()?.to_owned())
+    };
     PROGRAMS.get_or_init(beside).clone()
 }
 
