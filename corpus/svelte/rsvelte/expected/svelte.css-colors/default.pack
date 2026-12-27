@@ -6403,6 +6403,10 @@
 
 === 0 pattern/select-dynamic-multiple-size-binding.svelte	colors.txt
 
+=== 0 pattern/select-multiple-selection.svelte	colors.txt
+
+=== 0 pattern/select-spread-multiple.svelte	colors.txt
+
 === 0 pattern/self-closing-block-in-a-string.svelte	colors.txt
 
 === 0 pattern/self-closing-script-lang-ts.svelte	colors.txt

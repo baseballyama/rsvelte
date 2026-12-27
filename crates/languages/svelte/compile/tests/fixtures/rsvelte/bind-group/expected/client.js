@@ -81,12 +81,12 @@ export default function Bind_group($$anchor) {
 			$.set(one, $$value, true);
 		}
 	});
-	$.bind_group(binding_group_1, [], input, () => $.get(selected), ($$value) => $.set(selected, $$value));
+	$.bind_group(binding_group_1, [], input, () => $.get(selected), ($$value) => $.set(selected, input.type === "checkbox" ? $.proxy_selection($.get(selected), $$value) : $$value));
 	$.bind_group(binding_group_1, [], input_1, () => {
 		v;
 		return $.get(selected);
-	}, ($$value) => $.set(selected, $$value));
-	$.bind_group(binding_group_2, [], input_2, () => $.get(one), ($$value) => $.set(one, $$value));
-	$.bind_group(binding_group_2, [], input_3, () => $.get(one), ($$value) => $.set(one, $$value));
+	}, ($$value) => $.set(selected, input_1.type === "checkbox" ? $.proxy_selection($.get(selected), $$value) : $$value));
+	$.bind_group(binding_group_2, [], input_2, () => $.get(one), ($$value) => $.set(one, input_2.type === "checkbox" ? $.proxy_selection($.get(one), $$value) : $$value));
+	$.bind_group(binding_group_2, [], input_3, () => $.get(one), ($$value) => $.set(one, input_3.type === "checkbox" ? $.proxy_selection($.get(one), $$value) : $$value));
 	$.append($$anchor, fragment);
 }
