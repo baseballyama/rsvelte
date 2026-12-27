@@ -69,6 +69,8 @@ enum Kept {
     Edit,
     /// The names that components export.
     Completions,
+    /// The symbols in components.
+    Symbols,
 }
 
 /// The requests in scripts, until the checker answers them.
@@ -94,14 +96,16 @@ impl Scripts {
         checker: &mpsc::UnboundedSender<Message>,
         router: &mpsc::UnboundedSender<Message>,
     ) -> Option<Message> {
+        let of_workspace = request.method.as_deref() == Some("workspace/symbol");
         if self.wanted == Wanted::Everything
             || request.id.is_none()
-            || !document_of(&request).is_some_and(|uri| scripts(&uri))
+            || !(of_workspace || document_of(&request).is_some_and(|uri| scripts(&uri)))
         {
             return Some(request);
         }
         let id = request.id.take()?;
         let kept = match request.method.as_deref() {
+            _ if of_workspace => Some(Kept::Symbols),
             _ if self.wanted == Wanted::Nothing => None,
             Some("textDocument/hover") => {
                 self.hover(id, request.parameters, checker, router);
@@ -169,6 +173,15 @@ impl Scripts {
             }
             Kept::Edit => changes_a_component(&result).then_some(result),
             Kept::Completions => written_items(&result, is_of_a_component),
+            Kept::Symbols => written_items(&result, |symbol| {
+                #[derive(Deserialize)]
+                struct Symbol<'a> {
+                    #[serde(borrow)]
+                    location: &'a RawValue,
+                }
+                serde_json::from_str::<Symbol<'_>>(symbol.get())
+                    .is_ok_and(|symbol| is_in_component(symbol.location))
+            }),
         });
         if answer.result.is_none()
             && answer.error.is_none()
@@ -186,7 +199,7 @@ fn places(result: &RawValue) -> Option<Vec<&RawValue>> {
 }
 
 /// Whether a location, or a link to one, is in a component.
-fn is_in_component(place: &RawValue) -> bool {
+pub(super) fn is_in_component(place: &RawValue) -> bool {
     #[derive(Deserialize)]
     struct Place {
         #[serde(alias = "targetUri")]

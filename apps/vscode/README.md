@@ -38,7 +38,9 @@ cannot set it.
   that a component exports.
 - Folding in Svelte components: elements, comments and `<!-- #region -->` blocks, as the
   Svelte extension folds them.
-- Symbols in Svelte components: each element in the outline, named by its tag, `id` and classes.
+- Symbols in Svelte components: each element in the outline, named by its tag, `id` and classes,
+  with the names its scripts declare. The search for symbols in the workspace finds those names
+  too.
 - Hover in the markup of Svelte components: the documentation of HTML elements, attributes and
   their values, and the character a reference such as `&amp;` stands for, as the Svelte
   extension shows them.

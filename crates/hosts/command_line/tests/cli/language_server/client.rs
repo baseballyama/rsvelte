@@ -36,17 +36,22 @@ impl Client {
 
     /// [`Self::start`], with `arguments` after `lsp --stdio`.
     pub(crate) fn start_with(root: &Path, pull: bool, arguments: &[&str]) -> (Self, Value) {
-        Self::launch(root, pull, arguments, None, &Value::Null)
+        Self::launch(root, pull, arguments, None, &Value::Null, json!({}))
     }
 
     /// [`Self::start`] for an editor that tells the server its `settings` by their section.
     pub(crate) fn configured(root: &Path, settings: Value) -> (Self, Value) {
-        Self::launch(root, false, &[], Some(settings), &Value::Null)
+        Self::launch(root, false, &[], Some(settings), &Value::Null, json!({}))
     }
 
     /// [`Self::configured`], with the initialization `options` the editor gives the server.
     pub(crate) fn configured_with(root: &Path, settings: Value, options: &Value) -> (Self, Value) {
-        Self::launch(root, false, &[], Some(settings), options)
+        Self::launch(root, false, &[], Some(settings), options, json!({}))
+    }
+
+    /// [`Self::start`] for an editor with `capabilities` beside the usual ones.
+    pub(crate) fn capable(root: &Path, capabilities: Value) -> Self {
+        Self::launch(root, false, &[], None, &Value::Null, capabilities).0
     }
 
     fn launch(
@@ -55,6 +60,7 @@ impl Client {
         arguments: &[&str],
         settings: Option<Value>,
         options: &Value,
+        more: Value,
     ) -> (Self, Value) {
         let configures = settings.is_some();
         let mut child = Command::new(env!("CARGO_BIN_EXE_rsvelte"))
@@ -97,6 +103,7 @@ impl Client {
         let mut capabilities =
             json!({ "workspace": { "applyEdit": true, "workspaceFolders": true } });
         merge(&mut capabilities, diagnostics);
+        merge(&mut capabilities, more);
         // The checker colors only the kinds of names the editor lists.
         capabilities["textDocument"]["semanticTokens"] = json!({
             "requests": { "full": true, "range": true },
