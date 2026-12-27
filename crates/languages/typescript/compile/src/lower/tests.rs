@@ -414,3 +414,33 @@ fn a_merged_declaration_keeps_the_comment_before_it_on_its_call() {
         ),
     ]);
 }
+
+#[test]
+fn an_enum_or_a_namespace_drops_the_comments_its_function_has_no_place_for() {
+    let enum_a = "\"use strict\"; var E; (function (E) { E[E['A'] = 0] = 'A'; })(E || (E = {}));";
+    let namespace = "\"use strict\"; var N; (function (N) { N.x = 1; })(N || (N = {}));";
+    let dotted = "\"use strict\"; var A; (function (A) { var B; (function (B) { B.x = 1; })(B = \
+                  A.B || (A.B = {})); })(A || (A = {}));";
+    assert_emits(&[
+        // Between the name and the body.
+        ("enum E /* h */ { A }\n", enum_a),
+        ("enum E\n// c\n{ A }\n", enum_a),
+        ("namespace N /* h */ { export const x = 1; }\n", namespace),
+        (
+            "namespace N\r\n/* c */\r\n{ export const x = 1; }\r\n",
+            namespace,
+        ),
+        ("namespace A /* h */ .B { export const x = 1; }\n", dotted),
+        ("namespace A.B /* h */ { export const x = 1; }\n", dotted),
+        // On the line of the `{`.
+        (
+            "enum E { /* only */ }\n",
+            "\"use strict\"; var E; (function (E) {})(E || (E = {}));",
+        ),
+        // One on a line of its own stays.
+        (
+            "enum E {\n\t// only\n}\n",
+            "\"use strict\";\nvar E;\n(function (E) {\n    // only\n})(E || (E = {}));\n",
+        ),
+    ]);
+}

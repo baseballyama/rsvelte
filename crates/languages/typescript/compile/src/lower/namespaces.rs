@@ -11,7 +11,7 @@ use oxc_span::Span;
 use oxc_syntax::scope::ScopeFlags;
 use rustc_hash::FxHashSet;
 
-use super::{Container, Export, Lowering, call_span};
+use super::{Container, Export, Lowering};
 
 impl<'a> Lowering<'a> {
     pub(super) fn lower_namespace(
@@ -29,7 +29,7 @@ impl<'a> Lowering<'a> {
             TSNamespaceDeclarationBody::TSModuleBlock(block) => block.span,
             TSNamespaceDeclarationBody::TSNamespaceDeclaration(inner) => inner.span,
         };
-        let has_var = self.declare_object(name, at, declared, out);
+        self.declare_object(name, at, declared, out);
         self.containers.push(Container {
             parameter,
             scope,
@@ -52,12 +52,7 @@ impl<'a> Lowering<'a> {
             }
         };
         self.containers.pop();
-        out.push(self.call_with_object(
-            name,
-            parameter,
-            call_span(at, body_span, has_var),
-            (body, scope),
-        ));
+        out.push(self.call_with_object(name, parameter, at, (body, scope)));
     }
 
     /// `declaration`, exported from the namespace whose parameter is `parameter`.

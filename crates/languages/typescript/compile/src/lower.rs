@@ -256,9 +256,9 @@ impl<'a> Lowering<'a> {
         (span, export): (Span, Export<'a>),
         declared: &mut FxHashSet<&'a str>,
         out: &mut ArenaVec<'a, Statement<'a>>,
-    ) -> bool {
+    ) {
         if !declared.insert(name) {
-            return false;
+            return;
         }
         let span = Span::empty(span.start);
         let declarator = self.b.declarator(self.b.binding(name), None);
@@ -273,7 +273,6 @@ impl<'a> Lowering<'a> {
             Export::Module => Statement::new_export_declaration(span, declaration, &self.b),
             Export::No | Export::Namespace(_) => Statement::from(declaration),
         });
-        true
     }
 
     /// The call TypeScript runs a body in, which merges into the object `name` already holds; the
@@ -350,20 +349,6 @@ impl<'a> Lowering<'a> {
             }
         }
         None
-    }
-}
-
-/// The span of the call TypeScript runs the body at `body` of the declaration at `span` in: from
-/// the body on when a `var N;` before it holds the comments before the declaration, else all of it.
-const fn call_span(
-    (span, export): (Span, Export<'_>),
-    body: Span,
-    declared: bool,
-) -> (Span, Export<'_>) {
-    if declared {
-        (Span::new(body.start, span.end), export)
-    } else {
-        (span, export)
     }
 }
 

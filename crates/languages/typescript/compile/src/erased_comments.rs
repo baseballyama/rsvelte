@@ -5,14 +5,17 @@ use oxc_ast::ast::{
     Argument, ArrayExpression, CallExpression, ClassBody, ClassElement, CommentNewlines,
     CommentPosition, FormalParameters, FunctionBody, NewExpression, ObjectExpression, Program,
     Statement, StaticBlock, TSAsExpression, TSClassImplements, TSEnumDeclaration,
-    TSNamespaceDeclaration, TSNamespaceDeclarationBody, TSSatisfiesExpression, TSThisParameter,
-    TSTypeAnnotation, TSTypeAssertion, TSTypeParameterDeclaration, TSTypeParameterInstantiation,
+    TSNamespaceDeclaration, TSSatisfiesExpression, TSThisParameter, TSTypeAnnotation,
+    TSTypeAssertion, TSTypeParameterDeclaration, TSTypeParameterInstantiation,
 };
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::{GetSpan, Span};
 
 use crate::instantiation::Instantiation;
 use crate::strip::{is_erased_statement, is_type_only_element};
+
+mod lowered;
+pub(crate) use lowered::LoweredComments;
 
 /// The comments TypeScript's emit removes.
 ///
@@ -40,14 +43,7 @@ pub struct ErasedComments {
     static_opens: Vec<(u32, u32)>,
     /// Per argument or parameter list, the end of its last item and the start of its `)`.
     list_tails: Vec<(u32, u32)>,
-    /// Per enum member, its end and the start of the next member or of the enum's `}`, which hold
-    /// its comma: a comment after the comma goes, and one before it stays.
-    member_tails: Vec<(u32, u32)>,
-    /// Per enum or namespace, from the end of its name through its `{`.
-    heads: Vec<Span>,
-    /// Per enum or namespace body, its `{` and the start of its first item: TypeScript's function
-    /// for it starts a line, which drops a comment on the line of the `{`.
-    brace_lines: Vec<(u32, u32)>,
+    lowered: LoweredComments,
     /// The namespaces TypeScript emits, whose comments stay as the erasure keeps their code.
     instantiation: Instantiation,
 }
@@ -69,9 +65,7 @@ impl ErasedComments {
         erased.class_ends.sort_unstable();
         erased.static_opens.sort_unstable();
         erased.list_tails.sort_unstable();
-        erased.member_tails.sort_unstable();
-        erased.heads.sort_unstable_by_key(|span| span.start);
-        erased.brace_lines.sort_unstable();
+        erased.lowered.sort();
         erased
     }
 
@@ -91,9 +85,7 @@ impl ErasedComments {
         let at = comment.attached_to;
         within(&self.declarations, comment.span)
             || within(&self.types, comment.span)
-            || within(&self.heads, comment.span)
-            || (!comment.newlines.contains(CommentNewlines::Leading)
-                && between(&self.brace_lines, comment.span.start))
+            || self.lowered.leaves_out(comment)
             || match comment.position {
                 CommentPosition::Leading => {
                     self.starts(at)
@@ -110,7 +102,6 @@ impl ErasedComments {
                             && (self.opens.binary_search(&at).is_ok()
                                 || between(&self.static_opens, at)))
                         || between(&self.list_tails, at)
-                        || between(&self.member_tails, at)
                 }
             }
     }
@@ -206,33 +197,12 @@ impl<'a> Visit<'a> for ErasedComments {
     }
 
     fn visit_ts_enum_declaration(&mut self, it: &TSEnumDeclaration<'a>) {
-        let body = it.body.span;
-        self.heads.push(Span::new(it.id.span.end, body.start + 1));
-        let members = &it.body.members;
-        let first = members
-            .first()
-            .map_or(body.end - 1, |member| member.span.start);
-        self.brace_lines.push((body.start, first));
-        let starts = members.iter().skip(1).map(|member| member.span.start);
-        for (member, next) in members.iter().zip(starts.chain([body.end - 1])) {
-            self.member_tails.push((member.span.end, next));
-        }
+        self.lowered.enum_declaration(it);
         walk::walk_ts_enum_declaration(self, it);
     }
 
     fn visit_ts_namespace_declaration(&mut self, it: &TSNamespaceDeclaration<'a>) {
-        match &it.body {
-            TSNamespaceDeclarationBody::TSModuleBlock(block) => {
-                self.heads
-                    .push(Span::new(it.id.span.end, block.span.start + 1));
-                let first = (block.body.first()).map_or(block.span.end - 1, |s| s.span().start);
-                self.brace_lines.push((block.span.start, first));
-            }
-            // The rest of a dotted name, `namespace A.B`, heads the inner declaration.
-            TSNamespaceDeclarationBody::TSNamespaceDeclaration(inner) => {
-                self.heads.push(Span::new(it.id.span.end, inner.span.start));
-            }
-        }
+        self.lowered.namespace_declaration(it);
         walk::walk_ts_namespace_declaration(self, it);
     }
 
