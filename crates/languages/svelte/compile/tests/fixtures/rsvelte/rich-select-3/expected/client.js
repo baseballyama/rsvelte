@@ -4,7 +4,7 @@ import * as $ from "svelte/internal/client";
 import Option from "./Option.svelte";
 var root = $.from_html(`<option>Boundary</option>`);
 var option_content = $.from_html(`<b> </b>`, 1);
-var root_1 = $.from_html(`<select><!></select> <select><!></select> <select><option><!></option></select>`, 1);
+var root_1 = $.from_html(`<select><!></select> <select multiple=""><!></select> <select multiple=""><option><!></option></select>`, 1);
 export default function Rich_select_3($$anchor, $$props) {
 	var fragment = root_1();
 	var select = $.first_child(fragment);

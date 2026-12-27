@@ -5,9 +5,9 @@ export default function Rich_select_2($$renderer) {
 	let html = "";
 	$$renderer.push(`<div><select>`);
 	Option($$renderer, {});
-	$$renderer.push(`<!----><!></select></div> <select><optgroup label="G">`);
+	$$renderer.push(`<!----><!----></select></div> <select><optgroup label="G">`);
 	Option($$renderer, {});
-	$$renderer.push(`<!----><!></optgroup>${$.html(html)}<!></select> `);
+	$$renderer.push(`<!----><!----></optgroup>${$.html(html)}<!----></select> `);
 	$$renderer.select({ value: x }, ($$renderer) => {
 		Option($$renderer, {});
 		$$renderer.push(`<!---->`);

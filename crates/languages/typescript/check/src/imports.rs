@@ -2,15 +2,15 @@
 
 use oxc_ast::ast::{
     ExportAllDeclaration, ExportFromDeclaration, Expression, ImportDeclaration,
-    ImportDeclarationSpecifier, ImportExpression, Program, StringLiteral,
+    ImportDeclarationSpecifier, ImportExpression, Program, StringLiteral, TSImportType,
 };
 use oxc_ast_visit::{Visit, walk};
 use rsvelte_typescript_tree::node_span;
 
 use crate::Import;
 
-/// Each module specifier `program` imports, re-exports from or loads with `import()`, by its
-/// string literal, with the names a static import binds.
+/// Each module specifier `program` imports, re-exports from or loads with `import()`, in a type
+/// too, by its string literal, with the names a static import binds.
 #[must_use]
 pub fn imports(program: &Program<'_>) -> Vec<Import> {
     let mut found = Specifiers(Vec::new());
@@ -64,5 +64,10 @@ impl<'a> Visit<'a> for Specifiers {
             self.push(source, Default::default());
         }
         walk::walk_import_expression(self, it);
+    }
+
+    fn visit_ts_import_type(&mut self, it: &TSImportType<'a>) {
+        self.push(&it.source, Default::default());
+        walk::walk_ts_import_type(self, it);
     }
 }

@@ -1,7 +1,7 @@
 import "svelte/internal/init-operations";
 import "svelte/internal/disclose-version";
 import * as $ from "svelte/internal/client";
-var root = $.from_html(`<video></video> <audio></audio> <details></details> <details></details> <input type="file"/> <input type="file"/> <input/> <div></div> <div contenteditable=""></div> <p contenteditable="true"></p> <input type="checkbox"/> <input/> <input type="checkbox"/> <img alt=""/> <input/> <input/> <input/> <select><option>a</option></select>`, 1);
+var root = $.from_html(`<video></video> <audio></audio> <details></details> <details></details> <input type="file"/> <input type="file"/> <input/> <div></div> <div contenteditable=""></div> <p contenteditable="true"></p> <input type="checkbox"/> <input/> <input type="checkbox"/> <img alt=""/> <input/> <input/> <input/> <select multiple=""><option>a</option></select>`, 1);
 export default function Bind_elements($$anchor, $$props) {
 	$.push($$props, true);
 	let open = $.prop($$props, "open", 15), w = $.prop($$props, "w", 15);
@@ -79,7 +79,7 @@ export default function Bind_elements($$anchor, $$props) {
 	$.bind_property("naturalWidth", "load", img, w);
 	$.bind_value(input_7, w);
 	$.bind_value(input_8, () => $.get(text), (v) => $.set(text, v, true));
-	$.bind_select_value(select, () => $.get(text), ($$value) => $.set(text, $$value));
+	$.bind_select_value(select, () => $.get(text), ($$value) => $.set(text, select.multiple ? $.proxy_selection($.get(text), $$value) : $$value));
 	$.append($$anchor, fragment);
 	$.pop();
 }

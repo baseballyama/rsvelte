@@ -20,7 +20,7 @@ export default function Rest_prop_member_binding($$renderer, $$props) {
 			t = rest.j;
 			return rest.q;
 		}
-		$$renderer.push(`<input type="checkbox"${$.attr("checked", rest.c, true)}/> <input type="checkbox"${$.attr("checked", rest.sel.includes("v"), true)} value="v"/> <input${$.attr("value", rest.a.b)}/> <input${$.attr("value", obj[rest.k])}/> <input${$.attr("value", rest[k])}/> <input${$.attr("value", rest.p)}/> <div></div> <div></div> <!--[-->`);
+		$$renderer.push(`<input type="checkbox"${$.attr("checked", rest.c, true)}/> <input type="checkbox"${$.attr("checked", (rest.sel ?? []).includes("v"), true)} value="v"/> <input${$.attr("value", rest.a.b)}/> <input${$.attr("value", obj[rest.k])}/> <input${$.attr("value", rest[k])}/> <input${$.attr("value", rest.p)}/> <div></div> <div></div> <!--[-->`);
 		const each_array = $.ensure_array_like(arr);
 		for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
 			let item = each_array[$$index];

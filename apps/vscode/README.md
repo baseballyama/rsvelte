@@ -31,6 +31,11 @@ cannot set it.
   type check does, with VS Code's TypeScript settings: `typescript.inlayHints.parameterNames.enabled`
   and the others turn on the hints, and `typescript.referencesCodeLens.enabled` the lenses. To let TypeScript start that reader, rsvelte writes a small package to
   `node_modules/.cache/rsvelte/`; it does not change your `tsconfig.json`.
+- Components in TypeScript and JavaScript files: hover shows a component's props, definitions
+  and references include Svelte files, a rename changes them too, and completion imports a
+  component. VS Code's own TypeScript answers in these files too and reads no component, so it
+  still shows its own hover beside rsvelte's, and reports error 2614 where a file imports a name
+  that a component exports.
 - Folding in Svelte components: elements, comments and `<!-- #region -->` blocks, as the
   Svelte extension folds them.
 - Symbols in Svelte components: each element in the outline, named by its tag, `id` and classes.
@@ -77,7 +82,7 @@ that does not parse, stays unchanged; `rsvelte format` prints why.
 | ---------------------- | ------- | ------------------------------------------------------ |
 | `rsvelte.enable`       | `true`  | Run rsvelte in the workspace folder                    |
 | `rsvelte.path`         |         | The program to run instead of the folder's             |
-| `rsvelte.typescript`   | `on`    | Offer TypeScript's features in Svelte components       |
+| `rsvelte.typescript`   | `on`    | Offer TypeScript's features for Svelte components      |
 | `rsvelte.trace.server` | `off`   | Log the messages with the server in the output channel |
 
 The `svelte.plugin.*` settings of the Svelte extension turn single features off, under the same

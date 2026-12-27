@@ -13,9 +13,9 @@ export default function Bind_group_destructured($$renderer) {
 		const each_array_1 = $.ensure_array_like(data);
 		for (let $$index = 0, $$length = each_array_1.length; $$index < $$length; $$index++) {
 			let item = each_array_1[$$index];
-			$$renderer.push(`<input type="checkbox"${$.attr("checked", item.data.includes(id), true)}${$.attr("value", id)}/>`);
+			$$renderer.push(`<input type="checkbox"${$.attr("checked", (item.data ?? []).includes(id), true)}${$.attr("value", id)}/>`);
 		}
-		$$renderer.push(`<!--]--> <input type="checkbox"${$.attr("checked", picks.data.includes(id), true)}${$.attr("value", id)}/>`);
+		$$renderer.push(`<!--]--> <input type="checkbox"${$.attr("checked", (picks.data ?? []).includes(id), true)}${$.attr("value", id)}/>`);
 	}
 	$$renderer.push(`<!--]-->`);
 }
