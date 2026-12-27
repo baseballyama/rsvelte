@@ -278,6 +278,16 @@ fn a_check_typescript_eslint_makes_fails_the_parse() {
             3,
         ),
         (
+            "readonly let x = 1;",
+            "'readonly' modifier can only appear on a property declaration or index signature.",
+            0,
+        ),
+        (
+            "({ readonly m() {} });",
+            "'readonly' modifier can only appear on a property declaration or index signature.",
+            3,
+        ),
+        (
             "public function f() {}",
             "'public' modifier cannot appear on a module or namespace element.",
             0,
@@ -314,17 +324,20 @@ fn a_check_typescript_eslint_makes_fails_the_parse() {
             "{script}"
         );
     }
-    // It checks a tag in an optional chain, and lets a template right after `?.` through.
-    let source = "<script lang=\"ts\">\na?.`b`;\n</script>\n".to_owned();
-    let document = Document::new("App.svelte".to_owned(), source).expect("a small document");
-    let (json, _) = lint_with("svelte/valid-compile", &document, |_| {});
-    let parse_error = |f: &serde_json::Value| {
-        f["message"]
-            .as_str()
-            .is_some_and(|m| m.starts_with("Parsing error"))
-    };
-    let findings = json["findings"].as_array().expect("findings");
-    assert!(!findings.iter().any(parse_error), "{json}");
+    // It checks a tag in an optional chain, which a `!` ends, and lets a template right after
+    // `?.` through.
+    for script in ["a?.`b`;", "a?.b!`c`;"] {
+        let source = format!("<script lang=\"ts\">\n{script}\n</script>\n");
+        let document = Document::new("App.svelte".to_owned(), source).expect("a small document");
+        let (json, _) = lint_with("svelte/valid-compile", &document, |_| {});
+        let parse_error = |f: &serde_json::Value| {
+            f["message"]
+                .as_str()
+                .is_some_and(|m| m.starts_with("Parsing error"))
+        };
+        let findings = json["findings"].as_array().expect("findings");
+        assert!(!findings.iter().any(parse_error), "{script}: {json}");
+    }
 }
 
 /// typescript-eslint throws on an abstract property's initializer at the initializer.

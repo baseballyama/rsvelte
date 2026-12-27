@@ -388,7 +388,7 @@ fn head(kind: AstKind<'_>) -> Option<Head> {
 }
 
 /// The type `kind` holds whose names acorn-typescript reads without a check, where it holds one.
-/// Whether `tag` is an optional chain: a member or a call with `?.` in it.
+/// Whether `tag` is an optional chain: a member or a call with `?.` in it, which a `!` ends.
 fn optional_chain(mut tag: &Expression<'_>) -> bool {
     loop {
         tag = match tag {
@@ -396,7 +396,6 @@ fn optional_chain(mut tag: &Expression<'_>) -> bool {
             Expression::ComputedMemberExpression(it) if !it.optional => &it.object,
             Expression::PrivateFieldExpression(it) if !it.optional => &it.object,
             Expression::CallExpression(it) if !it.optional => &it.callee,
-            Expression::TSNonNullExpression(it) => &it.expression,
             Expression::StaticMemberExpression(_)
             | Expression::ComputedMemberExpression(_)
             | Expression::PrivateFieldExpression(_)
