@@ -168,6 +168,20 @@ fn compilation_emits_past_the_checker_errors_oxc_gives_tsc_codes() {
             "class C { set a(...b) {} }",
             "\"use strict\";\nclass C {\n\tset a(...b) {}\n}\n",
         ),
+        // tsc drops a constructor's decorators and a statement's, and keeps a parameter's.
+        (
+            "class C { @d constructor() {} }",
+            "\"use strict\";\nclass C {\n\tconstructor() {}\n}\n",
+        ),
+        ("@d export default 1;", "export default 1;\n"),
+        (
+            "function f(@d x) {}",
+            "\"use strict\";\nfunction f(@d x) {}\n",
+        ),
+        (
+            "const o = { m(@d x) {} };",
+            "\"use strict\";\nconst o = { m(@d x) {} };\n",
+        ),
     ] {
         let output = task(source, "ts.compile/default");
         assert!(
@@ -213,11 +227,10 @@ fn compilation_emits_past_the_checker_errors_oxc_gives_tsc_codes() {
         let compiled = format!("\"use strict\";\n{compiled}\n");
         assert_eq!(output.files[0].text, compiled, "{source}");
     }
-    // tsc keeps the `static` and drops the decorator, which oxc's trees drop and keep.
+    // tsc keeps the `static`, which oxc's trees drop.
     for source in [
         "({ static m() {} });",
         "static let x = 1;",
-        "class C { @d constructor() {} }",
         "class C { static accessor constructor = 1; }",
     ] {
         let output = task(source, "ts.compile/default");

@@ -137,9 +137,9 @@ impl Unchecked {
 }
 
 /// Checker errors whose recovered tree drops or moves what tsc prints, so no emit can match tsc's:
-/// a misplaced `static` or `async` it keeps, a constructor's decorator it drops, and a decorator it
-/// prints as written where JavaScript does not allow one.
-const TREE_DROPS_OR_MOVES: [u32; 5] = [1042, 1044, 1206, 1497, 8038];
+/// a misplaced `static` or `async` it keeps, and a decorator it prints as written where
+/// JavaScript does not allow one.
+const TREE_DROPS_OR_MOVES: [u32; 4] = [1042, 1044, 1497, 8038];
 
 /// The codes of TypeScript 6.0.3's parser and scanner: the errors `transpileModule` reports, and
 /// whose first typescript-eslint throws before it checks anything itself.
