@@ -138,7 +138,7 @@ impl Printer<'_> {
             },
         };
         let boolean = attribute.boolean
-            || data::BOOLEAN_ATTRIBUTES.contains(&attribute.name.to_lowercase().as_str());
+            || data::STRINGS.contains(data::BOOLEAN_ATTRIBUTES, &attribute.name.to_lowercase());
         if attribute.value.is_none() && boolean && self.output.compact_booleans {
             if self.output.void_end != VoidEnd::Plain {
                 self.out.extend(['=', open, close]);
@@ -293,7 +293,7 @@ fn is_inline(node: &Node) -> bool {
 }
 
 fn is_inline_name(name: &str) -> bool {
-    data::INLINE_ELEMENTS.contains(&name.to_lowercase().as_str())
+    data::STRINGS.contains(data::INLINE_ELEMENTS, &name.to_lowercase())
 }
 
 fn has_newline(part: &Part) -> bool {

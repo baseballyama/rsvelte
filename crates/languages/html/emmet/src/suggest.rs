@@ -4,7 +4,7 @@ use std::ops::Range;
 use std::sync::LazyLock;
 
 use regress::Regex;
-use rsvelte_emmet::{Completion, TAGS};
+use rsvelte_emmet::{Completion, is_tag, tags};
 
 use crate::lorem::Random;
 use crate::settings::{Filters, Settings};
@@ -41,7 +41,7 @@ pub fn complete(
         whole.label.push_str(suffix);
     }
     let name = last_name(abbreviation);
-    let elements = offer.starting_with(name, TAGS.iter().copied().chain(["lorem"]));
+    let elements = offer.starting_with(name, tags().chain(["lorem"]));
     let others =
         (settings.snippets.names()).filter(|name| settings.suggest_snippets && !is_element(name));
     let mut snippets = offer.starting_with(name, others);
@@ -152,14 +152,14 @@ impl Offer<'_> {
         if let Some(word) = abbreviation.strip_suffix('.')
             && word.bytes().all(|b| b.is_ascii_alphanumeric() || b == b',')
         {
-            return !word.is_empty() && !TAGS.contains(&word);
+            return !word.is_empty() && !is_tag(word);
         }
         expansion.to_lowercase() == format!("<{lower}>${{1}}</{lower}>")
     }
 }
 
 fn is_element(name: &str) -> bool {
-    name == "lorem" || TAGS.contains(&name)
+    name == "lorem" || is_tag(name)
 }
 
 /// The last name of `abbreviation`, after a `>` or a `+`, or all of it.
