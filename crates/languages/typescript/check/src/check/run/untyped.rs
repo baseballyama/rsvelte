@@ -289,9 +289,14 @@ pub(super) fn beyond_depth(
 
 /// The file a relative import of `importer` names by its path.
 fn relative(importer: &Path, import: &Import) -> Option<PathBuf> {
-    let specifier = &import.specifier;
-    let relative = specifier.starts_with("./") || specifier.starts_with("../");
-    relative.then_some(normalized(&importer.parent()?.join(specifier)))
+    if !is_relative(&import.specifier) {
+        return None;
+    }
+    Some(normalized(&importer.parent()?.join(&import.specifier)))
+}
+
+fn is_relative(specifier: &str) -> bool {
+    specifier.starts_with("./") || specifier.starts_with("../")
 }
 
 /// Each import of a checked document that `modules` resolves to one of `untyped_documents`.
