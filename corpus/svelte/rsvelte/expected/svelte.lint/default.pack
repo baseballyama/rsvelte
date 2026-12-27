@@ -22472,6 +22472,8 @@ Rule: "svelte/valid-compile"
 
 === 0 pattern/adversarial/typescript/ts-module-accessor-field.svelte.ts	lint.txt
 
+=== 0 pattern/adversarial/typescript/ts-module-comments-the-emit-drops.svelte.ts	lint.txt
+
 === 56 pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	lint.txt
 8:1 - - "Parsing error: Decorators are not valid here."
 

@@ -1,0 +1,16 @@
+[package]
+name = "rsvelte_emmet"
+description = "What the Emmet abbreviations of every language share: tab stops, what an editor offers and its settings"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+serde.workspace = true
+
+[lints]
+workspace = true

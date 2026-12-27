@@ -1,0 +1,235 @@
+# rsvelte pack 1
+=== 0 src/lib/components/AppNavigation.svelte	emmet.txt
+
+=== 0 src/lib/components/BackToTop.svelte	emmet.txt
+
+=== 0 src/lib/components/BaseModal.svelte	emmet.txt
+
+=== 0 src/lib/components/BetaLabel.svelte	emmet.txt
+
+=== 0 src/lib/components/CategoryNavigation.svelte	emmet.txt
+
+=== 0 src/lib/components/ChaosIndex.svelte	emmet.txt
+
+=== 0 src/lib/components/ClusteringExplainerModal.svelte	emmet.txt
+
+=== 0 src/lib/components/DataLoader.svelte	emmet.txt
+
+=== 0 src/lib/components/Footer.svelte	emmet.txt
+
+=== 0 src/lib/components/Header.svelte	emmet.txt
+
+=== 0 src/lib/components/HistoryManager.svelte	emmet.txt
+
+=== 0 src/lib/components/IntroScreen.svelte	emmet.txt
+
+=== 0 src/lib/components/KeyboardNavigationHandler.svelte	emmet.txt
+
+=== 0 src/lib/components/KeyboardShortcutsHelp.svelte	emmet.txt
+
+=== 0 src/lib/components/LottieAnimation.svelte	emmet.txt
+
+=== 0 src/lib/components/MapView.svelte	emmet.txt
+
+=== 0 src/lib/components/OnThisDay.svelte	emmet.txt
+
+=== 0 src/lib/components/OnboardingModal.svelte	emmet.txt
+
+=== 0 src/lib/components/ReportButton.svelte	emmet.txt
+
+=== 0 src/lib/components/Select.svelte	emmet.txt
+
+=== 0 src/lib/components/Settings.svelte	emmet.txt
+
+=== 0 src/lib/components/ShareButton.svelte	emmet.txt
+
+=== 0 src/lib/components/SourceOverlay.svelte	emmet.txt
+
+=== 0 src/lib/components/SplashScreen.svelte	emmet.txt
+
+=== 0 src/lib/components/StoryList.svelte	emmet.txt
+
+=== 0 src/lib/components/TemporaryCategoryTooltip.svelte	emmet.txt
+
+=== 0 src/lib/components/TimeTravel.svelte	emmet.txt
+
+=== 0 src/lib/components/Toast.svelte	emmet.txt
+
+=== 0 src/lib/components/Tooltip.svelte	emmet.txt
+
+=== 0 src/lib/components/ViewModeToggle.svelte	emmet.txt
+
+=== 0 src/lib/components/WikipediaPopup.svelte	emmet.txt
+
+=== 0 src/lib/components/WikipediaTooltip.svelte	emmet.txt
+
+=== 0 src/lib/components/__tests__/TestModalWithContent.svelte	emmet.txt
+
+=== 0 src/lib/components/common/FaviconImage.svelte	emmet.txt
+
+=== 0 src/lib/components/common/GlobePreview.svelte	emmet.txt
+
+=== 0 src/lib/components/contribute/ContributeCategoryStep.svelte	emmet.txt
+
+=== 0 src/lib/components/contribute/ContributeFeedStep.svelte	emmet.txt
+
+=== 0 src/lib/components/contribute/ContributeHistory.svelte	emmet.txt
+
+=== 0 src/lib/components/contribute/ContributeOnboarding.svelte	emmet.txt
+
+=== 0 src/lib/components/contribute/ContributeSubmitStep.svelte	emmet.txt
+
+=== 0 src/lib/components/crypto/CryptoGrid.svelte	emmet.txt
+
+=== 0 src/lib/components/crypto/CryptoPrice.svelte	emmet.txt
+
+=== 0 src/lib/components/f1/F1Schedule.svelte	emmet.txt
+
+=== 0 src/lib/components/f1/F1Standings.svelte	emmet.txt
+
+=== 0 src/lib/components/nfl/NFLScores.svelte	emmet.txt
+
+=== 0 src/lib/components/nfl/NFLStandings.svelte	emmet.txt
+
+=== 0 src/lib/components/nhl/NHLScores.svelte	emmet.txt
+
+=== 0 src/lib/components/nhl/NHLStandings.svelte	emmet.txt
+
+=== 0 src/lib/components/onboarding/OnboardingStepAppearance.svelte	emmet.txt
+
+=== 0 src/lib/components/onboarding/OnboardingStepCategories.svelte	emmet.txt
+
+=== 0 src/lib/components/onboarding/OnboardingStepSections.svelte	emmet.txt
+
+=== 0 src/lib/components/onthisday/OnThisDayEventTimeline.svelte	emmet.txt
+
+=== 0 src/lib/components/onthisday/OnThisDayPeopleCarousel.svelte	emmet.txt
+
+=== 0 src/lib/components/onthisday/OnThisDaySkeleton.svelte	emmet.txt
+
+=== 0 src/lib/components/search/SearchInput.svelte	emmet.txt
+
+=== 0 src/lib/components/search/SearchModal.svelte	emmet.txt
+
+=== 0 src/lib/components/search/SearchResults.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/ContributeCategoryModal.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/SettingsAbout.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/SettingsAccount.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/SettingsAppearance.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/SettingsCategories.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/SettingsContentFilter.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/SettingsExperimental.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/SettingsFilters.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/SettingsGeneral.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/SettingsImagePreloading.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/SettingsLanguage.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/SettingsSections.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/SettingsStories.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/SettingsSyncPrivacy.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/SyncSetupModal.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/snippets/DataLanguageSelector.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/snippets/LanguageSelector.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/snippets/SectionsList.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/snippets/StoryCountSlider.svelte	emmet.txt
+
+=== 0 src/lib/components/settings/snippets/ThemeSelector.svelte	emmet.txt
+
+=== 0 src/lib/components/story/CitationItem.svelte	emmet.txt
+
+=== 0 src/lib/components/story/CitationText.svelte	emmet.txt
+
+=== 0 src/lib/components/story/CitationTooltip.svelte	emmet.txt
+
+=== 0 src/lib/components/story/SectionWrapper.svelte	emmet.txt
+
+=== 0 src/lib/components/story/SelectableText.svelte	emmet.txt
+
+=== 0 src/lib/components/story/SimplifyButton.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryActionItems.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryActions.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryCard.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryCardSkeleton.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryContentSkeleton.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryDidYouKnow.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryHeader.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryHighlights.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryImage.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryInternationalReactions.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryListSection.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryPerspectives.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryQuote.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StorySectionManager.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StorySources.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StorySuggestedQnA.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StorySummary.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryTextSection.svelte	emmet.txt
+
+=== 0 src/lib/components/story/StoryTimeline.svelte	emmet.txt
+
+=== 0 src/lib/components/weather/Weather.svelte	emmet.txt
+
+=== 0 src/routes/+error.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+
+=== 0 src/routes/+page.svelte	emmet.txt
+
+=== 0 src/routes/[batchId=batchId]/+page.svelte	emmet.txt
+
+=== 0 src/routes/[batchId=batchId]/[categoryId=categoryId]/+page.svelte	emmet.txt
+
+=== 0 src/routes/[batchId=batchId]/[categoryId=categoryId]/[storyIndex]/+page.svelte	emmet.txt
+
+=== 0 src/routes/[categoryId=categoryId]/[encodedId=encodedId]/+page.svelte	emmet.txt
+
+=== 0 src/routes/[categoryId=categoryId]/[encodedId=encodedId]/[slug]/+page.svelte	emmet.txt
+
+=== 0 src/routes/[categoryId=categoryId]/latest/+page.svelte	emmet.txt
+
+=== 0 src/routes/about/+page.svelte	emmet.txt
+
+=== 0 src/routes/contribute/+page.svelte	emmet.txt
+
+=== 0 src/routes/latest/+page.svelte	emmet.txt
+
+=== 0 src/routes/latest/[categoryId]/+page.svelte	emmet.txt
+
+=== 0 src/routes/latest/[categoryId]/[storyIndex]/+page.svelte	emmet.txt
+

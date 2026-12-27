@@ -1,0 +1,27 @@
+br
+	"brand" "0-2" "" "" "color: var(--brand);" "color: var(--brand);"
+	"background-repeat: no-repeat;" "0-2" "" "br" "background-repeat: ${1:no-repeat};" "background-repeat: no-repeat;"
+bra
+	"brand" "0-3" "" "" "color: var(--brand);" "color: var(--brand);"
+brand
+	"brand" "0-5" "" "" "color: var(--brand);" "color: var(--brand);"
+brand10
+	"color: 10px;" "0-7" "" "brand10" "color: 10px;" "color: 10px;"
+m10
+	"margin: 10px;" "0-3" "" "m10" "margin: 10px;" "margin: 10px;"
+my
+myc
+	"mycenter" "0-3" "" "" "display: flex;\n\tplace-items: ${1:center};" "display: flex;\n\tplace-items: center;"
+mycenter
+	"mycenter" "0-8" "" "" "display: flex;\n\tplace-items: ${1:center};" "display: flex;\n\tplace-items: center;"
+mix
+	"mixi" "0-3" "" "" "@include ${1:name};${0}" "@include name;|"
+mixi
+	"mixi" "0-4" "" "" "@include ${1:name};${0}" "@include name;|"
+gut
+	"gutter" "0-3" "" "" "gap: ${1:1rem};" "gap: 1rem;"
+gutter
+	"gutter" "0-6" "" "" "gap: ${1:1rem};" "gap: 1rem;"
+g
+	"gutter" "0-1" "" "" "gap: ${1:1rem};" "gap: 1rem;"
+	"gap: ;" "0-1" "" "g" "gap: ${0};" "gap: |;"

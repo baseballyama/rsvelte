@@ -55,8 +55,13 @@ export async function readExtensions(paths: string[]): Promise<void> {
 	await updateExtensionsPath(paths, files, []);
 }
 
-/** What Emmet offers at `offset` of the one line `line`. */
-export function completions(line: string, offset: number, config: object): CompletionItem[] {
+/** What Emmet offers at `offset` of the one line `line` of the language `syntax`. */
+export function completions(
+	line: string,
+	offset: number,
+	syntax: string,
+	config: object,
+): CompletionItem[] {
 	const { doComplete } = load('@vscode/emmet-helper') as Helper;
 	const document = {
 		offsetAt: (position: Position) => position.character,
@@ -64,5 +69,5 @@ export function completions(line: string, offset: number, config: object): Compl
 	};
 	// The helper writes into the configuration.
 	const own = structuredClone(config);
-	return doComplete(document, { line: 0, character: offset }, 'html', own)?.items ?? [];
+	return doComplete(document, { line: 0, character: offset }, syntax, own)?.items ?? [];
 }

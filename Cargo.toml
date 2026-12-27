@@ -38,6 +38,8 @@ rsvelte_stylesheet_compile = { path = "crates/languages/css/compile" }
 rsvelte_svelte_syntax = { path = "crates/languages/svelte/syntax" }
 rsvelte_svelte_semantic = { path = "crates/languages/svelte/semantic" }
 rsvelte_markup_syntax = { path = "crates/languages/html/syntax" }
+rsvelte_emmet = { path = "crates/language_independent/emmet" }
+rsvelte_stylesheet_emmet = { path = "crates/languages/css/emmet" }
 rsvelte_markup_emmet = { path = "crates/languages/html/emmet" }
 rsvelte_markup_lint = { path = "crates/languages/html/lint" }
 rsvelte_vue_syntax = { path = "crates/languages/vue/syntax" }

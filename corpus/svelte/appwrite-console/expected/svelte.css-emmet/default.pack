@@ -1,0 +1,1003 @@
+# rsvelte pack 1
+=== 0 src/lib/commandCenter/panels/buckets.svelte	emmet.txt
+
+=== 0 src/lib/commandCenter/panels/databases.svelte	emmet.txt
+
+=== 0 src/lib/commandCenter/panels/files.svelte	emmet.txt
+
+=== 0 src/lib/commandCenter/panels/functions.svelte	emmet.txt
+
+=== 0 src/lib/commandCenter/panels/organizations.svelte	emmet.txt
+
+=== 0 src/lib/commandCenter/panels/projects.svelte	emmet.txt
+
+=== 0 src/lib/commandCenter/panels/tables.svelte	emmet.txt
+
+=== 0 src/lib/commandCenter/panels/teams.svelte	emmet.txt
+
+=== 77 src/lib/commandCenter/panels/template.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/lib/commandCenter/panels/users.svelte	emmet.txt
+
+=== 0 src/lib/components/account/sendVerificationEmailModal.svelte	emmet.txt
+
+=== 0 src/lib/components/apiEndpoint.svelte	emmet.txt
+
+=== 0 src/lib/components/backupDatabaseAlert.svelte	emmet.txt
+
+=== 0 src/lib/components/billing/alerts/limitReached.svelte	emmet.txt
+
+=== 0 src/lib/components/billing/alerts/markedForDeletion.svelte	emmet.txt
+
+=== 0 src/lib/components/billing/alerts/newDevUpgradePro.svelte	emmet.txt
+
+=== 0 src/lib/components/billing/alerts/paymentAuthRequired.svelte	emmet.txt
+
+=== 0 src/lib/components/billing/alerts/paymentProcessing.svelte	emmet.txt
+
+=== 0 src/lib/components/billing/alerts/projectsAtRisk.svelte	emmet.txt
+
+=== 0 src/lib/components/billing/emptyCardCloud.svelte	emmet.txt
+
+=== 0 src/lib/components/billing/planComparisonBox.svelte	emmet.txt
+
+=== 0 src/lib/components/billing/planSelection.svelte	emmet.txt
+
+=== 0 src/lib/components/billing/updateStateModal.svelte	emmet.txt
+
+=== 0 src/lib/components/bottomModalAlert.svelte	emmet.txt
+
+=== 0 src/lib/components/boxAvatar.svelte	emmet.txt
+
+=== 0 src/lib/components/cardPlanLimit.svelte	emmet.txt
+
+=== 0 src/lib/components/clickableList.svelte	emmet.txt
+
+=== 0 src/lib/components/code.svelte	emmet.txt
+
+=== 77 src/lib/components/collapsibleItem.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/lib/components/columnSelector.svelte	emmet.txt
+
+=== 71 src/lib/components/consent.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+
+=== 0 src/lib/components/copy.svelte	emmet.txt
+
+=== 0 src/lib/components/csvExportBox.svelte	emmet.txt
+
+=== 0 src/lib/components/csvImportBox.svelte	emmet.txt
+
+=== 0 src/lib/components/customId.svelte	emmet.txt
+
+=== 0 src/lib/components/domains/dnsRecordsAction.svelte	emmet.txt
+
+=== 0 src/lib/components/domains/nameserverTable.svelte	emmet.txt
+
+=== 0 src/lib/components/domains/recordTable.svelte	emmet.txt
+
+=== 0 src/lib/components/domains/viewLogsModal.svelte	emmet.txt
+
+=== 0 src/lib/components/feedback/feedbackGeneral.svelte	emmet.txt
+
+=== 0 src/lib/components/feedback/feedbackNPS.svelte	emmet.txt
+
+=== 0 src/lib/components/filters/content.svelte	emmet.txt
+
+=== 0 src/lib/components/filters/filtersBottomSheet.svelte	emmet.txt
+
+=== 0 src/lib/components/filters/parsedTagList.svelte	emmet.txt
+
+=== 0 src/lib/components/filters/quickFilters.svelte	emmet.txt
+
+=== 25 src/lib/components/git/DirectoryItem.svelte	emmet.txt
+222:9 1 0fb4bc547474eec4
+
+=== 0 src/lib/components/git/DirectoryPicker.svelte	emmet.txt
+
+=== 0 src/lib/components/git/IconGitea.svelte	emmet.txt
+
+=== 0 src/lib/components/git/connectRepoModal.svelte	emmet.txt
+
+=== 0 src/lib/components/git/deploymentDomains.svelte	emmet.txt
+
+=== 0 src/lib/components/git/deploymentSource.svelte	emmet.txt
+
+=== 0 src/lib/components/git/repositories.svelte	emmet.txt
+
+=== 0 src/lib/components/git/selectRootModal.svelte	emmet.txt
+
+=== 0 src/lib/components/git/skeletonRepoList.svelte	emmet.txt
+
+=== 0 src/lib/components/id.svelte	emmet.txt
+
+=== 0 src/lib/components/list.svelte	emmet.txt
+
+=== 0 src/lib/components/loadingDots.svelte	emmet.txt
+
+=== 0 src/lib/components/logs/logsRequest.svelte	emmet.txt
+
+=== 0 src/lib/components/logs/logsResponse.svelte	emmet.txt
+
+=== 0 src/lib/components/menu/subMenu.svelte	emmet.txt
+
+=== 53 src/lib/components/modalWrapper.svelte	error.txt
+Expected token ;
+https://svelte.dev/e/expected_token
+
+=== 0 src/lib/components/multiSelectTable.svelte	emmet.txt
+
+=== 0 src/lib/components/numericList.svelte	emmet.txt
+
+=== 0 src/lib/components/organizationUsageLimits.svelte	emmet.txt
+
+=== 0 src/lib/components/paginationWithLimit.svelte	emmet.txt
+
+=== 0 src/lib/components/paginator.svelte	emmet.txt
+
+=== 0 src/lib/components/permissions/row.svelte	emmet.txt
+
+=== 0 src/lib/components/regionCard.svelte	emmet.txt
+
+=== 0 src/lib/components/roles/base.svelte	emmet.txt
+
+=== 0 src/lib/components/roles/default.svelte	emmet.txt
+
+=== 0 src/lib/components/roles/roles.svelte	emmet.txt
+
+=== 0 src/lib/components/roles/upgrade.svelte	emmet.txt
+
+=== 0 src/lib/components/searchQuery.svelte	emmet.txt
+
+=== 0 src/lib/components/sortButton.svelte	emmet.txt
+
+=== 0 src/lib/components/svgIcon.svelte	emmet.txt
+
+=== 0 src/lib/components/tiles.svelte	emmet.txt
+
+=== 0 src/lib/components/uploadBox.svelte	emmet.txt
+
+=== 0 src/lib/components/variables/createVariableModal.svelte	emmet.txt
+
+=== 0 src/lib/components/variables/environmentVariables.svelte	emmet.txt
+
+=== 0 src/lib/components/variables/variableActionMenu.svelte	emmet.txt
+
+=== 0 src/lib/components/viewSelector.svelte	emmet.txt
+
+=== 0 src/lib/components/viewToggle.svelte	emmet.txt
+
+=== 0 src/lib/elements/forms/Seekbar.svelte	emmet.txt
+
+=== 77 src/lib/elements/forms/inputDateRange.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/lib/elements/forms/inputLine.svelte	emmet.txt
+
+=== 0 src/lib/elements/forms/inputPoint.svelte	emmet.txt
+
+=== 0 src/lib/elements/forms/inputPolygon.svelte	emmet.txt
+
+=== 0 src/lib/layout/alertStack.svelte	emmet.txt
+
+=== 0 src/lib/layout/animatedTitle.svelte	emmet.txt
+
+=== 102 src/lib/layout/container.svelte	emmet.txt
+75:13 1 1ebc6ebe88c2a9d3
+94:17 1 3f277fb5fab159d5
+109:13 1 513097e0100446d5
+115:13 1 645bd131b8f43687
+
+=== 0 src/lib/layout/createProject.svelte	emmet.txt
+
+=== 0 src/lib/layout/displaySettingsModal.svelte	emmet.txt
+
+=== 25 src/lib/layout/footer.svelte	emmet.txt
+200:9 1 771ac8a19fe43ad9
+
+=== 0 src/lib/layout/notifications.svelte	emmet.txt
+
+=== 0 src/lib/layout/responsiveContainerHeader.svelte	emmet.txt
+
+=== 71 src/lib/layout/unauthenticated.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+
+=== 77 src/lib/layout/wizardCover.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/lib/layout/wizardSecondaryFooter.svelte	emmet.txt
+
+=== 0 src/lib/mock/inputRadio.test.svelte	emmet.txt
+
+=== 0 src/lib/mock/wizard.container.test.svelte	emmet.txt
+
+=== 0 src/lib/mock/wizard.step1.test.svelte	emmet.txt
+
+=== 0 src/lib/mock/wizard.step2.test.svelte	emmet.txt
+
+=== 0 src/lib/mock/wizard.test.svelte	emmet.txt
+
+=== 0 src/routes/(authenticated)/git/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(authenticated)/git/authorize-contributor/+page.svelte	emmet.txt
+
+=== 71 src/routes/(authenticated)/mfa/+page.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+
+=== 0 src/routes/(console)/(migration-wizard)/step2.svelte	emmet.txt
+
+=== 0 src/routes/(console)/+error.svelte	emmet.txt
+
+=== 0 src/routes/(console)/account/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/account/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/account/deleteAccount.svelte	emmet.txt
+
+=== 0 src/routes/(console)/account/organizations/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/account/payments/editPaymentModal.svelte	emmet.txt
+
+=== 0 src/routes/(console)/account/updateEmail.svelte	emmet.txt
+
+=== 0 src/routes/(console)/account/updateName.svelte	emmet.txt
+
+=== 0 src/routes/(console)/account/updatePassword.svelte	emmet.txt
+
+=== 0 src/routes/(console)/create-organization/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/feedbackWizard.svelte	emmet.txt
+
+=== 71 src/routes/(console)/onboarding/create-organization/+page.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+
+=== 71 src/routes/(console)/onboarding/create-project/+page.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+
+=== 0 src/routes/(console)/organization-[organization]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/billing/addCreditWizard.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/billing/paymentHistory.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/billing/paymentMethods.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/billing/planSummary.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/billing/replaceCard.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/billing/taxId.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/createMember.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/createProjectCloud.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/domains/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/domains/add-domain/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/domains/domain-[domain]/domainMetrics.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/domains/domain-[domain]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/domains/domain-[domain]/settings/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/domains/retryDomainModal.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/members/edit.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/projectAccessSelector.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/settings/BAADisableModal.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/settings/BAAEnableModal.svelte	emmet.txt
+
+=== 0 src/routes/(console)/organization-[organization]/settings/downloadDPA.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/(providers)/googlePromptPicker.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/(providers)/oidcPromptPicker.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/createTeam.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/passwordPolicies.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/passwordStrengthPolicy.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/sessionSecurity.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/updateMembershipPrivacy.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/updateMfaFactors.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/updateMockNumbers.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/updateSessionLength.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/updateSessionsLimit.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/updateSignupEmailSecurity.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/updateUsersLimit.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/settings/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/teams/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/dangerZone.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/members/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/updateName.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/templates/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/templates/emailSignature.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/templates/emailTemplate.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/identities/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/memberships/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/targets/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateEmail.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateMfa.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateName.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updatePassword.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updatePhone.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/breadcrumbs.svelte	emmet.txt
+
+=== 25 src/routes/(console)/project-[region]-[project]/databases/create/+page.svelte	emmet.txt
+316:9 1 3e323b05b4680582
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/breadcrumbs.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/create.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/failedModal.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/field/csvDisabled.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/field/editPermissions.svelte	emmet.txt
+
+=== 50 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/header.svelte	emmet.txt
+105:9 1 b530c7cb82f04400
+109:9 1 346f0295e20275d6
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/create.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/delete.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/overview.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/view.svelte	emmet.txt
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/emptySheetCards.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/sheetOptions.svelte	emmet.txt
+
+=== 76 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/sidesheet.svelte	emmet.txt
+172:9 1 40bd94b22341954a
+182:13 1 7e6c11b6079f2422
+203:9 1 aa4592596d630adc
+
+=== 26 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/spreadsheet.svelte	emmet.txt
+209:13 1 93203d1b0d6c480f
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/danger.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/name.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/permissions.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/security.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/status.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/columns.svelte	emmet.txt
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/icon/ai.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/icon/aiForButton.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/icon/aiNotification.svelte	emmet.txt
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/indexes.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/input.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/options.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/components/questionIcon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/locked.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/breadcrumbs.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/editor/embeddingModal.svelte	emmet.txt
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/editor/view.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/hintBadge.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/inputs/displayName.svelte	emmet.txt
+
+=== 24 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/errorSonner.svelte	emmet.txt
+42:9 1 20bcaf485f6d6c87
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/icons/CheckCircleDuotone.svelte	emmet.txt
+
+=== 49 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/save.svelte	emmet.txt
+74:9 1 0bd7d3898a1edd62
+90:13 1 7b748ca560cf20b5
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/export/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/indexes/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/indexes/createIndex.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/settings/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/settings/displayName.svelte	emmet.txt
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/spreadsheet.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/delete.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/grid.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/settings/+page.svelte	emmet.txt
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/subNavigation.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/+layout.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/bigint.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/deleteColumn.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/encryptCheckbox.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/line.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/point.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/polygon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/requiredArrayCheckboxes.svelte	emmet.txt
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/string.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/createColumn.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/export/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/indexes/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/cell/edit.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/columnForm.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/columnItem.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/line.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/point.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/polygon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/string.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/create.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/edit.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/editPermissions.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/editRelated.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/relatedRowColumns.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/settings/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/settings/displayName.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/sheetOptions.svelte	emmet.txt
+
+=== 77 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/spreadsheet.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table.svelte	emmet.txt
+
+=== 50 src/routes/(console)/project-[region]-[project]/databases/empty.svelte	emmet.txt
+136:9 1 a4bfedf377e9a3e9
+143:9 1 7cbe2df006e481a6
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/grid.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/create-function/deploy/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/create-function/template-[template]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/(components)/deploymentCard.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/deployment-[deployment]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/add-domain/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/add-domain/verify-[domain]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/retryDomainModal.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/dangerZone.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/executeFunction.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateDeploymentRetention.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateName.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateSchedule.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateScopes.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateTimeout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/templates/template-[template]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/get-started/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/create-[type]/(type)/email.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/create-[type]/(type)/push.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/create-[type]/(type)/sms.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/create.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/createMessageDropdown.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/message-[message]/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/message-[message]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/provider.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/apple.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/firebase.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/mailgun.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/msg91.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/resend.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/sendgrid.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/telesign.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/textmagic.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/twilio.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/vonage.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/create.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/createProviderDropdown.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/dangerZone.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/updateName.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/updateStatus.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topics/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/dangerZone.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/details.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/updateName.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topicsModal.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/wizard/step1.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/(components)/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/api-keys/[key]/+page@project-[region]-[project].svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/api-keys/[key]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/api-keys/action.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/api-keys/create/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/api-keys/scopes.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/components/ClaudeIcon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/components/CodexIcon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/components/CursorIcon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/components/CursorIconLarge.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/components/VSCodeIcon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/dev-keys/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/dev-keys/[key]/+page@project-[region]-[project].svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/dev-keys/[key]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/header.svelte	emmet.txt
+
+=== 26 src/routes/(console)/project-[region]-[project]/overview/onboard.svelte	emmet.txt
+700:13 1 21b5ec25be5524af
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/+page@project-[region]-[project].svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/android.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/appleIOS.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/flutterLinux.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/flutterWindows.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/web.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/AngularFrameworkIcon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/JavascriptFrameworkIcon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/NextjsFrameworkIcon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/NoFrameworkIcon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/NuxtFrameworkIcon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/ReactFrameworkIcon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/SvelteFrameworkIcon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/TanStackFrameworkIcon.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/VueFrameworkIcon.svelte	emmet.txt
+
+=== 25 src/routes/(console)/project-[region]-[project]/overview/platforms/createAndroid.svelte	emmet.txt
+340:9 1 62bb86da671182b7
+
+=== 25 src/routes/(console)/project-[region]-[project]/overview/platforms/createApple.svelte	emmet.txt
+320:9 1 0d31d96d54800040
+
+=== 25 src/routes/(console)/project-[region]-[project]/overview/platforms/createFlutter.svelte	emmet.txt
+453:9 1 dca26c52325d38cc
+
+=== 25 src/routes/(console)/project-[region]-[project]/overview/platforms/createReactNative.svelte	emmet.txt
+360:9 1 efef5db0011c4538
+
+=== 25 src/routes/(console)/project-[region]-[project]/overview/platforms/createWeb.svelte	emmet.txt
+489:9 1 1665217e2e75aa62
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/llmBanner.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/pausedProjectModal.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/changeOrganization.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/deleteProject.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/domains/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/domains/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/domains/add-domain/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/domains/add-domain/verify-[domain]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/domains/deleteDomainModal.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/domains/retryDomainModal.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/domains/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/premiumGeoDBDisableModal.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/premiumGeoDBEnableModal.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/smtp/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/updateName.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/updateOAuth2Server.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/updateProtocols.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/updateServices.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/dangerZone.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/details.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateName.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateSecurity.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateSignature.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateURL.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/(components)/logs.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/(components)/logsTimer.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/(components)/openOnMobileModal.svelte	emmet.txt
+
+=== 25 src/routes/(console)/project-[region]-[project]/sites/(components)/siteCard.svelte	emmet.txt
+248:9 1 3a7c5de9d99e77ee
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/create-site/deploy/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/create-site/deploying/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/create-site/domain.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/create-site/finish/(components)/check.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/create-site/finish/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/create-site/repositories/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/deployments/deployment-[deployment]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/deployments/deployment-[deployment]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/deployments/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/add-domain/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/add-domain/verify-[domain]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/deleteDomainModal.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/retryDomainModal.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/logs/table.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/settings/updateBuildSettings.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/settings/updateDeploymentRetention.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/storage/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/file-[file]/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/file-[file]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/storage/header.svelte	emmet.txt
+
+=== 0 src/routes/(console)/supportWizard.svelte	emmet.txt
+
+=== 0 src/routes/(console)/verify-email/+page.svelte	emmet.txt
+
+=== 0 src/routes/(console)/wizard/feedback/step2.svelte	emmet.txt
+
+=== 96 src/routes/(public)/(guest)/education/+layout.svelte	emmet.txt
+47:9 1 e29640a9f806e8e0
+58:9 1 1845b511cc2889af
+74:9 1 0bd7d3898a1edd62
+89:9 1 644ebb47ed0fec3a
+
+=== 24 src/routes/(public)/(guest)/education/+page.svelte	emmet.txt
+49:9 1 b2ab02da588970ad
+
+=== 0 src/routes/(public)/(guest)/register/invite/[slug]/+page.svelte	emmet.txt
+
+=== 0 src/routes/(public)/auth/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(public)/auth/magic-url/+page.svelte	emmet.txt
+
+=== 77 src/routes/(public)/auth/oauth2/failure/+page.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/routes/(public)/auth/oauth2/success/+page.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/routes/(public)/auth/preview/+page.svelte	emmet.txt
+
+=== 0 src/routes/(public)/functions/deploy/+page.svelte	emmet.txt
+
+=== 0 src/routes/(public)/hackathon/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(public)/hackathon/+page.svelte	emmet.txt
+
+=== 0 src/routes/(public)/invite/+page.svelte	emmet.txt
+
+=== 0 src/routes/(public)/oauth2/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(public)/oauth2/consent-card.svelte	emmet.txt
+
+=== 0 src/routes/(public)/oauth2/consent/+page.svelte	emmet.txt
+
+=== 0 src/routes/(public)/oauth2/device/+page.svelte	emmet.txt
+
+=== 0 src/routes/(public)/oauth2/outcome-card.svelte	emmet.txt
+
+=== 0 src/routes/(public)/oauth2/resource-selector.svelte	emmet.txt
+
+=== 0 src/routes/(public)/recover/+page.svelte	emmet.txt
+
+=== 0 src/routes/(public)/sites/deploy/+page.svelte	emmet.txt
+
+=== 0 src/routes/(public)/template-[template]/+layout.svelte	emmet.txt
+
+=== 0 src/routes/(public)/template-[template]/+page.svelte	emmet.txt
+
+=== 0 src/routes/+error.svelte	emmet.txt
+
+=== 71 src/routes/+layout.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+

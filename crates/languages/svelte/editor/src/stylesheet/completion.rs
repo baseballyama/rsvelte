@@ -7,22 +7,20 @@
 //! takes, and the sheet the at-rules and the selectors.
 
 use std::collections::HashSet;
-use std::fmt::Write as _;
 
-use rsvelte_kernel::computation::database::DocumentContext;
-use rsvelte_kernel::computation::task::{Task, TaskOutput};
-use rsvelte_kernel::source::document::Document;
-use rsvelte_kernel::source::positions::{LineBreaks, LineIndex, Span};
-use rsvelte_stylesheet_syntax::StyleSheet;
-use sha2::{Digest, Sha256};
+use rsvelte_kernel::source::positions::Span;
+use rsvelte_stylesheet_emmet::Place;
+use rsvelte_stylesheet_emmet::settings::Language;
+use rsvelte_stylesheet_syntax::language_service;
+use rsvelte_stylesheet_syntax::language_service::scanner::Dialect;
+use rsvelte_stylesheet_syntax::language_service::tree::NodeType;
 
+use super::Source;
 use super::facts::{self, Entry};
 use super::nodes::{Kind, NodeId, Nodes, ROOT};
 
+pub(crate) mod task;
 mod values;
-
-/// The identifier of the task that writes the completions at the places the oracle asks at.
-pub const TASK: &str = "svelte.css-completion/default";
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Item {
@@ -76,39 +74,75 @@ pub enum Documentation {
     Text(String),
 }
 
-/// The completions at byte `offset` of `text`, in the style sheet `sheet`; `None` outside it.
+/// What to complete at a place in a style sheet.
+#[derive(Debug, Default)]
+pub struct Completions {
+    /// Nothing in SCSS and Less, whose own functions and variables this does not know.
+    pub items: Vec<Item>,
+    /// What the word being typed there starts, which may be an abbreviation.
+    pub place: Option<Place>,
+}
+
+/// The completions at byte `offset` of `text`, in the style sheet `source`; `None` outside it.
 /// `markdown` when the editor shows markdown.
+///
+/// The sheet is read past its errors, as a property being typed is one.
 #[must_use]
-pub fn completions(
-    sheet: &StyleSheet,
-    text: &str,
-    offset: u32,
-    markdown: bool,
-) -> Option<Vec<Item>> {
-    let content = sheet.content;
+pub fn completions(source: Source, text: &str, offset: u32, markdown: bool) -> Option<Completions> {
+    let content = source.content;
     if offset < content.start_offset || offset > content.end_offset {
         return None;
     }
-    let nodes = Nodes::new(sheet, text);
-    Some(Completion::new(&nodes, text, content.start_offset, offset, markdown).run())
+    // The server has no parser for Sass with indentation, and takes an abbreviation at any place.
+    let Some(nodes) = read(source, text) else {
+        return Some(Completions {
+            items: Vec::new(),
+            place: Some(Place::Property),
+        });
+    };
+    let mut completions =
+        Completion::new(&nodes, text, content.start_offset, offset, markdown).run();
+    if source.language != Language::Standard {
+        completions.items.clear();
+    }
+    Some(completions)
+}
+
+/// The tree of the style sheet `source`; `None` for a language without braces.
+pub(super) fn read(source: Source, text: &str) -> Option<Nodes> {
+    let dialect = match source.language {
+        Language::Standard => Dialect::Standard,
+        Language::Scss => Dialect::Scss,
+        Language::Less => Dialect::Less,
+        Language::Indented => return None,
+    };
+    let tree = language_service::parse(text, source.content, dialect);
+    Some(Nodes::from_tree(&tree))
 }
 
 /// The characters before which `getCurrentWord` stops.
 const WORD_ENDS: &[u8] = b" \t\n\r\":{[()]},*>+";
 
-struct Completion<'a> {
+pub(super) struct Completion<'a> {
     nodes: &'a Nodes,
     text: &'a str,
     offset: u32,
     path: Vec<NodeId>,
     /// Where the word before the offset starts, which the server's selectors move before a `:`.
     word_start: u32,
+    has_word: bool,
     markdown: bool,
-    items: Vec<Item>,
+    out: Completions,
 }
 
 impl<'a> Completion<'a> {
-    fn new(nodes: &'a Nodes, text: &'a str, start: u32, offset: u32, markdown: bool) -> Self {
+    pub(super) fn new(
+        nodes: &'a Nodes,
+        text: &'a str,
+        start: u32,
+        offset: u32,
+        markdown: bool,
+    ) -> Self {
         let before = &text.as_bytes()[start as usize..offset as usize];
         let word = before
             .iter()
@@ -121,8 +155,9 @@ impl<'a> Completion<'a> {
             offset,
             path: nodes.path(offset),
             word_start: offset - word as u32,
+            has_word: word > 0,
             markdown,
-            items: Vec::new(),
+            out: Completions::default(),
         }
     }
 
@@ -153,7 +188,7 @@ impl<'a> Completion<'a> {
             .find(|&child| kind(self.kind(child)))
     }
 
-    fn run(mut self) -> Vec<Item> {
+    pub(super) fn run(mut self) -> Completions {
         for index in (0..self.path.len()).rev() {
             let node = self.path[index];
             let handled = match self.kind(node) {
@@ -163,11 +198,18 @@ impl<'a> Completion<'a> {
                     true
                 }
                 Kind::Expression => {
-                    self.expression(node);
+                    let parent = self.nodes.get(node).parent;
+                    if parent.is_none_or(|p| self.kind(p) != Kind::Other(NodeType::Interpolation)) {
+                        self.expression(node);
+                    }
                     true
                 }
                 Kind::SimpleSelector => {
-                    if let Some(rule) = self.nodes.ancestor(node, |k| k == Kind::RuleSet) {
+                    let owner =
+                        |k| matches!(k, Kind::RuleSet | Kind::Other(NodeType::ExtendsReference));
+                    if let Some(rule) = (self.nodes.ancestor(node, owner))
+                        .filter(|&owner| self.kind(owner) == Kind::RuleSet)
+                    {
                         let nested = self.is_nested(rule);
                         self.selectors(Some(rule), nested);
                     }
@@ -195,7 +237,15 @@ impl<'a> Completion<'a> {
                     self.supports(node);
                     true
                 }
-                Kind::SupportsCondition | Kind::Uri => true,
+                Kind::SupportsCondition
+                | Kind::Uri
+                | Kind::VariableDeclaration { .. }
+                | Kind::Other(
+                    NodeType::Interpolation
+                    | NodeType::FunctionDeclaration
+                    | NodeType::MixinReference
+                    | NodeType::ExtendsReference,
+                ) => true,
                 Kind::Stylesheet => {
                     self.top_level();
                     true
@@ -203,9 +253,9 @@ impl<'a> Completion<'a> {
                 _ => false,
             };
             if handled
-                && (!self.items.is_empty() || i64::from(self.offset) > self.nodes.start(node))
+                && (!self.out.items.is_empty() || i64::from(self.offset) > self.nodes.start(node))
             {
-                return self.items;
+                return self.out;
             }
         }
         match self.nodes.first_child_before(ROOT, self.offset) {
@@ -214,7 +264,7 @@ impl<'a> Completion<'a> {
             Some(node) if self.kind(node) == Kind::Supports => self.supports(node),
             Some(_) => {}
         }
-        self.items
+        self.out
     }
 
     /// A rule in a block of declarations, as in another rule or an at-rule.
@@ -256,7 +306,7 @@ impl<'a> Completion<'a> {
         insert: Option<String>,
     ) -> &mut Item {
         let snippet = insert.is_some();
-        self.items.push(Item {
+        self.out.items.push(Item {
             label: label.to_owned(),
             kind,
             sort_text: None,
@@ -267,12 +317,13 @@ impl<'a> Completion<'a> {
             detail: None,
             deprecated: false,
         });
-        let last = self.items.len() - 1;
-        &mut self.items[last]
+        let last = self.out.items.len() - 1;
+        &mut self.out.items[last]
     }
 
     /// Every property, to replace the name of `declaration` or to start one.
     fn property_proposals(&mut self, declaration: Option<NodeId>) {
+        self.out.place = self.has_word.then_some(Place::Property);
         let (range, colon, semicolon) = match declaration {
             Some(declaration) => {
                 let property = self.child(declaration, |k| k == Kind::Property);
@@ -365,6 +416,12 @@ impl<'a> Completion<'a> {
                     }
                 } else {
                     self.value(node);
+                }
+            }
+            Kind::VariableDeclaration { colon, semicolon } => {
+                let is_in_name = colon.is_none_or(|colon| self.offset <= colon);
+                if is_in_name || semicolon.is_some_and(|semicolon| semicolon + 1 < self.offset) {
+                    self.property_proposals(None);
                 }
             }
             _ if self.word().starts_with('@') => self.property_proposals(None),
@@ -483,94 +540,6 @@ impl<'a> Completion<'a> {
 /// `name` with the cursor between its `()`, as a snippet; `None` when it has no `()` at its end.
 fn move_cursor_inside_parentheses(name: &str) -> Option<String> {
     name.strip_suffix("()").map(|name| format!("{name}($1)"))
-}
-
-#[derive(Debug)]
-pub(crate) struct StylesheetCompletions;
-
-impl Task for StylesheetCompletions {
-    fn identifier(&self) -> &'static str {
-        TASK
-    }
-
-    fn applies(&self, document: &Document) -> bool {
-        rsvelte_svelte_syntax::matches(document)
-    }
-
-    fn run(&self, context: &DocumentContext<'_>, out: &mut TaskOutput) {
-        // The oracle picks the places from the compiler's tree, so it has none where that fails.
-        if let Err(error) = rsvelte_svelte_syntax::fully_parsed(context) {
-            out.diagnostics.push(error.clone());
-            return;
-        }
-        let component = match rsvelte_svelte_syntax::parsed_reading_scripts_as_typescript(context) {
-            Ok(component) => component,
-            Err(error) => return out.diagnostics.push(error.clone()),
-        };
-        let text = context.source_text();
-        match super::of(component, text) {
-            Ok(sheet) => {
-                let listed = sheet.map_or_else(String::new, |sheet| listed(sheet, text));
-                out.file("completion.txt", listed);
-            }
-            Err(error) => out.diagnostics.push(error),
-        }
-    }
-}
-
-/// The completions at each place the oracle asks at, a line each: where it was asked, how many
-/// items, `0` for a complete list, and the sha256 of the items as the oracle writes them.
-fn listed(sheet: &StyleSheet, text: &str) -> String {
-    let lines = LineIndex::with_breaks(text, LineBreaks::LanguageServer);
-    let at = |byte: u32| {
-        let at = lines.line_column(byte);
-        format!("{}:{}", at.line - 1, at.column)
-    };
-    let nodes = Nodes::new(sheet, text);
-    let mut out = String::new();
-    for offset in super::places::places(sheet, text, true) {
-        let items = Completion::new(&nodes, text, sheet.content.start_offset, offset, true).run();
-        let fields: Vec<String> = (items.iter())
-            .map(|item| {
-                let (range, new_text) = &item.edit;
-                let documentation = match &item.documentation {
-                    Some(Documentation::Markup { markdown, value }) => {
-                        let kind = if *markdown { "markdown" } else { "plaintext" };
-                        format!("{kind}:{value}")
-                    }
-                    Some(Documentation::Text(value)) => format!("text:{value}"),
-                    None => String::new(),
-                };
-                [
-                    item.label.clone(),
-                    item.kind.number().to_string(),
-                    item.sort_text.clone().unwrap_or_default(),
-                    String::new(),
-                    String::new(),
-                    if item.snippet { "2" } else { "" }.to_owned(),
-                    format!("{}-{}", at(range.start_offset), at(range.end_offset)),
-                    new_text.clone(),
-                    documentation,
-                    if item.retrigger {
-                        "editor.action.triggerSuggest"
-                    } else {
-                        ""
-                    }
-                    .to_owned(),
-                    item.detail.clone().unwrap_or_default(),
-                    if item.deprecated { "1" } else { "" }.to_owned(),
-                ]
-                .join("\u{1}")
-            })
-            .collect();
-        // Writing to a `String` cannot fail.
-        _ = write!(out, "{} {} 0 ", at(offset), items.len());
-        for byte in &Sha256::digest(fields.join("\u{2}").as_bytes())[..8] {
-            _ = write!(out, "{byte:02x}");
-        }
-        out.push('\n');
-    }
-    out
 }
 
 #[cfg(test)]

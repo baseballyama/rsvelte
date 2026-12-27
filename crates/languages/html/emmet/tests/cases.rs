@@ -86,7 +86,7 @@ fn check(directory: &Path, name: &str) {
     if let Ok(profiles) = read(".snippets/syntaxProfiles.json") {
         files.add_profiles(&profiles).expect("profiles");
     }
-    let settings = configuration.settings(files).expect("Emmet is on");
+    let settings = configuration.settings(files);
     compare(directory, name, &settings);
 }
 

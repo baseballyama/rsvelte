@@ -5,14 +5,17 @@ import type { Build, ProjectFile } from './project.ts';
 import type { Request, Response } from './worker.ts';
 
 type Loaded = { runtime: Runtime; version: string };
-type Work = { kind: 'build'; files: ProjectFile[] } | { kind: 'format'; file: ProjectFile };
+type Work =
+	| { kind: 'build'; files: ProjectFile[] }
+	| { kind: 'format' | 'parse'; file: ProjectFile };
+type Answer = Build | string | object;
 
 export class Compiler {
 	readonly loaded: Promise<Loaded>;
 	#resolveLoaded: (loaded: Loaded) => void;
 	#rejectLoaded: (error: Error) => void;
 	#worker: Worker;
-	#pending = new Map<number, PromiseWithResolvers<Build | string>>();
+	#pending = new Map<number, PromiseWithResolvers<Answer>>();
 	#lastId = 0;
 
 	constructor() {
@@ -31,6 +34,11 @@ export class Compiler {
 		return this.#ask({ kind: 'format', file }) as Promise<string>;
 	}
 
+	/** The syntax tree of a component that has no syntax error. */
+	parse(file: ProjectFile): Promise<object> {
+		return this.#ask({ kind: 'parse', file }) as Promise<object>;
+	}
+
 	stop() {
 		this.#worker.terminate();
 	}
@@ -44,9 +52,9 @@ export class Compiler {
 		return worker;
 	}
 
-	#ask(work: Work): Promise<Build | string> {
+	#ask(work: Work): Promise<Answer> {
 		const id = ++this.#lastId;
-		const answer = Promise.withResolvers<Build | string>();
+		const answer = Promise.withResolvers<Answer>();
 		this.#pending.set(id, answer);
 		// oxlint-disable-next-line unicorn/require-post-message-target-origin -- a worker's has no origin
 		this.#worker.postMessage({ id, ...work } satisfies Request);

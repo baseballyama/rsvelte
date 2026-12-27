@@ -46,6 +46,11 @@ pub(crate) enum Kind {
         semicolon: Option<u32>,
         custom: bool,
     },
+    /// `$name: value` in SCSS, or `@name: value` in Less.
+    VariableDeclaration {
+        colon: Option<u32>,
+        semicolon: Option<u32>,
+    },
     Property,
     Identifier,
     Expression,
@@ -103,6 +108,10 @@ impl Kind {
                 semicolon: node.semicolon,
                 custom: node.kind == NodeType::CustomPropertyDeclaration,
             },
+            NodeType::VariableDeclaration => Self::VariableDeclaration {
+                colon: node.colon,
+                semicolon: node.semicolon,
+            },
             NodeType::Declarations => Self::Declarations,
             NodeType::Property => Self::Property,
             NodeType::Expression => Self::Expression,
@@ -150,7 +159,6 @@ impl Kind {
             | NodeType::MixinDeclaration
             | NodeType::MixinReference
             | NodeType::VariableName
-            | NodeType::VariableDeclaration
             | NodeType::Interpolation
             | NodeType::NestedProperties
             | NodeType::ExtendsReference
